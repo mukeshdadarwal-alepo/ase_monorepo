@@ -1,14 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
 package com.alepo.se.administrator.service.impl;
 
 import com.alepo.se.administrator.cache.ClusteredCacheManager;
@@ -37,52 +26,68 @@ import org.osgi.service.component.annotations.Reference;
 
 
 /**
- * The implementation of the system configurations local service.
+ * The SystemConfigurationsLocalServiceImpl class provides a concrete implementation of
+ * the SystemConfigurationsLocalService interface. It is used to manage system
+ * configurations within the local service layer, allowing for the retrieval, addition,
+ * and modification of system configuration entries.
  *
- * <p>
- * All custom service methods should be put in this class. Whenever methods are added,
- * rerun ServiceBuilder to copy their definitions into the
- * <code>com.alepo.product.ase.service.SystemConfigurationsLocalService</code> interface.
+ * This class serves as an intermediary between the application's business logic and the
+ * underlying database, ensuring that system configuration data is accessed and
+ * manipulated in a consistent manner.
  *
- * <p>
- * This is a local service. Methods of this service will not have security checks based on
- * the propagated JAAS credentials because this service can only be accessed from within
- * the same VM.
- * </p>
- *
- * @author Brian Wing Shun Chan
- * @see SystemConfigurationsLocalServiceBaseImpl
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 @Component(property = "model.class.name=com.alepo.se.administrator.model.SystemConfigurations", service = AopService.class)
 public class SystemConfigurationsLocalServiceImpl extends SystemConfigurationsLocalServiceBaseImpl
 {
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never reference this class directly. Use
+     * <code>com.alepo.se.administrator.service.SystemConfigurationsLocalService</code>
+     * via injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use
+     * <code>com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil</code
+     * >.
+     */
 
-    /** The Constant ADMIN. */
     @Deprecated
     private static final long ADMIN = 1;
-    /** The Constant WSRC. */
     @Deprecated
     private static final long WSRC = 2;
-    /** The Constant DUNNING. */
     @Deprecated
     private static final long DUNNING = 3;
-    /** The Constant BILLING. */
     @Deprecated
     private static final long BILLING = 4;
-    /** The logger. */
     protected static final Log logger = LogFactoryUtil.getLog(SystemConfigurationsLocalServiceImpl.class);
-    /** The cache values. */
+    /**
+     * A static cache for storing system configuration values in a case-insensitive sorted
+     * map. This cache is used to reduce the number of database calls by keeping
+     * frequently accessed configuration values in memory. The outer map's keys are
+     * configuration categories, and the inner maps contain the configuration key-value
+     * pairs for those categories.
+     *
+     * @AIGeneratedComment.
+     */
     private static Map<String, Map<String, String>> cacheValues = new TreeMap<String, Map<String, String>>(String.CASE_INSENSITIVE_ORDER);
-    /** Clustered Cache Manager **/
     @Reference
     ClusteredCacheManager clusteredCacheManager;
 
 
-    /*
-     * Adds the system configuration.
-     * 
-     * @see com.alepo.product.ase.service.base.SystemConfigurationsLocalServiceBaseImpl#
-     * addSystemConfigurations(com.alepo.se.administrator.model.SystemConfigurations)
+    /**
+     * Adds a new system configuration to the database. This method persists a new system
+     * configuration entity in the database. It ensures that all necessary validation is
+     * performed before saving the entity. In case of any validation failure or if the
+     * persistence operation fails, a SystemException is thrown.
+     *
+     * @param systemConfigurations The SystemConfigurations object to be added to the
+     *            database.
+     * @return The SystemConfigurations object that has been persisted in the database.
+     * @throws SystemException If there is a failure in persisting the system
+     *             configuration.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public SystemConfigurations addSystemConfigurations(SystemConfigurations systemConfigurations) throws SystemException
@@ -93,11 +98,19 @@ public class SystemConfigurationsLocalServiceImpl extends SystemConfigurationsLo
     }
 
 
-    /*
-     * Updates the system configuration.
-     * 
-     * @see com.alepo.product.ase.service.base.SystemConfigurationsLocalServiceBaseImpl#
-     * updateSystemConfigurations(com.alepo.se.administrator.model.SystemConfigurations)
+    /**
+     * Updates the system configurations with the provided SystemConfigurations object.
+     * This method applies the changes contained within the object to the system,
+     * potentially altering the behavior of the system based on the new settings.
+     *
+     * @param systemConfigurations The SystemConfigurations object containing the new
+     *            settings to apply.
+     * @return The updated SystemConfigurations object reflecting the changes that were
+     *         applied.
+     * @throws SystemException If an error occurs during the update process or if the
+     *             configurations are invalid.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public SystemConfigurations updateSystemConfigurations(SystemConfigurations systemConfigurations) throws SystemException
@@ -109,12 +122,18 @@ public class SystemConfigurationsLocalServiceImpl extends SystemConfigurationsLo
 
 
     /**
-     * Returns the map of system configuration key and value.
-     * 
-     * @param subSystemId the sub system id
-     * @param configGroup the config group
-     * @return subsystem Id
-     * @throws SystemException the system exception
+     * Retrieves a map of configuration key-value pairs for a given subsystem ID and
+     * configuration group. This method is used to fetch all configurations within a
+     * specified scope without any tag-based filtering.
+     *
+     * @param subSystemId The identifier for the subsystem whose configurations are to be
+     *            retrieved.
+     * @param configGroup The configuration group within the subsystem.
+     * @return A map containing all configurations within the specified group and
+     *         subsystem.
+     * @throws SystemException If an error occurs during the retrieval process.
+     *
+     * @AIGeneratedComment.
      */
     public Map<String, String> getConfiguration(String subSystemId, String configGroup) throws SystemException
     {
@@ -166,6 +185,21 @@ public class SystemConfigurationsLocalServiceImpl extends SystemConfigurationsLo
     }
 
 
+    /**
+     * Retrieves a map of configuration key-value pairs for a given subsystem ID and
+     * configuration group, filtered by specified tags. This method allows for fetching
+     * configurations that match certain criteria, making it easier to manage
+     * configurations that are tagged for specific purposes or environments.
+     *
+     * @param subSystemId The identifier for the subsystem whose configurations are to be
+     *            retrieved.
+     * @param configGroup The configuration group within the subsystem.
+     * @param tags_input The tags used to filter the configurations.
+     * @return A map containing the filtered configurations.
+     * @throws SystemException If an error occurs during the retrieval process.
+     *
+     * @AIGeneratedComment.
+     */
     public Map<String, String> getConfiguration(String subSystemId, String configGroup, String tags_input) throws SystemException
     {
         Map<String, String> values = null;
@@ -221,10 +255,12 @@ public class SystemConfigurationsLocalServiceImpl extends SystemConfigurationsLo
     }
 
 
-    /*
-     * Clears the configuration.
-     * 
-     * @see com.alepo.product.ase.service.SystemConfigurationsLocalService#clearCache()
+    /**
+     * Clears the cache of system configurations. This method is intended to be used when
+     * system configurations have been updated and the cache needs to be refreshed to
+     * reflect the new settings.
+     *
+     * @AIGeneratedComment.
      */
     public void clearCache()
     {
@@ -239,10 +275,15 @@ public class SystemConfigurationsLocalServiceImpl extends SystemConfigurationsLo
 
 
     /**
-     * Resolves the env vars.
-     * 
-     * @param input the input
-     * @return the string
+     * Resolves environment variable placeholders within the input string. This utility
+     * method replaces placeholders of the form ${ENV_VAR} with the actual values of the
+     * environment variables.
+     *
+     * @param input The string containing environment variable placeholders to resolve.
+     * @return The input string with all environment variable placeholders resolved to
+     *         their actual values.
+     *
+     * @AIGeneratedComment.
      */
     private String resolveEnvVars(String input)
     {
@@ -266,10 +307,13 @@ public class SystemConfigurationsLocalServiceImpl extends SystemConfigurationsLo
 
 
     /**
-     * Returns the sub system index.
-     * 
-     * @param subsystemId the subsystem id
-     * @return the sub system index
+     * Retrieves the index of a subsystem based on its identifier. This index is used
+     * internally to manage subsystem configurations within an array or list structure.
+     *
+     * @param subsystemId The identifier of the subsystem to find the index for.
+     * @return The index of the subsystem in the internal management structure.
+     *
+     * @AIGeneratedComment.
      */
     private long getSubSystemIndex(String subsystemId)
     {
@@ -286,13 +330,19 @@ public class SystemConfigurationsLocalServiceImpl extends SystemConfigurationsLo
 
 
     /**
-     * Returns the system configuration value.
-     * 
-     * @param subSystemId the sub system id
-     * @param configGroup the config group
-     * @param configKey the config key
-     * @return system configuration value
-     * @throws SystemException the system exception
+     * Retrieves a specific configuration value identified by the subsystem ID,
+     * configuration group, and configuration key. This method is typically used to fetch
+     * fine-grained configuration settings that are scoped within a particular subsystem
+     * and group.
+     *
+     * @param subSystemId The identifier for the subsystem.
+     * @param configGroup The configuration group within the subsystem.
+     * @param configKey The key for the specific configuration value to retrieve.
+     * @return The configuration value as a string.
+     * @throws SystemException If an error occurs during retrieval or if the configuration
+     *             cannot be found.
+     *
+     * @AIGeneratedComment.
      */
     public String getSystemConfigurationValue(String subSystemId, String configGroup, String configKey) throws SystemException
     {
@@ -302,11 +352,15 @@ public class SystemConfigurationsLocalServiceImpl extends SystemConfigurationsLo
 
 
     /**
-     * Returns the system configuration value by key for "Misc" config group.
-     * 
-     * @param key the key
-     * @return system configuration value
-     * @throws SystemException the system exception
+     * Retrieves the value associated with the specified key from the system
+     * configurations. If the key does not exist, a SystemException is thrown.
+     *
+     * @param key The key for which the value is to be retrieved.
+     * @return The value associated with the key.
+     * @throws SystemException If the key does not exist or an error occurs while
+     *             retrieving the configuration.
+     *
+     * @AIGeneratedComment.
      */
     public String get(String key) throws SystemException
     {
@@ -315,13 +369,17 @@ public class SystemConfigurationsLocalServiceImpl extends SystemConfigurationsLo
 
 
     /**
-     * Returns the system configuration value by key for "Misc" config group. If key is
-     * null then returns the default value.
-     * 
-     * @param key the key
-     * @param defaultValue the default value
-     * @return system configuration value
-     * @throws SystemException the system exception
+     * Retrieves the value associated with the specified key from the system
+     * configurations. If the key is not found, the provided default value is returned
+     * instead.
+     *
+     * @param key The key for which the value is to be retrieved.
+     * @param defaultValue The default value to return if the key is not found.
+     * @return The value associated with the key, or the default value if the key is not
+     *         present.
+     * @throws SystemException If an error occurs while retrieving the configuration.
+     *
+     * @AIGeneratedComment.
      */
     public String get(String key, String defaultValue) throws SystemException
     {
@@ -334,6 +392,16 @@ public class SystemConfigurationsLocalServiceImpl extends SystemConfigurationsLo
     }
 
 
+    /**
+     * Updates the global tags used by the system with the provided tags string. This
+     * method can be used to set system-wide tags that may be used for filtering or
+     * categorization purposes across various system components.
+     *
+     * @param tags A string containing the tags to be updated in the system.
+     * @throws SystemException If an error occurs during the update process.
+     *
+     * @AIGeneratedComment.
+     */
     public void updateSystemGlobalTags(String tags) throws SystemException
     {
         Map<String, String> globalSubscriberTagsMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "SubscriberTags");

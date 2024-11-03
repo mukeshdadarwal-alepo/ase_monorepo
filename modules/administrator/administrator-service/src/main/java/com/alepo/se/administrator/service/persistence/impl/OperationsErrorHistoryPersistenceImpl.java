@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.administrator.service.persistence.impl;
 
 import com.alepo.se.administrator.exception.NoSuchOperationsErrorHistoryException;
@@ -58,6 +55,7 @@ import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Deactivate;
 import org.osgi.service.component.annotations.Reference;
 
+
 /**
  * The persistence implementation for the operations error history service.
  *
@@ -68,720 +66,700 @@ import org.osgi.service.component.annotations.Reference;
  * @author Brian Wing Shun Chan
  * @generated
  */
-@Component(
-	service = {OperationsErrorHistoryPersistence.class, BasePersistence.class}
-)
-public class OperationsErrorHistoryPersistenceImpl
-	extends BasePersistenceImpl<OperationsErrorHistory>
-	implements OperationsErrorHistoryPersistence {
-
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never modify or reference this class directly. Always use <code>OperationsErrorHistoryUtil</code> to access the operations error history persistence. Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate this class.
-	 */
-	public static final String FINDER_CLASS_NAME_ENTITY =
-		OperationsErrorHistoryImpl.class.getName();
-
-	public static final String FINDER_CLASS_NAME_LIST_WITH_PAGINATION =
-		FINDER_CLASS_NAME_ENTITY + ".List1";
-
-	public static final String FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION =
-		FINDER_CLASS_NAME_ENTITY + ".List2";
-
-	private FinderPath _finderPathWithPaginationFindAll;
-	private FinderPath _finderPathWithoutPaginationFindAll;
-	private FinderPath _finderPathCountAll;
-
-	public OperationsErrorHistoryPersistenceImpl() {
-		Map<String, String> dbColumnNames = new HashMap<String, String>();
-
-		dbColumnNames.put("eventLogIndex", "EventLogIndex");
-		dbColumnNames.put("operationsEventIndex", "OperationsEventIndex");
-		dbColumnNames.put("eventDate", "EventDate");
-		dbColumnNames.put("operationErrorMessage", "OperationErrorMessage");
-		dbColumnNames.put("operationErrorCode", "OperationErrorCode");
-		dbColumnNames.put("operationComment", "Comments");
-		dbColumnNames.put("source", "Source");
-		dbColumnNames.put("operatorID", "OperatorID");
-		dbColumnNames.put("channelId", "ChannelId");
-
-		setDBColumnNames(dbColumnNames);
-
-		setModelClass(OperationsErrorHistory.class);
-
-		setModelImplClass(OperationsErrorHistoryImpl.class);
-		setModelPKClass(long.class);
-
-		setTable(OperationsErrorHistoryTable.INSTANCE);
-	}
-
-	/**
-	 * Caches the operations error history in the entity cache if it is enabled.
-	 *
-	 * @param operationsErrorHistory the operations error history
-	 */
-	@Override
-	public void cacheResult(OperationsErrorHistory operationsErrorHistory) {
-		dummyEntityCache.putResult(
-			OperationsErrorHistoryImpl.class,
-			operationsErrorHistory.getPrimaryKey(), operationsErrorHistory);
-	}
-
-	/**
-	 * Caches the operations error histories in the entity cache if it is enabled.
-	 *
-	 * @param operationsErrorHistories the operations error histories
-	 */
-	@Override
-	public void cacheResult(
-		List<OperationsErrorHistory> operationsErrorHistories) {
-
-		for (OperationsErrorHistory operationsErrorHistory :
-				operationsErrorHistories) {
-
-			if (dummyEntityCache.getResult(
-					OperationsErrorHistoryImpl.class,
-					operationsErrorHistory.getPrimaryKey()) == null) {
-
-				cacheResult(operationsErrorHistory);
-			}
-		}
-	}
-
-	/**
-	 * Clears the cache for all operations error histories.
-	 *
-	 * <p>
-	 * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this method.
-	 * </p>
-	 */
-	@Override
-	public void clearCache() {
-		dummyEntityCache.clearCache(OperationsErrorHistoryImpl.class);
-
-		dummyFinderCache.clearCache(OperationsErrorHistoryImpl.class);
-	}
-
-	/**
-	 * Clears the cache for the operations error history.
-	 *
-	 * <p>
-	 * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this method.
-	 * </p>
-	 */
-	@Override
-	public void clearCache(OperationsErrorHistory operationsErrorHistory) {
-		dummyEntityCache.removeResult(
-			OperationsErrorHistoryImpl.class, operationsErrorHistory);
-	}
-
-	@Override
-	public void clearCache(
-		List<OperationsErrorHistory> operationsErrorHistories) {
-
-		for (OperationsErrorHistory operationsErrorHistory :
-				operationsErrorHistories) {
-
-			dummyEntityCache.removeResult(
-				OperationsErrorHistoryImpl.class, operationsErrorHistory);
-		}
-	}
-
-	@Override
-	public void clearCache(Set<Serializable> primaryKeys) {
-		dummyFinderCache.clearCache(OperationsErrorHistoryImpl.class);
-
-		for (Serializable primaryKey : primaryKeys) {
-			dummyEntityCache.removeResult(
-				OperationsErrorHistoryImpl.class, primaryKey);
-		}
-	}
-
-	/**
-	 * Creates a new operations error history with the primary key. Does not add the operations error history to the database.
-	 *
-	 * @param eventLogIndex the primary key for the new operations error history
-	 * @return the new operations error history
-	 */
-	@Override
-	public OperationsErrorHistory create(long eventLogIndex) {
-		OperationsErrorHistory operationsErrorHistory =
-			new OperationsErrorHistoryImpl();
-
-		operationsErrorHistory.setNew(true);
-		operationsErrorHistory.setPrimaryKey(eventLogIndex);
-
-		return operationsErrorHistory;
-	}
-
-	/**
-	 * Removes the operations error history with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * @param eventLogIndex the primary key of the operations error history
-	 * @return the operations error history that was removed
-	 * @throws NoSuchOperationsErrorHistoryException if a operations error history with the primary key could not be found
-	 */
-	@Override
-	public OperationsErrorHistory remove(long eventLogIndex)
-		throws NoSuchOperationsErrorHistoryException {
-
-		return remove((Serializable)eventLogIndex);
-	}
-
-	/**
-	 * Removes the operations error history with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * @param primaryKey the primary key of the operations error history
-	 * @return the operations error history that was removed
-	 * @throws NoSuchOperationsErrorHistoryException if a operations error history with the primary key could not be found
-	 */
-	@Override
-	public OperationsErrorHistory remove(Serializable primaryKey)
-		throws NoSuchOperationsErrorHistoryException {
-
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			OperationsErrorHistory operationsErrorHistory =
-				(OperationsErrorHistory)session.get(
-					OperationsErrorHistoryImpl.class, primaryKey);
-
-			if (operationsErrorHistory == null) {
-				if (_log.isDebugEnabled()) {
-					_log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-				}
-
-				throw new NoSuchOperationsErrorHistoryException(
-					_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-			}
-
-			return remove(operationsErrorHistory);
-		}
-		catch (NoSuchOperationsErrorHistoryException noSuchEntityException) {
-			throw noSuchEntityException;
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-	}
-
-	@Override
-	protected OperationsErrorHistory removeImpl(
-		OperationsErrorHistory operationsErrorHistory) {
-
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			if (!session.contains(operationsErrorHistory)) {
-				operationsErrorHistory = (OperationsErrorHistory)session.get(
-					OperationsErrorHistoryImpl.class,
-					operationsErrorHistory.getPrimaryKeyObj());
-			}
-
-			if (operationsErrorHistory != null) {
-				session.delete(operationsErrorHistory);
-			}
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-
-		if (operationsErrorHistory != null) {
-			clearCache(operationsErrorHistory);
-		}
-
-		return operationsErrorHistory;
-	}
-
-	@Override
-	public OperationsErrorHistory updateImpl(
-		OperationsErrorHistory operationsErrorHistory) {
-
-		boolean isNew = operationsErrorHistory.isNew();
-
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			if (isNew) {
-				session.save(operationsErrorHistory);
-			}
-			else {
-				operationsErrorHistory = (OperationsErrorHistory)session.merge(
-					operationsErrorHistory);
-			}
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-
-		dummyEntityCache.putResult(
-			OperationsErrorHistoryImpl.class, operationsErrorHistory, false,
-			true);
-
-		if (isNew) {
-			operationsErrorHistory.setNew(false);
-		}
-
-		operationsErrorHistory.resetOriginalValues();
-
-		return operationsErrorHistory;
-	}
-
-	/**
-	 * Returns the operations error history with the primary key or throws a <code>com.liferay.portal.kernel.exception.NoSuchModelException</code> if it could not be found.
-	 *
-	 * @param primaryKey the primary key of the operations error history
-	 * @return the operations error history
-	 * @throws NoSuchOperationsErrorHistoryException if a operations error history with the primary key could not be found
-	 */
-	@Override
-	public OperationsErrorHistory findByPrimaryKey(Serializable primaryKey)
-		throws NoSuchOperationsErrorHistoryException {
-
-		OperationsErrorHistory operationsErrorHistory = fetchByPrimaryKey(
-			primaryKey);
-
-		if (operationsErrorHistory == null) {
-			if (_log.isDebugEnabled()) {
-				_log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-			}
-
-			throw new NoSuchOperationsErrorHistoryException(
-				_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-		}
-
-		return operationsErrorHistory;
-	}
-
-	/**
-	 * Returns the operations error history with the primary key or throws a <code>NoSuchOperationsErrorHistoryException</code> if it could not be found.
-	 *
-	 * @param eventLogIndex the primary key of the operations error history
-	 * @return the operations error history
-	 * @throws NoSuchOperationsErrorHistoryException if a operations error history with the primary key could not be found
-	 */
-	@Override
-	public OperationsErrorHistory findByPrimaryKey(long eventLogIndex)
-		throws NoSuchOperationsErrorHistoryException {
-
-		return findByPrimaryKey((Serializable)eventLogIndex);
-	}
-
-	/**
-	 * Returns the operations error history with the primary key or returns <code>null</code> if it could not be found.
-	 *
-	 * @param eventLogIndex the primary key of the operations error history
-	 * @return the operations error history, or <code>null</code> if a operations error history with the primary key could not be found
-	 */
-	@Override
-	public OperationsErrorHistory fetchByPrimaryKey(long eventLogIndex) {
-		return fetchByPrimaryKey((Serializable)eventLogIndex);
-	}
-
-	/**
-	 * Returns all the operations error histories.
-	 *
-	 * @return the operations error histories
-	 */
-	@Override
-	public List<OperationsErrorHistory> findAll() {
-		return findAll(QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
-	}
-
-	/**
-	 * Returns a range of all the operations error histories.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>OperationsErrorHistoryModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of operations error histories
-	 * @param end the upper bound of the range of operations error histories (not inclusive)
-	 * @return the range of operations error histories
-	 */
-	@Override
-	public List<OperationsErrorHistory> findAll(int start, int end) {
-		return findAll(start, end, null);
-	}
-
-	/**
-	 * Returns an ordered range of all the operations error histories.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>OperationsErrorHistoryModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of operations error histories
-	 * @param end the upper bound of the range of operations error histories (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of operations error histories
-	 */
-	@Override
-	public List<OperationsErrorHistory> findAll(
-		int start, int end,
-		OrderByComparator<OperationsErrorHistory> orderByComparator) {
-
-		return findAll(start, end, orderByComparator, true);
-	}
-
-	/**
-	 * Returns an ordered range of all the operations error histories.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>OperationsErrorHistoryModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of operations error histories
-	 * @param end the upper bound of the range of operations error histories (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @param useFinderCache whether to use the finder cache
-	 * @return the ordered range of operations error histories
-	 */
-	@Override
-	public List<OperationsErrorHistory> findAll(
-		int start, int end,
-		OrderByComparator<OperationsErrorHistory> orderByComparator,
-		boolean useFinderCache) {
-
-		FinderPath finderPath = null;
-		Object[] finderArgs = null;
-
-		if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) &&
-			(orderByComparator == null)) {
-
-			if (useFinderCache) {
-				finderPath = _finderPathWithoutPaginationFindAll;
-				finderArgs = FINDER_ARGS_EMPTY;
-			}
-		}
-		else if (useFinderCache) {
-			finderPath = _finderPathWithPaginationFindAll;
-			finderArgs = new Object[] {start, end, orderByComparator};
-		}
-
-		List<OperationsErrorHistory> list = null;
-
-		if (useFinderCache) {
-			list = (List<OperationsErrorHistory>)dummyFinderCache.getResult(
-				finderPath, finderArgs);
-		}
-
-		if (list == null) {
-			StringBundler sb = null;
-			String sql = null;
-
-			if (orderByComparator != null) {
-				sb = new StringBundler(
-					2 + (orderByComparator.getOrderByFields().length * 2));
-
-				sb.append(_SQL_SELECT_OPERATIONSERRORHISTORY);
-
-				appendOrderByComparator(
-					sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
-
-				sql = sb.toString();
-			}
-			else {
-				sql = _SQL_SELECT_OPERATIONSERRORHISTORY;
-
-				sql = sql.concat(OperationsErrorHistoryModelImpl.ORDER_BY_JPQL);
-			}
-
-			Session session = null;
-
-			try {
-				session = openSession();
-
-				Query query = session.createQuery(sql);
-
-				list = (List<OperationsErrorHistory>)QueryUtil.list(
-					query, getDialect(), start, end);
-
-				cacheResult(list);
-
-				if (useFinderCache) {
-					dummyFinderCache.putResult(finderPath, finderArgs, list);
-				}
-			}
-			catch (Exception exception) {
-				throw processException(exception);
-			}
-			finally {
-				closeSession(session);
-			}
-		}
-
-		return list;
-	}
-
-	/**
-	 * Removes all the operations error histories from the database.
-	 *
-	 */
-	@Override
-	public void removeAll() {
-		for (OperationsErrorHistory operationsErrorHistory : findAll()) {
-			remove(operationsErrorHistory);
-		}
-	}
-
-	/**
-	 * Returns the number of operations error histories.
-	 *
-	 * @return the number of operations error histories
-	 */
-	@Override
-	public int countAll() {
-		Long count = (Long)dummyFinderCache.getResult(
-			_finderPathCountAll, FINDER_ARGS_EMPTY);
-
-		if (count == null) {
-			Session session = null;
-
-			try {
-				session = openSession();
-
-				Query query = session.createQuery(
-					_SQL_COUNT_OPERATIONSERRORHISTORY);
-
-				count = (Long)query.uniqueResult();
-
-				dummyFinderCache.putResult(
-					_finderPathCountAll, FINDER_ARGS_EMPTY, count);
-			}
-			catch (Exception exception) {
-				throw processException(exception);
-			}
-			finally {
-				closeSession(session);
-			}
-		}
-
-		return count.intValue();
-	}
-
-	@Override
-	public Set<String> getBadColumnNames() {
-		return _badColumnNames;
-	}
-
-	@Override
-	protected EntityCache getEntityCache() {
-		return dummyEntityCache;
-	}
-
-	@Override
-	protected String getPKDBName() {
-		return "EventLogIndex";
-	}
-
-	@Override
-	protected String getSelectSQL() {
-		return _SQL_SELECT_OPERATIONSERRORHISTORY;
-	}
-
-	@Override
-	protected Map<String, Integer> getTableColumnsMap() {
-		return OperationsErrorHistoryModelImpl.TABLE_COLUMNS_MAP;
-	}
-
-	/**
-	 * Initializes the operations error history persistence.
-	 */
-	@Activate
-	public void activate(BundleContext bundleContext) {
-		_bundleContext = bundleContext;
-
-		_argumentsResolverServiceRegistration = _bundleContext.registerService(
-			ArgumentsResolver.class,
-			new OperationsErrorHistoryModelArgumentsResolver(),
-			new HashMapDictionary<>());
-
-		_finderPathWithPaginationFindAll = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findAll", new String[0],
-			new String[0], true);
-
-		_finderPathWithoutPaginationFindAll = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0],
-			new String[0], true);
-
-		_finderPathCountAll = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll",
-			new String[0], new String[0], false);
-	}
-
-	@Deactivate
-	public void deactivate() {
-		dummyEntityCache.removeCache(
-			OperationsErrorHistoryImpl.class.getName());
-
-		_argumentsResolverServiceRegistration.unregister();
-	}
-
-	@Override
-	@Reference(
-		target = administratorPersistenceConstants.SERVICE_CONFIGURATION_FILTER,
-		unbind = "-"
-	)
-	public void setConfiguration(Configuration configuration) {
-	}
-
-	@Override
-	@Reference(
-		target = administratorPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER,
-		unbind = "-"
-	)
-	public void setDataSource(DataSource dataSource) {
-		super.setDataSource(dataSource);
-	}
-
-	@Override
-	@Reference(
-		target = administratorPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER,
-		unbind = "-"
-	)
-	public void setSessionFactory(SessionFactory sessionFactory) {
-		super.setSessionFactory(sessionFactory);
-	}
-
-	private BundleContext _bundleContext;
-
-	private static final String _SQL_SELECT_OPERATIONSERRORHISTORY =
-		"SELECT operationsErrorHistory FROM OperationsErrorHistory operationsErrorHistory";
-
-	private static final String _SQL_COUNT_OPERATIONSERRORHISTORY =
-		"SELECT COUNT(operationsErrorHistory) FROM OperationsErrorHistory operationsErrorHistory";
-
-	private static final String _ORDER_BY_ENTITY_ALIAS =
-		"operationsErrorHistory.";
-
-	private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY =
-		"No OperationsErrorHistory exists with the primary key ";
-
-	private static final Log _log = LogFactoryUtil.getLog(
-		OperationsErrorHistoryPersistenceImpl.class);
-
-	private static final Set<String> _badColumnNames = SetUtil.fromArray(
-		new String[] {
-			"eventLogIndex", "operationsEventIndex", "eventDate",
-			"operationErrorMessage", "operationErrorCode", "operationComment",
-			"source", "operatorID", "channelId"
-		});
-
-	@Override
-	protected FinderCache getFinderCache() {
-		return dummyFinderCache;
-	}
-
-	private ServiceRegistration<ArgumentsResolver>
-		_argumentsResolverServiceRegistration;
-
-	private static class OperationsErrorHistoryModelArgumentsResolver
-		implements ArgumentsResolver {
-
-		@Override
-		public Object[] getArguments(
-			FinderPath finderPath, BaseModel<?> baseModel, boolean checkColumn,
-			boolean original) {
-
-			String[] columnNames = finderPath.getColumnNames();
-
-			if ((columnNames == null) || (columnNames.length == 0)) {
-				if (baseModel.isNew()) {
-					return FINDER_ARGS_EMPTY;
-				}
-
-				return null;
-			}
-
-			OperationsErrorHistoryModelImpl operationsErrorHistoryModelImpl =
-				(OperationsErrorHistoryModelImpl)baseModel;
-
-			long columnBitmask =
-				operationsErrorHistoryModelImpl.getColumnBitmask();
-
-			if (!checkColumn || (columnBitmask == 0)) {
-				return _getValue(
-					operationsErrorHistoryModelImpl, columnNames, original);
-			}
-
-			Long finderPathColumnBitmask = _finderPathColumnBitmasksCache.get(
-				finderPath);
-
-			if (finderPathColumnBitmask == null) {
-				finderPathColumnBitmask = 0L;
-
-				for (String columnName : columnNames) {
-					finderPathColumnBitmask |=
-						operationsErrorHistoryModelImpl.getColumnBitmask(
-							columnName);
-				}
-
-				_finderPathColumnBitmasksCache.put(
-					finderPath, finderPathColumnBitmask);
-			}
-
-			if ((columnBitmask & finderPathColumnBitmask) != 0) {
-				return _getValue(
-					operationsErrorHistoryModelImpl, columnNames, original);
-			}
-
-			return null;
-		}
-
-		@Override
-		public String getClassName() {
-			return OperationsErrorHistoryImpl.class.getName();
-		}
-
-		@Override
-		public String getTableName() {
-			return OperationsErrorHistoryTable.INSTANCE.getTableName();
-		}
-
-		private Object[] _getValue(
-			OperationsErrorHistoryModelImpl operationsErrorHistoryModelImpl,
-			String[] columnNames, boolean original) {
-
-			Object[] arguments = new Object[columnNames.length];
-
-			for (int i = 0; i < arguments.length; i++) {
-				String columnName = columnNames[i];
-
-				if (original) {
-					arguments[i] =
-						operationsErrorHistoryModelImpl.getColumnOriginalValue(
-							columnName);
-				}
-				else {
-					arguments[i] =
-						operationsErrorHistoryModelImpl.getColumnValue(
-							columnName);
-				}
-			}
-
-			return arguments;
-		}
-
-		private static Map<FinderPath, Long> _finderPathColumnBitmasksCache =
-			new ConcurrentHashMap<>();
-
-	}
-
+@Component(service = {OperationsErrorHistoryPersistence.class, BasePersistence.class})
+public class OperationsErrorHistoryPersistenceImpl extends BasePersistenceImpl<OperationsErrorHistory> implements OperationsErrorHistoryPersistence
+{
+
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never modify or reference this class directly. Always use
+     * <code>OperationsErrorHistoryUtil</code> to access the operations error history
+     * persistence. Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate
+     * this class.
+     */
+    public static final String FINDER_CLASS_NAME_ENTITY = OperationsErrorHistoryImpl.class.getName();
+    public static final String FINDER_CLASS_NAME_LIST_WITH_PAGINATION = FINDER_CLASS_NAME_ENTITY + ".List1";
+    public static final String FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION = FINDER_CLASS_NAME_ENTITY + ".List2";
+    private FinderPath _finderPathWithPaginationFindAll;
+    private FinderPath _finderPathWithoutPaginationFindAll;
+    private FinderPath _finderPathCountAll;
+
+
+    public OperationsErrorHistoryPersistenceImpl()
+    {
+        Map<String, String> dbColumnNames = new HashMap<String, String>();
+        dbColumnNames.put("eventLogIndex", "EventLogIndex");
+        dbColumnNames.put("operationsEventIndex", "OperationsEventIndex");
+        dbColumnNames.put("eventDate", "EventDate");
+        dbColumnNames.put("operationErrorMessage", "OperationErrorMessage");
+        dbColumnNames.put("operationErrorCode", "OperationErrorCode");
+        dbColumnNames.put("operationComment", "Comments");
+        dbColumnNames.put("source", "Source");
+        dbColumnNames.put("operatorID", "OperatorID");
+        dbColumnNames.put("channelId", "ChannelId");
+        setDBColumnNames(dbColumnNames);
+        setModelClass(OperationsErrorHistory.class);
+        setModelImplClass(OperationsErrorHistoryImpl.class);
+        setModelPKClass(long.class);
+        setTable(OperationsErrorHistoryTable.INSTANCE);
+    }
+
+
+    /**
+     * Caches the operations error history in the entity cache if it is enabled.
+     *
+     * @param operationsErrorHistory the operations error history
+     */
+    @Override
+    public void cacheResult(OperationsErrorHistory operationsErrorHistory)
+    {
+        dummyEntityCache.putResult(OperationsErrorHistoryImpl.class, operationsErrorHistory.getPrimaryKey(), operationsErrorHistory);
+    }
+
+
+    /**
+     * Caches the operations error histories in the entity cache if it is enabled.
+     *
+     * @param operationsErrorHistories the operations error histories
+     */
+    @Override
+    public void cacheResult(List<OperationsErrorHistory> operationsErrorHistories)
+    {
+        for (OperationsErrorHistory operationsErrorHistory : operationsErrorHistories)
+        {
+            if (dummyEntityCache.getResult(OperationsErrorHistoryImpl.class, operationsErrorHistory.getPrimaryKey()) == null)
+            {
+                cacheResult(operationsErrorHistory);
+            }
+        }
+    }
+
+
+    /**
+     * Clears the cache for all operations error histories.
+     *
+     * <p>
+     * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this
+     * method.
+     * </p>
+     */
+    @Override
+    public void clearCache()
+    {
+        dummyEntityCache.clearCache(OperationsErrorHistoryImpl.class);
+        dummyFinderCache.clearCache(OperationsErrorHistoryImpl.class);
+    }
+
+
+    /**
+     * Clears the cache for the operations error history.
+     *
+     * <p>
+     * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this
+     * method.
+     * </p>
+     */
+    @Override
+    public void clearCache(OperationsErrorHistory operationsErrorHistory)
+    {
+        dummyEntityCache.removeResult(OperationsErrorHistoryImpl.class, operationsErrorHistory);
+    }
+
+
+    @Override
+    public void clearCache(List<OperationsErrorHistory> operationsErrorHistories)
+    {
+        for (OperationsErrorHistory operationsErrorHistory : operationsErrorHistories)
+        {
+            dummyEntityCache.removeResult(OperationsErrorHistoryImpl.class, operationsErrorHistory);
+        }
+    }
+
+
+    @Override
+    public void clearCache(Set<Serializable> primaryKeys)
+    {
+        dummyFinderCache.clearCache(OperationsErrorHistoryImpl.class);
+        for (Serializable primaryKey : primaryKeys)
+        {
+            dummyEntityCache.removeResult(OperationsErrorHistoryImpl.class, primaryKey);
+        }
+    }
+
+
+    /**
+     * Creates a new operations error history with the primary key. Does not add the
+     * operations error history to the database.
+     *
+     * @param eventLogIndex the primary key for the new operations error history
+     * @return the new operations error history
+     */
+    @Override
+    public OperationsErrorHistory create(long eventLogIndex)
+    {
+        OperationsErrorHistory operationsErrorHistory = new OperationsErrorHistoryImpl();
+        operationsErrorHistory.setNew(true);
+        operationsErrorHistory.setPrimaryKey(eventLogIndex);
+        return operationsErrorHistory;
+    }
+
+
+    /**
+     * Removes the operations error history with the primary key from the database. Also
+     * notifies the appropriate model listeners.
+     *
+     * @param eventLogIndex the primary key of the operations error history
+     * @return the operations error history that was removed
+     * @throws NoSuchOperationsErrorHistoryException if a operations error history with
+     *             the primary key could not be found
+     */
+    @Override
+    public OperationsErrorHistory remove(long eventLogIndex) throws NoSuchOperationsErrorHistoryException
+    {
+        return remove((Serializable) eventLogIndex);
+    }
+
+
+    /**
+     * Removes the operations error history with the primary key from the database. Also
+     * notifies the appropriate model listeners.
+     *
+     * @param primaryKey the primary key of the operations error history
+     * @return the operations error history that was removed
+     * @throws NoSuchOperationsErrorHistoryException if a operations error history with
+     *             the primary key could not be found
+     */
+    @Override
+    public OperationsErrorHistory remove(Serializable primaryKey) throws NoSuchOperationsErrorHistoryException
+    {
+        Session session = null;
+        try
+        {
+            session = openSession();
+            OperationsErrorHistory operationsErrorHistory = (OperationsErrorHistory) session.get(OperationsErrorHistoryImpl.class, primaryKey);
+            if (operationsErrorHistory == null)
+            {
+                if (_log.isDebugEnabled())
+                {
+                    _log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+                }
+                throw new NoSuchOperationsErrorHistoryException(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+            }
+            return remove(operationsErrorHistory);
+        }
+        catch (NoSuchOperationsErrorHistoryException noSuchEntityException)
+        {
+            throw noSuchEntityException;
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+    }
+
+
+    @Override
+    protected OperationsErrorHistory removeImpl(OperationsErrorHistory operationsErrorHistory)
+    {
+        Session session = null;
+        try
+        {
+            session = openSession();
+            if (!session.contains(operationsErrorHistory))
+            {
+                operationsErrorHistory = (OperationsErrorHistory) session.get(OperationsErrorHistoryImpl.class,
+                        operationsErrorHistory.getPrimaryKeyObj());
+            }
+            if (operationsErrorHistory != null)
+            {
+                session.delete(operationsErrorHistory);
+            }
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+        if (operationsErrorHistory != null)
+        {
+            clearCache(operationsErrorHistory);
+        }
+        return operationsErrorHistory;
+    }
+
+
+    @Override
+    public OperationsErrorHistory updateImpl(OperationsErrorHistory operationsErrorHistory)
+    {
+        boolean isNew = operationsErrorHistory.isNew();
+        Session session = null;
+        try
+        {
+            session = openSession();
+            if (isNew)
+            {
+                session.save(operationsErrorHistory);
+            }
+            else
+            {
+                operationsErrorHistory = (OperationsErrorHistory) session.merge(operationsErrorHistory);
+            }
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+        dummyEntityCache.putResult(OperationsErrorHistoryImpl.class, operationsErrorHistory, false, true);
+        if (isNew)
+        {
+            operationsErrorHistory.setNew(false);
+        }
+        operationsErrorHistory.resetOriginalValues();
+        return operationsErrorHistory;
+    }
+
+
+    /**
+     * Returns the operations error history with the primary key or throws a
+     * <code>com.liferay.portal.kernel.exception.NoSuchModelException</code> if it could
+     * not be found.
+     *
+     * @param primaryKey the primary key of the operations error history
+     * @return the operations error history
+     * @throws NoSuchOperationsErrorHistoryException if a operations error history with
+     *             the primary key could not be found
+     */
+    @Override
+    public OperationsErrorHistory findByPrimaryKey(Serializable primaryKey) throws NoSuchOperationsErrorHistoryException
+    {
+        OperationsErrorHistory operationsErrorHistory = fetchByPrimaryKey(primaryKey);
+        if (operationsErrorHistory == null)
+        {
+            if (_log.isDebugEnabled())
+            {
+                _log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+            }
+            throw new NoSuchOperationsErrorHistoryException(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+        }
+        return operationsErrorHistory;
+    }
+
+
+    /**
+     * Returns the operations error history with the primary key or throws a
+     * <code>NoSuchOperationsErrorHistoryException</code> if it could not be found.
+     *
+     * @param eventLogIndex the primary key of the operations error history
+     * @return the operations error history
+     * @throws NoSuchOperationsErrorHistoryException if a operations error history with
+     *             the primary key could not be found
+     */
+    @Override
+    public OperationsErrorHistory findByPrimaryKey(long eventLogIndex) throws NoSuchOperationsErrorHistoryException
+    {
+        return findByPrimaryKey((Serializable) eventLogIndex);
+    }
+
+
+    /**
+     * Returns the operations error history with the primary key or returns
+     * <code>null</code> if it could not be found.
+     *
+     * @param eventLogIndex the primary key of the operations error history
+     * @return the operations error history, or <code>null</code> if a operations error
+     *         history with the primary key could not be found
+     */
+    @Override
+    public OperationsErrorHistory fetchByPrimaryKey(long eventLogIndex)
+    {
+        return fetchByPrimaryKey((Serializable) eventLogIndex);
+    }
+
+
+    /**
+     * Returns all the operations error histories.
+     *
+     * @return the operations error histories
+     */
+    @Override
+    public List<OperationsErrorHistory> findAll()
+    {
+        return findAll(QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+    }
+
+
+    /**
+     * Returns a range of all the operations error histories.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>OperationsErrorHistoryModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of operations error histories
+     * @param end the upper bound of the range of operations error histories (not
+     *            inclusive)
+     * @return the range of operations error histories
+     */
+    @Override
+    public List<OperationsErrorHistory> findAll(int start, int end)
+    {
+        return findAll(start, end, null);
+    }
+
+
+    /**
+     * Returns an ordered range of all the operations error histories.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>OperationsErrorHistoryModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of operations error histories
+     * @param end the upper bound of the range of operations error histories (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of operations error histories
+     */
+    @Override
+    public List<OperationsErrorHistory> findAll(int start, int end, OrderByComparator<OperationsErrorHistory> orderByComparator)
+    {
+        return findAll(start, end, orderByComparator, true);
+    }
+
+
+    /**
+     * Returns an ordered range of all the operations error histories.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>OperationsErrorHistoryModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of operations error histories
+     * @param end the upper bound of the range of operations error histories (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of operations error histories
+     */
+    @Override
+    public List<OperationsErrorHistory> findAll(int start, int end, OrderByComparator<OperationsErrorHistory> orderByComparator,
+            boolean useFinderCache)
+    {
+        FinderPath finderPath = null;
+        Object[] finderArgs = null;
+        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
+        {
+            if (useFinderCache)
+            {
+                finderPath = _finderPathWithoutPaginationFindAll;
+                finderArgs = FINDER_ARGS_EMPTY;
+            }
+        }
+        else if (useFinderCache)
+        {
+            finderPath = _finderPathWithPaginationFindAll;
+            finderArgs = new Object[]{start, end, orderByComparator};
+        }
+        List<OperationsErrorHistory> list = null;
+        if (useFinderCache)
+        {
+            list = (List<OperationsErrorHistory>) dummyFinderCache.getResult(finderPath, finderArgs);
+        }
+        if (list == null)
+        {
+            StringBundler sb = null;
+            String sql = null;
+            if (orderByComparator != null)
+            {
+                sb = new StringBundler(2 + (orderByComparator.getOrderByFields().length * 2));
+                sb.append(_SQL_SELECT_OPERATIONSERRORHISTORY);
+                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+                sql = sb.toString();
+            }
+            else
+            {
+                sql = _SQL_SELECT_OPERATIONSERRORHISTORY;
+                sql = sql.concat(OperationsErrorHistoryModelImpl.ORDER_BY_JPQL);
+            }
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                list = (List<OperationsErrorHistory>) QueryUtil.list(query, getDialect(), start, end);
+                cacheResult(list);
+                if (useFinderCache)
+                {
+                    dummyFinderCache.putResult(finderPath, finderArgs, list);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return list;
+    }
+
+
+    /**
+     * Removes all the operations error histories from the database.
+     *
+     */
+    @Override
+    public void removeAll()
+    {
+        for (OperationsErrorHistory operationsErrorHistory : findAll())
+        {
+            remove(operationsErrorHistory);
+        }
+    }
+
+
+    /**
+     * Returns the number of operations error histories.
+     *
+     * @return the number of operations error histories
+     */
+    @Override
+    public int countAll()
+    {
+        Long count = (Long) dummyFinderCache.getResult(_finderPathCountAll, FINDER_ARGS_EMPTY);
+        if (count == null)
+        {
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(_SQL_COUNT_OPERATIONSERRORHISTORY);
+                count = (Long) query.uniqueResult();
+                dummyFinderCache.putResult(_finderPathCountAll, FINDER_ARGS_EMPTY, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+
+    @Override
+    public Set<String> getBadColumnNames()
+    {
+        return _badColumnNames;
+    }
+
+
+    @Override
+    protected EntityCache getEntityCache()
+    {
+        return dummyEntityCache;
+    }
+
+
+    @Override
+    protected String getPKDBName()
+    {
+        return "EventLogIndex";
+    }
+
+
+    @Override
+    protected String getSelectSQL()
+    {
+        return _SQL_SELECT_OPERATIONSERRORHISTORY;
+    }
+
+
+    @Override
+    protected Map<String, Integer> getTableColumnsMap()
+    {
+        return OperationsErrorHistoryModelImpl.TABLE_COLUMNS_MAP;
+    }
+
+
+    /**
+     * Initializes the operations error history persistence.
+     */
+    @Activate
+    public void activate(BundleContext bundleContext)
+    {
+        _bundleContext = bundleContext;
+        _argumentsResolverServiceRegistration = _bundleContext.registerService(ArgumentsResolver.class,
+                new OperationsErrorHistoryModelArgumentsResolver(), new HashMapDictionary<>());
+        _finderPathWithPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findAll", new String[0], new String[0], true);
+        _finderPathWithoutPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0], new String[0],
+                true);
+        _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
+    }
+
+
+    @Deactivate
+    public void deactivate()
+    {
+        dummyEntityCache.removeCache(OperationsErrorHistoryImpl.class.getName());
+        _argumentsResolverServiceRegistration.unregister();
+    }
+
+
+    @Override
+    @Reference(target = administratorPersistenceConstants.SERVICE_CONFIGURATION_FILTER, unbind = "-")
+    public void setConfiguration(Configuration configuration)
+    {
+    }
+
+
+    @Override
+    @Reference(target = administratorPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER, unbind = "-")
+    public void setDataSource(DataSource dataSource)
+    {
+        super.setDataSource(dataSource);
+    }
+
+
+    @Override
+    @Reference(target = administratorPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER, unbind = "-")
+    public void setSessionFactory(SessionFactory sessionFactory)
+    {
+        super.setSessionFactory(sessionFactory);
+    }
+
+    private BundleContext _bundleContext;
+    private static final String _SQL_SELECT_OPERATIONSERRORHISTORY = "SELECT operationsErrorHistory FROM OperationsErrorHistory operationsErrorHistory";
+    private static final String _SQL_COUNT_OPERATIONSERRORHISTORY = "SELECT COUNT(operationsErrorHistory) FROM OperationsErrorHistory operationsErrorHistory";
+    private static final String _ORDER_BY_ENTITY_ALIAS = "operationsErrorHistory.";
+    private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY = "No OperationsErrorHistory exists with the primary key ";
+    private static final Log _log = LogFactoryUtil.getLog(OperationsErrorHistoryPersistenceImpl.class);
+    private static final Set<String> _badColumnNames = SetUtil.fromArray(new String[]{"eventLogIndex", "operationsEventIndex", "eventDate",
+            "operationErrorMessage", "operationErrorCode", "operationComment", "source", "operatorID", "channelId"});
+
+
+    @Override
+    protected FinderCache getFinderCache()
+    {
+        return dummyFinderCache;
+    }
+
+    private ServiceRegistration<ArgumentsResolver> _argumentsResolverServiceRegistration;
+
+    private static class OperationsErrorHistoryModelArgumentsResolver implements ArgumentsResolver
+    {
+
+        @Override
+        public Object[] getArguments(FinderPath finderPath, BaseModel<?> baseModel, boolean checkColumn, boolean original)
+        {
+            String[] columnNames = finderPath.getColumnNames();
+            if ((columnNames == null) || (columnNames.length == 0))
+            {
+                if (baseModel.isNew())
+                {
+                    return FINDER_ARGS_EMPTY;
+                }
+                return null;
+            }
+            OperationsErrorHistoryModelImpl operationsErrorHistoryModelImpl = (OperationsErrorHistoryModelImpl) baseModel;
+            long columnBitmask = operationsErrorHistoryModelImpl.getColumnBitmask();
+            if (!checkColumn || (columnBitmask == 0))
+            {
+                return _getValue(operationsErrorHistoryModelImpl, columnNames, original);
+            }
+            Long finderPathColumnBitmask = _finderPathColumnBitmasksCache.get(finderPath);
+            if (finderPathColumnBitmask == null)
+            {
+                finderPathColumnBitmask = 0L;
+                for (String columnName : columnNames)
+                {
+                    finderPathColumnBitmask |= operationsErrorHistoryModelImpl.getColumnBitmask(columnName);
+                }
+                _finderPathColumnBitmasksCache.put(finderPath, finderPathColumnBitmask);
+            }
+            if ((columnBitmask & finderPathColumnBitmask) != 0)
+            {
+                return _getValue(operationsErrorHistoryModelImpl, columnNames, original);
+            }
+            return null;
+        }
+
+
+        @Override
+        public String getClassName()
+        {
+            return OperationsErrorHistoryImpl.class.getName();
+        }
+
+
+        @Override
+        public String getTableName()
+        {
+            return OperationsErrorHistoryTable.INSTANCE.getTableName();
+        }
+
+
+        private Object[] _getValue(OperationsErrorHistoryModelImpl operationsErrorHistoryModelImpl, String[] columnNames, boolean original)
+        {
+            Object[] arguments = new Object[columnNames.length];
+            for (int i = 0; i < arguments.length; i++)
+            {
+                String columnName = columnNames[i];
+                if (original)
+                {
+                    arguments[i] = operationsErrorHistoryModelImpl.getColumnOriginalValue(columnName);
+                }
+                else
+                {
+                    arguments[i] = operationsErrorHistoryModelImpl.getColumnValue(columnName);
+                }
+            }
+            return arguments;
+        }
+
+        private static Map<FinderPath, Long> _finderPathColumnBitmasksCache = new ConcurrentHashMap<>();
+    }
 }

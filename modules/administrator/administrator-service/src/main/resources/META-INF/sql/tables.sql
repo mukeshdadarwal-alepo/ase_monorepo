@@ -25,7 +25,9 @@ create table actionlog (
 	recordId VARCHAR(75) null,
 	IPAddress LONG,
 	comments VARCHAR(75) null,
-	actionLogData VARCHAR(75) null
+	actionLogData VARCHAR(75) null,
+	Reason VARCHAR(75) null,
+	SourceIp VARCHAR(75) null
 );
 
 create table customFieldsEntity (
@@ -41,6 +43,7 @@ create table customFieldsEntity (
 	enabled BOOLEAN,
 	readonly BOOLEAN,
 	fieldLength INTEGER,
+	OrderNumber INTEGER,
 	primary key (entityName, fieldName)
 );
 

@@ -1,6 +1,3 @@
-/**
- * 
- */
 package com.alepo.se.workflow.helper;
 
 import com.alepo.se.administrator.conf.ConfUtil;
@@ -8,17 +5,17 @@ import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.model.OperationLimits;
 import com.alepo.se.administrator.model.OperationsEvent;
 import com.alepo.se.administrator.service.OperationsHistoryLocalServiceUtil;
+import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.constants.AdminErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.utils.DateParserHelper;
 import com.alepo.se.workflow.utils.UIHelper;
-import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.ProjectionFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.User;
-import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -30,27 +27,36 @@ import java.util.stream.Stream;
 
 
 /**
- * @author kailas.chougule
+ * The OperationsHistoryHelper class provides utility methods to assist with tracking and
+ * analyzing operation history. It offers functionality to count operations over different
+ * timeframes and check operation limits. This class is integral to enforcing business
+ * rules related to operation frequency and limits.
  *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public final class OperationsHistoryHelper
 {
 
-    /** The LOGGER. */
     private Log logger = LogFactoryUtil.getLog(OperationsHistoryHelper.class);
-    /** The _config date format. */
     private final String CONFIG_DATE_FORMAT = ConfUtil.get("admin.date.format");
 
 
     /**
-     * This method check the customer / system user role operations count based on the
-     * configured DAY/WEEK/MONTH/YEAR values. If limit is reached then will throw an
-     * exception.
-     * 
-     * @param ctx
-     * @param operationsEvent
-     * @param operationLimitObj
-     * @throws AlepoCustomException
+     * Checks if an operation is permissible under the specified limits. This method uses
+     * the DelegateContext for shared data, an OperationsEvent to identify the operation,
+     * an OperationLimits object to determine the constraints, and APPLY_FOR to filter the
+     * operations.
+     *
+     * @param ctx The delegate context for accessing shared data.
+     * @param operationsEvent The event representing the operation to check.
+     * @param operationLimitObj The object containing the operation limits.
+     * @param APPLY_FOR The filter to apply when checking the operation's permissibility.
+     * @throws OperationLimitExceededException if the operation exceeds the specified
+     *             limits.
+     *
+     * @AIGeneratedComment.
      */
     public void isAllowedToPerformWithLimit(DelegateContext ctx, OperationsEvent operationsEvent, OperationLimits operationLimitObj, int APPLY_FOR)
             throws AlepoCustomException
@@ -106,12 +112,16 @@ public final class OperationsHistoryHelper
 
 
     /**
-     * 
-     * 
-     * @param ctx
-     * @param operationsEvent
-     * @param APPLY_FOR
-     * @return
+     * Retrieves the count of days since an OperationsEvent occurred. The method uses the
+     * DelegateContext to access context-specific information and APPLY_FOR as a filter
+     * for operations.
+     *
+     * @param ctx The delegate context for accessing necessary data.
+     * @param operationsEvent The event to calculate the days from.
+     * @param APPLY_FOR The filter to apply for the operation count.
+     * @return The number of days since the specified event.
+     *
+     * @AIGeneratedComment.
      */
     public int getDayCount(DelegateContext ctx, OperationsEvent operationsEvent, int APPLY_FOR)
     {
@@ -129,13 +139,16 @@ public final class OperationsHistoryHelper
 
 
     /**
-     * Returns the number of times operation has been performed in past 24 hours from
-     * current time.
+     * Computes the total number of operations that have been performed today based on the
+     * OperationsEvent. The method leverages the DelegateContext for data access and the
+     * APPLY_FOR parameter to filter operations.
      *
-     * @param operationsEvent the operations event
-     * @param ctx the ctx
-     * @param APPLY_FOR
-     * @return the todays operation count
+     * @param operationsEvent The event that contains the operations to be counted.
+     * @param ctx The delegate context for accessing shared resources.
+     * @param APPLY_FOR The filter to use when determining the operation count.
+     * @return The count of operations carried out today.
+     *
+     * @AIGeneratedComment.
      */
     public int getTodaysOperationCount(OperationsEvent operationsEvent, DelegateContext ctx, int APPLY_FOR)
     {
@@ -158,43 +171,45 @@ public final class OperationsHistoryHelper
 
 
     /**
-     * Returns the number of times operation has been performed between today 00:00:00 to
-     * 23:59:59.
+     * Determines the fixed number of operations that have occurred today based on the
+     * OperationsEvent. The DelegateContext is used for data access and APPLY_FOR serves
+     * as a filter for the operations.
      *
-     * @param operationsEvent the operations event
-     * @param ctx the ctx
-     * @return the todays fixed operation count
+     * @param operationsEvent The event that includes the operations to count.
+     * @param ctx The delegate context for data retrieval.
+     * @param APPLY_FOR The filter used for counting operations.
+     * @return The fixed count of today's operations.
+     *
+     * @AIGeneratedComment.
      */
     public int getTodaysFixedOperationCount(OperationsEvent operationsEvent, DelegateContext ctx, int APPLY_FOR)
     {
-        try
-        {
-            Calendar calDay = Calendar.getInstance();
-            Date date = calDay.getTime();
-            SimpleDateFormat simpleDateFormat = new SimpleDateFormat(CONFIG_DATE_FORMAT);
-            String startdate = simpleDateFormat.format(date);
-            Date startRange = new SimpleDateFormat(GetterUtil.getString(ConfUtil.get("admin.date.format")) + StringPool.SPACE
-                    + GetterUtil.getString(ConfUtil.get("admin.time.format")).trim()).parse(startdate + " 00:00:00 ");
-            Date endRange = new SimpleDateFormat(GetterUtil.getString(ConfUtil.get("admin.date.format")) + StringPool.SPACE
-                    + GetterUtil.getString(ConfUtil.get("admin.time.format")).trim()).parse(startdate + " 23:59:59 ");
-            Object object = getCountOnDateRange(startRange, endRange, operationsEvent, ctx, APPLY_FOR);
-            return ((Integer) object);
-        }
-        catch (Exception e)
-        {
-            logger.error(e);
-        }
-        return 0;
+        Calendar calDay = Calendar.getInstance();
+        // Clearing time fields for the start of the day.
+        calDay.set(Calendar.HOUR_OF_DAY, 0);
+        calDay.set(Calendar.MINUTE, 0);
+        calDay.set(Calendar.SECOND, 0);
+        Date startRange = calDay.getTime();
+        // Setting time fields for the end of the day.
+        calDay.set(Calendar.HOUR_OF_DAY, 23);
+        calDay.set(Calendar.MINUTE, 59);
+        calDay.set(Calendar.SECOND, 59);
+        Date endRange = calDay.getTime();
+        return (Integer) getCountOnDateRange(startRange, endRange, operationsEvent, ctx, APPLY_FOR);
     }
 
 
     /**
-     * 
-     * 
-     * @param operationsEvent
-     * @param ctx
-     * @param APPLY_FOR
-     * @return
+     * Retrieves the number of weeks since the occurrence of the specified
+     * OperationsEvent. It utilizes the DelegateContext for context-specific data and
+     * applies the APPLY_FOR filter for precise calculation.
+     *
+     * @param operationsEvent The event to calculate weeks from.
+     * @param ctx The delegate context for accessing necessary data.
+     * @param APPLY_FOR The filter to apply for the operation count.
+     * @return The number of weeks since the given event.
+     *
+     * @AIGeneratedComment.
      */
     public int getWeekCount(OperationsEvent operationsEvent, DelegateContext ctx, int APPLY_FOR)
     {
@@ -212,12 +227,16 @@ public final class OperationsHistoryHelper
 
 
     /**
-     * Returns the number of times operation has been performed in past week from current
-     * time.
+     * Calculates the count of operations performed within the current week based on the
+     * provided OperationsEvent. It uses the DelegateContext to access necessary data and
+     * APPLY_FOR to filter the operations accordingly.
      *
-     * @param operationsEvent the operations event
-     * @param ctx the ctx
-     * @return the weeks operation count
+     * @param operationsEvent The event containing operations to be counted.
+     * @param ctx The delegate context for accessing shared data.
+     * @param APPLY_FOR The filter to apply when counting operations.
+     * @return The number of operations performed in the current week.
+     *
+     * @AIGeneratedComment.
      */
     public int getWeeksOperationCount(OperationsEvent operationsEvent, DelegateContext ctx, int APPLY_FOR)
     {
@@ -240,12 +259,17 @@ public final class OperationsHistoryHelper
 
 
     /**
-     * Returns the number of times operation has been performed in past week from current
-     * day.
+     * Calculates the count of fixed operations that take place on a weekly basis. The
+     * count is influenced by the type of OperationsEvent and the context in which it
+     * occurs.
      *
-     * @param operationsEvent the operations event
-     * @param ctx the ctx
-     * @return the weeks fixed operation count
+     * @param operationsEvent The OperationsEvent indicating the type of fixed weekly
+     *            operations.
+     * @param ctx The DelegateContext providing the context for the operation count.
+     * @param APPLY_FOR The intended scope of application for the count.
+     * @return The count of weekly fixed operations.
+     *
+     * @AIGeneratedComment.
      */
     public int getWeeksFixedOperationCount(OperationsEvent operationsEvent, DelegateContext ctx, int APPLY_FOR)
     {
@@ -259,10 +283,8 @@ public final class OperationsHistoryHelper
             SimpleDateFormat simpleDateFormat = new SimpleDateFormat(CONFIG_DATE_FORMAT);
             String startdate = simpleDateFormat.format(startRange);
             String enddate = simpleDateFormat.format(endRange);
-            startRange = new SimpleDateFormat(GetterUtil.getString(ConfUtil.get("admin.date.format")) + StringPool.SPACE
-                    + GetterUtil.getString(ConfUtil.get("admin.time.format")).trim()).parse(startdate + " 00:00:00 ");
-            endRange = new SimpleDateFormat(GetterUtil.getString(ConfUtil.get("admin.date.format")) + StringPool.SPACE
-                    + GetterUtil.getString(ConfUtil.get("admin.time.format")).trim()).parse(enddate + " 23:59:59 ");
+            startRange = DateParserHelper.getInstance().parseDate(startdate, StringPoolExt.GE, "startDate");
+            endRange = DateParserHelper.getInstance().parseDate(enddate, StringPoolExt.LE, "endDate");
             Object object = getCountOnDateRange(startRange, endRange, operationsEvent, ctx, APPLY_FOR);
             return ((Integer) object);
         }
@@ -275,12 +297,17 @@ public final class OperationsHistoryHelper
 
 
     /**
-     * 
-     * 
-     * @param operationsEvent
-     * @param ctx
-     * @param APPLY_FOR
-     * @return
+     * Determines the number of operations conducted within a month based on the provided
+     * OperationsEvent and context. This method is typically used for generating monthly
+     * reports or performance metrics.
+     *
+     * @param operationsEvent The event type that categorizes the operations to be
+     *            counted.
+     * @param ctx The DelegateContext associated with the operations.
+     * @param APPLY_FOR The scope of application for the operation count.
+     * @return The operation count for the specified month.
+     *
+     * @AIGeneratedComment.
      */
     public int getMonthCount(OperationsEvent operationsEvent, DelegateContext ctx, int APPLY_FOR)
     {
@@ -298,12 +325,15 @@ public final class OperationsHistoryHelper
 
 
     /**
-     * Returns the number of times operation has been performed one month back from
-     * current time.
+     * Computes the total number of operations that occurred within a month. This count is
+     * based on the type of the OperationsEvent and the provided context.
      *
-     * @param operationsEvent the operations event
-     * @param ctx the ctx
-     * @return the monthly operation count
+     * @param operationsEvent The OperationsEvent to consider for the monthly count.
+     * @param ctx The DelegateContext relevant to the operations.
+     * @param APPLY_FOR The scope of application for the monthly count.
+     * @return The monthly operation count.
+     *
+     * @AIGeneratedComment.
      */
     public int getMonthlyOperationCount(OperationsEvent operationsEvent, DelegateContext ctx, int APPLY_FOR)
     {
@@ -330,12 +360,16 @@ public final class OperationsHistoryHelper
 
 
     /**
-     * Returns the number of times operation has been performed between current month's
-     * day first [00:00:00] to last day [23:59:59].
+     * Retrieves the count of operations that have a fixed monthly frequency. The count is
+     * determined by the OperationsEvent specified and is contextualized by the
+     * DelegateContext.
      *
-     * @param operationsEvent the operations event
-     * @param ctx the ctx
-     * @return the monthly fixed operation count
+     * @param operationsEvent The event type used to identify fixed monthly operations.
+     * @param ctx The DelegateContext for which the operation count is being retrieved.
+     * @param APPLY_FOR The application scope for the count.
+     * @return The count of fixed monthly operations.
+     *
+     * @AIGeneratedComment.
      */
     public int getMonthlyFixedOperationCount(OperationsEvent operationsEvent, DelegateContext ctx, int APPLY_FOR)
     {
@@ -349,10 +383,8 @@ public final class OperationsHistoryHelper
             SimpleDateFormat simpleDateFormat = new SimpleDateFormat(CONFIG_DATE_FORMAT);
             String startdate = simpleDateFormat.format(startRange);
             String enddate = simpleDateFormat.format(endRange);
-            startRange = new SimpleDateFormat(GetterUtil.getString(ConfUtil.get("admin.date.format")) + StringPool.SPACE
-                    + GetterUtil.getString(ConfUtil.get("admin.time.format")).trim()).parse(startdate + " 00:00:00 ");
-            endRange = new SimpleDateFormat(GetterUtil.getString(ConfUtil.get("admin.date.format")) + StringPool.SPACE
-                    + GetterUtil.getString(ConfUtil.get("admin.time.format")).trim()).parse(enddate + " 23:59:59 ");
+            startRange = DateParserHelper.getInstance().parseDate(startdate, StringPoolExt.GE, "startDate");
+            endRange = DateParserHelper.getInstance().parseDate(enddate, StringPoolExt.LE, "endDate");
             Object object = getCountOnDateRange(startRange, endRange, operationsEvent, ctx, APPLY_FOR);
             return ((Integer) object);
         }
@@ -365,11 +397,17 @@ public final class OperationsHistoryHelper
 
 
     /**
-     * 
-     * @param operationsEvent
-     * @param ctx
-     * @param APPLY_FOR
-     * @return
+     * Determines the count of operations within a year, based on the specified
+     * OperationsEvent and context. This method is used to gather annual statistics for
+     * reporting or analysis purposes.
+     *
+     * @param operationsEvent The OperationsEvent that defines the type of operations to
+     *            count.
+     * @param ctx The DelegateContext providing the operational context.
+     * @param APPLY_FOR The scope of application for the operation count.
+     * @return The annual operation count.
+     *
+     * @AIGeneratedComment.
      */
     public int getYearCount(OperationsEvent operationsEvent, DelegateContext ctx, int APPLY_FOR)
     {
@@ -387,12 +425,15 @@ public final class OperationsHistoryHelper
 
 
     /**
-     * Returns the number of times operation has been performed one year back from current
-     * time.
+     * Calculates the total number of operations conducted over the course of a year. The
+     * operations are filtered by the OperationsEvent type and the context provided.
      *
-     * @param operationsEvent the operations event
-     * @param ctx the ctx
-     * @return the monthly operation count
+     * @param operationsEvent The type of OperationsEvent to count for the year.
+     * @param ctx The DelegateContext for which the count is relevant.
+     * @param APPLY_FOR The application scope for the operations count.
+     * @return The total count of yearly operations.
+     *
+     * @AIGeneratedComment.
      */
     public int getYearlyOperationCount(OperationsEvent operationsEvent, DelegateContext ctx, int APPLY_FOR)
     {
@@ -419,12 +460,16 @@ public final class OperationsHistoryHelper
 
 
     /**
-     * Returns the number of times operation has been performed between current year day
-     * first [00:00:00] to last day [23:59:59].
+     * Retrieves the total count of fixed operations for a given year. This method
+     * considers only operations that have a fixed yearly frequency, based on the provided
+     * OperationsEvent.
      *
-     * @param operationsEvent the operations event
-     * @param ctx the ctx
-     * @return the monthly fixed operation count
+     * @param operationsEvent The OperationsEvent to filter fixed yearly operations.
+     * @param ctx The DelegateContext relevant to the operations.
+     * @param APPLY_FOR The application scope for the count.
+     * @return The yearly count of fixed operations.
+     *
+     * @AIGeneratedComment.
      */
     public int getYearlyFixedOperationCount(OperationsEvent operationsEvent, DelegateContext ctx, int APPLY_FOR)
     {
@@ -438,10 +483,8 @@ public final class OperationsHistoryHelper
             SimpleDateFormat simpleDateFormat = new SimpleDateFormat(CONFIG_DATE_FORMAT);
             String startdate = simpleDateFormat.format(startRange);
             String enddate = simpleDateFormat.format(endRange);
-            startRange = new SimpleDateFormat(GetterUtil.getString(ConfUtil.get("admin.date.format")) + StringPool.SPACE
-                    + GetterUtil.getString(ConfUtil.get("admin.time.format")).trim()).parse(startdate + " 00:00:00 ");
-            endRange = new SimpleDateFormat(GetterUtil.getString(ConfUtil.get("admin.date.format")) + StringPool.SPACE
-                    + GetterUtil.getString(ConfUtil.get("admin.time.format")).trim()).parse(enddate + " 23:59:59 ");
+            startRange = DateParserHelper.getInstance().parseDate(startdate, StringPoolExt.GE, "startDate");
+            endRange = DateParserHelper.getInstance().parseDate(enddate, StringPoolExt.LE, "endDate");
             Object object = getCountOnDateRange(startRange, endRange, operationsEvent, ctx, APPLY_FOR);
             return ((Integer) object);
         }
@@ -454,15 +497,18 @@ public final class OperationsHistoryHelper
 
 
     /**
-     * Returns the number of times operation has been performed between the date range
-     * specified in input.
+     * Computes the count of operations that occurred within a specific date range. The
+     * count is based on the OperationsEvent provided and is filtered by the given
+     * context.
      *
-     * @param startRange the start range
-     * @param endRange the end range
-     * @param operationsEvent the operations event
-     * @param ctx the ctx
-     * @param aPPLY_FOR
-     * @return the count on date range
+     * @param startRange The start date of the range to compute the count.
+     * @param endRange The end date of the range to compute the count.
+     * @param operationsEvent The OperationsEvent to consider for counting.
+     * @param ctx The DelegateContext associated with the operations.
+     * @param APPLY_FOR The application scope for the operations count.
+     * @return The count of operations within the specified date range.
+     *
+     * @AIGeneratedComment.
      */
     public int getCountOnDateRange(Date startRange, Date endRange, OperationsEvent operationsEvent, DelegateContext ctx, int APPLY_FOR)
     {
@@ -485,10 +531,6 @@ public final class OperationsHistoryHelper
                 String SYSTEM_USERS_NAME = ConfUtil.get("restrictedUsers");;
                 List<String> loggendInOpertorList = new ArrayList<String>();
                 loggendInOpertorList = Stream.of(SYSTEM_USERS_NAME.split(",")).collect(Collectors.toList());
-                /*
-                 * if (ctx.containsKey("subscriberId")) {
-                 * loggendInOpertorList.add(ctx.getStringValue("subscriberId")); }
-                 */
                 logger.debug("Logged in user's operatorId : " + loggendInOpertorList + " startRange: " + startRange + ", endRange: " + endRange);
                 dynamicQuery.add(PropertyFactoryUtil.forName("channelId").in(loggendInOpertorList));
                 dynamicQuery.add(PropertyFactoryUtil.forName("userIndex").eq(getSubscriberIndex(ctx)));
@@ -497,7 +539,7 @@ public final class OperationsHistoryHelper
             List list = OperationsHistoryLocalServiceUtil.dynamicQuery(dynamicQuery);
             Object object = list.get(0);
             logger.info("Count of operations in given date range: " + object);
-            return ((Integer) object);
+            return ((Long) object).intValue();
         }
         catch (Exception e)
         {
@@ -509,13 +551,16 @@ public final class OperationsHistoryHelper
 
 
     /**
-     * Returns the number of times operation has been performed in last X days where X
-     * days is the input.
+     * Calculates the count of operations performed within the specified number of days.
+     * The count is based on the type of OperationsEvent and context provided.
      *
-     * @param days the days
-     * @param operationsEvent the operations event
-     * @param ctx the ctx
-     * @return the count on days
+     * @param days The number of days to look back for operations.
+     * @param operationsEvent The type of OperationsEvent to count.
+     * @param ctx The DelegateContext for which the count is to be performed.
+     * @param APPLY_FOR The application scope for which the count is applicable.
+     * @return The count of operations performed within the specified number of days.
+     *
+     * @AIGeneratedComment.
      */
     public int getCountOnDays(int days, OperationsEvent operationsEvent, DelegateContext ctx, int APPLY_FOR)
     {
@@ -538,10 +583,13 @@ public final class OperationsHistoryHelper
 
 
     /**
-     * Returns the user index.
+     * Retrieves the subscriber index from the provided DelegateContext. The index is used
+     * internally to identify the subscriber within the current context.
      *
-     * @param ctx the ctx
-     * @return the user index
+     * @param ctx The DelegateContext containing the subscriber's information.
+     * @return The index of the subscriber as a Long, or null if not found.
+     *
+     * @AIGeneratedComment.
      */
     private Long getSubscriberIndex(DelegateContext ctx)
     {
@@ -554,7 +602,7 @@ public final class OperationsHistoryHelper
             try
             {
                 List list = (List) DynamicQueryHelper.getListByColumnFilter("subscriberId", ctx.getValue("subscriberId"),
-                        Class.forName("com.alepo.se.administrator.model.Subscriber"));
+                        Class.forName("com.alepo.se.crm.subscriber.model.Subscriber"));
                 if (list != null && !list.isEmpty())
                 {
                     Object users = list.get(0);

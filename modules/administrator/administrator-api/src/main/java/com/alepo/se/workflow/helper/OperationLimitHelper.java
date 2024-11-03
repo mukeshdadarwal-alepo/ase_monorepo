@@ -1,6 +1,3 @@
-/**
- * 
- */
 package com.alepo.se.workflow.helper;
 
 import com.alepo.se.administrator.model.OperationLimits;
@@ -12,17 +9,32 @@ import java.util.stream.Stream;
 
 
 /**
- * @author kailas.chougule
+ * Provides utility methods for handling operation limit configurations.
  *
+ * The OperationLimitHelper class is designed to assist in the processing and management
+ * of operation limit settings. It contains static methods that help in converting between
+ * different object types and in performing common tasks related to operation limits
+ * within the system.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public final class OperationLimitHelper
 {
 
     /**
-     * This method create the Operation limit VO object based on limit configuration.
-     * 
-     * @param operationLimitObj
-     * @return
+     * Retrieves the configuration settings for operation limits as a value object.
+     *
+     * This method takes an OperationLimits object and converts it into an
+     * OperationLimitVO, which is a value object representation containing the
+     * configuration settings. This is typically used to transfer data between different
+     * layers of an application.
+     *
+     * @param operationLimitObj The OperationLimits object to be converted.
+     * @return The OperationLimitVO containing the configuration settings.
+     *
+     * @AIGeneratedComment.
      */
     public static OperationLimitVO getOperationLimitConfiguration(OperationLimits operationLimitObj)
     {

@@ -23,17 +23,36 @@ import java.util.Map;
 
 
 /**
+ * The PipelineWorkflowOperationsUtil class is a utility class designed to manage and
+ * facilitate operations within a pipeline workflow.
+ *
+ * This class provides methods to import operations, clean up operation data, and retrieve
+ * singleton instances. It is an essential part of the system's infrastructure, enabling
+ * dynamic and efficient management of pipeline workflows.
+ *
+ * @AIGeneratedComment.
  * 
- * @author jitendra.jaware This class is exposed for two methods defined in the
- *         PipelineOperationsLocalServiceImpl for resolving the dependancies.
+ * @author jitendra.jaware
  */
 public class PipelineWorkflowOperationsUtil
 {
 
-    /** The logger. */
     public static Log logger = LogFactoryUtil.getLog(PipelineWorkflowOperationsUtil.class);
 
 
+    /**
+     * Imports a set of operations into the pipeline workflow. This method takes a mapping
+     * of operation names to their respective JSON representations and a mapping of
+     * process names to their addresses. It is responsible for parsing and setting up the
+     * operations within the system's workflow, allowing for dynamic updates to the
+     * pipeline's behavior.
+     *
+     * @param operationsMap A map of operation names to their JSON representations.
+     * @param processAddMap A map of process names to their addresses, used for linking
+     *            operations to processes.
+     *
+     * @AIGeneratedComment.
+     */
     public void importOperations(Map<String, JSONObject> operationsMap, Map<String, String> processAddMap)
     {
         boolean isAllSuccessfull = true;
@@ -117,10 +136,16 @@ public class PipelineWorkflowOperationsUtil
 
 
     /**
-     * Cleans the pipeline operation data.
-     * 
-     * @param operationIndex the operation index
-     * @throws SystemException the system exception
+     * Cleans up the data associated with a particular pipeline operation. This method is
+     * used to remove any temporary or obsolete data related to the operation identified
+     * by the operationIndex. It is typically called after an operation is completed or
+     * aborted to ensure system resources are managed efficiently.
+     *
+     * @param operationIndex The index of the operation for which data needs to be
+     *            cleaned.
+     * @throws SystemException If there is an issue during the cleanup process.
+     *
+     * @AIGeneratedComment.
      */
     public void cleanPipelineOperationsData(long operationIndex) throws SystemException
     {
@@ -149,6 +174,16 @@ public class PipelineWorkflowOperationsUtil
     }
 
 
+    /**
+     * Provides a singleton instance of the PipelineWorkflowOperationsUtil class. This
+     * method ensures that only one instance of the utility class is created and used
+     * across the application, following the Singleton design pattern to manage pipeline
+     * workflow operations.
+     *
+     * @return The singleton instance of the PipelineWorkflowOperationsUtil.
+     *
+     * @AIGeneratedComment.
+     */
     public static PipelineWorkflowOperationsUtil getInstance()
     {
         return new PipelineWorkflowOperationsUtil();

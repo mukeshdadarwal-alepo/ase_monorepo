@@ -14,28 +14,37 @@ import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class SystemConfigurationProcessor helps to instantiate and view the system
- * configuration parameters.
+ * The SystemConfigurationProcessor class, extends the functionality of
+ * RequestProcessorAbstract to process system configuration requests.
+ *
+ * It is designed to handle various tasks related to system configuration, such as
+ * retrieving, updating, and validating system settings. This class may interact with
+ * other components of the system to ensure that configuration requests are processed
+ * accurately and efficiently.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class SystemConfigurationProcessor extends RequestProcessorAbstract
 {
 
-    /** The Constant GET_CONFIGURATION. */
     public static final String GET_CONFIGURATION = "getConfiguration";
-    /** The Constant SUB_SYSTEM_TYPE. */
     public static final String SUB_SYSTEM_TYPE = "subSystemType";
-    /** The Constant CONFIG_GROUP. */
     public static final String CONFIG_GROUP = "configGroup";
     public static final String TAGS = "tags";
 
 
     /**
-     * Instantiates a new system configuration processor.
+     * Constructor for SystemConfigurationProcessor. Initializes a new instance of the
+     * processor which is responsible for handling system configuration requests. It may
+     * throw an exception if an error occurs during the initialization process.
      *
-     * @throws Exception the exception
+     * @throws Exception If initialization fails due to an unrecoverable error.
+     *
+     * @AIGeneratedComment.
      */
     public SystemConfigurationProcessor() throws Exception
     {
@@ -43,12 +52,17 @@ public class SystemConfigurationProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * Processes the request.
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming request based on the delegate context provided. This method
+     * acts as the entry point for handling system configuration requests and is expected
+     * to orchestrate the retrieval and processing of configuration data.
+     *
+     * @param ctx The delegate context containing all necessary information to process the
+     *            request.
+     * @return A DelegateResponse object representing the outcome of the request
+     *         processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)
@@ -69,11 +83,18 @@ public class SystemConfigurationProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Returns the configuration.
+     * Fetches the configuration settings for the delegate context provided. This method
+     * is responsible for accessing system configurations and encapsulating them within a
+     * DelegateResponse object. If the configuration cannot be retrieved, it throws a
+     * SystemException.
      *
-     * @param ctx the ctx
-     * @return the configuration
-     * @throws SystemException the system exception
+     * @param ctx The delegate context containing information needed to obtain the correct
+     *            configuration.
+     * @return A DelegateResponse object containing the requested configuration settings.
+     * @throws SystemException If there is an error in retrieving the system
+     *             configuration.
+     *
+     * @AIGeneratedComment.
      */
     private DelegateResponse getConfiguration(DelegateContext ctx) throws SystemException
     {
@@ -120,6 +141,18 @@ public class SystemConfigurationProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Retrieves the name of the subsystem based on the provided source identifier. This
+     * method is typically used to map the source to a specific subsystem name used
+     * internally.
+     *
+     * @param source The identifier of the source for which the subsystem name is to be
+     *            retrieved.
+     * @return The name of the subsystem associated with the given source, or null if the
+     *         source is not recognized.
+     *
+     * @AIGeneratedComment.
+     */
     private String getSubSystemName(String source)
     {
         if (source.equalsIgnoreCase("Selfcare Portal"))

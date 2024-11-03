@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.administrator.model;
 
 import com.liferay.portal.kernel.model.ModelWrapper;
@@ -20,6 +17,7 @@ import com.liferay.portal.kernel.model.wrapper.BaseModelWrapper;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
+
 
 /**
  * <p>
@@ -30,384 +28,428 @@ import java.util.Map;
  * @see OperationsErrorHistory
  * @generated
  */
-public class OperationsErrorHistoryWrapper
-	extends BaseModelWrapper<OperationsErrorHistory>
-	implements ModelWrapper<OperationsErrorHistory>, OperationsErrorHistory {
+public class OperationsErrorHistoryWrapper extends BaseModelWrapper<OperationsErrorHistory>
+        implements
+            ModelWrapper<OperationsErrorHistory>,
+            OperationsErrorHistory
+{
 
-	public OperationsErrorHistoryWrapper(
-		OperationsErrorHistory operationsErrorHistory) {
+    public OperationsErrorHistoryWrapper(OperationsErrorHistory operationsErrorHistory)
+    {
+        super(operationsErrorHistory);
+    }
 
-		super(operationsErrorHistory);
-	}
 
-	@Override
-	public Map<String, Object> getModelAttributes() {
-		Map<String, Object> attributes = new HashMap<String, Object>();
+    @Override
+    public Map<String, Object> getModelAttributes()
+    {
+        Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("eventLogIndex", getEventLogIndex());
+        attributes.put("userId", getUserId());
+        attributes.put("operationsEventIndex", getOperationsEventIndex());
+        attributes.put("eventDate", getEventDate());
+        attributes.put("operationErrorMessage", getOperationErrorMessage());
+        attributes.put("operationErrorCode", getOperationErrorCode());
+        attributes.put("operationComment", getOperationComment());
+        attributes.put("source", getSource());
+        attributes.put("operatorID", getOperatorID());
+        attributes.put("transactionID", getTransactionID());
+        attributes.put("channelId", getChannelId());
+        attributes.put("instanceId", getInstanceId());
+        return attributes;
+    }
 
-		attributes.put("eventLogIndex", getEventLogIndex());
-		attributes.put("userId", getUserId());
-		attributes.put("operationsEventIndex", getOperationsEventIndex());
-		attributes.put("eventDate", getEventDate());
-		attributes.put("operationErrorMessage", getOperationErrorMessage());
-		attributes.put("operationErrorCode", getOperationErrorCode());
-		attributes.put("operationComment", getOperationComment());
-		attributes.put("source", getSource());
-		attributes.put("operatorID", getOperatorID());
-		attributes.put("transactionID", getTransactionID());
-		attributes.put("channelId", getChannelId());
-		attributes.put("instanceId", getInstanceId());
 
-		return attributes;
-	}
+    @Override
+    public void setModelAttributes(Map<String, Object> attributes)
+    {
+        Long eventLogIndex = (Long) attributes.get("eventLogIndex");
+        if (eventLogIndex != null)
+        {
+            setEventLogIndex(eventLogIndex);
+        }
+        String userId = (String) attributes.get("userId");
+        if (userId != null)
+        {
+            setUserId(userId);
+        }
+        Long operationsEventIndex = (Long) attributes.get("operationsEventIndex");
+        if (operationsEventIndex != null)
+        {
+            setOperationsEventIndex(operationsEventIndex);
+        }
+        Date eventDate = (Date) attributes.get("eventDate");
+        if (eventDate != null)
+        {
+            setEventDate(eventDate);
+        }
+        String operationErrorMessage = (String) attributes.get("operationErrorMessage");
+        if (operationErrorMessage != null)
+        {
+            setOperationErrorMessage(operationErrorMessage);
+        }
+        String operationErrorCode = (String) attributes.get("operationErrorCode");
+        if (operationErrorCode != null)
+        {
+            setOperationErrorCode(operationErrorCode);
+        }
+        String operationComment = (String) attributes.get("operationComment");
+        if (operationComment != null)
+        {
+            setOperationComment(operationComment);
+        }
+        String source = (String) attributes.get("source");
+        if (source != null)
+        {
+            setSource(source);
+        }
+        String operatorID = (String) attributes.get("operatorID");
+        if (operatorID != null)
+        {
+            setOperatorID(operatorID);
+        }
+        String transactionID = (String) attributes.get("transactionID");
+        if (transactionID != null)
+        {
+            setTransactionID(transactionID);
+        }
+        String channelId = (String) attributes.get("channelId");
+        if (channelId != null)
+        {
+            setChannelId(channelId);
+        }
+        String instanceId = (String) attributes.get("instanceId");
+        if (instanceId != null)
+        {
+            setInstanceId(instanceId);
+        }
+    }
 
-	@Override
-	public void setModelAttributes(Map<String, Object> attributes) {
-		Long eventLogIndex = (Long)attributes.get("eventLogIndex");
 
-		if (eventLogIndex != null) {
-			setEventLogIndex(eventLogIndex);
-		}
+    /**
+     * Returns the channel ID of this operations error history.
+     *
+     * @return the channel ID of this operations error history
+     */
+    @Override
+    public String getChannelId()
+    {
+        return model.getChannelId();
+    }
 
-		String userId = (String)attributes.get("userId");
 
-		if (userId != null) {
-			setUserId(userId);
-		}
+    /**
+     * Returns the event date of this operations error history.
+     *
+     * @return the event date of this operations error history
+     */
+    @Override
+    public Date getEventDate()
+    {
+        return model.getEventDate();
+    }
 
-		Long operationsEventIndex = (Long)attributes.get(
-			"operationsEventIndex");
 
-		if (operationsEventIndex != null) {
-			setOperationsEventIndex(operationsEventIndex);
-		}
+    /**
+     * Returns the event log index of this operations error history.
+     *
+     * @return the event log index of this operations error history
+     */
+    @Override
+    public long getEventLogIndex()
+    {
+        return model.getEventLogIndex();
+    }
 
-		Date eventDate = (Date)attributes.get("eventDate");
 
-		if (eventDate != null) {
-			setEventDate(eventDate);
-		}
+    /**
+     * Returns the instance ID of this operations error history.
+     *
+     * @return the instance ID of this operations error history
+     */
+    @Override
+    public String getInstanceId()
+    {
+        return model.getInstanceId();
+    }
 
-		String operationErrorMessage = (String)attributes.get(
-			"operationErrorMessage");
 
-		if (operationErrorMessage != null) {
-			setOperationErrorMessage(operationErrorMessage);
-		}
+    /**
+     * Returns the operation comment of this operations error history.
+     *
+     * @return the operation comment of this operations error history
+     */
+    @Override
+    public String getOperationComment()
+    {
+        return model.getOperationComment();
+    }
 
-		String operationErrorCode = (String)attributes.get(
-			"operationErrorCode");
 
-		if (operationErrorCode != null) {
-			setOperationErrorCode(operationErrorCode);
-		}
+    /**
+     * Returns the operation error code of this operations error history.
+     *
+     * @return the operation error code of this operations error history
+     */
+    @Override
+    public String getOperationErrorCode()
+    {
+        return model.getOperationErrorCode();
+    }
 
-		String operationComment = (String)attributes.get("operationComment");
 
-		if (operationComment != null) {
-			setOperationComment(operationComment);
-		}
+    /**
+     * Returns the operation error message of this operations error history.
+     *
+     * @return the operation error message of this operations error history
+     */
+    @Override
+    public String getOperationErrorMessage()
+    {
+        return model.getOperationErrorMessage();
+    }
 
-		String source = (String)attributes.get("source");
 
-		if (source != null) {
-			setSource(source);
-		}
+    /**
+     * Returns the operations event index of this operations error history.
+     *
+     * @return the operations event index of this operations error history
+     */
+    @Override
+    public long getOperationsEventIndex()
+    {
+        return model.getOperationsEventIndex();
+    }
 
-		String operatorID = (String)attributes.get("operatorID");
 
-		if (operatorID != null) {
-			setOperatorID(operatorID);
-		}
+    /**
+     * Returns the operator ID of this operations error history.
+     *
+     * @return the operator ID of this operations error history
+     */
+    @Override
+    public String getOperatorID()
+    {
+        return model.getOperatorID();
+    }
 
-		String transactionID = (String)attributes.get("transactionID");
 
-		if (transactionID != null) {
-			setTransactionID(transactionID);
-		}
+    /**
+     * Returns the primary key of this operations error history.
+     *
+     * @return the primary key of this operations error history
+     */
+    @Override
+    public long getPrimaryKey()
+    {
+        return model.getPrimaryKey();
+    }
 
-		String channelId = (String)attributes.get("channelId");
 
-		if (channelId != null) {
-			setChannelId(channelId);
-		}
+    /**
+     * Returns the source of this operations error history.
+     *
+     * @return the source of this operations error history
+     */
+    @Override
+    public String getSource()
+    {
+        return model.getSource();
+    }
 
-		String instanceId = (String)attributes.get("instanceId");
 
-		if (instanceId != null) {
-			setInstanceId(instanceId);
-		}
-	}
+    /**
+     * Returns the transaction ID of this operations error history.
+     *
+     * @return the transaction ID of this operations error history
+     */
+    @Override
+    public String getTransactionID()
+    {
+        return model.getTransactionID();
+    }
 
-	/**
-	 * Returns the channel ID of this operations error history.
-	 *
-	 * @return the channel ID of this operations error history
-	 */
-	@Override
-	public String getChannelId() {
-		return model.getChannelId();
-	}
 
-	/**
-	 * Returns the event date of this operations error history.
-	 *
-	 * @return the event date of this operations error history
-	 */
-	@Override
-	public Date getEventDate() {
-		return model.getEventDate();
-	}
+    /**
+     * Returns the user ID of this operations error history.
+     *
+     * @return the user ID of this operations error history
+     */
+    @Override
+    public String getUserId()
+    {
+        return model.getUserId();
+    }
 
-	/**
-	 * Returns the event log index of this operations error history.
-	 *
-	 * @return the event log index of this operations error history
-	 */
-	@Override
-	public long getEventLogIndex() {
-		return model.getEventLogIndex();
-	}
 
-	/**
-	 * Returns the instance ID of this operations error history.
-	 *
-	 * @return the instance ID of this operations error history
-	 */
-	@Override
-	public String getInstanceId() {
-		return model.getInstanceId();
-	}
+    @Override
+    public void persist()
+    {
+        model.persist();
+    }
 
-	/**
-	 * Returns the operation comment of this operations error history.
-	 *
-	 * @return the operation comment of this operations error history
-	 */
-	@Override
-	public String getOperationComment() {
-		return model.getOperationComment();
-	}
 
-	/**
-	 * Returns the operation error code of this operations error history.
-	 *
-	 * @return the operation error code of this operations error history
-	 */
-	@Override
-	public String getOperationErrorCode() {
-		return model.getOperationErrorCode();
-	}
+    /**
+     * Sets the channel ID of this operations error history.
+     *
+     * @param channelId the channel ID of this operations error history
+     */
+    @Override
+    public void setChannelId(String channelId)
+    {
+        model.setChannelId(channelId);
+    }
 
-	/**
-	 * Returns the operation error message of this operations error history.
-	 *
-	 * @return the operation error message of this operations error history
-	 */
-	@Override
-	public String getOperationErrorMessage() {
-		return model.getOperationErrorMessage();
-	}
 
-	/**
-	 * Returns the operations event index of this operations error history.
-	 *
-	 * @return the operations event index of this operations error history
-	 */
-	@Override
-	public long getOperationsEventIndex() {
-		return model.getOperationsEventIndex();
-	}
+    /**
+     * Sets the event date of this operations error history.
+     *
+     * @param eventDate the event date of this operations error history
+     */
+    @Override
+    public void setEventDate(Date eventDate)
+    {
+        model.setEventDate(eventDate);
+    }
 
-	/**
-	 * Returns the operator ID of this operations error history.
-	 *
-	 * @return the operator ID of this operations error history
-	 */
-	@Override
-	public String getOperatorID() {
-		return model.getOperatorID();
-	}
 
-	/**
-	 * Returns the primary key of this operations error history.
-	 *
-	 * @return the primary key of this operations error history
-	 */
-	@Override
-	public long getPrimaryKey() {
-		return model.getPrimaryKey();
-	}
+    /**
+     * Sets the event log index of this operations error history.
+     *
+     * @param eventLogIndex the event log index of this operations error history
+     */
+    @Override
+    public void setEventLogIndex(long eventLogIndex)
+    {
+        model.setEventLogIndex(eventLogIndex);
+    }
 
-	/**
-	 * Returns the source of this operations error history.
-	 *
-	 * @return the source of this operations error history
-	 */
-	@Override
-	public String getSource() {
-		return model.getSource();
-	}
 
-	/**
-	 * Returns the transaction ID of this operations error history.
-	 *
-	 * @return the transaction ID of this operations error history
-	 */
-	@Override
-	public String getTransactionID() {
-		return model.getTransactionID();
-	}
+    /**
+     * Sets the instance ID of this operations error history.
+     *
+     * @param instanceId the instance ID of this operations error history
+     */
+    @Override
+    public void setInstanceId(String instanceId)
+    {
+        model.setInstanceId(instanceId);
+    }
 
-	/**
-	 * Returns the user ID of this operations error history.
-	 *
-	 * @return the user ID of this operations error history
-	 */
-	@Override
-	public String getUserId() {
-		return model.getUserId();
-	}
 
-	@Override
-	public void persist() {
-		model.persist();
-	}
+    /**
+     * Sets the operation comment of this operations error history.
+     *
+     * @param operationComment the operation comment of this operations error history
+     */
+    @Override
+    public void setOperationComment(String operationComment)
+    {
+        model.setOperationComment(operationComment);
+    }
 
-	/**
-	 * Sets the channel ID of this operations error history.
-	 *
-	 * @param channelId the channel ID of this operations error history
-	 */
-	@Override
-	public void setChannelId(String channelId) {
-		model.setChannelId(channelId);
-	}
 
-	/**
-	 * Sets the event date of this operations error history.
-	 *
-	 * @param eventDate the event date of this operations error history
-	 */
-	@Override
-	public void setEventDate(Date eventDate) {
-		model.setEventDate(eventDate);
-	}
+    /**
+     * Sets the operation error code of this operations error history.
+     *
+     * @param operationErrorCode the operation error code of this operations error history
+     */
+    @Override
+    public void setOperationErrorCode(String operationErrorCode)
+    {
+        model.setOperationErrorCode(operationErrorCode);
+    }
 
-	/**
-	 * Sets the event log index of this operations error history.
-	 *
-	 * @param eventLogIndex the event log index of this operations error history
-	 */
-	@Override
-	public void setEventLogIndex(long eventLogIndex) {
-		model.setEventLogIndex(eventLogIndex);
-	}
 
-	/**
-	 * Sets the instance ID of this operations error history.
-	 *
-	 * @param instanceId the instance ID of this operations error history
-	 */
-	@Override
-	public void setInstanceId(String instanceId) {
-		model.setInstanceId(instanceId);
-	}
+    /**
+     * Sets the operation error message of this operations error history.
+     *
+     * @param operationErrorMessage the operation error message of this operations error
+     *            history
+     */
+    @Override
+    public void setOperationErrorMessage(String operationErrorMessage)
+    {
+        model.setOperationErrorMessage(operationErrorMessage);
+    }
 
-	/**
-	 * Sets the operation comment of this operations error history.
-	 *
-	 * @param operationComment the operation comment of this operations error history
-	 */
-	@Override
-	public void setOperationComment(String operationComment) {
-		model.setOperationComment(operationComment);
-	}
 
-	/**
-	 * Sets the operation error code of this operations error history.
-	 *
-	 * @param operationErrorCode the operation error code of this operations error history
-	 */
-	@Override
-	public void setOperationErrorCode(String operationErrorCode) {
-		model.setOperationErrorCode(operationErrorCode);
-	}
+    /**
+     * Sets the operations event index of this operations error history.
+     *
+     * @param operationsEventIndex the operations event index of this operations error
+     *            history
+     */
+    @Override
+    public void setOperationsEventIndex(long operationsEventIndex)
+    {
+        model.setOperationsEventIndex(operationsEventIndex);
+    }
 
-	/**
-	 * Sets the operation error message of this operations error history.
-	 *
-	 * @param operationErrorMessage the operation error message of this operations error history
-	 */
-	@Override
-	public void setOperationErrorMessage(String operationErrorMessage) {
-		model.setOperationErrorMessage(operationErrorMessage);
-	}
 
-	/**
-	 * Sets the operations event index of this operations error history.
-	 *
-	 * @param operationsEventIndex the operations event index of this operations error history
-	 */
-	@Override
-	public void setOperationsEventIndex(long operationsEventIndex) {
-		model.setOperationsEventIndex(operationsEventIndex);
-	}
+    /**
+     * Sets the operator ID of this operations error history.
+     *
+     * @param operatorID the operator ID of this operations error history
+     */
+    @Override
+    public void setOperatorID(String operatorID)
+    {
+        model.setOperatorID(operatorID);
+    }
 
-	/**
-	 * Sets the operator ID of this operations error history.
-	 *
-	 * @param operatorID the operator ID of this operations error history
-	 */
-	@Override
-	public void setOperatorID(String operatorID) {
-		model.setOperatorID(operatorID);
-	}
 
-	/**
-	 * Sets the primary key of this operations error history.
-	 *
-	 * @param primaryKey the primary key of this operations error history
-	 */
-	@Override
-	public void setPrimaryKey(long primaryKey) {
-		model.setPrimaryKey(primaryKey);
-	}
+    /**
+     * Sets the primary key of this operations error history.
+     *
+     * @param primaryKey the primary key of this operations error history
+     */
+    @Override
+    public void setPrimaryKey(long primaryKey)
+    {
+        model.setPrimaryKey(primaryKey);
+    }
 
-	/**
-	 * Sets the source of this operations error history.
-	 *
-	 * @param source the source of this operations error history
-	 */
-	@Override
-	public void setSource(String source) {
-		model.setSource(source);
-	}
 
-	/**
-	 * Sets the transaction ID of this operations error history.
-	 *
-	 * @param transactionID the transaction ID of this operations error history
-	 */
-	@Override
-	public void setTransactionID(String transactionID) {
-		model.setTransactionID(transactionID);
-	}
+    /**
+     * Sets the source of this operations error history.
+     *
+     * @param source the source of this operations error history
+     */
+    @Override
+    public void setSource(String source)
+    {
+        model.setSource(source);
+    }
 
-	/**
-	 * Sets the user ID of this operations error history.
-	 *
-	 * @param userId the user ID of this operations error history
-	 */
-	@Override
-	public void setUserId(String userId) {
-		model.setUserId(userId);
-	}
 
-	@Override
-	protected OperationsErrorHistoryWrapper wrap(
-		OperationsErrorHistory operationsErrorHistory) {
+    /**
+     * Sets the transaction ID of this operations error history.
+     *
+     * @param transactionID the transaction ID of this operations error history
+     */
+    @Override
+    public void setTransactionID(String transactionID)
+    {
+        model.setTransactionID(transactionID);
+    }
 
-		return new OperationsErrorHistoryWrapper(operationsErrorHistory);
-	}
 
+    /**
+     * Sets the user ID of this operations error history.
+     *
+     * @param userId the user ID of this operations error history
+     */
+    @Override
+    public void setUserId(String userId)
+    {
+        model.setUserId(userId);
+    }
+
+
+    @Override
+    protected OperationsErrorHistoryWrapper wrap(OperationsErrorHistory operationsErrorHistory)
+    {
+        return new OperationsErrorHistoryWrapper(operationsErrorHistory);
+    }
 }

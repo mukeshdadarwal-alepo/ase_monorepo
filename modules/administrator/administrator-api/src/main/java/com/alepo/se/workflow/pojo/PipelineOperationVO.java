@@ -1,35 +1,41 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.workflow.pojo;
 
 import java.util.LinkedList;
 
 
 /**
- * The class PipelineOperationVO is used to instantiate a pipeline operation and returns
- * the operation index, name and description.
+ * Represents a single operation within a pipeline of operations.
+ *
+ * The PipelineOperationVO class encapsulates the details of an individual operation
+ * within a larger processing pipeline. It stores information such as the name of the
+ * operation and its index within the sequence of operations. This class is often used in
+ * systems where operations need to be managed and executed in a specific order.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public class PipelineOperationVO
 {
 
-    /** The operation name. */
     private String operationName;
-    /** The operation index. */
     private long operationIndex;
-    /** The processors. */
     private LinkedList<PipelineProcessorVO> processors;
-    /** The operation description. */
     private String operationDescription;
-    /** The field permission key. */
     private String fieldPermissionKey;
 
 
     /**
-     * Instantiates a new pipeline operation VO.
-     * 
-     * @param operationName2 the operation name2
-     * @param operationIndex2 the operation index2
+     * Constructs a new PipelineOperationVO with the specified name and index.
+     *
+     * This constructor initializes a new instance of PipelineOperationVO with the given
+     * operation name and index. The operation name is used to identify the operation,
+     * while the index represents its position within a sequence of operations.
+     *
+     * @param operationName2 The name of the pipeline operation.
+     * @param operationIndex2 The index of the pipeline operation within a sequence.
+     *
+     * @AIGeneratedComment.
      */
     public PipelineOperationVO(String operationName2, long operationIndex2)
     {
@@ -39,9 +45,15 @@ public class PipelineOperationVO
 
 
     /**
-     * Returns the operation name.
-     * 
-     * @return the operation name
+     * Retrieves the name of the pipeline operation.
+     *
+     * This method is used to obtain the operation name associated with the current
+     * instance of PipelineOperationVO. It is typically used for logging, display
+     * purposes, or when referencing the operation in a collection.
+     *
+     * @return The name of the pipeline operation.
+     *
+     * @AIGeneratedComment.
      */
     public String getOperationName()
     {
@@ -50,9 +62,12 @@ public class PipelineOperationVO
 
 
     /**
-     * Returns the processor.
-     * 
-     * @return the processors
+     * Retrieves the list of processors associated with this operation. Each processor in
+     * the list is responsible for a specific task within the operation's workflow.
+     *
+     * @return A LinkedList of PipelineProcessorVO objects representing the processors.
+     *
+     * @AIGeneratedComment.
      */
     public LinkedList<PipelineProcessorVO> getProcessors()
     {
@@ -61,9 +76,12 @@ public class PipelineOperationVO
 
 
     /**
-     * Sets the operation name.
-     * 
-     * @param operationName the new operation name
+     * Sets the name for this operation. The operation name is used to uniquely identify
+     * and reference the operation within a system.
+     *
+     * @param operationName The name of the operation.
+     *
+     * @AIGeneratedComment.
      */
     public void setOperationName(String operationName)
     {
@@ -72,9 +90,13 @@ public class PipelineOperationVO
 
 
     /**
-     * Sets the processor.
-     * 
-     * @param processors the new processors
+     * Assigns a list of processors to this operation. The processors are responsible for
+     * executing tasks associated with the operation in a defined sequence.
+     *
+     * @param processors A LinkedList of PipelineProcessorVO objects representing the
+     *            sequence of processors.
+     *
+     * @AIGeneratedComment.
      */
     public void setProcessors(LinkedList<PipelineProcessorVO> processors)
     {
@@ -82,10 +104,14 @@ public class PipelineOperationVO
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see java.lang.Object#toString()
+    /**
+     * Provides a string representation of the object. This method overrides the default
+     * toString method and is used to give a textual snapshot of the object's current
+     * state.
+     *
+     * @return A string description of the object.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public String toString()
@@ -96,9 +122,12 @@ public class PipelineOperationVO
 
 
     /**
-     * Sets the operation index.
-     * 
-     * @param operationIndex the new operation index
+     * Sets the index for this operation. The operation index specifies the position of
+     * this operation within a sequence or process.
+     *
+     * @param operationIndex The numerical index representing the order of the operation.
+     *
+     * @AIGeneratedComment.
      */
     public void setOperationIndex(long operationIndex)
     {
@@ -107,9 +136,12 @@ public class PipelineOperationVO
 
 
     /**
-     * Returns the operation index.
-     * 
-     * @return the operation index
+     * Retrieves the index of the operation. The operation index is used to determine the
+     * order of operations within a sequence or process.
+     *
+     * @return The index representing the order of this operation.
+     *
+     * @AIGeneratedComment.
      */
     public long getOperationIndex()
     {
@@ -118,9 +150,12 @@ public class PipelineOperationVO
 
 
     /**
-     * Sets the operation description.
-     * 
-     * @param operationDescription the new operation description
+     * Sets the description for this operation. The description should provide a clear
+     * understanding of the operation's purpose and functionality.
+     *
+     * @param operationDescription A human-readable string describing the operation.
+     *
+     * @AIGeneratedComment.
      */
     public void setOperationDescription(String operationDescription)
     {
@@ -129,9 +164,12 @@ public class PipelineOperationVO
 
 
     /**
-     * Returns the operation description.
-     * 
-     * @return the operation description
+     * Gets the description of the operation. The operation description provides a
+     * human-readable explanation of what the operation does.
+     *
+     * @return A string containing the description of the operation.
+     *
+     * @AIGeneratedComment.
      */
     public String getOperationDescription()
     {
@@ -140,9 +178,12 @@ public class PipelineOperationVO
 
 
     /**
-     * Returns the field permission key.
+     * Retrieves the field permission key associated with this operation. The field
+     * permission key is a unique identifier used to check access permissions.
      *
-     * @return the field permission key
+     * @return The field permission key.
+     *
+     * @AIGeneratedComment.
      */
     public String getFieldPermissionKey()
     {
@@ -151,9 +192,12 @@ public class PipelineOperationVO
 
 
     /**
-     * Sets the field permission key.
+     * Sets the field permission key for this operation. The field permission key is used
+     * to determine the access permissions for the associated field.
      *
-     * @param fieldPermissionKey the new field permission key
+     * @param fieldPermissionKey The key representing the field's permissions.
+     *
+     * @AIGeneratedComment.
      */
     public void setFieldPermissionKey(String fieldPermissionKey)
     {

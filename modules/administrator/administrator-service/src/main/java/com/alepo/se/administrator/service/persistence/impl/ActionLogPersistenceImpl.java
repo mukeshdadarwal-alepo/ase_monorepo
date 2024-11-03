@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.administrator.service.persistence.impl;
 
 import com.alepo.se.administrator.exception.NoSuchActionLogException;
@@ -58,6 +55,7 @@ import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Deactivate;
 import org.osgi.service.component.annotations.Reference;
 
+
 /**
  * The persistence implementation for the action log service.
  *
@@ -69,669 +67,684 @@ import org.osgi.service.component.annotations.Reference;
  * @generated
  */
 @Component(service = {ActionLogPersistence.class, BasePersistence.class})
-public class ActionLogPersistenceImpl
-	extends BasePersistenceImpl<ActionLog> implements ActionLogPersistence {
-
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never modify or reference this class directly. Always use <code>ActionLogUtil</code> to access the action log persistence. Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate this class.
-	 */
-	public static final String FINDER_CLASS_NAME_ENTITY =
-		ActionLogImpl.class.getName();
-
-	public static final String FINDER_CLASS_NAME_LIST_WITH_PAGINATION =
-		FINDER_CLASS_NAME_ENTITY + ".List1";
-
-	public static final String FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION =
-		FINDER_CLASS_NAME_ENTITY + ".List2";
-
-	private FinderPath _finderPathWithPaginationFindAll;
-	private FinderPath _finderPathWithoutPaginationFindAll;
-	private FinderPath _finderPathCountAll;
-
-	public ActionLogPersistenceImpl() {
-		Map<String, String> dbColumnNames = new HashMap<String, String>();
-
-		dbColumnNames.put("actionLogIndex", "ActionLogIndex");
-		dbColumnNames.put("actionTime", "ActionTime");
-
-		setDBColumnNames(dbColumnNames);
-
-		setModelClass(ActionLog.class);
-
-		setModelImplClass(ActionLogImpl.class);
-		setModelPKClass(long.class);
-
-		setTable(ActionLogTable.INSTANCE);
-	}
-
-	/**
-	 * Caches the action log in the entity cache if it is enabled.
-	 *
-	 * @param actionLog the action log
-	 */
-	@Override
-	public void cacheResult(ActionLog actionLog) {
-		dummyEntityCache.putResult(
-			ActionLogImpl.class, actionLog.getPrimaryKey(), actionLog);
-	}
-
-	/**
-	 * Caches the action logs in the entity cache if it is enabled.
-	 *
-	 * @param actionLogs the action logs
-	 */
-	@Override
-	public void cacheResult(List<ActionLog> actionLogs) {
-		for (ActionLog actionLog : actionLogs) {
-			if (dummyEntityCache.getResult(
-					ActionLogImpl.class, actionLog.getPrimaryKey()) == null) {
-
-				cacheResult(actionLog);
-			}
-		}
-	}
-
-	/**
-	 * Clears the cache for all action logs.
-	 *
-	 * <p>
-	 * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this method.
-	 * </p>
-	 */
-	@Override
-	public void clearCache() {
-		dummyEntityCache.clearCache(ActionLogImpl.class);
-
-		dummyFinderCache.clearCache(ActionLogImpl.class);
-	}
-
-	/**
-	 * Clears the cache for the action log.
-	 *
-	 * <p>
-	 * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this method.
-	 * </p>
-	 */
-	@Override
-	public void clearCache(ActionLog actionLog) {
-		dummyEntityCache.removeResult(ActionLogImpl.class, actionLog);
-	}
-
-	@Override
-	public void clearCache(List<ActionLog> actionLogs) {
-		for (ActionLog actionLog : actionLogs) {
-			dummyEntityCache.removeResult(ActionLogImpl.class, actionLog);
-		}
-	}
-
-	@Override
-	public void clearCache(Set<Serializable> primaryKeys) {
-		dummyFinderCache.clearCache(ActionLogImpl.class);
-
-		for (Serializable primaryKey : primaryKeys) {
-			dummyEntityCache.removeResult(ActionLogImpl.class, primaryKey);
-		}
-	}
-
-	/**
-	 * Creates a new action log with the primary key. Does not add the action log to the database.
-	 *
-	 * @param actionLogIndex the primary key for the new action log
-	 * @return the new action log
-	 */
-	@Override
-	public ActionLog create(long actionLogIndex) {
-		ActionLog actionLog = new ActionLogImpl();
-
-		actionLog.setNew(true);
-		actionLog.setPrimaryKey(actionLogIndex);
-
-		return actionLog;
-	}
-
-	/**
-	 * Removes the action log with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * @param actionLogIndex the primary key of the action log
-	 * @return the action log that was removed
-	 * @throws NoSuchActionLogException if a action log with the primary key could not be found
-	 */
-	@Override
-	public ActionLog remove(long actionLogIndex)
-		throws NoSuchActionLogException {
-
-		return remove((Serializable)actionLogIndex);
-	}
-
-	/**
-	 * Removes the action log with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * @param primaryKey the primary key of the action log
-	 * @return the action log that was removed
-	 * @throws NoSuchActionLogException if a action log with the primary key could not be found
-	 */
-	@Override
-	public ActionLog remove(Serializable primaryKey)
-		throws NoSuchActionLogException {
-
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			ActionLog actionLog = (ActionLog)session.get(
-				ActionLogImpl.class, primaryKey);
-
-			if (actionLog == null) {
-				if (_log.isDebugEnabled()) {
-					_log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-				}
-
-				throw new NoSuchActionLogException(
-					_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-			}
-
-			return remove(actionLog);
-		}
-		catch (NoSuchActionLogException noSuchEntityException) {
-			throw noSuchEntityException;
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-	}
-
-	@Override
-	protected ActionLog removeImpl(ActionLog actionLog) {
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			if (!session.contains(actionLog)) {
-				actionLog = (ActionLog)session.get(
-					ActionLogImpl.class, actionLog.getPrimaryKeyObj());
-			}
-
-			if (actionLog != null) {
-				session.delete(actionLog);
-			}
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-
-		if (actionLog != null) {
-			clearCache(actionLog);
-		}
-
-		return actionLog;
-	}
-
-	@Override
-	public ActionLog updateImpl(ActionLog actionLog) {
-		boolean isNew = actionLog.isNew();
-
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			if (isNew) {
-				session.save(actionLog);
-			}
-			else {
-				actionLog = (ActionLog)session.merge(actionLog);
-			}
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-
-		dummyEntityCache.putResult(ActionLogImpl.class, actionLog, false, true);
-
-		if (isNew) {
-			actionLog.setNew(false);
-		}
-
-		actionLog.resetOriginalValues();
-
-		return actionLog;
-	}
-
-	/**
-	 * Returns the action log with the primary key or throws a <code>com.liferay.portal.kernel.exception.NoSuchModelException</code> if it could not be found.
-	 *
-	 * @param primaryKey the primary key of the action log
-	 * @return the action log
-	 * @throws NoSuchActionLogException if a action log with the primary key could not be found
-	 */
-	@Override
-	public ActionLog findByPrimaryKey(Serializable primaryKey)
-		throws NoSuchActionLogException {
-
-		ActionLog actionLog = fetchByPrimaryKey(primaryKey);
-
-		if (actionLog == null) {
-			if (_log.isDebugEnabled()) {
-				_log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-			}
-
-			throw new NoSuchActionLogException(
-				_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-		}
-
-		return actionLog;
-	}
-
-	/**
-	 * Returns the action log with the primary key or throws a <code>NoSuchActionLogException</code> if it could not be found.
-	 *
-	 * @param actionLogIndex the primary key of the action log
-	 * @return the action log
-	 * @throws NoSuchActionLogException if a action log with the primary key could not be found
-	 */
-	@Override
-	public ActionLog findByPrimaryKey(long actionLogIndex)
-		throws NoSuchActionLogException {
-
-		return findByPrimaryKey((Serializable)actionLogIndex);
-	}
-
-	/**
-	 * Returns the action log with the primary key or returns <code>null</code> if it could not be found.
-	 *
-	 * @param actionLogIndex the primary key of the action log
-	 * @return the action log, or <code>null</code> if a action log with the primary key could not be found
-	 */
-	@Override
-	public ActionLog fetchByPrimaryKey(long actionLogIndex) {
-		return fetchByPrimaryKey((Serializable)actionLogIndex);
-	}
-
-	/**
-	 * Returns all the action logs.
-	 *
-	 * @return the action logs
-	 */
-	@Override
-	public List<ActionLog> findAll() {
-		return findAll(QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
-	}
-
-	/**
-	 * Returns a range of all the action logs.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>ActionLogModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of action logs
-	 * @param end the upper bound of the range of action logs (not inclusive)
-	 * @return the range of action logs
-	 */
-	@Override
-	public List<ActionLog> findAll(int start, int end) {
-		return findAll(start, end, null);
-	}
-
-	/**
-	 * Returns an ordered range of all the action logs.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>ActionLogModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of action logs
-	 * @param end the upper bound of the range of action logs (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of action logs
-	 */
-	@Override
-	public List<ActionLog> findAll(
-		int start, int end, OrderByComparator<ActionLog> orderByComparator) {
-
-		return findAll(start, end, orderByComparator, true);
-	}
-
-	/**
-	 * Returns an ordered range of all the action logs.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>ActionLogModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of action logs
-	 * @param end the upper bound of the range of action logs (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @param useFinderCache whether to use the finder cache
-	 * @return the ordered range of action logs
-	 */
-	@Override
-	public List<ActionLog> findAll(
-		int start, int end, OrderByComparator<ActionLog> orderByComparator,
-		boolean useFinderCache) {
-
-		FinderPath finderPath = null;
-		Object[] finderArgs = null;
-
-		if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) &&
-			(orderByComparator == null)) {
-
-			if (useFinderCache) {
-				finderPath = _finderPathWithoutPaginationFindAll;
-				finderArgs = FINDER_ARGS_EMPTY;
-			}
-		}
-		else if (useFinderCache) {
-			finderPath = _finderPathWithPaginationFindAll;
-			finderArgs = new Object[] {start, end, orderByComparator};
-		}
-
-		List<ActionLog> list = null;
-
-		if (useFinderCache) {
-			list = (List<ActionLog>)dummyFinderCache.getResult(
-				finderPath, finderArgs);
-		}
-
-		if (list == null) {
-			StringBundler sb = null;
-			String sql = null;
-
-			if (orderByComparator != null) {
-				sb = new StringBundler(
-					2 + (orderByComparator.getOrderByFields().length * 2));
-
-				sb.append(_SQL_SELECT_ACTIONLOG);
-
-				appendOrderByComparator(
-					sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
-
-				sql = sb.toString();
-			}
-			else {
-				sql = _SQL_SELECT_ACTIONLOG;
-
-				sql = sql.concat(ActionLogModelImpl.ORDER_BY_JPQL);
-			}
-
-			Session session = null;
-
-			try {
-				session = openSession();
-
-				Query query = session.createQuery(sql);
-
-				list = (List<ActionLog>)QueryUtil.list(
-					query, getDialect(), start, end);
-
-				cacheResult(list);
-
-				if (useFinderCache) {
-					dummyFinderCache.putResult(finderPath, finderArgs, list);
-				}
-			}
-			catch (Exception exception) {
-				throw processException(exception);
-			}
-			finally {
-				closeSession(session);
-			}
-		}
-
-		return list;
-	}
-
-	/**
-	 * Removes all the action logs from the database.
-	 *
-	 */
-	@Override
-	public void removeAll() {
-		for (ActionLog actionLog : findAll()) {
-			remove(actionLog);
-		}
-	}
-
-	/**
-	 * Returns the number of action logs.
-	 *
-	 * @return the number of action logs
-	 */
-	@Override
-	public int countAll() {
-		Long count = (Long)dummyFinderCache.getResult(
-			_finderPathCountAll, FINDER_ARGS_EMPTY);
-
-		if (count == null) {
-			Session session = null;
-
-			try {
-				session = openSession();
-
-				Query query = session.createQuery(_SQL_COUNT_ACTIONLOG);
-
-				count = (Long)query.uniqueResult();
-
-				dummyFinderCache.putResult(
-					_finderPathCountAll, FINDER_ARGS_EMPTY, count);
-			}
-			catch (Exception exception) {
-				throw processException(exception);
-			}
-			finally {
-				closeSession(session);
-			}
-		}
-
-		return count.intValue();
-	}
-
-	@Override
-	public Set<String> getBadColumnNames() {
-		return _badColumnNames;
-	}
-
-	@Override
-	protected EntityCache getEntityCache() {
-		return dummyEntityCache;
-	}
-
-	@Override
-	protected String getPKDBName() {
-		return "ActionLogIndex";
-	}
-
-	@Override
-	protected String getSelectSQL() {
-		return _SQL_SELECT_ACTIONLOG;
-	}
-
-	@Override
-	protected Map<String, Integer> getTableColumnsMap() {
-		return ActionLogModelImpl.TABLE_COLUMNS_MAP;
-	}
-
-	/**
-	 * Initializes the action log persistence.
-	 */
-	@Activate
-	public void activate(BundleContext bundleContext) {
-		_bundleContext = bundleContext;
-
-		_argumentsResolverServiceRegistration = _bundleContext.registerService(
-			ArgumentsResolver.class, new ActionLogModelArgumentsResolver(),
-			new HashMapDictionary<>());
-
-		_finderPathWithPaginationFindAll = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findAll", new String[0],
-			new String[0], true);
-
-		_finderPathWithoutPaginationFindAll = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0],
-			new String[0], true);
-
-		_finderPathCountAll = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll",
-			new String[0], new String[0], false);
-	}
-
-	@Deactivate
-	public void deactivate() {
-		dummyEntityCache.removeCache(ActionLogImpl.class.getName());
-
-		_argumentsResolverServiceRegistration.unregister();
-	}
-
-	@Override
-	@Reference(
-		target = administratorPersistenceConstants.SERVICE_CONFIGURATION_FILTER,
-		unbind = "-"
-	)
-	public void setConfiguration(Configuration configuration) {
-	}
-
-	@Override
-	@Reference(
-		target = administratorPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER,
-		unbind = "-"
-	)
-	public void setDataSource(DataSource dataSource) {
-		super.setDataSource(dataSource);
-	}
-
-	@Override
-	@Reference(
-		target = administratorPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER,
-		unbind = "-"
-	)
-	public void setSessionFactory(SessionFactory sessionFactory) {
-		super.setSessionFactory(sessionFactory);
-	}
-
-	private BundleContext _bundleContext;
-
-	private static final String _SQL_SELECT_ACTIONLOG =
-		"SELECT actionLog FROM ActionLog actionLog";
-
-	private static final String _SQL_COUNT_ACTIONLOG =
-		"SELECT COUNT(actionLog) FROM ActionLog actionLog";
-
-	private static final String _ORDER_BY_ENTITY_ALIAS = "actionLog.";
-
-	private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY =
-		"No ActionLog exists with the primary key ";
-
-	private static final Log _log = LogFactoryUtil.getLog(
-		ActionLogPersistenceImpl.class);
-
-	private static final Set<String> _badColumnNames = SetUtil.fromArray(
-		new String[] {"actionLogIndex", "actionTime"});
-
-	@Override
-	protected FinderCache getFinderCache() {
-		return dummyFinderCache;
-	}
-
-	private ServiceRegistration<ArgumentsResolver>
-		_argumentsResolverServiceRegistration;
-
-	private static class ActionLogModelArgumentsResolver
-		implements ArgumentsResolver {
-
-		@Override
-		public Object[] getArguments(
-			FinderPath finderPath, BaseModel<?> baseModel, boolean checkColumn,
-			boolean original) {
-
-			String[] columnNames = finderPath.getColumnNames();
-
-			if ((columnNames == null) || (columnNames.length == 0)) {
-				if (baseModel.isNew()) {
-					return FINDER_ARGS_EMPTY;
-				}
-
-				return null;
-			}
-
-			ActionLogModelImpl actionLogModelImpl =
-				(ActionLogModelImpl)baseModel;
-
-			long columnBitmask = actionLogModelImpl.getColumnBitmask();
-
-			if (!checkColumn || (columnBitmask == 0)) {
-				return _getValue(actionLogModelImpl, columnNames, original);
-			}
-
-			Long finderPathColumnBitmask = _finderPathColumnBitmasksCache.get(
-				finderPath);
-
-			if (finderPathColumnBitmask == null) {
-				finderPathColumnBitmask = 0L;
-
-				for (String columnName : columnNames) {
-					finderPathColumnBitmask |=
-						actionLogModelImpl.getColumnBitmask(columnName);
-				}
-
-				_finderPathColumnBitmasksCache.put(
-					finderPath, finderPathColumnBitmask);
-			}
-
-			if ((columnBitmask & finderPathColumnBitmask) != 0) {
-				return _getValue(actionLogModelImpl, columnNames, original);
-			}
-
-			return null;
-		}
-
-		@Override
-		public String getClassName() {
-			return ActionLogImpl.class.getName();
-		}
-
-		@Override
-		public String getTableName() {
-			return ActionLogTable.INSTANCE.getTableName();
-		}
-
-		private Object[] _getValue(
-			ActionLogModelImpl actionLogModelImpl, String[] columnNames,
-			boolean original) {
-
-			Object[] arguments = new Object[columnNames.length];
-
-			for (int i = 0; i < arguments.length; i++) {
-				String columnName = columnNames[i];
-
-				if (original) {
-					arguments[i] = actionLogModelImpl.getColumnOriginalValue(
-						columnName);
-				}
-				else {
-					arguments[i] = actionLogModelImpl.getColumnValue(
-						columnName);
-				}
-			}
-
-			return arguments;
-		}
-
-		private static Map<FinderPath, Long> _finderPathColumnBitmasksCache =
-			new ConcurrentHashMap<>();
-
-	}
-
+public class ActionLogPersistenceImpl extends BasePersistenceImpl<ActionLog> implements ActionLogPersistence
+{
+
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never modify or reference this class directly. Always use
+     * <code>ActionLogUtil</code> to access the action log persistence. Modify
+     * <code>service.xml</code> and rerun ServiceBuilder to regenerate this class.
+     */
+    public static final String FINDER_CLASS_NAME_ENTITY = ActionLogImpl.class.getName();
+    public static final String FINDER_CLASS_NAME_LIST_WITH_PAGINATION = FINDER_CLASS_NAME_ENTITY + ".List1";
+    public static final String FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION = FINDER_CLASS_NAME_ENTITY + ".List2";
+    private FinderPath _finderPathWithPaginationFindAll;
+    private FinderPath _finderPathWithoutPaginationFindAll;
+    private FinderPath _finderPathCountAll;
+
+
+    public ActionLogPersistenceImpl()
+    {
+        Map<String, String> dbColumnNames = new HashMap<String, String>();
+        dbColumnNames.put("actionLogIndex", "ActionLogIndex");
+        dbColumnNames.put("actionTime", "ActionTime");
+        dbColumnNames.put("reason", "Reason");
+        dbColumnNames.put("sourceIp", "SourceIp");
+        setDBColumnNames(dbColumnNames);
+        setModelClass(ActionLog.class);
+        setModelImplClass(ActionLogImpl.class);
+        setModelPKClass(long.class);
+        setTable(ActionLogTable.INSTANCE);
+    }
+
+
+    /**
+     * Caches the action log in the entity cache if it is enabled.
+     *
+     * @param actionLog the action log
+     */
+    @Override
+    public void cacheResult(ActionLog actionLog)
+    {
+        dummyEntityCache.putResult(ActionLogImpl.class, actionLog.getPrimaryKey(), actionLog);
+    }
+
+
+    /**
+     * Caches the action logs in the entity cache if it is enabled.
+     *
+     * @param actionLogs the action logs
+     */
+    @Override
+    public void cacheResult(List<ActionLog> actionLogs)
+    {
+        for (ActionLog actionLog : actionLogs)
+        {
+            if (dummyEntityCache.getResult(ActionLogImpl.class, actionLog.getPrimaryKey()) == null)
+            {
+                cacheResult(actionLog);
+            }
+        }
+    }
+
+
+    /**
+     * Clears the cache for all action logs.
+     *
+     * <p>
+     * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this
+     * method.
+     * </p>
+     */
+    @Override
+    public void clearCache()
+    {
+        dummyEntityCache.clearCache(ActionLogImpl.class);
+        dummyFinderCache.clearCache(ActionLogImpl.class);
+    }
+
+
+    /**
+     * Clears the cache for the action log.
+     *
+     * <p>
+     * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this
+     * method.
+     * </p>
+     */
+    @Override
+    public void clearCache(ActionLog actionLog)
+    {
+        dummyEntityCache.removeResult(ActionLogImpl.class, actionLog);
+    }
+
+
+    @Override
+    public void clearCache(List<ActionLog> actionLogs)
+    {
+        for (ActionLog actionLog : actionLogs)
+        {
+            dummyEntityCache.removeResult(ActionLogImpl.class, actionLog);
+        }
+    }
+
+
+    @Override
+    public void clearCache(Set<Serializable> primaryKeys)
+    {
+        dummyFinderCache.clearCache(ActionLogImpl.class);
+        for (Serializable primaryKey : primaryKeys)
+        {
+            dummyEntityCache.removeResult(ActionLogImpl.class, primaryKey);
+        }
+    }
+
+
+    /**
+     * Creates a new action log with the primary key. Does not add the action log to the
+     * database.
+     *
+     * @param actionLogIndex the primary key for the new action log
+     * @return the new action log
+     */
+    @Override
+    public ActionLog create(long actionLogIndex)
+    {
+        ActionLog actionLog = new ActionLogImpl();
+        actionLog.setNew(true);
+        actionLog.setPrimaryKey(actionLogIndex);
+        return actionLog;
+    }
+
+
+    /**
+     * Removes the action log with the primary key from the database. Also notifies the
+     * appropriate model listeners.
+     *
+     * @param actionLogIndex the primary key of the action log
+     * @return the action log that was removed
+     * @throws NoSuchActionLogException if a action log with the primary key could not be
+     *             found
+     */
+    @Override
+    public ActionLog remove(long actionLogIndex) throws NoSuchActionLogException
+    {
+        return remove((Serializable) actionLogIndex);
+    }
+
+
+    /**
+     * Removes the action log with the primary key from the database. Also notifies the
+     * appropriate model listeners.
+     *
+     * @param primaryKey the primary key of the action log
+     * @return the action log that was removed
+     * @throws NoSuchActionLogException if a action log with the primary key could not be
+     *             found
+     */
+    @Override
+    public ActionLog remove(Serializable primaryKey) throws NoSuchActionLogException
+    {
+        Session session = null;
+        try
+        {
+            session = openSession();
+            ActionLog actionLog = (ActionLog) session.get(ActionLogImpl.class, primaryKey);
+            if (actionLog == null)
+            {
+                if (_log.isDebugEnabled())
+                {
+                    _log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+                }
+                throw new NoSuchActionLogException(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+            }
+            return remove(actionLog);
+        }
+        catch (NoSuchActionLogException noSuchEntityException)
+        {
+            throw noSuchEntityException;
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+    }
+
+
+    @Override
+    protected ActionLog removeImpl(ActionLog actionLog)
+    {
+        Session session = null;
+        try
+        {
+            session = openSession();
+            if (!session.contains(actionLog))
+            {
+                actionLog = (ActionLog) session.get(ActionLogImpl.class, actionLog.getPrimaryKeyObj());
+            }
+            if (actionLog != null)
+            {
+                session.delete(actionLog);
+            }
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+        if (actionLog != null)
+        {
+            clearCache(actionLog);
+        }
+        return actionLog;
+    }
+
+
+    @Override
+    public ActionLog updateImpl(ActionLog actionLog)
+    {
+        boolean isNew = actionLog.isNew();
+        Session session = null;
+        try
+        {
+            session = openSession();
+            if (isNew)
+            {
+                session.save(actionLog);
+            }
+            else
+            {
+                actionLog = (ActionLog) session.merge(actionLog);
+            }
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+        dummyEntityCache.putResult(ActionLogImpl.class, actionLog, false, true);
+        if (isNew)
+        {
+            actionLog.setNew(false);
+        }
+        actionLog.resetOriginalValues();
+        return actionLog;
+    }
+
+
+    /**
+     * Returns the action log with the primary key or throws a
+     * <code>com.liferay.portal.kernel.exception.NoSuchModelException</code> if it could
+     * not be found.
+     *
+     * @param primaryKey the primary key of the action log
+     * @return the action log
+     * @throws NoSuchActionLogException if a action log with the primary key could not be
+     *             found
+     */
+    @Override
+    public ActionLog findByPrimaryKey(Serializable primaryKey) throws NoSuchActionLogException
+    {
+        ActionLog actionLog = fetchByPrimaryKey(primaryKey);
+        if (actionLog == null)
+        {
+            if (_log.isDebugEnabled())
+            {
+                _log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+            }
+            throw new NoSuchActionLogException(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+        }
+        return actionLog;
+    }
+
+
+    /**
+     * Returns the action log with the primary key or throws a
+     * <code>NoSuchActionLogException</code> if it could not be found.
+     *
+     * @param actionLogIndex the primary key of the action log
+     * @return the action log
+     * @throws NoSuchActionLogException if a action log with the primary key could not be
+     *             found
+     */
+    @Override
+    public ActionLog findByPrimaryKey(long actionLogIndex) throws NoSuchActionLogException
+    {
+        return findByPrimaryKey((Serializable) actionLogIndex);
+    }
+
+
+    /**
+     * Returns the action log with the primary key or returns <code>null</code> if it
+     * could not be found.
+     *
+     * @param actionLogIndex the primary key of the action log
+     * @return the action log, or <code>null</code> if a action log with the primary key
+     *         could not be found
+     */
+    @Override
+    public ActionLog fetchByPrimaryKey(long actionLogIndex)
+    {
+        return fetchByPrimaryKey((Serializable) actionLogIndex);
+    }
+
+
+    /**
+     * Returns all the action logs.
+     *
+     * @return the action logs
+     */
+    @Override
+    public List<ActionLog> findAll()
+    {
+        return findAll(QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+    }
+
+
+    /**
+     * Returns a range of all the action logs.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ActionLogModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of action logs
+     * @param end the upper bound of the range of action logs (not inclusive)
+     * @return the range of action logs
+     */
+    @Override
+    public List<ActionLog> findAll(int start, int end)
+    {
+        return findAll(start, end, null);
+    }
+
+
+    /**
+     * Returns an ordered range of all the action logs.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ActionLogModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of action logs
+     * @param end the upper bound of the range of action logs (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of action logs
+     */
+    @Override
+    public List<ActionLog> findAll(int start, int end, OrderByComparator<ActionLog> orderByComparator)
+    {
+        return findAll(start, end, orderByComparator, true);
+    }
+
+
+    /**
+     * Returns an ordered range of all the action logs.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ActionLogModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of action logs
+     * @param end the upper bound of the range of action logs (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of action logs
+     */
+    @Override
+    public List<ActionLog> findAll(int start, int end, OrderByComparator<ActionLog> orderByComparator, boolean useFinderCache)
+    {
+        FinderPath finderPath = null;
+        Object[] finderArgs = null;
+        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
+        {
+            if (useFinderCache)
+            {
+                finderPath = _finderPathWithoutPaginationFindAll;
+                finderArgs = FINDER_ARGS_EMPTY;
+            }
+        }
+        else if (useFinderCache)
+        {
+            finderPath = _finderPathWithPaginationFindAll;
+            finderArgs = new Object[]{start, end, orderByComparator};
+        }
+        List<ActionLog> list = null;
+        if (useFinderCache)
+        {
+            list = (List<ActionLog>) dummyFinderCache.getResult(finderPath, finderArgs);
+        }
+        if (list == null)
+        {
+            StringBundler sb = null;
+            String sql = null;
+            if (orderByComparator != null)
+            {
+                sb = new StringBundler(2 + (orderByComparator.getOrderByFields().length * 2));
+                sb.append(_SQL_SELECT_ACTIONLOG);
+                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+                sql = sb.toString();
+            }
+            else
+            {
+                sql = _SQL_SELECT_ACTIONLOG;
+                sql = sql.concat(ActionLogModelImpl.ORDER_BY_JPQL);
+            }
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                list = (List<ActionLog>) QueryUtil.list(query, getDialect(), start, end);
+                cacheResult(list);
+                if (useFinderCache)
+                {
+                    dummyFinderCache.putResult(finderPath, finderArgs, list);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return list;
+    }
+
+
+    /**
+     * Removes all the action logs from the database.
+     *
+     */
+    @Override
+    public void removeAll()
+    {
+        for (ActionLog actionLog : findAll())
+        {
+            remove(actionLog);
+        }
+    }
+
+
+    /**
+     * Returns the number of action logs.
+     *
+     * @return the number of action logs
+     */
+    @Override
+    public int countAll()
+    {
+        Long count = (Long) dummyFinderCache.getResult(_finderPathCountAll, FINDER_ARGS_EMPTY);
+        if (count == null)
+        {
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(_SQL_COUNT_ACTIONLOG);
+                count = (Long) query.uniqueResult();
+                dummyFinderCache.putResult(_finderPathCountAll, FINDER_ARGS_EMPTY, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+
+    @Override
+    public Set<String> getBadColumnNames()
+    {
+        return _badColumnNames;
+    }
+
+
+    @Override
+    protected EntityCache getEntityCache()
+    {
+        return dummyEntityCache;
+    }
+
+
+    @Override
+    protected String getPKDBName()
+    {
+        return "ActionLogIndex";
+    }
+
+
+    @Override
+    protected String getSelectSQL()
+    {
+        return _SQL_SELECT_ACTIONLOG;
+    }
+
+
+    @Override
+    protected Map<String, Integer> getTableColumnsMap()
+    {
+        return ActionLogModelImpl.TABLE_COLUMNS_MAP;
+    }
+
+
+    /**
+     * Initializes the action log persistence.
+     */
+    @Activate
+    public void activate(BundleContext bundleContext)
+    {
+        _bundleContext = bundleContext;
+        _argumentsResolverServiceRegistration = _bundleContext.registerService(ArgumentsResolver.class, new ActionLogModelArgumentsResolver(),
+                new HashMapDictionary<>());
+        _finderPathWithPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findAll", new String[0], new String[0], true);
+        _finderPathWithoutPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0], new String[0],
+                true);
+        _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
+    }
+
+
+    @Deactivate
+    public void deactivate()
+    {
+        dummyEntityCache.removeCache(ActionLogImpl.class.getName());
+        _argumentsResolverServiceRegistration.unregister();
+    }
+
+
+    @Override
+    @Reference(target = administratorPersistenceConstants.SERVICE_CONFIGURATION_FILTER, unbind = "-")
+    public void setConfiguration(Configuration configuration)
+    {
+    }
+
+
+    @Override
+    @Reference(target = administratorPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER, unbind = "-")
+    public void setDataSource(DataSource dataSource)
+    {
+        super.setDataSource(dataSource);
+    }
+
+
+    @Override
+    @Reference(target = administratorPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER, unbind = "-")
+    public void setSessionFactory(SessionFactory sessionFactory)
+    {
+        super.setSessionFactory(sessionFactory);
+    }
+
+    private BundleContext _bundleContext;
+    private static final String _SQL_SELECT_ACTIONLOG = "SELECT actionLog FROM ActionLog actionLog";
+    private static final String _SQL_COUNT_ACTIONLOG = "SELECT COUNT(actionLog) FROM ActionLog actionLog";
+    private static final String _ORDER_BY_ENTITY_ALIAS = "actionLog.";
+    private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY = "No ActionLog exists with the primary key ";
+    private static final Log _log = LogFactoryUtil.getLog(ActionLogPersistenceImpl.class);
+    private static final Set<String> _badColumnNames = SetUtil.fromArray(new String[]{"actionLogIndex", "actionTime", "reason", "sourceIp"});
+
+
+    @Override
+    protected FinderCache getFinderCache()
+    {
+        return dummyFinderCache;
+    }
+
+    private ServiceRegistration<ArgumentsResolver> _argumentsResolverServiceRegistration;
+
+    private static class ActionLogModelArgumentsResolver implements ArgumentsResolver
+    {
+
+        @Override
+        public Object[] getArguments(FinderPath finderPath, BaseModel<?> baseModel, boolean checkColumn, boolean original)
+        {
+            String[] columnNames = finderPath.getColumnNames();
+            if ((columnNames == null) || (columnNames.length == 0))
+            {
+                if (baseModel.isNew())
+                {
+                    return FINDER_ARGS_EMPTY;
+                }
+                return null;
+            }
+            ActionLogModelImpl actionLogModelImpl = (ActionLogModelImpl) baseModel;
+            long columnBitmask = actionLogModelImpl.getColumnBitmask();
+            if (!checkColumn || (columnBitmask == 0))
+            {
+                return _getValue(actionLogModelImpl, columnNames, original);
+            }
+            Long finderPathColumnBitmask = _finderPathColumnBitmasksCache.get(finderPath);
+            if (finderPathColumnBitmask == null)
+            {
+                finderPathColumnBitmask = 0L;
+                for (String columnName : columnNames)
+                {
+                    finderPathColumnBitmask |= actionLogModelImpl.getColumnBitmask(columnName);
+                }
+                _finderPathColumnBitmasksCache.put(finderPath, finderPathColumnBitmask);
+            }
+            if ((columnBitmask & finderPathColumnBitmask) != 0)
+            {
+                return _getValue(actionLogModelImpl, columnNames, original);
+            }
+            return null;
+        }
+
+
+        @Override
+        public String getClassName()
+        {
+            return ActionLogImpl.class.getName();
+        }
+
+
+        @Override
+        public String getTableName()
+        {
+            return ActionLogTable.INSTANCE.getTableName();
+        }
+
+
+        private Object[] _getValue(ActionLogModelImpl actionLogModelImpl, String[] columnNames, boolean original)
+        {
+            Object[] arguments = new Object[columnNames.length];
+            for (int i = 0; i < arguments.length; i++)
+            {
+                String columnName = columnNames[i];
+                if (original)
+                {
+                    arguments[i] = actionLogModelImpl.getColumnOriginalValue(columnName);
+                }
+                else
+                {
+                    arguments[i] = actionLogModelImpl.getColumnValue(columnName);
+                }
+            }
+            return arguments;
+        }
+
+        private static Map<FinderPath, Long> _finderPathColumnBitmasksCache = new ConcurrentHashMap<>();
+    }
 }

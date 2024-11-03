@@ -4,17 +4,30 @@ import java.util.HashMap;
 import java.util.Map;
 
 
+/**
+ * The FilterBy class provides mechanisms for building and applying filter criteria to a
+ * set of data.
+ *
+ * This class allows clients to specify individual filters or a global search flag, manage
+ * the filters, and retrieve the current set of filters. It is typically used in scenarios
+ * where data needs to be filtered based on user input or other dynamic criteria.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
+ */
 public class FilterBy
 {
 
-    /** The map of sorts. */
     private Map<String, String> mapOfFilters;
-    /** The global search. */
     private boolean globalSearch;
 
 
     /**
-     * Instantiates a new sort by.
+     * Constructor for the FilterBy class. Initializes a new instance of the FilterBy
+     * class with no filters set.
+     *
+     * @AIGeneratedComment.
      */
     public FilterBy()
     {
@@ -26,9 +39,13 @@ public class FilterBy
 
 
     /**
-     * Gets the map of filters.
+     * Retrieves the current map of filters. This method returns a map containing all the
+     * filter criteria set so far, where each key is a column name and each value is the
+     * corresponding filter term.
      *
-     * @return the mapOfFilters
+     * @return The map of current filter criteria.
+     *
+     * @AIGeneratedComment.
      */
     public Map<String, String> getMapOfFilters()
     {
@@ -37,9 +54,13 @@ public class FilterBy
 
 
     /**
-     * Sets the map of filters.
+     * Sets the map of filters with the provided map. This method overwrites any existing
+     * filters with the new set provided in the map.
      *
-     * @param mapOfFilters the mapOfFilters to set
+     * @param mapOfFilters A map containing key-value pairs where each key is a column
+     *            name and each value is the corresponding filter term.
+     *
+     * @AIGeneratedComment.
      */
     public void setMapOfFilters(Map<String, String> mapOfFilters)
     {
@@ -48,10 +69,14 @@ public class FilterBy
 
 
     /**
-     * Adds the sort.
+     * Adds a filter criterion to the current set of filters. This method allows adding a
+     * key-value pair where the key represents the column to be filtered, and the value is
+     * the filter term.
      *
-     * @param filterColumn the filter column
-     * @param filterValue the filter value
+     * @param filterColumn The column name on which the filter should be applied.
+     * @param filterValue The value to filter by in the specified column.
+     *
+     * @AIGeneratedComment.
      */
     public void addFilter(String filterColumn, String filterValue)
     {
@@ -60,9 +85,14 @@ public class FilterBy
 
 
     /**
-     * Checks if is global search.
+     * Checks if the global search flag is set for the filter criteria. This method is
+     * typically used to determine if the filter should apply across all searchable fields
+     * or be restricted to specific ones.
      *
-     * @return the globalSearch
+     * @return A boolean value indicating if the global search is enabled (true) or not
+     *         (false).
+     *
+     * @AIGeneratedComment.
      */
     public boolean isGlobalSearch()
     {
@@ -71,9 +101,13 @@ public class FilterBy
 
 
     /**
-     * Sets the global search.
+     * Sets the global search flag for the filter criteria. When set to true, the filter
+     * will apply to all searchable fields.
      *
-     * @param globalSearch the globalSearch to set
+     * @param globalSearch A boolean value indicating whether the search should be global
+     *            (true) or specific (false).
+     *
+     * @AIGeneratedComment.
      */
     public void setGlobalSearch(boolean globalSearch)
     {

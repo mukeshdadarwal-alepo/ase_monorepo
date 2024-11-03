@@ -1,14 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
 package com.alepo.se.administrator.service.impl;
 
 import com.alepo.se.administrator.service.persistence.SqlQueryUtil;
@@ -28,45 +17,54 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The implementation of the sql query local service.
+ * The SqlQueryLocalServiceImpl class provides a concrete implementation of the
+ * SqlQueryLocalService interface. It serves as a service layer responsible for handling
+ * business logic related to SQL query operations. This class may interact with the
+ * database to perform CRUD operations on SQL queries and provides methods to retrieve
+ * queries based on database types.
  *
- * <p>
- * All custom service methods should be put in this class. Whenever methods are added,
- * rerun ServiceBuilder to copy their definitions into the
- * <code>com.alepo.product.ase.service.SqlQueryLocalService</code> interface.
- *
- * <p>
- * This is a local service. Methods of this service will not have security checks based on
- * the propagated JAAS credentials because this service can only be accessed from within
- * the same VM.
- * </p>
- *
- * @author Brian Wing Shun Chan
- * @see SqlQueryLocalServiceBaseImpl
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 @Component(property = "model.class.name=com.alepo.se.administrator.model.SqlQuery", service = AopService.class)
 public class SqlQueryLocalServiceImpl extends SqlQueryLocalServiceBaseImpl
 {
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never reference this class directly. Use
+     * <code>com.alepo.se.administrator.service.SqlQueryLocalService</code> via injection
+     * or a <code>org.osgi.util.tracker.ServiceTracker</code> or use
+     * <code>com.alepo.se.administrator.service.SqlQueryLocalServiceUtil</code>.
+     */
 
     private static final Log _logger = LogFactoryUtil.getLog(SqlQueryLocalServiceImpl.class);
 
 
     /**
-     * Returns the SQL queries based on database type e.g. MYSQL/ORACLE.
+     * Finds and returns a list of SqlQuery objects that are compatible with the specified
+     * database type. This method is typically used to retrieve all queries that can be
+     * executed on a given database, ensuring compatibility and preventing execution
+     * errors.
      *
-     * @param databaseType the database type
-     * @return the list
-     * @throws SystemException the system exception
+     * @param databaseType The type of the database for which SQL queries are being
+     *            retrieved.
+     * @return A list of SqlQuery objects that are suitable for the specified database
+     *         type.
+     * @throws SystemException If there is an issue accessing the database or retrieving
+     *             the queries.
+     *
+     * @AIGeneratedComment.
      */
     public List<SqlQuery> findByDatabaseType(String databaseType) throws SystemException
     {
         List<SqlQuery> allSqlQueries = new ArrayList<SqlQuery>();
-
         /**
          * While inserting SQL queries via Liquibase tool using SQLQueries.sql,
-         * DatabaseType is going in lowercase, whereas it is mentioned in uppercase in the schema.
-         * When any insertion is done via changeset through .xml files, it is preserving the case
-         * and going as 'ALL'.
+         * DatabaseType is going in lowercase, whereas it is mentioned in uppercase in the
+         * schema. When any insertion is done via changeset through .xml files, it is
+         * preserving the case and going as 'ALL'.
          *
          * To handle both types of data, the code has been modified to get all the queries
          * having Database type as both "all" and "ALL".
@@ -74,7 +72,6 @@ public class SqlQueryLocalServiceImpl extends SqlQueryLocalServiceBaseImpl
         List<SqlQuery> queriesListAll = new ArrayList<SqlQuery>();
         queriesListAll.addAll(SqlQueryUtil.findByDatabaseType("all"));
         queriesListAll.addAll(SqlQueryUtil.findByDatabaseType("ALL"));
-
         List<SqlQuery> queriesListDatabaseSpecific = SqlQueryUtil.findByDatabaseType(databaseType);
         allSqlQueries.addAll(queriesListAll);
         allSqlQueries.addAll(queriesListDatabaseSpecific);
@@ -83,12 +80,18 @@ public class SqlQueryLocalServiceImpl extends SqlQueryLocalServiceBaseImpl
 
 
     /**
-     * Returns the map <queryId,sqlQuery> of SQL queries based on database type e.g.
-     * MYSQL/ORACLE.
+     * Retrieves a map of SQL queries keyed by their identifiers, specific to the provided
+     * database type. This method ensures that the appropriate SQL queries are used
+     * according to the database in use, enabling database-specific optimizations and
+     * syntax.
      *
-     * @param databaseType the database type
-     * @return the SQL map by database type
-     * @throws SystemException the system exception
+     * @param databaseType The type of the database for which the SQL map is requested.
+     * @return A map where the keys are query identifiers and the values are the
+     *         corresponding SQL strings.
+     * @throws SystemException If there is an issue accessing the database or retrieving
+     *             the queries.
+     *
+     * @AIGeneratedComment.
      */
     public Map<String, String> getSQLMapByDatabaseType(String databaseType) throws SystemException
     {

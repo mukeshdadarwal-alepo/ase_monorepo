@@ -1,19 +1,28 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.workflow.handler;
 
 /**
- * The class DelegateHandlerThreadLocal is used to handle the delegate thread objects.
+ * The DelegateHandlerThreadLocal class provides a thread-local storage mechanism for
+ * DelegateThreadObject instances. It encapsulates the logic for managing thread-specific
+ * instances of DelegateThreadObject, allowing for a clean separation of thread data
+ * handling from business logic.
+ *
+ * @AIGeneratedComment.
  * 
+ * @author jitendra.jaware
  */
 public class DelegateHandlerThreadLocal
 {
 
     /**
-     * Returns the thread object.
+     * Retrieves the DelegateThreadObject associated with the current thread from the
+     * ThreadLocal storage. If no object has been set for the current thread, this method
+     * will return null. This method allows access to thread-specific data in a
+     * thread-safe manner.
      *
-     * @return the thread obect
+     * @return The DelegateThreadObject associated with the current thread, or null if
+     *         none is set.
+     *
+     * @AIGeneratedComment.
      */
     public static DelegateThreadObject getThreadObect()
     {
@@ -27,15 +36,26 @@ public class DelegateHandlerThreadLocal
 
 
     /**
-     * Sets the object.
+     * Assigns the provided DelegateThreadObject to the current thread's ThreadLocal
+     * storage. This method is used to set the thread-specific data that will be accessed
+     * by other methods within the same thread.
      *
-     * @param threadObject the new object
+     * @param threadObject The DelegateThreadObject to be associated with the current
+     *            thread.
+     *
+     * @AIGeneratedComment.
      */
     public static void setObject(DelegateThreadObject threadObject)
     {
         _threadLocal.set(threadObject);
     }
 
-    /** The _thread local. */
+    /**
+     * ThreadLocal storage for DelegateThreadObject instances. This provides an isolated
+     * storage of DelegateThreadObject per thread, ensuring that each thread has its own
+     * instance of DelegateThreadObject, avoiding potential concurrency issues.
+     *
+     * @AIGeneratedComment.
+     */
     private static ThreadLocal<DelegateThreadObject> _threadLocal = new ThreadLocal<DelegateThreadObject>();
 }

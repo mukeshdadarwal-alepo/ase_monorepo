@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.administrator.service.persistence.impl;
 
 import com.alepo.se.administrator.exception.NoSuchLogedInTableauClientIpException;
@@ -65,6 +62,7 @@ import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Deactivate;
 import org.osgi.service.component.annotations.Reference;
 
+
 /**
  * The persistence implementation for the loged in tableau client ip service.
  *
@@ -75,1017 +73,945 @@ import org.osgi.service.component.annotations.Reference;
  * @author Brian Wing Shun Chan
  * @generated
  */
-@Component(
-	service = {LogedInTableauClientIpPersistence.class, BasePersistence.class}
-)
-public class LogedInTableauClientIpPersistenceImpl
-	extends BasePersistenceImpl<LogedInTableauClientIp>
-	implements LogedInTableauClientIpPersistence {
-
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never modify or reference this class directly. Always use <code>LogedInTableauClientIpUtil</code> to access the loged in tableau client ip persistence. Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate this class.
-	 */
-	public static final String FINDER_CLASS_NAME_ENTITY =
-		LogedInTableauClientIpImpl.class.getName();
-
-	public static final String FINDER_CLASS_NAME_LIST_WITH_PAGINATION =
-		FINDER_CLASS_NAME_ENTITY + ".List1";
-
-	public static final String FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION =
-		FINDER_CLASS_NAME_ENTITY + ".List2";
-
-	private FinderPath _finderPathWithPaginationFindAll;
-	private FinderPath _finderPathWithoutPaginationFindAll;
-	private FinderPath _finderPathCountAll;
-	private FinderPath _finderPathFetchByClientIp;
-	private FinderPath _finderPathCountByClientIp;
-
-	/**
-	 * Returns the loged in tableau client ip where clientIp = &#63; or throws a <code>NoSuchLogedInTableauClientIpException</code> if it could not be found.
-	 *
-	 * @param clientIp the client ip
-	 * @return the matching loged in tableau client ip
-	 * @throws NoSuchLogedInTableauClientIpException if a matching loged in tableau client ip could not be found
-	 */
-	@Override
-	public LogedInTableauClientIp findByClientIp(String clientIp)
-		throws NoSuchLogedInTableauClientIpException {
-
-		LogedInTableauClientIp logedInTableauClientIp = fetchByClientIp(
-			clientIp);
-
-		if (logedInTableauClientIp == null) {
-			StringBundler sb = new StringBundler(4);
-
-			sb.append(_NO_SUCH_ENTITY_WITH_KEY);
-
-			sb.append("clientIp=");
-			sb.append(clientIp);
-
-			sb.append("}");
-
-			if (_log.isDebugEnabled()) {
-				_log.debug(sb.toString());
-			}
-
-			throw new NoSuchLogedInTableauClientIpException(sb.toString());
-		}
-
-		return logedInTableauClientIp;
-	}
-
-	/**
-	 * Returns the loged in tableau client ip where clientIp = &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
-	 *
-	 * @param clientIp the client ip
-	 * @return the matching loged in tableau client ip, or <code>null</code> if a matching loged in tableau client ip could not be found
-	 */
-	@Override
-	public LogedInTableauClientIp fetchByClientIp(String clientIp) {
-		return fetchByClientIp(clientIp, true);
-	}
-
-	/**
-	 * Returns the loged in tableau client ip where clientIp = &#63; or returns <code>null</code> if it could not be found, optionally using the finder cache.
-	 *
-	 * @param clientIp the client ip
-	 * @param useFinderCache whether to use the finder cache
-	 * @return the matching loged in tableau client ip, or <code>null</code> if a matching loged in tableau client ip could not be found
-	 */
-	@Override
-	public LogedInTableauClientIp fetchByClientIp(
-		String clientIp, boolean useFinderCache) {
-
-		clientIp = Objects.toString(clientIp, "");
-
-		Object[] finderArgs = null;
-
-		if (useFinderCache) {
-			finderArgs = new Object[] {clientIp};
-		}
-
-		Object result = null;
-
-		if (useFinderCache) {
-			result = dummyFinderCache.getResult(
-				_finderPathFetchByClientIp, finderArgs);
-		}
-
-		if (result instanceof LogedInTableauClientIp) {
-			LogedInTableauClientIp logedInTableauClientIp =
-				(LogedInTableauClientIp)result;
-
-			if (!Objects.equals(
-					clientIp, logedInTableauClientIp.getClientIp())) {
-
-				result = null;
-			}
-		}
-
-		if (result == null) {
-			StringBundler sb = new StringBundler(3);
-
-			sb.append(_SQL_SELECT_LOGEDINTABLEAUCLIENTIP_WHERE);
-
-			boolean bindClientIp = false;
-
-			if (clientIp.isEmpty()) {
-				sb.append(_FINDER_COLUMN_CLIENTIP_CLIENTIP_3);
-			}
-			else {
-				bindClientIp = true;
-
-				sb.append(_FINDER_COLUMN_CLIENTIP_CLIENTIP_2);
-			}
-
-			String sql = sb.toString();
-
-			Session session = null;
-
-			try {
-				session = openSession();
-
-				Query query = session.createQuery(sql);
-
-				QueryPos queryPos = QueryPos.getInstance(query);
-
-				if (bindClientIp) {
-					queryPos.add(clientIp);
-				}
-
-				List<LogedInTableauClientIp> list = query.list();
-
-				if (list.isEmpty()) {
-					if (useFinderCache) {
-						dummyFinderCache.putResult(
-							_finderPathFetchByClientIp, finderArgs, list);
-					}
-				}
-				else {
-					if (list.size() > 1) {
-						Collections.sort(list, Collections.reverseOrder());
-
-						if (_log.isWarnEnabled()) {
-							if (!useFinderCache) {
-								finderArgs = new Object[] {clientIp};
-							}
-
-							_log.warn(
-								"LogedInTableauClientIpPersistenceImpl.fetchByClientIp(String, boolean) with parameters (" +
-									StringUtil.merge(finderArgs) +
-										") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
-						}
-					}
-
-					LogedInTableauClientIp logedInTableauClientIp = list.get(0);
-
-					result = logedInTableauClientIp;
-
-					cacheResult(logedInTableauClientIp);
-				}
-			}
-			catch (Exception exception) {
-				throw processException(exception);
-			}
-			finally {
-				closeSession(session);
-			}
-		}
-
-		if (result instanceof List<?>) {
-			return null;
-		}
-		else {
-			return (LogedInTableauClientIp)result;
-		}
-	}
-
-	/**
-	 * Removes the loged in tableau client ip where clientIp = &#63; from the database.
-	 *
-	 * @param clientIp the client ip
-	 * @return the loged in tableau client ip that was removed
-	 */
-	@Override
-	public LogedInTableauClientIp removeByClientIp(String clientIp)
-		throws NoSuchLogedInTableauClientIpException {
-
-		LogedInTableauClientIp logedInTableauClientIp = findByClientIp(
-			clientIp);
-
-		return remove(logedInTableauClientIp);
-	}
-
-	/**
-	 * Returns the number of loged in tableau client ips where clientIp = &#63;.
-	 *
-	 * @param clientIp the client ip
-	 * @return the number of matching loged in tableau client ips
-	 */
-	@Override
-	public int countByClientIp(String clientIp) {
-		clientIp = Objects.toString(clientIp, "");
-
-		FinderPath finderPath = _finderPathCountByClientIp;
-
-		Object[] finderArgs = new Object[] {clientIp};
-
-		Long count = (Long)dummyFinderCache.getResult(finderPath, finderArgs);
-
-		if (count == null) {
-			StringBundler sb = new StringBundler(2);
-
-			sb.append(_SQL_COUNT_LOGEDINTABLEAUCLIENTIP_WHERE);
-
-			boolean bindClientIp = false;
-
-			if (clientIp.isEmpty()) {
-				sb.append(_FINDER_COLUMN_CLIENTIP_CLIENTIP_3);
-			}
-			else {
-				bindClientIp = true;
-
-				sb.append(_FINDER_COLUMN_CLIENTIP_CLIENTIP_2);
-			}
-
-			String sql = sb.toString();
-
-			Session session = null;
-
-			try {
-				session = openSession();
-
-				Query query = session.createQuery(sql);
-
-				QueryPos queryPos = QueryPos.getInstance(query);
-
-				if (bindClientIp) {
-					queryPos.add(clientIp);
-				}
-
-				count = (Long)query.uniqueResult();
-
-				dummyFinderCache.putResult(finderPath, finderArgs, count);
-			}
-			catch (Exception exception) {
-				throw processException(exception);
-			}
-			finally {
-				closeSession(session);
-			}
-		}
-
-		return count.intValue();
-	}
-
-	private static final String _FINDER_COLUMN_CLIENTIP_CLIENTIP_2 =
-		"logedInTableauClientIp.clientIp = ?";
-
-	private static final String _FINDER_COLUMN_CLIENTIP_CLIENTIP_3 =
-		"(logedInTableauClientIp.clientIp IS NULL OR logedInTableauClientIp.clientIp = '')";
-
-	public LogedInTableauClientIpPersistenceImpl() {
-		Map<String, String> dbColumnNames = new HashMap<String, String>();
-
-		dbColumnNames.put("clientIp", "ClientIp");
-		dbColumnNames.put("tableauTicket", "TableauTicket");
-		dbColumnNames.put("accessCount", "AccessCount");
-
-		setDBColumnNames(dbColumnNames);
-
-		setModelClass(LogedInTableauClientIp.class);
-
-		setModelImplClass(LogedInTableauClientIpImpl.class);
-		setModelPKClass(String.class);
-
-		setTable(LogedInTableauClientIpTable.INSTANCE);
-	}
-
-	/**
-	 * Caches the loged in tableau client ip in the entity cache if it is enabled.
-	 *
-	 * @param logedInTableauClientIp the loged in tableau client ip
-	 */
-	@Override
-	public void cacheResult(LogedInTableauClientIp logedInTableauClientIp) {
-		dummyEntityCache.putResult(
-			LogedInTableauClientIpImpl.class,
-			logedInTableauClientIp.getPrimaryKey(), logedInTableauClientIp);
-
-		dummyFinderCache.putResult(
-			_finderPathFetchByClientIp,
-			new Object[] {logedInTableauClientIp.getClientIp()},
-			logedInTableauClientIp);
-	}
-
-	/**
-	 * Caches the loged in tableau client ips in the entity cache if it is enabled.
-	 *
-	 * @param logedInTableauClientIps the loged in tableau client ips
-	 */
-	@Override
-	public void cacheResult(
-		List<LogedInTableauClientIp> logedInTableauClientIps) {
-
-		for (LogedInTableauClientIp logedInTableauClientIp :
-				logedInTableauClientIps) {
-
-			if (dummyEntityCache.getResult(
-					LogedInTableauClientIpImpl.class,
-					logedInTableauClientIp.getPrimaryKey()) == null) {
-
-				cacheResult(logedInTableauClientIp);
-			}
-		}
-	}
-
-	/**
-	 * Clears the cache for all loged in tableau client ips.
-	 *
-	 * <p>
-	 * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this method.
-	 * </p>
-	 */
-	@Override
-	public void clearCache() {
-		dummyEntityCache.clearCache(LogedInTableauClientIpImpl.class);
-
-		dummyFinderCache.clearCache(LogedInTableauClientIpImpl.class);
-	}
-
-	/**
-	 * Clears the cache for the loged in tableau client ip.
-	 *
-	 * <p>
-	 * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this method.
-	 * </p>
-	 */
-	@Override
-	public void clearCache(LogedInTableauClientIp logedInTableauClientIp) {
-		dummyEntityCache.removeResult(
-			LogedInTableauClientIpImpl.class, logedInTableauClientIp);
-	}
-
-	@Override
-	public void clearCache(
-		List<LogedInTableauClientIp> logedInTableauClientIps) {
-
-		for (LogedInTableauClientIp logedInTableauClientIp :
-				logedInTableauClientIps) {
-
-			dummyEntityCache.removeResult(
-				LogedInTableauClientIpImpl.class, logedInTableauClientIp);
-		}
-	}
-
-	@Override
-	public void clearCache(Set<Serializable> primaryKeys) {
-		dummyFinderCache.clearCache(LogedInTableauClientIpImpl.class);
-
-		for (Serializable primaryKey : primaryKeys) {
-			dummyEntityCache.removeResult(
-				LogedInTableauClientIpImpl.class, primaryKey);
-		}
-	}
-
-	protected void cacheUniqueFindersCache(
-		LogedInTableauClientIpModelImpl logedInTableauClientIpModelImpl) {
-
-		Object[] args = new Object[] {
-			logedInTableauClientIpModelImpl.getClientIp()
-		};
-
-		dummyFinderCache.putResult(
-			_finderPathCountByClientIp, args, Long.valueOf(1));
-		dummyFinderCache.putResult(
-			_finderPathFetchByClientIp, args, logedInTableauClientIpModelImpl);
-	}
-
-	/**
-	 * Creates a new loged in tableau client ip with the primary key. Does not add the loged in tableau client ip to the database.
-	 *
-	 * @param clientIp the primary key for the new loged in tableau client ip
-	 * @return the new loged in tableau client ip
-	 */
-	@Override
-	public LogedInTableauClientIp create(String clientIp) {
-		LogedInTableauClientIp logedInTableauClientIp =
-			new LogedInTableauClientIpImpl();
-
-		logedInTableauClientIp.setNew(true);
-		logedInTableauClientIp.setPrimaryKey(clientIp);
-
-		return logedInTableauClientIp;
-	}
-
-	/**
-	 * Removes the loged in tableau client ip with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * @param clientIp the primary key of the loged in tableau client ip
-	 * @return the loged in tableau client ip that was removed
-	 * @throws NoSuchLogedInTableauClientIpException if a loged in tableau client ip with the primary key could not be found
-	 */
-	@Override
-	public LogedInTableauClientIp remove(String clientIp)
-		throws NoSuchLogedInTableauClientIpException {
-
-		return remove((Serializable)clientIp);
-	}
-
-	/**
-	 * Removes the loged in tableau client ip with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * @param primaryKey the primary key of the loged in tableau client ip
-	 * @return the loged in tableau client ip that was removed
-	 * @throws NoSuchLogedInTableauClientIpException if a loged in tableau client ip with the primary key could not be found
-	 */
-	@Override
-	public LogedInTableauClientIp remove(Serializable primaryKey)
-		throws NoSuchLogedInTableauClientIpException {
-
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			LogedInTableauClientIp logedInTableauClientIp =
-				(LogedInTableauClientIp)session.get(
-					LogedInTableauClientIpImpl.class, primaryKey);
-
-			if (logedInTableauClientIp == null) {
-				if (_log.isDebugEnabled()) {
-					_log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-				}
-
-				throw new NoSuchLogedInTableauClientIpException(
-					_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-			}
-
-			return remove(logedInTableauClientIp);
-		}
-		catch (NoSuchLogedInTableauClientIpException noSuchEntityException) {
-			throw noSuchEntityException;
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-	}
-
-	@Override
-	protected LogedInTableauClientIp removeImpl(
-		LogedInTableauClientIp logedInTableauClientIp) {
-
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			if (!session.contains(logedInTableauClientIp)) {
-				logedInTableauClientIp = (LogedInTableauClientIp)session.get(
-					LogedInTableauClientIpImpl.class,
-					logedInTableauClientIp.getPrimaryKeyObj());
-			}
-
-			if (logedInTableauClientIp != null) {
-				session.delete(logedInTableauClientIp);
-			}
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-
-		if (logedInTableauClientIp != null) {
-			clearCache(logedInTableauClientIp);
-		}
-
-		return logedInTableauClientIp;
-	}
-
-	@Override
-	public LogedInTableauClientIp updateImpl(
-		LogedInTableauClientIp logedInTableauClientIp) {
-
-		boolean isNew = logedInTableauClientIp.isNew();
-
-		if (!(logedInTableauClientIp instanceof
-				LogedInTableauClientIpModelImpl)) {
-
-			InvocationHandler invocationHandler = null;
-
-			if (ProxyUtil.isProxyClass(logedInTableauClientIp.getClass())) {
-				invocationHandler = ProxyUtil.getInvocationHandler(
-					logedInTableauClientIp);
-
-				throw new IllegalArgumentException(
-					"Implement ModelWrapper in logedInTableauClientIp proxy " +
-						invocationHandler.getClass());
-			}
-
-			throw new IllegalArgumentException(
-				"Implement ModelWrapper in custom LogedInTableauClientIp implementation " +
-					logedInTableauClientIp.getClass());
-		}
-
-		LogedInTableauClientIpModelImpl logedInTableauClientIpModelImpl =
-			(LogedInTableauClientIpModelImpl)logedInTableauClientIp;
-
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			if (isNew) {
-				session.save(logedInTableauClientIp);
-			}
-			else {
-				logedInTableauClientIp = (LogedInTableauClientIp)session.merge(
-					logedInTableauClientIp);
-			}
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-
-		dummyEntityCache.putResult(
-			LogedInTableauClientIpImpl.class, logedInTableauClientIpModelImpl,
-			false, true);
-
-		cacheUniqueFindersCache(logedInTableauClientIpModelImpl);
-
-		if (isNew) {
-			logedInTableauClientIp.setNew(false);
-		}
-
-		logedInTableauClientIp.resetOriginalValues();
-
-		return logedInTableauClientIp;
-	}
-
-	/**
-	 * Returns the loged in tableau client ip with the primary key or throws a <code>com.liferay.portal.kernel.exception.NoSuchModelException</code> if it could not be found.
-	 *
-	 * @param primaryKey the primary key of the loged in tableau client ip
-	 * @return the loged in tableau client ip
-	 * @throws NoSuchLogedInTableauClientIpException if a loged in tableau client ip with the primary key could not be found
-	 */
-	@Override
-	public LogedInTableauClientIp findByPrimaryKey(Serializable primaryKey)
-		throws NoSuchLogedInTableauClientIpException {
-
-		LogedInTableauClientIp logedInTableauClientIp = fetchByPrimaryKey(
-			primaryKey);
-
-		if (logedInTableauClientIp == null) {
-			if (_log.isDebugEnabled()) {
-				_log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-			}
-
-			throw new NoSuchLogedInTableauClientIpException(
-				_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-		}
-
-		return logedInTableauClientIp;
-	}
-
-	/**
-	 * Returns the loged in tableau client ip with the primary key or throws a <code>NoSuchLogedInTableauClientIpException</code> if it could not be found.
-	 *
-	 * @param clientIp the primary key of the loged in tableau client ip
-	 * @return the loged in tableau client ip
-	 * @throws NoSuchLogedInTableauClientIpException if a loged in tableau client ip with the primary key could not be found
-	 */
-	@Override
-	public LogedInTableauClientIp findByPrimaryKey(String clientIp)
-		throws NoSuchLogedInTableauClientIpException {
-
-		return findByPrimaryKey((Serializable)clientIp);
-	}
-
-	/**
-	 * Returns the loged in tableau client ip with the primary key or returns <code>null</code> if it could not be found.
-	 *
-	 * @param clientIp the primary key of the loged in tableau client ip
-	 * @return the loged in tableau client ip, or <code>null</code> if a loged in tableau client ip with the primary key could not be found
-	 */
-	@Override
-	public LogedInTableauClientIp fetchByPrimaryKey(String clientIp) {
-		return fetchByPrimaryKey((Serializable)clientIp);
-	}
-
-	/**
-	 * Returns all the loged in tableau client ips.
-	 *
-	 * @return the loged in tableau client ips
-	 */
-	@Override
-	public List<LogedInTableauClientIp> findAll() {
-		return findAll(QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
-	}
-
-	/**
-	 * Returns a range of all the loged in tableau client ips.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>LogedInTableauClientIpModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of loged in tableau client ips
-	 * @param end the upper bound of the range of loged in tableau client ips (not inclusive)
-	 * @return the range of loged in tableau client ips
-	 */
-	@Override
-	public List<LogedInTableauClientIp> findAll(int start, int end) {
-		return findAll(start, end, null);
-	}
-
-	/**
-	 * Returns an ordered range of all the loged in tableau client ips.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>LogedInTableauClientIpModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of loged in tableau client ips
-	 * @param end the upper bound of the range of loged in tableau client ips (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of loged in tableau client ips
-	 */
-	@Override
-	public List<LogedInTableauClientIp> findAll(
-		int start, int end,
-		OrderByComparator<LogedInTableauClientIp> orderByComparator) {
-
-		return findAll(start, end, orderByComparator, true);
-	}
-
-	/**
-	 * Returns an ordered range of all the loged in tableau client ips.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>LogedInTableauClientIpModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of loged in tableau client ips
-	 * @param end the upper bound of the range of loged in tableau client ips (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @param useFinderCache whether to use the finder cache
-	 * @return the ordered range of loged in tableau client ips
-	 */
-	@Override
-	public List<LogedInTableauClientIp> findAll(
-		int start, int end,
-		OrderByComparator<LogedInTableauClientIp> orderByComparator,
-		boolean useFinderCache) {
-
-		FinderPath finderPath = null;
-		Object[] finderArgs = null;
-
-		if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) &&
-			(orderByComparator == null)) {
-
-			if (useFinderCache) {
-				finderPath = _finderPathWithoutPaginationFindAll;
-				finderArgs = FINDER_ARGS_EMPTY;
-			}
-		}
-		else if (useFinderCache) {
-			finderPath = _finderPathWithPaginationFindAll;
-			finderArgs = new Object[] {start, end, orderByComparator};
-		}
-
-		List<LogedInTableauClientIp> list = null;
-
-		if (useFinderCache) {
-			list = (List<LogedInTableauClientIp>)dummyFinderCache.getResult(
-				finderPath, finderArgs);
-		}
-
-		if (list == null) {
-			StringBundler sb = null;
-			String sql = null;
-
-			if (orderByComparator != null) {
-				sb = new StringBundler(
-					2 + (orderByComparator.getOrderByFields().length * 2));
-
-				sb.append(_SQL_SELECT_LOGEDINTABLEAUCLIENTIP);
-
-				appendOrderByComparator(
-					sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
-
-				sql = sb.toString();
-			}
-			else {
-				sql = _SQL_SELECT_LOGEDINTABLEAUCLIENTIP;
-
-				sql = sql.concat(LogedInTableauClientIpModelImpl.ORDER_BY_JPQL);
-			}
-
-			Session session = null;
-
-			try {
-				session = openSession();
-
-				Query query = session.createQuery(sql);
-
-				list = (List<LogedInTableauClientIp>)QueryUtil.list(
-					query, getDialect(), start, end);
-
-				cacheResult(list);
-
-				if (useFinderCache) {
-					dummyFinderCache.putResult(finderPath, finderArgs, list);
-				}
-			}
-			catch (Exception exception) {
-				throw processException(exception);
-			}
-			finally {
-				closeSession(session);
-			}
-		}
-
-		return list;
-	}
-
-	/**
-	 * Removes all the loged in tableau client ips from the database.
-	 *
-	 */
-	@Override
-	public void removeAll() {
-		for (LogedInTableauClientIp logedInTableauClientIp : findAll()) {
-			remove(logedInTableauClientIp);
-		}
-	}
-
-	/**
-	 * Returns the number of loged in tableau client ips.
-	 *
-	 * @return the number of loged in tableau client ips
-	 */
-	@Override
-	public int countAll() {
-		Long count = (Long)dummyFinderCache.getResult(
-			_finderPathCountAll, FINDER_ARGS_EMPTY);
-
-		if (count == null) {
-			Session session = null;
-
-			try {
-				session = openSession();
-
-				Query query = session.createQuery(
-					_SQL_COUNT_LOGEDINTABLEAUCLIENTIP);
-
-				count = (Long)query.uniqueResult();
-
-				dummyFinderCache.putResult(
-					_finderPathCountAll, FINDER_ARGS_EMPTY, count);
-			}
-			catch (Exception exception) {
-				throw processException(exception);
-			}
-			finally {
-				closeSession(session);
-			}
-		}
-
-		return count.intValue();
-	}
-
-	@Override
-	public Set<String> getBadColumnNames() {
-		return _badColumnNames;
-	}
-
-	@Override
-	protected EntityCache getEntityCache() {
-		return dummyEntityCache;
-	}
-
-	@Override
-	protected String getPKDBName() {
-		return "ClientIp";
-	}
-
-	@Override
-	protected String getSelectSQL() {
-		return _SQL_SELECT_LOGEDINTABLEAUCLIENTIP;
-	}
-
-	@Override
-	protected Map<String, Integer> getTableColumnsMap() {
-		return LogedInTableauClientIpModelImpl.TABLE_COLUMNS_MAP;
-	}
-
-	/**
-	 * Initializes the loged in tableau client ip persistence.
-	 */
-	@Activate
-	public void activate(BundleContext bundleContext) {
-		_bundleContext = bundleContext;
-
-		_argumentsResolverServiceRegistration = _bundleContext.registerService(
-			ArgumentsResolver.class,
-			new LogedInTableauClientIpModelArgumentsResolver(),
-			new HashMapDictionary<>());
-
-		_finderPathWithPaginationFindAll = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findAll", new String[0],
-			new String[0], true);
-
-		_finderPathWithoutPaginationFindAll = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0],
-			new String[0], true);
-
-		_finderPathCountAll = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll",
-			new String[0], new String[0], false);
-
-		_finderPathFetchByClientIp = new FinderPath(
-			FINDER_CLASS_NAME_ENTITY, "fetchByClientIp",
-			new String[] {String.class.getName()}, new String[] {"ClientIp"},
-			true);
-
-		_finderPathCountByClientIp = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByClientIp",
-			new String[] {String.class.getName()}, new String[] {"ClientIp"},
-			false);
-	}
-
-	@Deactivate
-	public void deactivate() {
-		dummyEntityCache.removeCache(
-			LogedInTableauClientIpImpl.class.getName());
-
-		_argumentsResolverServiceRegistration.unregister();
-	}
-
-	@Override
-	@Reference(
-		target = administratorPersistenceConstants.SERVICE_CONFIGURATION_FILTER,
-		unbind = "-"
-	)
-	public void setConfiguration(Configuration configuration) {
-	}
-
-	@Override
-	@Reference(
-		target = administratorPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER,
-		unbind = "-"
-	)
-	public void setDataSource(DataSource dataSource) {
-		super.setDataSource(dataSource);
-	}
-
-	@Override
-	@Reference(
-		target = administratorPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER,
-		unbind = "-"
-	)
-	public void setSessionFactory(SessionFactory sessionFactory) {
-		super.setSessionFactory(sessionFactory);
-	}
-
-	private BundleContext _bundleContext;
-
-	private static final String _SQL_SELECT_LOGEDINTABLEAUCLIENTIP =
-		"SELECT logedInTableauClientIp FROM LogedInTableauClientIp logedInTableauClientIp";
-
-	private static final String _SQL_SELECT_LOGEDINTABLEAUCLIENTIP_WHERE =
-		"SELECT logedInTableauClientIp FROM LogedInTableauClientIp logedInTableauClientIp WHERE ";
-
-	private static final String _SQL_COUNT_LOGEDINTABLEAUCLIENTIP =
-		"SELECT COUNT(logedInTableauClientIp) FROM LogedInTableauClientIp logedInTableauClientIp";
-
-	private static final String _SQL_COUNT_LOGEDINTABLEAUCLIENTIP_WHERE =
-		"SELECT COUNT(logedInTableauClientIp) FROM LogedInTableauClientIp logedInTableauClientIp WHERE ";
-
-	private static final String _ORDER_BY_ENTITY_ALIAS =
-		"logedInTableauClientIp.";
-
-	private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY =
-		"No LogedInTableauClientIp exists with the primary key ";
-
-	private static final String _NO_SUCH_ENTITY_WITH_KEY =
-		"No LogedInTableauClientIp exists with the key {";
-
-	private static final Log _log = LogFactoryUtil.getLog(
-		LogedInTableauClientIpPersistenceImpl.class);
-
-	private static final Set<String> _badColumnNames = SetUtil.fromArray(
-		new String[] {"clientIp", "tableauTicket", "accessCount"});
-
-	@Override
-	protected FinderCache getFinderCache() {
-		return dummyFinderCache;
-	}
-
-	private ServiceRegistration<ArgumentsResolver>
-		_argumentsResolverServiceRegistration;
-
-	private static class LogedInTableauClientIpModelArgumentsResolver
-		implements ArgumentsResolver {
-
-		@Override
-		public Object[] getArguments(
-			FinderPath finderPath, BaseModel<?> baseModel, boolean checkColumn,
-			boolean original) {
-
-			String[] columnNames = finderPath.getColumnNames();
-
-			if ((columnNames == null) || (columnNames.length == 0)) {
-				if (baseModel.isNew()) {
-					return FINDER_ARGS_EMPTY;
-				}
-
-				return null;
-			}
-
-			LogedInTableauClientIpModelImpl logedInTableauClientIpModelImpl =
-				(LogedInTableauClientIpModelImpl)baseModel;
-
-			long columnBitmask =
-				logedInTableauClientIpModelImpl.getColumnBitmask();
-
-			if (!checkColumn || (columnBitmask == 0)) {
-				return _getValue(
-					logedInTableauClientIpModelImpl, columnNames, original);
-			}
-
-			Long finderPathColumnBitmask = _finderPathColumnBitmasksCache.get(
-				finderPath);
-
-			if (finderPathColumnBitmask == null) {
-				finderPathColumnBitmask = 0L;
-
-				for (String columnName : columnNames) {
-					finderPathColumnBitmask |=
-						logedInTableauClientIpModelImpl.getColumnBitmask(
-							columnName);
-				}
-
-				_finderPathColumnBitmasksCache.put(
-					finderPath, finderPathColumnBitmask);
-			}
-
-			if ((columnBitmask & finderPathColumnBitmask) != 0) {
-				return _getValue(
-					logedInTableauClientIpModelImpl, columnNames, original);
-			}
-
-			return null;
-		}
-
-		@Override
-		public String getClassName() {
-			return LogedInTableauClientIpImpl.class.getName();
-		}
-
-		@Override
-		public String getTableName() {
-			return LogedInTableauClientIpTable.INSTANCE.getTableName();
-		}
-
-		private Object[] _getValue(
-			LogedInTableauClientIpModelImpl logedInTableauClientIpModelImpl,
-			String[] columnNames, boolean original) {
-
-			Object[] arguments = new Object[columnNames.length];
-
-			for (int i = 0; i < arguments.length; i++) {
-				String columnName = columnNames[i];
-
-				if (original) {
-					arguments[i] =
-						logedInTableauClientIpModelImpl.getColumnOriginalValue(
-							columnName);
-				}
-				else {
-					arguments[i] =
-						logedInTableauClientIpModelImpl.getColumnValue(
-							columnName);
-				}
-			}
-
-			return arguments;
-		}
-
-		private static Map<FinderPath, Long> _finderPathColumnBitmasksCache =
-			new ConcurrentHashMap<>();
-
-	}
-
+@Component(service = {LogedInTableauClientIpPersistence.class, BasePersistence.class})
+public class LogedInTableauClientIpPersistenceImpl extends BasePersistenceImpl<LogedInTableauClientIp> implements LogedInTableauClientIpPersistence
+{
+
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never modify or reference this class directly. Always use
+     * <code>LogedInTableauClientIpUtil</code> to access the loged in tableau client ip
+     * persistence. Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate
+     * this class.
+     */
+    public static final String FINDER_CLASS_NAME_ENTITY = LogedInTableauClientIpImpl.class.getName();
+    public static final String FINDER_CLASS_NAME_LIST_WITH_PAGINATION = FINDER_CLASS_NAME_ENTITY + ".List1";
+    public static final String FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION = FINDER_CLASS_NAME_ENTITY + ".List2";
+    private FinderPath _finderPathWithPaginationFindAll;
+    private FinderPath _finderPathWithoutPaginationFindAll;
+    private FinderPath _finderPathCountAll;
+    private FinderPath _finderPathFetchByClientIp;
+    private FinderPath _finderPathCountByClientIp;
+
+
+    /**
+     * Returns the loged in tableau client ip where clientIp = &#63; or throws a
+     * <code>NoSuchLogedInTableauClientIpException</code> if it could not be found.
+     *
+     * @param clientIp the client ip
+     * @return the matching loged in tableau client ip
+     * @throws NoSuchLogedInTableauClientIpException if a matching loged in tableau client
+     *             ip could not be found
+     */
+    @Override
+    public LogedInTableauClientIp findByClientIp(String clientIp) throws NoSuchLogedInTableauClientIpException
+    {
+        LogedInTableauClientIp logedInTableauClientIp = fetchByClientIp(clientIp);
+        if (logedInTableauClientIp == null)
+        {
+            StringBundler sb = new StringBundler(4);
+            sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+            sb.append("clientIp=");
+            sb.append(clientIp);
+            sb.append("}");
+            if (_log.isDebugEnabled())
+            {
+                _log.debug(sb.toString());
+            }
+            throw new NoSuchLogedInTableauClientIpException(sb.toString());
+        }
+        return logedInTableauClientIp;
+    }
+
+
+    /**
+     * Returns the loged in tableau client ip where clientIp = &#63; or returns
+     * <code>null</code> if it could not be found. Uses the finder cache.
+     *
+     * @param clientIp the client ip
+     * @return the matching loged in tableau client ip, or <code>null</code> if a matching
+     *         loged in tableau client ip could not be found
+     */
+    @Override
+    public LogedInTableauClientIp fetchByClientIp(String clientIp)
+    {
+        return fetchByClientIp(clientIp, true);
+    }
+
+
+    /**
+     * Returns the loged in tableau client ip where clientIp = &#63; or returns
+     * <code>null</code> if it could not be found, optionally using the finder cache.
+     *
+     * @param clientIp the client ip
+     * @param useFinderCache whether to use the finder cache
+     * @return the matching loged in tableau client ip, or <code>null</code> if a matching
+     *         loged in tableau client ip could not be found
+     */
+    @Override
+    public LogedInTableauClientIp fetchByClientIp(String clientIp, boolean useFinderCache)
+    {
+        clientIp = Objects.toString(clientIp, "");
+        Object[] finderArgs = null;
+        if (useFinderCache)
+        {
+            finderArgs = new Object[]{clientIp};
+        }
+        Object result = null;
+        if (useFinderCache)
+        {
+            result = dummyFinderCache.getResult(_finderPathFetchByClientIp, finderArgs);
+        }
+        if (result instanceof LogedInTableauClientIp)
+        {
+            LogedInTableauClientIp logedInTableauClientIp = (LogedInTableauClientIp) result;
+            if (!Objects.equals(clientIp, logedInTableauClientIp.getClientIp()))
+            {
+                result = null;
+            }
+        }
+        if (result == null)
+        {
+            StringBundler sb = new StringBundler(3);
+            sb.append(_SQL_SELECT_LOGEDINTABLEAUCLIENTIP_WHERE);
+            boolean bindClientIp = false;
+            if (clientIp.isEmpty())
+            {
+                sb.append(_FINDER_COLUMN_CLIENTIP_CLIENTIP_3);
+            }
+            else
+            {
+                bindClientIp = true;
+                sb.append(_FINDER_COLUMN_CLIENTIP_CLIENTIP_2);
+            }
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                if (bindClientIp)
+                {
+                    queryPos.add(clientIp);
+                }
+                List<LogedInTableauClientIp> list = query.list();
+                if (list.isEmpty())
+                {
+                    if (useFinderCache)
+                    {
+                        dummyFinderCache.putResult(_finderPathFetchByClientIp, finderArgs, list);
+                    }
+                }
+                else
+                {
+                    if (list.size() > 1)
+                    {
+                        Collections.sort(list, Collections.reverseOrder());
+                        if (_log.isWarnEnabled())
+                        {
+                            if (!useFinderCache)
+                            {
+                                finderArgs = new Object[]{clientIp};
+                            }
+                            _log.warn("LogedInTableauClientIpPersistenceImpl.fetchByClientIp(String, boolean) with parameters ("
+                                    + StringUtil.merge(finderArgs)
+                                    + ") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
+                        }
+                    }
+                    LogedInTableauClientIp logedInTableauClientIp = list.get(0);
+                    result = logedInTableauClientIp;
+                    cacheResult(logedInTableauClientIp);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        if (result instanceof List<?>)
+        {
+            return null;
+        }
+        else
+        {
+            return (LogedInTableauClientIp) result;
+        }
+    }
+
+
+    /**
+     * Removes the loged in tableau client ip where clientIp = &#63; from the database.
+     *
+     * @param clientIp the client ip
+     * @return the loged in tableau client ip that was removed
+     */
+    @Override
+    public LogedInTableauClientIp removeByClientIp(String clientIp) throws NoSuchLogedInTableauClientIpException
+    {
+        LogedInTableauClientIp logedInTableauClientIp = findByClientIp(clientIp);
+        return remove(logedInTableauClientIp);
+    }
+
+
+    /**
+     * Returns the number of loged in tableau client ips where clientIp = &#63;.
+     *
+     * @param clientIp the client ip
+     * @return the number of matching loged in tableau client ips
+     */
+    @Override
+    public int countByClientIp(String clientIp)
+    {
+        clientIp = Objects.toString(clientIp, "");
+        FinderPath finderPath = _finderPathCountByClientIp;
+        Object[] finderArgs = new Object[]{clientIp};
+        Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
+        if (count == null)
+        {
+            StringBundler sb = new StringBundler(2);
+            sb.append(_SQL_COUNT_LOGEDINTABLEAUCLIENTIP_WHERE);
+            boolean bindClientIp = false;
+            if (clientIp.isEmpty())
+            {
+                sb.append(_FINDER_COLUMN_CLIENTIP_CLIENTIP_3);
+            }
+            else
+            {
+                bindClientIp = true;
+                sb.append(_FINDER_COLUMN_CLIENTIP_CLIENTIP_2);
+            }
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                if (bindClientIp)
+                {
+                    queryPos.add(clientIp);
+                }
+                count = (Long) query.uniqueResult();
+                dummyFinderCache.putResult(finderPath, finderArgs, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+    private static final String _FINDER_COLUMN_CLIENTIP_CLIENTIP_2 = "logedInTableauClientIp.clientIp = ?";
+    private static final String _FINDER_COLUMN_CLIENTIP_CLIENTIP_3 = "(logedInTableauClientIp.clientIp IS NULL OR logedInTableauClientIp.clientIp = '')";
+
+
+    public LogedInTableauClientIpPersistenceImpl()
+    {
+        Map<String, String> dbColumnNames = new HashMap<String, String>();
+        dbColumnNames.put("clientIp", "ClientIp");
+        dbColumnNames.put("tableauTicket", "TableauTicket");
+        dbColumnNames.put("accessCount", "AccessCount");
+        setDBColumnNames(dbColumnNames);
+        setModelClass(LogedInTableauClientIp.class);
+        setModelImplClass(LogedInTableauClientIpImpl.class);
+        setModelPKClass(String.class);
+        setTable(LogedInTableauClientIpTable.INSTANCE);
+    }
+
+
+    /**
+     * Caches the loged in tableau client ip in the entity cache if it is enabled.
+     *
+     * @param logedInTableauClientIp the loged in tableau client ip
+     */
+    @Override
+    public void cacheResult(LogedInTableauClientIp logedInTableauClientIp)
+    {
+        dummyEntityCache.putResult(LogedInTableauClientIpImpl.class, logedInTableauClientIp.getPrimaryKey(), logedInTableauClientIp);
+        dummyFinderCache.putResult(_finderPathFetchByClientIp, new Object[]{logedInTableauClientIp.getClientIp()}, logedInTableauClientIp);
+    }
+
+
+    /**
+     * Caches the loged in tableau client ips in the entity cache if it is enabled.
+     *
+     * @param logedInTableauClientIps the loged in tableau client ips
+     */
+    @Override
+    public void cacheResult(List<LogedInTableauClientIp> logedInTableauClientIps)
+    {
+        for (LogedInTableauClientIp logedInTableauClientIp : logedInTableauClientIps)
+        {
+            if (dummyEntityCache.getResult(LogedInTableauClientIpImpl.class, logedInTableauClientIp.getPrimaryKey()) == null)
+            {
+                cacheResult(logedInTableauClientIp);
+            }
+        }
+    }
+
+
+    /**
+     * Clears the cache for all loged in tableau client ips.
+     *
+     * <p>
+     * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this
+     * method.
+     * </p>
+     */
+    @Override
+    public void clearCache()
+    {
+        dummyEntityCache.clearCache(LogedInTableauClientIpImpl.class);
+        dummyFinderCache.clearCache(LogedInTableauClientIpImpl.class);
+    }
+
+
+    /**
+     * Clears the cache for the loged in tableau client ip.
+     *
+     * <p>
+     * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this
+     * method.
+     * </p>
+     */
+    @Override
+    public void clearCache(LogedInTableauClientIp logedInTableauClientIp)
+    {
+        dummyEntityCache.removeResult(LogedInTableauClientIpImpl.class, logedInTableauClientIp);
+    }
+
+
+    @Override
+    public void clearCache(List<LogedInTableauClientIp> logedInTableauClientIps)
+    {
+        for (LogedInTableauClientIp logedInTableauClientIp : logedInTableauClientIps)
+        {
+            dummyEntityCache.removeResult(LogedInTableauClientIpImpl.class, logedInTableauClientIp);
+        }
+    }
+
+
+    @Override
+    public void clearCache(Set<Serializable> primaryKeys)
+    {
+        dummyFinderCache.clearCache(LogedInTableauClientIpImpl.class);
+        for (Serializable primaryKey : primaryKeys)
+        {
+            dummyEntityCache.removeResult(LogedInTableauClientIpImpl.class, primaryKey);
+        }
+    }
+
+
+    protected void cacheUniqueFindersCache(LogedInTableauClientIpModelImpl logedInTableauClientIpModelImpl)
+    {
+        Object[] args = new Object[]{logedInTableauClientIpModelImpl.getClientIp()};
+        dummyFinderCache.putResult(_finderPathCountByClientIp, args, Long.valueOf(1));
+        dummyFinderCache.putResult(_finderPathFetchByClientIp, args, logedInTableauClientIpModelImpl);
+    }
+
+
+    /**
+     * Creates a new loged in tableau client ip with the primary key. Does not add the
+     * loged in tableau client ip to the database.
+     *
+     * @param clientIp the primary key for the new loged in tableau client ip
+     * @return the new loged in tableau client ip
+     */
+    @Override
+    public LogedInTableauClientIp create(String clientIp)
+    {
+        LogedInTableauClientIp logedInTableauClientIp = new LogedInTableauClientIpImpl();
+        logedInTableauClientIp.setNew(true);
+        logedInTableauClientIp.setPrimaryKey(clientIp);
+        return logedInTableauClientIp;
+    }
+
+
+    /**
+     * Removes the loged in tableau client ip with the primary key from the database. Also
+     * notifies the appropriate model listeners.
+     *
+     * @param clientIp the primary key of the loged in tableau client ip
+     * @return the loged in tableau client ip that was removed
+     * @throws NoSuchLogedInTableauClientIpException if a loged in tableau client ip with
+     *             the primary key could not be found
+     */
+    @Override
+    public LogedInTableauClientIp remove(String clientIp) throws NoSuchLogedInTableauClientIpException
+    {
+        return remove((Serializable) clientIp);
+    }
+
+
+    /**
+     * Removes the loged in tableau client ip with the primary key from the database. Also
+     * notifies the appropriate model listeners.
+     *
+     * @param primaryKey the primary key of the loged in tableau client ip
+     * @return the loged in tableau client ip that was removed
+     * @throws NoSuchLogedInTableauClientIpException if a loged in tableau client ip with
+     *             the primary key could not be found
+     */
+    @Override
+    public LogedInTableauClientIp remove(Serializable primaryKey) throws NoSuchLogedInTableauClientIpException
+    {
+        Session session = null;
+        try
+        {
+            session = openSession();
+            LogedInTableauClientIp logedInTableauClientIp = (LogedInTableauClientIp) session.get(LogedInTableauClientIpImpl.class, primaryKey);
+            if (logedInTableauClientIp == null)
+            {
+                if (_log.isDebugEnabled())
+                {
+                    _log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+                }
+                throw new NoSuchLogedInTableauClientIpException(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+            }
+            return remove(logedInTableauClientIp);
+        }
+        catch (NoSuchLogedInTableauClientIpException noSuchEntityException)
+        {
+            throw noSuchEntityException;
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+    }
+
+
+    @Override
+    protected LogedInTableauClientIp removeImpl(LogedInTableauClientIp logedInTableauClientIp)
+    {
+        Session session = null;
+        try
+        {
+            session = openSession();
+            if (!session.contains(logedInTableauClientIp))
+            {
+                logedInTableauClientIp = (LogedInTableauClientIp) session.get(LogedInTableauClientIpImpl.class,
+                        logedInTableauClientIp.getPrimaryKeyObj());
+            }
+            if (logedInTableauClientIp != null)
+            {
+                session.delete(logedInTableauClientIp);
+            }
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+        if (logedInTableauClientIp != null)
+        {
+            clearCache(logedInTableauClientIp);
+        }
+        return logedInTableauClientIp;
+    }
+
+
+    @Override
+    public LogedInTableauClientIp updateImpl(LogedInTableauClientIp logedInTableauClientIp)
+    {
+        boolean isNew = logedInTableauClientIp.isNew();
+        if (!(logedInTableauClientIp instanceof LogedInTableauClientIpModelImpl))
+        {
+            InvocationHandler invocationHandler = null;
+            if (ProxyUtil.isProxyClass(logedInTableauClientIp.getClass()))
+            {
+                invocationHandler = ProxyUtil.getInvocationHandler(logedInTableauClientIp);
+                throw new IllegalArgumentException("Implement ModelWrapper in logedInTableauClientIp proxy " + invocationHandler.getClass());
+            }
+            throw new IllegalArgumentException(
+                    "Implement ModelWrapper in custom LogedInTableauClientIp implementation " + logedInTableauClientIp.getClass());
+        }
+        LogedInTableauClientIpModelImpl logedInTableauClientIpModelImpl = (LogedInTableauClientIpModelImpl) logedInTableauClientIp;
+        Session session = null;
+        try
+        {
+            session = openSession();
+            if (isNew)
+            {
+                session.save(logedInTableauClientIp);
+            }
+            else
+            {
+                logedInTableauClientIp = (LogedInTableauClientIp) session.merge(logedInTableauClientIp);
+            }
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+        dummyEntityCache.putResult(LogedInTableauClientIpImpl.class, logedInTableauClientIpModelImpl, false, true);
+        cacheUniqueFindersCache(logedInTableauClientIpModelImpl);
+        if (isNew)
+        {
+            logedInTableauClientIp.setNew(false);
+        }
+        logedInTableauClientIp.resetOriginalValues();
+        return logedInTableauClientIp;
+    }
+
+
+    /**
+     * Returns the loged in tableau client ip with the primary key or throws a
+     * <code>com.liferay.portal.kernel.exception.NoSuchModelException</code> if it could
+     * not be found.
+     *
+     * @param primaryKey the primary key of the loged in tableau client ip
+     * @return the loged in tableau client ip
+     * @throws NoSuchLogedInTableauClientIpException if a loged in tableau client ip with
+     *             the primary key could not be found
+     */
+    @Override
+    public LogedInTableauClientIp findByPrimaryKey(Serializable primaryKey) throws NoSuchLogedInTableauClientIpException
+    {
+        LogedInTableauClientIp logedInTableauClientIp = fetchByPrimaryKey(primaryKey);
+        if (logedInTableauClientIp == null)
+        {
+            if (_log.isDebugEnabled())
+            {
+                _log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+            }
+            throw new NoSuchLogedInTableauClientIpException(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+        }
+        return logedInTableauClientIp;
+    }
+
+
+    /**
+     * Returns the loged in tableau client ip with the primary key or throws a
+     * <code>NoSuchLogedInTableauClientIpException</code> if it could not be found.
+     *
+     * @param clientIp the primary key of the loged in tableau client ip
+     * @return the loged in tableau client ip
+     * @throws NoSuchLogedInTableauClientIpException if a loged in tableau client ip with
+     *             the primary key could not be found
+     */
+    @Override
+    public LogedInTableauClientIp findByPrimaryKey(String clientIp) throws NoSuchLogedInTableauClientIpException
+    {
+        return findByPrimaryKey((Serializable) clientIp);
+    }
+
+
+    /**
+     * Returns the loged in tableau client ip with the primary key or returns
+     * <code>null</code> if it could not be found.
+     *
+     * @param clientIp the primary key of the loged in tableau client ip
+     * @return the loged in tableau client ip, or <code>null</code> if a loged in tableau
+     *         client ip with the primary key could not be found
+     */
+    @Override
+    public LogedInTableauClientIp fetchByPrimaryKey(String clientIp)
+    {
+        return fetchByPrimaryKey((Serializable) clientIp);
+    }
+
+
+    /**
+     * Returns all the loged in tableau client ips.
+     *
+     * @return the loged in tableau client ips
+     */
+    @Override
+    public List<LogedInTableauClientIp> findAll()
+    {
+        return findAll(QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+    }
+
+
+    /**
+     * Returns a range of all the loged in tableau client ips.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>LogedInTableauClientIpModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of loged in tableau client ips
+     * @param end the upper bound of the range of loged in tableau client ips (not
+     *            inclusive)
+     * @return the range of loged in tableau client ips
+     */
+    @Override
+    public List<LogedInTableauClientIp> findAll(int start, int end)
+    {
+        return findAll(start, end, null);
+    }
+
+
+    /**
+     * Returns an ordered range of all the loged in tableau client ips.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>LogedInTableauClientIpModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of loged in tableau client ips
+     * @param end the upper bound of the range of loged in tableau client ips (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of loged in tableau client ips
+     */
+    @Override
+    public List<LogedInTableauClientIp> findAll(int start, int end, OrderByComparator<LogedInTableauClientIp> orderByComparator)
+    {
+        return findAll(start, end, orderByComparator, true);
+    }
+
+
+    /**
+     * Returns an ordered range of all the loged in tableau client ips.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>LogedInTableauClientIpModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of loged in tableau client ips
+     * @param end the upper bound of the range of loged in tableau client ips (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of loged in tableau client ips
+     */
+    @Override
+    public List<LogedInTableauClientIp> findAll(int start, int end, OrderByComparator<LogedInTableauClientIp> orderByComparator,
+            boolean useFinderCache)
+    {
+        FinderPath finderPath = null;
+        Object[] finderArgs = null;
+        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
+        {
+            if (useFinderCache)
+            {
+                finderPath = _finderPathWithoutPaginationFindAll;
+                finderArgs = FINDER_ARGS_EMPTY;
+            }
+        }
+        else if (useFinderCache)
+        {
+            finderPath = _finderPathWithPaginationFindAll;
+            finderArgs = new Object[]{start, end, orderByComparator};
+        }
+        List<LogedInTableauClientIp> list = null;
+        if (useFinderCache)
+        {
+            list = (List<LogedInTableauClientIp>) dummyFinderCache.getResult(finderPath, finderArgs);
+        }
+        if (list == null)
+        {
+            StringBundler sb = null;
+            String sql = null;
+            if (orderByComparator != null)
+            {
+                sb = new StringBundler(2 + (orderByComparator.getOrderByFields().length * 2));
+                sb.append(_SQL_SELECT_LOGEDINTABLEAUCLIENTIP);
+                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+                sql = sb.toString();
+            }
+            else
+            {
+                sql = _SQL_SELECT_LOGEDINTABLEAUCLIENTIP;
+                sql = sql.concat(LogedInTableauClientIpModelImpl.ORDER_BY_JPQL);
+            }
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                list = (List<LogedInTableauClientIp>) QueryUtil.list(query, getDialect(), start, end);
+                cacheResult(list);
+                if (useFinderCache)
+                {
+                    dummyFinderCache.putResult(finderPath, finderArgs, list);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return list;
+    }
+
+
+    /**
+     * Removes all the loged in tableau client ips from the database.
+     *
+     */
+    @Override
+    public void removeAll()
+    {
+        for (LogedInTableauClientIp logedInTableauClientIp : findAll())
+        {
+            remove(logedInTableauClientIp);
+        }
+    }
+
+
+    /**
+     * Returns the number of loged in tableau client ips.
+     *
+     * @return the number of loged in tableau client ips
+     */
+    @Override
+    public int countAll()
+    {
+        Long count = (Long) dummyFinderCache.getResult(_finderPathCountAll, FINDER_ARGS_EMPTY);
+        if (count == null)
+        {
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(_SQL_COUNT_LOGEDINTABLEAUCLIENTIP);
+                count = (Long) query.uniqueResult();
+                dummyFinderCache.putResult(_finderPathCountAll, FINDER_ARGS_EMPTY, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+
+    @Override
+    public Set<String> getBadColumnNames()
+    {
+        return _badColumnNames;
+    }
+
+
+    @Override
+    protected EntityCache getEntityCache()
+    {
+        return dummyEntityCache;
+    }
+
+
+    @Override
+    protected String getPKDBName()
+    {
+        return "ClientIp";
+    }
+
+
+    @Override
+    protected String getSelectSQL()
+    {
+        return _SQL_SELECT_LOGEDINTABLEAUCLIENTIP;
+    }
+
+
+    @Override
+    protected Map<String, Integer> getTableColumnsMap()
+    {
+        return LogedInTableauClientIpModelImpl.TABLE_COLUMNS_MAP;
+    }
+
+
+    /**
+     * Initializes the loged in tableau client ip persistence.
+     */
+    @Activate
+    public void activate(BundleContext bundleContext)
+    {
+        _bundleContext = bundleContext;
+        _argumentsResolverServiceRegistration = _bundleContext.registerService(ArgumentsResolver.class,
+                new LogedInTableauClientIpModelArgumentsResolver(), new HashMapDictionary<>());
+        _finderPathWithPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findAll", new String[0], new String[0], true);
+        _finderPathWithoutPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0], new String[0],
+                true);
+        _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
+        _finderPathFetchByClientIp = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchByClientIp", new String[]{String.class.getName()},
+                new String[]{"ClientIp"}, true);
+        _finderPathCountByClientIp = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByClientIp",
+                new String[]{String.class.getName()}, new String[]{"ClientIp"}, false);
+    }
+
+
+    @Deactivate
+    public void deactivate()
+    {
+        dummyEntityCache.removeCache(LogedInTableauClientIpImpl.class.getName());
+        _argumentsResolverServiceRegistration.unregister();
+    }
+
+
+    @Override
+    @Reference(target = administratorPersistenceConstants.SERVICE_CONFIGURATION_FILTER, unbind = "-")
+    public void setConfiguration(Configuration configuration)
+    {
+    }
+
+
+    @Override
+    @Reference(target = administratorPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER, unbind = "-")
+    public void setDataSource(DataSource dataSource)
+    {
+        super.setDataSource(dataSource);
+    }
+
+
+    @Override
+    @Reference(target = administratorPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER, unbind = "-")
+    public void setSessionFactory(SessionFactory sessionFactory)
+    {
+        super.setSessionFactory(sessionFactory);
+    }
+
+    private BundleContext _bundleContext;
+    private static final String _SQL_SELECT_LOGEDINTABLEAUCLIENTIP = "SELECT logedInTableauClientIp FROM LogedInTableauClientIp logedInTableauClientIp";
+    private static final String _SQL_SELECT_LOGEDINTABLEAUCLIENTIP_WHERE = "SELECT logedInTableauClientIp FROM LogedInTableauClientIp logedInTableauClientIp WHERE ";
+    private static final String _SQL_COUNT_LOGEDINTABLEAUCLIENTIP = "SELECT COUNT(logedInTableauClientIp) FROM LogedInTableauClientIp logedInTableauClientIp";
+    private static final String _SQL_COUNT_LOGEDINTABLEAUCLIENTIP_WHERE = "SELECT COUNT(logedInTableauClientIp) FROM LogedInTableauClientIp logedInTableauClientIp WHERE ";
+    private static final String _ORDER_BY_ENTITY_ALIAS = "logedInTableauClientIp.";
+    private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY = "No LogedInTableauClientIp exists with the primary key ";
+    private static final String _NO_SUCH_ENTITY_WITH_KEY = "No LogedInTableauClientIp exists with the key {";
+    private static final Log _log = LogFactoryUtil.getLog(LogedInTableauClientIpPersistenceImpl.class);
+    private static final Set<String> _badColumnNames = SetUtil.fromArray(new String[]{"clientIp", "tableauTicket", "accessCount"});
+
+
+    @Override
+    protected FinderCache getFinderCache()
+    {
+        return dummyFinderCache;
+    }
+
+    private ServiceRegistration<ArgumentsResolver> _argumentsResolverServiceRegistration;
+
+    private static class LogedInTableauClientIpModelArgumentsResolver implements ArgumentsResolver
+    {
+
+        @Override
+        public Object[] getArguments(FinderPath finderPath, BaseModel<?> baseModel, boolean checkColumn, boolean original)
+        {
+            String[] columnNames = finderPath.getColumnNames();
+            if ((columnNames == null) || (columnNames.length == 0))
+            {
+                if (baseModel.isNew())
+                {
+                    return FINDER_ARGS_EMPTY;
+                }
+                return null;
+            }
+            LogedInTableauClientIpModelImpl logedInTableauClientIpModelImpl = (LogedInTableauClientIpModelImpl) baseModel;
+            long columnBitmask = logedInTableauClientIpModelImpl.getColumnBitmask();
+            if (!checkColumn || (columnBitmask == 0))
+            {
+                return _getValue(logedInTableauClientIpModelImpl, columnNames, original);
+            }
+            Long finderPathColumnBitmask = _finderPathColumnBitmasksCache.get(finderPath);
+            if (finderPathColumnBitmask == null)
+            {
+                finderPathColumnBitmask = 0L;
+                for (String columnName : columnNames)
+                {
+                    finderPathColumnBitmask |= logedInTableauClientIpModelImpl.getColumnBitmask(columnName);
+                }
+                _finderPathColumnBitmasksCache.put(finderPath, finderPathColumnBitmask);
+            }
+            if ((columnBitmask & finderPathColumnBitmask) != 0)
+            {
+                return _getValue(logedInTableauClientIpModelImpl, columnNames, original);
+            }
+            return null;
+        }
+
+
+        @Override
+        public String getClassName()
+        {
+            return LogedInTableauClientIpImpl.class.getName();
+        }
+
+
+        @Override
+        public String getTableName()
+        {
+            return LogedInTableauClientIpTable.INSTANCE.getTableName();
+        }
+
+
+        private Object[] _getValue(LogedInTableauClientIpModelImpl logedInTableauClientIpModelImpl, String[] columnNames, boolean original)
+        {
+            Object[] arguments = new Object[columnNames.length];
+            for (int i = 0; i < arguments.length; i++)
+            {
+                String columnName = columnNames[i];
+                if (original)
+                {
+                    arguments[i] = logedInTableauClientIpModelImpl.getColumnOriginalValue(columnName);
+                }
+                else
+                {
+                    arguments[i] = logedInTableauClientIpModelImpl.getColumnValue(columnName);
+                }
+            }
+            return arguments;
+        }
+
+        private static Map<FinderPath, Long> _finderPathColumnBitmasksCache = new ConcurrentHashMap<>();
+    }
 }

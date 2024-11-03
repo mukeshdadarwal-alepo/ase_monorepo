@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.administrator.processor.list;
 
 import com.alepo.se.administrator.conf.ConfUtil;
@@ -9,7 +6,7 @@ import com.alepo.se.administrator.custom.exception.NoRecordFoundException;
 import com.alepo.se.administrator.custom.exception.QueryNotFoundException;
 import com.alepo.se.administrator.datatable.list.DatatableUtil;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
-import com.alepo.se.administrator.specs.QueryContext;
+import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.administrator.utils.CommonUtils;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.utils.constants.StringPoolExt;
@@ -17,17 +14,20 @@ import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.alepo.se.workflow.utils.AjaxHelper;
+import com.alepo.se.workflow.utils.DateParserHelper;
 import com.alepo.se.workflow.utils.SQLQueryPlaceHolderUtil;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
-import com.alepo.se.workflow.utils.context.QueryContextImpl;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.dao.db.DBManagerUtil;
 import com.liferay.portal.kernel.dao.db.DBType;
 import com.liferay.portal.kernel.exception.SystemException;
-import com.liferay.portal.kernel.json.JSONException;
 import com.liferay.portal.kernel.util.GetterUtil;
 
+import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
@@ -36,49 +36,71 @@ import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
 import org.springframework.util.LinkedCaseInsensitiveMap;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class SqlTableProcessor processes and executes the Sql table queries from either
- * system or database.
+ * The SqlTableProcessor class is an abstract class that extends RequestProcessorAbstract,
+ * providing a framework for processing SQL table-related requests.
+ *
+ * This class is designed to be subclassed by specific SQL table processors which
+ * implement the abstract methods to handle various types of SQL operations such as
+ * insert, update, delete, and query. It provides common functionalities and structures
+ * that are shared across different SQL table processors.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public abstract class SqlTableProcessor extends RequestProcessorAbstract
 {
 
-    /** The Constant REQUEST. */
     protected final static String REQUEST = "request";
-    /** The Constant RESPONSE. */
     protected final static String RESPONSE = "response";
-    /** The Constant WITHOUTWHERE. */
     protected final static String WITHOUTWHERE = "isWithoutWhere";
-    /** The _request map. */
     protected Map<String, TableData> _requestMap = null;
-    /** The _response map. */
     protected Map<String, String> _responseMap = null;
-    /** The _without where allowed. */
     boolean _withoutWhereAllowed = false;
-    /** The _query. */
     private String _query;
-    /** The ipstring. */
     private static String IPSTRING = "[ip]";
-    /** The SERIAL_NUMBER_STRING_LIST */
+    private List<String> filterParameters;
+    /**
+     * A static list of strings representing the range of serial numbers. This list is
+     * used to define the starting and ending serial number fields that are commonly used
+     * in SQL table operations involving inventory or batch processing.
+     *
+     * @AIGeneratedComment.
+     */
     private static List<String> SERIAL_NUMBER_STRING_LIST = new ArrayList<String>(Arrays.asList("SERIALNUMBERFROM", "SERIALNUMBERTO"));
+    /**
+     * A list of strict input operations that the SqlTableProcessor will enforce. This
+     * list is used to hold operation names that need to be strictly checked during
+     * processing, ensuring that only valid operations are performed on the SQL table.
+     *
+     * @AIGeneratedComment.
+     */
     //
     private List<String> strictInputOperationList = new ArrayList<>();
 
 
     /**
-     * Instantiates a new Sql table processor.
+     * Constructs a SqlTableProcessor with the specified property name and a flag to check
+     * conditions. This constructor initializes the processor with the property name
+     * provided, which is typically used to reference a specific SQL table configuration.
+     * The check flag indicates whether certain conditions should be verified during
+     * processing.
      *
-     * @param propertyName the property name
-     * @param check the check
-     * @throws AlepoCustomException the alepo custom exception
+     * @param propertyName The name of the property to be used in the processor.
+     * @param check A boolean flag indicating whether to perform additional checks.
+     * @throws AlepoCustomException if any custom exception occurs during the
+     *             initialization process.
+     *
+     * @AIGeneratedComment.
      */
     protected SqlTableProcessor(String propertyName, boolean check) throws AlepoCustomException
     {
@@ -87,10 +109,14 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Instantiates a new Sql table processor.
-     * 
-     * @param propertyName the property name
-     * @throws Exception the exception
+     * Constructs a new SqlTableProcessor instance using the provided propertyName. The
+     * propertyName is used to configure and initialize the processor with specific
+     * settings required for SQL table processing.
+     *
+     * @param propertyName The name of the property used to configure the processor.
+     * @throws Exception if there is an error during the initialization of the processor.
+     *
+     * @AIGeneratedComment.
      */
     public SqlTableProcessor(String propertyName) throws Exception
     {
@@ -99,10 +125,14 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Returns the request map.
-     * 
-     * @return the request map
-     * @throws Exception the exception
+     * Retrieves a map that represents the structure and data of a request. This method is
+     * used to obtain a predefined map that can be populated with data to form the request
+     * to a database or service.
+     *
+     * @return A map representing the structure of a request.
+     * @throws Exception if there is an error in retrieving the request map.
+     *
+     * @AIGeneratedComment.
      */
     protected Map<String, TableData> getRequestMap() throws Exception
     {
@@ -131,10 +161,14 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Returns the response map.
-     * 
-     * @return the responset map
-     * @throws Exception the exception
+     * Retrieves a map that represents the structure and data of a response. This method
+     * is used to obtain a predefined map that can be populated with data to form the
+     * response to a client or service request.
+     *
+     * @return A map representing the structure of a response.
+     * @throws Exception if there is an error in retrieving the response map.
+     *
+     * @AIGeneratedComment.
      */
     protected Map<String, String> getResponsetMap() throws Exception
     {
@@ -166,13 +200,18 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Processes the query.
-     * 
-     * @param inputMap the input map
-     * @return the string
-     * @throws Exception the exception
+     * Constructs an SQL query based on the inputMap containing query parameters. This
+     * method interprets the inputMap to build a query string that includes WHERE
+     * conditions, ordering, and other SQL clauses as necessary.
+     *
+     * @param inputMap A map containing key-value pairs representing various query
+     *            parameters and values.
+     * @return The constructed SQL query string.
+     * @throws AlepoCustomException if there is an error in constructing the query.
+     *
+     * @AIGeneratedComment.
      */
-    protected String processQuery(Map<String, String> inputMap) throws Exception
+    protected String processQuery(Map<String, String> inputMap) throws AlepoCustomException
     {
         String resultQuery = SqlQueriesUtil.getInstance().getQuery(_query);
         logger_.debug("============ QID : " + _query + " Query : " + resultQuery);
@@ -230,10 +269,16 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Returns the maximum fetch size.
-     * 
-     * @param inputMap the input map
-     * @return the max fetch size
+     * Determines the maximum fetch size for a database query based on the input
+     * parameters provided in the inputMap. This method interprets the inputMap to extract
+     * parameters that dictate the number of records to be fetched from the database.
+     *
+     * @param inputMap A map containing key-value pairs where keys may include parameters
+     *            related to fetch size.
+     * @return The maximum number of records to fetch as determined by the inputMap
+     *         parameters.
+     *
+     * @AIGeneratedComment.
      */
     protected int getMaxFetchSize(Map<String, String> inputMap)
     {
@@ -268,13 +313,20 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Processes the response.
-     * 
-     * @param inputMapTemp the input map temp
-     * @return the delegate response
+     * Processes the inputMapTemp to generate a DelegateResponse containing the results of
+     * the SQL query execution. This method orchestrates various steps such as parsing the
+     * input map, constructing the query, executing it, and packaging the results.
+     *
+     * @param inputMapTemp A map containing the input parameters required to construct and
+     *            execute the SQL query.
+     * @return A DelegateResponse object containing the results of the query execution.
+     * @throws QueryNotFoundException if the query constructed from the inputMapTemp is
+     *             not found.
+     *
+     * @AIGeneratedComment.
      */
     @SuppressWarnings({"unchecked", "rawtypes"})
-    public DelegateResponse process(Map<String, Object> inputMapTemp)
+    public DelegateResponse process(Map<String, Object> inputMapTemp) throws QueryNotFoundException
     {
         DelegateResponse delegateResponse = new DelegateResponse();
         try
@@ -308,8 +360,8 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
                 if (item instanceof String)
                 {
                     String processedValue = processValue(responseParameters[0], item);
-                    String prccessedKey = processKey(responseParameters[0]);
-                    tempMap.put(prccessedKey, processedValue);
+                    String processedKey = processKey(responseParameters[0]);
+                    tempMap.put(processedKey, processedValue);
                 }
                 else
                 {
@@ -318,8 +370,8 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
                     for (Object value : values)
                     {
                         String processedValue = processValue(responseParameters[j], value);
-                        String prccessedKey = processKey(responseParameters[j]);
-                        tempMap.put(prccessedKey, processedValue);
+                        String processedKey = processKey(responseParameters[j]);
+                        tempMap.put(processedKey, processedValue);
                         j++;
                     }
                 }
@@ -332,12 +384,6 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
             logger_.trace("{ responseMap: " + responseMap + " }");
             delegateResponse.setStatusKey(operation, BasicErrorCodes.KEY_SUCCESS);
         }
-        catch (JSONException jSONException)
-        {
-            logger_.error(jSONException.getMessage());
-            logger_.debug(jSONException);
-            delegateResponse.setStatusKey(operation, BasicErrorCodes.KEY_UNABLE_TO_EXECUTE_QUERY);
-        }
         catch (NoRecordFoundException noRecordFoundException)
         {
             logger_.error("No records found " + noRecordFoundException.getMessage());
@@ -349,19 +395,28 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
             logger_.debug(alepoCustomException.getCause());
             delegateResponse.setStatus(alepoCustomException);
         }
-        catch (Throwable th)
+        catch (RuntimeException th)
         {
-            logger_.error(th);
-            if (logger_.isDebugEnabled())
-            {
-                th.printStackTrace();
-            }
+            logger_.error(" Error occurred while processing the request:" + th.getMessage());
             delegateResponse.setStatusKey(operation, BasicErrorCodes.KEY_UNABLE_TO_EXECUTE_QUERY, th.getMessage());
         }
         return delegateResponse;
     }
 
 
+    /**
+     * Updates the delegateResponse with the total number of records matched by the
+     * resultQuery. This method is typically used to provide additional metadata about the
+     * results of a query, such as the total number of records available for pagination.
+     *
+     * @param delegateResponse The response object to be updated with the total records
+     *            count.
+     * @param resultQuery The SQL query used to determine the total number of matched
+     *            records.
+     * @param totalRecords The total number of records to set in the delegateResponse.
+     *
+     * @AIGeneratedComment.
+     */
     private void getTotalMatchedRecordsCount(DelegateResponse delegateResponse, String resultQuery, long totalRecords)
     {
         boolean returnTotalRecordsCount = GetterUtil.getBoolean(ConfUtil.get("returnTotalRecordsCount"), true);
@@ -369,7 +424,7 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
         {
             try
             {
-                delegateResponse.setValue("totalRecords", DatatableUtil.getTotalRecordsCount(_query, resultQuery));
+                delegateResponse.setValue("totalRecords", getTotalRecordsCount(resultQuery));
             }
             catch (SystemException | QueryNotFoundException e)
             {
@@ -379,21 +434,56 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
     }
 
 
-    private List<Object> getItems(String resultQuery, int startIndex, int maxCount) throws SystemException, QueryNotFoundException
+    /**
+     * Retrieves the total number of records based on the provided result query.
+     *
+     * @param resultQuery the SQL query to retrieve the count of records.
+     * @return the total number of records.
+     * @throws SystemException if a system exception occurred.
+     * @throws QueryNotFoundException if the query was not found.
+     */
+    private long getTotalRecordsCount(String resultQuery) throws SystemException, QueryNotFoundException
     {
-        QueryContext queryContext = new QueryContextImpl(_query);
-        queryContext.setCustomQuery(resultQuery);
-        queryContext.setStartCount(startIndex);
-        queryContext.setMaxCount(maxCount);
-        return CustomQueryLocalServiceUtil.queryResultSet(queryContext);
+        List<Object> countQueryResult = CustomQueryLocalServiceUtil.queryResultSet(DatatableUtil.getCountQuery(resultQuery),
+                filterParameters.toArray(new String[0]), null, null, 0, 1);
+        return countQueryResult.isEmpty() ? 0 : ((Number) countQueryResult.get(0)).longValue();
     }
 
 
     /**
-     * Processes the key.
-     * 
-     * @param key the key
-     * @return the string
+     * Retrieves a list of items from the database based on the resultQuery, starting at
+     * the specified index and up to the maxCount. This method is used to paginate through
+     * results of a database query.
+     *
+     * @param resultQuery The SQL query used to retrieve the items.
+     * @param startIndex The starting index for pagination.
+     * @param maxCount The maximum number of items to retrieve.
+     * @return A list of objects representing the items retrieved from the database.
+     * @throws SystemException if there is a system-level error during the database
+     *             access.
+     * @throws QueryNotFoundException if the resultQuery is not found or invalid.
+     *
+     * @AIGeneratedComment.
+     */
+    private List<Object> getItems(String resultQuery, int startIndex, int maxCount) throws SystemException, QueryNotFoundException
+    {
+        // Execute the parameterized query with filters
+        logger_.info("filterParameters: " + filterParameters.toString());
+        List<Object> items = CustomQueryLocalServiceUtil.queryResultSet(resultQuery, filterParameters.toArray(new String[0]), null, null, startIndex,
+                maxCount);
+        return items;
+    }
+
+
+    /**
+     * Processes a given key to ensure it is properly formatted for use in an SQL query.
+     * This may involve sanitizing the key to prevent SQL injection or formatting it to
+     * adhere to SQL syntax standards.
+     *
+     * @param key The key to be processed for SQL query usage.
+     * @return The processed key suitable for inclusion in an SQL query.
+     *
+     * @AIGeneratedComment.
      */
     protected String processKey(String key)
     {
@@ -402,23 +492,31 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Reads the configuration and gets the queries from file system/database.
-     * 
-     * @param query the query
-     * @param inputMap the input map
-     * @return the string
-     * @throws Exception the exception
+     * Appends a WHERE clause to a given SQL query based on the key-value pairs provided
+     * in the inputMap. The method constructs the WHERE clause by iterating over the
+     * inputMap and appending each key-value pair as a condition. If the inputMap is
+     * empty, the original query is returned unmodified.
+     *
+     * @param query The base SQL query to which the WHERE clause should be appended.
+     * @param inputMap A map containing key-value pairs representing column names and
+     *            their corresponding filter values.
+     * @return The modified SQL query with the WHERE clause appended.
+     * @throws AlepoCustomException if there is an issue constructing the WHERE clause.
+     *
+     * @AIGeneratedComment.
      */
-    protected String appendWhereClause(String query, Map<String, String> inputMap) throws Exception
+    protected String appendWhereClause(String query, Map<String, String> inputMap) throws AlepoCustomException
     {
+        List<String> filterParametersList = new ArrayList<>();
         if (!_withoutWhereAllowed && (_requestMap == null || _requestMap.isEmpty()))
         {
             logger_.debug("no criteria to add to where clause");
             throw new AlepoCustomException(operation, BasicErrorCodes.KEY_MANDATORY_PARAMETER_MISSING, _requestMap.keySet().toString());
         }
-        String whereClause = "";
+        StringBuilder whereClause = new StringBuilder();
         removeGenericNotRequiredColumn(inputMap);
-        for (Entry<String, String> inputEntry : inputMap.entrySet())
+        validateDateRangeRestriction(operation, _requestMap, inputMap);
+        for (Entry<String, TableData> inputEntry : _requestMap.entrySet())
         {
             if (strictInputOperationList.contains(operation) && !_requestMap.containsKey(inputEntry.getKey()))
             {
@@ -428,94 +526,145 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
             }
             else
             {
-                TableData columnData = _requestMap.get(inputEntry.getKey());
-                if (columnData == null)
+                if (inputMap.containsKey(inputEntry.getKey()))
                 {
-                    continue;
-                }
-                String actualValue = inputEntry.getValue();
-                if (columnData.getCondition().equals("like"))
-                {
-                    whereClause = whereClause + " AND " + columnData.getColumnName() + " like '%" + actualValue + "%' ";
-                }
-                else
-                {
-                    if (columnData.getColumnName().contains("[d]"))
+                    TableData columnData = inputEntry.getValue();
+                    if (columnData == null)
                     {
-                        logger_.trace("date element appending to_date , as db detected is oracle");
-                        try
-                        {
-                            if (columnData.getCondition().equalsIgnoreCase("le") && actualValue.split(StringPoolExt.SPACE).length == 1)
-                            {
-                                actualValue = actualValue + " 23:59:59";
-                            }
-                            actualValue = AjaxHelper.getDbDateFormat(actualValue);
-                        }
-                        catch (AlepoCustomException e1)
-                        {
-                            throw new AlepoCustomException(e1.getOperation(), e1.getErrorKey(), e1,
-                                    inputEntry.getKey().replaceAll("\\[[a-z]*\\]", ""));
-                        }
-                        whereClause = whereClause + "and " + columnData.getColumnName().replace("[d]", "") + " "
-                                + AjaxHelper.getSQLOperator(columnData.getCondition()) + " " + actualValue + " ";
+                        continue;
                     }
-                    else if (columnData.getColumnName().contains(IPSTRING))
+                    String columnName = columnData.getColumnName();
+                    String columnCondition = columnData.getCondition();
+                    String actualValue = inputMap.get(inputEntry.getKey());
+                    if (columnCondition.equals("like"))
                     {
-                        logger_.trace("got ip in request ip=" + actualValue + ", converting it to integer="
-                                + CommonUtils.getInstance().convertIpIntoLong(actualValue));
-                        whereClause = whereClause + "and " + columnData.getColumnName().replace(IPSTRING, "") + " "
-                                + AjaxHelper.getSQLOperator(columnData.getCondition()) + " '"
-                                + CommonUtils.getInstance().convertIpIntoLong(actualValue) + "' ";
+                        whereClause.append(" AND ").append(columnName).append(" like ?");
+                        filterParametersList.add("%" + actualValue + "%");
                     }
                     else
                     {
-                        if (AjaxHelper.getSQLOperator(columnData.getCondition()).equals("in"))
+                        if (columnName.contains("[d]"))
                         {
-                            if (actualValue.contains(","))
+                            logger_.trace("date element appending to_date ");
+                            String dateFunction = StringPool.BLANK;
+                            if (DBManagerUtil.getDB().getDBType() == DBType.MARIADB)
                             {
-                                actualValue = actualValue.replaceAll(StringPool.SPACE, StringPool.BLANK).replaceAll(StringPool.COMMA, "','");
+                                dateFunction = " STR_TO_DATE(?, '%Y-%m-%d %H:%i:%s')";
                             }
-                            if (StringUtils.isEmpty(actualValue))
+                            else if (DBManagerUtil.getDB().getDBType() == DBType.ORACLE || DBManagerUtil.getDB().getDBType() == DBType.POSTGRESQL)
                             {
-                                continue;
+                                dateFunction = " TO_DATE(?, 'YYYY-MM-dd HH24:MI:SS')";
                             }
-                            whereClause = whereClause + "and " + columnData.getColumnName() + " "
-                                    + AjaxHelper.getSQLOperator(columnData.getCondition()) + "( '" + actualValue + "' )";
+                            else
+                            {
+                                logger_.error("Database Type: " + DBManagerUtil.getDB().getDBType().getName() + " Not Supported");
+                            }
+                            whereClause.append(" AND ").append(columnName.replace("[d]", "")).append(" ")
+                                    .append(AjaxHelper.getSQLOperator(columnCondition)).append(dateFunction);
+                            filterParametersList.add(new SimpleDateFormat(AjaxHelper.DATABASE_DATE_FORMAT)
+                                    .format(DateParserHelper.getInstance().parseDate(actualValue, columnCondition, inputEntry.getKey())));
                         }
-                        else if (SERIAL_NUMBER_STRING_LIST.contains(inputEntry.getKey().toUpperCase()))
+                        else if (columnName.contains(IPSTRING))
                         {
-                            String modifiedvalue = "cast(" + actualValue + " as int)";
-                            whereClause = whereClause + "and " + columnData.getColumnName() + " "
-                                    + AjaxHelper.getSQLOperator(columnData.getCondition()) + modifiedvalue + " ";
+                            logger_.trace("got ip in request ip=" + actualValue + ", converting it to integer="
+                                    + CommonUtils.getInstance().convertIpIntoLong(actualValue));
+                            whereClause.append(" AND ").append(columnName.replace(IPSTRING, "")).append(" ")
+                                    .append(AjaxHelper.getSQLOperator(columnCondition)).append(" ?");
+                            filterParametersList.add(String.valueOf(CommonUtils.getInstance().convertIpIntoLong(actualValue)));
                         }
                         else
                         {
-                            whereClause = whereClause + "and " + columnData.getColumnName() + " "
-                                    + AjaxHelper.getSQLOperator(columnData.getCondition()) + " '" + actualValue + "' ";
+                            if (AjaxHelper.getSQLOperator(columnCondition).equals("in"))
+                            {
+                                if (StringUtils.isEmpty(actualValue))
+                                {
+                                    continue;
+                                }
+                                List<String> valuesList = new ArrayList<>();
+                                if (actualValue.contains(","))
+                                {
+                                    actualValue = actualValue.replaceAll(StringPool.SPACE, StringPool.BLANK);
+                                    valuesList = Arrays.asList(actualValue.split(","));
+                                }
+                                else
+                                {
+                                    valuesList.add(actualValue);
+                                }
+                                whereClause.append(" AND ").append(columnName).append(" ").append(AjaxHelper.getSQLOperator(columnCondition))
+                                        .append(" (");
+                                for (int i = 0; i < valuesList.size(); i++)
+                                {
+                                    whereClause.append("?");
+                                    if (i < valuesList.size() - 1)
+                                    {
+                                        whereClause.append(",");
+                                    }
+                                    filterParametersList.add(valuesList.get(i));
+                                }
+                                whereClause.append(")");
+                            }
+                            else if (SERIAL_NUMBER_STRING_LIST.contains(inputEntry.getKey().toUpperCase()))
+                            {
+                                String modifiedvalue = "cast(? as int)";
+                                whereClause.append(" AND ").append(columnName).append(" ").append(AjaxHelper.getSQLOperator(columnCondition))
+                                        .append(" ").append(modifiedvalue);
+                                filterParametersList.add(actualValue);
+                            }
+                            else
+                            {
+                                whereClause.append(" AND ").append(columnName).append(" ").append(AjaxHelper.getSQLOperator(columnCondition))
+                                        .append(" ?");
+                                filterParametersList.add(actualValue);
+                            }
                         }
                     }
                 }
             }
         }
         logger_.trace("{where clause appended: " + whereClause + "}");
-        // if no fields found to filter , throw
-        // MandatoryParameterMissingException
+        // if no fields found to filter , throw MandatoryParameterMissingException
         if (!_withoutWhereAllowed)
         {
-            if (StringUtils.isEmpty(whereClause))
+            if (StringUtils.isEmpty(whereClause.toString()))
             {
                 throw new AlepoCustomException(operation, BasicErrorCodes.KEY_MANDATORY_PARAMETER_MISSING, _requestMap.keySet().toString());
             }
         }
-        return query.replaceAll("\\[WHERE_CLAUSE\\]", Matcher.quoteReplacement(whereClause));
+        Pattern pattern = Pattern.compile("\\[WHERE_CLAUSE\\]");
+        Matcher matcher = pattern.matcher(query);
+        if (filterParameters != null)
+        {
+            filterParameters.clear();
+        }
+        else
+        {
+            filterParameters = new ArrayList<>();
+        }
+        if (matcher.results().count() > 1)
+        {
+            matcher.reset();  // Reset the matcher
+            while (matcher.find())
+            {
+                filterParameters.addAll(filterParametersList);
+            }
+        }
+        else
+        {
+            this.filterParameters = filterParametersList;
+        }
+        return query.replaceAll("\\[WHERE_CLAUSE\\]", Matcher.quoteReplacement(whereClause.toString()));
     }
 
 
     /**
-     * This method is added to remove APIMetaKeys from the inputMap which are not required
-     * for the sql query processing e.g. process_datestamp
+     * Removes columns from the inputMap that are not required for the current operation.
+     * This method is used to clean up the inputMap by eliminating any entries that are
+     * not necessary for processing, thereby streamlining the data that will be used.
      *
-     * @param inputMap
+     * @param inputMap A map containing input parameters which may include unnecessary
+     *            columns.
+     *
+     * @AIGeneratedComment.
      */
     private void removeGenericNotRequiredColumn(Map<String, String> inputMap)
     {
@@ -529,10 +678,15 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Adds the selection criteria.
-     * 
-     * @param query the query
-     * @return the string
+     * Adds selection criteria to the given SQL query based on predefined rules. This
+     * method is responsible for modifying the query to include WHERE clauses or other
+     * forms of selection based on the context or parameters of the request. It ensures
+     * that the results returned by the query meet the necessary conditions.
+     *
+     * @param query The SQL query to which the selection criteria should be added.
+     * @return The modified query string with the selection criteria included.
+     *
+     * @AIGeneratedComment.
      */
     protected String addSelectionCriteria(String query)
     {
@@ -562,11 +716,16 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Processes the selection parameter.
-     * 
-     * @param sqlValue the sql value
-     * @param requestValue the request value
-     * @return the string
+     * Processes selection parameters used in SQL queries by comparing the sqlValue and
+     * requestValue. This method ensures that the selection criteria provided in the
+     * requestValue are valid and applicable to the corresponding sqlValue. It may modify
+     * or format the value to fit the SQL syntax or business logic requirements.
+     *
+     * @param sqlValue The value from the SQL query to be compared or processed.
+     * @param requestValue The value provided in the request that may alter the SQL query.
+     * @return A string representing the processed or validated selection parameter.
+     *
+     * @AIGeneratedComment.
      */
     protected String processSelectionParameters(String sqlValue, String requestValue)
     {
@@ -583,9 +742,14 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Returns the response parameter.
-     * 
-     * @return the response parameters
+     * Retrieves an array of response parameter names that are expected in the result.
+     * This method defines which parameters should be present in the response after
+     * processing a request. It is used to construct the response object with the
+     * appropriate structure and content.
+     *
+     * @return An array of strings representing the names of the response parameters.
+     *
+     * @AIGeneratedComment.
      */
     protected String[] getResponseParameters()
     {
@@ -600,11 +764,16 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Adds the order.
-     * 
-     * @param query the query
-     * @param forcedOrder the forced order
-     * @return the string
+     * Adds an ORDER BY clause to the given query using the specified order. This method
+     * allows for explicit control over the ordering of results by accepting a forcedOrder
+     * parameter that dictates the ordering criteria.
+     *
+     * @param query The SQL query to which the ORDER BY clause should be added.
+     * @param forcedOrder A string specifying the columns and order direction (e.g. 'id
+     *            DESC').
+     * @return The modified query string with the ORDER BY clause included.
+     *
+     * @AIGeneratedComment.
      */
     protected String addOrder(String query, String forcedOrder)
     {
@@ -619,10 +788,15 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Adds the order.
-     * 
-     * @param query the query
-     * @return the string
+     * Adds an ORDER BY clause to the given query based on predefined criteria. This
+     * method is used to append an order specification to a query to ensure that the
+     * results are returned in a specific order. The criteria for ordering are determined
+     * by the implementation.
+     *
+     * @param query The SQL query to which the ORDER BY clause should be added.
+     * @return The modified query string with the ORDER BY clause included.
+     *
+     * @AIGeneratedComment.
      */
     protected String addOrder(String query)
     {
@@ -631,11 +805,16 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Processes the value.
-     * 
-     * @param key the key
-     * @param value the value
-     * @return the string
+     * Processes a given value associated with a key and returns a string representation.
+     * This method is typically used to convert or format values before they are used in a
+     * query or stored in a database. It ensures that the value is properly handled
+     * according to the business logic associated with the key.
+     *
+     * @param key The key associated with the value to be processed.
+     * @param value The value to be processed.
+     * @return A string representation of the processed value.
+     *
+     * @AIGeneratedComment.
      */
     protected String processValue(String key, Object value)
     {
@@ -653,7 +832,7 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
                 }
                 else if (DBManagerUtil.getDB().getDBType() == DBType.MARIADB)
                 {
-                    return AjaxHelper.formatDate(new SimpleDateFormat(AjaxHelper.DATABASE_DATE_FORMAT).parse(String.valueOf(value)));
+                    return AjaxHelper.formatDate(new SimpleDateFormat(AjaxHelper.ORACLE_TO_MARIADB_DATE_FORMAT).parse(String.valueOf(value)));
                 }
                 else
                 {
@@ -683,12 +862,17 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * Processes the request.
-     * 
-     * @see
-     * com.alepo.se.workflow.processor.base.RequestProcessorAbstract#processRequest(com
-     * .alepo .delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming request and returns a response. This method is the entry
+     * point for handling requests and is responsible for orchestrating the flow of data
+     * through various processing stages. It ensures that the context is prepared and
+     * processed correctly, producing a DelegateResponse.
+     *
+     * @param ctx The context of the current request, containing necessary data and state.
+     * @return A DelegateResponse object representing the outcome of the request
+     *         processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)
@@ -709,12 +893,89 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Loads the selected queries from database table - SQLQuery.
-     * 
-     * @param _query the new query id
+     * Sets the query identifier for the current database operation. This method is used
+     * to assign a specific query ID which will be used for subsequent database
+     * interactions within the same transaction or operation.
+     *
+     * @param _query The query identifier to be set.
+     *
+     * @AIGeneratedComment.
      */
     protected void setQueryId(String _query)
     {
         this._query = _query;
+    }
+
+
+    /**
+     * Validates the date range restrictions based on the operation provided. It checks
+     * the request data against the configured restrictions to ensure that the operation
+     * can be performed within the allowed date range. If the restriction is violated, an
+     * appropriate exception is thrown.
+     *
+     * @param operation The type of operation which requires date range validation.
+     * @param _requestMap A map containing the request data with table names as keys.
+     * @param inputMap A map containing input parameters which may include date range
+     *            information.
+     * @throws IllegalArgumentException If the date range is invalid or restrictions are
+     *             violated.
+     *
+     * @AIGeneratedComment.
+     */
+    public void validateDateRangeRestriction(String operation, Map<String, TableData> _requestMap, Map<String, String> inputMap)
+            throws AlepoCustomException
+    {
+        long configuredRangeRestriction = GetterUtil
+                .getLong(SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "ListDaysLimitRestriction", operation), -1);
+        if (configuredRangeRestriction <= 0)
+            return;
+        String startDateColumn = null;
+        String endDateColumn = null;
+        boolean datePresent = false;
+        // Iterate over map to find start and end date columns
+        for (Map.Entry<String, TableData> entry : _requestMap.entrySet())
+        {
+            if (entry.getValue().getColumnName().contains("[d]") && entry.getValue().getCondition().equals("ge"))
+            {
+                startDateColumn = entry.getKey();
+                datePresent = true;
+            }
+            if (entry.getValue().getColumnName().contains("[d]") && entry.getValue().getCondition().equals("le"))
+            {
+                endDateColumn = entry.getKey();
+                datePresent = true;
+            }
+        }
+        // Extract actual dates from inputMap using column names
+        String startDateString = GetterUtil.getString(inputMap.get(startDateColumn), StringPool.BLANK);
+        String endDateString = GetterUtil.getString(inputMap.get(endDateColumn), StringPool.BLANK);
+        if (datePresent && (StringUtils.isBlank(startDateString) || StringUtils.isBlank(endDateString)))
+        {
+            throw new AlepoCustomException(operation, BasicErrorCodes.KEY_FAILED_TO_PROCESS_OPERATION_ONE_OF_THE_DATE_IS_NOT_PROVIDED,
+                    startDateColumn, startDateString, endDateColumn, endDateString);
+        }
+        // Check if both values are not null
+        if (StringUtils.isNotBlank(startDateString) && StringUtils.isNotBlank(endDateString))
+        {
+            Date startDate;
+            Date endDate;
+            try
+            {
+                startDate = DateParserHelper.getInstance().parseDate(startDateString, StringPoolExt.GE, startDateColumn);
+                endDate = DateParserHelper.getInstance().parseDate(endDateString, StringPoolExt.LE, endDateColumn);
+            }
+            catch (AlepoCustomException e)
+            {
+                throw new AlepoCustomException(operation, BasicErrorCodes.KEY_FAILED_TO_PROCESS_OPERATION, e.getMessage());
+            }
+            // Convert java.util.Date to java.time.LocalDate
+            LocalDate localStartDate = startDate.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+            LocalDate localEndDate = endDate.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+            // Calculate difference in days
+            long daysBetween = ChronoUnit.DAYS.between(localStartDate, localEndDate);
+            if (daysBetween > configuredRangeRestriction)
+                throw new AlepoCustomException(operation, BasicErrorCodes.KEY_FAILED_DUE_TO_DAYS_LIMIT_RESTRICTION,
+                        String.valueOf(configuredRangeRestriction));
+        }
     }
 }

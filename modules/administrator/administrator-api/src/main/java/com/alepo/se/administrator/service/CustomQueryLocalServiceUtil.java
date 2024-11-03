@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.administrator.service;
 
 import com.alepo.se.administrator.model.CustomQuery;
@@ -28,491 +25,609 @@ import java.io.Serializable;
 import java.util.List;
 import java.util.Map;
 
+
 /**
  * Provides the local service utility for CustomQuery. This utility wraps
- * <code>com.alepo.se.administrator.service.impl.CustomQueryLocalServiceImpl</code> and
- * is an access point for service operations in application layer code running
- * on the local server. Methods of this service will not have security checks
- * based on the propagated JAAS credentials because this service can only be
- * accessed from within the same VM.
+ * <code>com.alepo.se.administrator.service.impl.CustomQueryLocalServiceImpl</code> and is
+ * an access point for service operations in application layer code running on the local
+ * server. Methods of this service will not have security checks based on the propagated
+ * JAAS credentials because this service can only be accessed from within the same VM.
  *
  * @author Brian Wing Shun Chan
  * @see CustomQueryLocalService
  * @generated
  */
-public class CustomQueryLocalServiceUtil {
+public class CustomQueryLocalServiceUtil
+{
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never modify this class directly. Add custom service methods to <code>com.alepo.se.administrator.service.impl.CustomQueryLocalServiceImpl</code> and rerun ServiceBuilder to regenerate this class.
-	 */
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never modify this class directly. Add custom service methods to
+     * <code>com.alepo.se.administrator.service.impl.CustomQueryLocalServiceImpl</code>
+     * and rerun ServiceBuilder to regenerate this class.
+     */
+    /**
+     * Adds the custom query to the database. Also notifies the appropriate model
+     * listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect CustomQueryLocalServiceImpl for overloaded
+     * versions of the method. If provided, use these entry points to the API, as the
+     * implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param customQuery the custom query
+     * @return the custom query that was added
+     */
+    public static CustomQuery addCustomQuery(CustomQuery customQuery)
+    {
+        return getService().addCustomQuery(customQuery);
+    }
 
-	/**
-	 * Adds the custom query to the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect CustomQueryLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param customQuery the custom query
-	 * @return the custom query that was added
-	 */
-	public static CustomQuery addCustomQuery(CustomQuery customQuery) {
-		return getService().addCustomQuery(customQuery);
-	}
 
-	/**
-	 * Creates a new custom query with the primary key. Does not add the custom query to the database.
-	 *
-	 * @param queryId the primary key for the new custom query
-	 * @return the new custom query
-	 */
-	public static CustomQuery createCustomQuery(long queryId) {
-		return getService().createCustomQuery(queryId);
-	}
+    /**
+     * Creates a new custom query with the primary key. Does not add the custom query to
+     * the database.
+     *
+     * @param queryId the primary key for the new custom query
+     * @return the new custom query
+     */
+    public static CustomQuery createCustomQuery(long queryId)
+    {
+        return getService().createCustomQuery(queryId);
+    }
 
-	/**
-	 * @throws PortalException
-	 */
-	public static PersistedModel createPersistedModel(
-			Serializable primaryKeyObj)
-		throws PortalException {
 
-		return getService().createPersistedModel(primaryKeyObj);
-	}
+    /**
+     * @throws PortalException
+     */
+    public static PersistedModel createPersistedModel(Serializable primaryKeyObj) throws PortalException
+    {
+        return getService().createPersistedModel(primaryKeyObj);
+    }
 
-	/**
-	 * Deletes the custom query from the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect CustomQueryLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param customQuery the custom query
-	 * @return the custom query that was removed
-	 */
-	public static CustomQuery deleteCustomQuery(CustomQuery customQuery) {
-		return getService().deleteCustomQuery(customQuery);
-	}
 
-	/**
-	 * Deletes the custom query with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect CustomQueryLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param queryId the primary key of the custom query
-	 * @return the custom query that was removed
-	 * @throws PortalException if a custom query with the primary key could not be found
-	 */
-	public static CustomQuery deleteCustomQuery(long queryId)
-		throws PortalException {
+    /**
+     * Deletes the custom query from the database. Also notifies the appropriate model
+     * listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect CustomQueryLocalServiceImpl for overloaded
+     * versions of the method. If provided, use these entry points to the API, as the
+     * implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param customQuery the custom query
+     * @return the custom query that was removed
+     */
+    public static CustomQuery deleteCustomQuery(CustomQuery customQuery)
+    {
+        return getService().deleteCustomQuery(customQuery);
+    }
 
-		return getService().deleteCustomQuery(queryId);
-	}
 
-	/**
-	 * @throws PortalException
-	 */
-	public static PersistedModel deletePersistedModel(
-			PersistedModel persistedModel)
-		throws PortalException {
+    /**
+     * Deletes the custom query with the primary key from the database. Also notifies the
+     * appropriate model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect CustomQueryLocalServiceImpl for overloaded
+     * versions of the method. If provided, use these entry points to the API, as the
+     * implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param queryId the primary key of the custom query
+     * @return the custom query that was removed
+     * @throws PortalException if a custom query with the primary key could not be found
+     */
+    public static CustomQuery deleteCustomQuery(long queryId) throws PortalException
+    {
+        return getService().deleteCustomQuery(queryId);
+    }
 
-		return getService().deletePersistedModel(persistedModel);
-	}
 
-	public static <T> T dslQuery(DSLQuery dslQuery) {
-		return getService().dslQuery(dslQuery);
-	}
+    /**
+     * @throws PortalException
+     */
+    public static PersistedModel deletePersistedModel(PersistedModel persistedModel) throws PortalException
+    {
+        return getService().deletePersistedModel(persistedModel);
+    }
 
-	public static DynamicQuery dynamicQuery() {
-		return getService().dynamicQuery();
-	}
 
-	/**
-	 * Performs a dynamic query on the database and returns the matching rows.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @return the matching rows
-	 */
-	public static <T> List<T> dynamicQuery(DynamicQuery dynamicQuery) {
-		return getService().dynamicQuery(dynamicQuery);
-	}
+    public static <T> T dslQuery(DSLQuery dslQuery)
+    {
+        return getService().dslQuery(dslQuery);
+    }
 
-	/**
-	 * Performs a dynamic query on the database and returns a range of the matching rows.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.administrator.model.impl.CustomQueryModelImpl</code>.
-	 * </p>
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param start the lower bound of the range of model instances
-	 * @param end the upper bound of the range of model instances (not inclusive)
-	 * @return the range of matching rows
-	 */
-	public static <T> List<T> dynamicQuery(
-		DynamicQuery dynamicQuery, int start, int end) {
 
-		return getService().dynamicQuery(dynamicQuery, start, end);
-	}
+    public static DynamicQuery dynamicQuery()
+    {
+        return getService().dynamicQuery();
+    }
 
-	/**
-	 * Performs a dynamic query on the database and returns an ordered range of the matching rows.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.administrator.model.impl.CustomQueryModelImpl</code>.
-	 * </p>
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param start the lower bound of the range of model instances
-	 * @param end the upper bound of the range of model instances (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of matching rows
-	 */
-	public static <T> List<T> dynamicQuery(
-		DynamicQuery dynamicQuery, int start, int end,
-		OrderByComparator<T> orderByComparator) {
 
-		return getService().dynamicQuery(
-			dynamicQuery, start, end, orderByComparator);
-	}
+    /**
+     * Performs a dynamic query on the database and returns the matching rows.
+     *
+     * @param dynamicQuery the dynamic query
+     * @return the matching rows
+     */
+    public static <T> List<T> dynamicQuery(DynamicQuery dynamicQuery)
+    {
+        return getService().dynamicQuery(dynamicQuery);
+    }
 
-	/**
-	 * Returns the number of rows matching the dynamic query.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @return the number of rows matching the dynamic query
-	 */
-	public static long dynamicQueryCount(DynamicQuery dynamicQuery) {
-		return getService().dynamicQueryCount(dynamicQuery);
-	}
 
-	/**
-	 * Returns the number of rows matching the dynamic query.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param projection the projection to apply to the query
-	 * @return the number of rows matching the dynamic query
-	 */
-	public static long dynamicQueryCount(
-		DynamicQuery dynamicQuery,
-		com.liferay.portal.kernel.dao.orm.Projection projection) {
+    /**
+     * Performs a dynamic query on the database and returns a range of the matching rows.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.administrator.model.impl.CustomQueryModelImpl</code>.
+     * </p>
+     *
+     * @param dynamicQuery the dynamic query
+     * @param start the lower bound of the range of model instances
+     * @param end the upper bound of the range of model instances (not inclusive)
+     * @return the range of matching rows
+     */
+    public static <T> List<T> dynamicQuery(DynamicQuery dynamicQuery, int start, int end)
+    {
+        return getService().dynamicQuery(dynamicQuery, start, end);
+    }
 
-		return getService().dynamicQueryCount(dynamicQuery, projection);
-	}
 
-	/**
-	 * Executes the delete request.
-	 *
-	 * @param tableName the table name
-	 * @param filterClause the filter clause
-	 * @return the int
-	 * @throws SystemException the system exception
-	 */
-	public static int executeDelete(
-			String tableName, Map<String, Object> filterClause)
-		throws SystemException {
+    /**
+     * Performs a dynamic query on the database and returns an ordered range of the
+     * matching rows.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.administrator.model.impl.CustomQueryModelImpl</code>.
+     * </p>
+     *
+     * @param dynamicQuery the dynamic query
+     * @param start the lower bound of the range of model instances
+     * @param end the upper bound of the range of model instances (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching rows
+     */
+    public static <T> List<T> dynamicQuery(DynamicQuery dynamicQuery, int start, int end, OrderByComparator<T> orderByComparator)
+    {
+        return getService().dynamicQuery(dynamicQuery, start, end, orderByComparator);
+    }
 
-		return getService().executeDelete(tableName, filterClause);
-	}
 
-	/**
-	 * Executes the insert request.
-	 *
-	 * @param tableName the table name
-	 * @param columnList the column list
-	 * @param valueList the value list
-	 * @return the int
-	 */
-	public static int executeInsert(
-		String tableName, String columnList, String[] valueList) {
+    /**
+     * Returns the number of rows matching the dynamic query.
+     *
+     * @param dynamicQuery the dynamic query
+     * @return the number of rows matching the dynamic query
+     */
+    public static long dynamicQueryCount(DynamicQuery dynamicQuery)
+    {
+        return getService().dynamicQueryCount(dynamicQuery);
+    }
 
-		return getService().executeInsert(tableName, columnList, valueList);
-	}
 
-	/**
-	 * Executes the update request.
-	 *
-	 * @param tableName the table name
-	 * @param values the values
-	 * @param filterClause the filter clause
-	 * @return the int
-	 */
-	public static int executeUpdate(
-		String tableName, Map<String, Object> values,
-		Map<String, Object> filterClause) {
+    /**
+     * Returns the number of rows matching the dynamic query.
+     *
+     * @param dynamicQuery the dynamic query
+     * @param projection the projection to apply to the query
+     * @return the number of rows matching the dynamic query
+     */
+    public static long dynamicQueryCount(DynamicQuery dynamicQuery, com.liferay.portal.kernel.dao.orm.Projection projection)
+    {
+        return getService().dynamicQueryCount(dynamicQuery, projection);
+    }
 
-		return getService().executeUpdate(tableName, values, filterClause);
-	}
 
-	public static CustomQuery fetchCustomQuery(long queryId) {
-		return getService().fetchCustomQuery(queryId);
-	}
+    /**
+     * Performs a delete operation on a specified table based on the provided filter
+     * criteria. This method constructs a DELETE SQL statement and executes it, returning
+     * the number of affected rows. It throws a SystemException if the delete operation
+     * encounters an error.
+     *
+     * @param tableName The name of the table from which records will be deleted.
+     * @param filterClause A map representing the WHERE clause filters to apply when
+     *            deleting records.
+     * @return The number of rows affected by the delete operation.
+     * @throws SystemException If there is an error during the delete
+     *             operation. @AIGeneratedComment.
+     */
+    public static int executeDelete(String tableName, Map<String, Object> filterClause) throws SystemException
+    {
+        return getService().executeDelete(tableName, filterClause);
+    }
 
-	public static com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery
-		getActionableDynamicQuery() {
 
-		return getService().getActionableDynamicQuery();
-	}
+    /**
+     * Inserts a new record into the specified table using the provided column names and
+     * corresponding values. This method constructs an INSERT SQL statement and executes
+     * it, returning the number of affected rows (should be 1 if a single record is
+     * inserted).
+     *
+     * @param tableName The name of the table where the new record will be inserted.
+     * @param columnList A comma-separated string of column names for the insert.
+     * @param valueList An array of values corresponding to the column names.
+     * @return The number of rows affected by the insert operation, typically 1 for a
+     *         single record insertion. @AIGeneratedComment.
+     */
+    public static int executeInsert(String tableName, String columnList, String[] valueList)
+    {
+        return getService().executeInsert(tableName, columnList, valueList);
+    }
 
-	/**
-	 * Returns a range of all the custom queries.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.administrator.model.impl.CustomQueryModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of custom queries
-	 * @param end the upper bound of the range of custom queries (not inclusive)
-	 * @return the range of custom queries
-	 */
-	public static List<CustomQuery> getCustomQueries(int start, int end) {
-		return getService().getCustomQueries(start, end);
-	}
 
-	/**
-	 * Returns the number of custom queries.
-	 *
-	 * @return the number of custom queries
-	 */
-	public static int getCustomQueriesCount() {
-		return getService().getCustomQueriesCount();
-	}
+    /**
+     * Updates records in the specified table with the given values, filtered by the
+     * provided filterClause. This method constructs an UPDATE SQL statement and executes
+     * it, returning the number of affected rows. It does not throw an exception but would
+     * return 0 in case no records are updated or if the update is not successful.
+     *
+     * @param tableName The name of the table where records will be updated.
+     * @param values A map of column names and their new values for the update.
+     * @param filterClause A map representing the WHERE clause filters to apply when
+     *            updating records.
+     * @return The number of rows affected by the update operation. @AIGeneratedComment.
+     */
+    public static int executeUpdate(String tableName, Map<String, Object> values, Map<String, Object> filterClause)
+    {
+        return getService().executeUpdate(tableName, values, filterClause);
+    }
 
-	/**
-	 * Returns the custom query with the primary key.
-	 *
-	 * @param queryId the primary key of the custom query
-	 * @return the custom query
-	 * @throws PortalException if a custom query with the primary key could not be found
-	 */
-	public static CustomQuery getCustomQuery(long queryId)
-		throws PortalException {
 
-		return getService().getCustomQuery(queryId);
-	}
+    public static CustomQuery fetchCustomQuery(long queryId)
+    {
+        return getService().fetchCustomQuery(queryId);
+    }
 
-	public static
-		com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery
-			getIndexableActionableDynamicQuery() {
 
-		return getService().getIndexableActionableDynamicQuery();
-	}
+    public static com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery getActionableDynamicQuery()
+    {
+        return getService().getActionableDynamicQuery();
+    }
 
-	/**
-	 * Returns the OSGi service identifier.
-	 *
-	 * @return the OSGi service identifier
-	 */
-	public static String getOSGiServiceIdentifier() {
-		return getService().getOSGiServiceIdentifier();
-	}
 
-	/**
-	 * @throws PortalException
-	 */
-	public static PersistedModel getPersistedModel(Serializable primaryKeyObj)
-		throws PortalException {
+    /**
+     * Returns a range of all the custom queries.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.administrator.model.impl.CustomQueryModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of custom queries
+     * @param end the upper bound of the range of custom queries (not inclusive)
+     * @return the range of custom queries
+     */
+    public static List<CustomQuery> getCustomQueries(int start, int end)
+    {
+        return getService().getCustomQueries(start, end);
+    }
 
-		return getService().getPersistedModel(primaryKeyObj);
-	}
 
-	/**
-	 * Executes the query batch.
-	 *
-	 * @param queryList the query list
-	 * @param filterClause the filter clause
-	 * @return the int
-	 * @throws SystemException the system exception
-	 */
-	public static int queryBatchExecute(
-			List<String> queryList, Map<String, Object> filterClause)
-		throws SystemException {
+    /**
+     * Returns the number of custom queries.
+     *
+     * @return the number of custom queries
+     */
+    public static int getCustomQueriesCount()
+    {
+        return getService().getCustomQueriesCount();
+    }
 
-		return getService().queryBatchExecute(queryList, filterClause);
-	}
 
-	/**
-	 * Executes the query.
-	 *
-	 * @param customQuery the custom query
-	 * @param filterClause the filter clause
-	 * @return the int
-	 * @throws SystemException the system exception
-	 */
-	public static int queryExecute(
-			String customQuery, Map<String, Object> filterClause)
-		throws SystemException {
+    /**
+     * Returns the custom query with the primary key.
+     *
+     * @param queryId the primary key of the custom query
+     * @return the custom query
+     * @throws PortalException if a custom query with the primary key could not be found
+     */
+    public static CustomQuery getCustomQuery(long queryId) throws PortalException
+    {
+        return getService().getCustomQuery(queryId);
+    }
 
-		return getService().queryExecute(customQuery, filterClause);
-	}
 
-	/**
-	 * Executes the query by id.
-	 *
-	 * @param queryId the query id
-	 * @param filterClause the filter clause
-	 * @return the int
-	 * @throws SystemException the system exception
-	 */
-	public static int queryExecuteById(
-			String queryId, Map<String, Object> filterClause)
-		throws SystemException {
+    public static com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery getIndexableActionableDynamicQuery()
+    {
+        return getService().getIndexableActionableDynamicQuery();
+    }
 
-		return getService().queryExecuteById(queryId, filterClause);
-	}
 
-	/**
-	 * Queries the result set.
-	 *
-	 * @param queryContext the query context
-	 * @return the list
-	 * @throws SystemException the system exception
-	 */
-	public static List<Object> queryResultSet(
-			com.alepo.se.administrator.specs.QueryContext queryContext)
-		throws SystemException {
+    /**
+     * Returns the OSGi service identifier.
+     *
+     * @return the OSGi service identifier
+     */
+    public static String getOSGiServiceIdentifier()
+    {
+        return getService().getOSGiServiceIdentifier();
+    }
 
-		return getService().queryResultSet(queryContext);
-	}
 
-	/**
-	 * Queries the result set.
-	 *
-	 * @param customQuery the custom query
-	 * @param maxResult the max result
-	 * @return the list
-	 * @throws SystemException the system exception
-	 */
-	public static List<Object> queryResultSet(String customQuery, int maxResult)
-		throws SystemException {
+    /**
+     * @throws PortalException
+     */
+    public static PersistedModel getPersistedModel(Serializable primaryKeyObj) throws PortalException
+    {
+        return getService().getPersistedModel(primaryKeyObj);
+    }
 
-		return getService().queryResultSet(customQuery, maxResult);
-	}
 
-	/**
-	 * Queries the result set.
-	 *
-	 * @param customQuery the custom query
-	 * @param startIndex the start index
-	 * @param maxResult the max result
-	 * @return the list
-	 * @throws SystemException the system exception
-	 */
-	public static List<Object> queryResultSet(
-			String customQuery, int startIndex, int maxResult)
-		throws SystemException {
+    /**
+     * Executes a batch of SQL queries provided in the queryList. This method is typically
+     * used to perform multiple database operations in a single transaction. It throws a
+     * SystemException if there is an issue executing the batch.
+     *
+     * @param queryList A list of SQL queries to be executed in batch.
+     * @param filterClause A map of filter clauses that may be applied to the queries.
+     * @return The number of queries executed successfully in the batch.
+     * @throws SystemException If there is an error during the batch
+     *             execution. @AIGeneratedComment.
+     */
+    public static int queryBatchExecute(List<String> queryList, Map<String, Object> filterClause) throws SystemException
+    {
+        return getService().queryBatchExecute(queryList, filterClause);
+    }
 
-		return getService().queryResultSet(customQuery, startIndex, maxResult);
-	}
 
-	/**
-	 * Queries the result set.
-	 *
-	 * @param customQuery the custom query
-	 * @param filters the filters
-	 * @param entityMap the entity map
-	 * @param filterClause the filter clause
-	 * @return the list
-	 * @throws SystemException the system exception
-	 */
-	public static List<Object> queryResultSet(
-			String customQuery, String[] filters,
-			Map<String, Class<?>> entityMap, Map<String, Object> filterClause)
-		throws SystemException {
+    /**
+     * Executes a custom SQL query with the provided filterClause applying any necessary
+     * filters. This method is useful for executing ad-hoc queries where the SQL is
+     * dynamically constructed. It throws a SystemException if there is an error during
+     * the query execution.
+     *
+     * @param customQuery The custom SQL query to execute.
+     * @param filterClause A map representing the WHERE clause filters to apply to the
+     *            query.
+     * @return The number of rows affected by the query execution.
+     * @throws SystemException If there is an error during the query
+     *             execution. @AIGeneratedComment.
+     */
+    public static int queryExecute(String customQuery, Map<String, Object> filterClause) throws SystemException
+    {
+        return getService().queryExecute(customQuery, filterClause);
+    }
 
-		return getService().queryResultSet(
-			customQuery, filters, entityMap, filterClause);
-	}
 
-	/**
-	 * Queries the result set.
-	 *
-	 * @param customQuery the custom query
-	 * @param filters the filters
-	 * @param entityMap the entity map
-	 * @param filterClause the filter clause
-	 * @param fetchSize the fetch size
-	 * @return the list
-	 * @throws SystemException the system exception
-	 */
-	public static List<Object> queryResultSet(
-			String customQuery, String[] filters,
-			Map<String, Class<?>> entityMap, Map<String, Object> filterClause,
-			int fetchSize)
-		throws SystemException {
+    /**
+     * Executes a predefined query identified by the queryId, with optional filtering
+     * applied through the filterClause. This method allows for execution of commonly used
+     * or complex queries that are identified by a unique identifier. It throws a
+     * SystemException if there is an error during query execution.
+     *
+     * @param queryId The identifier of the predefined query to execute.
+     * @param filterClause A map representing the WHERE clause filters to apply to the
+     *            query.
+     * @return The number of rows affected by the query execution.
+     * @throws SystemException If there is an error during the query
+     *             execution. @AIGeneratedComment.
+     */
+    public static int queryExecuteById(String queryId, Map<String, Object> filterClause) throws SystemException
+    {
+        return getService().queryExecuteById(queryId, filterClause);
+    }
 
-		return getService().queryResultSet(
-			customQuery, filters, entityMap, filterClause, fetchSize);
-	}
 
-	/**
-	 * Queries the result set.
-	 *
-	 * @param customQuery the custom query
-	 * @param filters the filters
-	 * @param entityMap the entity map
-	 * @param filterClause the filter clause
-	 * @param startIndex the start index
-	 * @param fetchSize the fetch size
-	 * @return the list
-	 * @throws SystemException the system exception
-	 */
-	public static List<Object> queryResultSetFromSecondaryDB(
-			String customQuery, String[] filters,
-			Map<String, Class<?>> entityMap, Map<String, Object> filterClause,
-			int startIndex, int fetchSize)
-		throws SystemException {
+    /**
+     * Executes a database query based on a provided QueryContext object. The QueryContext
+     * encapsulates all necessary information for executing a query, such as SQL string,
+     * filters, and parameters. This method simplifies the execution of queries by
+     * abstracting the details into the QueryContext.
+     *
+     * @param queryContext The context containing all required information to execute the
+     *            query.
+     * @return A list of objects resulting from the execution of the query described by
+     *         the QueryContext.
+     * @throws SystemException If there is a system-level failure while executing the
+     *             query. @AIGeneratedComment.
+     */
+    public static List<Object> queryResultSet(com.alepo.se.administrator.specs.QueryContext queryContext) throws SystemException
+    {
+        return getService().queryResultSet(queryContext);
+    }
 
-		return getService().queryResultSetFromSecondaryDB(
-			customQuery, filters, entityMap, filterClause, startIndex,
-			fetchSize);
-	}
 
-	/**
-	 * Queries the result set iterator.
-	 *
-	 * @param customQuery the custom query
-	 * @param filters the filters
-	 * @param entityMap the entity map
-	 * @param filterClause the filter clause
-	 * @param startCount the start count
-	 * @param endCount the end count
-	 * @return the iterator
-	 * @throws SystemException the system exception
-	 */
-	public static java.util.Iterator<Object> queryResultSetIterator(
-			String customQuery, String[] filters,
-			Map<String, Class<?>> entityMap, Map<String, Object> filterClause,
-			int startCount, int endCount)
-		throws SystemException {
+    /**
+     * Executes a custom query and returns a list of results up to the specified
+     * maxResult. This method is commonly used when the total number of expected results
+     * is manageable within memory and when there is a need to limit the number of results
+     * returned by the query. It throws a SystemException if there is an error during the
+     * query execution.
+     *
+     * @param customQuery The custom SQL query to execute.
+     * @param maxResult The maximum number of results to return from the query execution.
+     * @return A list of objects representing the result set, limited by maxResult.
+     * @throws SystemException If there is an error during the query
+     *             execution. @AIGeneratedComment.
+     */
+    public static List<Object> queryResultSet(String customQuery, int maxResult) throws SystemException
+    {
+        return getService().queryResultSet(customQuery, maxResult);
+    }
 
-		return getService().queryResultSetIterator(
-			customQuery, filters, entityMap, filterClause, startCount,
-			endCount);
-	}
 
-	/**
-	 * Updates the custom query in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect CustomQueryLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param customQuery the custom query
-	 * @return the custom query that was updated
-	 */
-	public static CustomQuery updateCustomQuery(CustomQuery customQuery) {
-		return getService().updateCustomQuery(customQuery);
-	}
+    /**
+     * Executes a custom query and returns a list of results starting from the specified
+     * startIndex and up to the maxResult. This method supports pagination of query
+     * results and is useful when dealing with large datasets. It throws a SystemException
+     * if there is an error during the query execution.
+     *
+     * @param customQuery The custom SQL query to execute.
+     * @param startIndex The starting index for result pagination.
+     * @param maxResult The maximum number of results to return from the query execution.
+     * @return A list of objects representing the result set within the specified range.
+     * @throws SystemException If there is an error during the query
+     *             execution. @AIGeneratedComment.
+     */
+    public static List<Object> queryResultSet(String customQuery, int startIndex, int maxResult) throws SystemException
+    {
+        return getService().queryResultSet(customQuery, startIndex, maxResult);
+    }
 
-	public static CustomQueryLocalService getService() {
-		return _service;
-	}
 
-	private static volatile CustomQueryLocalService _service;
+    /**
+     * Executes a custom database query with additional filters. This method allows for
+     * complex queries to be executed with dynamic filtering applied, useful for reports
+     * or data extraction where the criteria are not static.
+     *
+     * @param customQuery The custom SQL query to be executed.
+     * @param filters An array of filter criteria to be applied to the query results.
+     * @param entityMap A map of entity aliases to their corresponding classes, used for
+     *            result type casting.
+     * @param filterClause A map containing specific filter conditions to be applied.
+     * @return A list of objects resulting from the execution of the custom query with
+     *         applied filters. @AIGeneratedComment.
+     */
+    public static List<Object> queryResultSet(String customQuery, String[] filters, Map<String, Class<?>> entityMap, Map<String, Object> filterClause)
+            throws SystemException
+    {
+        return getService().queryResultSet(customQuery, filters, entityMap, filterClause);
+    }
 
+
+    /**
+     * Executes a custom database query with additional filters and a specified fetch
+     * size. This method is designed to handle complex retrieval operations where the
+     * results are limited to a certain number of records (fetchSize). It is useful for
+     * pagination or handling large datasets.
+     *
+     * @param customQuery The custom SQL query to be executed.
+     * @param filters An array of filter criteria to be applied to the query results.
+     * @param entityMap A map of entity aliases to their corresponding classes, used for
+     *            result type casting.
+     * @param filterClause A map containing specific filter conditions to be applied.
+     * @param fetchSize The number of records to fetch in the result set.
+     * @return A list of objects resulting from the execution of the custom query with
+     *         applied filters and limited by fetchSize.
+     * @throws SystemException If there is a system-level failure while executing the
+     *             query. @AIGeneratedComment.
+     */
+    public static List<Object> queryResultSet(String customQuery, String[] filters, Map<String, Class<?>> entityMap, Map<String, Object> filterClause,
+            int fetchSize) throws SystemException
+    {
+        return getService().queryResultSet(customQuery, filters, entityMap, filterClause, fetchSize);
+    }
+
+
+    /**
+     * Queries the result set.
+     *
+     * @param customQuery the custom query
+     * @param filters the filters
+     * @param entityMap the entity map
+     * @param filterClause the filter clause
+     * @param startIndex the offset for records
+     * @param fetchSize the fetch size
+     * @return the list
+     * @throws SystemException the system exception
+     */
+    public static List<Object> queryResultSet(String customQuery, String[] filters, Map<String, Class<?>> entityMap, Map<String, Object> filterClause,
+            int startIndex, int fetchSize) throws SystemException
+    {
+        return getService().queryResultSet(customQuery, filters, entityMap, filterClause, startIndex, fetchSize);
+    }
+
+
+    /**
+     * Executes a custom query against a secondary database and returns a list of results.
+     * This method allows for filtering and pagination of the results. It is typically
+     * used for complex queries that require joining or aggregating data across multiple
+     * tables or entities. It throws a SystemException if there is an issue executing the
+     * query.
+     *
+     * @param customQuery The custom SQL query to execute.
+     * @param filters An array of filter criteria to apply to the query results.
+     * @param entityMap A mapping of entity names to their respective Java class types.
+     * @param filterClause A map of filter clauses to be applied to the query.
+     * @param startIndex The starting index for result pagination.
+     * @param fetchSize The number of results to fetch.
+     * @return A list of objects that represent the result set from the query execution.
+     * @throws SystemException If there is an error during the database
+     *             operation. @AIGeneratedComment.
+     */
+    public static List<Object> queryResultSetFromSecondaryDB(String customQuery, String[] filters, Map<String, Class<?>> entityMap,
+            Map<String, Object> filterClause, int startIndex, int fetchSize) throws SystemException
+    {
+        return getService().queryResultSetFromSecondaryDB(customQuery, filters, entityMap, filterClause, startIndex, fetchSize);
+    }
+
+
+    /**
+     * Provides an iterator over the results of a custom query execution, allowing for
+     * iteration through a subset of the results defined by startCount and endCount. This
+     * method is useful for processing large datasets in a memory-efficient manner. It
+     * throws a SystemException if there is an error during query execution or result set
+     * iteration.
+     *
+     * @param customQuery The custom SQL query to execute.
+     * @param filters An array of filter criteria to apply to the query results.
+     * @param entityMap A mapping of entity names to their respective Java class types.
+     * @param filterClause A map of filter clauses to be applied to the query.
+     * @param startCount The starting index for the subset of results to iterate over.
+     * @param endCount The ending index for the subset of results to iterate over.
+     * @return An iterator over the specified range of the query result set.
+     * @throws SystemException If there is an error during the query execution or result
+     *             set iteration. @AIGeneratedComment.
+     */
+    public static java.util.Iterator<Object> queryResultSetIterator(String customQuery, String[] filters, Map<String, Class<?>> entityMap,
+            Map<String, Object> filterClause, int startCount, int endCount) throws SystemException
+    {
+        return getService().queryResultSetIterator(customQuery, filters, entityMap, filterClause, startCount, endCount);
+    }
+
+
+    /**
+     * Updates the custom query in the database or adds it if it does not yet exist. Also
+     * notifies the appropriate model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect CustomQueryLocalServiceImpl for overloaded
+     * versions of the method. If provided, use these entry points to the API, as the
+     * implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param customQuery the custom query
+     * @return the custom query that was updated
+     */
+    public static CustomQuery updateCustomQuery(CustomQuery customQuery)
+    {
+        return getService().updateCustomQuery(customQuery);
+    }
+
+
+    public static CustomQueryLocalService getService()
+    {
+        return _service;
+    }
+
+    private static volatile CustomQueryLocalService _service;
 }

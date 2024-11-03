@@ -268,7 +268,7 @@ public abstract class GenericEntityRequest extends RequestProcessorAbstract
                 AlepoRollBackException rollbackException = (AlepoRollBackException) invoTarget.getCause();
                 throw new AlepoCustomException(ctx.getOperationCode(), rollbackException);
             }
-            else if (invoTarget.getCause().getCause() instanceof ORMException)
+            else if (invoTarget.getCause().getCause() instanceof java.sql.BatchUpdateException)
             {
                 if (invoTarget.getCause().getCause().getMessage()
                         .contains(LanguageUtil.get(LocaleUtil.getDefault(), AdminErrorCodes.KEY_DATA_LENGTH_ERROR)))

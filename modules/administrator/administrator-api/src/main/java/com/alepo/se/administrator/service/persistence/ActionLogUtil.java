@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.administrator.service.persistence;
 
 import com.alepo.se.administrator.model.ActionLog;
@@ -30,8 +27,13 @@ import org.osgi.framework.Bundle;
 import org.osgi.framework.FrameworkUtil;
 import org.osgi.util.tracker.ServiceTracker;
 
+
 /**
- * The persistence utility for the action log service. This utility wraps <code>com.alepo.se.administrator.service.persistence.impl.ActionLogPersistenceImpl</code> and provides direct access to the database for CRUD operations. This utility should only be used by the service layer, as it must operate within a transaction. Never access this utility in a JSP, controller, model, or other front-end class.
+ * The persistence utility for the action log service. This utility wraps
+ * <code>com.alepo.se.administrator.service.persistence.impl.ActionLogPersistenceImpl</code>
+ * and provides direct access to the database for CRUD operations. This utility should
+ * only be used by the service layer, as it must operate within a transaction. Never
+ * access this utility in a JSP, controller, model, or other front-end class.
  *
  * <p>
  * Caching information and settings can be found in <code>portal.properties</code>
@@ -41,255 +43,304 @@ import org.osgi.util.tracker.ServiceTracker;
  * @see ActionLogPersistence
  * @generated
  */
-public class ActionLogUtil {
+public class ActionLogUtil
+{
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never modify this class directly. Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate this class.
-	 */
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never modify this class directly. Modify <code>service.xml</code> and rerun
+     * ServiceBuilder to regenerate this class.
+     */
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#clearCache()
+     */
+    public static void clearCache()
+    {
+        getPersistence().clearCache();
+    }
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#clearCache()
-	 */
-	public static void clearCache() {
-		getPersistence().clearCache();
-	}
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#clearCache(com.liferay.portal.kernel.model.BaseModel)
-	 */
-	public static void clearCache(ActionLog actionLog) {
-		getPersistence().clearCache(actionLog);
-	}
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#clearCache(com.liferay.portal.kernel.model.BaseModel)
+     */
+    public static void clearCache(ActionLog actionLog)
+    {
+        getPersistence().clearCache(actionLog);
+    }
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#countWithDynamicQuery(DynamicQuery)
-	 */
-	public static long countWithDynamicQuery(DynamicQuery dynamicQuery) {
-		return getPersistence().countWithDynamicQuery(dynamicQuery);
-	}
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#fetchByPrimaryKeys(Set)
-	 */
-	public static Map<Serializable, ActionLog> fetchByPrimaryKeys(
-		Set<Serializable> primaryKeys) {
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#countWithDynamicQuery(DynamicQuery)
+     */
+    public static long countWithDynamicQuery(DynamicQuery dynamicQuery)
+    {
+        return getPersistence().countWithDynamicQuery(dynamicQuery);
+    }
 
-		return getPersistence().fetchByPrimaryKeys(primaryKeys);
-	}
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery)
-	 */
-	public static List<ActionLog> findWithDynamicQuery(
-		DynamicQuery dynamicQuery) {
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#fetchByPrimaryKeys(Set)
+     */
+    public static Map<Serializable, ActionLog> fetchByPrimaryKeys(Set<Serializable> primaryKeys)
+    {
+        return getPersistence().fetchByPrimaryKeys(primaryKeys);
+    }
 
-		return getPersistence().findWithDynamicQuery(dynamicQuery);
-	}
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery, int, int)
-	 */
-	public static List<ActionLog> findWithDynamicQuery(
-		DynamicQuery dynamicQuery, int start, int end) {
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery)
+     */
+    public static List<ActionLog> findWithDynamicQuery(DynamicQuery dynamicQuery)
+    {
+        return getPersistence().findWithDynamicQuery(dynamicQuery);
+    }
 
-		return getPersistence().findWithDynamicQuery(dynamicQuery, start, end);
-	}
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery, int, int, OrderByComparator)
-	 */
-	public static List<ActionLog> findWithDynamicQuery(
-		DynamicQuery dynamicQuery, int start, int end,
-		OrderByComparator<ActionLog> orderByComparator) {
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery,
+     *      int, int)
+     */
+    public static List<ActionLog> findWithDynamicQuery(DynamicQuery dynamicQuery, int start, int end)
+    {
+        return getPersistence().findWithDynamicQuery(dynamicQuery, start, end);
+    }
 
-		return getPersistence().findWithDynamicQuery(
-			dynamicQuery, start, end, orderByComparator);
-	}
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#update(com.liferay.portal.kernel.model.BaseModel)
-	 */
-	public static ActionLog update(ActionLog actionLog) {
-		return getPersistence().update(actionLog);
-	}
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery,
+     *      int, int, OrderByComparator)
+     */
+    public static List<ActionLog> findWithDynamicQuery(DynamicQuery dynamicQuery, int start, int end, OrderByComparator<ActionLog> orderByComparator)
+    {
+        return getPersistence().findWithDynamicQuery(dynamicQuery, start, end, orderByComparator);
+    }
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#update(com.liferay.portal.kernel.model.BaseModel, ServiceContext)
-	 */
-	public static ActionLog update(
-		ActionLog actionLog, ServiceContext serviceContext) {
 
-		return getPersistence().update(actionLog, serviceContext);
-	}
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#update(com.liferay.portal.kernel.model.BaseModel)
+     */
+    public static ActionLog update(ActionLog actionLog)
+    {
+        return getPersistence().update(actionLog);
+    }
 
-	/**
-	 * Caches the action log in the entity cache if it is enabled.
-	 *
-	 * @param actionLog the action log
-	 */
-	public static void cacheResult(ActionLog actionLog) {
-		getPersistence().cacheResult(actionLog);
-	}
 
-	/**
-	 * Caches the action logs in the entity cache if it is enabled.
-	 *
-	 * @param actionLogs the action logs
-	 */
-	public static void cacheResult(List<ActionLog> actionLogs) {
-		getPersistence().cacheResult(actionLogs);
-	}
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#update(com.liferay.portal.kernel.model.BaseModel,
+     *      ServiceContext)
+     */
+    public static ActionLog update(ActionLog actionLog, ServiceContext serviceContext)
+    {
+        return getPersistence().update(actionLog, serviceContext);
+    }
 
-	/**
-	 * Creates a new action log with the primary key. Does not add the action log to the database.
-	 *
-	 * @param actionLogIndex the primary key for the new action log
-	 * @return the new action log
-	 */
-	public static ActionLog create(long actionLogIndex) {
-		return getPersistence().create(actionLogIndex);
-	}
 
-	/**
-	 * Removes the action log with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * @param actionLogIndex the primary key of the action log
-	 * @return the action log that was removed
-	 * @throws NoSuchActionLogException if a action log with the primary key could not be found
-	 */
-	public static ActionLog remove(long actionLogIndex)
-		throws com.alepo.se.administrator.exception.NoSuchActionLogException {
+    /**
+     * Caches the action log in the entity cache if it is enabled.
+     *
+     * @param actionLog the action log
+     */
+    public static void cacheResult(ActionLog actionLog)
+    {
+        getPersistence().cacheResult(actionLog);
+    }
 
-		return getPersistence().remove(actionLogIndex);
-	}
 
-	public static ActionLog updateImpl(ActionLog actionLog) {
-		return getPersistence().updateImpl(actionLog);
-	}
+    /**
+     * Caches the action logs in the entity cache if it is enabled.
+     *
+     * @param actionLogs the action logs
+     */
+    public static void cacheResult(List<ActionLog> actionLogs)
+    {
+        getPersistence().cacheResult(actionLogs);
+    }
 
-	/**
-	 * Returns the action log with the primary key or throws a <code>NoSuchActionLogException</code> if it could not be found.
-	 *
-	 * @param actionLogIndex the primary key of the action log
-	 * @return the action log
-	 * @throws NoSuchActionLogException if a action log with the primary key could not be found
-	 */
-	public static ActionLog findByPrimaryKey(long actionLogIndex)
-		throws com.alepo.se.administrator.exception.NoSuchActionLogException {
 
-		return getPersistence().findByPrimaryKey(actionLogIndex);
-	}
+    /**
+     * Creates a new action log with the primary key. Does not add the action log to the
+     * database.
+     *
+     * @param actionLogIndex the primary key for the new action log
+     * @return the new action log
+     */
+    public static ActionLog create(long actionLogIndex)
+    {
+        return getPersistence().create(actionLogIndex);
+    }
 
-	/**
-	 * Returns the action log with the primary key or returns <code>null</code> if it could not be found.
-	 *
-	 * @param actionLogIndex the primary key of the action log
-	 * @return the action log, or <code>null</code> if a action log with the primary key could not be found
-	 */
-	public static ActionLog fetchByPrimaryKey(long actionLogIndex) {
-		return getPersistence().fetchByPrimaryKey(actionLogIndex);
-	}
 
-	/**
-	 * Returns all the action logs.
-	 *
-	 * @return the action logs
-	 */
-	public static List<ActionLog> findAll() {
-		return getPersistence().findAll();
-	}
+    /**
+     * Removes the action log with the primary key from the database. Also notifies the
+     * appropriate model listeners.
+     *
+     * @param actionLogIndex the primary key of the action log
+     * @return the action log that was removed
+     * @throws NoSuchActionLogException if a action log with the primary key could not be
+     *             found
+     */
+    public static ActionLog remove(long actionLogIndex) throws com.alepo.se.administrator.exception.NoSuchActionLogException
+    {
+        return getPersistence().remove(actionLogIndex);
+    }
 
-	/**
-	 * Returns a range of all the action logs.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>ActionLogModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of action logs
-	 * @param end the upper bound of the range of action logs (not inclusive)
-	 * @return the range of action logs
-	 */
-	public static List<ActionLog> findAll(int start, int end) {
-		return getPersistence().findAll(start, end);
-	}
 
-	/**
-	 * Returns an ordered range of all the action logs.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>ActionLogModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of action logs
-	 * @param end the upper bound of the range of action logs (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of action logs
-	 */
-	public static List<ActionLog> findAll(
-		int start, int end, OrderByComparator<ActionLog> orderByComparator) {
+    public static ActionLog updateImpl(ActionLog actionLog)
+    {
+        return getPersistence().updateImpl(actionLog);
+    }
 
-		return getPersistence().findAll(start, end, orderByComparator);
-	}
 
-	/**
-	 * Returns an ordered range of all the action logs.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>ActionLogModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of action logs
-	 * @param end the upper bound of the range of action logs (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @param useFinderCache whether to use the finder cache
-	 * @return the ordered range of action logs
-	 */
-	public static List<ActionLog> findAll(
-		int start, int end, OrderByComparator<ActionLog> orderByComparator,
-		boolean useFinderCache) {
+    /**
+     * Returns the action log with the primary key or throws a
+     * <code>NoSuchActionLogException</code> if it could not be found.
+     *
+     * @param actionLogIndex the primary key of the action log
+     * @return the action log
+     * @throws NoSuchActionLogException if a action log with the primary key could not be
+     *             found
+     */
+    public static ActionLog findByPrimaryKey(long actionLogIndex) throws com.alepo.se.administrator.exception.NoSuchActionLogException
+    {
+        return getPersistence().findByPrimaryKey(actionLogIndex);
+    }
 
-		return getPersistence().findAll(
-			start, end, orderByComparator, useFinderCache);
-	}
 
-	/**
-	 * Removes all the action logs from the database.
-	 */
-	public static void removeAll() {
-		getPersistence().removeAll();
-	}
+    /**
+     * Returns the action log with the primary key or returns <code>null</code> if it
+     * could not be found.
+     *
+     * @param actionLogIndex the primary key of the action log
+     * @return the action log, or <code>null</code> if a action log with the primary key
+     *         could not be found
+     */
+    public static ActionLog fetchByPrimaryKey(long actionLogIndex)
+    {
+        return getPersistence().fetchByPrimaryKey(actionLogIndex);
+    }
 
-	/**
-	 * Returns the number of action logs.
-	 *
-	 * @return the number of action logs
-	 */
-	public static int countAll() {
-		return getPersistence().countAll();
-	}
 
-	public static ActionLogPersistence getPersistence() {
-		return _serviceTracker.getService();
-	}
+    /**
+     * Returns all the action logs.
+     *
+     * @return the action logs
+     */
+    public static List<ActionLog> findAll()
+    {
+        return getPersistence().findAll();
+    }
 
-	private static ServiceTracker<ActionLogPersistence, ActionLogPersistence>
-		_serviceTracker;
 
-	static {
-		Bundle bundle = FrameworkUtil.getBundle(ActionLogPersistence.class);
+    /**
+     * Returns a range of all the action logs.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ActionLogModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of action logs
+     * @param end the upper bound of the range of action logs (not inclusive)
+     * @return the range of action logs
+     */
+    public static List<ActionLog> findAll(int start, int end)
+    {
+        return getPersistence().findAll(start, end);
+    }
 
-		ServiceTracker<ActionLogPersistence, ActionLogPersistence>
-			serviceTracker =
-				new ServiceTracker<ActionLogPersistence, ActionLogPersistence>(
-					bundle.getBundleContext(), ActionLogPersistence.class,
-					null);
 
-		serviceTracker.open();
+    /**
+     * Returns an ordered range of all the action logs.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ActionLogModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of action logs
+     * @param end the upper bound of the range of action logs (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of action logs
+     */
+    public static List<ActionLog> findAll(int start, int end, OrderByComparator<ActionLog> orderByComparator)
+    {
+        return getPersistence().findAll(start, end, orderByComparator);
+    }
 
-		_serviceTracker = serviceTracker;
-	}
 
+    /**
+     * Returns an ordered range of all the action logs.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ActionLogModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of action logs
+     * @param end the upper bound of the range of action logs (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of action logs
+     */
+    public static List<ActionLog> findAll(int start, int end, OrderByComparator<ActionLog> orderByComparator, boolean useFinderCache)
+    {
+        return getPersistence().findAll(start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Removes all the action logs from the database.
+     */
+    public static void removeAll()
+    {
+        getPersistence().removeAll();
+    }
+
+
+    /**
+     * Returns the number of action logs.
+     *
+     * @return the number of action logs
+     */
+    public static int countAll()
+    {
+        return getPersistence().countAll();
+    }
+
+
+    public static ActionLogPersistence getPersistence()
+    {
+        return _serviceTracker.getService();
+    }
+
+    private static ServiceTracker<ActionLogPersistence, ActionLogPersistence> _serviceTracker;
+    static
+    {
+        Bundle bundle = FrameworkUtil.getBundle(ActionLogPersistence.class);
+        ServiceTracker<ActionLogPersistence, ActionLogPersistence> serviceTracker = new ServiceTracker<ActionLogPersistence, ActionLogPersistence>(
+                bundle.getBundleContext(), ActionLogPersistence.class, null);
+        serviceTracker.open();
+        _serviceTracker = serviceTracker;
+    }
 }

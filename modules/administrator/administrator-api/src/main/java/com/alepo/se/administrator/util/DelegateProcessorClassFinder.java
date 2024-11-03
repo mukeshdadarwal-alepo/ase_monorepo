@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.administrator.util;
 
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
@@ -22,23 +19,40 @@ import org.springframework.context.annotation.ClassPathScanningCandidateComponen
 import org.springframework.core.type.filter.AssignableTypeFilter;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class ClassFinder is used to find classes.
+ * The DelegateProcessorClassFinder class is responsible for discovering and cataloging
+ * delegate processor classes within the application. It provides static methods to find
+ * model classes and subclasses of DelegateProcessor, which are essential for the dynamic
+ * loading and execution of application logic.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public class DelegateProcessorClassFinder
 {
 
+    /**
+     * A static collection that holds the names of model classes identified within the
+     * application. This set is used to cache the class names for quick access and to
+     * avoid repeated scanning of the classpath.
+     *
+     * @AIGeneratedComment.
+     */
     private static final Log _logger = LogFactoryUtil.getLog(DelegateProcessorClassFinder.class);
     private static Set<String> modelClass = new HashSet<>();
 
 
     /**
-     * Finds the sub classes.
+     * The method findDelegateProcessorSubclasses, searches for and compiles a set of
+     * subclasses that extend the DelegateProcessor base class. This is typically used for
+     * dynamically loading processor classes that are responsible for handling specific
+     * tasks or business logic in the application.
      *
-     * @param packageName the package name
-     * @param className the class name
-     * @return the sets the
+     * @return A set of strings containing the fully qualified names of all discovered
+     *         subclasses of DelegateProcessor.
+     *
+     * @AIGeneratedComment.
      */
     public static Set<String> findDelegateProcessorSubclasses()
     {
@@ -66,11 +80,15 @@ public class DelegateProcessorClassFinder
 
 
     /**
-     * Finds the sub classes.
+     * The method findModelClassesByName, locates and returns a set of names of classes
+     * that are considered model classes within the application. It searches through the
+     * classpath to identify classes that fulfill certain criteria, such as having
+     * specific annotations or extending certain base classes.
      *
-     * @param packageName the package name
-     * @param className the class name
-     * @return the sets the
+     * @return A set of strings representing the fully qualified names of model classes
+     *         found.
+     *
+     * @AIGeneratedComment.
      */
     public static Set<String> findModelClassesByName()
     {
@@ -91,7 +109,7 @@ public class DelegateProcessorClassFinder
                     }
                     catch (ClassNotFoundException e)
                     {
-                        e.printStackTrace();
+                        _logger.error("Error occurred: " + e.getMessage());
                     }
                 }
                 //

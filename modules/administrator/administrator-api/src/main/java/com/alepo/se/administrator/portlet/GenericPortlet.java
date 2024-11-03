@@ -62,16 +62,39 @@ import org.apache.commons.lang.StringUtils;
 
 
 /**
+ * The GenericPortlet class serves as a base class for creating portlets that follow the
+ * MVC pattern.
+ *
+ * This class provides a generic implementation of a portlet that can be extended to
+ * create specific portlets with custom behavior. It encapsulates common portlet
+ * operations and lifecycle management, allowing developers to focus on the specifics of
+ * their individual portlet.
+ *
+ * @AIGeneratedComment.
+ * 
  * @author jitendra.jaware
  */
 public class GenericPortlet extends MVCPortlet
 {
 
-    /** The logger. */
     protected final Log logger = LogFactoryUtil.getLog(this.getClass());
     String[] pKeys;
 
 
+    /**
+     * Processes the given action request and updates the action response accordingly.
+     * This method is responsible for handling action requests within the portlet's action
+     * phase. It takes the incoming actionRequest, performs the necessary business logic,
+     * and updates the actionResponse object to reflect the outcome of the action.
+     *
+     * @param actionRequest The ActionRequest object containing the request data.
+     * @param actionResponse The ActionResponse object to be updated with the result of
+     *            the action processing.
+     * @throws IOException If an input or output exception occurs.
+     * @throws PortletException If a portlet processing error occurs.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void processAction(ActionRequest actionRequest, ActionResponse actionResponse) throws IOException, PortletException
     {
@@ -121,6 +144,23 @@ public class GenericPortlet extends MVCPortlet
     }
 
 
+    /**
+     * Processes a specific action request for a given entity and constructs an action
+     * response. This method handles the action by using the provided actionRequest and
+     * entity class parameters, constructs the appropriate URL for the response using the
+     * given PortletURL, and returns an ActionResponseClass object encapsulating the
+     * result.
+     *
+     * @param actionRequest The ActionRequest object containing the request data.
+     * @param url The PortletURL to which the response should be directed.
+     * @param entity The Class object of the entity for which the action is being
+     *            processed.
+     * @return An instance of ActionResponseClass representing the result of the action
+     *         processing.
+     * @throws Exception If any error occurs during the processing of the action request.
+     *
+     * @AIGeneratedComment.
+     */
     @SuppressWarnings("deprecation")
     public ActionResponseClass processSpecific(ActionRequest actionRequest, PortletURL url, Class<?> entity) throws Exception
     {
@@ -138,6 +178,19 @@ public class GenericPortlet extends MVCPortlet
     }
 
 
+    /**
+     * Processes multiple action requests for a given entity class and generates a
+     * callback URL. This method is used when multiple requests need to be handled and a
+     * response URL is required for the client to follow upon completion.
+     *
+     * @param actionRequest The collection of action requests to be processed.
+     * @param url The PortletURL to which the client will be redirected after processing.
+     * @param entity The entity class that the action requests target.
+     * @return An instance of ActionResponseClass representing the collective outcome of
+     *         the processed requests.
+     *
+     * @AIGeneratedComment.
+     */
     public ActionResponseClass processMultiple(ActionRequest actionRequest, PortletURL url, Class<?> entity)
     {
         String multipleParamName = ParamUtil.getString(actionRequest, "processParamName");
@@ -158,6 +211,18 @@ public class GenericPortlet extends MVCPortlet
 
 
     // TODO: ConcurrentProcessorUtil from import-export needs to be resolved
+    /**
+     * Processes action requests in parallel for a given entity class. This method allows
+     * for concurrent handling of requests to improve performance. However, it must ensure
+     * that the concurrency does not lead to data inconsistency or conflicts.
+     *
+     * @param actionRequest The action request to be processed.
+     * @param entity The entity class that the action request targets.
+     * @return An instance of ActionResponseClass representing the result of the parallel
+     *         processing.
+     *
+     * @AIGeneratedComment.
+     */
     @SuppressWarnings({"unchecked", "rawtypes"})
     private ActionResponseClass processParallelly(ActionRequest actionRequest, Class<?> entity)
     {
@@ -192,38 +257,45 @@ public class GenericPortlet extends MVCPortlet
         }
         catch (ClassNotFoundException | NoSuchMethodException | SecurityException e)
         {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
+            logger.error("Error occurred: " + e.getMessage());
             logger.info("Error in processParallelly" + e.getCause());
         }
         catch (InstantiationException e)
         {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
+            logger.error("Error occurred in instantiation: " + e.getMessage());
             logger.info("Error in processParallelly" + e.getCause());
         }
         catch (IllegalAccessException e)
         {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
+            logger.error("Error occurred: " + e.getMessage());
             logger.info("Error in processParallelly" + e.getCause());
         }
         catch (IllegalArgumentException e)
         {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
+            logger.error("Error occurred: " + e.getMessage());
             logger.info("Error in processParallelly" + e.getCause());
         }
         catch (InvocationTargetException e)
         {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
+            logger.error("Error occurred: " + e.getMessage());
             logger.info("Error in processParallelly" + e.getCause());
         }
         return actionResponseClass;
     }
 
 
+    /**
+     * Processes action requests sequentially for a given entity class. This method
+     * ensures that requests are handled one after the other, maintaining transactional
+     * integrity and avoiding concurrency issues.
+     *
+     * @param actionRequest The action request to be processed.
+     * @param entity The entity class that the action request targets.
+     * @return An instance of ActionResponseClass representing the result of the
+     *         sequential processing.
+     *
+     * @AIGeneratedComment.
+     */
     private ActionResponseClass processSequentially(ActionRequest actionRequest, Class<?> entity)
     {
         String multipleParamName = ParamUtil.getString(actionRequest, "processParamName");
@@ -287,6 +359,16 @@ public class GenericPortlet extends MVCPortlet
     }
 
 
+    /**
+     * Processes a composite primary key for the entity associated with the delegate
+     * context. This method handles the parsing and validation of composite primary keys
+     * used in database operations.
+     *
+     * @param ctx The delegate context associated with the current operation.
+     * @param pKey The composite primary key as a string to be processed.
+     *
+     * @AIGeneratedComment.
+     */
     private void processCompositePrimaryKey(DelegateContext ctx, String pKey)
     {
         String[] split = pKey.split("@@");
@@ -300,10 +382,16 @@ public class GenericPortlet extends MVCPortlet
 
 
     /**
-     * Calls and processes the operation.
-     * 
-     * @param ctx the ctx
-     * @return the action response class
+     * Processes a business operation within a given delegate context. This method serves
+     * as a template for executing a series of steps that constitute a business
+     * transaction.
+     *
+     * @param ctx The delegate context that provides the necessary environment for the
+     *            operation.
+     * @return An instance of ActionResponseClass representing the outcome of the
+     *         operation.
+     *
+     * @AIGeneratedComment.
      */
     public ActionResponseClass processOperation(DelegateContext ctx)
     {
@@ -331,6 +419,19 @@ public class GenericPortlet extends MVCPortlet
     }
 
 
+    /**
+     * The main entry point for the portlet rendering phase. This method calls
+     * 'renderSpecific' to perform the actual rendering logic which can be customized in
+     * subclasses. It ensures a consistent entry point for all rendering operations.
+     *
+     * @param request The render request object representing the client's request.
+     * @param response The render response object used for sending render output to the
+     *            client.
+     * @throws IOException if an input or output exception occurs.
+     * @throws PortletException if a portlet processing error occurs.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public final void render(RenderRequest request, RenderResponse response) throws IOException, PortletException
     {
@@ -340,6 +441,19 @@ public class GenericPortlet extends MVCPortlet
     }
 
 
+    /**
+     * Handles the rendering of specific content for a portlet request. This method is
+     * intended to be overridden by subclasses to provide custom rendering behavior.
+     *
+     * @param request The render request object containing the client's request
+     *            information.
+     * @param response The render response object used to send the HTML content to the
+     *            client.
+     * @throws IOException if an input or output exception occurs.
+     * @throws PortletException if a portlet processing error occurs.
+     *
+     * @AIGeneratedComment.
+     */
     public void renderSpecific(RenderRequest request, RenderResponse response) throws IOException, PortletException
     {
         super.render(request, response);
@@ -347,10 +461,13 @@ public class GenericPortlet extends MVCPortlet
 
 
     /**
-     * Sets the error message to response.
-     * 
-     * @param obj the obj
-     * @param ex the ex
+     * Sets an error message into the JSON response object when an exception occurs. This
+     * method ensures that the client-side can understand and handle errors gracefully.
+     *
+     * @param obj The JSONObject where the error message will be set.
+     * @param ex The exception that contains the error details to be set in the response.
+     *
+     * @AIGeneratedComment.
      */
     protected void setErrorMessageToResponse(JSONObject obj, Exception ex)
     {
@@ -359,13 +476,6 @@ public class GenericPortlet extends MVCPortlet
     }
 
 
-    /**
-     * Returns the entity class.
-     *
-     * @param actionRequest the action request
-     * @return the entity class
-     * @throws ClassNotFoundException the class not found exception
-     */
     protected Class<?> getEntityClass(ActionRequest actionRequest) throws ClassNotFoundException
     {
         String entity = ParamUtil.getString(actionRequest, "ENTITY");
@@ -378,10 +488,15 @@ public class GenericPortlet extends MVCPortlet
 
 
     /**
-     * Sets the JSON response additional attribute.
+     * Adds additional attributes to the JSON response object from the action response
+     * class. This method is used to enrich the response with extra information that may
+     * be necessary for the client-side to process the response effectively.
      *
-     * @param actionResponseClass the action response class
-     * @param obj the obj
+     * @param actionResponseClass The action response class containing additional
+     *            attributes to be added.
+     * @param obj The JSONObject to which additional attributes are to be added.
+     *
+     * @AIGeneratedComment.
      */
     private void setJsonResponseAdditionalAttributes(ActionResponseClass actionResponseClass, JSONObject obj)
     {
@@ -393,10 +508,14 @@ public class GenericPortlet extends MVCPortlet
 
 
     /**
-     * Sets the JSON response entity.
+     * Sets the JSON response entity by populating the provided JSONObject with the data
+     * from the given action response class.
      *
-     * @param actionResponseClass the action response class
-     * @param obj the obj
+     * @param actionResponseClass The action response class containing the data to be set
+     *            in the JSON object.
+     * @param obj The JSONObject to be populated with response data.
+     *
+     * @AIGeneratedComment.
      */
     private void setJsonResponseEntity(ActionResponseClass actionResponseClass, JSONObject obj)
     {
@@ -415,10 +534,14 @@ public class GenericPortlet extends MVCPortlet
 
 
     /**
-     * Sets the Alepo error message to response.
-     * 
-     * @param obj the obj
-     * @param ex the ex
+     * Sets an error message from an AlepoCustomException into a JSON response object.
+     * This utility method is used to communicate error details from custom exceptions to
+     * the client.
+     *
+     * @param obj The JSON object that will carry the error message.
+     * @param ex The AlepoCustomException that contains the error information.
+     *
+     * @AIGeneratedComment.
      */
     // TODO: merge methods
     protected void setAlepoErrorMessageToResponse(JSONObject obj, AlepoCustomException ex)
@@ -428,6 +551,16 @@ public class GenericPortlet extends MVCPortlet
     }
 
 
+    /**
+     * Sets an error message from an AlepoRollBackException into a JSON response object.
+     * This method is used to capture exception details and relay them to the client in a
+     * structured JSON format.
+     *
+     * @param obj The JSON object to which the error message will be added.
+     * @param ex The AlepoRollBackException containing the error details.
+     *
+     * @AIGeneratedComment.
+     */
     protected void setAlepoErrorMessageToResponse(JSONObject obj, AlepoRollBackException ex)
     {
         obj.put(StringPoolExt.STATUS_CODE, ex.getErrorCode());
@@ -436,10 +569,15 @@ public class GenericPortlet extends MVCPortlet
 
 
     /**
-     * Reads the action request and using request creates the delegate context object.
-     * 
-     * @param actionRequest the action request
-     * @return the delegate context
+     * Creates a context for an action request within a portlet. This method is designed
+     * to extract relevant information from an ActionRequest and encapsulate it into a
+     * DelegateContext for use in portlet actions.
+     *
+     * @param actionRequest The request object from which to create the context.
+     * @return A new DelegateContext object representing the context of the action
+     *         request.
+     *
+     * @AIGeneratedComment.
      */
     public DelegateContext createContext(ActionRequest actionRequest)
     {
@@ -451,6 +589,18 @@ public class GenericPortlet extends MVCPortlet
     }
 
 
+    /**
+     * Handles resource serving requests in a portlet environment. This method is invoked
+     * to serve resources, such as files or dynamic content, that are requested by the
+     * client.
+     *
+     * @param resourceRequest The request object containing resource request details.
+     * @param resourceResponse The response object used to serve the requested resource.
+     * @throws IOException If an input or output exception occurs.
+     * @throws PortletException If a portlet processing error occurs.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void serveResource(ResourceRequest resourceRequest, ResourceResponse resourceResponse) throws IOException, PortletException
     {
@@ -500,10 +650,14 @@ public class GenericPortlet extends MVCPortlet
 
 
     /**
-     * Reads the action request and using request creates the delegate context object.
-     * 
-     * @param actionRequest the action request
-     * @return the delegate context
+     * Creates a new DelegateContext based on the ResourceRequest. This method extracts
+     * necessary information from the actionRequest to construct a new context for further
+     * processing.
+     *
+     * @param actionRequest The request object from which to create the context.
+     * @return A newly created DelegateContext object.
+     *
+     * @AIGeneratedComment.
      */
     public DelegateContext createContext(ResourceRequest actionRequest)
     {
@@ -516,10 +670,16 @@ public class GenericPortlet extends MVCPortlet
 
 
     /**
-     * Reads the action request and using request creates the delegate context object.
-     * 
-     * @param actionRequest the action request
-     * @return the delegate context
+     * Adds or overrides values in the given context. This method allows for updating the
+     * context with new values or replacing existing ones with those from the map
+     * provided.
+     *
+     * @param ctx The original context to be updated.
+     * @param contextToOverride A map containing values that will add to or override the
+     *            existing context values.
+     * @return The updated DelegateContext object.
+     *
+     * @AIGeneratedComment.
      */
     public DelegateContext addValuesContext(DelegateContext ctx, Map<String, Object> contextToOverride)
     {
@@ -534,10 +694,15 @@ public class GenericPortlet extends MVCPortlet
 
 
     /**
-     * 
-     * @param actionResponse
-     * @param fileName
-     * @throws Exception
+     * Generates a file based on the parameters provided and initiates its download. This
+     * method can be used to create reports or export data, and then send it to the user.
+     *
+     * @param actionRequest The request object containing parameters for file generation.
+     * @param actionResponse The response object to which the file will be written.
+     * @param overriderRequest A map containing additional parameters that may override
+     *            default behavior.
+     *
+     * @AIGeneratedComment.
      */
     public void generateAndDownloadFile(ResourceRequest actionRequest, ResourceResponse actionResponse, Map<String, Object> overriderRequest)
             throws IOException
@@ -598,10 +763,14 @@ public class GenericPortlet extends MVCPortlet
 
 
     /**
-     * 
-     * @param actionResponse
-     * @param fileName
-     * @throws Exception
+     * Initiates the download of a file with the given file name. This method sets up the
+     * necessary headers and streams the file content to the response object.
+     *
+     * @param actionResponse The response object to which the file will be written.
+     * @param fileName The name of the file to be downloaded.
+     * @throws AlepoCustomException If there is an error during file download.
+     *
+     * @AIGeneratedComment.
      */
     public void downloadFile(ResourceResponse actionResponse, String fileName) throws AlepoCustomException
     {
@@ -628,6 +797,15 @@ public class GenericPortlet extends MVCPortlet
     }
 
 
+    /**
+     * Creates a file path based on the context provided. This method constructs a file
+     * path where files related to the context should be stored or retrieved from.
+     *
+     * @param ctx The context containing information needed to create the file path.
+     * @return A DelegateContext object that includes the file path.
+     *
+     * @AIGeneratedComment.
+     */
     private DelegateContext createFilePath(DelegateContext ctx)
     {
         String fileName = String.valueOf(ctx.getValue("fileName"));
@@ -669,10 +847,14 @@ public class GenericPortlet extends MVCPortlet
 
 
     /**
-     * Overrides the delete context.
-     * 
-     * @param ctx the ctx
-     * @param primaryKey the primary key
+     * Overrides the existing context for deletion with a new primary key. This method is
+     * used when a specific context needs to be deleted and is identified by its primary
+     * key.
+     *
+     * @param ctx The context that is to be overridden for deletion.
+     * @param primaryKey The new primary key to identify the context.
+     *
+     * @AIGeneratedComment.
      */
     public void overrideDeleteContext(DelegateContext ctx, String primaryKey)
     {

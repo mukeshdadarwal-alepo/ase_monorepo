@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.workflow.processor.base;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -24,144 +21,211 @@ import java.util.Map.Entry;
 import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
 
+
+// TODO;Fix runtime init issue
 /**
- * The class ConvertContextKeyProcessor converts the source column value to
- * destination column value for a particular entity. For e.g. If
- * InventoryTypeName value is set in the context it will give the corresponding
- * value of the primary key of inventory type entity. This processor can be used
- * for import operation where system user is not aware about the primary key.
+ * The ConvertContextKeyProcessor class, designed to handle the conversion of context keys
+ * for various processing needs.
+ *
+ * This class extends the RequestProcessorAbstract and provides functionality to convert
+ * context keys based on different criteria such as entity-specific rules, system
+ * configuration, and custom mapping. It is typically used in scenarios where the context
+ * data needs to be adapted before further processing.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
-//TODO;Fix runtime init issue
 @Component(service = RequestProcessorAbstract.class)
-public class ConvertContextKeyProcessor extends RequestProcessorAbstract {
+public class ConvertContextKeyProcessor extends RequestProcessorAbstract
+{
 
-	/** The configuration param. */
-	protected ContextColumnVo contextVO;
+    protected ContextColumnVo contextVO;
 
-	/**
-	 * Instantiates a new generic entity processor.
-	 * 
-	 * @param configurationParam the configuration param
-	 * @throws AlepoCustomException the alepo custom exception
-	 */
-	public ConvertContextKeyProcessor(String configurationParam) throws AlepoCustomException {
-		super(configurationParam, false);
-		getJSONobjectListToConvertKeys();
-	}
 
-	/**
-	 * Returns the JSON object list to convert keys.
-	 *
-	 * @return the JSO nobject list to convert keys
-	 * @throws AlepoCustomException the alepo custom exception
-	 */
-	private void getJSONobjectListToConvertKeys() throws AlepoCustomException {
-		try {
-			JSONObject jsonObject = JSONFactoryUtil.createJSONObject(getConfigurationParamName());
-			contextVO = ContextColumnVo.createContextVO(jsonObject);
-		} catch (JSONException e) {
-			throw new AlepoCustomException(BasicErrorCodes.KEY_PRINTMESSAGE, e.getMessage(), e);
-		} catch (ClassNotFoundException e) {
-			throw new AlepoCustomException(BasicErrorCodes.KEY_PRINTMESSAGE, e.getMessage(), e);
-		}
-	}
+    /**
+     * Constructs a new ConvertContextKeyProcessor with the specified configuration
+     * parameter. This constructor initializes the processor with the necessary
+     * configuration to handle key conversions as per the provided parameter.
+     *
+     * @param configurationParam the configuration parameter that defines how keys should
+     *            be converted
+     * @throws AlepoCustomException if there is an issue with the configuration parameter
+     *
+     * @AIGeneratedComment.
+     */
+    public ConvertContextKeyProcessor(String configurationParam) throws AlepoCustomException
+    {
+        super(configurationParam, false);
+        getJSONobjectListToConvertKeys();
+    }
 
-	/*
-	 * Processes the request.
-	 * 
-	 * @see
-	 * com.alepo.se.workflow.processor.base.RequestProcessorAbstract#processRequest(
-	 * com.alepo .delegate.handler.DelegateContext)
-	 */
-	@Override
-	public DelegateResponse processRequest(DelegateContext ctx) {
-		DelegateResponse response = getNewResponseObject();
-		try {
-			convertContextKeyToAnotherKey(ctx);
-			response.setStatusKey(operation, AdminErrorCodes.KEY_SUCCESS);
-		} catch (AlepoCustomException ae) {
-			response.setStatus(ae);
-		}
-		return response;
-	}
 
-	/**
-	 * Converts the context key to another key.
-	 *
-	 * @param ctx the ctx
-	 * @return the delegate response
-	 * @throws AlepoCustomException the alepo custom exception
-	 */
-	private void convertContextKeyToAnotherKey(DelegateContext ctx) throws AlepoCustomException {
-		if (contextVO.getEntityClass().equalsIgnoreCase("SystemConfigurations")) {
-			convertContextKeyForConfiguration(ctx);
-		} else {
-			convertContextKeyForEntity(ctx);
-		}
-	}
+    /**
+     * Retrieves a list of JSON objects that define key conversion rules. This method
+     * fetches the conversion rules from a predefined source and prepares them for use in
+     * converting context keys within the system.
+     *
+     * @throws AlepoCustomException if there is an error retrieving or processing the
+     *             conversion rules
+     *
+     * @AIGeneratedComment.
+     */
+    private void getJSONobjectListToConvertKeys() throws AlepoCustomException
+    {
+        try
+        {
+            JSONObject jsonObject = JSONFactoryUtil.createJSONObject(getConfigurationParamName());
+            contextVO = ContextColumnVo.createContextVO(jsonObject);
+        }
+        catch (JSONException e)
+        {
+            throw new AlepoCustomException(BasicErrorCodes.KEY_PRINTMESSAGE, e.getMessage(), e);
+        }
+        catch (ClassNotFoundException e)
+        {
+            throw new AlepoCustomException(BasicErrorCodes.KEY_PRINTMESSAGE, e.getMessage(), e);
+        }
+    }
 
-	/**
-	 * Converts the context key for configuration.
-	 *
-	 * @param ctx the ctx
-	 * @throws AlepoCustomException the alepo custom exception
-	 */
-	private void convertContextKeyForConfiguration(DelegateContext ctx) throws AlepoCustomException {
-		try {
-			if (StringUtils.isNotBlank((String) ctx.getValue(contextVO.getSourceColumn()))) {
-				Object destColumnValue = null;
-				Iterator<Entry<String, String>> iterator = SystemConfigurationsLocalServiceUtil
-						.getConfiguration("admin", contextVO.getConfigGroup()).entrySet().iterator();
-				while (iterator.hasNext()) {
-					Entry<String, String> next = iterator.next();
-					String sourceColumnValue = GetterUtil
-							.getString(ctx.getValue(contextVO.getSourceColumn()).toString(), "");
-					logger_.debug("sourceColumnValue " + sourceColumnValue);
-					if (next.getValue().equalsIgnoreCase(sourceColumnValue)) {
-						logger_.debug(" Key : " + next.getKey() + " Value :" + next.getValue());
-						destColumnValue = next.getKey();
-						break;
-					}
-				}
-				logger_.debug("The configuration key for given column is :" + destColumnValue);
-				if (destColumnValue != null) {
-					ctx.setValue(contextVO.getDestinationColumn(), destColumnValue);
-				}
-			}
-		} catch (Exception e) {
-			throw new AlepoCustomException(ctx.getOperationCode(), AdminErrorCodes.KEY_FAILED_TO_CONVERT_COLMUN, e,
-					contextVO.getSourceColumn(), (String) ctx.getValue(contextVO.getSourceColumn()), e.getMessage());
-		}
-	}
 
-	/**
-	 * Converts the context key for entity.
-	 *
-	 * @param ctx the ctx
-	 * @throws AlepoCustomException the alepo custom exception
-	 */
-	private void convertContextKeyForEntity(DelegateContext ctx) throws AlepoCustomException {
-		logger_.trace("Operation command : " + ctx.getOperationCode());
-		logger_.debug(contextVO.getEntityClass() + " : " + contextVO.getSourceColumn() + " : "
-				+ contextVO.getDestinationColumn());
-		try {
-			if (ctx.getValue(contextVO.getSourceKey()) == null) {
-				logger_.warn("Source column value does not exist in the context, SourceColumn : "
-						+ contextVO.getSourceColumn());
-			} else {
-				Class entityClass = Class.forName(contextVO.getEntityClass());
-				Object destObject = DynamicQueryHelper.getObjectByColumnFilter(contextVO.getSourceColumn(),
-						ctx.getValue(contextVO.getSourceKey()), entityClass);
-				logger_.debug("destObject : " + destObject);
-				Map<String, Method> getterMethods = AjaxHelper.getGetterMethods(entityClass);
-				Method method = getterMethods.get(contextVO.getDestinationColumn());
-				Object destColumnValue = method.invoke(destObject, null);
-				logger_.debug("destColumnValue : " + destColumnValue);
-				ctx.setValue(contextVO.getDestinationKey(), destColumnValue);
-			}
-		} catch (Exception e) {
-			throw new AlepoCustomException(ctx.getOperationCode(), AdminErrorCodes.KEY_FAILED_TO_CONVERT_COLMUN, e,
-					contextVO.getSourceColumn(), (String) ctx.getValue(contextVO.getSourceColumn()), e.getMessage());
-		}
-	}
+    /**
+     * Processes the incoming request by applying context key conversions. This method
+     * serves as the entry point for handling a request and initiates the conversion of
+     * context keys as necessary before proceeding with further request processing.
+     *
+     * @param ctx the delegate context representing the incoming request
+     * @return DelegateResponse the response after processing the request with converted
+     *         context keys
+     *
+     * @AIGeneratedComment.
+     */
+    @Override
+    public DelegateResponse processRequest(DelegateContext ctx)
+    {
+        DelegateResponse response = getNewResponseObject();
+        try
+        {
+            convertContextKeyToAnotherKey(ctx);
+            response.setStatusKey(operation, AdminErrorCodes.KEY_SUCCESS);
+        }
+        catch (AlepoCustomException ae)
+        {
+            response.setStatus(ae);
+        }
+        return response;
+    }
+
+
+    /**
+     * Converts one context key to another within the provided DelegateContext. This
+     * method is responsible for mapping one context key to another key as per predefined
+     * mapping rules, facilitating the transformation of context data.
+     *
+     * @param ctx the delegate context containing the key to be converted
+     * @throws AlepoCustomException if there is a failure in the key conversion process
+     *
+     * @AIGeneratedComment.
+     */
+    private void convertContextKeyToAnotherKey(DelegateContext ctx) throws AlepoCustomException
+    {
+        if (contextVO.getEntityClass().equalsIgnoreCase("SystemConfigurations"))
+        {
+            convertContextKeyForConfiguration(ctx);
+        }
+        else
+        {
+            convertContextKeyForEntity(ctx);
+        }
+    }
+
+
+    /**
+     * Converts context keys based on system configuration within the provided
+     * DelegateContext. This method adapts the context keys according to the system's
+     * configuration settings, ensuring that the keys meet the required format or
+     * standards as configured.
+     *
+     * @param ctx the context of the delegate with keys to be adjusted according to
+     *            configuration
+     * @throws AlepoCustomException if the conversion process encounters any configuration
+     *             issues
+     *
+     * @AIGeneratedComment.
+     */
+    private void convertContextKeyForConfiguration(DelegateContext ctx) throws AlepoCustomException
+    {
+        try
+        {
+            if (StringUtils.isNotBlank((String) ctx.getValue(contextVO.getSourceColumn())))
+            {
+                Object destColumnValue = null;
+                Iterator<Entry<String, String>> iterator = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", contextVO.getConfigGroup())
+                        .entrySet().iterator();
+                while (iterator.hasNext())
+                {
+                    Entry<String, String> next = iterator.next();
+                    String sourceColumnValue = GetterUtil.getString(ctx.getValue(contextVO.getSourceColumn()).toString(), "");
+                    logger_.debug("sourceColumnValue " + sourceColumnValue);
+                    if (next.getValue().equalsIgnoreCase(sourceColumnValue))
+                    {
+                        logger_.debug(" Key : " + next.getKey() + " Value :" + next.getValue());
+                        destColumnValue = next.getKey();
+                        break;
+                    }
+                }
+                logger_.debug("The configuration key for given column is :" + destColumnValue);
+                if (destColumnValue != null)
+                {
+                    ctx.setValue(contextVO.getDestinationColumn(), destColumnValue);
+                }
+            }
+        }
+        catch (Exception e)
+        {
+            throw new AlepoCustomException(ctx.getOperationCode(), AdminErrorCodes.KEY_FAILED_TO_CONVERT_COLMUN, e, contextVO.getSourceColumn(),
+                    (String) ctx.getValue(contextVO.getSourceColumn()), e.getMessage());
+        }
+    }
+
+
+    /**
+     * Converts context keys specific to an entity within the provided DelegateContext.
+     * This method looks for entity-specific keys and applies conversion logic to modify
+     * the keys as per the business rules defined for entities.
+     *
+     * @param ctx the context of the delegate containing the keys to be converted
+     * @throws AlepoCustomException if there is an issue during the conversion process
+     *
+     * @AIGeneratedComment.
+     */
+    private void convertContextKeyForEntity(DelegateContext ctx) throws AlepoCustomException
+    {
+        logger_.trace("Operation command : " + ctx.getOperationCode());
+        logger_.debug(contextVO.getEntityClass() + " : " + contextVO.getSourceColumn() + " : " + contextVO.getDestinationColumn());
+        try
+        {
+            if (ctx.getValue(contextVO.getSourceKey()) == null)
+            {
+                logger_.warn("Source column value does not exist in the context, SourceColumn : " + contextVO.getSourceColumn());
+            }
+            else
+            {
+                Class entityClass = Class.forName(contextVO.getEntityClass());
+                Object destObject = DynamicQueryHelper.getObjectByColumnFilter(contextVO.getSourceColumn(), ctx.getValue(contextVO.getSourceKey()),
+                        entityClass);
+                logger_.debug("destObject : " + destObject);
+                Map<String, Method> getterMethods = AjaxHelper.getGetterMethods(entityClass);
+                Method method = getterMethods.get(contextVO.getDestinationColumn());
+                Object destColumnValue = method.invoke(destObject, null);
+                logger_.debug("destColumnValue : " + destColumnValue);
+                ctx.setValue(contextVO.getDestinationKey(), destColumnValue);
+            }
+        }
+        catch (Exception e)
+        {
+            throw new AlepoCustomException(ctx.getOperationCode(), AdminErrorCodes.KEY_FAILED_TO_CONVERT_COLMUN, e, contextVO.getSourceColumn(),
+                    (String) ctx.getValue(contextVO.getSourceColumn()), e.getMessage());
+        }
+    }
 }

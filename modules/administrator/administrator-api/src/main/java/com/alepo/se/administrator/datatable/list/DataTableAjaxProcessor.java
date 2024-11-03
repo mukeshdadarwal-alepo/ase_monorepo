@@ -4,9 +4,7 @@ import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.custom.exception.QueryNotFoundException;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
-import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.administrator.specs.QueryContext;
-import com.alepo.se.administrator.utils.CommonUtils;
 import com.alepo.se.workflow.utils.AjaxHelper;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.alepo.se.workflow.utils.context.QueryContextImpl;
@@ -14,59 +12,51 @@ import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.dao.db.DBManagerUtil;
 import com.liferay.portal.kernel.dao.db.DBType;
 import com.liferay.portal.kernel.exception.SystemException;
-import com.liferay.portal.kernel.log.Log;
-import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.DateUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
 
-import java.lang.reflect.InvocationTargetException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Date;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
 import java.util.regex.Matcher;
 import java.util.stream.Collectors;
 import java.util.StringJoiner;
 
 import javax.servlet.http.HttpServletRequest;
 
-import org.apache.commons.lang.StringEscapeUtils;
 import org.apache.commons.lang.StringUtils;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
 
-public class DataTableAjaxProcessor
+/**
+ * The DataTableAjaxProcessor class is responsible for handling AJAX requests for
+ * DataTables. It extends the TableAjaxProcessor to provide specific functionalities such
+ * as parsing request parameters, building and executing queries, and formatting the
+ * results as JSON for DataTables. This class plays a pivotal role in server-side
+ * processing of DataTables, enabling efficient pagination, searching, and sorting of
+ * large datasets.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
+ */
+public class DataTableAjaxProcessor extends TableAjaxProcessor
 {
 
-    /** The logger. */
-    protected static final Log logger = LogFactoryUtil.getLog(DataTableAjaxProcessor.class);
-    /** The processor map. */
-    protected static final Map<String, DataTableAjaxProcessor> processorMap = new ConcurrentHashMap<String, DataTableAjaxProcessor>();
-    /** The is db type. */
-    static boolean isDbType = true;
-
-
     /**
-     * Clears the data.
-     */
-    protected void clear()
-    {
-        processorMap.clear();
-    }
-
-
-    /**
-     * Instantiates a new SQL table Ajax processor.
-     * 
-     * @param propertyFile the property file
-     * @throws Exception the exception
+     * Constructs a new DataTableAjaxProcessor. This constructor is protected to prevent
+     * direct instantiation and is typically called by the getInstance() method to create
+     * the singleton instance. It initializes any necessary resources or state needed by
+     * the processor.
+     *
+     * @throws Exception If there is an error during initialization.
+     *
+     * @AIGeneratedComment.
      */
     protected DataTableAjaxProcessor() throws Exception
     {
@@ -75,11 +65,15 @@ public class DataTableAjaxProcessor
 
 
     /**
-     * Returns the single instance of SQL table Ajax processor.
-     * 
-     * @param propertyFile the property file
-     * @return single instance of SQLTableAjaxProcessor
-     * @throws Exception the exception
+     * Provides a thread-safe way to obtain a singleton instance of the
+     * DataTableAjaxProcessor. This method ensures that only one instance of the processor
+     * is created and used throughout the application, which is essential for managing
+     * shared resources and maintaining state.
+     *
+     * @return The singleton instance of the DataTableAjaxProcessor.
+     * @throws Exception If there is an error creating the instance.
+     *
+     * @AIGeneratedComment.
      */
     public static synchronized DataTableAjaxProcessor getInstance() throws Exception
     {
@@ -88,11 +82,18 @@ public class DataTableAjaxProcessor
 
 
     /**
-     * Processes the request.
-     * 
-     * @param request the request
-     * @param queryId the query id
-     * @return the JSON object
+     * Handles the incoming request for a DataTable and processes it to return the JSON
+     * response. The method extracts parameters from the request, builds a query with
+     * filters and ordering, executes the query to fetch the data, and formats the data
+     * into a JSON object that is compatible with the DataTables plugin expectations.
+     *
+     * @param request The HTTP request object containing the DataTable parameters.
+     * @param queryId An identifier for the specific DataTable query to be executed.
+     * @return A JSONObject representing the data to be displayed in the DataTable along
+     *         with additional meta-information like records total and records filtered
+     *         count.
+     *
+     * @AIGeneratedComment.
      */
     // TODO modify this method to get the query from map
     public JSONObject processRequest(HttpServletRequest request, String queryId)
@@ -159,7 +160,8 @@ public class DataTableAjaxProcessor
                 queryContext.setStartCount(startIndex);
                 queryContext.setMaxCount(amount);
                 items = CustomQueryLocalServiceUtil.queryResultSet(queryContext);
-                long totalRecords = getTotalMatchedRecordsCount(startIndex, amount, items.size(), queryId, query);
+                long totalRecords = getTotalMatchedRecordsCount(startIndex, amount, items.size(), queryId, query, request, sColumns,
+                        dataTableRequest);
                 logger.trace("items : " + items);
                 result.put("data", getJSONOArray(request, sColumns, items, dataColumnName));
                 result.put("recordsTotal", totalRecords);
@@ -183,7 +185,24 @@ public class DataTableAjaxProcessor
     }
 
 
-    private long getTotalMatchedRecordsCount(int startIndex, int amount, int itemsSize, String queryId, String newQuery)
+    /**
+     * Calculates the total number of records that match the conditions specified in the
+     * newQuery. This count is used for pagination purposes in a DataTable, to inform the
+     * client about the total number of items available for navigation. It is called
+     * internally after applying filters to the base query to determine the count of
+     * filtered results.
+     *
+     * @param startIndex The index of the first record to consider in the count.
+     * @param amount The number of records to include in the count from the startIndex.
+     * @param itemsSize The total number of items before filtering.
+     * @param queryId An identifier for the query, used for caching or logging purposes.
+     * @param newQuery The query string with filters applied.
+     * @return The count of records that match the filter conditions.
+     *
+     * @AIGeneratedComment.
+     */
+    private long getTotalMatchedRecordsCount(int startIndex, int amount, int itemsSize, String queryId, String newQuery, HttpServletRequest request,
+            List<String> columns, DataTableRequest dataTableRequest)
     {
         long totalRecords = 0;
         boolean returnTotalRecordsCount = GetterUtil.getBoolean(ConfUtil.get("returnTotalRecordsCount"), true);
@@ -191,6 +210,7 @@ public class DataTableAjaxProcessor
         {
             try
             {
+                newQuery = validateCountQueryMapping(queryId, newQuery, request, columns, dataTableRequest);
                 totalRecords = DatatableUtil.getTotalRecordsCount(queryId, newQuery);
             }
             catch (Exception e)
@@ -224,70 +244,59 @@ public class DataTableAjaxProcessor
 
 
     /**
-     * Replaces the comma.
+     * Validates the count query mapping by checking if a default count query exists for
+     * the given query ID. If a default count query is found and it ends with
+     * ".count.default", the original count query is returned. Otherwise, the default
+     * count query is returned.
      * 
-     * @param value the value
-     * @return the string
+     * @param queryId The ID of the query used to fetch the default count query from the
+     *            SQL query map.
+     * @param countQuery The original count query to be validated.
+     * @return The original count query if the default count query ends with
+     *         ".count.default", otherwise the default count query.
      */
-    protected String replaceCOMMA(String value)
+    private String validateCountQueryMapping(String queryId, String countQuery, HttpServletRequest request, List<String> columns,
+            DataTableRequest dataTableRequest)
     {
-        String resultValue = value;
-        if (!StringUtils.isEmpty(resultValue))
+        String defaultCountQuery = SqlQueriesUtil.getInstance().getQuery(queryId + ".count.default");
+        if (defaultCountQuery.endsWith(".count.default"))
         {
-            resultValue = resultValue.replace("@COMMA@", ",");
+            return countQuery;
         }
-        return resultValue;
+        try
+        {
+            defaultCountQuery = buildQuery(request, columns, defaultCountQuery, dataTableRequest);
+        }
+        catch (AlepoCustomException e)
+        {
+            return countQuery;
+        }
+        return defaultCountQuery;
     }
 
 
     /**
-     * Replaces the parameters.
-     * 
-     * @param request the request
-     * @param query the query
-     * @return the string
-     */
-    public String replaceParameters(HttpServletRequest request, String query)
-    {
-        String resultQuery = query;
-        String replaceValues = ParamUtil.getString(request, "replaceValues", null);
-        if (!StringUtils.isEmpty(replaceValues))
-        {
-            String[] arrKeyValues = replaceValues.split(",", -1);
-            for (String keyValues : arrKeyValues)
-            {
-                String[] keyValue = keyValues.split("=", -1);
-                String key = keyValue[0];
-                String value = "";
-                if (keyValue.length > 1)
-                {
-                    value = keyValue[1];
-                }
-                logger.trace("replacing " + key + ", by: " + value);
-                resultQuery = resultQuery.replaceAll("@" + key + "@", value);
-            }
-        }
-        return resultQuery;
-    }
-
-
-    /**
-     * Builds the query.
-     * 
-     * @param request the request
-     * @param columns the columns
-     * @param query the query
-     * @param dataTableRequest
-     * @param pagination
-     * @return the string
-     * @throws AlepoCustomException the alepo custom exception
+     * Constructs a query string for the DataTable by incorporating additional filters and
+     * ordering. It takes into account the columns that are searchable, the global search
+     * value, individual column search values, and the ordering of columns as specified by
+     * the DataTableRequest. This method ensures that the resulting query string reflects
+     * the state of the DataTable as manipulated by the user.
+     *
+     * @param request The HTTP request object containing the DataTable parameters.
+     * @param columns The list of column names that can be searched.
+     * @param query The base query string to which filtering and ordering will be applied.
+     * @param dataTableRequest The DataTableRequest object containing the search and order
+     *            parameters.
+     * @return The modified query string that includes the necessary filters and ordering.
+     *
+     * @AIGeneratedComment.
      */
     public String buildQuery(HttpServletRequest request, List<String> columns, String query, DataTableRequest dataTableRequest)
             throws AlepoCustomException
     {
         String resultQuery = query;
         String criteria = "1=1";
-        resultQuery = isDbType ? resultQuery.replaceAll("WHERE_CLAUSE", criteria) : resultQuery;
+        resultQuery = getIsDbType() ? resultQuery.replaceAll("WHERE_CLAUSE", criteria) : resultQuery;
         String advancedCriteria = getAdvancedSearchCriteria(request, columns, criteria);
         if (advancedCriteria.equals(criteria) && !ParamUtil.getBoolean(request, "DISPLAY_ALL", true) && ParamUtil.getInteger(request, "draw") == 1)
         {
@@ -296,7 +305,7 @@ public class DataTableAjaxProcessor
         }
         criteria = advancedCriteria;
         criteria = getFilterCriteria(request, columns, criteria);
-        String orderBy = addColumnOrdering(request, columns, dataTableRequest);
+        String orderBy = addColumnOrdering(dataTableRequest);
         resultQuery = resultQuery.replaceAll("1[\\s]*=[\\s]*1", Matcher.quoteReplacement(criteria));
         if (!StringUtils.isEmpty(orderBy))
         {
@@ -307,292 +316,47 @@ public class DataTableAjaxProcessor
 
 
     /**
-     * Returns the filter criteria.
-     * 
-     * @param request the request
-     * @param columns the columns
-     * @param criteria the criteria
-     * @return the filter criteria
+     * Constructs a string representing the SQL ORDER BY clause based on the column
+     * ordering specified in the DataTableRequest. This method is used to maintain the
+     * state of column ordering between client and server, ensuring that the data is
+     * sorted correctly when presented to the user.
+     *
+     * @param dataTableRequest The DataTableRequest object containing the ordering
+     *            information.
+     * @return A string that represents the SQL ORDER BY clause to sort the query results.
+     *
+     * @AIGeneratedComment.
      */
-    protected String getFilterCriteria(HttpServletRequest request, List<String> columns, String criteria) throws AlepoCustomException
+    protected String addColumnOrdering(DataTableRequest dataTableRequest)
     {
-        String resultCriteria = criteria;
-        String appFilter = null;
-        String filter = ParamUtil.getString(request, "appFilter");
-        if (StringUtils.isEmpty(filter))
+        String orderBy = StringPool.BLANK;
+        Map<String, String> mapOfOrdering = dataTableRequest.getColumnOrdering();
+        for (Map.Entry<String, String> entry : mapOfOrdering.entrySet())
         {
-            logger.trace("Application Filter Not Required.. Returning");
-            return resultCriteria;
+            String column = entry.getKey();
+            String sSortDir = entry.getValue();
+            orderBy = getOrderBy(column, sSortDir, orderBy);
         }
-        List<String> filterList = Arrays.asList(filter.split(","));
-        logger.debug("appFilter List=" + filterList);
-        Iterator<String> itr = filterList.iterator();
-        while (itr.hasNext())
-        {
-            String filterString = itr.next();
-            String[] keyVal = filterString.split(":");
-            if (keyVal != null && keyVal.length > 0)
-            {
-                String column = keyVal[0];
-                String entityAttr = column;
-                if (entityAttr.startsWith("table.") && keyVal.length > 1)
-                {
-                    if (!StringUtils.isEmpty(keyVal[1]))
-                    {
-                        // WIND-45 - To support ipv6 address search
-                        // input format should be
-                        // <column-name>:[ipv6]<search-string>:<condition>
-                        /// This code snippet taken from EMS - start
-                        if (keyVal[1].startsWith("[ipv6]") && keyVal.length > 2)
-                        {
-                            keyVal[1] = filterString.substring(filterString.indexOf(":") + 1, filterString.lastIndexOf(":"));
-                            keyVal[2] = filterString.substring(filterString.lastIndexOf(":") + 1);
-                            keyVal[2] = (keyVal[2].equalsIgnoreCase("eq")) ? " = " : keyVal[2];
-                        }
-                        // AAA-1482: This code snippet handles userId as MACID which contains multiple ':'
-                        else if (keyVal.length > 3) {
-                            StringJoiner joiner = new StringJoiner(":");
-                            Arrays.stream(keyVal, 1, keyVal.length).forEach(
-                                joiner::add);
-                            keyVal[1] = joiner.toString();
-                            keyVal = Arrays.copyOf(keyVal, 2);
-                        }
-                        /// This code snippet taken from EMS - start
-                        String value = valueToSearch(entityAttr, keyVal[1]);
-                        logger.trace("AppFilter Key Value key=" + keyVal[0] + ", value=" + value);
-                        String condition = " = ";
-                        if (keyVal.length > 2)
-                        {
-                            condition = " " + keyVal[2] + " ";
-                        }
-                        if (condition.trim().equalsIgnoreCase("in"))
-                        {
-                            value = value.replace("@", ",");
-                            value = value.replace("'", "");
-                        }
-                        else if (condition.trim().startsWith("customFilter"))
-                        {
-                            value = value.replace("'", "");
-                            value = executeAndDerive(value);
-                            condition = " " + condition.split("\\$")[1] + " ";
-                        }
-                        if (appFilter == null)
-                        {
-                            appFilter = StringEscapeUtils.escapeSql(entityAttr.replace("table.", "")) + condition + value;
-                        }
-                        else
-                        {
-                            if (condition.trim().equalsIgnoreCase("or"))
-                            {
-                                appFilter = appFilter + " or " + StringEscapeUtils.escapeSql(entityAttr.replace("table.", "")) + "=" + value;
-                            }
-                            else
-                            {
-                                appFilter = appFilter + " and " + StringEscapeUtils.escapeSql(entityAttr.replace("table.", "")) + condition + value;
-                            }
-                        }
-                    }
-                }
-            }
-        }
-        if (appFilter != null)
-        {
-            resultCriteria = resultCriteria + " and (" + appFilter + ")";
-        }
-        return resultCriteria;
-    }
-
-
-    private String executeAndDerive(String value)
-    {
-        try
-        {
-            String[] executeInfo = value.split("@");
-            if (executeInfo.length == 3)
-            {
-                return (String) Class.forName(executeInfo[0]).getMethod(executeInfo[1], String.class).invoke(null, executeInfo[2]);
-            }
-        }
-        catch (NoSuchMethodException | SecurityException | ClassNotFoundException | IllegalAccessException | IllegalArgumentException
-                | InvocationTargetException e)
-        {
-            logger.debug(e.getMessage());
-        }
-        return StringPool.BLANK;
-    }
-
-
-    /**
-     * Returns the advanced search criteria.
-     * 
-     * @param request the request
-     * @param columns the columns
-     * @param criteria the criteria
-     * @return the advanced search criteria
-     */
-    protected String getAdvancedSearchCriteria(HttpServletRequest request, List<String> columns, String criteria) throws AlepoCustomException
-    {
-        String resultCriteria = criteria;
-        String columnFilter = null;
-        String aColumn = ParamUtil.getString(request, "searchColumns");
-        String aValues = ParamUtil.getString(request, "searchValues");
-        String aCondition = ParamUtil.getString(request, "searchConditions");
-        List<String> searchColumns = Arrays.asList(aColumn.split(","));
-        List<String> searchValues = Arrays.asList(aValues.split(","));
-        List<String> searchConditions = Arrays.asList(aCondition.split(","));
-        logger.debug("searchColumns=" + searchColumns + "\n searchConditions=" + searchConditions + "\n" + "searchValues=" + searchValues);
-        if (searchValues == null || searchValues.size() == 0)
-        {
-            logger.trace("Advanced Search Not Required.. Returning");
-            return resultCriteria;
-        }
-        for (int i = 0; i < searchColumns.size(); i++)
-        {
-            String columnName = searchColumns.get(i);
-            String entityAttr = columnName;
-            String searchValue = "";
-            if (searchValues.size() > i)
-            {
-                searchValue = searchValues.get(i);
-            }
-            if (!StringUtils.isEmpty(columnName))
-            {
-                if (entityAttr.startsWith("table."))
-                {
-                    String searchCondition = "=";
-                    if (searchConditions.size() > i)
-                    {
-                        searchCondition = searchConditions.get(i);
-                    }
-                    if (searchValue.trim().startsWith("[dib]"))
-                    {
-                        String dateInBetweenCond = getDateInBetween(columnName, searchValue);
-                        columnFilter = StringUtils.isBlank(columnFilter) ? dateInBetweenCond : (columnFilter + " AND " + dateInBetweenCond);
-                        continue;
-                    }
-                    String value;
-                    try
-                    {
-                        value = valueToSearch(entityAttr, searchValue);
-                    }
-                    catch (AlepoCustomException e1)
-                    {
-                        throw new AlepoCustomException(e1.getOperation(), e1.getErrorKey(), e1, entityAttr);
-                    }
-                    String searchKeys = "";
-                    try
-                    {
-                        searchKeys = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "search Filters",
-                                AjaxHelper.getActualEntity(entityAttr));
-                    }
-                    catch (SystemException e)
-                    {
-                        logger.debug("error accour in fetching fileter");
-                    }
-                    if (!StringUtils.isEmpty(searchKeys))
-                    {
-                        String[] orKeys = searchKeys.split(",");
-                        if (orKeys.length > 0)
-                        {
-                            StringBuilder phoneFilter = new StringBuilder(" ( ");
-                            for (int k = 0; k < orKeys.length; k++)
-                            {
-                                logger.debug("columnFilter : " + columnFilter);
-                                if (!phoneFilter.toString().equals(" ( "))
-                                {
-                                    phoneFilter.append("OR");
-                                }
-                                phoneFilter.append(AjaxHelper.getValueWithCondition(orKeys[k], searchCondition, value));
-                            }
-                            phoneFilter.append(" ) ");
-                            columnFilter = StringUtils.isBlank(columnFilter) ? phoneFilter.toString() : (columnFilter + " and " + phoneFilter);
-                        }
-                    }
-                    else
-                    {
-                        columnFilter = StringUtils.isBlank(columnFilter)
-                                ? AjaxHelper.getValueWithCondition(entityAttr, searchCondition, value)
-                                : (columnFilter + " AND " + AjaxHelper.getValueWithCondition(entityAttr, searchCondition, value));
-                    }
-                }
-            }
-        }
-        if (StringUtils.isNotBlank(columnFilter))
-        {
-            resultCriteria = resultCriteria + " and (" + columnFilter + ")";
-        }
-        logger.debug("Criteria ::" + resultCriteria);
-        return resultCriteria;
-    }
-
-
-    private String getDateInBetween(String columnName, String valueToSearch) throws AlepoCustomException
-    {
-        String[] values = valueToSearch.split("&&");
-        columnName = columnName.replace("table.", StringPool.BLANK);
-        String whereCondition = columnName + " BETWEEN '" + valueToSearch(columnName, values[0]) + "' AND '" + valueToSearch(columnName, values[1])
-                + "'";
-        return whereCondition;
-    }
-
-
-    /**
-     * Adds the column ordering.
-     * 
-     * @param request the request
-     * @param sColumns the s columns
-     * @param dataTableRequest
-     * @return the string
-     */
-    protected String addColumnOrdering(HttpServletRequest request, List<String> sColumns, DataTableRequest dataTableRequest)
-    {
-        String orderBy = null;
-        List<DataTableColumnSpecs> sortableColumnList = dataTableRequest.getColumns().stream()
-                .filter(column -> (StringUtils.isNotEmpty(column.getSortDir()))).collect(Collectors.toList());
-        for (int i = 0; i < sortableColumnList.size(); i++)
-        {
-            logger.trace("DataTableRequest Columns : " + dataTableRequest.getOrder());
-            String column = sortableColumnList.get(i).getName();
-            String sortDir = sortableColumnList.get(i).getSortDir();
-            String entityAttr = column;
-            if (entityAttr.startsWith("table.") || entityAttr.startsWith("[ip]table.") || entityAttr.startsWith("[aip]table.")
-                    || entityAttr.startsWith("[d]table."))
-            {
-                if (orderBy == null)
-                {
-                    orderBy = "order by " + AjaxHelper.getActualEntity(entityAttr);
-                }
-                else
-                {
-                    orderBy = orderBy + ", " + AjaxHelper.getActualEntity(entityAttr);
-                }
-                if (!StringUtils.isEmpty(orderBy) && orderBy != null && orderBy.contains("@"))
-                {
-                    String[] arr = orderBy.split("@");
-                    orderBy = arr[0];
-                }
-                if (sortDir.equalsIgnoreCase("asc"))
-                {
-                    orderBy = orderBy + " asc";
-                }
-                else
-                {
-                    orderBy = orderBy + " desc";
-                }
-            }
-        }
+        mapOfOrdering.clear();
         return orderBy;
     }
 
 
     /**
-     * Returns the JSON array.
-     * 
-     * @param request the request
-     * @param sColumns the s columns
-     * @param items the items
-     * @return the JSONO array
-     * @throws Exception the exception
+     * Converts a list of items into a JSONArray, where each item corresponds to a row in
+     * a DataTable. This method utilizes the column names provided in sColumns to map
+     * values from the items list to their respective columns in the JSON array. It is
+     * intended for preparing the server response for a DataTables ajax request.
+     *
+     * @param request The HTTP request object containing the DataTable parameters.
+     * @param sColumns The list of column names to be included in the JSON array.
+     * @param items The list of data objects to be converted into the JSON array.
+     * @param dataColumnName The list of data object field names corresponding to the
+     *            column names.
+     * @return A JSONArray where each element is a JSONObject representing a row in the
+     *         DataTable.
+     *
+     * @AIGeneratedComment.
      */
     @SuppressWarnings("rawtypes")
     protected JSONArray getJSONOArray(HttpServletRequest request, List<String> sColumns, List items, List<String> dataColumnName)
@@ -649,203 +413,5 @@ public class DataTableAjaxProcessor
             array.put(jsonObject);
         }
         return array;
-    }
-
-
-    /**
-     * Searches the value.
-     * 
-     * @param key the key
-     * @param value the value
-     * @return the string
-     */
-    protected String valueToSearch(String key, String value) throws AlepoCustomException
-    {
-        String resultValue = value;
-        if (resultValue.trim().startsWith("[d]"))
-        {
-            resultValue = resultValue.replace("[d]", "").trim();
-            return AjaxHelper.getDbDateFormat(resultValue);
-        }
-        if (resultValue.trim().startsWith("[dib]"))
-        {
-            resultValue = resultValue.replace("[dib]", "").trim();
-            return AjaxHelper.getSQLdbDateFormate(AjaxHelper.convertStringToDate(resultValue));
-        }
-        if (resultValue.trim().startsWith("[ms]"))
-        {
-            resultValue = resultValue.replace("[ms]", "").trim();
-            return AjaxHelper.getDbDateFormat(resultValue);
-        }
-        if (resultValue.trim().startsWith("[ip]"))
-        {
-            resultValue = resultValue.replace("[ip]", "");
-            try
-            {
-                resultValue = String.valueOf(CommonUtils.getInstance().convertStringIntoInt(resultValue));
-            }
-            catch (Exception e)
-            {
-                logger.error(e);
-                resultValue = "-1";
-            }
-        }
-        if (resultValue.trim().startsWith("[aip]"))
-        {
-            resultValue = resultValue.replace("[aip]", "");
-            try
-            {
-                resultValue = String.valueOf(CommonUtils.getInstance().ipToLong(resultValue));
-            }
-            catch (Exception e)
-            {
-                logger.error(e);
-                resultValue = "-1";
-            }
-        }
-        else if (resultValue.trim().startsWith("[ipv6]"))
-        {
-            return "'" + resultValue.replace("[ipv6]", "") + "'";
-        }
-        return "'" + StringEscapeUtils.escapeSql(resultValue) + "'";
-    }
-
-
-    /**
-     * Returns the search column.
-     * 
-     * @param coumnName the coumn name
-     * @return the search column
-     */
-    protected String getSearchColumn(String coumnName)
-    {
-        String resultCoumnName = coumnName.trim().replace("table.", "");
-       
-        if (resultCoumnName.startsWith("[d]"))
-        {
-            resultCoumnName = resultCoumnName.trim().replace("[d]", "");
-            
-            if (resultCoumnName.contains("@")) {
-                // Splitting the resultColumnName by '@'
-                String[] parts = resultCoumnName.split("@");
-                // Handling the case when there's something to append (i.e., more than one part)
-                if (parts.length > 1) {
-                	resultCoumnName = AjaxHelper.convertDateToString(parts[0].trim());
-                    // Appending the part after '@' with "As"
-                    resultCoumnName = resultCoumnName + " AS " + parts[1].trim();
-                } else {
-                    // if there is nothing after '@', just use the first part
-                    resultCoumnName = AjaxHelper.convertDateToString(parts[0].trim());
-                }
-            } else
-            	resultCoumnName = AjaxHelper.convertDateToString(resultCoumnName);
-           
-        }
-        if (resultCoumnName.startsWith("[ms]"))
-        {
-            resultCoumnName = resultCoumnName.trim().replace("[ms]", "");
-            // resultCoumnName = AjaxHelper.convertMStoStringDate(resultCoumnName);
-        }
-        if (resultCoumnName.startsWith("[ip]"))
-        {
-            resultCoumnName = resultCoumnName.trim().replace("[ip]", "");
-        }
-        if (resultCoumnName.startsWith("[aip]"))
-        {
-            resultCoumnName = resultCoumnName.trim().replace("[aip]", "");
-        }
-        return resultCoumnName;
-    }
-
-
-    /**
-     * Displays the value.
-     * 
-     * @param key the key
-     * @param value the value
-     * @return the string
-     */
-    protected String valueToDisplay(String key, String value)
-    {
-        String resultValue = value;
-        String resulrKey = key.trim().replace("table.", "");
-        try
-        {
-            if (resulrKey.startsWith("[ip]") || resulrKey.startsWith("[aip]"))
-            {
-                logger.trace("key=" + resulrKey + ", value=" + resultValue);
-                if (!StringUtils.isEmpty(resultValue) && null != resultValue)
-                {
-                    resultValue = CommonUtils.getInstance().convertIpToString(Long.parseLong(resultValue));
-                }
-                else
-                {
-                    resultValue = "";
-                }
-            }
-            if (resulrKey.startsWith("[ms]"))
-            {
-                logger.trace("key=" + resulrKey + ", value=" + resultValue);
-                if (!StringUtils.isEmpty(resultValue) && null != resultValue)
-                {
-                    resultValue = AjaxHelper.convertMStoStringDate(resultValue);
-                }
-                else
-                {
-                    resultValue = "";
-                }
-            }
-        }
-        catch (Exception e)
-        {
-            logger.error(e);
-        }
-        return resultValue;
-    }
-
-
-    /**
-     * Creates the bulk processing query.
-     * 
-     * @param request the request
-     * @return the string
-     * @throws Exception the exception
-     */
-    protected String createBulkProcesingQuery(HttpServletRequest request) throws Exception
-    {
-        String queryId = request.getParameter("queryId");
-        String query = SqlQueriesUtil.getInstance().getQuery(queryId);
-        if (StringUtils.isEmpty(query))
-        {
-            logger.error("No Query Found for QueryId : " + queryId);
-            return "";
-        }
-        String sColumnList = request.getParameter("sColumns");
-        List<String> sColumns = Arrays.asList(sColumnList.split(","));
-        logger.trace("sCoumns=" + sColumns);
-        String newQuery = buildQuery(request, sColumns, query, null);
-        logger.trace("newQuery=" + newQuery);
-        if (newQuery != null)
-        {
-            query = newQuery;
-            logger.debug("ADD_NO_SELECT = " + request.getParameter("ADD_NO_SELECT"));
-            if (request.getParameter("ADD_NO_SELECT") == null)
-            {
-                logger.debug("Selected columns needs to be mofied..with one passed from datatable");
-                StringBuilder selectClause = new StringBuilder("Select ");
-                for (String entityAttr : sColumns)
-                {
-                    if (entityAttr.startsWith("table.") || entityAttr.startsWith("[d]table.") || entityAttr.startsWith("[ip]table.")
-                            || entityAttr.startsWith("[aip]table."))
-                    {
-                        selectClause.append(getSearchColumn(entityAttr).replace("@", " AS ") + ", ");
-                    }
-                }
-                query = query.replaceFirst("(?i)select", selectClause.toString());
-                query = query.replaceFirst("SELECT_CLAUSE", "1");
-            }
-            logger.debug("Executing Query : " + query);
-        }
-        return query;
     }
 }

@@ -6,20 +6,20 @@ package com.alepo.se.administrator.custom.exception;
 import com.liferay.portal.kernel.exception.SystemException;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class LicenseValidationException indicates license validation and throws license validation exception messages.  
+ * The class LicenseValidationException indicates license validation and throws license
+ * validation exception messages.
  */
 public class LicenseValidationException extends SystemException
 {
 
     /**
-	 * 
-	 */
-	private static final long serialVersionUID = 1L;
+     * 
+     */
+    private static final long serialVersionUID = 1L;
 
 
-	/**
+    /**
      * Instantiates a new license validation exception.
      */
     public LicenseValidationException()

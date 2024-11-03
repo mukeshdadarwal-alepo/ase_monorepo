@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.workflow.processor.base;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -30,24 +27,38 @@ import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class WebServiceProcessor processes the web service request and calls the web
- * server to get the final parameter.
+ * The WebServiceProcessor class is responsible for handling web service requests and
+ * responses.
+ *
+ * This class provides the functionality to send requests to web services, process the
+ * incoming responses, and convert them into a format that can be used by the application.
+ * It extends the RequestProcessorAbstract class, which provides a framework for request
+ * processing and may include common functionality used by various request processors.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class WebServiceProcessor extends RequestProcessorAbstract
 {
 
-    /** The logger_. */
     private static Log logger_ = LogFactoryUtil.getLog(WebServiceProcessor.class.getName());
 
 
     /**
-     * Instantiates a new web service processor.
-     * 
-     * @param configurationParam the configuration param
-     * @throws Exception the exception
+     * Initializes a new instance of the WebServiceProcessor with the given configuration
+     * parameter. The constructor is responsible for setting up the processor with
+     * necessary configurations such as endpoint URLs, credentials, and other settings
+     * required to process web service requests.
+     *
+     * @param configurationParam A string representing the configuration parameter for the
+     *            processor.
+     * @throws Exception If there is an error during initialization, such as a
+     *             configuration error.
+     *
+     * @AIGeneratedComment.
      */
     public WebServiceProcessor(String configurationParam) throws Exception
     {
@@ -56,12 +67,18 @@ public class WebServiceProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Calls the web server.
-     * 
-     * @param endpointurl the endpointurl
-     * @param request the request
-     * @param operation the operation
-     * @return the response
+     * Makes a web service call to the specified endpoint URL with the given request data.
+     * This method is responsible for sending a request to a web server and retrieving the
+     * response. It handles the construction of the HTTP request, sending it, and
+     * processing the HTTP response.
+     *
+     * @param endpointurl The URL of the web service endpoint to which the request is to
+     *            be sent.
+     * @param request The request data to be sent to the web server.
+     * @param operation The operation or action to be performed by the web server.
+     * @return A Response object containing the web server's response to the request.
+     *
+     * @AIGeneratedComment.
      */
     public Response callWebserver(String endpointurl, Request request, String operation)
     {
@@ -97,12 +114,17 @@ public class WebServiceProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * Processes the request.
-     * 
-     * @see
-     * com.alepo.se.workflow.processor.base.RequestProcessorAbstract#processRequest(com.
-     * alepo .delegate.handler.DelegateContext)
+    /**
+     * Processes a delegate request using the provided context. This method acts as a
+     * central point of processing for delegate requests, coordinating the workflow from
+     * request preparation, web service invocation, to response handling.
+     *
+     * @param ctx The context containing all necessary information for processing the
+     *            request.
+     * @return A DelegateResponse object representing the result of the request
+     *         processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)
@@ -171,11 +193,16 @@ public class WebServiceProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Returns the delegate response.
-     * 
-     * @param response the response
-     * @param delegateResponse the delegate response
-     * @return the delegate response
+     * Extracts information from a given Response object and populates a DelegateResponse
+     * object. This method is used to translate the generic response received from a web
+     * service into a more specific delegate response that can be further processed by the
+     * application.
+     *
+     * @param response The generic response received from the web service.
+     * @param delegateResponse The DelegateResponse object to be populated with data.
+     * @return The updated DelegateResponse object containing the extracted information.
+     *
+     * @AIGeneratedComment.
      */
     public DelegateResponse getDelegateResponse(Response response, DelegateResponse delegateResponse)
     {
@@ -218,10 +245,15 @@ public class WebServiceProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Returns the key parameter.
-     * 
-     * @param map the map
-     * @return the key params
+     * Converts a map of string keys and object values into an array of KeyParam objects.
+     * This method is typically used to prepare parameters for a web service call where
+     * each key-value pair in the map represents a parameter name and its value.
+     *
+     * @param map The map containing the key-value pairs to be converted.
+     * @return An array of KeyParam objects representing the parameters extracted from the
+     *         map.
+     *
+     * @AIGeneratedComment.
      */
     public static KeyParam[] getKeyParams(Map<String, Object> map)
     {

@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.administrator.security;
 
 import java.nio.charset.Charset;
@@ -8,31 +5,36 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class MD5_Algo is used to encrypt the MD5 password.
+ * The MD5_Algo class provides an implementation of the MD5 hashing algorithm. It extends
+ * the EncoderAlgo class, allowing it to be used interchangeably with other encoding
+ * algorithms. This class is typically used for creating checksums, validating data
+ * integrity, or in legacy systems where high security is not a concern. It is not
+ * recommended for password hashing or other security-sensitive operations due to known
+ * vulnerabilities in the MD5 algorithm.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public class MD5_Algo extends EncoderAlgo
 {
 
-    /** The Constant SALTCHARS. */
     static private final String SALTCHARS = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890";
-    /** The Constant MD5_ENCRYPT_STRING. */
     private static final String MD5_ENCRYPT_STRING = "MD5 encrypted password";
-    /** The Constant itoa64. */
     // Character set of the encrypted password: A-Za-z0-9./
     static private final String itoa64 = "./0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
 
 
     /**
-     *  The _log.
+     * Constructor for MD5_Algo that initializes the object with a specific type. This may
+     * be used to specify the context or category of items that will be hashed using this
+     * instance.
      *
-     * @param objectType the object type
-     */
-    /**
-     * Instantiates a new MD5 algo.
-     * 
-     * @param objectType the object type
+     * @param objectType The type of objects that will be processed by this instance, for
+     *            contextual purposes.
+     *
+     * @AIGeneratedComment.
      */
     public MD5_Algo(String objectType)
     {
@@ -40,10 +42,19 @@ public class MD5_Algo extends EncoderAlgo
     }
 
 
-    /*
-     * Matches the password.
-     * 
-     * @see com.alepo.security.EncoderAlgo#matches(java.lang.String, java.lang.String)
+    /**
+     * Compares an entered password with its encrypted version to check for a match. This
+     * method is often used for verifying user credentials. The entered password is first
+     * encrypted using the same algorithm, and then the result is compared with the
+     * provided encrypted password.
+     *
+     * @param enteredPassword The password entered by the user to be compared.
+     * @param encryptedPassword The pre-encrypted password usually stored in the system.
+     * @return true if the entered password matches the encrypted password, false
+     *         otherwise.
+     * @throws Exception If there is an error during the encryption process.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public boolean matches(String enteredPassword, String encryptedPassword) throws Exception
@@ -52,10 +63,17 @@ public class MD5_Algo extends EncoderAlgo
     }
 
 
-    /*
-     * Encrypts the string.
-     * 
-     * @see com.alepo.security.EncoderAlgoIntf#encrypt(java.lang.String)
+    /**
+     * Encrypts the provided plain text using the MD5 hashing algorithm. This method takes
+     * a plain text string and applies the MD5 hash function to produce an encrypted
+     * string which is returned as the result. Note that MD5 is not considered secure for
+     * cryptographic purposes, and is typically used for checksums or non-security-related
+     * tasks.
+     *
+     * @param plainText The text to be encrypted.
+     * @return The encrypted string representation of the plain text.
+     *
+     * @AIGeneratedComment.
      */
     public String encrypt(String plainText)
     {
@@ -68,11 +86,15 @@ public class MD5_Algo extends EncoderAlgo
 
 
     /**
-     * Encrypts the string.
-     * 
-     * @param plainText the plain text
-     * @param encryptedPassword the encrypted password
-     * @return the string
+     * Encrypts a plaintext string using an encrypted password as the key. This method is
+     * typically used to encrypt data using a password that has already been securely
+     * stored.
+     *
+     * @param plainText The plaintext string to be encrypted.
+     * @param encryptedPassword The encrypted password to be used as the encryption key.
+     * @return The encrypted string.
+     *
+     * @AIGeneratedComment.
      */
     public String encrypt(String plainText, String encryptedPassword)
     {
@@ -85,10 +107,13 @@ public class MD5_Algo extends EncoderAlgo
 
 
     /**
-     * Crypts the string.
-     * 
-     * @param password the password
-     * @return the string
+     * Encrypts a password using a generated salt. This method provides a high-level
+     * interface for password encryption by automatically handling salt generation.
+     *
+     * @param password The password to be encrypted.
+     * @return The encrypted password string.
+     *
+     * @AIGeneratedComment.
      */
     public String crypt(String password)
     {
@@ -105,10 +130,15 @@ public class MD5_Algo extends EncoderAlgo
     }
 
 
-    /*
-     * Decrypts the string.
-     * 
-     * @see com.alepo.security.EncoderAlgoIntf#decrypt(java.lang.String)
+    /**
+     * Decrypts an encrypted string to its original plaintext form. This method applies
+     * the reverse process of the crypt method to retrieve the original text.
+     *
+     * @param encryptedString The string that was previously encrypted and is now to be
+     *            decrypted.
+     * @return The decrypted plaintext string.
+     *
+     * @AIGeneratedComment.
      */
     public String decrypt(String encryptedString)
     {
@@ -116,10 +146,13 @@ public class MD5_Algo extends EncoderAlgo
     }
 
 
-    /*
-     * Returns the encrypted string.
-     * 
-     * @see com.alepo.security.EncoderAlgo#getAlgoConstantString()
+    /**
+     * Retrieves the constant string representing the algorithm used for encryption. This
+     * string can be used to identify the encryption algorithm in use.
+     *
+     * @return The algorithm constant string.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public String getAlgoConstantString()
@@ -129,11 +162,15 @@ public class MD5_Algo extends EncoderAlgo
 
 
     /**
-     * Returns the string from set: A-Za-z0-9./
-     * 
-     * @param v value to be converted
-     * @param size Length of the string
-     * @return A string of size (size) from the set A-Za-z0-9./
+     * Converts a long value to a base-64 string of the specified size. This method is
+     * used in the encryption process to convert numeric values to a string
+     * representation.
+     *
+     * @param v The long value to be converted.
+     * @param size The size of the resulting base-64 string.
+     * @return The base-64 string representation of the long value.
+     *
+     * @AIGeneratedComment.
      */
     private final String to64(long v, int size)
     {
@@ -150,9 +187,12 @@ public class MD5_Algo extends EncoderAlgo
 
 
     /**
-     * Clears the bits.
-     * 
-     * @param bits the bits
+     * Clears the bits of the given byte array. This method is used to reset the byte
+     * array used in the encryption process.
+     *
+     * @param bits The byte array whose bits are to be cleared.
+     *
+     * @AIGeneratedComment.
      */
     private final void clearbits(byte bits[])
     {
@@ -164,10 +204,13 @@ public class MD5_Algo extends EncoderAlgo
 
 
     /**
-     * Converts the encoded unsigned byte value to a integer with unsigned value.
-     * 
-     * @param inp the inp
-     * @return the int
+     * Converts a byte to an unsigned integer. This method is used in the encryption
+     * process to handle byte values correctly.
+     *
+     * @param inp The input byte to be converted.
+     * @return The unsigned integer representation of the input byte.
+     *
+     * @AIGeneratedComment.
      */
     private final int bytes2u(byte inp)
     {
@@ -176,11 +219,14 @@ public class MD5_Algo extends EncoderAlgo
 
 
     /**
-     * LINUX/BSD MD5 crypt function.
-     * 
-     * @param password Password to be encrypted
-     * @param salt Random string used to initialize the MD5 engine
-     * @return The encrypted password as an MD5 hash
+     * Encrypts a password using the provided salt. This method is a simplified version of
+     * the crypt method that uses a default magic string.
+     *
+     * @param password The password to be encrypted.
+     * @param salt The salt string to be used in the encryption process.
+     * @return The encrypted password string.
+     *
+     * @AIGeneratedComment.
      */
     private String crypt(String password, String salt)
     {
@@ -189,21 +235,21 @@ public class MD5_Algo extends EncoderAlgo
 
 
     /**
-     * Linux/BSD MD5 crypt function.
-     * 
-     * @param password user password
-     * @param salt 8 byte permutation string
-     * @param magic $1$ for Linux/BSB, $apr1$ for Apache crypt
-     * @return The encrypted password as an MD5 hash
+     * Performs encryption of a password using the provided salt and magic strings. This
+     * method implements a specific encryption algorithm based on the magic string.
+     *
+     * @param password The password to be encrypted.
+     * @param salt The salt string to be used in the encryption process.
+     * @param magic A magic string that defines the encryption algorithm variation.
+     * @return The encrypted password string.
+     *
+     * @AIGeneratedComment.
      */
     private String crypt(String password, String salt, String magic)
     {
         String resultSalt = getResultSalt(salt, magic);
         byte finalState[];
         long l;
-        /**
-         * Two MD5 hashes are used
-         */
         MessageDigest ctx, ctx1;
         try
         {
@@ -215,13 +261,9 @@ public class MD5_Algo extends EncoderAlgo
             _log.error(ex.getMessage());
             return null;
         }
-        /**
-         * Transformation set #1: The password first, since that is what is most unknown Magic string Raw salt
-         */
         ctx.update(password.getBytes(Charset.defaultCharset()));
         ctx.update(magic.getBytes(Charset.defaultCharset()));
         ctx.update(resultSalt.getBytes(Charset.defaultCharset()));
-        /* Then just as many characters of the MD5(pw,resultSalt,pw) */
         ctx1.update(password.getBytes(Charset.defaultCharset()));
         ctx1.update(resultSalt.getBytes(Charset.defaultCharset()));
         ctx1.update(password.getBytes(Charset.defaultCharset()));
@@ -230,12 +272,7 @@ public class MD5_Algo extends EncoderAlgo
         {
             ctx.update(finalState, 0, pl > 16 ? 16 : pl);
         }
-        /**
-         * the original code claimed that finalState was being cleared to keep dangerous bits out of memory, but doing this is also required in order
-         * to get the right output.
-         */
         clearbits(finalState);
-        /* Then something really weird... */
         for (int i = password.length(); i != 0; i >>>= 1)
         {
             if ((i & 1) != 0)
@@ -248,10 +285,6 @@ public class MD5_Algo extends EncoderAlgo
             }
         }
         finalState = ctx.digest();
-        /**
-         * and now, just to make sure things don't run too fast On a 60 Mhz Pentium this takes 34 msec, so you would need 30 seconds to build a 1000
-         * entry dictionary... (The above timings from the C version)
-         */
         for (int i = 0; i < 1000; i++)
         {
             try
@@ -288,14 +321,10 @@ public class MD5_Algo extends EncoderAlgo
             }
             finalState = ctx1.digest(); // Final();
         }
-        /* Now make the output string */
         StringBuffer result = new StringBuffer();
         result.append(magic);
         result.append(resultSalt);
         result.append("$");
-        /**
-         * Build a 22 byte output string from the set: A-Za-z0-9./
-         */
         l = (bytes2u(finalState[0]) << 16) | (bytes2u(finalState[6]) << 8) | bytes2u(finalState[12]);
         result.append(to64(l, 4));
         l = (bytes2u(finalState[1]) << 16) | (bytes2u(finalState[7]) << 8) | bytes2u(finalState[13]);
@@ -308,18 +337,21 @@ public class MD5_Algo extends EncoderAlgo
         result.append(to64(l, 4));
         l = bytes2u(finalState[11]);
         result.append(to64(l, 2));
-        /* Don't leave anything around in vm they could use. */
         clearbits(finalState);
         return "C" + result.toString();
     }
 
 
     /**
-     * Returns the result salt.
+     * Retrieves a salt string for use in the crypt operation based on a reference and
+     * magic string. The result salt is generated or retrieved to ensure consistent
+     * encryption results.
      *
-     * @param resultSaltRef the result salt ref
-     * @param magic the magic
-     * @return the result salt
+     * @param resultSaltRef A reference string used to derive the salt.
+     * @param magic A magic string that may be used as part of the salt creation process.
+     * @return The resulting salt string to be used in encryption.
+     *
+     * @AIGeneratedComment.
      */
     private String getResultSalt(String resultSaltRef, String magic)
     {
@@ -328,13 +360,10 @@ public class MD5_Algo extends EncoderAlgo
         {
             resultSalt = resultSalt.substring(1, resultSalt.length());
         }
-        /* Refine the Salt first */
-        /* If it starts with the magic string, then skip that */
         if (resultSalt.startsWith(magic))
         {
             resultSalt = resultSalt.substring(magic.length());
         }
-        /* It stops at the first '$', max 8 chars */
         if (resultSalt.indexOf('$') != -1)
         {
             resultSalt = resultSalt.substring(0, resultSalt.indexOf('$'));

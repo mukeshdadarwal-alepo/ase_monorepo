@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.workflow.processor.base;
 
 import com.alepo.se.workflow.constants.AdminErrorCodes;
@@ -14,18 +11,34 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The class DateCheckProcessor extends a request processor abstract class to check the
- * date of an operation.
+ * The DateCheckProcessor class, a specialized request processor for handling date-related
+ * operations.
+ *
+ * This class extends the base RequestProcessorAbstract and is tailored to perform
+ * operations such as validating date formats, checking for date-based conditions, and
+ * processing date-centric business logic. It utilizes configuration parameters to adapt
+ * its behavior for specific business requirements.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class DateCheckProcessor extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates a new date check processor.
-     * 
-     * @param configurationParam the configuration param
-     * @throws Exception the exception
+     * Constructs a new DateCheckProcessor with the specified configuration parameters.
+     * This constructor initializes the processor with parameters that dictate its
+     * behavior when processing date-related requests. It may throw an exception if the
+     * configuration parameters are invalid or if initialization fails due to system-level
+     * errors.
+     *
+     * @param configurationParam The configuration parameter used to set up the processor.
+     * @throws Exception If there is an issue with the provided configuration parameter or
+     *             system initialization.
+     *
+     * @AIGeneratedComment.
      */
     public DateCheckProcessor(String configurationParam) throws Exception
     {
@@ -33,12 +46,16 @@ public class DateCheckProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * Processes the request.
-     * 
-     * @see
-     * com.alepo.se.workflow.processor.base.RequestProcessorAbstract#processRequest(com.
-     * alepo .delegate.handler.DelegateContext)
+    /**
+     * Processes a delegate request within a given context and returns the response. The
+     * method encapsulates the business logic for handling various types of delegate
+     * requests and formulating an appropriate response based on the context provided. It
+     * may involve validation, data processing, and interaction with other services.
+     *
+     * @param ctx The context of the delegate request, containing necessary information.
+     * @return The processed response encapsulating the result of the delegate request.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)
