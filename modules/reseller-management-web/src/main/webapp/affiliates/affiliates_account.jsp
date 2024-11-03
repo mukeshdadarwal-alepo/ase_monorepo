@@ -191,7 +191,7 @@
 		
 		var affName = document.getElementById('affiliateName').value;
 		if(affName == "" ){
-			$('#affiliateName').after('<label generated="true" class="error manualCheck errorFields" style="display: inline;">Field is required</label>');
+			$('#affiliateName').after('<label generated="true" class="error manualCheck errorFields" style="display: inline;">This field is required.</label>');
 			ret = false;		
 		}
 		if (!/^\S*$/.test(affName)) 
@@ -200,23 +200,23 @@
 			ret = false;
 		}
 		if($('#partnerType').val() == "" ){
-			$('#partnerType').after('<label generated="true" class="error manualCheck errorFields" style="display: inline;">Field is required</label>');
+			$('#partnerType').after('<label generated="true" class="error manualCheck errorFields" style="display: inline;">This field is required.</label>');
 			ret = false;		
 		}
 		if($('#phone').val() == "" ){			
-			$('#phone').after('<label generated="true" class="error manualCheck errorFields" style="display: inline;">Field is required</label>');
+			$('#phone').after('<label generated="true" class="error manualCheck errorFields" style="display: inline;">This field is required.</label>');
 			ret = false;		
 		}
 		if($('#country').val() == 0  ){
-			$('#country').after('<label generated="true" class="error manualCheck errorFields" style="display: inline;">Field is required</label>');
+			$('#country').after('<label generated="true" class="error manualCheck errorFields" style="display: inline;">This field is required.</label>');
 			ret = false;		
 		}		
 		if($('#state').val() == 0){
-			$('#state').after('<label generated="true" class="error manualCheck errorFields" style="display: inline;">Field is required</label>');
+			$('#state').after('<label generated="true" class="error manualCheck errorFields" style="display: inline;">This field is required.</label>');
 			ret = false;
 		}
 		if($('#email').val() == ""){
-			$('#email').after('<label generated="true" class="error manualCheck errorFields" style="display: inline;">Field is required</label>');
+			$('#email').after('<label generated="true" class="error manualCheck errorFields" style="display: inline;">This field is required.</label>');
 			ret = false;
 		}
   		return ret;
