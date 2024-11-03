@@ -301,8 +301,11 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
             throw new NoSuchInventoryRepositoryException("No such inventory exists : " + inventoryItem);
         }
         logger.info("Check if this inventory is available");
-        if ((inventoryRepository.getStatus() == AVAVILABLE_INVENTORY && inventoryRepository.getUserIndex() == 0l
-                && getInventoryStatus(inventoryItem).equalsIgnoreCase("Available"))
+        if(inventoryRepository.getInventoryTypeIndex() == 1) {
+            return true;
+        }
+        else if ((inventoryRepository.getStatus() == AVAVILABLE_INVENTORY && inventoryRepository.getUserIndex() == 0l
+                && getInventoryStatus(inventoryItem).equalsIgnoreCase("Available") )
                 || (isCapacityAvailable(inventoryRepository) && inventoryRepository.getUserIndex() == subscriberIndex))
         {
             return true;
