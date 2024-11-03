@@ -83,7 +83,7 @@ var  autoAcceptSet = new Set();
 				 {	
 		  			value = true;
 					 $('[htmlfor="inventorytypename_'+identifier+'"]').remove();		   
-					$("#inventorytypename_"+identifier).after('<b htmlfor="inventorytypename_'+identifier+'" generated="true" class="error" style="display: inline;"><br>Field is required.</b>');
+					$("#inventorytypename_"+identifier).after('<b htmlfor="inventorytypename_'+identifier+'" generated="true" class="error" style="display: inline;"><br>This field is required.</b>');
 					 return false;
 				 }
 				 else if(quantity == 0 || isNaN(quantity))

@@ -180,7 +180,7 @@ try{
 				<div class="col-sm-12 pb-2">
                 	<div class="row"><label>Remark<font color="red">*</font></label></div>
                 	<div class="row"><textarea name="remark" id="remark"  maxchars="750" oninput="clearTheError(); " class =" w-100 mr-1"required></textarea>
-                	<b id="remarkError" class="error" style="display: none;"><br>Field is required.</b></div>
+                	<b id="remarkError" class="error" style="display: none;"><br>This field is required.</b></div>
                 </div>
 			</div>
             <div class="actions alepo-card-footer mx-2">
