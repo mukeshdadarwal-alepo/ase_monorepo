@@ -180,7 +180,7 @@
 	}
 	
 	function openImportUsersPopup(){
-		modalPopup('<liferay-ui:message key="IMPORT_SYSTEM_USERS"/>','<%=importURL.toString() %>',400,250);
+		modalPopup('<liferay-ui:message key="IMPORT_SYSTEM_USERS"/>','<%=importURL.toString() %>',400,230);
 	}
 	 jQuery(document).ready(function() {
 		$("select[multiple]").multiSelect({ oneOrMoreSelected: '*',showTooltip:true });
@@ -198,7 +198,7 @@
         [d]table.user_.lastlogindate,
 		[d]table.user_.createdate,
 		[d]table.user_.modifiedDate,
-		table.user_.firstName,
+		table.user_.firstName@fullName,
 		table.user_.lastName,
 		table.user_.emailAddress,
 		table.group_concat(ROLE_.name)"
@@ -214,13 +214,13 @@
 	processorClass="<%=DataTableAjaxProcessor.class.getName()%>"
 	entityClass="<%=User.class.getName()%>"
 	beforecallbackfunction="pushfunction"
-	hidddenColumnsIndex="1,4,5,6,7"
+	hiddenColumnsIndex="1,4,5,6,8"
 	sortedColumnIndex="2,3"
 	addVisible="true"
 	deleteKeyColumnIndex="1"
 	addMvcPath="/liferayusers/agentdetails_form.jsp"
 	updateMvcPath="/liferayusers/agentdetails_form.jsp"
-	aaSorting="[[ 2, 'asc' ],[ 3, 'asc' ]]"
+	aaSorting="[[ 2, 'asc' ]]"
 	deleteCMD="processDelete"
 	deleteVisible="true" showUpdateLink="false" addUpdateWithPopup="false">
 	<searchColumnValues columnName="table.role_.roleId">
@@ -228,6 +228,8 @@
 		<%=applicationRoleMap.get(roleName)%>=<%=roleName%>,
 		<%}%>
 	</searchColumnValues>
+	<searchColumnCriterias columnName="table.user_.status">      
+	</searchColumnCriterias>
 	<searchColumnValues columnName="table.user_.status">
 	=Select,0=Active,5=Inactive
 	</searchColumnValues>
@@ -238,8 +240,8 @@
 		if(row['status']== 5) return "Inactive";
 		else if(row['status']== 0)  return "Active";
 	</fnrender>
-	<fnrender columnIndex="4">
-		return (row['firstName']  + " " + row['lastName']);
+	<fnrender columnIndex="7">
+		return (row['firstName@fullName']  + " " + row['lastName']);
 	</fnrender>
 	
 	<actionHTML>
@@ -247,7 +249,7 @@
 		<jsp:include page="updateassociation.jsp"></jsp:include>
     <%}%>
 	<%	if(affiliateIndex == null || StringUtils.isEmpty(affiliateIndex)) { %>
-	    <alepo-core:button id="add-button" languageKey="IMPORT_SYSTEM_USERS" onClick="openImportUsersPopup();" class="float-right"/>
+	    <alepo-core:button id="add-button" languageKey="IMPORT_SYSTEM_USERS" iconClass="fa-solid fa-file-import btn-icon" onClick="openImportUsersPopup();" class="float-right"/>
 	    <%}%>
 	</actionHTML>
 	

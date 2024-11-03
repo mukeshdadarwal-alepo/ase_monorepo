@@ -1,13 +1,7 @@
 <%@page import="com.liferay.portal.kernel.security.auth.CompanyThreadLocal"%>
 <%@page import="com.alepo.se.extension.service.SystemUserExtendedLocalServiceUtil"%>
 <%@page import="com.liferay.portal.kernel.util.PortalUtil"%>
-<%@page import="com.liferay.portlet.usergroupsadmin.search.UserGroupDisplayTerms"%>
-<%@page import="com.liferay.portlet.usersadmin.search.GroupSearchTerms"%>
-<%@page import="com.liferay.portlet.usergroupsadmin.search.UserGroupSearch"%>
-<%@page import="com.liferay.portlet.usersadmin.search.GroupSearch"%>
-<%@page import="com.liferay.portal.kernel.dao.search.SearchContainer"%>
 <%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.liferay.portal.model.impl.ListTypeImpl"%>
 <%@page import="com.liferay.portal.kernel.util.LocaleUtil"%>
 <%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
 <%@page import="com.liferay.portal.kernel.portlet.PortletURLFactoryUtil"%>
@@ -17,19 +11,9 @@
 <%@page import="org.apache.commons.lang.StringUtils"%>
 <%@page import="com.alepo.se.taglib.util.RoleBasedAccessUtility"%>
 <%@page import="com.alepo.se.extension.model.SystemUserExtended"%>
-<%@page import="com.alepo.se.extension.constants.RoleBasedAccessConstants"%>
 <%@page import="com.alepo.se.administrator.utils.CommonUtils"%>
 <%@page import="com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil"%>
-<%@page import="com.liferay.portal.kernel.model.Role"%>
-<%@page import="com.liferay.portal.kernel.model.Contact"%>
-<%@page import="com.liferay.portal.kernel.model.Address"%>
-<%@page import="com.liferay.portal.kernel.model.Phone"%>
-<%@page import="com.liferay.portal.kernel.model.Group"%>
-<%@page import="com.liferay.portal.kernel.model.UserGroup"%>
-<%@page import="com.liferay.portal.kernel.model.Address"%>
-<%@page import="com.liferay.portal.kernel.model.PasswordPolicy"%>
-<%@page import="com.liferay.portal.kernel.model.ListType"%>
-<%@page import="com.liferay.portal.kernel.model.User" %>
+<%@page import="com.liferay.portal.kernel.model.*"%>
 <%@page import="com.alepo.se.taglib.util.LiferayExtensionHelper" %>
 <%@ include file="../init.jsp" %>
 
@@ -93,9 +77,9 @@
 	User selectedUser = null;
 	SystemUserExtended extendedUser = null;
 	Address selecteUserAddress = null;
-	Phone selecteUserMobile = null;
-	Phone selecteUserHome = null;
-	Phone selecteUserBusiness = null;
+	Phone selectedUserMobile = null;
+	Phone selectedUserHome = null;
+	Phone selectedUserBusiness = null;
 	boolean createUser = true;
 	if(selectedUserIndex != 0){
 		selectedUser = PortalUtil.getSelectedUser(renderRequest,false);
@@ -147,34 +131,34 @@
 				for(Phone phone : phones){					
 					ListType phoneListType = ListTypeServiceUtil.getListType(phone.getTypeId());
 					if(phoneListType.getName().equalsIgnoreCase("mobile-phone")){
-						selecteUserMobile = phone;
+						selectedUserMobile = phone;
 					}
 					if(phoneListType.getName().equalsIgnoreCase("business")){
-						selecteUserBusiness = phone;					
+						selectedUserBusiness = phone;					
 					}
 					if(phoneListType.getName().equalsIgnoreCase("personal")){
-						selecteUserHome = phone;
+						selectedUserHome = phone;
 					}
 				}
 			}
 			
 		}catch(Exception ex){
-			selecteUserMobile = selecteUserHome = selecteUserBusiness = PhoneLocalServiceUtil.createPhone(0);	
+			selectedUserMobile = selectedUserHome = selectedUserBusiness = PhoneLocalServiceUtil.createPhone(0);	
 		}
-		if(selecteUserMobile == null){
-			selecteUserMobile = PhoneLocalServiceUtil.createPhone(0);
+		if(selectedUserMobile == null){
+			selectedUserMobile = PhoneLocalServiceUtil.createPhone(0);
 		}
-		if(selecteUserHome == null){
-			selecteUserHome = PhoneLocalServiceUtil.createPhone(0);
+		if(selectedUserHome == null){
+			selectedUserHome = PhoneLocalServiceUtil.createPhone(0);
 		}
-		if(selecteUserBusiness == null){
-			selecteUserBusiness = PhoneLocalServiceUtil.createPhone(0);
+		if(selectedUserBusiness == null){
+			selectedUserBusiness = PhoneLocalServiceUtil.createPhone(0);
 		}
 	}else{
 		selectedUser = UserLocalServiceUtil.createUser(0);
 		extendedUser = SystemUserExtendedLocalServiceUtil.createSystemUserExtended(selectedUser.getUserId());
 		selecteUserAddress = AddressLocalServiceUtil.createAddress(0);
-		selecteUserMobile =selecteUserHome =selecteUserBusiness= PhoneLocalServiceUtil.createPhone(0);		
+		selectedUserMobile =selectedUserHome =selectedUserBusiness= PhoneLocalServiceUtil.createPhone(0);		
 	}
 	if(createUser){
 		actionURL.setParameter("CMD", "processCreate");
@@ -263,58 +247,20 @@
 				</div>
 			</div>
 			<% }else{%>
-			<div class="col-md-6 pb-2">
+			<div class="col-md-6 pb-2 pt-3">
 				<div class="row">
 					<label> <alepo-core:message key="SYSUSERPASSWORD" />  </label>
-				</div>
-				<div class="row">
-					 <a href="#" style="font-weight:bold;" onclick="modalPopup('<liferay-ui:message key="SYSUSERCHANGEPASSWORD"/>','<%=renderURL1 %>','450','330');return false;">
+					&nbsp;&nbsp;
+					 <a href="#" style="font-weight:bold;" onclick="modalPopup('<liferay-ui:message key="SYSUSERCHANGEPASSWORD"/>','<%=renderURL1 %>','450','300');return false;">
                            <liferay-ui:message key="SYSUSERCHANGEPASSWORD_LINK"/>
-                        </a>
+                    </a>
 				</div>
 			</div>
 			<% } %>
-			<div class="col-md-6 pb-2 myaccount">
-				<%
-                    List<PasswordPolicy> passwordPolicies = PasswordPolicyLocalServiceUtil.getPasswordPolicies(0,PasswordPolicyLocalServiceUtil.getPasswordPoliciesCount());			
-                %>
-				<div class="row">
-					<label>
-                        <alepo-core:message key="SYSUSERPASSWORDPOLICY" />
-                    </label>
-				</div>
-				<div class="row">
-					<select  id="systemUserPasswordPolicy" name="<portlet:namespace/>passwordPolicy" class="" >
-                           <%for (PasswordPolicy policy : passwordPolicies) {				
-                              String selected = "";
-                              if(createUser){
-                              	if(policy.isDefaultPolicy()){
-                              		selected = "selected=selected";
-                              	}
-                              }else{
-                              	if(PasswordPolicyRelLocalServiceUtil.hasPasswordPolicyRel(policy.getPasswordPolicyId(),User.class.getName(),selectedUser.getUserId())){
-                              		selected = "selected=selected";
-                              	}				
-                              }			
-                              %>
-                           <option <%=selected %> value="<%=policy.getPrimaryKey() %>"><%=policy.getName() %></option>
-                           <%} %>
-                        </select>
-				</div>
-			</div>
 			<div class="col-md-6 pb-2 myaccount departments">
-				<%			
-                        PortletURL portletURLGroup = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
-                    	        themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-                        portletURLGroup.setParameter("struts_action", "/enterprise_admin/select_user_group");
-                        SearchContainer searchContainerGroup =	new UserGroupSearch(renderRequest, portletURLGroup);
-                        
-                        UserGroupDisplayTerms displayTerms = (UserGroupDisplayTerms)searchContainerGroup.getSearchTerms();
-                        LinkedHashMap groupParamsGroup = new LinkedHashMap();
-                        int maxUserGroupLimit = 999;
-                        List<UserGroup> userGroups  = UserGroupLocalServiceUtil.search(company.getCompanyId(), displayTerms.getName(), displayTerms.getDescription(), groupParamsGroup, false, searchContainerGroup.getStart(), searchContainerGroup.getEnd(), searchContainerGroup.getOrderByComparator());			
-                        				
-                        %>
+				<%			                        
+				List<UserGroup> userGroups  = UserGroupLocalServiceUtil.getUserGroups(0, UserGroupLocalServiceUtil.getUserGroupsCount());
+                %>
 				<div class="row">
 					<label>
                            <alepo-core:message key="SYSUSERGROUPS" />
@@ -322,7 +268,7 @@
 				</div>
 				<div class="row input-group" style="max-width: 97%;">
 					<select name="<portlet:namespace/>userGroupsSearchContainerPrimaryKeys"  id="userGroupsSearchContainerPrimaryKeys" multiple="multiple" class="" style="max-width: 96%;" >
-                           <%for (UserGroup group : userGroups) {	
+                           <%for (UserGroup group : userGroups) {
                               String selected = "";
                               if(userDepartementSet.contains(group.getUserGroupId())){
                               	selected = "selected=selected";
@@ -335,17 +281,8 @@
 			</div>
 			<div class="col-md-6 pb-2 myaccount" style="display: none">
 				<%			
-                        PortletURL portletURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
-                    	        themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-                        portletURL.setParameter("struts_action", "/enterprise_admin/select_community");
-                        SearchContainer searchContainer =	new GroupSearch(renderRequest, portletURL);
-                        
-                        GroupSearchTerms searchTerms = (GroupSearchTerms)searchContainer.getSearchTerms();
-                        
-                        LinkedHashMap groupParams = new LinkedHashMap();
-                        
-                        List<Group> groups  = GroupLocalServiceUtil.search(company.getCompanyId(), searchTerms.getName(), searchTerms.getDescription(), groupParams, false, searchContainer.getStart(), searchContainer.getEnd(), searchContainer.getOrderByComparator());			
-                %>
+				List<Group> groups  = GroupLocalServiceUtil.getGroups(0, GroupLocalServiceUtil.getGroupsCount());
+				%>
 				<div class="row">
 					<label>
                            <alepo-core:message key="SYSUSERCOMMUNITIES" />
@@ -370,26 +307,21 @@
 			</div>
 			<div class="col-md-6 pb-2 myaccount roleIdWrapper">
 				<div class="row">
-					<label>
-                           <alepo-core:message key="SYSUSERLIFERAYROLEID" />
-                           <font color="red">*</font>
-                        </label>
+					<label><alepo-core:message key="SYSUSERLIFERAYROLEID" /><font color="red">*</font></label>
 				</div>
-				<div class="row">
-					<div class="roleIdWrapper input-group" id="roleIdWrapperElement" style="max-width: 93%;">
-                           <select name="<portlet:namespace/>liferayRoleId" class="required mulsel-ht" id="liferayRoleId" multiple="multiple" required>					
-	                              <%	for (String roleName : applicationRoleMap.keySet()) 
-	                                 {	
-	                                 	String selected = "";
-	                                 	if(userRoleSet.contains(applicationRoleMap.get(roleName)))
-	                                 	{
-	                                 		selected = "selected = selected";
-	                                 	}
-	                                 %>
-	                              	<option value="<%=applicationRoleMap.get(roleName) %>" <%=selected %>><%=roleName %></option>
-	                              <%	} %>
-                           </select>
-                      </div>
+				<div class="row roleIdWrapper">
+                   <select name="<portlet:namespace/>liferayRoleId" class="required mulsel-ht" id="liferayRoleId" multiple="multiple">					
+                       <%	for (String roleName : applicationRoleMap.keySet()) 
+                          {	
+                          	String selected = "";
+                          	if(userRoleSet.contains(applicationRoleMap.get(roleName)))
+                          	{
+                          		selected = "selected = selected";
+                          	}
+                          %>
+                       	<option value="<%=applicationRoleMap.get(roleName) %>" <%=selected %>><%=roleName %></option>
+                       <%	} %>
+                   </select>
 				</div>
 			</div>
 			<div class="col-md-6 pb-2" dependson="firstName">
@@ -429,9 +361,12 @@
                     </label>
 				</div>
 				<div class="row">
-					<alepo-core:input type="text" name="phoneNumber3"  value="<%=selecteUserMobile.getNumber() %>"  maxlength="16" id="mobile" class="phoneNumbers required"/>
+					<alepo-core:input type="text" name="phoneNumber3"  value="<%=selectedUserMobile.getNumber() %>"  maxlength="16" id="mobile" class="phoneNumbers required"/>
+					<%if(!createUser &&  selectedUserMobile.getNumber().isEmpty()){%>
+                       	<liferay-ui:icon-help message="phoneNumber3-help" />
+                    <%}%>
                     <input type="hidden" name="<portlet:namespace/>phoneTypeId3"  value="<%=phoneTypeMap.get("mobile-phone") %>" />
-                	<input type="hidden" name="<portlet:namespace/>phoneId3"  value="<%=selecteUserMobile.getPhoneId() %>" />
+                	<input type="hidden" name="<portlet:namespace/>phoneId3"  value="<%=selectedUserMobile.getPhoneId() %>" />
                     <input type="hidden" name="<portlet:namespace/>phoneExtension3"  value="0" />
 				</div>
 			</div>
@@ -442,10 +377,10 @@
                     </label>
 				</div>
 				<div class="row">
-					<alepo-core:input  type="text" id="homePhoneNumber" name="homePhoneNumber" value="<%=selecteUserHome.getNumber() %>"  maxlength="16" class="" />
-                    <input type="hidden" name="phoneNumber1"  value="<%=selecteUserHome.getNumber() %>"  maxlength="16"/>
+					<alepo-core:input  type="text" id="homePhoneNumber" name="homePhoneNumber" value="<%=selectedUserHome.getNumber() %>"  maxlength="16" class="phoneNumbers" />
+                    <input type="hidden" name="phoneNumber1"  value="<%=selectedUserHome.getNumber() %>"  maxlength="16"/>
                     <input type="hidden" name="<portlet:namespace/>phoneTypeId1"  value="<%=phoneTypeMap.get("personal") %>" />
-                    <input type="hidden" name="<portlet:namespace/>phoneId1"  value="<%=selecteUserHome.getPhoneId() %>" />
+                    <input type="hidden" name="<portlet:namespace/>phoneId1"  value="<%=selectedUserHome.getPhoneId() %>" />
                     <input type="hidden" name="<portlet:namespace/>phoneExtension1"  value="0" />
 				</div>
 			</div>
@@ -456,10 +391,10 @@
                     </label>
 				</div>
 				<div class="row">
-					<input  type="text" id="businessPhoneNumber" name="businessPhoneNumber" value="<%=selecteUserBusiness.getNumber() %>" maxlength="16" class="phoneNumbers" />
-                        <input type="hidden" name="<portlet:namespace/>phoneNumber2" id="systemUserPhoneNumber2" value="<%=selecteUserBusiness.getNumber() %>" maxlength="16" id="phonework" class="phoneNumbers"/>
+					<input  type="text" id="businessPhoneNumber" name="businessPhoneNumber" value="<%=selectedUserBusiness.getNumber() %>" maxlength="16" class="phoneNumbers" />
+                        <input type="hidden" name="<portlet:namespace/>phoneNumber2" id="systemUserPhoneNumber2" value="<%=selectedUserBusiness.getNumber() %>" maxlength="16" id="phonework" class="phoneNumbers"/>
                         <input type="hidden" name="<portlet:namespace/>phoneTypeId2"  value="<%=phoneTypeMap.get("business") %>" />
-                        <input type="hidden" name="<portlet:namespace/>phoneId2"  value="<%=selecteUserBusiness.getPhoneId() %>" />
+                        <input type="hidden" name="<portlet:namespace/>phoneId2"  value="<%=selectedUserBusiness.getPhoneId() %>" />
                         <input type="hidden" name="<portlet:namespace/>phoneExtension2"  value="0" />
 				</div>
 			</div>
@@ -724,12 +659,13 @@
 	</div>
 	<div class="actions alepo-card-footer p-3 mx-2">
 			<%if(createUser){ %>
-	        <alepo-core:submit class="save-button" languageKey="SAVE" onclick="return saveCustomerForm();" dependson="save"/>
+	        <alepo-core:submit class="save-button" languageKey="SAVE" iconClass="fa-solid fa-floppy-disk btn-icon" onclick="return saveCustomerForm();" dependson="save"/>
 	     <!--    <input class="reset-button" onclick="resetFormLater()" type="reset" value="<liferay-ui:message key="RESET" />">  -->
         <%}else{ %>
-          	<alepo-core:submit class="save-button" languageKey="UPDATE" onclick="return saveCustomerForm();" dependson="update"/>
+          	<alepo-core:submit class="save-button" languageKey="UPDATE" iconClass="fa-solid fa-floppy-disk btn-icon" onclick="return saveCustomerForm();" dependson="update"/>
         <% }%>
-         	<input class="cancel-button" type="button" value="<liferay-ui:message key="CANCEL" />" onclick="location.href='<%=renderURL.toString()%>'">
+			 <button type="button" class="cancel-button" onclick="location.href='<%=renderURL.toString()%>'"><i class="fa-solid fa-xmark btn-outline-icon"></i><alepo-core:message key="CANCEL"/>
+			</button>
       </div>
       <input  type="hidden" value="<%=selectedUser.getUserId() %>" name="<portlet:namespace/>p_u_i_d">
 	</div>
@@ -744,7 +680,7 @@
          				{
          					select: "<portlet:namespace/>addressCountryId1",
          					selectId: "countryId",
-         					selectDesc: "name",
+         					selectDesc: "nameCurrentValue",
          					selectVal: "<%=selecteUserAddress.getCountryId() %>",
          					selectData: Liferay.Address.getCountries
          				},
@@ -763,7 +699,6 @@
 
 <script type="text/javascript">
 var isAffiliateLoggedIn='<%=isAffiliateLoggedIn %>';
-var isMessageDisplayed = false;
 function resetFormLater(){
 	setTimeout(function(){
 		try{	    	
@@ -840,19 +775,19 @@ function resetFormLater(){
 	});
 	function updatePhoneNumbers()
 	{
-		if('<%=selecteUserHome.getNumber() %>' == "0")
+		if('<%=selectedUserHome.getNumber() %>' == "0")
 			{
 				$("#homePhoneNumber").val("");
 			}
 		else{
-				$("#homePhoneNumber").val('<%=selecteUserHome.getNumber() %>');
+				$("#homePhoneNumber").val('<%=selectedUserHome.getNumber() %>');
 			}
-		if('<%=selecteUserBusiness.getNumber() %>' == "0")
+		if('<%=selectedUserBusiness.getNumber() %>' == "0")
 			{
 				$("#businessPhoneNumber").val("");
 			}
 		else{
-				$("#businessPhoneNumber").val('<%=selecteUserBusiness.getNumber() %>');
+				$("#businessPhoneNumber").val('<%=selectedUserBusiness.getNumber() %>');
 			}
 	}
 	function enableDisableOTP(val){
@@ -909,37 +844,7 @@ function resetFormLater(){
 				$("[name=<portlet:namespace/>ipBindingToIdField]").val("");
 			}
 	}
-	function isBoxesChecked(){
-	    return $('#roleIdWrapperElement input[type="checkbox"]').is(":checked");
-	}
-	function updateLabel(){
-			let isChecked = isBoxesChecked();
-			var divWrapper = $("#roleIdWrapperElement");
-		    var inputWrapper = $("#_liferayusers_WAR_liferayextension_liferayRoleId_display");
-		    if (!isChecked) {
-		        if (!isMessageDisplayed) {
-		          var requiredMessage = divWrapper.next("label");
-		          if (requiredMessage.length) {
-		            requiredMessage.remove();
-		          }
-		          requiredMessage = $("<label/>", {
-		            text: "This field is required",
-		            style: "color: #da1414; font-weight: 600; margin-top: 0.25rem;"
-		          });
-		          divWrapper.after(requiredMessage);
-		          inputWrapper.focus();
-		          inputWrapper[0].scrollIntoView({ behavior: "smooth", block: "center" });
-		          isMessageDisplayed = true;
-		        }
-		      } else {
-		        var requiredMessage = divWrapper.next("label");
-		        if (requiredMessage.length) {
-		          requiredMessage.remove();
-		        }
-		        isMessageDisplayed = false;
-		      }
-			return isChecked;
-		}
+	
 	 function saveCustomerForm(){
 		//update values of multiselect	
 	 
@@ -979,8 +884,7 @@ function resetFormLater(){
 		}
 		$("[name=<portlet:namespace/>phonesIndexes]").val(phoneIndexes);
 		
-		$('#roleIdWrapperElement input[type="checkbox"]').change(updateLabel);
-		 return updateLabel();
+		 return true;
 	 }
 
   	function onSuccessExecute(data)

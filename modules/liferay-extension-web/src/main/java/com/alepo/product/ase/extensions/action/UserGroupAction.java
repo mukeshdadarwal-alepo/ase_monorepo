@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.product.ase.extensions.action;
 
 import java.util.List;
@@ -45,22 +42,39 @@ import com.liferay.portal.kernel.service.ServiceContext;
 
 
 /**
- * The class UserGroupAction allows to perform an action (add, update, delete) on the user
- * group.
+ * The UserGroupAction class extends the GenericCRUDPortlet to provide CRUD (Create, Read,
+ * Update, Delete) operations for user groups within the system. It acts as a controller
+ * to handle requests related to user group management, including adding new groups,
+ * updating group details, retrieving group information, and deleting groups. This class
+ * may also include additional features such as user group role assignments and
+ * permissions handling.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 @Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
 public class UserGroupAction extends GenericCRUDPortlet
 {
 
-    /** The logger. */
     private static Log logger = LogFactoryUtil.getLog(UserGroupAction.class);
 
 
-    /*
-     * Processes the specific action request.
-     * 
-     * @see com.alepo.action.GenericAction#processSpecific(javax.portlet.ActionRequest,
-     * javax.portlet.PortletURL, java.lang.Class)
+    /**
+     * Processes a specific action request for a given entity and constructs a response
+     * with a URL for redirection. This method handles custom logic based on the type of
+     * entity and the details of the request. It creates a response that includes a URL,
+     * which may be used by the client to navigate to the next step in the process.
+     *
+     * @param req The action request containing the details of the operation to be
+     *            performed.
+     * @param url The portlet URL to which the client should be redirected after
+     *            processing.
+     * @param entity The class of the entity for which the action is being processed.
+     * @return An instance of ActionResponseClass containing the result of the processing
+     *         and the redirection URL.
+     * @throws Exception If any error occurs during the processing of the action
+     *             request. @AIGeneratedComment.
      */
     @Override
     public ActionResponseClass processSpecific(ActionRequest req, PortletURL url, Class<?> entity) throws Exception
@@ -117,11 +131,17 @@ public class UserGroupAction extends GenericCRUDPortlet
 
 
     /**
-     * Assigns the members to user group.
+     * Adds members to a user group based on the information provided in the request. This
+     * method takes an action request and assigns the indicated members to the user group.
+     * It returns a response object that reflects the success or failure of the member
+     * addition process.
      *
-     * @param req the req
-     * @return the action response class
-     * @throws Exception the exception
+     * @param req The action request containing the user group details and the members to
+     *            add.
+     * @return An instance of ActionResponseClass indicating the outcome of the member
+     *         assignment.
+     * @throws Exception If an error occurs during the process of adding
+     *             members. @AIGeneratedComment.
      */
     private ActionResponseClass assignUserGroupMembers(ActionRequest req) throws Exception
     {
@@ -137,11 +157,17 @@ public class UserGroupAction extends GenericCRUDPortlet
 
 
     /**
-     * Assigns the owners to user group.
+     * Assigns ownership of a user group to one or more users as indicated in the request.
+     * This method processes the request and associates the specified users as owners of
+     * the user group. It returns a response object that indicates the success or failure
+     * of the assignment.
      *
-     * @param req the req
-     * @return the action response class
-     * @throws Exception the exception
+     * @param req The action request containing the details of the user group and the new
+     *            owners.
+     * @return An instance of ActionResponseClass representing the result of the ownership
+     *         assignment.
+     * @throws Exception If any issue arises during the assignment
+     *             process. @AIGeneratedComment.
      */
     private ActionResponseClass assignUserGroupOwners(ActionRequest req) throws Exception
     {
@@ -175,11 +201,16 @@ public class UserGroupAction extends GenericCRUDPortlet
 
 
     /**
-     * Deletes the members from user group.
+     * Deletes members from a user group as specified in the request. This method takes an
+     * action request and removes the indicated members from the user group. It returns a
+     * response object that signifies the success or failure of the member deletion.
      *
-     * @param req the req
-     * @return the action response class
-     * @throws Exception the exception
+     * @param req The action request containing the information of the user group members
+     *            to delete.
+     * @return An instance of ActionResponseClass reflecting the outcome of the deletion
+     *         process.
+     * @throws Exception If a problem occurs while removing the
+     *             members. @AIGeneratedComment.
      */
     private ActionResponseClass deleteUserGroupMembers(ActionRequest req) throws Exception
     {
@@ -195,11 +226,17 @@ public class UserGroupAction extends GenericCRUDPortlet
 
 
     /**
-     * Deletes the owners from user group.
+     * Removes the ownership of one or more user groups from the owners specified in the
+     * request. This method modifies the user group data to disassociate the current
+     * owners. It returns a response object that indicates the success or failure of the
+     * removal operation.
      *
-     * @param req the req
-     * @return the action response class
-     * @throws Exception the exception
+     * @param req The action request containing the details of the user group ownership to
+     *            remove.
+     * @return An instance of ActionResponseClass indicating the result of the ownership
+     *         removal.
+     * @throws Exception If an error occurs during the removal
+     *             process. @AIGeneratedComment.
      */
     private ActionResponseClass deleteUserGroupOwners(ActionRequest req) throws Exception
     {
@@ -227,11 +264,17 @@ public class UserGroupAction extends GenericCRUDPortlet
 
 
     /**
-     * Deletes the user group.
+     * Deletes one or more user groups based on the identifiers provided in the request.
+     * This method processes the request to remove the specified user groups from the
+     * system. It returns a response object that indicates whether the deletion was
+     * successful.
      *
-     * @param req the req
-     * @return the action response class
-     * @throws Exception the exception
+     * @param req The action request containing the identifiers of the user groups to
+     *            delete.
+     * @return An instance of ActionResponseClass reflecting the outcome of the deletion
+     *         operation.
+     * @throws Exception If an error occurs while attempting to delete the user
+     *             groups. @AIGeneratedComment.
      */
     private ActionResponseClass deleteUserGroups(ActionRequest req) throws Exception
     {
@@ -247,7 +290,6 @@ public class UserGroupAction extends GenericCRUDPortlet
                 {
                     UserGroupExtended userGroupExtended = UserGroupExtendedLocalServiceUtil.getUserGroupExtended(GetterUtil.getLong(pKeys[i]));
                     UserGroupExtendedLocalServiceUtil.deleteUserGroupExtended(GetterUtil.getLong(pKeys[i]));
-                    ActionLogLocalServiceUtil.addActionLog(userThreadObject.getUser().getScreenName(), 3, (Object) userGroupExtended);
                 }
                 catch (SystemException ex)
                 {
@@ -263,7 +305,6 @@ public class UserGroupAction extends GenericCRUDPortlet
                     {
                         UserGroupOwner owner = (UserGroupOwner) ownerObj;
                         UserGroupOwnerLocalServiceUtil.deleteUserGroupOwner(owner.getPrimaryKey());
-                        ActionLogLocalServiceUtil.addActionLog(userThreadObject.getUser().getScreenName(), 3, (Object) owner);
                     }
                 }
                 catch (SystemException ex)
@@ -276,6 +317,15 @@ public class UserGroupAction extends GenericCRUDPortlet
     }
 
 
+    /**
+     * Extracts an array of key strings from the provided action request. This method
+     * parses the request and retrieves a set of key values that may be used for further
+     * processing.
+     *
+     * @param req The action request containing the keys to extract.
+     * @return An array of strings representing the keys found in the
+     *         request. @AIGeneratedComment.
+     */
     private String[] getKeys(ActionRequest req)
     {
         String[] pKeys = null;
@@ -292,11 +342,15 @@ public class UserGroupAction extends GenericCRUDPortlet
 
 
     /**
-     * Creates the user group.
+     * Creates a new user group with the details provided in the request. This method
+     * takes an action request containing the necessary data to create a new user group.
+     * It returns a response object that represents the outcome of the creation process.
      *
-     * @param req the req
-     * @return the action response class
-     * @throws Exception the exception
+     * @param req The action request containing the data for the new user group.
+     * @return An instance of ActionResponseClass indicating the success or failure of the
+     *         creation process.
+     * @throws Exception If an error occurs during the creation of the user
+     *             group. @AIGeneratedComment.
      */
     private ActionResponseClass createUserGroup(ActionRequest req) throws Exception
     {
@@ -333,11 +387,16 @@ public class UserGroupAction extends GenericCRUDPortlet
 
 
     /**
-     * Updates the user group.
+     * Updates the details of an existing user group based on the information provided in
+     * the request. This method takes an action request containing the updated user group
+     * data and applies the changes. It returns a response object that indicates the
+     * success or failure of the update operation.
      *
-     * @param req the req
-     * @return the action response class
-     * @throws Exception the exception
+     * @param req The action request containing the user group's updated information.
+     * @return An instance of ActionResponseClass indicating the result of the update
+     *         operation.
+     * @throws Exception If an error occurs while updating the user
+     *             group. @AIGeneratedComment.
      */
     private ActionResponseClass updateUserGroup(ActionRequest req) throws Exception
     {
@@ -363,11 +422,16 @@ public class UserGroupAction extends GenericCRUDPortlet
 
 
     /**
-     * Returns the user group containing name.
+     * Retrieves a list of user group objects based on the provided group name. This
+     * method searches for user groups that match the specified name and returns a list of
+     * matching groups. If no groups are found with the given name, an empty list is
+     * returned.
      *
-     * @param name the name
-     * @return the user groups with name
-     * @throws Exception the exception
+     * @param name The name of the user groups to retrieve.
+     * @return A list of user group objects with the specified name, or an empty list if
+     *         none found.
+     * @throws Exception If any error occurs during the retrieval
+     *             process. @AIGeneratedComment.
      */
     private List<Object> getUserGroupsWithName(String name) throws Exception
     {

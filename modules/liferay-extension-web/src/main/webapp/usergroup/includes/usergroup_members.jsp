@@ -30,7 +30,7 @@
 	processorClass="<%=DataTableAjaxProcessor.class.getName()%>"
 	sAjaxSource="<%=cleanResourceURL.toString()%>"
 	entityClass="<%=UserGroup.class.getName()%>"
-	hidddenColumnsIndex="1"
+	hiddenColumnsIndex="1"
 	sortedColumnIndex="2"
 	deleteKeyColumnIndex="1"
 	addVisible="false"
@@ -39,10 +39,11 @@
 	showUpdateLink="false" 
 	addUpdateWithPopup="false">
 	<actionHTML> 
-	<input type="button" class="btn btn-outline-danger float-right"
-		value="<liferay-ui:message key="DELETE_USERGROUPMEMBERS"/>"
-		onClick="javascript:confirmDelRecords('delmultiple', '<%=actionURL.toString()%>',oTableUserGroupAssigned,
-		'oTableUserGroupAssigned-list','Are you sure you want to remove selected member(s) from department','json');" />
+    <button type="button" class="btn btn-outline-danger float-right"
+        onClick="javascript:confirmDelRecords('delmultiple', '${actionURL.toString()}',oTableUserGroupAssigned,
+        'oTableUserGroupAssigned-list','Are you sure you want to remove selected member(s) from department','json');">
+    <i class="fa-solid fa-trash-can btn-outline-icon"></i> <liferay-ui:message key="DELETE_USERGROUPMEMBERS"/>
+</button>
 	</actionHTML>
 </alepo-datatable:datatable>	
 

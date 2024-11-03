@@ -167,8 +167,8 @@
 		var limitValForType = $("input[name='limit']:checked").val();
 		if(applyLimit == 1)
 		{
-			$(".systemUserRoleTR").hide();
-			$(".yearLimitTR").hide();
+			$("#systemUserRoleTRId").hide();
+			$("#yearLimitTRId").hide();
 			$('label[for="limitForCustomer"]').show();
 			$('label[for="limitForRole"]').hide();
 			$("#compositeUniqueCheckColumns").val(forCustomer);
@@ -176,14 +176,14 @@
 		}
 		else
 		{
-			$(".systemUserRoleTR").show();
+			$("#systemUserRoleTRId").show();
 			$('label[for="limitForRole"]').show();
 			$('label[for="limitForCustomer"]').hide();
 			$("#compositeUniqueCheckColumns").val(forSystemUser);
 			$("#roleId").val($("#systemRole").val());
 			if(limitValForType == 2)
 			{
-				$(".yearLimitTR").show();
+				$("#yearLimitTRId").show();
 			}
 		}
 	}
@@ -208,7 +208,7 @@
 				</alepo-core:select>
 			</div>
 		</div>
-		<div class="col-sm-6 pb-2" class="systemUserRoleTR" >
+		<div class="col-sm-6 pb-2" class="systemUserRoleTR" id="systemUserRoleTRId" >
 			<div class="row">
 				<label><alepo-core:message key="SYSTEM_USER_ROLE"/></label>
 			</div>
@@ -231,19 +231,19 @@
 				<label  for="limitForCustomer"><alepo-core:message key="CUSTOMER"/></label>
 			</div>
 			<div class="row">
-				<input type="radio" id="notAllowed" value="0" onclick="chkLimits(this)" name="<portlet:namespace/>limitType">
+				<input type="radio" id="notAllowed" class="mr-2" value="0" onclick="chkLimits(this)" name="<portlet:namespace/>limitType">
 					<label style="display:inline;vertical-align: top;">
 						<alepo-core:message key="IS_NOT_PERMITTED_TO_PERFORM_THIS_OPERATION"/>
 					</label>
 			</div>
 			<div class="row">
-				<input type="radio" id="alwaysAllow" value="1" onclick="chkLimits(this)" name="<portlet:namespace/>limitType"> 
+				<input type="radio" id="alwaysAllow" class="mr-2" value="1" onclick="chkLimits(this)" name="<portlet:namespace/>limitType"> 
 					<label style="display:inline;vertical-align: top;margin-right:50px;">
 						<alepo-core:message key="CAN_PERFORM_THIS_OPERATION_ANY_NUMBER_OF_TIMES"/>
 					</label>
 			</div>
 			<div class="row">
-				<input type="radio" id="limitBased" checked="checked" value="2"  onclick="chkLimits(this)" name="<portlet:namespace/>limitType">
+				<input type="radio" id="limitBased" class="mr-2" checked="checked" value="2"  onclick="chkLimits(this)" name="<portlet:namespace/>limitType">
 					<label style="display:inline;vertical-align: top;">
 						<alepo-core:message key="CAN_PERFORM_THIS_OPERATIONS_WITH_LIMITS"/>
 					</label>
@@ -273,7 +273,7 @@
 				<alepo-core:input type="text" id="monthlyLimitVal" class="digits" name="monthlyLimitVal"/> 
 			</div>
 		</div>
-		<div class="col-sm-6 pb-2" class="limitTable  yearLimitTR" >
+		<div class="col-sm-6 pb-2" class="limitTable  yearLimitTR" id="yearLimitTRId" >
 			<div class="row">
 				<label><alepo-core:message key="LIMIT_PER_YEAR"/></label>
 			</div>
@@ -292,9 +292,18 @@
 		</div>
 	</div>
 	<div class="actions alepo-card-footer pt-3 mr-0 pr-4">
-		<input type="submit" class="save-button saveOperationLimit" onclick=" return chkLimitconfig()" value="<alepo-core:message key="Save" />" /> 
-		<input class="roleConfigReset reset-button" type="Reset" value="<alepo-core:message key="Reset" />" />
-		<input type="button" class="cancel-button" value="<alepo-core:message key="CANCEL" />" onclick="closePopup();">
+		<button type="submit" class="save-button saveOperationLimit" onclick=" return chkLimitconfig()">
+			<i class="fa-solid fa-floppy-disk btn-icon"></i> 
+			<alepo-core:message key="SAVE"/>
+		</button>
+		<button class="roleConfigReset reset-button" type="reset">
+			<i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> 
+			<alepo-core:message key="RESET"/>
+		</button>
+		<button type="button" class="cancel-button" onclick="closePopup();">
+			<i class="fa-solid fa-xmark btn-outline-icon"></i> 
+			<alepo-core:message key="CANCEL"/>
+		</button>
 	</div>
 </form>
 </div>

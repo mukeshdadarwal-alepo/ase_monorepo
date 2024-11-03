@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.product.ase.extensions.action;
 
 import com.alepo.se.administrator.portlet.GenericCRUDPortlet;
@@ -30,23 +27,36 @@ import org.apache.commons.lang.ArrayUtils;
 
 
 /**
- * The class ApplicationRoleAction allows to perform an action on the role from the
- * application role panel.
+ * The ApplicationRoleAction class extends the functionality of a GenericCRUDPortlet. This
+ * class is designed to handle the CRUD (Create, Read, Update, Delete) operations for
+ * application roles within a portlet. It provides a structured way to manage application
+ * roles and their associated permissions, ensuring that role management is consistent and
+ * follows the established portlet framework.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public class ApplicationRoleAction extends GenericCRUDPortlet
 {
 
-    /** The _logger. */
     private static Log _logger = LogFactoryUtil.getLog(ApplicationRoleAction.class);
 
 
-    /*
-     * Processes the specific action request.
-     * 
-     * @see com.alepo.action.GenericCRUDAction#processSpecific(ActionRequest, PortletURL,
-     * Class)
-     */
     @SuppressWarnings({"deprecation", "unchecked"})
+    /**
+     * The method processSpecific, processes a specific action request for a portlet. It
+     * takes an ActionRequest object which encapsulates the incoming request, a PortletURL
+     * for potentially generating URLs for the response, and a Class<?> parameter
+     * representing the entity related to the action. The method may throw an exception if
+     * the processing fails.
+     *
+     * @param req The action request object containing request information.
+     * @param url The portlet URL to be used for generating response URLs.
+     * @param entity The class of the entity related to this action.
+     * @return An instance of ActionResponseClass representing the outcome of the action.
+     * @throws Exception If the processing fails due to any reason. @AIGeneratedComment.
+     */
     @Override
     public ActionResponseClass processSpecific(ActionRequest req, PortletURL url, Class<?> entity) throws Exception
     {
