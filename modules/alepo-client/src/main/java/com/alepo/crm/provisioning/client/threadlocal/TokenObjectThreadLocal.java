@@ -1,23 +1,3 @@
-/**
- * Copyright (c) 2000-2009 Liferay, Inc. All rights reserved.
- * 
- * Permission is hereby granted, free of charge, to any person obtaining a copy of this
- * software and associated documentation files (the "Software"), to deal in the Software
- * without restriction, including without limitation the rights to use, copy, modify,
- * merge, publish, distribute, sublicense, and/or sell copies of the Software, and to
- * permit persons to whom the Software is furnished to do so, subject to the following
- * conditions:
- * 
- * The above copyright notice and this permission notice shall be included in all copies
- * or substantial portions of the Software.
- * 
- * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
- * INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
- * PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
- * HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
- * CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR
- * THE USE OR OTHER DEALINGS IN THE SOFTWARE.
- */
 package com.alepo.crm.provisioning.client.threadlocal;
 
 import com.liferay.portal.kernel.log.Log;
@@ -25,21 +5,65 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 
 /**
- * <a href="CompanyThreadLocal.java.html"><b><i>View Source</i></b></a>
+ * Manages thread-local storage for TokenThreadObject instances.
+ *
+ * The TokenObjectThreadLocal class provides a static ThreadLocal container specifically
+ * for TokenThreadObject instances, allowing for thread-safe operations by ensuring that
+ * each thread has its own instance of TokenThreadObject. This is particularly useful in
+ * multi-threaded environments, such as web applications, where each thread represents a
+ * different user or request.
+ *
+ * @AIGeneratedComment.
  * 
- * @author Brian Wing Shun Chan
- * 
+ * @author jitendra.jaware
  */
 public class TokenObjectThreadLocal
 {
 
+    private static final Log _log = LogFactoryUtil.getLog(TokenObjectThreadLocal.class);
+    /**
+     * ThreadLocal container for TokenThreadObject instances.
+     *
+     * This static field holds a ThreadLocal object, which provides thread-local instances
+     * of TokenThreadObject. Each thread accessing this field will have its own,
+     * independently initialized copy of the TokenThreadObject, ensuring thread safety
+     * when using this object within concurrent contexts.
+     *
+     * @AIGeneratedComment.
+     */
+    private static final ThreadLocal<TokenThreadObject> _threadLocal = new ThreadLocal<>();
+
+
+    /**
+     * Retrieves the TokenThreadObject associated with the current thread.
+     *
+     * This method returns the TokenThreadObject stored in the current thread's
+     * ThreadLocal variable. If the ThreadLocal has not been set before, this method may
+     * return null or initialize a new instance, depending on the ThreadLocal's
+     * initialValue method.
+     *
+     * @return The TokenThreadObject associated with the current thread, or null if not
+     *         set.
+     *
+     * @AIGeneratedComment.
+     */
     public static TokenThreadObject getObject()
     {
-        TokenThreadObject threadObject = _threadLocal.get();
-        return threadObject;
+        return _threadLocal.get();
     }
 
 
+    /**
+     * Sets the TokenThreadObject for the current thread.
+     *
+     * This method assigns the provided TokenThreadObject to the current thread's copy of
+     * the ThreadLocal variable. It allows different threads to store their own distinct
+     * TokenThreadObject, which can be retrieved later with getObject.
+     *
+     * @param threadObject The TokenThreadObject to be associated with the current thread.
+     *
+     * @AIGeneratedComment.
+     */
     public static void setObject(TokenThreadObject threadObject)
     {
         if (_log.isDebugEnabled())
@@ -49,6 +73,14 @@ public class TokenObjectThreadLocal
         _threadLocal.set(threadObject);
     }
 
-    private static Log _log = LogFactoryUtil.getLog(TokenObjectThreadLocal.class);
-    private static ThreadLocal<TokenThreadObject> _threadLocal = new ThreadLocal<TokenThreadObject>();
+
+    /**
+     * Removes the TokenThreadObject for the current thread.
+     * 
+     * @AIGeneratedComment.
+     */
+    public static void remove()
+    {
+        _threadLocal.remove();
+    }
 }

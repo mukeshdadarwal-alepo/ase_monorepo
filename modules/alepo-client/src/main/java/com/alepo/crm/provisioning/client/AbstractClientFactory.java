@@ -6,12 +6,37 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import java.text.SimpleDateFormat;
 
 
+/**
+ * The AbstractClientFactory class, provides a template for creating families of related
+ * or dependent objects without specifying their concrete classes.
+ * 
+ * This abstract class defines methods for creating various types of client objects.
+ * Concrete factories will extend this class and implement these methods to generate
+ * objects of specific classes.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
+ */
 public abstract class AbstractClientFactory
 {
 
     Log logger = LogFactoryUtil.getLog(AbstractClientFactory.class);
 
 
+    /**
+     * Formats a date string from one format to another. This method is used to convert
+     * date strings between different formats. It takes the original date string and the
+     * desired input and output formats to return the reformatted date string.
+     *
+     * @param originalDate The date string to be formatted.
+     * @param inputFormat The current format of the date string.
+     * @param outputDateFormat The desired format to which the date string should be
+     *            converted.
+     * @return The newly formatted date string.
+     *
+     * @AIGeneratedComment.
+     */
     public String formatDate(String originalDate, String inputFormat, String outputDateFormat)
     {
         try
@@ -28,6 +53,16 @@ public abstract class AbstractClientFactory
     }
 
 
+    /**
+     * Converts a dotted string format IP address to its long representation. This method
+     * is used for transforming an IPv4 address in its conventional dot-decimal notation
+     * into a string that represents its corresponding long integer value.
+     *
+     * @param ipAddress The IPv4 address in dot-decimal notation.
+     * @return The string representation of the IP address as a long integer.
+     *
+     * @AIGeneratedComment.
+     */
     public String convertIPToLong(String ipAddress)
     {
         try
@@ -57,6 +92,17 @@ public abstract class AbstractClientFactory
     }
 
 
+    /**
+     * Converts a long representation of an IP address to its dotted string format. This
+     * method takes a string that represents a long integer (the IP in its numeric form)
+     * and converts it to a human-readable IPv4 address in the standard dot-decimal
+     * notation.
+     *
+     * @param longIPAddress The string representation of the long integer IP address.
+     * @return The dotted string format of the IPv4 address.
+     *
+     * @AIGeneratedComment.
+     */
     public String convertLongToIP(String longIPAddress)
     {
         try

@@ -20,10 +20,38 @@ import groovyjarjarantlr.TokenStreamRecognitionException;
 import groovyjarjarantlr.collections.AST;
 
 
+/**
+ * The GroovyConverter class is responsible for converting Groovy code to a standardized
+ * format. It implements the GroovyTokenTypes interface to utilize specific token types
+ * during the conversion process. This class provides methods to parse and transform
+ * Groovy code, ensuring consistency and adherence to coding standards.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
+ */
 public class GroovyConverter implements GroovyTokenTypes
 {
 
+    /**
+     * Extracts all import statements from the given content string. This static method
+     * scans the provided code content and collects all import statements into a list. It
+     * is useful for code analysis, refactoring, or reorganizing imports.
+     *
+     * @param contents The string content of a code file from which to extract import
+     *            statements.
+     * @return A list of import statements found in the content.
+     *
+     * @AIGeneratedComment.
+     */
     public static ArrayList<String> extractImports(String contents)
+    /**
+     * A buffer for holding the source code during the conversion process. The
+     * SourceBuffer is used to accumulate the text of the source code as it is being
+     * processed, allowing for modifications and transformations to be applied.
+     *
+     * @AIGeneratedComment.
+     */
     {
         final SourceBuffer sourceBuffer = new SourceBuffer();
         UnicodeEscapingReader unicodeReader = new UnicodeEscapingReader(new StringReader(contents), sourceBuffer);
@@ -56,15 +84,15 @@ public class GroovyConverter implements GroovyTokenTypes
 
 
     /**
-     * Parses the AST root node for a java class. The AST root node contains the following nodes: PACKAGE_DEF, IMPORT and CLASS_DEF.
-     * 
-     * @param t AST
-     * @param tokenNames String[]
-     * @param imports ArrayList
-     * @param is_a ArrayList
-     * @param realizes ArrayList
-     * @param has_a ArrayList
-     * @return String
+     * Parses the abstract syntax tree (AST) to extract token names. This method traverses
+     * the AST and collects the names of the tokens it encounters into a list. It is a
+     * utility function used to analyze the structure of the code represented by the AST.
+     *
+     * @param t The AST to be parsed.
+     * @param tokenNames An array of token names used for parsing the AST.
+     * @return A list of strings representing the names of the tokens found in the AST.
+     *
+     * @AIGeneratedComment.
      */
     private static ArrayList<String> parseTree(AST t, String[] tokenNames)
     {
@@ -100,10 +128,14 @@ public class GroovyConverter implements GroovyTokenTypes
 
 
     /**
-     * Parses the import node and returns full name of the package.
-     * 
-     * @param root AST
-     * @return String
+     * Retrieves a formatted import statement from the abstract syntax tree (AST). This
+     * method is used for generating a standardized import statement string based on the
+     * structure of the AST.
+     *
+     * @param root The root node of the AST from which to extract the import statement.
+     * @return A string containing the formatted import statement.
+     *
+     * @AIGeneratedComment.
      */
     private static String getFormattedImport(AST root)
     {
@@ -116,10 +148,15 @@ public class GroovyConverter implements GroovyTokenTypes
 
 
     /**
-     * Recursively parses the import node for full name of the package.
-     * 
-     * @param root AST
-     * @return String
+     * Parses the import statements from the abstract syntax tree (AST) of a file. This
+     * method extracts the import statements and formats them into a single string. It is
+     * used to analyze and manipulate the import statements of a file programmatically.
+     *
+     * @param root The root of the abstract syntax tree representing the file's contents.
+     * @return A string representing the formatted import statements extracted from the
+     *         AST.
+     *
+     * @AIGeneratedComment.
      */
     private static String parseImport(AST root)
     {
@@ -142,6 +179,20 @@ public class GroovyConverter implements GroovyTokenTypes
     }
 
 
+    /**
+     * Converts the contents of a file by updating method definitions and return
+     * statements. This method is responsible for transforming the code to match a
+     * specific format or set of coding standards. It may adjust method signatures and
+     * return statements to ensure consistency throughout the codebase.
+     *
+     * @param contents The original content of the file.
+     * @param methodDefinition The new method definition to replace the existing one.
+     * @param returnStatement The new return statement to replace the existing one.
+     * @return The transformed content with updated method definitions and return
+     *         statements.
+     *
+     * @AIGeneratedComment.
+     */
     public static String convertContents(String contents, String methodDefinition, String returnStatement)
     {
         ArrayList<String> extractImports = extractImports(contents);
@@ -150,6 +201,23 @@ public class GroovyConverter implements GroovyTokenTypes
     }
 
 
+    /**
+     * Removes the existing imports from the contents and appends new imports at the
+     * beginning. This method is used to organize imports in a way that removes unused
+     * imports and appends necessary ones, ensuring that the code has all and only the
+     * required imports.
+     *
+     * @param extractImports The list of import statements to be appended.
+     * @param contents The entire content of the file as a String.
+     * @param importAppend The StringBuilder to which the new imports will be appended.
+     * @param methodDefinition The definition of the method for which the imports are
+     *            managed.
+     * @param returnStatement The return statement of the method, if any.
+     * @return The updated content with unnecessary imports removed and new imports
+     *         appended.
+     *
+     * @AIGeneratedComment.
+     */
     private static String removeAndCreateAppendImports(ArrayList<String> extractImports, String contents, StringBuilder importAppend,
             String methodDefinition, String returnStatement)
     {
