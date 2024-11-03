@@ -7,7 +7,9 @@ import com.alepo.se.administrator.custom.exception.LicenseValidationException;
 import com.alepo.se.crm.pc.exception.NoSuchPlanException;
 import com.alepo.se.crm.pc.model.Plan;
 import com.alepo.se.crm.pc.service.PlanLocalServiceUtil;
+import com.alepo.se.crm.pc.service.TagsAndTokensLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
+import com.alepo.se.crm.subscriber.activity.processor.esim.EsimAcitivityUtil;
 import com.alepo.se.crm.subscriber.activity.processor.password.PasswordHistoryManagementUtil;
 import com.alepo.se.crm.subscriber.enums.SubscriberAccountState;
 import com.alepo.se.crm.subscriber.model.Subscriber;
@@ -139,6 +141,14 @@ public class AddSubscriberProcessor extends RequestProcessorAbstract
             response.setValue("subscriberIndex", subscriber.getSubscriberIndex());
             response.setValue("newObject", subscriber);
             ctx.setValue("gender", subscriberDetail.getGender());
+            String planTags = TagsAndTokensLocalServiceUtil.getTag(plan.getPlanIndex(), Plan.class);
+            if (planTags != null && planTags.contains("eSIM"))
+            { 
+                ctx.setValue(Subscriber.class.getName(), subscriber);
+                ctx.setValue(SubscriberDetail.class.getName(), subscriberDetail);
+                ctx.setValue("subscriberIndex",subscriber.getSubscriberIndex());
+                EsimAcitivityUtil.processEsimInventoryAllocation(ctx);
+            }
             PasswordHistoryManagementUtil.addSubscriberPasswordHistory(subscriber.getSubscriberIndex(), ctx.getStringValue("password"));
         }
         catch (LicenseValidationException le)
@@ -181,7 +191,7 @@ public class AddSubscriberProcessor extends RequestProcessorAbstract
         }
         return response;
     }
-
+    
 
     /**
      * Retrieves the key associated with a given value in a map. It performs a search
