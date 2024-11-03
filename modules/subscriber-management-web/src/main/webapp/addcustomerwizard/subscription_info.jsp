@@ -50,7 +50,7 @@
 				$("input[name=enableSelfCare]").val(enableSelfCareValue);
 			});
 		$('#mbrUserName-error').remove();
-        $('<label id="mbrUserName-error" class="error" for="mbrUserName">Field is required.</label>').insertAfter('#search-container');	
+        $('<label id="mbrUserName-error" class="error" for="mbrUserName">This field is required.</label>').insertAfter('#search-container');
 		$('#paymentResponsible').change(function() {
 			var paymentResponsibleValue=$("input[name=paymentResponsible]").val();
 				if(paymentResponsibleValue=="true")
