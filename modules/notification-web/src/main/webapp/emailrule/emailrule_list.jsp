@@ -49,7 +49,7 @@
 		searchColumns="
 			table.emailrule.ruleName"
 		queryId="emailrule.list"
-		hidddenColumnsIndex="0,4,7,8,9,10"
+		hiddenColumnsIndex="0,4,7,8,9,10"
 		entityClass="<%=EmailRule.class.getName()%>"
 		languageKeyPrefix=""
 		addVisible="false">

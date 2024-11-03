@@ -12,8 +12,7 @@
 %>
 
 
-<div style="min-width:700px;background:#FFF">
-<fieldset>	
+<div style="min-width:700px;">
 		<div id="messageBox"></div>
 		<div id="alepo-tabs">
 		  <ul>
@@ -30,13 +29,13 @@
 					<div class="container-fluid">
 					<div class="col-sm-9">
 						<div class="row">
-							<div class="col-sm-2">
+							<div class="col-sm-2 mt-2 pt-1">
 								Every
 							</div>
 							<div class="col-sm-8">
 								<input value="1" name="perminutes" class="digits required" min="1" max="60" type="text">
 							</div>
-							<div class="col-sm-2">
+							<div class="col-sm-2 mt-2 pt-1">
 								minute(s)
 							</div>
 						</div>
@@ -49,20 +48,20 @@
 				<form method="POST" class="cronform">
 					<div class="container-fluid">
 						<div class="row">
-								<div class="col-sm-2">
-									<input name="hourradio" value="1" checked="checked" type="radio">
+								<div class="col-sm-2 d-flex mt-2">
+									<input name="hourradio" value="1" checked="checked" type="radio" class="mr-2">
 									<label>Every</label>
 								</div>
 								<div class="col-sm-8">
 									<input value="1" name="everyhours" class="hourradio1 digits" min="1" max="24" type="text"> 
 								</div>
-								<div class="col-sm-2">
+								<div class="col-sm-2 mt-2 pt-1">
 									<label>hour(s)</label>
 								</div>		
 						</div>
 						<div class="row">
-							<div class="col-sm-12">
-									<input name="hourradio" value="2" type="radio">
+							<div class="col-sm-12 d-flex mt-1">
+									<input name="hourradio" value="2" type="radio" class="mr-2">
 								<label>	At</label>
 							</div>	
 							<div class="col-sm-6">
@@ -99,8 +98,8 @@
 			    <form method="POST" class="cronform">
 			        <div class="container-fluid">
 			            <div class="row">
-			                <div class="col-sm-2">
-			                    <input id="id6b" name="dailyradio" value="1" checked="checked" class="form-check-input" type="radio">
+			                <div class="col-sm-2 d-flex">
+			                    <input id="id6b" name="dailyradio" value="1" checked="checked" class="form-check-input mt-2 pt-1 mr-2" type="radio">
 			                    <label class="form-check-label" for="id6b">Every</label>
 			                </div>
 			                <div class="col-sm-8">
@@ -111,8 +110,8 @@
 			                </div>
 			            </div>
 			            <div class="row">
-			                <div class="col-sm-6">
-			                    <input id="id6d" name="dailyradio" value="2" class="form-check-input" type="radio">
+			                <div class="col-sm-6 d-flex">
+			                    <input id="id6d" name="dailyradio" value="2" class="form-check-input mt-2 pt-1 mr-2" type="radio">
 			                    <label class="form-check-label" for="id6d">Every Week Day</label>
 			                    <br>
 			                    <br>
@@ -252,7 +251,7 @@
 				      <div class="col-sm-1">
 				        <input id="id85" name="monthradio" value="1" checked="checked" class="wicket-id84" type="radio">
 				      </div>
-				      <div class="col">
+				      <div class="col mb-3">
 				        Day
 				        <input value="" name="monthofday" class="digits monthradio1 form-control" min="1" max="31" type="text">
 				        of every
@@ -264,9 +263,9 @@
 				      <div class="col-sm-1">
 				        <input id="id88" name="monthradio" value="2" type="radio">
 				      </div>
-				      <div class="col">
+				      <div class="col mb-3">
 				        The
-				        <select name="weekofmonth2" id="id89" class="form-select">
+				        <select name="weekofmonth2" id="id89" class="mb-3 form-select">
 				          <option selected="selected" value="1">First</option>
 				          <option value="2">Second</option>
 				          <option value="3">Third</option>
@@ -393,6 +392,7 @@
 				                       </div>
 				                    </div>
 				                </div>
+				                <div class="col-sm-12">
 				                <div class="row">
 				                    <div class="col-sm-12">
 				                    <br>
@@ -425,21 +425,21 @@
 				                        </select>
 				                    </div>
 				                </div>
+				                </div>
 				            </div>
 				        </div>
 				    </div>
 				</form>
 			</div>	
 		</div>
-		<br />
 		<form id="cron-fm" onsuccess="onSuccessExecuteCron" name="<portlet:namespace/>fm" action="<%= actionURL %>" method="POST">
 		<input type="hidden" name="<portlet:namespace/>cronExpression" value="" />
-		<div class="actions">
-			<input type="submit" class="save-button" value="Generate Cron Expression" onclick="return triggerGenerateExpression();" />
+		<div class="actions px-3 pt-3">
+			<button class="edit-button" type="submit" onclick="return triggerGenerateExpression();"><i class="fa-sharp-duotone fa-solid fa-gear btn-icon"></i><liferay-ui:message key="GENERATE_CRON_EXPRESSION" />
+			</button>
 		</div>
 		</form>
-</fieldset>
-<div class="resultDiv" style="display:none">
+<div class="resultDiv px-3" style="display:none">
     <fieldset>
         <legend>Result</legend>
         <div class="row">
@@ -480,15 +480,16 @@
 </div>
 
 <% 	if(popupMode) { %>
-	<hr>
 	<% 	if(!StringUtils.isEmpty(assignField)){ %>
-			<input type="button" value="Select and Close" class="add-button float-right" id="select_and_savebut" style="display:none;" onClick="assingValueToParentField();closePopup('cronDialog');">
+			<button class="add-button float-right" type="submit" id="select_and_savebut" style="display:none;" onclick="assingValueToParentField();closePopup('cronDialog');"><i class="fa-solid fa-floppy-disk btn-icon"></i><liferay-ui:message key="SELECT_AND_CLOSE" />
+		</button>
 	<% 	} %>
-	<input type="button" value="Close" class="float-right" id="cancel-button" onClick="closePopup('cronDialog');">
+	<button class="cancel-button float-right" type="button" id="cancel-button"  onclick="closePopup('cronDialog');"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CLOSE" />
+		</button>
 <%	} %>
 <script type="text/javascript">
 	$(document).ready(function(){
-		makeAjaxSubmit('cron-fm',true,true);
+		makeAjaxSubmit('cron-fm',true,true,false, false, true);
 		var $tabs = $( "#alepo-tabs" ).tabs(
 				{
 					select: function( index ) {

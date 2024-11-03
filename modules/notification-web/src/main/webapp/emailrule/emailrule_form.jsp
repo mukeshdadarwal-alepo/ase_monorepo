@@ -37,8 +37,8 @@
 	}
 	
 	String strutsPath = "/querybuilder/querybuilder_action";
-	long plidVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"querybuilder_WAR_alepoutils5231");
-	PortletURL editURL = PortletURLFactoryUtil.create(request, "querybuilder_WAR_alepoutils5231", plidVal, PortletRequest.RENDER_PHASE);
+	long plidVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"querybuilder_WAR_alepoutils");
+	PortletURL editURL = PortletURLFactoryUtil.create(request, "querybuilder_WAR_alepoutils", plidVal, PortletRequest.RENDER_PHASE);
 	editURL.setParameter("struts_action", strutsPath);
 	editURL.setParameter("CMD", "editform");
 	editURL.setParameter("recId", "recIdValue");
@@ -69,7 +69,7 @@
 	List<Event> events = EventLocalServiceUtil.getEvents(0, EventLocalServiceUtil.getEventsCount());
 	List<ExportTemplate> queryTemplates  = ExportTemplateServiceUtil.getExportTemplates(0, ExportTemplateServiceUtil.getExportTemplatesCount());
 	
-	String portletId = "CronBuilder_WAR_notification5231";
+	String portletId = "CronBuilder_WAR_notification";
 	long cronBuilderPlidVal = PortalUtil.getPlidFromPortletId(themeDisplay.getScopeGroupId(), portletId);
 %>
 
@@ -144,11 +144,11 @@
 	}
 	
 	function viewBuildPopup(){
-		popup('Build Cron Expression', '<liferay-portlet:renderURL  windowState="<%= LiferayWindowState.POP_UP.toString() %>" plid="<%=cronBuilderPlidVal%>" portletName="CronBuilder_WAR_notification5231">
+		popup('Build Cron Expression', '<liferay-portlet:renderURL  windowState="<%= LiferayWindowState.POP_UP.toString() %>" plid="<%=cronBuilderPlidVal%>" portletName="CronBuilder_WAR_notification">
 			<liferay-portlet:param name="struts_action" value="/notify/cronbuilder_action" />
 			<liferay-portlet:param name="popupMode" value="true"/>
-			<liferay-portlet:param name="assignField" value="[name=_emailrule_WAR_notification5231_runSchedule]"/>
-			<liferay-portlet:param name="assignCronDescriptionField" value="[name=_emailrule_WAR_notification5231_runScheduleDescription]"/>
+			<liferay-portlet:param name="assignField" value="[name=_emailrule_WAR_notification_runSchedule]"/>
+			<liferay-portlet:param name="assignCronDescriptionField" value="[name=_emailrule_WAR_notification_runScheduleDescription]"/>
 		</liferay-portlet:renderURL >');
 	}
 	
@@ -236,8 +236,8 @@
 							<td>
 								<label><liferay-ui:message key="RUN_SCHEDULE"/><%=getRequiredFont("runSchedule")%></label>
 							<td>
-								<input type="text" name="<portlet:namespace/>runSchedule" size="20" class="<%=getRequiredClass("runSchedule")%>" <%=getDisabled("runSchedule")%> value="<%=emailRule.getRunSchedule()%>">
-								<input type="button" value="Build" onclick='viewBuildPopup(); return false;' /> 
+								<input type="text" name="<portlet:namespace/>runSchedule" size="20" class="<%=getRequiredClass("runSchedule")%>" <%=getDisabled("runSchedule")%> value="<%=emailRule.getRunSchedule()%>"> 
+								<button  type="button" onclick='viewBuildPopup(); return false;'><liferay-ui:message key="BUILD" /></button>
 							</td>
 						</tr>
 						<tr>
@@ -360,7 +360,8 @@
 						<table class="taglib-search-iterator">
 							<tr <%=getDisplay("buidQuery")%>>
 								<td>
-									<input id="save-button" type="button" value="<liferay-ui:message key="BUILD_QUERY" />" />
+									<button id="save-button" type="submit"></i><liferay-ui:message key="SAVE" />
+									</button>
 								</td>
 							</tr>
 							<tr <%=getDisplay("toSqlStatement")%>>
@@ -407,11 +408,15 @@
 	<hr/>	
 	<div class="actions">
 		<%	if(ruleIndex == 0L)	{ %>
-				<input id="save-button" type="submit" class="submitbutton" value="<liferay-ui:message key="SAVE" />" />
-				<input id="reset-button" type="reset" value="<liferay-ui:message key="RESET" />"/>
+				<button id="save-button" type="submit" class="submitbutton"><i class="fa-solid fa-floppy-disk btn-icon"></i><liferay-ui:message key="SAVE" />
+				</button>
+				<button class="reset-button" type="reset"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><liferay-ui:message key="RESET" />
+				</button>
 		<%	} else { %>
-				<input id="update-button" type="submit" class="submitbutton" value="<liferay-ui:message key="UPDATE" />" />
-				<input id="cancel-button" type="button" value="<liferay-ui:message key="CANCEL" />" onclick="Liferay.Popup.close(this);" />
+				<button type="submit" id="update-button" class="submitbutton"><i class="fa-solid fa-floppy-disk btn-icon"></i><liferay-ui:message key="UPDATE" />
+				</button>
+				<button type="button" class="cancel-button" onclick="Liferay.Popup.close(this);"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL" />
+				</button>
 		<%	}	%>
 			
 	</div>

@@ -1,4 +1,4 @@
-<%@page import="com.alepo.se.notification.utils.SchedulerAjaxProcessor"%>
+<%@page import="com.alepo.se.notification.processor.SchedulerAjaxProcessor"%>
 <%@ include file="../init.jsp"%>
 <%
     //added ajax specific code
@@ -95,8 +95,6 @@
 			}
 		});
 	}
-
-	//TODO : Add SearchFilter for Event Name - Refer delta between v11.3.5 and v11.3.6.10
 </script>
 
 <alepo-datatable:datatable tableIdentifier="oTableScheduler"
@@ -110,10 +108,11 @@
 	lastFireDate,
 	nextFireDate,
 	state"
+	searchColumns="eventId"
 	queryId="notification.event_list" 
 	languageKeyPrefix="EVENT"
 	sortedColumnIndex="1,2"
-	hidddenColumnsIndex="1" 
+	hiddenColumnsIndex="1" 
 	aaSorting="[[ 1, 'asc' ]]"
 	deleteKeyColumnIndex="1"
 	processorClass="<%=SchedulerAjaxProcessor.class.getName()%>"
@@ -122,19 +121,24 @@
 	entityClass="<%=Event.class.getName()%>"
 	showSearchColumnPreferences="false">
 	
+	<searchColumnCriterias columnName="eventId">
+		eq=Equals,ne=Not Equals,like=Contains
+	</searchColumnCriterias>
+	
 	<fnrender columnIndex="8">
 		var link ='';
 		var status = data;
 		if(status=="NORMAL"){
-			link +=  "Running - "+"[<a href='#' onclick='return changeStatus(\""+status+"\",\""+row['jobName']+"\")'>Click to Pause</a>]<br>" ;
+			link +=  "Running - "+"[<a href='#' onclick='return changeStatus(\""+status+"\",\""+row['jobName']+"\")'><liferay-ui:message key='SCHEDULER_CLICK_TO_PAUSE'/></a>]<br>" ;
 		}else{
-			link +="Paused - "+"[<a href='#' onclick='return changeStatus(\""+status+"\",\""+row['jobName']+"\")'>Click to Start</a>]<br>" ;
+			link +="Paused - "+"[<a href='#' onclick='return changeStatus(\""+status+"\",\""+row['jobName']+"\")'><liferay-ui:message key='SCHEDULER_CLICK_TO_START'/></a>]<br>" ;
 		}
-		return link + "<a href='#' onclick='return executeNow(\""+row['eventId']+"\")'>Trigger Now</a>";
+		return link + "<a href='#' onclick='return executeNow(\""+row['eventId']+"\")'><liferay-ui:message key='SCHEDULER_TRIGGER_NOW'/></a>";
 	</fnrender>
 	<actionHTML>
-		<input type="button" class="delete-button float-right" id="oTableScheduler_delete-button" value='Delete'
-		onClick="javascript:confirmDelRecords('delmultiple', '<%=actionURL.toString()%>',oTableScheduler,'oTableScheduler-list','','json');" 
-		 style="display: none">
+		 <button type="button" class="delete-button float-right" id="oTableScheduler_delete-button" 
+        onClick="javascript:confirmDelRecords('delmultiple', '<%=actionURL.toString()%>',oTableScheduler,'oTableScheduler-list','','json');" 
+        style="display: none;"><i class="fa-regular fa-trash-can btn-icon"></i><liferay-ui:message key="DELETE"/>
+       </button>
 	</actionHTML> 
 </alepo-datatable:datatable>

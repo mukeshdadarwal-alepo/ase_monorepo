@@ -63,7 +63,7 @@ var titleLength = '';
 
 	jQuery(document).ready(function() {	
 		jQuery("#eventtype").change(function(){
-				loadFieldInfo(jQuery(this).val());			
+				loadFieldInfo(jQuery(this).val());
 		});
 	});
 	var tinymceid = 'contents';
@@ -114,6 +114,13 @@ var titleLength = '';
 				jQuery("input[type=submit]",$("#event-fm")).val("Update");
 				jQuery("input[name=<portlet:namespace/>CMD]").val('updateNotificationEvent');
 			//});
+				 if ($("#eventtype").val() === 'email') {
+				      $('#fromText').addClass('email');
+				      $('#custom1').addClass('email');
+				    } else {
+				      $('#fromText').removeClass('email');
+				      $('#custom1').removeClass('email');
+				    }
 			
 			
 		});
@@ -148,15 +155,19 @@ var titleLength = '';
 				obj = jQuery.parseJSON(json.aaData[0][2]);
 			}catch(e){
 				var temp = json.aaData[0][2];
-				temp = temp.replaceAll("\'","\"");
-				obj = jQuery.parseJSON(temp);
+				if (/\,(?=\s*?[\}\]])/.test(temp)) {
+					// Remove trailing comma
+					temp = temp.replace(/\,(?=\s*?[\}\]])/, '');
+				}
+				temp = temp.replace(/'/g, '"');
+				obj = JSON.parse(temp);
 			}
-			jQuery(".fromLable").html(obj.from.label);
-			jQuery(".subjectLable").html(obj.subject.label);
-			jQuery(".contentsLable").html(obj.contents.label);
-			jQuery(".custom1Field").html(obj.custom1.label);
-			jQuery(".custom2Field").html(obj.custom2.label);
-			jQuery(".custom3Field").html(obj.custom3.label);
+			jQuery(".fromLable").html(Liferay.Language.get(obj.from.label));
+			jQuery(".subjectLable").html(Liferay.Language.get(obj.subject.label));
+			jQuery(".contentsLable").html(Liferay.Language.get(obj.contents.label));
+			jQuery(".custom1Field").html(Liferay.Language.get(obj.custom1.label));
+			jQuery(".custom2Field").html(Liferay.Language.get(obj.custom2.label));
+			jQuery(".custom3Field").html(Liferay.Language.get(obj.custom3.label));
 			if(obj.from.enable !== 1) {
 				jQuery("#fromField").hide();
 			}
@@ -165,7 +176,7 @@ var titleLength = '';
 				if (isInAppEvent == true) {
 					jQuery("#fromText").attr("required", true);
 					jQuery("#fromText").attr("maxchars", titleLength);
-					jQuery("#fromText").attr("placeholder", "Notification Title");
+					jQuery("#fromText").attr("placeholder", Liferay.Language.get("Notification_Title"));
 				} else {
 					jQuery("#fromText").attr("required", false);
 					jQuery("#fromText").removeAttr("maxchars");
@@ -191,7 +202,7 @@ var titleLength = '';
 				jQuery("#custom1Field").show();	
 				if (isInAppEvent == true) {
 					jQuery("#custom1").attr("required", true);
-					jQuery("#custom1").attr("placeholder", "Notification Redirect URL");
+					jQuery("#custom1").attr("placeholder", Liferay.Language.get("Notification_Redirect_URL"));
 				} else {
 					jQuery("#custom1").attr("required", false);
 					jQuery("#custom1").attr("placeholder", "");
@@ -204,7 +215,7 @@ var titleLength = '';
 				jQuery("#custom2Field").show();
 				if (isInAppEvent == true) {
 					jQuery("#custom2").attr("required", true);
-					jQuery("#custom2").attr("placeholder", "Notification Icon Image Path");
+					jQuery("#custom2").attr("placeholder", Liferay.Language.get("Notification_Icon_Image_Path"));
 				} else {
 					jQuery("#custom2").attr("required", false);
 					jQuery("#custom2").attr("placeholder", "");
@@ -224,7 +235,7 @@ var titleLength = '';
 				if (jQuery("#custom4").val() == null || jQuery("#custom4").val() == "") 
 				{
 					if(obj.custom4.defaultValue !=null){
-						jQuery("#custom4").val(obj.custom4.defaultValue);
+						jQuery(".custom4Field").html(Liferay.Language.get(obj.custom4.label));	
 					}else{
 						jQuery("#custom4").val(0);
 					}
@@ -240,10 +251,11 @@ var titleLength = '';
 	}
 </script>
 <alepo-datatable:datatable tableIdentifier="oTableEvent"	
-	datatableColumns="table.event.eventname,
+	datatableColumns="checkbox,
+	table.event.eventname,
 	table.event.sentfrom,
 	table.eventtype.typeName,
-	checkbox"
+	"
 	searchColumns="
 		table.event.eventname,
 		table.eventtype.EVENTTYPEID"
@@ -260,11 +272,11 @@ var titleLength = '';
 			[multiselect]<%=SearchCriteriasHelper.getCriteriaByMap(eventTypeMap, true)%> 
 	</searchColumnValues>
 	
-	<fnrender columnIndex="0"> 
+	<fnrender columnIndex="1">
 			return '<a href=\'#\' onclick=\'return editEvent("'+row['eventname']+'")\' >'+row['eventname']+'</a>';
  	</fnrender>
  	
- 	<fnrender columnIndex="3">
+ 	<fnrender columnIndex="0">
  			var checkboxHtml ='-';
 			if(!($.inArray(row['eventname'],scheduledEvents) > -1)){						
 			 checkboxHtml ='<input type="checkbox" name="deleteItem" value="'+ row['eventname'] + '" onClick="checkAllRev(\'deleteItem\',\'check\',\'oTableEvent_delete-button\',\'oTableEvent-table\');" />';
@@ -274,9 +286,10 @@ var titleLength = '';
  	</fnrender>
 
 	<actionHTML>
-		<input id="deleteButton" type="Button" class="delete-button oTableEvent_delete-button float-right"
-			value="<liferay-ui:message key="EVENT_DELETE"/>"
-			onClick="javascript:confirmDelRecords('delmultiple', '<%=actionURL.toString()%>',oTableEvent,'oTableEvent-list','','json');"  style="display: none;"/>
+			<button id="deleteButton" type="button" class="delete-button oTableEvent_delete-button float-right" onClick="javascript:confirmDelRecords('delmultiple', '<%=actionURL.toString()%>', oTableEvent, 'oTableEvent-list', '', 'json');" style="display: none;">
+                <i class="fa-regular fa-trash-can btn-icon" aria-hidden="true"></i>
+                <liferay-ui:message key="EVENT_DELETE"/>
+            </button>
 	</actionHTML> 
 	
 </alepo-datatable:datatable>	

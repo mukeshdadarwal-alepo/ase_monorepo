@@ -8,7 +8,7 @@
 		</div>
 	  	
 	   <p style="padding-top:10px;"> 
-	   <input type="button" onclick="return closeDialog(this)" value="Cancel" id="cancel-button" />
+	   <button type="button" onclick="return closeDialog(this)" id="cancel-button"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL"/></button>
 	   </p>
    
 	</div>

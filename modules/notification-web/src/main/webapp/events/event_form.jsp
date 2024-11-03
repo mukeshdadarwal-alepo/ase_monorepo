@@ -8,7 +8,8 @@
 	actionURL.setParameter("mvcPath", "/events/event_view.jsp");
 	//actionURL.setParameter("CMD", "process");	
 	
-	 String[] eventTypesSupported = GetterUtil.getString(SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin","NotificationPreferences","eventTypesSupported"), "") .split(",");
+	String[] eventTypesSupported = GetterUtil.getString(SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin","NotificationPreferences","eventTypesSupported"), "") .split(",");
+	String enableNotificationPreferences=SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin","NotificationPreferences","EnableNotificationPreferences");
 %>
 <script type="text/javascript">
 	// Ajax function for duplicacy check
@@ -20,7 +21,15 @@
 	
 	var tinymceid = 'contents';
 	jQuery(document).ready(function() {		
-
+		$('#eventtype').on('change', function() {
+		    if ($(this).val() === '1') {
+		      $('#fromText').addClass('email');
+		      $('#custom1').addClass('email');
+		    } else {
+		      $('#fromText').removeClass('email');
+		      $('#custom1').removeClass('email');
+		    }
+		  });
 		if($("#eventtype option:selected").attr("htmlEnable")==1){	        
 			mode = "exact";
 
@@ -98,7 +107,7 @@
 	    	}
 	    	else{
 	    		//$('#event-fm').before('<span class="response portlet-msg-error"> '+ getResponseMessageWithCovertedCode(data) +' </span>');
-	    		showErrorAlert($('#event-fm'), getResponseMessageWithCovertedCode(data));
+	    		showErrorAlert($('#event-fm'), data.statusText);
 	    	}
 	    	//$('.response').fadeOut(10000);
 		},
@@ -109,7 +118,7 @@
 		}
 	});
 	
-	$("#eventtype").change(function(){		
+	$("#eventtype").change(function(){	
 		if(eventTypesSupported.get($("#eventtype option:selected").text()))
 		{
 			setDisplayForNotPreferences("");
@@ -187,9 +196,10 @@
 			$('#'+tinymceid).val(tinyMCE.get(tinymceid).getContent());
 		}
 		
-		if ($("input[name=<portlet:namespace/>displayName]").val() === '') {
+		<%if(!(enableNotificationPreferences.equals("1"))){%>
 			$("input[name=<portlet:namespace/>displayName]").val($("input[name=<portlet:namespace/>eventname]").val());
-	      }
+		<%}%>
+		
 	}
 	
 	function setDisplayForNotPreferences(displayProp)
@@ -217,7 +227,7 @@
 				<div class="row">
 					<label><span class="eventtypeLable"><liferay-ui:message key="EVENTTYPE"/></span> <font color="red">*</font></label>
 				</div>
-				<div class="row">
+				<div class="row w100">
 					<select name="<portlet:namespace/>eventtype" id="eventtype" style="width: 92% !important;">
 					<%
 						List<EventType> list =EventTypeLocalServiceUtil.getEventTypes(0, EventTypeLocalServiceUtil.getEventTypesCount());
@@ -231,22 +241,21 @@
 				</div>
 			</div>
 			<%
-		if("1".equals(SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin","NotificationPreferences","EnableNotificationPreferences")))
+		if(enableNotificationPreferences.equals("1"))
 		{
 		%>
 			<div class="col-md-6 pb-2" id="isUpdatableByCustomer" style="display:none;" >
-				<div class="row">
+				<div class="row pt-4">
 					<alepo-core:check name="isUpdatableByCustomer" checked="false"/>&nbsp;<b class="isUpdatableByCustomerLable"><liferay-ui:message key="UPDATABALE_AT_CUSTOMER_LEVEL"/></b> 
 					<liferay-ui:icon-help message="Selecting this will give control to user for enabling/disabling this notification from front end (Selfcare, Customer 360)" />
 				</div>
 			</div>
 			<div class="col-md-6 pb-2" id="displayName" style="display:none;" >
 				<div class="row">
-					<label><span class="displayNameLable"><liferay-ui:message key="DISPLAY_NAME"/></span> <font color="red">*</font></label>
+					<label><span class="displayNameLable"><liferay-ui:message key="DISPLAY_NAME"/></span> <font color="red">*</font></label><liferay-ui:icon-help message="Name entered here will be displayed on customer facing channels (Customer 360, Selfcare)" />
 				</div>
-				<div class="row">
+				<div class="row w100">
 					<input type="text" class="required" maxchars="20" name="<portlet:namespace/>displayName">
-					<liferay-ui:icon-help message="Name entered here will be displayed on customer facing channels (Customer 360, Selfcare)" />
 				</div>
 			</div>
 			<div class="col-md-6 pb-2" id="eventCategoryRow" style="display:none;" >
@@ -273,8 +282,8 @@
 				<div class="row">
 					<label><span class="fromLable"><liferay-ui:message key="FROM"/></span></label>
 				</div>
-				<div class="row">
-					<input type="text" id="fromText" name="<portlet:namespace/>sentfrom">
+				<div class="row w100">
+					<input type="text" id="fromText" class="email" name="<portlet:namespace/>sentfrom">
 				</div>
 			</div>
 			<div class="col-md-6 pb-2" id="subjectField" style="width: 92% !important;" >
@@ -285,18 +294,18 @@
 					<input type="text" id="subjectText" name="<portlet:namespace/>subject">
 				</div>
 			</div>
-			<div class="col-md-12 pb-2" id="contentsField" >
-				<div class="row">
-					<label><span class="contentsLable"><liferay-ui:message key="CONTENTS"/></span></label>
-				</div>
-				<div class="row">
-					<textarea name="<portlet:namespace/>contents" id="contents" class=""   cols="50" rows="5" ></textarea>
-				</div>
+		</div>
+		<div class="px-0" id="contentsField">	
+			<div class="row pl-4" >
+				<label><span class="contentsLable"><liferay-ui:message key="CONTENTS"/></span></label>
 			</div>
 		</div>
-		<fieldset class="fieldsetbox">
+		<div class="row pl-4">
+			<textarea name="<portlet:namespace/>contents" id="contents" class=""   cols="50" rows="5" ></textarea>
+		</div>
+		<fieldset>
 		<legend>
-			<label>Additional Details</label>
+			<label><liferay-ui:message key="ADDITIONAL_DETAILS"/></label>
 		</legend>
 		<div class="row px-4">
 			<div class="col-md-6 pb-2" id="shellField"  >
@@ -304,10 +313,10 @@
 					<div class="col-md-4 pt-1 px-0">
 						<label><liferay-ui:message key="BEAN_SHELL_SCRIPT"/></label>
 					</div>
-					<div class="col-md-6 px-0">
+					<div class="col-md-3 pt-1">
 						<input type="hidden" name="<portlet:namespace/>beforesc" />	
 						<div style="display:none;width: 700px; padding:5px; height: 150px;border:#333 1px solid;margin:5px 0; overflow: auto;" id="<portlet:namespace/>beforescdiv"></div>				
-						<input type="button" class="edit-button" id="<portlet:namespace/>beforesclnk" value="Edit"/>
+						<i class="fa-solid fa-pen-to-square float-right mr-6 mt-1" id="<portlet:namespace/>beforesclnk"></i>
 					</div>
 				</div>
 			</div>
@@ -316,30 +325,30 @@
 					<div class="col-md-4 pt-1 px-0">
 						<label><liferay-ui:message key="AUDIT_SHELL_SCRIPT"/></label>
 					</div>
-					<div class="col-md-6 px-0">
+					<div class="col-md-3 pt-1">
 						<input type="hidden" name="<portlet:namespace/>aftersc" />							
 						<div style="display:none;width: 700px;padding:5px; height: 150px;border:#333 1px solid;margin:5px 0; overflow: auto;" id="<portlet:namespace/>afterscdiv"></div>		
-						<input type="button" class="edit-button" id="<portlet:namespace/>aftersclnk" value="Edit"/>
+						<i class="fa-solid fa-pen-to-square float-right mr-6 mt-1" id="<portlet:namespace/>aftersclnk"></i>
 					</div>
 				</div>
 			</div>
-			<div class="col-md-12 pb-2" id="custom1Field"  >
+			<div class="col-md-6 pb-2" id="custom1Field"  >
 				<div class="row">
 					<label><span class="custom1Field"><liferay-ui:message key="CUSTOMFIELD1"/></span></label>
 				</div>
 				<div class="row">
-					<input type="text" id="custom1" name="<portlet:namespace/>custom1" >
+					<input type="text" id="custom1" name="<portlet:namespace/>custom1" class="email" >
 				</div>
 			</div>
-			<div class="col-md-12 pb-2" id="custom2Field"  >
+			<div class="col-md-6 pb-2" id="custom2Field"  >
 				<div class="row">
 					<label><span class="custom2Field"><liferay-ui:message key="CUSTOMFIELD2"/></span></label>
 				</div>
-				<div class="row">
+				<div class="row w100">
 					<input type="text" id="custom2" name="<portlet:namespace/>custom2" >
 				</div>
 			</div>
-			<div class="col-md-12 pb-2" id="custom3Field"  >
+			<div class="col-md-6 pb-2" id="custom3Field"  >
 				<div class="row">
 					<label><span class="custom3Field"><liferay-ui:message key="CUSTOMFIELD3"/></span></label>
 				</div>
@@ -347,11 +356,11 @@
 					<input type="text" id="custom3" name="<portlet:namespace/>custom3">
 				</div>
 			</div>
-			<div class="col-md-12 pb-2" id="custom4Field"  >
+			<div class="col-md-6 pb-2" id="custom4Field"  >
 				<div class="row">
 					<label><span class="custom4Field"><liferay-ui:message key="CUSTOMFIELD4"/></span></label>
 				</div>
-				<div class="row">
+				<div class="row w100">
 					<input type="text" id="custom4" name="<portlet:namespace/>custom4">
 				</div>
 			</div>	
@@ -359,34 +368,42 @@
 		</fieldset>
 	</div>
 	<div class="actions alepo-card-footer p-3 mx-2">
-			<input type="submit" value="Save" id="save-button" onclick="CopyHTML();"/>
-			<input id="reset-button" type="button" onclick="resetEventForm()" value="Reset">	
+			<button id="save-button" type="submit"  onclick="CopyHTML();"><i class="fa-solid fa-floppy-disk btn-icon"></i><liferay-ui:message key="SAVE" />
+			</button>
+			<button class="reset-button" type="reset" onclick="resetEventForm()"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><liferay-ui:message key="RESET" />
+			</button>
 			<input type="hidden" name="<portlet:namespace/>CMD" value="addNotificationEvent"/>
 	</div>
 </form>
 </div>
 
-<div id="<portlet:namespace/>afterscdialog" title="Bean Shell Editor">
+<div id="<portlet:namespace/>afterscdialog" title="Bean Shell Editor" class="aleposewrapper">
 	<div class="codemirrdialog">
 		<textarea name="<portlet:namespace/>afterscdialog"  id="<portlet:namespace/>afterscdialog_field" style="width:100%;"></textarea>
 	</div>
 	<br />
-	<div class="dialogbutton">
-	<input type="button" class="float-right update-button btn btn-outline-primary" onClick="return updateData('aftersc')" value="Update" /> 
-	<input type="button" class="float-right cancel-button btn btn-outline-secondary" value="Close" onClick="return closeDialog('<portlet:namespace/>afterscdialog')"/>
+	<div class="dialogbutton actions">
+		<button type="button" class="float-right update-button btn btn-primary" onClick="return updateData('aftersc')">
+			<i class="fa-solid fa-floppy-disk btn-icon"></i> <alepo-core:message key='UPDATE' />
+		</button> 
+		<button type="button" class="float-right cancel-button btn btn-outline-secondary" onClick="return closeDialog('<portlet:namespace/>afterscdialog')">
+			<i class="fa-solid fa-xmark btn-outline-icon"></i> <alepo-core:message key='CLOSE' />
+		</button>
 	</div>
 	<div style="clear:both"></div>
 </div>
-<div id="<portlet:namespace/>beforescdialog" title="Bean Shell Editor">
+<div id="<portlet:namespace/>beforescdialog" title="Bean Shell Editor" class="aleposewrapper">
 		<div class="codemirrdialog">
 		<textarea name="<portlet:namespace/>beforescdialog" id="<portlet:namespace/>beforescdialog_field" style="width:100%;"></textarea>		
 		
 		
 		</div>
 		<br />
-		<div class="dialogbutton">
-		<input type="button" onClick="return updateData('beforesc')" value="Update" class="float-right update-button btn btn-outline-primary"/> 
-		<input type="button"  value="Close" class="float-right cancel-button btn btn-outline-secondary" onClick="return closeDialog('<portlet:namespace/>beforescdialog')"/>
+		<div class="dialogbutton actions">
+			<button type="button" onClick="return updateData('beforesc')" class="float-right update-button btn btn-primary"><i class="fa-solid fa-floppy-disk btn-icon"></i> <alepo-core:message key='UPDATE' />
+			</button> 
+			<button type="button" class="float-right cancel-button btn btn-outline-secondary" onClick="return closeDialog('<portlet:namespace/>beforescdialog')"><i class="fa-solid fa-xmark btn-outline-icon"></i> <alepo-core:message key='CLOSE' />
+			</button>
 		</div>
 	    <div style="clear:both"></div>
 </div>
@@ -453,11 +470,13 @@ function updateData(id){
 
 <style>
 #contents_parent, #contents_tbl{
-	width: 100% !important;
+	width: 96% !important;
 }
 .codemirrdialog{
-	border:#ddd 1px solid;
 	background:#FFF;
 	max-height: 300px;
+}
+.fieldsetbox{
+	width:93% !important;
 }
 </style>

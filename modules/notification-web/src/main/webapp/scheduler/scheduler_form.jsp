@@ -47,10 +47,9 @@
 	
 	function validateDate(formId){
 		if($('#' + formId).valid()){
-			var currentDate=new Date();
-			var currentTime = Math.floor(currentDate.getTime()/1000);
-			var startDateVal = Math.floor(Date.parse($('[name=<portlet:namespace/>startDate]', '#'+formId).val()).getTime()/1000);
-			var endDateVal = Math.floor(Date.parse($('[name=<portlet:namespace/>endDate]', '#'+formId).val()).getTime()/1000);
+			
+			var startDateVal = Math.floor(new Date($('[name="<portlet:namespace/>startDate"]', '#'+formId).val()).getTime()/1000);
+			var endDateVal = Math.floor(new Date($('[name="<portlet:namespace/>endDate"]', '#'+formId).val()).getTime()/1000);
 			if(endDateVal <= startDateVal)
 			{
 				alert("Expiration Date should be greater than Start Date");
@@ -67,10 +66,10 @@
 		$(field).prev().val("");
 	}
 	function viewBuildPopup(){
-		modalPopup("Build Cron Expression","<%=cronBuilderRenderURL.toString()%>", 850, 700, 'cronDialog');
+		modalPopup("<liferay-ui:message key='Build_Cron_Expression'/>","<%=cronBuilderRenderURL.toString()%>", 850, 700, 'cronDialog');
 	}
 	function viewHelpPopup(){
-		modalPopup("Help","<%=helpPopupRenderURL.toString()%>", 750, 700, 'helpDialog');
+		modalPopup("<liferay-ui:message key='PaymentGatewayConfig_HelpHeading'/>","<%=helpPopupRenderURL.toString()%>", 750, 700, 'helpDialog');
 	}
 </script> 
 
@@ -105,10 +104,12 @@
 						<input type="text" name="<portlet:namespace/>cronText" size="20"  class="required">
 					</div>
 					<div class="col-md-1 px-0">
-						<input type="button" class="edit-button" value="Build" onclick='viewBuildPopup();	return false;' /> 
+					<button class="edit-button" type="submit" onclick="viewBuildPopup();return false;"><i class="fa-sharp-duotone fa-solid fa-gear btn-icon"></i><liferay-ui:message key="BUILD" />
+						</button>
 					</div>
 					<div class="col-md-1 px-0">
-						<input type="button" class="edit-button" value="Help" onclick='viewHelpPopup();return false;' /> 
+						<button class="edit-button" type="submit" onclick="viewHelpPopup();return false;"><i class="fa-solid fa-circle-info btn-icon"></i><liferay-ui:message key="PaymentGatewayConfig_HelpHeading" />
+						</button>
 					</div>
 				</div>
 			</div>
@@ -117,7 +118,7 @@
 					<label><liferay-ui:message key="START_DATE"/><font color="red">*</font></label>
 				</div>
 				<div class="row">
-					<input type="text" size="20" class="dateTime required" readonly="readonly"  name="<portlet:namespace/>startDate" size="15"><a href="#" onclick="resetPrevField(this)">Clear</></a>
+					<input type="text" size="20" class="dateTime required" readonly="readonly"  name="<portlet:namespace/>startDate" size="15"><a class="pt-2" href="#" onclick="resetPrevField(this)"><alepo-core:message key="CLEAR" /></a>
 				</div>
 			</div>
 			<div class="col-md-6 pb-2" >
@@ -125,15 +126,17 @@
 					<label><liferay-ui:message key="END_DATE"/><font color="red">*</font></label>
 				</div>
 				<div class="row">
-					<input type="text" size="20" class="dateTime required" readonly="readonly" name="<portlet:namespace/>endDate" size="15"><a href="#" onclick="resetPrevField(this)">Clear</></a>
+					<input type="text" class="pt-2" size="20" class="dateTime required" readonly="readonly" name="<portlet:namespace/>endDate" size="15"><a class="pt-2" href="#" onclick="resetPrevField(this)"><alepo-core:message key="CLEAR" /></a>
 				</div>
 			</div>
 		</div>
 	</div>
 	<div class="actions alepo-card-footer p-3 mx-2">
-		<input type="submit" class="save-button" value="Save"/>
+		<button class="save-button" type="submit" onclick="return validateDate('scheduler-fm');"><i class="fa-solid fa-floppy-disk btn-icon"></i><liferay-ui:message key="SAVE" />
+		</button>
 		<input type="hidden" id="eventtypeid" name="<portlet:namespace/>jobName" value="" />
-		<input id="reset-button" type="reset" value="Reset">
+		<button id="reset-button" type="reset"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><liferay-ui:message key="RESET" />
+		</button>
 	</div>
 </form>
 </div>

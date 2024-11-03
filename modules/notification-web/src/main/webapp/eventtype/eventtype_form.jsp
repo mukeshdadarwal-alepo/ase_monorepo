@@ -32,10 +32,10 @@
 		    	$('[type=submit]').removeAttr("disabled");
 		    	if(isSucceeded(data.statusCode)){
 		    		resetTemplateForm();
-					$("#variables-fm").before('<span class="response portlet-msg-success"> '+ data.statusText +' </span>');
+					showSuccessAlert('#variables-fm',data.statusText);
 		    	}
 		    	else{
-		    		$('#variables-fm').before('<span class="response portlet-msg-error"> '+ getResponseMessageWithCovertedCode(data) +' </span>');
+                    showErrorAlert($('#variables-fm'), data.statusText);
 		    	}
 		    	$('.response').fadeOut(10000);
 		    	oTableEventType.draw(true);
@@ -43,7 +43,7 @@
 			error: function(data)
 			{
 				$('[type=submit]').removeAttr("disabled");
-				$('#variables-fm').before('<span class="response portlet-msg-error"> Failed to Process Request </span>');
+				showErrorAlert($('#variables-fm'), " Failed to Process Request ");
 			}
 		});		
 	});
@@ -97,29 +97,34 @@
 				</div>
 				<% } %>
 			</div>
-			<div class="col-md-6 pb-2 pt-4" >
-				<div class="row">
-					<label><liferay-ui:message key="ISHTML"/></label>
-					<input type="radio" name="<portlet:namespace/>htmlcontents" value="1" checked="checked"/> Yes 
-					<input type="radio" name="<portlet:namespace/>htmlcontents" value="0" /> No
-				</div>
-			</div>
+			
 			<div class="col-md-6 pb-2" >
 				<div class="row">
 					<label><liferay-ui:message key="FIELDS_CONFIG"/></label>
 				</div>
 				<div class="row">
-					<textarea name="<portlet:namespace/>fieldconfig" class="description"  ></textarea>
+					<textarea name="<portlet:namespace/>fieldconfig" class="description mulsel-ht-70"  ></textarea>
 				</div>
 			</div>
+			
+			<div class="col-md-6 pb-2 pt-4" >
+				<div class="row">
+					<label><liferay-ui:message key="ISHTML"/></label>
+					<input type="radio" name="<portlet:namespace/>htmlcontents" value="1" checked="checked" class="ml-3"/> Yes 
+					<input type="radio" name="<portlet:namespace/>htmlcontents" value="0" class="ml-3"/> No
+				</div>
+			</div>
+			
 		</div>
 	</div>
 	<div class="actions alepo-card-footer p-3 mx-2">
-		<input type="submit" id="save-button" class="add-button" value="Save" />
+		<button class="add-button"  id="save-button" type="submit"><i class="fa-solid fa-floppy-disk btn-icon"></i><liferay-ui:message key="SAVE" />
+		</button>
 		<input type="hidden" id="eventtypeid" name="<portlet:namespace/>eventtypeid" value="" />
 		<input type="hidden"  name="<portlet:namespace/>uniqueCheckColumns" value="typename" />
-		<input type="hidden"  name="<portlet:namespace/>CMD" value="addNotificationEventType" />
-		<input id="reset-button" type="reset" value="Reset" onClick="resetTemplateForm()">	
+		<input type="hidden"  name="<portlet:namespace/>CMD" value="addNotificationEventType" />	
+		<button id="reset-button" type="reset" onClick="resetTemplateForm()"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><liferay-ui:message key="RESET" />
+		</button>
 	</div>
 </form>
 </div>
