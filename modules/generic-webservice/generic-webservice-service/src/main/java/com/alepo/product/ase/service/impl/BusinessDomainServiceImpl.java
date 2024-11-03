@@ -60,6 +60,7 @@ public class BusinessDomainServiceImpl extends BusinessDomainServiceBaseImpl
         return FunctionalDomainServiceUtil.process(request, operation);
     }
 
+
     @Transactional(enabled = false)
     public Map<String, String> getConfigByGroup(String groupName)
     {

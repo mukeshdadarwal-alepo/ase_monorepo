@@ -6,9 +6,7 @@ plugins {
 sonarqube {
     properties {
         property "sonar.sourceEncoding", "UTF-8"
-        property "sonar.exclusions", "src/main/java/com/alepo/se/*/exception/**"
-        property "sonar.exclusions", "src/main/java/com/alepo/se/*/model/**"
-        property "sonar.exclusions", "src/main/java/com/alepo/se/*/service/**"
+        property "sonar.exclusions",  ["src/main/java/com/alepo/product/*/exception/**", "src/main/java/com/alepo/product/*/model/**","src/main/java/com/alepo/product/*/service/**"]
     }
 }
 pmd {
@@ -42,6 +40,7 @@ dependencies {
 	compileOnly project(":modules:administrator:administrator-api")
 	compileOnly project(":modules:notification:notification-api")
 	compileOnly project(":modules:liferay-extension:liferay-extension-api")
+	compileOnly project(":modules:liferay-extension:keycloak-connect")
 	compileOnly 'commons-lang:commons-lang:2.6'
 	compileOnly 'org.apache.axis:axis:1.4'
 	compileOnly 'jakarta.xml.ws:jakarta.xml.ws-api:2.3.3'

@@ -2,6 +2,8 @@ package com.alepo.product.ase.util;
 
 import com.alepo.product.ase.generic.Request;
 import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.extension.keycloak.KeycloakUtil;
 import com.alepo.se.workflow.pojo.Subsystem;
 import com.liferay.portal.kernel.exception.NoSuchUserException;
 import com.liferay.portal.kernel.exception.PortalException;
@@ -40,7 +42,7 @@ public class WSAuthProvider
         }
         else if (keycloakEnabled)
         {
-            user = authenticateForBearer();
+            user = authenticateForBearer(subsystemId, subsystemPassword);
         }
         else
         {
@@ -66,8 +68,20 @@ public class WSAuthProvider
     }
 
 
-    private User authenticateForBearer()
+    private User authenticateForBearer(String subSystemId, String subSystemPassword)
     {
+        try
+        {
+            String tokenString = KeycloakUtil.getInstance().directGrantAuth(subSystemId, subSystemPassword);
+            if (null != tokenString)
+            {
+                return UserLocalServiceUtil.fetchUserByScreenName(CompanyThreadLocal.getCompanyId(), subSystemId);
+            }
+        }
+        catch (AlepoCustomException e)
+        {
+            _log.error("unable to Authenticate the user");
+        }
         return null;
     }
 
