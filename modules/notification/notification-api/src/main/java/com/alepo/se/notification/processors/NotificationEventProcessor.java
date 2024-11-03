@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.notification.processors;
 
 import com.alepo.notification.processors.vo.DataItem;
@@ -8,6 +5,7 @@ import com.alepo.notification.processors.vo.TriggerRequest;
 import com.alepo.notification.processors.vo.TriggerResponse;
 import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.notification.constants.NotificationErrorKeys;
 import com.alepo.se.notification.service.NotificationServiceUtil;
 import com.alepo.se.utils.constants.StringPoolExt;
@@ -30,33 +28,35 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The Class NotificationEventProcessor.
+ * Handles the processing of notification events.
+ *
+ * The NotificationEventProcessor class extends the RequestProcessorAbstract to process
+ * events related to notifications. It manages the workflow of extracting event data,
+ * processing the request, and formulating a response.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class NotificationEventProcessor extends RequestProcessorAbstract
 {
 
-    /** The obj. */
     JSONObject obj = JSONFactoryUtil.createJSONObject();
-    /** The ignore error_. */
     boolean ignoreError_;
-    /** The is sync_. */
     boolean isSync_;
-    /** The context copy params list. */
     List<String> contextCopyParamsList;
-    /** The _logger. */
     final protected static Log _logger = LogFactoryUtil.getLog(NotificationEventProcessor.class);
-    /** The event name_. */
     String eventName_;
     /**
-     * The subscriberParams
+     * A static list of parameter names related to subscribers. This list is used to
+     * extract subscriber-specific information from the context during request processing.
+     *
+     * @AIGeneratedComment.
      */
     private static final List<String> subscriberParams = new ArrayList<String>()
     {
 
-        /**
-         * 
-         */
         private static final long serialVersionUID = 1L;
         {
             add("subscriberId");
@@ -65,13 +65,20 @@ public class NotificationEventProcessor extends RequestProcessorAbstract
             add("userId");
         }
     };
+    // skipping event name configuration
+    String elements = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc", "SkippingNotificationForEvents");
 
 
     /**
-     * Instantiates a new notification event processor.
-     * 
-     * @param requestInputKeys the request input keys
-     * @throws Exception the exception
+     * Constructs a NotificationEventProcessor with the specified request input keys. This
+     * constructor allows for the customization of input keys used during request
+     * processing.
+     *
+     * @param requestInputKeys A comma-separated string of input keys to be used by the
+     *            processor.
+     * @throws Exception if the processor fails to initialize with the provided keys.
+     *
+     * @AIGeneratedComment.
      */
     public NotificationEventProcessor(String requestInputKeys) throws Exception
     {
@@ -105,9 +112,12 @@ public class NotificationEventProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Instantiates a new notification event processor.
-     * 
-     * @throws Exception the exception
+     * Default constructor for NotificationEventProcessor. Initializes the processor with
+     * default settings.
+     *
+     * @throws Exception if initialization fails.
+     *
+     * @AIGeneratedComment.
      */
     public NotificationEventProcessor() throws Exception
     {
@@ -116,10 +126,13 @@ public class NotificationEventProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Gets the event name.
-     * 
-     * @param ctx the ctx
-     * @return the event name
+     * Extracts the event name from the provided DelegateContext. The event name is used
+     * to identify the type of request to process.
+     *
+     * @param ctx The DelegateContext containing the event information.
+     * @return The event name as a String.
+     *
+     * @AIGeneratedComment.
      */
     private String getEventName(DelegateContext ctx)
     {
@@ -141,11 +154,17 @@ public class NotificationEventProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com
-     * .alepo .delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming request based on the DelegateContext provided. This method
+     * serves as the main entry point for handling request processing, delegating to
+     * specific methods based on the context's content.
+     *
+     * @param ctx The DelegateContext containing information about the request to be
+     *            processed.
+     * @return A DelegateResponse object representing the outcome of the request
+     *         processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)
@@ -158,6 +177,11 @@ public class NotificationEventProcessor extends RequestProcessorAbstract
             return response;
         }
         if (ctx.containsKey("skipEmail"))
+        {
+            response.setStatusKey(operation, NotificationErrorKeys.KEY_SUCCESS);
+            return response;
+        }
+        if (ctx.containsKey("skippingNotifications") && (elements.contains(eventName)))
         {
             response.setStatusKey(operation, NotificationErrorKeys.KEY_SUCCESS);
             return response;
@@ -194,12 +218,17 @@ public class NotificationEventProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Gets the response from status code.
-     * 
-     * @param dataItems the data items
-     * @param statusCode the status code
-     * @param eventName the event name
-     * @return the response from status code
+     * Creates a DelegateResponse based on the given status code and event name. This
+     * method uses the provided data items and status code to construct an appropriate
+     * response for the event processing outcome.
+     *
+     * @param dataItems An array of DataItems to be included in the response.
+     * @param statusCode The HTTP status code representing the result of the event
+     *            processing.
+     * @param eventName The name of the event that was processed.
+     * @return A DelegateResponse object encapsulating the result of the event processing.
+     *
+     * @AIGeneratedComment.
      */
     private DelegateResponse getResponseFromStatusCode(DataItem[] dataItems, int statusCode, String eventName)
     {
@@ -231,12 +260,18 @@ public class NotificationEventProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Gets the trigger request.
-     * 
-     * @param ctx the ctx
-     * @param eventName the event name
-     * @param isSync the is sync
-     * @return the trigger request
+     * Constructs a TriggerRequest object for a specified event, using the provided
+     * DelegateContext. The isSync flag determines whether the request should be processed
+     * synchronously or asynchronously.
+     *
+     * @param ctx The DelegateContext with data to be included in the TriggerRequest.
+     * @param eventName The name of the event that triggers the request.
+     * @param isSync A boolean flag indicating if the request is to be processed
+     *            synchronously (true) or asynchronously (false).
+     * @return A TriggerRequest object populated with the necessary information from the
+     *         context.
+     *
+     * @AIGeneratedComment.
      */
     private TriggerRequest getTriggerRequest(DelegateContext ctx, String eventName, boolean isSync)
     {
@@ -285,11 +320,18 @@ public class NotificationEventProcessor extends RequestProcessorAbstract
 
 
     /**
-     * @param ctx
-     * @param contextCopyParamsList
-     * @param dataItems This method is introduced to add subscriber related data in
-     *            notification trigger request which will be used to check subscriber
-     *            notification preferences
+     * Adds subscriber parameters from the context to the data item list for the request.
+     * This method iterates through the contextCopyParamsList and retrieves corresponding
+     * values from the DelegateContext to populate the dataItems list with subscriber
+     * information.
+     *
+     * @param ctx The DelegateContext containing the subscriber parameters.
+     * @param contextCopyParamsList A list of parameter names to be copied from the
+     *            context.
+     * @param dataItems The list of DataItems where the subscriber parameters will be
+     *            added.
+     *
+     * @AIGeneratedComment.
      */
     private void addSubscriberParamsInRequest(DelegateContext ctx, List<String> contextCopyParamsList, List<DataItem> dataItems)
     {
@@ -315,10 +357,12 @@ public class NotificationEventProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Gets the initiator name.
-     * 
-     * @param ctx the ctx
-     * @return the initiator name
+     * Retrieves the name of the initiator from the given DelegateContext.
+     *
+     * @param ctx The DelegateContext containing the initiator's information.
+     * @return The name of the initiator as a String.
+     *
+     * @AIGeneratedComment.
      */
     private String getInitiatorName(DelegateContext ctx)
     {

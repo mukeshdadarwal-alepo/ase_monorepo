@@ -1,0 +1,130 @@
+import org.apache.commons.lang.StringUtils;	
+import java.util.*;
+import com.alepo.notification.processors.vo.*;
+import com.alepo.se.crm.subscriber.model.Subscriber;
+import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.crm.subscriber.model.SubscriberDetail;
+import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
+import com.liferay.portal.kernel.log.*;
+import com.liferay.portal.kernel.dao.orm.*;
+import com.alepo.se.notification.service.NotificationServiceUtil;
+import com.liferay.portal.kernel.util.*;
+import com.alepo.se.administrator.security.EncoderAlgoIntf;
+import com.alepo.se.taglib.util.LiferayExtensionHelper;
+import com.liferay.portal.kernel.model.User;
+import com.liferay.portal.kernel.service.UserLocalServiceUtil;
+import com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil;
+import com.alepo.se.crm.reseller.model.Affiliates;
+
+ 
+ String usersKey = (String) resultMap.get("subscriberIndex");
+ Subscriber recordU = SubscriberLocalServiceUtil.getSubscriber(Long.valueOf(usersKey));
+ SubscriberDetail subscriberDetails = SubscriberDetailLocalServiceUtil.getSubscriberDetail(Long.valueOf(usersKey));
+ Integer parentUserIndex = subscriberDetails.getMbrUserIndex();
+ 
+ if(GetterUtil.getInteger(EncoderAlgoIntf.MD5_ALGO)==recordU.getPasswordEncryptionMethod()){
+   password  = recordU.resetPassword();
+   recordU.setForceChangePassword(false);
+   SubscriberLocalServiceUtil.updateSubscriber(recordU);
+ }else{          
+   password  = recordU.getPassword();
+ }
+ List<String> eventList = new ArrayList<String>();
+ List<DataItem> dataItemsList = new ArrayList<DataItem>();
+	dataItemsList.add(new DataItem("customerfirstname", subscriberDetails.getFirstName()));
+    dataItemsList.add(new DataItem("customerlastname", subscriberDetails.getLastName()));
+    dataItemsList.add(new DataItem("customerId", recordU.getSubscriberId()));
+	dataItemsList.add(new DataItem("customerpassword", password));
+	if(subscriberDetails.getAffiliateIndex()>0){
+		try{
+		 Affiliates affiliate=AffiliatesLocalServiceUtil.getAffiliates(Long.valueOf(subscriberDetails.getAffiliateIndex()));
+		 dataItemsList.add(new DataItem("affiliatename", affiliate.getAffiliateName()));
+		 String affiliatesystemuserid=LiferayExtensionHelper.getLoggedInUserId();
+		 User affiliateSystemUser = UserLocalServiceUtil.getUser(LiferayExtensionHelper.getLoggedInUserId());
+		 String affiliateuserfirstname=affiliateSystemUser.getFirstName();
+		 String affiliateuserlastname=affiliateSystemUser.getLastName();
+		 dataItemsList.add(new DataItem("affiliateuserfirstname", affiliateuserfirstname));
+		 dataItemsList.add(new DataItem("affiliateuserlastname",  affiliateuserlastname));
+		 dataItemsList.add(new DataItem("affiliatesystemuserid",affiliatesystemuserid ));
+		 String customermobileno=subscriberDetails.getMobile();
+		 String customeremail=subscriberDetails.getEmail();
+		 String affiliatemobile=affiliate.getPhone();
+		 String affiliateemail=affiliate.getEmail();
+		if(subscriberDetails.getMbrUserIndex()==0){
+				 eventList.add("NOTIFICATION_TO_CUSTOMER_ON_ONBOARDING_INDIVIDUAL_PUSH");
+			if (StringUtils.isNotBlank(customermobileno)) {
+				   eventList.add("NOTIFICATION_TO_CUSTOMER_ON_ONBOARDING_INDIVIDUAL_SMS");
+				   dataItemsList.add(new DataItem("customermobile", customermobileno));
+					}
+			if (StringUtils.isNotBlank(customeremail)) {
+				   eventList.add("NOTIFICATION_TO_CUSTOMER_ON_ONBOARDING_INDIVIDUAL_EMAIL");
+				   dataItemsList.add(new DataItem("customeremail", customeremail));
+					}	
+			if(subscriberDetails.getIsMbr()){
+					 eventList.add("NOTIFICATION_TO_AFFILIATE_ON_ONBOARDING_ROOT_PUSH");
+				if (StringUtils.isNotBlank(affiliatemobile)) {
+				   eventList.add("NOTIFICATION_TO_AFFILIATE_ON_ONBOARDING_ROOT_SMS");
+				   dataItemsList.add(new DataItem("affiliatemobile", affiliatemobile));
+					}
+				if (StringUtils.isNotBlank(affiliateemail)) {
+				   eventList.add("NOTIFICATION_TO_AFFILIATE_ON_ONBOARDING_ROOT_EMAIL");
+				   dataItemsList.add(new DataItem("affiliateemail", affiliateemail));
+				}	
+			}else{
+				 logger.info("individual");
+				 eventList.add("NOTIFICATION_TO_AFFILIATE_ON_ONBOARDING_INDIVIDUAL_PUSH");
+				if (StringUtils.isNotBlank(affiliatemobile)) {
+				   eventList.add("NOTIFICATION_TO_AFFILIATE_ON_ONBOARDING_INDIVIDUAL_SMS");
+				   dataItemsList.add(new DataItem("affiliatemobile", affiliatemobile));
+					}
+				if (StringUtils.isNotBlank(affiliateemail)) {
+				   eventList.add("NOTIFICATION_TO_AFFILIATE_ON_ONBOARDING_INDIVIDUAL_EMAIL");
+				   dataItemsList.add(new DataItem("affiliateemail", affiliateemail));
+				}
+			}
+		}else{
+		SubscriberDetail parentSubscriberDetails = SubscriberDetailLocalServiceUtil.getSubscriberDetail(Long.valueOf(parentUserIndex));
+		Subscriber parentSubscriber = SubscriberLocalServiceUtil.getSubscriber(Long.valueOf(parentUserIndex));
+		String customerparentaccountid=(String) parentSubscriber.getSubscriberId();
+		String customerparentfirstname=parentSubscriberDetails.getFirstName();
+		String customerparentlastname=parentSubscriberDetails.getLastName();
+		dataItemsList.add(new DataItem("customerparentaccountid", customerparentaccountid));
+		dataItemsList.add(new DataItem("customerparentfirstname", customerparentfirstname));
+		dataItemsList.add(new DataItem("customerparentlastname", customerparentlastname));
+		eventList.add("NOTIFICATION_TO_AFFILIATE_ON_ONBOARDING_CHILD_PUSH");
+		eventList.add("NOTIFICATION_TO_CUSTOMER_ON_ONBOARDING_CHILD_PUSH");
+		if (StringUtils.isNotBlank(affiliatemobile)) {
+			   eventList.add("NOTIFICATION_TO_AFFILIATE_ON_ONBOARDING_CHILD_SMS");
+			   dataItemsList.add(new DataItem("affiliatemobile", affiliatemobile));
+				}
+		if (StringUtils.isNotBlank(customermobileno)) {
+			   eventList.add("NOTIFICATION_TO_CUSTOMER_ON_ONBOARDING_CHILD_SMS");
+			  dataItemsList.add(new DataItem("customermobile", customermobileno));
+				}		
+		if (StringUtils.isNotBlank(affiliateemail)) {
+			   eventList.add("NOTIFICATION_TO_AFFILIATE_ON_ONBOARDING_CHILD_EMAIL");
+			   dataItemsList.add(new DataItem("affiliateemail", affiliateemail));
+			}
+		if (StringUtils.isNotBlank(customeremail)) {
+			   eventList.add("NOTIFICATION_TO_CUSTOMER_ON_ONBOARDING_CHILD_EMAIL");
+			   dataItemsList.add(new DataItem("customeremail", customeremail));
+			}	
+		}
+	DataItem[] dataItemArray = dataItemsList.toArray(new DataItem[dataItemsList.size()]);
+     for (String eventName : eventList) {
+       logger.info("Triggering event : " + eventName);
+       request.setEventName(eventName);
+       request.setSync(true);
+       request.setDataItems(dataItemArray);
+       TriggerRequest[] requestArr = new TriggerRequest[1];
+       requestArr[0] = request;
+       TriggerResponse[] respArray = NotificationServiceUtil.trigger(requestArr);
+       if (respArray != null && respArray.length > 0)
+       {
+         resultMap.put(eventName, "" + respArray[0].getStatusCode());
+       }
+     }
+	}catch (Exception exception) {
+     logger.error("Error while sending notification ", exception);
+   } 
+	}

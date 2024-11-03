@@ -13,10 +13,28 @@ import com.liferay.portal.kernel.messaging.MessageListener;
 import org.osgi.service.component.annotations.Component;
 
 
+/**
+ * The LiferayMessageConsumer class implements the MessageListener interface to handle
+ * message consumption.
+ *
+ * This class is designed to listen for messages from a message queue within the Liferay
+ * framework and process them using the receive method.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(immediate = true, property = {"destination.name=" + NotificationAPIKeys.DESTINATION_PARALLEL}, service = MessageListener.class)
 public class LiferayMessageConsumer implements MessageListener
 {
 
+    /**
+     * Processes the received message from the message queue.
+     *
+     * @param message The message object to be processed.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void receive(Message message)
     {
@@ -30,7 +48,7 @@ public class LiferayMessageConsumer implements MessageListener
         }
         catch (Exception e)
         {
-            e.printStackTrace();
+            _log.error("Error occurred: " + e.getMessage());
         }
     }
 

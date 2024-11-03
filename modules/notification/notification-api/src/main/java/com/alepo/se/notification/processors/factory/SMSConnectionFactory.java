@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 // Home Page: http://members.fortunecity.com/neshkov/dj.html
 // http://www.neshkov.com/dj.html - Check often for new version!
 // Decompiler options: packimports(3)
@@ -26,56 +23,68 @@ import org.jsmpp.session.SMPPSession;
 
 
 /**
- * The class SMSConnectionFactory acts as a factory for creating SMS connection objects.
+ * The SMSConnectionFactory class is responsible for creating and managing connections to
+ * the SMSC. It follows the singleton design pattern to ensure that only one factory
+ * instance is used throughout the application.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public final class SMSConnectionFactory
 {
 
-    /** The instance. */
     static SMSConnectionFactory instance;
-    /** The session. */
     private SMPPSession session;
-    /** The _log. */
     private static Log _log = LogFactoryUtil.getLog(SMSConnectionFactory.class);
-    /** The source addr. */
     private String sourceAddr;
-    /** The service type. */
     private String serviceType;
-    /** The source npi. */
     private NumberingPlanIndicator sourceNPI;
-    /** The dest ton. */
     private TypeOfNumber destTON;
-    /** The source ton. */
     private TypeOfNumber sourceTON;
-    /** The dest npi. */
     private NumberingPlanIndicator destNPI;
-    /** The ems class. */
     private GSMSpecificFeature emsClass;
 
 
-    /** The bind type. */
     /**
-     * Instantiates a new SMS connection factory.
+     * Private constructor for SMSConnectionFactory to prevent instantiation from outside
+     * the class. This is a part of the singleton design pattern to control the creation
+     * of the factory instance.
+     *
+     * @AIGeneratedComment.
      */
     private SMSConnectionFactory()
     {
     }
 
     /**
-     * The Class SMSConnectionFactorySingletonHelper.
+     * Static helper class that encapsulates the instantiation of the singleton instance
+     * of SMSConnectionFactory. This leverages the classloading mechanism to ensure
+     * thread-safe instantiation.
+     *
+     * @AIGeneratedComment.
      */
     private static class SMSConnectionFactorySingletonHelper
     {
 
-        /** The Constant INSTANCE. */
+        /**
+         * The single instance of SMSConnectionFactory for the singleton pattern. It is
+         * initialized on class loading to ensure thread safety.
+         *
+         * @AIGeneratedComment.
+         */
         private static final SMSConnectionFactory INSTANCE = new SMSConnectionFactory();
     }
 
 
     /**
-     * Returns the single instance of SMS connection factory.
-     * 
-     * @return single instance of SMSConnectionFactory
+     * Provides the singleton instance of the SMSConnectionFactory. This method ensures
+     * that there is only one instance of the factory used throughout the application,
+     * following the singleton design pattern.
+     *
+     * @return The single instance of SMSConnectionFactory.
+     *
+     * @AIGeneratedComment.
      */
     public static SMSConnectionFactory getInstance()
     {
@@ -84,9 +93,12 @@ public final class SMSConnectionFactory
 
 
     /**
-     * Creates the new session.
-     * 
-     * @throws IOException Signals that an I/O exception has occurred.
+     * Creates a new session for communication with the SMSC. It sets up the necessary
+     * resources and configurations to start a new session.
+     *
+     * @throws IOException if an I/O error occurs while creating a new session.
+     *
+     * @AIGeneratedComment.
      */
     private void newSession() throws IOException
     {
@@ -118,6 +130,21 @@ public final class SMSConnectionFactory
             sourceTON = TypeOfNumber.valueOf(conf.getTypeofnumbersource());
             destNPI = NumberingPlanIndicator.valueOf(conf.getPlanindicatordest());
             BindType bindType = BindType.valueOf(PropertiesUtil.getInstance().getString("smpp.bind.type"));
+            /**
+             * Initializes a new BindParameter object with the provided parameters. This
+             * object is used to establish a new bind (connection) to the SMSC with the
+             * specified system credentials and parameters.
+             *
+             * @param bindType The type of the bind operation.
+             * @param systemId The system identifier used for authentication.
+             * @param password The password used for authentication.
+             * @param bindSystemType The type of system initiating the bind.
+             * @param bindSystemTON The Type of Number for the system.
+             * @param bindSystemNPI The Numbering Plan Indicator for the system.
+             * @param null Placeholder for address range, not used in this context.
+             *
+             * @AIGeneratedComment.
+             */
             final BindParameter bindParam = new BindParameter(bindType, systemId, password, bindSystemType, bindSystemTON, bindSystemNPI, null);
             session = new SMPPSession(hostAddr, portNo, bindParam);
             session.setTransactionTimer(GetterUtil.getLong(PropertiesUtil.getInstance().getString("smpp.connection.timeout"), 1000));
@@ -133,10 +160,12 @@ public final class SMSConnectionFactory
 
 
     /**
-     * Returns the session.
-     * 
-     * @return the session
-     * @throws IOException Signals that an I/O exception has occurred.
+     * Retrieves the current SMPP session, establishing a connection if necessary.
+     *
+     * @return The active SMPPSession.
+     * @throws IOException If an input/output error occurs while establishing the session.
+     *
+     * @AIGeneratedComment.
      */
     public SMPPSession getSession() throws IOException
     {
@@ -157,7 +186,9 @@ public final class SMSConnectionFactory
 
 
     /**
-     * Closes the session.
+     * Closes the current SMPP session, safely terminating the connection.
+     *
+     * @AIGeneratedComment.
      */
     public void closeSession()
     {
@@ -179,9 +210,11 @@ public final class SMSConnectionFactory
 
 
     /**
-     * Returns the source address.
-     * 
-     * @return the source addr
+     * Retrieves the source address of the message.
+     *
+     * @return The source address as a String.
+     *
+     * @AIGeneratedComment.
      */
     public String getSourceAddr()
     {
@@ -190,9 +223,11 @@ public final class SMSConnectionFactory
 
 
     /**
-     * Returns the service type.
-     * 
-     * @return the service type
+     * Retrieves the service type of the message.
+     *
+     * @return The service type as a String.
+     *
+     * @AIGeneratedComment.
      */
     public String getServiceType()
     {
@@ -201,9 +236,11 @@ public final class SMSConnectionFactory
 
 
     /**
-     * Returns the source NPI.
-     * 
-     * @return the source npi
+     * Gets the numbering plan indicator for the source of the message.
+     *
+     * @return The NumberingPlanIndicator for the source.
+     *
+     * @AIGeneratedComment.
      */
     public NumberingPlanIndicator getSourceNPI()
     {
@@ -212,9 +249,11 @@ public final class SMSConnectionFactory
 
 
     /**
-     * Returns the destination ton.
-     * 
-     * @return the dest ton
+     * Retrieves the type of number for the destination of the message.
+     *
+     * @return The TypeOfNumber for the destination.
+     *
+     * @AIGeneratedComment.
      */
     public TypeOfNumber getDestTON()
     {
@@ -223,9 +262,11 @@ public final class SMSConnectionFactory
 
 
     /**
-     * Returns the source ton.
-     * 
-     * @return the source ton
+     * Retrieves the type of number for the source of the message.
+     *
+     * @return The TypeOfNumber representing the source's type of number.
+     *
+     * @AIGeneratedComment.
      */
     public TypeOfNumber getSourceTON()
     {
@@ -234,9 +275,11 @@ public final class SMSConnectionFactory
 
 
     /**
-     * Returns the destination NPI.
-     * 
-     * @return the dest npi
+     * Gets the numbering plan indicator for the destination of the message.
+     *
+     * @return The NumberingPlanIndicator for the destination.
+     *
+     * @AIGeneratedComment.
      */
     public NumberingPlanIndicator getDestNPI()
     {
@@ -245,9 +288,11 @@ public final class SMSConnectionFactory
 
 
     /**
-     * Returns the EMS class.
-     * 
-     * @return the ems class
+     * Retrieves the EMS class of the message.
+     *
+     * @return The GSMSpecificFeature representing the EMS class.
+     *
+     * @AIGeneratedComment.
      */
     public GSMSpecificFeature getEmsClass()
     {
@@ -256,9 +301,11 @@ public final class SMSConnectionFactory
 
 
     /**
-     * Set EMS Class.
-     * 
-     * @param value
+     * Sets the EMS class of the message to the specified GSMSpecificFeature value.
+     *
+     * @param value The GSMSpecificFeature representing the EMS class to set.
+     *
+     * @AIGeneratedComment.
      */
     public void setEmsClass(GSMSpecificFeature value)
     {

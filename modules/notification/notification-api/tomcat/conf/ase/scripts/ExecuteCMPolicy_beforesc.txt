@@ -1,0 +1,12 @@
+import com.alepo.se.crm.provisioning.facade.ExternalAPIMethodCallFacade;
+try
+{
+  ExternalAPIMethodCallFacade methodCall = new ExternalAPIMethodCallFacade("CM");
+  methodCall.executeCMPolicy();
+  resultMap.put("returnCode","102");
+}
+catch (Exception e)
+{
+  logger.error(e.getMessage());
+  resultMap.put("returnCode","100");
+}

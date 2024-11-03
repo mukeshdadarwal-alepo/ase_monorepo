@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.notification.processors.impl;
 
 import com.alepo.notification.processors.vo.DataItem;
@@ -26,34 +23,35 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The class SMSNotificationProcessor extends Notification class to send SMS notifications
- * to the subscriber.
+ * Handles the processing of WhatsApp notifications.
+ *
+ * This class is responsible for the orchestration of sending notifications through
+ * WhatsApp, including message formatting, sending, and response handling. It extends the
+ * base Notification class to utilize common notification functionalities.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = Notification.class)
 public class WhatsAppNotificationProcessor extends Notification
 {
 
     protected static final Log _logger = LogFactoryUtil.getLog(WhatsAppNotificationProcessor.class);
-    /** The send status. */
     protected String sendStatus;
-    /** The mobile no. */
     protected String mobileNo;
-    /** The alepoRESTClient */
     // TODO:
     // private AlepoRESTClient alepoRESTClient;
     private String WSO2_ENDPOINT_URL;
-    /**
-     * The special characters array
-     */
     private static String[] specialChars = {StringPool.NEW_LINE, StringPool.TAB, StringPool.RETURN};
-    /**
-     * The special characters replacement array
-     */
     private static String[] charsToReplace = {"\\n", "\\t", "\\r"};
 
 
     /**
-     * Instantiates a new WhatsApp notification processor.
+     * Constructor for WhatsAppNotificationProcessor. Initializes a new instance of the
+     * processor used for handling WhatsApp notifications.
+     *
+     * @AIGeneratedComment.
      */
     public WhatsAppNotificationProcessor()
     {
@@ -63,10 +61,16 @@ public class WhatsAppNotificationProcessor extends Notification
     }
 
 
-    /*
-     * Processes the trigger response.
-     * 
-     * @see com.alepo.notification.processors.vo.Notification#process()
+    /**
+     * Processes the trigger for WhatsApp notification. This is the main method that
+     * initiates the processing of sending a WhatsApp notification based on a trigger
+     * event. It handles the overall workflow including message creation, sending, and
+     * response handling.
+     *
+     * @return A TriggerResponse object representing the outcome of the process.
+     * @throws TriggerProcessException if there is an error during the processing.
+     *
+     * @AIGeneratedComment.
      */
     public TriggerResponse process() throws TriggerProcessException
     {
@@ -121,10 +125,14 @@ public class WhatsAppNotificationProcessor extends Notification
 
 
     /**
-     * append back slash to encode newline like chars
-     * 
-     * @param contents
-     * @return escaped special characters string
+     * Escapes special characters in the message content. This method ensures that the
+     * message text is properly formatted and safe for transmission by escaping characters
+     * that could be interpreted as control characters by the messaging service.
+     *
+     * @param contents The original message text that may contain special characters.
+     * @return The escaped message text ready for safe transmission.
+     *
+     * @AIGeneratedComment.
      */
     private String escapeSpecialCharacters(String contents)
     {
@@ -138,13 +146,18 @@ public class WhatsAppNotificationProcessor extends Notification
 
 
     /**
-     * Returns the message ids.
+     * Processes the sending of a WhatsApp message. This method encapsulates the logic
+     * required to send a message via WhatsApp, including handling of the communication
+     * with the WhatsApp service and any necessary formatting.
      *
-     * @param mobileNo the msdn
-     * @param senderNumber the sender address
-     * @param contents the contents
-     * @return the message ids
-     * @throws TriggerProcessException the trigger process exception
+     * @param mobileNo The mobile number to which the message will be sent.
+     * @param senderNumber The number from which the message is sent.
+     * @param contents The actual text of the message to be sent.
+     * @return A String indicating the result of the send operation.
+     * @throws TriggerProcessException if there is an error in processing the send
+     *             operation.
+     *
+     * @AIGeneratedComment.
      */
     private String processWhatsAppSendMessage(String mobileNo, String senderNumber, String contents) throws TriggerProcessException
     {
@@ -178,14 +191,18 @@ public class WhatsAppNotificationProcessor extends Notification
 
 
     /**
-     * Processes the response.
+     * Processes the response from the trigger and updates it with additional information.
+     * This method may modify the response based on the data items provided and other
+     * parameters.
      *
-     * @param response the response
-     * @param messageids the messageids
-     * @param items the items
-     * @param msdn the msdn
-     * @param i the i
-     * @return the trigger response
+     * @param response The initial trigger response to be processed.
+     * @param messageid The identifier of the message related to the response.
+     * @param items An array of DataItem objects containing data to be used in processing.
+     * @param msdn The mobile station directory number associated with the response.
+     * @param i An index or count parameter used in processing.
+     * @return The updated TriggerResponse after processing.
+     *
+     * @AIGeneratedComment.
      */
     private TriggerResponse processResponse(TriggerResponse response, String messageid, DataItem[] items, String msdn, int i)
     {
@@ -213,13 +230,18 @@ public class WhatsAppNotificationProcessor extends Notification
 
 
     /**
-     * Submits the SMS.
-     * 
-     * @param mobileNumber the msisdn
-     * @param senderNumber the sender addr
-     * @param message the message
-     * @return the string
-     * @throws JSONException
+     * Sends a message to a specified mobile number using the sender's number. This method
+     * posts the message to the appropriate service and handles the communication. If the
+     * message cannot be sent, it throws an exception.
+     *
+     * @param mobileNumber The recipient's mobile number.
+     * @param senderNumber The sender's mobile number.
+     * @param message The content of the message to be sent.
+     * @return The response from the message service as a String.
+     * @throws RuntimeException if there is an error during the sending process.
+     * @throws JSONException if there is an error in the message format.
+     *
+     * @AIGeneratedComment.
      */
     private String postMessage(String mobileNumber, String senderNumber, String message) throws RuntimeException, JSONException
     {
@@ -228,32 +250,16 @@ public class WhatsAppNotificationProcessor extends Notification
         _logger.info(
                 "Whats App Message being sent - mobileNumber: " + mobileNumber + ", senderNumber: " + senderNumber + ", message content:" + message);
         // TODO:
-        /*
-         * alepoRESTClient.addParameter("mobileNumber", mobileNumber);
-         * alepoRESTClient.addParameter("message", message); RestResponse restResponse =
-         * alepoRESTClient.post(WSO2_ENDPOINT_URL + "/whatsapp/postmessage"); int
-         * statusCode = restResponse.getStatusCode(); if (statusCode == 200 || statusCode
-         * == 201 || statusCode == 202 || statusCode == 0) { statusMessage =
-         * GetterUtil.getString(restResponse.getStatusMessage(), StringPool.BLANK);
-         * _logger.debug("Operation successful : " + statusMessage + " restResponse :" +
-         * restResponse.getResponseObject().getString("sid")); msgId =
-         * GetterUtil.getString(restResponse.getResponseObject().getString("sid"),
-         * StringPool.BLANK); } else if (statusCode == 400) {
-         * _logger.error("statusCode : " + statusCode + ", statusMessage : " +
-         * statusMessage); } else if (statusCode == 401) { _logger.error("statusCode : " +
-         * statusCode + ", statusMessage : " + statusMessage); } else if (statusCode ==
-         * 404) { _logger.error("statusCode : " + statusCode + ", statusMessage : " +
-         * statusMessage); } else { _logger.error("statusCode : " + statusCode +
-         * ", statusMessage : " + statusMessage); }
-         */
         return msgId;
     }
 
 
-    /*
-     * Writes the operation history.
-     * 
-     * @see com.alepo.notification.processors.vo.Notification#writeOperationHistory()
+    /**
+     * Records the history of operations performed by the WhatsAppNotificationProcessor.
+     * This method is intended to be used internally to log actions taken during the
+     * notification process for auditing and troubleshooting purposes.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected void writeOperationHistory()

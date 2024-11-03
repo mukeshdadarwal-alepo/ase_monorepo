@@ -1,0 +1,12 @@
+import com.alepo.se.crm.subscriber.activity.service.facade.DunningSubscriberActionFacade;
+try
+{
+  DunningSubscriberActionFacade dunningSubscriberActionFacade =DunningSubscriberActionFacade.getInstance();
+    dunningSubscriberActionFacade.performFinalize(1);
+    resultMap.put("returnCode","102");
+}
+catch (Exception e)
+{
+  logger.error(e.getMessage());
+  resultMap.put("returnCode","100");
+}

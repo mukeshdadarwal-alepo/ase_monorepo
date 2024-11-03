@@ -21,10 +21,36 @@ import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Reference;
 
 
+/**
+ * The MessageBusProducerServiceImpl class provides implementation for producing and
+ * managing messages within a message bus system.
+ *
+ * This service is responsible for sending notifications, retrieving listener information,
+ * and gathering statistics about message destinations. It encapsulates the logic for
+ * interacting with the underlying messaging infrastructure.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(immediate = true, service = MessageBusProducerServiceImpl.class)
 public class MessageBusProducerServiceImpl
 {
 
+    /**
+     * Sends a notification request to a destination asynchronously. This method allows
+     * the sender to continue processing other tasks while the message is being delivered.
+     * It is typically used when the sender does not require an immediate confirmation of
+     * delivery.
+     *
+     * @param request The notification request object containing the message data to be
+     *            sent.
+     * @param destinationName The name of the destination where the notification will be
+     *            sent.
+     * @return A TriggerResponse indicating the result of the send operation.
+     *
+     * @AIGeneratedComment.
+     */
     public TriggerResponse send(TriggerNotificationRequest request, String destinationName)
     {
         TriggerResponse res = new TriggerResponse();
@@ -47,6 +73,18 @@ public class MessageBusProducerServiceImpl
     }
 
 
+    /**
+     * Sends a notification request to a destination synchronously. This method ensures
+     * that the message is delivered before proceeding to the next instruction. It is used
+     * when the sender requires an immediate confirmation of message delivery.
+     *
+     * @param request The notification request object that contains the data to be sent.
+     * @param destinationName The name of the destination where the notification will be
+     *            sent.
+     * @throws MessagingException if the message cannot be delivered synchronously.
+     *
+     * @AIGeneratedComment.
+     */
     public void sendSynchronous(TriggerNotificationRequest request, String destinationName)
     {
         try
@@ -58,11 +96,23 @@ public class MessageBusProducerServiceImpl
         }
         catch (MessageBusException e)
         {
-            e.printStackTrace();
+            _log.error("Error occurred: " + e.getMessage());
         }
     }
 
 
+    /**
+     * Fetches the statistics for a particular message destination. This method provides
+     * insights such as the number of messages sent, messages received, and listeners
+     * count for the specified destination.
+     *
+     * @param destinationName The name of the destination whose statistics are being
+     *            requested.
+     * @return An instance of DestinationStatistics containing various metrics related to
+     *         the destination.
+     *
+     * @AIGeneratedComment.
+     */
     public DestinationStatistics getDestinationStatistics(String destinationName)
     {
         Destination destination = _messageBus.getDestination(destinationName);
@@ -76,10 +126,26 @@ public class MessageBusProducerServiceImpl
     }
 
 
+    /**
+     * Retrieves a list of listeners registered for a given destination. This method is
+     * used to manage and inspect the listeners that are interested in receiving
+     * notifications for a specific message destination.
+     *
+     * @param destinationName The name of the destination for which listeners are to be
+     *            retrieved.
+     * @return A list of listeners associated with the specified destination name.
+     *
+     * @AIGeneratedComment.
+     */
     public List<String> getListeners(String destinationName)
     {
         Destination destination = _messageBus.getDestination(destinationName);
         Set<MessageListener> listeners = destination.getMessageListeners();
+        /**
+         * Initializes a new ArrayList to hold the list of listeners.
+         *
+         * @AIGeneratedComment.
+         */
         List<String> listenersList = new ArrayList<String>();
         for (MessageListener curListener : listeners)
         {

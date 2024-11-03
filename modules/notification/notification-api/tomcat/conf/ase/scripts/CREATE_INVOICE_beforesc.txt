@@ -1,4 +1,4 @@
-import com.alepo.product.invoice.BatchInvoiceGenerator;
+import com.alepo.se.crm.billing.invoice.BatchInvoiceGenerator;
 try
 {
 	BatchInvoiceGenerator.getInstance().startInvoiceGenerations();

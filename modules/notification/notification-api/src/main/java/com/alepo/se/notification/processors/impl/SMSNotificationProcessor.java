@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.notification.processors.impl;
 
 import com.alepo.notification.processors.vo.DataItem;
@@ -46,30 +43,37 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The class SMSNotificationProcessor extends Notification class to send SMS notifications
- * to the subscriber.
+ * The SMSNotificationProcessor class is responsible for processing SMS message
+ * notifications.
+ *
+ * This class extends the base Notification class, inheriting its properties and methods,
+ * and implements additional logic to handle the specifics of SMS notification delivery.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = Notification.class)
 public class SMSNotificationProcessor extends Notification
 {
 
     protected static final Log _logger = LogFactoryUtil.getLog(SMSNotificationProcessor.class);
-    /** The factory. */
     SMSConnectionFactory factory = ProcessorObjectFactory.getSMSConnection();
-    /** The send status. */
     protected String sendStatus;
-    /** The mobile no. */
     protected String mobileNo;
-    /** The split size. */
     private final int splitSize;
-    /** The total size. */
     private final int totalSize;
-    /** The FLASH DATA ENCODING. */
     private static int FLASH_DATA_ENCODING = 8;
 
 
     /**
-     * Instantiates a new SMS notification processor.
+     * Constructor for SMSNotificationProcessor.
+     *
+     * Initializes a new instance of the SMSNotificationProcessor class, setting up any
+     * necessary internal fields or configurations specific to processing SMS
+     * notifications.
+     *
+     * @AIGeneratedComment.
      */
     public SMSNotificationProcessor()
     {
@@ -80,10 +84,15 @@ public class SMSNotificationProcessor extends Notification
     }
 
 
-    /*
-     * Processes the trigger response.
-     * 
-     * @see com.alepo.notification.processors.vo.Notification#process()
+    /**
+     * Initiates the process of handling a trigger event and returns the response. This
+     * method encapsulates the logic for processing trigger events, including sending
+     * messages and handling responses.
+     *
+     * @return The TriggerResponse resulting from processing the trigger event.
+     * @throws TriggerProcessException If there is an error during the trigger process.
+     *
+     * @AIGeneratedComment.
      */
     public TriggerResponse process() throws TriggerProcessException
     {
@@ -137,13 +146,15 @@ public class SMSNotificationProcessor extends Notification
 
 
     /**
-     * Returns the message ids.
+     * Retrieves the message IDs for the SMS messages sent as part of a trigger process.
      *
-     * @param msdn the msdn
-     * @param senderAddress the sender address
-     * @param contents the contents
-     * @return the message ids
-     * @throws TriggerProcessException the trigger process exception
+     * @param msdn The MSISDN to which the messages were sent.
+     * @param senderAddress The sender address from which the messages were sent.
+     * @param contents The contents of the messages sent.
+     * @return An array of message IDs for the sent messages.
+     * @throws TriggerProcessException If there is an error in retrieving the message IDs.
+     *
+     * @AIGeneratedComment.
      */
     private String[] getMessageIds(String msdn, String senderAddress, String contents) throws TriggerProcessException
     {
@@ -177,14 +188,17 @@ public class SMSNotificationProcessor extends Notification
 
 
     /**
-     * Processes the response.
+     * Processes the response from a trigger event by updating it with message IDs and
+     * additional information.
      *
-     * @param response the response
-     * @param messageids the messageids
-     * @param items the items
-     * @param msdn the msdn
-     * @param i the i
-     * @return the trigger response
+     * @param response The initial TriggerResponse to be processed.
+     * @param messageids An array of message IDs associated with the response.
+     * @param items An array of DataItems related to the response.
+     * @param msdn The MSISDN associated with the response.
+     * @param i An index or counter used in the processing logic.
+     * @return The updated TriggerResponse after processing.
+     *
+     * @AIGeneratedComment.
      */
     private TriggerResponse processResponse(TriggerResponse response, String[] messageids, DataItem[] items, String msdn, int i)
     {
@@ -217,18 +231,16 @@ public class SMSNotificationProcessor extends Notification
 
 
     /**
-     * Submits the SMS.
-     * 
-     * @param MSISDN the msisdn
-     * @param senderAddr the sender addr
-     * @param message the message
-     * @return the string[]
-     * @throws PDUException the PDU exception
-     * @throws ResponseTimeoutException the response timeout exception
-     * @throws InvalidResponseException the invalid response exception
-     * @throws NegativeResponseException the negative response exception
-     * @throws IOException Signals that an I/O exception has occurred.
-     * @throws InvalidDataEncoding
+     * Submits an SMS message to the network for delivery to the specified MSISDN.
+     *
+     * @param MSISDN The mobile station international subscriber directory number to which
+     *            the SMS is to be sent.
+     * @param senderAddr The address of the sender.
+     * @param message The content of the SMS message.
+     * @return An array of message IDs assigned to the segments of the submitted SMS
+     *         message.
+     *
+     * @AIGeneratedComment.
      */
     private String[] submitSMS(String MSISDN, String senderAddr, String message)
             throws PDUException, ResponseTimeoutException, InvalidResponseException, NegativeResponseException, IOException, InvalidDataEncoding
@@ -316,6 +328,16 @@ public class SMSNotificationProcessor extends Notification
     }
 
 
+    /**
+     * Determines the SMS data encoding for the given string.
+     *
+     * @param string The string for which to determine the SMS data encoding.
+     * @return The determined Alphabet encoding for the SMS data.
+     * @throws InvalidDataEncoding If the string contains characters not supported by any
+     *             SMS data encoding.
+     *
+     * @AIGeneratedComment.
+     */
     private Alphabet getSMSDataEncoding(String string) throws InvalidDataEncoding
     {
         int encoding = GetterUtil.getInteger(event.getCustom4());
@@ -357,11 +379,14 @@ public class SMSNotificationProcessor extends Notification
 
 
     /**
-     * Returns the total segments for text message.
-     * 
-     * @param message the message
-     * @param splitPos the split pos
-     * @return the total segments for text message
+     * Calculates the total number of segments a text message will be split into based on
+     * the given split position.
+     *
+     * @param message The text message as a byte array.
+     * @param splitPos The position in the message to evaluate for segment splitting.
+     * @return The total number of segments the message will be split into.
+     *
+     * @AIGeneratedComment.
      */
     private int getTotalSegmentsForTextMessage(byte[] message, int splitPos)
     {
@@ -374,15 +399,19 @@ public class SMSNotificationProcessor extends Notification
     }
 
 
-    /**
-     * Splits the segments into byte array.
-     * 
-     * @param msg the msg
-     * @param pos the pos
-     * @param totalSegments the total segments
-     * @return the byte[][]
-     */
     // TODO: Tobe removed
+    /**
+     * Splits a byte array message into an array of byte arrays based on the specified
+     * position and total number of segments.
+     *
+     * @param msg The original message as a byte array to be split.
+     * @param pos The position in the byte array from where to start the split.
+     * @param totalSegments The total number of segments to split the message into.
+     * @return A two-dimensional byte array with each sub-array representing a portion of
+     *         the original message.
+     *
+     * @AIGeneratedComment.
+     */
     @SuppressWarnings("unused")
     private byte[][] splitIntoByteArray(byte[] msg, int pos, int totalSegments)
     {
@@ -402,11 +431,16 @@ public class SMSNotificationProcessor extends Notification
 
 
     /**
-     * Converts array to string.
-     * 
-     * @param a the a
-     * @param separator the separator
-     * @return the string
+     * Converts an array of strings into a single string, with each element separated by
+     * the specified separator.
+     *
+     * @param a The array of strings to be joined.
+     * @param separator The string to be used as a separator between elements of the
+     *            array.
+     * @return A single string containing all the elements of the array, separated by the
+     *         specified separator.
+     *
+     * @AIGeneratedComment.
      */
     public String arrayToString(String a[], String separator)
     {
@@ -428,10 +462,12 @@ public class SMSNotificationProcessor extends Notification
     }
 
 
-    /*
-     * Writes the operation history.
-     * 
-     * @see com.alepo.notification.processors.vo.Notification#writeOperationHistory()
+    /**
+     * Writes the operation history data to a persistent storage. This method is typically
+     * used to record the details of operations performed by the system for audit and
+     * troubleshooting purposes.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected void writeOperationHistory()
@@ -457,6 +493,19 @@ public class SMSNotificationProcessor extends Notification
     }
 
 
+    /**
+     * Splits a Unicode message into multiple segments, each not exceeding the maximum
+     * segment size.
+     *
+     * @param aMessage The original message in byte array format to be split.
+     * @param maximumMultipartMessageSegmentSize The maximum allowed size for each message
+     *            segment.
+     * @param numberOfSegments The number of segments to split the message into.
+     * @return A two-dimensional byte array where each sub-array represents a segment of
+     *         the original message.
+     *
+     * @AIGeneratedComment.
+     */
     private byte[][] splitUnicodeMessage(byte[] aMessage, Integer maximumMultipartMessageSegmentSize, int numberOfSegments)
     {
         final byte UDHIE_HEADER_LENGTH = 0x05;

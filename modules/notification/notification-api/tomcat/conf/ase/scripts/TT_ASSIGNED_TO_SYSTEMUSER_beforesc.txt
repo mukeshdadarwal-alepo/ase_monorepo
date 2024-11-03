@@ -8,7 +8,7 @@ import com.alepo.se.crm.reseller.model.Affiliates;
 import com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil;
 import com.alepo.se.extension.model.SystemUserExtended;
 import com.alepo.se.extension.service.SystemUserExtendedLocalServiceUtil;
-
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
@@ -21,9 +21,7 @@ try
     DelegateContext context = DelegateHandlerThreadLocal.getThreadObect().getContext();
     troubleTicket = TroubleTicketsLocalServiceUtil.getTroubleTickets(Long.parseLong(context.getStringValue("troubleTicketIndex")));
     String modifiedValues = context.getKeyparamMap().get("modifiedValues").toString();
-    boolean notificationTTFlag = (modifiedValues.contains("ticketOwner")
-            && context.getOperationCode().equalsIgnoreCase("updateTroubleTicket"))
-            || context.getOperationCode().equalsIgnoreCase("addTroubleTicket");
+    boolean notificationTTFlag = (modifiedValues.contains("ticketOwner") && context.getOperationCode().equalsIgnoreCase("updateTroubleTicket")) || context.getOperationCode().equalsIgnoreCase("addTroubleTicket");
     logger.info(" notificationTTFlag : " + notificationTTFlag);
     if (troubleTicket.getAssignedAffiliateIndex() > 0 && notificationTTFlag)
     {
@@ -36,8 +34,7 @@ try
         if (troubleTicket.getTicketOwner() != null && Long.parseLong(troubleTicket.getTicketOwner()) > 0)
         {
             User user = UserLocalServiceUtil.getUser(Long.parseLong(troubleTicket.getTicketOwner()));
-            SystemUserExtended systemUserExtended = SystemUserExtendedLocalServiceUtil
-                    .getSystemUserExtended(Long.parseLong(troubleTicket.getTicketOwner()));
+            SystemUserExtended systemUserExtended = SystemUserExtendedLocalServiceUtil.getSystemUserExtended(Long.parseLong(troubleTicket.getTicketOwner()));
             keyparamMap.put("affiliateSystemUserId", user.getScreenName());
             keyparamMap.put("TicketOwner", user.getScreenName());
             keyparamMap.put("SystemUserEmailId", user.getEmailAddress());

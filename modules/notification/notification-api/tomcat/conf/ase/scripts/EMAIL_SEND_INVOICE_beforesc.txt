@@ -1,6 +1,6 @@
 import com.alepo.notification.processors.vo.Notification;
 import com.alepo.se.crm.subscriber.model.*;
-com.alepo.se.crm.subscriber.service.*;
+import com.alepo.se.crm.subscriber.service.*;
 import com.liferay.portal.*;
 import com.liferay.portal.kernel.log.*;
 import com.liferay.portal.kernel.dao.orm.*;

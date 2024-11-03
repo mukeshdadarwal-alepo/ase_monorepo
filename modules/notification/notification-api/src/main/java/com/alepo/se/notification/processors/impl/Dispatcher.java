@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 // Home Page: http://members.fortunecity.com/neshkov/dj.html
 // http://www.neshkov.com/dj.html - Check often for new version!
 // Decompiler options: packimports(3)
@@ -36,24 +33,51 @@ import java.util.Map;
 
 // Referenced classes of package com.alepo.notification.processors.impl:
 /**
- * The class Dispatcher dispatches the notifications to the subscriber.
+ * Manages the dispatching of notifications to appropriate handlers.
+ *
+ * This final class is responsible for orchestrating the notification dispatch process,
+ * which includes rate limiting, queuing, and invoking notification handlers. It utilizes
+ * a singleton design pattern to ensure a single point of dispatching within the
+ * application.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 // FailedEventProcessor
 public final class Dispatcher
 {
 
-    /** The _log. */
     private final static Log _log = LogFactoryUtil.getLog(Dispatcher.class);
-    /** The producer. */
     EventProducerIntf producer = ConsumerObjectFactory.getEventProducer();
-    /** The rate limiter map. */
+    /**
+     * A map to hold rate limiters for different notification types.
+     *
+     * This map is used to store and retrieve RateLimiter objects associated with specific
+     * keys, allowing the Dispatcher to rate limit notifications as required.
+     *
+     * @AIGeneratedComment.
+     */
     private final Map<String, RateLimiter> rateLimiterMap = new HashMap<String, RateLimiter>();
-    /** The obj. */
+    /**
+     * The singleton instance of the Dispatcher class.
+     *
+     * This static variable holds the single instance of the Dispatcher that is created
+     * when the class is loaded.
+     *
+     * @AIGeneratedComment.
+     */
     private static Dispatcher obj = new Dispatcher();
 
 
     /**
-     * Instantiates a new dispatcher.
+     * Private constructor for Dispatcher to prevent instantiation from outside the class.
+     *
+     * This constructor is part of the singleton pattern implementation and is meant to be
+     * called only from within the getInstance() method to create a single Dispatcher
+     * instance.
+     *
+     * @AIGeneratedComment.
      */
     private Dispatcher()
     {
@@ -80,9 +104,14 @@ public final class Dispatcher
 
 
     /**
-     * Returns the single instance of dispatcher.
-     * 
-     * @return single instance of Dispatcher
+     * Provides the singleton instance of the Dispatcher class.
+     *
+     * This method ensures that only one instance of the Dispatcher is created and used
+     * throughout the application, following the singleton design pattern.
+     *
+     * @return The single instance of the Dispatcher class.
+     *
+     * @AIGeneratedComment.
      */
     public static Dispatcher getInstance()
     {
@@ -91,10 +120,17 @@ public final class Dispatcher
 
 
     /**
-     * Dispatches the event.
-     * 
-     * @param eventObj the event obj
-     * @return the trigger response
+     * Processes the given TriggerNotificationRequest and dispatches the event.
+     *
+     * This method handles the logic of triggering notifications based on the event
+     * details provided. It may involve rate limiting, notification delivery, and response
+     * tracking.
+     *
+     * @param eventObj The TriggerNotificationRequest object containing event details for
+     *            dispatch.
+     * @return A TriggerResponse indicating the outcome of the dispatch operation.
+     *
+     * @AIGeneratedComment.
      */
     public TriggerResponse dispatchEvent(TriggerNotificationRequest eventObj)
     {
@@ -171,11 +207,14 @@ public final class Dispatcher
 
 
     /**
-     * Returns the notification id.
+     * Retrieves the notification ID from the given NotificationObj and updates the
+     * provided TriggerResponse.
      *
-     * @param notificationObj1 the notification obj1
-     * @param response the response
-     * @return the notification id
+     * @param notificationObj1 The NotificationObj containing the notification details.
+     * @param response The TriggerResponse to be updated with the notification ID.
+     * @return The updated TriggerResponse with the notification ID set.
+     *
+     * @AIGeneratedComment.
      */
     private TriggerResponse getNotificationId(NotificationObj notificationObj1, TriggerResponse response)
     {

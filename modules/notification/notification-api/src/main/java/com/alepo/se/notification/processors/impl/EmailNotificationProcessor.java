@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.notification.processors.impl;
 
 import com.alepo.notification.processors.vo.Notification;
@@ -8,9 +5,12 @@ import com.alepo.notification.processors.vo.TriggerResponse;
 import com.alepo.se.administrator.model.OperationsEvent;
 import com.alepo.se.notification.exception.custom.TriggerProcessException;
 import com.alepo.se.workflow.helper.DynamicQueryHelper;
+import com.liferay.mail.kernel.model.FileAttachment;
 import com.liferay.mail.kernel.model.MailMessage;
 import com.liferay.petra.mail.MailEngine;
 import com.liferay.petra.mail.MailEngineException;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -27,37 +27,42 @@ import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class EmailNotificationProcessor extends a Notification class to create and send
- * the email notifications.
+ * Handles the processing of email notifications.
+ *
+ * This class extends the Notification class to provide functionality specific to email
+ * notifications, such as preparing and sending emails based on triggers and events.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = Notification.class)
 public class EmailNotificationProcessor extends Notification
 {
 
-    /** The Constant BCC. */
     private static final String BCC = "BCC";
-    /** The Constant CC. */
     private static final String CC = "CC";
-    /** The send status. */
     private String sendStatus;
-    /** The bcc adresses. */
     List<InternetAddress> bccAdresses = new ArrayList<InternetAddress>();
-    /** The cc adresses. */
     List<InternetAddress> ccAdresses = new ArrayList<InternetAddress>();
-    /** The adresses. */
     List<InternetAddress> adresses = new ArrayList<InternetAddress>();
-    /** The subject. */
     String subject;
-    /** The email from. */
     private InternetAddress emailFrom;
+    /** Email Notification Logger */
+    protected static final Log logger = LogFactoryUtil.getLog(EmailNotificationProcessor.class);
 
 
-    /*
-     * Processes the email trigger response.
-     * 
-     * @see com.alepo.notification.processors.vo.Notification#process()
+    /**
+     * Processes the trigger and returns a response. This method contains the logic to
+     * process a trigger event in the system, which may involve sending notifications,
+     * updating records, or other actions. It returns a TriggerResponse indicating the
+     * outcome of the process.
+     *
+     * @return The TriggerResponse indicating the result of the processing.
+     * @throws TriggerProcessException If an error occurs during the trigger processing.
+     *
+     * @AIGeneratedComment.
      */
     public TriggerResponse process() throws TriggerProcessException
     {
@@ -110,9 +115,14 @@ public class EmailNotificationProcessor extends Notification
 
 
     /**
-     * Processes the custom1 mail message.
+     * Processes the custom1 category of a MailMessage. This method handles specific
+     * actions or transformations needed for the custom1 category within the provided
+     * MailMessage object.
      *
-     * @param mailMessage the mail message
+     * @param mailMessage The MailMessage object containing the custom1 category to be
+     *            processed.
+     *
+     * @AIGeneratedComment.
      */
     private void processCustom1(MailMessage mailMessage)
     {
@@ -145,9 +155,13 @@ public class EmailNotificationProcessor extends Notification
 
 
     /**
-     * Processes the extra variable.
+     * Processes additional variables and applies necessary actions. This method takes a
+     * list of extra variables and processes each one, possibly updating state or
+     * performing other actions based on the variable content.
      *
-     * @param extraVariables the extra variables
+     * @param extraVariables A list of extra variables to be processed.
+     *
+     * @AIGeneratedComment.
      */
     private void processExtraVariable(List<String> extraVariables)
     {
@@ -173,16 +187,39 @@ public class EmailNotificationProcessor extends Notification
 
 
     /**
-     * Returns the mail attachment.
+     * Retrieves a MailMessage with attachments based on the provided variable list. This
+     * method processes the list of variable names and attaches the corresponding content
+     * to the MailMessage object.
      *
-     * @param varList the var list
-     * @param mailMessage the mail message
-     * @return the mailattachemeht
+     * @param varList The list of variable names to process for attachments.
+     * @param mailMessage The MailMessage object to which attachments will be added.
+     * @return The MailMessage object with attachments.
+     *
+     * @AIGeneratedComment.
      */
     private MailMessage getMailattachemeht(List<String> varList, MailMessage mailMessage)
     {
+        /**
+         * Initializes a StringBuilder for logging custom2 variables. This StringBuilder
+         * is used to accumulate log entries for custom2 variables for further processing
+         * or output.
+         *
+         * @AIGeneratedComment.
+         */
         StringBuilder logCustomVar = new StringBuilder("custom2 variables: ");
+        /**
+         * A StringBuilder instance for constructing log messages related to attachment
+         * file paths.
+         *
+         * @AIGeneratedComment.
+         */
         StringBuilder logAttachment = new StringBuilder("attachment file path is ");
+        /**
+         * A StringBuilder instance for constructing log messages related to the first
+         * attachment's file path.
+         *
+         * @AIGeneratedComment.
+         */
         StringBuilder logAttachment1 = new StringBuilder("attachment file path is ");
         StringBuffer sysPath = new StringBuffer();
         MailMessage newMailMessage = mailMessage;
@@ -225,12 +262,17 @@ public class EmailNotificationProcessor extends Notification
 
 
     /**
-     * Processes the response.
+     * Processes the response from an email trigger. This method takes the initial
+     * response from an email sending operation and processes it further based on the
+     * MailMessage details, potentially throwing a TriggerProcessException.
      *
-     * @param response the response
-     * @param mailMessage the mail message
-     * @return the trigger response
-     * @throws TriggerProcessException the trigger process exception
+     * @param response The initial TriggerResponse from the email operation.
+     * @param mailMessage The MailMessage object with details of the email sent.
+     * @return The processed TriggerResponse after applying additional logic.
+     * @throws TriggerProcessException if there is an error during the processing of the
+     *             response.
+     *
+     * @AIGeneratedComment.
      */
     private TriggerResponse processResponse(TriggerResponse response, MailMessage mailMessage) throws TriggerProcessException
     {
@@ -244,7 +286,7 @@ public class EmailNotificationProcessor extends Notification
         buff.append("{Email CC: ").append(Arrays.toString(mailMessage.getCC())).append(endLine);
         buff.append("{Email Bcc: ").append(Arrays.toString(mailMessage.getBCC())).append(endLine);
         buff.append("{EMail Subject: ").append(mailMessage.getSubject()).append(endLine);
-        buff.append("{Attachment: ").append(Arrays.toString(mailMessage.getFileAttachments().toArray())).append(endLine);
+        buff.append("{Attachment: ").append(getAttachedFilePaths(mailMessage)).append(endLine);
         buff.append("{EMail body: ").append(mailMessage.getBody()).append(endLine);
         buff.append(separator);
         logger.info(buff.toString());
@@ -265,11 +307,41 @@ public class EmailNotificationProcessor extends Notification
 
 
     /**
-     * Returns the attached file.
+     * Retrieves a string representation of all file paths attached to the given
+     * MailMessage. This method processes the MailMessage object to extract all the file
+     * paths of attachments for logging or other purposes.
      *
-     * @param mailMessage the mail message
-     * @param path the path
-     * @return the mail message
+     * @param mailMessage The MailMessage object containing the attachments.
+     * @return A string containing the concatenated file paths of all attachments.
+     *
+     * @AIGeneratedComment.
+     */
+    private String getAttachedFilePaths(MailMessage mailMessage)
+    {
+        List<FileAttachment> fileAttachments = mailMessage.getFileAttachments();
+        /**
+         * A list to store file paths of attachments that will be included in the email.
+         *
+         * @AIGeneratedComment.
+         */
+        List<String> attachedFilePaths = new ArrayList<String>();
+        for (FileAttachment fileAttachment : fileAttachments)
+        {
+            attachedFilePaths.add(fileAttachment.getFile().toString());
+        }
+        return Arrays.toString(attachedFilePaths.toArray());
+    }
+
+
+    /**
+     * Attaches a file to the MailMessage object based on the provided file path. It
+     * modifies the MailMessage to include the attachment for sending.
+     *
+     * @param mailMessage The MailMessage object to attach the file to.
+     * @param path The file system path to the file to be attached.
+     * @return The MailMessage object with the attached file.
+     *
+     * @AIGeneratedComment.
      */
     public MailMessage attachedFile(MailMessage mailMessage, String path)
     {
@@ -279,10 +351,13 @@ public class EmailNotificationProcessor extends Notification
 
 
     /**
-     * Returns the prefix.
-     * 
-     * @param str the str
-     * @return the pre fix
+     * Extracts the prefix from the provided string. This method is used to obtain the
+     * prefix used in email templates or other string identifiers.
+     *
+     * @param str The string from which to extract the prefix.
+     * @return The extracted prefix.
+     *
+     * @AIGeneratedComment.
      */
     public String getPreFix(String str)
     {
@@ -297,14 +372,14 @@ public class EmailNotificationProcessor extends Notification
 
 
     /**
-     * Sends the email.
-     * 
-     * @param mailMessage the mail message
-     * @return true, if successful
-     */
-    /*
-     * public String getPathVariable(String str) { return str.replaceAll("\\$(.+?)\\$",
-     * ""); }
+     * Sends an email using the details provided in the MailMessage object. It attempts to
+     * send the email and returns a boolean indicating the success of the operation.
+     *
+     * @param mailMessage The MailMessage object containing the email content and
+     *            configuration.
+     * @return True if the email was sent successfully, false otherwise.
+     *
+     * @AIGeneratedComment.
      */
     private boolean sendEmail(MailMessage mailMessage)
     {
@@ -321,11 +396,17 @@ public class EmailNotificationProcessor extends Notification
 
 
     /**
-     * Adds the address.
-     * 
-     * @param address the address
-     * @param varName the var name
-     * @param addressList the address list
+     * Adds an email address to the specified list of InternetAddress objects. It takes
+     * the raw email address, converts it to an InternetAddress object, and adds it to the
+     * provided list.
+     *
+     * @param address The email address to add.
+     * @param varName The variable name associated with the email address, used for
+     *            logging.
+     * @param addressList The list of InternetAddress objects to which the address will be
+     *            added.
+     *
+     * @AIGeneratedComment.
      */
     private void addAddress(String address, String varName, List<InternetAddress> addressList)
     {
@@ -341,10 +422,14 @@ public class EmailNotificationProcessor extends Notification
     }
 
 
-    /*
-     * Writes the operation history.
-     * 
-     * @see com.alepo.notification.processors.vo.Notification#writeOperationHistory()
+    /**
+     * Records the operation history for email transactions. This method is responsible
+     * for logging the details of email operations and may throw a RuntimeException if it
+     * encounters issues during the process.
+     *
+     * @throws RuntimeException if there is an error while writing the operation history.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     protected void writeOperationHistory() throws RuntimeException

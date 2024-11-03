@@ -1,4 +1,4 @@
-import com.alepo.product.directdebit.DirectDebitService;
+import com.alepo.se.crm.pg.directdebit.DirectDebitService;
 try
 {
 	DirectDebitService.getInstance().startDebitProcess();

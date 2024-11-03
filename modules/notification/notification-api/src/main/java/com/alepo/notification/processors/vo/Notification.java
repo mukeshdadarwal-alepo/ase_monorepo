@@ -1,18 +1,15 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.notification.processors.vo;
 
 import com.alepo.se.administrator.model.OperationsEvent;
 import com.alepo.se.administrator.model.OperationsHistory;
 import com.alepo.se.administrator.service.OperationsHistoryLocalServiceUtil;
+import com.alepo.se.administrator.utils.CommonUtils;
 import com.alepo.se.notification.exception.custom.TriggerProcessException;
 import com.alepo.se.notification.hooks.beanshell.GroovyShellExecutor;
 import com.alepo.se.notification.hooks.beanshell.ScriptingExecutor;
 import com.alepo.se.notification.model.Event;
 import com.alepo.se.notification.model.EventType;
 import com.alepo.se.notification.model.EventVariables;
-import com.alepo.se.notification.processors.impl.EmailNotificationProcessor;
 import com.alepo.se.notification.service.EventVariablesLocalServiceUtil;
 import com.alepo.se.workflow.helper.DynamicQueryHelper;
 import com.alepo.se.workflow.helper.MDCHelper;
@@ -29,6 +26,8 @@ import com.liferay.portal.kernel.util.PropsUtil;
 
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
+import java.net.InetAddress;
+import java.net.UnknownHostException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
@@ -41,35 +40,52 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import aQute.bnd.annotation.ProviderType;
-
-
 // Referenced classes of package com.alepo.notification.processors.vo:
-/**
- * The class Notification is used to manage and send the notifications to the subscriber.
- */
+
+
 // TriggerResponse, TriggerRequest, DataItem
+/**
+ * Abstract base class for creating notifications. This class provides the foundational
+ * structure for notification objects and is intended to be subclassed with specific
+ * notification logic and behavior.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @ProviderType
 public abstract class Notification
 {
 
-    /** The request. */
     protected TriggerRequest request;
-    /** The notification id. */
     protected long notificationId;
-    /** The event. */
     protected Event event;
-    /** The event type. */
     protected EventType eventType;
-    /** The result map. */
+    /**
+     * A map to store results with case-insensitive string keys. The map is sorted and
+     * allows protected access to derived classes for storing and retrieving operation
+     * results in a case-insensitive manner.
+     *
+     * @AIGeneratedComment.
+     */
     protected Map<String, Object> resultMap = new TreeMap<String, Object>(String.CASE_INSENSITIVE_ORDER);
-    /** The data items map. */
+    /**
+     * A map to hold data items with case-insensitive string keys. This structure is used
+     * to store various data items in a sorted order, which can be retrieved without
+     * considering the case of the key.
+     *
+     * @AIGeneratedComment.
+     */
     private Map<String, Object> dataItemsMap = new TreeMap<String, Object>(String.CASE_INSENSITIVE_ORDER);
     /** The _log. */
-    protected static final Log logger = LogFactoryUtil.getLog(EmailNotificationProcessor.class);
+    protected static final Log logger = LogFactoryUtil.getLog(Notification.class);
 
 
     /**
-     * Instantiates a new notification.
+     * Constructor for Notification class. Initializes any necessary data structures or
+     * state required for notification operations.
+     *
+     * @AIGeneratedComment.
      */
     public Notification()
     {
@@ -77,16 +93,25 @@ public abstract class Notification
 
 
     /**
-     * Processes the response.
-     * 
-     * @return the trigger response
-     * @throws TriggerProcessException the trigger process exception
+     * Abstract method to process the current trigger. Implementations of this method
+     * should handle the logic for processing the trigger and return an appropriate
+     * response. It throws a TriggerProcessException if the processing cannot be
+     * completed.
+     *
+     * @return TriggerResponse indicating the outcome of the trigger processing.
+     * @throws TriggerProcessException if the trigger cannot be processed successfully.
+     *
+     * @AIGeneratedComment.
      */
     protected abstract TriggerResponse process() throws TriggerProcessException;
 
 
     /**
-     * Writes the operation history.
+     * Records the history of operations performed by the current process. This method
+     * should be implemented to capture operation details such as timestamps, operation
+     * types, and user information for audit purposes.
+     *
+     * @AIGeneratedComment.
      */
     protected void writeOperationHistory()
     {
@@ -95,21 +120,19 @@ public abstract class Notification
 
 
     /**
-     * Writes the notification operation history.
+     * Records an operation history entry for a notification event.
      *
-     * @param eventIndex the event index
-     * @param emailDesc the email desc
-     * @param sendStatus the send status
-     * @throws SystemException the system exception
-     * @throws PortalException the portal exception
-     * @throws ClassNotFoundException the class not found exception
-     * @throws IllegalAccessException the illegal access exception
-     * @throws InvocationTargetException the invocation target exception
-     * @throws NoSuchMethodException the no such method exception
-     * @throws IllegalArgumentException the illegal argument exception
+     * @param eventIndex The index of the event for which the operation history is to be
+     *            recorded.
+     * @param emailDesc The description of the email notification.
+     * @param sendStatus The status of the email sending operation.
+     * @throws SystemException If a system-level error occurs.
+     * @throws PortalException If a portal-specific error occurs.
+     *
+     * @AIGeneratedComment.
      */
-    protected void writeNotificationOperationHistory(long eventIndex, String emailDesc, String sendStatus)
-            throws SystemException, PortalException, ClassNotFoundException, IllegalAccessException, InvocationTargetException, NoSuchMethodException
+    protected void writeNotificationOperationHistory(long eventIndex, String emailDesc, String sendStatus) throws SystemException, PortalException,
+            ClassNotFoundException, IllegalAccessException, InvocationTargetException, NoSuchMethodException, UnknownHostException
     {
         String caller = "admin";
         if (resultMap.containsKey("INITIATOR"))
@@ -155,17 +178,23 @@ public abstract class Notification
         operationsHistory.setSource("Notification F/W");
         operationsHistory.setOperatorID(caller);
         operationsHistory.setChannelId(caller);
+        operationsHistory.setSourceIp(CommonUtils.getInstance().convertStringIntoInt(InetAddress.getLocalHost().getHostAddress()));
         operationsHistory.setInstanceId(MDCHelper.getInstanceId());
+        operationsHistory.setTransactionID(MDCHelper.get("RequestId"));
         logger.debug("operationsHistory:" + operationsHistory);
         OperationsHistoryLocalServiceUtil.addOperationsHistory(operationsHistory);
     }
 
 
     /**
-     * Processes the event.
-     * 
-     * @return the trigger response
-     * @throws TriggerProcessException the trigger process exception
+     * Processes the event and produces a response based on the event type and data. This
+     * method encapsulates the business logic for handling different types of events.
+     *
+     * @return TriggerResponse The response generated after processing the event.
+     * @throws TriggerProcessException If any exception occurs during the event
+     *             processing.
+     *
+     * @AIGeneratedComment.
      */
     @SuppressWarnings("unchecked")
     public TriggerResponse processEvent() throws TriggerProcessException
@@ -212,7 +241,10 @@ public abstract class Notification
 
 
     /**
-     * Populates the data item map.
+     * Populates the data item map with information extracted from the event. This map is
+     * intended for internal use to organize data items related to the event.
+     *
+     * @AIGeneratedComment.
      */
     private void populateDataItemMap()
     {
@@ -227,7 +259,10 @@ public abstract class Notification
 
 
     /**
-     * Populates the result map.
+     * Populates the result map with data computed during the event processing. This map
+     * is used to store the outcomes of the event handling logic.
+     *
+     * @AIGeneratedComment.
      */
     private void populateResultMap()
     {
@@ -248,9 +283,11 @@ public abstract class Notification
 
 
     /**
-     * Returns the event.
-     * 
-     * @return the event
+     * Retrieves the event associated with this instance.
+     *
+     * @return The Event object representing the current event.
+     *
+     * @AIGeneratedComment.
      */
     public Event getEvent()
     {
@@ -259,9 +296,11 @@ public abstract class Notification
 
 
     /**
-     * Sets the event.
-     * 
-     * @param event the new event
+     * Sets the event to the current instance.
+     *
+     * @param event The Event object to be set.
+     *
+     * @AIGeneratedComment.
      */
     public void setEvent(Event event)
     {
@@ -270,9 +309,11 @@ public abstract class Notification
 
 
     /**
-     * Returns the request.
-     * 
-     * @return the request
+     * Retrieves the TriggerRequest associated with this instance.
+     *
+     * @return The TriggerRequest object containing information about the trigger.
+     *
+     * @AIGeneratedComment.
      */
     public TriggerRequest getRequest()
     {
@@ -281,9 +322,11 @@ public abstract class Notification
 
 
     /**
-     * Sets the request.
-     * 
-     * @param request the new request
+     * Assigns the TriggerRequest object to this instance.
+     *
+     * @param request The TriggerRequest object containing information about the trigger.
+     *
+     * @AIGeneratedComment.
      */
     public void setRequest(TriggerRequest request)
     {
@@ -292,9 +335,11 @@ public abstract class Notification
 
 
     /**
-     * Sets the event type.
-     * 
-     * @param eventType the new event type
+     * Sets the type of the current event.
+     *
+     * @param eventType The EventType enum to set as the type of the event.
+     *
+     * @AIGeneratedComment.
      */
     public void setEventType(EventType eventType)
     {
@@ -303,9 +348,11 @@ public abstract class Notification
 
 
     /**
-     * Returns the event type.
-     * 
-     * @return the event type
+     * Retrieves the type of the current event.
+     *
+     * @return The EventType enum representing the type of the event.
+     *
+     * @AIGeneratedComment.
      */
     public EventType getEventType()
     {
@@ -314,9 +361,11 @@ public abstract class Notification
 
 
     /**
-     * Sets the notification id.
-     * 
-     * @param notificationId the new notification id
+     * Sets the notification ID for the current instance.
+     *
+     * @param notificationId The notification ID to be set.
+     *
+     * @AIGeneratedComment.
      */
     public void setNotificationId(long notificationId)
     {
@@ -325,9 +374,11 @@ public abstract class Notification
 
 
     /**
-     * Returns the notification id.
-     * 
-     * @return the notification id
+     * Retrieves the notification ID of the current instance.
+     *
+     * @return The notification ID as a long value.
+     *
+     * @AIGeneratedComment.
      */
     public long getNotificationId()
     {
@@ -336,9 +387,11 @@ public abstract class Notification
 
 
     /**
-     * Parses the contents.
-     * 
-     * @return the string
+     * Parses the contents of a predefined string source and returns the processed result.
+     *
+     * @return The parsed and processed string content from a predefined source.
+     *
+     * @AIGeneratedComment.
      */
     protected String parseContents()
     {
@@ -347,10 +400,12 @@ public abstract class Notification
 
 
     /**
-     * Parses the contents.
-     * 
-     * @param parseContents the parse contents
-     * @return the string
+     * Parses the contents of a string and returns the processed result.
+     *
+     * @param parseContents The string content to parse.
+     * @return The parsed and processed string content.
+     *
+     * @AIGeneratedComment.
      */
     protected String parseContents(String parseContents)
     {
@@ -389,15 +444,22 @@ public abstract class Notification
 
 
     /**
-     * Populates the entity variable in result map.
-     * 
-     * @param varList the var list
+     * Populates the result map with entity variables derived from the provided list of
+     * variable names.
+     *
+     * @param varList The list of variable names to use for populating entity variables in
+     *            the result map.
+     *
+     * @AIGeneratedComment.
      */
     private void populateEntityVariablesInResultMap(List<String> varList)
     {
         try
         {
             logger.debug("result map contains [userIndex], trying to fetch entity data");
+            // Initializes a TreeSet with case-insensitive order for storing unique entity
+            // names.
+            // @AIGeneratedComment.
             Set<String> entities = new TreeSet<String>(String.CASE_INSENSITIVE_ORDER);
             for (String var : varList)
             {
@@ -424,9 +486,12 @@ public abstract class Notification
 
 
     /**
-     * Fetches the entity data.
-     * 
-     * @param entities the entities
+     * Fetches data for all entities specified in the set and populates them with relevant
+     * data.
+     *
+     * @param entities The set of entity names for which data is to be fetched.
+     *
+     * @AIGeneratedComment.
      */
     private void fetchEntityData(Set<String> entities)
     {
@@ -445,8 +510,10 @@ public abstract class Notification
             fetchEntityData(entities, "Services", "ServiceIndex", "com.alepo.se.crm.pc.model.Services");
             fetchEntityData(entities, "TroubleTickets", "troubleTicketIndex", "com.alepo.se.crm.tt.model.TroubleTickets");
             // TODO: CRM: Following is not yet handled
-            // fetchEntityData(entities, "SystemUser", "SystemUserIndex", "com.alepo.se.extension.model.SystemUserExtended");
-            // fetchEntityData(entities, "Agent", "AgentIndex", "com.alepo.se.extension.model.SystemUserExtended");
+            // fetchEntityData(entities, "SystemUser", "SystemUserIndex",
+            // "com.alepo.se.extension.model.SystemUserExtended");
+            // fetchEntityData(entities, "Agent", "AgentIndex",
+            // "com.alepo.se.extension.model.SystemUserExtended");
         }
         catch (ClassNotFoundException e)
         {
@@ -455,6 +522,18 @@ public abstract class Notification
     }
 
 
+    /**
+     * Fetches data for a specific entity and updates the entities set with the retrieved
+     * data.
+     *
+     * @param entities The set of entity names to be updated with fetched data.
+     * @param entityName The name of the entity to fetch data for.
+     * @param userEntityPrimaryKey The primary key of the user entity to use in data
+     *            retrieval.
+     * @param className The class name of the entity for type matching.
+     *
+     * @AIGeneratedComment.
+     */
     private void fetchEntityData(Set<String> entities, String entityName, String userEntityPrimaryKey, String className)
     {
         if (entities.contains(entityName) && (className == null || getResultMap().containsKey(userEntityPrimaryKey)))
@@ -474,10 +553,13 @@ public abstract class Notification
 
 
     /**
-     * Populates the object data.
-     * 
-     * @param entityName the entity name
-     * @param objectByColumnFilter the object by column filter
+     * Populates the object data for a given entity name using the provided filter object.
+     *
+     * @param entityName The name of the entity for which data is to be populated.
+     * @param objectByColumnFilter The filter object used to specify which columns to
+     *            populate.
+     *
+     * @AIGeneratedComment.
      */
     private void populateObjectData(String entityName, Object objectByColumnFilter)
     {
@@ -497,10 +579,13 @@ public abstract class Notification
 
 
     /**
-     * Returns the event variable.
-     * 
-     * @param variableName the variable name
-     * @return the variable
+     * Retrieves an EventVariables object based on the provided variable name.
+     *
+     * @param variableName The name of the variable to retrieve.
+     * @return The EventVariables object associated with the specified name, or null if
+     *         not found.
+     *
+     * @AIGeneratedComment.
      */
     protected EventVariables getVariable(String variableName)
     {
@@ -518,13 +603,21 @@ public abstract class Notification
 
 
     /**
-     * Extracts the variable.
-     * 
-     * @param contents the contents
-     * @return the list
+     * Extracts variable names from the given content.
+     *
+     * @param contents The string content from which variable names are to be extracted.
+     * @return A list of extracted variable names.
+     *
+     * @AIGeneratedComment.
      */
     protected List<String> extractVariables(String contents)
     {
+        /**
+         * Initializes a list to hold variable names. This list is used to store the names
+         * of variables that may be used later in the script.
+         *
+         * @AIGeneratedComment.
+         */
         List<String> variables = new ArrayList<String>();
         Pattern pattern = Pattern.compile("\\[(.*?)\\]");
         for (Matcher m = pattern.matcher(contents); m.find(); variables.add(m.group(1)));
@@ -533,10 +626,13 @@ public abstract class Notification
 
 
     /**
-     * Executes the event.
-     * 
-     * @param script the contents
-     * @return the object
+     * Executes the given script with the specified prefix.
+     *
+     * @param prefix The prefix to be used for variable names within the script.
+     * @param script The script code to be executed.
+     * @return The result of the script execution, which could be any type of object.
+     *
+     * @AIGeneratedComment.
      */
     public Object execute(String prefix, String script)
     {
@@ -557,9 +653,12 @@ public abstract class Notification
 
 
     /**
-     * Sets the result map.
-     * 
-     * @param resultMap the result map
+     * Sets the map containing the results of script execution.
+     *
+     * @param resultMap A map with keys as strings representing the result item names and
+     *            values as the corresponding result items to be stored.
+     *
+     * @AIGeneratedComment.
      */
     public void setResultMap(Map<String, Object> resultMap)
     {
@@ -568,9 +667,12 @@ public abstract class Notification
 
 
     /**
-     * Returns the result map.
-     * 
-     * @return the result map
+     * Retrieves the map containing the results of script execution.
+     *
+     * @return A map where each key is a string representing the result item's name, and
+     *         the value is the result item itself as an Object.
+     *
+     * @AIGeneratedComment.
      */
     public Map<String, Object> getResultMap()
     {
@@ -579,15 +681,23 @@ public abstract class Notification
 
 
     /**
-     * Parses the variable.
-     * 
-     * @param contents the contents
-     * @return the string
+     * Parses the given content to extract a variable name.
+     *
+     * @param contents The string content from which the variable name is to be extracted.
+     * @return The extracted variable name as a string.
+     *
+     * @AIGeneratedComment.
      */
     protected String parseVariable(String contents)
     {
-        String returnContent = "";
+        /**
+         * Initializes a list to hold variable names. This list is used to store the names
+         * of variables that may be used later in the script.
+         *
+         * @AIGeneratedComment.
+         */
         List<String> variables = new ArrayList<String>();
+        String returnContent = "";
         Pattern pattern = Pattern.compile("\\[(.*?)\\]");
         for (Matcher m = pattern.matcher(contents); m.find(); variables.add(m.group(1)));
         if (variables.size() == 1)
@@ -599,6 +709,13 @@ public abstract class Notification
             }
             else
             {
+                /**
+                 * Initializes a set to store entity names in a case-insensitive order.
+                 * This ensures that entity names can be compared without considering
+                 * their case.
+                 *
+                 * @AIGeneratedComment.
+                 */
                 Set<String> entities = new TreeSet<String>(String.CASE_INSENSITIVE_ORDER);
                 if (variable.contains("."))
                 {
@@ -632,9 +749,12 @@ public abstract class Notification
 
 
     /**
-     * Sets the data item map.
-     * 
-     * @param dataItemsMap the data items map
+     * Sets the map containing data items.
+     *
+     * @param dataItemsMap A map with keys as strings representing the data item names and
+     *            values as the corresponding data items to be stored.
+     *
+     * @AIGeneratedComment.
      */
     public void setDataItemsMap(Map<String, Object> dataItemsMap)
     {
@@ -643,9 +763,12 @@ public abstract class Notification
 
 
     /**
-     * Returns the data item map.
-     * 
-     * @return the data items map
+     * Retrieves a map containing data items.
+     *
+     * @return A map where each key is a string representing the data item's name, and the
+     *         value is the data item itself as an Object.
+     *
+     * @AIGeneratedComment.
      */
     public Map<String, Object> getDataItemsMap()
     {

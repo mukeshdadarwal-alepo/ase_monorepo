@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.notification.processors.factory;
 
 import com.liferay.petra.string.StringPool;
@@ -15,26 +12,28 @@ import org.apache.commons.lang.StringUtils;
 
 
 /**
- * The class NotificationMessageListener receives notification message events. The class
- * that is interested in processing a notification message event implements this interface
- * and the object created with that class is registered with a component using the
- * component's <code>addNotificationMessageListener<code> method. When the notification
- * message event occurs, that object's appropriate method is invoked.
- * 
- * @see NotificationMessageEvent
+ * Listens for incoming notification messages and handles them.
+ *
+ * This class implements the MessageListener interface and defines the behavior for
+ * receiving messages. It is typically used in messaging systems where it acts upon
+ * messages as they arrive.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class NotificationMessageListener implements MessageListener
 {
 
-    /** The _log. */
     private static Log _log = LogFactoryUtil.getLog(NotificationMessageListener.class);
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.liferay.portal.kernel.messaging.MessageListener#receive(com.liferay.
-     * portal. kernel.messaging.Message)
+    /**
+     * Processes the received message and performs the necessary action.
+     *
+     * @param message The message object that contains the data to be processed.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public void receive(Message message)

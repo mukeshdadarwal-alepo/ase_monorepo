@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 // Home Page: http://members.fortunecity.com/neshkov/dj.html
 // http://www.neshkov.com/dj.html - Check often for new version!
 // Decompiler options: packimports(3)
@@ -20,23 +17,38 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The class CustomNotificationProcessor extends notification class to create custom
- * notifications.
+ * CustomNotificationProcessor class extends the Notification class to provide specialized
+ * processing for notification triggers.
+ *
+ * This class is designed to handle specific business logic associated with the processing
+ * of notification triggers. It may include methods for handling various types of
+ * notifications and their corresponding triggers, and it extends the base Notification
+ * class to reuse and enhance its functionality.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = Notification.class)
 public class CustomNotificationProcessor extends Notification
 {
 
-    /** The Constant STATUS_MESSAGE. */
     private static final String STATUS_MESSAGE = "statusMessage";
-    /** The Constant RESPONSEDATAITEMS. */
     private static final String RESPONSEDATAITEMS = "RESPONSEDATAITEMS";
 
 
-    /*
-     * Processes the trigger notification response.
-     * 
-     * @see com.alepo.notification.processors.vo.Notification#process()
+    /**
+     * Initiates the processing of triggers for notifications.
+     *
+     * This method is the entry point for processing triggers in the
+     * CustomNotificationProcessor. It handles the overall workflow, which may include
+     * retrieving data, applying business rules, and generating TriggerResponse objects.
+     * If processing fails, a TriggerProcessException is thrown.
+     *
+     * @return A TriggerResponse object containing the results of the processing.
+     * @throws TriggerProcessException If an error occurs during the trigger processing.
+     *
+     * @AIGeneratedComment.
      */
     public TriggerResponse process() throws TriggerProcessException
     {
@@ -84,11 +96,19 @@ public class CustomNotificationProcessor extends Notification
 
 
     /**
-     * Processes the result map.
-     * 
-     * @param response the response
-     * @param resultMap the result map
-     * @return the trigger response
+     * Processes a given result map and updates the provided TriggerResponse accordingly.
+     *
+     * This method takes a TriggerResponse object and a map of results, then applies
+     * business logic to update the response based on the contents of the result map. It
+     * is intended for internal use within the CustomNotificationProcessor class.
+     *
+     * @param response The initial TriggerResponse to be updated.
+     * @param resultMap The map containing results that will be used to update the
+     *            response.
+     * @return An updated TriggerResponse object reflecting changes made according to the
+     *         result map.
+     *
+     * @AIGeneratedComment.
      */
     @SuppressWarnings("unchecked")
     private TriggerResponse processResultMap(TriggerResponse response, Map<String, Object> resultMap)

@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 // Home Page: http://members.fortunecity.com/neshkov/dj.html
 // http://www.neshkov.com/dj.html - Check often for new version!
 // Decompiler options: packimports(3)
@@ -27,40 +24,55 @@ import java.util.List;
 
 
 /**
- * The Class FailedEventProcessor is used to process the failed events and retry a failed
- * event, if occurred using the retry mechanism.
+ * The FailedEventProcessor class manages the processing of failed events in a separate
+ * thread.
+ *
+ * This class extends the Thread class, allowing it to run concurrently and handle the
+ * retry logic for events that failed to process correctly. It encapsulates the
+ * functionality for managing and processing these events, ensuring they are either
+ * processed successfully or logged for further investigation.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public final class FailedEventProcessor extends Thread
 {
 
-    /** The failed events. */
+    /**
+     * Maintains a list of failed event notifications that require processing. This static
+     * field acts as a buffer for events that were not processed successfully and need to
+     * be retried or handled accordingly.
+     *
+     * @AIGeneratedComment.
+     */
     private static List<TriggerNotificationRequest> failedEvents = new ArrayList<>();
-    /** The retry time out. */
     private static long retryTimeOut;
-    /** The max retry. */
     private static int maxRetry;
-    /** The start. */
     private static int start;
-    /** The retrymin. */
     private static int retrymin;
-    /** The _log. */
     private static Log _log = LogFactoryUtil.getLog(FailedEventProcessor.class);
-    /** The instance. */
     private static FailedEventProcessor instance;
 
 
     /**
-     * Instantiates a new failed event processor.
+     * Private constructor for the FailedEventProcessor class. This constructor prevents
+     * direct instantiation from outside the class, ensuring that the class is only
+     * created through the provided factory methods or internally.
+     *
+     * @AIGeneratedComment.
      */
     private FailedEventProcessor()
     {
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see java.lang.Thread#run()
+    /**
+     * The entry point for the thread execution. This method contains the logic that is
+     * executed when the thread starts, which typically includes the main processing loop
+     * for event handling.
+     *
+     * @AIGeneratedComment.
      */
     public void run()
     {
@@ -69,7 +81,10 @@ public final class FailedEventProcessor extends Thread
 
 
     /**
-     * Starts the processing.
+     * Initiates the processing of events. This static method starts the event processing
+     * loop, handling any setup required before events can be processed.
+     *
+     * @AIGeneratedComment.
      */
     public static void startProcessing()
     {
@@ -88,11 +103,21 @@ public final class FailedEventProcessor extends Thread
 
 
     /**
-     * Processes the failed events.
+     * Iterates over the collection of failed events and processes them. This static
+     * method is a part of the event handling system and is responsible for managing the
+     * retry logic for events that did not process successfully.
+     *
+     * @AIGeneratedComment.
      */
     public static void processFailedEvents()
     {
         EventProducerIntf producer = ConsumerObjectFactory.getEventProducer();
+        /**
+         * Initializes a new StringBuilder instance with default capacity. This instance
+         * is used to construct strings through append operations.
+         *
+         * @AIGeneratedComment.
+         */
         StringBuilder builder = new StringBuilder();
         try
         {
@@ -145,13 +170,22 @@ public final class FailedEventProcessor extends Thread
 
 
     /**
-     * Processes the failed event.
+     * Processes a failed event by notifying the given event producer. This method is
+     * intended to be called when an event cannot be processed successfully.
      *
-     * @param producer the producer
+     * @param producer The event producer interface to notify about the failure.
+     *
+     * @AIGeneratedComment.
      */
     private static void processFailEvent(EventProducerIntf producer)
     {
         Date currentDate = new Date();
+        /**
+         * Initializes a new StringBuilder instance with default capacity. This instance
+         * is used to construct strings through append operations.
+         *
+         * @AIGeneratedComment.
+         */
         StringBuilder builder = new StringBuilder();
         Iterator i$ = failedEvents.iterator();
         do
