@@ -51,7 +51,7 @@
 
 /* REUSE-Snippet-Begin
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: © 2016 Nicolas Gallagher and Jonathan Neal <https://github.com/necolas/normalize.css>
+ * SPDX-FileCopyrightText: Â© 2016 Nicolas Gallagher and Jonathan Neal <https://github.com/necolas/normalize.css>
  */
 
 *,
@@ -467,7 +467,7 @@ mark:before,
 }
 
 .blockquote-footer::before {
-  content: "— ";
+  content: "â€”Â ";
 }
 
 b {
@@ -28844,7 +28844,7 @@ button.bg-dark:focus {
 
 /* REUSE-Snippet-Begin
  * SPDX-License-Identifier: MIT
- * SPDX-Copyright: © 2012 Nicolas Gallagher <https://github.com/suitcss/components-flex-embed>
+ * SPDX-Copyright: Â© 2012 Nicolas Gallagher <https://github.com/suitcss/components-flex-embed>
  */
 
 .embed-responsive {
@@ -34138,7 +34138,7 @@ a.text-dark:focus {
 
 /* REUSE-Snippet-Begin
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: © 2018 HTML5 Boilerplate <https://github.com/h5bp/main.css>
+ * SPDX-FileCopyrightText: Â© 2018 HTML5 Boilerplate <https://github.com/h5bp/main.css>
  */
 
 @media print {

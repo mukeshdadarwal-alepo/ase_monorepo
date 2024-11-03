@@ -1,3 +1,4 @@
+@import 'ase/base';
 @import 'components/breadcrumb';
 @import 'components/color';
 @import 'components/group-item';
@@ -11,7 +12,6 @@
 @import 'font-awesome/css/all.min.css';
 @import 'custom_properties';
 
-
 @import "ase/crudform";
 @import "ase/alp-custom";
 @import "ase/form-validation";
@@ -20,4 +20,3 @@
 @import "color_schemes/dark";
 @import "color_schemes/light";
 @import "color_schemes/red";
-@import "color_schemes/stc";

@@ -2103,10 +2103,10 @@ a.taglib-icon.btn:focus .taglib-text, a.taglib-icon.btn:hover .taglib-text {
   background-image: none;
 }
 .lfr-source-editor .lfr-source-editor-code .ace_gutter .ace_fold-widget.ace_open:before {
-  content: "▾";
+  content: "â–¾";
 }
 .lfr-source-editor .lfr-source-editor-code .ace_gutter .ace_fold-widget.ace_closed:before {
-  content: "▸";
+  content: "â–¸";
 }
 .lfr-source-editor .lfr-source-editor-code .ace_gutter .ace_gutter-active-cell {
   color: #fff;
@@ -4563,7 +4563,7 @@ input.switch:empty ~ .switch-bar .switch-toggle:before {
 }
 
 .bg-dark {
-  background-color: var(--dark) !important;
+  background-color: var(--dark) ;
 }
 
 .text-dark {

@@ -26,28 +26,51 @@
 
 /**  Css for Navbar  */
 #navbar-wrapper .navbar-dark .navbar-nav .nav-link {
-    color: var(--nav-text-color) !important;
-    margin: 10px 16px 10px 16px !important;
+    color:  var(--alepo-color1000) !important;
+    margin: 8px 12px 8px 12px !important;
+}
+
+
+.moon #navbar-wrapper .navbar-dark .navbar-nav .nav-link {
+    color:  var(--alepo-color1000) !important;
 }
 
 #navbar-wrapper .dropdown > .dropdown-menu {
     padding-top: 5px;
-    margin-top: 2px;
+    margin-top: 0px;
 }
 
 
-#navbar-wrapper .nav-item.selected{
-    border-bottom: 2px solid var(--alepo-btn-primary-background-color);
-	background-color: var(--nav-selected-bgcolor) !important;
+#navbar-wrapper {
+  .nav-item.selected {
+    background: var(--alepo-white50) !important;
+    border-bottom: 2.5px solid var(--alepo-color500);
+    span {
+      font-weight: 500 !important;
+    }
+
+    .moon & {
+      background: var(--alepo-dark950) !important;
+    }
+  }
 }
 #navbar-wrapper .nav-item .dropdown-item{
-    padding-top: 15px !important;
-    padding-bottom: 15px !important;
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
 }
 
-#navbar-wrapper .navbar-nav > li.nav-item:hover {
-    border-bottom: 2px solid var(--alepo-btn-primary-background-color);
-    background-color: var(--nav-dropdown-bgcolor) !important;
+#navbar-wrapper {
+  .navbar-nav > li.nav-item:hover {
+    background: var(--alepo-white50);
+
+    span {
+      font-weight: 500 !important;
+    }
+
+    .moon & {
+      background: var(--alepo-dark950);
+    }
+  }
 }
 
 #navbar-wrapper .dropdown-item:focus {
@@ -55,19 +78,19 @@
 }
 
 #navbar-wrapper .dropdown-menu {
-    background-color: var(--nav-bg-color);
-    border: 1px solid var(--nav-bg-color);
-    border-radius: 0rem 0rem 0.25rem 0.25rem !important;
+    background-color: var(--alepo-color0);
+    border: 1px solid var(--alepo-color0);
+    border-radius: 0px 0px 10px 10px ;
     
     
 }
 #navbar-wrapper .dropdown-item {
-    color: var(--nav-text-color);
+    color:  var(--alepo-color1000);
 }
 
 #navbar-wrapper .dropdown-menu > li a:hover,#navbar-wrapper .dropdown-menu > li.show {
-    background-color: var(--nav-dropdown-bgcolor) !important;
-    color: var(--nav-text-color);
+    background-color: var(--alepo-nav200) !important;
+    color:  var(--alepo-color1000);
 }
 #navbar-wrapper .navbar {
     padding: 0px !important;
@@ -78,8 +101,13 @@
 }
 
 #navbar-wrapper .navbar-nav .nav-item,#navbar-wrapper .navbar-nav .nav-item .dropdown {
-    background-color: var(--nav-bg-color);
+    background: var(--alepo-color0);
 }
+
+.moon #navbar-wrapper .navbar-nav .nav-item,.moon #navbar-wrapper .navbar-nav .nav-item .dropdown {
+    background: var(--alepo-dark700);
+}
+
 #navbar-wrapper.navbar-classic.navbar-light {
     border-bottom: none !important;
   }
@@ -95,4 +123,17 @@
     .systeminformation.aleposewrapper .container-md, .container-sm, .container {
         max-width: 100%;
     }
+}
+
+
+.moon #navbar-wrapper .dropdown-menu > li a:hover,.moon #navbar-wrapper .dropdown-menu > li.show {
+    background-color: var(--alepo-dark600) !important;
+}
+
+#navbar-wrapper .dropdown.navlevel{
+    background-color: var(--alepo-color0);
+}
+
+.dropdown-item {
+    background-color: var(--alepo-color0);
 }
