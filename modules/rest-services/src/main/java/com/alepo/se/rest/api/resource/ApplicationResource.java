@@ -43,9 +43,8 @@ public class ApplicationResource extends RestResource
     public Response getStatus(@HeaderParam("Authorization") String authHeader, @Context UriInfo ui, @Context HttpServletRequest httpServletRequest)
     {
         MultivaluedMap<String, String> queryParams = ui.getQueryParameters();
-        queryParams.add("operation", "getConfiguration");
         queryParams.add("configGroup", "Direction");
-        RestResponse restResponse = this.getRestLocalService().get(queryParams, httpServletRequest);
+        RestResponse restResponse = this.getRestLocalService().get("getConfiguration", queryParams);
         return restResponse.createResponse(false);
     }
 
@@ -58,8 +57,7 @@ public class ApplicationResource extends RestResource
             @Context HttpServletRequest httpServletRequest)
     {
         MultivaluedMap<String, String> queryParams = ui.getQueryParameters();
-        queryParams.add("operation", operationName);
-        RestResponse restResponse = this.getRestLocalService().get(queryParams, httpServletRequest);
+        RestResponse restResponse = this.getRestLocalService().get(operationName, queryParams);
         return restResponse.createResponse(false);
     }
 }

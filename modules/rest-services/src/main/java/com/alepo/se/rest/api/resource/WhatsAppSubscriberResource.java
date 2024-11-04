@@ -44,9 +44,8 @@ public class WhatsAppSubscriberResource extends RestResource
             @Context HttpServletRequest httpServletRequest)
     {
         MultivaluedMap<String, String> queryParams = ui.getQueryParameters();
-        queryParams.add("operation", "fetchSubscriberByAttribute");
         queryParams.add("mobile", mobile.trim());
-        RestResponse restResponse = this.getRestLocalService().get(queryParams, httpServletRequest);
+        RestResponse restResponse = this.getRestLocalService().get("fetchSubscriberByAttribute", queryParams);
         return restResponse.createResponse(false);
     }
 
@@ -59,9 +58,8 @@ public class WhatsAppSubscriberResource extends RestResource
             @Context HttpServletRequest httpServletRequest)
     {
         MultivaluedMap<String, String> queryParams = ui.getQueryParameters();
-        queryParams.add("operation", "fetchLastTicketStatus");
         queryParams.add("mobile", mobile.trim());
-        RestResponse restResponse = this.getRestLocalService().get(queryParams, httpServletRequest);
+        RestResponse restResponse = this.getRestLocalService().get("fetchLastTicketStatus", queryParams);
         return restResponse.createResponse(false);
     }
 
@@ -73,9 +71,8 @@ public class WhatsAppSubscriberResource extends RestResource
     public Response performOperation(@HeaderParam("Authorization") String authHeader, @PathParam("mobile") String mobile,
             MultivaluedMap<String, String> formParams, @Context HttpServletRequest httpServletRequest)
     {
-        formParams.add("operation", "createTroubleTicket");
         formParams.add("mobile", mobile.trim());
-        RestResponse restResponse = this.getRestLocalService().get(formParams, httpServletRequest);
+        RestResponse restResponse = this.getRestLocalService().get("createTroubleTicket", formParams);
         return restResponse.createResponse(true);
     }
 
@@ -88,9 +85,8 @@ public class WhatsAppSubscriberResource extends RestResource
             @Context HttpServletRequest httpServletRequest)
     {
         MultivaluedMap<String, String> queryParams = ui.getQueryParameters();
-        queryParams.add("operation", "fetchLastPayment");
         queryParams.add("mobile", mobile.trim());
-        RestResponse restResponse = this.getRestLocalService().get(queryParams, httpServletRequest);
+        RestResponse restResponse = this.getRestLocalService().get("fetchLastPayment", queryParams);
         return restResponse.createResponse(false);
     }
 
@@ -103,9 +99,8 @@ public class WhatsAppSubscriberResource extends RestResource
             @Context HttpServletRequest httpServletRequest)
     {
         MultivaluedMap<String, String> queryParams = ui.getQueryParameters();
-        queryParams.add("operation", "fetchLastBill");
         queryParams.add("mobile", mobile.trim());
-        RestResponse restResponse = this.getRestLocalService().get(queryParams, httpServletRequest);
+        RestResponse restResponse = this.getRestLocalService().get("fetchLastBill", queryParams);
         return restResponse.createResponse(false);
     }
 
@@ -118,9 +113,8 @@ public class WhatsAppSubscriberResource extends RestResource
             @Context HttpServletRequest httpServletRequest)
     {
         MultivaluedMap<String, String> queryParams = ui.getQueryParameters();
-        queryParams.add("operation", "getCustomerIdByMobile");
         queryParams.add("mobile", mobile.trim());
-        RestResponse restResponse = this.getRestLocalService().get(queryParams, httpServletRequest);
+        RestResponse restResponse = this.getRestLocalService().get("getCustomerIdByMobile", queryParams);
         return restResponse.createResponse(false);
     }
 
@@ -134,9 +128,8 @@ public class WhatsAppSubscriberResource extends RestResource
             @Context HttpServletRequest httpServletRequest)
     {
         MultivaluedMap<String, String> queryParams = ui.getQueryParameters();
-        queryParams.add("operation", operation.trim());
         queryParams.add(attributeKey.trim(), attributeValue.trim());
-        RestResponse restResponse = this.getRestLocalService().get(queryParams, httpServletRequest);
+        RestResponse restResponse = this.getRestLocalService().get(operation.trim(), queryParams);
         return restResponse.createResponse(false);
     }
 
@@ -148,9 +141,8 @@ public class WhatsAppSubscriberResource extends RestResource
     public Response performOperationBySubscriberId(@HeaderParam("Authorization") String authHeader, @PathParam("subscriberId") String subscriberId,
             MultivaluedMap<String, String> formParams, @Context HttpServletRequest httpServletRequest)
     {
-        formParams.add("operation", "createTroubleTicket");
         formParams.add("subscriberId", subscriberId.trim());
-        RestResponse restResponse = this.getRestLocalService().get(formParams, httpServletRequest);
+        RestResponse restResponse = this.getRestLocalService().get("createTroubleTicket", formParams);
         return restResponse.createResponse(true);
     }
 }

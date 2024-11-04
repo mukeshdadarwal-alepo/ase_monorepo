@@ -1,8 +1,12 @@
 package com.alepo.se.rest.api.application;
 
+import com.alepo.se.rest.api.filter.SecurityFilter;
+import com.alepo.se.rest.api.filter.SessionClearingFilter;
+import com.alepo.se.rest.api.mapper.CustomExceptionMapper;
 import com.alepo.se.rest.api.resource.ApplicationResource;
 import com.alepo.se.rest.api.resource.GenericResource;
 import com.alepo.se.rest.api.resource.SubscriberResource;
+import com.alepo.se.rest.api.resource.SubscriptionResource;
 import com.alepo.se.rest.api.resource.WhatsAppSubscriberResource;
 import com.alepo.se.rest.api.service.RestService;
 import com.liferay.portal.kernel.log.Log;
@@ -28,7 +32,8 @@ import org.osgi.service.jaxrs.whiteboard.JaxrsWhiteboardConstants;
 @Component(
         property = {JaxrsWhiteboardConstants.JAX_RS_APPLICATION_BASE + "=/rest-services", JaxrsWhiteboardConstants.JAX_RS_NAME + "=RestServices",
                 JaxrsWhiteboardConstants.JAX_RS_MEDIA_TYPE + "=application/xml," + "application/json, " + "application/x-www-form-urlencoded,"
-                        + MediaType.MULTIPART_FORM_DATA},
+                        + MediaType.MULTIPART_FORM_DATA,
+                "auth.verifier.guest.allowed=true", "liferay.access.control.disable=true"},
         configurationPid = "com.alepo.se.rest.api.config.RESTConfiguration", configurationPolicy = ConfigurationPolicy.OPTIONAL,
         service = Application.class)
 public class RestApplication extends Application
@@ -58,12 +63,15 @@ public class RestApplication extends Application
     {
         Collections.<Object> singleton(this);
         Set<Object> singletons = new HashSet<Object>();
+        singletons.add(new SecurityFilter());
         singletons.add(this);
-        
         singletons.add(new SubscriberResource(this._restLocalService));
         singletons.add(new GenericResource(this._restLocalService));
         singletons.add(new ApplicationResource(this._restLocalService));
         singletons.add(new WhatsAppSubscriberResource(this._restLocalService));
+        singletons.add(new SubscriptionResource(this._restLocalService));
+        singletons.add(new CustomExceptionMapper());
+        singletons.add(new SessionClearingFilter());
         return singletons;
     }
 
