@@ -264,6 +264,8 @@ public class TroubleTicketsLocalServiceImpl extends TroubleTicketsLocalServiceBa
             throws SystemException, NoSuchEscalationJobException
     {
         DelegateContext context = DelegateHandlerThreadLocal.getThreadObect().getContext();
+        context.setValue("modifiedValues",ticket);
+        context.setOperationCode("updateTroubleTicket");
         String modifiedValues = context.getKeyparamMap().get("modifiedValues").toString();
         boolean updateTTFlag = (modifiedValues.contains("ttSubCategoryIndex") || (modifiedValues.contains("ttCategoryIndex")))
                 && context.getOperationCode().equalsIgnoreCase("updateTroubleTicket");
@@ -380,12 +382,14 @@ public class TroubleTicketsLocalServiceImpl extends TroubleTicketsLocalServiceBa
     public TroubleTicketsHistory getHistory(TroubleTickets troubleTicket)
     {
         TroubleTicketsHistory history = new TroubleTicketsHistoryImpl();
+        String userId=null;
         try
         {
             Map<String, Method> ticketMethod = UIHelper.getGetterMethodsFromObject(troubleTicket);
             Map<String, Method> ticketHistoryMethod = AjaxHelper.getSetterMethods(TroubleTicketsHistory.class);
             for (Entry<String, Method> e : ticketMethod.entrySet())
             {
+                logger.info("ticketmethod entry set.."+e);
                 try
                 {
                     if (!e.getKey().equalsIgnoreCase("primaryKey") && ticketHistoryMethod.get(e.getKey()) != null)
@@ -399,8 +403,13 @@ public class TroubleTicketsLocalServiceImpl extends TroubleTicketsLocalServiceBa
                     LogFactoryUtil.getLog(this.getClass()).debug("Failed to Invoke Method: " + e.getKey() + "[" + ex.getMessage() + "]");
                 }
             }
-            String userId = UserObjectThreadLocal.getObject().getUser().getScreenName();
-            if (userId.equalsIgnoreCase(DelegateContext.WSRC_SUBSYSTEM))
+            logger.info("called userid");
+
+            if(UserObjectThreadLocal.getObject() != null)
+            {
+                userId = UserObjectThreadLocal.getObject().getUser().getScreenName();
+            }
+            if ( userId !=null && userId.equalsIgnoreCase(DelegateContext.WSRC_SUBSYSTEM))
             {
                 try
                 {
