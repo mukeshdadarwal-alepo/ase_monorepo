@@ -52,6 +52,7 @@ public class CustomFieldsEntityWrapper extends BaseModelWrapper<CustomFieldsEnti
         attributes.put("enabled", isEnabled());
         attributes.put("readonly", isReadonly());
         attributes.put("fieldLength", getFieldLength());
+        attributes.put("orderNumber", getOrderNumber());
         return attributes;
     }
 
@@ -118,6 +119,11 @@ public class CustomFieldsEntityWrapper extends BaseModelWrapper<CustomFieldsEnti
         if (fieldLength != null)
         {
             setFieldLength(fieldLength);
+        }
+        Integer orderNumber = (Integer) attributes.get("orderNumber");
+        if (orderNumber != null)
+        {
+            setOrderNumber(orderNumber);
         }
     }
 
@@ -227,6 +233,18 @@ public class CustomFieldsEntityWrapper extends BaseModelWrapper<CustomFieldsEnti
     public boolean getIsnumeric()
     {
         return model.getIsnumeric();
+    }
+
+
+    /**
+     * Returns the order number of this custom fields entity.
+     *
+     * @return the order number of this custom fields entity
+     */
+    @Override
+    public int getOrderNumber()
+    {
+        return model.getOrderNumber();
     }
 
 
@@ -442,6 +460,18 @@ public class CustomFieldsEntityWrapper extends BaseModelWrapper<CustomFieldsEnti
     public void setIsnumeric(boolean isnumeric)
     {
         model.setIsnumeric(isnumeric);
+    }
+
+
+    /**
+     * Sets the order number of this custom fields entity.
+     *
+     * @param orderNumber the order number of this custom fields entity
+     */
+    @Override
+    public void setOrderNumber(int orderNumber)
+    {
+        model.setOrderNumber(orderNumber);
     }
 
 

@@ -142,4 +142,29 @@ public interface SqlQueryModel extends BaseModel<SqlQuery>
      * @param description the description of this sql query
      */
     public void setDescription(String description);
+
+
+    /**
+     * Returns the export enabled of this sql query.
+     *
+     * @return the export enabled of this sql query
+     */
+    public boolean getExportEnabled();
+
+
+    /**
+     * Returns <code>true</code> if this sql query is export enabled.
+     *
+     * @return <code>true</code> if this sql query is export enabled; <code>false</code>
+     *         otherwise
+     */
+    public boolean isExportEnabled();
+
+
+    /**
+     * Sets whether this sql query is export enabled.
+     *
+     * @param exportEnabled the export enabled of this sql query
+     */
+    public void setExportEnabled(boolean exportEnabled);
 }

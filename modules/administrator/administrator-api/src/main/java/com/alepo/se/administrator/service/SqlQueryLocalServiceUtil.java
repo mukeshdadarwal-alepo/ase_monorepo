@@ -246,11 +246,17 @@ public class SqlQueryLocalServiceUtil
 
 
     /**
-     * Returns the SQL queries based on database type e.g. MYSQL/ORACLE.
+     * Finds and returns a list of SqlQuery objects that are compatible with the specified
+     * database type. This method is typically used to retrieve all queries that can be
+     * executed on a given database, ensuring compatibility and preventing execution
+     * errors.
      *
-     * @param databaseType the database type
-     * @return the list
-     * @throws SystemException the system exception
+     * @param databaseType The type of the database for which SQL queries are being
+     *            retrieved.
+     * @return A list of SqlQuery objects that are suitable for the specified database
+     *         type.
+     * @throws SystemException If there is an issue accessing the database or retrieving
+     *             the queries. @AIGeneratedComment.
      */
     public static List<SqlQuery> findByDatabaseType(String databaseType) throws SystemException
     {
@@ -291,12 +297,16 @@ public class SqlQueryLocalServiceUtil
 
 
     /**
-     * Returns the map <queryId,sqlQuery> of SQL queries based on database type e.g.
-     * MYSQL/ORACLE.
+     * Retrieves a map of SQL queries keyed by their identifiers, specific to the provided
+     * database type. This method ensures that the appropriate SQL queries are used
+     * according to the database in use, enabling database-specific optimizations and
+     * syntax.
      *
-     * @param databaseType the database type
-     * @return the SQL map by database type
-     * @throws SystemException the system exception
+     * @param databaseType The type of the database for which the SQL map is requested.
+     * @return A map where the keys are query identifiers and the values are the
+     *         corresponding SQL strings.
+     * @throws SystemException If there is an issue accessing the database or retrieving
+     *             the queries. @AIGeneratedComment.
      */
     public static Map<String, String> getSQLMapByDatabaseType(String databaseType) throws SystemException
     {

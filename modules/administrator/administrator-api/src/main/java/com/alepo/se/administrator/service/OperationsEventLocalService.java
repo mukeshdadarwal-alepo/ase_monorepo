@@ -12,7 +12,6 @@
 package com.alepo.se.administrator.service;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
-import com.alepo.se.administrator.exception.*;
 import com.alepo.se.administrator.exception.NoSuchOperationsEventException;
 import com.alepo.se.administrator.model.OperationsEvent;
 
@@ -241,25 +240,36 @@ public interface OperationsEventLocalService extends BaseLocalService, Persisted
 
 
     /**
-     * Returns the entity classes.
+     * Retrieves a comma-separated string of entity classes associated with a given
+     * operation code. This method is used to understand which entities are impacted by a
+     * particular operation.
      *
-     * @param operationCode the operation code
-     * @return the entity classes
-     * @throws NoSuchOperationsEventException the no such operations event exception
-     * @throws SystemException the system exception
-     * @throws AlepoRollBackException the alepo roll back exception
+     * @param operationCode The code representing the operation for which to fetch
+     *            associated entity classes.
+     * @return A string containing a comma-separated list of entity class names.
+     * @throws NoSuchOperationsEventException If the operation code provided does not
+     *             correspond to any known operation.
+     * @throws SystemException If there is a system-level error accessing the data.
+     * @throws AlepoRollBackException If a rollback occurs due to a transaction
+     *             failure. @AIGeneratedComment.
      */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public String getEntityClasses(String operationCode) throws AlepoRollBackException, NoSuchOperationsEventException, SystemException;
 
 
     /**
-     * Fetches the fields to update according to the operation name.
+     * Retrieves a string representing the fields that need to be updated for a given
+     * operation code. This method is typically used to determine which fields of an
+     * entity need to be changed as part of an operation.
      *
-     * @param operationCode the operation code
-     * @return String
-     * @throws NoSuchOperationsEventException the no such operations event exception
-     * @throws SystemException the system exception
+     * @param operationCode The code representing the operation for which to fetch the
+     *            fields to update.
+     * @return A string representing the fields to be updated, or an empty string if no
+     *         updates are necessary.
+     * @throws NoSuchOperationsEventException If the operation code provided does not
+     *             correspond to any known operation.
+     * @throws SystemException If there is a system-level error retrieving the
+     *             information. @AIGeneratedComment.
      */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public String getFieldsToUpdate(String operationCode) throws NoSuchOperationsEventException, SystemException;
@@ -282,12 +292,17 @@ public interface OperationsEventLocalService extends BaseLocalService, Persisted
 
 
     /**
-     * Returns the operation event object based on the command name (operation name).
+     * Retrieves an OperationsEvent object based on a given command name. This method is
+     * used to fetch the details of an operations event, such as the event's operation
+     * code, associated entity classes, and fields to update, based on the command name.
      *
-     * @param commandName the command name
-     * @return the operations event
-     * @throws NoSuchOperationsEventException the no such operations event exception
-     * @throws SystemException the system exception
+     * @param commandName The name of the command for which to retrieve the
+     *            OperationsEvent.
+     * @return The OperationsEvent object corresponding to the given command name.
+     * @throws NoSuchOperationsEventException If no OperationsEvent is found for the given
+     *             command name.
+     * @throws SystemException If there is a system-level error accessing the
+     *             data. @AIGeneratedComment.
      */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public OperationsEvent getOperationsEvent(String commandName) throws NoSuchOperationsEventException, SystemException;

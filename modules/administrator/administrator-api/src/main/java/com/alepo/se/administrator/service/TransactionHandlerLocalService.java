@@ -14,7 +14,6 @@ package com.alepo.se.administrator.service;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.administrator.custom.exception.ErrorCodeProcessorException;
 import com.alepo.se.administrator.custom.exception.TransactionCommitExeception;
-import com.alepo.se.administrator.exception.*;
 import com.alepo.se.administrator.model.TransactionHandler;
 import com.alepo.se.administrator.pojo.TransactionCommitHandlerVO;
 
@@ -263,6 +262,13 @@ public interface TransactionHandlerLocalService extends BaseLocalService, Persis
     public PersistedModel getPersistedModel(Serializable primaryKeyObj) throws PortalException;
 
 
+    /**
+     * Retrieves the current session associated with the transaction handler. This session
+     * is used to interact with the persistent store (e.g., database). If no session is
+     * available, a new one is created.
+     *
+     * @return The current session object. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public Session getSession();
 
@@ -312,12 +318,13 @@ public interface TransactionHandlerLocalService extends BaseLocalService, Persis
 
 
     /**
-     * Processes the request.
+     * Processes the given transaction commit handler object. This method is responsible
+     * for executing the business logic associated with the transaction commit. It may
+     * involve committing a transaction, performing cleanup, or triggering further actions
+     * based on the transaction's outcome.
      *
-     * @param handlerObject the handler object
-     * @throws AlepoRollBackException the alepo roll back exception
-     * @throws TransactionCommitExeception the transaction commit exeception
-     * @throws ErrorCodeProcessorException the error code processor exception
+     * @param handlerObject The transaction commit handler value object containing the
+     *            necessary data to process the transaction. @AIGeneratedComment.
      */
     public void process(TransactionCommitHandlerVO handlerObject)
             throws AlepoRollBackException, ErrorCodeProcessorException, TransactionCommitExeception;

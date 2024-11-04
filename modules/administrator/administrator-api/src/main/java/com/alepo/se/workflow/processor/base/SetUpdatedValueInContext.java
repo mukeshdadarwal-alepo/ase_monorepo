@@ -16,7 +16,6 @@ import java.util.Map.Entry;
 import org.osgi.service.component.annotations.Component;
 
 
-
 /**
  * The SetUpdatedValueInContext class, a subclass of ConvertContextKeyProcessor, is
  * designed to update context values.

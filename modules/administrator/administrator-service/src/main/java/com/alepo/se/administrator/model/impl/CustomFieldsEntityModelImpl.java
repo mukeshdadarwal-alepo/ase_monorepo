@@ -67,7 +67,7 @@ public class CustomFieldsEntityModelImpl extends BaseModelImpl<CustomFieldsEntit
     public static final Object[][] TABLE_COLUMNS = {{"entityName", Types.VARCHAR}, {"fieldName", Types.VARCHAR}, {"fieldlabel", Types.VARCHAR},
             {"fieldvalues", Types.VARCHAR}, {"required", Types.BOOLEAN}, {"validation", Types.VARCHAR}, {"expression", Types.VARCHAR},
             {"fieldtype", Types.VARCHAR}, {"isnumeric", Types.BOOLEAN}, {"enabled", Types.BOOLEAN}, {"readonly", Types.BOOLEAN},
-            {"fieldLength", Types.INTEGER}};
+            {"fieldLength", Types.INTEGER}, {"OrderNumber", Types.INTEGER}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
@@ -83,8 +83,9 @@ public class CustomFieldsEntityModelImpl extends BaseModelImpl<CustomFieldsEntit
         TABLE_COLUMNS_MAP.put("enabled", Types.BOOLEAN);
         TABLE_COLUMNS_MAP.put("readonly", Types.BOOLEAN);
         TABLE_COLUMNS_MAP.put("fieldLength", Types.INTEGER);
+        TABLE_COLUMNS_MAP.put("OrderNumber", Types.INTEGER);
     }
-    public static final String TABLE_SQL_CREATE = "create table customFieldsEntity (entityName VARCHAR(75) not null,fieldName VARCHAR(75) not null,fieldlabel VARCHAR(75) null,fieldvalues VARCHAR(75) null,required BOOLEAN,validation VARCHAR(75) null,expression VARCHAR(75) null,fieldtype VARCHAR(75) null,isnumeric BOOLEAN,enabled BOOLEAN,readonly BOOLEAN,fieldLength INTEGER,primary key (entityName, fieldName))";
+    public static final String TABLE_SQL_CREATE = "create table customFieldsEntity (entityName VARCHAR(75) not null,fieldName VARCHAR(75) not null,fieldlabel VARCHAR(75) null,fieldvalues VARCHAR(75) null,required BOOLEAN,validation VARCHAR(75) null,expression VARCHAR(75) null,fieldtype VARCHAR(75) null,isnumeric BOOLEAN,enabled BOOLEAN,readonly BOOLEAN,fieldLength INTEGER,OrderNumber INTEGER,primary key (entityName, fieldName))";
     public static final String TABLE_SQL_DROP = "drop table customFieldsEntity";
     public static final String ORDER_BY_JPQL = " ORDER BY customFieldsEntity.id.entityName ASC, customFieldsEntity.id.fieldName ASC";
     public static final String ORDER_BY_SQL = " ORDER BY customFieldsEntity.entityName ASC, customFieldsEntity.fieldName ASC";
@@ -265,6 +266,8 @@ public class CustomFieldsEntityModelImpl extends BaseModelImpl<CustomFieldsEntit
         attributeSetterBiConsumers.put("readonly", (BiConsumer<CustomFieldsEntity, Boolean>) CustomFieldsEntity::setReadonly);
         attributeGetterFunctions.put("fieldLength", CustomFieldsEntity::getFieldLength);
         attributeSetterBiConsumers.put("fieldLength", (BiConsumer<CustomFieldsEntity, Integer>) CustomFieldsEntity::setFieldLength);
+        attributeGetterFunctions.put("orderNumber", CustomFieldsEntity::getOrderNumber);
+        attributeSetterBiConsumers.put("orderNumber", (BiConsumer<CustomFieldsEntity, Integer>) CustomFieldsEntity::setOrderNumber);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
     }
@@ -574,6 +577,24 @@ public class CustomFieldsEntityModelImpl extends BaseModelImpl<CustomFieldsEntit
     }
 
 
+    @Override
+    public int getOrderNumber()
+    {
+        return _orderNumber;
+    }
+
+
+    @Override
+    public void setOrderNumber(int orderNumber)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _orderNumber = orderNumber;
+    }
+
+
     public long getColumnBitmask()
     {
         if (_columnBitmask > 0)
@@ -623,6 +644,7 @@ public class CustomFieldsEntityModelImpl extends BaseModelImpl<CustomFieldsEntit
         customFieldsEntityImpl.setEnabled(isEnabled());
         customFieldsEntityImpl.setReadonly(isReadonly());
         customFieldsEntityImpl.setFieldLength(getFieldLength());
+        customFieldsEntityImpl.setOrderNumber(getOrderNumber());
         customFieldsEntityImpl.resetOriginalValues();
         return customFieldsEntityImpl;
     }
@@ -749,6 +771,7 @@ public class CustomFieldsEntityModelImpl extends BaseModelImpl<CustomFieldsEntit
         customFieldsEntityCacheModel.enabled = isEnabled();
         customFieldsEntityCacheModel.readonly = isReadonly();
         customFieldsEntityCacheModel.fieldLength = getFieldLength();
+        customFieldsEntityCacheModel.orderNumber = getOrderNumber();
         return customFieldsEntityCacheModel;
     }
 
@@ -817,10 +840,12 @@ public class CustomFieldsEntityModelImpl extends BaseModelImpl<CustomFieldsEntit
     private boolean _enabled;
     private boolean _readonly;
     private int _fieldLength;
+    private int _orderNumber;
 
 
     public <T> T getColumnValue(String columnName)
     {
+        columnName = _attributeNames.getOrDefault(columnName, columnName);
         Function<CustomFieldsEntity, Object> function = _attributeGetterFunctions.get(columnName);
         if (function == null)
         {
@@ -859,8 +884,16 @@ public class CustomFieldsEntityModelImpl extends BaseModelImpl<CustomFieldsEntit
         _columnOriginalValues.put("enabled", _enabled);
         _columnOriginalValues.put("readonly", _readonly);
         _columnOriginalValues.put("fieldLength", _fieldLength);
+        _columnOriginalValues.put("OrderNumber", _orderNumber);
     }
 
+    private static final Map<String, String> _attributeNames;
+    static
+    {
+        Map<String, String> attributeNames = new HashMap<>();
+        attributeNames.put("OrderNumber", "orderNumber");
+        _attributeNames = Collections.unmodifiableMap(attributeNames);
+    }
     private transient Map<String, Object> _columnOriginalValues;
 
 
@@ -885,6 +918,7 @@ public class CustomFieldsEntityModelImpl extends BaseModelImpl<CustomFieldsEntit
         columnBitmasks.put("enabled", 512L);
         columnBitmasks.put("readonly", 1024L);
         columnBitmasks.put("fieldLength", 2048L);
+        columnBitmasks.put("OrderNumber", 4096L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

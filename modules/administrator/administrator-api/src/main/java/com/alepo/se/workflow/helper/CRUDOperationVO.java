@@ -34,9 +34,9 @@ public class CRUDOperationVO
      * constraints.
      *
      * @return A string representing the unique constraint columns, comma-separated if
-     *         multiple. 
- *
- * @AIGeneratedComment.
+     *         multiple.
+     *
+     * @AIGeneratedComment.
      */
     public String getUniqueCheckColumns()
     {
@@ -49,9 +49,9 @@ public class CRUDOperationVO
      * enforce uniqueness constraints when executing the operation.
      *
      * @param uniqueCheckColumns A comma-separated string representing the unique
-     *            constraint columns. 
- *
- * @AIGeneratedComment.
+     *            constraint columns.
+     *
+     * @AIGeneratedComment.
      */
     public void setUniqueCheckColumns(String uniqueCheckColumns)
     {
@@ -63,10 +63,9 @@ public class CRUDOperationVO
      * Retrieves the primary check columns set for the CRUD operation. These columns are
      * used to identify the primary key constraints on the entity.
      *
-     * @return A string representing the primary key columns, comma-separated if
-     *         multiple. 
- *
- * @AIGeneratedComment.
+     * @return A string representing the primary key columns, comma-separated if multiple.
+     *
+     * @AIGeneratedComment.
      */
     public String getPrimaryCheckColumns()
     {
@@ -79,9 +78,9 @@ public class CRUDOperationVO
      * perform primary key constraint checks when executing the operation.
      *
      * @param primaryCheckColumns A comma-separated string representing the primary key
-     *            columns. 
- *
- * @AIGeneratedComment.
+     *            columns.
+     *
+     * @AIGeneratedComment.
      */
     public void setPrimaryCheckColumns(String primaryCheckColumns)
     {
@@ -99,9 +98,9 @@ public class CRUDOperationVO
      * Sets the entity class type for the CRUD operation. This class type is used to
      * identify the entity on which CRUD operations are to be performed.
      *
-     * @param entity The class type of the entity. 
- *
- * @AIGeneratedComment.
+     * @param entity The class type of the entity.
+     *
+     * @AIGeneratedComment.
      */
     public void setEntity(Class<?> entity)
     {
@@ -114,9 +113,9 @@ public class CRUDOperationVO
      * to identify the type of operation being performed and can be used for logging,
      * auditing, or workflow control.
      * 
-     * @return The operation code for the current transaction. 
- *
- * @AIGeneratedComment.
+     * @return The operation code for the current transaction.
+     *
+     * @AIGeneratedComment.
      */
     public String getOperationCode()
     {
@@ -129,10 +128,9 @@ public class CRUDOperationVO
      * the type of operation being performed, which can be used for logging, auditing, or
      * workflow control.
      * 
-     * @param operationCode The code that identifies the type of
-     *            operation. 
- *
- * @AIGeneratedComment.
+     * @param operationCode The code that identifies the type of operation.
+     *
+     * @AIGeneratedComment.
      */
     public void setOperationCode(String operationCode)
     {
@@ -145,9 +143,9 @@ public class CRUDOperationVO
      * used for auditing and authorization purposes, to confirm the identity of the user
      * performing the operation.
      * 
-     * @return The user context for the current operation. 
- *
- * @AIGeneratedComment.
+     * @return The user context for the current operation.
+     *
+     * @AIGeneratedComment.
      */
     public User getUser()
     {
@@ -160,10 +158,9 @@ public class CRUDOperationVO
      * auditing and authorization purposes, to ensure that the current operation is
      * performed by an authorized user.
      * 
-     * @param user The user to set as the context for the current
-     *            operation. 
- *
- * @AIGeneratedComment.
+     * @param user The user to set as the context for the current operation.
+     *
+     * @AIGeneratedComment.
      */
     public void setUser(User user)
     {
@@ -176,9 +173,9 @@ public class CRUDOperationVO
      * dictates the specific operation that should be executed, and is often used in the
      * context of CRUD operations.
      * 
-     * @return The operation command. 
- *
- * @AIGeneratedComment.
+     * @return The operation command.
+     *
+     * @AIGeneratedComment.
      */
     public String getOperationCommand()
     {
@@ -191,10 +188,9 @@ public class CRUDOperationVO
      * specific operation that should be executed, often used in context of CRUD
      * operations.
      * 
-     * @param operationCommand The command that specifies the operation to be
-     *            performed. 
- *
- * @AIGeneratedComment.
+     * @param operationCommand The command that specifies the operation to be performed.
+     *
+     * @AIGeneratedComment.
      */
     public void setOperationCommand(String operationCommand)
     {
@@ -207,9 +203,9 @@ public class CRUDOperationVO
      * contains the actual implementation details of an entity, which may include various
      * configuration settings or state information.
      * 
-     * @return The entity implementation object. 
- *
- * @AIGeneratedComment.
+     * @return The entity implementation object.
+     *
+     * @AIGeneratedComment.
      */
     public Object getEntityImplObject()
     {
@@ -222,10 +218,9 @@ public class CRUDOperationVO
      * actual implementation details of an entity, which might include various
      * configuration settings or state information.
      * 
-     * @param entityImplObject The entity implementation object to
-     *            set. 
- *
- * @AIGeneratedComment.
+     * @param entityImplObject The entity implementation object to set.
+     *
+     * @AIGeneratedComment.
      */
     public void setEntityImplObject(Object entityImplObject)
     {
@@ -238,10 +233,9 @@ public class CRUDOperationVO
      * string contains the columns that are used to ensure the uniqueness of records in a
      * composite manner.
      * 
-     * @return A string representing the composite unique check
-     *         columns. 
- *
- * @AIGeneratedComment.
+     * @return A string representing the composite unique check columns.
+     *
+     * @AIGeneratedComment.
      */
     public String getCompositeUniqueCheckColumns()
     {
@@ -255,9 +249,9 @@ public class CRUDOperationVO
      * composite manner.
      * 
      * @param compositeUniqueCheckColumns A string representing the columns to be checked
-     *            for composite uniqueness. 
- *
- * @AIGeneratedComment.
+     *            for composite uniqueness.
+     *
+     * @AIGeneratedComment.
      */
     public void setCompositeUniqueCheckColumns(String compositeUniqueCheckColumns)
     {

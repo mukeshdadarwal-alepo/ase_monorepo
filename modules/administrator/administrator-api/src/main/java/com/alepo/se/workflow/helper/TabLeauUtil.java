@@ -29,9 +29,9 @@ public class TabLeauUtil
      *            present.
      * @param searchString The string to be added to the source string uniquely.
      * @return The modified source string with the searchString added if it was not
-     *         already present. 
- *
- * @AIGeneratedComment.
+     *         already present.
+     *
+     * @AIGeneratedComment.
      */
     public static String addUniqueSearchString(String source, String searchString)
     {
@@ -62,9 +62,9 @@ public class TabLeauUtil
      * @param source The original string from which the searchString will be removed.
      * @param searchString The string to be removed from the source string.
      * @return The source string with the searchString removed, or the original source
-     *         string if the searchString is not found. 
- *
- * @AIGeneratedComment.
+     *         string if the searchString is not found.
+     *
+     * @AIGeneratedComment.
      */
     public static String removeSearchString(String source, String searchString)
     {

@@ -12,7 +12,6 @@
 package com.alepo.se.administrator.service;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
-import com.alepo.se.administrator.exception.*;
 import com.alepo.se.administrator.model.ActionLog;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
@@ -80,13 +79,17 @@ public interface ActionLogLocalService extends BaseLocalService, PersistedModelL
 
 
     /**
-     * Adds the action log.
+     * Creates and persists a new ActionLog entry based on the operation performed on a
+     * screen within the application. This method captures the context of the operation
+     * such as the screen name, type of operation, and the object affected by the
+     * operation.
      *
-     * @param screenName the screen name
-     * @param operation the operation
-     * @param obj the obj
-     * @return the action log
-     * @throws Exception the exception
+     * @param screenName The name of the screen where the operation is performed.
+     * @param operation The type of operation (e.g., create, update, delete).
+     * @param obj The object that is the target of the operation.
+     * @return The newly created ActionLog entry reflecting the performed operation.
+     * @throws Exception If there is an error during the creation or persistence of the
+     *             ActionLog. @AIGeneratedComment.
      */
     public ActionLog addActionLog(String screenName, int operation, Object obj) throws Exception;
 
@@ -260,13 +263,16 @@ public interface ActionLogLocalService extends BaseLocalService, PersistedModelL
 
 
     /**
-     * Returns the action log based on table name record id which is used in
-     * AuditTrailAction.java
+     * Retrieves a list of ActionLog entries associated with a specific table name and
+     * record ID from the database. This method is useful for auditing purposes, where it
+     * is necessary to track changes or actions performed on a specific database record.
      *
-     * @param tableName the table name
-     * @param recordId the record id
-     * @return the action log by table name record id
-     * @throws SystemException the system exception
+     * @param tableName The name of the table in the database.
+     * @param recordId The unique identifier of the record in the specified table.
+     * @return A list of ActionLog objects that contain the historical actions taken on
+     *         the specified record.
+     * @throws SystemException If there is an error accessing the
+     *             database. @AIGeneratedComment.
      */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public List<ActionLog> getActionLogByTableNameRecordId(String tableName, String recordId) throws SystemException;

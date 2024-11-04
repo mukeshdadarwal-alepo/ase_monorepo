@@ -27,8 +27,8 @@ public class Response implements java.io.Serializable
      * Default constructor for the Response class. This constructor initializes a new
      * instance of Response with default values. It is used when a response without any
      * error or additional data is required.
- *
- * @AIGeneratedComment.
+     *
+     * @AIGeneratedComment.
      */
     public Response()
     {
@@ -45,9 +45,9 @@ public class Response implements java.io.Serializable
      * @param errorMessage The human-readable message describing the error.
      * @param keyParam Array of KeyParam objects providing additional error context.
      * @param keyParamArray Array of KeyParamArray objects for complex error context
-     *            involving multiple values. 
- *
- * @AIGeneratedComment.
+     *            involving multiple values.
+     *
+     * @AIGeneratedComment.
      */
     public Response(java.lang.String errorCode, java.lang.String errorMessage, com.alepo.se.workflow.pojo.KeyParam[] keyParam,
             com.alepo.se.workflow.pojo.KeyParamArray[] keyParamArray)
@@ -63,10 +63,9 @@ public class Response implements java.io.Serializable
      * Retrieves the error code from this instance. This method is used to get the error
      * code that has been set to indicate the nature of any problem that occurred.
      * 
-     * @return The error code as a string, or null if no error code was
-     *         set. 
- *
- * @AIGeneratedComment.
+     * @return The error code as a string, or null if no error code was set.
+     *
+     * @AIGeneratedComment.
      */
     public java.lang.String getErrorCode()
     {
@@ -79,9 +78,9 @@ public class Response implements java.io.Serializable
      * corresponding to the problem that occurred. The error code can be used for error
      * handling and logging purposes.
      * 
-     * @param errorCode The error code as a string. 
- *
- * @AIGeneratedComment.
+     * @param errorCode The error code as a string.
+     *
+     * @AIGeneratedComment.
      */
     public void setErrorCode(java.lang.String errorCode)
     {
@@ -93,10 +92,9 @@ public class Response implements java.io.Serializable
      * Retrieves the error message from this instance. This method is used to access the
      * error message that may have been set during processing.
      * 
-     * @return The error message as a string, or null if no error message was
-     *         set. 
- *
- * @AIGeneratedComment.
+     * @return The error message as a string, or null if no error message was set.
+     *
+     * @AIGeneratedComment.
      */
     public java.lang.String getErrorMessage()
     {
@@ -108,9 +106,9 @@ public class Response implements java.io.Serializable
      * Assigns an error message to this instance. This method is used to set an error
      * message indicating the nature of any problem that occurred during processing.
      * 
-     * @param errorMessage The error message to set. 
- *
- * @AIGeneratedComment.
+     * @param errorMessage The error message to set.
+     *
+     * @AIGeneratedComment.
      */
     public void setErrorMessage(java.lang.String errorMessage)
     {
@@ -122,10 +120,9 @@ public class Response implements java.io.Serializable
      * Retrieves the array of KeyParam objects from this instance. This method provides
      * access to the individual key parameters currently set in this instance.
      * 
-     * @return An array of KeyParam objects representing the individual key
-     *         parameters. 
- *
- * @AIGeneratedComment.
+     * @return An array of KeyParam objects representing the individual key parameters.
+     *
+     * @AIGeneratedComment.
      */
     public com.alepo.se.workflow.pojo.KeyParam[] getKeyParam()
     {
@@ -137,9 +134,9 @@ public class Response implements java.io.Serializable
      * Sets the array of KeyParam objects to this instance. Similar to setKeyParamArray,
      * this method is used to define individual key parameters.
      * 
-     * @param keyParam The array of KeyParam objects to set. 
- *
- * @AIGeneratedComment.
+     * @param keyParam The array of KeyParam objects to set.
+     *
+     * @AIGeneratedComment.
      */
     public void setKeyParam(com.alepo.se.workflow.pojo.KeyParam[] keyParam)
     {
@@ -151,10 +148,9 @@ public class Response implements java.io.Serializable
      * Retrieves the array of KeyParamArray objects from this instance. This method
      * provides access to the batch of key parameters currently set in this instance.
      * 
-     * @return An array of KeyParamArray objects representing the key
-     *         parameters. 
- *
- * @AIGeneratedComment.
+     * @return An array of KeyParamArray objects representing the key parameters.
+     *
+     * @AIGeneratedComment.
      */
     public com.alepo.se.workflow.pojo.KeyParamArray[] getKeyParamArray()
     {
@@ -167,10 +163,9 @@ public class Response implements java.io.Serializable
      * modification of key parameters in batch, providing a way to set multiple key
      * parameters at once.
      * 
-     * @param keyParamArray The array of KeyParamArray objects to
-     *            set. 
- *
- * @AIGeneratedComment.
+     * @param keyParamArray The array of KeyParamArray objects to set.
+     *
+     * @AIGeneratedComment.
      */
     public void setKeyParamArray(com.alepo.se.workflow.pojo.KeyParamArray[] keyParamArray)
     {
@@ -187,10 +182,9 @@ public class Response implements java.io.Serializable
      * the relevant fields.
      * 
      * @param obj The object to be compared with this instance.
-     * @return true if the specified object is equal to this instance; false
-     *         otherwise. 
- *
- * @AIGeneratedComment.
+     * @return true if the specified object is equal to this instance; false otherwise.
+     *
+     * @AIGeneratedComment.
      */
     public synchronized boolean equals(java.lang.Object obj)
     {
@@ -231,10 +225,9 @@ public class Response implements java.io.Serializable
      * multi-threaded environment. The hash code is primarily used for bucketing in Hash
      * collections such as HashMap, HashSet, etc.
      * 
-     * @return An integer representing the hash code value for the
-     *         object. 
- *
- * @AIGeneratedComment.
+     * @return An integer representing the hash code value for the object.
+     *
+     * @AIGeneratedComment.
      */
     public synchronized int hashCode()
     {

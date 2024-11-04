@@ -32,10 +32,9 @@ public final class OperationLimitHelper
      * layers of an application.
      *
      * @param operationLimitObj The OperationLimits object to be converted.
-     * @return The OperationLimitVO containing the configuration
-     *         settings. 
- *
- * @AIGeneratedComment.
+     * @return The OperationLimitVO containing the configuration settings.
+     *
+     * @AIGeneratedComment.
      */
     public static OperationLimitVO getOperationLimitConfiguration(OperationLimits operationLimitObj)
     {

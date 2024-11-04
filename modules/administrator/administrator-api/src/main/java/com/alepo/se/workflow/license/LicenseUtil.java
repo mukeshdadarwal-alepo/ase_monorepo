@@ -36,9 +36,9 @@ public class LicenseUtil
      * confirmation of valid license, or notifications of expiration. The exact content of
      * the message will depend on the current license status and business rules.
      *
-     * @return The constructed message regarding the license status. 
- *
- * @AIGeneratedComment.
+     * @return The constructed message regarding the license status.
+     *
+     * @AIGeneratedComment.
      */
     public static String getMessageToSend()
     {
@@ -92,9 +92,9 @@ public class LicenseUtil
      * official expiration date. It is used to provide a buffer period for the license
      * holder to renew their license without service interruption.
      *
-     * @return The calculated grace period expiration date. 
- *
- * @AIGeneratedComment.
+     * @return The calculated grace period expiration date.
+     *
+     * @AIGeneratedComment.
      */
     public static Date getGraceExpiryDate()
     {
@@ -115,9 +115,9 @@ public class LicenseUtil
      *
      * @param expirationDate The reference date from which to calculate the new date.
      * @return The calculated date as a result of the business logic applied to the
-     *         expirationDate. 
- *
- * @AIGeneratedComment.
+     *         expirationDate.
+     *
+     * @AIGeneratedComment.
      */
     private static Date calaculateDate(Date expirationDate)
     {
@@ -136,10 +136,9 @@ public class LicenseUtil
      * negative number representing the number of days past expiration.
      *
      * @param expirationDate The date on which the license is set to expire.
-     * @return The number of days until expiration, or negative if
-     *         expired. 
- *
- * @AIGeneratedComment.
+     * @return The number of days until expiration, or negative if expired.
+     *
+     * @AIGeneratedComment.
      */
     private static Long calaculateExpirationDays(Date expirationDate)
     {

@@ -50,6 +50,8 @@ public class ActionLogWrapper extends BaseModelWrapper<ActionLog> implements Act
         attributes.put("IPAddress", getIPAddress());
         attributes.put("comments", getComments());
         attributes.put("actionLogData", getActionLogData());
+        attributes.put("reason", getReason());
+        attributes.put("sourceIp", getSourceIp());
         return attributes;
     }
 
@@ -101,6 +103,16 @@ public class ActionLogWrapper extends BaseModelWrapper<ActionLog> implements Act
         if (actionLogData != null)
         {
             setActionLogData(actionLogData);
+        }
+        String reason = (String) attributes.get("reason");
+        if (reason != null)
+        {
+            setReason(reason);
+        }
+        String sourceIp = (String) attributes.get("sourceIp");
+        if (sourceIp != null)
+        {
+            setSourceIp(sourceIp);
         }
     }
 
@@ -190,6 +202,18 @@ public class ActionLogWrapper extends BaseModelWrapper<ActionLog> implements Act
 
 
     /**
+     * Returns the reason of this action log.
+     *
+     * @return the reason of this action log
+     */
+    @Override
+    public String getReason()
+    {
+        return model.getReason();
+    }
+
+
+    /**
      * Returns the record ID of this action log.
      *
      * @return the record ID of this action log
@@ -198,6 +222,18 @@ public class ActionLogWrapper extends BaseModelWrapper<ActionLog> implements Act
     public String getRecordId()
     {
         return model.getRecordId();
+    }
+
+
+    /**
+     * Returns the source ip of this action log.
+     *
+     * @return the source ip of this action log
+     */
+    @Override
+    public String getSourceIp()
+    {
+        return model.getSourceIp();
     }
 
 
@@ -317,6 +353,18 @@ public class ActionLogWrapper extends BaseModelWrapper<ActionLog> implements Act
 
 
     /**
+     * Sets the reason of this action log.
+     *
+     * @param reason the reason of this action log
+     */
+    @Override
+    public void setReason(String reason)
+    {
+        model.setReason(reason);
+    }
+
+
+    /**
      * Sets the record ID of this action log.
      *
      * @param recordId the record ID of this action log
@@ -325,6 +373,18 @@ public class ActionLogWrapper extends BaseModelWrapper<ActionLog> implements Act
     public void setRecordId(String recordId)
     {
         model.setRecordId(recordId);
+    }
+
+
+    /**
+     * Sets the source ip of this action log.
+     *
+     * @param sourceIp the source ip of this action log
+     */
+    @Override
+    public void setSourceIp(String sourceIp)
+    {
+        model.setSourceIp(sourceIp);
     }
 
 
