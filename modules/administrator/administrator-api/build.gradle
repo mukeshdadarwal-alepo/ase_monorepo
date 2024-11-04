@@ -81,7 +81,10 @@ dependencies {
 	compileInclude group: 'com.google.guava', name: 'guava', version: '31.1-jre'
 	compileInclude 'uk.com.robust-it:cloning:1.9.11'
 	compileInclude group: 'org.bouncycastle', name: 'bcprov-jdk15on', version: '1.68'
+	compileInclude group: "com.google.zxing", name: "core", version: "3.5.1"
 	compileOnly 'javax.xml:jaxrpc-api:1.1'
+	//
+	
 	//
 	ajc group: "org.aspectj", name: "aspectjtools", version: "1.9.5"
 	compile group: "org.aspectj", name: "aspectjrt", version: "1.9.5"
@@ -90,6 +93,7 @@ dependencies {
 	extraLibs fileTree("../../../libs") {include "*.jar"}
     configurations.compile.extendsFrom(configurations.extraLibs)
 	compileOnly group: "javax.portlet", name: "portlet-api", version: "2.0"
+	
 }
 
 jar {

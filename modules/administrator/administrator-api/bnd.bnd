@@ -1,10 +1,11 @@
 Bundle-Name: Alepo Administrator DB API
 Bundle-SymbolicName: com.alepo.se.administrator.api
-Bundle-Version: 12.3.1
+Bundle-Version: 12.3.2
 Revision: HEAD
 Branch: main
 Export-Package: \
 	org.json.*,\
+	com.google.zxing.*,\
 	com.google.gson.*,\
 	com.google.common.base,\
 	com.google.common.collect,\
@@ -43,6 +44,7 @@ Import-Package: \
 	!org.aspectj.runtime.internal,\
 	!org.apache.avalon.*,\
 	!org.apache.log.*,\
+	com.google.zxing.*,\
 	\
 	*
 DynamicImport-Package: *
