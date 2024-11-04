@@ -1,10 +1,13 @@
 package com.alepo.se.rest.api.util;
 
+import com.alepo.se.workflow.pojo.Subsystem;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.audit.AuditRequestThreadLocal;
+import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.service.ServiceContextThreadLocal;
+import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 import com.liferay.portal.kernel.servlet.PortalSessionContext;
 import com.liferay.portal.kernel.servlet.PortalSessionThreadLocal;
 import com.liferay.portal.kernel.servlet.SessionMessages;
@@ -66,5 +69,28 @@ public class RestUtil
         {
             PortalSessionThreadLocal.setHttpSession(null);
         }
+    }
+
+
+    public static boolean hasAllowedApiRole(long companyId, long userId)
+    {
+        boolean isUserHasAllowedApiRoles = false;
+        String[] allowedRoles = Subsystem.ALLOWED_API_ROLES_FOR_API.split(",");
+        for (String allowedRole : allowedRoles)
+        {
+            try
+            {
+                if (UserLocalServiceUtil.hasRoleUser(companyId, allowedRole, userId, true))
+                {
+                    isUserHasAllowedApiRoles = true;
+                    return isUserHasAllowedApiRoles;
+                }
+            }
+            catch (PortalException e)
+            {
+                logger_.error("unable to validate role " + allowedRole);
+            }
+        }
+        return isUserHasAllowedApiRoles;
     }
 }
