@@ -207,9 +207,20 @@ function validateTheDates()
 		if(availableFromDate!=null && availableFromDate!= '' && availableToDate!=null && availableToDate!=''){
 			var fromDate = new Date(availableFromDate);
 			var toDate = new Date(availableToDate);
+			var currentDate= new Date();
 			if (toDate < fromDate) {
-                alert("The 'Applicable Until' date cannot be earlier than the 'Applicable From' date.");
+                alert("The 'Available Until' date cannot be earlier than the 'Available From' date.");
                 return false;
+			}
+			if(toDate < currentDate)
+			{
+			 alert("The 'Available Until' date cannot be in the past. Please select today’s date or a future date");
+			 return false;
+			}
+			if(fromDate < currentDate)
+			{
+			 alert("The 'Available From' date cannot be in the past. Please select today’s date or a future date");
+			 return false;
 			}
         }
         return true;
