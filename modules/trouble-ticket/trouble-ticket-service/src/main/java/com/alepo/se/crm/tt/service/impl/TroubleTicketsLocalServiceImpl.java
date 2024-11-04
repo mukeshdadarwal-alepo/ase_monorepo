@@ -50,33 +50,33 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
-* Provides the local service implementation for managing trouble tickets.
-*
-* This class implements the business logic for adding, updating, and retrieving
-* trouble tickets within the system. It serves as a bridge between the data layer
-* and the presentation layer, ensuring business rules are enforced.
-*
-* @AIGeneratedComment.
-*
-* @author jitendra.jaware
-*/
+ * Provides the local service implementation for managing trouble tickets.
+ *
+ * This class implements the business logic for adding, updating, and retrieving
+ * trouble tickets within the system. It serves as a bridge between the data layer
+ * and the presentation layer, ensuring business rules are enforced.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(property = "model.class.name=com.alepo.se.crm.tt.model.TroubleTickets", service = AopService.class)
 public class TroubleTicketsLocalServiceImpl extends TroubleTicketsLocalServiceBaseImpl
 {
 
     private static final Log logger = LogFactoryUtil.getLog(TroubleTicketsLocalServiceImpl.class);
 
-/**
-* Adds a new trouble ticket to the system.
-* This method persists a new trouble ticket in the database and
-* may trigger additional processes such as notifications or assignment to an affiliate.
-*
-* @param troubleTicket The trouble ticket to be added to the system.
-* @return The trouble ticket that was added, with updated information (e.g., ID, status).
-* @throws SystemException if there is an issue with the underlying system during the add operation.
-*
-* @AIGeneratedComment.
-*/
+    /**
+     * Adds a new trouble ticket to the system.
+     * This method persists a new trouble ticket in the database and
+     * may trigger additional processes such as notifications or assignment to an affiliate.
+     *
+     * @param troubleTicket The trouble ticket to be added to the system.
+     * @return The trouble ticket that was added, with updated information (e.g., ID, status).
+     * @throws SystemException if there is an issue with the underlying system during the add operation.
+     *
+     * @AIGeneratedComment.
+     */
 
     public TroubleTickets addTroubleTickets(TroubleTickets troubleTicket) throws SystemException
     {
@@ -149,16 +149,16 @@ public class TroubleTicketsLocalServiceImpl extends TroubleTicketsLocalServiceBa
         return ticket;
     }
 
-/**
-* Assigns an affiliate to the provided trouble ticket based on the trouble ticket subcategory.
-* This method is used internally to set the appropriate affiliate responsible for handling
-* the ticket after it has been categorized.
-*
-* @param troubleTicket The trouble ticket to which an affiliate will be assigned.
-* @param troubleTicketSubcategory The subcategory of the trouble ticket used to determine the affiliate.
-*
-* @AIGeneratedComment.
-*/
+    /**
+     * Assigns an affiliate to the provided trouble ticket based on the trouble ticket subcategory.
+     * This method is used internally to set the appropriate affiliate responsible for handling
+     * the ticket after it has been categorized.
+     *
+     * @param troubleTicket The trouble ticket to which an affiliate will be assigned.
+     * @param troubleTicketSubcategory The subcategory of the trouble ticket used to determine the affiliate.
+     *
+     * @AIGeneratedComment.
+     */
 
     private void setAssignedAffiliate(TroubleTickets troubleTicket, TroubleTicketSubcategory troubleTicketSubcategory)
             throws PortalException, SystemException
@@ -180,14 +180,14 @@ public class TroubleTicketsLocalServiceImpl extends TroubleTicketsLocalServiceBa
         }
     }
 
-/**
-* Creates an escalation job for a new or updated trouble ticket that requires escalation.
-*
-* @param ticket The trouble ticket for which an escalation job should be created.
-* @throws SystemException if there is an error during the creation of the escalation job.
-*
-* @AIGeneratedComment.
-*/
+    /**
+     * Creates an escalation job for a new or updated trouble ticket that requires escalation.
+     *
+     * @param ticket The trouble ticket for which an escalation job should be created.
+     * @throws SystemException if there is an error during the creation of the escalation job.
+     *
+     * @AIGeneratedComment.
+     */
 
     private void createEscalationJob(TroubleTickets ticket) throws SystemException
     {
@@ -211,15 +211,15 @@ public class TroubleTicketsLocalServiceImpl extends TroubleTicketsLocalServiceBa
         }
     }
 
-/**
-* Updates the escalation job for a trouble ticket if there have been changes to the ticket that affect escalation.
-*
-* @param ticket The updated trouble ticket.
-* @param oldticketObj The original trouble ticket before the update.
-* @throws SystemException if there is an error during the update of the escalation job.
-*
-* @AIGeneratedComment.
-*/
+    /**
+     * Updates the escalation job for a trouble ticket if there have been changes to the ticket that affect escalation.
+     *
+     * @param ticket The updated trouble ticket.
+     * @param oldticketObj The original trouble ticket before the update.
+     * @throws SystemException if there is an error during the update of the escalation job.
+     *
+     * @AIGeneratedComment.
+     */
 
     private void updateEscalationJob(TroubleTickets ticket, TroubleTickets oldticketObj) throws SystemException
     {
@@ -251,15 +251,15 @@ public class TroubleTicketsLocalServiceImpl extends TroubleTicketsLocalServiceBa
     }
 
 
-/**
-* Updates jobs associated with a trouble ticket when its category or subcategory has changed.
-*
-* @param ticket The trouble ticket with the updated category or subcategory.
-* @param oldticketObj The original trouble ticket before the update.
-*
-* @AIGeneratedComment.
-*/
-    
+    /**
+     * Updates jobs associated with a trouble ticket when its category or subcategory has changed.
+     *
+     * @param ticket The trouble ticket with the updated category or subcategory.
+     * @param oldticketObj The original trouble ticket before the update.
+     *
+     * @AIGeneratedComment.
+     */
+
     private void updateJobByCategoryOrSubCategoryChange(TroubleTickets ticket, TroubleTickets oldticketObj)
             throws SystemException, NoSuchEscalationJobException
     {
@@ -299,16 +299,16 @@ public class TroubleTicketsLocalServiceImpl extends TroubleTicketsLocalServiceBa
         }
     }
 
-/**
-* Retrieves a trouble ticket from the system using its unique index.
-*
-* @param troubleTicketIndex The index of the trouble ticket to retrieve.
-* @return The trouble ticket object if found, otherwise null.
-* @throws PortalException if the trouble ticket cannot be found.
-* @throws SystemException if there is a system error during the retrieval process.
-*
-* @AIGeneratedComment.
-*/
+    /**
+     * Retrieves a trouble ticket from the system using its unique index.
+     *
+     * @param troubleTicketIndex The index of the trouble ticket to retrieve.
+     * @return The trouble ticket object if found, otherwise null.
+     * @throws PortalException if the trouble ticket cannot be found.
+     * @throws SystemException if there is a system error during the retrieval process.
+     *
+     * @AIGeneratedComment.
+     */
 
     public TroubleTickets getTroubleTickets(long troubleTicketIndex) throws PortalException, SystemException
     {
@@ -316,15 +316,15 @@ public class TroubleTicketsLocalServiceImpl extends TroubleTicketsLocalServiceBa
     }
 
 
-/**
-* Updates the details of an existing trouble ticket in the system.
-*
-* @param troubleTicket The trouble ticket object containing the updated information.
-* @return The trouble ticket object after the update operation.
-* @throws SystemException if there is an error during the update process.
-*
-* @AIGeneratedComment.
-*/
+    /**
+     * Updates the details of an existing trouble ticket in the system.
+     *
+     * @param troubleTicket The trouble ticket object containing the updated information.
+     * @return The trouble ticket object after the update operation.
+     * @throws SystemException if there is an error during the update process.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public TroubleTickets updateTroubleTickets(TroubleTickets troubleTicket) throws SystemException
     {
@@ -356,29 +356,29 @@ public class TroubleTicketsLocalServiceImpl extends TroubleTicketsLocalServiceBa
         }
         return ticket;
     }
-    
-/**
-* Updates the hierarchy type of a given trouble ticket.
-*
-* @param troubleTicket The trouble ticket object with updated hierarchy type information.
-* @return The updated trouble ticket object reflecting the new hierarchy type.
-*
-* @AIGeneratedComment.
-*/
-    
+
+    /**
+     * Updates the hierarchy type of a given trouble ticket.
+     *
+     * @param troubleTicket The trouble ticket object with updated hierarchy type information.
+     * @return The updated trouble ticket object reflecting the new hierarchy type.
+     *
+     * @AIGeneratedComment.
+     */
+
     public TroubleTickets updateTicketHierarchyType(TroubleTickets troubleTicket)
     {
         return super.updateTroubleTickets(troubleTicket);
     }
-/**
-* Retrieves the history of a given trouble ticket.
-*
-* @param troubleTicket The trouble ticket object for which history is to be retrieved.
-* @return The history of the specified trouble ticket.
-*
-* @AIGeneratedComment.
-*/
-    
+    /**
+     * Retrieves the history of a given trouble ticket.
+     *
+     * @param troubleTicket The trouble ticket object for which history is to be retrieved.
+     * @return The history of the specified trouble ticket.
+     *
+     * @AIGeneratedComment.
+     */
+
     public TroubleTicketsHistory getHistory(TroubleTickets troubleTicket)
     {
         TroubleTicketsHistory history = new TroubleTicketsHistoryImpl();
@@ -389,7 +389,6 @@ public class TroubleTicketsLocalServiceImpl extends TroubleTicketsLocalServiceBa
             Map<String, Method> ticketHistoryMethod = AjaxHelper.getSetterMethods(TroubleTicketsHistory.class);
             for (Entry<String, Method> e : ticketMethod.entrySet())
             {
-                logger.info("ticketmethod entry set.."+e);
                 try
                 {
                     if (!e.getKey().equalsIgnoreCase("primaryKey") && ticketHistoryMethod.get(e.getKey()) != null)
@@ -403,8 +402,6 @@ public class TroubleTicketsLocalServiceImpl extends TroubleTicketsLocalServiceBa
                     LogFactoryUtil.getLog(this.getClass()).debug("Failed to Invoke Method: " + e.getKey() + "[" + ex.getMessage() + "]");
                 }
             }
-            logger.info("called userid");
-
             if(UserObjectThreadLocal.getObject() != null)
             {
                 userId = UserObjectThreadLocal.getObject().getUser().getScreenName();
@@ -430,29 +427,29 @@ public class TroubleTicketsLocalServiceImpl extends TroubleTicketsLocalServiceBa
         return history;
     }
 
-/**
-* Retrieves the total count of trouble tickets for a specific subscriber regardless of status.
-*
-* @param subscriberIndex The index of the subscriber whose total ticket count is being queried.
-* @return The total count of trouble tickets for the subscriber.
-*
-* @AIGeneratedComment.
-*/
+    /**
+     * Retrieves the total count of trouble tickets for a specific subscriber regardless of status.
+     *
+     * @param subscriberIndex The index of the subscriber whose total ticket count is being queried.
+     * @return The total count of trouble tickets for the subscriber.
+     *
+     * @AIGeneratedComment.
+     */
 
     public Integer getTroubleTicketCount(long subscriberIndex)
     {
         return getTroubleTicketCount(subscriberIndex, -1);
     }
 
-/**
-* Retrieves the count of trouble tickets for a specific subscriber filtered by status.
-*
-* @param subscriberIndex The index of the subscriber whose tickets are being queried.
-* @param status The status filter for counting trouble tickets.
-* @return The count of trouble tickets matching the subscriber index and status.
-*
-* @AIGeneratedComment.
-*/
+    /**
+     * Retrieves the count of trouble tickets for a specific subscriber filtered by status.
+     *
+     * @param subscriberIndex The index of the subscriber whose tickets are being queried.
+     * @param status The status filter for counting trouble tickets.
+     * @return The count of trouble tickets matching the subscriber index and status.
+     *
+     * @AIGeneratedComment.
+     */
 
     public Integer getTroubleTicketCount(long subscriberIndex, int status)
     {
@@ -479,15 +476,15 @@ public class TroubleTicketsLocalServiceImpl extends TroubleTicketsLocalServiceBa
     }
 
 
-/**
-* Retrieves the count of open trouble tickets for a specific subscriber.
-*
-* @param subscriberIndex The index of the subscriber to query for open trouble tickets.
-* @return The number of open trouble tickets associated with the subscriber.
-*
-* @AIGeneratedComment.
-*/
-    
+    /**
+     * Retrieves the count of open trouble tickets for a specific subscriber.
+     *
+     * @param subscriberIndex The index of the subscriber to query for open trouble tickets.
+     * @return The number of open trouble tickets associated with the subscriber.
+     *
+     * @AIGeneratedComment.
+     */
+
     public Integer getOpenTroubleTicketCountOfSubscriber(long subscriberIndex)
     {
         try
