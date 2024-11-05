@@ -6,7 +6,6 @@
    String mode=request.getParameter("CMD");
    PortletURL renderURL2 = renderResponse.createRenderURL();
    String strutsPath = "/importutility/importutility_action";
-   //actionURL.setParameter("struts_action",strutsPath);
    actionURL.setParameter("CMD", "import");
 
   renderURL.setParameter("mvcPath", "/importutility/importutility_view.jsp");
@@ -79,28 +78,74 @@
       }
     }
 
-    document.querySelector('[name="<portlet:namespace/>dataFile"]').addEventListener('change', function (e) {
-      const file = e.target.files[0];
-      if (!file) {
-          return;
-      }
+document.querySelector('[name="<portlet:namespace/>dataFile"]').addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (!file) {
+        return;
+    }
 
-      const reader = new FileReader();
-      reader.onload = function (e) {
-          const content = e.target.result;
-          const firstLine = content.split('\n')[0].trim();
-          const regex = /^\s*@\s*(?:[^\s@]+\s*@\s*)(?:\|\s*@\s*[^\s@]+\s*@\s*)*$/;
+    // Remove any existing error message
+    const existingError = document.querySelector('label.error[for="fileInput"]');
+    if (existingError) {
+        existingError.remove();
+    }
 
-          if (!regex.test(firstLine)) {
-              var errorMessage = document.getElementById('error-message');
-              errorMessage.textContent = 'Invalid file format. The header does not match the expected format.';
-              errorMessage.style.color = 'red';
-          } else {
-              document.getElementById('error-message').textContent = '';
-          }
-      };
-      reader.readAsText(file);
-    });
+    // Function to show error
+    const showError = (message) => {
+        const errorLabel = document.createElement('label');
+        errorLabel.className = 'error';
+        errorLabel.setAttribute('for', 'fileInput');
+        errorLabel.style.color = 'red';
+        errorLabel.textContent = message;
+        const fileNameSpan = document.getElementById('fileName');
+        fileNameSpan.parentNode.insertBefore(errorLabel, fileNameSpan.nextSibling);
+    };
+
+    // Validate mime type
+    const validMimeType = "text/plain";
+    if (!file.type.match(validMimeType)) {
+        showError('<liferay-ui:message key="INVALID_FILE_TYPE_TEXT" />');
+        e.target.value = ''; // Clear the file input
+        return;
+    }
+
+    // Validate file is not empty
+    if (file.size === 0) {
+        showError('<liferay-ui:message key="FILE_EMPTY" />');
+        e.target.value = ''; // Clear the file input
+        return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        const content = e.target.result;
+        const firstLine = content.split('\n')[0].trim();
+        const regex = /^\s*@\s*(?:[^\s@]+\s*@\s*)(?:\|\s*@\s*[^\s@]+\s*@\s*)*$/;
+
+        if (!regex.test(firstLine)) {
+            showError('<liferay-ui:message key="INVALID_FILE_FORMAT" />');
+            document.getElementById('import-button').disabled = true;
+        } else {
+            // Remove error label if exists
+            const existingError = document.querySelector('label.error[for="fileInput"]');
+            if (existingError) {
+                existingError.remove();
+            }
+            // Enable submit button if all validations pass
+            document.getElementById('import-button').disabled = false;
+        }
+    };
+
+    reader.onerror = function() {
+        showError('<liferay-ui:message key="ERROR_READING_FILE" />');
+        e.target.value = ''; // Clear the file input
+    };
+    
+    reader.readAsText(file);
+});
+
+// Disable submit button initially
+document.getElementById('import-button').disabled = true;
 </script>
 
 <div class="card uploadContentsDiv">
