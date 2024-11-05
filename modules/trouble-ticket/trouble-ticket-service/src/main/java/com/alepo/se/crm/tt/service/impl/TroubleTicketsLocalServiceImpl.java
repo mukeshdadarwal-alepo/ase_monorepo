@@ -406,7 +406,11 @@ public class TroubleTicketsLocalServiceImpl extends TroubleTicketsLocalServiceBa
             {
                 userId = UserObjectThreadLocal.getObject().getUser().getScreenName();
             }
-            if ( userId !=null && userId.equalsIgnoreCase(DelegateContext.WSRC_SUBSYSTEM))
+            else
+            {
+                userId=troubleTicket.getTicketOwner();
+            }
+            if (userId.equalsIgnoreCase(DelegateContext.WSRC_SUBSYSTEM))
             {
                 try
                 {
