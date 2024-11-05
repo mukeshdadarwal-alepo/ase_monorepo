@@ -1935,7 +1935,7 @@ catch (Exception e)
 </beanshell>
 
 [switchProductEndOfPeriod]
-JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.switchproduct.SwitchProductEndOfPeriodProcessor@|@
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.switchproduct.SwitchProductConfigEndOfPeriodProcessor@|@
 
 [TriggerSwitchEOPEvent]
 BeanShell@|@BeanShellProcessor
