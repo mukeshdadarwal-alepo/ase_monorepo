@@ -276,10 +276,10 @@
 
     function displayTemplate(serviceIndex,serviceOptionIndex)
     {
-        if(!$('input[type="checkbox"][name="services"][value='+serviceIndex+']').attr('checked'))
+        if(!$('input[type="checkbox"][name="services"][value='+serviceIndex+']').prop('checked'))
         {
-            $("#service-renderer .serviceOptionIndex"+serviceIndex+"").attr('checked',false);
-            $("#service-renderer .serviceOptionIndex"+serviceIndex+"").attr('readonly', true);
+            $("#service-renderer .serviceOptionIndex"+serviceIndex+"").prop('checked',false);
+            $("#service-renderer .serviceOptionIndex"+serviceIndex+"").prop('readonly', true);
             $("#service-renderer .template"+serviceIndex+"").css("display","none");
             //$("#service-renderer #table"+serviceOptionIndex+"").css("display","block");
             return;
@@ -309,10 +309,10 @@
 
     function EnabledServiceOption(serviceIndex)
     {
-        if($('input[type=checkbox][value='+serviceIndex+']').attr('checked'))
+        if($('input[type=checkbox][value='+serviceIndex+']').prop('checked'))
         {
-            $("#service-renderer .serviceOptionIndex"+serviceIndex+"").attr('readonly',false);
-            $("#service-renderer .serviceOptionIndex"+serviceIndex+"").attr('checked',true);
+            $("#service-renderer .serviceOptionIndex"+serviceIndex+"").prop('readonly',false);
+            $("#service-renderer .serviceOptionIndex"+serviceIndex+"").prop('checked',true);
             $("#service-renderer [name=serviceOptionIndex"+serviceIndex+"]").each(function()
             {
                 if($(this).is(":checked")){
@@ -322,8 +322,8 @@
         }
         else
         {
-            $("#service-renderer .serviceOptionIndex"+serviceIndex+"").attr('checked',false);
-            $("#service-renderer .serviceOptionIndex"+serviceIndex+"").attr('readonly', true);
+            $("#service-renderer .serviceOptionIndex"+serviceIndex+"").prop('checked',false);
+            $("#service-renderer .serviceOptionIndex"+serviceIndex+"").prop('readonly', true);
             $("#service-renderer .template"+serviceIndex+"").css("display","none");
         }
     }
@@ -368,8 +368,8 @@
         $("#service-renderer [name=services]").each(function(){
             if($(this).val()==serviceIndex)
             {
-                $("#service-renderer #services"+serviceIndex+"").attr('checked',true);
-                $("#service-renderer .serviceOptionIndex"+serviceIndex+"").attr('readonly',false);
+                $("#service-renderer #services"+serviceIndex+"").prop('checked',true);
+                $("#service-renderer .serviceOptionIndex"+serviceIndex+"").prop('readonly',false);
             }
         });
     }
@@ -498,7 +498,7 @@
                     &nbsp;&nbsp;&nbsp;&nbsp;
                     <%	}	%>
                 </td>
-                <td width='50%'><%=paramMap.get("serviceOptionDisplayName")%> &nbsp;&nbsp;<%=paramMap.get("optionDescription")%>
+                <td width='50%'><div><%=paramMap.get("serviceOptionDisplayName")%> </div><div><%=paramMap.get("optionDescription")%></div>
                 </td>
                 <td width='15%'>
                 </td>
@@ -1104,7 +1104,8 @@
                         &nbsp;&nbsp;&nbsp;&nbsp;
                         </script>
                     </td>
-                    <td width='50%'><%=paramMap.get("serviceOptionName")%>&nbsp;&nbsp;<%=paramMap.get("optionDescription")%></td>
+                    <td width='50%'><div><%=paramMap.get("serviceOptionName")%></div>
+                        <div><%=paramMap.get("optionDescription")%></div></td>
                     <td width='15%'>
                     </td>
                     <td width='15%'>
@@ -1635,9 +1636,9 @@
         $("input[type=radio]",$("#service-renderer")).each(function(){
             var tableID='table'+$(this).val().split('-')[0];
 
-            if($(this).attr('checked')){
+            if($(this).prop('checked')){
                 var serviceIndex=$(this).val().split('-')[1];
-                $("input[type=checkbox][name=services][value="+serviceIndex+"]").attr('checked', true);
+                $("input[type=checkbox][name=services][value="+serviceIndex+"]").prop('checked', true);
                 $('.mandatory',$('#'+tableID)).each(function(){
                     $(this).removeClass('mandatory');
                     $(this).addClass('required');
