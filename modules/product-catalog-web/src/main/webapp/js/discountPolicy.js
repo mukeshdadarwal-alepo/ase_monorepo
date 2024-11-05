@@ -209,7 +209,7 @@ function validateTheDates()
 			var toDate = new Date(availableToDate);
 			var currentDate= new Date();
 			if (toDate < fromDate) {
-                alert("The 'Available Until' date cannot be earlier than the 'Available From' date.");
+                alert("The 'Available Until' date cannot be earlier than the 'Available From' date,Please adjust the dates.");
                 return false;
 			}
 			if(toDate < currentDate)
