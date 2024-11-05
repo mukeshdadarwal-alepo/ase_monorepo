@@ -2845,7 +2845,7 @@ JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.invoice.InvoiceDe
 [logRefillOfferOperationHistory][This will log the operation history for erefill done using offer.]
 JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@subscriberId
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
-JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.history.HistoryLogProcessor@|@refillByOffer
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.history.HistoryLogProcessor@|@RefillByOffer
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.voucher.RefillHistoryLogProcessor@|@
 
 [logRefillVoucherOperationHistory][This will log the operation history for erefill done using voucher.]
