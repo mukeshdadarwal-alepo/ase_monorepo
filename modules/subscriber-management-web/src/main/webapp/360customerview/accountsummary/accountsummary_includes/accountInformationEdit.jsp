@@ -127,12 +127,12 @@
                                 Date newEndDate = null;
                                 if (startDate != null) {
                                    startDateRange = simpleDateFormat.format(startDate);
-                                   newStartDate = DateParserHelper.getInstance().parseDate(startDateRange, StringPoolExt.EQ);
+                                   newStartDate = DateParserHelper.getInstance().parseDate(startDateRange, StringPoolExt.EQ ,"startDate");
                                 }
                                 if (endDate != null)
                                 {
                                   endDateRange = simpleDateFormat.format(endDate);
-                                  newEndDate =  DateParserHelper.getInstance().parseDate(endDateRange, StringPoolExt.EQ);
+                                  newEndDate =  DateParserHelper.getInstance().parseDate(endDateRange, StringPoolExt.EQ ,"endDate");
                                 }
                                 boolean showPolicy = false;
                                 if (startDate == null && endDate == null)
