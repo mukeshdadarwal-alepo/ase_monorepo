@@ -27,12 +27,12 @@ public boolean showActiveDiscountPolicy(Date startDate, Date endDate) {
 
         if (startDate != null) {
             String startDateRange = dateFormat.format(startDate);
-            parsedStartDate = DateParserHelper.getInstance().parseDate(startDateRange, StringPoolExt.EQ);
+            parsedStartDate = DateParserHelper.getInstance().parseDate(startDateRange, StringPoolExt.EQ, "startDate");
         }
 
         if (endDate != null) {
             String endDateRange = dateFormat.format(endDate);
-            parsedEndDate = DateParserHelper.getInstance().parseDate(endDateRange, StringPoolExt.EQ);
+            parsedEndDate = DateParserHelper.getInstance().parseDate(endDateRange, StringPoolExt.EQ, "endDate");
         }
 
         if (startDate == null && parsedEndDate != null) {
