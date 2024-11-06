@@ -93,7 +93,12 @@ if(recId!= null){
 	});
 	
 	function extractKeyValuePairs(str) {
-	    return str.match(/\w+\s*[:=]\s*(?:\[[^\[\]]*?\]|\{[^\}]*?\}|[^,]+)/g) || [];
+	    try {
+	        return str.match(/\w+\s*[:=]\s*(?:\[[^\[\]]*?\]|\{[^\}]*?\}|[^,]+)/g) || []; 
+	    } catch (error) {
+	        console.error("Error parsing key-value pairs:", error);
+	        return [];
+	    }
 	}
 </script>
 <div class="container-fluid">
