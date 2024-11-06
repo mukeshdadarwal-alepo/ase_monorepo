@@ -1487,6 +1487,7 @@ JavaProcessor@|@com.alepo.se.crm.pc.processor.AddUpdateServiceBanks@|@
 [updateServiceOption][This Operation is used to update Service Option.]
 JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@serviceOptionName
 JavaProcessor@|@com.alepo.se.workflow.processor.base.ConvertContextKeyProcessor@|@{"entityClass":"com.alepo.se.crm.pc.model.Services","sourceColumn":"serviceName","destinationColumn":"serviceIndex"}
+JavaProcessor@|@com.alepo.se.workflow.processor.base.ConvertContextKeyProcessor@|@{"entityClass":"com.alepo.se.crm.pc.model.ServiceOptions","sourceColumn":"serviceOptionName","destinationColumn":"serviceOptionIndex"}
 JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"entityClass":"com.alepo.se.crm.pc.model.ServiceOptions","command":"update","uniqueCheckColumns":"serviceOptionName"}
 JavaProcessor@|@com.alepo.se.crm.pc.processor.AddUpdateServiceOptionsFees@|@
 JavaProcessor@|@com.alepo.se.crm.pc.processor.AddUpdateServiceContractFees@|@
