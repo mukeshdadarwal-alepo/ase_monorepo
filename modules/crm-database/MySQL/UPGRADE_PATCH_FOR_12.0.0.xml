@@ -2641,4 +2641,22 @@
     <changeSet author='Adarsh.Kotian' id='05Nov2024_14:45:00_tag'>
         <tagDatabase tag='12.3.3_05Nov2024_14:45:00' />
     </changeSet>
+	<changeSet author='shubham.mahajan' id='06Nov2024_12:20:00'>
+        <comment>SER-12126 : Added new query PROVISIONINGSTATUS.COMMAND</comment>
+        <sql>
+            <![CDATA[
+                INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION) VALUES ('PROVISIONINGSTATUS.COMMAND', 'SELECT PROVISIONINGLOGS.ERRORCODE FROM PROVISIONINGLOGS JOIN SERVICESTRANSACTIONS ON PROVISIONINGLOGS.SERVICETRANSACTIONINDEX=SERVICESTRANSACTIONS.SERVICETRANSACTIONINDEX AND PROVISIONINGLOGS.USERINDEX=@USERINDEX@ ORDER BY DATEOFPROVISIONING DESC', 'ALL', 'This query gets error code from provisioning logs');
+            ]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                    DELETE FROM sqlquery WHERE queryid = 'PROVISIONINGSTATUS.COMMAND';
+                ]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='06Nov2024_12:20:00_tag'>
+        <tagDatabase tag='12.3.3_06Nov2024_12:20:00' />
+    </changeSet>
 </databaseChangeLog>
