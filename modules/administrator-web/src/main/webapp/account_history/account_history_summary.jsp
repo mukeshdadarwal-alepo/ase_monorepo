@@ -93,9 +93,7 @@ if(recId!= null){
 	});
 	
 	function extractKeyValuePairs(str) {
-	    const a = str.match(/\w+\s*[:=]\s*(?:\[[^\[\]]*?\]|\{[^\}]*?\}|[^,]+)/g) || [];
-	    console.log(a);
-	    return a;
+	    return str.match(/\w+\s*[:=]\s*(?:\[[^\[\]]*?\]|\{[^\}]*?\}|[^,]+)/g) || [];
 	}
 </script>
 <div class="container-fluid">
