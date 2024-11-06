@@ -67,7 +67,7 @@
         <button type="button" class="save-button" id="postPaymentSubmitBTN" onclick="reverseAmount(<%=subscriberIndex%>, <%=reversePaymentNumber%>, <%=paymentMethod%>,<%= amount%>);">
             <i class="fa-solid fa-circle-check btn-icon"></i> <liferay-ui:message key='SUBMIT'/>
         </button>                
-        <button type="button" class="cancel-button" onclick="Liferay.Popup.close(this);">
+        <button type="button" class="cancel-button" onclick="closePopup('reversePaymentPopup');">
             <i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key='CANCEL'/>
         </button>        
     </alepo-core:div>
