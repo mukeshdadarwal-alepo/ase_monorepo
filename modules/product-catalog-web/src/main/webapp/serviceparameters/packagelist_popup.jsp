@@ -189,5 +189,5 @@
 
 <br>
 <alepo-core:div class="actions alepo-card-footer mx-2 d-flex flex-row-reverse row border-top" id="packageList">
-		<alepo-core:button class="cancel-button" languageKey="CANCEL" iconClass="fa-solid fa-xmark btn-outline-icon"  onclick="Liferay.Popup.close(this);"/>
+		<alepo-core:button class="cancel-button" languageKey="CANCEL" iconClass="fa-solid fa-xmark btn-outline-icon"  onclick='closePopup("packagePopup");'/>
 </alepo-core:div>	

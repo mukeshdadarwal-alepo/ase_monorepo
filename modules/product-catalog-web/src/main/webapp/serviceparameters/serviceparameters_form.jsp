@@ -266,7 +266,7 @@ function openPackageList(){
 	var popupWindowTitle='';
 	popupWindowTitle='Package List';
 	url = '<%=getPackageListURL%>';	
-	modalPopup(popupWindowTitle,url,'1200','800','listsPopup');
+	modalPopup(popupWindowTitle,url,'1200','800','packagePopup');
 }
 
 
