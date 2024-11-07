@@ -33,10 +33,25 @@ input[type=text] {
       }
     }
 
-	function resetClicked(){
-		var hiddenInput = document.getElementById("tags");
-      	hiddenInput.removeAttribute("value");
-	}
+	function resetClicked() {
+        // Clear the tags value as in your original code
+        var hiddenInput = document.getElementById("tags");
+        hiddenInput.removeAttribute("value");
+    }
+
+    // Modify the onclick handler in the reset button to properly handle both form and table reset
+    function handleCompleteReset() {
+        // First reset the form and clear tags
+        resetForm('searchPCPackage');
+        resetClicked();
+
+        // Clear the current table data
+        oPcPackageTable.fnClearTable(false);
+
+        // Call listAllPackages to reload default data
+        listAllPackages();
+    }
+
 </script>
 
 <form id="searchPCPackage" class="searchForm">
@@ -105,10 +120,10 @@ input[type=text] {
                </alepo-core:div>
                <alepo-core:div class="alepo-card-footer">
                   <br />
-                  <button class="search-button" type="button" onclick="addTags(); doSearch();">
+                  <button class="search-button" type="button" onclick="addTags(); doSearchAndRenderList();">
                      <i class="fa-solid fa-magnifying-glass btn-icon"></i> <liferay-ui:message key="SEARCH_BUTTON"/>
                  </button>
-                 <button class="reset-button" type="button" onclick="resetForm('searchPCPackage');listAllPackages();resetClicked();oPcPackageTable.fnClearTable();">
+                 <button class="reset-button" type="button" onclick="handleCompleteReset();">
                      <i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key='RESET'/>
                  </button>
                </alepo-core:div>
