@@ -135,7 +135,7 @@ function getBanksByCategory(bankCategory) {
                         html += '        <div class="row font-small pl-1">';
                         html +=              creditLimitStringWithSpace;
                         html += '        </div>';
-                        if (data.creditLimitString && data.creditLimitString !== '$0.00') {
+                        if (data.creditLimitString && data.creditLimitString !== '$0.00' && data.creditLimitString !== '0 KB' && data.creditLimitString !== '0' && data.creditLimitString !== '0S' && data.creditLineValidity && data.creditLineValidity.trim() !== '') {
                             html += '        <div class="row">';
                             html += '            <label class="gray-text">Valid Up to :</label>';
                             html += '        <div class="gray-text text-pad pl-1">';
