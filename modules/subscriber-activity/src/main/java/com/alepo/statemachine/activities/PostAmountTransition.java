@@ -175,19 +175,16 @@ public class PostAmountTransition implements TransitionAction<Subscriber, Subscr
                     ctx.setValue("amount", amount);
                 }
                 SubscriberDetail subscriberDetailObj = (SubscriberDetail) ctx.getValue(SubscriberDetail.class.getName());
-                DelegateContext notificationEventPaymentReversal = new DelegateContext();
-                notificationEventPaymentReversal.setOperationCode("notificationEventPaymentReversal");
-                notificationEventPaymentReversal.setValue("EMAIL", subscriberDetailObj.getEmail());
-                notificationEventPaymentReversal.setValue("MOBILE", subscriberDetailObj.getMobile());
-                notificationEventPaymentReversal.setValue("FIRSTNAME", subscriberDetailObj.getFirstName());
-                notificationEventPaymentReversal.setValue("LASTNAME", subscriberDetailObj.getLastName());
-                notificationEventPaymentReversal.setValue("REVERSALPAYMENTNUMBER", ctx.getStringValue("reversePaymentNumber"));
-                notificationEventPaymentReversal.setValue("REMARK",ctx.getValue("Comment"));
-                notificationEventPaymentReversal.setValue("AMOUNT", String.valueOf(amount));
-                notificationEventPaymentReversal.setValue("CREATEDATE", ctx.getStringValue("process_dateStamp"));
-                DelegateResponse response = DelegateHandler.getInstance().process(notificationEventPaymentReversal);
+                ctx.setValue("EMAIL", subscriberDetailObj.getEmail());
+                ctx.setValue("MOBILE", subscriberDetailObj.getMobile());
+                ctx.setValue("FIRSTNAME", subscriberDetailObj.getFirstName());
+                ctx.setValue("LASTNAME", subscriberDetailObj.getLastName());
+                ctx.setValue("REVERSALPAYMENTNUMBER", ctx.getStringValue("reversePaymentNumber"));
+                ctx.setValue("REMARK", ctx.getValue("Comment"));
+                ctx.setValue("AMOUNT", String.valueOf(amount));
+                ctx.setValue("CREATEDATE", ctx.getStringValue("process_dateStamp"));
+                DelegateResponse response = DelegateHandler.getInstance().process((DelegateContext)ctx,"notificationEventPaymentReversal");
                 logger.debug("Response:" + response.getStatusCode() + ":" + response.getStatusMessage());
-                
             }
             else if (transactionType.equalsIgnoreCase("Credit"))
             {
@@ -301,6 +298,7 @@ public class PostAmountTransition implements TransitionAction<Subscriber, Subscr
             ctx.setValue("changedAttributes", changedAttributes);
         }
     }
+
 
     /**
      * Fetches the credit line statement for a given subscriber. This private method is
