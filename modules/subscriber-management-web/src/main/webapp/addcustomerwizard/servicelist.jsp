@@ -960,7 +960,7 @@
                             } else { %>
                             <td valign="top">
                                 <input placeholder="<liferay-ui:message key="WAIVER_AMOUNT"/>" id="<%=paramMap.get("serviceOptionName")%>_SetupFeeWaiverAmount_<%=feeName%>"
-                                       name="<%=serviceName%>_SetupFeeWaiverAmount_<%=feeName%>" class="SetupFeeWaiverAmount number" size="12px" oninput="validateDecimalInput(event)"
+                                       name="<%=serviceName%>_SetupFeeWaiverAmount_<%=feeName%>" class="width110 form-control SetupFeeWaiverAmount number" size="12px" oninput="validateDecimalInput(event)"
                                         <% if (getReadonly("SetupFeeWaiverAmount") != "") { %>
                                        readonly="readonly"
                                         <% } %>/>
@@ -1009,7 +1009,7 @@
                             } else { %>
                             <td valign="top">
                                 <input placeholder="<liferay-ui:message key="WAIVER_AMOUNT"/>" id="<%=serviceName%>_DepositWaiverAmount_<%=feeName%>"
-                                       name="<%=serviceName%>_DepositWaiverAmount_<%=feeName%>" class="waiverDepositAmount number" size="12px" oninput="validateDecimalInput(event)"
+                                       name="<%=serviceName%>_DepositWaiverAmount_<%=feeName%>" class="width110 form-control waiverDepositAmount number" size="12px" oninput="validateDecimalInput(event)"
                                         <% if (getReadonly("DepositWaiverAmount") != "") { %>
                                        readonly="readonly"
                                         <% } %>/>
@@ -1531,7 +1531,7 @@
                                 } else { %>
                                 <td valign="top">
                                     <input placeholder="<liferay-ui:message key="WAIVER_AMOUNT"/>" id="<%=paramMap.get("serviceOptionName")%>_SetupFeeWaiverAmount_<%=feeName%>"
-                                           name="<%=serviceName%>_SetupFeeWaiverAmount_<%=feeName%>" class="SetupFeeWaiverAmount number" size="12px" oninput="validateDecimalInput(event)"
+                                           name="<%=serviceName%>_SetupFeeWaiverAmount_<%=feeName%>" class="width110 form-control SetupFeeWaiverAmount number" size="12px" oninput="validateDecimalInput(event)"
                                             <% if (getReadonly("SetupFeeWaiverAmount") != "") { %>
                                            readonly="readonly"
                                             <% } %>/>
@@ -1580,7 +1580,7 @@
                                 } else { %>
                                 <td valign="top">
                                     <input placeholder="<liferay-ui:message key="WAIVER_AMOUNT"/>" id="<%=serviceName%>_DepositWaiverAmount_<%=feeName%>"
-                                           name="<%=serviceName%>_DepositWaiverAmount_<%=feeName%>" class="waiverDepositAmount number" size="12px" oninput="validateDecimalInput(event)"
+                                           name="<%=serviceName%>_DepositWaiverAmount_<%=feeName%>" class="width110 form-control waiverDepositAmount number" size="12px" oninput="validateDecimalInput(event)"
                                             <% if (getReadonly("DepositWaiverAmount") != "") { %>
                                            readonly="readonly"
                                             <% } %>/>
@@ -1656,3 +1656,12 @@
         // $(".stepContainer").height($(".stepContainer").find("div:not(:hidden)").height());
     });
 </script>
+
+
+<style>
+    .width110{
+        width: 110px !important;
+    }
+
+</style>
+

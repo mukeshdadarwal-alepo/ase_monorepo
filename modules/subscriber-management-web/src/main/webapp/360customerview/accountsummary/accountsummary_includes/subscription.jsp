@@ -16,7 +16,7 @@
 		    if($(this).parent().attr('class').indexOf('changeProduct')>-1){
 		    	modalPopup('<liferay-ui:message key="CHANGE_PRODUCT" />','<%=changePlanURL%>',800,430);
 		    }else if($(this).parent().attr('class').indexOf('changePlanEOP')>-1){
-		    	modalPopup('<liferay-ui:message key="CHANGE_PLAN_EOP" />','<%=changeEOP_URL%>', 800, 430);
+		    	modalPopup('<liferay-ui:message key="CHANGE_PLAN_EOP" />','<%=changeEOP_URL%>', 950, 430);
 		    }else if($(this).parent().attr('class').indexOf('manualRenewal')>-1){
 		    	modalPopup('<liferay-ui:message key="MANUAL_RENEW" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/manualRenew.jsp&CMD=manualrenew&autoRenew=1', 500, 250);
 		    }else if($(this).parent().attr('class').indexOf('manageServices')>-1){
