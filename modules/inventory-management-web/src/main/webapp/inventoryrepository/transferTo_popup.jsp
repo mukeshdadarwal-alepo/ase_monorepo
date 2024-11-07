@@ -8,9 +8,9 @@
 			boolean allowoutsideHierarchy=GetterUtil.getBoolean(ParamUtil.getString(request, "allowoutsideHierarchy"));
 			boolean allowExternalToInternalTransfers=GetterUtil.getBoolean(ParamUtil.getString(request, "allowExternalToInternalTransfers"));
 			boolean allowTransfersUpwardsInHierarchy=GetterUtil.getBoolean(ParamUtil.getString(request, "allowTransfersUpwardsInHierarchy"));
-			
+			String rootParent=PropsUtil.get("ServiceProviderName");
 			StringJoiner appFilter = new StringJoiner(",");
-			appFilter.add("table.affiliates.ACCOUNTSTATUS:0");        
+			appFilter.add("table.affiliates.ACCOUNTSTATUS:0");
         if(!"0".equals(affiliateIndex))
 		{			
 			appFilter.add("table.affiliates.affiliateIndex:"+affiliateIndex+":<>");		
@@ -37,11 +37,16 @@
             {
                 appFilter.add("table.affiliates.affiliateIndex:" + className + "@extractChilds@"+affiliateIndex+":customFilter$in");
             }
+			else if (!allowoutsideHierarchy && !allowTransfersUpwardsInHierarchy && !allowExternalToInternalTransfers)
+			{
+				appFilter.add("table.affiliates.affiliateIndex:" + className + "@extractChilds@"+affiliateIndex+":customFilter$in");
+			}
 
-		}			
-			
-			String affiliateQuery = "select SELECT_CLAUSE from affiliates where  WHERE_CLAUSE";	
-			String pushVariables ="appFilter="+appFilter;			
+		}
+
+		appFilter.add("table.affiliates.affiliateName:" + rootParent + ":OR");
+		String affiliateQuery = "select SELECT_CLAUSE from affiliates where  WHERE_CLAUSE";
+		String pushVariables ="appFilter="+appFilter;
 %>
 <script type="text/javascript">
 
