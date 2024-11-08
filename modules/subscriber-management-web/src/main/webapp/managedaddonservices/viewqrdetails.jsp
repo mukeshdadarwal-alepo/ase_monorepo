@@ -4,11 +4,17 @@
 <%@page import="com.alepo.se.crm.subscriber.activity.processor.qrcode.QRCodeHelper"%>
 <%@page import="com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil"%>
 <%@page import="com.liferay.portal.kernel.language.LanguageUtil"%>
+<%@ page import="java.io.ByteArrayOutputStream" %>
+<%@page import="java.util.Base64"%>
 
 <%
     Long subscriberIndex = Long.parseLong(request.getParameter("subscriberIndex"));
     QrCode QRDetails = QrCodeLocalServiceUtil.getQrCodeBySubscriberIndex(subscriberIndex); 
     String finalQRCodeString = QRCodeHelper.createQRCode(QRDetails.getQrcodeString());
+    QRCodeGenerator qrGenerator = new QRCodeGenerator(finalQRCodeString);
+    ByteArrayOutputStream baos = qrGenerator.generateQRCodeBuffer(200, 200, "png");
+    byte[] byteArray = qrGenerator.getQrByteArray(baos);
+    String base64QRCode = Base64.getEncoder().encodeToString(byteArray);
     String seperator = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "QRCodePolicy", "Separator"); 
     actionURL.setParameter("CMD", "sendQrEmail");
 %>
@@ -26,6 +32,10 @@
         }
         if (document.getElementById("smdpAddress")) {
             document.getElementById("smdpAddress").innerHTML = smdpAddress;
+        }
+        // Set the QR code image src
+        if (document.getElementById("qrCodeImage")) {
+            document.getElementById("qrCodeImage").src = "data:image/png;base64,"+'<%=base64QRCode%>';
         }
     });
 
@@ -56,11 +66,13 @@
                 }
             });
     }
+
 </script>
 
 <div class="content-tab" style="padding:20px;">
     <div id="response">    
     </div>
+    <img id="qrCodeImage" alt="QR Code"/>
     <table class="taglib-search-iterator" style="white-space: nowrap;width:100%">
         <tr>
             <td style="font-weight: bold;"><liferay-ui:message key="activation_code" /></td>
@@ -77,7 +89,7 @@
     </div>  
 </div>
 <div class="actions">	
-    <input type="button" class="cancel-button" 	value="<liferay-ui:message key="Cancel"/>" onclick="Liferay.Popup.close(this);"/>
+    <input type="button" class="float-right cancel-button" 	value="<liferay-ui:message key="Cancel"/>" onclick="Liferay.Popup.close(this);"/>
 </div>
 
 <style>
