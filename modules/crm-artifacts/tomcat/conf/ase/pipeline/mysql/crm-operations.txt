@@ -1487,6 +1487,7 @@ JavaProcessor@|@com.alepo.se.crm.pc.processor.AddUpdateServiceBanks@|@
 [updateServiceOption][This Operation is used to update Service Option.]
 JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@serviceOptionName
 JavaProcessor@|@com.alepo.se.workflow.processor.base.ConvertContextKeyProcessor@|@{"entityClass":"com.alepo.se.crm.pc.model.Services","sourceColumn":"serviceName","destinationColumn":"serviceIndex"}
+JavaProcessor@|@com.alepo.se.workflow.processor.base.ConvertContextKeyProcessor@|@{"entityClass":"com.alepo.se.crm.pc.model.ServiceOptions","sourceColumn":"serviceOptionName","destinationColumn":"serviceOptionIndex"}
 JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"entityClass":"com.alepo.se.crm.pc.model.ServiceOptions","command":"update","uniqueCheckColumns":"serviceOptionName"}
 JavaProcessor@|@com.alepo.se.crm.pc.processor.AddUpdateServiceOptionsFees@|@
 JavaProcessor@|@com.alepo.se.crm.pc.processor.AddUpdateServiceContractFees@|@
@@ -1935,7 +1936,7 @@ catch (Exception e)
 </beanshell>
 
 [switchProductEndOfPeriod]
-JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.switchproduct.SwitchProductEndOfPeriodProcessor@|@
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.switchproduct.SwitchProductConfigEndOfPeriodProcessor@|@
 
 [TriggerSwitchEOPEvent]
 BeanShell@|@BeanShellProcessor
@@ -2845,7 +2846,7 @@ JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.invoice.InvoiceDe
 [logRefillOfferOperationHistory][This will log the operation history for erefill done using offer.]
 JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@subscriberId
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
-JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.history.HistoryLogProcessor@|@refillByOffer
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.history.HistoryLogProcessor@|@RefillByOffer
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.voucher.RefillHistoryLogProcessor@|@
 
 [logRefillVoucherOperationHistory][This will log the operation history for erefill done using voucher.]
@@ -2920,4 +2921,76 @@ JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.voucher.GetRefill
 
 [TriggerCancelServiceEOP][This is pipeline created for ATDD to trigger cancelserviceEOP scheduler before billing]
 JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@inventorySaleSMSParam|CANCELEOPSERVICES|false|false
+[eSimDownloadOrder]
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.esim.EsimActivationProcessor@|@downloadOrder
+
+[eSimConfirmOrder]
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.esim.EsimActivationProcessor@|@confirmOrder
+
+[eSimCancelOrder]
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.esim.EsimActivationProcessor@|@cancelOrder
+
+[eSimReleaseProfile]
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.esim.EsimActivationProcessor@|@releaseProfile
+
+[eSimProfileInfo]
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.esim.EsimActivationProcessor@|@getProfileInfo
+
+[eSimHandleDownloadProgressInfo]
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.esim.EsimActivationProcessor@|@handleDownloadProgressInfo
+
+[addQrCode][The Operation is used to add the QR code record for the subscriber]
+JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@subscriberIndex
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.qrcode.QRCodeProcessor@|@addQrCode
+JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@qrCodeEventParams|EMAIL_ESIM_QR_NOTIFICATION|true|false
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.qrcode.QRCodeProcessor@|@getQrCodeDetails
+
+[updateQrCode][The Operation is used to update the QR code and maintain the history for the subscriber]
+JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@subscriberIndex
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.qrcode.QRCodeProcessor@|@updateQrCode
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.qrcode.QRCodeProcessor@|@getQrCodeDetails
+
+[getQrCodeDetails][This API returns the QR code details of a subscriber.]
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.qrcode.QRCodeProcessor@|@getQrCodeDetails
+
+[sendQrEmail][This will send QR details notification on the customer email]
+JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@qrCodeEventParams|EMAIL_ESIM_QR_NOTIFICATION|true|false
+
+[deleteQrCode][This API deletes the QR code details of a subscriber.]
+JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@subscriberIndex
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.qrcode.QRCodeProcessor@|@deleteQrCode
+
+[notificationEventPaymentReversal][Notification for Payment Reversal]
+JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@paymentReversalParam|PAYMENT_REVERSAL_EMAIL_UPDATE|true|false
+JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@paymentReversalParam|PAYMENT_REVERSAL_SMS_UPDATE|true|false
+
+[SwitchProductConfigEOP][This operation is used to schedule the switch product config eop for a subscriber]
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.ValidateSubscriberStateProcessor@|@UNAPPROVED,EXPIRED,FINALIZED,NOT_STARTED,BLOCKED
+JavaProcessor@|@com.alepo.se.workflow.processor.base.ConvertContextKeyProcessor@|@{"entityClass":"com.alepo.product.ase.model.Plan","sourceColumn":"planName","destinationColumn":"planIndex","sourceKey":"nextPlanName","destinationKey":"productIndex"}
+JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@productIndex
+JavaProcessor@|@com.alepo.se.workflow.processor.base.CheckDBCountProcessor@|@query=productValidation;failure.count=0;sucessMessage=success!!;failureMessage=No such product exists with given parameters;contextKeys=productIndex
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.service.CheckSwitchingPolicyProcessor@|@
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.switchproduct.SwitchProductConfigEOPProcessor@|@
+
+[SwitchProductConfigEndOfPeriod][This operation is used to execute the switch product config eop requests]
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.switchproduct.SwitchProductConfigEndOfPeriodProcessor@|@
+
+[RevokeSwitchProductConfigEOP][This operation is used to revoke the scheduled switch product config eop requests]
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.switchproduct.eop.RevokeRequestEOPProcessor@|@
+
+[GetSubscriberEOPRequestDetails][The API will return the list of scheduled eop request's for the subscriber]
+JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@subscriberIndex
+JavaProcessor@|@com.alepo.se.administrator.processor.list.SqlTableConfigProcessor@|@{"withoutWhereClause":"false","request":"subscriberIndex:summary.userIndex:eq;operationType:summary.operationType:eq;serviceAction:details.commandState:eq;","response":"summary.PlanChangeRequestIndex:PlanChangeRequestIndex;summary.UserIndex:UserIndex;summary.PlanIndex:PlanIndex;summary.CreateDate[d]:CreateDate;summary.EffectiveDate[d]:EffectiveDate;summary.OperationType:OperationType;details.PlanChangeDetailsIndex:PlanChangeDetailsIndex;","query":"GetSubscriberEOPRequestDetails.List","maxresultset":"99","orderby":"ASC"}
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.switchproduct.SubscriberEOPRequestDetailsProcessor@|@
+
+[ScheduleCancelServiceEOP][Will schedule the cancel of the service at eop]
+JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@subscriberIndex,serviceTransactionIndex
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.switchproduct.eop.ManageServiceEOPRequestProcessor@|@cancel
+
+[RevokeCancelServiceEOP][Will revoke the scheduled cancel service eop(s)]
+JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@subscriberIndex
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.switchproduct.eop.ManageServiceEOPRequestProcessor@|@revoke
 
