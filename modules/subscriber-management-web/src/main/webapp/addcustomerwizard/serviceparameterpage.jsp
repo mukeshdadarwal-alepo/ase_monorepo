@@ -98,7 +98,7 @@
 			var channelNames = jQuery('#outputDataId'+appendCounterId).val();
 			var url='<%=channelListURL.toString()%>&packageName='+packageName+'&counter=' + appendCounterId+'&previousChannel='+ channelNames+'&serviceOptionIndex='+serviceOptionIndex;
 			var popupWindowTitle='Select Channel';
-			modalPopup(popupWindowTitle,url, '700','600');
+			modalPopup(popupWindowTitle,url, '790','600');
 		}
 
         function openExternalPopup(eleID){
@@ -113,7 +113,7 @@
 		function viewDetailsChannelList(packageName){
 			var popupWindowTitle='Item List';
 			url = '<%=getChannelListURL%>&packageName='+packageName;
-			modalPopup(popupWindowTitle,url, '700','600');
+			modalPopup(popupWindowTitle,url, '790','600');
 		}
 
 </script>
@@ -290,12 +290,13 @@
                                     onClick="showChannels('<%=packageName%>','<%=serviceOptionElementName+"_"+serviceParameter.getParameterName()%>','<%=result%>');"
                                     class="search-icon-button"><i class="fa-solid fa-magnifying-glass gray-icon"></i></button>
                         <% } %>
+                         <% if(StringUtils.isNotEmpty(serviceParameter.getDefaultValue()) && "PackageList".equalsIgnoreCase(externalProcessor)){ %>
+                            <button type="button" class="search-icon-button" onclick="viewDetailsChannelList('<%=packageName%>');"><i class="fa-solid fa-list-ul gray-icon"></i></button>
+                         <% } %>
                     </div>
                 <% } %>
 
-                <% if(StringUtils.isNotEmpty(serviceParameter.getDefaultValue()) && "PackageList".equalsIgnoreCase(externalProcessor)){ %>
-                    <button type="button" class="btn btn-secondary mt-2" onclick="viewDetailsChannelList('<%=packageName%>');">Show</button>
-                <% } %>
+
             </div>
         <% } %>
     </div>
