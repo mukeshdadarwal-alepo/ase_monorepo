@@ -141,6 +141,11 @@ function Close()
   {
    width:270px !important;
   }
+  #serviceNameId
+  {
+   white-space: normal !important;
+   float:right;
+  }
 
 </style>
 
@@ -173,7 +178,7 @@ function Close()
 													</select>
 												<% } else { %>
 													<input id="serviceIndexhiddenId" type="hidden" name="<portlet:namespace/>serviceIndex" value="<%=serviceIndex %>" />
-													<label id="serviceNameId" class=""><%=ServicesLocalServiceUtil.getServices(new Long(serviceIndex)).getServiceName()%></label>
+													<label id="serviceNameId" class="mt-2"><%=ServicesLocalServiceUtil.getServices(new Long(serviceIndex)).getServiceName()%></label>
 												<% } %>
 											</alepo-core:div>
 										</alepo-core:div>
