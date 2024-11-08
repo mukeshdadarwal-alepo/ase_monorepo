@@ -2917,3 +2917,7 @@ JavaProcessor@|@com.alepo.se.administrator.processor.list.SqlTableConfigProcesso
 
 [getTopupBalanceHistory][This will give the list of users who had recharged N time with at sum of at least X amount]
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.voucher.GetRefillHistoryLogProcessor@|@
+
+[TriggerCancelServiceEOP][This is pipeline created for ATDD to trigger cancelserviceEOP scheduler before billing]
+JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@inventorySaleSMSParam|CANCELEOPSERVICES|false|false
+
