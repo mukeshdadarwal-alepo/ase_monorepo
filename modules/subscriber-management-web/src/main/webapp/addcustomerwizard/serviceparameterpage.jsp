@@ -53,14 +53,14 @@
 	long plidchannelsVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true, pChannelName);
 	PortletURL channelListURL = PortletURLFactoryUtil.create(request, pChannelName, plidchannelsVal, PortletRequest.RENDER_PHASE);
 	channelListURL.setWindowState(LiferayWindowState.POP_UP);
-	channelListURL.setParameter("mvcPath","/serviceparameters/externalSystemList.jsp");
+	channelListURL.setParameter("mvcPath","/serviceparameters/packagelist_popup.jsp");
 	channelListURL.setParameter("CMD","selectchannellist");
 
 	String pChannelNames = "services_WAR_productcatalog";
 	long plidchannelsVals=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true, pChannelNames);
 	PortletURL getChannelListURL = PortletURLFactoryUtil.create(request, pChannelNames, plidchannelsVals, PortletRequest.RENDER_PHASE);
 	getChannelListURL.setWindowState(LiferayWindowState.POP_UP);
-	getChannelListURL.setParameter("mvcPath","/serviceparameters/externalSystemList.jsp");
+	getChannelListURL.setParameter("mvcPath","/serviceparameters/channelList_popup.jsp");
 	getChannelListURL.setParameter("CMD","channellist");
 %>
 
@@ -98,7 +98,7 @@
 			var channelNames = jQuery('#outputDataId'+appendCounterId).val();
 			var url='<%=channelListURL.toString()%>&packageName='+packageName+'&counter=' + appendCounterId+'&previousChannel='+ channelNames+'&serviceOptionIndex='+serviceOptionIndex;
 			var popupWindowTitle='Select Channel';
-			modalPopup(popupWindowTitle,url, '700','600');
+			modalPopup(popupWindowTitle,url, '790','600');
 		}
 
         function openExternalPopup(eleID){
@@ -113,7 +113,7 @@
 		function viewDetailsChannelList(packageName){
 			var popupWindowTitle='Item List';
 			url = '<%=getChannelListURL%>&packageName='+packageName;
-			modalPopup(popupWindowTitle,url, '700','600');
+			modalPopup(popupWindowTitle,url, '790','600');
 		}
 
 </script>
@@ -290,12 +290,13 @@
                                     onClick="showChannels('<%=packageName%>','<%=serviceOptionElementName+"_"+serviceParameter.getParameterName()%>','<%=result%>');"
                                     class="search-icon-button"><i class="fa-solid fa-magnifying-glass gray-icon"></i></button>
                         <% } %>
+                         <% if(StringUtils.isNotEmpty(serviceParameter.getDefaultValue()) && "PackageList".equalsIgnoreCase(externalProcessor)){ %>
+                            <button type="button" class="search-icon-button" onclick="viewDetailsChannelList('<%=packageName%>');"><i class="fa-solid fa-list-ul gray-icon"></i></button>
+                         <% } %>
                     </div>
                 <% } %>
 
-                <% if(StringUtils.isNotEmpty(serviceParameter.getDefaultValue()) && "PackageList".equalsIgnoreCase(externalProcessor)){ %>
-                    <button type="button" class="btn btn-secondary mt-2" onclick="viewDetailsChannelList('<%=packageName%>');">Show</button>
-                <% } %>
+
             </div>
         <% } %>
     </div>
