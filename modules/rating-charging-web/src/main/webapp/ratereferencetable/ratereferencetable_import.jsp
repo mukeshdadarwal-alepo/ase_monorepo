@@ -81,6 +81,13 @@ jQuery(document).ready(function()
 		$('.importNewTable').prop('disabled', false);
 		$('.importExistingTable').prop('disabled', true);
 	}
+
+	function resetDataFile()
+	{
+	  $('#dataFile').value = '';
+      $('#fileName').html('<liferay-ui:message key="NO_FILE_CHOSEN" />');
+      return true;
+	}
 </script>
 <alepo-core:div class="card">
 <form id="alepo-ratereferenceimport-form" name="<portlet:namespace/>fm" action="<%= createURL %>" method="POST">
@@ -165,7 +172,7 @@ jQuery(document).ready(function()
 	
 	<alepo-core:div class="actions alepo-card-footer mx-2">
 		<alepo-core:submit id="import-records" class="save-button" languageKey='IMPORT_RECORDS' onclick="return createTableName()" dependson="import-records" iconClass="fa-solid fa-file-import btn-icon"/>
-		<button type="reset" class="reset-button">
+		<button type="reset" class="reset-button" onclick="return resetDataFile()">
           <i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key="RESET"/>
         </button>
 	</alepo-core:div>
