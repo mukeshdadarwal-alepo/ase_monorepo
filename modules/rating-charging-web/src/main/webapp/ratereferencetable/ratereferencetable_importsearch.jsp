@@ -122,7 +122,7 @@
 						<button type="button" id="search-button" onclick="appendTableName();">
                           <i class="fa-solid fa-magnifying-glass btn-icon"></i> <liferay-ui:message key="SEARCH_BUTTON"/>
                         </button>
-						<button type="button" id="reset-button" onclick="doSearch(oTableRateReferenceImport, 'searchRateReferenceImport');">
+						<button type="button" id="reset-button" onclick="resetForm('oTableRateReferenceImport-search')">
                           <i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key="RESET"/>
                         </button>
 					</alepo-core:div>
