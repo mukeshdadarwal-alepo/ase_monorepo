@@ -171,6 +171,35 @@ $(document).ready(function() {
 	validateParameterName();
 });
 
+function verifyPackageDisplay() {
+    var packageInput = $('#packageName');
+    var currentValue = packageInput.val();
+    var attributeValue = packageInput.attr('value');
+
+    // If there's a mismatch between value and attribute
+    if (currentValue !== attributeValue) {
+        packageInput.val(attributeValue);
+        packageInput.trigger('change');
+    }
+
+    // If the input is empty but should have a value
+    if (!currentValue && attributeValue) {
+        packageInput.val(attributeValue);
+        packageInput.trigger('change');
+    }
+}
+
+// Call this after document ready
+$(document).ready(function() {
+    verifyPackageDisplay();
+
+    // Watch for changes to package name
+    $('#packageName').on('change', function() {
+        var value = $(this).val();
+        $(this).attr('value', value);
+    });
+});
+
 function validateParameterName(){
 	jQuery.validator.addMethod("parameterName", function(value, element,regex) {			
 		var filter = /^[a-zA-Z0-9_]+$/;  
@@ -258,13 +287,12 @@ function openChannelList(){
 	var packageName=$('#alepo-serviceparameters-fm #packageName').val();
 	popupWindowTitle='Items List';
 	url = '<%=getChannelListURL%>&packageName='+packageName;	
-	modalPopup(popupWindowTitle,url,'950','650');
+	modalPopup(popupWindowTitle,url,'950','650','channelPopup');
 }
 
 function openPackageList(){
-	var url='';
-	var popupWindowTitle='';
-	popupWindowTitle='Package List';
+	var url = '';
+    var popupWindowTitle = 'Package List';
 	url = '<%=getPackageListURL%>';	
 	modalPopup(popupWindowTitle,url,'1200','800','packagePopup');
 }
@@ -731,7 +759,7 @@ function setDefaultValue(defaultValue,eleID){
 	<%}else{ %>
 		<alepo-core:submit class="save-button" id="save-button" languageKey="${languageKey}" iconClass="fa-solid fa-floppy-disk btn-icon" onclick="setActionLinkAndValdiationText();" dependson="updateServiceParameter"/>
 	<%} %>
-		<alepo-core:button class="cancel-button" languageKey="CANCEL" iconClass="fa-solid fa-xmark btn-outline-icon"  onclick="Liferay.Popup.close(this);"/>
+		<alepo-core:button class="cancel-button" languageKey="CANCEL" iconClass="fa-solid fa-xmark btn-outline-icon"  onclick='closePopup("serviceParamPopup");'/>
 	</alepo-core:div>
 	
    </form>

@@ -71,7 +71,7 @@ $(document).ready(function() {
 
 	function getUpdateUrl(serviceParameterIndex){
 		var url = '<%=parameterupdateURL%>' + '&' + '<%=plns%>' + 'serviceParameterIndex='+ serviceParameterIndex+'&serviceIndex='+$("#serviceIndex").val();		
-		modalPopup('<liferay-ui:message key="SERVICE_PARAMETER_UPDATE"/>', url, '1000', '900');
+		modalPopup('<liferay-ui:message key="SERVICE_PARAMETER_UPDATE"/>', url, '1000', '900','serviceParamPopup');
 	}
 
 	function addServiceIndex(){

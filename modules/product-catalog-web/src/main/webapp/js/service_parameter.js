@@ -406,7 +406,6 @@ function setValuesInUpdate(serviceParametersEntity){
 			}	
 		}
 		else if(jsonObject.ExternalProcessor && jsonObject.ExternalProcessor=='PackageList'){
-		    console.log("callled in the else ifservice");
 			$('#packageName').val(jsonObject.packageName);
 			showPackageList();
 		}
