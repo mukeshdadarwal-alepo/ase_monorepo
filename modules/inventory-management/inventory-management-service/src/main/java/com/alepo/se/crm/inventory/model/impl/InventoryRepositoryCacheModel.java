@@ -64,7 +64,7 @@ public class InventoryRepositoryCacheModel implements CacheModel<InventoryReposi
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(95);
+        StringBundler sb = new StringBundler(97);
         sb.append("{inventoryRepositoryIndex=");
         sb.append(inventoryRepositoryIndex);
         sb.append(", inventoryItem=");
@@ -159,6 +159,8 @@ public class InventoryRepositoryCacheModel implements CacheModel<InventoryReposi
         sb.append(availableCapacity);
         sb.append(", reservedCapacity=");
         sb.append(reservedCapacity);
+        sb.append(", esimStatus=");
+        sb.append(esimStatus);
         sb.append("}");
         return sb.toString();
     }
@@ -474,6 +476,7 @@ public class InventoryRepositoryCacheModel implements CacheModel<InventoryReposi
         inventoryRepositoryImpl.setTotalCapacity(totalCapacity);
         inventoryRepositoryImpl.setAvailableCapacity(availableCapacity);
         inventoryRepositoryImpl.setReservedCapacity(reservedCapacity);
+        inventoryRepositoryImpl.setEsimStatus(esimStatus);
         inventoryRepositoryImpl.resetOriginalValues();
         return inventoryRepositoryImpl;
     }
@@ -529,6 +532,7 @@ public class InventoryRepositoryCacheModel implements CacheModel<InventoryReposi
         totalCapacity = objectInput.readInt();
         availableCapacity = objectInput.readInt();
         reservedCapacity = objectInput.readInt();
+        esimStatus = objectInput.readInt();
     }
 
 
@@ -820,6 +824,7 @@ public class InventoryRepositoryCacheModel implements CacheModel<InventoryReposi
         objectOutput.writeInt(totalCapacity);
         objectOutput.writeInt(availableCapacity);
         objectOutput.writeInt(reservedCapacity);
+        objectOutput.writeInt(esimStatus);
     }
 
     public long inventoryRepositoryIndex;
@@ -869,4 +874,5 @@ public class InventoryRepositoryCacheModel implements CacheModel<InventoryReposi
     public int totalCapacity;
     public int availableCapacity;
     public int reservedCapacity;
+    public int esimStatus;
 }

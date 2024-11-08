@@ -91,6 +91,7 @@ public class InventoryRepositoryWrapper extends BaseModelWrapper<InventoryReposi
         attributes.put("totalCapacity", getTotalCapacity());
         attributes.put("availableCapacity", getAvailableCapacity());
         attributes.put("reservedCapacity", getReservedCapacity());
+        attributes.put("esimStatus", getEsimStatus());
         return attributes;
     }
 
@@ -333,6 +334,11 @@ public class InventoryRepositoryWrapper extends BaseModelWrapper<InventoryReposi
         {
             setReservedCapacity(reservedCapacity);
         }
+        Integer esimStatus = (Integer) attributes.get("esimStatus");
+        if (esimStatus != null)
+        {
+            setEsimStatus(esimStatus);
+        }
     }
 
 
@@ -393,6 +399,18 @@ public class InventoryRepositoryWrapper extends BaseModelWrapper<InventoryReposi
     public Date getDateOfUse()
     {
         return model.getDateOfUse();
+    }
+
+
+    /**
+     * Returns the esim status of this inventory repository.
+     *
+     * @return the esim status of this inventory repository
+     */
+    @Override
+    public int getEsimStatus()
+    {
+        return model.getEsimStatus();
     }
 
 
@@ -976,6 +994,18 @@ public class InventoryRepositoryWrapper extends BaseModelWrapper<InventoryReposi
     public void setDateOfUse(Date dateOfUse)
     {
         model.setDateOfUse(dateOfUse);
+    }
+
+
+    /**
+     * Sets the esim status of this inventory repository.
+     *
+     * @param esimStatus the esim status of this inventory repository
+     */
+    @Override
+    public void setEsimStatus(int esimStatus)
+    {
+        model.setEsimStatus(esimStatus);
     }
 
 

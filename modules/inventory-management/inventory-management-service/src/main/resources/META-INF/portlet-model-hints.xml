@@ -142,6 +142,7 @@
 		<field name="totalCapacity" type="int" />
 		<field name="availableCapacity" type="int" />
 		<field name="reservedCapacity" type="int" />
+		<field name="esimStatus" type="int" />
 	</model>
 	<model name="com.alepo.se.crm.inventory.model.InventoryRepositoryHistory">
 		<field name="inventoryRepositoryHistoryIndex" type="long" />
