@@ -9,7 +9,8 @@
 	String itemOffersTags = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "PCTAGS", "itemOffers");
 
     logger.debug("loginuserid : "+sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEUSERID));
-    
+	
+    String counter = request.getParameter("counter");
 %>
 <script type="text/javascript" language="javascript" src="<%=ctxPath%>/js/service_parameter.js"></script>
 <script type="text/javascript">
@@ -23,6 +24,7 @@
             var packageInput = parentWindow.$('#packageName');
             packageInput.val(offerName);
             packageInput.attr('value', offerName);
+            parentWindow.$('#outputDataId<%=counter%>').val(offerName);
 			parentWindow.$('#packageListTR').removeClass('d-none').addClass('d-block');
 		}
         closePopup('packagePopup');
