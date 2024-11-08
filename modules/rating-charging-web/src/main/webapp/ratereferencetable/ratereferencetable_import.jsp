@@ -85,7 +85,7 @@ jQuery(document).ready(function()
 	function resetDataFile()
 	{
 	  $('#dataFile').value = '';
-      document.getElementById('fileName').innerHTML = '<liferay-ui:message key="NO_FILE_CHOSEN" />';
+      $('#fileName').html('<liferay-ui:message key="NO_FILE_CHOSEN" />');
       return true;
 	}
 </script>
