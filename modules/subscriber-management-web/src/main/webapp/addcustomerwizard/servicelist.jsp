@@ -1168,7 +1168,7 @@
                                     {
                                         continue;
                                     }
-                            %><%=serviceParameters%>
+                            %>
                             <tr>
                                 <td><%=temp[0] %></td>
                                 <td><%=temp[1] %>
