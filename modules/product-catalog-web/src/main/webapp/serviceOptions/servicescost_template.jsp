@@ -70,4 +70,8 @@
 	{
 	 background-color:yellow;
 	}
+	.moon .spanMessage
+	{
+	background-color:grey;
+	}
 	</style>
