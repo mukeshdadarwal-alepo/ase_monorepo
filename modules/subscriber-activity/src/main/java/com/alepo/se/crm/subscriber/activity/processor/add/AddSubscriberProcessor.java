@@ -6,7 +6,9 @@ import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.administrator.custom.exception.LicenseValidationException;
 import com.alepo.se.crm.pc.exception.NoSuchPlanException;
 import com.alepo.se.crm.pc.model.Plan;
+import com.alepo.se.crm.pc.model.ServiceOptions;
 import com.alepo.se.crm.pc.service.PlanLocalServiceUtil;
+import com.alepo.se.crm.pc.service.ServiceOptionsLocalServiceUtil;
 import com.alepo.se.crm.pc.service.TagsAndTokensLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.crm.subscriber.activity.processor.esim.EsimAcitivityUtil;
@@ -28,6 +30,7 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
 
+import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
@@ -141,12 +144,20 @@ public class AddSubscriberProcessor extends RequestProcessorAbstract
             response.setValue("subscriberIndex", subscriber.getSubscriberIndex());
             response.setValue("newObject", subscriber);
             ctx.setValue("gender", subscriberDetail.getGender());
-            String planTags = TagsAndTokensLocalServiceUtil.getTag(plan.getPlanIndex(), Plan.class);
-            if (planTags != null && planTags.contains("eSIM"))
-            { 
+            String[] serviceOptionIndex = ctx.getStringValue("serviceOptions").split("_");
+            ServiceOptions serviceOptions = ServiceOptionsLocalServiceUtil.fetchServiceOptions(Long.parseLong(serviceOptionIndex[1]));
+            String providesTokens = serviceOptions.getProvidesTokens();
+            boolean containsESIM = false;
+            if (providesTokens != null && !providesTokens.isEmpty())
+            {
+                String[] tokens = providesTokens.split(",");
+                containsESIM = Arrays.stream(tokens).map(String::trim).anyMatch(token -> token.equalsIgnoreCase("ESIM"));
+            }
+            if (containsESIM)
+            {
                 ctx.setValue(Subscriber.class.getName(), subscriber);
                 ctx.setValue(SubscriberDetail.class.getName(), subscriberDetail);
-                ctx.setValue("subscriberIndex",subscriber.getSubscriberIndex());
+                ctx.setValue("subscriberIndex", subscriber.getSubscriberIndex());
                 EsimAcitivityUtil.processEsimInventoryAllocation(ctx);
             }
             PasswordHistoryManagementUtil.addSubscriberPasswordHistory(subscriber.getSubscriberIndex(), ctx.getStringValue("password"));
@@ -191,7 +202,7 @@ public class AddSubscriberProcessor extends RequestProcessorAbstract
         }
         return response;
     }
-    
+
 
     /**
      * Retrieves the key associated with a given value in a map. It performs a search

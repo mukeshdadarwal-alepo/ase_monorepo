@@ -44,7 +44,7 @@ public class EsimAcitivityUtil
             if (eidValue == null)
             {
                 logger.error("EID not found in context data");
-                throw new AlepoRollBackException("EID not found in context data", null);
+                throw new AlepoRollBackException("EID not found in context data", "");
             }
             logger.debug("Found EID value: " + eidValue);
             logger.debug("Found ICCID value: " + iccIDValue);
@@ -174,7 +174,6 @@ public class EsimAcitivityUtil
             InventoryRepository inventory = InventoryRepositoryLocalServiceUtil.getInventoryRepository(iccID);
             if (inventory != null)
             {
-                inventory.setStatus(1);
                 inventory.setEsimStatus(InventoryState.LINKED.getIntValue());
                 InventoryRepositoryLocalServiceUtil.updateInventoryRepository(inventory);
                 esimContext.setOperationCode("addSubscriber");
