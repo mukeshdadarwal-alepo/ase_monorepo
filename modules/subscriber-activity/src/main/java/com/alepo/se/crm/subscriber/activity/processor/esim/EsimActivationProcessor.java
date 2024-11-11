@@ -181,7 +181,7 @@ public class EsimActivationProcessor extends RequestProcessorAbstract
     {
         for (String key : esimAPIKeys.split(","))
         {
-            if (ctx.containsKey(key) || ctx.containsKey("functionName"))
+            if (ctx.containsKey(key))
                 jsonObject.put(key, ctx.getStringValue(key));
         }
         return jsonObject;
