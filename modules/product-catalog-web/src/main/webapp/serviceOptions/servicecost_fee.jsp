@@ -154,6 +154,13 @@
 	{
 	 width : 30%;
 	}
+	#fixedFee{
+	vertical-align :bottom;
+	}
+	#formulateFee
+	{
+	 vertical-align :bottom;
+	}
 </style>
 <script src="${pageContext.request.contextPath}/js/service_helper.js?<%=new Date()%>"></script>
 
