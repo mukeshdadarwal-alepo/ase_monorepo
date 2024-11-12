@@ -59,7 +59,7 @@ public class ServiceListAction extends CustomerViewAction
     {
         DelegateContext ctx = super.createContext(actionRequest);
         String cmd = actionRequest.getParameter(StringPoolExt.CMD);
-        if ("purchaseService".equalsIgnoreCase(cmd))
+        if ("purchaseService".equalsIgnoreCase(cmd) || "updateSubscriberService".equalsIgnoreCase(cmd))
         {
             ServiceUtil.convertServiceParametersForUpdateOrPurchase(ctx);
             return super.processOperation(ctx);
