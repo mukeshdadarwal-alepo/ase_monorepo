@@ -385,7 +385,7 @@
 	
 	function showTemplate(){
 	   	var referencetable = $('#itemList').val();
-	   	modalPopup('<liferay-ui:message key="REFERENCE_TEMPLATE"/>','<%=renderURL2%>&referencetable='+referencetable,400,400);
+	   	modalPopup('<liferay-ui:message key="REFERENCE_TEMPLATE"/>','<%=renderURL2%>&referencetable='+referencetable,510,380);
 	   	return false;
 	}
 		function alphabeticSort(a, b) {    
@@ -530,7 +530,7 @@
 									Long index = rowObj.getDiscountPolicyIndex();
 									Date startDate=rowObj.getStartDate();
 									Date endDate=rowObj.getEndDate();
-									boolean showActivePolicy = showActiveDiscountPolicy(startDate, endDate);
+									boolean showActivePolicy = showActiveDiscountPolicy(startDate,endDate);
 									if (showActivePolicy) {
                                     %>
                                     <% if (discountIndex != null) { %>
