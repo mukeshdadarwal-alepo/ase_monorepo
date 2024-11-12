@@ -9,7 +9,7 @@
 
 <%
     Long subscriberIndex = Long.parseLong(request.getParameter("subscriberIndex"));
-    QrCode QRDetails = QrCodeLocalServiceUtil.getQrCodeBySubscriberIndex(subscriberIndex); 
+    QrCode QRDetails = QrCodeLocalServiceUtil.getQrCodeBySubscriberIndex(subscriberIndex);
     String finalQRCodeString = QRCodeHelper.createQRCode(QRDetails.getQrcodeString());
     QRCodeGenerator qrGenerator = new QRCodeGenerator(finalQRCodeString);
     ByteArrayOutputStream baos = qrGenerator.generateQRCodeBuffer(200, 200, "png");
@@ -72,7 +72,7 @@
 <div class="content-tab" style="padding:20px;">
     <div id="response">    
     </div>
-    <img id="qrCodeImage" alt="QR Code"/>
+    <img id="qrCodeImage" class="px-7" alt="QR Code"/>
     <table class="taglib-search-iterator" style="white-space: nowrap;width:100%">
         <tr>
             <td style="font-weight: bold;"><liferay-ui:message key="activation_code" /></td>
@@ -88,8 +88,8 @@
         <label class="activation_link" style="color:#BF0000" onclick="resendCode()"><liferay-ui:message key="resend_activation_link"/></label>
     </div>  
 </div>
-<div class="actions">	
-    <input type="button" class="float-right cancel-button" 	value="<liferay-ui:message key="Cancel"/>" onclick="Liferay.Popup.close(this);"/>
+<div class="actions alepo-card-footer mx-2">
+    <input type="button" class="cancel-button" 	value="<liferay-ui:message key="Cancel"/>" onclick="Liferay.Popup.close(this);"/>
 </div>
 
 <style>
