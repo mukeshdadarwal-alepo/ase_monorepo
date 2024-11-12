@@ -34,6 +34,8 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -144,8 +146,17 @@ public class AddSubscriberProcessor extends RequestProcessorAbstract
             response.setValue("subscriberIndex", subscriber.getSubscriberIndex());
             response.setValue("newObject", subscriber);
             ctx.setValue("gender", subscriberDetail.getGender());
-            String[] serviceOptionIndex = ctx.getStringValue("serviceOptions").split("_");
-            ServiceOptions serviceOptions = ServiceOptionsLocalServiceUtil.fetchServiceOptions(Long.parseLong(serviceOptionIndex[1]));
+            // invoking serviceoption from context
+            String serviceOptionName = "";
+            String contextString = ctx.getKeyparamMap().toString();
+            Pattern pattern = Pattern.compile("service_([^=]+)=([^,}]+)");
+            Matcher matcher = pattern.matcher(contextString);
+            while (matcher.find())
+            {
+                String serviceName = matcher.group(1);
+                serviceOptionName = matcher.group(2);
+            }
+            ServiceOptions serviceOptions = ServiceOptionsLocalServiceUtil.getServiceOptions(serviceOptionName);
             String providesTokens = serviceOptions.getProvidesTokens();
             boolean containsESIM = false;
             if (providesTokens != null && !providesTokens.isEmpty())

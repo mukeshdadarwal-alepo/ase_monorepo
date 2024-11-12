@@ -28,29 +28,29 @@ public class EsimAcitivityUtil
 
     private static final Log logger = LogFactoryUtil.getLog(EsimAcitivityUtil.class);
     static DelegateContext esimContext = new DelegateContext();
+    private static final String EID_PATTERN_REGEX = "^[0-9A-Fa-f]{32}$";
+    private static final Pattern EID_HEX_PATTERN = Pattern.compile(EID_PATTERN_REGEX);
+
 
 
     public static void processEsimInventoryAllocation(DelegateContext ctx)
     {
         try
         {
-            boolean enableLocalInventory = GetterUtil.getBoolean(
-                    SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "eSim Configurations", "enableLocalInventory"));
             String contextData = ctx.getKeyparamMap().toString();
             logger.debug("Processing context data: " + contextData);
             String[] parameters = findParametersFromContext(contextData);
             String eidValue = parameters[0];
             String iccIDValue = parameters[1];
-            if (eidValue == null)
-            {
-                logger.error("EID not found in context data");
-                throw new AlepoRollBackException("EID not found in context data", "");
-            }
+            
+            validateEID(eidValue);
+            
+            
             logger.debug("Found EID value: " + eidValue);
             logger.debug("Found ICCID value: " + iccIDValue);
             esimContext.setOperationCode("eSimDownloadOrder");
             esimContext.setValue("EID", eidValue);
-            if (enableLocalInventory && iccIDValue != null && !iccIDValue.isEmpty())
+            if (getInventoryConfiguration() && iccIDValue != null && !iccIDValue.isEmpty())
             {
                 esimContext.setValue("ICCID", iccIDValue);
                 processLocalInventory(iccIDValue, ctx);
@@ -60,10 +60,43 @@ public class EsimAcitivityUtil
                 processExternalInventory(ctx);
             }
         }
+        catch(AlepoRollBackException e) {
+            logger.error("Error in processEsimInventoryAllocation: " + e.getMessage(), e);
+            throw new AlepoRollBackException("Error in processEsimInventoryAllocation: ",e.getErrorKey());
+        }
         catch (Exception e)
         {
             logger.error("Error in processEsimInventoryAllocation: " + e.getMessage(), e);
-            throw new AlepoRollBackException("Error in ESim Inventory Allocation", e.getMessage());
+            throw new AlepoRollBackException("Error in processEsimInventoryAllocation: ", e.getMessage());
+        }
+    }
+    
+    public static boolean getInventoryConfiguration() {
+        
+          return GetterUtil.getBoolean(
+                SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "eSim Configurations", "enableLocalInventory"));
+        
+    }
+    
+    private static void validateEID(String eidValue) throws AlepoRollBackException 
+    {
+        if (eidValue == null || eidValue.trim().isEmpty()) {
+            throw new AlepoRollBackException("EID cannot be null or empty", "");
+        }
+
+        // Check for length
+        if (eidValue.length() != 32) {
+            throw new AlepoRollBackException("EID must be exactly 32 characters long", eidValue);
+        }
+
+        // Check for spaces
+        if (eidValue.contains(" ")) {
+            throw new AlepoRollBackException("EID cannot contain spaces", eidValue);
+        }
+
+        // Check for hex characters using pattern
+        if (!EID_HEX_PATTERN.matcher(eidValue).matches()) {
+            throw new AlepoRollBackException("EID must contain only hexadecimal characters (0-9 and A-F)", eidValue);
         }
     }
 
@@ -154,6 +187,7 @@ public class EsimAcitivityUtil
                 JsonObject jsonObject = jsonElement.getAsJsonObject();
                 JsonObject responseBodyObj = jsonObject.getAsJsonObject("ResponseBody").getAsJsonObject("body");
                 String iccid = responseBodyObj.get("iccid").getAsString();
+                logger.info("IccId return:"+iccid);
                 updateInventory(iccid, ctx);
                 Map<String, Object> contextMap = ctx.getKeyparamMap();
                 updateIccidInContext(contextMap, iccid);
@@ -174,7 +208,13 @@ public class EsimAcitivityUtil
             InventoryRepository inventory = InventoryRepositoryLocalServiceUtil.getInventoryRepository(iccID);
             if (inventory != null)
             {
-                inventory.setEsimStatus(InventoryState.LINKED.getIntValue());
+                if(getInventoryConfiguration()) {
+                    inventory.setEsimStatus(InventoryState.LINKED.getIntValue());
+                }
+                else {
+                    inventory.setEsimStatus(InventoryState.ALLOCATED.getIntValue());
+                }
+                
                 InventoryRepositoryLocalServiceUtil.updateInventoryRepository(inventory);
                 esimContext.setOperationCode("addSubscriber");
                 esimContext.setValue(Subscriber.class.getName(), ctx.getValue(Subscriber.class.getName()));
