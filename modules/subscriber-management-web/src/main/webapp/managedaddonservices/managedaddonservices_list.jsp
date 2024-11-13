@@ -296,7 +296,7 @@
 		url=url.replace("SUBSCRIPTION_IDENTIFIER_INDEX",identifierIndex);
 		url=url.replace("SUBSCRIPTION_TYPE",subscriptionType);
 		url=url.replace("RENDER_CMD",'cancelsubscription');
-		modalPopup('Cancel Subscription',url,"450","400");
+		modalPopup('Cancel Subscription',url,"500","400");
 		return true;
 	}
 
@@ -382,7 +382,7 @@
 
 	function viewQRCode(){
 		var url = '<%=viewQRDetails%>';
-		popup('eSim Activation Details',url,"500","400");
+		modalPopup('eSim Activation Details',url,"450","430");
 		return true;
 	}
 </script>
