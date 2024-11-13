@@ -273,7 +273,8 @@ create table inventoryrepository (
 	serialNumber VARCHAR(75) null,
 	totalCapacity INTEGER,
 	availableCapacity INTEGER,
-	reservedCapacity INTEGER
+	reservedCapacity INTEGER,
+	esimStatus INTEGER
 );
 
 create table inventorytype (

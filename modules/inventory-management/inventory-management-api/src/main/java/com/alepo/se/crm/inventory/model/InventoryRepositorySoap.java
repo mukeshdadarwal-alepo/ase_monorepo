@@ -80,6 +80,7 @@ public class InventoryRepositorySoap implements Serializable
         soapModel.setTotalCapacity(model.getTotalCapacity());
         soapModel.setAvailableCapacity(model.getAvailableCapacity());
         soapModel.setReservedCapacity(model.getReservedCapacity());
+        soapModel.setEsimStatus(model.getEsimStatus());
         return soapModel;
     }
 
@@ -705,6 +706,18 @@ public class InventoryRepositorySoap implements Serializable
         _reservedCapacity = reservedCapacity;
     }
 
+
+    public int getEsimStatus()
+    {
+        return _esimStatus;
+    }
+
+
+    public void setEsimStatus(int esimStatus)
+    {
+        _esimStatus = esimStatus;
+    }
+
     private long _inventoryRepositoryIndex;
     private String _inventoryItem;
     private long _userIndex;
@@ -752,4 +765,5 @@ public class InventoryRepositorySoap implements Serializable
     private int _totalCapacity;
     private int _availableCapacity;
     private int _reservedCapacity;
+    private int _esimStatus;
 }

@@ -848,4 +848,20 @@ public interface InventoryRepositoryModel extends BaseModel<InventoryRepository>
      * @param reservedCapacity the reserved capacity of this inventory repository
      */
     public void setReservedCapacity(int reservedCapacity);
+
+
+    /**
+     * Returns the esim status of this inventory repository.
+     *
+     * @return the esim status of this inventory repository
+     */
+    public int getEsimStatus();
+
+
+    /**
+     * Sets the esim status of this inventory repository.
+     *
+     * @param esimStatus the esim status of this inventory repository
+     */
+    public void setEsimStatus(int esimStatus);
 }
