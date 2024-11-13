@@ -2959,7 +2959,7 @@ JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.qrcode.QRCodeProc
 JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@qrCodeEventParams|EMAIL_ESIM_QR_NOTIFICATION|true|false
 
 [deleteQrCode][This API deletes the QR code details of a subscriber.]
-JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@subscriberIndex
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.qrcode.QRCodeProcessor@|@deleteQrCode
 
 [notificationEventPaymentReversal][Notification for Payment Reversal]
@@ -2995,7 +2995,4 @@ JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.switchproduct.eop
 JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@subscriberIndex
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.switchproduct.eop.ManageServiceEOPRequestProcessor@|@revoke
 
-[deleteQrCode][This API deletes the QR code details of a subscriber.]
-JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
-JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.qrcode.QRCodeProcessor@|@deleteQrCode
 
