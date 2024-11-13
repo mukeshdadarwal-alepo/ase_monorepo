@@ -288,7 +288,11 @@ public final class EscalateJobsProcessor
             if (null != parentAffiliate && parentAffiliate.getAssignTicketOnEscalationTo() == 0)
             {
                 logger.info(" Recursive call for parentAffiliate index " + parentAffiliate.getAffiliateIndex());
-                return getAffiliateToUpdateTroubleTicket(parentAffiliate.getAffiliateIndex());
+                long rootAffiliateIndex = parentAffiliate.getAffiliateIndex();
+                if (AffiliateHierarchyLocalServiceUtil.getAffiliateHierarchy(rootAffiliateIndex).getParentAffiliateIndex() != 0)
+                {
+                    return getAffiliateToUpdateTroubleTicket(parentAffiliate.getAffiliateIndex());
+                }
             }
         }
         catch (PortalException | SystemException e)
@@ -433,7 +437,11 @@ public final class EscalateJobsProcessor
             // the key comparison is not case-sensitive.
             // @AIGeneratedComment.
             Map<String, String> keyparamMap = new TreeMap<String, String>(String.CASE_INSENSITIVE_ORDER);
-            Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(troubleTicketsDB.getSubscriberIndex());
+            Subscriber subscriber = null;
+            if (troubleTicketsDB.getSubscriberIndex() != 0)
+            {
+                subscriber = SubscriberLocalServiceUtil.getSubscriber(troubleTicketsDB.getSubscriberIndex());
+            }
             if (null != subscriber)
             {
                 keyparamMap.put("userIndex", String.valueOf(subscriber.getSubscriberIndex()));
