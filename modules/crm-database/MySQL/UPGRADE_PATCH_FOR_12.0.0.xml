@@ -2659,4 +2659,22 @@
     <changeSet author='shubham.mahajan' id='06Nov2024_12:20:00_tag'>
         <tagDatabase tag='12.3.3_06Nov2024_12:20:00' />
     </changeSet>
+	<changeSet author='mayur.jaware' id='11Nov2024_15:45:00'>
+        <comment>SER-10822:As an operator, I want to reserve an ICCID in SMDP+ for a new customer during the onboarding process from CRM</comment>
+        <sql>
+            <![CDATA[
+				ALTER TABLE InventoryRepository ADD COLUMN esimStatus int(11);
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					ALTER TABLE InventoryRepository DROP COLUMN esimStatus;
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='mayur.jaware' id='11Nov2024_15:45:00_tag'>
+        <tagDatabase tag='12.3.3_11Nov2024_15:45:00' />
+    </changeSet>
 </databaseChangeLog>
