@@ -15,7 +15,7 @@
 
         if(!"0".equals(affiliateIndex))
 		{
-        	int type = AffiliatesLocalServiceUtil.getAffiliates(Long.parseLong(affiliateIndex)).getPartnerType();
+        	int type = AffiliatesLocalServiceUtil.getAffiliates(GetterUtil.getLong(affiliateIndex)).getPartnerType();
 			StringJoiner partnerTypeFilter = new StringJoiner(",");
 			if (!allowExternalToInternalTransfers && type == 3) {
 				partnerTypeFilter.add("table.affiliates.PARTNERTYPE:3:=");
