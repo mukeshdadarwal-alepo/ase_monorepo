@@ -9,13 +9,13 @@
 			boolean allowExternalToInternalTransfers=GetterUtil.getBoolean(ParamUtil.getString(request, "allowExternalToInternalTransfers"));
 			boolean allowTransfersUpwardsInHierarchy=GetterUtil.getBoolean(ParamUtil.getString(request, "allowTransfersUpwardsInHierarchy"));
 			String rootParent=PropsUtil.get("ServiceProviderName");
-			int type = AffiliatesLocalServiceUtil.getAffiliates(Long.parseLong(affiliateIndex)).getPartnerType();
 			StringJoiner appFilter = new StringJoiner(",");
 			appFilter.add("table.affiliates.affiliateName:" + rootParent);
 			appFilter.add("table.affiliates.ACCOUNTSTATUS:0:OR");
 
         if(!"0".equals(affiliateIndex))
 		{
+        	int type = AffiliatesLocalServiceUtil.getAffiliates(GetterUtil.getLong(affiliateIndex)).getPartnerType();
 			StringJoiner partnerTypeFilter = new StringJoiner(",");
 			if (!allowExternalToInternalTransfers && type == 3) {
 				partnerTypeFilter.add("table.affiliates.PARTNERTYPE:3:=");
