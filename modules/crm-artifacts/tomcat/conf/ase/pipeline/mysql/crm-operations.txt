@@ -2994,5 +2994,3 @@ JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.switchproduct.eop
 [RevokeCancelServiceEOP][Will revoke the scheduled cancel service eop(s)]
 JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@subscriberIndex
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.switchproduct.eop.ManageServiceEOPRequestProcessor@|@revoke
-
-
