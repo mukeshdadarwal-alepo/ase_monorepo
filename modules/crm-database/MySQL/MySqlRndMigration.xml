@@ -4,18 +4,18 @@
     xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog 
     http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-2.0.xsd">
 
-    <include file="pre-execution.xml" relativeToChangelogFile="true"/>
+    <include file="Migration/pre-execution.xml" relativeToChangelogFile="true"/>
 
     <changeSet id="LiferayDropTables" author="adarsh.kotian">
-        <sqlFile path="LiferayDropTables.sql" relativeToChangelogFile="true"/>
+        <sqlFile path="Migration/LiferayDropTables.sql" relativeToChangelogFile="true"/>
     </changeSet>
 
     <changeSet id="CreateTables" author="adarsh.kotian">
-        <sqlFile path="CreateTables.sql" relativeToChangelogFile="true"/>
+        <sqlFile path="Migration/CreateTables.sql" relativeToChangelogFile="true"/>
     </changeSet>
 
     <changeSet id="AlterTables" author="adarsh.kotian">
-        <sqlFile path="AlterTables.sql" relativeToChangelogFile="true"/>
+        <sqlFile path="Migration/AlterTables.sql" relativeToChangelogFile="true"/>
     </changeSet>
 
     <changeSet author='Liquibase' id='Migration-mysql'>
