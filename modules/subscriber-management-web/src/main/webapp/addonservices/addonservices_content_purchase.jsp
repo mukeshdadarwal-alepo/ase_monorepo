@@ -21,7 +21,7 @@ boolean hasScheduledEopCancellation = false;
 int oldServiceOptionIndex = 0;
 String oldServiceOptionName = "";
 StringBuilder oldServiceOptionMessage = new StringBuilder();
-oldServiceOptionMessage.append("An EOP service cancellation for");
+oldServiceOptionMessage.append("An EOP service cancellation for ");
 oldServiceOptionMessage.append("[{ ");
 try {
     if (subscriberIndex > 0) {

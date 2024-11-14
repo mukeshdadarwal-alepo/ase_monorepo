@@ -350,10 +350,8 @@
 
 .note-message {
     background-color: #f8f9fa;
-    border-left: 4px solid #ffc107;
     color: #6c757d;
-    padding: 10px 15px;
-    margin-bottom: 20px;
+    padding: 8px 10px;
     font-size: 14px;
     line-height: 1.5;
     border-radius: 0 4px 4px 0;
