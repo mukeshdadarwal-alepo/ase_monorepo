@@ -53,7 +53,7 @@
 	long plidchannelsVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true, pChannelName);
 	PortletURL channelListURL = PortletURLFactoryUtil.create(request, pChannelName, plidchannelsVal, PortletRequest.RENDER_PHASE);
 	channelListURL.setWindowState(LiferayWindowState.POP_UP);
-	channelListURL.setParameter("mvcPath","/serviceparameters/packagelist_popup.jsp");
+	channelListURL.setParameter("mvcPath","/serviceparameters/selectchannellist_popup.jsp");
 	channelListURL.setParameter("CMD","selectchannellist");
 
 	String pChannelNames = "services_WAR_productcatalog";
