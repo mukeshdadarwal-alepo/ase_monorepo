@@ -90,7 +90,7 @@ public class EsimActivationProcessor extends RequestProcessorAbstract
         DelegateResponse response = getNewResponseObject();
         String configParameters = getConfigurationParamName();
         try
-        {
+        {            
             boolean isEsimLoggingEnable = GetterUtil.getBoolean(ConfUtil.getInstance().getKeyFromValue("admin", "esim", "enableEsimApisLogging"),
                     false);
             String apiURL = StringPool.BLANK;
