@@ -264,6 +264,11 @@ public interface SubscriberActivityErrorKeys extends BasicErrorCodes
     public static final String KEY_FAILED_EOP_CONVERSION = "FAILED_EOP_CONVERSION";
     public static final String KEY_FAILED_SCHEDULE_CANCEL_SERVICE_EOP = "FAILED_SCHEDULE_CANCEL_SERVICE_EOP";
     public static final String KEY_FAILED_REVOKE_CANCEL_SERVICE_EOP = "FAILED_REVOKE_CANCEL_SERVICE_EOP";
-
-
+    public static final String KEY_EID_CANNOT_BE_NULL_OR_EMPTY = "EID_CANNOT_BE_NULL_OR_EMPTY";
+    public static final String KEY_EID_NOT_FOUND="EID_NOT_FOUND";
+    public static final String KEY_EID_CHARACTER_LENGTH="EID_CHARACTER_LENGTH";
+    public static final String KEY_EID_CONTAINS_SPACES="EID_CONTAINS_SPACES";
+    public static final String KEY_EID_HEX_VALIDATION="EID_HEX_VALIDATION";
+    public static final String KEY_INVENTORY_NOT_FOUND="INVENTORY_NOT_FOUND";
+    public static final String KEY_ERROR_DURING_INVENTORY_ALLOCATION="ERROR_DURING_INVENTORY_ALLOCATION";    
 }

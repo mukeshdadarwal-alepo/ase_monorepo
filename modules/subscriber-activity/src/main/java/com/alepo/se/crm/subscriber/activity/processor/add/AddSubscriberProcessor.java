@@ -147,7 +147,7 @@ public class AddSubscriberProcessor extends RequestProcessorAbstract
             response.setValue("newObject", subscriber);
             ctx.setValue("gender", subscriberDetail.getGender());
             // invoking serviceoption from context
-            String serviceOptionName = "";
+            String serviceOptionName = StringPool.BLANK;
             String contextString = ctx.getKeyparamMap().toString();
             Pattern pattern = Pattern.compile("service_([^=]+)=([^,}]+)");
             Matcher matcher = pattern.matcher(contextString);
