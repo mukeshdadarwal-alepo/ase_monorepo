@@ -57,6 +57,7 @@ import org.osgi.service.component.annotations.Component;
 @Component(service = RequestProcessorAbstract.class)
 public class AddSubscriberProcessor extends RequestProcessorAbstract
 {
+    private static final Pattern SERVICE_PATTERN = Pattern.compile("service_([^=]+)=([^,}]+)");
 
     /**
      * Constructor for AddSubscriberProcessor. It initializes the processor with necessary
@@ -149,8 +150,7 @@ public class AddSubscriberProcessor extends RequestProcessorAbstract
             // invoking serviceoption from context
             String serviceOptionName = StringPool.BLANK;
             String contextString = ctx.getKeyparamMap().toString();
-            Pattern pattern = Pattern.compile("service_([^=]+)=([^,}]+)");
-            Matcher matcher = pattern.matcher(contextString);
+            Matcher matcher = SERVICE_PATTERN.matcher(contextString);
             while (matcher.find())
             {
                 String serviceName = matcher.group(1);

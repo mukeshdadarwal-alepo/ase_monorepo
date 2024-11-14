@@ -30,6 +30,7 @@ public class EsimAcitivityUtil
     private static final Log logger = LogFactoryUtil.getLog(EsimAcitivityUtil.class);
     private static final String EID_PATTERN_REGEX = "^[0-9A-Fa-f]{32}$";
     private static final Pattern EID_HEX_PATTERN = Pattern.compile(EID_PATTERN_REGEX);
+    private static final Pattern PARAMETERS_PATTERN = Pattern.compile("([^=]+)_[Pp]arameters=([^,}]+)");
 
 
     public static void processEsimInventoryAllocation(DelegateContext ctx)
@@ -98,8 +99,7 @@ public class EsimAcitivityUtil
 
     private static String[] findParametersFromContext(String contextData)
     {
-        Pattern pattern = Pattern.compile("([^=]+)_[Pp]arameters=([^,}]+)");
-        Matcher matcher = pattern.matcher(contextData);
+        Matcher matcher = PARAMETERS_PATTERN.matcher(contextData);
         String eidValue = null;
         String iccidValue = null;
         while (matcher.find())
