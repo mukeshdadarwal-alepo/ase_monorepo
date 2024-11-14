@@ -20,7 +20,9 @@ SubscriberConfigEOPUtil eopUtil = SubscriberConfigEOPUtil.getInstance();
 boolean hasScheduledEopCancellation = false;
 int oldServiceOptionIndex = 0;
 String oldServiceOptionName = "";
-String oldServiceOptionMessage="";
+StringBuilder oldServiceOptionMessage = new StringBuilder();
+oldServiceOptionMessage.append("An EOP service cancellation for");
+oldServiceOptionMessage.append("[{ ");
 try {
     if (subscriberIndex > 0) {
         hasScheduledEopCancellation = eopUtil.hasScheduledEopCancellationForExistingService(subscriberIndex, serviceNumber, serviceOptionNumber);
@@ -35,7 +37,9 @@ try {
     }
     if (oldServiceOptionIndex>0) {
         oldServiceOptionName = ServiceOptionsLocalServiceUtil.getServiceOptions((long) oldServiceOptionIndex).getServiceOptionName();
-        oldServiceOptionMessage ="An EOP service cancellation for " + oldServiceOptionName + " is already scheduled. Proceeding with the purchase will revoke the previously scheduled EOP cancellation.";
+        oldServiceOptionMessage.append(oldServiceOptionName);
+        oldServiceOptionMessage.append(" }]");
+        oldServiceOptionMessage.append(" is already scheduled. Proceeding with the purchase will revoke the previously scheduled EOP cancellation.");
     }
 } catch (Exception e) {
     logger.error("An error occurred while fetching the existing scheduled service EOP cancellation details for subscriber ID " + subscriberId + " and subscriber index " + subscriberIndex + ".", e);
