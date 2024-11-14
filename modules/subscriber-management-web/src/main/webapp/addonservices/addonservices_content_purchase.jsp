@@ -20,6 +20,7 @@ SubscriberConfigEOPUtil eopUtil = SubscriberConfigEOPUtil.getInstance();
 boolean hasScheduledEopCancellation = false;
 int oldServiceOptionIndex = 0;
 String oldServiceOptionName = "";
+String oldServiceOptionMessage="";
 try {
     if (subscriberIndex > 0) {
         hasScheduledEopCancellation = eopUtil.hasScheduledEopCancellationForExistingService(subscriberIndex, serviceNumber, serviceOptionNumber);
@@ -34,6 +35,7 @@ try {
     }
     if (oldServiceOptionIndex>0) {
         oldServiceOptionName = ServiceOptionsLocalServiceUtil.getServiceOptions((long) oldServiceOptionIndex).getServiceOptionName();
+        oldServiceOptionMessage ="An EOP service cancellation for " + oldServiceOptionName + " is already scheduled. Proceeding with the purchase will revoke the previously scheduled EOP cancellation.";
     }
 } catch (Exception e) {
     logger.error("An error occurred while fetching the existing scheduled service EOP cancellation details for subscriber ID " + subscriberId + " and subscriber index " + subscriberIndex + ".", e);
@@ -75,9 +77,8 @@ try {
         <input type="hidden" name="subscriberId" value="<%=subscriberId%>" />
         	<%if (hasScheduledEopCancellation){%>
 				<div class="note-message">
-					<label><liferay-ui:message key="EXISTING_OPTION_EOP_CANCELLATION_CONFLICT"/></label>
+				  <label><%=oldServiceOptionMessage%></label>
 				</div>
-				<br/>
 				<br/>
 			<% } %>
 		        
