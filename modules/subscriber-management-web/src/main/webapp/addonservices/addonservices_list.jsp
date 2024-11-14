@@ -45,7 +45,7 @@
 		url = url.replace("_SERVICEOPTIONNAME_",encodeURIComponent(serviceOptionName));
 		url = url.replace("_SERVICEINDEX_",encodeURIComponent(serviceIndex));
 		url = url.replace("_SERVICEOPTIONINDEX_",encodeURIComponent(serviceOptionIndex));
-		modalPopup('<liferay-ui:message key="Purchase Services" />',url,"900","470");
+		modalPopup('<liferay-ui:message key="Purchase Services" />',url,"930","490");
 		return url;
 	}
 </script>
