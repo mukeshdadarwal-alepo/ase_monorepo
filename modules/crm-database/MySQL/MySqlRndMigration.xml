@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" 
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog 
+    http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-2.0.xsd">
+
+    <include file="pre-execution.xml" relativeToChangelogFile="true"/>
+
+    <changeSet id="LiferayDropTables" author="adarsh.kotian">
+        <sqlFile path="LiferayDropTables.sql" relativeToChangelogFile="true"/>
+    </changeSet>
+
+    <changeSet id="CreateTables" author="adarsh.kotian">
+        <sqlFile path="CreateTables.sql" relativeToChangelogFile="true"/>
+    </changeSet>
+
+    <changeSet id="AlterTables" author="adarsh.kotian">
+        <sqlFile path="AlterTables.sql" relativeToChangelogFile="true"/>
+    </changeSet>
+
+    <changeSet author='Liquibase' id='Migration-mysql'>
+        <tagDatabase tag='Migration-mysql'/>
+    </changeSet>
+
+    <include file="MySqlPatch.xml" relativeToChangelogFile="true"/>
+    <include file="MySqlPartitioning.xml" relativeToChangelogFile="true"/>
+    
+    <changeSet author='Liquibase' id='Partitioning-mysql'>
+        <tagDatabase tag='Partitioning-mysql'/>
+    </changeSet>
+    
+    <include file="UPGRADE_PATCH_FOR_12.0.0.xml" relativeToChangelogFile="true"/>
+    <include file="extended.xml" relativeToChangelogFile="true"/>
+</databaseChangeLog>

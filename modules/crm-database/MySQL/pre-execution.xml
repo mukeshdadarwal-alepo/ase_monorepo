@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+    http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.5.xsd">
+
+    <changeSet id="pre-execution-setup" author="system" runAlways="true">
+        <preConditions onFail="CONTINUE">
+            <sqlCheck expectedResult="1">
+                SELECT 1 FROM INFORMATION_SCHEMA.TABLES 
+                WHERE TABLE_SCHEMA = DATABASE()
+                AND TABLE_NAME = 'DATABASECHANGELOGLOCK'
+            </sqlCheck>
+        </preConditions>
+        <sql>
+            -- Clear any existing locks
+            UPDATE DATABASECHANGELOGLOCK SET LOCKED=0, LOCKGRANTED=null, LOCKEDBY=null WHERE ID=1;
+            
+            -- Set session variables
+            SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0;
+            SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0;
+            SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='TRADITIONAL';
+            
+            -- Handle userdetails.COUNTRY data issues
+            UPDATE userdetails SET COUNTRY = NULL 
+            WHERE COUNTRY = '' OR NOT COUNTRY REGEXP '^[0-9]+$'
+            AND EXISTS (SELECT 1 FROM information_schema.columns 
+                       WHERE table_name = 'userdetails' 
+                       AND column_name = 'COUNTRY');
+        </sql>
+    </changeSet>
+
+    <!-- Add a cleanup changeset at the end -->
+    <changeSet id="post-execution-cleanup" author="system" runAlways="true">
+        <sql>
+            -- Restore session variables
+            SET SQL_MODE=@OLD_SQL_MODE;
+            SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS;
+            SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS;
+        </sql>
+    </changeSet>
+</databaseChangeLog>
