@@ -378,7 +378,13 @@
 		sOut += '</tr>';
 		sOut += '</table>';
 		return sOut;
-	}	
+	}
+
+	function viewQRCode(){
+		var url = '<%=viewQRDetails%>';
+		modalPopup('eSim Activation Details',url,"450","430");
+		return true;
+	}
 </script>
 
 <style>
