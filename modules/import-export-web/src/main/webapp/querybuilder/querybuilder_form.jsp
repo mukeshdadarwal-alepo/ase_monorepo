@@ -653,7 +653,7 @@ function onSuccessExecute(data){
 							</select>
 							</div>
 							<div class="col-md-3">
-								<input type="button" id="addColumnsToClause" class="btn btn-outline-secondary" value=<liferay-ui:message key="ADD" /> name="addColumnsToClause"/>
+								<button type="button" id="addColumnsToClause" class="btn btn-outline-secondary" name="addColumnsToClause"><i class="fa-solid fa-plus btn-outline-icon"></i> <liferay-ui:message key="ADD"/></button>
 							</div>
 							</div>
 						</div>
@@ -702,7 +702,7 @@ function onSuccessExecute(data){
 								<input type="text" id="value" name="<portlet:namespace/>value" disabled="disabled"/>
 							</div>
 							<div class="col-md-3">
-								<input type="button" class="btn btn-outline-secondary" id="addToClause" value="<liferay-ui:message key="ADD" />" name="addToClause"/>
+								<button type="button" class="btn btn-outline-secondary" id="addToClause" name="addToClause"><i class="fa-solid fa-plus btn-outline-icon"></i> <liferay-ui:message key="ADD"/></button>
 							</div>
 							</div>
 						</div>
