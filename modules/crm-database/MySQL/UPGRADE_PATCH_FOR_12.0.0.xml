@@ -2677,4 +2677,21 @@
     <changeSet author='mayur.jaware' id='11Nov2024_15:45:00_tag'>
         <tagDatabase tag='12.3.3_11Nov2024_15:45:00' />
     </changeSet>
+    <changeSet author='rimjhim.agarwal' id='15Nov2024_18:16:00'>
+        <comment>SER-12141 : Deactivate bank is giving error</comment>
+        <sql>
+            <![CDATA[
+				UPDATE systemconfigurations SET CONFIGVALUE = 'DependencyWithServiceOptions,DependencyWithTieredTariff,DependencyWithRatePlan' WHERE (CONFIGKEY = 'banktypes') and (CONFIGGROUP = 'DependentCheckQueryIds');
+			]]>
+        </sql>
+        <rollback>
+            <sql><![CDATA[
+				UPDATE systemconfigurations SET CONFIGVALUE = 'DependencyWithDiscountPolicy,DependencyWithServiceOptions,DependencyWithTieredTariff,DependencyWithRatePlan' WHERE (CONFIGKEY = 'banktypes') and (CONFIGGROUP = 'DependentCheckQueryIds');
+			]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='rimjhim.agarwal' id='15Nov2024_18:16:00_tag'>
+        <tagDatabase tag='12.3.3_15Nov2024_18:16:00' />
+    </changeSet>
 </databaseChangeLog>
