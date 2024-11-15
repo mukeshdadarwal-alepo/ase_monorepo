@@ -423,7 +423,7 @@ public class GenericResource extends RestResource
     {
         MultivaluedMap<String, String> formParams = ui.getQueryParameters();
         formParams.add("operation", "GetSubscriberEOPRequestDetails");
-        RestResponse response = this.getRestLocalService().get(String.valueOf(httpServletRequest), formParams);
+        RestResponse response = this.getRestLocalService().get("GetSubscriberEOPRequestDetails", formParams);
         JSONArray jsonArrayResponse = JSONFactoryUtil.createJSONArray();
         try
         {
