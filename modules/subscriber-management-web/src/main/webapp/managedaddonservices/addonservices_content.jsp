@@ -31,7 +31,7 @@ long subscriberIndex = GetterUtil.getLong(userIndex, 0);
 			</tr>
 			<tr>
 				<td width="40%"><label><liferay-ui:message key="Service Option Name" /></label></td>
-				<td width="60%"><b class="ml-2"><%=serviceOptionName%></b>
+				<td width="60%"><b class="ml-2 service-option"><%=serviceOptionName%></b>
 								<input type="hidden"  name="<portlet:namespace/>serviceOptionName" value="<%=serviceOptionName%>"> </td>
 								<input type="hidden" name="service_<%=serviceName%>" value="<%=serviceOptionName%>">
                                 <input type="hidden" name="<%=serviceName%>_identifier" value="<%=serviceTransactionIndex%>">
@@ -326,3 +326,9 @@ long subscriberIndex = GetterUtil.getLong(userIndex, 0);
 			}
 
 		</script>
+		<style>
+		.service-option {
+            display: inline-block;
+            word-break: break-word;
+        }
+		</style>
