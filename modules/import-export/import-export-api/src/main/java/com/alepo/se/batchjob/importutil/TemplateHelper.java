@@ -14,10 +14,11 @@ import org.apache.commons.lang.StringUtils;
 import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.utils.io.FileUtils;
+import com.alepo.se.workflow.utils.SqlQueriesUtil;
+import com.alepo.se.batchjob.importutil.export.ems.ExportDataUtils;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
-import com.alepo.se.workflow.utils.SqlQueriesUtil;
 
 
 /**
@@ -371,7 +372,7 @@ public class TemplateHelper
                     }
                     else if (queryType == CUSTOM_QUERY)
                     {
-                        stringValue = getExportValue(queryType, tableName, columns[index], stringValue);
+                        stringValue = ExportDataUtils.getExportValue(queryType, tableName, columns[index], stringValue);
                     }
                     forCommaIssue.add(stringValue);
                     index++;
@@ -392,90 +393,5 @@ public class TemplateHelper
             }
         }
         return returnList;
-    }
-
-
-    /**
-     * The method getExportValue processes the given value based on the query type and
-     * table name. For CUSTOM_QUERY type, it formats the value according to specific
-     * business logic defined for different table names.
-     * 
-     * <p>
-     * This method supports several tables such as "Add/Update Group", "Add/Update NAS",
-     * "Add AAAServers", "Update AAAServers", "Add IpPool", and "Update IpPool". Depending
-     * on the table, the method delegates the formatting task to the appropriate helper
-     * method.
-     * </p>
-     * 
-     * @param queryType The type of query being processed. Expected to be CUSTOM_QUERY for
-     *            formatting to take place.
-     * @param tableName The name of the table for which the data is being processed.
-     * @param column The column name within the table.
-     * @param value The value to be formatted.
-     * @return The formatted value if the query type is CUSTOM_QUERY and the table name
-     *         matches one of the predefined cases; otherwise, the original value.
-     * @AIGeneratedComment
-     */
-    private static String getExportValue(int queryType, String tableName, String column, String value)
-    {
-        if (queryType == CUSTOM_QUERY)
-        {
-            switch (tableName)
-            {
-                case "Add/Update Group" :
-                    return formatGroupData(column, value);
-                case "Add/Update NAS" :
-                    return formatNasData(column, value);
-                case "Add AAAServers" :
-                case "Update AAAServers" :
-                    return formatAAAServerData(column, value);
-                case "Add IpPool" :
-                case "Update IpPool" :
-                    return formatIpPoolData(column, value);
-                default :
-                    break;
-            }
-        }
-        return value;
-    }
-
-
-    private static String formatGroupData(String column, String value)
-    {
-        if (column.equalsIgnoreCase("AllowedAccessTypes") || column.toLowerCase().contains("customnumfield") || column.equalsIgnoreCase("RemoteIp"))
-        {
-            return TemplateContentGenerator.handleGroupsExport(value, column);
-        }
-        return value;
-    }
-
-
-    private static String formatNasData(String column, String value)
-    {
-        if (column.equalsIgnoreCase("NasIP"))
-        {
-            return TemplateContentGenerator.handleNASExport(value, column);
-        }
-        return value;
-    }
-
-
-    private static String formatAAAServerData(String column, String value)
-    {
-        if (column.equalsIgnoreCase("IP"))
-        {
-            return TemplateContentGenerator.handleAAAServersExport(value, column);
-        }
-        return value;
-    }
-
-
-    private static String formatIpPoolData(String column, String value)
-    {
-        if (column.equalsIgnoreCase("StartIp") || column.equalsIgnoreCase("EndIp") || column.equalsIgnoreCase("DefaultGateway"))
-        {
-            return TemplateContentGenerator.handleIpPoolsExport(value, column);
-        }
-        return value;
     }
 }
