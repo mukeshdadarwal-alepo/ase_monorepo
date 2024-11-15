@@ -7,6 +7,7 @@ import com.alepo.se.rest.api.service.RestResource;
 import com.alepo.se.rest.api.service.RestService;
 import com.alepo.se.rest.api.util.RestConverter;
 import com.alepo.se.rest.api.util.RestUtil;
+import com.alepo.se.utils.PipelineOperationsConstants;
 import com.alepo.se.utils.user.UserObjectThreadLocal;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessor;
@@ -422,8 +423,8 @@ public class GenericResource extends RestResource
     public Response getResponsesInJSON(@HeaderParam("Authorization") String authHeader, @Context UriInfo ui, @Context HttpServletRequest httpServletRequest)
     {
         MultivaluedMap<String, String> formParams = ui.getQueryParameters();
-        formParams.add("operation", "GetSubscriberEOPRequestDetails");
-        RestResponse response = this.getRestLocalService().get("GetSubscriberEOPRequestDetails", formParams);
+        formParams.add("operation", PipelineOperationsConstants.GETSUBSCRIBEREOPREQUESTDETAILS);
+        RestResponse response = this.getRestLocalService().get(PipelineOperationsConstants.GETSUBSCRIBEREOPREQUESTDETAILS, formParams);
         JSONArray jsonArrayResponse = JSONFactoryUtil.createJSONArray();
         try
         {
