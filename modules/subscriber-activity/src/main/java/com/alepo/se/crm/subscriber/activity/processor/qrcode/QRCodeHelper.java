@@ -57,7 +57,7 @@ public final class QRCodeHelper
                 ProvisioningTargets provisioningTargets = null;
                 try
                 {
-                    provisioningTargets = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets("smdpServer");
+                    provisioningTargets = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets("SMDP Server");
                 }
                 catch (NoSuchProvisioningTargetsException | SystemException e)
                 {

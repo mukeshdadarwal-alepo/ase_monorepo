@@ -94,7 +94,7 @@ public class EsimActivationProcessor extends RequestProcessorAbstract
             boolean isEsimLoggingEnable = GetterUtil.getBoolean(ConfUtil.getInstance().getKeyFromValue("admin", "esim", "enableEsimApisLogging"),
                     false);
             String apiURL = StringPool.BLANK;
-            provisioningTarget = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets("smdpServer");
+            provisioningTarget = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets("SMDP Server");
             smdpServerURL = provisioningTarget.getWebServiceEndPoint();
             if (configParameters.equalsIgnoreCase("downloadorder"))
             {
