@@ -3,6 +3,7 @@ import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.crm.provisioning.exception.NoSuchProvisioningTargetsException;
 import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
 import com.alepo.se.crm.provisioning.service.ProvisioningTargetsLocalServiceUtil;
+import com.alepo.se.utils.constants.StringPoolExt;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.json.JSONException;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
@@ -57,7 +58,7 @@ public final class QRCodeHelper
                 ProvisioningTargets provisioningTargets = null;
                 try
                 {
-                    provisioningTargets = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets("SMDP Server");
+                    provisioningTargets = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets(StringPoolExt.SMDP_SERVER);
                 }
                 catch (NoSuchProvisioningTargetsException | SystemException e)
                 {
