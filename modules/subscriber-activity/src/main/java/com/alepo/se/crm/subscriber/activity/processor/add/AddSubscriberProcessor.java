@@ -162,7 +162,7 @@ public class AddSubscriberProcessor extends RequestProcessorAbstract
             if (providesTokens != null && !providesTokens.isEmpty())
             {
                 String[] tokens = providesTokens.split(",");
-                containsESIM = Arrays.stream(tokens).map(String::trim).anyMatch(token -> token.equalsIgnoreCase("ESIM"));
+                containsESIM = Arrays.stream(tokens).map(String::trim).anyMatch(token -> token.equals("ESIM"));
             }
             if (containsESIM)
             {
