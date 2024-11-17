@@ -351,7 +351,7 @@
 					var obj=data.additional;
 					var keys=Object.keys(data.additional);
 					
-					if(keys.includes("EID"))
+					if(aData['providesTokens']==='ESIM')
 					{
 						rowOut += '<tr>';
 						rowOut += '<td width="10%" ><label><liferay-ui:message key="esim_activation" /></td><td><a class="viewQRClass" onclick="viewQRCode()"><liferay-ui:message key="esim_view_detail" /></a></td>';
@@ -424,6 +424,7 @@
 	table.serviceoptions.updateAllowed,
 	table.subscriptionidentifier.subscriptionIdentifierIndex,
 	table.servicesTransactions.Item,
+	table.serviceoptions.providesTokens,
 	Action"
 	searchColumns="table.services.subscriptionType,
 		table.services.ServiceName,
@@ -437,7 +438,7 @@
 	usePostMethod="true"
 	sortedColumnIndex="1"
 	aaSorting="[[ 1, 'asc' ]]"
-	hiddenColumnsIndex="1,3,5,7,8,14,15,16,17,18,19,20" 
+	hiddenColumnsIndex="1,3,5,7,8,14,15,16,17,18,19,20,23" 
 	addVisible="false" 
 	deleteVisible="false" 
 	sAjaxSource="<%=cleanResourceURL.toString() %>"
@@ -463,7 +464,7 @@
 		  var state = toCamelCase(serviceStateMap.get(row['state']));
 		  return '<span class='+serviceStateMap.get(row['state'])+' >'+ state +'</span>';
 	  </fnrender>
-	  <fnrender columnIndex="23"> 
+	  <fnrender columnIndex="24"> 
 		  return returnMenu(row);
 	  </fnrender>
 </alepo-datatable:datatable>	
