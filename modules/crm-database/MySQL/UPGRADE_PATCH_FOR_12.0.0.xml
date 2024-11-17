@@ -2115,7 +2115,7 @@
 		<comment>SER-11499 :- SER-10737 : As an operator I want CRM to expose an API that will in turn call SMDP+ download order API</comment>
 		<sql>
 			<![CDATA[			
-				INSERT INTO provisioningtargets (PROVISIONINGTARGETINDEX, PROVISIONINGTARGETNAME, PROVISIONINGTARGETLABEL, DESCRIPTION, EXECUTIONORDER, WEBSERVICEENDPOINT, WEBSERVICEENDPOINTUSER, WEBSERVICEENDPOINTPASSWORD, PASSWORDENCRYPTIONMETHOD, ASYNC, ACTIVE, DATEFORMAT) VALUES (13,'smdpServer','smdpServer','SMDP Server API condiguration',13,'http://172.16.110.84:5000/gsma/rsp2/es2plus','admin@alepo.com','admin',7,0,0,'yyyyMMdd HH:mm:ss');
+				INSERT INTO provisioningtargets (PROVISIONINGTARGETINDEX, PROVISIONINGTARGETNAME, PROVISIONINGTARGETLABEL, DESCRIPTION, EXECUTIONORDER, WEBSERVICEENDPOINT, WEBSERVICEENDPOINTUSER, WEBSERVICEENDPOINTPASSWORD, PASSWORDENCRYPTIONMETHOD, ASYNC, ACTIVE, DATEFORMAT) VALUES (13,'SMDP Server','SMDP Server','SMDP Server API condiguration',13,'http://172.16.110.84:5000/gsma/rsp2/es2plus','admin@alepo.com','admin',7,0,0,'yyyyMMdd HH:mm:ss');
 				INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate) VALUES ('releaseProfileApiURL','/releaseProfile','text',1,'esim','set path of SMDP server release order API url','',0,'0');
 				INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate) VALUES ('profileInfoApiURL','/getProfileInfo','text',1,'esim','set path of SMDP server getProfileInfo API url','',0,'0');
 				INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate) VALUES ('downloadOrderApiURL','/downloadOrder','text',1,'esim','set path of SMDP server download order API url','',0,'0');
@@ -2127,7 +2127,7 @@
 		<rollback>
 			<sql><![CDATA[
 				delete from systemconfigurations where CONFIGGROUP='esim';
-				delete from provisioningtargets where PROVISIONINGTARGETNAME = 'smdpServer';	
+				delete from provisioningtargets where PROVISIONINGTARGETNAME = 'SMDP Server';	
 			]]>
 			</sql>
 		</rollback>
