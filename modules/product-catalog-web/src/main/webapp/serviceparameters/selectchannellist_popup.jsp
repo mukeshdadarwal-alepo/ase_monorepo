@@ -48,13 +48,6 @@
 	}	       
 	
 %>
-<%=counter%>
-<br>
-<%=previousChannels%>
-<br>
-<%=packageName%>
-<br>
-<%=serviceOptionIndex%>
 <script type="text/javascript">
 var selectedChannelsPeriodFee = 0.0;
 var selectedChannelsSetupFee = 0.0;
