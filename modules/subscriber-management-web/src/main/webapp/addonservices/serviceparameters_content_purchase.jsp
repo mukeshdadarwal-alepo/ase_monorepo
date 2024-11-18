@@ -170,16 +170,10 @@
 												counter++;						
 												url.setParameter("counter", counter+"");%>							
 												<%if(!inventorytypeIndex.equals("0")){%>
-													<table>
-													    <tr>
-													        <td>
 													            <div class="search-input-container">
 													            <input type="<%=keyValueMap.get("validation").contains("mask")?"password":"text" %>" <%=displayType.equals("3")?"readonly":"" %>  maxlength="<%= keyValueMap.get("maxLength") %>" id="outputDataId<%=counter%>" style="" name="<portlet:namespace/>serviceTransactionColumn<%=parameterName%>" value="<%=stiValue%>">
 													            <button type="button" class="search-icon-button"  onclick="modalPopup('<liferay-ui:message key="SELECT_INVENTORY_"/>', '<%=url.toString()%>',800,600,'listsPopup');" optionval='<%=serviceName+"-"+keyValueMap.get("parameterName") %>'><i class="fa-solid fa-magnifying-glass gray-icon"></i></button>
 													            </div>
-													        </td>
-													    </tr>
-													</table>
 												<%}else{%>								
 													<input type="<%=keyValueMap.get("validation").contains("mask")?"password":"text" %>" <%=displayType.equals("3")?"readonly":"" %> maxlength="<%= keyValueMap.get("maxLength") %>" id="outputDataId<%=counter%>" style="width: 240px;" name="<portlet:namespace/>serviceTransactionColumn<%=parameterName%>" value="<%=stiValue%>" optionval='<%=serviceName+"-"+keyValueMap.get("parameterName") %>'> 
 												<%} %>		
@@ -189,49 +183,51 @@
 												String parameter="";
 												
 												counter++;						
-												%>	
-												<table><tr><td>
+												%>
 													<div class="search-input-container">
                                                       <input type="<%=keyValueMap.get("validation").contains("mask")?"password":"text" %>" <%=displayType.equals("3")?"readonly":"" %> maxlength="<%= keyValueMap.get("maxLength") %>" id="outputDataId<%=counter%>" style="" name="<portlet:namespace/>serviceTransactionColumn<%=parameterName%>" value="<%=stiValue%>">
                                                       <button type="button" class="search-icon-button" onclick="ServiceFunctions.openExternalPopup('<%=counter%>');" optionval='<%=serviceName+"-"+keyValueMap.get("parameterName") %>'><i class="fa-solid fa-magnifying-glass gray-icon"></i></button>
                                                     </div>
-													</td></tr></table>
 											<%
 										    
 										} else if(valueInputControl.equals("11") && keyValueMap.get("externalProcessor").equals("CUGLIst")){
 												String parameter="";
 												counter++;						
-												%>	
-												<table>
-												   <tr>
-												     <td>
+												%>
                                                         <div class="search-input-container">
                                                           <input type="<%=keyValueMap.get("validation").contains("mask")?"password":"text" %>" <%=displayType.equals("3")?"readonly":"" %> maxlength="<%= keyValueMap.get("maxLength") %>" id="outputDataId<%=counter%>" style="" name="<portlet:namespace/>serviceTransactionColumn<%=parameterName%>" value="<%=stiValue%>" class='<%=keyValueMap.get("validation").replaceAll(","," ") %>' optionval='<%=serviceName+"-"+keyValueMap.get("parameterName") %>'>
                                                           <button type="button" class="search-icon-button" onclick="ServiceFunctions.openCUGLISTPopup('<%=counter%>');" optionval='<%=serviceName+"-"+keyValueMap.get("parameterName") %>'><i class="fa-solid fa-magnifying-glass gray-icon"></i></button>
                                                         </div>
-													</td>
-												</tr>
-											</table>
 											<%
 										    } else if(valueInputControl.equals("11") && keyValueMap.get("externalProcessor").equals("PackageList")){
 												String packageName = keyValueMap.get("packageName");
 												counter++;
 												String userIndex = keyValueMap.get("userIndex");
 												logger.info("addOnService_content.jsp.................................PackageList ");%>
-													<table><tr><td>
-													<input type="<%=keyValueMap.get("validation").contains("mask")?"password":"text" %>" <%=displayType.equals("3")?"readonly":"" %>  maxlength="<%= keyValueMap.get("maxLength") %>" id="outputDataId<%=counter%>" style="width: 180px;" name="<portlet:namespace/>serviceTransactionColumn<%=parameterName%>" value="<%=stiValue%>" class='<%=keyValueMap.get("validation").replaceAll(","," ") %>' >
-													</td>
-													<td> 
-														<%if(StringUtils.isNotEmpty(keyValueMap.get("defaultValue")) && !isContainsAlacarteTag){%>
-															<button type="button" class="button" onclick="ServiceFunctions.viewDetailsChannelList('<%=packageName%>');">
-																<i class="fa-solid fa-eye btn-icon"></i><liferay-ui:message key="SHOW"/>
-															</button>
-														<%}else{%>
-															<button type="button" class="search-button" onclick="ServiceFunctions.showChannels('<%=packageName%>','<%=counter%>','<%=serviceOptionIndex%>','<%=userIndex%>');" optionval='<%=serviceName+"-"+keyValueMap.get("parameterName") %>'>
-																<i class="fa-solid fa-magnifying-glass btn-icon"></i><liferay-ui:message key="SEARCH"/>
-															  </button>
-														<%}%>
-													</td></tr></table>
+													<div class="search-input-container">
+                                                        <input type="<%=keyValueMap.get("validation").contains("mask") ? "password" : "text"%>"
+                                                               <%=displayType.equals("3") ? "readonly" : ""%>
+                                                               maxlength="<%=keyValueMap.get("maxLength")%>"
+                                                               id="outputDataId<%=counter%>"
+                                                               name="<portlet:namespace/>serviceTransactionColumn<%=parameterName%>"
+                                                               value="<%=stiValue%>"
+                                                               class="form-control <%=keyValueMap.get("validation").replaceAll(","," ")%>">
+
+                                                        <%if(StringUtils.isNotEmpty(keyValueMap.get("defaultValue")) && !isContainsAlacarteTag) {%>
+                                                            <button type="button"
+                                                                    class="search-icon-button"
+                                                                    onclick="ServiceFunctions.viewDetailsChannelList('<%=packageName%>');">
+                                                                <i class="fa-solid fa-list-ul gray-icon"></i>
+                                                            </button>
+                                                        <%} else {%>
+                                                            <button type="button"
+                                                                    class="search-icon-button"
+                                                                    onclick="ServiceFunctions.showChannels('<%=packageName%>','<%=counter%>','<%=serviceOptionIndex%>','<%=userIndex%>');"
+                                                                    optionval='<%=serviceName+"-"+keyValueMap.get("parameterName")%>'>
+                                                                <i class="fa-solid fa-magnifying-glass gray-icon"></i>
+                                                            </button>
+                                                        <%}%>
+                                                    </div>
 											<%
 										    }%>									
 										</td>
