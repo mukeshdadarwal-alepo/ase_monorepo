@@ -1,8 +1,7 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.batchjob.importutil;
 
+import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.administrator.utils.CommonUtils;
 import com.alepo.se.batchjob.importutil.vo.BatchImportData;
 import com.alepo.se.batchjob.model.BatchImportLogs;
 import com.alepo.se.batchjob.service.BatchImportLogsLocalServiceUtil;
@@ -12,8 +11,6 @@ import com.alepo.se.workflow.handler.DelegateHandler;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
-import com.alepo.se.administrator.conf.ConfUtil;
-import com.alepo.se.administrator.utils.CommonUtils;
 
 import java.io.BufferedReader;
 import java.io.DataInputStream;
@@ -32,25 +29,32 @@ import org.apache.commons.lang.StringUtils;
 
 
 /**
- * The class ImportFileProcessor contains methods to import the data file and access the
- * data.
+ * The ImportFileProcessor class is responsible for processing file imports.
+ *
+ * This class implements the Runnable interface, allowing instances to be executed by a
+ * thread. It processes batch import data provided at construction and utilizes
+ * user-specific information during the import operation.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class ImportFileProcessor implements Runnable
 {
 
-    /** The logger_. */
     private static Log logger_ = LogFactoryUtil.getLog(ImportFileProcessor.class);
-    /** The template data list_. */
+    /**
+     * Holds a list of template data strings used during the import process. This list is
+     * initialized as an empty ArrayList and is intended to be populated with data that
+     * follows a specific template format required for processing.
+     *
+     * @AIGeneratedComment.
+     */
     private List<String> templateDataList_ = new ArrayList<String>();
-    /** The status reporter_. */
     private StatusReporter statusReporter_;
-    /** The import data. */
     private BatchImportData importData;
-    /** The is cancelled. */
     private volatile boolean isCancelled = false;
-    /** The import executor. */
     ExecutorService importExecutor;
-    /** The status executor. */
     ScheduledExecutorService statusExecutor = Executors.newSingleThreadScheduledExecutor();
     //
     UserThreadObject userThreadObject;
@@ -61,10 +65,15 @@ public class ImportFileProcessor implements Runnable
 
 
     /**
-     * Instantiates a new import file processor.
+     * Constructs an ImportFileProcessor with the provided batch import data and user
+     * thread object. This constructor initializes the processor with the data required to
+     * perform file import operations.
      *
-     * @param data the data
-     * @param companyId the company id
+     * @param data The batch import data containing information for the import process.
+     * @param userThreadObject The user thread object that holds user-specific data during
+     *            processing.
+     *
+     * @AIGeneratedComment.
      */
     public ImportFileProcessor(BatchImportData data, UserThreadObject userThreadObject)
     {
@@ -75,9 +84,12 @@ public class ImportFileProcessor implements Runnable
 
 
     /**
-     * Cancels the import process.
+     * Cancels the ongoing import process and performs necessary cleanup. This method
+     * throws an exception if the cancellation process encounters an issue.
      *
-     * @throws Exception the exception
+     * @throws Exception if there is an error during the cancellation process.
+     *
+     * @AIGeneratedComment.
      */
     public void cancelImport() throws Exception
     {
@@ -88,10 +100,11 @@ public class ImportFileProcessor implements Runnable
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see java.lang.Runnable#run()
+    /**
+     * The main execution method for the import process. This method is called when the
+     * import process is started and manages the import workflow.
+     *
+     * @AIGeneratedComment.
      */
     public void run()
     {
@@ -130,8 +143,9 @@ public class ImportFileProcessor implements Runnable
                             for (String str : columns)
                             {
                                 String item = str.replace("@", "").trim();
-                                if (START_IP.equalsIgnoreCase(item) || END_IP.equalsIgnoreCase(item)
-                                        || IP.equalsIgnoreCase(item) || DEFAULT_GATEWAY.equalsIgnoreCase(item)) {
+                                if (START_IP.equalsIgnoreCase(item) || END_IP.equalsIgnoreCase(item) || IP.equalsIgnoreCase(item)
+                                        || DEFAULT_GATEWAY.equalsIgnoreCase(item))
+                                {
                                     ipColumnIndices.add(index);
                                 }
                                 if (isOverrideAllowed && item.equals(keyToOverride[0]))
@@ -173,8 +187,10 @@ public class ImportFileProcessor implements Runnable
                                 {
                                     throw new Exception("Template column size does not match with template data size.");
                                 }
-                                if (!ipColumnIndices.isEmpty()) {
-                                    for (Integer columnIndex : ipColumnIndices) {
+                                if (!ipColumnIndices.isEmpty())
+                                {
+                                    for (Integer columnIndex : ipColumnIndices)
+                                    {
                                         columns[columnIndex] = convertIpAddressToString(columns[columnIndex]);
                                     }
                                 }
@@ -234,7 +250,11 @@ public class ImportFileProcessor implements Runnable
 
 
     /**
-     * Removes the imported file.
+     * Removes the file associated with the import process from the system. This private
+     * method is used to clean up resources once the import process is complete or
+     * cancelled.
+     *
+     * @AIGeneratedComment.
      */
     private void removeImportFile()
     {
@@ -259,10 +279,14 @@ public class ImportFileProcessor implements Runnable
 
 
     /**
-     * Logs the import status.
+     * Logs the status of the import process with additional information. This private
+     * method is used internally to record the status of the import along with any
+     * supplementary details.
      *
-     * @param status the status
-     * @param importInfo the import info
+     * @param status The status code representing the current state of the import.
+     * @param importInfo Descriptive information about the import status.
+     *
+     * @AIGeneratedComment.
      */
     private void logImportStatus(int status, String importInfo)
     {
@@ -270,13 +294,6 @@ public class ImportFileProcessor implements Runnable
         {
             BatchImportLogs batchImportLogObj = importData.getBatchImportLogObj();
             batchImportLogObj.setStatus(status);
-            /*
-             * String importInfoCurrent =
-             * GetterUtil.getString(batchImportLogObj.getImportInfo()); if
-             * (!StringUtils.isEmpty(importInfo)) {
-             * if(importInfoCurrent.equalsIgnoreCase(arg0)) importInfoCurrent = importInfo
-             * + importInfoCurrent; batchImportLogObj.setImportInfo(importInfoCurrent); }
-             */
             BatchImportLogsLocalServiceUtil.updateBatchImportLogs(batchImportLogObj);
         }
         catch (Exception ex)
@@ -287,9 +304,12 @@ public class ImportFileProcessor implements Runnable
 
 
     /**
-     * Returns the import header.
+     * Retrieves the header information for the import process. This method returns a list
+     * of strings representing the column headers or other relevant metadata.
      *
-     * @return the import header
+     * @return A list of strings representing the import header information.
+     *
+     * @AIGeneratedComment.
      */
     public List<String> getImportHeader()
     {
@@ -298,9 +318,12 @@ public class ImportFileProcessor implements Runnable
 
 
     /**
-     * Logs the success.
+     * Logs the successful import of a dataset. This method is called when a dataset has
+     * been successfully imported to acknowledge its completion.
      *
-     * @param dataset the dataset
+     * @param dataset The dataset that was successfully imported.
+     *
+     * @AIGeneratedComment.
      */
     public void logSuccess(String[] dataset)
     {
@@ -309,11 +332,14 @@ public class ImportFileProcessor implements Runnable
 
 
     /**
-     * Logs the failure.
+     * Logs a failure that occurred during the import process. This method records the
+     * error code, error message, and the dataset related to the failure.
      *
-     * @param errorCode the error code
-     * @param errorMsg the error msg
-     * @param dataset the dataset
+     * @param errorCode The error code associated with the failure.
+     * @param errorMsg The descriptive error message.
+     * @param dataset The dataset being processed when the failure occurred.
+     *
+     * @AIGeneratedComment.
      */
     public void logFailure(long errorCode, String errorMsg, String[] dataset)
     {
@@ -323,9 +349,13 @@ public class ImportFileProcessor implements Runnable
 
 
     /**
-     * Sets the cancel process.
+     * Sets the cancellation status of the import process. This method allows external
+     * entities to cancel the import process, typically used in response to user actions
+     * or system events.
      *
-     * @param isCancelled the new cancelled
+     * @param isCancelled The cancellation status to set.
+     *
+     * @AIGeneratedComment.
      */
     public void setCancelled(boolean isCancelled)
     {
@@ -334,9 +364,12 @@ public class ImportFileProcessor implements Runnable
 
 
     /**
-     * Checks whether the process is cancelled.
+     * Checks if the import process has been cancelled. This method returns true if the
+     * process was cancelled by the user or due to an error.
      *
-     * @return true, if is cancelled
+     * @return True if the import process is cancelled, false otherwise.
+     *
+     * @AIGeneratedComment.
      */
     public boolean isCancelled()
     {
@@ -345,59 +378,74 @@ public class ImportFileProcessor implements Runnable
 
 
     /**
-     * Logs the current import status.
+     * Logs the current status of the import process to the system. This method is
+     * typically used for monitoring and debugging purposes.
+     *
+     * @AIGeneratedComment.
      */
     public void logCurrentImportStatus()
     {
         statusReporter_.logStatus();
     }
 
+
     /**
      * Triggers post-import operations specified in the BatchImportData object.
      *
-     * This method initializes a DelegateContext, sets the command name, and processes each post-import operation
-     * listed in the import data. The operations are executed by the DelegateHandler, and any exceptions
-     * encountered during the process are logged.
+     * This method initializes a DelegateContext, sets the command name, and processes
+     * each post-import operation listed in the import data. The operations are executed
+     * by the DelegateHandler, and any exceptions encountered during the process are
+     * logged.
      *
-     * @param importData The data object containing details about the import, including the command name and post-import operations.
-     * @AIGeneratedComment.
+     * @param importData The data object containing details about the import, including
+     *            the command name and post-import operations. @AIGeneratedComment.
      */
-	private void triggerPostImportOperation(BatchImportData importData) {
-		try {
-			DelegateContext ctx = new DelegateContext();
-			ctx.setValue("commandName", importData.getCommandName());
-			String postImportOperationsRaw = importData.getPostImportOperation();
+    private void triggerPostImportOperation(BatchImportData importData)
+    {
+        try
+        {
+            DelegateContext ctx = new DelegateContext();
+            ctx.setValue("commandName", importData.getCommandName());
+            String postImportOperationsRaw = importData.getPostImportOperation();
+            if (postImportOperationsRaw != null && !postImportOperationsRaw.isEmpty())
+            {
+                String[] postImportOperations = postImportOperationsRaw.split(",");
+                for (String operation : postImportOperations)
+                {
+                    ctx.setOperationCode(operation);
+                    DelegateResponse response = DelegateHandler.getInstance().process(ctx);
+                }
+            }
+        }
+        catch (Exception e)
+        {
+            logger_.error("An error occurred during post-import operation: " + e.getMessage());
+        }
+    }
 
-			if (postImportOperationsRaw != null && !postImportOperationsRaw.isEmpty()) {
-				String[] postImportOperations = postImportOperationsRaw.split(",");
-
-				for (String operation : postImportOperations) {
-					ctx.setOperationCode(operation);
-					DelegateResponse response = DelegateHandler.getInstance().process(ctx);
-				}
-			}
-		} catch (Exception e) {
-			logger_.error("An error occurred during post-import operation: " + e.getMessage());
-		}
-	}
 
     /**
      * Converts the provided IP address string to its numerical representation.
      *
-     * This method utilizes a utility method to convert the given IP address string into a numerical format. 
-     * It catches any exceptions during the conversion process, logs an error message, and returns null if the conversion fails.
+     * This method utilizes a utility method to convert the given IP address string into a
+     * numerical format. It catches any exceptions during the conversion process, logs an
+     * error message, and returns null if the conversion fails.
      *
      * @param ipAddress The IP address string to be converted.
-     * @return The numerical representation of the IP address as a string, or null if the conversion fails.
-     * @AIGeneratedComment.
+     * @return The numerical representation of the IP address as a string, or null if the
+     *         conversion fails. @AIGeneratedComment.
      */
-	private String convertIpAddressToString(String ipAddress) {
-		try {
-			String convertedIpAddress = String.valueOf(CommonUtils.getInstance().convertStringIntoInt(ipAddress));
-			return convertedIpAddress;
-		} catch (Exception e) {
-			logger_.error("Failed to convert IP address to long: " + e.getMessage());
-			return null;
-		}
-	}
+    private String convertIpAddressToString(String ipAddress)
+    {
+        try
+        {
+            String convertedIpAddress = String.valueOf(CommonUtils.getInstance().convertStringIntoInt(ipAddress));
+            return convertedIpAddress;
+        }
+        catch (Exception e)
+        {
+            logger_.error("Failed to convert IP address to long: " + e.getMessage());
+            return null;
+        }
+    }
 }

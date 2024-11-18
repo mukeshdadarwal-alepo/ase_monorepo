@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.batchjob.bulkprocess.util;
 
 import java.net.InetAddress;
@@ -37,59 +34,97 @@ import com.liferay.portal.kernel.util.GetterUtil;
 
 
 /**
- * The class ImportFileProcessor contains methods to import the data file and access the
- * data.
+ * The ConcurrentProcessorUtil class provides a utility for managing parallel processing
+ * threads.
+ *
+ * It implements the Runnable interface, allowing instances of this class to be executed
+ * by a thread. The class is responsible for orchestrating the execution and management of
+ * jobs that are processed in parallel.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class ConcurrentProcessorUtil implements Runnable
 {
 
+    /**
+     * A thread-safe collection that holds the running jobs with their job IDs as keys and
+     * the ParallelProcessThread instances as values.
+     *
+     * @AIGeneratedComment.
+     */
     private static ConcurrentSkipListMap<Long, ParallelProcessThread> runningJobs = new ConcurrentSkipListMap<Long, ParallelProcessThread>();
     private static int threadCount = GetterUtil.getInteger(ConfUtil.getInstance().getKeyValue("BulkOperation", "BulkOperationThreadCount", ""), 5);
 
 
+    /**
+     * Retrieves a thread-safe snapshot of the currently running jobs.
+     *
+     * @return A ConcurrentSkipListMap where the keys are job IDs and the values are the
+     *         corresponding running ParallelProcessThread instances.
+     *
+     * @AIGeneratedComment.
+     */
     public static ConcurrentSkipListMap<Long, ParallelProcessThread> getRunningJobs()
     {
         return runningJobs;
     }
 
 
+    /**
+     * Sets the map of currently running jobs. This static method updates the reference to
+     * the map that tracks all running job threads, allowing for management and monitoring
+     * of concurrent processes.
+     *
+     * @param runningJobs A ConcurrentSkipListMap with job identifiers as keys and
+     *            corresponding thread objects as values.
+     *
+     * @AIGeneratedComment.
+     */
     public static void setRunningJobs(ConcurrentSkipListMap<Long, ParallelProcessThread> runningJobs)
     {
         ConcurrentProcessorUtil.runningJobs = runningJobs;
     }
 
-    /** The logger. */
     private static Log logger = LogFactoryUtil.getLog(ConcurrentProcessorUtil.class);
-    /** The status reporter_. */
     private StatusReporter statusReporter_;
-    /** The import data. */
     private BatchImportData importData;
     private long batchLogIndex;
 
 
+    /**
+     * Retrieves the index of the batch log. This method is used to obtain the index that
+     * uniquely identifies the batch process in the logging system, which can be used for
+     * tracking and correlation purposes.
+     *
+     * @return The index of the batch log as a long value.
+     *
+     * @AIGeneratedComment.
+     */
     public long getBatchLogIndex()
     {
         return batchLogIndex;
     }
 
-    /** The import executor. */
     ExecutorService parallelExecutor;
-    /** The status executor. */
     ScheduledExecutorService statusExecutor = Executors.newSingleThreadScheduledExecutor();
-    /** The company id. */
     private ActionRequest actionRequest;
     private GenericPortlet genericPortlet;
     private String[] pKeys;
 
 
     /**
-     * Instantiates a new import file processor.
-     * 
-     * @param genericAction
+     * Initializes a new instance of ConcurrentProcessorUtil with the specified
+     * parameters. This constructor sets up the processor utility with the necessary
+     * context for handling portlet actions and processing keys.
      *
-     * @param data the data
-     * @param companyId the company id
-     * @throws SystemException
+     * @param genericPortlet The GenericPortlet instance associated with this processor.
+     * @param actionRequest The ActionRequest object containing request data.
+     * @param pKeys An array of processing keys.
+     * @throws SystemException If there is a system-level error during initialization.
+     *
+     * @AIGeneratedComment.
      */
     public ConcurrentProcessorUtil(GenericPortlet genericPortlet, ActionRequest actionRequest, String[] pKeys) throws SystemException
     {
@@ -116,22 +151,13 @@ public class ConcurrentProcessorUtil implements Runnable
         this.pKeys = pKeys;
         this.genericPortlet = genericPortlet;
     }
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.alepo.ase.util.ConcurrentProcessService#cancelImport()
-     */
-    /*
-     * (non-Javadoc)
-     * 
-     * @see java.lang.Runnable#run()
-     */
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.alepo.ase.util.ConcurrentProcessService#run()
+    /**
+     * The main execution method for the thread. This method is called when the thread is
+     * started and contains the logic for the concurrent processing of import operations.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public void run()
@@ -183,13 +209,14 @@ public class ConcurrentProcessorUtil implements Runnable
 
 
     /**
-     * Removes the imported file.
-     */
-    /**
-     * Logs the import status.
+     * Logs the status of the import operation with additional information. This private
+     * method is used internally to log various status updates along with descriptive
+     * information, which can be used for detailed monitoring and logging.
      *
-     * @param status the status
-     * @param importInfo the import info
+     * @param status The status code of the import operation.
+     * @param importInfo Descriptive information about the import status.
+     *
+     * @AIGeneratedComment.
      */
     private void logImportStatus(int status, String importInfo)
     {
@@ -206,18 +233,45 @@ public class ConcurrentProcessorUtil implements Runnable
     }
 
 
+    /**
+     * Logs a successful processing of a dataset during an import operation. This method
+     * records the details of the dataset that was successfully processed, which can be
+     * used for confirmation and success rate tracking.
+     *
+     * @param dataset The dataset that was successfully processed.
+     *
+     * @AIGeneratedComment.
+     */
     public void logSuccess(String[] dataset)
     {
         statusReporter_.logSuccess(0, "Procesed Successfully", dataset);
     }
 
 
+    /**
+     * Logs a single record during an import operation. This method is intended to log
+     * details of each record as it is processed, which can be useful for audit trails and
+     * detailed monitoring.
+     *
+     * @AIGeneratedComment.
+     */
     public void logRecord()
     {
         statusReporter_.logRecord();
     }
 
 
+    /**
+     * Logs a failure occurrence during an import operation. This method captures the
+     * error code, a descriptive error message, and the dataset related to the failure,
+     * which can be used for debugging and error tracking.
+     *
+     * @param errorCode The error code associated with the failure.
+     * @param errorMsg The descriptive error message.
+     * @param dataset The dataset associated with the failure.
+     *
+     * @AIGeneratedComment.
+     */
     public void logFailure(long errorCode, String errorMsg, String[] dataset)
     {
         logger.error("Import Failed: " + errorCode + "," + errorMsg + "," + Arrays.toString(dataset));
@@ -225,12 +279,28 @@ public class ConcurrentProcessorUtil implements Runnable
     }
 
 
+    /**
+     * Logs the current status of the import operation. This method is used to record the
+     * status at the current point in time, which may be helpful for monitoring and
+     * debugging purposes.
+     *
+     * @AIGeneratedComment.
+     */
     public void logCurrentImportStatus()
     {
         statusReporter_.logStatus();
     }
 
 
+    /**
+     * Retrieves the UUID (Universally Unique Identifier) of the network. This method is
+     * private and final, indicating it cannot be overridden. It is used internally to
+     * uniquely identify the network within the system.
+     *
+     * @return The UUID of the network as a String.
+     *
+     * @AIGeneratedComment.
+     */
     final private String getNetworkUUID()
     {
         VMID vmid = new VMID();

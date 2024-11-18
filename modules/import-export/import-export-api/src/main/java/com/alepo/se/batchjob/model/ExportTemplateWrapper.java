@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.batchjob.model;
 
 import com.liferay.portal.kernel.model.ModelWrapper;
@@ -20,6 +17,7 @@ import com.liferay.portal.kernel.model.wrapper.BaseModelWrapper;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
+
 
 /**
  * <p>
@@ -30,378 +28,423 @@ import java.util.Map;
  * @see ExportTemplate
  * @generated
  */
-public class ExportTemplateWrapper
-	extends BaseModelWrapper<ExportTemplate>
-	implements ExportTemplate, ModelWrapper<ExportTemplate> {
+public class ExportTemplateWrapper extends BaseModelWrapper<ExportTemplate> implements ExportTemplate, ModelWrapper<ExportTemplate>
+{
 
-	public ExportTemplateWrapper(ExportTemplate exportTemplate) {
-		super(exportTemplate);
-	}
+    public ExportTemplateWrapper(ExportTemplate exportTemplate)
+    {
+        super(exportTemplate);
+    }
 
-	@Override
-	public Map<String, Object> getModelAttributes() {
-		Map<String, Object> attributes = new HashMap<String, Object>();
 
-		attributes.put("templateIndex", getTemplateIndex());
-		attributes.put("templateName", getTemplateName());
-		attributes.put("templateDescription", getTemplateDescription());
-		attributes.put("createdBy", getCreatedBy());
-		attributes.put("lastUpdatedBy", getLastUpdatedBy());
-		attributes.put("lastUpdatedOn", getLastUpdatedOn());
-		attributes.put("tplTables", getTplTables());
-		attributes.put("selectedFields", getSelectedFields());
-		attributes.put("whereClause", getWhereClause());
-		attributes.put("outputFormat", getOutputFormat());
-		attributes.put("queryType", getQueryType());
-		attributes.put("queryId", getQueryId());
+    @Override
+    public Map<String, Object> getModelAttributes()
+    {
+        Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("templateIndex", getTemplateIndex());
+        attributes.put("templateName", getTemplateName());
+        attributes.put("templateDescription", getTemplateDescription());
+        attributes.put("createdBy", getCreatedBy());
+        attributes.put("lastUpdatedBy", getLastUpdatedBy());
+        attributes.put("lastUpdatedOn", getLastUpdatedOn());
+        attributes.put("tplTables", getTplTables());
+        attributes.put("selectedFields", getSelectedFields());
+        attributes.put("whereClause", getWhereClause());
+        attributes.put("outputFormat", getOutputFormat());
+        attributes.put("queryType", getQueryType());
+        attributes.put("queryId", getQueryId());
+        return attributes;
+    }
 
-		return attributes;
-	}
 
-	@Override
-	public void setModelAttributes(Map<String, Object> attributes) {
-		Long templateIndex = (Long)attributes.get("templateIndex");
+    @Override
+    public void setModelAttributes(Map<String, Object> attributes)
+    {
+        Long templateIndex = (Long) attributes.get("templateIndex");
+        if (templateIndex != null)
+        {
+            setTemplateIndex(templateIndex);
+        }
+        String templateName = (String) attributes.get("templateName");
+        if (templateName != null)
+        {
+            setTemplateName(templateName);
+        }
+        String templateDescription = (String) attributes.get("templateDescription");
+        if (templateDescription != null)
+        {
+            setTemplateDescription(templateDescription);
+        }
+        String createdBy = (String) attributes.get("createdBy");
+        if (createdBy != null)
+        {
+            setCreatedBy(createdBy);
+        }
+        String lastUpdatedBy = (String) attributes.get("lastUpdatedBy");
+        if (lastUpdatedBy != null)
+        {
+            setLastUpdatedBy(lastUpdatedBy);
+        }
+        Date lastUpdatedOn = (Date) attributes.get("lastUpdatedOn");
+        if (lastUpdatedOn != null)
+        {
+            setLastUpdatedOn(lastUpdatedOn);
+        }
+        String tplTables = (String) attributes.get("tplTables");
+        if (tplTables != null)
+        {
+            setTplTables(tplTables);
+        }
+        String selectedFields = (String) attributes.get("selectedFields");
+        if (selectedFields != null)
+        {
+            setSelectedFields(selectedFields);
+        }
+        String whereClause = (String) attributes.get("whereClause");
+        if (whereClause != null)
+        {
+            setWhereClause(whereClause);
+        }
+        Integer outputFormat = (Integer) attributes.get("outputFormat");
+        if (outputFormat != null)
+        {
+            setOutputFormat(outputFormat);
+        }
+        Integer queryType = (Integer) attributes.get("queryType");
+        if (queryType != null)
+        {
+            setQueryType(queryType);
+        }
+        String queryId = (String) attributes.get("queryId");
+        if (queryId != null)
+        {
+            setQueryId(queryId);
+        }
+    }
 
-		if (templateIndex != null) {
-			setTemplateIndex(templateIndex);
-		}
 
-		String templateName = (String)attributes.get("templateName");
+    /**
+     * Returns the created by of this export template.
+     *
+     * @return the created by of this export template
+     */
+    @Override
+    public String getCreatedBy()
+    {
+        return model.getCreatedBy();
+    }
 
-		if (templateName != null) {
-			setTemplateName(templateName);
-		}
 
-		String templateDescription = (String)attributes.get(
-			"templateDescription");
+    /**
+     * Returns the last updated by of this export template.
+     *
+     * @return the last updated by of this export template
+     */
+    @Override
+    public String getLastUpdatedBy()
+    {
+        return model.getLastUpdatedBy();
+    }
 
-		if (templateDescription != null) {
-			setTemplateDescription(templateDescription);
-		}
 
-		String createdBy = (String)attributes.get("createdBy");
+    /**
+     * Returns the last updated on of this export template.
+     *
+     * @return the last updated on of this export template
+     */
+    @Override
+    public Date getLastUpdatedOn()
+    {
+        return model.getLastUpdatedOn();
+    }
 
-		if (createdBy != null) {
-			setCreatedBy(createdBy);
-		}
 
-		String lastUpdatedBy = (String)attributes.get("lastUpdatedBy");
+    /**
+     * Returns the output format of this export template.
+     *
+     * @return the output format of this export template
+     */
+    @Override
+    public int getOutputFormat()
+    {
+        return model.getOutputFormat();
+    }
 
-		if (lastUpdatedBy != null) {
-			setLastUpdatedBy(lastUpdatedBy);
-		}
 
-		Date lastUpdatedOn = (Date)attributes.get("lastUpdatedOn");
+    /**
+     * Returns the primary key of this export template.
+     *
+     * @return the primary key of this export template
+     */
+    @Override
+    public long getPrimaryKey()
+    {
+        return model.getPrimaryKey();
+    }
 
-		if (lastUpdatedOn != null) {
-			setLastUpdatedOn(lastUpdatedOn);
-		}
 
-		String tplTables = (String)attributes.get("tplTables");
+    /**
+     * Returns the query ID of this export template.
+     *
+     * @return the query ID of this export template
+     */
+    @Override
+    public String getQueryId()
+    {
+        return model.getQueryId();
+    }
 
-		if (tplTables != null) {
-			setTplTables(tplTables);
-		}
 
-		String selectedFields = (String)attributes.get("selectedFields");
+    /**
+     * Returns the query type of this export template.
+     *
+     * @return the query type of this export template
+     */
+    @Override
+    public int getQueryType()
+    {
+        return model.getQueryType();
+    }
 
-		if (selectedFields != null) {
-			setSelectedFields(selectedFields);
-		}
 
-		String whereClause = (String)attributes.get("whereClause");
+    /**
+     * Returns the selected fields of this export template.
+     *
+     * @return the selected fields of this export template
+     */
+    @Override
+    public String getSelectedFields()
+    {
+        return model.getSelectedFields();
+    }
 
-		if (whereClause != null) {
-			setWhereClause(whereClause);
-		}
 
-		Integer outputFormat = (Integer)attributes.get("outputFormat");
+    /**
+     * Returns the template description of this export template.
+     *
+     * @return the template description of this export template
+     */
+    @Override
+    public String getTemplateDescription()
+    {
+        return model.getTemplateDescription();
+    }
 
-		if (outputFormat != null) {
-			setOutputFormat(outputFormat);
-		}
 
-		Integer queryType = (Integer)attributes.get("queryType");
+    /**
+     * Returns the template index of this export template.
+     *
+     * @return the template index of this export template
+     */
+    @Override
+    public long getTemplateIndex()
+    {
+        return model.getTemplateIndex();
+    }
 
-		if (queryType != null) {
-			setQueryType(queryType);
-		}
 
-		String queryId = (String)attributes.get("queryId");
+    /**
+     * Returns the template name of this export template.
+     *
+     * @return the template name of this export template
+     */
+    @Override
+    public String getTemplateName()
+    {
+        return model.getTemplateName();
+    }
 
-		if (queryId != null) {
-			setQueryId(queryId);
-		}
-	}
 
-	/**
-	 * Returns the created by of this export template.
-	 *
-	 * @return the created by of this export template
-	 */
-	@Override
-	public String getCreatedBy() {
-		return model.getCreatedBy();
-	}
+    /**
+     * Returns the tpl tables of this export template.
+     *
+     * @return the tpl tables of this export template
+     */
+    @Override
+    public String getTplTables()
+    {
+        return model.getTplTables();
+    }
 
-	/**
-	 * Returns the last updated by of this export template.
-	 *
-	 * @return the last updated by of this export template
-	 */
-	@Override
-	public String getLastUpdatedBy() {
-		return model.getLastUpdatedBy();
-	}
 
-	/**
-	 * Returns the last updated on of this export template.
-	 *
-	 * @return the last updated on of this export template
-	 */
-	@Override
-	public Date getLastUpdatedOn() {
-		return model.getLastUpdatedOn();
-	}
+    /**
+     * Returns the where clause of this export template.
+     *
+     * @return the where clause of this export template
+     */
+    @Override
+    public String getWhereClause()
+    {
+        return model.getWhereClause();
+    }
 
-	/**
-	 * Returns the output format of this export template.
-	 *
-	 * @return the output format of this export template
-	 */
-	@Override
-	public int getOutputFormat() {
-		return model.getOutputFormat();
-	}
 
-	/**
-	 * Returns the primary key of this export template.
-	 *
-	 * @return the primary key of this export template
-	 */
-	@Override
-	public long getPrimaryKey() {
-		return model.getPrimaryKey();
-	}
+    @Override
+    public void persist()
+    {
+        model.persist();
+    }
 
-	/**
-	 * Returns the query ID of this export template.
-	 *
-	 * @return the query ID of this export template
-	 */
-	@Override
-	public String getQueryId() {
-		return model.getQueryId();
-	}
 
-	/**
-	 * Returns the query type of this export template.
-	 *
-	 * @return the query type of this export template
-	 */
-	@Override
-	public int getQueryType() {
-		return model.getQueryType();
-	}
+    /**
+     * Sets the created by of this export template.
+     *
+     * @param createdBy the created by of this export template
+     */
+    @Override
+    public void setCreatedBy(String createdBy)
+    {
+        model.setCreatedBy(createdBy);
+    }
 
-	/**
-	 * Returns the selected fields of this export template.
-	 *
-	 * @return the selected fields of this export template
-	 */
-	@Override
-	public String getSelectedFields() {
-		return model.getSelectedFields();
-	}
 
-	/**
-	 * Returns the template description of this export template.
-	 *
-	 * @return the template description of this export template
-	 */
-	@Override
-	public String getTemplateDescription() {
-		return model.getTemplateDescription();
-	}
+    /**
+     * Sets the last updated by of this export template.
+     *
+     * @param lastUpdatedBy the last updated by of this export template
+     */
+    @Override
+    public void setLastUpdatedBy(String lastUpdatedBy)
+    {
+        model.setLastUpdatedBy(lastUpdatedBy);
+    }
 
-	/**
-	 * Returns the template index of this export template.
-	 *
-	 * @return the template index of this export template
-	 */
-	@Override
-	public long getTemplateIndex() {
-		return model.getTemplateIndex();
-	}
 
-	/**
-	 * Returns the template name of this export template.
-	 *
-	 * @return the template name of this export template
-	 */
-	@Override
-	public String getTemplateName() {
-		return model.getTemplateName();
-	}
+    /**
+     * Sets the last updated on of this export template.
+     *
+     * @param lastUpdatedOn the last updated on of this export template
+     */
+    @Override
+    public void setLastUpdatedOn(Date lastUpdatedOn)
+    {
+        model.setLastUpdatedOn(lastUpdatedOn);
+    }
 
-	/**
-	 * Returns the tpl tables of this export template.
-	 *
-	 * @return the tpl tables of this export template
-	 */
-	@Override
-	public String getTplTables() {
-		return model.getTplTables();
-	}
 
-	/**
-	 * Returns the where clause of this export template.
-	 *
-	 * @return the where clause of this export template
-	 */
-	@Override
-	public String getWhereClause() {
-		return model.getWhereClause();
-	}
+    /**
+     * Sets the output format of this export template.
+     *
+     * @param outputFormat the output format of this export template
+     */
+    @Override
+    public void setOutputFormat(int outputFormat)
+    {
+        model.setOutputFormat(outputFormat);
+    }
 
-	@Override
-	public void persist() {
-		model.persist();
-	}
 
-	/**
-	 * Sets the created by of this export template.
-	 *
-	 * @param createdBy the created by of this export template
-	 */
-	@Override
-	public void setCreatedBy(String createdBy) {
-		model.setCreatedBy(createdBy);
-	}
+    /**
+     * Sets the primary key of this export template.
+     *
+     * @param primaryKey the primary key of this export template
+     */
+    @Override
+    public void setPrimaryKey(long primaryKey)
+    {
+        model.setPrimaryKey(primaryKey);
+    }
 
-	/**
-	 * Sets the last updated by of this export template.
-	 *
-	 * @param lastUpdatedBy the last updated by of this export template
-	 */
-	@Override
-	public void setLastUpdatedBy(String lastUpdatedBy) {
-		model.setLastUpdatedBy(lastUpdatedBy);
-	}
 
-	/**
-	 * Sets the last updated on of this export template.
-	 *
-	 * @param lastUpdatedOn the last updated on of this export template
-	 */
-	@Override
-	public void setLastUpdatedOn(Date lastUpdatedOn) {
-		model.setLastUpdatedOn(lastUpdatedOn);
-	}
+    /**
+     * Sets the query ID of this export template.
+     *
+     * @param queryId the query ID of this export template
+     */
+    @Override
+    public void setQueryId(String queryId)
+    {
+        model.setQueryId(queryId);
+    }
 
-	/**
-	 * Sets the output format of this export template.
-	 *
-	 * @param outputFormat the output format of this export template
-	 */
-	@Override
-	public void setOutputFormat(int outputFormat) {
-		model.setOutputFormat(outputFormat);
-	}
 
-	/**
-	 * Sets the primary key of this export template.
-	 *
-	 * @param primaryKey the primary key of this export template
-	 */
-	@Override
-	public void setPrimaryKey(long primaryKey) {
-		model.setPrimaryKey(primaryKey);
-	}
+    /**
+     * Sets the query type of this export template.
+     *
+     * @param queryType the query type of this export template
+     */
+    @Override
+    public void setQueryType(int queryType)
+    {
+        model.setQueryType(queryType);
+    }
 
-	/**
-	 * Sets the query ID of this export template.
-	 *
-	 * @param queryId the query ID of this export template
-	 */
-	@Override
-	public void setQueryId(String queryId) {
-		model.setQueryId(queryId);
-	}
 
-	/**
-	 * Sets the query type of this export template.
-	 *
-	 * @param queryType the query type of this export template
-	 */
-	@Override
-	public void setQueryType(int queryType) {
-		model.setQueryType(queryType);
-	}
+    /**
+     * Sets the selected fields of this export template.
+     *
+     * @param selectedFields the selected fields of this export template
+     */
+    @Override
+    public void setSelectedFields(String selectedFields)
+    {
+        model.setSelectedFields(selectedFields);
+    }
 
-	/**
-	 * Sets the selected fields of this export template.
-	 *
-	 * @param selectedFields the selected fields of this export template
-	 */
-	@Override
-	public void setSelectedFields(String selectedFields) {
-		model.setSelectedFields(selectedFields);
-	}
 
-	/**
-	 * Sets the template description of this export template.
-	 *
-	 * @param templateDescription the template description of this export template
-	 */
-	@Override
-	public void setTemplateDescription(String templateDescription) {
-		model.setTemplateDescription(templateDescription);
-	}
+    /**
+     * Sets the template description of this export template.
+     *
+     * @param templateDescription the template description of this export template
+     */
+    @Override
+    public void setTemplateDescription(String templateDescription)
+    {
+        model.setTemplateDescription(templateDescription);
+    }
 
-	/**
-	 * Sets the template index of this export template.
-	 *
-	 * @param templateIndex the template index of this export template
-	 */
-	@Override
-	public void setTemplateIndex(long templateIndex) {
-		model.setTemplateIndex(templateIndex);
-	}
 
-	/**
-	 * Sets the template name of this export template.
-	 *
-	 * @param templateName the template name of this export template
-	 */
-	@Override
-	public void setTemplateName(String templateName) {
-		model.setTemplateName(templateName);
-	}
+    /**
+     * Sets the template index of this export template.
+     *
+     * @param templateIndex the template index of this export template
+     */
+    @Override
+    public void setTemplateIndex(long templateIndex)
+    {
+        model.setTemplateIndex(templateIndex);
+    }
 
-	/**
-	 * Sets the tpl tables of this export template.
-	 *
-	 * @param tplTables the tpl tables of this export template
-	 */
-	@Override
-	public void setTplTables(String tplTables) {
-		model.setTplTables(tplTables);
-	}
 
-	/**
-	 * Sets the where clause of this export template.
-	 *
-	 * @param whereClause the where clause of this export template
-	 */
-	@Override
-	public void setWhereClause(String whereClause) {
-		model.setWhereClause(whereClause);
-	}
+    /**
+     * Sets the template name of this export template.
+     *
+     * @param templateName the template name of this export template
+     */
+    @Override
+    public void setTemplateName(String templateName)
+    {
+        model.setTemplateName(templateName);
+    }
 
-	@Override
-	protected ExportTemplateWrapper wrap(ExportTemplate exportTemplate) {
-		return new ExportTemplateWrapper(exportTemplate);
-	}
 
+    /**
+     * Sets the tpl tables of this export template.
+     *
+     * @param tplTables the tpl tables of this export template
+     */
+    @Override
+    public void setTplTables(String tplTables)
+    {
+        model.setTplTables(tplTables);
+    }
+
+
+    /**
+     * Sets the where clause of this export template.
+     *
+     * @param whereClause the where clause of this export template
+     */
+    @Override
+    public void setWhereClause(String whereClause)
+    {
+        model.setWhereClause(whereClause);
+    }
+
+
+    @Override
+    protected ExportTemplateWrapper wrap(ExportTemplate exportTemplate)
+    {
+        return new ExportTemplateWrapper(exportTemplate);
+    }
 }

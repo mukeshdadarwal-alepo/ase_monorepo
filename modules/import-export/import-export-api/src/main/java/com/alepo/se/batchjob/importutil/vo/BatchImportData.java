@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.batchjob.importutil.vo;
 
 import com.alepo.se.batchjob.model.BatchImportLogs;
@@ -12,32 +9,33 @@ import org.apache.commons.lang.builder.ToStringBuilder;
 
 
 /**
- * The class BatchImportData is used to perform and manage the batch import data
- * operation.
+ * The BatchImportData class holds information necessary to execute a batch import
+ * operation. It includes details such as the command name, import file, and number of
+ * threads.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class BatchImportData implements Serializable
 {
 
-    /** The import file. */
     private File importFile;
-    /** The number of threads. */
     private int numberOfThreads;
-    /** The command name. */
     private String commandName;
-    /** The batch import log obj. */
     private BatchImportLogs batchImportLogObj;
-    /** The imported by user id. */
     private String importedByUserId;
-    /** The file name. */
     private String fileName;
     private String overrideValue;
     private String postImportOperation;
 
 
     /**
-     * Returns the number of threads.
+     * Retrieves the number of threads configured for the batch import operation.
      *
-     * @return the number of threads
+     * @return The number of threads as an integer.
+     *
+     * @AIGeneratedComment.
      */
     public int getNumberOfThreads()
     {
@@ -46,9 +44,11 @@ public class BatchImportData implements Serializable
 
 
     /**
-     * Sets the number of threads.
+     * Sets the number of threads to be used for the batch import operation.
      *
-     * @param numberOfThreads the new number of threads
+     * @param numberOfThreads The number of threads to use for processing.
+     *
+     * @AIGeneratedComment.
      */
     public void setNumberOfThreads(int numberOfThreads)
     {
@@ -57,9 +57,11 @@ public class BatchImportData implements Serializable
 
 
     /**
-     * Returns the import file.
+     * Gets the file object that represents the import file for batch processing.
      *
-     * @return the import file
+     * @return The File object representing the import file.
+     *
+     * @AIGeneratedComment.
      */
     public File getImportFile()
     {
@@ -68,9 +70,11 @@ public class BatchImportData implements Serializable
 
 
     /**
-     * Returns the command name.
+     * Retrieves the name of the command set for batch import.
      *
-     * @return the command name
+     * @return The command name as a String.
+     *
+     * @AIGeneratedComment.
      */
     public String getCommandName()
     {
@@ -79,9 +83,11 @@ public class BatchImportData implements Serializable
 
 
     /**
-     * Sets the command name.
+     * Sets the name of the command to be executed for batch import.
      *
-     * @param commandName the new command name
+     * @param commandName The name of the command.
+     *
+     * @AIGeneratedComment.
      */
     public void setCommandName(String commandName)
     {
@@ -90,9 +96,11 @@ public class BatchImportData implements Serializable
 
 
     /**
-     * Sets the import file.
+     * Sets the import file to be used in the batch import process.
      *
-     * @param importFile the new import file
+     * @param importFile The file object representing the import file.
+     *
+     * @AIGeneratedComment.
      */
     public void setImportFile(File importFile)
     {
@@ -101,9 +109,11 @@ public class BatchImportData implements Serializable
 
 
     /**
-     * Returns the imported data using user id.
+     * Retrieves the user ID of the person who initiated the import process.
      *
-     * @return the imported by user id
+     * @return The unique identifier of the importing user as a string.
+     *
+     * @AIGeneratedComment.
      */
     public String getImportedByUserId()
     {
@@ -112,9 +122,11 @@ public class BatchImportData implements Serializable
 
 
     /**
-     * Sets the imported data using user id.
+     * Sets the user ID of the person who initiated the import process.
      *
-     * @param importedByUserId the new imported by user id
+     * @param importedByUserId The unique identifier of the user who imported the file.
+     *
+     * @AIGeneratedComment.
      */
     public void setImportedByUserId(String importedByUserId)
     {
@@ -123,9 +135,11 @@ public class BatchImportData implements Serializable
 
 
     /**
-     * Returns the file name.
+     * Retrieves the file name of the import file.
      *
-     * @return the file name
+     * @return The file name as a string.
+     *
+     * @AIGeneratedComment.
      */
     public String getFileName()
     {
@@ -134,9 +148,11 @@ public class BatchImportData implements Serializable
 
 
     /**
-     * Sets the file name.
+     * Sets the file name of the import file.
      *
-     * @param fileName the new file name
+     * @param fileName The name of the file to be used during the import process.
+     *
+     * @AIGeneratedComment.
      */
     public void setFileName(String fileName)
     {
@@ -144,10 +160,12 @@ public class BatchImportData implements Serializable
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see java.lang.Object#toString()
+    /**
+     * Provides a string representation of the current instance for debugging purposes.
+     *
+     * @return A string describing the current instance, including values of its fields.
+     *
+     * @AIGeneratedComment.
      */
     public String toString()
     {
@@ -156,9 +174,12 @@ public class BatchImportData implements Serializable
 
 
     /**
-     * Sets the batch import log object.
+     * Sets the BatchImportLogs object for this instance.
      *
-     * @param batchImportLogObj the new batch import log obj
+     * @param batchImportLogObj The BatchImportLogs object to be associated with this
+     *            instance.
+     *
+     * @AIGeneratedComment.
      */
     public void setBatchImportLogObj(BatchImportLogs batchImportLogObj)
     {
@@ -167,9 +188,11 @@ public class BatchImportData implements Serializable
 
 
     /**
-     * Returns the value to override with given key.
+     * Retrieves the override value set for the batch import process.
      *
-     * @return the value to override with given key.
+     * @return The override value as a string.
+     *
+     * @AIGeneratedComment.
      */
     public String getOverrideValue()
     {
@@ -178,9 +201,11 @@ public class BatchImportData implements Serializable
 
 
     /**
-     * Sets the imported data using user id.
+     * Sets the override value for the batch import process.
      *
-     * @param overrideValue value to override with given key.
+     * @param overrideValue The value used to override default settings during the import.
+     *
+     * @AIGeneratedComment.
      */
     public void setOverrideValue(String overrideValue)
     {
@@ -189,32 +214,36 @@ public class BatchImportData implements Serializable
 
 
     /**
-     * Returns the batch import log object.
+     * Retrieves the BatchImportLogs object associated with this instance.
      *
-     * @return the batch import log obj
+     * @return The BatchImportLogs object containing the log details of the batch import.
+     *
+     * @AIGeneratedComment.
      */
     public BatchImportLogs getBatchImportLogObj()
     {
         return batchImportLogObj;
     }
-    
-	/**
-	 * Returns the value of postImportOperation
-	 *
-	 * @return the value to override with given key.
-	 */
-	public String getPostImportOperation() {
 
-		return postImportOperation;
-	}
 
     /**
-     * Sets the postImportOperation 
+     * Returns the value of postImportOperation
+     *
+     * @return the value to override with given key.
+     */
+    public String getPostImportOperation()
+    {
+        return postImportOperation;
+    }
+
+
+    /**
+     * Sets the postImportOperation
      *
      * @param overrideValue value to override with given key.
      */
-	public void setPostImportOperation(String postImportOperation) {
-
-		this.postImportOperation = postImportOperation;
-	}
+    public void setPostImportOperation(String postImportOperation)
+    {
+        this.postImportOperation = postImportOperation;
+    }
 }
