@@ -761,7 +761,6 @@ function setMultipleChannels() {
                         var depositFee = getFeeValue(selectedChannelName, 'Deposit');
 
                         if(!feesArray.some(ele => ele.name === selectedChannelName)) {
-                            var sChannelId = selectedChannelName.replaceAll(' ','');
                             var periodFeeElem = document.getElementById("PeriodFee_"+sChannelId);
                             var setupFeeElem = document.getElementById("SetupFee_"+sChannelId);
                             var depositFeeElem = document.getElementById("DepositFee_"+sChannelId);
