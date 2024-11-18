@@ -8,18 +8,9 @@
 	BatchImportHelper.getInstance().cancelImportsPendingInShutdown();
 
 %>
-<!-- //TODO: Multiple jQuery references to be removed -->
-<script>
 
-var oldJQuery = jQuery.noConflict();
-</script>
-<script src="<%=ctxPath %>/js/jquery.js"></script>
-<script src="<%=ctxPath %>/js/ajaxFormUpload.js"></script>
 <script src="<%=ctxPath %>/js/script.js"></script>
-<script>
-var jqnew = jQuery.noConflict();
-$ = jQuery = oldJQuery;
-</script>
+
 <style>
 	.progress { position:relative; width:400px; border: 1px solid #ddd; padding: 1px; border-radius: 3px; float:left;}
 	.bar { background-color: #B4F5B4; width:0%; height:20px; border-radius: 3px; }
@@ -95,7 +86,7 @@ $ = jQuery = oldJQuery;
 			beforeSend: function(){
 				$('.response').remove();
 				actionHTMLCancel = $('#statusFieldset_'+importLogIndex).find('.actions').html();
-				$('#statusFieldset_'+importLogIndex).find('.actions').html('<span class="processing">&nbsp;</span>');
+				$('#statusFieldset_'+importLogIndex).find('.actions').html('<span class="processing"><i class="fa fa-spinner fa-spin"></i></span>');
 				return true;
 			}, 	
 			success: function(data) {
@@ -155,9 +146,10 @@ $ = jQuery = oldJQuery;
 	addVisible="true"
 	deleteVisible="true"
 	showUpdateLink = "true"
-	dataColumnToAddDefaultDateSerach="table.BatchImportLogs.ImportDate">			
+	dataColumnToAddDefaultDateSearch="table.BatchImportLogs.ImportDate">			
 	<actionHTML>	
-		 <input type="Button" class="btn btn-outline-primary float-right" value="<liferay-ui:message key="VIEW_IMPORTS_IN_PROGRESS"/>" onclick="displayPage('<%=renderURL2 %>','view-content-panel','showPageData');return false;"/>		
+		<button type="Button" class="btn btn-primary float-right"  onclick="displayPage('<%=renderURL2 %>','view-content-panel','showPageData');return false;"><i class="fa-solid fa-file-import"></i> <liferay-ui:message key="VIEW_IMPORTS_IN_PROGRESS"/>
+		</button>
 	</actionHTML>
 	<searchColumnValues columnName="table.BatchImportLogs.Status">
 		[multiselect]=All,2=Finished,3=Cancelled,5=Failed,0=Queued

@@ -64,7 +64,7 @@
 	addUpdateWithPopup="false"
 	aaSorting="[[ 4, 'desc' ],[ 5, 'asc' ]]"
 	addVisible="true"
-	hidddenColumnsIndex="1"
+	hiddenColumnsIndex="1"
 	entityClass="<%=ExportTemplate.class.getName() %>"
 	deleteKeyColumnIndex="1"
 	processorClass="<%=DataTableAjaxProcessor.class.getName()%>"

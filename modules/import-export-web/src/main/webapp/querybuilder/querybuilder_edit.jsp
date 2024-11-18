@@ -245,9 +245,9 @@ function changeUrlToExport(){
 		</fieldset>
 	</div>
 	<div class="actions alepo-card-footer pt-3 mr-0 pr-4">
-		<input id="export-button" onclick="changeUrlToExport()" type="submit" value="<liferay-ui:message key="EXPORT" />" />
-		<input id="update-button" onclick="changeUrlToUpdate()" type="submit" value="<liferay-ui:message key="UPDATE" />"/>
-		<input id="cancel-button" type="button" value="<liferay-ui:message key="CANCEL" />" onclick="Liferay.Popup.close(this);">	
+		<button type="submit" id="export-button" onclick="changeUrlToExport()" class="btn btn-primary"><i class="fa-solid fa-file-export btn-icon"></i><liferay-ui:message key="EXPORT"/></button>
+		<button type="submit" id="update-button" onclick="changeUrlToUpdate();"><i class="fa-solid fa-pen btn-icon"></i> <liferay-ui:message key="UPDATE"/></button>
+		<button type="button" id="cancel-button" onclick="Liferay.Popup.close(this);"><i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key="CANCEL"/></button>
 	</div>
 </form>
 </div>

@@ -81,7 +81,7 @@ public class QueryBuilderAction extends GenericCRUDPortlet
                 }
                 catch (Exception e)
                 {
-                    e.printStackTrace();
+                    logger.error("Error occurred: " + e.getMessage());
                 }
                 for (Iterator iterator = columnMap.keySet().iterator(); iterator.hasNext();)
                 {

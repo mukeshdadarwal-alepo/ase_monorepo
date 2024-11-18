@@ -71,9 +71,10 @@ jQuery(document).ready(function() {
 		<br>
 	</div>
 	<div class="actions alepo-card-footer p-3 mx-2">
-			<input id="delete-button"  class="delete-button"  type="submit" value="<liferay-ui:message key="CLEAN_DATA" />" 
-				onclick="return confirm('Are you sure, you want to delete records from selected table? \nThe action Cannot be reversed.');"/>
-			<input class="reset-button" type="reset" value="<liferay-ui:message key="RESET" />"/>
+		<button id="delete-button" class="delete-button" type="submit" onclick="return confirm('Are you sure, you want to delete records from selected table? \nThe action Cannot be reversed.');"><i class="fa-regular fa-trash-can btn-icon"></i><liferay-ui:message key="CLEAN_DATA"/>
+       </button>
+        <button class="reset-button" type="reset"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><liferay-ui:message key="RESET"/>
+        </button>
 	</div>
 </form>
 </div>

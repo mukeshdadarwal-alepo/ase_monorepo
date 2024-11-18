@@ -1,23 +1,23 @@
 function makeAjaxSubmitUpload(formId, doFormReset, extendSuccessAction){
 	var actionHTMLUpload;
-	var bar = jqnew('.bar');
-	var percent = jqnew('.percent');
-	var status = jqnew('#status');
-	
-	jqnew('#' + formId).ajaxForm({
-		dataType: 'json',	
+	var bar = $('.bar');
+	var percent = $('.percent');
+	var status = $('#status');
+
+	$('#' + formId).ajaxForm({
+		dataType: 'json',
 		beforeSubmit: function(){
 			$('.response').remove();
 			if($('#' + formId).valid()){
 				$("#import-button").remove();
-				actionHTMLUpload = $('#' + formId).find('.actions:first').html();				
-				$('#' + formId).find('.actions:first').html('<span class="processing">&nbsp;</span>');
+				actionHTMLUpload = $('#' + formId).find('.actions:first').html();
+				$('#' + formId).find('.actions:first').html('<span class="processing"><i class="fa fa-spinner fa-spin"></i></span>');
 				$(".uploadProgressDiv").show();
 				return true;
-			}			
+			}
 			return false;
 		},
-		beforeSend: function() {			
+		beforeSend: function() {
 	        var percentVal = '0%';
 	        bar.width(percentVal);
 	        percent.html(percentVal);
@@ -36,15 +36,15 @@ function makeAjaxSubmitUpload(formId, doFormReset, extendSuccessAction){
 		        status.html("File uploaded, processing file...");
 	        }
 	    },
-		success: function(data) {			
+		success: function(data) {
 	    	if(data.statusCode == 0)
 	    	{
 				var percentVal = '100%';
 		        bar.width(percentVal)
 		        percent.html(percentVal);
-		        status.empty();		       
-	    		$('#' + formId).find('.actions:first').html(actionHTMLUpload);  
-	    		// load status view window...	 
+		        status.empty();
+	    		$('#' + formId).find('.actions:first').html(actionHTMLUpload);
+	    		// load status view window...
 	    		viewStatusInfo(data.entity);
 			}
 			else
@@ -52,22 +52,21 @@ function makeAjaxSubmitUpload(formId, doFormReset, extendSuccessAction){
 				// if entity is not null then show import id...
 				var percentVal = '100%';
 		        bar.width(percentVal)
-		        percent.html(percentVal);   
+		        percent.html(percentVal);
 		    	$('#' + formId).parent('<filedset>').before('<span class="response portlet-msg-error"> '+ data.statusText +' </span>');
-				$('#' + formId).find('.actions:first').html(actionHTMLUpload);	
-				status.empty();		
-			}  		    	
+				$('#' + formId).find('.actions:first').html(actionHTMLUpload);
+				status.empty();
+			}
 		},
 		error: function(data)
 		{
-			$('#' + formId).find('.actions:first').html(actionHTMLUpload);			
+			$('#' + formId).find('.actions:first').html(actionHTMLUpload);
 			var percentVal = '0%';
 	        bar.width(percentVal)
 	        percent.html(percentVal);
 	        status.html("Upload failed.");
-	    	$('#' + formId).parent('<filedset>').before('<span class="response portlet-msg-error"> Unkown Error </span>');			
+	    	$('#' + formId).parent('<filedset>').before('<span class="response portlet-msg-error"> Unkown Error </span>');
 		}
 	});
 	$('#' + formId).validate();
 }
-

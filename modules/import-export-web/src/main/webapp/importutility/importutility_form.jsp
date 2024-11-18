@@ -5,28 +5,27 @@
 <%
    String mode=request.getParameter("CMD");
    PortletURL renderURL2 = renderResponse.createRenderURL();
-   String strutsPath = "/importutility/importutility_action"; 
-   //actionURL.setParameter("struts_action",strutsPath);
+   String strutsPath = "/importutility/importutility_action";
    actionURL.setParameter("CMD", "import");
-   
+
   renderURL.setParameter("mvcPath", "/importutility/importutility_view.jsp");
 
 	renderURL2.setWindowState(LiferayWindowState.POP_UP);
 	renderURL2.setParameter("mvcPath","/importutility/importutility_template.jsp");
 	renderURL2.setParameter("CMD", "viewtemplate");
 	Map<String,String> importOperations = ConfUtil.getInstance().getKeyValues("ImportOperations","");
-   
+
 	PortletURL renderURL3 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
   	renderURL3.setWindowState(LiferayWindowState.POP_UP);
   	renderURL3.setParameter("mvcPath","/importutility/importutility_status.jsp");
    	renderURL3.setParameter("CMD", "edit");
-    
+
     Map<String, String> postimportOperations = ConfUtil.getInstance().getKeyValues("PostImportOperations", "");
     JSONObject jsonPostimportOperations = new JSONObject();
     for (Map.Entry<String, String> entry : postimportOperations.entrySet()) {
         jsonPostimportOperations.put(entry.getKey(), entry.getValue());
     }
-    String jsonStringPostimportOperations = jsonPostimportOperations.toString();  
+    String jsonStringPostimportOperations = jsonPostimportOperations.toString();
  %>
 <script type="text/javascript">
    jQuery(document).ready(function() {
@@ -39,16 +38,20 @@
    			$(".importOperations").hide();
    		}
    	});
+    $('#fileInput').change(function() {
+            var fileName = $(this).val().split('\\').pop();
+            $('#fileName').text(fileName || '<liferay-ui:message key="NO_FILE_CHOSEN" />');
+        });
    });
    function showTemplate(){
    	var templateId = $("[name=<portlet:namespace/>commandName]").val();
    	modalPopup('<liferay-ui:message key="BATCHIMPORT_TEMPLATE"/>','<%=renderURL2%>&templateName='+templateId,850,500);
    	return false;
    }
-   
-   function viewStatusInfo(entityData){	
+
+   function viewStatusInfo(entityData){
 	   $("#importStatusDiv").show();
-	    $("#importStatusDiv").html('<span class="processing">&nbsp;</span>');
+	    $("#importStatusDiv").html('<span class="processing"><i class="fa fa-spinner fa-spin"></i></span>');
 		displayPage('<%=renderURL3%>&fromimport=true&recId='+entityData.BatchImportLogIndex, 'importStatusDiv', 'viewStatusDummy','uploadContentsDiv');
    }
    function viewStatusDummy(data){}
@@ -75,28 +78,74 @@
       }
     }
 
-    document.querySelector('[name="<portlet:namespace/>dataFile"]').addEventListener('change', function (e) {
-      const file = e.target.files[0];
-      if (!file) {
-          return;
-      }
+document.querySelector('[name="<portlet:namespace/>dataFile"]').addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (!file) {
+        return;
+    }
 
-      const reader = new FileReader();
-      reader.onload = function (e) {
-          const content = e.target.result;
-          const firstLine = content.split('\n')[0].trim();
-          const regex = /^\s*@\s*(?:[^\s@]+\s*@\s*)(?:\|\s*@\s*[^\s@]+\s*@\s*)*$/;
+    // Remove any existing error message
+    const existingError = document.querySelector('label.error[for="fileInput"]');
+    if (existingError) {
+        existingError.remove();
+    }
 
-          if (!regex.test(firstLine)) {
-              var errorMessage = document.getElementById('error-message');
-              errorMessage.textContent = 'Invalid file format. The header does not match the expected format.';
-              errorMessage.style.color = 'red';
-          } else {
-              document.getElementById('error-message').textContent = '';
-          }
-      };
-      reader.readAsText(file);
-    });
+    // Function to show error
+    const showError = (message) => {
+        const errorLabel = document.createElement('label');
+        errorLabel.className = 'error';
+        errorLabel.setAttribute('for', 'fileInput');
+        errorLabel.style.color = 'red';
+        errorLabel.textContent = message;
+        const fileNameSpan = document.getElementById('fileName');
+        fileNameSpan.parentNode.insertBefore(errorLabel, fileNameSpan.nextSibling);
+    };
+
+    // Validate mime type
+    const validMimeType = "text/plain";
+    if (!file.type.match(validMimeType)) {
+        showError('<liferay-ui:message key="INVALID_FILE_TYPE_TEXT" />');
+        e.target.value = ''; // Clear the file input
+        return;
+    }
+
+    // Validate file is not empty
+    if (file.size === 0) {
+        showError('<liferay-ui:message key="FILE_EMPTY" />');
+        e.target.value = ''; // Clear the file input
+        return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        const content = e.target.result;
+        const firstLine = content.split('\n')[0].trim();
+        const regex = /^\s*@\s*(?:[^\s@]+\s*@\s*)(?:\|\s*@\s*[^\s@]+\s*@\s*)*$/;
+
+        if (!regex.test(firstLine)) {
+            showError('<liferay-ui:message key="INVALID_FILE_FORMAT" />');
+            document.getElementById('import-button').disabled = true;
+        } else {
+            // Remove error label if exists
+            const existingError = document.querySelector('label.error[for="fileInput"]');
+            if (existingError) {
+                existingError.remove();
+            }
+            // Enable submit button if all validations pass
+            document.getElementById('import-button').disabled = false;
+        }
+    };
+
+    reader.onerror = function() {
+        showError('<liferay-ui:message key="ERROR_READING_FILE" />');
+        e.target.value = ''; // Clear the file input
+    };
+    
+    reader.readAsText(file);
+});
+
+// Disable submit button initially
+document.getElementById('import-button').disabled = true;
 </script>
 
 <div class="card uploadContentsDiv">
@@ -110,15 +159,15 @@
             <div class="col-md-3">
               <select name="<portlet:namespace/>commandName" class="required" onchange="updatePostImportOperation()">
                 <option value=""><liferay-ui:message key="SELECT"/></option>
-                <% 
+                <%
                 if(importOperations!=null){
                   for (Map.Entry<String, String> entry : importOperations.entrySet())
                 { %>
                   <option value="<%=entry.getKey() %>"><%=entry.getValue() %></option>
                   console.log("Key: " + <%=entry.getKey() %> + "value " + <%=entry.getValue() %>);
-                <% }} %>                           
+                <% }} %>
               </select>
-              
+
               <a href="#" onclick="return showTemplate();" class="importOperations" style="display:none" title="<liferay-ui:message key="VIEW_TEMPLATE_DISCLAIMER"/>" data-toggle="popover" data-trigger="hover" data-placement="right">View Template</a>
             </div>
           </div>
@@ -127,8 +176,9 @@
               <label> <liferay-ui:message key="DATA_FILE"/><font color="red">*</font> (Only *.txt file)</label>
             </div>
             <div class="col-md-3">
-              <input type="file" name="<portlet:namespace/>dataFile" class="required" accept="text/plain">
-              <div id="error-message"></div>
+              <input style="display:none;" type="file" id="fileInput" name="<portlet:namespace/>dataFile" class=" dataInputFile required" accept="text/plain">
+              <button type ="button" class="btn btn-primary chooseButton required" onclick="document.getElementById('fileInput').click();" name="<portlet:namespace/>dataFile"><i class="fa-solid fa-file btn-icon"></i><liferay-ui:message key="CHOOSE_FILE" /></button>
+              <span class="file-name" id="fileName"><liferay-ui:message key="NO_FILE_CHOSEN" /></span>
             </div>
           </div>
           <div class="row px-4 pb-4">
@@ -170,9 +220,12 @@
       </div>
       <div class="actions alepo-card-footer p-3 mx-2">
       	<div id="importStatusDiv"></div>
-        <input type="submit" id="import-button" value="<liferay-ui:message key="UPLOAD_AND_IMPORT"/>" />    
-        <input type="button" style="display:none" class="cancel-button" id="cancel-import-button" value="<liferay-ui:message key="STOP_IMPORT"/>" />
-        <input class="cancel-button" class="cancel btn btn-outline-secondary" type="button" value="<liferay-ui:message key="CANCEL" />" onClick="location.href='<%=renderURL.toString()%>'"/>
+        <button type="submit" class="btn btn-primary" id="import-button"> <i class="fa-solid fa-upload btn-icon"></i><liferay-ui:message key="UPLOAD_AND_IMPORT"/>
+        </button>
+        <button type="button" style="display:none" class="cancel-button" id="cancel-import-button"><i class="fa-solid fa-stop btn-outline-icon"></i><liferay-ui:message key="STOP_IMPORT"/>
+        </button>
+        <button class="cancel-button cancel btn btn-outline-secondary" type="button" onClick="location.href='<%=renderURL.toString()%>'"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL"/>
+        </button>
       </div>
 </form>
 </div>
