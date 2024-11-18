@@ -455,6 +455,7 @@
 		<input type="hidden" id="ratePlanIndex" name="ratePlanIndex" value ="${ratePlan.ratePlanIndex}"/>
 		<input type="hidden" id="ratePlanIndexForClone" name="ratePlanIndexForClone" value ="${ratePlan.ratePlanIndex}"/>
 		<input type="hidden" id="ratespecifiedasValue" name="<portlet:namespace/>ratespecifiedas" value="<%= ratePlanPeriod != null ? ratePlanPeriod.getRatespecifiedas() : 0 %>" />
+		<input type="hidden" id="ratePlanPeriodIndex" name="ratePlanPeriodIndex" value ="${ratePlanPeriod.ratePlanPeriodIndex}"/>
 		<div class="alepo-card-body border-bottom card-border-color">
 			<alepo-core:div class="row px-4">
 				<alepo-core:div class="col-md-6 pb-2" dependson="name">
