@@ -239,7 +239,13 @@
 	function back(){
 		location.href='<%=backURL.toString()%>';
 	}
-	
+
+	function carryForwardRolloverBankUpdate() {
+		var checkbox = document.getElementById("carryforwardrolloverbank");
+		var hiddenInput = document.getElementById("hiddenCarryForwardRolloverBank");
+		hiddenInput.value = checkbox.checked ? "true" : "false";
+	}
+
 	function onSuccessExecute(data){
 		oTableRolloverPolicy.draw(true);
 	}
@@ -284,7 +290,20 @@
 		                        </alepo-core:select>
 		                    </alepo-core:div>
 		                </alepo-core:div>
-						
+
+
+					<alepo-core:div class="col-md-6 pb-2 pt-4" dependson="carryforwardrolloverbank">
+						<alepo-core:div class="row" dependson="carryforwardrolloverbank">
+							<alepo-core:div>
+									<input type="checkbox" id="carryforwardrolloverbank" class="" <%=(rolloverPolicies.isCarryForwardRolloverBank()== true)?"checked":"" %> onclick="carryForwardRolloverBankUpdate()" />
+									<input type="hidden" name="_rollover_WAR_productcatalog_carryforwardrolloverbank" id="hiddenCarryForwardRolloverBank" value="<%= rolloverPolicies.isCarryForwardRolloverBank() ? "true" : "false" %>" />
+							</alepo-core:div>
+							<label>
+								<alepo-core:message key="BANK_ROLLOVER_POLICY" />
+							</label>
+						</alepo-core:div>
+					</alepo-core:div>
+
 						<alepo-core:div dependson="rolloverbank" class="rolloverbank col-md-6 pb-2">
 							<alepo-core:div class="row">
 								<label for="rolloverbank">

@@ -231,6 +231,19 @@
 		                        </alepo-core:select>
 		                    </alepo-core:div>
 		                </alepo-core:div>
+
+						<alepo-core:div class="col-md-6 pb-2 pt-4" dependson="carryforwardrolloverbank">
+							<alepo-core:div class="row" dependson="carryforwardrolloverbank">
+								<alepo-core:div>
+									<input type="checkbox" name="_rollover_WAR_productcatalog_carryforwardrolloverbank" id="carryforwardrolloverbank"
+										   value="1" checked="1"  dependson="carryforwardrolloverbank" />
+								</alepo-core:div>
+								<label>
+									<alepo-core:message key="BANK_ROLLOVER_POLICY" />
+								</label>
+							</alepo-core:div>
+						</alepo-core:div>
+
 												
 						<alepo-core:div dependson="rolloverbank" class="rolloverbank col-md-6 pb-2">
 							<alepo-core:div class="row">
