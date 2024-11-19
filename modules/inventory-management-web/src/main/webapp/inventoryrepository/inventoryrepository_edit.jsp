@@ -2,6 +2,7 @@
 <%@page import="java.text.*" %>
 <%@page import="com.liferay.portal.kernel.util.DateUtil"%>
 <%@page import="com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil" %>
+<%@page import="com.alepo.se.crm.inventory.enums.InventoryState"%>
 <script type="text/javascript" src="<%=ctxPath%>/js/inventoryrepository.js?t=<%=new Date()%>"></script>
 
 <%
@@ -36,7 +37,16 @@
     }
 
     String statusFrom  = InventoryRepositoryLocalServiceUtil.getInventoryStatus(inventoryRepository.getInventoryItem());
+    int eSimInventoryStatus = inventoryRepository.getEsimStatus();
 %>
+<%!private String getInventoryStateName(int status) {
+    for (InventoryState state : InventoryState.values()) {
+        if (state.getIntValue() == status) {
+            return state.name();
+        }
+    }
+    return "UNKNOWN";
+}%>
 <script type="text/javascript">
     jQuery(document).ready(function() {
         $(".invent").hide();
@@ -143,9 +153,13 @@
                                 <alepo-core:message key="INVENTORY_REPOSITORY_STATUS_FROM" />
                             </label>
                             <span class="pt-2"><c:out  value="<%=statusFrom%>"></c:out></span>
-
+                            <c:if test="${inventoryType.inventoryTypeName eq 'eSIM'}">
+								<div class=" col-md-4 pt-2 ml-4">
+									<b><alepo-core:message key="ESIM_INVENTORY_REPOSITORY_STATUS_FROM" /></b> 
+									<span class="pt-2 ml-2"><%=getInventoryStateName(eSimInventoryStatus)%></span>
+								</div>
+							</c:if>
                         </alepo-core:div>
-
                     </alepo-core:div>
 
 
