@@ -447,6 +447,10 @@
 	.h100{
 		height: 100px !important;
 	}
+	#add-button
+	{
+	 width : 100px !important;
+	}
 </style>
 <div class="card">
 	<form id="alepo-rateplan-updatefm" name="<portlet:namespace/>updatefm" action="${actionURL}" method="POST">
