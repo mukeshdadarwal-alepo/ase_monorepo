@@ -676,6 +676,11 @@ public class SubscriberOperationsHistoryUtil implements Runnable
         {
             ctx.setValue("MAINWALLETBALANCE", String.valueOf(subscriber.fetchWalletBalance()));
         }
+        else if (operationsHistory.getSource().equalsIgnoreCase(StringPoolExt.SOURCE_WSRC) && operationsHistory.getOperatorID() == null
+                && subscriber != null)
+        {
+            operationsHistory.setOperatorID(subscriber.getSubscriberId());
+        }
         Object newObject = ctx.getValue("newObject");
         Object oldObject = ctx.getValue("oldObject");
         String primaryKey = String.valueOf(ctx.getValue("subscriberIndex"));
