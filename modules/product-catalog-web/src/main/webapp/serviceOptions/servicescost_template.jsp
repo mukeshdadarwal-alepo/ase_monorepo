@@ -12,15 +12,15 @@
 		</br>
 		<% if(columns!=null){ %>
 			<b style="text-align:center"> <%= referencetable %></b>
-			<table class="display w-100" id="referenceTable alepo-table" >
+			<table class="display w-100 pl-1" id="referenceTable alepo-table" >
 				<thead>
 					<tr class="portlet-section-header results-header">
 						<th class="pr-2"><liferay-ui:message key="ContentLabel" /></th>
-						<th><liferay-ui:message key="Category" /></th>
+						<th class="pr-2"><liferay-ui:message key="Category" /></th>
 						<th class="pr-2"><liferay-ui:message key="PCITEM_DESCRIPTION" /></th>
-						<th><liferay-ui:message key="Rate1" /></th>
-						<th><liferay-ui:message key="Rate2" /></th>
-						<th><liferay-ui:message key="Rate3" /></th>
+						<th class="pr-2"><liferay-ui:message key="Rate1" /></th>
+						<th class="pr-2"><liferay-ui:message key="Rate2" /></th>
+						<th class="pr-2"><liferay-ui:message key="Rate3" /></th>
 					<tr>
 				</thead>
 				<tbody>				

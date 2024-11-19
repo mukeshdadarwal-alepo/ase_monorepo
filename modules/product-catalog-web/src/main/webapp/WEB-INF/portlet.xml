@@ -236,7 +236,7 @@
     <portlet>
         <portlet-name>services</portlet-name>
         <display-name>Services</display-name>
-        <portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+        <portlet-class>com.alepo.se.crm.pc.web.portlet.ServiceParameterAction</portlet-class>
         <init-param>
             <name>template-path</name>
             <value>/</value>

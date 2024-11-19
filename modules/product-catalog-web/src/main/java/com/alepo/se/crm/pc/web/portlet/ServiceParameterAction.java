@@ -18,16 +18,14 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.ParamUtil;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-import javax.portlet.ActionRequest;
-import javax.portlet.PortletURL;
-import javax.portlet.RenderRequest;
-import javax.portlet.RenderResponse;
+import javax.portlet.*;
 
 import org.apache.commons.lang.StringUtils;
 
@@ -129,7 +127,7 @@ public class ServiceParameterAction extends GenericPortlet
      * @AIGeneratedComment.
      */
     @Override
-    public void renderSpecific(RenderRequest renderRequest, RenderResponse renderResponse)
+    public void renderSpecific(RenderRequest renderRequest, RenderResponse renderResponse) throws PortletException, IOException 
     {
         String cmd = renderRequest.getParameter("CMD");
         if ("selectchannellist".equals(cmd))
@@ -161,8 +159,7 @@ public class ServiceParameterAction extends GenericPortlet
                 logger.error("unable to set pc channels params" + e.getMessage());
             }
         }
-        // return super.renderSpecific(mapping, form, config, renderRequest,
-        // renderResponse);
+        super.renderSpecific(renderRequest,renderResponse);
     }
 
 
@@ -286,13 +283,22 @@ public class ServiceParameterAction extends GenericPortlet
     private String[] getFeeArray(ServiceOptionsFees Fee)
     {
         String[] feesArr = new String[2];
-        if (StringUtils.isBlank(Fee.getReferenceColumn()))
+        if (Fee == null || StringUtils.isBlank(Fee.getReferenceColumn()))
         {
             feesArr[0] = "1";
             feesArr[1] = "0.0";
             return feesArr;
         }
-        feesArr[0] = Fee.getReferenceColumn().split("\\$")[1];
+
+        String refColumn = Fee.getReferenceColumn();
+        String[] splitRef = refColumn.split("\\$");
+        if (splitRef.length < 2)
+        {
+            feesArr[0] = "1";
+            feesArr[1] = "0.0";
+            return feesArr;
+        }
+        feesArr[0] = splitRef[1];
         feesArr[1] = String.valueOf(Fee.getFeeMultiplier());
         return feesArr;
     }
