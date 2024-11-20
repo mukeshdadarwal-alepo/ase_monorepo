@@ -299,8 +299,8 @@
 						<alepo-core:div class="col-md-6 pb-2 pt-4" dependson="carryforwardacrosscycles">
 							<alepo-core:div class="row" dependson="carryforwardacrosscycles">
 								<alepo-core:div>
-										<input type="checkbox" id="carryforwardacrosscycles" class="carryforwardacrosscycles" <%=(rolloverPolicies.iscarryforwardacrosscycles()== true)?"checked":"" %> onclick="carryforwardacrosscyclesUpdate()" />
-										<input type="hidden" name="_rollover_WAR_productcatalog_carryforwardacrosscycles" id="hiddencarryforwardacrosscycles" value="<%= rolloverPolicies.iscarryforwardacrosscycles() ? "true" : "false" %>" />
+										<input type="checkbox" id="carryforwardacrosscycles" class="carryforwardacrosscycles" <%=(rolloverPolicies.isCarryForwardAcrossCycles()== true)?"checked":"" %> onclick="carryforwardacrosscyclesUpdate()" />
+										<input type="hidden" name="_rollover_WAR_productcatalog_carryforwardacrosscycles" id="hiddencarryforwardacrosscycles" value="<%= rolloverPolicies.isCarryForwardAcrossCycles() ? "true" : "false" %>" />
 								</alepo-core:div>
 								<label class="carryforwardacrosscycles">
 									<alepo-core:message key="Accumulate_Rollover_Data_Across_Billing_Cycles" />
