@@ -78,20 +78,20 @@
 		
 		$(".rolloverbank").hide();
 		$(".maxbanklimit").hide();
-        $(".carryforwardrolloverbank").hide();
+        $(".carryforwardacrosscycles").hide();
 		$(".validfor").hide();
 		$(".startvalidityonrenewal").hide();
 		$(".startvalidityonexpiry").hide();		
 		$("#otherbankinstance").click(function () {
 			$(".rolloverbank").show();
 			$(".maxbanklimit").show();
-            $(".carryforwardrolloverbank").show();
+            $(".carryforwardacrosscycles").show();
 			$(".validfor").show();
 		});
 		$("#samebankinstance").click(function () {
 			$(".rolloverbank").hide();
 			$(".maxbanklimit").hide();
-			$(".carryforwardrolloverbank").hide();
+			$(".carryforwardacrosscycles").hide();
 			$(".validfor").hide();
 			document.getElementById("maxbanklimit").value = "0";
 			document.getElementById("validfor").value = "00:00:00";
@@ -198,14 +198,14 @@
 			document.getElementById("otherbankinstance").checked = false;
 			$(".rolloverbank").hide();
 			$(".maxbanklimit").hide();
-			$(".carryforwardrolloverbank").hide();
+			$(".carryforwardacrosscycles").hide();
 			$(".validfor").hide();
 		} else {
 			document.getElementById("samebankinstance").checked = false;
 			document.getElementById("otherbankinstance").checked = true;
 			$(".rolloverbank").show();
 			$(".maxbanklimit").show();
-			$(".carryforwardrolloverbank").show();
+			$(".carryforwardacrosscycles").show();
 			$(".validfor").show();
 		}
 		determineRolloverBankValue();
@@ -245,9 +245,9 @@
 		location.href='<%=backURL.toString()%>';
 	}
 
-	function carryForwardRolloverBankUpdate() {
-		var checkbox = document.getElementById("carryforwardrolloverbank");
-		var hiddenInput = document.getElementById("hiddenCarryForwardRolloverBank");
+	function carryforwardacrosscyclesUpdate() {
+		var checkbox = document.getElementById("carryforwardacrosscycles");
+		var hiddenInput = document.getElementById("hiddencarryforwardacrosscycles");
 		hiddenInput.value = checkbox.checked ? "true" : "false";
 	}
 
@@ -296,13 +296,13 @@
 		                    </alepo-core:div>
 		                </alepo-core:div>
 					
-						<alepo-core:div class="col-md-6 pb-2 pt-4" dependson="carryforwardrolloverbank">
-							<alepo-core:div class="row" dependson="carryforwardrolloverbank">
+						<alepo-core:div class="col-md-6 pb-2 pt-4" dependson="carryforwardacrosscycles">
+							<alepo-core:div class="row" dependson="carryforwardacrosscycles">
 								<alepo-core:div>
-										<input type="checkbox" id="carryforwardrolloverbank" class="carryforwardrolloverbank" <%=(rolloverPolicies.isCarryForwardRolloverBank()== true)?"checked":"" %> onclick="carryForwardRolloverBankUpdate()" />
-										<input type="hidden" name="_rollover_WAR_productcatalog_carryforwardrolloverbank" id="hiddenCarryForwardRolloverBank" value="<%= rolloverPolicies.isCarryForwardRolloverBank() ? "true" : "false" %>" />
+										<input type="checkbox" id="carryforwardacrosscycles" class="carryforwardacrosscycles" <%=(rolloverPolicies.iscarryforwardacrosscycles()== true)?"checked":"" %> onclick="carryforwardacrosscyclesUpdate()" />
+										<input type="hidden" name="_rollover_WAR_productcatalog_carryforwardacrosscycles" id="hiddencarryforwardacrosscycles" value="<%= rolloverPolicies.iscarryforwardacrosscycles() ? "true" : "false" %>" />
 								</alepo-core:div>
-								<label class="carryforwardrolloverbank">
+								<label class="carryforwardacrosscycles">
 									<alepo-core:message key="Accumulate_Rollover_Data_Across_Billing_Cycles" />
 								</label>
 							</alepo-core:div>
