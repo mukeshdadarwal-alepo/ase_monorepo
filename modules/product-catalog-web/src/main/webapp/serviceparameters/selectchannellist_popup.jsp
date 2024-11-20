@@ -20,8 +20,8 @@
 	}
 	
 	String counter = request.getParameter("counter");
-	String previousChannels=request.getParameter("previousChannel");
-	previousChannels = (previousChannels == null || previousChannels.equals("null") || previousChannels.trim().isEmpty()) ? "" : previousChannels.trim();
+	String previousChannels = request.getParameter("previousChannel");
+    previousChannels = (previousChannels == null || previousChannels.equals("null") || previousChannels.equals("undefined") || previousChannels.trim().isEmpty()) ? "" : previousChannels.trim();
 	String serviceOptionIndex=request.getParameter("serviceOptionIndex");
 	String tableName = (String)request.getAttribute("referenceTableName");
     logger.debug("loginuserid : "+sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEUSERID));
@@ -59,58 +59,162 @@ let oTablepcChannels;
 
 var tabsToDisplay = '<%=tabsToDisplay%>';
 
-	function getTotalFeeAmount(amount,multiplier)
-	{
-		var amt = parseFloat(amount) * parseFloat(multiplier);		
-		return currencyFormater(amt,'<%=decimalPlaces%>');
-	}			
+	function getTotalFeeAmount(amount, multiplier) {
+        try {
+            const numericAmount = parseFloat(amount || 0);
+            const numericMultiplier = parseFloat(multiplier || 1);
+            const result = numericAmount * numericMultiplier;
+            return currencyFormater(result,'<%=decimalPlaces%>');
+        } catch (e) {
+            console.error("Error in getTotalFeeAmount:", e);
+            return '0.00';
+        }
+    }
+
+    function formatCurrency(amount, decimalPlaces) {
+        try {
+            const numAmount = parseFloat(amount);
+            return isNaN(numAmount) ? "0.00" :  currencyFormater(numAmount,'<%=decimalPlaces%>');
+        } catch (e) {
+            console.error("Error formatting currency:", e);
+            return "0.00";
+        }
+    }
+
 	
-	function createFeesHTML(amt,identifier){
-	  return '<input type="hidden" id="'+identifier+'" value="'+amt+'"/>'+amt;
-	}
+function createFeesHTML(amt, identifier) {
+    var numericAmount = parseFloat(amt.replace(/[^0-9.-]+/g, '') || 0).toFixed(2);
+    return '<input type="hidden" id="'+identifier+'" value="'+numericAmount+'" data-raw-amount="'+numericAmount+'"/>'+amt;
+}
+
+function getRawFeeAmount(elementId) {
+    var element = document.getElementById(elementId);
+    if (!element) {
+        console.warn("Fee element not found:", elementId);
+        return 0;
+    }
+    var rawAmount = element.getAttribute('data-raw-amount') || element.value || '0';
+    var numericAmount = parseFloat(rawAmount.replace(/[^0-9.-]+/g, '') || 0);
+    return numericAmount;
+}
 	
-	function calculateFees(channelName)
-	{
-		var index = feesArray.findIndex(elem => elem.name === channelName);
-		selectedChannelsPeriodFee += parseFloat(feesArray[index].periodFees?feesArray[index].periodFees:0);
-		selectedChannelsSetupFee += parseFloat(feesArray[index].setupFees?feesArray[index].setupFees:0);
-		selectedChannelsDepositFee += parseFloat(feesArray[index].depositFees?feesArray[index].depositFees:0);
-	}
+	function setCalculatedFees() {
+        try {
+            const parentWindow = Liferay.Util.getOpener();
+            if (!parentWindow) {
+                console.error("Parent window not found");
+                return;
+            }
+
+            try {
+                // Format fees with decimal places
+                const formatFee = (fee) => {
+                    try {
+                        const numericFee = parseFloat(fee || 0);
+                        return   currencyFormater(numericFee,'<%=decimalPlaces%>');
+                    } catch (e) {
+                        return '0.00';
+                    }
+                };
+
+                // Update fees using the parent jQuery directly
+                const serviceOptionIndex = '<%=serviceOptionIndex%>';
+
+                // Update period fees
+                parentWindow.jQuery('.PeriodFees_' + serviceOptionIndex).html(formatFee(selectedChannelsPeriodFee));
+                parentWindow.jQuery('.Actual_PeriodFee_' + serviceOptionIndex).val(selectedChannelsPeriodFee.toFixed(2));
+
+                // Update setup fees
+                parentWindow.jQuery('.SetupFees_' + serviceOptionIndex).html(formatFee(selectedChannelsSetupFee));
+                parentWindow.jQuery('.Actual_SetupFee_' + serviceOptionIndex).val(selectedChannelsSetupFee.toFixed(2));
+
+                // Update deposit fees
+                parentWindow.jQuery('.DepositFees_' + serviceOptionIndex).html(formatFee(selectedChannelsDepositFee));
+                parentWindow.jQuery('.Actual_DepositFee_' + serviceOptionIndex).val(selectedChannelsDepositFee.toFixed(2));
+
+
+            } catch (e) {
+                console.error("Error updating fee elements:", e);
+                console.error(e.stack);
+            }
+
+        } catch (e) {
+            console.error("Error in setCalculatedFees:", e);
+            console.error(e.stack);
+        }
+    }
+
 	
-	function setCalculatedFees()
-	{
-		parent.jQuery('#service-renderer .PeriodFees_<%=serviceOptionIndex%>').html(currencyFormater(selectedChannelsPeriodFee,'<%=decimalPlaces%>'));
-		parent.jQuery('#service-renderer .SetupFees_<%=serviceOptionIndex%>').html(currencyFormater(selectedChannelsSetupFee,'<%=decimalPlaces%>'));
-		parent.jQuery('#service-renderer .DepositFees_<%=serviceOptionIndex%>').html(currencyFormater(selectedChannelsDepositFee,'<%=decimalPlaces%>'));
-		parent.jQuery('#service-renderer .Actual_PeriodFee_<%=serviceOptionIndex%>').attr('value',currencyFormater(selectedChannelsPeriodFee,'<%=decimalPlaces%>'));
-		parent.jQuery('#service-renderer .Actual_SetupFee_<%=serviceOptionIndex%>').attr('value',currencyFormater(selectedChannelsSetupFee,'<%=decimalPlaces%>'));
-		parent.jQuery('#service-renderer .Actual_DepositFee_<%=serviceOptionIndex%>').attr('value',currencyFormater(selectedChannelsDepositFee,'<%=decimalPlaces%>'));
-	}
+function calculateFees(channelName) {
+    try {
+        var index = feesArray.findIndex(elem => elem.name === channelName);
+        if (index !== -1) {
+            // Convert values to numbers and add to running totals
+            selectedChannelsPeriodFee += parseFloat(feesArray[index].periodFees || 0);
+            selectedChannelsSetupFee += parseFloat(feesArray[index].setupFees || 0);
+            selectedChannelsDepositFee += parseFloat(feesArray[index].depositFees || 0);
+
+        }
+    } catch (e) {
+        console.error("Error calculating fees for", channelName, e);
+    }
+}
 	
-	function setMultipleChannels()
-	{
-		localStorage.setItem("previousFees", JSON.stringify(feesArray));
-		selectedChannelsPeriodFee=selectedChannelsSetupFee=selectedChannelsDepositFee=0.0;
-		var channelList = null;
-		for (i=0; i< selectedData.length; i++)
-		{
-			calculateFees(selectedData[i]);
-			if(channelList == null)
-				channelList = selectedData[i];
-			else
-				channelList = channelList + "," + selectedData[i];
-		}
-		parent.jQuery('#service-renderer #outputDataId<%=counter%>' ).val(channelList);
-		if(channelList != null){
-			parent.jQuery('#outputDataId<%=counter%>').val(channelList);
-		}
-		else{
-			parent.jQuery('#outputDataId<%=counter%>').val('');
-		}
-		setCalculatedFees();
-		$('#channelList .cancel-button').click();
-		$('#selectChannelsActions .cancel-button').click();
-	}
+function setMultipleChannels() {
+    try {
+        localStorage.setItem("previousFees", JSON.stringify(feesArray));
+
+        // Reset fees
+        selectedChannelsPeriodFee = 0.0;
+        selectedChannelsSetupFee = 0.0;
+        selectedChannelsDepositFee = 0.0;
+
+        let channelList = null;
+
+        // Calculate total fees
+        for (let i = 0; i < selectedData.length; i++) {
+            calculateFees(selectedData[i]);
+            channelList = channelList ? channelList + "," + selectedData[i] : selectedData[i];
+        }
+
+        const parentWindow = Liferay.Util.getOpener();
+        if (!parentWindow) {
+            console.error("Parent window not available");
+            return;
+        }
+
+        try {
+            // Update channel list
+            if (channelList) {
+                parentWindow.jQuery('#outputDataId<%=counter%>').val(channelList);
+            } else {
+                parentWindow.jQuery('#outputDataId<%=counter%>').val('');
+            }
+
+            // Update fees
+            setCalculatedFees();
+
+            // Close popups using parent window reference
+            try {
+                if (typeof closePopup === 'function') {
+                    closePopup("listsPopup");
+                } else {
+                    parentWindow.jQuery('.cancel-button').click();
+                }
+            } catch (closeError) {
+                console.error("Error closing popup:", closeError);
+            }
+
+        } catch (e) {
+            console.error("Error updating parent window:", e);
+            console.error(e.stack);
+        }
+    } catch (e) {
+        console.error("Error in setMultipleChannels:", e);
+        console.error(e.stack);
+    }
+}
+
 
 	function setAllChannels()
 	{
@@ -409,7 +513,6 @@ var tabsToDisplay = '<%=tabsToDisplay%>';
                         try {
                             var channelName = row[1]; // Get channel name from second column
                             var imageHtml = ImagesMap.get(channelName);
-                            console.log("Rendering image for", channelName, "HTML:", imageHtml?.substring(0, 50));
                             if (!imageHtml) {
                                 return '<img style="width:30px;height:30px;" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAYAAAA7MK6iAAAABmJLR0QA/wD/AP+gvaeTAAAAp0lEQVRIie2U0QqAIAxFz///aHsLn6RH65xOUhFBL4XunuYNxjbGBkJIKTFbSilnc977hznnwznX7FJKcM5rPOyFEMAYAwCUUiCEAAAopaCUQgjhZroTGmNACIFt28AYQ0oJxhistQCAfd9xHAecc8UupdTscZqu676LMV7O2jVqrQEAxhiM4/gVWhP/Bf8dwomttRcl1tpL+SiMMdj3/SG8B1rr7uhZzPQEGn8qTZF3c6YAAAAASUVORK5CYII="/>'; // Placeholder image
                             }
@@ -426,40 +529,46 @@ var tabsToDisplay = '<%=tabsToDisplay%>';
                 "aTargets": [<%=++Index%>]				
             },<%if(!("1".equals(feesColumnsInfo.get(0)[0])))
             {%>{
-                "sName": "table."+'<%=feesColumnsInfo.get(0)[0]%>',
-                "bVisible": true,
-                "bSortable": false,
-                "aTargets": [<%=++Index%>],
-				"fnRender": function(oObj) {					
-				  var amount= getTotalFeeAmount(row[<%=Index%>],'<%=feesColumnsInfo.get(0)[1]%>');
-				  var chan1 = row[1].replaceAll(' ','');
-				  return createFeesHTML(amount,"PeriodFee_"+chan1);
-                }				
-            },<%}
+                   "sName": "table."+'<%=feesColumnsInfo.get(0)[0]%>',
+                   "bVisible": true,
+                   "bSortable": false,
+                   "aTargets": [<%=++Index%>],
+                   "mRender": function(data, type, row) {
+                       var amount = getTotalFeeAmount(row[<%=Index%>],'<%=feesColumnsInfo.get(0)[1]%>');
+                       var chan1 = row[1].replace(/[^a-zA-Z0-9]/g, ''); // Remove special characters
+                       return '<span>' + amount + '</span><input type="hidden" id="PeriodFee_' + chan1 +
+                              '" class="fee-input period-fee" data-channel="' + row[1] +
+                              '" value="' + parseFloat(amount.replace(/[^0-9.-]+/g, '')) + '"/>';
+                   }
+               },<%}
             if(!("1".equals(feesColumnsInfo.get(1)[0])))
             {%> {
-                 "sName": "table."+'<%=feesColumnsInfo.get(1)[0]%>',
-                 "bVisible": true,
-                "bSortable": false,
-                "aTargets": [<%=++Index%>],
-				"fnRender": function(oObj) {
-				  var amount =getTotalFeeAmount(row[<%=Index%>],'<%=feesColumnsInfo.get(1)[1]%>');
-				  var chan2 = row[1].replaceAll(' ','');
-				  return createFeesHTML(amount,"SetupFee_"+chan2);
-                }				
-            },<%} 
+                    "sName": "table."+'<%=feesColumnsInfo.get(1)[0]%>',
+                    "bVisible": true,
+                    "bSortable": false,
+                    "aTargets": [<%=++Index%>],
+                    "mRender": function(data, type, row) {
+                        var amount = getTotalFeeAmount(row[<%=Index%>],'<%=feesColumnsInfo.get(1)[1]%>');
+                        var chan2 = row[1].replace(/[^a-zA-Z0-9]/g, ''); // Remove special characters
+                        return '<span>' + amount + '</span><input type="hidden" id="SetupFee_' + chan2 +
+                               '" class="fee-input setup-fee" data-channel="' + row[1] +
+                               '" value="' + parseFloat(amount.replace(/[^0-9.-]+/g, '')) + '"/>';
+                    }
+                },<%}
             if(!("1".equals(feesColumnsInfo.get(2)[0])))
             {%> {
-                 "sName": "table."+'<%=feesColumnsInfo.get(2)[0]%>',
-                 "bVisible": true,
-                "bSortable": false,
-                "aTargets": [<%=++Index%>] ,
-				"fnRender": function(oObj) {
-				  var amount =getTotalFeeAmount(row[<%=Index%>],'<%=feesColumnsInfo.get(2)[1]%>');
-				  var chan3 = row[1].replaceAll(' ','');
-				  return createFeesHTML(amount,"DepositFee_"+chan3);
-                }					
-            }, 
+                    "sName": "table."+'<%=feesColumnsInfo.get(2)[0]%>',
+                    "bVisible": true,
+                    "bSortable": false,
+                    "aTargets": [<%=++Index%>],
+                    "mRender": function(data, type, row) {
+                        var amount = getTotalFeeAmount(row[<%=Index%>],'<%=feesColumnsInfo.get(2)[1]%>');
+                        var chan3 = row[1].replace(/[^a-zA-Z0-9]/g, ''); // Remove special characters
+                        return '<span>' + amount + '</span><input type="hidden" id="DepositFee_' + chan3 +
+                               '" class="fee-input deposit-fee" data-channel="' + row[1] +
+                               '" value="' + parseFloat(amount.replace(/[^0-9.-]+/g, '')) + '"/>';
+                    }
+                },
 			<%}
             for (int i=3; i<feesColumnsInfo.size();i++)
             {
@@ -571,9 +680,6 @@ var tabsToDisplay = '<%=tabsToDisplay%>';
                         ImagesMap.clear();
                         $.each(json.additional.rowMap, function (i, obj) {
                             if (obj && obj.name && obj.imageData) {
-                                // Debug imageData
-                                console.log("Image data for " + obj.name + ":", obj.imageData.substring(0, 50) + "...");
-
                                 // Verify base64 data
                                 if (!obj.imageData.startsWith("data:image")) {
                                     ImagesMap.set(obj.name, '<img style="width:30px;height:30px;" src="data:image/jpeg;base64,' + obj.imageData + '"/>');
@@ -602,6 +708,15 @@ var tabsToDisplay = '<%=tabsToDisplay%>';
 					oTablepcChannels.fnDraw();
 				}			
 		}
+
+        function getFeeValue(channelName, feeType) {
+            var channelId = channelName.replace(/[^a-zA-Z0-9]/g, '');
+            var element = document.getElementById(feeType + 'Fee_' + channelId);
+            if (element) {
+                return parseFloat(element.value || 0);
+            }
+            return 0;
+        }
 
 		function selectedChannelPopups() {
             var previousFeesArray = JSON.parse(localStorage.getItem("previousFees"));
@@ -641,16 +756,21 @@ var tabsToDisplay = '<%=tabsToDisplay%>';
                         selectedData.push(selectedChannelName);
 
                         var sChannelId = selectedChannelName.replaceAll(' ','');
+                        var periodFee = getFeeValue(selectedChannelName, 'Period');
+                        var setupFee = getFeeValue(selectedChannelName, 'Setup');
+                        var depositFee = getFeeValue(selectedChannelName, 'Deposit');
+
                         if(!feesArray.some(ele => ele.name === selectedChannelName)) {
-                            feesArray.push({
-                                "name": selectedChannelName,
-                                "periodFees": document.getElementById("PeriodFee_"+sChannelId) ?
-                                    document.getElementById("PeriodFee_"+sChannelId).value : 0,
-                                "setupFees": document.getElementById("SetupFee_"+sChannelId) ?
-                                    document.getElementById("SetupFee_"+sChannelId).value : 0,
-                                "depositFees": document.getElementById("DepositFee_"+sChannelId) ?
-                                    document.getElementById("DepositFee_"+sChannelId).value : 0
-                            });
+                            var periodFeeElem = document.getElementById("PeriodFee_"+sChannelId);
+                            var setupFeeElem = document.getElementById("SetupFee_"+sChannelId);
+                            var depositFeeElem = document.getElementById("DepositFee_"+sChannelId);
+
+                                feesArray.push({
+                                    "name": selectedChannelName,
+                                    "periodFees": periodFee,
+                                    "setupFees": setupFee,
+                                    "depositFees": depositFee
+                                });
                         }
                     }
                 }
@@ -1035,7 +1155,7 @@ input[type="number"]{
         </div>
         <div id="selectChannelsActions" class="actions">
             <alepo-core:button id="add-select-channel" class="add-button  float-right" languageKey="ADD" iconClass="fa-solid fa-plus btn-icon"  onclick="setMultipleChannels();"/>
-            <alepo-core:button id="close-channel" class="cancel-button  float-right" languageKey="CANCEL" iconClass="fa-solid fa-xmark btn-outline-icon"  onclick="Liferay.Popup.close(this);"/>
+            <alepo-core:button id="close-channel" class="cancel-button  float-right" languageKey="CANCEL" iconClass="fa-solid fa-xmark btn-outline-icon"  onclick='closePopup("listsPopup");'/>
         </div>
 	</div>
 </div>
