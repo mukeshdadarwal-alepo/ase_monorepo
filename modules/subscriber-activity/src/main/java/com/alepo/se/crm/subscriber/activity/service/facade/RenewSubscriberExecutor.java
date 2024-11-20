@@ -135,7 +135,6 @@ public class RenewSubscriberExecutor implements Callable<List<String>>
                 logger.debug("Calculated bank end date " + endDate);
                 if (autoRenew)
                 {
-
                     rollOveredBalance = getRollOveredBanks(Long.parseLong(String.valueOf(transaction[0])),
                             Double.valueOf(String.valueOf(transaction[10])), Long.parseLong(String.valueOf(transaction[1])),
                             Long.parseLong(String.valueOf(transaction[12])), String.valueOf(transaction[13]), endDate);
@@ -255,8 +254,8 @@ public class RenewSubscriberExecutor implements Callable<List<String>>
             if (policy != null)
             {
                 policy.setValidFor(calculateRolloverValidity(policy));
-                logger.info("policy:" + policy);
-                logger.info("old balance:" + balance);
+                logger.debug("policy:" + policy);
+                logger.debug("old balance:" + balance);
                 if (policy.getCarryForwardRolloverAmountInto() == 0)
                 {
                     return RolloverPolicyUtility.getInstance().calculateRolloverBalance(policy, balance);
