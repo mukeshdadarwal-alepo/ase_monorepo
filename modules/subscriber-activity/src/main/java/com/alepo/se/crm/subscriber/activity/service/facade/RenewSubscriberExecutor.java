@@ -135,6 +135,7 @@ public class RenewSubscriberExecutor implements Callable<List<String>>
                 logger.debug("Calculated bank end date " + endDate);
                 if (autoRenew)
                 {
+
                     rollOveredBalance = getRollOveredBanks(Long.parseLong(String.valueOf(transaction[0])),
                             Double.valueOf(String.valueOf(transaction[10])), Long.parseLong(String.valueOf(transaction[1])),
                             Long.parseLong(String.valueOf(transaction[12])), String.valueOf(transaction[13]), endDate);
@@ -204,6 +205,10 @@ public class RenewSubscriberExecutor implements Callable<List<String>>
                         serviceOptionsList.add(Long.parseLong(String.valueOf(transaction[1])));
                     }
                 }
+                RolloverPolicies policy = RolloverPolicyUtility.getInstance().fetchRolloverPolicy(Long.parseLong(String.valueOf(transaction[1])),Long.parseLong(String.valueOf(transaction[12])));
+                if (!policy.isCarryForwardAcrossCycles()) {
+                    rollOveredBalance=0d;
+                }
                 double balance = Double.valueOf(String.valueOf(transaction[11]));
                 String bankStatement = "UPDATE BANKINSTANCES SET VALIDITYDATE='" + dateFormat.format(endDate) + "',PREVIOUSBALANCE="
                         + String.valueOf(transaction[10]) + ",BALANCE=" + (balance + rollOveredBalance)
@@ -250,8 +255,8 @@ public class RenewSubscriberExecutor implements Callable<List<String>>
             if (policy != null)
             {
                 policy.setValidFor(calculateRolloverValidity(policy));
-                logger.debug("policy:" + policy);
-                logger.debug("old balance:" + balance);
+                logger.info("policy:" + policy);
+                logger.info("old balance:" + balance);
                 if (policy.getCarryForwardRolloverAmountInto() == 0)
                 {
                     return RolloverPolicyUtility.getInstance().calculateRolloverBalance(policy, balance);
