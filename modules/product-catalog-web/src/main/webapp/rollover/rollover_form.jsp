@@ -67,12 +67,14 @@
 		
 		$(".rolloverbank").hide();
 		$(".maxbanklimit").hide();
+        $(".carryforwardrolloverbank").hide();
 		$(".validfor").hide();
 		$(".startvalidityonrenewal").hide();
 		$(".startvalidityonexpiry").hide();		
 		$("#otherbankinstance").click(function () {
 			$(".rolloverbank").show();
 			$(".maxbanklimit").show();
+            $(".carryforwardrolloverbank").show();
 			$(".validfor").show();
 		});
 		$("#samebankinstance").click(function () {
@@ -235,11 +237,11 @@
 						<alepo-core:div class="col-md-6 pb-2 pt-4" dependson="carryforwardrolloverbank">
 							<alepo-core:div class="row" dependson="carryforwardrolloverbank">
 								<alepo-core:div>
-									<input type="checkbox" name="_rollover_WAR_productcatalog_carryforwardrolloverbank" id="carryforwardrolloverbank"
+									<input type="checkbox" name="_rollover_WAR_productcatalog_carryforwardrolloverbank" id="carryforwardrolloverbank" class="carryforwardrolloverbank"
 										   value="1" checked="1"  dependson="carryforwardrolloverbank" />
 								</alepo-core:div>
-								<label>
-									<alepo-core:message key="BANK_ROLLOVER_POLICY" />
+								<label class="carryforwardrolloverbank">
+									<alepo-core:message key="Accumulate_Rollover_Data_Across_Billing_Cycles" />
 								</label>
 							</alepo-core:div>
 						</alepo-core:div>
