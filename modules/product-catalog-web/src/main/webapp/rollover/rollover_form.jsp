@@ -80,6 +80,7 @@
 		$("#samebankinstance").click(function () {
 			$(".rolloverbank").hide();
 			$(".maxbanklimit").hide();
+			$(".carryforwardrolloverbank").hide();
 			$(".validfor").hide();
 			document.getElementById("maxbanklimit").value = "0";
 			document.getElementById("validfor").value = "00:00:00";
