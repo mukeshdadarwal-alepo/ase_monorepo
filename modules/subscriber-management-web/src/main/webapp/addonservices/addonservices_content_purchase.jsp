@@ -345,7 +345,7 @@ try {
         },
 
         showChannels: function(packageName, appendCounterId, serviceOptionIndex, userIndex) {
-            var channelNames = $('#service-renderer #outputDataId' + appendCounterId).val();
+            var channelNames = parent.$('#service-renderer #outputDataId' + appendCounterId).val();
 			var url='<%=channelListURL.toString()%>&packageName='+packageName+'&counter=' + appendCounterId+'&previousChannel=' + channelNames+'&serviceOptionIndex='+serviceOptionIndex+'&userIndex='+userIndex;
             var popupWindowTitle='Select Channel';
             modalPopup(popupWindowTitle, url,700, 500,'listsPopup');
