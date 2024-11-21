@@ -62,7 +62,7 @@ public class RolloverPoliciesCacheModel implements CacheModel<RolloverPolicies>,
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(21);
+        StringBundler sb = new StringBundler(23);
         sb.append("{rolloverPolicyIndex=");
         sb.append(rolloverPolicyIndex);
         sb.append(", rolloverPolicyName=");
@@ -83,6 +83,8 @@ public class RolloverPoliciesCacheModel implements CacheModel<RolloverPolicies>,
         sb.append(maxBankLimit);
         sb.append(", validFor=");
         sb.append(validFor);
+        sb.append(", carryForwardAcrossCycles=");
+        sb.append(carryForwardAcrossCycles);
         sb.append("}");
         return sb.toString();
     }
@@ -116,6 +118,7 @@ public class RolloverPoliciesCacheModel implements CacheModel<RolloverPolicies>,
         rolloverPoliciesImpl.setRolloverBank(rolloverBank);
         rolloverPoliciesImpl.setMaxBankLimit(maxBankLimit);
         rolloverPoliciesImpl.setValidFor(validFor);
+        rolloverPoliciesImpl.setCarryForwardAcrossCycles(carryForwardAcrossCycles);
         rolloverPoliciesImpl.resetOriginalValues();
         return rolloverPoliciesImpl;
     }
@@ -134,6 +137,7 @@ public class RolloverPoliciesCacheModel implements CacheModel<RolloverPolicies>,
         rolloverBank = objectInput.readLong();
         maxBankLimit = objectInput.readLong();
         validFor = objectInput.readLong();
+        carryForwardAcrossCycles = objectInput.readBoolean();
     }
 
 
@@ -164,6 +168,7 @@ public class RolloverPoliciesCacheModel implements CacheModel<RolloverPolicies>,
         objectOutput.writeLong(rolloverBank);
         objectOutput.writeLong(maxBankLimit);
         objectOutput.writeLong(validFor);
+        objectOutput.writeBoolean(carryForwardAcrossCycles);
     }
 
     public long rolloverPolicyIndex;
@@ -176,4 +181,5 @@ public class RolloverPoliciesCacheModel implements CacheModel<RolloverPolicies>,
     public long rolloverBank;
     public long maxBankLimit;
     public long validFor;
+    public boolean carryForwardAcrossCycles;
 }

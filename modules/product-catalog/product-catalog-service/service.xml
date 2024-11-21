@@ -750,6 +750,7 @@
 		<column name="rolloverBank" type="long" db-name="rolloverbank"></column>
 		<column name="maxBankLimit" type="long" db-name="maxbanklimit"></column>
 		<column name="validFor" type="long" db-name="validfor"></column>
+		<column name="carryForwardAcrossCycles" type="boolean" db-name="carryforwardacrosscycles"></column>
 		<finder name="RolloverPoliciesName" return-type="RolloverPolicies">
 			<finder-column name="rolloverPolicyName" />
 		</finder>

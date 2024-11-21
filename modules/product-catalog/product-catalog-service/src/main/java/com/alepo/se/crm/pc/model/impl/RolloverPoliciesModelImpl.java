@@ -74,7 +74,7 @@ public class RolloverPoliciesModelImpl extends BaseModelImpl<RolloverPolicies> i
     public static final Object[][] TABLE_COLUMNS = {{"rolloverpolicyindex", Types.BIGINT}, {"rolloverpolicyname", Types.VARCHAR},
             {"description", Types.VARCHAR}, {"bankcategory", Types.BIGINT}, {"rolloveramounttype", Types.INTEGER}, {"rolloveramount", Types.BIGINT},
             {"carryforwardrolloveramountinto", Types.INTEGER}, {"rolloverbank", Types.BIGINT}, {"maxbanklimit", Types.BIGINT},
-            {"validfor", Types.BIGINT}};
+            {"validfor", Types.BIGINT}, {"carryforwardacrosscycles", Types.BOOLEAN}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
@@ -88,8 +88,9 @@ public class RolloverPoliciesModelImpl extends BaseModelImpl<RolloverPolicies> i
         TABLE_COLUMNS_MAP.put("rolloverbank", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("maxbanklimit", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("validfor", Types.BIGINT);
+        TABLE_COLUMNS_MAP.put("carryforwardacrosscycles", Types.BOOLEAN);
     }
-    public static final String TABLE_SQL_CREATE = "create table rolloverpolicies (rolloverpolicyindex LONG not null primary key,rolloverpolicyname VARCHAR(75) null,description VARCHAR(75) null,bankcategory LONG,rolloveramounttype INTEGER,rolloveramount LONG,carryforwardrolloveramountinto INTEGER,rolloverbank LONG,maxbanklimit LONG,validfor LONG)";
+    public static final String TABLE_SQL_CREATE = "create table rolloverpolicies (rolloverpolicyindex LONG not null primary key,rolloverpolicyname VARCHAR(75) null,description VARCHAR(75) null,bankcategory LONG,rolloveramounttype INTEGER,rolloveramount LONG,carryforwardrolloveramountinto INTEGER,rolloverbank LONG,maxbanklimit LONG,validfor LONG,carryforwardacrosscycles BOOLEAN)";
     public static final String TABLE_SQL_DROP = "drop table rolloverpolicies";
     public static final String ORDER_BY_JPQL = " ORDER BY rolloverPolicies.rolloverPolicyIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY rolloverpolicies.rolloverpolicyindex ASC";
@@ -151,6 +152,7 @@ public class RolloverPoliciesModelImpl extends BaseModelImpl<RolloverPolicies> i
         model.setRolloverBank(soapModel.getRolloverBank());
         model.setMaxBankLimit(soapModel.getMaxBankLimit());
         model.setValidFor(soapModel.getValidFor());
+        model.setCarryForwardAcrossCycles(soapModel.isCarryForwardAcrossCycles());
         return model;
     }
 
@@ -318,6 +320,9 @@ public class RolloverPoliciesModelImpl extends BaseModelImpl<RolloverPolicies> i
         attributeSetterBiConsumers.put("maxBankLimit", (BiConsumer<RolloverPolicies, Long>) RolloverPolicies::setMaxBankLimit);
         attributeGetterFunctions.put("validFor", RolloverPolicies::getValidFor);
         attributeSetterBiConsumers.put("validFor", (BiConsumer<RolloverPolicies, Long>) RolloverPolicies::setValidFor);
+        attributeGetterFunctions.put("carryForwardAcrossCycles", RolloverPolicies::getCarryForwardAcrossCycles);
+        attributeSetterBiConsumers.put("carryForwardAcrossCycles",
+                (BiConsumer<RolloverPolicies, Boolean>) RolloverPolicies::setCarryForwardAcrossCycles);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
     }
@@ -538,6 +543,33 @@ public class RolloverPoliciesModelImpl extends BaseModelImpl<RolloverPolicies> i
     }
 
 
+    @JSON
+    @Override
+    public boolean getCarryForwardAcrossCycles()
+    {
+        return _carryForwardAcrossCycles;
+    }
+
+
+    @JSON
+    @Override
+    public boolean isCarryForwardAcrossCycles()
+    {
+        return _carryForwardAcrossCycles;
+    }
+
+
+    @Override
+    public void setCarryForwardAcrossCycles(boolean carryForwardAcrossCycles)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _carryForwardAcrossCycles = carryForwardAcrossCycles;
+    }
+
+
     public long getColumnBitmask()
     {
         if (_columnBitmask > 0)
@@ -600,6 +632,7 @@ public class RolloverPoliciesModelImpl extends BaseModelImpl<RolloverPolicies> i
         rolloverPoliciesImpl.setRolloverBank(getRolloverBank());
         rolloverPoliciesImpl.setMaxBankLimit(getMaxBankLimit());
         rolloverPoliciesImpl.setValidFor(getValidFor());
+        rolloverPoliciesImpl.setCarryForwardAcrossCycles(isCarryForwardAcrossCycles());
         rolloverPoliciesImpl.resetOriginalValues();
         return rolloverPoliciesImpl;
     }
@@ -709,6 +742,7 @@ public class RolloverPoliciesModelImpl extends BaseModelImpl<RolloverPolicies> i
         rolloverPoliciesCacheModel.rolloverBank = getRolloverBank();
         rolloverPoliciesCacheModel.maxBankLimit = getMaxBankLimit();
         rolloverPoliciesCacheModel.validFor = getValidFor();
+        rolloverPoliciesCacheModel.carryForwardAcrossCycles = isCarryForwardAcrossCycles();
         return rolloverPoliciesCacheModel;
     }
 
@@ -775,6 +809,7 @@ public class RolloverPoliciesModelImpl extends BaseModelImpl<RolloverPolicies> i
     private long _rolloverBank;
     private long _maxBankLimit;
     private long _validFor;
+    private boolean _carryForwardAcrossCycles;
 
 
     public <T> T getColumnValue(String columnName)
@@ -816,6 +851,7 @@ public class RolloverPoliciesModelImpl extends BaseModelImpl<RolloverPolicies> i
         _columnOriginalValues.put("rolloverbank", _rolloverBank);
         _columnOriginalValues.put("maxbanklimit", _maxBankLimit);
         _columnOriginalValues.put("validfor", _validFor);
+        _columnOriginalValues.put("carryforwardacrosscycles", _carryForwardAcrossCycles);
     }
 
     private static final Map<String, String> _attributeNames;
@@ -831,6 +867,7 @@ public class RolloverPoliciesModelImpl extends BaseModelImpl<RolloverPolicies> i
         attributeNames.put("rolloverbank", "rolloverBank");
         attributeNames.put("maxbanklimit", "maxBankLimit");
         attributeNames.put("validfor", "validFor");
+        attributeNames.put("carryforwardacrosscycles", "carryForwardAcrossCycles");
         _attributeNames = Collections.unmodifiableMap(attributeNames);
     }
     private transient Map<String, Object> _columnOriginalValues;
@@ -855,6 +892,7 @@ public class RolloverPoliciesModelImpl extends BaseModelImpl<RolloverPolicies> i
         columnBitmasks.put("rolloverbank", 128L);
         columnBitmasks.put("maxbanklimit", 256L);
         columnBitmasks.put("validfor", 512L);
+        columnBitmasks.put("carryforwardacrosscycles", 1024L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

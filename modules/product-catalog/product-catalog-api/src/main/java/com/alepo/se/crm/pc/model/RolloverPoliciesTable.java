@@ -42,6 +42,8 @@ public class RolloverPoliciesTable extends BaseTable<RolloverPoliciesTable>
     public final Column<RolloverPoliciesTable, Long> rolloverBank = createColumn("rolloverbank", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<RolloverPoliciesTable, Long> maxBankLimit = createColumn("maxbanklimit", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<RolloverPoliciesTable, Long> validFor = createColumn("validfor", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
+    public final Column<RolloverPoliciesTable, Boolean> carryForwardAcrossCycles = createColumn("carryforwardacrosscycles", Boolean.class,
+            Types.BOOLEAN, Column.FLAG_DEFAULT);
 
 
     private RolloverPoliciesTable()
