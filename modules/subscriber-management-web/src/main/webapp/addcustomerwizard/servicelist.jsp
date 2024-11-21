@@ -529,7 +529,7 @@
                             }
                             for (; ppIndex < parameters.length; ppIndex++)
                             {
-                        %>	<input type="hidden" name="<%=serviceName%>_parameters" value="<%=parameters[ppIndex]%>"><%
+                        %>	<%
                             Map<ServicesTransactions,ServiceOptions> compulsoryServiceOptionmap=(Map)session.getAttribute("compulsoryServiceOptionmap");
                             String[] keyValueParam = parameters[ppIndex].split(";");
                             Map<String, String> keyValueMap = new HashMap<String, String>();
@@ -607,7 +607,7 @@
                             }
 
                         %>
-                        <input type="hidden" name="service_<%=serviceName%>" value="<%=paramMap.get("serviceOptionName")%>">
+                        
                         <%
                             for (; pIndex < parameters.length; pIndex++)
                             {
@@ -1215,12 +1215,12 @@
                                     pIndex=1;
                                 }
                             %>
-                            <input type="hidden" name="service_<%=serviceName%>" value="<%=paramMap.get("serviceOptionName")%>">
+                            
                             <%
                                 Map<ServicesTransactions,ServiceOptions> compulsoryServiceOptionmap=(Map)session.getAttribute("compulsoryServiceOptionmap");
                                 for (; pIndex < parameters.length; pIndex++)
                                 {
-                            %>	<input type="hidden" name="<%=serviceName%>_parameters" value="<%=parameters[pIndex]%>"><%
+                            %>	<%
                             //logger.info("parameters[pIndex] is========"+parameters[pIndex].toString());
                             String[] keyValueParam = parameters[pIndex].split(";");
                             Map<String, String> keyValueMap = new HashMap<String, String>();
@@ -1606,7 +1606,7 @@
             if(parameterBuilder.length() > 0)
             {
         %>
-        <input type="hidden" name="<%=serviceName%>_parameters" value="<%=parameterBuilder.toString()%>">
+        
         <%
                     parameterBuilder.setLength(0);
                 }

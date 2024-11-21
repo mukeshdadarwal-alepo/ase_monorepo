@@ -385,7 +385,10 @@
 	bankAdjustURL.setWindowState(LiferayWindowState.POP_UP);
 
 	// Change End of Period (EOP) URL
-	PortletURL changeEOP_URL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	
+	String pNameChangePlanEOP = "changeproducteop_WAR_subscribermanagement";
+	long plidChangePlanEOP = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, pNameChangePlanEOP);
+	PortletURL changeEOP_URL = PortletURLFactoryUtil.create(request, pNameChangePlanEOP, plidChangePlanEOP, PortletRequest.RENDER_PHASE);
 	changeEOP_URL.setParameter("mvcPath", "/changeproductendofperiod/changeproductendofperiod_form.jsp");
 	changeEOP_URL.setParameter("userIndex", String.valueOf(subscriberIndex));
 	changeEOP_URL.setParameter("productIndex", String.valueOf(productIndex));

@@ -936,6 +936,45 @@
         </security-role-ref>
     </portlet>
     <portlet>
+        <portlet-name>changeproducteop</portlet-name>
+        <display-name>Change Product EOP</display-name>
+        <portlet-class>com.alepo.se.crm.subscriber.web.SubscriberAction</portlet-class>
+        <init-param>
+            <name>template-path</name>
+            <value>/</value>
+        </init-param>
+        <init-param>
+            <name>view-template</name>
+            <value>/changeproductendofperiod/changeproductendofperiod_form.jsp</value>
+        </init-param>
+        <init-param>
+            <name>config-template</name>
+            <value>/fieldpermission/fieldpermission_list.jsp</value>
+        </init-param>
+        <expiration-cache>0</expiration-cache>
+        <supports>
+            <mime-type>text/html</mime-type>
+        </supports>
+        <resource-bundle>content.Language</resource-bundle>
+        <portlet-info>
+            <title>Change Product EOP</title>
+            <short-title>Change Product EOP</short-title>
+            <keywords>Change Product EOP</keywords>
+        </portlet-info>
+        <security-role-ref>
+            <role-name>administrator</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>guest</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>power-user</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>user</role-name>
+        </security-role-ref>
+    </portlet>
+    <portlet>
         <portlet-name>addonservices</portlet-name>
         <display-name>addonservices</display-name>
         <portlet-class>com.alepo.se.crm.subscriber.web.ServiceListAction</portlet-class>
