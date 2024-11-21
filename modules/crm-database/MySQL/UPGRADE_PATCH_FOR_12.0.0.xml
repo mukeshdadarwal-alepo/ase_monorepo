@@ -2712,4 +2712,22 @@
     <changeSet author='ruhi.sharma' id='18Nov2024_14:45:00_tag'>
         <tagDatabase tag='12.3.3_18Nov2024_14:45:00' />
     </changeSet>
+	<changeSet author='shubham.mahajan' id='21Nov2024_12:20:00'>
+        <comment>SER-12127 : Corrected column name in dependency check query - TieredTariffPolicyDependentCheckWIthCUG</comment>
+        <sql>
+            <![CDATA[
+                UPDATE sqlquery SET SQLQUERY = 'SELECT CUGID FROM CUG WHERE CUGID = \'[name]\'' WHERE QUERYID = 'TieredTariffPolicyDependentCheckWIthCUG';
+            ]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                    UPDATE sqlquery SET SQLQUERY = 'SELECT CUGID FROM CUG WHERE name = \'[name]\'' WHERE QUERYID = 'TieredTariffPolicyDependentCheckWIthCUG';
+                ]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='21Nov2024_12:20:00_tag'>
+        <tagDatabase tag='12.3.3_21Nov2024_12:20:00' />
+    </changeSet>
 </databaseChangeLog>
