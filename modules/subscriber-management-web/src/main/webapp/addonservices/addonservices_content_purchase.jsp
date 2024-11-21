@@ -39,7 +39,6 @@ try {
     if (oldServiceOptionIndex>0) {
         oldServiceOptionName = ServiceOptionsLocalServiceUtil.getServiceOptions((long) oldServiceOptionIndex).getServiceOptionName();
         existingEOPRequestMessage=existingEOPRequestMessage.replace("[{0}]",oldServiceOptionName);
-        logger.info("existingmessage.."+existingEOPRequestMessage);
     }
 } catch (Exception e) {
     logger.error("An error occurred while fetching the existing scheduled service EOP cancellation details for subscriber ID " + subscriberId + " and subscriber index " + subscriberIndex + ".", e);
