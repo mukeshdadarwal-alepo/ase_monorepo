@@ -1220,7 +1220,7 @@
                                 Map<ServicesTransactions,ServiceOptions> compulsoryServiceOptionmap=(Map)session.getAttribute("compulsoryServiceOptionmap");
                                 for (; pIndex < parameters.length; pIndex++)
                                 {
-                            %>	<input type="hidden" name="<%=serviceName%>_parameters" value="<%=parameters[pIndex]%>"><%
+                            %>	<%
                             //logger.info("parameters[pIndex] is========"+parameters[pIndex].toString());
                             String[] keyValueParam = parameters[pIndex].split(";");
                             Map<String, String> keyValueMap = new HashMap<String, String>();
