@@ -8,7 +8,9 @@ import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+
 import java.time.LocalDateTime;
+
 import org.osgi.service.component.annotations.Component;
 
 
@@ -48,24 +50,16 @@ public class TokenValidatorProcessor extends RequestProcessorAbstract
     {
         DelegateResponse response = new DelegateResponse();
         response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_SUCCESS);
-        try
+        // Only process requests from WSRC subsystem
+        if (!ctx.getSource().equalsIgnoreCase(StringPoolExt.WSRC_SUBSYSTEM) && !ctx.getSource().equalsIgnoreCase(StringPoolExt.SOURCE_WSRC))
         {
-            // Only process requests from WSRC subsystem
-            if (!ctx.getSource().equalsIgnoreCase(StringPoolExt.WSRC_SUBSYSTEM) && !ctx.getSource().equalsIgnoreCase(StringPoolExt.SOURCE_WSRC))
-            {
-                return response;
-            }
-            // Verify both email and token are present in the request
-            if (ctx.containsKey("email") && ctx.containsKey("token"))
-            {
-                validateTokenAndEmail(ctx, response);
-                return response;
-            }
+            return response;
         }
-        catch (Exception e)
+        // Verify both email and token are present in the request
+        if (ctx.containsKey("email") && ctx.containsKey("token"))
         {
-            logger_.error("Error in email verification: " + e.getMessage(), e);
-            setFailureResponse(response, ctx);
+            validateTokenAndEmail(ctx, response);
+            return response;
         }
         return response;
     }
@@ -102,11 +96,11 @@ public class TokenValidatorProcessor extends RequestProcessorAbstract
                 setFailureResponse(response, ctx);
                 return;
             }
-            logger_.info("Email verification successful for: " + providedEmail);
+            logger_.debug("Email verification successful for: " + providedEmail);
         }
         catch (Exception e)
         {
-            logger_.error("Token validation failed: " + e.getMessage(), e);
+            logger_.error("Token validation failed: " + e.getMessage());
             setFailureResponse(response, ctx);
         }
     }
