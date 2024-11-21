@@ -50,6 +50,7 @@ public class RolloverPoliciesWrapper extends BaseModelWrapper<RolloverPolicies> 
         attributes.put("rolloverBank", getRolloverBank());
         attributes.put("maxBankLimit", getMaxBankLimit());
         attributes.put("validFor", getValidFor());
+        attributes.put("carryForwardAcrossCycles", isCarryForwardAcrossCycles());
         return attributes;
     }
 
@@ -107,6 +108,11 @@ public class RolloverPoliciesWrapper extends BaseModelWrapper<RolloverPolicies> 
         {
             setValidFor(validFor);
         }
+        Boolean carryForwardAcrossCycles = (Boolean) attributes.get("carryForwardAcrossCycles");
+        if (carryForwardAcrossCycles != null)
+        {
+            setCarryForwardAcrossCycles(carryForwardAcrossCycles);
+        }
     }
 
 
@@ -119,6 +125,18 @@ public class RolloverPoliciesWrapper extends BaseModelWrapper<RolloverPolicies> 
     public long getBankCategory()
     {
         return model.getBankCategory();
+    }
+
+
+    /**
+     * Returns the carry forward across cycles of this rollover policies.
+     *
+     * @return the carry forward across cycles of this rollover policies
+     */
+    @Override
+    public boolean getCarryForwardAcrossCycles()
+    {
+        return model.getCarryForwardAcrossCycles();
     }
 
 
@@ -242,6 +260,19 @@ public class RolloverPoliciesWrapper extends BaseModelWrapper<RolloverPolicies> 
     }
 
 
+    /**
+     * Returns <code>true</code> if this rollover policies is carry forward across cycles.
+     *
+     * @return <code>true</code> if this rollover policies is carry forward across cycles;
+     *         <code>false</code> otherwise
+     */
+    @Override
+    public boolean isCarryForwardAcrossCycles()
+    {
+        return model.isCarryForwardAcrossCycles();
+    }
+
+
     @Override
     public void persist()
     {
@@ -258,6 +289,19 @@ public class RolloverPoliciesWrapper extends BaseModelWrapper<RolloverPolicies> 
     public void setBankCategory(long bankCategory)
     {
         model.setBankCategory(bankCategory);
+    }
+
+
+    /**
+     * Sets whether this rollover policies is carry forward across cycles.
+     *
+     * @param carryForwardAcrossCycles the carry forward across cycles of this rollover
+     *            policies
+     */
+    @Override
+    public void setCarryForwardAcrossCycles(boolean carryForwardAcrossCycles)
+    {
+        model.setCarryForwardAcrossCycles(carryForwardAcrossCycles);
     }
 
 

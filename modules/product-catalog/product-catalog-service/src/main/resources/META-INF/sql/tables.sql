@@ -427,7 +427,8 @@ create table rolloverpolicies (
 	carryforwardrolloveramountinto INTEGER,
 	rolloverbank LONG,
 	maxbanklimit LONG,
-	validfor LONG
+	validfor LONG,
+	carryforwardacrosscycles BOOLEAN
 );
 
 create table serviceOptionContractFees (

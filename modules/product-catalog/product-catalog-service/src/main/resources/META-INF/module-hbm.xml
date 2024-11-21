@@ -461,6 +461,7 @@
 		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="rolloverbank" name="rolloverBank" type="com.liferay.portal.dao.orm.hibernate.LongType" />
 		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="maxbanklimit" name="maxBankLimit" type="com.liferay.portal.dao.orm.hibernate.LongType" />
 		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="validfor" name="validFor" type="com.liferay.portal.dao.orm.hibernate.LongType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="carryforwardacrosscycles" name="carryForwardAcrossCycles" type="com.liferay.portal.dao.orm.hibernate.BooleanType" />
 	</class>
 	<class name="com.alepo.se.crm.pc.model.impl.ServiceAllowanceImpl" table="ServiceAllowances">
 		<id access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="ServiceAllowanceIndex" type="long">

@@ -249,6 +249,13 @@ public class RolloverPoliciesLocalServiceWrapper implements RolloverPoliciesLoca
     }
 
 
+    /**
+     * Retrieves a RolloverPolicies object based on the name provided.
+     *
+     * @param name The name of the rollover policy to retrieve.
+     * @return The RolloverPolicies object corresponding to the provided name, or null if
+     *         no such policy exists. @AIGeneratedComment.
+     */
     @Override
     public com.alepo.se.crm.pc.model.RolloverPolicies findByRolloverPoliciesName(String name)
     {

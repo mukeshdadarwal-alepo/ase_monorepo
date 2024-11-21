@@ -369,6 +369,7 @@
 		<field name="rolloverBank" type="long" />
 		<field name="maxBankLimit" type="long" />
 		<field name="validFor" type="long" />
+		<field name="carryForwardAcrossCycles" type="boolean" />
 	</model>
 	<model name="com.alepo.se.crm.pc.model.ServiceAllowance">
 		<field name="ServiceAllowanceIndex" type="long" />
