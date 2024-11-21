@@ -7,6 +7,7 @@ import com.alepo.se.crm.provisioning.exception.NoSuchProvisioningTargetsExceptio
 import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
 import com.alepo.se.crm.provisioning.service.ProvisioningTargetsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
+import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
@@ -90,11 +91,11 @@ public class EsimActivationProcessor extends RequestProcessorAbstract
         DelegateResponse response = getNewResponseObject();
         String configParameters = getConfigurationParamName();
         try
-        {
+        {            
             boolean isEsimLoggingEnable = GetterUtil.getBoolean(ConfUtil.getInstance().getKeyFromValue("admin", "esim", "enableEsimApisLogging"),
                     false);
             String apiURL = StringPool.BLANK;
-            provisioningTarget = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets("smdpServer");
+            provisioningTarget = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets(StringPoolExt.SMDP_SERVER);
             smdpServerURL = provisioningTarget.getWebServiceEndPoint();
             if (configParameters.equalsIgnoreCase("downloadorder"))
             {
