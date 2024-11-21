@@ -2698,18 +2698,36 @@
         <comment>SER-12116 : As an admin, I want to control whether rollover bank gets carried forward to subsequent billing cycles, So that I can prevent unlimited accumulation of data in the rollover bank based on business requirements.</comment>
         <sql>
             <![CDATA[
-                alter table rolloverpolicies add column carryforwardrolloverbank tinyint(1) default 1 after validfor;
+                alter table rolloverpolicies add column carryforwardacrosscycles tinyint(1) default 1 after validfor;
             ]]>
         </sql>
         <rollback>
             <sql>
                 <![CDATA[
-                    alter table rolloverpolicies drop column carryforwardrolloverbank;
+                    alter table rolloverpolicies drop column carryforwardacrosscycles;
                 ]]>
             </sql>
         </rollback>
     </changeSet>
     <changeSet author='ruhi.sharma' id='18Nov2024_14:45:00_tag'>
         <tagDatabase tag='12.3.3_18Nov2024_14:45:00' />
+    </changeSet>
+	<changeSet author='shubham.mahajan' id='21Nov2024_12:20:00'>
+        <comment>SER-12127 : Corrected column name in dependency check query - TieredTariffPolicyDependentCheckWIthCUG</comment>
+        <sql>
+            <![CDATA[
+                UPDATE sqlquery SET SQLQUERY = 'SELECT CUGID FROM CUG WHERE CUGID = \'[name]\'' WHERE QUERYID = 'TieredTariffPolicyDependentCheckWIthCUG';
+            ]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                    UPDATE sqlquery SET SQLQUERY = 'SELECT CUGID FROM CUG WHERE name = \'[name]\'' WHERE QUERYID = 'TieredTariffPolicyDependentCheckWIthCUG';
+                ]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='21Nov2024_12:20:00_tag'>
+        <tagDatabase tag='12.3.3_21Nov2024_12:20:00' />
     </changeSet>
 </databaseChangeLog>
