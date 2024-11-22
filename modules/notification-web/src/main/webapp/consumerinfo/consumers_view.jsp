@@ -33,7 +33,7 @@
 	}
 	function onSuccessExecute(data){
 		
-		$.blockUI({ message: '<h3><img src="/o/alepo-theme/images/ase/wait30trans.gif" /> Reloading, Please wait...</h3>' });
+		$.blockUI({ message: '<h3><i class="fa fa-spinner fa-spin"></i> Reloading, Please wait...</h3>' });
 		setTimeout(function(){location.reload()},1000);
 	}
 </script>
