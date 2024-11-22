@@ -1,4 +1,5 @@
 <jsp:directive.include file="../init.jsp"/>
+<%@page import="com.liferay.portal.kernel.language.LanguageUtil"%>
 <%
 	String strutsPath = "/ase/provisioningtargets_action";
 	portlet:actionURL.setParameter("struts_action", strutsPath);
@@ -10,6 +11,7 @@
 	long tempParameterIndex = ProvisioningTargetParametersLocalServiceUtil.getMaxTargetParameterIndex();
 	Long provisioningTargetIndex = GetterUtil.getLong(request.getParameter("recId"), 0);
 	ProvisioningTargets provisioningTargets = ProvisioningTargetsLocalServiceUtil.createProvisioningTargets(0L);
+	String parameterDelete=LanguageUtil.get(locale, "DELETE_PARAMETER");
 	if(provisioningTargetIndex == 0L)
 	{
 	    portlet:actionURL.setParameter("CMD", "addProvisioningTarget");
@@ -31,7 +33,9 @@
 									"<input type='text' name='parameterdescription' value='"+parameters.getParameterDescription()+"'/>" +
 		    					"</td>" +
 								"<td align='center'>" +
-		    						"<input type='button' onclick='deleteParameterRow("+parameters.getTargetParameterIndex()+");' value='Delete Parameter' class='cancel-button'>" +
+									"<button type='button' onclick='deleteParameterRow(" + parameters.getTargetParameterIndex() + ");' class='cancel-button'>" +
+										"<i class='fa-regular fa-trash-can btn-outline-icon'></i>"+parameterDelete+
+									  "</button>" +
 								"</td>" +
 							"</tr>";
 		}
@@ -48,13 +52,14 @@
 		var rowTemplate = "<tr class='new' id='" + rowId + "'> " +
 							" <td align='center'> " +
 								" <input type='hidden' name='targetparameterindex' value='" + rowNumber + "'/> " +
-								" <input type='text' name='targetparametername' class='noRepeatValue'/> " +
+								" <input type='text' name='targetparametername' class='noRepeatValue form-control'/> " +
 							" </td> " +
 							" <td align='center'> " +
-								" <input type='text' name='parameterdescription'/> " +
+								" <input type='text' name='parameterdescription' class='form-control'/> " +
 							" </td> " +
 							" <td align='center'> " +
-								" <input type='button' onclick='deleteParameterRow("+rowNumber+");' value='Delete Parameter Row' class='cancel-button btn btn-outline-secondary'/> " +
+								" <button type='button' onclick='deleteParameterRow(" + rowNumber + ");' class='cancel-button btn btn-outline-secondary btn-outline-danger valid'>" + "<i class='fa-regular fa-trash-can btn-outline-icon'></i><liferay-ui:message key='DELETE_PARAMETER_ROW'/>" +
+                               "</button> " +
 							" </td> " +
 						"</tr>";
 		$("#targetParameterTableBody").append(rowTemplate);
@@ -131,18 +136,23 @@
 	    $('.manualCheck').remove();
 	    $('[name=targetparametername]').each(function() {
 	        if ($(this).val() == "") {
-	            $(this).after('<label generated="true" class="error manualCheck" style="display: inline;"><br>Field is required.</label>');
+	            $(this).after('<label generated="true" class="error manualCheck" style="display: inline;"><br>This field is required.</label>');
 	            returnVal = false;
 	        }
 	    });
 	    return returnVal;
 	}
 </script>
+<style>
+ #targetParameterTable{
+ border-bottom: 1px solid #111 !important;
+ }
+</style>
 <alepo-core:div class="card">
 	<alepo-core:div class="card-body">
 	    <form id="target-system-fm" name="<portlet:namespace/>fm" action="${actionURL}" method="POST">
 	    <h4 class="alepo-card-header generic-text-color"><alepo-core:message key="TARGET_SYSTEM" /></h4>
-	    <alepo-core:div class="row px-4 taglib-search-iterator">
+	    <alepo-core:div class="row px-4 pt-3 taglib-search-iterator">
 		   
 			    <alepo-core:div class="col-md-6 pb-2">
 			        <alepo-core:div class="row" dependson="provisioningTargetName">
@@ -212,11 +222,21 @@
 			    <alepo-core:div class="col-md-6 pb-2">
 			        <alepo-core:div class="row" dependson="dateFormat">
 			            <label>
-			                <alepo-core:message key="p_dateFormat" /><liferay-ui:icon-help message="dateFormat-help" />
+			            	<liferay-ui:icon-help message="dateFormat-help" />
+			                <alepo-core:message key="p_dateFormat" />
 			            </label>
 			        </alepo-core:div>
 			        <alepo-core:div class="row" dependson="dateFormat">
 			            <alepo-core:input type="text" id="dateFormat" size="20" maxlength="20" name="dateFormat" value="${provisioningTargets.dateFormat}" />
+			        </alepo-core:div>
+			    </alepo-core:div>
+			    
+			    <alepo-core:div class="col-md-6 pb-2" dependson="basicauth">
+			        <alepo-core:div class="row" dependson="basicauth">
+			        	<alepo-core:check checked="${provisioningTargets.basicAuth eq true}" name="basicauth" />
+			            <label>
+			                <alepo-core:message key="p_basicauth" />
+			            </label>
 			        </alepo-core:div>
 			    </alepo-core:div>
 			    
@@ -249,7 +269,7 @@
 			                    <alepo-core:message key="TARGET_SYSTEM_PARAMETER" /></label>
 			                </legend>
 			                <alepo-core:div>
-			                    <input type="button" onclick="addParameterRow();" value="Add" class="add-button float-right">
+								<button type="button" onclick="addParameterRow();" class="add-button float-right"><i class="fa-solid fa-plus btn-icon"></i> <alepo-core:message key='ADD' /></button>
 			                </alepo-core:div>
 			                <br>
 			                <table border="1" id="targetParameterTable">
@@ -278,13 +298,14 @@
 			   </alepo-core:div> 
 			   
 		    	
-				   		 <alepo-core:div class="actions alepo-card-footer p-3 mx-2">
+				   		 <alepo-core:div class="actions alepo-card-footer mx-2">
 				                <% if (provisioningTargetIndex == 0L) { %>
-				                    <alepo-core:submit id="save-button" languageKey="SAVE" onclick="return validate();" dependson="save" />
+				                    <alepo-core:submit id="save-button" languageKey="SAVE" onclick="return validate();" dependson="save" iconClass="fa-solid fa-floppy-disk btn-icon" />
 				                <% } else { %>
-				                    <alepo-core:submit id="save-button" languageKey="UPDATE" onclick="return validate();" dependson="update" />
+				                    <alepo-core:submit id="save-button" languageKey="UPDATE" onclick="return validate();" dependson="update" iconClass="fa-solid fa-floppy-disk btn-icon" />
 				                <% } %>
-				                <input class="cancel-button" type="button" value="<alepo-core:message key="CANCEL" />" onClick="location.href='<%=renderURL.toString()%>'">
+				                <button class="cancel-button" type="button" onClick="location.href='<%=renderURL.toString()%>'"><i class="fa-solid fa-xmark btn-outline-icon"></i><alepo-core:message key="CANCEL"/>
+								</button>
 				   		</alepo-core:div>
 		   		
 			

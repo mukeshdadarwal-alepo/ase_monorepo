@@ -33,9 +33,10 @@
 	entityClass="<%=ProvisioningTargets.class.getName()%>" 		
 	addVisible="true" 
 	aaSorting="[[ 3, 'asc' ]]"
-	hidddenColumnsIndex="1,8"
+	hiddenColumnsIndex="1,8"
 	deleteKeyColumnIndex="1"
-	addMvcPath="/provisioningtargets/provisioningtargets_form.jsp">
+	addMvcPath="/provisioningtargets/provisioningtargets_form.jsp"
+	addUpdateWithPopup="false">
 	<fnrender columnIndex="2"> 
 		return '<a href="<%=addURL.toString()%>&recId='+row['provisioningTargetIndex']+'">'+row['provisioningTargetName']+'</a>';
 	</fnrender>
