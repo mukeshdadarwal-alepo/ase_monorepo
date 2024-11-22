@@ -61,11 +61,11 @@ public final class UIHelper
     //
     private static final List<String> EXCLUDED_METHODS = Arrays.asList("getAttributeGetterFunctions", "getAttributeSetterBiConsumers",
             "getModelAttributes", "getModelClass", "getModelClassName", "getExpandoBridge", "getModelAttributes", "getPrimaryKeyObj", "getClass",
-            "getColumnOriginalValue", "getColumnValue", "getEnc");
+            "getColumnOriginalValue", "getColumnValue", "getEnc", "getColumnBitmask");
     //
     private static final List<String> EXCLUDED_SETTER_METHODS = Arrays.asList("setAttributeGetterFunctions", "setAttributeSetterBiConsumers",
             "setModelAttributes", "setModelClass", "setModelClassName", "setExpandoBridge", "setPrimaryKeyObj", "setClass", "setColumnOriginalValue",
-            "setColumnValue", "setEnc");
+            "setColumnValue", "setEnc", "setColumnBitmask");
 
 
     /**
