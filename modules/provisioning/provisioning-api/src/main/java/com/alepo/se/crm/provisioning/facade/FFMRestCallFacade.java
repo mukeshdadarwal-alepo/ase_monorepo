@@ -1,13 +1,10 @@
-/**
- * 
- */
 package com.alepo.se.crm.provisioning.facade;
 
 import com.alepo.crm.provisioning.rest.client.AlepoRESTClient;
-import com.alepo.crm.provisioning.rest.client.AlepoRestClientFactory;
 import com.alepo.crm.provisioning.rest.client.RestResponse;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.crm.provisioning.exception.NoSuchProvisioningTargetsException;
+import com.alepo.se.crm.provisioning.helper.ProvisioningHelper;
 import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
 import com.alepo.se.crm.provisioning.service.ProvisioningTargetsLocalServiceUtil;
 import com.alepo.se.utils.constants.BasicErrorCodes;
@@ -28,9 +25,16 @@ import org.apache.log4j.MDC;
 
 
 /**
- * The class ExternalRestCall calls an external API method facade and interact with
- * multiple interfaces and/or components.
- * 
+ * Provides a facade for making RESTful calls to an external FFM system.
+ *
+ * This class abstracts the complexity of interfacing with the FFM system by providing a
+ * simplified API for making REST calls and handling responses. It is designed to be used
+ * by other components requiring communication with the FFM system without needing to know
+ * the intricate details of the underlying RESTful service calls.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class FFMRestCallFacade
 {
@@ -43,9 +47,17 @@ public class FFMRestCallFacade
 
 
     /**
-     * 
-     * @param configurationString
-     * @throws AlepoCustomException
+     * Initializes a new instance of the FFMRestCallFacade with the given configuration.
+     * This constructor takes a configuration string which typically contains information
+     * necessary for setting up the facade, such as service endpoints and credentials. It
+     * may throw an exception if the configuration string is invalid or if there are
+     * issues initializing the facade with the provided configuration.
+     *
+     * @param configurationString The configuration string used to set up the facade.
+     * @throws AlepoCustomException If the configuration string is invalid or there are
+     *             initialization issues.
+     *
+     * @AIGeneratedComment.
      */
     public FFMRestCallFacade(String configurationString) throws AlepoCustomException
     {
@@ -55,9 +67,7 @@ public class FFMRestCallFacade
             jsonParameters = obj.getString("jsonParameters");
             String authType = GetterUtil.getString(obj.getString("authType"), "auth2");
             provisioningTarget = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets(obj.getString("externalSystem"));
-            alepoRest = AlepoRestClientFactory.getInstance().getClient(provisioningTarget.getWebServiceEndPointUser(),
-                    provisioningTarget.getWebServiceEndPointPassword(), provisioningTarget.getProvisioningTargetName(),
-                    GetterUtil.getString(authType, "auth2"));
+            alepoRest = ProvisioningHelper.getProvisioningRestClient(provisioningTarget);
         }
         catch (JSONException | NoSuchProvisioningTargetsException | SystemException ex)
         {
@@ -67,11 +77,18 @@ public class FFMRestCallFacade
 
 
     /**
-     * Calls FFM JOB which is available in context.
-     * 
-     * @param ctx
-     * @return
-     * @throws AlepoCustomException
+     * Processes the incoming request within the delegate's context and returns a
+     * response. This method is the entry point for handling requests by the delegate,
+     * encapsulating the core business logic for request processing and error handling. It
+     * throws a custom exception if the processing fails due to system or business logic
+     * issues.
+     *
+     * @param ctx The delegate context containing all necessary information for request
+     *            processing.
+     * @return The response object encapsulating the result of the request processing.
+     * @throws AlepoCustomException If there is any issue in processing the request.
+     *
+     * @AIGeneratedComment.
      */
     public DelegateResponse processRequest(DelegateContext ctx) throws AlepoCustomException
     {
@@ -112,12 +129,16 @@ public class FFMRestCallFacade
 
 
     /**
-     * Returns the JSON Object.This method generates a JSON object from context key key
-     * value. pipeline has a configuration key jsonParameters , semicolon separated values
-     * of this key are the part of JSON object.
+     * Parses a JSON string into a JSONObject within the context of the current delegate
+     * execution. This method is intended to be used internally for handling JSON
+     * parameter strings that are passed to the delegate, ensuring that they are properly
+     * converted into a JSONObject for further processing.
      *
-     * @param Delegate Context
-     * @throws SystemException
+     * @param ctx The delegate execution context, providing access to the current state.
+     * @param jsonParameters The JSON string that needs to be parsed into a JSONObject.
+     * @return A JSONObject representing the parsed JSON parameters.
+     *
+     * @AIGeneratedComment.
      */
     private JSONObject getJSONObject(DelegateContext ctx, String jsonParameters)
     {
@@ -144,7 +165,7 @@ public class FFMRestCallFacade
                 }
                 catch (JSONException e)
                 {
-                    e.printStackTrace();
+                    logger_.warn("Error occurred: " + e.getMessage());
                 }
             }
         }

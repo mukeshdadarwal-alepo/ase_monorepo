@@ -2,11 +2,13 @@ plugins {
     id 'pmd'
 	id 'checkstyle'
     id "org.sonarqube" version "3.4.0.2513"
+	id 'jacoco'
 }
 sonarqube {
     properties {
         property "sonar.sourceEncoding", "UTF-8"
-        property "sonar.exclusions", ["src/main/java/com/alepo/se/*/exception/**", "src/main/java/com/alepo/se/*/model/**", "src/main/java/com/alepo/se/*/service/**"]
+        property "sonar.exclusions", ["src/main/java/com/alepo/se/crm/*/exception/**", "src/main/java/com/alepo/se/crm/*/model/**", "src/main/java/com/alepo/se/crm/*/service/**"]
+		property "sonar.coverage.jacoco.xmlReportPaths", "${buildDir}/reports/jacoco/test/jacocoTestReport.xml"
     }
 }
 pmd {
@@ -52,6 +54,7 @@ dependencies {
 	compileOnly project(":modules:rating-charging:rating-charging-api")
 	compileOnly project(":modules:administrator:administrator-api")
 	compileOnly project(":modules:liferay-extension:liferay-extension-api")
+	compileOnly project(":modules:liferay-extension:keycloak-connect")
 	compileOnly project(":modules:inventory-management:inventory-management-api")
 	compileOnly project(":modules:billing:billing-api")
 	compileOnly project(":modules:reseller-management:reseller-management-api")
@@ -81,3 +84,11 @@ task copyArtifacts { project ->
 
         }
     }
+
+jacocoTestReport {
+    reports {
+        xml.enabled true
+        html.enabled true
+        csv.enabled false
+    }
+}	

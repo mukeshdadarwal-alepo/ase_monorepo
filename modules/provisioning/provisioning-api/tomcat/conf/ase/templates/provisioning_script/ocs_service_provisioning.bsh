@@ -1,0 +1,108 @@
+import com.alepo.se.workflow.handler.*;
+import org.apache.commons.lang.StringUtils;
+import java.util.Map.Entry;
+
+logger.info("==============================================================");
+logger.info("Provisioning Script");
+//added requestId for logging transactionId in log4j
+org.apache.log4j.MDC.put("RequestId",provisioningParam.get("transactionId"));
+logger.info("=============================================================="+provisioningParam.get("transactionId"));
+
+boolean hasSubscriptionIdentifier = false;
+def HOOK_OPERATION = "";
+def SERVICE_TRANSACTION_INDEX = "";
+def accountStatus="0";
+def SUBSCRIBERSTATE="";
+def SERVICESTATE="";
+logger.info("The operation is called for "+operationName);
+logger.info("arguments in provisioning script "+arguments);
+logger.info("arguments in provisioning script with provisioningParam "+provisioningParam);
+
+logger.info("ACCOUNTSTATUS:"+provisioningParam.get("SUBSCRIBERSTATE"));
+logger.info("SUBSCRIBERSTATE:"+provisioningParam.get("SUBSCRIBERSTATE"));
+logger.info("PROVISIONING_HOOK"+provisioningParam.get("PROVISIONING_HOOK"));
+
+DelegateContext ctx = new DelegateContext();
+ctx.getKeyparamMap().putAll(provisioningParam);
+SERVICE_TRANSACTION_INDEX = provisioningParam.get("serviceTransactionIndex");
+SERVICESTATE = provisioningParam.get("SERVICESTATE");
+SUBSCRIBERSTATE = provisioningParam.get("SUBSCRIBERSTATE");
+ctx.setValue("parentAccountId", provisioningParam.get("MBR_CORRELATION_ID"));
+ctx.setValue("subscriberId", provisioningParam.get("CRM_CORRELATION_INDEX"));
+ctx.setValue("subscriptionIndex", provisioningParam.get("EXTERNAL_SYSTEM_IDENTIFIER"));
+ctx.setValue("serviceTransactionIndex", SERVICE_TRANSACTION_INDEX);
+hasSubscriptionIdentifier = Boolean.valueOf(provisioningParam.get("hasSubscriptionIdentifier"));
+
+if(provisioningParam.get("PROVISIONING_HOOK").equalsIgnoreCase("Services.onRemoveCommand"))
+{
+	HOOK_OPERATION = "delete";
+}
+else if(provisioningParam.get("PROVISIONING_HOOK").equalsIgnoreCase("Services.onUpdateCommand"))
+{
+	HOOK_OPERATION = "update";
+}else{
+	HOOK_OPERATION = "add";
+}
+logger.info(":: "+provisioningParam.get("PROVISIONING_HOOK")+" ::"+HOOK_OPERATION);
+logger.info("Current State of Subscriber: " + SUBSCRIBERSTATE);
+if(SERVICESTATE.equalsIgnoreCase("-1") && !SUBSCRIBERSTATE.equalsIgnoreCase("NOT_STARTED"))
+{
+	response.setStatusCode(0);
+	response.setStatusMessage("Provisioning Skipped as service is in PENDING state");
+}
+else if(("blockSubscriberService".equalsIgnoreCase(operationName)) || ("unblockSubscriberService".equalsIgnoreCase(operationName)) || ("cancelNotActivatedService".equalsIgnoreCase(operationName)))
+{
+	response.setStatusCode(0);
+	response.setStatusMessage("Provisioning is skipped for " + operationName+ " service operation");
+}
+else
+{	
+	if(!hasSubscriptionIdentifier){
+			logger.fatal("=========================No Subscription Identifier in call, returning success ==========================");
+			response.setStatusCode(0);
+			response.setStatusMessage("Execution skipped, no subscription identifier");
+			
+	}else if("PAYMENTPENDING".equalsIgnoreCase(SUBSCRIBERSTATE)){
+		response.setStatusCode(0);
+		response.setStatusMessage("Provisioning is skipped as payment is pending");
+	}else{
+		ctx.setOperationCode("manageSubscription");
+		if(HOOK_OPERATION.equalsIgnoreCase("delete")){
+			ctx.setOperationCode("deleteSubscriptions");
+		}
+
+		DelegateResponse operationResponse = DelegateHandler.getInstance().process(ctx);
+		String subscriptionIndex = (String) operationResponse.getKeyparamMap().get("subscriptionIndex");
+		if (StringUtils.isNotBlank(subscriptionIndex))
+		{
+			if(!"deleteSubscriber".equalsIgnoreCase(operationName)){
+				DelegateContext bankMappingContext = new DelegateContext();
+				bankMappingContext.setOperationCode("mapAllowancesWithSubscription");
+				bankMappingContext.setValue("externalSystemName", "OCS");	
+				bankMappingContext.setValue("serviceTransactionIndex", SERVICE_TRANSACTION_INDEX);
+				bankMappingContext.setValue("subscriptionIndex", subscriptionIndex);
+				bankMappingContext.setValue("transactionId", provisioningParam.get("transactionId"));
+				DelegateResponse bankMappingResponse =DelegateHandler.getInstance().process(bankMappingContext);
+				if (bankMappingResponse.getStatusCode() == 0)
+				{
+					logger.info("Bankmapping response : Request processed successfully.");
+				}else{
+					logger.error("Bankmapping response error: "+ bankMappingResponse.printStatusInfo());
+				}
+			}
+			DelegateContext correlationContext = new DelegateContext();
+			correlationContext.setOperationCode("manageCorrelationId");
+			correlationContext.setValue("externalSystemName", "OCS");
+			correlationContext.setValue("command", HOOK_OPERATION);
+			correlationContext.setValue("serviceTransactionIndex", SERVICE_TRANSACTION_INDEX);
+			correlationContext.setValue("externalSystemId", subscriptionIndex);
+			correlationContext.setValue("transactionId", provisioningParam.get("transactionId"));
+			DelegateResponse correlationResponse =DelegateHandler.getInstance().process(correlationContext);
+			logger.info("correlation response : "+ correlationResponse.printStatusInfo());
+		}
+		System.out.println("Status=" + operationResponse.getStatusCode() + ", errorMessage=" + operationResponse.getStatusMessage());
+		response.setStatusCode(operationResponse.getStatusCode());
+		response.setStatusMessage(operationResponse.getStatusMessage());
+	}
+}	
+logger.info("==============================================================");

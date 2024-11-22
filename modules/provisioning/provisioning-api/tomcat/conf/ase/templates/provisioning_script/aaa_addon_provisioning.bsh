@@ -1,16 +1,12 @@
-import com.alepo.se.workflow.handler.DelegateContext;
-import com.alepo.se.workflow.handler.DelegateHandler;
-import com.alepo.se.workflow.handler.DelegateResponse;
-import org.apache.commons.lang.StringUtils;
-import com.liferay.portal.kernel.util.GetterUtil;
-import com.alepo.se.crm.subscriber.model.SubscriberDetail;
-import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
+import com.alepo.se.workflow.handler.*;
+import java.util.Map.Entry;
 
-logger.info("STC Module In provisioning script .....123" + provisioningParam);
-logger.info("STC Module In provisioning script .....targetServerUser"+targetServerUser + " targetServerPassword" + targetServerPassword);
-logger.info("==============================================================restFactory : "+restFactory);
+def aaaclient = restFactory.getClient(targetServerUser, targetServerPassword, "AAA");
+if(basicAuth)
+{
+	aaaclient = restFactory.getClient(targetServerUser, targetServerPassword, "AAA", "Basic");
+}
 
-def aaaclient = restFactory.getClient(targetServerUser, targetServerPassword,"AAA","Basic");
 def AAA_USER_ID="";
 def SERVICE_TRANSACTION_INDEX="";
 def SUBSCRIBERSTATE="";
@@ -28,7 +24,7 @@ logger.info("Provisioning Script");
 aaaclient.addAllParameter(provisioningParam);
 logger.info("The operation is called for "+operationName);
 
-SERVICE_TRANSACTION_INDEX = provisioningParam.get("SERVICE_TRANSACTION_INDEX");
+SERVICE_TRANSACTION_INDEX = provisioningParam.get("serviceTransactionIndex");
 SERVICESTATE = provisioningParam.get("SERVICESTATE");
 SUBSCRIBERSTATE=provisioningParam.get("SUBSCRIBERSTATE");
 AAA_USER_ID = provisioningParam.get("USERID");
@@ -41,7 +37,8 @@ if(provisioningParam.get("PROVISIONING_HOOK"))
 	HOOK_OPERATION = "add";
 }
 
-if(SERVICESTATE.equalsIgnoreCase("-1"))
+logger.info("Current State of Subscriber: " + SUBSCRIBERSTATE);
+if(SERVICESTATE.equalsIgnoreCase("-1") && !SUBSCRIBERSTATE.equalsIgnoreCase("NOT_STARTED"))
 {
 	response.setStatusCode(0);
 	response.setStatusMessage("Provisioning Skipped as service is in PENDING state");
@@ -68,7 +65,3 @@ else
 	response.setStatusCode(restResponse.getStatusCode()==200?0:restResponse.getStatusCode());
 	response.setStatusMessage(restResponse.getStatusMessage());
 }
-logger.info("==============================================================provisioningParam :"+response);
-logger.info("==============================================================aaaclient : "+aaaclient);
-
-

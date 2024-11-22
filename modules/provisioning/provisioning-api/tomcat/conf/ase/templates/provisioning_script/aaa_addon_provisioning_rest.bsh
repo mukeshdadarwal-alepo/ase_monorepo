@@ -28,7 +28,7 @@ logger.info("Provisioning Script");
 aaaclient.addAllParameter(provisioningParam);
 logger.info("The operation is called for "+operationName);
 
-SERVICE_TRANSACTION_INDEX = provisioningParam.get("SERVICE_TRANSACTION_INDEX");
+SERVICE_TRANSACTION_INDEX = provisioningParam.get("serviceTransactionIndex");
 SERVICESTATE = provisioningParam.get("SERVICESTATE");
 SUBSCRIBERSTATE=provisioningParam.get("SUBSCRIBERSTATE");
 AAA_USER_ID = provisioningParam.get("USERID");

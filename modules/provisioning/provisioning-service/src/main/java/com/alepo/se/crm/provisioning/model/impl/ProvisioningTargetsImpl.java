@@ -1,14 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
 package com.alepo.se.crm.provisioning.model.impl;
 
 import com.alepo.se.administrator.security.EncoderAlgo;
@@ -16,31 +5,49 @@ import com.alepo.se.administrator.security.EncoderFactory;
 
 
 /**
- * @author Brian Wing Shun Chan
+ * The ProvisioningTargetsImpl class extends the functionality of
+ * ProvisioningTargetsBaseImpl. It provides implementation for the provisioning targets
+ * specific to a certain environment or system. This class may override base methods and
+ * include additional properties and methods to cater to specific provisioning
+ * requirements.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class ProvisioningTargetsImpl extends ProvisioningTargetsBaseImpl
 {
-
-    /**
-     * 
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never reference this class directly. All methods that expect a model instance
+     * should use the corresponding interface {@link
+     * com.alepo.se.crm.provisioning.model.ProvisioningTargets} instead.
      */
+
     private static final long serialVersionUID = 1L;
 
 
     /**
-     * Instantiates a new provisioning target impl.
+     * Constructor for the ProvisioningTargetsImpl class. This constructor initializes the
+     * instance with default settings or performs any necessary setup required. It might
+     * be part of the initialization process of a larger system where provisioning targets
+     * are managed.
+     *
+     * @AIGeneratedComment.
      */
     public ProvisioningTargetsImpl()
     {
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.product.ase.model.ProvisioningTargets#setWebServiceEndPointPassword(java.
-     * lang.String)
+    /**
+     * Sets the password for the web service endpoint authentication. This password is
+     * stored securely and used during communication with the web service.
+     *
+     * @param password_ The password String to set for the web service endpoint.
+     *
+     * @AIGeneratedComment.
      */
     public void setWebServiceEndPointPassword(String password_)
     {
@@ -61,11 +68,14 @@ public class ProvisioningTargetsImpl extends ProvisioningTargetsBaseImpl
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.product.ase.model.ProvisioningTargets#getWebServiceEndPointPassword()
+    /**
+     * Retrieves the password used for authenticating with the web service endpoint. This
+     * method is typically used when establishing a secure connection with the web
+     * service.
+     *
+     * @return The password as a String used for the web service endpoint authentication.
+     *
+     * @AIGeneratedComment.
      */
     public String getWebServiceEndPointPassword()
     {
@@ -81,10 +91,14 @@ public class ProvisioningTargetsImpl extends ProvisioningTargetsBaseImpl
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.alepo.product.ase.model.impl.ProvisioningTargetsModelImpl#toString()
+    /**
+     * Overrides the standard toString method to provide a string representation of the
+     * ProvisioningTargetsImpl object. This may include important state information useful
+     * for logging or debugging purposes.
+     *
+     * @return A string representation of the ProvisioningTargetsImpl instance.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public String toString()

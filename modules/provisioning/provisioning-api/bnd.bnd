@@ -1,6 +1,6 @@
 Bundle-Name: Alepo Provisioning API
 Bundle-SymbolicName: com.alepo.se.crm.provisioning.api
-Bundle-Version: 12.2.3.1
+Bundle-Version: 12.3.1
 Export-Package:\
 	com.alepo.se.crm.provisioning.exception,\
 	com.alepo.se.crm.provisioning.model,\
@@ -32,8 +32,8 @@ Import-Package:\
 	!org.apache.log.*,\
 	\
 	*
-DynamicImport-Package: *	
+DynamicImport-Package: *
 -liferay-aggregate-resource-bundles: \
-	com.alepo.se.language		
+	com.alepo.se.language
 -check: EXPORTS
 -includeresource: META-INF/service.xml=../provisioning-service/service.xml

@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.provisioning.processor;
 
 import com.alepo.se.crm.provisioning.constants.ProvisioningErrorKeys;
@@ -22,23 +19,34 @@ import java.sql.SQLException;
 import org.osgi.service.component.annotations.Component;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class ProvisioningExecuteProcessor executes the provisioning processor and
- * populates response for every action.
+ * The ManageCorrelationIDProcessor class is responsible for the generation and management
+ * of correlation IDs.
+ *
+ * It extends the RequestProcessor class, inheriting its capabilities for processing
+ * requests. This class specifically deals with the creation and assignment of unique
+ * correlation IDs to each request for tracking and auditing purposes across the system's
+ * various components.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class ManageCorrelationIDProcessor extends RequestProcessor
 {
 
-    /** The _log. */
     private static Log logger = LogFactoryUtil.getLog(ManageCorrelationIDProcessor.class);
 
 
     /**
-     * Instantiates a new provisioning execute processor.
-     * 
-     * @throws Exception the exception
+     * Constructor for ManageCorrelationIDProcessor. Initializes a new instance of the
+     * processor which is responsible for managing correlation IDs. It may throw an
+     * exception if the initialization fails due to system or configuration issues.
+     *
+     * @throws Exception If there is an error during processor initialization.
+     *
+     * @AIGeneratedComment.
      */
     public ManageCorrelationIDProcessor() throws Exception
     {
@@ -46,12 +54,17 @@ public class ManageCorrelationIDProcessor extends RequestProcessor
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming delegate request and manages the correlation ID lifecycle.
+     * This method is the entry point for handling requests in the
+     * ManageCorrelationIDProcessor. It ensures that each request is assigned a unique
+     * correlation ID for tracking and logging purposes.
+     *
+     * @param ctx The delegate context containing information about the current request.
+     * @return A DelegateResponse object that encapsulates the result of the request
+     *         processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)
@@ -60,6 +73,17 @@ public class ManageCorrelationIDProcessor extends RequestProcessor
     }
 
 
+    /**
+     * Creates a unique correlation ID for tracking the request through the system. This
+     * private method generates a correlation ID based on the context of the delegate
+     * request. The correlation ID is used for logging and tracing the request across
+     * different components.
+     *
+     * @param ctx The delegate context containing information about the current request.
+     * @return A DelegateResponse object containing the generated correlation ID.
+     *
+     * @AIGeneratedComment.
+     */
     private DelegateResponse createCorrelationId(DelegateContext ctx)
     {
         DelegateResponse response = DelegateResponse.createResponse();
@@ -82,7 +106,8 @@ public class ManageCorrelationIDProcessor extends RequestProcessor
             }
             else
             {
-                // TODO:CRM - to be tested
+                // setNew false since sometimes it was trying to create new record
+                correlationIds.setNew(false);
                 CorrelationIdsLocalServiceUtil.updateCorrelationIds(correlationIds);
             }
             response.setStatusKey(operation, ProvisioningErrorKeys.KEY_SUCCESS);

@@ -40,6 +40,8 @@
 		<field name="command" type="String" />
 		<field name="dateOfProvisioning" type="Date" />
 		<field name="retriedByUser" type="long" />
+		<field name="errorMessage" type="String" />
+		<field name="errorCode" type="String" />
 	</model>
 	<model name="com.alepo.se.crm.provisioning.model.ProvisioningTargetParameters">
 		<field name="targetParameterIndex" type="long" />
@@ -57,6 +59,7 @@
 		<field name="webServiceEndPointUser" type="String" />
 		<field name="encryptedWebServiceEndPointPassword" type="String" />
 		<field name="passwordEncryptionMethod" type="int" />
+		<field name="basicAuth" type="boolean" />
 		<field name="async" type="boolean" />
 		<field name="active" type="boolean" />
 		<field name="dateFormat" type="String" />

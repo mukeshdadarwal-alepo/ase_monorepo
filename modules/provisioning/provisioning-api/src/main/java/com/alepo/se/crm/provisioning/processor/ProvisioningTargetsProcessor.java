@@ -1,11 +1,9 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.provisioning.processor;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.provisioning.constants.ProvisioningErrorKeys;
+import com.alepo.se.crm.provisioning.helper.RestClientCache;
 import com.alepo.se.crm.provisioning.model.ProvisioningTargetParameters;
 import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
 import com.alepo.se.crm.provisioning.service.ProvisioningTargetParametersLocalServiceUtil;
@@ -14,6 +12,7 @@ import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.GenericEntityProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.ProjectionFactoryUtil;
 import com.liferay.portal.kernel.exception.PortalException;
@@ -24,23 +23,33 @@ import java.util.List;
 import java.util.Map;
 
 import org.apache.commons.lang.StringUtils;
+import org.osgi.service.component.annotations.Component;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class ProvisioningTargetsProcessor provides information on provisioning target
- * processors, evaluates response and populates the information into output parameters.
+ * The ProvisioningTargetsProcessor class extends the functionality of the
+ * GenericEntityProcessor to specifically handle provisioning target related operations
+ * within the system. It provides methods for creating, updating, deleting, and processing
+ * provisioning target parameters.
  *
- * 
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
+@Component(service = RequestProcessorAbstract.class)
 public class ProvisioningTargetsProcessor extends GenericEntityProcessor
 {
 
     /**
-     * Instantiates a new provisioning target processor.
+     * Constructs a new ProvisioningTargetsProcessor with the specified configuration
+     * parameter. The processor is responsible for handling provisioning targets based on
+     * the provided configuration.
      *
-     * @param configurationParam the configuration param
-     * @throws Exception the exception
+     * @param configurationParam the configuration parameter used to initialize the
+     *            processor
+     * @throws Exception if an error occurs during the initialization of the processor
+     *
+     * @AIGeneratedComment.
      */
     public ProvisioningTargetsProcessor(String configurationParam) throws Exception
     {
@@ -48,11 +57,15 @@ public class ProvisioningTargetsProcessor extends GenericEntityProcessor
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.alepo.delegate.processor.base.RequestProcessorAbstract#process(com.alepo.
-     * delegate.handler.DelegateContext)
+    /**
+     * The primary processing method for delegate operations. This method serves as the
+     * entry point for processing various delegate requests and returns a DelegateResponse
+     * that indicates the result of the processing.
+     *
+     * @param ctx the delegate context to be processed
+     * @return DelegateResponse the response from processing the delegate context
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public DelegateResponse process(DelegateContext ctx)
@@ -69,6 +82,10 @@ public class ProvisioningTargetsProcessor extends GenericEntityProcessor
             }
             else
             {
+                if ("add".equalsIgnoreCase(operationCommand) && StringUtils.isEmpty(ctx.getStringValue("provisioningTargetLabel")))
+                {
+                    ctx.setValue("provisioningTargetLabel", ctx.getValue("provisioningTargetName"));
+                }
                 response = super.processRequest(ctx);
             }
         }
@@ -82,10 +99,15 @@ public class ProvisioningTargetsProcessor extends GenericEntityProcessor
 
 
     /**
-     * Deletes the provisioning parameters.
+     * Executes the deletion of a provisioning parameter from the delegate context. This
+     * method performs the necessary logic to remove the specified parameter and returns a
+     * DelegateResponse that details the outcome of the deletion.
      *
-     * @param ctx the ctx
-     * @return the delegate response
+     * @param ctx the delegate context containing the provisioning parameter to be deleted
+     * @return DelegateResponse the response after the deletion of the provisioning
+     *         parameter
+     *
+     * @AIGeneratedComment.
      */
     private DelegateResponse deleteProvisioningParameter(DelegateContext ctx)
     {
@@ -118,12 +140,18 @@ public class ProvisioningTargetsProcessor extends GenericEntityProcessor
 
 
     /**
-     * Adds a new provisioning target and its target parameters.
+     * Handles the creation of a new entity within the delegate context. This method
+     * orchestrates the creation process, ensuring that the new entity is properly
+     * instantiated and persisted. It returns a DelegateResponse that reflects the success
+     * or failure of the creation process.
      *
-     * @param ctx the ctx
-     * @param entity the entity
-     * @return the delegate response
-     * @throws AlepoCustomException the alepo custom exception
+     * @param ctx the delegate context with the necessary information for entity creation
+     * @param entity the class of the entity to be created
+     * @return DelegateResponse the response that indicates the result of the creation
+     *         operation
+     * @throws AlepoCustomException if an error occurs during the creation process
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public DelegateResponse processCreate(DelegateContext ctx, Class<?> entity) throws AlepoCustomException
@@ -166,12 +194,16 @@ public class ProvisioningTargetsProcessor extends GenericEntityProcessor
 
 
     /**
-     * Updates the provisioning target and its target parameters.
+     * Processes an update request for a given entity. This method applies the necessary
+     * updates to the entity within the context of a delegate operation and returns a
+     * response representing the result of the update process.
      *
-     * @param ctx the ctx
-     * @param entity the entity
-     * @return the delegate response
-     * @throws AlepoCustomException the alepo custom exception
+     * @param ctx the delegate context that contains the information for the update
+     * @param entity the class of the entity that is to be updated
+     * @return DelegateResponse the response indicating the outcome of the update process
+     * @throws AlepoCustomException if there is an error during the update operation
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public DelegateResponse processUpdate(DelegateContext ctx, Class<?> entity) throws AlepoCustomException
@@ -194,6 +226,7 @@ public class ProvisioningTargetsProcessor extends GenericEntityProcessor
             {
                 response.setStatusKey(operation, ProvisioningErrorKeys.KEY_FAIL_TO_UPDATE_PROVISIONING_TARGETS);
             }
+            RestClientCache.getInstance().clearCache();
         }
         catch (AlepoCustomException ace)
         {
@@ -212,18 +245,25 @@ public class ProvisioningTargetsProcessor extends GenericEntityProcessor
 
 
     /**
-     * Determines add/update operation and depending on that allows to perform operation
-     * on the target parameters.
-     * 
-     * @param ctx the ctx
-     * @return the delegate response
-     * @throws AlepoCustomException the alepo custom exception
+     * Processes provisioning target parameters based on the provided delegate context.
+     * This method is responsible for handling the business logic associated with
+     * provisioning target parameters within the delegate context and returns a response
+     * indicative of the processing outcome.
+     *
+     * @param ctx the delegate context containing provisioning target parameters to
+     *            process
+     * @return DelegateResponse the response after processing the provisioning target
+     *         parameters
+     * @throws AlepoCustomException if there is an error during the processing
+     *
+     * @AIGeneratedComment.
      */
     public DelegateResponse processProvisioningTargetParameters(DelegateContext ctx) throws AlepoCustomException
     {
         DelegateResponse response = getNewResponseObject();
         try
         {
+            ProvisioningTargetsLocalServiceUtil.clearCache();
             ProvisioningTargets provisioningTargetsObj = ProvisioningTargetsLocalServiceUtil
                     .getProvisioningTargets(ctx.getValue("provisioningTargetName").toString());
             String operation = getOperationCommand();
@@ -287,14 +327,18 @@ public class ProvisioningTargetsProcessor extends GenericEntityProcessor
 
 
     /**
-     * Updates the provisioning target parameters.
+     * Updates an existing provisioning target parameter. This method allows for modifying
+     * the details of an existing parameter such as its name, index, or description. It
+     * throws an AlepoCustomException if the update cannot be performed.
      *
-     * @param provisioningTargetParameters the provisioning target parameters
-     * @param targetParameterName the target parameter name
-     * @param provisioningTargetIndex the provisioning target index
-     * @param parameterDescription the parameter description
-     * @return the provisioning target parameters
-     * @throws AlepoCustomException the alepo custom exception
+     * @param provisioningTargetParameters the provisioning target parameters to update
+     * @param targetParameterName the new name for the target parameter
+     * @param provisioningTargetIndex the new index for the provisioning target
+     * @param parameterDescription the new description of the target parameter
+     * @return ProvisioningTargetParameters the updated provisioning target parameters
+     * @throws AlepoCustomException if there is an error during the update operation
+     *
+     * @AIGeneratedComment.
      */
     private ProvisioningTargetParameters updateProvisioningTargetParameter(ProvisioningTargetParameters provisioningTargetParameters,
             String targetParameterName, long provisioningTargetIndex, String parameterDescription) throws AlepoCustomException
@@ -317,13 +361,18 @@ public class ProvisioningTargetsProcessor extends GenericEntityProcessor
 
 
     /**
-     * Adds the provisioning target parameters.
+     * Adds a new provisioning target parameter to the system. This method is used to
+     * create a new parameter with the given name, index, and description. It throws an
+     * AlepoCustomException if the operation cannot be completed.
      *
-     * @param targetParameterName the target parameter name
-     * @param provisioningTargetIndex the provisioning target index
-     * @param parameterDescription the parameter description
-     * @return the provisioning target parameters
-     * @throws AlepoCustomException the alepo custom exception
+     * @param targetParameterName the name of the target parameter to add
+     * @param provisioningTargetIndex the index of the provisioning target
+     * @param parameterDescription a description of the target parameter
+     * @return ProvisioningTargetParameters the newly created provisioning target
+     *         parameters
+     * @throws AlepoCustomException if there is an error during the operation
+     *
+     * @AIGeneratedComment.
      */
     private ProvisioningTargetParameters addProvisioningTargetParameter(String targetParameterName, long provisioningTargetIndex,
             String parameterDescription) throws AlepoCustomException

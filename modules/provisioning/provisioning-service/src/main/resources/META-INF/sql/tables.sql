@@ -21,7 +21,9 @@ create table ProvisioningRetryLogs (
 	provisioningLogIndex LONG,
 	command VARCHAR(75) null,
 	dateOfProvisioning DATE null,
-	retriedByUser LONG
+	retriedByUser LONG,
+	ErrorMessage VARCHAR(75) null,
+	ErrorCode VARCHAR(75) null
 );
 
 create table ProvisioningTargetParameters (
@@ -41,6 +43,7 @@ create table ProvisioningTargets (
 	webServiceEndPointUser VARCHAR(75) null,
 	webServiceEndPointPassword VARCHAR(75) null,
 	passwordEncryptionMethod INTEGER,
+	BasicAuth BOOLEAN,
 	async BOOLEAN,
 	active BOOLEAN,
 	dateFormat VARCHAR(75) null

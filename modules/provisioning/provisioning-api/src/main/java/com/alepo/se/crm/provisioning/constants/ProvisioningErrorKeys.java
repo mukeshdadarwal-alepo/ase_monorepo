@@ -1,41 +1,36 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.provisioning.constants;
 
 import com.alepo.se.utils.constants.BasicErrorCodes;
 
-// TODO: Auto-generated Javadoc
+
 /**
- * The class ProvisioningErrorKeys provides information on provisioning error codes along
- * with the error messages.
+ * The ProvisioningErrorKeys interface defines a set of error codes related to
+ * provisioning operations.
+ *
+ * This interface extends the BasicErrorCodes interface, inheriting its general error
+ * codes, and adds specific error codes that are unique to provisioning processes. It
+ * serves as a centralized repository for managing error codes used across various
+ * provisioning-related components and services, facilitating consistency and
+ * maintainability of error handling.
+ *
+ * @AIGeneratedComment.
+ * 
+* @author jitendra.jaware
  */
 public interface ProvisioningErrorKeys extends BasicErrorCodes
 {
 
-    /** The Constant KEY_UPDATE_PROVISIONING_TARGETS_FAILED. */
     public static final String KEY_UPDATE_PROVISIONING_TARGETS_FAILED = "UPDATE_PROVISIONING_TARGETS_FAILED";
-    /** The Constant KEY_FAIL_TO_ADD_PROVISIONING_TARGETS. */
     public static final String KEY_FAIL_TO_ADD_PROVISIONING_TARGETS = "ADD_PROVISIONING_TARGETS_FAIL";
-    /** The Constant KEY_FAIL_TO_UPDATE_PROVISIONING_TARGETS. */
     public static final String KEY_FAIL_TO_UPDATE_PROVISIONING_TARGETS = "UPDATE_PROVISIONING_TARGETS_FAIL";
-    /** The Constant KEY_FAIL_TO_PROCESS_PROVISIONING_TARGETS_PARAMETER. */
     public static final String KEY_FAIL_TO_PROCESS_PROVISIONING_TARGETS_PARAMETER = "ADD_PROCESS_PROVISIONING_TARGETS_PARAMETER_FAIL";
-    /** The Constant KEY_FAIL_TO_ADD_PROVISIONING_TARGETS_PARAMETER. */
     public static final String KEY_FAIL_TO_ADD_PROVISIONING_TARGETS_PARAMETER = "ADD_PROVISIONING_TARGETS_PARAMETER_FAIL";
-    /** The Constant KEY_FAIL_TO_UPDATE_PROVISIONING_TARGETS_PARAMETER. */
     public static final String KEY_FAIL_TO_UPDATE_PROVISIONING_TARGETS_PARAMETER = "UPDATE_PROVISIONING_TARGETS_PARAMETER_FAIL";
-    /** The Constant KEY_FAILED_TO_EXECUTE_COMMANDS. */
     public static final String KEY_FAILED_TO_EXECUTE_COMMANDS = "FAILED_TO_EXECUTE_COMMANDS";
-    /** The Constant KEY_SUBSCRIBER_PROVISIONINGCOMMANDFAILED_CODE. */
     public static final String KEY_SUBSCRIBER_PROVISIONINGCOMMANDFAILED_CODE = "SUBSCRIBER_PROVISIONINGCOMMANDFAILED_CODE";
-    /** The Constant KEY_PROVISIONING_SERVICEINDEX_MISSING. */
     public static final String KEY_PROVISIONING_SERVICEINDEX_MISSING = "PROVISIONING_SERVICEINDEX_MISSING";
-    /** The Constant KEY_UNABLE_TO_PARSE_PROVISIONING_COMMAND. */
     public static final String KEY_UNABLE_TO_PARSE_PROVISIONING_COMMAND = "KEY_FAILED_TO_PARSE_PROVISIONING_COMMAND";
-    /** The Constant KEY_NO_SUCH_PROVISIONING_TRAGET_EXISTS. */
     public static final String KEY_NO_SUCH_PROVISIONING_TRAGET_EXISTS = "NO_SUCH_PROVISIONING_TRAGET_EXISTS";
-    /** The Constant KEY_FAIL_TO_DELETE_PROVISIONING_TARGET_PARAMETER. */
     public static final String KEY_FAIL_TO_DELETE_PROVISIONING_TARGET_PARAMETER = "FAIL_TO_DELETE_PROVISIONING_TARGET_PARAMETER";
     public static final String KEY_NO_SERVICE_TRANSACTION_FOUND = "NO_SERVICE_TRANSACTION_FOUND";
     public static final String KEY_MANDATORY_PARAMETER_FOR_TARGET_MISSING = "MANDATORY_PARAMETER_FOR_TARGET_MISSING";

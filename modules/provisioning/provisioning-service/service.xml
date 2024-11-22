@@ -54,6 +54,8 @@
 		<column name="command" type="String" db-name="command" />
 		<column name="dateOfProvisioning" type="Date" db-name="dateOfProvisioning" />
 		<column name="retriedByUser" type="long" db-name="retriedByUser" />
+		<column name="errorMessage" type="String" db-name="ErrorMessage" />
+		<column name="errorCode" type="String" db-name="ErrorCode" />
 	</entity>
 	
 	<entity name="ExternalTransactionLog" table="externaltransactionlog" local-service="true" cache-enabled="false">
@@ -78,6 +80,7 @@
 		<column name="webServiceEndPointUser" type="String" db-name="webServiceEndPointUser" />
 		<column name="encryptedWebServiceEndPointPassword" type="String" db-name="webServiceEndPointPassword" />
 		<column name="passwordEncryptionMethod" type="int" db-name="passwordEncryptionMethod" />
+		<column name="basicAuth" type="boolean" db-name="BasicAuth" />
 		<column name="async" type="boolean" db-name="async" />
 		<column name="active" type="boolean" db-name="active" />
 		<column name="dateFormat" type="String" db-name="dateFormat" />

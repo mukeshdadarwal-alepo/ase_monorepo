@@ -1,14 +1,11 @@
-/**
- * 
- */
 package com.alepo.se.crm.provisioning.facade;
 
 import com.alepo.crm.provisioning.rest.client.AlepoRESTClient;
-import com.alepo.crm.provisioning.rest.client.AlepoRestClientFactory;
 import com.alepo.crm.provisioning.rest.client.RestResponse;
 import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.crm.provisioning.constants.ProvisioningErrorKeys;
+import com.alepo.se.crm.provisioning.helper.ProvisioningHelper;
 import com.alepo.se.crm.provisioning.model.CorrelationIds;
 import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
 import com.alepo.se.crm.provisioning.service.CorrelationIdsLocalServiceUtil;
@@ -43,9 +40,16 @@ import org.json.JSONException;
 
 
 /**
- * The class ExternalRestCall calls an external API method facade and interact with
- * multiple interfaces and/or components.
- * 
+ * The ExternalRestCall class is responsible for facilitating RESTful communication with
+ * external provisioning systems.
+ *
+ * It encapsulates the logic for authenticating, making REST calls, and processing
+ * responses from external services. This class is typically used by provisioning
+ * workflows to interact with systems outside of the Alepo ecosystem.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class ExternalRestCall
 {
@@ -60,12 +64,34 @@ public class ExternalRestCall
     String authType;
 
 
+    /**
+     * Constructs a new ExternalRestCall instance with the specified authentication type.
+     * The authentication type is used to configure the REST client for secure
+     * communication with external services.
+     *
+     * @param authType The type of authentication to use for the REST client.
+     *
+     * @AIGeneratedComment.
+     */
     public ExternalRestCall(String authType)
     {
         this.authType = authType;
     }
 
 
+    /**
+     * Processes a request to provision targets within the delegate context. This method
+     * orchestrates the overall provisioning flow, handling any necessary REST calls and
+     * returning a DelegateResponse indicating the outcome.
+     *
+     * @param ctx The delegate context containing environmental data for the request.
+     * @param provisioningTargets The provisioning targets to be provisioned.
+     * @return A DelegateResponse object encapsulating the result of the provisioning
+     *         process.
+     * @throws AlepoCustomException If an error occurs during the provisioning process.
+     *
+     * @AIGeneratedComment.
+     */
     public DelegateResponse processRequest(DelegateContext ctx, ProvisioningTargets provisioningTargets) throws AlepoCustomException
     {
         DelegateResponse response = new DelegateResponse();
@@ -89,7 +115,6 @@ public class ExternalRestCall
                     }
                     catch (com.liferay.portal.kernel.json.JSONException e1)
                     {
-                        // TODO Auto-generated catch block
                         e1.printStackTrace();
                     }
                     if (resourceURL.equalsIgnoreCase("sessions"))
@@ -140,7 +165,6 @@ public class ExternalRestCall
                                     }
                                     catch (ParseException e)
                                     {
-                                        // TODO Auto-generated catch block
                                         logger.error(e);
                                     }
                                 }
@@ -220,7 +244,6 @@ public class ExternalRestCall
                                         }
                                         catch (Exception e)
                                         {
-                                            // TODO Auto-generated catch block
                                             logger.error(e);
                                         }
                                     }
@@ -242,7 +265,6 @@ public class ExternalRestCall
                                         }
                                         catch (Exception e)
                                         {
-                                            // TODO Auto-generated catch block
                                             logger.error(e);
                                         }
                                     }
@@ -277,27 +299,64 @@ public class ExternalRestCall
     }
 
 
+    /**
+     * Retrieves the current AlepoRESTClient instance used for making REST calls. This
+     * method provides access to the REST client for other components that may need it.
+     *
+     * @return The current AlepoRESTClient instance.
+     *
+     * @AIGeneratedComment.
+     */
     public AlepoRESTClient getAlepoRest()
     {
         return alepoRest;
     }
 
 
+    /**
+     * Sets the AlepoRESTClient instance to be used for making REST calls. This method
+     * allows for the REST client to be swapped or updated at runtime.
+     *
+     * @param alepoRest The AlepoRESTClient instance to set.
+     *
+     * @AIGeneratedComment.
+     */
     public void setAlepoRest(AlepoRESTClient alepoRest)
     {
         this.alepoRest = alepoRest;
     }
 
 
+    /**
+     * Retrieves an authenticated AlepoRESTClient instance for the given provisioning
+     * targets. This method ensures that the client is properly authenticated to
+     * communicate with the targets.
+     *
+     * @param provisioningTargets The provisioning targets to authenticate against.
+     * @return An authenticated AlepoRESTClient instance.
+     *
+     * @AIGeneratedComment.
+     */
     private AlepoRESTClient getAuthClient(ProvisioningTargets provisioningTargets)
     {
-        alepoRest = AlepoRestClientFactory.getInstance().getClient(provisioningTargets.getWebServiceEndPointUser(),
-                provisioningTargets.getWebServiceEndPointPassword(), provisioningTargets.getProvisioningTargetName(),
-                GetterUtil.getString(this.authType, "auth2"));
+        alepoRest = ProvisioningHelper.getProvisioningRestClient(provisioningTargets);
         return alepoRest;
     }
 
 
+    /**
+     * Processes REST calls to the provisioning targets using the provided delegate
+     * context. It handles the communication with external systems and returns the
+     * response as a JSONObject.
+     *
+     * @param ctx The delegate context containing environmental data for the request.
+     * @param provisioningTargets The provisioning targets to which the REST call will be
+     *            made.
+     * @return A JSONObject representing the response from the provisioning target.
+     * @throws AlepoCustomException If there is an issue with processing the REST call.
+     *
+     * @AIGeneratedComment.
+     */
     public JSONObject processRestCall(DelegateContext ctx, ProvisioningTargets provisioningTargets) throws AlepoCustomException
     {
         alepoRest = getAuthClient(provisioningTargets);
@@ -391,7 +450,6 @@ public class ExternalRestCall
             }
             catch (SystemException e1)
             {
-                // TODO Auto-generated catch block
                 logger.error(e1.getMessage());
                 logger.debug(e1);
             }

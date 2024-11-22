@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.provisioning.processor;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -22,7 +19,7 @@ import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
 import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.alepo.se.workflow.utils.AjaxHelper;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.alepo.se.workflow.utils.UIHelper;
@@ -46,25 +43,41 @@ import java.util.stream.Collectors;
 
 import org.apache.commons.lang.StringUtils;
 import org.json.JSONObject;
+import org.osgi.service.component.annotations.Component;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class ProvisioningExecuteProcessor executes the provisioning processor and
- * populates response for every action.
+ * The ProvisioningExecuteProcessor class extends the functionality of
+ * RequestProcessorAbstract to handle the execution of provisioning requests. This class
+ * is responsible for coordinating the various steps involved in provisioning services to
+ * customers, such as setting up user accounts, activating services, and ensuring that all
+ * necessary configurations are applied correctly.
+ *
+ * It encapsulates the business logic necessary to interact with underlying systems that
+ * manage network resources and customer data. The class may also handle error scenarios
+ * and rollback procedures in case of failures during the provisioning process.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
-public class ProvisioningExecuteProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class ProvisioningExecuteProcessor extends RequestProcessorAbstract
 {
 
-    /** The _log. */
     private static Log logger = LogFactoryUtil.getLog(ProvisioningExecuteProcessor.class);
     SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault());
+    SimpleDateFormat provisioningDateFormat = new SimpleDateFormat("MMM dd, yyyy HH:mm:ss", Locale.getDefault());
 
 
     /**
-     * Instantiates a new provisioning execute processor.
-     * 
-     * @throws Exception the exception
+     * Constructor for the ProvisioningExecuteProcessor class. Initializes the processor
+     * for handling provisioning execution. This may involve setting up connections,
+     * loading configurations, or preparing resources needed for provisioning tasks.
+     *
+     * @throws Exception If the initialization of the processor fails.
+     *
+     * @AIGeneratedComment.
      */
     public ProvisioningExecuteProcessor() throws Exception
     {
@@ -72,12 +85,18 @@ public class ProvisioningExecuteProcessor extends RequestProcessor
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+    /**
+     * Processes a provisioning request contained within the DelegateContext. This method
+     * orchestrates the provisioning workflow, handling the initial request processing,
+     * execution, and response generation.
+     *
+     * @param ctx The DelegateContext containing the provisioning request and related
+     *            data.
+     * @return A DelegateResponse object representing the outcome of the provisioning
+     *         process.
+     * @throws AlepoCustomException If the provisioning process fails.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)
@@ -97,6 +116,18 @@ public class ProvisioningExecuteProcessor extends RequestProcessor
     }
 
 
+    /**
+     * Attempts to retry a provisioning operation based on a query ID obtained from the
+     * DelegateContext. This method uses the query ID to locate the failed provisioning
+     * attempt and tries to execute a retry.
+     *
+     * @param ctx The DelegateContext containing the query ID for the provisioning
+     *            operation to be retried.
+     * @return A DelegateResponse object containing the result of the retry operation.
+     * @throws AlepoCustomException If the retry operation encounters an issue.
+     *
+     * @AIGeneratedComment.
+     */
     private DelegateResponse retryWithQueryId(DelegateContext ctx)
     {
         DelegateResponse response = getNewResponseObject();
@@ -162,6 +193,19 @@ public class ProvisioningExecuteProcessor extends RequestProcessor
     }
 
 
+    /**
+     * Handles the retry of multiple provisioning operations from a list contained within
+     * the DelegateContext. This method iterates over a list of provisioning requests and
+     * attempts to retry each one, aggregating the results.
+     *
+     * @param ctx The DelegateContext containing the list of provisioning requests to be
+     *            retried.
+     * @return A DelegateResponse object summarizing the outcomes of all the retry
+     *         attempts.
+     * @throws AlepoCustomException If any of the provisioning retries fail.
+     *
+     * @AIGeneratedComment.
+     */
     private DelegateResponse retryMultipleProvisioningFromList(DelegateContext ctx)
     {
         DelegateResponse response = getNewResponseObject();
@@ -203,6 +247,14 @@ public class ProvisioningExecuteProcessor extends RequestProcessor
     }
 
 
+    /**
+     * Reverses the elements of a given String array. This method modifies the array in
+     * place by swapping elements to reverse the order.
+     *
+     * @param arr The array of strings to be reversed.
+     *
+     * @AIGeneratedComment.
+     */
     // Function to reverse an array
     public void reverseArray(String[] arr)
     {
@@ -220,6 +272,18 @@ public class ProvisioningExecuteProcessor extends RequestProcessor
     }
 
 
+    /**
+     * Attempts to retry a provisioning operation using the transaction ID and subscriber
+     * index contained in the DelegateContext. This method handles the logic of
+     * constructing the retry request and processing the response.
+     *
+     * @param ctx The DelegateContext holding the transaction ID and subscriber index for
+     *            the retry operation.
+     * @return A DelegateResponse object containing the results of the retry attempt.
+     * @throws AlepoCustomException If the retry operation fails.
+     *
+     * @AIGeneratedComment.
+     */
     private DelegateResponse retryWithTransactionIdAndSubscriberIndex(DelegateContext ctx)
     {
         DelegateResponse response = getNewResponseObject();
@@ -236,10 +300,10 @@ public class ProvisioningExecuteProcessor extends RequestProcessor
             }
             logger.info("provisioningDate :" + provisioningDate + " subscriberIndex :" + subscriberIndex);
             Map<String, String> httpRequestParameterMap = getProvisioningParameterFromContext(ctx);
-            retryProvisioningLog(provisioningLogIndex, AjaxHelper.convertStringToDate(provisioningDate), httpRequestParameterMap);
+            retryProvisioningLog(provisioningLogIndex, getProvisioningDate(provisioningDate), httpRequestParameterMap);
             response.setStatusKey(operation, ProvisioningErrorKeys.KEY_SUCCESS);
         }
-        catch (PortalException | SystemException | AlepoCustomException e)
+        catch (PortalException | SystemException | AlepoCustomException | ParseException e)
         {
             response.setStatusKey(operation, ProvisioningErrorKeys.KEY_FAILED_TO_RETRY_PROVISIONING, e.getMessage());
         }
@@ -247,6 +311,49 @@ public class ProvisioningExecuteProcessor extends RequestProcessor
     }
 
 
+    /**
+     * Parses a string representation of a date into a Date object for provisioning
+     * purposes. This method is used to ensure the date is in the correct format for the
+     * provisioning process.
+     *
+     * @param provisioningDate The string representation of the provisioning date to be
+     *            parsed.
+     * @return The parsed Date object representing the provisioning date.
+     * @throws AlepoCustomException If the date format is incorrect or parsing fails.
+     * @throws ParseException If the string cannot be parsed into a valid Date.
+     *
+     * @AIGeneratedComment.
+     */
+    private Date getProvisioningDate(String provisioningDate) throws AlepoCustomException, ParseException
+    {
+        Date provisioningFormatedDate = null;
+        try
+        {
+            provisioningFormatedDate = AjaxHelper.convertStringToDate(provisioningDate);
+        }
+        catch (AlepoCustomException e)
+        {
+            logger.info("unable to parse date.");
+        }
+        if (provisioningFormatedDate == null)
+        {
+            provisioningFormatedDate = AjaxHelper.convertStringToDate(AjaxHelper.formatDate(provisioningDateFormat.parse(provisioningDate)));
+        }
+        return provisioningFormatedDate;
+    }
+
+
+    /**
+     * Extracts provisioning parameters from a DelegateContext object. This method is used
+     * to gather all necessary parameters for provisioning from the context and return
+     * them as a map for further processing.
+     *
+     * @param context The context from which to extract provisioning parameters.
+     * @return A map of string key-value pairs representing the provisioning parameters
+     *         extracted from the context.
+     *
+     * @AIGeneratedComment.
+     */
     public Map<String, String> getProvisioningParameterFromContext(DelegateContext context)
     {
         Map<String, String> contextMap = context.getKeyparamMap().entrySet().stream().filter(pr -> ((String) pr.getKey()).startsWith("keyfield"))
@@ -263,6 +370,20 @@ public class ProvisioningExecuteProcessor extends RequestProcessor
     }
 
 
+    /**
+     * Retries a provisioning operation based on the log index. This method uses the
+     * provided date and HTTP request parameters to attempt a retry of the provisioning
+     * process that corresponds to the given log index.
+     *
+     * @param provisioningLogIndex The index of the provisioning log to identify the
+     *            specific provisioning attempt to retry.
+     * @param dateOfProvisioning The date when the provisioning should be retried.
+     * @param httpRequestParameterMap A map containing the HTTP request parameters needed
+     *            for the provisioning retry.
+     * @throws AlepoCustomException If the retry operation encounters an issue.
+     *
+     * @AIGeneratedComment.
+     */
     private void retryProvisioningLog(long provisioningLogIndex, Date dateOfProvisioning, Map<String, String> httpRequestParameterMap)
             throws PortalException, SystemException, AlepoCustomException
     {
@@ -270,8 +391,6 @@ public class ProvisioningExecuteProcessor extends RequestProcessor
         //
         ProvisioningTargets provisioningTarget = ProvisioningTargetsLocalServiceUtil
                 .getProvisioningTargets(provisioningLog.getProvisioningTargetIndex());
-        //
-        ProvisioningUtil util = new ProvisioningUtil(provisioningTarget, provisioningLog.getCommandName());
         ProvisioningCommandVO provisioningCommandVO = null;
         ServicesTransactions servicesTransactions = null;
         // Create provisioning command
@@ -287,7 +406,10 @@ public class ProvisioningExecuteProcessor extends RequestProcessor
             serviceIndex = GetterUtil.getInteger(jsonObject.getString("servicesIndex"));
         }
         //
-        String scriptFilePath = util.getScriptFilePath(serviceIndex);
+        ProvisioningUtil util = new ProvisioningUtil(provisioningTarget, provisioningLog.getCommandName(), servicesTransactions.getServiceIndex());
+        //
+        String scriptFilePath = util.getScriptFilePath();
+        // String scriptFilePath = util.getScriptFilePath(serviceIndex);
         // Get service parameter list
         Map<String, Object> entityMap = new LinkedHashMap<String, Object>();
         List<ServiceParameters> serviceParametersList = null;
@@ -326,9 +448,25 @@ public class ProvisioningExecuteProcessor extends RequestProcessor
         // As this is the manual retry request, we are setting it as sync forcefully.
         IExecutor executor = ExecutorFactory.getInstance(false);
         executor.execute(provisioningCommandVO);
+        provisioningCommandVO = null;
     }
 
 
+    /**
+     * Creates a ProvisioningCommandVO object for retrying a provisioning operation. This
+     * method takes the provisioning target, log details, parameters, and script file path
+     * to construct a command that can be executed to retry the provisioning.
+     *
+     * @param provisioningTarget The target provisioning system.
+     * @param provisioningLog The provisioning log containing details of the previous
+     *            attempt.
+     * @param provisioningParameterMap A map of provisioning parameters.
+     * @param scriptFilePath The file path of the provisioning script.
+     * @return A ProvisioningCommandVO object populated with the necessary information for
+     *         a retry operation.
+     *
+     * @AIGeneratedComment.
+     */
     private ProvisioningCommandVO createProvisioningCommandVOForRetry(ProvisioningTargets provisioningTarget, ProvisioningLogs provisioningLog,
             Map<String, String> provisioningParameterMap, String scriptFilePath)
     {
@@ -337,6 +475,7 @@ public class ProvisioningExecuteProcessor extends RequestProcessor
                 provisioningTarget.getProvisioningTargetName());
         provisioningCommandVO.setAsync(provisioningTarget.getAsync());
         // TODO:CRM - to be tested
+        provisioningCommandVO.setBasicAuth(provisioningTarget.getBasicAuth());
         provisioningCommandVO.setDateOfProvisioning(provisioningLog.getDateOfProvisioning());
         provisioningCommandVO.setProvisioningTransactionID(provisioningLog.getProvisioningTransactionId());
         provisioningCommandVO.setTargetServerUser(provisioningTarget.getWebServiceEndPointUser());
