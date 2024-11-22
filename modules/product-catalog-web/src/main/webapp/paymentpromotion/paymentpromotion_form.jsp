@@ -129,14 +129,14 @@ var cashBackEle;
 	}
 
 	function addRowRewardPoints() {
-		var rowTemplate = "<div class='mt-3 row pt-3 px-4 flex-nowrap'><tr>" 
+		var rowTemplate = "<tr style='height:14px;'></tr><tr>"
 							+ "<td><label class='mr-1 pt-1' >"+"<%=lblForEvery%>"+" <font color='red'>*</font></label></td>"
 							+ "<td><label class='mr-2 pt-1'>"+"<%=currencySymbol%>"+"</label></td>"
-							+ "<td><input type='text' name='amountForReawardPoint' class='mr-3 form-control dynamicInput custom-width-70'/></td>"
+							+ "<td><input type='text' name='amountForReawardPoint' class='mr-3 mt-1 form-control dynamicInput custom-width-70'/></td>"
 							+ "<td><label class='mr-2 pt-1'>"+"<%=lblGive%>"+" <font color='red'>*</font></label></td>" 
-							+ "<td><input type='text' name='rewardPoint' class='mr-3 form-control dynamicInput custom-width-70' /> </td> "
+							+ "<td><input type='text' name='rewardPoint' class='mr-3 mt-1 form-control dynamicInput custom-width-70' /> </td> "
 							+ "<td><label class='mr-2 pt-1'>"+"<%=lblRewardPoints%>"+"</label><input type='hidden' name='promotionDetailIndex' value='0'></td>" 
-							+ "</tr></div>";
+							+ "</tr>";
 		$("#paymentPromotionDetailTable").append(rowTemplate);
 	}
 
@@ -158,7 +158,7 @@ var cashBackEle;
 							+ "<td><input type='text' name='maxAmount' class='form-control dynamicInput' style='width:4.375rem;'></td>"
 							+ "<td><label> = </label></td>"
 							+ "<td><input type='text' name='cashbackAmount' class='form-control  dynamicInput' style='width:5rem;' ></td>"
-							+ "<td>"
+							+ "<td style='display:flex;'>"
 							+ "<select id='cashbackType' name='cashbackType' class='form-control' style='width:5.625rem;'>"
 							+ "<option value='1'>Flat</option>"
 							+ "<option value='2'>Percent</option>"
