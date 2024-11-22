@@ -654,7 +654,7 @@ public class ScriptExecutor
      * Retrieves the password used for authentication with the target server. This
      * password is part of the credentials required to establish a connection with the
      * server.
-     * 
+     *
      * @return The String value representing the password for the target server.
      *
      * @AIGeneratedComment.
@@ -668,7 +668,7 @@ public class ScriptExecutor
     /**
      * Sets the password for authenticating with the target server. This password, along
      * with the username, is used for credentials when connecting to the server.
-     * 
+     *
      * @param targetServerPassword The String value representing the password for the
      *            target server.
      *
@@ -683,7 +683,7 @@ public class ScriptExecutor
     /**
      * Retrieves the URL of the target server that is currently configured. This URL is
      * where the requests are being sent.
-     * 
+     *
      * @return The String value representing the URL of the target server.
      *
      * @AIGeneratedComment.
@@ -697,7 +697,7 @@ public class ScriptExecutor
     /**
      * Configures the URL of the target server to which requests will be sent. This is
      * crucial for directing the request to the correct server endpoint.
-     * 
+     *
      * @param targetServerURL The String value representing the URL of the target server.
      *
      * @AIGeneratedComment.
@@ -711,7 +711,7 @@ public class ScriptExecutor
     /**
      * Retrieves the name of the operation that is set for the current context. The
      * operation name is important for identifying the type of operation being performed.
-     * 
+     *
      * @return The String value of the operation name.
      *
      * @AIGeneratedComment.
@@ -725,7 +725,7 @@ public class ScriptExecutor
     /**
      * Sets the name of the operation being performed. The operation name is used for
      * logging and tracking purposes within the system.
-     * 
+     *
      * @param operationName The String value representing the name of the operation.
      *
      * @AIGeneratedComment.
@@ -739,7 +739,7 @@ public class ScriptExecutor
     /**
      * Retrieves the subscriber index associated with the current context. The subscriber
      * index is a unique identifier for a subscriber within the system.
-     * 
+     *
      * @return The Long value of the subscriber's index.
      *
      * @AIGeneratedComment.
@@ -753,7 +753,7 @@ public class ScriptExecutor
     /**
      * Assigns the index of the subscriber to the current context. The subscriber index is
      * used to uniquely identify a subscriber within the system.
-     * 
+     *
      * @param subscriberIndex The Long value representing the subscriber's index.
      *
      * @AIGeneratedComment.
@@ -767,7 +767,7 @@ public class ScriptExecutor
     /**
      * Retrieves the current status of basic authentication usage. This method checks if
      * basic authentication is enabled for the request.
-     * 
+     *
      * @return A boolean value representing the status of basic authentication; true if
      *         enabled, false otherwise.
      *
@@ -783,7 +783,7 @@ public class ScriptExecutor
      * Sets the flag indicating whether basic authentication is to be used for the
      * request. Basic authentication is a simple authentication scheme built into the HTTP
      * protocol.
-     * 
+     *
      * @param basicAuth A boolean value where true enables basic authentication, and false
      *            disables it.
      *
