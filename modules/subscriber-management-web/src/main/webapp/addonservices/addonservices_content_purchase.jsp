@@ -2,6 +2,9 @@
 <%@page import="com.liferay.portal.kernel.json.*"%>	
 <%@page import="com.alepo.se.crm.subscriber.activity.processor.utils.SubscriberConfigEOPUtil"%>
 <%@page import="com.alepo.se.crm.pc.service.ServiceOptionsLocalServiceUtil"%>
+<%@page import="com.liferay.portal.kernel.language.LanguageUtil"%>
+<%@page import="java.util.Locale"%>
+<%@page import="com.alepo.se.administrator.utils.CommonUtils"%>
 
 
 <%
@@ -20,9 +23,7 @@ SubscriberConfigEOPUtil eopUtil = SubscriberConfigEOPUtil.getInstance();
 boolean hasScheduledEopCancellation = false;
 int oldServiceOptionIndex = 0;
 String oldServiceOptionName = "";
-StringBuilder oldServiceOptionMessage = new StringBuilder();
-oldServiceOptionMessage.append("An EOP service cancellation for ");
-oldServiceOptionMessage.append("[{ ");
+String existingEOPRequestMessage = LanguageUtil.get(CommonUtils.getUserLocale(), "EXISTING_OPTION_EOP_CANCELLATION_CONFLICT");
 try {
     if (subscriberIndex > 0) {
         hasScheduledEopCancellation = eopUtil.hasScheduledEopCancellationForExistingService(subscriberIndex, serviceNumber, serviceOptionNumber);
@@ -37,9 +38,7 @@ try {
     }
     if (oldServiceOptionIndex>0) {
         oldServiceOptionName = ServiceOptionsLocalServiceUtil.getServiceOptions((long) oldServiceOptionIndex).getServiceOptionName();
-        oldServiceOptionMessage.append(oldServiceOptionName);
-        oldServiceOptionMessage.append(" }]");
-        oldServiceOptionMessage.append(" is already scheduled. Proceeding with the purchase will revoke the previously scheduled EOP cancellation.");
+        existingEOPRequestMessage=existingEOPRequestMessage.replace("[{0}]",oldServiceOptionName);
     }
 } catch (Exception e) {
     logger.error("An error occurred while fetching the existing scheduled service EOP cancellation details for subscriber ID " + subscriberId + " and subscriber index " + subscriberIndex + ".", e);
@@ -48,21 +47,21 @@ try {
 %>
 <style>
 	@import "<%=ctxPath%>/css/css_wizard/smart_wizard.css";
-	
+
 	#ServiceViewer table th,#ServiceViewer table td{
-		padding:4px;	
+		padding:4px;
 	}
-	
+
 	#ServiceViewer table tr.header{
 		font-weight:bold;
 		background:#eee;
-		border:#999 1px solid; 
+		border:#999 1px solid;
 	}
-	
+
 	#ServiceViewer table tr.header td,#ServiceViewer table tr.header th{
 		padding:6px;
 	}
-	
+
 	#ServiceViewer table{
 		border:#999 1px solid;
 	}
@@ -81,7 +80,7 @@ try {
         <input type="hidden" name="subscriberId" value="<%=subscriberId%>" />
         	<%if (hasScheduledEopCancellation){%>
 				<div class="note-message">
-				  <label><%=oldServiceOptionMessage%></label>
+				  <label><%=existingEOPRequestMessage%></label>
 				</div>
 				<br/>
 			<% } %>
