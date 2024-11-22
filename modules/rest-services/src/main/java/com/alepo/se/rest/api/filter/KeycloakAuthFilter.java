@@ -2,7 +2,7 @@ package com.alepo.se.rest.api.filter;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.extension.keycloak.KeycloakUtil;
-import com.alepo.se.rest.api.util.RestUtil;
+import com.alepo.se.taglib.util.RoleBasedAccessUtility;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
@@ -41,7 +41,7 @@ public class KeycloakAuthFilter implements AuthFilter
                 requestContext.abortWith(AuthFilter.getAuthError(BasicErrorCodes.KEY_AUTHENTICATION_FAILURE_INACTIVE_USER));
                 return;
             }
-            boolean isUserHasAllowedApiRoles = RestUtil.hasAllowedApiRole(user.getCompanyId(), user.getUserId());
+            boolean isUserHasAllowedApiRoles = RoleBasedAccessUtility.hasAllowedApiRole(user.getCompanyId(), user.getUserId());
             if (!isUserHasAllowedApiRoles)
             {
                 requestContext.abortWith(AuthFilter.getAuthError(BasicErrorCodes.KEY_AUTHENTICATION_FAILURE_INSUFFICIENT_ROLE));
@@ -81,7 +81,7 @@ public class KeycloakAuthFilter implements AuthFilter
                 requestContext.abortWith(AuthFilter.getAuthError(BasicErrorCodes.KEY_AUTHENTICATION_FAILURE_INACTIVE_USER));
                 return;
             }
-            boolean isUserHasAllowedApiRoles = RestUtil.hasAllowedApiRole(user.getCompanyId(), user.getUserId());
+            boolean isUserHasAllowedApiRoles = RoleBasedAccessUtility.hasAllowedApiRole(user.getCompanyId(), user.getUserId());
             if (!isUserHasAllowedApiRoles)
             {
                 requestContext.abortWith(AuthFilter.getAuthError(BasicErrorCodes.KEY_AUTHENTICATION_FAILURE_INSUFFICIENT_ROLE));

@@ -1,6 +1,6 @@
 package com.alepo.se.rest.api.filter;
 
-import com.alepo.se.rest.api.util.RestUtil;
+import com.alepo.se.taglib.util.RoleBasedAccessUtility;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.log.Log;
@@ -64,7 +64,7 @@ public class LiferayAuthFilter implements AuthFilter
                 requestContext.abortWith(AuthFilter.getAuthError(BasicErrorCodes.KEY_AUTHENTICATION_FAILURE));
                 return;
             }
-            boolean isUserHasAllowedApiRoles = RestUtil.hasAllowedApiRole(user.getCompanyId(), user.getUserId());
+            boolean isUserHasAllowedApiRoles = RoleBasedAccessUtility.hasAllowedApiRole(user.getCompanyId(), user.getUserId());
             if (!isUserHasAllowedApiRoles)
             {
                 requestContext.abortWith(AuthFilter.getAuthError(BasicErrorCodes.KEY_AUTHENTICATION_FAILURE_INSUFFICIENT_ROLE));
