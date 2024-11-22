@@ -61,7 +61,7 @@ PortletURL renderEdit = PortletURLFactoryUtil.create(request, themeDisplay.getPo
                    </div>
                </div>
            </alepo-core:div>
-           <div class="actions alepo-card-footer p-3 mx-2">
+           <div class="actions alepo-card-footer mx-2">
             <button class="save-button" type="submit" onclick="copyServerNodeIp('<%=mode%>_alepo-servernodes-fm')"><i class="fa-solid fa-floppy-disk btn-icon"></i><liferay-ui:message key="SAVE" />
             </button>
             <button class="reset-button" type="reset" onclick="resetForm('<%=mode%>_alepo-servernodes-fm');"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><liferay-ui:message key="RESET" />

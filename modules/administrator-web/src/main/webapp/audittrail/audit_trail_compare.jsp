@@ -104,7 +104,7 @@ renderURL2.setParameter("recordId", recordId);
 			</table>
 		</div>
 	</div>
-	<div class="actions alepo-card-footer pt-3 mr-0 pr-0">
+	<div class="actions alepo-card-footer mr-0 pr-0">
 	<button type="button" class="cancel-button" onClick="location.href='<%=renderBackURL.toString()%>'"><i class="fa-solid fa-xmark btn-outline-icon"></i>
 	<liferay-ui:message key='CANCEL'/>
 	</button>
