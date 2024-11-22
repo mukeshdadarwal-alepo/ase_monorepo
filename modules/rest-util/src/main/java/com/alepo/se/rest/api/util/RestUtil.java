@@ -66,27 +66,4 @@ public class RestUtil
             PortalSessionThreadLocal.setHttpSession(null);
         }
     }
-
-
-    public static boolean hasAllowedApiRole(long companyId, long userId)
-    {
-        boolean isUserHasAllowedApiRoles = false;
-        String[] allowedRoles = Subsystem.ALLOWED_API_ROLES_FOR_API.split(",");
-        for (String allowedRole : allowedRoles)
-        {
-            try
-            {
-                if (UserLocalServiceUtil.hasRoleUser(companyId, allowedRole, userId, true))
-                {
-                    isUserHasAllowedApiRoles = true;
-                    return isUserHasAllowedApiRoles;
-                }
-            }
-            catch (PortalException e)
-            {
-                logger_.error("unable to validate role " + allowedRole);
-            }
-        }
-        return isUserHasAllowedApiRoles;
-    }
 }
