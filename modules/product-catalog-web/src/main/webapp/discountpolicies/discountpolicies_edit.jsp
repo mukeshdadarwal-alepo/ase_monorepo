@@ -28,6 +28,10 @@ postRequest.setWindowState(LiferayWindowState.NORMAL);
 	$(document).ready(function() 
 	{	
 		onChangeDiscountType("<%=discountPolicies.getType()%>");
+		if(<%=discountPolicies.isIgnoreInvoiceTotal()%>)
+		{
+			$('.percentDiscount','#alepo-discountpolicies-updatefm').hide();
+		}
 	});
 
 	jQuery(document).ready(function() 
