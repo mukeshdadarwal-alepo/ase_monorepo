@@ -4,6 +4,7 @@ import com.alepo.product.ase.generic.Request;
 import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.extension.keycloak.KeycloakUtil;
+import com.alepo.se.taglib.util.RoleBasedAccessUtility;
 import com.alepo.se.workflow.pojo.Subsystem;
 import com.liferay.portal.kernel.exception.NoSuchUserException;
 import com.liferay.portal.kernel.exception.PortalException;
@@ -49,16 +50,7 @@ public class WSAuthProvider
             user = authenticateForBasic(subsystemId, subsystemPassword);
         }
         // Check required role
-        String[] allowedRoles = Subsystem.ALLOWED_API_ROLES_FOR_API.split(",");
-        boolean isUserHasAllowedApiRoles = false;
-        for (String allowedRole : allowedRoles)
-        {
-            if (UserLocalServiceUtil.hasRoleUser(user.getCompanyId(), allowedRole, user.getUserId(), true))
-            {
-                isUserHasAllowedApiRoles = true;
-                break;
-            }
-        }
+        boolean isUserHasAllowedApiRoles = RoleBasedAccessUtility.hasAllowedApiRole(user.getCompanyId(), user.getUserId());
         if (!isUserHasAllowedApiRoles)
         {
             LogFactoryUtil.getLog(WSConverter.class).error("UserId: " + user.getUserId() + ", User Roles:" + user.getRoles());
