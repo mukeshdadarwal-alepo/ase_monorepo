@@ -23,18 +23,30 @@ import javax.portlet.ActionRequest;
 import org.apache.commons.lang.StringUtils;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class RateReferenceTableImportHelper is used to import the rate reference table
- * into the database.
+ * The RateReferenceTableImportHelper class provides functionalities to import rate
+ * reference data into database tables. It includes methods for creating content rate
+ * tables and importing data based on action requests.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class RateReferenceTableImportHelper
 {
 
-    /** The logger. */
     protected final static Log logger = LogFactoryUtil.getLog(RateReferenceTableImportHelper.class);
 
 
+    /**
+     * Provides access to the singleton instance of the RateReferenceTableImportHelper
+     * class. This method ensures that only one instance of the helper class is used
+     * throughout the application.
+     *
+     * @return The singleton instance of the RateReferenceTableImportHelper.
+     *
+     * @AIGeneratedComment.
+     */
     public static RateReferenceTableImportHelper getInstance()
     {
         return new RateReferenceTableImportHelper();
@@ -42,13 +54,19 @@ public class RateReferenceTableImportHelper
 
 
     /**
-     * Imports the data.
-     * 
-     * @param req the req
-     * @param tableName the table name
-     * @return the action response class
-     * @throws IOException Signals that an I/O exception has occurred.
-     * @throws SystemException the system exception
+     * Imports data into the specified table based on the action request details. This
+     * method processes the request, extracts necessary data, and performs the import
+     * operation into the given table name.
+     *
+     * @param req The action request containing data to be imported.
+     * @param tableName The name of the table where data will be imported.
+     * @return An instance of ActionResponseClass indicating the result of the import
+     *         operation.
+     * @throws IOException if there is an issue with input/output operations during
+     *             import.
+     * @throws SystemException if there is a system error while importing the data.
+     *
+     * @AIGeneratedComment.
      */
     public ActionResponseClass importData(ActionRequest req, String tableName) throws IOException, SystemException
     {
@@ -118,10 +136,16 @@ public class RateReferenceTableImportHelper
 
 
     /**
-     * Creates the content rate table.
-     * 
-     * @param referenceTableName the reference table name
-     * @throws SystemException the system exception
+     * Public method for creating a content rate table in the database. This method acts
+     * as an entry point to initiate the creation process using the provided reference
+     * table name.
+     *
+     * @param referenceTableName The name of the reference table to base the new content
+     *            rate table on.
+     * @throws SystemException if there is an error during the creation of the content
+     *             rate table.
+     *
+     * @AIGeneratedComment.
      */
     public void createContentRateTable(String referenceTableName) throws SystemException
     {
@@ -133,7 +157,7 @@ public class RateReferenceTableImportHelper
         else
         {
             String _queryColums = "SERVICECATEGORYINDEX INT(11) NOT NULL AUTO_INCREMENT ," + "CONTENTLABEL VARCHAR(100) NOT NULL, "
-                    + "CATEGORY VARCHAR(100) NOT NULL ," + "DESCRIPTION VARCHAR(400) ," + "RATE DOUBLE NOT NULL ,"
+                    + "CATEGORY VARCHAR(100) NOT NULL ," + "DESCRIPTION VARCHAR(400) ," + "RATE1 DOUBLE NOT NULL ,"
                     + "RATE2 DOUBLE NOT NULL DEFAULT 0," + "RATE3 DOUBLE NOT NULL DEFAULT 0," + "PRIMARY KEY (SERVICECATEGORYINDEX)";
             String _createQuery = "create table " + referenceTableName + " ( " + _queryColums + " );";
             CustomQueryLocalServiceUtil.queryExecute(_createQuery, null);
@@ -142,17 +166,23 @@ public class RateReferenceTableImportHelper
 
 
     /**
-     * Creates the content rate table for Oracle.
-     * 
-     * @param referenceTableName the reference table name
-     * @throws SystemException the system exception
+     * Creates a content rate table specific to Oracle databases using the provided
+     * reference table name. This method constructs the necessary SQL for Oracle database
+     * syntax and executes it.
+     *
+     * @param referenceTableName The name of the reference table to base the new content
+     *            rate table on.
+     * @throws SystemException if there is an error during the creation of the content
+     *             rate table.
+     *
+     * @AIGeneratedComment.
      */
     private void createOracleContentRateTable(String referenceTableName) throws SystemException
     {
         try
         {
             String _queryColums = "SERVICECATEGORYINDEX NUMBER(10) NOT NULL, " + "CONTENTLABEL VARCHAR2(100) NOT NULL, "
-                    + "CATEGORY VARCHAR2(100) NOT NULL, " + "DESCRIPTION VARCHAR2(400), " + "RATE NUMBER (38, 6) NOT NULL, "
+                    + "CATEGORY VARCHAR2(100) NOT NULL, " + "DESCRIPTION VARCHAR2(400), " + "RATE1 NUMBER (38, 6) NOT NULL, "
                     + "RATE2 NUMBER (38, 6) NOT NULL DEFAULT 0, " + "RATE3 NUMBER (38, 6) NOT NULL DEFAULT 0, "
                     + "PRIMARY KEY (SERVICECATEGORYINDEX)";
             String _createQuery = "create table " + referenceTableName + " ( " + _queryColums + " )";
@@ -168,14 +198,13 @@ public class RateReferenceTableImportHelper
                     + " BEGIN " + "     IF INSERTING THEN " + "         Select " + sequenceIdentifier + ".NEXTVAL INTO iCounter FROM Dual; "
                     + "         :percentageParams iCounter;" + "     END IF;" + " EXCEPTION" + "      WHEN cannot_change_counter THEN"
                     + "          raise_application_error(-20000, 'Cannot Change Counter Value');" + " END;";
-            /*
-             * String triggerQuery = "create or replace trigger " + triggerIdentifier +
-             * " before insert on " +referenceTableName + " for each row " +
-             * " when (new.SERVICECATEGORYINDEX is null)" + " begin " + " select " +
-             * sequenceIdentifier + ".nextval into :new.SERVICECATEGORYINDEX from dual;"+
-             * " end; ";
-             */
             logger.debug("create trigger query : " + triggerQuery);
+            /**
+             * Initializes a new HashMap to store filters that will be applied to the rate
+             * reference table.
+             *
+             * @AIGeneratedComment.
+             */
             Map<String, Object> filters = new HashMap<String, Object>();
             filters.put("percentageParams", ":new.SERVICECATEGORYINDEX :=");
             CustomQueryLocalServiceUtil.queryExecute(triggerQuery, filters);

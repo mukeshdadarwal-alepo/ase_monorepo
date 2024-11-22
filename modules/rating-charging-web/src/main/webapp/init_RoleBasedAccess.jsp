@@ -16,7 +16,7 @@
 		search.put("recId", new ArrayList());
 	}
 	
-    String portletId = themeDisplay.getPortletDisplay().getId();
+    String portletId = themeDisplay.getPortletDisplay().getId() + "5231";
 	portletMapClass = FetchRoles.getPortletMapClass(portletId, request, user);
 	roleMap = RoleBasedAccessUtility.getInstance().getRoleMap();
 %>

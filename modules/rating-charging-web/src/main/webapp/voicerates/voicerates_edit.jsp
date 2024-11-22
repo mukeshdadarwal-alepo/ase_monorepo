@@ -65,6 +65,7 @@
 	function onSuccessExecute(data) 
 	{
 		parent.oTableZoneRates.draw(true);
+	    showSuccessAlert('', data.statusText);
 	}
 </script>
 <div class="container-fluid">
@@ -126,8 +127,11 @@
 								<alepo-core:message key="ZONERATE_PER_MIN_FEE_FIRST_UNIT" />
 							</label>
                         </div>
-                        <div class="row">
-                            <alepo-core:input name="perMinFeeFirstUnit" value="<%=zoneRates.getPerMinFeeFirstUnit()%>" class="RegularExpression" expression="^\d*\.?([0-9]+)?$"  /> <c:out value="${currencySymbol}"/>
+                        <div class="input-group row mb-3 pr-4">
+                              <div class="input-group-prepend">
+                                <span class="input-group-text input-group-left"><c:out value="${currencySymbol}"/></span>
+                              </div>
+                               <alepo-core:input name="perMinFeeFirstUnit" value="<%=zoneRates.getPerMinFeeFirstUnit()%>" class="RegularExpression mx-0 prepend-left" expression="^\d*\.?([0-9]+)?$"  />
                         </div>
                     </alepo-core:div>
                     <alepo-core:div dependson="perMinFeeNextUnit" class="col-sm-6 pb-2">
@@ -136,8 +140,11 @@
 								<alepo-core:message key="ZONERATE_PER_MIN_FEE_NEXT_UNIT" />
 							</label>
                         </div>
-                        <div class="row">
-                             <alepo-core:input name="perMinFeeNextUnit" class="RegularExpression" expression="^\d*\.?([0-9]+)?$" value="<%=zoneRates.getPerMinFeeNextUnit()%>" /><c:out value="${currencySymbol}" />
+                        <div class="input-group row mb-3 pr-4">
+                              <div class="input-group-prepend">
+                                <span class="input-group-text input-group-left"><c:out value="${currencySymbol}"/></span>
+                              </div>
+                                <alepo-core:input name="perMinFeeNextUnit" class="RegularExpression mx-0 prepend-left" expression="^\d*\.?([0-9]+)?$" value="<%=zoneRates.getPerMinFeeNextUnit()%>" />
                         </div>
                     </alepo-core:div>
                      <alepo-core:div dependson="countryCode" class="col-sm-6 pb-2">
@@ -166,8 +173,11 @@
 								<alepo-core:message key="ZONERATE_CONNECT_FEE" />
 							</label>
                         </div>
-                        <div class="row">
-                           <alepo-core:input name="connectFee"  class="RegularExpression" expression="^\d*\.?([0-9]+)?$" value="<%=(zoneRates.getConnectFee())%>"/><c:out value="${currencySymbol}" />
+                        <div class="input-group row mb-3 pr-4">
+                              <div class="input-group-prepend">
+                                <span class="input-group-text input-group-left"><c:out value="${currencySymbol}"/></span>
+                              </div>
+                                <alepo-core:input name="connectFee"  class="RegularExpression mx-0 prepend-left" expression="^\d*\.?([0-9]+)?$" value="<%=(zoneRates.getConnectFee())%>"/>
                         </div>
                     </alepo-core:div>
                      <alepo-core:div dependson="blockNumberPrefix" class="col-sm-6 pb-2">
@@ -206,12 +216,18 @@
                         </div>
                     </alepo-core:div>
                      <alepo-core:div class="col-sm-2 pb-2">
-                        <div class="row pt-4">
-                            <input type="hidden" name="defaultValue" id="defaultValue" /><input type="hidden" name="dataTypes" id="dataTypes" /><br/>
-                   <input type="button" id="add-button" value="&nbsp;&nbsp;&nbsp;<liferay-ui:message key="ADD_SELECTED" />&nbsp;&nbsp;&gt;&gt;" class="btn-add" to="<portlet:namespace/>destinationBanks" from="<portlet:namespace/>fieldList">
+                        <div class="row pt-4 actions">
+                           <input type="hidden" name="defaultValue" id="defaultValue" />
+                           <input type="hidden" name="dataTypes" id="dataTypes" />
+                           <br/>
+                           <button type="button" id="add-button" class="btn-add w-75" to="<portlet:namespace/>destinationBanks" from="<portlet:namespace/>fieldList">
+                               <i class="fa-solid fa-plus btn-icon"></i><liferay-ui:message key="ADD_SELECTED" />
+                           </button>
                         </div>
-                        <div class="row pt-4">
-                            <input type="button" value="&lt;&lt;<liferay-ui:message key="REMOVE_DATA"/>" class="btn-remove delete-button" to="<portlet:namespace/>destinationBanks" from="<portlet:namespace/>fieldList">
+                        <div class="row pt-4 actions">
+                            <button type="button" class="btn-remove delete-button w-85" to="<portlet:namespace/>destinationBanks" from="<portlet:namespace/>fieldList">
+                                <i class="fa-solid fa-minus btn-icon"></i><liferay-ui:message key="REMOVE_DATA"/>
+                            </button>
                         </div>
                     </alepo-core:div>
                      <alepo-core:div dependson="destinationBanks"  class="col-sm-4 pb-2">
@@ -240,17 +256,20 @@
                         </div>
                     </alepo-core:div>
                     <alepo-core:div class="col-sm-2 pb-2">
-                        <div class="row pt-5">
-                            <img src="<%=ctxPath%>/images/Up.png" class="btn-up" to="<portlet:namespace/>destinationBanks" />
+                        <div class="row pt-3">
+                            <img src="<%=ctxPath %>/images/Up.png" class="btn-up" to="<portlet:namespace/>destinationBanks"/> --%>
+                            <i class="btn-up fa-regular fa-circle-up iconssize" to="<portlet:namespace/>destinationBanks"></i>
                         </div>
-                        <div class="row pt-4">
-                            <img src="<%=ctxPath%>/images/Down.png" class="btn-down" to="<portlet:namespace/>destinationBanks" />
+                        <div class="row pt-3">
+                            <img src="<%=ctxPath %>/images/Down.png" class="btn-down" to="<portlet:namespace/>destinationBanks"/>			 --%>
+                            <i class="btn-down fa-regular fa-circle-down iconssize" to="<portlet:namespace/>destinationBanks"></i>
                         </div>
                     </alepo-core:div>
             </alepo-core:div>
             <div class="actions alepo-card-footer pt-3 mr-0 pr-0">
-               <alepo-core:submit id="save-button" languageKey="UPDATE" onclick="chkSelectedBanksEdit();" dependson="update-voicerates-button"></alepo-core:submit>
-            <input id="cancel-button" class="cancel-button" type="button" value="<liferay-ui:message key="CANCEL"/>" onClick="javascript:Liferay.Popup.close(this);">
+                <alepo-core:submit id="save-button" languageKey="UPDATE" onclick="chkSelectedBanksEdit();" dependson="update-voicerates-button" iconClass="fa-solid fa-floppy-disk btn-icon"></alepo-core:submit>
+                <button type="button" id="cancel-button" class="cancel-button" onclick="javascript:Liferay.Popup.close(this);"><i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key="CANCEL"/>
+                </button>
             </div>
     </div>
     </form>

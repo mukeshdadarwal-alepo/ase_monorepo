@@ -7,13 +7,13 @@
 <script type="text/javascript">
 function addtableName(param, url, oTable, resultId, message, type)
 {
-	url = url + "&rateReferenceTableName=" + encodeURIComponent($(".tableName").val());
+	url = url + "&rateReferenceTableName=" + encodeURIComponent($("#rateReferenceTableName").val());
 	confirmDelRecords(param, url, oTable,resultId,message, type); 
 }
 
 function getTableName(formId, data)
 {
-	data['rateReferenceTableName'] = $(".tableName").val();
+	data['rateReferenceTableName'] = $("#rateReferenceTableName").val();
 }
 </script>
 	
@@ -24,17 +24,17 @@ function getTableName(formId, data)
 		table.category,
 		table.contentlabel,
 		table.description,
-		table.rate"
+		table.rate1"
 	languageKeyPrefix="RATE_REFERENCE_IMPORT"
 	queryId="RATEREFERENCETABLE_IMPORT.LIST"
 	entityClass="<%=RateReferenceTables.class.getName()%>"
 	processorClass="<%=RateReferenceTableSQLAjaxProcessor.class.getName() %>"
-	hidddenColumnsIndex="1"
+	hiddenColumnsIndex="1"
 	deleteKeyColumnIndex="1"
 	sortedColumnIndex="1"
 	aaSorting="[[ 1, 'asc' ]]"
 	addVisible="false"
-	beforecallbackfunction="getTableName" 	
+	beforecallbackfunction="getTableName"
 	deleteVisible="false" showUpdateLink="false">
 	<fnrender columnIndex="0"> 
 		return "<input type='checkbox' name='deleteItem'" + " value="+row['servicecategoryindex']+" 
@@ -45,9 +45,9 @@ function getTableName(formId, data)
  			<b><liferay-ui:message key="RATE_REFERENCE_TABLE_NAME" /> </b>:&nbsp; <input type="text" name="<portlet:namespace/>rateReferenceTableName" readonly="readonly" class="tableName">
  		</div>
 
-		<input id="oTableRateReferenceImport_delete-button" class="delete-button float-right" type="Button" value="<liferay-ui:message key="RATE_REFERENCE_IMPORT_DELETE"/>"
-				onClick="javascript:addtableName('delmultiple', '<%=actionURL.toString()%>', oTableRateReferenceImport,'','','json');"
-				style="display: none;" />
+		<button type="button" id="oTableRateReferenceImport_delete-button" class="delete-button float-right" onclick="javascript:addtableName('delmultiple', '<%=actionURL.toString()%>', oTableRateReferenceImport,'','','json');" style="display: none;">
+          <i class="fa-regular fa-trash-can btn-icon"></i> <liferay-ui:message key="RATE_REFERENCE_IMPORT_DELETE"/>
+        </button>
     </actionHTML>
    
 </alepo-datatable:datatable>

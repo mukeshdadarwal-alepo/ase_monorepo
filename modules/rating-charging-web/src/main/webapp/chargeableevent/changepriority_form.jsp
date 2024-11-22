@@ -22,17 +22,22 @@
   
 <style type="text/css">
 	#sortable { list-style-type: none; margin: 0; padding: 0; width: 60%; }
-  	#sortable li { margin: 0 3px 3px 3px; padding: 0.4em;  font-size: 1em; height: 40px; width: 530px; }
+  	#sortable li { margin: 0 3px 3px 3px; padding: 0.4em;  font-size: 1em; height: 40px; width: 420px; }
   	#sortable li span { position: absolute; margin-left: -1.3em; }
 
 	li.mytdclass {
-  		color: black;
-  			background-color: white;
+  		color: var(--alepo-color1000);
+  		background-color: var(--alepo-color1000);
 	}
 	li.mytdclass:hover {
-  		color: #5858FA;
-  		background-color: #c0c0c0 !important;
-}
+        background-color: var(--alepo-nav200) !important;
+    }
+   .moon li.mytdclass {
+  		color:var(--alepo-color1000);
+	}
+   .moon li.mytdclass:hover {
+    background-color: var(--alepo-dark900) !important;
+   }
 
 
 </style>
@@ -65,11 +70,10 @@
 		$("#changePriority").submit();
 	}
 </script>
-<fieldset style="margin-left: 0px !important;">
 <div class="container-fluid">
 <form id="changePriority" name="<portlet:namespace/>changePriority" action="<%= actionURL1 %>" method="POST">
 		<alepo-core:div class="row">	
-		<div class="col-md-12"style="height: 465px;">
+		<div class="col-md-6">
 			<alepo-core:div class="taglib-search-iterator" style="text-align: center; width: 100%;" >
 						<ul id="sortable">
 							<%
@@ -88,11 +92,12 @@
 
 		</div>
 		</alepo-core:div>
-		<div class="actions alepo-card-footer p-3 mx-2">
-			<input id="save-button" type="button" value="Update" onclick="update()">
-			<input id="cancel-button" type="button" value="Cancel" onclick="Liferay.Popup.close(this);">
+		<div class="actions alepo-card-footer mx-2">
+			<button type="button" id="save-button" onclick="update()"><i class="fa-solid fa-floppy-disk btn-icon"></i><liferay-ui:message key='UPDATE'/>
+			</button>
+			<button type="button" id="cancel-button" onclick="Liferay.Popup.close(this);"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key='CANCEL'/>
+			</button>
 		</div>
 									
 </form>
 </div>
-</fieldset>

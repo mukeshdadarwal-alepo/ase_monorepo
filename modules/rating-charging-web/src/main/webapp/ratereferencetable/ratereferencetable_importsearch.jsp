@@ -26,8 +26,7 @@
 		var value=$("#rateReferenceTableName").val();
 		if(value !="" || value.length != 0)
 		{
-				$(".tableName").val(value);
-				doSearch(oTableRateReferenceImport, 'searchRateReferenceImport');
+			doSearch(oTableRateReferenceImport, 'searchRateReferenceImport');
 		}
 		else
 		{
@@ -105,14 +104,14 @@
 								<br/>
 								<div class="form-group search-field-group input-group " style="padding-bottom: 0.5em;">
 									<div class="input-group-prepend">
-										<alepo-core:select id="rate" name="rate">
+										<alepo-core:select id="rate1" name="rate1">
 											<option value="eq">Is</option>
 											<option value="sw">StartsWith</option>
 											<option value="ew">EndsWith</option>
 											<option value="like">Contains</option>
 										</alepo-core:select>
 									</div>
-									<input class="search" type="text" size="25" name="table.rate" searchCondition="rate">
+									<input class="search" type="text" size="12" name="table.rate1" searchCondition="rate1">
 								</div>
 							</alepo-core:div>
 						</alepo-core:div>		
@@ -120,8 +119,12 @@
 					<br/>
 					<br/>
 					<alepo-core:div class="alepo-card-footer">
-						<input id="search-button" type="button" value="<liferay-ui:message key="SEARCH_BUTTON"/>" onclick="appendTableName();" />
-						<input id="reset-button" type="button" value="<liferay-ui:message key="RESET"/>" onclick="doSearch(oTableRateReferenceImport, 'searchRateReferenceImport');" />
+						<button type="button" id="search-button" onclick="appendTableName();">
+                          <i class="fa-solid fa-magnifying-glass btn-icon"></i> <liferay-ui:message key="SEARCH_BUTTON"/>
+                        </button>
+						<button type="button" id="reset-button" onclick="resetForm('oTableRateReferenceImport-search')">
+                          <i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key="RESET"/>
+                        </button>
 					</alepo-core:div>
 				</div>
 			</div>	

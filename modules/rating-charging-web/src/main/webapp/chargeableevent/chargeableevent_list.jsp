@@ -76,7 +76,7 @@
 	languageKeyPrefix="CHARGEABLEEVENT"
 	entityClass="<%=ChargeableEvent.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	hidddenColumnsIndex="1,3,6,7,10,11,12,16"
+	hiddenColumnsIndex="1,3,6,7,10,11,12,16"
 	sortedColumnIndex="2,6,8"
 	aaSorting="[[ 1, 'asc' ]]"
 	addVisible="false"
@@ -125,9 +125,12 @@
  	</fnrender>
  	
  	<actionHTML>
-	    <input class="view-button float-right"  type="Button" value="<liferay-ui:message key="VIEW_LUA_FILE"/>"  onClick="javascript:modalPopup('<liferay-ui:message key="VIEW_LUA" />','<%=viewURL.toString()%>','700','700');"  /> 		
-    	<input id="changepriority-button" class="update-button float-right" type="Button" value="<liferay-ui:message key="CHARGEABLEEVENT_CHANGE_PRIORITY"/>" onClick="javascript:modalPopup('<liferay-ui:message key="CHANGE_PRIORITY" />','<%=changePriorityURL %>','650','650');" />
-    	<input id="add-button" type="Button" class="float-right" value="<liferay-ui:message key="CHARGEABLEEVENT_ADD_EVENTCHANGE"/>" onClick="location.href='<%=addURL.toString()%>'" />
+	    <button type="button" class="view-button float-right" onclick="javascript:modalPopup('<liferay-ui:message key="VIEW_LUA" />','<%=viewURL.toString()%>','750','600');"><i class="fa-solid fa-eye btn-outline-icon"></i> <liferay-ui:message key="VIEW_LUA_FILE"/>
+        </button>
+    	<button type="button" id="changepriority-button" class="update-button float-right" onclick="javascript:modalPopup('<liferay-ui:message key="CHANGE_PRIORITY" />','<%=changePriorityURL %>','500','300');"><i class="fa-solid fa-sort btn-icon"></i> <liferay-ui:message key="CHARGEABLEEVENT_CHANGE_PRIORITY"/>
+        </button>
+    	<button type="button" id="add-button" class="float-right" onclick="location.href='<%=addURL.toString()%>'"><i class="fa-solid fa-plus btn-icon"></i> <liferay-ui:message key="CHARGEABLEEVENT_ADD_EVENTCHANGE"/>
+		</button>
     </actionHTML>
 		
 </alepo-datatable:datatable>

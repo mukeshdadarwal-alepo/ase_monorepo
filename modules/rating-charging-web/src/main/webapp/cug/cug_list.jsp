@@ -46,10 +46,14 @@
 	
 	<actionHTML>
 		<%if("true".equalsIgnoreCase(showAddButton)){ %>
-		 <input id="oTableCug_delete-button" class="delete-button float-right" type="Button" value="<liferay-ui:message key="CUG_DELETE_CUG"/>" onClick="deleteCUG();" style="display: none;" />
+		 <button type="button" id="oTableCug_delete-button" class="delete-button float-right" style="display: none;" onclick="deleteCUG();">
+             <i class="fa-regular fa-trash-can btn-icon"></i><liferay-ui:message key="CUG_DELETE_CUG" />
+         </button>
 		 <%} %>
 	</actionHTML>
 </alepo-datatable:datatable>
 
 <!-- Following script is for feeling the default value on service parameter page -->
-<input style="display: none" type="button" onclick=" Liferay.Popup.close(this);" value="Close" class="oTableCUG-cancel-button">
+<button type="button" style="display: none;" onclick="Liferay.Popup.close(this);" class="oTableCUG-cancel-button">
+    <i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CLOSE"/>
+</button>

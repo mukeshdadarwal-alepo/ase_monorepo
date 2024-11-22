@@ -4,12 +4,22 @@
 <%
 	Map<String, String> subscriptionTypes = ConfUtil.getInstance().getConfiguration("admin","", "SubscriptionTypes");
     Map<String, String> eventTypes = ConfUtil.getInstance().getConfiguration("admin","", "EventTypes");
-    
+	boolean isFromCust360 = ParamUtil.getBoolean(request, "isFromCust360");
+	String userId = ParamUtil.getString(request, "userId");
+	
     String sessionListDays="10";
     if(ConfUtil.getInstance().getKeyValue("SECONDARY_DATA_SOURCE", "sessionListDays", "")!=null && !StringUtils.isEmpty(ConfUtil.getInstance().getKeyValue("SECONDARY_DATA_SOURCE", "sessionListDays", ""))){
         sessionListDays=ConfUtil.getInstance().getKeyValue("SECONDARY_DATA_SOURCE", "sessionListDays", "");
     }
+	String dateRestrictionString = "table.a.StartTime:"+sessionListDays;
+	
+	String searchColumns = "table.a.subscriberId,table.a.SubscriptionIdentifier,table.a.SubscriptionType,table.a.EventType,[d]table.a.StartTime";
+	if(isFromCust360)
+	{
+	    searchColumns = "table.a.SubscriptionIdentifier,table.a.SubscriptionType,table.a.EventType,[d]table.a.StartTime";
+	}
 %>
+
 <script type="text/javascript">
 
 $(document).ready(function() {
@@ -27,7 +37,6 @@ $(document).ready(function() {
 			tr.addClass('shown');
 		}
 	});
-	
 });
 
 	function fnFormatSessionDetails(row)
@@ -122,7 +131,11 @@ $(document).ready(function() {
 		return sOut;
 	}
 
-	
+	function userFilter(formId, data){
+		<%if(isFromCust360) { %>
+			data['appFilter']= "table.a.subscriberId:<%=userId%>";
+		<% } %>
+	}
 </script>
 
 <alepo-datatable:datatable tableIdentifier="oTableAccountingSummaryLog"
@@ -169,28 +182,24 @@ $(document).ready(function() {
 		table.a.ALEPOEDRID,
 		table.a.PARENTSESSIONID,
 		null"
-	searchColumns="
-		table.a.subscriberId,
-		table.a.SubscriptionIdentifier,
-		table.a.SubscriptionType,
-		table.a.EventType,
-		[d]table.a.StartTime"
+	searchColumns="<%=searchColumns %>"
 	sAjaxSource="<%=cleanResourceURL.toString() %>"
 	queryId="EDR.DETAILSLIST"
 	usePostMethod="true"	
 	languageKeyPrefix="SESSIONCALLS"
 	defaultDate="0"
-	dateRangeRestriction="table.a.StartTime:<%=sessionListDays%>"
+	dateRangeRestriction="<%=dateRestrictionString%>"
 	addVisible="false"
-	hidddenColumnsIndex="7,8,11,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40"
-	sortedColumnIndex="4,5,8,10,"
+	hiddenColumnsIndex="7,8,11,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40"
+	sortedColumnIndex="4,5,8,10"
 	aaSorting="[[ 4, 'desc' ]]"
 	processorClass="<%=DataTableAjaxProcessor.class.getName()%>"
-	entityClass="<%=AccountingLog.class.getName()%>"
-	deleteVisible="false">
+	entityClass=""
+	deleteVisible="false"
+	beforecallbackfunction="userFilter">
 	
-	<searchColumnCriterias columnName="table.a.subscriberId">
-            [hidden]eq=Equals
+	<searchColumnCriterias columnName="table.users.userId">
+            eq=Is
     </searchColumnCriterias>
 	
 	<searchColumnCriterias columnName="table.a.SubscriptionType"></searchColumnCriterias>
@@ -202,10 +211,10 @@ $(document).ready(function() {
 	<searchColumnValues columnName="table.a.EventType">
 			<%=SearchCriteriasHelper.getCriteriaByMap(eventTypes, true) %>
 	</searchColumnValues>
-	<fnrender columnIndex="3">
+	<fnrender columnIndex="4">
 		return toDateTimeFormat(row['StartTime']);
 	</fnrender>
-	<fnrender columnIndex="4">
+	<fnrender columnIndex="5">
 		return toDateTimeFormat(row['EndTime']);
 	</fnrender>
 

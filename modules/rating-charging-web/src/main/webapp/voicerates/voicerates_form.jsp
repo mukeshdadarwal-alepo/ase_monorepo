@@ -61,6 +61,11 @@
 	}
 
 </script>
+<style>
+    .h100{
+        height:100px !important;
+    }
+</style>
 <div class="card">	
        <form id="alepo-zonerate-fm" name="<portlet:namespace/>fm" action="<%=createURL%>" method="POST">
         <h4 class="alepo-card-header generic-text-color"> <alepo-core:message key="ZONERATE_ZONE_RATES" /></h4>
@@ -124,8 +129,11 @@
                                 <alepo-core:message key="ZONERATE_PER_MIN_FEE_FIRST_UNIT" />
                             </label>
                         </div>
-                        <div class="row">
-                            <alepo-core:input name="perMinFeeFirstUnit"  class="RegularExpression" expression="^\d*\.?([0-9]+)?$" maxlength="18" /> ${currencySymbol}
+                        <div class="input-group row mb-3 pr-4">
+                              <div class="input-group-prepend">
+                                <span class="input-group-text input-group-left">${currencySymbol}</span>
+                              </div>
+                               <alepo-core:input name="perMinFeeFirstUnit"  class="RegularExpression mx-0 prepend-left" expression="^\d*\.?([0-9]+)?$" maxlength="18" />
                         </div>
                     </alepo-core:div>
                     <alepo-core:div dependson="perMinFeeNextUnit" class="col-md-6 pb-2">
@@ -134,8 +142,11 @@
                                 <alepo-core:message key="ZONERATE_PER_MIN_FEE_NEXT_UNIT" />
                             </label>
                         </div>
-                        <div class="row">
-                             <alepo-core:input type="text" name="perMinFeeNextUnit" class="RegularExpression" expression="^\d*\.?([0-9]+)?$" /> ${currencySymbol} 
+                        <div class="input-group row mb-3 pr-4">
+                              <div class="input-group-prepend">
+                                <span class="input-group-text input-group-left">${currencySymbol}</span>
+                              </div>
+                              <alepo-core:input type="text" name="perMinFeeNextUnit" class="RegularExpression mx-0 prepend-left" expression="^\d*\.?([0-9]+)?$" />
                         </div>
                     </alepo-core:div>
                      <alepo-core:div dependson="countryCode" class="col-md-6 pb-2">
@@ -164,8 +175,11 @@
                                 <alepo-core:message key="ZONERATE_CONNECT_FEE"/>
                             </label>
                         </div>
-                        <div class="row">
-                            <alepo-core:input class="RegularExpression" expression="^\d*\.?([0-9]+)?$" name="connectFee"/>${currencySymbol}
+                        <div class="input-group row mb-3 pr-4">
+                              <div class="input-group-prepend">
+                                <span class="input-group-text input-group-left">${currencySymbol}</span>
+                              </div>
+                                <alepo-core:input class="RegularExpression mx-0 prepend-left" expression="^\d*\.?([0-9]+)?$" name="connectFee"/>
                         </div>
                     </alepo-core:div>
                      <alepo-core:div dependson="blockNumberPrefix" class="col-md-6 pb-2">
@@ -185,7 +199,7 @@
 						    </label>
                         </div>
                         <div class="row">
-                            <alepo-core:select id="fieldList" name="fieldList" size="8"  multiple="multiple" class="mulsel-ht">
+                            <alepo-core:select id="fieldList" name="fieldList" size="8"  multiple="multiple" class="mulsel-ht h100">
                             <c:forEach items="${activeBankList}" var="bankType">
                             <c:if test="${bankType.serviceUnitType=='Time'|| bankType.serviceUnitType =='Money' }">
                                 <option value="${bankType.bankTypeIndex}">${bankType.bankName}</option>
@@ -197,10 +211,12 @@
                      <alepo-core:div class="col-md-2 pb-2">
                         <div class="row pt-4">
                             <input type="hidden" name="defaultValue" id="defaultValue"/><input type="hidden" name="dataTypes" id="dataTypes"/><br/>
-					   <input type="button" id="add-button" value="&nbsp;&nbsp;&nbsp;<liferay-ui:message key="ADD_SELECTED" />&nbsp;&nbsp;&nbsp;&gt;&gt;" class="btn-add pt-4" to="<portlet:namespace/>destinationBanks" from="<portlet:namespace/>fieldList">
+                            <button type="button" id="add-button" class="btn-add w-50" to="<portlet:namespace/>destinationBanks" from="<portlet:namespace/>fieldList"><i class="fa-solid fa-plus btn-icon"></i> <liferay-ui:message key="ADD_SELECTED" />
+                            </button>
                         </div>
                         <div class="row pt-4">
-                            <input type="button" value="&lt;&lt;<liferay-ui:message key="REMOVE_DATA"/>" class="btn-remove delete-button pt-4" to="<portlet:namespace/>destinationBanks" from="<portlet:namespace/>fieldList">
+                            <button type="button" class="btn-remove delete-button w-50 d-flex" style="align-items:center;" to="<portlet:namespace/>destinationBanks" from="<portlet:namespace/>fieldList"><i class="fa-solid fa-minus pr-1 btn-icon"></i> <liferay-ui:message key="REMOVE_DATA"/>
+                            </button>
                         </div>
                     </alepo-core:div>
                      <alepo-core:div dependson="destinationBanks"  class="col-md-4 pb-2">
@@ -210,24 +226,24 @@
 					        </label>
                         </div>
                         <div class="row">
-                            <alepo-core:select id="destinationBanks" name="destinationBanks" class="banksToDeductAdd mulsel-ht" size="8"  multiple="multiple">
+                            <alepo-core:select id="destinationBanks" name="destinationBanks" class="banksToDeductAdd mulsel-ht h100" size="8"  multiple="multiple">
                             </alepo-core:select>
                         </div>
                     </alepo-core:div>
-                    <alepo-core:div class="col-md-2 pb-2">
-                        <div class="row pt-5">
+                    <alepo-core:div class="col-md-2 pb-2 pt-4">
+                        <div class="row pt-3">
                             <img src="<%=ctxPath%>/images/Up.png" class="btn-up" to="<portlet:namespace/>destinationBanks"/>
                         </div>
-                        <div class="row pt-4">
+                        <div class="row pt-3">
                             <img src="<%=ctxPath%>/images/Down.png" class="btn-down" to="<portlet:namespace/>destinationBanks"/>
                         </div>
                     </alepo-core:div>
                 </alepo-core:div>
             </div>
-            <div class="actions alepo-card-footer p-3 mx-2">
-                <alepo-core:submit  id="save-button" languageKey="SAVE" onclick="chkSelectedBanksAdd();" dependson="save-voicerates-button"/>
-                <alepo-core:button  id="reset-button" type="reset" class="reset-button" languageKey="RESET" onClick="resetForm(\"alepo-zonerate-fm\")"/>
-                <alepo-core:button id="cancel-button" class="cancel-button" languageKey="CANCEL" onClick="goToAddVoiceRatesPage()"/>
+            <div class="actions alepo-card-footer mx-2">
+                <alepo-core:submit  id="save-button" languageKey="SAVE" onclick="chkSelectedBanksAdd();" dependson="save-voicerates-button" iconClass="fa-solid fa-floppy-disk btn-icon"/>
+                <alepo-core:button  id="reset-button" type="reset" class="reset-button" languageKey="RESET" iconClass="fa-solid fa-arrows-rotate btn-outline-icon" onClick="resetForm(\"alepo-zonerate-fm\")"/>
+                <alepo-core:button id="cancel-button" class="cancel-button" languageKey="CANCEL" iconClass="fa-solid fa-xmark btn-outline-icon" onClick="goToAddVoiceRatesPage()"/>
             </div>
         </form>
 </div>

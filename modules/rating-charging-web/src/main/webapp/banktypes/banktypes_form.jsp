@@ -223,14 +223,14 @@ jQuery(document).ready(function() {
                     </alepo-core:div>
                 </div>
             </div>
-            <div class="actions alepo-card-footer p-3 mx-2">
+            <div class="actions alepo-card-footer mx-2">
                 <%if(recordId == 0L){ %>
-					<alepo-core:submit id="save-button" onclick="setCrLimitToken_GlCode()" class="submitbutton" languageKey='SAVE' dependson="save"/>
-					<input id="reset-button" type="button" onclick="resetForm('bankTypes-general-fm');setDefaultValues()" value="<liferay-ui:message key="RESET" />"/>
+					<alepo-core:submit id="save-button" onclick="setCrLimitToken_GlCode()" class="submitbutton" languageKey='SAVE' dependson="save" iconClass="fa-solid fa-floppy-disk btn-icon"/>
+					<button type="button" id="reset-button" onclick="resetForm('bankTypes-general-fm');setDefaultValues()"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key="RESET" /></button>
 				<%}else{ %>
-					<alepo-core:submit id="update-button" onclick="setCrLimitToken_GlCode()" class="submitbutton" languageKey='UPDATE' dependson="update"/>
+					<alepo-core:submit id="update-button" onclick="setCrLimitToken_GlCode()" class="submitbutton" languageKey='UPDATE' dependson="update"iconClass="fa-solid fa-floppy-disk btn-icon"/>
 				<%} %>				
-				<alepo-core:button class="cancel-button"  languageKey="CANCEL" onclick="navigateToListPage()"/>
+				<alepo-core:button class="cancel-button"  languageKey="CANCEL" onclick="navigateToListPage()" iconClass="fa-solid fa-xmark btn-outline-icon"/>
             </div>
         </form>
     </div>

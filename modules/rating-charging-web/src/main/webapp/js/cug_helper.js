@@ -6,12 +6,21 @@ function getUpdateLink(row, updateFlag,eleID,editURL){
 	}
 }
 
-function fillServiceParameterValue(reatingId,eleID){
-	console.log('reatingId :',reatingId,'eleID : ',eleID);
-	parent.window[0].jQuery('#'+eleID).val(reatingId);
-	jQuery('#service-renderer').val(reatingId);
-	//$('.oTableCUG-cancel-button').click();
-	Liferay.Util.getWindow('listsPopup').destroy();
+function fillServiceParameterValue(ratingId, eleID) {
+    var parentWindow = Liferay.Util.getOpener();
+    if (parentWindow) {
+        try {
+            parentWindow.$('#' + eleID).val(ratingId);
+            parentWindow.jQuery('#service-renderer #' + eleID).val(ratingId);
+            parentWindow.$('#alepo-serviceparameters-fm #defaultValue').val(ratingId);
+            parentWindow.jQuery('#service-renderer').val(ratingId);
+        } catch (e) {
+            console.error("Error accessing parent window:", e);
+        }
+    } else {
+        console.error("Parent window not available");
+    }
+
+    // Close the popup
+    closePopup('listsPopup');
 }
-
-

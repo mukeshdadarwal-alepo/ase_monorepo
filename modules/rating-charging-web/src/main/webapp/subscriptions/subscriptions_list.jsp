@@ -69,7 +69,7 @@
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	languageKeyPrefix=""
 	sortedColumnIndex="0,1,7,31"
-	hidddenColumnsIndex="1,6,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30"
+	hiddenColumnsIndex="1,6,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30"
 	addVisible="false"
 	usePostMethod="true"
 	aaSorting="[[1,'asc']]">
@@ -89,7 +89,7 @@
 	<searchColumnValues columnName="table.S.SUBSCRIPTIONCATEGORY">
         <%=SearchCriteriasHelper.getCriteriaByMap(UserCategoryMap, true) %>
 	</searchColumnValues>
-		<searchColumnCriterias columnName="table.S.SUBSCRIPTIONTOKENS">
+	<searchColumnCriterias columnName="table.S.SUBSCRIPTIONTOKENS">
         eq=Is,like=Contains
 	</searchColumnCriterias>
 	<searchColumnCriterias columnName="table.S.USER_NAI">

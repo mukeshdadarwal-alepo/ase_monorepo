@@ -311,7 +311,47 @@
         })
     })
 });
+	$(document).ready(function() {
+        // Function to handle radio button clicks
+        function handleRadioClick(showClass, hideClass) {
+            $('.' + showClass).show();
+            $('.' + hideClass).hide();
+        }
+
+        // Click handler for terminatesessionRBUpdate
+        $('.terminatesessionRB').click(function() {
+            $('.restrictionFilterRule, .redirectAddressType').hide();
+        });
+
+        // Click handler for redirectRBUpdate
+        $('.redirectRB').click(function() {
+            handleRadioClick('redirectAddressType', 'restrictionFilterRule');
+        });
+
+        // Click handler for restrictedaccessRBUpdate
+        $('.restrictedaccessRB').click(function() {
+            handleRadioClick('restrictionFilterRule', 'redirectAddressType');
+        });
+
+        // Initial state setup (assuming terminatesessionRBUpdate is checked by default)
+        if ($('.terminatesessionRB').is(':checked')) {
+            $('.restrictionFilterRule, .redirectAddressType').hide();
+        } else if ($('.redirectRB').is(':checked')) {
+            handleRadioClick('redirectAddressType', 'restrictionFilterRule');
+        } else if ($('.restrictedaccessRB').is(':checked')) {
+            handleRadioClick('restrictionFilterRule', 'redirectAddressType');
+        }
+    });
 </script>
+<style>
+	.h100{
+		height: 100px !important;
+	}
+	#add-button
+    {
+    	 width : 100px !important;
+    }
+</style>
 
 <div class="card">	
        <form id="alepo-rateplan-fm" name="fm" action="${actionURL}" method="POST" >
@@ -320,38 +360,54 @@
 		<input type="hidden" id="ratespecifiedasValue" name="<portlet:namespace/>ratespecifiedas" value="" />
             <div class="alepo-card-body border-bottom card-border-color">
                 <div class="row px-4 taglib-search-iterator">
-                   <alepo-core:div class="col-md-6 pb-2" dependson="name">
-                        <div class="row">
-                            <label><alepo-core:message key="RATEPLAN_NAME" dependson="name"/></label>
-                        </div>
-                        <div class="row">
-                            <alepo-core:input type="text" name="name" value="" size="39" maxchars="56" dependson="name"/>
-							<input type="hidden" name="ratePlanIndex" value =""/>
-                        </div>
+                   <alepo-core:div class="col-md-6 pb-2">
+                   		<alepo-core:div class="pb-2" dependson="name">
+	                        <div class="row">
+	                            <label><alepo-core:message key="RATEPLAN_NAME" dependson="name"/></label>
+	                        </div>
+	                        <div class="row">
+	                            <alepo-core:input type="text" name="name" value="" size="39" maxchars="56" dependson="name"/>
+								<input type="hidden" name="ratePlanIndex" value =""/>
+	                        </div>
+                        </alepo-core:div>
+                        <alepo-core:div dependson="ratingGroupIdentifier" class="pb-2">
+	                        <div class="row">
+	                    		<label><alepo-core:message key="RATEPLAN_RATINGIDENTIFIER"/></label>
+							</div>
+	                        <div class="row">
+	                            <input type="text" name="ratingGroupIdentifier" size="39" value =""   class="number"  maxchars="11"/>
+	                        </div>
+	                    </alepo-core:div>
+	                     <alepo-core:div dependson="serviceIdentifier" class="pb-2">
+	                        <div class="row">
+	                            <label><alepo-core:message key="RATEPLAN_SERVICEIDENTIFIER"/></label>
+	                        </div>
+	                        <div class="row">
+	                            <input type="text" name="serviceIdentifier"  size="39"  value ="" class="number"  maxchars="11"/>
+	                        </div>
+	                    </alepo-core:div>
                     </alepo-core:div>
-                    <alepo-core:div dependson="description" class="col-md-6 pb-2">
-                        <div class="row">
-								<label><alepo-core:message key="RATEGROUP_DESCRIPTION"/></label>
-                        </div>
-                        <div class="row">
-  								<textarea name="description" value ="" maxchars="255" ></textarea>
-                        </div>
-                    </alepo-core:div>
-                    <alepo-core:div dependson="ratingGroupIdentifier" class="col-md-6 pb-2">
-                        <div class="row">
-                    		<label><alepo-core:message key="RATEPLAN_RATINGIDENTIFIER"/></label>
-						</div>
-                        <div class="row">
-                            <input type="text" name="ratingGroupIdentifier" size="39" value =""   class="number"  maxchars="11"/>
-                        </div>
-                    </alepo-core:div>
-                     <alepo-core:div dependson="serviceIdentifier" class="col-md-6 pb-2">
-                        <div class="row">
-                            <label><alepo-core:message key="RATEPLAN_SERVICEIDENTIFIER"/></label>
-                        </div>
-                        <div class="row">
-                            <input type="text" name="serviceIdentifier"  size="39"  value ="" class="number"  maxchars="11"/>
-                        </div>
+                    <alepo-core:div class="col-md-6 pb-2">
+	                    <alepo-core:div dependson="description" class="pb-2">
+	                        <div class="row">
+									<label><alepo-core:message key="RATEGROUP_DESCRIPTION"/></label>
+	                        </div>
+	                        <div class="row">
+	  								<textarea name="description" value ="" maxchars="255" class="h100"></textarea>
+	                        </div>
+	                    </alepo-core:div>
+	                     <alepo-core:div dependson="serviceUnitType" class="pb-2">
+	                        <div class="row">
+	                            <label><alepo-core:message key="RATEPLAN_SERVICEUNITTYPE" /> </label>
+	                        </div>
+	                        <div class="row">
+	                            <alepo-core:select name="serviceUnitType"  id="" onchange="chkOptions('serviceunittypeAdd', 'quotaUnitForm', 'banksTodeduct', 'banksTodeduct1')" class="serviceunittypeAdd">
+										<c:forEach items="${serviceUnitTypeMap}" var="entryserviceUnitType">
+											<option value="${entryserviceUnitType.key}">${entryserviceUnitType.value}</option>
+										</c:forEach>
+								</alepo-core:select>	
+	                        </div>
+	                    </alepo-core:div>
                     </alepo-core:div>
                      <alepo-core:div class="col-md-6 pb-2">
                         <div class="row">
@@ -371,45 +427,33 @@
                             <label><alepo-core:message key="RATEPLAN_ACTIVE" /></label>
                         </div>
                     </alepo-core:div>
-                     <alepo-core:div dependson="serviceUnitType" class="col-md-6 pb-2">
-                        <div class="row">
-                            <label><alepo-core:message key="RATEPLAN_SERVICEUNITTYPE" /> </label>
-                        </div>
-                        <div class="row">
-                            <alepo-core:select name="serviceUnitType"  id="" onchange="chkOptions('serviceunittypeAdd', 'quotaUnitForm', 'banksTodeduct', 'banksTodeduct1')" class="serviceunittypeAdd">
-									<c:forEach items="${serviceUnitTypeMap}" var="entryserviceUnitType">
-										<option value="${entryserviceUnitType.key}">${entryserviceUnitType.value}</option>
-									</c:forEach>
-							</alepo-core:select>	
-                        </div>
-                    </alepo-core:div>
 					<fieldset style="width:96%">
 						<legend>
 							<h4><alepo-core:message key="RATEPLAN_RESERVATIONQUOTAS"/></h4>
 						</legend>
-						<div class="row px-4">
+						<div class="row px-3">
 							<alepo-core:div dependson="quota" class="col-md-6 pb-2">
 								<div class="row">
 									<label><alepo-core:message key="RATEPLAN_QUOTA" dependson="quota"/></label>
 								</div>
 								<div class="row input-group">
-								<div class="input-group-prepend">
-									<alepo-core:select name="quotaUnit" id="quotaUnitId"  class="quotaUnitForm w-100"> 
-									</alepo-core:select>
-								</div>
 									<alepo-core:input type="text" name="quota" value ="0" id="quotaValue"  maxchars="20" class="RegularExpression" expression="^\d*\.?([0-9]+)?$" dependson="quota"/>
+									<div class="input-group-postpend mr-2">
+										<alepo-core:select name="quotaUnit" id="quotaUnitId"  class="quotaUnitForm w-75"> 
+										</alepo-core:select>
+									</div>
 								</div>
 							</alepo-core:div>
-							<alepo-core:div dependson="quotaThreshold" class="col-md-6 pb-2">
+							<alepo-core:div dependson="quotaThreshold" class="col-md-6 pl-4 pr-0 pb-2">
 								<div class="row">
 									<label><alepo-core:message key="RATEPLAN_QUOTATHRESHOLD" dependson="quotaThreshold"/></label>
 								</div>
 								<div class="row input-group">
-								<div class="input-group-prepend">
-									<alepo-core:select name="quotaThresholdUnit" id="quotaThresholdUnitId"  class="quotaUnitForm w-100"> 
-									</alepo-core:select>
-								</div>
 									<alepo-core:input type="text" name="quotaThreshold" value ="0" id="quotaThresholdValue"  maxchars="20" class="RegularExpression" expression="^\d*\.?([0-9]+)?$" dependson="quotaThreshold" />
+									<div class="input-group-postpend">
+										<alepo-core:select name="quotaThresholdUnit" id="quotaThresholdUnitId"  class="quotaUnitForm w-75"> 
+										</alepo-core:select>
+									</div>
 								</div>
 							</alepo-core:div>
 						</div>
@@ -420,7 +464,7 @@
 						<legend>
 							<h4><alepo-core:message key="RATEPLAN_NONTIMEBASED"/></h4>
 						</legend>
-						<div class="row px-4">
+						<div class="row px-4 pl-8">
                     <alepo-core:div dependson="usageSectionCode" class="col-md-6 pb-2">
                         <div class="row">
                             <label><alepo-core:message key="RATEPLAN_USAGESECTIONCODE" /></label>
@@ -440,17 +484,17 @@
                             <alepo-core:span class="serviceUnitType"><label><alepo-core:message key="RATEPLAN_BANKSTODEDUCT" dependson="serviceUnitType"/></label></alepo-core:span>
                         </div>
                         <div class="row">
-                            <select id="fieldList" name="<portlet:namespace/>fieldList" size="8"  multiple="multiple" class="banksTodeduct mulsel-ht">
+                            <select id="fieldList" name="<portlet:namespace/>fieldList" size="8"  multiple="multiple" class="banksTodeduct mulsel-ht h100">
                             </select>
                         </div>
                     </alepo-core:div>
-                     <alepo-core:div  class="col-md-2 pb-2">
+                     <alepo-core:div  class="actions col-md-2 pb-2">
                         <div class="row pt-4">
                             <input type="hidden" name="defaultValue" id="defaultValue"/><input type="hidden" name="dataTypes" id="dataTypes"/><br/>
-							<input id="add-button" type="button" value="<liferay-ui:message key="ADD_SELECTED" />&nbsp;&gt;&gt;" class="btn-add" to="<portlet:namespace/>banksToDeduct" from="<portlet:namespace/>fieldList">
+							<button id="add-button" type="button" class="btn-add" to="<portlet:namespace/>banksToDeduct" from="<portlet:namespace/>fieldList"><i class="fa-solid fa-add btn-icon"></i><liferay-ui:message key="ADD_SELECTED" /></button><br>
                         </div>
                         <div class="row pt-4">
-                            <input  type="button" value="&lt;&lt;&nbsp;<liferay-ui:message key="REMOVE_DATA" />" class="btn-remove delete-button" to="<portlet:namespace/>banksToDeduct" from="<portlet:namespace/>fieldList">
+                            <button id="button" type="button" class="btn-remove delete-button" to="<portlet:namespace/>banksToDeduct" from="<portlet:namespace/>fieldList"><i class="fa-solid fa-minus btn-icon"></i><liferay-ui:message key="REMOVE_DATA" /></button><br>
                         </div>
                     </alepo-core:div>
                     <alepo-core:div dependson="banksToDeduct" class="col-md-4 pb-2">
@@ -458,7 +502,7 @@
                             <label><liferay-ui:message key="SELECTED_BANK"/></label>
                         </div>
                         <div class="row">
-                            <select id="banksToDeduct" name="<portlet:namespace/>banksToDeduct" class="banksTodeduct1 mulsel-ht" size="8" multiple="multiple">
+                            <select id="banksToDeduct" name="<portlet:namespace/>banksToDeduct" class="banksTodeduct1 mulsel-ht h100" size="8" multiple="multiple">
 							</select>
                         </div>
                     </alepo-core:div>
@@ -491,9 +535,9 @@
 						    <label><input type="checkbox" id="enablePulseRating" onchange="javascript:callEnablePluseRating()"/><alepo-core:message key="ENABLE_PULSE_RATING" /></label>
                         </div>
                         <div class="row">
-                           <alepo-core:span><b>${currencySymbol}&nbsp; </b></alepo-core:span>
+                           <alepo-core:span class="pt-2"><b>${currencySymbol}&nbsp; </b></alepo-core:span>
                            <input id="rate" type="text" name="rate" style="width: 100px;" class="ratePlanRateAdd number">
-							<b>/</b>
+							<b class="pt-2">/</b>
 							<input id="pulseUnit" type="text" style="width: 100px;" class="number"  value="1">
 							<input type="hidden" name="<portlet:namespace/>pulseUnit" class="pulseUnit number" value="1">
 							<select name="<portlet:namespace/>rateDisplayUnit" style="width: 120px;" id="rateDisplayUnit" class="ratePlanRatedisplayunitAdd quotaUnitForm1"> 
@@ -511,7 +555,7 @@
                     </alepo-core:div>
                     <alepo-core:div class="col-md-8 pb-2 showhidecallratesedit" dependson="zoneRateID" >
                         <div class="row">
-                            <alepo-core:select name="zoneRateID"  id="zoneRateID" style="width: 170px;" onChange="hideView(this.value)" class="ratePlanCallrateAdd">
+                            <alepo-core:select name="zoneRateID"  id="zoneRateID" style="width: 170px;" onChange="hideView(this.value)" class="ratePlanCallrateAdd ml-3">
 								<option value="0">None</option>
 								<c:forEach items="${listZoneRateNames}" var="zoneRateNames">
 									<option value="${zoneRateNames.zoneRateID}">${zoneRateNames.zoneRateName}</option>
@@ -539,8 +583,8 @@
 						<legend>
 							<h4><alepo-core:message key="RATEPLAN_BALANCEEXHAUSTIONACTION"/></h4>
 						</legend>
-						<div class="row px-4">
-                    <alepo-core:div class="col-md-12 pb-2" dependson="balanceexpiryaction">
+					<div class="row px-4">
+                    <alepo-core:div class="col-md-4 pb-2" dependson="balanceexpiryaction">
                         <div class="row">
                             <input type="radio" name="<portlet:namespace/>balanceexpiryaction"  class="terminatesessionRB" 
 								onclick="chkBalanceExpiryActionCommon('terminatesessionRB', 'redirectRB', 'restrictedaccessRB', 'redirectAddressType', 'redirectAddress', 'rRuleRB', 'rIdRB', 'rRule', 'rId');" 
@@ -556,53 +600,67 @@
                             <label><alepo-core:message key="RATEPLAN_REDIRECT" /></label>    
                         </div>
                     </alepo-core:div>
-                    <alepo-core:div class="col-md-8 pb-2" dependson="balanceexpiryaction">
-                        <alepo-core:div class="row" dependson="redirectAddressType">
-                            <b><alepo-core:message key="RATEPLAN_REDIRECTADDRESSTYPE" /></b>
-                        </alepo-core:div>
-                        <div class="row">
-                            <alepo-core:select name="redirectAddressType"  id="redirectAddressType"  class="redirectAddressType">
-									<c:forEach items="${redirectAddressTypeMap}" var="entryredirectAddressType">
-										<option value="${entryredirectAddressType.key}">${entryredirectAddressType.value}</option>
-									</c:forEach>
-							</alepo-core:select>
-                        </div>
-                        <alepo-core:div class="row" dependson="redirectAddress">
-                            <b for="redirectAddress"><alepo-core:message key="RATEPLAN_REDIRECTADDRESS"/></b>
-                        </alepo-core:div>
-                        <div class="row">
-                            <input type="text" name="<portlet:namespace/>redirectAddress"  value =""  maxchars="255" class="redirectAddress">
-                        </div>
-                    </alepo-core:div>
                     <alepo-core:div class="col-md-4 pb-2" dependson="balanceexpiryaction">
                         <div class="row">
-                           <input type="radio" name="<portlet:namespace/>balanceexpiryaction"  class="restrictedaccessRB" 
-									onclick="chkBalanceExpiryActionCommon('terminatesessionRB', 'redirectRB', 'restrictedaccessRB', 'redirectAddressType', 'redirectAddress', 'rRuleRB', 'rIdRB', 'rRule', 'rId')"
-									value="2"/>
+                           <input type="radio" name="<portlet:namespace/>balanceexpiryaction"  class="restrictedaccessRB"
+                                    onclick="chkBalanceExpiryActionCommon('terminatesessionRB', 'redirectRB', 'restrictedaccessRB', 'redirectAddressType', 'redirectAddress', 'rRuleRB', 'rIdRB', 'rRule', 'rId')"
+                                    value="2"/>
                             <label><alepo-core:message key="RATEPLAN_RESTRICTEDACCESS" /></label>
                         </div>
                     </alepo-core:div>
-                    <alepo-core:div class="col-md-8 pb-2" dependson="restrictionFilterRule">
-                        <alepo-core:div class="row" dependson="restrictionFilterRule">
-                           <input type="radio" name="restrictedaccess" class="rRuleRB" onclick="chkRuleID('rRuleRB', 'rIdRB', 'rRule', 'rId')" disabled="disabled"/> 
-								<b for="rRule"><alepo-core:message key="RATEPLAN_RESTRICTIONFILTERRULE" /> 		
-								</b><br/>
-								<textarea name="<portlet:namespace/>restrictionFilterRule" value="" maxchars="4000"  class="rRule" disabled="disabled"></textarea>
-                        </alepo-core:div>
-                        <alepo-core:div class="row" dependson="restrictionFilterID">
-                          	<input type="radio" name="restrictedaccess" class="rIdRB" onclick="chkRuleID('rRuleRB', 'rIdRB', 'rRule', 'rId')" disabled="disabled"/>	
-								<b for="rId"><alepo-core:message key="RATEPLAN_RESTRICTIONFILTERID" /></b><br/>
-								<input type="text" name="<portlet:namespace/>restrictionFilterID" value="" maxchars="255"  class="rId" disabled="disabled">
-                        </alepo-core:div>
+                    <alepo-core:div class="row col-12 px-0 redirectAddressType" dependson="balanceexpiryaction">
+                        <div class="row col-12">
+                            <div class="col-md-6">
+                                <alepo-core:div dependson="redirectAddressType">
+                                    <label><alepo-core:message key="RATEPLAN_REDIRECTADDRESSTYPE" /></label>
+                                    <alepo-core:select name="redirectAddressType" id="redirectAddressType" class="form-control redirectAddressType">
+                                        <c:forEach items="${redirectAddressTypeMap}" var="entryredirectAddressType">
+                                            <option value="${entryredirectAddressType.key}">${entryredirectAddressType.value}</option>
+                                        </c:forEach>
+                                    </alepo-core:select>
+                                </alepo-core:div>
+                            </div>
+                            <div class="col-md-6">
+                                <alepo-core:div dependson="redirectAddress">
+                                    <label for="redirectAddress"><alepo-core:message key="RATEPLAN_REDIRECTADDRESS"/></label>
+                                    <input type="text" name="<portlet:namespace/>redirectAddress" value="" maxchars="255" class="form-control redirectAddress">
+                                </alepo-core:div>
+                            </div>
+                        </div>
+                    </alepo-core:div>
+
+                    <alepo-core:div class="row col-12 px-0 restrictionFilterRule" dependson="restrictionFilterRule">
+                        <div class="row col-12">
+                            <div class="col-md-6">
+                                <alepo-core:div dependson="restrictionFilterRule">
+                                    <div class="form-check d-flex">
+                                        <input type="radio" name="restrictedaccess" class="mt-2 form-check-input rRuleRB" onclick="chkRuleID('rRuleRB', 'rIdRB', 'rRule', 'rId')" disabled="disabled"/>
+                                        <label class="pt-2" for="rRule"><alepo-core:message key="RATEPLAN_RESTRICTIONFILTERRULE" /></label>
+                                    </div>
+                                    <br>
+                                    <textarea name="<portlet:namespace/>restrictionFilterRule" value="" maxchars="4000" class="form-control rRule mt-2" disabled="disabled"></textarea>
+                                </alepo-core:div>
+                            </div>
+                            <div class="col-md-6">
+                                <alepo-core:div dependson="restrictionFilterID">
+                                    <div class="form-check d-flex">
+                                        <input type="radio" name="restrictedaccess" class="mt-2 form-check-input rIdRB" onclick="chkRuleID('rRuleRB', 'rIdRB', 'rRule', 'rId')" disabled="disabled"/>
+                                        <label class="pt-2" for="rId"><alepo-core:message key="RATEPLAN_RESTRICTIONFILTERID" /></label>
+                                    </div>
+                                    <br>
+                                    <input type="text" name="<portlet:namespace/>restrictionFilterID" value="" maxchars="255" class="form-control rId mt-2" disabled="disabled">
+                                </alepo-core:div>
+                            </div>
+                        </div>
                     </alepo-core:div>
 					</div>
 					</fieldset>
                 </alepo-core:div>
             </div>
-            <div class="actions alepo-card-footer p-3 mx-2">
-                <alepo-core:submit id="save-button" onclick="return chkSelectedBanks();" languageKey="SAVE" dependson="save"/>	
-				<alepo-core:button id="reset-button" onclick="resetRatePlanForm()" languageKey="RESET" />
-				<alepo-core:button id="cancel-button" class="cancel-button" languageKey="CANCEL" onclick="goRatePlanListPage()" /> 
+            <div class="actions alepo-card-footer mx-2">
+				<alepo-core:submit id="save-button" onclick="return chkSelectedBanks();" languageKey="SAVE" dependson="save" iconClass="fa-solid fa-floppy-disk btn-icon"/>	
+				<alepo-core:button id="reset-button" onclick="resetRatePlanForm()" languageKey="RESET" iconClass="fa-solid fa-arrows-rotate btn-outline-icon"/>
+				<alepo-core:button id="cancel-button" class="cancel-button" languageKey="CANCEL" onclick="goRatePlanListPage()" iconClass="fa-solid fa-xmark btn-outline-icon" /> 
             </div>
         </form>
 </div>

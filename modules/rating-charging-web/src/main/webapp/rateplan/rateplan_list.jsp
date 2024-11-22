@@ -41,13 +41,13 @@
 		table.rateplan.QUOTA,
 		table.rateplan.QUOTATHRESHOLD,
 		table.rateplan.RATINGMETHOD,
-		clone"
+		Clone"
 	searchColumns="table.rateplan.NAME, table.rateplan.RATINGMETHOD"
 	queryId="rateplan.list" 	
 	languageKeyPrefix="RATEPLAN"
 	entityClass="<%=RatePlan.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	hidddenColumnsIndex="1" 
+	hiddenColumnsIndex="1" 
 	deleteKeyColumnIndex="1"
 	linkColumnIndex="2"
 	addVisible="true"
@@ -56,14 +56,14 @@
 	deleteVisible="false" showUpdateLink="true" addUpdateWithPopup="false">
 	
 	<fnrender columnIndex="6">
-		var ratingMethod = new Array("None.No usage rating", "Timeband based rate", "Non Timeband based rate");
+		var ratingMethod = new Array("None. No usage rating", "Timeband based rate", "Non Timeband based rate");
 		return ratingMethod[parseInt(row['RATINGMETHOD'])];
 	</fnrender>
 	<fnrender columnIndex="3">
 		return '<div style= "word-wrap: break-word; width: 200px">'+row['DESCRIPTION']+'</div>';
 	</fnrender>
 	<fnrender columnIndex="7"> 
-        return '<a href="javascript: ;;" onclick=returnCloneURL("'+row['RATEPLANINDEX']+'") >Clone</a>';
+       	return '<a href="javascript:;" onclick=\'returnCloneURL("'+row['RATEPLANINDEX'] + '")\'><i class="fa-regular fa-clone gray-icon"></i></a>';
     </fnrender>
     	
 	<searchColumnCriterias columnName="table.rateplan.NAME">        
@@ -74,11 +74,13 @@
 	<searchColumnCriterias columnName="table.rateplan.RATINGMETHOD">
 	</searchColumnCriterias>
 	<searchColumnValues columnName="table.rateplan.RATINGMETHOD">
-         =All,0=None.No usage rating,1=Timeband based rate,2=Non Timeband based rate
+         =All,0=None. No usage rating,1=Timeband based rate,2=Non Timeband based rate
 	</searchColumnValues>
 	
 	<actionHTML>
-		 <input id="oTableRatePlan_delete-button" class="delete-button float-right" type="Button" value="<liferay-ui:message key="RATEPLAN_DELETE"/>" onClick="deleteRatePlan();" style="display: none;" />
+		 <button type="button" id="oTableRatePlan_delete-button" class="delete-button float-right" onclick="deleteRatePlan();" style="display: none;">
+           <i class="fa-regular fa-trash-can btn-icon"></i> <liferay-ui:message key="RATEPLAN_DELETE"/>
+         </button>
 	</actionHTML>
 	
 </alepo-datatable:datatable>

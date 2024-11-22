@@ -188,12 +188,12 @@
 		<input type="hidden" id="generatedScriptUpdated" name="generatedScriptUpdated" value="0"/>
 		
 		</div>
-		<div class="actions alepo-card-footer p-3 mx-2">
-			<alepo-core:submit languageKey="SAVE" id="save-button" onclick="preSubmitActions()" dependson="save"></alepo-core:submit>
-			<input id="reset-button" type="button" value="<liferay-ui:message key="RESET" />" onclick="resetForm('alepo-chargeableevent-fm');" />
-			<input id="cancel-button" type="button" value="<liferay-ui:message key="CANCEL" />" onClick="location.href='<%=renderURL.toString()%>'">
-			<input type="button" id="view-edit-script-button" class="btn btn-outline-secondary" value="<liferay-ui:message key='VIEW_EDIT_SCRIPT'/>" />
-			<input style="display:none" id="reLoad" type="button" value="<liferay-ui:message key="RELOAD" />" onclick="location.href='<%=reLaodURL.toString()%>'">
+		<div class="actions alepo-card-footer mx-2">
+			<alepo-core:submit languageKey="SAVE" id="save-button" onclick="preSubmitActions()" dependson="save" iconClass="fa-solid fa-floppy-disk btn-icon"></alepo-core:submit>
+			<button type="button" id="reset-button" onclick="resetForm('alepo-chargeableevent-fm');"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><liferay-ui:message key="RESET" /></button>
+			<button type="button" id="cancel-button" onclick="location.href='<%=renderURL.toString()%>'"><i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key="CANCEL" /></button>
+			<button type="button" id="view-edit-script-button" class="btn btn-outline-secondary"><i class="fa-solid fa-eye btn-outline-icon"></i> <liferay-ui:message key='VIEW_EDIT_SCRIPT'/></button>
+			<button type="button" id="reLoad" style="display:none" onclick="location.href='<%=reLaodURL.toString()%>'"><i class="fa-solid fa-arrow-rotate-right btn-outline-icon"></i> <liferay-ui:message key="RELOAD" /></button>
 		</div>
 	</form>
 </div>
@@ -205,20 +205,20 @@
 			$( "#alepo-tabs" ).tabs();
 		});
 	</script>
-	<div id="alepo-tabs" style="width: 100%; height: 450px;">
+	<div id="alepo-tabs" class="w-100">
 		<ul class="tabs-select">
 			<li><a href="#alepo-tabs-1">Generated Script</a></li>
 			<li><a href="#alepo-tabs-2">Modified Script</a></li>
 		</ul>
 		<div id="alepo-tabs-1" style="clear: both;">
-			<textarea id="policyGeneratedScriptTextArea" readonly name="policyGeneratedScriptTextArea" cols="5" rows="2" style="width: 350px; height: 200px;" class="focus" value=""></textarea>
+			<textarea id="policyGeneratedScriptTextArea" readonly name="policyGeneratedScriptTextArea" cols="5" rows="2"  class="focus" value=""></textarea>
 		</div>
 		<div id="alepo-tabs-2" style="clear: both;">
-			<textarea id="policyModifiedScriptTextArea" name="policyModifiedScriptTextArea" cols="5" rows="2" style="width: 450px; height: 200px;" class="focus" value=""></textarea>	
+			<textarea id="policyModifiedScriptTextArea" name="policyModifiedScriptTextArea" cols="5" rows="2" class="focus" value=""></textarea>
 		</div>
-		<div class="float-right mr-3 dialogbutton">
-			<input type="button" class="update-button btn btn-outline-primary"  id="update-button-script" onclick="closeDialog()" value="<liferay-ui:message key="UPDATE"/>"/>
-			<input type="button" class="btn btn-outline-secondary" onclick="closeDialog()" value="Cancel" id="cancel-button" />
+		<div class="float-right mr-3 dialogbutton mt-2">
+			<button type="button" class="update-button btn btn-outline-primary" id="update-button-script" onclick="closeDialog()"><i class="fa-solid fa-floppy-disk btn-outline-icon"></i> <liferay-ui:message key="UPDATE"/></button>
+			<button type="button" class="btn btn-outline-secondary" onclick="closeDialog()" id="cancel-button"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL"/></button>
 		</div>
 	</div>
 	

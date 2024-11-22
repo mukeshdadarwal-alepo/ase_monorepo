@@ -2,6 +2,7 @@
 <%@page import="java.io.File"%>
 
 <%
+    Log logger = LogFactoryUtil.getLog("importtargetlist_form_jsp");
     String viewdbs = request.getParameter("fileName");
     String filepath = "";
     String ASE_HOME = System.getProperty("catalina.base");
@@ -28,11 +29,11 @@
     }
     catch (FileNotFoundException e)
     {
-        e.printStackTrace();
+        logger.error("Error occurred: "+e.getMessage());
     }
     catch (IOException e)
     {
-        e.printStackTrace();
+        logger.error("Error occurred: "+e.getMessage());
     }
 %>
 
@@ -41,9 +42,10 @@
 	
 }
 </style>
-<pre style="width: 600px; height: 500px;">
+<pre>
 <%=builder.toString()%>
 </pre>
 <hr/>
 <br/>
-<input id="cancel-button" type="button" value="Cancel" onclick="Liferay.Popup.close(this);">
+<button type="button" id="cancel-button" class="float-right" onclick="Liferay.Popup.close(this);"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key='CANCEL'/>
+</button>

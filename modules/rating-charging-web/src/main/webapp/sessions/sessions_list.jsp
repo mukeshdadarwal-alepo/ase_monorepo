@@ -254,7 +254,7 @@ $(document).ready(function() {
 		table.sessions.destinationHost,
 		table.sessions.originRealm,
 		table.sessions.destinationRealm,
-		table.sessions.framedIpAddress,
+		[ip]table.sessions.framedIpAddress,
 		[d]table.sessions.startDateTime,
 		[d]table.sessions.lastUpdateTime"
 	queryId="parentsessions.list" 	
@@ -263,11 +263,11 @@ $(document).ready(function() {
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	usePostMethod="true"
 	deleteCMD="deleteOnlineSession"
-	hidddenColumnsIndex="2,12,13,14,15.16,17,19,20" 
+	hiddenColumnsIndex="2,12,13,14,15.16,17,19,20" 
 	sortedColumnIndex="4,8,9"
 	deleteKeyColumnIndex="1"
 	defaultDate="0"
-	dataColumnToAddDefaultDateSerach="table.sessions.startDateTime"
+	dataColumnToAddDefaultDateSearch="table.sessions.startDateTime"
 	aaSorting="[[ 1, 'desc' ]]"
 	addVisible="false"
 	deleteVisible="true" showUpdateLink="false">	

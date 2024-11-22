@@ -72,14 +72,17 @@
                 </alepo-core:div>
               </div>
         </div>
-        <div class="actions alepo-card-footer p-3 mx-2">
+        <div class="actions alepo-card-footer mx-2">
             <%if(recId == 0L){%>
-					<alepo-core:submit id="save-button"  languageKey="SAVE" class="add-button" dependson="save-holidaypolicy-button"/>
-					<input id="reset-button" type="button" value="<liferay-ui:message key="RESET" />" onclick="resetForm('alepo-holidaypolicy-fm');" />
+					<alepo-core:submit id="save-button"  languageKey="SAVE" class="add-button" dependson="save-holidaypolicy-button"  iconClass="fa-solid fa-floppy-disk btn-icon"/>
+					<button type="button" id="reset-button" onclick="resetForm('alepo-holidaypolicy-fm');">
+                      <i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key="RESET" />
+                    </button>
 				<%}else {%>
-					<alepo-core:submit id="save-button"  languageKey="UPDATE" class="add-button" dependson="update-holidaypolicy-button"/>
+					<alepo-core:submit id="save-button"  languageKey="UPDATE" class="add-button" dependson="update-holidaypolicy-button" iconClass="fa-solid fa-floppy-disk btn-icon"/>
 				<%} %>
-					<alepo-core:button class="cancel-button"  languageKey="CANCEL" onclick="navigateToListPage()"/>
+				<alepo-core:button class="cancel-button"  languageKey="CANCEL" iconClass="fa-solid fa-xmark btn-outline-icon" onclick="navigateToListPage()"/> 
+
         </div>
     </div>
     </form>

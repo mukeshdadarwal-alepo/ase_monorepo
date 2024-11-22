@@ -99,15 +99,16 @@
 	startTime = ratePlanPeriod.getStartTime() + "";
 	endTime = ratePlanPeriod.getEndTime() + "";
 	
-	String callRatePortlet = "voicerates_WAR_ratingcharging5231";
+	String callRatePortlet = "voicerates_WAR_ratingcharging";
 	HttpServletRequest httpRequest = PortalUtil.getHttpServletRequest(renderRequest);
 	long callRatePLID = PortalUtil.getPlidFromPortletId(themeDisplay.getScopeGroupId(), callRatePortlet);
 	
-	PortletURL callRateURL = PortletURLFactoryUtil.create(httpRequest, callRatePortlet, callRatePLID, PortletRequest.RENDER_PHASE);
+	PortletURL callRateURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
+	        themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	callRateURL.setParameter("CMD", "form");
 	callRateURL.setParameter("mode", "fromRatePlan");
 	callRateURL.setParameter("recId", "recIdValue");
-	callRateURL.setParameter("struts_action","/ase/voiceratenames_action");
+	callRateURL.setParameter("mvcPath","/voiceratenames/voiceratenames_form.jsp");
 	callRateURL.setWindowState(LiferayWindowState.POP_UP);
 %>
 
@@ -768,12 +769,14 @@
 												<input type="checkbox" id="sunday" name="<portlet:namespace/>sunday" value="0" <%=(sunday == 1) ? "checked" : ""%> onclick="frmSubmit();"/>
 												<alepo-core:message key="RATEPLANPERIOD_SUNDAY" />
 										</alepo-core:div>
-										<alepo-core:div class="row pt-2">
-											<alepo-core:div class="col-md-6 pb-2">
-												<input type="Button" name="selectall" class="btn btn-secondary" value="<alepo-core:message key="ALL" />" onclick="javascript:funselectall();" id="buttonSelectAll"/>
+										<alepo-core:div class="row pt-2 actions">
+											<alepo-core:div class="col-md-2 pb-2">
+												<input type="Button" name="selectall" class="btn-add btn btn-primary" value="<alepo-core:message key="ALL" />" onclick="javascript:funselectall();" id="buttonSelectAll"/>
 											</alepo-core:div>
 											<alepo-core:div class="col-md-6 pb-2">
-												<input type="Button" name="selectnone" class="btn btn-secondary" value="<alepo-core:message key="NONE" />" onclick="javascript:funselectnone();" id="buttonSelectNone"/>
+											</alepo-core:div>
+											<alepo-core:div class="col-md-2 pb-2">
+												<input type="Button" name="selectnone" class="btn-add btn btn-primary" value="<alepo-core:message key="NONE" />" onclick="javascript:funselectnone();" id="buttonSelectNone"/>
 											</alepo-core:div>
 										</alepo-core:div>
 									</alepo-core:div>
@@ -793,7 +796,7 @@
 					<alepo-core:div class="col-md-4 pb-2" dependson="fieldList">
 						<b><alepo-core:message key="RATEPLAN_BANKSTODEDUCT"/></b>
 						<br>
-						<select id="fieldList" name="<portlet:namespace/>fieldList" class="mulsel-ht" size="8" style="width: 280px;" multiple="multiple">
+						<select id="fieldList" name="<portlet:namespace/>fieldList" class="mulsel-ht-70" size="8" style="width: 280px;" multiple="multiple">
 						<%	String tempBankListRPP = "";
 							List<String> bankOptionsRPP = new ArrayList(); 
 							tempBankListRPP = ratePlanPeriod.getBanksToDeduct();
@@ -825,17 +828,21 @@
 							}	%>
 						</select>
 					</alepo-core:div>
-					<alepo-core:div class="col-md-3 px-5 pt-3">
+					<alepo-core:div class="col-md-3 px-5 actions">
 						<input type="hidden" name="defaultValue" id="defaultValue"/><input type="hidden" name="dataTypes" id="dataTypes"/>
 						<br/>
-						<input id="add-button" type="button" value="<liferay-ui:message key="ADD_SELECTED" />&nbsp;&gt;&gt;" class="btn-add btn btn-secondary" to="<portlet:namespace/>banksToDeduct" from="<portlet:namespace/>fieldList"><br/>
-						<br/>
-						<input type="button" value="&lt;&lt;&nbsp;<liferay-ui:message key="REMOVE_DATA" />" class="btn-remove delete-button btn-secondary" to="<portlet:namespace/>banksToDeduct" from="<portlet:namespace/>fieldList">
+						<button id="add-button" type="button" class="btn-add" data-to="<portlet:namespace/>banksToDeduct" data-from="<portlet:namespace/>fieldList">
+                        <i class="fa-solid fa-add btn-icon"></i><liferay-ui:message key="ADD_SELECTED" />
+                        </button>
+                        <br/>
+                        <button type="button" class="btn-remove delete-button mt-1" data-to="<portlet:namespace/>banksToDeduct" data-from="<portlet:namespace/>fieldList">
+                        <i class="fa-solid fa-remove btn-icon"></i><liferay-ui:message key="REMOVE_DATA" />
+                        </button>
 					</alepo-core:div>
 					<alepo-core:div class="col-md-4 pb-2" dependson="banksToDeduct">
 						<b><alepo-core:message key="Selected Banks"/></b>
 						<br>
-						<select id="banksToDeduct" name="<portlet:namespace/>banksToDeduct" size="8" style="width: 280px;" multiple="multiple" class="bankTodeductRPPEdit mulsel-ht">
+						<select id="banksToDeduct" name="<portlet:namespace/>banksToDeduct" size="8" style="width: 280px;" multiple="multiple" class="bankTodeductRPPEdit mulsel-ht-70">
 						<%	String tempBankListRPP = "";
 							String[] selectdeBankOpeionsRPP = {}; 
 							if(ratePlanPeriod != null)
@@ -854,7 +861,7 @@
 							}	%>
 						</select>
 					</alepo-core:div>
-					<alepo-core:div class="col-md-1 pt-5">
+					<alepo-core:div class="col-md-1 pt-4">
 <%-- 						<img src="<%=ctxPath %>/images/Up.png" class="btn-up" to="<portlet:namespace/>banksToDeduct"/> --%>
 						<i class="btn-up fa-regular fa-circle-up iconssize" to="<portlet:namespace/>banksToDeduct"></i>
 						<br/>
@@ -970,7 +977,7 @@
 									<%	} %>	
 										<option <%=(zoneRateValRPP == 0 ) ? "selected": ""%> value="0">None </option>											
 									</select>
-									<span id="callRateV1iewLink">
+									<span id="callRateV1iewLink" class="pl-1">
 											<a href="#" onClick="javascript:getCallRateUrl();" ><liferay-ui:message key="VIEW"/></a>
 										</span>
 								</alepo-core:div>
@@ -989,13 +996,20 @@
 			</alepo-core:div>
 		</fieldset>
 		
-	    <div class="actions alepo-card-footer p-3 mx-2">
+	    <div class="actions alepo-card-footer mx-2">
 	 	<%if("cloneRatePlanPeriod".equals(modeCMD)){ %>
-			<input id="save-button" type="submit" value="<liferay-ui:message key="SAVE" />" onclick="return frmSubmitCheckEdit(); chkSelectedBanksRPPEdit();"/>
+			<button type="submit" id="save-button" onclick="return frmSubmitCheckEdit(); chkSelectedBanksRPPEdit();">
+				<i class="fa-solid fa-floppy-disk btn-icon"></i> <liferay-ui:message key='SAVE' />
+			</button>			
 		<%}else{ %>
-			<input id="save-button" type="submit" value="<liferay-ui:message key="UPDATE" />" onclick="return frmSubmitCheckEdit(); chkSelectedBanksRPPEdit();"/>
+			<button type="submit" id="save-button" onclick="return frmSubmitCheckEdit(); chkSelectedBanksRPPEdit();" class="save-button">
+				<i class="fa-solid fa-floppy-disk btn-icon"></i> <liferay-ui:message key='UPDATE' />
+			</button>			
 		<%} %>	
-		<input id="cancel-button" type="button" value="<liferay-ui:message key="CANCEL" />"  onclick="Liferay.Popup.close(this);"/>		
+		<button type="button" id="cancel-button" onclick="Liferay.Popup.close(this);" class="cancel-button">
+			<i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key='CANCEL' />
+		</button>
+			
 		</div>
 </form>
 </alepo-core:div>

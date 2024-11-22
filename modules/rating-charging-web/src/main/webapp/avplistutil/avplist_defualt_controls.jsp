@@ -49,7 +49,7 @@
 	<tr>
 		<td>
 			 <div style="text-align: center;padding-top:20px">
-			 <input type="button" value="Add To List" onClick="addtext();">		
+				<button type="button" onclick="addtext();"><i class="fa-solid fa-plus btn-outline-icon"></i><liferay-ui:message key='ADD_TO_LIST'/></button>	
 			 </div>			
 		</td>
 	</tr>						
@@ -249,7 +249,7 @@ function getColumnNames(field){
 	if(entityName!=""){
 	var dataArr = [];
 	$.ajax({
-		  url: "<liferay-portlet:actionURL windowState="<%= LiferayWindowState.EXCLUSIVE.toString() %>" portletName="avputil_WAR_ocsbusinessconfig5231">
+		  url: "<liferay-portlet:actionURL windowState="<%= LiferayWindowState.EXCLUSIVE.toString() %>" portletName="avputil_WAR_ocsbusinessconfig">
 							<portlet:param name="struts_action" value="/ase/avputil_action" />
 							<portlet:param name="CMD" value="getcolumnnames" />
 			</liferay-portlet:actionURL>",  

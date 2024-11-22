@@ -25,7 +25,7 @@
 		var URL = '<%=editURL%>' ;
 		URL = URL +'&recId=' +recId ;
 		URL = URL +'&recordId=' +holidayPolicyIndex;
-		var return_url = 'onclick="modalPopup(\'<liferay-ui:message key="PUBLIC_HOLIDAYS_INFORMATION"/>\',\'' + URL + '\',\'380\',\'380\')"';
+		var return_url = 'onclick="modalPopup(\'<liferay-ui:message key="PUBLIC_HOLIDAYS_INFORMATION"/>\',\'' + URL + '\',\'380\',\'335\')"';
 		return "<a href='javascript:;;' "+return_url +">"+ holidayTitle+ "</a>";
 	}
 	
@@ -34,7 +34,7 @@
 		var holidayPolicyIndex = document.getElementById('holidayPolicyIndex').value;
 		var url = "<%= addURL%>";
 		url = url +'&recordId=' +holidayPolicyIndex;
-		modalPopup('<liferay-ui:message key="PUBLIC_HOLIDAYS_INFORMATION"/>',url,'380','380');
+		modalPopup('<liferay-ui:message key="PUBLIC_HOLIDAYS_INFORMATION"/>',url,'380','335');
 	}
 	
 	function getHolidayPolicyIndex(formId, data){
@@ -57,7 +57,7 @@
 	sAjaxSource="<%=cleanResourceURL.toString() %>"
 	beforecallbackfunction="getHolidayPolicyIndex"	
 	deleteCMD="deletePublicHolidays"
-	hidddenColumnsIndex="1,4"
+	hiddenColumnsIndex="1,4"
 	deleteKeyColumnIndex="1"
 	addVisible="false"
 	deleteVisible="true" showUpdateLink="false" addUpdateWithPopup="false" >	
@@ -76,9 +76,9 @@
 	
 	<actionHTML>
 		<%if(mode.equals("form")){%>
-			<alepo-core:button id="add-button" class="add-button float-right" languageKey="PUBLICHOLIDAY_ADD" onClick="addPublicHolidays();" disabled="disabled" dependson="add-publicholidays-button"/>
+			<alepo-core:button id="add-button" class="add-button float-right" languageKey="PUBLICHOLIDAY_ADD" onClick="addPublicHolidays();" disabled="disabled" dependson="add-publicholidays-button" iconClass="fa-solid fa-plus btn-icon"/>
 		<%}else{ %>
-			<alepo-core:button id="add-button" class="add-button float-right" languageKey="PUBLICHOLIDAY_ADD" onClick="addPublicHolidays();" dependson="add-publicholidays-button"/>
+			<alepo-core:button id="add-button" class="add-button float-right" languageKey="PUBLICHOLIDAY_ADD" onClick="addPublicHolidays();" dependson="add-publicholidays-button" iconClass="fa-solid fa-plus btn-icon"/>
 		<%}%>
 	</actionHTML>
 	

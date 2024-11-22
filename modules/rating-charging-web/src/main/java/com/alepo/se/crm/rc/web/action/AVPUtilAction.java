@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.rc.web.action;
 
 import com.alepo.se.administrator.conf.ConfUtil;
@@ -35,25 +32,32 @@ import javax.portlet.PortletException;
 import org.apache.commons.lang.StringUtils;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class AVPUtilAction is used to manage the key value pair of PCRF.
+ * The AVPUtilAction class extends the MVCPortlet class to provide action utilities
+ * specific to AVP (Attribute-Value Pair) processing. It contains methods to handle action
+ * requests and responses within the portlet.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class AVPUtilAction extends MVCPortlet
 {
 
-    /** The Constant logger. */
     private final static Log logger = LogFactoryUtil.getLog(AVPUtilAction.class);
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.liferay.portal.kernel.portlet.bridges.mvc.MVCPortlet#processAction(org.apache.
-     * struts.action.ActionMapping, org.apache.struts.action.ActionForm,
-     * javax.portlet.PortletConfig, javax.portlet.ActionRequest,
-     * javax.portlet.ActionResponse)
+    /**
+     * Processes the action request and generates the appropriate action response. This
+     * method is invoked to handle a specific action triggered within the portlet, such as
+     * form submissions or interactive commands.
+     *
+     * @param req The action request object containing the action data.
+     * @param res The action response object used to send a response to the client.
+     * @throws IOException If an input or output error occurs while processing the action.
+     * @throws PortletException If a portlet processing error occurs.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public void processAction(ActionRequest req, ActionResponse res) throws IOException, PortletException
@@ -93,6 +97,9 @@ public class AVPUtilAction extends MVCPortlet
                 BufferedReader br = new BufferedReader(new InputStreamReader(new FileInputStream(filePath), Charset.defaultCharset()));;
                 try
                 {
+                    // Initializes a StringBuilder instance for efficient string
+                    // manipulation.
+                    // @AIGeneratedComment.
                     StringBuilder sb = new StringBuilder();
                     String line = br.readLine();
                     while (line != null)
@@ -133,25 +140,22 @@ public class AVPUtilAction extends MVCPortlet
                 obj.put("statusText", systemException.getMessage());
             }
         }
-        /*if (StringUtils.isEmpty(forward))
-        {
-            setForward(req, ActionConstants.COMMON_NULL);
-        }
-        else
-        {
-            setForward(req, forward);
-        }*/
         pw.write(obj.toString());
         pw.close();
     }
 
 
     /**
-     * Returns the entity columns.
+     * Retrieves the column details of an entity from the action request. This method
+     * parses the request parameters to extract the necessary column information and
+     * constructs a JSONObject representing the entity's columns.
      *
-     * @param req the req
-     * @return the entity columns
-     * @throws SystemException the system exception
+     * @param req The action request containing the entity column data.
+     * @return A JSONObject representing the entity's columns.
+     * @throws SystemException If there is an issue processing the request or constructing
+     *             the JSONObject.
+     *
+     * @AIGeneratedComment.
      */
     private JSONObject getEntityColumns(ActionRequest req) throws SystemException
     {
@@ -190,26 +194,4 @@ public class AVPUtilAction extends MVCPortlet
         obj.put("methods", methodNameArray);
         return obj;
     }
-
-
-    /* TODO:CRM FEATURE_CHECK render method test
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.liferay.portal.kernel.portlet.bridges.mvc.MVCPortlet#render(org.apache.struts.
-     * action.ActionMapping, org.apache.struts.action.ActionForm,
-     * javax.portlet.PortletConfig, javax.portlet.RenderRequest,
-     * javax.portlet.RenderResponse)
-     
-    @Override
-    public ActionForward render(RenderRequest req, RenderResponse renderResponse) throws Exception
-    {
-        String cmd = req.getParameter("CMD");
-        if (!StringUtils.isEmpty(cmd))
-        {
-            return mapping.findForward("ase.avputil" + "." + cmd);
-        }
-        else
-            return mapping.findForward("ase.avputil" + ".view");
-    }*/
 }

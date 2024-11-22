@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.rc.web.action;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -36,32 +33,37 @@ import javax.portlet.ActionRequest;
 import javax.portlet.PortletURL;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class ChargeableEventAction extends a generic action to identify the exact
- * chargeable event to add, update or change.
+ * Handles the CRUD (Create, Read, Update, Delete) operations for chargeable events within
+ * a portlet environment. Extends the GenericCRUDPortlet class to provide specific
+ * business logic for managing chargeable events.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class ChargeableEventAction extends GenericCRUDPortlet
 {
 
-    /** The logger. */
     protected final static Log LOGGER = LogFactoryUtil.getLog(ChargeableEventAction.class);
-    /** The Constant CHARGINGEVENT. */
     private static final String CHARGINGEVENT = "CHARGINGEVENT";
-    /** The Constant CHARGINGLUAFILENAME. */
     private static final String CHARGINGLUAFILENAME = "CHARGINGLUAFILENAME";
-    /** The Constant OCSCLUSTERNAME. */
     private static final String OCSCLUSTERNAME = "ocsclustername";
-    /** The Constant LUA_FILE_WRITE_FAILED. */
     private static final String LUA_FILE_WRITE_FAILED = "Failed to write lua file :";
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.se.administrator.portlet.GenericCRUDPortlet#processSpecific(javax.portlet
-     * .ActionRequest, javax.portlet.PortletURL, java.lang.Class)
+    /**
+     * Processes a specific type of action request for a given entity. This method may
+     * perform actions such as updating, creating, or displaying entity-specific
+     * information.
+     *
+     * @param req The ActionRequest containing the details of the action to be processed.
+     * @param url The PortletURL to which the response should be directed.
+     * @param entity The class of the entity for which the action is being processed.
+     * @return An instance of ActionResponseClass containing the result of the action
+     *         processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public ActionResponseClass processSpecific(ActionRequest req, PortletURL url, Class<?> entity)
@@ -125,18 +127,29 @@ public class ChargeableEventAction extends GenericCRUDPortlet
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.se.administrator.portlet.GenericCRUDPortlet#processDelete(ActionRequest,
-     * Class)
+    /**
+     * Processes the delete action for a given entity within an ActionRequest. This method
+     * handles the logic required to remove the entity from the system.
+     *
+     * @param req The ActionRequest containing the entity to be deleted.
+     * @param entity The class of the entity to be deleted.
+     * @return An instance of ActionResponseClass indicating the outcome of the delete
+     *         operation.
+     * @throws AlepoCustomException if there is an error during the delete process.
+     *
+     * @AIGeneratedComment.
      */
     public ActionResponseClass processDelete(ActionRequest req, Class<?> entity) throws AlepoCustomException
     {
         try
         {
             String[] pKeys = UIHelper.getStringValues(req, StringPoolExt.DELETEITEM);
+            /**
+             * Initializes a new HashMap to store parameter names and values as key-value
+             * pairs.
+             *
+             * @AIGeneratedComment.
+             */
             Map<String, String[]> parameterMap = new HashMap<String, String[]>();
             Map<String, Method> methods = AjaxHelper.getGetterMethods(entity);
             parameterMap.put("pKeys", pKeys);
@@ -187,12 +200,15 @@ public class ChargeableEventAction extends GenericCRUDPortlet
 
 
     /**
-     * Changes the priority.
+     * Changes the priority of the specified entity within an ActionRequest. This may
+     * involve reordering elements or updating priority metadata.
      *
-     * @param req the req
-     * @param entity the entity
-     * @return the action response class
-     * @throws AlepoCustomException the alepo custom exception
+     * @param req The ActionRequest containing the entity whose priority is to be changed.
+     * @param entity The class of the entity for which the priority is changing.
+     * @return An instance of ActionResponseClass reflecting the new priority.
+     * @throws AlepoCustomException if there is an issue updating the priority.
+     *
+     * @AIGeneratedComment.
      */
     private ActionResponseClass changePriority(ActionRequest req, Class<?> entity) throws AlepoCustomException
     {
@@ -233,11 +249,14 @@ public class ChargeableEventAction extends GenericCRUDPortlet
 
 
     /**
-     * Adds the request type.
+     * Adds a new request type for the specified entity to an ActionRequest.
      *
-     * @param req the req
-     * @param entity the entity
-     * @return the action response class
+     * @param req The ActionRequest to which the new request type will be added.
+     * @param entity The class of the entity for which a request type is being added.
+     * @return An instance of ActionResponseClass indicating the outcome of the add
+     *         operation.
+     *
+     * @AIGeneratedComment.
      */
     private ActionResponseClass addRequestType(ActionRequest req, Class<?> entity)
     {
@@ -271,11 +290,14 @@ public class ChargeableEventAction extends GenericCRUDPortlet
 
 
     /**
-     * Updates the request type.
+     * Updates the request type of the specified entity in an ActionRequest.
      *
-     * @param req the req
-     * @param entity the entity
-     * @return the action response class
+     * @param req The ActionRequest containing the data to be updated.
+     * @param entity The class of the entity whose request type is being updated.
+     * @return An instance of ActionResponseClass indicating the outcome of the update
+     *         operation.
+     *
+     * @AIGeneratedComment.
      */
     private ActionResponseClass updateRequestType(ActionRequest req, Class<?> entity)
     {

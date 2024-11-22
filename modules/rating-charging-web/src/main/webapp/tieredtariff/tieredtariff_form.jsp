@@ -98,14 +98,14 @@
 					<alepo-core:div class="row input-group">
 						<alepo-core:div class="input-group-prepend" style="padding-left: 1em;">
 							<c:set var="tierUnit" scope="request" value="${tieredTariff.tierUnit}"/>
-								<alepo-core:select name="tierUnit" id="tierUnit" class="w-100" >
-									<option value="">--Select--</option>
+								<alepo-core:select name="tierUnit" id="tierUnit" class="w-100 mr-2 append-right" >
+									<option value="">Select</option>
 									<c:forEach items="${unitTypesMap}" var="entryunitTypes">
 									<option value="${entryunitTypes.key}" <c:out value="${tierUnit == entryunitTypes.key?'selected':''}" />>${entryunitTypes.value}</option>
 									</c:forEach>
 								</alepo-core:select>
 						</alepo-core:div>
-							<input type="text" name="tier" value="${tier}" class="tier digits required" size="9" style="margin-right: 2em;"/>					
+							<input type="text" name="tier" value="${tier}" class="tier digits mr-3 prepend-left required" size="9"/>
 					</alepo-core:div>
 				</alepo-core:div>
 			</alepo-core:div>
@@ -117,7 +117,7 @@
 				</alepo-core:div>
 				<alepo-core:div class="row">
 					<c:set var="ratePlanIndex" scope="request" value="${tieredTariff.ratePlanIndex}"/>
-					<alepo-core:select name="ratePlanIndex" class="required">
+					<alepo-core:select name="ratePlanIndex" class=" w-100 mr-4 required">
 						<c:forEach items="${ratePlanList}" var="ratePlanobj">
 							<option value="${ratePlanobj.ratePlanIndex}" <c:out value="${ratePlanIndex == ratePlanobj.ratePlanIndex?'selected':''}" />>${ratePlanobj.name}</option>
 						</c:forEach>
@@ -130,12 +130,12 @@
 				<alepo-core:div class="row">
 					<label><alepo-core:message key="TIEREDTARIFF_FIXED_CHARGE" dependson="fixedCharge"/></label>
 				</alepo-core:div>
-				<alepo-core:div class="row">
-					<input type="text" maxlength="9" name="fixedCharge" value="${tieredTariff.fixedCharge}" class="fixedCharge number" size="9" /><%=currencyName%>
-				</alepo-core:div>
-				<alepo-core:div class="row">
-					
-				</alepo-core:div>
+				<div class="input-group row mb-3">
+                      <div class="input-group-prepend">
+                        <span class="input-group-text input-group-left"><%=currencyName%></span>
+                      </div>
+                       <input type="text" maxlength="9" name="fixedCharge" value="${tieredTariff.fixedCharge}" class="fixedCharge mx-0 prepend-left number" size="9" />
+                </div>
 			</alepo-core:div>
 		</alepo-core:div>
 		<alepo-core:div class="row px-4">
@@ -143,21 +143,28 @@
 				<alepo-core:div class="row">
 					<label><alepo-core:message key="TIEREDTARIFF_BANK_FOR_FIXED_CHARGE" dependson="bankForFixedCharge"/></label>
 				</alepo-core:div>
-				<alepo-core:div class="row">
-					<input type="text" maxlength="9" name="bankForFixedCharge" value="${tieredTariff.bankForFixedCharge}" class="bankForFixedCharge digits" size="9" /><%=currencyName%>
-				</alepo-core:div>
+				<div class="input-group row mb-3">
+                      <div class="input-group-prepend">
+                        <span class="input-group-text input-group-left"><%=currencyName%></span>
+                      </div>
+                       <input type="text" maxlength="9" name="bankForFixedCharge" value="${tieredTariff.bankForFixedCharge}" class="bankForFixedCharge  mx-0 prepend-left digits" size="9" />
+                </div>
 			</alepo-core:div>
 		</alepo-core:div>
 						
-	<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
+	<alepo-core:div class="actions alepo-card-footer mx-2">
 	<%	if(recordId == 0L){ %>
-		<alepo-core:submit id="save-button"  languageKey="SAVE" dependson="save-tieredtariff-button"/>
-		<input id="reset-button" type="button" value="<liferay-ui:message key="RESET" />"  onclick="resetForm('alepo-tieredtariff-fm');" />
+		<alepo-core:submit id="save-button"  languageKey="SAVE" dependson="save-tieredtariff-button" iconClass="fa-solid fa-floppy-disk btn-icon"/>
+		<button type="button" id="reset-button" onclick="resetForm('alepo-tieredtariff-fm');">
+          <i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key="RESET" />
+        </button>
 	<%	} 
 	else {%>
-		<alepo-core:submit id="save-button"  languageKey="UPDATE" dependson="update-tieredtariff-button"/>
+		<alepo-core:submit id="save-button"  languageKey="UPDATE" dependson="update-tieredtariff-button" iconClass="fa-solid fa-floppy-disk btn-icon"/>
 	<%} %>
-		<input id="cancel-button" type="button" value="<liferay-ui:message key="CANCEL"/>" onclick="Liferay.Popup.close(this);">
+		<button type="button" id="cancel-button" onclick="Liferay.Popup.close(this);">
+          <i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key="CANCEL"/>
+        </button>
 	</alepo-core:div>
 </form>
 </alepo-core:div>

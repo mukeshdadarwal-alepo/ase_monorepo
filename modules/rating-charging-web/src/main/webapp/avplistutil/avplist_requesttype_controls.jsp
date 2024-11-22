@@ -1,8 +1,8 @@
 <div class="container-fluid">	
 <alepo-core:div class="row px-4 pt-6">
 	<alepo-core:div class="col-md-12 pb-2">
-		<alepo-core:div class="row" dependson="requestListSelect">
-				<select id="requestListSelect" style="width: 100%;">
+		<alepo-core:div class="row pb-2" dependson="requestListSelect">
+				<select id="requestListSelect">
 					<option value="equals">Equals</option>
 					<option value="notequals">Not Equals</option>
 					<option value="contains">Contains</option>
@@ -11,13 +11,13 @@
 
 		</alepo-core:div>
 		<alepo-core:div class="row" id="treecontent" dependson="requestListSelectValue">
-				<input type="text" size="35" id="requestListSelectValue" style="width: 100%">
+				<input type="text" size="35" id="requestListSelectValue">
 		</alepo-core:div>
 	</alepo-core:div>
 		
 	<alepo-core:div class="col-md-12" dependson="addToList">
-			<alepo-core:div class="row float-right">
-					<input type="button" id="addToList" class="btn btn-outline-secondary" value="Add To List" onClick="addtext();">
+			<alepo-core:div class="row pt-4 pl-5 ml-9">
+				<button type="button" id="addToList" class="btn btn-outline-secondary" onclick="addtext();"><i class="fa-solid fa-plus btn-outline-icon"></i><liferay-ui:message key='ADD_TO_LIST'/></button>
 			</alepo-core:div>
 	</alepo-core:div>
 	
