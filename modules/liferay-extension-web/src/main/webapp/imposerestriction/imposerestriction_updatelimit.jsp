@@ -357,7 +357,7 @@
 			</alepo-core:div>
 		</alepo-core:div>
 	</div>
-	<div class="actions alepo-card-footer pt-3 mr-0 pr-4">
+	<div class="actions alepo-card-footer mr-0">
 		<input type="submit" class="update-button updateOperationLimit" onclick=" return chkLimitconfigEdit()" value="<alepo-core:message key="Update" />" /> 
 		<input class="roleConfigReset reset-button" type="Reset" value="<alepo-core:message key="Reset" />" />
 		<input type="button" class="cancel-button" value="<alepo-core:message key="CANCEL" />" onclick="closePopup();">

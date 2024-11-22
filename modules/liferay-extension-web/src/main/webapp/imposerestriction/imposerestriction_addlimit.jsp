@@ -291,7 +291,7 @@
 			</div>
 		</div>
 	</div>
-	<div class="actions alepo-card-footer pt-3 mr-0 pr-4">
+	<div class="actions alepo-card-footer mr-0 pr-4">
 		<button type="submit" class="save-button saveOperationLimit" onclick=" return chkLimitconfig()">
 			<i class="fa-solid fa-floppy-disk btn-icon"></i> 
 			<alepo-core:message key="SAVE"/>
