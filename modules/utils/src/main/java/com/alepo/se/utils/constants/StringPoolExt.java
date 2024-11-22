@@ -26,6 +26,7 @@ public class StringPoolExt extends StringPool
     public static final String SOURCE_IMPORT = "Bulk Import";
     public static final String SOURCE_PREPAY_CARD = "Prepay Card";
     public static final String SOURCE_DATAPASS = "Datapass";
+    public static final String SMDP_SERVER = "SMDP Server";
     //
     public static final String CMD = "CMD";
     public static final String STRUTS_ACTION = "struts_action";
