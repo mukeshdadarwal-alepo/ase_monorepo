@@ -131,7 +131,7 @@ public class AlepoTemplateContextContributor implements TemplateContextContribut
             return url;
         } catch (NoSuchFileEntryException e) {
             // This is an expected scenario when the file doesn't exist, so we'll log it as INFO
-            LOGGER.debug("Logo not found in Document Library. Using default path.");
+            LOGGER.trace("Logo not found in Document Library. Using default path.");
         } catch (PortalException e) {
             LOGGER.warn("Unexpected error retrieving logo image from Document Library");
         }
