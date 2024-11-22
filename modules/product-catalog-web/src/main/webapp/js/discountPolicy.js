@@ -74,7 +74,6 @@ function onChangeDiscountType(obj)
         $(".dollarPercentDiscount").show();
 
     }else if(obj == 0){
-    	$(".dollarPercentDiscount").hide();
     	$('.ignoreInvoiceTotal').removeClass('pt-3');
     	$('#referralCount').removeClass('required');
         $('.referralCount').hide();
