@@ -129,7 +129,7 @@ public class SubscriberAccountExportHelper extends SQLTableAjaxProcessor
             queryContext.setMaxCount(1000);
             List<Object> exportData = CustomQueryLocalServiceUtil.queryResultSet(queryContext);
             logger.debug("queryResultSet.size : " + exportData.size());
-            for (Iterator iterator = exportData.iterator(); iterator.hasNext();)
+            for (Iterator<?> iterator = exportData.iterator(); iterator.hasNext();)
             {
                 Object valueString = (Object) iterator.next();
                 /**
@@ -260,7 +260,7 @@ public class SubscriberAccountExportHelper extends SQLTableAjaxProcessor
                 SubscriberAccountExportHelper subscriberAccountExportHelper = new SubscriberAccountExportHelper("", true);
                 HttpServletRequest req = PortalUtil.getHttpServletRequest(actionRequest);
                 List<String> resultList = subscriberAccountExportHelper.processExportRequest(req, queryId);
-                templteGenerator = TemplateContentGenerator.parseInsertableData(sColumnList, resultList);
+                templteGenerator = TemplateContentGenerator.parseInsertableData(sColumnList, resultList, 0);
                 templteGeneratorArray = templteGenerator.get("validDataValues");
                 resultValues = TemplateHelper.parseDataContent(Arrays.asList(templteGeneratorArray), true, 1, "\n");
                 count = count + resultValues.size();
