@@ -53,8 +53,8 @@ postRequest.setWindowState(LiferayWindowState.NORMAL);
 	
 	$(function()
 			{
-			    $('#ignoreInvoiceTotal','#alepo-discountpolicies-updatefm').click(function() {
-			        if($('#ignoreInvoiceTotal','#alepo-discountpolicies-updatefm').is(':checked'))
+			    $('#ignoreInvoiceTotalvalueedit','#alepo-discountpolicies-updatefm').click(function() {
+			        if($('#ignoreInvoiceTotalvalueedit','#alepo-discountpolicies-updatefm').is(':checked'))
 			        {  
 						 $('.percentDiscount','#alepo-discountpolicies-updatefm').hide();
 			             $('#percentDiscount','#alepo-discountpolicies-updatefm').val("");
