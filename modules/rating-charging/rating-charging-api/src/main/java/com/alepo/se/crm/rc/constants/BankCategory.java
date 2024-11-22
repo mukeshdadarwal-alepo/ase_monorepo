@@ -1,5 +1,15 @@
 package com.alepo.se.crm.rc.constants;
 
+/**
+ * The BankCategory interface defines a set of operations that pertain to categorizing
+ * bank-related entities. Implementations of this interface are expected to provide the
+ * logic for categorizing different types of bank accounts, transactions, or services
+ * according to predefined criteria.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 public interface BankCategory
 {
 

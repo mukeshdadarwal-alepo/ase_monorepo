@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.rc.utils;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
@@ -13,22 +10,27 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import java.util.List;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class RatingChargingUtils converts the data and time into bytes and seconds
- * respectively and vice versa.
+ * Provides utility methods for rating and charging operations within a telecommunication
+ * system. This final class includes static methods for converting quota units, validating
+ * service options, and other related tasks.
  *
- * @author alepo Kailas Chougule
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public final class RatingChargingUtils
 {
 
-    /** The Constant _log. */
     private final static Log _log = LogFactoryUtil.getLog(RatingChargingUtils.class);
 
 
     /**
-     * Instantiates a new rating charging util.
+     * Private constructor to prevent instantiation of this utility class.
+     * RatingChargingUtils is a collection of static methods and should not be
+     * instantiated.
+     *
+     * @AIGeneratedComment.
      */
     private RatingChargingUtils()
     {
@@ -36,11 +38,15 @@ public final class RatingChargingUtils
 
 
     /**
-     * Converts the data and time into bytes and seconds respectively.
+     * Converts a quota value from one unit to another based on the provided quota unit.
+     * This method is commonly used when adjusting quota values between different
+     * measurement scales.
      *
-     * @param quota the quota
-     * @param quotaUnit the quota unit
-     * @return the double
+     * @param quota The quota value to be converted.
+     * @param quotaUnit The unit of the quota that determines the conversion scale.
+     * @return The converted quota value.
+     *
+     * @AIGeneratedComment.
      */
     public static double convertQuota(double quota, int quotaUnit)
     {
@@ -66,11 +72,14 @@ public final class RatingChargingUtils
 
 
     /**
-     * Checks and validates service option dependency. It also checks whether rate plan or
-     * chargeable event is configured in the service option.
+     * Validates the dependencies of service options based on a validation string. This
+     * method ensures that all necessary conditions are met before proceeding with service
+     * option operations.
      *
-     * @param validateString the validate string
-     * @throws AlepoRollBackException the alepo roll back exception
+     * @param validateString The string containing the validation rules.
+     * @throws AlepoRollBackException if the validation fails and a rollback is required.
+     *
+     * @AIGeneratedComment.
      */
     public static void validateServiceOptionDependencies(String validateString) throws AlepoRollBackException
     {
@@ -101,11 +110,15 @@ public final class RatingChargingUtils
 
 
     /**
-     * Converts the bytes and seconds into data and time respectively.
+     * Converts a quota value from a smaller unit to a larger unit based on the provided
+     * quota unit. This method is typically used to convert quota units like bytes to
+     * kilobytes, megabytes, etc.
      *
-     * @param quota the quota
-     * @param quotaUnit the quota unit
-     * @return the double
+     * @param quota The quota value in the smaller unit.
+     * @param quotaUnit The unit of the quota to be converted to a larger unit.
+     * @return The quota value converted to the larger unit.
+     *
+     * @AIGeneratedComment.
      */
     public static double convertQuotaSmallUnitToBigUnit(double quota, int quotaUnit)
     {

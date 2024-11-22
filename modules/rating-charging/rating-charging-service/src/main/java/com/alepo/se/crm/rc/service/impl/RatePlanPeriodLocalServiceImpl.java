@@ -1,17 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
- */
-
 package com.alepo.se.crm.rc.service.impl;
 
 import com.alepo.se.crm.rc.model.RatePlanPeriod;
@@ -24,31 +10,43 @@ import java.util.List;
 
 import org.osgi.service.component.annotations.Component;
 
+
 /**
- * The implementation of the rate plan period local service.
+ * Provides a local service implementation for managing rate plan periods. This class
+ * handles business logic associated with rate plan period entities, such as adding,
+ * removing, and retrieving rate plan periods from the data store.
  *
- * <p>
- * All custom service methods should be put in this class. Whenever methods are added, rerun ServiceBuilder to copy their definitions into the <code>com.alepo.se.crm.rc.service.RatePlanPeriodLocalService</code> interface.
+ * @AIGeneratedComment.
  *
- * <p>
- * This is a local service. Methods of this service will not have security checks based on the propagated JAAS credentials because this service can only be accessed from within the same VM.
- * </p>
- *
- * @author Brian Wing Shun Chan
- * @see RatePlanPeriodLocalServiceBaseImpl
+ * @author jitendra.jaware
  */
-@Component(
-	property = "model.class.name=com.alepo.se.crm.rc.model.RatePlanPeriod",
-	service = AopService.class
-)
-public class RatePlanPeriodLocalServiceImpl
-	extends RatePlanPeriodLocalServiceBaseImpl {
-    /* (non-Javadoc)
-     * @see com.alepo.product.ase.service.RatePlanPeriodLocalServiceImpl#findByRatePlanPeriodByRatePlanIndex(int)
+@Component(property = "model.class.name=com.alepo.se.crm.rc.model.RatePlanPeriod", service = AopService.class)
+public class RatePlanPeriodLocalServiceImpl extends RatePlanPeriodLocalServiceBaseImpl
+{
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never reference this class directly. Use
+     * <code>com.alepo.se.crm.rc.service.RatePlanPeriodLocalService</code> via injection
+     * or a <code>org.osgi.util.tracker.ServiceTracker</code> or use
+     * <code>com.alepo.se.crm.rc.service.RatePlanPeriodLocalServiceUtil</code>.
+     */
+
+    /**
+     * Retrieves a list of RatePlanPeriod objects associated with the given rate plan
+     * index. This method is used to obtain all the periods related to a specific rate
+     * plan, such as billing cycles or promotional periods.
+     *
+     * @param ratePlanIndex The index of the rate plan for which periods are to be
+     *            retrieved.
+     * @return A list of RatePlanPeriod objects corresponding to the rate plan index.
+     * @throws PortalException if a portal-specific error occurs.
+     * @throws SystemException if a system-level error occurs.
+     *
+     * @AIGeneratedComment.
      */
     public List<RatePlanPeriod> getRatePlanPeriodByRatePlanIndex(int ratePlanIndex) throws PortalException, SystemException
     {
         return (List<RatePlanPeriod>) this.ratePlanPeriodPersistence.findByRatePlanPeriodByRatePlanIndex(ratePlanIndex);
     }
-    
-}
+}

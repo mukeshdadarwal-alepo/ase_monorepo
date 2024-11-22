@@ -1,17 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
- */
-
 package com.alepo.se.crm.rc.service.impl;
 
 import com.alepo.se.crm.rc.service.MessageAttributesLocalServiceUtil;
@@ -26,39 +12,58 @@ import java.util.List;
 
 import org.osgi.service.component.annotations.Component;
 
-/**
- * The implementation of the message attributes local service.
- *
- * <p>
- * All custom service methods should be put in this class. Whenever methods are added, rerun ServiceBuilder to copy their definitions into the <code>com.alepo.se.crm.rc.service.MessageAttributesLocalService</code> interface.
- *
- * <p>
- * This is a local service. Methods of this service will not have security checks based on the propagated JAAS credentials because this service can only be accessed from within the same VM.
- * </p>
- *
- * @author Brian Wing Shun Chan
- * @see MessageAttributesLocalServiceBaseImpl
- */
-@Component(
-	property = "model.class.name=com.alepo.se.crm.rc.model.MessageAttributes",
-	service = AopService.class
-)
-public class MessageAttributesLocalServiceImpl
-	extends MessageAttributesLocalServiceBaseImpl {
 
-    /* (non-Javadoc)
-     * @see com.alepo.product.ase.service.MessageAttributesLocalService#getDistinctVendorList()
+/**
+ * Implements the local service layer for managing message attributes. This class provides
+ * concrete implementations of the methods defined in the base service. It is responsible
+ * for handling business logic associated with message attributes within the system.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
+@Component(property = "model.class.name=com.alepo.se.crm.rc.model.MessageAttributes", service = AopService.class)
+public class MessageAttributesLocalServiceImpl extends MessageAttributesLocalServiceBaseImpl
+{
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never reference this class directly. Use
+     * <code>com.alepo.se.crm.rc.service.MessageAttributesLocalService</code> via
+     * injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use
+     * <code>com.alepo.se.crm.rc.service.MessageAttributesLocalServiceUtil</code>.
+     */
+
+    /**
+     * Retrieves a list of distinct vendors from all forms. This method queries the
+     * database to compile a list of all unique vendors without filtering by form. It is
+     * useful when a complete list of vendors is required for analysis or reporting
+     * purposes.
+     *
+     * @return A list of distinct vendor objects from all forms.
+     * @throws SystemException if there is an error accessing the database.
+     *
+     * @AIGeneratedComment.
      */
     public List<Object> getDistinctVendorList() throws SystemException
     {
-        DynamicQuery query = MessageAttributesLocalServiceUtil.dynamicQuery().setProjection(
-                ProjectionFactoryUtil.distinct(ProjectionFactoryUtil.property("vendorId")));
+        DynamicQuery query = MessageAttributesLocalServiceUtil.dynamicQuery()
+                .setProjection(ProjectionFactoryUtil.distinct(ProjectionFactoryUtil.property("vendorId")));
         return (List) MessageAttributesLocalServiceUtil.dynamicQuery(query);
     }
 
 
-    /* (non-Javadoc)
-     * @see com.alepo.product.ase.service.MessageAttributesLocalService#getDistinctVendorListByFormId(int)
+    /**
+     * Retrieves a list of distinct vendors based on the provided form ID. This method
+     * queries the database to find all unique vendor entries associated with the
+     * specified form. It is useful for generating reports or lists where vendors are
+     * categorized by forms.
+     *
+     * @param formId The ID of the form to filter the vendor list.
+     * @return A list of distinct vendor objects associated with the given form ID.
+     * @throws SystemException if there is an error accessing the database.
+     *
+     * @AIGeneratedComment.
      */
     public List<Object> getDistinctVendorListByFormId(int formId) throws SystemException
     {
@@ -67,4 +72,4 @@ public class MessageAttributesLocalServiceImpl
                 .add(RestrictionsFactoryUtil.eq("formId", formId));
         return (List) MessageAttributesLocalServiceUtil.dynamicQuery(query);
     }
-}
+}

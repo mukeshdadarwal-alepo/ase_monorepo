@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.rc.utils.tools.ajax;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -21,16 +18,38 @@ import org.apache.commons.lang.StringUtils;
 
 
 /**
- * The class RateReferenceTableSQLAjaxProcessor extends a SQL table AJAX processor class
- * to maintain the information about rate reference table.
+ * The RateReferenceTableSQLAjaxProcessor class extends DataTableAjaxProcessor to provide
+ * specialized handling for AJAX requests related to rate reference tables.
+ *
+ * This class includes methods to build and execute SQL queries based on HTTP requests,
+ * manage singleton instances, and retrieve table names from requests.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 public class RateReferenceTableSQLAjaxProcessor extends DataTableAjaxProcessor
 {
 
-    /** The Constant processorMap. */
+    /**
+     * A thread-safe map to hold instances of RateReferenceTableSQLAjaxProcessor
+     * associated with their respective keys. It is static and final to ensure a single
+     * shared instance across all threads.
+     *
+     * @AIGeneratedComment.
+     */
     protected static final Map<String, RateReferenceTableSQLAjaxProcessor> processorMap = new ConcurrentHashMap<String, RateReferenceTableSQLAjaxProcessor>();
 
 
+    /**
+     * Constructor for RateReferenceTableSQLAjaxProcessor, initializing any necessary
+     * resources. It is protected to prevent instantiation from outside the class and
+     * ensure singleton pattern.
+     *
+     * @throws Exception If an error occurs during the initialization process.
+     *
+     * @AIGeneratedComment.
+     */
     protected RateReferenceTableSQLAjaxProcessor() throws Exception
     {
         super();
@@ -38,28 +57,38 @@ public class RateReferenceTableSQLAjaxProcessor extends DataTableAjaxProcessor
 
 
     /**
-     * Returns the single instance of rate reference table SQL AjJAX processor.
+     * Provides a thread-safe way to obtain a singleton instance of
+     * RateReferenceTableSQLAjaxProcessor.
      *
-     * @param propertyFile the property file
-     * @param blockMode the block mode
-     * @return single instance of RateReferenceTableSQLAjaxProcessor
-     * @throws Exception the exception
+     * @return The singleton instance of RateReferenceTableSQLAjaxProcessor.
+     * @throws Exception If an error occurs during the instance retrieval process.
+     *
+     * @AIGeneratedComment.
      */
     public static synchronized RateReferenceTableSQLAjaxProcessor getInstance() throws Exception
     {
-    	return new RateReferenceTableSQLAjaxProcessor();
+        return new RateReferenceTableSQLAjaxProcessor();
     }
 
 
-    /*
-     * Builds the query.
-     * 
-     * @see com.alepo.util.tools.ajax.SQLTableAjaxProcessor#buildQuery(javax.servlet.http.
-     * HttpServletRequest, java.util.List, java.lang.String)
+    /**
+     * Constructs a SQL query based on the parameters provided within the
+     * HttpServletRequest, the list of columns, the base query, and the DataTableRequest.
+     *
+     * @param request The HttpServletRequest containing query parameters.
+     * @param columns The list of columns to be included in the select clause of the
+     *            query.
+     * @param query The base SQL query string.
+     * @param dataTableRequest An object containing additional data table request
+     *            parameters.
+     * @return A fully constructed SQL query as a String.
+     *
+     * @AIGeneratedComment.
      */
-    public String buildQuery(HttpServletRequest request, List<String> columns, String query, DataTableRequest dataTableRequest) throws AlepoCustomException
+    public String buildQuery(HttpServletRequest request, List<String> columns, String query, DataTableRequest dataTableRequest)
+            throws AlepoCustomException
     {
-    	String resultQuery = query;
+        String resultQuery = query;
         String criteria = "1=1";
         resultQuery = resultQuery.replaceAll("WHERE_CLAUSE", criteria);
         resultQuery = resultQuery.replace("[TABLE]", getTableName(request));
@@ -71,7 +100,7 @@ public class RateReferenceTableSQLAjaxProcessor extends DataTableAjaxProcessor
         }
         criteria = advancedCriteria;
         criteria = getFilterCriteria(request, columns, criteria);
-        String orderBy = addColumnOrdering(request, columns, dataTableRequest);
+        String orderBy = addColumnOrdering(dataTableRequest);
         resultQuery = resultQuery.replaceAll("1[\\s]*=[\\s]*1", Matcher.quoteReplacement(criteria));
         if (!StringUtils.isEmpty(orderBy))
         {
@@ -82,10 +111,12 @@ public class RateReferenceTableSQLAjaxProcessor extends DataTableAjaxProcessor
 
 
     /**
-     * Returns the rate reference table name.
+     * Extracts the table name from the HttpServletRequest object.
      *
-     * @param request the request
-     * @return the table name
+     * @param request The HttpServletRequest containing the table name parameter.
+     * @return The name of the table as a String.
+     *
+     * @AIGeneratedComment.
      */
     private String getTableName(HttpServletRequest request)
     {

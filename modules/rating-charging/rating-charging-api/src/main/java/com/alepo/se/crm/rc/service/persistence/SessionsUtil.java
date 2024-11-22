@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.rc.service.persistence;
 
 import com.alepo.se.crm.rc.model.Sessions;
@@ -30,8 +27,13 @@ import org.osgi.framework.Bundle;
 import org.osgi.framework.FrameworkUtil;
 import org.osgi.util.tracker.ServiceTracker;
 
+
 /**
- * The persistence utility for the sessions service. This utility wraps <code>com.alepo.se.crm.rc.service.persistence.impl.SessionsPersistenceImpl</code> and provides direct access to the database for CRUD operations. This utility should only be used by the service layer, as it must operate within a transaction. Never access this utility in a JSP, controller, model, or other front-end class.
+ * The persistence utility for the sessions service. This utility wraps
+ * <code>com.alepo.se.crm.rc.service.persistence.impl.SessionsPersistenceImpl</code> and
+ * provides direct access to the database for CRUD operations. This utility should only be
+ * used by the service layer, as it must operate within a transaction. Never access this
+ * utility in a JSP, controller, model, or other front-end class.
  *
  * <p>
  * Caching information and settings can be found in <code>portal.properties</code>
@@ -41,254 +43,304 @@ import org.osgi.util.tracker.ServiceTracker;
  * @see SessionsPersistence
  * @generated
  */
-public class SessionsUtil {
+public class SessionsUtil
+{
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never modify this class directly. Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate this class.
-	 */
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never modify this class directly. Modify <code>service.xml</code> and rerun
+     * ServiceBuilder to regenerate this class.
+     */
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#clearCache()
+     */
+    public static void clearCache()
+    {
+        getPersistence().clearCache();
+    }
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#clearCache()
-	 */
-	public static void clearCache() {
-		getPersistence().clearCache();
-	}
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#clearCache(com.liferay.portal.kernel.model.BaseModel)
-	 */
-	public static void clearCache(Sessions sessions) {
-		getPersistence().clearCache(sessions);
-	}
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#clearCache(com.liferay.portal.kernel.model.BaseModel)
+     */
+    public static void clearCache(Sessions sessions)
+    {
+        getPersistence().clearCache(sessions);
+    }
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#countWithDynamicQuery(DynamicQuery)
-	 */
-	public static long countWithDynamicQuery(DynamicQuery dynamicQuery) {
-		return getPersistence().countWithDynamicQuery(dynamicQuery);
-	}
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#fetchByPrimaryKeys(Set)
-	 */
-	public static Map<Serializable, Sessions> fetchByPrimaryKeys(
-		Set<Serializable> primaryKeys) {
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#countWithDynamicQuery(DynamicQuery)
+     */
+    public static long countWithDynamicQuery(DynamicQuery dynamicQuery)
+    {
+        return getPersistence().countWithDynamicQuery(dynamicQuery);
+    }
 
-		return getPersistence().fetchByPrimaryKeys(primaryKeys);
-	}
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery)
-	 */
-	public static List<Sessions> findWithDynamicQuery(
-		DynamicQuery dynamicQuery) {
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#fetchByPrimaryKeys(Set)
+     */
+    public static Map<Serializable, Sessions> fetchByPrimaryKeys(Set<Serializable> primaryKeys)
+    {
+        return getPersistence().fetchByPrimaryKeys(primaryKeys);
+    }
 
-		return getPersistence().findWithDynamicQuery(dynamicQuery);
-	}
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery, int, int)
-	 */
-	public static List<Sessions> findWithDynamicQuery(
-		DynamicQuery dynamicQuery, int start, int end) {
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery)
+     */
+    public static List<Sessions> findWithDynamicQuery(DynamicQuery dynamicQuery)
+    {
+        return getPersistence().findWithDynamicQuery(dynamicQuery);
+    }
 
-		return getPersistence().findWithDynamicQuery(dynamicQuery, start, end);
-	}
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery, int, int, OrderByComparator)
-	 */
-	public static List<Sessions> findWithDynamicQuery(
-		DynamicQuery dynamicQuery, int start, int end,
-		OrderByComparator<Sessions> orderByComparator) {
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery,
+     *      int, int)
+     */
+    public static List<Sessions> findWithDynamicQuery(DynamicQuery dynamicQuery, int start, int end)
+    {
+        return getPersistence().findWithDynamicQuery(dynamicQuery, start, end);
+    }
 
-		return getPersistence().findWithDynamicQuery(
-			dynamicQuery, start, end, orderByComparator);
-	}
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#update(com.liferay.portal.kernel.model.BaseModel)
-	 */
-	public static Sessions update(Sessions sessions) {
-		return getPersistence().update(sessions);
-	}
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery,
+     *      int, int, OrderByComparator)
+     */
+    public static List<Sessions> findWithDynamicQuery(DynamicQuery dynamicQuery, int start, int end, OrderByComparator<Sessions> orderByComparator)
+    {
+        return getPersistence().findWithDynamicQuery(dynamicQuery, start, end, orderByComparator);
+    }
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#update(com.liferay.portal.kernel.model.BaseModel, ServiceContext)
-	 */
-	public static Sessions update(
-		Sessions sessions, ServiceContext serviceContext) {
 
-		return getPersistence().update(sessions, serviceContext);
-	}
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#update(com.liferay.portal.kernel.model.BaseModel)
+     */
+    public static Sessions update(Sessions sessions)
+    {
+        return getPersistence().update(sessions);
+    }
 
-	/**
-	 * Caches the sessions in the entity cache if it is enabled.
-	 *
-	 * @param sessions the sessions
-	 */
-	public static void cacheResult(Sessions sessions) {
-		getPersistence().cacheResult(sessions);
-	}
 
-	/**
-	 * Caches the sessionses in the entity cache if it is enabled.
-	 *
-	 * @param sessionses the sessionses
-	 */
-	public static void cacheResult(List<Sessions> sessionses) {
-		getPersistence().cacheResult(sessionses);
-	}
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#update(com.liferay.portal.kernel.model.BaseModel,
+     *      ServiceContext)
+     */
+    public static Sessions update(Sessions sessions, ServiceContext serviceContext)
+    {
+        return getPersistence().update(sessions, serviceContext);
+    }
 
-	/**
-	 * Creates a new sessions with the primary key. Does not add the sessions to the database.
-	 *
-	 * @param sessionId the primary key for the new sessions
-	 * @return the new sessions
-	 */
-	public static Sessions create(String sessionId) {
-		return getPersistence().create(sessionId);
-	}
 
-	/**
-	 * Removes the sessions with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * @param sessionId the primary key of the sessions
-	 * @return the sessions that was removed
-	 * @throws NoSuchSessionsException if a sessions with the primary key could not be found
-	 */
-	public static Sessions remove(String sessionId)
-		throws com.alepo.se.crm.rc.exception.NoSuchSessionsException {
+    /**
+     * Caches the sessions in the entity cache if it is enabled.
+     *
+     * @param sessions the sessions
+     */
+    public static void cacheResult(Sessions sessions)
+    {
+        getPersistence().cacheResult(sessions);
+    }
 
-		return getPersistence().remove(sessionId);
-	}
 
-	public static Sessions updateImpl(Sessions sessions) {
-		return getPersistence().updateImpl(sessions);
-	}
+    /**
+     * Caches the sessionses in the entity cache if it is enabled.
+     *
+     * @param sessionses the sessionses
+     */
+    public static void cacheResult(List<Sessions> sessionses)
+    {
+        getPersistence().cacheResult(sessionses);
+    }
 
-	/**
-	 * Returns the sessions with the primary key or throws a <code>NoSuchSessionsException</code> if it could not be found.
-	 *
-	 * @param sessionId the primary key of the sessions
-	 * @return the sessions
-	 * @throws NoSuchSessionsException if a sessions with the primary key could not be found
-	 */
-	public static Sessions findByPrimaryKey(String sessionId)
-		throws com.alepo.se.crm.rc.exception.NoSuchSessionsException {
 
-		return getPersistence().findByPrimaryKey(sessionId);
-	}
+    /**
+     * Creates a new sessions with the primary key. Does not add the sessions to the
+     * database.
+     *
+     * @param sessionId the primary key for the new sessions
+     * @return the new sessions
+     */
+    public static Sessions create(String sessionId)
+    {
+        return getPersistence().create(sessionId);
+    }
 
-	/**
-	 * Returns the sessions with the primary key or returns <code>null</code> if it could not be found.
-	 *
-	 * @param sessionId the primary key of the sessions
-	 * @return the sessions, or <code>null</code> if a sessions with the primary key could not be found
-	 */
-	public static Sessions fetchByPrimaryKey(String sessionId) {
-		return getPersistence().fetchByPrimaryKey(sessionId);
-	}
 
-	/**
-	 * Returns all the sessionses.
-	 *
-	 * @return the sessionses
-	 */
-	public static List<Sessions> findAll() {
-		return getPersistence().findAll();
-	}
+    /**
+     * Removes the sessions with the primary key from the database. Also notifies the
+     * appropriate model listeners.
+     *
+     * @param sessionId the primary key of the sessions
+     * @return the sessions that was removed
+     * @throws NoSuchSessionsException if a sessions with the primary key could not be
+     *             found
+     */
+    public static Sessions remove(String sessionId) throws com.alepo.se.crm.rc.exception.NoSuchSessionsException
+    {
+        return getPersistence().remove(sessionId);
+    }
 
-	/**
-	 * Returns a range of all the sessionses.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>SessionsModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of sessionses
-	 * @param end the upper bound of the range of sessionses (not inclusive)
-	 * @return the range of sessionses
-	 */
-	public static List<Sessions> findAll(int start, int end) {
-		return getPersistence().findAll(start, end);
-	}
 
-	/**
-	 * Returns an ordered range of all the sessionses.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>SessionsModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of sessionses
-	 * @param end the upper bound of the range of sessionses (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of sessionses
-	 */
-	public static List<Sessions> findAll(
-		int start, int end, OrderByComparator<Sessions> orderByComparator) {
+    public static Sessions updateImpl(Sessions sessions)
+    {
+        return getPersistence().updateImpl(sessions);
+    }
 
-		return getPersistence().findAll(start, end, orderByComparator);
-	}
 
-	/**
-	 * Returns an ordered range of all the sessionses.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>SessionsModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of sessionses
-	 * @param end the upper bound of the range of sessionses (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @param useFinderCache whether to use the finder cache
-	 * @return the ordered range of sessionses
-	 */
-	public static List<Sessions> findAll(
-		int start, int end, OrderByComparator<Sessions> orderByComparator,
-		boolean useFinderCache) {
+    /**
+     * Returns the sessions with the primary key or throws a
+     * <code>NoSuchSessionsException</code> if it could not be found.
+     *
+     * @param sessionId the primary key of the sessions
+     * @return the sessions
+     * @throws NoSuchSessionsException if a sessions with the primary key could not be
+     *             found
+     */
+    public static Sessions findByPrimaryKey(String sessionId) throws com.alepo.se.crm.rc.exception.NoSuchSessionsException
+    {
+        return getPersistence().findByPrimaryKey(sessionId);
+    }
 
-		return getPersistence().findAll(
-			start, end, orderByComparator, useFinderCache);
-	}
 
-	/**
-	 * Removes all the sessionses from the database.
-	 */
-	public static void removeAll() {
-		getPersistence().removeAll();
-	}
+    /**
+     * Returns the sessions with the primary key or returns <code>null</code> if it could
+     * not be found.
+     *
+     * @param sessionId the primary key of the sessions
+     * @return the sessions, or <code>null</code> if a sessions with the primary key could
+     *         not be found
+     */
+    public static Sessions fetchByPrimaryKey(String sessionId)
+    {
+        return getPersistence().fetchByPrimaryKey(sessionId);
+    }
 
-	/**
-	 * Returns the number of sessionses.
-	 *
-	 * @return the number of sessionses
-	 */
-	public static int countAll() {
-		return getPersistence().countAll();
-	}
 
-	public static SessionsPersistence getPersistence() {
-		return _serviceTracker.getService();
-	}
+    /**
+     * Returns all the sessionses.
+     *
+     * @return the sessionses
+     */
+    public static List<Sessions> findAll()
+    {
+        return getPersistence().findAll();
+    }
 
-	private static ServiceTracker<SessionsPersistence, SessionsPersistence>
-		_serviceTracker;
 
-	static {
-		Bundle bundle = FrameworkUtil.getBundle(SessionsPersistence.class);
+    /**
+     * Returns a range of all the sessionses.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SessionsModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of sessionses
+     * @param end the upper bound of the range of sessionses (not inclusive)
+     * @return the range of sessionses
+     */
+    public static List<Sessions> findAll(int start, int end)
+    {
+        return getPersistence().findAll(start, end);
+    }
 
-		ServiceTracker<SessionsPersistence, SessionsPersistence>
-			serviceTracker =
-				new ServiceTracker<SessionsPersistence, SessionsPersistence>(
-					bundle.getBundleContext(), SessionsPersistence.class, null);
 
-		serviceTracker.open();
+    /**
+     * Returns an ordered range of all the sessionses.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SessionsModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of sessionses
+     * @param end the upper bound of the range of sessionses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of sessionses
+     */
+    public static List<Sessions> findAll(int start, int end, OrderByComparator<Sessions> orderByComparator)
+    {
+        return getPersistence().findAll(start, end, orderByComparator);
+    }
 
-		_serviceTracker = serviceTracker;
-	}
 
+    /**
+     * Returns an ordered range of all the sessionses.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SessionsModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of sessionses
+     * @param end the upper bound of the range of sessionses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of sessionses
+     */
+    public static List<Sessions> findAll(int start, int end, OrderByComparator<Sessions> orderByComparator, boolean useFinderCache)
+    {
+        return getPersistence().findAll(start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Removes all the sessionses from the database.
+     */
+    public static void removeAll()
+    {
+        getPersistence().removeAll();
+    }
+
+
+    /**
+     * Returns the number of sessionses.
+     *
+     * @return the number of sessionses
+     */
+    public static int countAll()
+    {
+        return getPersistence().countAll();
+    }
+
+
+    public static SessionsPersistence getPersistence()
+    {
+        return _serviceTracker.getService();
+    }
+
+    private static ServiceTracker<SessionsPersistence, SessionsPersistence> _serviceTracker;
+    static
+    {
+        Bundle bundle = FrameworkUtil.getBundle(SessionsPersistence.class);
+        ServiceTracker<SessionsPersistence, SessionsPersistence> serviceTracker = new ServiceTracker<SessionsPersistence, SessionsPersistence>(
+                bundle.getBundleContext(), SessionsPersistence.class, null);
+        serviceTracker.open();
+        _serviceTracker = serviceTracker;
+    }
 }

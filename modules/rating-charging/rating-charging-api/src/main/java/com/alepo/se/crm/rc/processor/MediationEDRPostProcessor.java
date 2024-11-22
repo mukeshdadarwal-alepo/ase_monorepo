@@ -25,6 +25,18 @@ import java.util.stream.Collectors;
 import org.osgi.service.component.annotations.Component;
 
 
+/**
+ * The MediationEDRPostProcessor class extends the functionality of RequestProcessor to
+ * handle mediation and EDR (Event Data Record) post-processing tasks.
+ *
+ * This class is responsible for performing post-processing actions on EDRs, such as data
+ * enrichment, validation, and conversion before they are further processed or stored. It
+ * typically works with network mediation systems to process billing and usage data.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class MediationEDRPostProcessor extends RequestProcessor
 {
@@ -32,12 +44,33 @@ public class MediationEDRPostProcessor extends RequestProcessor
     protected final Log logger = LogFactoryUtil.getLog(this.getClass());
 
 
+    /**
+     * Constructor for MediationEDRPostProcessor. Initializes a new instance of the
+     * MediationEDRPostProcessor class, setting up necessary configurations or resources.
+     * It may throw an AlepoCustomException if an error occurs during initialization.
+     *
+     * @throws AlepoCustomException If there is an error during the post processor
+     *             initialization.
+     *
+     * @AIGeneratedComment.
+     */
     public MediationEDRPostProcessor() throws AlepoCustomException
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes the incoming request encapsulated in the DelegateContext. This method
+     * serves as the entry point for processing requests and is expected to be overridden
+     * by subclasses to implement specific business logic.
+     *
+     * @param ctx The DelegateContext containing the request data to be processed.
+     * @return A DelegateResponse object representing the outcome of the request
+     *         processing.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -45,6 +78,16 @@ public class MediationEDRPostProcessor extends RequestProcessor
     }
 
 
+    /**
+     * Converts the bank name and value from the context to a DelegateResponse object.
+     * This method is responsible for extracting bank-related information from the context
+     * and converting it into a structured response format that can be used by delegates.
+     *
+     * @param ctx The DelegateContext containing the bank information to be converted.
+     * @return A DelegateResponse object containing the formatted bank name and value.
+     *
+     * @AIGeneratedComment.
+     */
     private DelegateResponse convertBankNameAndValue(DelegateContext ctx)
     {
         DelegateResponse response = getNewResponseObject();

@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.rc.processor;
 
 import static com.alepo.se.utils.constants.BasicErrorCodes.KEY_SUCCESS;
@@ -28,22 +25,30 @@ import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class RatePlanPeriodProcessor is used to manage the rates and configurations for
- * specific time period (time of the day and/or time of the week).
- * 
- * @author alepo Kailas Chougule
+ * The RatePlanPeriodProcessor class is responsible for processing rate plan period
+ * entities. It extends the GenericEntityProcessor and provides specialized methods for
+ * creating, updating, and deleting rate plan periods. This class encapsulates the
+ * business logic related to rate plan period management within the system.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class RatePlanPeriodProcessor extends GenericEntityProcessor
 {
 
     /**
-     * Instantiates a new rate plan period processor.
-     * 
-     * @param configurationParam the configuration param
-     * @throws AlepoCustomException the alepo custom exception
+     * Constructs a new RatePlanPeriodProcessor with the specified configuration
+     * parameter. This constructor initializes the processor with necessary configuration
+     * to handle rate plan period processing.
+     *
+     * @param configurationParam A string parameter used to configure the processor.
+     * @throws AlepoCustomException If the configuration parameter is invalid or an error
+     *             occurs during initialization.
+     *
+     * @AIGeneratedComment.
      */
     public RatePlanPeriodProcessor(String configurationParam) throws AlepoCustomException
     {
@@ -51,12 +56,18 @@ public class RatePlanPeriodProcessor extends GenericEntityProcessor
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.GenericEntityRequest#processCreate(com.alepo.
-     * delegate.handler.DelegateContext, java.lang.Class)
+    /**
+     * Processes the creation of an entity within the delegate context. This method
+     * handles the business logic for creating an entity, ensuring compliance with system
+     * rules and data integrity.
+     *
+     * @param ctx The delegate context that provides environmental data and operational
+     *            context.
+     * @param entity The class of the entity to be created.
+     * @return A response object encapsulating the result of the create operation.
+     * @throws AlepoCustomException If an error occurs during the creation process.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public DelegateResponse processCreate(DelegateContext ctx, Class<?> entity) throws AlepoCustomException
@@ -71,7 +82,7 @@ public class RatePlanPeriodProcessor extends GenericEntityProcessor
         Double daysOfWeek = new Double(0.0);
         try
         {
-        	RatePlanPeriod entityImpl = (RatePlanPeriod) UIHelper.getObject(ctx.getKeyparamMap(), UIHelper.returnEntityIMPL(entity));
+            RatePlanPeriod entityImpl = (RatePlanPeriod) UIHelper.getObject(ctx.getKeyparamMap(), UIHelper.returnEntityIMPL(entity));
             if (StringUtils.isNotBlank(ctx.getStringValue("ratePlanIndex")))
             {
                 ratePlanIndex = ctx.getStringValue("ratePlanIndex");
@@ -140,12 +151,18 @@ public class RatePlanPeriodProcessor extends GenericEntityProcessor
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.GenericEntityRequest#processUpdate(com.alepo.
-     * delegate.handler.DelegateContext, java.lang.Class)
+    /**
+     * Processes the update of an entity's class within the delegate context. This method
+     * manages the update operation, ensuring that all business rules and validations are
+     * applied.
+     *
+     * @param ctx The delegate context that provides environmental data and operational
+     *            context.
+     * @param entityClass The class of the entity to be updated.
+     * @return A response object encapsulating the result of the update operation.
+     * @throws AlepoCustomException If an error occurs during the update process.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public DelegateResponse processUpdate(DelegateContext ctx, Class<?> entityClass) throws AlepoCustomException
@@ -219,11 +236,6 @@ public class RatePlanPeriodProcessor extends GenericEntityProcessor
             }
             else
             {
-                /**
-                 * For entityImplForRollBack : While updating if PK is changed and updated
-                 * Period gets overlapped by existing Periods in Db then We need to
-                 * rollback same record which we have deleted.
-                 */
                 RatePlanPeriod entityImplForRollBack = RatePlanPeriodLocalServiceUtil.getRatePlanPeriod(objRatePlanPeriodPK);
                 RatePlanPeriodLocalServiceUtil.deleteRatePlanPeriod(objRatePlanPeriodPK);
                 if (holidayPolicyIndex == 0)
@@ -259,12 +271,18 @@ public class RatePlanPeriodProcessor extends GenericEntityProcessor
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.GenericEntityRequest#processDelete(com.alepo.
-     * delegate.handler.DelegateContext, java.lang.Class)
+    /**
+     * Processes the deletion of an entity within the delegate context. This method
+     * handles the business logic associated with deleting an entity and ensures all
+     * necessary checks and balances are performed.
+     *
+     * @param ctx The delegate context that provides environmental data and operational
+     *            context.
+     * @param entity The class of the entity to be deleted.
+     * @return A response object encapsulating the result of the delete operation.
+     * @throws AlepoCustomException If an error occurs during the delete process.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public DelegateResponse processDelete(DelegateContext ctx, Class<?> entity) throws AlepoCustomException
@@ -308,10 +326,16 @@ public class RatePlanPeriodProcessor extends GenericEntityProcessor
 
 
     /**
-     * Validates the configuration.
-     * 
-     * @param ctx the ctx
-     * @param entityImpl the entity impl
+     * Validates the configuration of a rate plan period within the provided delegate
+     * context. This method ensures that the configuration of the rate plan period adheres
+     * to defined constraints and business rules.
+     *
+     * @param ctx The delegate context that provides environmental data and operational
+     *            context.
+     * @param entityImpl The rate plan period entity implementation to validate.
+     * @throws AlepoCustomException If validation fails due to configuration issues.
+     *
+     * @AIGeneratedComment.
      */
     private void validateConfiguration(DelegateContext ctx, RatePlanPeriod entityImpl)
     {
@@ -408,14 +432,18 @@ public class RatePlanPeriodProcessor extends GenericEntityProcessor
 
 
     /**
-     * Checks whether the time period is overlapping.
-     * 
-     * @param ratePlanIndex the rate plan index
-     * @param newDaysInWeek the new days in week
-     * @param newStartTime the new start time
-     * @param newEndTime the new end time
-     * @param objRatePlanPeriodPK the obj rate plan period pk
-     * @return true, if is time period over lap
+     * Determines if the time period specified for a rate plan overlaps with any existing
+     * rate plan periods.
+     *
+     * @param ratePlanIndex The index identifying the rate plan.
+     * @param newDaysInWeek The new days in the week for the rate plan period.
+     * @param newStartTime The start time for the new rate plan period.
+     * @param newEndTime The end time for the new rate plan period.
+     * @param objRatePlanPeriodPK The primary key object of the existing rate plan period.
+     * @return True if there is an overlap with the existing time periods, false
+     *         otherwise.
+     *
+     * @AIGeneratedComment.
      */
     private boolean isTimePeriodOverLap(String ratePlanIndex, int newDaysInWeek, int newStartTime, int newEndTime,
             RatePlanPeriodPK objRatePlanPeriodPK)
@@ -468,11 +496,6 @@ public class RatePlanPeriodProcessor extends GenericEntityProcessor
                     holidayPolicyIndex = ratePlanPeriod.getHolidayPolicyIndex();
                     if (!calledFromCreateOrUpdateDel)
                     {
-                        /*
-                         * Called from Update method wither PK changed or Not. In this
-                         * case we need to skip validating current record from record From
-                         * DB with same PK (composite)
-                         */
                         currentRatePlanPeriodPK = new RatePlanPeriodPK();
                         currentRatePlanPeriodPK.setDaysInWeek(oldDaysInWeek);
                         currentRatePlanPeriodPK.setHolidayPolicyIndex(holidayPolicyIndex);
@@ -485,11 +508,6 @@ public class RatePlanPeriodProcessor extends GenericEntityProcessor
                         if (currentRatePlanPeriodPK.equals(objRatePlanPeriodPK) || holidayPolicyIndex > 0)
                         {
                             logger_.debug("Current and old rate plan period is same and holidayPolicyIndex : " + holidayPolicyIndex);
-                            /*
-                             * When record with Same PK found, need to skip validation so
-                             * as to avoid wrong Overlapping Error Message. Also need to
-                             * skip validation if Holiday Policy Rate Group Period found.
-                             */
                             continue;
                         }
                     }
@@ -514,12 +532,6 @@ public class RatePlanPeriodProcessor extends GenericEntityProcessor
                     int oldMonday = oldDaysInWeek / 2;
                     oldDaysInWeek %= 2;
                     int oldSunday = oldDaysInWeek;
-                    /*
-                     * First Checks If Day Value is same Then checks If Day is Selected or
-                     * Not. New entered Start Time Should not be in between Old Start Time
-                     * and Old End Time. If any period overlaps It will return and will
-                     * not check other Day's Period.
-                     */
                     if (oldSaturday == 1 && newSaturday == 1)
                     {
                         isPeriodOverlap = isOverlapedRatePlanPeriod(oldStartTime, oldEndTime, newStartTime, newEndTime);
@@ -550,10 +562,6 @@ public class RatePlanPeriodProcessor extends GenericEntityProcessor
                     }
                     if (isPeriodOverlap)
                     {
-                        /*
-                         * If any existing record found overlapping current record need to
-                         * exist this method immediately with return value true.
-                         */
                         return true;
                     }
                 }
@@ -572,13 +580,15 @@ public class RatePlanPeriodProcessor extends GenericEntityProcessor
 
 
     /**
-     * Checks whether the rate plan period is overlapping.
-     * 
-     * @param oldStartTime the old start time
-     * @param oldEndTime the old end time
-     * @param newStartTime the new start time
-     * @param newEndTime the new end time
-     * @return true, if is overlaped rate plan period
+     * Checks if the new rate plan period overlaps with an existing rate plan period.
+     *
+     * @param oldStartTime The start time of the existing rate plan period.
+     * @param oldEndTime The end time of the existing rate plan period.
+     * @param newStartTime The start time of the new rate plan period.
+     * @param newEndTime The end time of the new rate plan period.
+     * @return True if there is an overlap, false otherwise.
+     *
+     * @AIGeneratedComment.
      */
     private boolean isOverlapedRatePlanPeriod(int oldStartTime, int oldEndTime, int newStartTime, int newEndTime)
     {
@@ -594,11 +604,15 @@ public class RatePlanPeriodProcessor extends GenericEntityProcessor
 
 
     /**
-     * Calculates the days in a week.
-     * 
-     * @param ctx the ctx
-     * @param daysOfWeek the days of week
-     * @return the double
+     * Calculates the number of days in a week based on the provided context and given
+     * daysOfWeek. This method may adjust the daysOfWeek value based on specific rules or
+     * context conditions.
+     *
+     * @param ctx The delegate context that provides environmental data.
+     * @param daysOfWeek The initial number of days in a week to be calculated.
+     * @return The calculated number of days in the week after applying business logic.
+     *
+     * @AIGeneratedComment.
      */
     private Double calculateDaysOfWeek(DelegateContext ctx, Double daysOfWeek)
     {

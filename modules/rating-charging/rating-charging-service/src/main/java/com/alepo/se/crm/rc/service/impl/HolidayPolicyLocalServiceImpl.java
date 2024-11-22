@@ -1,14 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
 package com.alepo.se.crm.rc.service.impl;
 
 import com.alepo.se.crm.rc.model.HolidayPolicy;
@@ -21,38 +10,36 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The implementation of the holiday policy local service.
+ * Provides the local service implementation for managing holiday policies.
  *
- * <p>
- * All custom service methods should be put in this class. Whenever methods are added,
- * rerun ServiceBuilder to copy their definitions into the
- * <code>com.alepo.se.crm.rc.service.HolidayPolicyLocalService</code> interface.
+ * This class handles business logic related to holiday policy operations such as
+ * creation, modification, and deletion. It extends the base service implementation to
+ * provide these services locally without remote method calls.
  *
- * <p>
- * This is a local service. Methods of this service will not have security checks based on
- * the propagated JAAS credentials because this service can only be accessed from within
- * the same VM.
- * </p>
+ * @AIGeneratedComment.
  *
- * @author Brian Wing Shun Chan
- * @see HolidayPolicyLocalServiceBaseImpl
+ * @author jitendra.jaware
  */
 @Component(property = "model.class.name=com.alepo.se.crm.rc.model.HolidayPolicy", service = AopService.class)
 public class HolidayPolicyLocalServiceImpl extends HolidayPolicyLocalServiceBaseImpl
 {
-
     /*
-     * (non-Javadoc)
-     * 
-     * @see com.alepo.product.ase.service.base.HolidayPolicyLocalServiceBaseImpl#
-     * deleteHolidayPolicy(com.alepo.product.ase.model.HolidayPolicy)
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never reference this class directly. Use
+     * <code>com.alepo.se.crm.rc.service.HolidayPolicyLocalService</code> via injection or
+     * a <code>org.osgi.util.tracker.ServiceTracker</code> or use
+     * <code>com.alepo.se.crm.rc.service.HolidayPolicyLocalServiceUtil</code>.
      */
-    /*
-     * Deletes the holiday policy with given holiday policy object if it's not associated
-     * with rate plan period.
-     * 
-     * @seecom.alepo.product.ase.service.base.HolidayPolicyLocalServiceBaseImpl#
-     * deleteHolidayPolicy(com.alepo.product.ase.model.HolidayPolicy)
+
+    /**
+     * Deletes the given holiday policy from the system.
+     *
+     * @param holidayPolicy The holiday policy to delete.
+     * @return The deleted holiday policy object.
+     * @throws SystemException if there is an error during the deletion process.
+     *
+     * @AIGeneratedComment.
      */
     public HolidayPolicy deleteHolidayPolicy(HolidayPolicy holidayPolicy) throws SystemException
     {

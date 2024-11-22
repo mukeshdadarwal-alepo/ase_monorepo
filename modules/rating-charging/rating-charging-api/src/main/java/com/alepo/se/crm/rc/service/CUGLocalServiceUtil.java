@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.rc.service;
 
 import com.alepo.se.crm.rc.model.CUG;
@@ -27,270 +24,331 @@ import java.io.Serializable;
 
 import java.util.List;
 
+
 /**
  * Provides the local service utility for CUG. This utility wraps
- * <code>com.alepo.se.crm.rc.service.impl.CUGLocalServiceImpl</code> and
- * is an access point for service operations in application layer code running
- * on the local server. Methods of this service will not have security checks
- * based on the propagated JAAS credentials because this service can only be
- * accessed from within the same VM.
+ * <code>com.alepo.se.crm.rc.service.impl.CUGLocalServiceImpl</code> and is an access
+ * point for service operations in application layer code running on the local server.
+ * Methods of this service will not have security checks based on the propagated JAAS
+ * credentials because this service can only be accessed from within the same VM.
  *
  * @author Brian Wing Shun Chan
  * @see CUGLocalService
  * @generated
  */
-public class CUGLocalServiceUtil {
+public class CUGLocalServiceUtil
+{
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never modify this class directly. Add custom service methods to <code>com.alepo.se.crm.rc.service.impl.CUGLocalServiceImpl</code> and rerun ServiceBuilder to regenerate this class.
-	 */
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never modify this class directly. Add custom service methods to
+     * <code>com.alepo.se.crm.rc.service.impl.CUGLocalServiceImpl</code> and rerun
+     * ServiceBuilder to regenerate this class.
+     */
+    /**
+     * Adds the cug to the database. Also notifies the appropriate model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect CUGLocalServiceImpl for overloaded versions of
+     * the method. If provided, use these entry points to the API, as the implementation
+     * logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param cug the cug
+     * @return the cug that was added
+     */
+    public static CUG addCUG(CUG cug)
+    {
+        return getService().addCUG(cug);
+    }
 
-	/**
-	 * Adds the cug to the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect CUGLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param cug the cug
-	 * @return the cug that was added
-	 */
-	public static CUG addCUG(CUG cug) {
-		return getService().addCUG(cug);
-	}
 
-	/**
-	 * Creates a new cug with the primary key. Does not add the cug to the database.
-	 *
-	 * @param cugId the primary key for the new cug
-	 * @return the new cug
-	 */
-	public static CUG createCUG(String cugId) {
-		return getService().createCUG(cugId);
-	}
+    /**
+     * Creates a new cug with the primary key. Does not add the cug to the database.
+     *
+     * @param cugId the primary key for the new cug
+     * @return the new cug
+     */
+    public static CUG createCUG(String cugId)
+    {
+        return getService().createCUG(cugId);
+    }
 
-	/**
-	 * @throws PortalException
-	 */
-	public static PersistedModel createPersistedModel(
-			Serializable primaryKeyObj)
-		throws PortalException {
 
-		return getService().createPersistedModel(primaryKeyObj);
-	}
+    /**
+     * @throws PortalException
+     */
+    public static PersistedModel createPersistedModel(Serializable primaryKeyObj) throws PortalException
+    {
+        return getService().createPersistedModel(primaryKeyObj);
+    }
 
-	/**
-	 * Deletes the cug from the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect CUGLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param cug the cug
-	 * @return the cug that was removed
-	 * @throws SystemException
-	 */
-	public static CUG deleteCUG(CUG cug) throws SystemException {
-		return getService().deleteCUG(cug);
-	}
 
-	/**
-	 * Deletes the cug with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect CUGLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param cugId the primary key of the cug
-	 * @return the cug that was removed
-	 * @throws PortalException if a cug with the primary key could not be found
-	 */
-	public static CUG deleteCUG(String cugId) throws PortalException {
-		return getService().deleteCUG(cugId);
-	}
+    /**
+     * Deletes the cug from the database. Also notifies the appropriate model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect CUGLocalServiceImpl for overloaded versions of
+     * the method. If provided, use these entry points to the API, as the implementation
+     * logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param cug the cug
+     * @return the cug that was removed
+     * @throws SystemException
+     */
+    public static CUG deleteCUG(CUG cug) throws SystemException
+    {
+        return getService().deleteCUG(cug);
+    }
 
-	/**
-	 * @throws PortalException
-	 */
-	public static PersistedModel deletePersistedModel(
-			PersistedModel persistedModel)
-		throws PortalException {
 
-		return getService().deletePersistedModel(persistedModel);
-	}
+    /**
+     * Deletes the cug with the primary key from the database. Also notifies the
+     * appropriate model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect CUGLocalServiceImpl for overloaded versions of
+     * the method. If provided, use these entry points to the API, as the implementation
+     * logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param cugId the primary key of the cug
+     * @return the cug that was removed
+     * @throws PortalException if a cug with the primary key could not be found
+     */
+    public static CUG deleteCUG(String cugId) throws PortalException
+    {
+        return getService().deleteCUG(cugId);
+    }
 
-	public static <T> T dslQuery(DSLQuery dslQuery) {
-		return getService().dslQuery(dslQuery);
-	}
 
-	public static DynamicQuery dynamicQuery() {
-		return getService().dynamicQuery();
-	}
+    /**
+     * @throws PortalException
+     */
+    public static PersistedModel deletePersistedModel(PersistedModel persistedModel) throws PortalException
+    {
+        return getService().deletePersistedModel(persistedModel);
+    }
 
-	/**
-	 * Performs a dynamic query on the database and returns the matching rows.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @return the matching rows
-	 */
-	public static <T> List<T> dynamicQuery(DynamicQuery dynamicQuery) {
-		return getService().dynamicQuery(dynamicQuery);
-	}
 
-	/**
-	 * Performs a dynamic query on the database and returns a range of the matching rows.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.rc.model.impl.CUGModelImpl</code>.
-	 * </p>
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param start the lower bound of the range of model instances
-	 * @param end the upper bound of the range of model instances (not inclusive)
-	 * @return the range of matching rows
-	 */
-	public static <T> List<T> dynamicQuery(
-		DynamicQuery dynamicQuery, int start, int end) {
+    public static <T> T dslQuery(DSLQuery dslQuery)
+    {
+        return getService().dslQuery(dslQuery);
+    }
 
-		return getService().dynamicQuery(dynamicQuery, start, end);
-	}
 
-	/**
-	 * Performs a dynamic query on the database and returns an ordered range of the matching rows.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.rc.model.impl.CUGModelImpl</code>.
-	 * </p>
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param start the lower bound of the range of model instances
-	 * @param end the upper bound of the range of model instances (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of matching rows
-	 */
-	public static <T> List<T> dynamicQuery(
-		DynamicQuery dynamicQuery, int start, int end,
-		OrderByComparator<T> orderByComparator) {
+    public static DynamicQuery dynamicQuery()
+    {
+        return getService().dynamicQuery();
+    }
 
-		return getService().dynamicQuery(
-			dynamicQuery, start, end, orderByComparator);
-	}
 
-	/**
-	 * Returns the number of rows matching the dynamic query.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @return the number of rows matching the dynamic query
-	 */
-	public static long dynamicQueryCount(DynamicQuery dynamicQuery) {
-		return getService().dynamicQueryCount(dynamicQuery);
-	}
+    /**
+     * Performs a dynamic query on the database and returns the matching rows.
+     *
+     * @param dynamicQuery the dynamic query
+     * @return the matching rows
+     */
+    public static <T> List<T> dynamicQuery(DynamicQuery dynamicQuery)
+    {
+        return getService().dynamicQuery(dynamicQuery);
+    }
 
-	/**
-	 * Returns the number of rows matching the dynamic query.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param projection the projection to apply to the query
-	 * @return the number of rows matching the dynamic query
-	 */
-	public static long dynamicQueryCount(
-		DynamicQuery dynamicQuery,
-		com.liferay.portal.kernel.dao.orm.Projection projection) {
 
-		return getService().dynamicQueryCount(dynamicQuery, projection);
-	}
+    /**
+     * Performs a dynamic query on the database and returns a range of the matching rows.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.crm.rc.model.impl.CUGModelImpl</code>.
+     * </p>
+     *
+     * @param dynamicQuery the dynamic query
+     * @param start the lower bound of the range of model instances
+     * @param end the upper bound of the range of model instances (not inclusive)
+     * @return the range of matching rows
+     */
+    public static <T> List<T> dynamicQuery(DynamicQuery dynamicQuery, int start, int end)
+    {
+        return getService().dynamicQuery(dynamicQuery, start, end);
+    }
 
-	public static CUG fetchCUG(String cugId) {
-		return getService().fetchCUG(cugId);
-	}
 
-	/**
-	 * Returns the cug with the primary key.
-	 *
-	 * @param cugId the primary key of the cug
-	 * @return the cug
-	 * @throws PortalException if a cug with the primary key could not be found
-	 */
-	public static CUG getCUG(String cugId) throws PortalException {
-		return getService().getCUG(cugId);
-	}
+    /**
+     * Performs a dynamic query on the database and returns an ordered range of the
+     * matching rows.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.crm.rc.model.impl.CUGModelImpl</code>.
+     * </p>
+     *
+     * @param dynamicQuery the dynamic query
+     * @param start the lower bound of the range of model instances
+     * @param end the upper bound of the range of model instances (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching rows
+     */
+    public static <T> List<T> dynamicQuery(DynamicQuery dynamicQuery, int start, int end, OrderByComparator<T> orderByComparator)
+    {
+        return getService().dynamicQuery(dynamicQuery, start, end, orderByComparator);
+    }
 
-	/**
-	 * Returns a range of all the cugs.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.rc.model.impl.CUGModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of cugs
-	 * @param end the upper bound of the range of cugs (not inclusive)
-	 * @return the range of cugs
-	 */
-	public static List<CUG> getCUGs(int start, int end) {
-		return getService().getCUGs(start, end);
-	}
 
-	/**
-	 * Returns the number of cugs.
-	 *
-	 * @return the number of cugs
-	 */
-	public static int getCUGsCount() {
-		return getService().getCUGsCount();
-	}
+    /**
+     * Returns the number of rows matching the dynamic query.
+     *
+     * @param dynamicQuery the dynamic query
+     * @return the number of rows matching the dynamic query
+     */
+    public static long dynamicQueryCount(DynamicQuery dynamicQuery)
+    {
+        return getService().dynamicQueryCount(dynamicQuery);
+    }
 
-	/**
-	 * Returns the OSGi service identifier.
-	 *
-	 * @return the OSGi service identifier
-	 */
-	public static String getOSGiServiceIdentifier() {
-		return getService().getOSGiServiceIdentifier();
-	}
 
-	/**
-	 * @throws PortalException
-	 */
-	public static PersistedModel getPersistedModel(Serializable primaryKeyObj)
-		throws PortalException {
+    /**
+     * Returns the number of rows matching the dynamic query.
+     *
+     * @param dynamicQuery the dynamic query
+     * @param projection the projection to apply to the query
+     * @return the number of rows matching the dynamic query
+     */
+    public static long dynamicQueryCount(DynamicQuery dynamicQuery, com.liferay.portal.kernel.dao.orm.Projection projection)
+    {
+        return getService().dynamicQueryCount(dynamicQuery, projection);
+    }
 
-		return getService().getPersistedModel(primaryKeyObj);
-	}
 
-	/**
-	 * Returns the rate plan name based on cug Id or cug name.
-	 *
-	 * @param cugId the cug id
-	 * @return the token
-	 * @throws PortalException the portal exception
-	 * @throws SystemException the system exception
-	 */
-	public static String getToken(String cugId)
-		throws PortalException, SystemException {
+    public static CUG fetchCUG(String cugId)
+    {
+        return getService().fetchCUG(cugId);
+    }
 
-		return getService().getToken(cugId);
-	}
 
-	/**
-	 * Updates the cug in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect CUGLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param cug the cug
-	 * @return the cug that was updated
-	 */
-	public static CUG updateCUG(CUG cug) {
-		return getService().updateCUG(cug);
-	}
+    /**
+     * Returns the cug with the primary key.
+     *
+     * @param cugId the primary key of the cug
+     * @return the cug
+     * @throws PortalException if a cug with the primary key could not be found
+     */
+    public static CUG getCUG(String cugId) throws PortalException
+    {
+        return getService().getCUG(cugId);
+    }
 
-	public static CUGLocalService getService() {
-		return _service;
-	}
 
-	private static volatile CUGLocalService _service;
+    /**
+     * Returns a range of all the cugs.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.crm.rc.model.impl.CUGModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of cugs
+     * @param end the upper bound of the range of cugs (not inclusive)
+     * @return the range of cugs
+     */
+    public static List<CUG> getCUGs(int start, int end)
+    {
+        return getService().getCUGs(start, end);
+    }
 
+
+    /**
+     * Returns the number of cugs.
+     *
+     * @return the number of cugs
+     */
+    public static int getCUGsCount()
+    {
+        return getService().getCUGsCount();
+    }
+
+
+    /**
+     * Returns the OSGi service identifier.
+     *
+     * @return the OSGi service identifier
+     */
+    public static String getOSGiServiceIdentifier()
+    {
+        return getService().getOSGiServiceIdentifier();
+    }
+
+
+    /**
+     * @throws PortalException
+     */
+    public static PersistedModel getPersistedModel(Serializable primaryKeyObj) throws PortalException
+    {
+        return getService().getPersistedModel(primaryKeyObj);
+    }
+
+
+    /**
+     * Returns the rate plan name based on cug Id or cug name.
+     *
+     * @param cugId the cug id
+     * @return the token
+     * @throws PortalException the portal exception
+     * @throws SystemException the system exception
+     */
+    public static String getToken(String cugId) throws PortalException, SystemException
+    {
+        return getService().getToken(cugId);
+    }
+
+
+    /**
+     * Updates the cug in the database or adds it if it does not yet exist. Also notifies
+     * the appropriate model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect CUGLocalServiceImpl for overloaded versions of
+     * the method. If provided, use these entry points to the API, as the implementation
+     * logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param cug the cug
+     * @return the cug that was updated
+     */
+    public static CUG updateCUG(CUG cug)
+    {
+        return getService().updateCUG(cug);
+    }
+
+
+    public static CUGLocalService getService()
+    {
+        return _service;
+    }
+
+    private static volatile CUGLocalService _service;
 }

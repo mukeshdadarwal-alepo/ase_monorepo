@@ -6,7 +6,7 @@ plugins {
 sonarqube {
     properties {
         property "sonar.sourceEncoding", "UTF-8"
-		property "sonar.inclusions", ["src/main/java/com/alepo/se/crm/rc/*/service/impl/*LocalServiceImpl.java","src/main/java/com/alepo/se/crm/rc/*/model/impl/*Impl.java"]
+		property "sonar.inclusions", ["src/main/java/com/alepo/se/crm/rc/service/impl/*LocalServiceImpl.java","src/main/java/com/alepo/se/crm/rc/model/impl/BankTypesImpl"]
     }
 }
 pmd {

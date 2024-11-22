@@ -21,16 +21,47 @@ import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
 
 
+/**
+ * The CloneRatePlanProcessor class is responsible for handling the cloning of rate plans.
+ *
+ * This class extends the RequestProcessorAbstract and provides functionality to process
+ * cloning requests, ensuring that rate plans can be duplicated with new identifiers while
+ * preserving their configurations.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class CloneRatePlanProcessor extends RequestProcessorAbstract
 {
 
+    /**
+     * Constructs a new CloneRatePlanProcessor instance. This constructor initializes the
+     * processor for handling rate plan cloning operations. It may throw a custom
+     * exception if an error occurs during the initialization phase.
+     *
+     * @throws AlepoCustomException If an initialization error occurs.
+     *
+     * @AIGeneratedComment.
+     */
     public CloneRatePlanProcessor() throws AlepoCustomException
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes the cloning request for a rate plan. This method acts as a delegate
+     * response handler that processes the request context for cloning a rate plan, and
+     * initiates the cloning operation.
+     *
+     * @param ctx The delegate context containing the rate plan cloning request
+     *            information.
+     * @return The response generated after processing the request.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -69,8 +100,7 @@ public class CloneRatePlanProcessor extends RequestProcessorAbstract
         }
         catch (AlepoRollBackException e)
         {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
+            logger_.error("Error occurred: " + e.getMessage());
         }
         catch (AlepoCustomException e)
         {
@@ -80,6 +110,18 @@ public class CloneRatePlanProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Adds a cloned rate plan with a new name and identifiers to the system. This method
+     * creates a duplicate of an existing rate plan object with a new name and identifiers
+     * for the rating group and service, then adds it to the system.
+     *
+     * @param newRatePlanName The name for the cloned rate plan.
+     * @param ratingGroupIdentifier The rating group identifier for the cloned rate plan.
+     * @param serviceIdentifier The service identifier for the cloned rate plan.
+     * @param oldRatePlanObj The existing rate plan object to clone from.
+     *
+     * @AIGeneratedComment.
+     */
     public void addClonedRatePlan(String newRatePlanName, Integer ratingGroupIdentifier, Integer serviceIdentifier, RatePlan oldRatePlanObj)
             throws SystemException, AlepoRollBackException
     {
@@ -95,6 +137,17 @@ public class CloneRatePlanProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Checks for duplicate rate plan names and identifiers within the system. This method
+     * ensures that the rate plan name, rating identifier, and service identifier are
+     * unique before adding a new rate plan to prevent conflicts.
+     *
+     * @param ratePlanName The name of the rate plan to check for duplicates.
+     * @param ratingIdentifier The rating identifier associated with the rate plan.
+     * @param serviceIdentifier The service identifier associated with the rate plan.
+     *
+     * @AIGeneratedComment.
+     */
     protected void checkForDuplicateRatePlanNameAndIdentifiers(String ratePlanName, Integer ratingIdentifier, Integer serviceIdentifier)
             throws SystemException, AlepoCustomException
     {
@@ -114,6 +167,19 @@ public class CloneRatePlanProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Clones the rate plan period of an existing rate plan object for the specified
+     * index. This method is used internally to create a duplicate of a rate plan's
+     * period, preserving the original rate plan's configurations and applying them to the
+     * new clone.
+     *
+     * @param ratePlanObj The original rate plan object to clone from.
+     * @param ratePlanIndexForClone The index at which the clone should be created.
+     * @throws SystemException If a system-level error occurs during the cloning process.
+     * @throws PortalException If a portal-specific exception occurs.
+     *
+     * @AIGeneratedComment.
+     */
     private void cloneRatePlanPeriod(RatePlan ratePlanObj, int ratePlanIndexForClone) throws SystemException, PortalException
     {
         List<RatePlanPeriod> ratePlanPeriodList = RatePlanPeriodLocalServiceUtil.getRatePlanPeriodByRatePlanIndex(ratePlanIndexForClone);

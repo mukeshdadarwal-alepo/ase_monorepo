@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.rc.service.persistence;
 
 import com.alepo.se.crm.rc.exception.NoSuchChargeableEventException;
@@ -20,6 +17,7 @@ import com.alepo.se.crm.rc.model.ChargeableEvent;
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 
 import org.osgi.annotation.versioning.ProviderType;
+
 
 /**
  * The persistence interface for the chargeable event service.
@@ -33,133 +31,168 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface ChargeableEventPersistence
-	extends BasePersistence<ChargeableEvent> {
+public interface ChargeableEventPersistence extends BasePersistence<ChargeableEvent>
+{
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never modify or reference this interface directly. Always use {@link ChargeableEventUtil} to access the chargeable event persistence. Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
-	 */
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never modify or reference this interface directly. Always use {@link
+     * ChargeableEventUtil} to access the chargeable event persistence. Modify
+     * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
+     */
+    /**
+     * Caches the chargeable event in the entity cache if it is enabled.
+     *
+     * @param chargeableEvent the chargeable event
+     */
+    public void cacheResult(ChargeableEvent chargeableEvent);
 
-	/**
-	 * Caches the chargeable event in the entity cache if it is enabled.
-	 *
-	 * @param chargeableEvent the chargeable event
-	 */
-	public void cacheResult(ChargeableEvent chargeableEvent);
 
-	/**
-	 * Caches the chargeable events in the entity cache if it is enabled.
-	 *
-	 * @param chargeableEvents the chargeable events
-	 */
-	public void cacheResult(java.util.List<ChargeableEvent> chargeableEvents);
+    /**
+     * Caches the chargeable events in the entity cache if it is enabled.
+     *
+     * @param chargeableEvents the chargeable events
+     */
+    public void cacheResult(java.util.List<ChargeableEvent> chargeableEvents);
 
-	/**
-	 * Creates a new chargeable event with the primary key. Does not add the chargeable event to the database.
-	 *
-	 * @param chargeableEventIndex the primary key for the new chargeable event
-	 * @return the new chargeable event
-	 */
-	public ChargeableEvent create(long chargeableEventIndex);
 
-	/**
-	 * Removes the chargeable event with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * @param chargeableEventIndex the primary key of the chargeable event
-	 * @return the chargeable event that was removed
-	 * @throws NoSuchChargeableEventException if a chargeable event with the primary key could not be found
-	 */
-	public ChargeableEvent remove(long chargeableEventIndex)
-		throws NoSuchChargeableEventException;
+    /**
+     * Creates a new chargeable event with the primary key. Does not add the chargeable
+     * event to the database.
+     *
+     * @param chargeableEventIndex the primary key for the new chargeable event
+     * @return the new chargeable event
+     */
+    public ChargeableEvent create(long chargeableEventIndex);
 
-	public ChargeableEvent updateImpl(ChargeableEvent chargeableEvent);
 
-	/**
-	 * Returns the chargeable event with the primary key or throws a <code>NoSuchChargeableEventException</code> if it could not be found.
-	 *
-	 * @param chargeableEventIndex the primary key of the chargeable event
-	 * @return the chargeable event
-	 * @throws NoSuchChargeableEventException if a chargeable event with the primary key could not be found
-	 */
-	public ChargeableEvent findByPrimaryKey(long chargeableEventIndex)
-		throws NoSuchChargeableEventException;
+    /**
+     * Removes the chargeable event with the primary key from the database. Also notifies
+     * the appropriate model listeners.
+     *
+     * @param chargeableEventIndex the primary key of the chargeable event
+     * @return the chargeable event that was removed
+     * @throws NoSuchChargeableEventException if a chargeable event with the primary key
+     *             could not be found
+     */
+    public ChargeableEvent remove(long chargeableEventIndex) throws NoSuchChargeableEventException;
 
-	/**
-	 * Returns the chargeable event with the primary key or returns <code>null</code> if it could not be found.
-	 *
-	 * @param chargeableEventIndex the primary key of the chargeable event
-	 * @return the chargeable event, or <code>null</code> if a chargeable event with the primary key could not be found
-	 */
-	public ChargeableEvent fetchByPrimaryKey(long chargeableEventIndex);
 
-	/**
-	 * Returns all the chargeable events.
-	 *
-	 * @return the chargeable events
-	 */
-	public java.util.List<ChargeableEvent> findAll();
+    public ChargeableEvent updateImpl(ChargeableEvent chargeableEvent);
 
-	/**
-	 * Returns a range of all the chargeable events.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>ChargeableEventModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of chargeable events
-	 * @param end the upper bound of the range of chargeable events (not inclusive)
-	 * @return the range of chargeable events
-	 */
-	public java.util.List<ChargeableEvent> findAll(int start, int end);
 
-	/**
-	 * Returns an ordered range of all the chargeable events.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>ChargeableEventModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of chargeable events
-	 * @param end the upper bound of the range of chargeable events (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of chargeable events
-	 */
-	public java.util.List<ChargeableEvent> findAll(
-		int start, int end,
-		com.liferay.portal.kernel.util.OrderByComparator<ChargeableEvent>
-			orderByComparator);
+    /**
+     * Returns the chargeable event with the primary key or throws a
+     * <code>NoSuchChargeableEventException</code> if it could not be found.
+     *
+     * @param chargeableEventIndex the primary key of the chargeable event
+     * @return the chargeable event
+     * @throws NoSuchChargeableEventException if a chargeable event with the primary key
+     *             could not be found
+     */
+    public ChargeableEvent findByPrimaryKey(long chargeableEventIndex) throws NoSuchChargeableEventException;
 
-	/**
-	 * Returns an ordered range of all the chargeable events.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>ChargeableEventModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of chargeable events
-	 * @param end the upper bound of the range of chargeable events (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @param useFinderCache whether to use the finder cache
-	 * @return the ordered range of chargeable events
-	 */
-	public java.util.List<ChargeableEvent> findAll(
-		int start, int end,
-		com.liferay.portal.kernel.util.OrderByComparator<ChargeableEvent>
-			orderByComparator,
-		boolean useFinderCache);
 
-	/**
-	 * Removes all the chargeable events from the database.
-	 */
-	public void removeAll();
+    /**
+     * Returns the chargeable event with the primary key or returns <code>null</code> if
+     * it could not be found.
+     *
+     * @param chargeableEventIndex the primary key of the chargeable event
+     * @return the chargeable event, or <code>null</code> if a chargeable event with the
+     *         primary key could not be found
+     */
+    public ChargeableEvent fetchByPrimaryKey(long chargeableEventIndex);
 
-	/**
-	 * Returns the number of chargeable events.
-	 *
-	 * @return the number of chargeable events
-	 */
-	public int countAll();
 
+    /**
+     * Returns all the chargeable events.
+     *
+     * @return the chargeable events
+     */
+    public java.util.List<ChargeableEvent> findAll();
+
+
+    /**
+     * Returns a range of all the chargeable events.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ChargeableEventModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of chargeable events
+     * @param end the upper bound of the range of chargeable events (not inclusive)
+     * @return the range of chargeable events
+     */
+    public java.util.List<ChargeableEvent> findAll(int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the chargeable events.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ChargeableEventModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of chargeable events
+     * @param end the upper bound of the range of chargeable events (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of chargeable events
+     */
+    public java.util.List<ChargeableEvent> findAll(int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<ChargeableEvent> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the chargeable events.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ChargeableEventModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of chargeable events
+     * @param end the upper bound of the range of chargeable events (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of chargeable events
+     */
+    public java.util.List<ChargeableEvent> findAll(int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<ChargeableEvent> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Removes all the chargeable events from the database.
+     */
+    public void removeAll();
+
+
+    /**
+     * Returns the number of chargeable events.
+     *
+     * @return the number of chargeable events
+     */
+    public int countAll();
 }

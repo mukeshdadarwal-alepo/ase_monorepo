@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.crm.rc.processor;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -19,21 +16,30 @@ import com.liferay.portal.kernel.exception.SystemException;
 import org.osgi.service.component.annotations.Component;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class TieredTariffProcessor overrides add and update method to set conversion of
- * data into lowest unit.
- * 
+ * The TieredTariffProcessor class is responsible for processing tiered tariffs. It
+ * extends the GenericEntityProcessor to provide specific implementations for handling
+ * tariff-related operations, such as creating and updating tariff structures based on
+ * defined tiers and rates.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class TieredTariffProcessor extends GenericEntityProcessor
 {
 
     /**
-     * Instantiates a new tiered tariff processor.
+     * Constructs a new TieredTariffProcessor with the given configuration parameter. This
+     * constructor initializes the processor with the necessary settings that will dictate
+     * its behavior during tariff processing operations.
      *
-     * @param configurationParam the configuration param
-     * @throws AlepoCustomException the alepo custom exception
+     * @param configurationParam A string containing configuration data used to initialize
+     *            the processor.
+     * @throws AlepoCustomException if an error occurs during initialization.
+     *
+     * @AIGeneratedComment.
      */
     public TieredTariffProcessor(String configurationParam) throws AlepoCustomException
     {
@@ -41,12 +47,19 @@ public class TieredTariffProcessor extends GenericEntityProcessor
     }
 
 
-    /*
-     * Converts the data into lowest unit and then add tier (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.GenericEntityRequest#processCreate(com.alepo.
-     * delegate.handler.DelegateContext, java.lang.Class)
+    /**
+     * Processes the create operation for an entity within a given delegate context. This
+     * method is responsible for implementing the logic required to create a new instance
+     * of the specified entity type within the system, ensuring it adheres to the business
+     * rules and constraints defined in the delegate context.
+     *
+     * @param ctx The delegate context in which the entity creation operation is
+     *            performed.
+     * @param entity The class of the entity to be created.
+     * @return A DelegateResponse object containing the result of the creation operation.
+     * @throws AlepoCustomException if an error occurs during the creation process.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public DelegateResponse processCreate(DelegateContext ctx, Class<?> entity) throws AlepoCustomException
@@ -91,12 +104,18 @@ public class TieredTariffProcessor extends GenericEntityProcessor
     }
 
 
-    /*
-     * Converts the data into lowest unit and then update tier (non-Javadoc)
-     * 
-     * @see
-     * com.alepo.delegate.processor.base.GenericEntityRequest#processUpdate(com.alepo.
-     * delegate.handler.DelegateContext, java.lang.Class)
+    /**
+     * Processes the update operation for an entity within a given delegate context. This
+     * method handles the business logic associated with updating the specified entity. It
+     * ensures that the entity is updated in accordance with the rules and data integrity
+     * defined in the delegate context.
+     *
+     * @param ctx The delegate context in which the entity update operation is performed.
+     * @param entity The class of the entity that is being updated.
+     * @return A DelegateResponse object containing the result of the update operation.
+     * @throws AlepoCustomException if an error occurs during the update process.
+     *
+     * @AIGeneratedComment.
      */
     public DelegateResponse processUpdate(DelegateContext ctx, Class<?> entity) throws AlepoCustomException
     {

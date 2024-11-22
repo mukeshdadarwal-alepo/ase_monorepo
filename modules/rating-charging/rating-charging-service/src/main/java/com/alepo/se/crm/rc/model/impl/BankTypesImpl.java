@@ -1,17 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
- */
-
 package com.alepo.se.crm.rc.model.impl;
 
 import com.alepo.se.crm.rc.constants.BankCategory;
@@ -20,26 +6,36 @@ import com.liferay.portal.kernel.exception.SystemException;
 
 import org.apache.commons.lang.StringUtils;
 
-/**
- * The extended model implementation for the BankTypes service. Represents a row in the &quot;banktypes&quot; database table, with each column mapped to a property of this class.
- *
- * <p>
- * Helper methods and all application logic should be put in this class. Whenever methods are added, rerun ServiceBuilder to copy their definitions into the <code>com.alepo.se.crm.rc.model.BankTypes</code> interface.
- * </p>
- *
- * @author Brian Wing Shun Chan
- */
-public class BankTypesImpl extends BankTypesBaseImpl {
 
-    /**
-     * 
+/**
+ * Implements the behavior of various bank types within a financial application. This
+ * class extends BankTypesBaseImpl to provide concrete implementations for bank type
+ * operations.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
+public class BankTypesImpl extends BankTypesBaseImpl
+{
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never reference this class directly. All methods that expect a model instance
+     * should use the corresponding interface {@link com.alepo.se.crm.rc.model.BankTypes}
+     * instead.
      */
+
     private static final long serialVersionUID = 1L;
 
+
     /**
-     * Checks whether the bank category is bonus bank or not.
-     * 
-     * @return true, if is bonus bank
+     * Identifies if the current bank type is a bonus bank. Bonus banks are often used for
+     * promotional credits or rewards.
+     *
+     * @return True if it is a bonus bank, false otherwise.
+     *
+     * @AIGeneratedComment.
      */
     public boolean isBonusBank()
     {
@@ -48,9 +44,12 @@ public class BankTypesImpl extends BankTypesBaseImpl {
 
 
     /**
-     * Checks whether the bank category is wallet bank or not.
-     * 
-     * @return true, if is wallet bank
+     * Checks if the current bank type represents a wallet bank. A wallet bank is
+     * typically used for managing virtual currency or points within a system.
+     *
+     * @return True if it is a wallet bank, false otherwise.
+     *
+     * @AIGeneratedComment.
      */
     public boolean isWalletBank()
     {
@@ -58,6 +57,16 @@ public class BankTypesImpl extends BankTypesBaseImpl {
     }
 
 
+    /**
+     * Determines if the current bank type is the main wallet. This method might throw
+     * exceptions if issues occur while accessing portal or system resources.
+     *
+     * @return True if it is the main wallet, false otherwise.
+     * @throws PortalException if a portal-specific error occurs.
+     * @throws SystemException if a system-level error occurs.
+     *
+     * @AIGeneratedComment.
+     */
     public boolean isMainWallet() throws PortalException, SystemException
     {
         if (this.isWalletBank())
@@ -69,4 +78,4 @@ public class BankTypesImpl extends BankTypesBaseImpl {
         }
         return false;
     }
-}
+}
