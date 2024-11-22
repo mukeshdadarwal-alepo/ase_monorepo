@@ -2327,24 +2327,6 @@
     <changeSet author='adarsh.kotian' id='23October2024_14:45:00_tag'>
         <tagDatabase tag='12.3.3_23October2024_14:45:00' />
     </changeSet>
-	<changeSet author='adarsh.kotian' id='23October2024_14:45:30'>
-        <comment>SER-11499 :- SER-10226:eSIM Inventory Type added</comment>
-        <sql>
-            <![CDATA[
-				INSERT INTO inventorytype ( DESCRIPTION, INVENTORYTYPENAME, INVENTORYTYPE, INVENTORYSUBTYPE,ISSALEABLE,SALEABLETAG,TOTALCAPACITY) VALUES ('eSIM','eSIM',8,0,0,'',1);
-			]]>
-        </sql>
-        <rollback>
-            <sql>
-                <![CDATA[
-					DELETE FROM inventorytype WHERE INVENTORYTYPENAME = 'eSIM';
-				]]>
-            </sql>
-        </rollback>
-    </changeSet>
-    <changeSet author='adarsh.kotian' id='23October2024_14:45:30_tag'>
-        <tagDatabase tag='12.3.3_23October2024_14:45:30' />
-    </changeSet>
 	<changeSet author='ruhi.sharma' id='23October2024_15:45:00'>
        <comment>SER-11968: As a customer, I want to be notified when my payment reversal has been processed</comment>
        <sql>
