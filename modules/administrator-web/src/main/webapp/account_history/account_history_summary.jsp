@@ -37,8 +37,7 @@ if(recId!= null){
 		summary = "";
 	}
 }
-PortletURL renderBackURL = renderResponse.createRenderURL();
-renderBackURL.setParameter("struts_action",  "/ase/accounthistory_action"); 
+
 %>
 <script type="text/javascript">
 	jQuery(document).ready(function(){
@@ -46,8 +45,8 @@ renderBackURL.setParameter("struts_action",  "/ase/accounthistory_action");
 		var details = '<%=summary%>';
 		if(newDetails != null && newDetails != "" && details != "")
 		{
-			newDetails = newDetails.split(",");
-			details = details.split(",");
+			newDetails = extractKeyValuePairs(newDetails);
+			details = extractKeyValuePairs(details);
 			var newmatches = newDetails.filter(s => s.includes('MAINWALLETBALANCE'));
 			var oldmatches = details.filter(s => s.includes('MAINWALLETBALANCE'));
 			if(newmatches != null && newmatches != "" && oldmatches != null && oldmatches != ""){
@@ -71,7 +70,7 @@ renderBackURL.setParameter("struts_action",  "/ase/accounthistory_action");
 		}
 		else if(newDetails != null && newDetails != "")
 		{
-			newDetails = newDetails.split(",");
+			newDetails = extractKeyValuePairs(newDetails);
 			for(var i=0; i< newDetails.length; i++)
 			{
 				if(newDetails[i] == undefined || newDetails[i] == null)
@@ -82,7 +81,7 @@ renderBackURL.setParameter("struts_action",  "/ase/accounthistory_action");
 		}
 		else 
 		{
-			details = details.split(",");
+			details = extractKeyValuePairs(details);
 			for(var i=0; i< details.length; i++)
 			{
 				if(details[i] == undefined || details[i] == null)
@@ -90,11 +89,17 @@ renderBackURL.setParameter("struts_action",  "/ase/accounthistory_action");
 				$("#textSummary").append('<tr class="portlet-section-body results-row"><td style="height: 25px;">' + details[i] + 
 				'</td></tr>');
 			}
-		}
-		
-		
-			
+		}	
 	});
+	
+	function extractKeyValuePairs(str) {
+	    try {
+	        return str.match(/\w+\s*[:=]\s*(?:\[[^\[\]]*?\]|\{[^\}]*?\}|[^,]+)/g) || []; 
+	    } catch (error) {
+	        console.error("Error parsing key-value pairs:", error);
+	        return [];
+	    }
+	}
 </script>
 <div class="container-fluid">
 	<div class="row px-1 taglib-search-iterator">
@@ -115,7 +120,7 @@ renderBackURL.setParameter("struts_action",  "/ase/accounthistory_action");
 	</div>
 	<br/>
 	<br/>
-	<div class="actions alepo-card-footer pt-3 mr-0 pr-0">
+	<div class="actions alepo-card-footer mr-0 pr-0">
 		<button id="cancel-button" type="button" onClick="closePopup();"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL" />
 		</button>
 	</div>

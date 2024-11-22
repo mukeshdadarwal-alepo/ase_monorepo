@@ -29,7 +29,7 @@ if(!isFromCust360)
 	{
 	    searchColumns += "," + additionalColumns;
 	}
-	hiddenColumnIndex="2,4,7,8,9,11,12";
+	hiddenColumnIndex="4,7,8,9,11,12";
 	sortedColumnIndex = "0,1";
 	aaSortingIndex = "[[ 1, 'desc' ]]";
 	fnRender1Index="2";
@@ -41,7 +41,7 @@ else
     queryId = "accounthistory_user.list";
     datatableColumns = "[d]table.operationshistory.eventdate,table.operationshistory.UPDATESUMMARY,table.OPERATIONSEVENT.displayeventname,table.OPERATIONSEVENT.commandname,table.operationshistory.SOURCE,table.operationshistory.OPERATORID,table.operationshistory.COMMENTS,table.operationshistory.EVENTLOGINDEX,table.operationshistory.userIndex,[ip]table.operationshistory.sourceIp,table.operationshistory.transactionId,table.operationshistory.instanceId,null";
 	searchColumns = "table.operationshistory.SOURCE,table.operationshistory.OPERATORID,table.OPERATIONSHISTORY.operationsEventIndex,[d]table.operationshistory.eventdate";
-	hiddenColumnIndex="1,3,6,7,8,10,11";
+	hiddenColumnIndex="3,6,7,8,10,11";
 	sortedColumnIndex = "0";
 	aaSortingIndex = "[[ 0, 'desc' ]]";
 	fnRender1Index="1";
@@ -78,17 +78,7 @@ function returnRenderURL(dataId,textValue)
 	renderURL.replace("recId_value", dataId);
 	var popup_url=renderURL.replace("recId_value", dataId);
 	var return_url = 'onclick="modalPopup(\'View Text\',\'' + popup_url + '\' ,500, 380)"';
-	//return "<div style='max-width:100px; word-wrap: break-word;'><a href='javascript:;;' "+return_url +">"+ textValue + "</a></div>";
-
-	if(textValue.length>100)
-	{
-		var firstPart = textValue.substring(0, 10);
-		return '<div style="max-width:300px; word-wrap: break-word;" title="' + textValue + '"><a href="javascript:;;"' + return_url + '>' + firstPart + '</a></div>';
-	}
-	else
-	{
-		return '<div style="max-width:300px; word-wrap: break-word;">' + textValue + '</div>';	
-	}
+	return '<div style="max-width:300px; word-wrap: break-word;"><a href="javascript:;;"' + return_url + '>' + 'View Text' + '</a></div>';
 }
 
 function fnFormatOperationHistoryActiveDetails(aData )

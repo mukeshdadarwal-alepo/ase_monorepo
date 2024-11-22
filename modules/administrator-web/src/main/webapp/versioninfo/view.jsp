@@ -77,10 +77,10 @@
 				<label ><liferay-ui:message key="BUILD_DATE"/></label>
 			</div>
 			<div class="col-md-4 pb-2">
-				<H4><%=props.getProperty("git.build.time") %><H4>
+				<h4><%=props.getProperty("git.build.time") %></h4>
 			</div>
 		</div>
-		<% 
+		<%
 		String versionTag = props.getProperty("version_tag");
 		if (versionTag != null && !versionTag.trim().isEmpty()) {
 		%>
@@ -89,9 +89,9 @@
                 <label ><liferay-ui:message key="PATCH_VERSION"/></label>
             </div>
             <div class="col-md-4 pb-2">
-                <H4><%=versionTag %></H4>
-			</div>
-		</div>
+                <h4><%=versionTag %></h4>
+            </div>
+        </div>
 		<% } %>
 		<%} %>
 		<br />
