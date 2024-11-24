@@ -326,7 +326,7 @@
            {
 
               $('#collapseFour, #collapseFive').collapse('hide');
-              $('#SUBSCRIBER_CANCELED_SERVICES, #EOP_CANCELLED_SERVICES').removeClass('active'.attr('aria-expanded', 'false');
+              $('#SUBSCRIBER_CANCELED_SERVICES, #EOP_CANCELLED_SERVICES').removeClass('active').attr('aria-expanded', 'false');
            }
 
            if (targetId === 'collapseFour')
