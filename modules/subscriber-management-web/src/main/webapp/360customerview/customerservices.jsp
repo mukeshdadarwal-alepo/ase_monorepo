@@ -363,15 +363,11 @@
     }
     .alepo-accordion-header {
         cursor: pointer;
-        transition: background-color 0.3s ease;
-    }
-    .collapse {
-        transition: all 0.3s ease-out;
     }
     div#SUBSCRIBER_CANCELED_SERVICES {
-        border-radius: 15px 15px 15px 15px !important;
+        border-radius: 15px !important;
     }
     div#EOP_CANCELLED_SERVICES {
-      border-radius: 15px 15px 15px 15px !important;
+      border-radius: 15px !important;
     }
 </style>
