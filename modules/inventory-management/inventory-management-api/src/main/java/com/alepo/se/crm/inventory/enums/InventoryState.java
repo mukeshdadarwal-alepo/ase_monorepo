@@ -6,7 +6,7 @@ public enum InventoryState {
 
     public Integer getIntValue()
     {
-        return _val;
+        return val;
     }
 
 
@@ -15,9 +15,9 @@ public enum InventoryState {
     }
 
 
-    InventoryState(int _val)
+    InventoryState(int val)
     {
-        this._val = _val;
+        this.val = val;
     }
 
 
@@ -43,5 +43,5 @@ public enum InventoryState {
         return Character.toUpperCase(name.charAt(0)) + name.substring(1);
     }
 
-    private Integer _val;
+    private Integer val;
 }
