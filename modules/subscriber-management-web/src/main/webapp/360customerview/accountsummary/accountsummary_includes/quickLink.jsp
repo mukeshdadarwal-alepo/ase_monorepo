@@ -95,7 +95,7 @@ hr{
 	<c:if test="${not cusPojo.subscriber.isPrepaid && cusPojo.subscriber.state ne 'FINALIZED' }">
 		<alepo-core:div class="row qk-row" dependson="finalizeUser" >
 			<div class="col-lg-12">
-				<a href="javascript:;;" id="quickLinkFinalizeUserURL" class="quickLinkFinalize" onClick="modalPopup('<liferay-ui:message key="FINALISE_USER" />', '${openPageUrl}&mvcPath=/360customerview/accountsummary/finalizeUser.jsp',550,305); return false;">
+				<a href="javascript:;;" id="quickLinkFinalizeUserURL" class="quickLinkFinalize" onClick="modalPopup('<liferay-ui:message key="FINALISE_USER" />', '${openPageUrl}&mvcPath=/360customerview/accountsummary/finalizeUser.jsp',550,310); return false;">
 				<liferay-ui:message key="FINALISE_USER" /></a>
 			</div>
 		</alepo-core:div>
