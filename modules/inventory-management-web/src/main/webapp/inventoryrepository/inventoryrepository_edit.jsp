@@ -161,7 +161,7 @@
                         <c:if test="${inventoryTypeCategory eq 'eSIM'}">
                             <alepo-core:div class="row pt-3">
 					            <alepo-core:div class="col-3">
-						            <label>eSIM Profile Status</label>
+						            <label><liferay-ui:message key="ESIM_INVENTORY_REPOSITORY_STATUS_FROM" /></label>
 					            </alepo-core:div>
 					            <alepo-core:div class="col-9">
                                     <%=inventoryStateName%>
