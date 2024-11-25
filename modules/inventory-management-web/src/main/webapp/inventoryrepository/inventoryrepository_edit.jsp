@@ -24,7 +24,6 @@
     request.setAttribute("inventoryRepository",inventoryRepository);
     request.setAttribute("states", SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "InventoryStatus"));
     request.setAttribute("inventoryType", inventoryType);
-    request.setAttribute("inventoryTypeCategory", inventoryCategories.get(Integer.toString(inventoryType.getCategory())).split(":")[0]);
     DateFormat df = new SimpleDateFormat(ConfUtil.get("admin.date.format"));
     String releaseDate="";
     String dateOfUse="";
@@ -41,11 +40,17 @@
 
     String statusFrom  = InventoryRepositoryLocalServiceUtil.getInventoryStatus(inventoryRepository.getInventoryItem());
     String inventoryStateName = InventoryState.getInventoryStateName(inventoryRepository.getEsimStatus()).getFormattedName();
+    String inventoryTypeCategory = inventoryCategories.get(Integer.toString(inventoryType.getCategory())).split(":")[0];
+    request.setAttribute("inventoryTypeCategory", inventoryTypeCategory);
 %>
 <script type="text/javascript">
     jQuery(document).ready(function() {
         $(".invent").hide();
         makeAjaxSubmit("alepo-inventory-fm",false,false);
+        if(<%=!"eSIM".equals(inventoryTypeCategory)%>)
+        {
+        	$('.inventoryStatusFrom').addClass('mt-3');
+        }
     });
     function cancelPage(){
         location.href='<%=renderURL.toString()%>'
@@ -134,30 +139,37 @@
 
 
                     </alepo-core:div>
-                    <alepo-core:div class="col-md-6 pb-2" >
-                        <alepo-core:div class="row mt-4 pt-2">
-                            <label class="mr-4">
-                                <alepo-core:message key="INVENTORY_REPOSITORY_INVENTORY_TYPE_INDEX"  />
-                            </label> <b for="inventoryTypeIndex">
-                            <c:out value="${inventoryType.inventoryTypeName}"/>
-                        </b>
-                        </alepo-core:div>
+                    <alepo-core:div class="col-md-6 pt-3 pl-0" >
+                        <alepo-core:div class="row pt-2">
+					        <alepo-core:div class="col-3">
+						        <label><liferay-ui:message key="INVENTORY_REPOSITORY_INVENTORY_TYPE_INDEX" /></label>
+					        </alepo-core:div>
+					        <alepo-core:div class="col-9">
+                                <c:out value="${inventoryType.inventoryTypeName}"/>
+					        </alepo-core:div>
+				        </alepo-core:div>
 
-                        <alepo-core:div class="row mt-2 pt-4">
-                            <label class="mr-4 pt-2">
-                                <alepo-core:message key="INVENTORY_REPOSITORY_STATUS_FROM" />
-                            </label>
-                            <span class="pt-2"><c:out  value="<%=statusFrom%>"></c:out></span>
-                            <c:if test="${inventoryTypeCategory eq 'eSIM'}">
-								<div class=" col-md-4 pt-2 ml-4">
-									<b><alepo-core:message key="ESIM_INVENTORY_REPOSITORY_STATUS_FROM" /></b> 
-									<span class="pt-2 ml-2"><%=inventoryStateName%></span>
-								</div>
-							</c:if>
-                        </alepo-core:div>
+                        <alepo-core:div class="row inventoryStatusFrom pt-3">
+					        <alepo-core:div class="col-3">
+						        <label><liferay-ui:message key="INVENTORY_REPOSITORY_STATUS_FROM" /></label>
+					        </alepo-core:div>
+					        <alepo-core:div class="col-9">
+                                <%=statusFrom%>
+					        </alepo-core:div>
+				        </alepo-core:div>
+                        
+                        <c:if test="${inventoryTypeCategory eq 'eSIM'}">
+                            <alepo-core:div class="row pt-3">
+					            <alepo-core:div class="col-3">
+						            <label>eSIM Profile Status</label>
+					            </alepo-core:div>
+					            <alepo-core:div class="col-9">
+                                    <%=inventoryStateName%>
+					            </alepo-core:div>
+				            </alepo-core:div>
+                        </c:if>
                     </alepo-core:div>
-   
-                
+                    
                     <alepo-core:div class="col-md-6 pb-2">
                         <alepo-core:div class="row" >
                             <label>
