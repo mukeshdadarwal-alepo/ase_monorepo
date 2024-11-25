@@ -14,6 +14,8 @@
     actionURL.setParameter("CMD", "updateInventoryItem");
     actionURL.setParameter("recId", recId);
     InventoryRepository inventoryRepository = InventoryRepositoryLocalServiceUtil.getInventoryRepository(Long.parseLong(recId));
+    InventoryType inventoryType = InventoryTypeLocalServiceUtil.getInventoryType(Long.valueOf(inventoryRepository.getInventoryTypeIndex()));
+    Map<String, String> inventoryCategories = ConfUtil.getConfiguration("admin", "", "InventoryCategories");
     actionURL.setParameter("ENTITY",InventoryRepository.class.getName());
 
     PortletURL actionInvURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
@@ -21,7 +23,8 @@
 
     request.setAttribute("inventoryRepository",inventoryRepository);
     request.setAttribute("states", SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "InventoryStatus"));
-    request.setAttribute("inventoryType",InventoryTypeLocalServiceUtil.getInventoryType(Long.valueOf(inventoryRepository.getInventoryTypeIndex())));
+    request.setAttribute("inventoryType", inventoryType);
+    request.setAttribute("inventoryTypeCategory", inventoryCategories.get(Integer.toString(inventoryType.getCategory())).split(":")[0]);
     DateFormat df = new SimpleDateFormat(ConfUtil.get("admin.date.format"));
     String releaseDate="";
     String dateOfUse="";
@@ -37,16 +40,8 @@
     }
 
     String statusFrom  = InventoryRepositoryLocalServiceUtil.getInventoryStatus(inventoryRepository.getInventoryItem());
-    int eSimInventoryStatus = inventoryRepository.getEsimStatus();
+    String inventoryStateName = InventoryState.getInventoryStateName(inventoryRepository.getEsimStatus()).getFormattedName();
 %>
-<%!private String getInventoryStateName(int status) {
-    for (InventoryState state : InventoryState.values()) {
-        if (state.getIntValue() == status) {
-            return state.name();
-        }
-    }
-    return "UNKNOWN";
-}%>
 <script type="text/javascript">
     jQuery(document).ready(function() {
         $(".invent").hide();
@@ -153,16 +148,16 @@
                                 <alepo-core:message key="INVENTORY_REPOSITORY_STATUS_FROM" />
                             </label>
                             <span class="pt-2"><c:out  value="<%=statusFrom%>"></c:out></span>
-                            <c:if test="${inventoryType.inventoryTypeName eq 'eSIM'}">
+                            <c:if test="${inventoryTypeCategory eq 'eSIM'}">
 								<div class=" col-md-4 pt-2 ml-4">
 									<b><alepo-core:message key="ESIM_INVENTORY_REPOSITORY_STATUS_FROM" /></b> 
-									<span class="pt-2 ml-2"><%=getInventoryStateName(eSimInventoryStatus)%></span>
+									<span class="pt-2 ml-2"><%=inventoryStateName%></span>
 								</div>
 							</c:if>
                         </alepo-core:div>
                     </alepo-core:div>
-
-
+   
+                
                     <alepo-core:div class="col-md-6 pb-2">
                         <alepo-core:div class="row" >
                             <label>
