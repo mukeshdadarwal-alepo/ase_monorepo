@@ -203,7 +203,7 @@ if (hasCustomInfo || hasCustomField || hasCustomNumField) {
     var serviceHtml='<style>.note ul li, .note ol ul li {list-style: disc;}</style>'+
     							'<div class=""><table class="subscriptioninfo" style="width:100%;border-collapse: collapse;" name="subscriptionInfoTable">'+
     							'<caption class="px-5 py-4"><b>Plan : </b><p id="productName" class="productName" style="display:inline;">'+productName+'</p></caption>'+
-                                '<tr class="bg-thead"><th class="py-2"><label  class="color-white px-2 pl-5">Sr. No</label></th><th><label  class="color-white px-2">Service</label></th><th><label class="color-white px-2" >Service Option</label></th><th style="width:12%;"><label class="color-white px-2">Period Fees ('+currency+')</label></th><th style="width:12%;"><label class="color-white px-2">Setup Fees ('+currency+')'+
+                                '<tr class="bg-thead"><th class="py-2"><label  class="color-white pl-5">Sr. No</label></th><th><label  class="color-white">Service</label></th><th><label class="color-white" >Service Option</label></th><th style="width:12%;"><label class="color-white">Period Fees ('+currency+')</label></th><th style="width:12%;"><label class="color-white">Setup Fees ('+currency+')'+
                                 '</label></th><th style="width:12%;"><label  class="color-black">Deposit Fees ('+currency+')</label></th></tr>';
 
                 var counter = 1;
@@ -223,7 +223,7 @@ if (hasCustomInfo || hasCustomField || hasCustomNumField) {
 
                     serviceHtml+='<tr><td class="pl-5 b-btm" width="7%" >'+counter+'</td><td class="b-btm" width="12%"><p id="serviceName_SOIndex_'+serviceoptionindex+'" style="display:inline;">'+serviceName+'</p></td>';
 
-                    serviceHtml+='<td id="optionName_'+serviceoptionindex+'" width="12%" class="b-btm">'+optionName+'</td><td class="b-btm" id="periodFee_' + serviceoptionindex + '">'+'<style>.fee_border tr td {border:hidden;}</style>'+'<table class="fee_border">';
+                    serviceHtml+='<td id="optionName_'+serviceoptionindex+'" width="12%" class="b-btm">'+optionName+'</td><td class="b-btm px-0" id="periodFee_' + serviceoptionindex + '">'+'<style>.fee_border tr td {border:hidden;}</style>'+'<table class="fee_border">';
 
                     var maxLength = Math.max(periodfeeName.length, actual_periodfeeAmount.length);
                         for (var i = 0; i < maxLength; i++) {
