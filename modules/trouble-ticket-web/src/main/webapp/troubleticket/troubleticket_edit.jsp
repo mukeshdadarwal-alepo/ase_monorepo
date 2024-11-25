@@ -1022,7 +1022,7 @@
 			<button class="save-button"  type="submit" onclick="subAdditonalFields()"><i class="fa-solid fa-floppy-disk btn-icon"></i><liferay-ui:message key="UPDATE" />
 			</button>
 		<% }%>
-		<button class="reset-button btn-icon" type="reset"><i class="fa-solid fa-arrows-rotate btn-outline-icon btn-icon"></i><liferay-ui:message key='RESET'/>
+		<button class="reset-button" type="reset"><i class="fa-solid fa-arrows-rotate btn-outline-icon btn-outline-icon"></i><liferay-ui:message key='RESET'/>
 		</button>
 		<button class="cancel-button" type="button" onclick="redirectToPage();"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key='CANCEL'/>
 		</button>
