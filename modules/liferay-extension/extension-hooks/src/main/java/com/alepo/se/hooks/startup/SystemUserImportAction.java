@@ -66,6 +66,7 @@ public class SystemUserImportAction implements LifecycleAction
     public void activate()
     {
         _log.info("activate  _systemUserExtendedLocalService" + _systemUserExtendedLocalService);
+        processSystemUserImport();
     }
 
 
@@ -135,6 +136,28 @@ public class SystemUserImportAction implements LifecycleAction
     public void processLifecycleEvent(LifecycleEvent lifecycleEvent) throws ActionException
     {
         _log.trace("processLifecycleEvent of the SystemUserImportAction");
+    }
+
+
+    /**
+     * Processes the system user import operation. This method handles the import of
+     * system users by creating a new thread to perform the import operation
+     * asynchronously. It retrieves the necessary company ID, reads the user data from a
+     * properties file, and delegates the actual import operation to a helper class. The
+     * method includes error handling and logging mechanisms to track the import process.
+     *
+     * The import operation is performed in a separate thread to prevent blocking the main
+     * application thread. The method waits for all required dependencies to be available
+     * before proceeding with the import process.
+     *
+     * @throws RuntimeException if there is an error during the import process or thread
+     *             creation.
+     *
+     * @AIGeneratedComment.
+     */
+    public void processSystemUserImport()
+    {
+        _log.info("Starting system user import process.");
         try
         {
             Runnable thread1 = () -> {
@@ -157,7 +180,7 @@ public class SystemUserImportAction implements LifecycleAction
             _log.error("Failed to initiate the thread !" + e2.getMessage());
         }
     }
-
+    
 
     /**
      * Waits for dependent system components to become available before proceeding. This
