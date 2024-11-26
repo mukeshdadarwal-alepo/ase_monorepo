@@ -223,7 +223,7 @@ public class RestConverter
             if (affiliateIndex != 0)
             {
                 context.setValue("affiliateIndex", affiliateIndex);
-                context.setValue("isMposRequest", true);
+                context.setValue("isMposRequest", Boolean.TRUE);
             }
         }
         catch (PortalException e)
