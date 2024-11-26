@@ -44,6 +44,7 @@ dependencies {
 	compileOnly 'commons-lang:commons-lang:2.6'
 	compileOnly project(":modules:utils")
     compileOnly project(":modules:administrator:administrator-api")
+    compileOnly project(":modules:liferay-extension:liferay-extension-api")
 }
 
 jacocoTestReport {

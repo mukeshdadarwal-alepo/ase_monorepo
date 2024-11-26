@@ -1,6 +1,7 @@
 package com.alepo.se.rest.api.util;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.extension.service.SystemUserExtendedLocalServiceUtil;
 import com.alepo.se.rest.api.pojo.RestResponse;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.utils.constants.StringPoolExt;
@@ -218,6 +219,12 @@ public class RestConverter
             context.setUser(user);
             context.setPerformedBy(user.getUserId());
             context.setSource(getSource(user));
+            long affiliateIndex = SystemUserExtendedLocalServiceUtil.getSystemUserExtended(user.getUserId()).getAffiliateIndex();
+            if (affiliateIndex != 0)
+            {
+                context.setValue("affiliateIndex", affiliateIndex);
+                context.setValue("isMposRequest", Boolean.TRUE);
+            }
         }
         catch (PortalException e)
         {
