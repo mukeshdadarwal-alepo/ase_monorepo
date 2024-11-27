@@ -9,8 +9,6 @@ import com.alepo.se.crm.inventory.model.impl.InventoryRepositoryHistoryImpl;
 import com.alepo.se.crm.inventory.service.InventoryRepositoryHistoryLocalServiceUtil;
 import com.alepo.se.crm.inventory.service.InventoryRepositoryLocalServiceUtil;
 import com.alepo.se.crm.inventory.service.InventoryTypeLocalServiceUtil;
-import com.alepo.se.crm.subscriber.model.Subscriber;
-import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.utils.user.UserObjectThreadLocal;
 import com.alepo.se.workflow.handler.DelegateHandlerThreadLocal;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
@@ -18,7 +16,6 @@ import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
-import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
@@ -74,14 +71,7 @@ public class InventoryRepoHistoryAdvice
             subscriberId = (String) DelegateHandlerThreadLocal.getThreadObect().getContext().getValue("subscriberId");
         }else
         {
-            long subscriberIndex = inventoryRepository.getUserIndex();
-            Subscriber subscriber= null;
-            try {
-                subscriber = SubscriberLocalServiceUtil.getSubscriber(subscriberIndex);
-            } catch (PortalException e) {
-                logger.error("Error in fetching subscriberId" + e);
-            }
-            subscriberId = subscriber.getSubscriberId();
+            subscriberId = getUserId(String.valueOf(inventoryRepository.getUserIndex()));
         }
         Object[] oldData = getOldInventoryStatusFromDataBase(inventoryRepository.getInventoryRepositoryIndex());
         if (oldData != null && oldData.length > 0)
