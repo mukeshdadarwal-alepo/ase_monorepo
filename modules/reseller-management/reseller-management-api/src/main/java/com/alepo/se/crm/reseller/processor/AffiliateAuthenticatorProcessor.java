@@ -85,15 +85,15 @@ public class AffiliateAuthenticatorProcessor extends RequestProcessorAbstract
             User user = UserLocalServiceUtil.getUserByScreenName(PortalUtil.getDefaultCompanyId(), username);
             SystemUserExtended userExtended = SystemUserExtendedLocalServiceUtil.getSystemUserExtended(user.getUserId());
             // Get affiliate details
-            Affiliates affilaite = AffiliatesLocalServiceUtil.getAffiliates(userExtended.getAffiliateIndex());
+            Affiliates affiliate = AffiliatesLocalServiceUtil.getAffiliates(userExtended.getAffiliateIndex());
             // Set response values
             response.setValue("token", accessTokenResponse.get("access_token"));
             response.setValue("expiresIn", accessTokenResponse.get("expires_in"));
             response.setValue("refreshToken", accessTokenResponse.get("refresh_token"));
             response.setValue("idToken", accessTokenResponse.get("id_token"));
             response.setValue("refreshExpiresIn", accessTokenResponse.get("refresh_expires_in"));
-            response.setValue("affiliateName", affilaite.getAffiliateName());
-            response.setValue("affiliateIndex", affilaite.getAffiliateIndex());
+            response.setValue("affiliateName", affiliate.getAffiliateName());
+            response.setValue("affiliateIndex", affiliate.getAffiliateIndex());
         }
         catch (PortalException | AlepoCustomException e)
         {
