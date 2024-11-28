@@ -910,7 +910,6 @@ public class KeycloakImpl implements KeycloakService
             HttpRequest request1 = HttpRequest.newBuilder(new URI(tokenURL)).version(java.net.http.HttpClient.Version.HTTP_1_1)
                     .header("Content-Type", "application/x-www-form-urlencoded").POST(HttpRequest.BodyPublishers.ofString(post_body)).build();
             java.net.http.HttpResponse<String> response = client.send(request1, BodyHandlers.ofString());
-            System.out.println("response.statusCode : " + response.statusCode());
             if (response.statusCode() != 200)
             {
                 responseObj = JSONFactoryUtil.createJSONObject(response.body());
