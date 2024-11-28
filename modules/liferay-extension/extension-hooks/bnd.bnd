@@ -1,6 +1,6 @@
 Bundle-Name: Alepo Extension Hooks
 Bundle-SymbolicName: com.alepo.se.extension.hooks
-Bundle-Version: 12.3.0
+Bundle-Version: 12.3.2
 Revision: HEAD
 Branch: main
 Export-Package: com.alepo.se.hooks.constants,\

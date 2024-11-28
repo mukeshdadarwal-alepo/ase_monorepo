@@ -10,6 +10,9 @@ import com.liferay.portal.security.service.access.policy.model.SAPEntry;
 import com.liferay.portal.security.service.access.policy.service.SAPEntryLocalService;
 import com.liferay.portal.security.service.access.policy.service.SAPEntryLocalServiceUtil;
 
+import java.util.Arrays;
+import java.util.List;
+
 import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Reference;
@@ -72,9 +75,17 @@ public class ServiceAccessPolicyAction implements LifecycleAction
             _log.info("ServiceAccessPolicyAction activated successfully initialized! ");
             SAPEntry sapEntry = _sapEntryLocalService.getSAPEntry(CompanyThreadLocal.getCompanyId(), "SYSTEM_DEFAULT");
             String allowedServiceSignatures = sapEntry.getAllowedServiceSignatures();
-            String signature = "com.liferay.portal.kernel.service.UserService#getCurrentUser";
-            if (!allowedServiceSignatures.contains(signature))
-                allowedServiceSignatures += "\n" + signature;
+            List<String> newServiceSignatures = Arrays.asList("com.liferay.portal.kernel.service.UserService#getCurrentUser",
+                    "com.alepo.se.notification.service.NotificationService#trigger"
+            // Add more service signatures here as needed
+            );
+            for (String signature : newServiceSignatures)
+            {
+                if (!allowedServiceSignatures.contains(signature))
+                {
+                    allowedServiceSignatures += "\n" + signature;
+                }
+            }
             sapEntry.setAllowedServiceSignatures(allowedServiceSignatures);
             SAPEntryLocalServiceUtil.updateSAPEntry(sapEntry);
         }

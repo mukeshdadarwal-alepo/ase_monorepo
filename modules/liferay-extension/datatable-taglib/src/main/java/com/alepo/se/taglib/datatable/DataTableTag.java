@@ -744,8 +744,34 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
         // Buttons can be added here, as per requirement in futture
         // out.append("'buttons': [ 'copy', 'excel', 'pdf', 'colvis'],");
         out.append("'buttons': [" +
-                "{extend:'excel', text:'<i class=\"fa-solid fa-file-excel gear-icon\"></i>', titleAttr:'Excel'}");
-        if (showSearchColumnPreferences() == true)
+        "{" +
+        "    extend: 'excel'," +
+        "    text: '<i class=\"fa-solid fa-file-excel gear-icon\"></i>'," +
+        "    action: function (e, dt, button, config) {" +
+        "        var datatb = this;" +
+        "        var oldStart = dt.settings()[0]._iDisplayStart;" +
+        "        var oldLength = dt.settings()[0]._iDisplayLength;" +
+        "        dt.one('preXhr', function (e, s, data) {" +
+        "            data.start = 0;" +
+        "            data.length = -1;" +
+        "            dt.one('preDraw', function (e, settings) {" +
+        "                if (button[0].className.indexOf('buttons-excel') >= 0) {" +
+        "                    $.fn.dataTable.ext.buttons.excelHtml5.action.call(datatb, e, dt, button, config);" +
+        "                }" +
+        "                dt.one('preXhr', function (e, s, data) {" +
+        "                    settings._iDisplayStart = oldStart;" +
+        "                    data.start = oldStart;" +
+        "                    data.length = oldLength;" +
+        "                });" +
+        "                setTimeout(dt.ajax.reload, 0);" +
+        "                return false;" +
+        "            });" +
+        "        });" +
+        "        dt.ajax.reload();" +
+        "    }," +
+        "    titleAttr: 'Excel'" +
+        "}");
+        if(showSearchColumnPreferences() == true)
         {
             out.append(
                     ",{extend:'colvis',text:'<i class=\"fa-solid fa-gear gear-icon\"></i>',titleAttr:'Columns', action: function ( e, dt, node, config ) {extendVisibility(e, dt, node, config, '"
@@ -789,12 +815,12 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
         // case
         if (!isExternalSearchEnabled())
         {
-            out.append(String.format("var search = getSearchCriteria('%s');", searchFormId));
-            //
             if (!StringUtils.isEmpty(getDefaultDateSetText()))
             {
                 out.append(getDefaultDateSetText());
             }
+            out.append(String.format("var search = getSearchCriteria('%s');", searchFormId));
+            
             out.append(
                     " data['searchColumns']  = searchColumns; data['searchValues']  =  searchValues; data['searchConditions']  =  searchConditions;");
             // Adding function for date range restriction
@@ -1250,7 +1276,7 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
         out.append(String.format("<form id=\"%s\" name=\"" + serviceContext.getThemeDisplay().getPortletDisplay().getNamespace()
                 + "fm\" action=\"%s\" method=\"post\">", formId, deleteURL.toString()));
         out.append(String.format(
-                "<div class=\"alepo-list-header\"><div class=\"row\"><div class=\"col-4 generic-text-color list-header-align\">%s</div>",
+                "<div class=\"alepo-list-header\"><div class=\"row\"><div class=\"col-auto generic-text-color list-header-align\">%s</div>",
                 getLanguageValue(languageKeyPrefix + "_LIST")));
         String addButtonHTML = StringPool.BLANK;
         String deleteButtonHTML = StringPool.BLANK;
