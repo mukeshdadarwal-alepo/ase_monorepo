@@ -204,7 +204,6 @@ public class APIImportHelper implements Runnable
             importObj.setImportInfo("Import Started by API");
             importObj.setNumOfThreads(GetterUtil.getInteger(threadCountFromCtx));
             importObj.setImportFileName("ImportedByAPI.txt");
-            logger_.info("importObj.."+importObj);
             importObj = BatchImportLogsLocalServiceUtil.addBatchImportLogs(importObj);
             byte[] contents = CompressionUtils.compress(jsonString.getBytes());
             BatchImportFiles file = BatchImportFilesLocalServiceUtil.createBatchImportFiles(importObj.getBatchImportLogIndex());
