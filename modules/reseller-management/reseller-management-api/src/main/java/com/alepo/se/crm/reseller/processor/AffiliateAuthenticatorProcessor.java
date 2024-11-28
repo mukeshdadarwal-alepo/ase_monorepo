@@ -98,7 +98,7 @@ public class AffiliateAuthenticatorProcessor extends RequestProcessorAbstract
         catch (PortalException | AlepoCustomException e)
         {
             logger_.error(e);
-            response.setStatus(new AlepoCustomException(ctx.getOperationCode(), e.getMessage()));
+            response.setStatus(new AlepoCustomException(ctx.getOperationCode(), BasicErrorCodes.KEY_AUTHENTICATION_FAILURE));
         }
         return response;
     }
