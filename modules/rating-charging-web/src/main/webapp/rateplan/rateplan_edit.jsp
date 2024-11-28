@@ -506,9 +506,9 @@
 					</alepo-core:div>
 					<alepo-core:div class="row">
 						<alepo-core:select name="ratingMethod" class="ratingMethodEdit" onchange="showRating('ratingMethodEdit', 'banksToDeductEdit','ratePlanRatequeryAdd');">
-							<option value="0" <c:out value="${ratePlan.ratingMethod == 0 ? 'selected' : ''}" />>None.No usage rating </option>
-							<option value="1" <c:out value="${ratePlan.ratingMethod == 1 ? 'selected' : ''}" />>Timeband based rate </option>
-							<option value="2" <c:out value="${ratePlan.ratingMethod == 2 ? 'selected' : ''}" />>Non Timeband based rate </option>
+							<option value="0" <c:out value="${ratePlan.ratingMethod == 0 ? 'selected' : ''}" />><alepo-core:message key="NO_USAGE_RATING" /></option>
+							<option value="1" <c:out value="${ratePlan.ratingMethod == 1 ? 'selected' : ''}" />><alepo-core:message key="TIMEBAND_BASE_RATE" /></option>
+							<option value="2" <c:out value="${ratePlan.ratingMethod == 2 ? 'selected' : ''}" />><alepo-core:message key="NON_TIMEBAND_BASE_RATE" /></option>
 						</alepo-core:select>
 					</alepo-core:div>
 				</alepo-core:div>
