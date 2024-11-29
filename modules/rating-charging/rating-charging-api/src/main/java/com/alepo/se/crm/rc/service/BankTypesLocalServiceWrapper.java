@@ -31,11 +31,11 @@ public class BankTypesLocalServiceWrapper implements BankTypesLocalService, Serv
 
 
     /**
-     * Activates the banks.
+     * Activates a bank identified by the given index.
      *
-     * @param bankIndex the bank index
-     * @return Delegate Response
-     * @throws SystemException the system exception
+     * @param bankIndex The index that identifies the bank to be activated.
+     * @return True if the operation was successful, false otherwise.
+     * @throws SystemException If a system-level error occurs. @AIGeneratedComment.
      */
     @Override
     public boolean activateBanks(String bankIndex) throws com.liferay.portal.kernel.exception.SystemException
@@ -91,13 +91,11 @@ public class BankTypesLocalServiceWrapper implements BankTypesLocalService, Serv
 
 
     /**
-     * Checks the association of bank with Discount Policy, Rate Plan, Service Option and
-     * Credit Transfer Policy. If bank is not associated with any of these, it will not
-     * de-activate the bank.
+     * Deactivates a bank identified by the given index.
      *
-     * @param bankIndex the bank index
-     * @return Delegate Response
-     * @throws SystemException the system exception
+     * @param bankIndex The index that identifies the bank to be deactivated.
+     * @return True if the operation was successful, false otherwise.
+     * @throws SystemException If a system-level error occurs. @AIGeneratedComment.
      */
     @Override
     public boolean deActivateBanks(String bankIndex) throws com.liferay.portal.kernel.exception.SystemException
@@ -278,6 +276,14 @@ public class BankTypesLocalServiceWrapper implements BankTypesLocalService, Serv
     }
 
 
+    /**
+     * Retrieves a list of BankTypes objects that fall under the specified bank category.
+     *
+     * @param bankCategory The category of the bank to filter by.
+     * @return A list of BankTypes objects matching the specified category.
+     * @throws PortalException If a portal-specific error occurs.
+     * @throws SystemException If a system-level error occurs. @AIGeneratedComment.
+     */
     @Override
     public java.util.List<com.alepo.se.crm.rc.model.BankTypes> findByBankTypesByCategory(int bankCategory)
             throws com.liferay.portal.kernel.exception.PortalException, com.liferay.portal.kernel.exception.SystemException
@@ -294,10 +300,10 @@ public class BankTypesLocalServiceWrapper implements BankTypesLocalService, Serv
 
 
     /**
-     * Returns the list of active banks.
+     * Retrieves a list of all active banks.
      *
-     * @return the active banks
-     * @throws SystemException the system exception
+     * @return A list of BankTypes objects that are currently active.
+     * @throws SystemException If a system-level error occurs. @AIGeneratedComment.
      */
     @Override
     public java.util.List<com.alepo.se.crm.rc.model.BankTypes> getActiveBanks() throws com.liferay.portal.kernel.exception.SystemException
@@ -307,12 +313,12 @@ public class BankTypesLocalServiceWrapper implements BankTypesLocalService, Serv
 
 
     /**
-     * Returns the bank category index based on bank type.
+     * Retrieves the category of a bank identified by the bank type index.
      *
-     * @param bankTypeIndex the bank type index
-     * @return bank category index
-     * @throws PortalException the portal exception
-     * @throws SystemException the system exception
+     * @param bankTypeIndex The index of the bank type.
+     * @return The category of the bank.
+     * @throws PortalException If a portal-specific error occurs.
+     * @throws SystemException If a system-level error occurs. @AIGeneratedComment.
      */
     @Override
     public int getBankCategory(Long bankTypeIndex)
@@ -323,12 +329,13 @@ public class BankTypesLocalServiceWrapper implements BankTypesLocalService, Serv
 
 
     /**
-     * Returns the bank object via bank name. If no such bank exists, return null.
+     * Retrieves the BankTypes object associated with the given bank name.
      *
-     * @param bankName the bank name
-     * @return the bank type
-     * @throws NoSuchBankTypesException the no such bank types exception
-     * @throws SystemException the system exception
+     * @param bankName The name of the bank to retrieve.
+     * @return The corresponding BankTypes object.
+     * @throws NoSuchBankTypesException If no BankTypes object is found with the given
+     *             name.
+     * @throws SystemException If a system-level error occurs. @AIGeneratedComment.
      */
     @Override
     public com.alepo.se.crm.rc.model.BankTypes getBankType(String bankName)
@@ -421,13 +428,13 @@ public class BankTypesLocalServiceWrapper implements BankTypesLocalService, Serv
 
 
     /**
-     * Checks whether the bank type contains bank category or not.
+     * Determines if a bank identified by the index has the specified category.
      *
-     * @param bankIndex the bank index
-     * @param bankCategory the bank category
-     * @return true or false
-     * @throws PortalException the portal exception
-     * @throws SystemException the system exception
+     * @param bankIndex The index of the bank.
+     * @param bankCategory The category to check against the bank.
+     * @return True if the bank has the specified category, false otherwise.
+     * @throws PortalException If a portal-specific error occurs.
+     * @throws SystemException If a system-level error occurs. @AIGeneratedComment.
      */
     @Override
     public boolean iskBankTypeHasCategory(long bankIndex, int bankCategory)

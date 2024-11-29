@@ -246,6 +246,14 @@ public class SessionsLocalServiceWrapper implements ServiceWrapper<SessionsLocal
     }
 
 
+    /**
+     * Retrieves the count of active online sessions.
+     *
+     * This method queries the session management system to determine the number of
+     * sessions that are currently active and considered online.
+     *
+     * @return The number of online sessions. @AIGeneratedComment.
+     */
     @Override
     public long getOnlineSessions()
     {

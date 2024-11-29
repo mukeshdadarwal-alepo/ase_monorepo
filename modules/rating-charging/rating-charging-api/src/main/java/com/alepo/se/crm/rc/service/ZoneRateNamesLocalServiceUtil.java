@@ -255,12 +255,13 @@ public class ZoneRateNamesLocalServiceUtil
 
 
     /**
-     * Returns the zone rate name based on its name.
+     * Retrieves a ZoneRateNames object based on the provided zone rate name.
      *
-     * @param zoneRateName the zone rate name
-     * @return object Of ZonerateNames
-     * @throws NoSuchZoneRateNamesException the no such zone rate names exception
-     * @throws SystemException the system exception
+     * @param zoneRateName The name of the zone rate to retrieve.
+     * @return The ZoneRateNames object associated with the given name.
+     * @throws NoSuchZoneRateNamesException if no ZoneRateNames is found with the provided
+     *             name.
+     * @throws SystemException if a system-level error occurs. @AIGeneratedComment.
      */
     public static ZoneRateNames getByZoneRateName(String zoneRateName)
             throws com.alepo.se.crm.rc.exception.NoSuchZoneRateNamesException, SystemException

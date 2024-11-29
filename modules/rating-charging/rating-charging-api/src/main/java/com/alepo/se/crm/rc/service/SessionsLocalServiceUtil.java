@@ -243,6 +243,14 @@ public class SessionsLocalServiceUtil
     }
 
 
+    /**
+     * Retrieves the count of active online sessions.
+     *
+     * This method queries the session management system to determine the number of
+     * sessions that are currently active and considered online.
+     *
+     * @return The number of online sessions. @AIGeneratedComment.
+     */
     public static long getOnlineSessions()
     {
         return getService().getOnlineSessions();

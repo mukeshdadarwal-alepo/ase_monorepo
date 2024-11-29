@@ -291,24 +291,58 @@ public class RatePlanLocalServiceUtil
     }
 
 
+    /**
+     * Retrieves a rate plan by its unique name. Throws a SystemException if there is an
+     * issue accessing the data.
+     *
+     * @param name The name of the rate plan to retrieve.
+     * @return The RatePlan object if found, otherwise null.
+     * @throws SystemException If there is a system-level error. @AIGeneratedComment.
+     */
     public static RatePlan getRatePlan(String name) throws SystemException
     {
         return getService().getRatePlan(name);
     }
 
 
+    /**
+     * Retrieves a rate plan by its name and associated identifiers for the rating group
+     * and service. Throws a SystemException if there is an issue accessing the data.
+     *
+     * @param ratingGroupIdentifier The identifier for the rating group.
+     * @param serviceIdentifier The identifier for the service.
+     * @return The RatePlan object if found, otherwise null.
+     * @throws SystemException If there is a system-level error. @AIGeneratedComment.
+     */
     public static RatePlan getRatePlanByNameAndIdentifiers(Integer ratingGroupIdentifier, Integer serviceIdentifier) throws SystemException
     {
         return getService().getRatePlanByNameAndIdentifiers(ratingGroupIdentifier, serviceIdentifier);
     }
 
 
+    /**
+     * Retrieves a list of rate plans associated with a specific rating group identifier.
+     * Throws a SystemException if there is an issue accessing the data.
+     *
+     * @param ratingGroupIdentifier The identifier for the rating group.
+     * @return A list of RatePlan objects associated with the given rating group
+     *         identifier.
+     * @throws SystemException If there is a system-level error. @AIGeneratedComment.
+     */
     public static List<RatePlan> getRatePlanByRatingGroupIdentifier(int ratingGroupIdentifier) throws SystemException
     {
         return getService().getRatePlanByRatingGroupIdentifier(ratingGroupIdentifier);
     }
 
 
+    /**
+     * Retrieves a list of rate plans associated with a specific service identifier.
+     * Throws a SystemException if there is an issue accessing the data.
+     *
+     * @param serviceIdentifier The identifier for the service.
+     * @return A list of RatePlan objects associated with the given service identifier.
+     * @throws SystemException If there is a system-level error. @AIGeneratedComment.
+     */
     public static List<RatePlan> getRatePlanByServiceIdentifier(int serviceIdentifier) throws SystemException
     {
         return getService().getRatePlanByServiceIdentifier(serviceIdentifier);

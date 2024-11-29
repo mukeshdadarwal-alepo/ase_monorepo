@@ -245,6 +245,16 @@ public class SubscriptionsLocalServiceWrapper implements ServiceWrapper<Subscrip
     }
 
 
+    /**
+     * Fetches a subscription from the database using the provided Subscriptions object.
+     * This method uses the details in the provided subscriptions object to query the
+     * database and populate the object with additional details as retrieved.
+     *
+     * @param subscriptions The Subscriptions object to use for the database query.
+     * @return The Subscriptions object populated with data from the database.
+     * @throws SystemException If there is a system-level error during the database
+     *             operation. @AIGeneratedComment.
+     */
     @Override
     public com.alepo.se.crm.rc.model.Subscriptions fetchFromDatabase(com.alepo.se.crm.rc.model.Subscriptions subscriptions)
             throws com.liferay.portal.kernel.exception.SystemException
@@ -253,6 +263,18 @@ public class SubscriptionsLocalServiceWrapper implements ServiceWrapper<Subscrip
     }
 
 
+    /**
+     * Fetches a subscription using its unique identifier encapsulated within the provided
+     * Subscriptions object. This method is used to retrieve a subscription record from
+     * the system using the identifier that is already a part of the subscriptions object
+     * passed to it.
+     *
+     * @param subscriptions The Subscriptions object containing the unique identifier.
+     * @return The retrieved Subscriptions object with full details from the database.
+     * @throws SystemException If there is a system-level failure.
+     * @throws AlepoRollBackException If there is a failure that requires transaction
+     *             rollback. @AIGeneratedComment.
+     */
     @Override
     public com.alepo.se.crm.rc.model.Subscriptions fetchSubscriptionByIdentifier(com.alepo.se.crm.rc.model.Subscriptions subscriptions)
             throws com.alepo.se.administrator.custom.exception.AlepoRollBackException, com.liferay.portal.kernel.exception.SystemException
@@ -268,6 +290,16 @@ public class SubscriptionsLocalServiceWrapper implements ServiceWrapper<Subscrip
     }
 
 
+    /**
+     * Retrieves a subscription based on the service identifier name and value. This
+     * method searches for a subscription that matches the given service identifier name
+     * and value pair.
+     *
+     * @param serviceIdentifierName The name of the service identifier to match.
+     * @param serviceIdentifierValue The value of the service identifier to match.
+     * @return The matching Subscriptions object, or null if no match is
+     *         found. @AIGeneratedComment.
+     */
     @Override
     public com.alepo.se.crm.rc.model.Subscriptions fetchSubscriptionUsingServiceIdentifier(String serviceIdentifierName,
             String serviceIdentifierValue)
@@ -328,6 +360,15 @@ public class SubscriptionsLocalServiceWrapper implements ServiceWrapper<Subscrip
     }
 
 
+    /**
+     * Retrieves a subscription by the subscriber index. This method queries the database
+     * for a subscription associated with the provided subscriber index. The subscriber
+     * index is a unique identifier for the subscriber within the system.
+     *
+     * @param subscriberIndex The unique index of the subscriber.
+     * @return The Subscriptions object associated with the specified subscriber index, or
+     *         null if not found. @AIGeneratedComment.
+     */
     @Override
     public com.alepo.se.crm.rc.model.Subscriptions getSubscriptionsBySubscriberIndex(String subscriberIndex)
     {
@@ -393,6 +434,19 @@ public class SubscriptionsLocalServiceWrapper implements ServiceWrapper<Subscrip
     }
 
 
+    /**
+     * Updates the subscription details in the system. This method updates the record of a
+     * subscription in the database. The merge parameter determines whether the update
+     * should be a full replacement or a merge with existing data.
+     *
+     * @param subscriptions The Subscriptions object containing the updated details.
+     * @param merge A boolean flag indicating if the update should be merged with the
+     *            existing record.
+     * @return The updated Subscriptions object.
+     * @throws SystemException If there is a system-level error during the update process.
+     * @throws AlepoRollBackException If the update cannot be completed and requires a
+     *             transaction rollback. @AIGeneratedComment.
+     */
     @Override
     public com.alepo.se.crm.rc.model.Subscriptions updateSubscriptions(com.alepo.se.crm.rc.model.Subscriptions subscriptions, boolean merge)
             throws com.alepo.se.administrator.custom.exception.AlepoRollBackException, com.liferay.portal.kernel.exception.SystemException

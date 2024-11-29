@@ -228,6 +228,14 @@ public interface SessionsLocalService extends BaseLocalService, PersistedModelLo
     public Sessions fetchSessions(String sessionId);
 
 
+    /**
+     * Retrieves the count of active online sessions.
+     *
+     * This method queries the session management system to determine the number of
+     * sessions that are currently active and considered online.
+     *
+     * @return The number of online sessions. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public long getOnlineSessions();
 

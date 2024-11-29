@@ -302,6 +302,17 @@ public class RatePlanPeriodLocalServiceWrapper implements RatePlanPeriodLocalSer
     }
 
 
+    /**
+     * Retrieves a list of RatePlanPeriod objects associated with the given rate plan
+     * index. This method is used to obtain all the periods related to a specific rate
+     * plan, such as billing cycles or promotional periods.
+     *
+     * @param ratePlanIndex The index of the rate plan for which periods are to be
+     *            retrieved.
+     * @return A list of RatePlanPeriod objects corresponding to the rate plan index.
+     * @throws PortalException if a portal-specific error occurs.
+     * @throws SystemException if a system-level error occurs. @AIGeneratedComment.
+     */
     @Override
     public java.util.List<com.alepo.se.crm.rc.model.RatePlanPeriod> getRatePlanPeriodByRatePlanIndex(int ratePlanIndex)
             throws com.liferay.portal.kernel.exception.PortalException, com.liferay.portal.kernel.exception.SystemException

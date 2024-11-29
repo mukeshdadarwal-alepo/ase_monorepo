@@ -267,18 +267,52 @@ public interface RatePlanLocalService extends BaseLocalService, PersistedModelLo
     public RatePlan getRatePlan(long ratePlanIndex) throws PortalException;
 
 
+    /**
+     * Retrieves a rate plan by its unique name. Throws a SystemException if there is an
+     * issue accessing the data.
+     *
+     * @param name The name of the rate plan to retrieve.
+     * @return The RatePlan object if found, otherwise null.
+     * @throws SystemException If there is a system-level error. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public RatePlan getRatePlan(String name) throws SystemException;
 
 
+    /**
+     * Retrieves a rate plan by its name and associated identifiers for the rating group
+     * and service. Throws a SystemException if there is an issue accessing the data.
+     *
+     * @param ratingGroupIdentifier The identifier for the rating group.
+     * @param serviceIdentifier The identifier for the service.
+     * @return The RatePlan object if found, otherwise null.
+     * @throws SystemException If there is a system-level error. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public RatePlan getRatePlanByNameAndIdentifiers(Integer ratingGroupIdentifier, Integer serviceIdentifier) throws SystemException;
 
 
+    /**
+     * Retrieves a list of rate plans associated with a specific rating group identifier.
+     * Throws a SystemException if there is an issue accessing the data.
+     *
+     * @param ratingGroupIdentifier The identifier for the rating group.
+     * @return A list of RatePlan objects associated with the given rating group
+     *         identifier.
+     * @throws SystemException If there is a system-level error. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public List<RatePlan> getRatePlanByRatingGroupIdentifier(int ratingGroupIdentifier) throws SystemException;
 
 
+    /**
+     * Retrieves a list of rate plans associated with a specific service identifier.
+     * Throws a SystemException if there is an issue accessing the data.
+     *
+     * @param serviceIdentifier The identifier for the service.
+     * @return A list of RatePlan objects associated with the given service identifier.
+     * @throws SystemException If there is a system-level error. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public List<RatePlan> getRatePlanByServiceIdentifier(int serviceIdentifier) throws SystemException;
 

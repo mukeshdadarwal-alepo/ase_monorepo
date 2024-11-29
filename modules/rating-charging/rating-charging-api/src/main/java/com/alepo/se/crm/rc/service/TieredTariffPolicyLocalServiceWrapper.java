@@ -344,6 +344,14 @@ public class TieredTariffPolicyLocalServiceWrapper implements ServiceWrapper<Tie
     }
 
 
+    /**
+     * Retrieves a TieredTariffPolicy entity by its name. This method is used to fetch a
+     * specific tariff policy given its unique name.
+     *
+     * @param name The name of the TieredTariffPolicy to retrieve.
+     * @return The TieredTariffPolicy entity if found, otherwise
+     *         null. @AIGeneratedComment.
+     */
     @Override
     public com.alepo.se.crm.rc.model.TieredTariffPolicy getTieredTariffPolicy(String name)
     {
@@ -351,6 +359,17 @@ public class TieredTariffPolicyLocalServiceWrapper implements ServiceWrapper<Tie
     }
 
 
+    /**
+     * Retrieves a list of TieredTariffPolicy entities by their associated rating group
+     * identifier. This method fetches all tariff policies that are linked to a specific
+     * rating group.
+     *
+     * @param ratingGroupIdentifier The unique identifier of the rating group.
+     * @return A list of TieredTariffPolicy entities associated with the given rating
+     *         group identifier.
+     * @throws SystemException If a system-level error occurs during the retrieval
+     *             process. @AIGeneratedComment.
+     */
     @Override
     public java.util.List<com.alepo.se.crm.rc.model.TieredTariffPolicy> getTieredTariffPolicyByRatingGroupIdentifier(int ratingGroupIdentifier)
             throws com.liferay.portal.kernel.exception.SystemException
@@ -359,6 +378,17 @@ public class TieredTariffPolicyLocalServiceWrapper implements ServiceWrapper<Tie
     }
 
 
+    /**
+     * Retrieves a list of TieredTariffPolicy entities by their associated service
+     * identifier. This method fetches all tariff policies that are linked to a specific
+     * service.
+     *
+     * @param serviceIdentifier The unique identifier of the service.
+     * @return A list of TieredTariffPolicy entities associated with the given service
+     *         identifier.
+     * @throws SystemException If a system-level error occurs during the retrieval
+     *             process. @AIGeneratedComment.
+     */
     @Override
     public java.util.List<com.alepo.se.crm.rc.model.TieredTariffPolicy> getTieredTariffPolicyByServiceIdentifier(int serviceIdentifier)
             throws com.liferay.portal.kernel.exception.SystemException

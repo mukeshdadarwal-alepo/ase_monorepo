@@ -321,12 +321,14 @@ public class CUGLocalServiceWrapper implements CUGLocalService, ServiceWrapper<C
 
 
     /**
-     * Returns the rate plan name based on cug Id or cug name.
+     * Retrieves an authentication token for the CUG (Closed User Group) identified by the
+     * given ID.
      *
-     * @param cugId the cug id
-     * @return the token
-     * @throws PortalException the portal exception
-     * @throws SystemException the system exception
+     * @param cugId The unique identifier of the CUG for which to retrieve the token.
+     * @return A string representing the authentication token.
+     * @throws PortalException if the CUG cannot be found or accessed.
+     * @throws SystemException if a system-level error occurs during token
+     *             retrieval. @AIGeneratedComment.
      */
     @Override
     public String getToken(String cugId)

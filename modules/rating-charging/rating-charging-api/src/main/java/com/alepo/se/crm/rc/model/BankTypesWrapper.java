@@ -261,9 +261,10 @@ public class BankTypesWrapper extends BaseModelWrapper<BankTypes> implements Ban
 
 
     /**
-     * Checks whether the bank category is bonus bank or not.
+     * Identifies if the current bank type is a bonus bank. Bonus banks are often used for
+     * promotional credits or rewards.
      *
-     * @return true, if is bonus bank
+     * @return True if it is a bonus bank, false otherwise. @AIGeneratedComment.
      */
     @Override
     public boolean isBonusBank()
@@ -285,6 +286,14 @@ public class BankTypesWrapper extends BaseModelWrapper<BankTypes> implements Ban
     }
 
 
+    /**
+     * Determines if the current bank type is the main wallet. This method might throw
+     * exceptions if issues occur while accessing portal or system resources.
+     *
+     * @return True if it is the main wallet, false otherwise.
+     * @throws PortalException if a portal-specific error occurs.
+     * @throws SystemException if a system-level error occurs. @AIGeneratedComment.
+     */
     @Override
     public boolean isMainWallet() throws com.liferay.portal.kernel.exception.PortalException, com.liferay.portal.kernel.exception.SystemException
     {
@@ -293,9 +302,10 @@ public class BankTypesWrapper extends BaseModelWrapper<BankTypes> implements Ban
 
 
     /**
-     * Checks whether the bank category is wallet bank or not.
+     * Checks if the current bank type represents a wallet bank. A wallet bank is
+     * typically used for managing virtual currency or points within a system.
      *
-     * @return true, if is wallet bank
+     * @return True if it is a wallet bank, false otherwise. @AIGeneratedComment.
      */
     @Override
     public boolean isWalletBank()
