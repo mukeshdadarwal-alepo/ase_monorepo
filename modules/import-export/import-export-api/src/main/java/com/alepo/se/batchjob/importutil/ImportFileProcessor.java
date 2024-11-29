@@ -175,7 +175,7 @@ public class ImportFileProcessor implements Runnable
                                     line = line + "|" + keyToOverride[1];
                                 }
                             }
-                            String[] columns = line.split("\\" + delimiter, -1);
+                            String[] columns = line.split("\\|", -1);
                             if (isOverrideAllowed && overridePosition != -1)
                             {
                                 columns[overridePosition] = keyToOverride[1];
