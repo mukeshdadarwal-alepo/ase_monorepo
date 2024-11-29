@@ -15,6 +15,7 @@ import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.model.SubscriptionIdentifier;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriptionIdentifierLocalServiceUtil;
+import com.alepo.se.utils.constants.StringPoolExt;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
@@ -329,5 +330,18 @@ public class ServicesTransactionsImpl extends ServicesTransactionsBaseImpl
         {
             return "";
         }
+    }
+
+
+    public boolean isEsimService()
+    {
+        Map<String, ServiceParameters> serviceParametersMap = ServiceParametersLocalServiceUtil.getAllServiceParameter(getServiceIndex(),
+                getServiceOptionIndex());
+        if (serviceParametersMap != null && serviceParametersMap.containsKey(StringPoolExt.ESIM))
+        {
+            ServiceParameters eSimParameter = serviceParametersMap.get(StringPoolExt.ESIM);
+            return Boolean.parseBoolean(eSimParameter.getValue());
+        }
+        return false;
     }
 }

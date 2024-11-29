@@ -1242,6 +1242,13 @@ public class ServicesTransactionsWrapper extends BaseModelWrapper<ServicesTransa
 
 
     @Override
+    public boolean isEsimService()
+    {
+        return model.isEsimService();
+    }
+
+
+    @Override
     public void persist()
     {
         model.persist();

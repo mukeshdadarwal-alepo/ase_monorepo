@@ -127,4 +127,7 @@ public interface ServicesTransactions extends PersistedModel, ServicesTransactio
 
 
     public String fetchSubscriptionType();
+
+
+    public boolean isEsimService();
 }
