@@ -90,4 +90,7 @@ public class StringPoolExt extends StringPool
     public static final String APP_FILTER = "appFilter";
     public static final String OR = "or";
     public static final String EQUALS_TO = " = ";
+    public static final String ESIM = "ESIM";
+    public static final String EID = "EID";
+    public static final String ICCID = "ICCID";
 }
