@@ -62,6 +62,17 @@ function renderURL(userId, userIndex){
 	}
 	
 </script>
+<style>
+    #oTableAutoApprove-table th:first-child {
+        background-image: none !important;
+        padding-left: 8px !important;
+    }
+    
+    /* Hide the literal [ns] text if it's still showing */
+    #oTableAutoApprove-table th:first-child::before {
+        display: none;
+    }
+</style>
 
 <alepo-datatable:datatable tableIdentifier="oTableAutoApprove"
     datatableColumns="
