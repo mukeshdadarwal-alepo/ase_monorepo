@@ -25,6 +25,8 @@ import com.alepo.se.crm.pc.service.ServicesLocalServiceUtil;
 import com.alepo.se.crm.subscriber.action.utils.ServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.crm.subscriber.activity.processor.bonusPoint.RewardPointUtils;
+import com.alepo.se.crm.subscriber.activity.processor.esim.EsimAcitivityUtil;
+import com.alepo.se.crm.subscriber.activity.processor.switchproduct.eop.ManageServiceEOPRequestProcessor;
 import com.alepo.se.crm.subscriber.constants.SubscriberManagementErrorKeys;
 import com.alepo.se.crm.subscriber.enums.ServiceState;
 import com.alepo.se.crm.subscriber.enums.SubscriberState;
@@ -46,8 +48,8 @@ import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriptionIdentifierLocalServiceUtil;
 import com.alepo.se.crm.subscriber.threadlocal.CanceledServiceOptionThreadLocal;
-import com.alepo.se.crm.subscriber.activity.processor.switchproduct.eop.ManageServiceEOPRequestProcessor;
 import com.alepo.se.utils.PipelineOperationsConstants;
+import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.constants.AdminErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandlerThreadLocal;
@@ -93,9 +95,7 @@ import org.apache.commons.lang.StringUtils;
  * Encapsulates the logic for service-related operations within the system. This final
  * class provides a facade for various service operations such as purchase, validation,
  * and state management. It acts as an intermediary between the client code and the
- * underlying service logic.
- *
- * @AIGeneratedComment.
+ * underlying service logic. @AIGeneratedComment.
  * 
  * @author jitendra.jaware
  */
@@ -114,18 +114,14 @@ public final class ServiceFacade
      * The currency format pattern used for formatting monetary values. This field holds
      * the DecimalFormat initialized with the pattern specified in the application's
      * configuration, which is used throughout the ServiceFacade to ensure consistent
-     * currency formatting.
-     *
-     * @AIGeneratedComment.
+     * currency formatting. @AIGeneratedComment.
      */
     private DecimalFormat currencyFormat = new DecimalFormat(ConfUtil.getInstance().getKeyValues("[Constants]", "rbs.conf").get("currencyFormat"));
 
 
     /**
      * Constructs a new default ServiceFacade. This constructor initializes a new instance
-     * of ServiceFacade with default settings.
-     *
-     * @AIGeneratedComment.
+     * of ServiceFacade with default settings. @AIGeneratedComment.
      */
     private ServiceFacade()
     {
@@ -138,9 +134,8 @@ public final class ServiceFacade
      * initializes a new instance of ServiceFacade tailored to the provided operation
      * type.
      *
-     * @param operation The operation type to be handled by this ServiceFacade instance.
-     *
-     * @AIGeneratedComment.
+     * @param operation The operation type to be handled by this ServiceFacade
+     *            instance. @AIGeneratedComment.
      */
     private ServiceFacade(String operation)
     {
@@ -152,9 +147,7 @@ public final class ServiceFacade
      * Retrieves a default instance of ServiceFacade. This method provides access to a
      * ServiceFacade instance with default configuration.
      *
-     * @return A default instance of ServiceFacade.
-     *
-     * @AIGeneratedComment.
+     * @return A default instance of ServiceFacade. @AIGeneratedComment.
      */
     public static ServiceFacade getInstance()
     {
@@ -169,9 +162,8 @@ public final class ServiceFacade
      *
      * @param operation The operation type for which the ServiceFacade instance is
      *            required.
-     * @return An instance of ServiceFacade configured for the specified operation.
-     *
-     * @AIGeneratedComment.
+     * @return An instance of ServiceFacade configured for the specified
+     *         operation. @AIGeneratedComment.
      */
     public static ServiceFacade getInstance(String operation)
     {
@@ -190,9 +182,7 @@ public final class ServiceFacade
      * @throws SystemException If there is a system-level failure.
      * @throws PortalException If there is an issue specific to the portal environment.
      * @throws AlepoRollBackException If there is a need to roll back the transaction due
-     *             to an error.
-     *
-     * @AIGeneratedComment.
+     *             to an error. @AIGeneratedComment.
      */
     public void purchaseServices(DelegateContext ctx) throws SystemException, PortalException, AlepoRollBackException
     {
@@ -258,6 +248,12 @@ public final class ServiceFacade
             // ServiceOptionsLocalServiceUtil.isServiceOptionAvailableToUser(serviceRequest.getServiceName(),
             // serviceRequest.getServiceOptionName(),
             // subscriber.getSubscriberIndex());
+            Map<String, String> serviceParameters = serviceRequest.getInputDataParameters();
+            if (isESIMServiceToPurchase(serviceParameters))
+            {
+                EsimAcitivityUtil.processEsimInventoryAllocation(ctx, serviceParameters.get(StringPoolExt.EID),
+                        serviceParameters.get(StringPoolExt.ICCID));
+            }
             ServicesTransactions serviceTransaction = ServicesTransactionsLocalServiceUtil.addServicesTransactions(subscriber, subscriberDetail,
                     serviceOption, serviceRequest.getInputDataParameters(), servicesTransactionIndex);
             //
@@ -383,9 +379,8 @@ public final class ServiceFacade
      * @param serviceOption The service options containing the purchase limits.
      * @param subscriber The subscriber whose service purchase count is to be validated.
      * @param ctx The delegate context for additional information.
-     * @throws AlepoRollBackException If the purchase count exceeds the allowed limit.
-     *
-     * @AIGeneratedComment.
+     * @throws AlepoRollBackException If the purchase count exceeds the allowed
+     *             limit. @AIGeneratedComment.
      */
     private void validateServicePurchaseCount(ServiceOptions serviceOption, Subscriber subscriber, DelegateContext ctx) throws AlepoRollBackException
     {
@@ -402,13 +397,19 @@ public final class ServiceFacade
      * updates the subscriber's state attribute after evaluating the current state and any
      * other relevant data.
      *
-     * @param subscriber The subscriber whose state is to be updated.
-     *
-     * @AIGeneratedComment.
+     * @param subscriber The subscriber whose state is to be updated. @AIGeneratedComment.
      */
     private void setSubscriberState(Subscriber subscriber)
-    {// if subscriber state is inactive then only below block get executed
-     // TODO: Subscriber detail record being read for getting getState
+    {// if subscriber
+     // state is inactive
+     // then only below
+     // block get
+     // executed
+     // TODO: Subscriber
+     // detail record
+     // being read for
+     // getting
+     // getState
         if (subscriber.getState() == SubscriberState.INACTIVE)
         {
             subscriber.setUserActive(true);
@@ -427,9 +428,8 @@ public final class ServiceFacade
      * @param subscriber The subscriber whose tokens are to be calculated.
      * @param ratingTokensSet The set to be updated with rating tokens.
      * @param providesTokensSet The set to be updated with provided tokens.
-     * @param creditLimitTokenSet The set to be updated with credit limit tokens.
-     *
-     * @AIGeneratedComment.
+     * @param creditLimitTokenSet The set to be updated with credit limit
+     *            tokens. @AIGeneratedComment.
      */
     private void calculateToken(Subscriber subscriber, Set<String> ratingTokensSet, Set<String> providesTokensSet, Set<String> creditLimitTokenSet)
     {
@@ -456,9 +456,8 @@ public final class ServiceFacade
      * @return The validated expiration date for the subscriber's service.
      * @throws SystemException if a system-level error occurs during validation.
      * @throws PortalException if there is an issue with accessing subscriber details.
-     * @throws AlepoRollBackException if a rollback is required due to a validation error.
-     *
-     * @AIGeneratedComment.
+     * @throws AlepoRollBackException if a rollback is required due to a validation
+     *             error. @AIGeneratedComment.
      */
     private Date validateAndGetUserExpirationDate(Subscriber subscriber, List<ServicesTransactions> purchasedTxns,
             Map<Long, ServiceOptions> serviceOptMap) throws SystemException, PortalException, AlepoRollBackException
@@ -480,9 +479,7 @@ public final class ServiceFacade
      * @throws SystemException if there is a system-level error during the calculation.
      * @throws PortalException if there is an issue accessing the subscriber information.
      * @throws AlepoRollBackException if a rollback is necessary due to a processing
-     *             error.
-     *
-     * @AIGeneratedComment.
+     *             error. @AIGeneratedComment.
      */
     private Date calculatePrepaidSubscriberEnDate(Subscriber subscriber, List<ServicesTransactions> purchasedTxns,
             Map<Long, ServiceOptions> serviceOptMap) throws SystemException, PortalException, AlepoRollBackException
@@ -517,9 +514,7 @@ public final class ServiceFacade
      * @throws SystemException if there is a system-level error during the database query.
      * @throws PortalException if there is an issue accessing the subscriber information.
      * @throws AlepoRollBackException if a rollback is necessary due to a processing
-     *             error.
-     *
-     * @AIGeneratedComment.
+     *             error. @AIGeneratedComment.
      */
     private Date calculatePrepaidSubEndDateFromDB(Subscriber subscriber) throws SystemException, PortalException, AlepoRollBackException
     {
@@ -530,7 +525,8 @@ public final class ServiceFacade
         if (listOfTransactionsWithDriveAccountValidity.size() > 0)
         {
             logger.info("multiple txns with drive account validity found");
-            // As we are checking it after adding servicetransactions , we should get it
+            // As we are checking it after adding servicetransactions , we
+            // should get it
             // in the following result.
             // listOfTransactionsWithDriveAccountValidity.add(servicetxn);
             maxTxnEndDate = getMaxEndDate(listOfTransactionsWithDriveAccountValidity);
@@ -553,9 +549,7 @@ public final class ServiceFacade
      * 
      * @param srcTxnsList The list of service transactions to evaluate.
      * @return The latest end date found among the service transactions, or null if the
-     *         list is empty.
-     *
-     * @AIGeneratedComment.
+     *         list is empty. @AIGeneratedComment.
      */
     private Date getMaxEndDate(List<ServicesTransactions> srcTxnsList)
     {
@@ -577,9 +571,7 @@ public final class ServiceFacade
      * @return The calculated expiration date for the subscriber's service.
      * @throws PortalException if there is an issue accessing the subscriber information.
      * @throws SystemException if there is a system-level error during the calculation
-     *             process.
-     *
-     * @AIGeneratedComment.
+     *             process. @AIGeneratedComment.
      */
     private Date getExpirationDateForUser(Subscriber subscriber, Date serviceEndDate) throws PortalException, SystemException
     {
@@ -610,11 +602,11 @@ public final class ServiceFacade
      * @param serviceOption The service options that may influence the waiver process.
      * @throws AlepoRollBackException if an error occurs that requires transaction
      *             rollback.
-     * @throws SystemException if a system-level error prevents waiver processing.
-     *
-     * @AIGeneratedComment.
+     * @throws SystemException if a system-level error prevents waiver
+     *             processing. @AIGeneratedComment.
      */
-    // processServiceWaivers will apply waivers if provided on service option fees
+    // processServiceWaivers will apply waivers if provided on service option
+    // fees
     private void processServiceWaivers(DelegateContext ctx, ServiceRequest serviceRequest, ServicesTransactions serviceTransaction,
             ServiceOptions serviceOption) throws AlepoRollBackException, SystemException
     {
@@ -642,9 +634,8 @@ public final class ServiceFacade
      * @param serviceTransaction The service transaction associated with the deposit.
      * @param serviceRequest The service request that may include waiver criteria.
      * @param ctx The delegate context that provides additional data for calculation.
-     * @return A string representing the waiver amount for the deposit.
-     *
-     * @AIGeneratedComment.
+     * @return A string representing the waiver amount for the
+     *         deposit. @AIGeneratedComment.
      */
     public String getWaiverDepositAmount(ServicesTransactions serviceTransaction, ServiceRequest serviceRequest, DelegateContext ctx)
             throws AlepoRollBackException, SystemException
@@ -652,12 +643,16 @@ public final class ServiceFacade
         // Retrieve deposit service options fees list
         List<ServiceOptionsFees> depositServiceOptionsFeesList = new ArrayList<>();
         String serviceNameKey = serviceRequest.getServiceName().concat("_serviceOptionIndex");
-        if(serviceTransaction == null){
-            if(ctx.containsKey(serviceNameKey)){
-                 depositServiceOptionsFeesList = ServiceOptionsFeesLocalServiceUtil.findByServiceOptionAndFeeCategory(
+        if (serviceTransaction == null)
+        {
+            if (ctx.containsKey(serviceNameKey))
+            {
+                depositServiceOptionsFeesList = ServiceOptionsFeesLocalServiceUtil.findByServiceOptionAndFeeCategory(
                         Long.parseLong(ctx.getStringValue(serviceNameKey)), FeeCategoryConstants.FeeCategory.DEPOSIT_FEE.getCategory());
             }
-        }else{
+        }
+        else
+        {
             depositServiceOptionsFeesList = ServiceOptionsFeesLocalServiceUtil.findByServiceOptionAndFeeCategory(
                     serviceTransaction.getServiceOptionIndex(), FeeCategoryConstants.FeeCategory.DEPOSIT_FEE.getCategory());
             logger.info("Fetching deposit service options fees for service option index: " + serviceTransaction.getServiceOptionIndex());
@@ -668,7 +663,8 @@ public final class ServiceFacade
             logger.info("No deposit service options fees found.");
             return "";
         }
-        // Initialize JSON arrays to store deposit waiver and deposit fee details
+        // Initialize JSON arrays to store deposit waiver and deposit fee
+        // details
         JSONArray depositWaiverFeeArray = JSONFactoryUtil.createJSONArray();
         JSONArray depositFeeArray = JSONFactoryUtil.createJSONArray();
         // Iterate through each service option fee
@@ -692,7 +688,8 @@ public final class ServiceFacade
             JSONObject waiverFee = JSONFactoryUtil.createJSONObject();
             String waiverDepositServiceKey = serviceRequest.getServiceName() + StringPool.UNDERLINE + DEPOSIT_WAIVER_AMOUNT + StringPool.UNDERLINE
                     + feeType.getName();
-            // Check if waiver amount is available in context for the current fee
+            // Check if waiver amount is available in context for the current
+            // fee
             if (ctx.containsKey(waiverDepositServiceKey) && StringUtils.isNotBlank(ctx.getStringValue(waiverDepositServiceKey))
                     && GetterUtil.getFloat((String) ctx.getValue(waiverDepositServiceKey)) > 0)
             {
@@ -707,19 +704,20 @@ public final class ServiceFacade
             }
         }
         // Set deposit fee details to the service transaction
-        if (serviceTransaction!=null) {
+        if (serviceTransaction != null)
+        {
             serviceTransaction.setDeposit(depositFeeArray.toString());
-        } else {
+        }
+        else
+        {
             ctx.setValue("depositObjectString", depositFeeArray.toString());
         }
-
         // If no deposit waiver fees are applicable, return an empty string
         if (depositWaiverFeeArray.length() == 0)
         {
             logger.info("No deposit waiver fees found.");
             return "";
         }
-
         logger.debug("Deposit Waiver fees processed successfully.");
         // Return deposit waiver fees as a JSON string
         return depositWaiverFeeArray.toString();
@@ -736,9 +734,7 @@ public final class ServiceFacade
      *            calculated.
      * @param serviceRequest The service request that may include waiver conditions.
      * @param ctx The delegate context with additional information for the calculation.
-     * @return A string representing the calculated waiver amount.
-     *
-     * @AIGeneratedComment.
+     * @return A string representing the calculated waiver amount. @AIGeneratedComment.
      */
     public String getSetupFeeWaiverAmount(ServicesTransactions serviceTransaction, ServiceRequest serviceRequest, DelegateContext ctx)
             throws AlepoRollBackException, SystemException
@@ -769,7 +765,8 @@ public final class ServiceFacade
             JSONObject waiverFee = JSONFactoryUtil.createJSONObject();
             String waiverSetUpServiceKey = serviceRequest.getServiceName() + StringPool.UNDERLINE + SETUPFEE_WAIVER_AMOUNT + StringPool.UNDERLINE
                     + feeType.getName();
-            // Check if waiver amount is available in context for the current fee
+            // Check if waiver amount is available in context for the current
+            // fee
             if (ctx.containsKey(waiverSetUpServiceKey) && StringUtils.isNotBlank(ctx.getStringValue(waiverSetUpServiceKey))
                     && GetterUtil.getFloat((String) ctx.getValue(waiverSetUpServiceKey)) > 0)
             {
@@ -801,9 +798,8 @@ public final class ServiceFacade
      * of fee types.
      * 
      * @param feeTypeIndex The index used to identify the specific fees type.
-     * @return The FeesType object associated with the given index, or null if not found.
-     *
-     * @AIGeneratedComment.
+     * @return The FeesType object associated with the given index, or null if not
+     *         found. @AIGeneratedComment.
      */
     private FeesType fetchFeesType(long feeTypeIndex)
     {
@@ -828,9 +824,7 @@ public final class ServiceFacade
      * @param serviceRequest The service request containing the role information.
      * @param ctx The delegate context for additional data required during processing.
      * @throws AlepoRollBackException if the waiver is not permitted for the current role
-     *             or if there is a processing error.
-     *
-     * @AIGeneratedComment.
+     *             or if there is a processing error. @AIGeneratedComment.
      */
     private void checkWaiverAllowedForCurrentRole(ServiceRequest serviceRequest, DelegateContext ctx) throws AlepoRollBackException
     {
@@ -871,9 +865,7 @@ public final class ServiceFacade
      * @param serviceRequest The service request that may include a setup fee waiver.
      * @param ctx The delegate context containing role and permission information.
      * @throws AlepoRollBackException if the current role is not allowed to waive the
-     *             setup fee.
-     *
-     * @AIGeneratedComment.
+     *             setup fee. @AIGeneratedComment.
      */
     private void checkSetupFeeWaiverAllowedForCurrentRole(ServiceRequest serviceRequest, DelegateContext ctx) throws AlepoRollBackException
     {
@@ -915,9 +907,7 @@ public final class ServiceFacade
      *            set.
      * @throws NoSuchServiceOptionsException if the service options associated with the
      *             requests are not found.
-     * @throws SystemException if a system-level error occurs.
-     *
-     * @AIGeneratedComment.
+     * @throws SystemException if a system-level error occurs. @AIGeneratedComment.
      */
     public void setExceQutionOrder(List<ServiceRequest> serviceRequests) throws NoSuchServiceOptionsException, SystemException
     {
@@ -935,9 +925,7 @@ public final class ServiceFacade
      * @throws PortalException if a portal-specific error occurs.
      * @throws SystemException if a system-level error occurs.
      * @throws AlepoRollBackException if there is an error that requires a transaction
-     *             rollback.
-     *
-     * @AIGeneratedComment.
+     *             rollback. @AIGeneratedComment.
      */
     public void finalizeSubscriberServices(DelegateContext ctx, Subscriber users) throws PortalException, SystemException, AlepoRollBackException
     {
@@ -965,9 +953,7 @@ public final class ServiceFacade
      * @throws AlepoRollBackException if there is an error that requires a transaction
      *             rollback.
      * @throws PortalException if a portal-specific error occurs.
-     * @throws SystemException if a system-level error occurs.
-     *
-     * @AIGeneratedComment.
+     * @throws SystemException if a system-level error occurs. @AIGeneratedComment.
      */
     public void updateService(DelegateContext ctx) throws AlepoRollBackException, PortalException, SystemException
     {
@@ -1008,9 +994,7 @@ public final class ServiceFacade
      * @param originalAttributes The original set of attributes before any updates.
      * @param updatedChangedAttributes The updated set of attributes after changes.
      * @param serviceTransactionIndex The index of the service transaction for which the
-     *            difference is calculated.
-     *
-     * @AIGeneratedComment.
+     *            difference is calculated. @AIGeneratedComment.
      */
     private void paramDifference(SortedMap<String, Object> originalAttributes, SortedMap<String, Object> updatedChangedAttributes,
             long serviceTransactionIndex)
@@ -1047,9 +1031,7 @@ public final class ServiceFacade
      *
      * @param originalAttributes The original attributes to be added to the context.
      * @param serviceTransactionIndex The index identifying the specific service
-     *            transaction.
-     *
-     * @AIGeneratedComment.
+     *            transaction. @AIGeneratedComment.
      */
     private void addOriginalParametersInContext(SortedMap<String, Object> originalAttributes, long serviceTransactionIndex)
     {
@@ -1103,9 +1085,7 @@ public final class ServiceFacade
      * @throws PortalException if a portal-specific error occurs.
      * @throws SystemException if a system-level error occurs.
      * @throws AlepoRollBackException if there is an error that requires a transaction
-     *             rollback.
-     *
-     * @AIGeneratedComment.
+     *             rollback. @AIGeneratedComment.
      */
     public void processRenewSubscriberService(DelegateContext ctx) throws PortalException, SystemException, AlepoRollBackException
     {
@@ -1129,9 +1109,7 @@ public final class ServiceFacade
      * @throws PortalException if a portal-specific error occurs.
      * @throws SystemException if a system-level error occurs.
      * @throws AlepoRollBackException if there is an error that requires a transaction
-     *             rollback.
-     *
-     * @AIGeneratedComment.
+     *             rollback. @AIGeneratedComment.
      */
     public void renewSubscriberService(ServicesTransactions serviceTransaction) throws PortalException, SystemException, AlepoRollBackException
     {
@@ -1156,9 +1134,7 @@ public final class ServiceFacade
      * @throws PortalException if a portal-specific error occurs.
      * @throws SystemException if a system-level error occurs.
      * @throws AlepoRollBackException if there is an error that requires a transaction
-     *             rollback.
-     *
-     * @AIGeneratedComment.
+     *             rollback. @AIGeneratedComment.
      */
     // this method is introduced for switchPLanEOP
     public void processSubscriberBanksRenew(DelegateContext ctx) throws PortalException, SystemException, AlepoRollBackException
@@ -1179,9 +1155,8 @@ public final class ServiceFacade
      * invalidated for security reasons, ensuring that old tokens cannot be reused.
      *
      * @param subscriber The subscriber whose tokens are to be reset.
-     * @param servicesTransaction The service transactions associated with the subscriber.
-     *
-     * @AIGeneratedComment.
+     * @param servicesTransaction The service transactions associated with the
+     *            subscriber. @AIGeneratedComment.
      */
     public void resetAllSubscriberAndServiceTokens(Subscriber subscriber, ServicesTransactions servicesTransaction)
             throws PortalException, SystemException, AlepoRollBackException
@@ -1200,9 +1175,7 @@ public final class ServiceFacade
      * @throws PortalException If there is an issue specific to the portal environment.
      * @throws SystemException If there is a system-level error.
      * @throws AlepoRollBackException If there is a business logic error that requires
-     *             transaction rollback.
-     *
-     * @AIGeneratedComment.
+     *             transaction rollback. @AIGeneratedComment.
      */
     public void expireService(long serviceTransactionIndex) throws PortalException, SystemException, AlepoRollBackException
     {
@@ -1229,9 +1202,8 @@ public final class ServiceFacade
      * canceled appropriately.
      *
      * @param serviceTransactionIndex The index of the service transaction to be canceled.
-     * @param requestDateTime The date and time when the cancellation request was made.
-     *
-     * @AIGeneratedComment.
+     * @param requestDateTime The date and time when the cancellation request was
+     *            made. @AIGeneratedComment.
      */
     public void cancelFixedValidityService(long serviceTransactionIndex, Date requestDateTime)
             throws PortalException, SystemException, AlepoRollBackException, AlepoCustomException
@@ -1257,9 +1229,7 @@ public final class ServiceFacade
      * @param serviceTransaction The service transaction that triggers the subscriber
      *            expiration.
      * @param requestDateTime The date and time when the service cancellation and
-     *            subscriber expiration request was made.
-     *
-     * @AIGeneratedComment.
+     *            subscriber expiration request was made. @AIGeneratedComment.
      */
     protected void cancelServiceAndExpireSubscriber(ServicesTransactions serviceTransaction, Date requestDateTime)
             throws PortalException, SystemException, AlepoRollBackException, AlepoCustomException
@@ -1280,11 +1250,11 @@ public final class ServiceFacade
      * @throws SystemException If there is a system-level issue that prevents processing.
      * @throws NumberFormatException If there is an issue with number formatting during
      *             processing.
-     * @throws PortalException If there is an issue specific to the portal environment.
-     *
-     * @AIGeneratedComment.
+     * @throws PortalException If there is an issue specific to the portal
+     *             environment. @AIGeneratedComment.
      */
-    public void processForCancelOldService(DelegateContext ctx) throws AlepoRollBackException, SystemException, NumberFormatException, PortalException, AlepoCustomException
+    public void processForCancelOldService(DelegateContext ctx)
+            throws AlepoRollBackException, SystemException, NumberFormatException, PortalException, AlepoCustomException
     {
         List<ServiceRequest> serviceRequests = ServiceRequestUtil.processContextAndValidate(ctx);
         // there is will be one service to purchase one time
@@ -1308,11 +1278,14 @@ public final class ServiceFacade
                     if (servicesTransactionList != null && !servicesTransactionList.isEmpty()
                             && !PipelineOperationsConstants.CANCELSERVICE.equalsIgnoreCase(operationName))
                     {
-                        // Setting operation Name cancel service as Provisioning scripts
-                        // written are tightly coupled (logic is based on operation
+                        // Setting operation Name cancel service as Provisioning
+                        // scripts
+                        // written are tightly coupled (logic is based on
+                        // operation
                         // name)
                         ctx.setOperationCode(PipelineOperationsConstants.CANCELSERVICE);
-                        // skip to reset subscriptionIdentifier as it is a purchase
+                        // skip to reset subscriptionIdentifier as it is a
+                        // purchase
                         // request of same service and different service option
                         ctx.setValue("skipResettingIdentifier", "true");
                         ctx.setValue("optionSwitch", "1");
@@ -1345,9 +1318,7 @@ public final class ServiceFacade
      *
      * @param servicesTransactions The service transaction to be canceled.
      * @param optionToPurchase The service option that was intended to be purchased before
-     *            cancellation.
-     *
-     * @AIGeneratedComment.
+     *            cancellation. @AIGeneratedComment.
      */
     protected void invokeCancelService(ServicesTransactions servicesTransactions, ServiceOptions optionToPurchase)
             throws NumberFormatException, PortalException, SystemException, AlepoRollBackException, AlepoCustomException
@@ -1364,9 +1335,7 @@ public final class ServiceFacade
      * @param servicesTransactions The service transaction to be canceled.
      * @param optionToCancel The specific service option that is to be canceled.
      * @param skipSettingTokens Flag indicating whether to skip setting tokens during the
-     *            cancellation process.
-     *
-     * @AIGeneratedComment.
+     *            cancellation process. @AIGeneratedComment.
      */
     protected void invokeCancelService(ServicesTransactions servicesTransactions, ServiceOptions optionToCancel, boolean skipSettingTokens)
             throws NumberFormatException, PortalException, SystemException, AlepoRollBackException, AlepoCustomException
@@ -1407,7 +1376,8 @@ public final class ServiceFacade
             throw new AlepoRollBackException(delegateResponse);
         }
     }
-    
+
+
     /**
      * Revokes any scheduled End of Period (EOP) service cancellation for the given
      * service transaction. This ensures that no lingering cancellation requests remain
@@ -1425,19 +1395,17 @@ public final class ServiceFacade
     }
 
 
-
     /**
      * Cancels the specified service transaction immediately, without waiting for the end
      * of the period. This method handles the necessary updates to the service transaction
      * and system state.
      *
      * @param serviceTransaction The service transaction to cancel.
-     * @param requestDateTime The date and time when the cancellation request was made.
-     *
-     * @AIGeneratedComment.
+     * @param requestDateTime The date and time when the cancellation request was
+     *            made. @AIGeneratedComment.
      */
     public void cancelService(ServicesTransactions serviceTransaction, Date requestDateTime)
-            throws PortalException, SystemException, AlepoRollBackException,AlepoCustomException
+            throws PortalException, SystemException, AlepoRollBackException, AlepoCustomException
     {
         ServicesTransactionsLocalServiceUtil.cancelServiceTransaction(serviceTransaction, serviceTransaction.fetchSubscriber(),
                 serviceTransaction.fetchServiceOption(), requestDateTime);
@@ -1455,9 +1423,8 @@ public final class ServiceFacade
      * @throws AlepoRollBackException If there is a business logic error that requires
      *             rolling back the transaction.
      * @throws SystemException If there is a system-level error.
-     * @throws NoSuchServicesException If the specified service does not exist.
-     *
-     * @AIGeneratedComment.
+     * @throws NoSuchServicesException If the specified service does not
+     *             exist. @AIGeneratedComment.
      */
     public void validateUpdateServiceByType(String serviceName) throws AlepoRollBackException, SystemException, NoSuchServicesException
     {
@@ -1476,9 +1443,8 @@ public final class ServiceFacade
      *
      * @param ctx The delegate context for the current operation.
      * @param serviceTransaction The service transaction to be canceled.
-     * @param requestDateTime The date and time when the cancellation request was made.
-     *
-     * @AIGeneratedComment.
+     * @param requestDateTime The date and time when the cancellation request was
+     *            made. @AIGeneratedComment.
      */
     public void cancelServiceEOP(DelegateContext ctx, ServicesTransactions serviceTransaction, Date requestDateTime)
             throws PortalException, SystemException, AlepoRollBackException
@@ -1501,9 +1467,7 @@ public final class ServiceFacade
      * @param identifierKey The key of the service identifier to match.
      * @param identifierValue The value of the service identifier to match.
      * @return A list of ServicesTransactions that correspond to the given identifier key
-     *         and value.
-     *
-     * @AIGeneratedComment.
+     *         and value. @AIGeneratedComment.
      */
     public List<ServicesTransactions> getServicesTransactionsByServiceIdentifier(String identifierKey, String identifierValue)
             throws SystemException, AlepoRollBackException, NoSuchServicesTransactionsException
@@ -1524,9 +1488,8 @@ public final class ServiceFacade
      *            parameter value.
      * @param serviceParameterName The name of the parameter whose value is to be
      *            retrieved.
-     * @return The value of the specified service parameter, or null if not found.
-     *
-     * @AIGeneratedComment.
+     * @return The value of the specified service parameter, or null if not
+     *         found. @AIGeneratedComment.
      */
     public String getServiceParameterValue(ServicesTransactions serviceTransaction, String serviceParameterName)
             throws SystemException, AlepoRollBackException
@@ -1574,9 +1537,7 @@ public final class ServiceFacade
      * @param freezeRequests The freeze requests containing the details of which services
      *            to freeze.
      * @param extendValidity If true, the service validity period will be extended
-     *            accordingly.
-     *
-     * @AIGeneratedComment.
+     *            accordingly. @AIGeneratedComment.
      */
     public void freezeServices(Subscriber subscriber, FreezeRequests freezeRequests, boolean extendValidity)
             throws PortalException, SystemException, AlepoRollBackException, ParseException
@@ -1603,9 +1564,8 @@ public final class ServiceFacade
      *
      * @param subscriber The subscriber whose services are to be unfrozen.
      * @param freezeRequests The details of the freeze requests to process for unfreezing.
-     * @param extendValidity If true, extends the validity period of the service.
-     *
-     * @AIGeneratedComment.
+     * @param extendValidity If true, extends the validity period of the
+     *            service. @AIGeneratedComment.
      */
     public void unFreezeServices(Subscriber subscriber, FreezeRequests freezeRequests, boolean extendValidity)
             throws PortalException, SystemException, AlepoRollBackException, ParseException
@@ -1634,9 +1594,7 @@ public final class ServiceFacade
      * @throws PortalException If portal-specific errors occur during the blocking
      *             process.
      * @throws SystemException If system-level issues prevent the service from being
-     *             blocked.
-     *
-     * @AIGeneratedComment.
+     *             blocked. @AIGeneratedComment.
      */
     public void blockService(long serviceTransactionIndex) throws PortalException, SystemException
     {
@@ -1657,9 +1615,7 @@ public final class ServiceFacade
      * @throws PortalException If portal-specific issues arise during the unblocking
      *             process.
      * @throws SystemException If system-level problems occur that prevent the service
-     *             from being unblocked.
-     *
-     * @AIGeneratedComment.
+     *             from being unblocked. @AIGeneratedComment.
      */
     public void unBlockService(long serviceTransactionIndex) throws PortalException, SystemException
     {
@@ -1683,9 +1639,7 @@ public final class ServiceFacade
      * @throws PortalException If there are portal-specific errors during service
      *             activation.
      * @throws SystemException If a system-level error occurs that impedes the service
-     *             activation.
-     *
-     * @AIGeneratedComment.
+     *             activation. @AIGeneratedComment.
      */
     public void activateService(DelegateContext ctx) throws AlepoRollBackException, PortalException, SystemException
     {
@@ -1735,9 +1689,8 @@ public final class ServiceFacade
      * @return A string indicating the result of the service activation.
      * @throws PortalException If portal-specific activation errors occur.
      * @throws SystemException If system-level issues prevent service activation.
-     * @throws AlepoRollBackException If an error requires rolling back the transaction.
-     *
-     * @AIGeneratedComment.
+     * @throws AlepoRollBackException If an error requires rolling back the
+     *             transaction. @AIGeneratedComment.
      */
     private String activateService(DelegateContext ctx, long serviceTransactionIndex) throws PortalException, SystemException, AlepoRollBackException
     {
@@ -1770,9 +1723,7 @@ public final class ServiceFacade
      * @throws PortalException If there are errors specific to the portal during
      *             allocation.
      * @throws SystemException If there are system-level errors that affect the allocation
-     *             process.
-     *
-     * @AIGeneratedComment.
+     *             process. @AIGeneratedComment.
      */
     public void allocateServiceInventory(DelegateContext ctx) throws AlepoRollBackException, PortalException, SystemException
     {
@@ -1810,9 +1761,8 @@ public final class ServiceFacade
      *             failure.
      * @throws PortalException If portal-specific errors occur during inventory
      *             allocation.
-     * @throws SystemException If system-level issues prevent proper inventory allocation.
-     *
-     * @AIGeneratedComment.
+     * @throws SystemException If system-level issues prevent proper inventory
+     *             allocation. @AIGeneratedComment.
      */
     public void allocateSingleServiceInventory(DelegateContext ctx) throws AlepoRollBackException, PortalException, SystemException
     {
@@ -1849,9 +1799,7 @@ public final class ServiceFacade
      *             rollback.
      * @throws PortalException If there are portal-specific errors during the allocation.
      * @throws SystemException If a system-level error occurs during the allocation
-     *             process.
-     *
-     * @AIGeneratedComment.
+     *             process. @AIGeneratedComment.
      */
     public void allocateSharedInventory(DelegateContext ctx) throws AlepoRollBackException, PortalException, SystemException
     {
@@ -1890,9 +1838,8 @@ public final class ServiceFacade
      *
      * @param ctx The context containing subscriber and service information for
      *            cancellation.
-     * @return The response object encapsulating the result of the cancellation operation.
-     *
-     * @AIGeneratedComment.
+     * @return The response object encapsulating the result of the cancellation
+     *         operation. @AIGeneratedComment.
      */
     public DelegateResponse cancelSubscriberService(DelegateContext ctx)
     {
@@ -1902,7 +1849,8 @@ public final class ServiceFacade
             long subscriptionIdentifierIndex = GetterUtil.getLong((String) ctx.getValue("subscriptionIdentifierIndex"), 0);
             String serviceTransactionIndexValue = ctx.getStringValue("serviceTransactionIndex");
             Subscriber subscriber = (Subscriber) ctx.getValue(Subscriber.class.getName());
-            // If serviceTransactionIndexes present in the request then cancel only those
+            // If serviceTransactionIndexes present in the request then cancel
+            // only those
             // service transactions
             List<ServicesTransactions> serviceTransactionsList = new ArrayList<>();
             if (!serviceTransactionIndexValue.isEmpty())
@@ -1915,7 +1863,8 @@ public final class ServiceFacade
                     serviceTransactionsList.add(servicesTransaction);
                 }
             }
-            // If the subscriptionIdentifierIndex is present in the request then cancel
+            // If the subscriptionIdentifierIndex is present in the request then
+            // cancel
             // all those services associated with that subscription identifier
             else if (subscriptionIdentifierIndex > 0)
             {
@@ -1966,13 +1915,12 @@ public final class ServiceFacade
      * @throws PortalException If a portal-specific error occurs.
      * @throws SystemException If a system-level error occurs.
      * @throws AlepoRollBackException If a rollback is required due to a failure in the
-     *             cancellation process.
-     *
-     * @AIGeneratedComment.
+     *             cancellation process. @AIGeneratedComment.
      */
     private void cancelServicesForSubscriber(List<ServicesTransactions> serviceTransactionsList, Subscriber subscriber, DelegateContext ctx,
             DelegateResponse response) throws PortalException, SystemException, AlepoRollBackException
     {
+        boolean isPurchaseOperation = Boolean.parseBoolean((String) ctx.getValue("isPurchaseRequest"));
         for (ServicesTransactions serviceTransaction : serviceTransactionsList)
         {
             // Check if external activation or cancellation is required & if the context
@@ -1993,9 +1941,12 @@ public final class ServiceFacade
                 }
                 catch (AlepoCustomException e)
                 {
-                    
                 }
                 response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_SUCCESS);
+            }
+            if (isPurchaseOperation && serviceTransaction.isEsimService())
+            {
+                EsimAcitivityUtil.processESimCancelOrder(subscriber.getSubscriberId(), "");
             }
         }
     }
@@ -2008,9 +1959,8 @@ public final class ServiceFacade
      * service transactions list.
      *
      * @param serviceTransactionsList The list of service transactions to be indexed.
-     * @param ctx The delegate context to be updated with the indexes.
-     *
-     * @AIGeneratedComment.
+     * @param ctx The delegate context to be updated with the
+     *            indexes. @AIGeneratedComment.
      */
     private void updateServiceAndTransactionIndexesInContext(List<ServicesTransactions> serviceTransactionsList, DelegateContext ctx)
     {
@@ -2038,9 +1988,7 @@ public final class ServiceFacade
      * @param serviceTransaction The transaction record of the service to be canceled.
      * @param subscriber The subscriber whose service is to be canceled.
      * @param ctx The delegate context that provides additional information required
-     *            during cancellation.
-     *
-     * @AIGeneratedComment.
+     *            during cancellation. @AIGeneratedComment.
      */
     private void cancelSingleService(ServicesTransactions serviceTransaction, Subscriber subscriber, DelegateContext ctx)
             throws PortalException, SystemException, AlepoRollBackException, AlepoCustomException
@@ -2080,9 +2028,7 @@ public final class ServiceFacade
      *            'cancellation').
      * @return True if an external action is required, false otherwise.
      * @throws PortalException If a portal-specific error occurs.
-     * @throws SystemException If a system-level error occurs.
-     *
-     * @AIGeneratedComment.
+     * @throws SystemException If a system-level error occurs. @AIGeneratedComment.
      */
     private boolean isExternalActionRequired(String subscriptionType, String actionType) throws PortalException, SystemException
     {
@@ -2112,9 +2058,7 @@ public final class ServiceFacade
      *            requirements.
      * @return True if external activation is required, false otherwise.
      * @throws PortalException If a portal-specific error occurs.
-     * @throws SystemException If a system-level error occurs.
-     *
-     * @AIGeneratedComment.
+     * @throws SystemException If a system-level error occurs. @AIGeneratedComment.
      */
     public boolean isExternalActivationRequired(String subscriptionType) throws PortalException, SystemException
     {
@@ -2131,9 +2075,7 @@ public final class ServiceFacade
      *            requirements.
      * @return True if external cancellation is required, false otherwise.
      * @throws PortalException If a portal-specific error occurs.
-     * @throws SystemException If a system-level error occurs.
-     *
-     * @AIGeneratedComment.
+     * @throws SystemException If a system-level error occurs. @AIGeneratedComment.
      */
     public boolean isExternalCancellationRequired(String subscriptionType) throws PortalException, SystemException
     {
@@ -2149,9 +2091,8 @@ public final class ServiceFacade
      *
      * @param servicesTransaction The transaction data for the services being provisioned.
      * @param serviceRequest The service request details.
-     * @param ctx The context with additional information for provisioning.
-     *
-     * @AIGeneratedComment.
+     * @param ctx The context with additional information for
+     *            provisioning. @AIGeneratedComment.
      */
     public void initiateExternalProvisioning(ServicesTransactions servicesTransaction, ServiceRequest serviceRequest, DelegateContext ctx)
             throws AlepoRollBackException
@@ -2172,7 +2113,8 @@ public final class ServiceFacade
             // TODO: resolve for pending service
             // ServiceTxnUpdateProvisioningAdvice advice = new
             // ServiceTxnUpdateProvisioningAdvice();
-            // advice.serviceTxnUpdateProvisioningAdvice(null, servicesTransactionsClone);
+            // advice.serviceTxnUpdateProvisioningAdvice(null,
+            // servicesTransactionsClone);
             ctx.setValue("skipBilling", "true");
         }
         catch (Throwable e)
@@ -2191,9 +2133,7 @@ public final class ServiceFacade
      * @param subscriber The subscriber whose service state is to be checked.
      * @param notAllowedStateList A list of service states that are not permitted.
      * @return True if the service state is allowed, false if it is in the
-     *         notAllowedStateList.
-     *
-     * @AIGeneratedComment.
+     *         notAllowedStateList. @AIGeneratedComment.
      */
     public boolean checkForAvailableServiceState(Subscriber subscriber, List<String> notAllowedStateList)
     {
@@ -2225,9 +2165,7 @@ public final class ServiceFacade
      * @throws SystemException If a system-level error occurs.
      * @throws PortalException If a portal-specific error occurs.
      * @throws AlepoRollBackException If a rollback is required due to a failure in the
-     *             migration process.
-     *
-     * @AIGeneratedComment.
+     *             migration process. @AIGeneratedComment.
      */
     public void purchaseServicesMigration(DelegateContext ctx) throws SystemException, PortalException, AlepoRollBackException
     {
@@ -2269,5 +2207,15 @@ public final class ServiceFacade
         }
         ctx.setValue("servicesTransactionIndex", String.valueOf(servicesTransactionIndex));
         ctx.setValue("serviceIndex", String.valueOf(servicesIndex));
+    }
+
+
+    private boolean isESIMServiceToPurchase(Map<String, String> inputDataParameters)
+    {
+        if (inputDataParameters != null && inputDataParameters.containsKey(StringPoolExt.ESIM))
+        {
+            return Boolean.parseBoolean(inputDataParameters.get(StringPoolExt.ESIM));
+        }
+        return false;
     }
 }

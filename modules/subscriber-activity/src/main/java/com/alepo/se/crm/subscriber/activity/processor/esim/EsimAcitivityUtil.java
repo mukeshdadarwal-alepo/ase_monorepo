@@ -3,6 +3,7 @@ package com.alepo.se.crm.subscriber.activity.processor.esim;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.crm.inventory.enums.InventoryState;
+import com.alepo.se.crm.inventory.exception.NoSuchInventoryRepositoryException;
 import com.alepo.se.crm.inventory.model.InventoryRepository;
 import com.alepo.se.crm.inventory.service.InventoryRepositoryLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
@@ -11,17 +12,17 @@ import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandler;
 import com.alepo.se.workflow.handler.DelegateResponse;
-
-import com.liferay.portal.kernel.util.GetterUtil;
 import com.google.gson.JsonElement;
-import com.google.gson.JsonParser;
 import com.google.gson.JsonObject;
-
-import java.util.Map;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import com.google.gson.JsonParser;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
+
+import java.util.Map;
+import java.util.regex.Pattern;
+
+import org.apache.commons.lang.StringUtils;
 
 
 public class EsimAcitivityUtil
@@ -30,28 +31,22 @@ public class EsimAcitivityUtil
     private static final Log logger = LogFactoryUtil.getLog(EsimAcitivityUtil.class);
     private static final String EID_PATTERN_REGEX = "^[0-9A-Fa-f]{32}$";
     private static final Pattern EID_HEX_PATTERN = Pattern.compile(EID_PATTERN_REGEX);
-    private static final Pattern PARAMETERS_PATTERN = Pattern.compile("([^=]+)_[Pp]arameters=([^,}]+)");
 
 
-    public static void processEsimInventoryAllocation(DelegateContext ctx)
+    public static void processEsimInventoryAllocation(DelegateContext ctx, String eidValue, String iccidValue)
     {
         try
         {
-            DelegateContext esimContext = new DelegateContext();
-            String contextData = ctx.getKeyparamMap().toString();
-            logger.debug("Processing context data: " + contextData);
-            String[] parameters = findParametersFromContext(contextData);
-            String eidValue = parameters[0];
-            String iccIDValue = parameters[1];
             validateEID(eidValue);
             logger.debug("Found EID value: " + eidValue);
-            logger.debug("Found ICCID value: " + iccIDValue);
+            logger.debug("Found ICCID value: " + iccidValue);
+            DelegateContext esimContext = new DelegateContext();
             esimContext.setOperationCode("eSimDownloadOrder");
             esimContext.setValue("EID", eidValue);
-            if (getInventoryConfiguration() && iccIDValue != null && !iccIDValue.isEmpty())
+            if (getInventoryConfiguration() && StringUtils.isNotEmpty(iccidValue))
             {
-                esimContext.setValue("ICCID", iccIDValue);
-                processLocalInventory(iccIDValue, ctx, esimContext);
+                esimContext.setValue("ICCID", iccidValue);
+                processLocalInventory(iccidValue, ctx, esimContext);
             }
             else
             {
@@ -97,50 +92,6 @@ public class EsimAcitivityUtil
     }
 
 
-    private static String[] findParametersFromContext(String contextData)
-    {
-        Matcher matcher = PARAMETERS_PATTERN.matcher(contextData);
-        String eidValue = null;
-        String iccidValue = null;
-        while (matcher.find())
-        {
-            String serviceName = matcher.group(1);
-            String paramString = matcher.group(2);
-            logger.debug("Found parameters string for service " + serviceName + ": " + paramString);
-            paramString = paramString.trim();
-            if (paramString.endsWith(","))
-            {
-                paramString = paramString.substring(0, paramString.length() - 1);
-            }
-            // Check if this parameter string contains EID
-            if (containsEID(paramString))
-            {
-                // Extract values from the relevant parameter string
-                String[] params = paramString.split(";");
-                for (String param : params)
-                {
-                    String[] keyValue = param.trim().split("=", 2);
-                    if (keyValue.length == 2)
-                    {
-                        String key = keyValue[0].trim();
-                        String value = keyValue[1].trim();
-                        if ("EID".equals(key))
-                        {
-                            eidValue = value;
-                        }
-                        else if ("ICCID".equals(key))
-                        {
-                            iccidValue = value;
-                        }
-                    }
-                }
-                break; // Found the parameter string with EID, no need to continue
-            }
-        }
-        return new String[]{eidValue, iccidValue};
-    }
-
-
     private static boolean containsEID(String paramString)
     {
         String[] params = paramString.split(";");
@@ -156,16 +107,16 @@ public class EsimAcitivityUtil
     }
 
 
-    private static void processLocalInventory(String iccIDValue, DelegateContext ctx, DelegateContext esimContext)
+    private static void processLocalInventory(String iccidValue, DelegateContext ctx, DelegateContext esimContext)
     {
         DelegateResponse downloadOrderResponse = DelegateHandler.getInstance().process(esimContext);
         if (downloadOrderResponse.getStatusCode() == 0 || downloadOrderResponse.getStatusCode() == 200)
         {
-            updateInventory(iccIDValue, ctx, esimContext);
+            updateInventory(iccidValue, ctx, esimContext);
         }
         else
         {
-            throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_ERROR_DURING_INVENTORY_ALLOCATION, iccIDValue);
+            throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_ERROR_DURING_INVENTORY_ALLOCATION, iccidValue);
         }
     }
 
@@ -200,11 +151,11 @@ public class EsimAcitivityUtil
     }
 
 
-    private static void updateInventory(String iccID, DelegateContext ctx, DelegateContext esimContext)
+    private static void updateInventory(String iccidValue, DelegateContext ctx, DelegateContext esimContext)
     {
         try
         {
-            InventoryRepository inventory = InventoryRepositoryLocalServiceUtil.getInventoryRepository(iccID);
+            InventoryRepository inventory = InventoryRepositoryLocalServiceUtil.getInventoryRepository(iccidValue);
             if (inventory != null)
             {
                 if (getInventoryConfiguration())
@@ -222,8 +173,8 @@ public class EsimAcitivityUtil
             }
             else
             {
-                logger.error("Given IccID is not in inventory");
-                throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_INVENTORY_NOT_FOUND, iccID);
+                logger.error("Given ICCID is not in inventory");
+                throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_INVENTORY_NOT_FOUND, iccidValue);
             }
         }
         catch (AlepoRollBackException e)
@@ -278,5 +229,29 @@ public class EsimAcitivityUtil
             logger.error("Error updating ICCID in context: " + e.getMessage(), e);
             throw new RuntimeException("Error updating ICCID in context: " + e.getMessage(), e);
         }
+    }
+
+
+    public static DelegateResponse processESimCancelOrder(String subscriberId, String iccid) throws NoSuchInventoryRepositoryException
+    {
+        logger.info("Processing eSimCancelOrder operation with ICCID: " + iccid);
+        InventoryRepository inventory = InventoryRepositoryLocalServiceUtil.getInventoryRepository(iccid);
+        DelegateResponse cancelOrderResponse = new DelegateResponse();
+        if (inventory != null)
+        {
+            inventory.setEsimStatus(InventoryState.AVAILABLE.getIntValue());
+            InventoryRepositoryLocalServiceUtil.updateInventoryRepository(inventory);
+            logger.info("Inventory status is updated to Available");
+            DelegateContext cancelOrderContext = new DelegateContext();
+            cancelOrderContext.setOperationCode("eSimCancelOrder");
+            cancelOrderContext.setValue("subscriberId", subscriberId);
+            cancelOrderContext.setValue("finalProfileStatusIndicator","AVAILABLE");
+            cancelOrderContext.setValue("iccid", iccid);
+            cancelOrderResponse = DelegateHandler.getInstance().process(cancelOrderContext);
+        } else {
+            logger.error("Inventory could not be found");
+            throw new NoSuchInventoryRepositoryException();
+        }
+        return cancelOrderResponse;
     }
 }
