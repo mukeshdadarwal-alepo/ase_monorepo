@@ -251,8 +251,7 @@ public final class ServiceFacade
             Map<String, String> serviceParameters = serviceRequest.getInputDataParameters();
             if (isESIMServiceToPurchase(serviceParameters))
             {
-                EsimAcitivityUtil.processEsimInventoryAllocation(ctx, serviceParameters.get(StringPoolExt.EID),
-                        serviceParameters.get(StringPoolExt.ICCID));
+                EsimAcitivityUtil.processEsimInventoryAllocation(ctx, serviceParameters);
             }
             ServicesTransactions serviceTransaction = ServicesTransactionsLocalServiceUtil.addServicesTransactions(subscriber, subscriberDetail,
                     serviceOption, serviceRequest.getInputDataParameters(), servicesTransactionIndex);
