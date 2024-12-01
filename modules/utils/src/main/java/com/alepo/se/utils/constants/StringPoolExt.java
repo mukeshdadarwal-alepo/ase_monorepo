@@ -93,4 +93,5 @@ public class StringPoolExt extends StringPool
     public static final String ESIM = "ESIM";
     public static final String EID = "EID";
     public static final String ICCID = "ICCID";
+    public static final String MSISDN = "MSISDN";
 }
