@@ -174,6 +174,13 @@ public class AffiliateAllowancesWrapper extends BaseModelWrapper<AffiliateAllowa
     }
 
 
+    /**
+     * Retrieves the name of the bank associated with the current affiliate.
+     *
+     * @return The name of the bank.
+     * @throws PortalException if a portal-related error occurs.
+     * @throws SystemException if a system-level error occurs. @AIGeneratedComment.
+     */
     @Override
     public String getBankName() throws com.liferay.portal.kernel.exception.PortalException, com.liferay.portal.kernel.exception.SystemException
     {
@@ -338,6 +345,13 @@ public class AffiliateAllowancesWrapper extends BaseModelWrapper<AffiliateAllowa
     }
 
 
+    /**
+     * Checks if the current affiliate is associated with a wallet bank.
+     *
+     * @return True if the affiliate is a wallet bank, false otherwise.
+     * @throws PortalException if a portal-related error occurs.
+     * @throws SystemException if a system-level error occurs. @AIGeneratedComment.
+     */
     @Override
     public boolean isWalletBank() throws com.liferay.portal.kernel.exception.PortalException, com.liferay.portal.kernel.exception.SystemException
     {

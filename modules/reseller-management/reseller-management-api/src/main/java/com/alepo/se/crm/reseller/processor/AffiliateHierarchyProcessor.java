@@ -430,8 +430,8 @@ public class AffiliateHierarchyProcessor extends RequestProcessorAbstract
             if (parentAffiliateIndex > 0)
             {
                 parentAffiliateHierarchy = validateParent(parentAffiliateIndex);
-                Affiliates parentAffiliates=AffiliatesLocalServiceUtil.getAffiliates(parentAffiliateIndex);
-                if(parentAffiliates.getPartnerType() == 3 && affiliate.getPartnerType() == 1)
+                Affiliates parentAffiliates = AffiliatesLocalServiceUtil.getAffiliates(parentAffiliateIndex);
+                if (parentAffiliates.getPartnerType() == 3 && affiliate.getPartnerType() == 1)
                 {
                     throw new AlepoCustomException(operation, ResellerErrorCode.KEY_INTERNAL_AFFILIATE_CANNOT_BE_CHILD_OF_EXTERNAL_AFFILIATE);
                 }

@@ -11,7 +11,6 @@
  */
 package com.alepo.se.crm.reseller.service.base;
 
-import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.reseller.model.Affiliates;
 import com.alepo.se.crm.reseller.service.AffiliatesLocalService;
 import com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil;

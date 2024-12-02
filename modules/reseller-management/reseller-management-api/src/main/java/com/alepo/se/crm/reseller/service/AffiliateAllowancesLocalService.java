@@ -233,10 +233,27 @@ public interface AffiliateAllowancesLocalService extends BaseLocalService, Persi
     public AffiliateAllowances fetchAffiliateAllowances(long bankInstanceIndex);
 
 
+    /**
+     * Fetches a single AffiliateAllowances entry based on the affiliate index and bank
+     * type index.
+     *
+     * @param affiliateIndex The index of the affiliate.
+     * @param bankTypeIndex The index of the bank type.
+     * @return The AffiliateAllowances object if found, or null if not
+     *         found. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public AffiliateAllowances fetchByAffiliateIndexAndBankTypeIndex(long affiliateIndex, long bankTypeIndex);
 
 
+    /**
+     * Retrieves a list of AffiliateAllowances for a given affiliate index.
+     *
+     * @param affiliateIndex The index of the affiliate for which allowances are to be
+     *            retrieved.
+     * @return A list of AffiliateAllowances associated with the specified affiliate
+     *         index. @AIGeneratedComment.
+     */
     public List<AffiliateAllowances> findByAffiliateIndex(long affiliateIndex);
 
 
