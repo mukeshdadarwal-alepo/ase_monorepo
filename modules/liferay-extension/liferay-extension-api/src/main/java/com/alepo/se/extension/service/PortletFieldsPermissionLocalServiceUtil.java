@@ -253,6 +253,20 @@ public class PortletFieldsPermissionLocalServiceUtil
     }
 
 
+    /**
+     * Retrieves a list of PortletFieldsPermission objects associated with a given portlet
+     * name and role name. This method is used to determine the permissions that a certain
+     * role has on the fields of a specific portlet. It queries the underlying storage for
+     * the permissions and returns them.
+     *
+     * @param portletName The name of the portlet for which permissions are being queried.
+     * @param roleName The name of the role for which permissions are being queried.
+     * @return A list of PortletFieldsPermission objects representing the permissions
+     *         found, or an empty list if no permissions are associated with the given
+     *         parameters.
+     * @throws SystemException If there is an issue accessing the data
+     *             store. @AIGeneratedComment.
+     */
     public static List<PortletFieldsPermission> getByPortletNameAndRoleName(String portletName, String roleName) throws SystemException
     {
         return getService().getByPortletNameAndRoleName(portletName, roleName);
