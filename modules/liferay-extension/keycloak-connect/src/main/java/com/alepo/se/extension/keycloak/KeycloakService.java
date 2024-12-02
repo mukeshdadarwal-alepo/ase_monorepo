@@ -3,6 +3,7 @@ package com.alepo.se.extension.keycloak;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.extension.model.SystemUserExtended;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.model.Role;
 import com.liferay.portal.kernel.model.User;
 
@@ -70,4 +71,7 @@ public interface KeycloakService
 
 
     String authenticateBearerToken(String tokenString) throws AlepoCustomException;
+
+
+    JSONObject getAuthTokenObject(String username, String password) throws AlepoCustomException;
 }

@@ -33,7 +33,14 @@ import java.security.NoSuchAlgorithmException;
 import java.security.PublicKey;
 import java.security.spec.InvalidKeySpecException;
 import java.security.spec.X509EncodedKeySpec;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Base64;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 import javax.ws.rs.core.Response;
@@ -299,8 +306,7 @@ public class KeycloakImpl implements KeycloakService
      * @param passwordReset A boolean flag indicating whether the password is temporary
      *            and needs to be reset on next login.
      * @throws PortalException If there is an error changing the password, either locally
-     *             or in Keycloak.
-     * @AIGeneratedComment.            
+     *             or in Keycloak. @AIGeneratedComment.
      */
     @Override
     public void changePassword(User userObj, String newPassword, boolean passwordReset) throws PortalException
@@ -871,6 +877,31 @@ public class KeycloakImpl implements KeycloakService
     public String directGrantAuth(String username, String password) throws AlepoCustomException
     {
         String accessToken = null;
+        JSONObject responseObj = getAuthTokenObject(username, password);
+        accessToken = responseObj.getString("access_token");
+        return accessToken;
+    }
+
+
+    /**
+     * Authenticates a user using password grant type OAuth2 flow and returns the
+     * authentication response. This method performs a direct authentication request to
+     * the authorization server using the provided credentials and returns the complete
+     * authentication response including access token and other details.
+     *
+     * @param username The user's username/email for authentication
+     * @param password The user's password for authentication
+     * @return JSONObject containing the authentication response with fields such as: -
+     *         access_token: The token used for authenticating subsequent requests -
+     *         token_type: Type of token (usually "Bearer") - expires_in: Token expiration
+     *         time in seconds - refresh_token: Token used to obtain new access tokens (if
+     *         provided)
+     * @throws AlepoCustomException if the authentication fails or if there is an error
+     *             during the process.
+     */
+    public JSONObject getAuthTokenObject(String username, String password) throws AlepoCustomException
+    {
+        JSONObject responseObj = null;
         try
         {
             String post_body = "grant_type=password&client_id=" + clientId + "&client_secret=" + clientSecret + "&username=" + username + "&password="
@@ -879,10 +910,9 @@ public class KeycloakImpl implements KeycloakService
             HttpRequest request1 = HttpRequest.newBuilder(new URI(tokenURL)).version(java.net.http.HttpClient.Version.HTTP_1_1)
                     .header("Content-Type", "application/x-www-form-urlencoded").POST(HttpRequest.BodyPublishers.ofString(post_body)).build();
             java.net.http.HttpResponse<String> response = client.send(request1, BodyHandlers.ofString());
-            System.out.println("response.statusCode : " + response.statusCode());
             if (response.statusCode() != 200)
             {
-                JSONObject responseObj = JSONFactoryUtil.createJSONObject(response.body());
+                responseObj = JSONFactoryUtil.createJSONObject(response.body());
                 if ("Account disabled".equalsIgnoreCase(responseObj.getString("error_description")))
                 {
                     throw new AlepoCustomException(BasicErrorCodes.KEY_AUTHENTICATION_FAILURE_INACTIVE_USER);
@@ -893,8 +923,7 @@ public class KeycloakImpl implements KeycloakService
             {
                 try
                 {
-                    JSONObject responseObj = JSONFactoryUtil.createJSONObject(response.body());
-                    accessToken = responseObj.getString("access_token");
+                    responseObj = JSONFactoryUtil.createJSONObject(response.body());
                 }
                 catch (JSONException e)
                 {
@@ -911,7 +940,7 @@ public class KeycloakImpl implements KeycloakService
             _log.debug("Failed to authenticate: " + e.getMessage());
             throw new AlepoCustomException(BasicErrorCodes.KEY_AUTHENTICATION_FAILURE);
         }
-        return accessToken;
+        return responseObj;
     }
 
 
