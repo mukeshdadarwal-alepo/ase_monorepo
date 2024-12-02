@@ -11,7 +11,6 @@
  */
 package com.alepo.product.ase.service.base;
 
-import com.alepo.product.ase.exception.*;
 import com.alepo.product.ase.model.FunctionalDomain;
 import com.alepo.product.ase.service.FunctionalDomainLocalService;
 import com.alepo.product.ase.service.FunctionalDomainLocalServiceUtil;
