@@ -203,7 +203,7 @@ if (hasCustomInfo || hasCustomField || hasCustomNumField) {
     var serviceHtml='<style>.note ul li, .note ol ul li {list-style: disc;}</style>'+
     							'<div class=""><table class="subscriptioninfo" style="width:100%;border-collapse: collapse;" name="subscriptionInfoTable">'+
     							'<caption class="px-5 py-4"><b>Plan : </b><p id="productName" class="productName" style="display:inline;">'+productName+'</p></caption>'+
-                                '<tr class="bg-thead"><th class="py-2"><label  class="color-white pl-5">Sr. No</label></th><th><label  class="color-white">Service</label></th><th><label class="color-white" >Service Option</label></th><th style="width:12%;"><label class="color-white">Period Fees ('+currency+')</label></th><th style="width:12%;"><label class="color-white">Setup Fees ('+currency+')'+
+                                '<tr class="bg-thead"><th class="py-2"><label  class="color-white pl-5 ml-0">Sr. No</label></th><th><label  class="color-white">Service</label></th><th><label class="color-white" >Service Option</label></th><th style="width:12%;"><label class="color-white">Period Fees ('+currency+')</label></th><th style="width:12%;"><label class="color-white">Setup Fees ('+currency+')'+
                                 '</label></th><th style="width:12%;"><label  class="color-black">Deposit Fees ('+currency+')</label></th></tr>';
 
                 var counter = 1;
@@ -246,7 +246,7 @@ if (hasCustomInfo || hasCustomField || hasCustomNumField) {
                             for (var i = 0; i < maxLength; i++) {
 
                                 if (i < setupfeeName.length) {
-                                        serviceHtml += '<tr class="b-btm"><td style="text-align: left">'+setupfeeName[i].value+'</td>';
+                                        serviceHtml += '<tr class="b-btm"><td style="text-align: left" class="pl-0">'+setupfeeName[i].value+'</td>';
                                  }
                                 if (i < actual_setupfeeAmount.length) {
                                         var actual_setupwaiveramount = document.getElementById(serviceName+"_SetupFeeWaiverAmount_"+setupfeeName[i].value)?.value ?? 0;
@@ -261,7 +261,7 @@ if (hasCustomInfo || hasCustomField || hasCustomNumField) {
                             for (var i = 0; i < maxLength; i++) {
 
                                 if (i < depositfeeName.length) {
-                                        serviceHtml += '<tr class="b-btm"><td style="text-align: left">'+depositfeeName[i].value+ '</td>';
+                                        serviceHtml += '<tr class="b-btm"><td style="text-align: left" class="pl-0">'+depositfeeName[i].value+ '</td>';
                                 }
 
                                  if (i < actual_depositfeeAmount.length) {
