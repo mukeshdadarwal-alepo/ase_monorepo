@@ -3,6 +3,10 @@ package com.alepo.se.crm.subscriber.activity.processor.esim;
 import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.utils.RestHttpClient;
+import com.alepo.se.crm.inventory.constants.InventoryErrorKeys;
+import com.alepo.se.crm.inventory.enums.InventoryState;
+import com.alepo.se.crm.inventory.model.InventoryRepository;
+import com.alepo.se.crm.inventory.service.InventoryRepositoryLocalServiceUtil;
 import com.alepo.se.crm.provisioning.exception.NoSuchProvisioningTargetsException;
 import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
 import com.alepo.se.crm.provisioning.service.ProvisioningTargetsLocalServiceUtil;
@@ -13,6 +17,7 @@ import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.json.JSON;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
@@ -129,6 +134,11 @@ public class EsimActivationProcessor extends RequestProcessorAbstract
                 // UTC with the key "timestamp"
                 jsonObject.put("timestamp", formattedTimestamp);
             }
+            else if (configParameters.equalsIgnoreCase("esimStateChange"))
+            {
+                return updateInventory(ctx);
+
+            }
             else
             {
                 response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.INVALID_ACTION);
@@ -241,5 +251,49 @@ public class EsimActivationProcessor extends RequestProcessorAbstract
         headers.put(HttpHeaders.AUTHORIZATION, "Basic " + encodedCredentials);
         headers.put(HttpHeaders.CONTENT_TYPE, "application/json");
         return headers;
+    }
+
+    /**
+     * Updates the inventory status based on the notification status received from the API.
+     *
+     * @param ctx The delegate context containing the API request data
+     * @return
+     * @throws SystemException If there's an error during inventory update
+     */
+    private DelegateResponse updateInventory(DelegateContext ctx) throws SystemException {
+        DelegateResponse response = getNewResponseObject();
+        try {
+            // Extract the notification status from the request
+            String notificationJsonStr = ctx.getStringValue("notificationPointStatus");
+            JSONObject notificationJson = JSONFactoryUtil.createJSONObject(notificationJsonStr);
+
+            // Extract status from the notification JSON
+            String notificationPointStatus = notificationJson.getString("status");
+            logger_.info("notificationPointStatus: "+notificationPointStatus);
+            if (notificationPointStatus != null) {
+                String eid = ctx.getStringValue("eid");
+                String iccid = ctx.getStringValue("iccid");
+                InventoryRepository inventory = InventoryRepositoryLocalServiceUtil.getInventoryRepository(iccid);
+                if (inventory != null) {
+                    InventoryState inventoryState = InventoryState.valueOf(notificationPointStatus.toUpperCase());
+                    inventory.setEsimStatus(inventoryState.getIntValue());
+                    InventoryRepositoryLocalServiceUtil.updateInventoryRepository(inventory);
+                    logger.info("Successfully updated inventory status for EID: " + eid +
+                            " / ICCID: " + iccid + " to status: " + notificationPointStatus);
+                    response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_SUCCESS);
+
+                } else {
+                    logger.error("No inventory found for EID: " + eid + " / ICCID: " + iccid);
+                    response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_INVENTORY_NOT_FOUND);
+                }
+            } else {
+                logger.error("No notificationPointStatus found in the request");
+                response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_INVENTORY_NOT_FOUND);
+            }
+        } catch (Exception e) {
+            logger.error("Error updating inventory: " + e.getMessage());
+            throw new SystemException("Failed to update inventory", e);
+        }
+        return response;
     }
 }
