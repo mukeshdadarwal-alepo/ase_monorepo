@@ -130,6 +130,18 @@ public interface EntityLocksLocalService extends BaseLocalService, PersistedMode
     public EntityLocks deleteEntityLocks(long lockIndex) throws PortalException;
 
 
+    /**
+     * Deletes the lock for a specific entity based on the entity name and lock index.
+     * This method is typically used when an entity no longer needs to be locked, allowing
+     * other processes to access or modify the entity.
+     *
+     * @param entityName The name of the entity for which to delete the lock.
+     * @param lockIndex The index of the lock to delete.
+     * @return The EntityLocks object that was deleted, or null if there was no lock to
+     *         delete.
+     * @throws PortalException if a portal-specific error occurs.
+     * @throws SystemException if a system-level error occurs. @AIGeneratedComment.
+     */
     public EntityLocks deleteEntityLocks(String entityName, long lockIndex) throws PortalException, SystemException;
 
 
@@ -249,6 +261,18 @@ public interface EntityLocksLocalService extends BaseLocalService, PersistedMode
     public EntityLocks getEntityLocks(long lockIndex) throws PortalException;
 
 
+    /**
+     * Retrieves the lock details for a specific entity based on the entity name and lock
+     * index. This method is used to obtain lock information in order to manage concurrent
+     * access to the entity.
+     *
+     * @param entityName The name of the entity for which to retrieve the lock details.
+     * @param lockIndex The index of the lock to retrieve.
+     * @return The EntityLocks object containing the lock details, or null if no lock is
+     *         found.
+     * @throws PortalException if a portal-specific error occurs.
+     * @throws SystemException if a system-level error occurs. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public EntityLocks getEntityLocks(String entityName, long lockIndex) throws PortalException, SystemException;
 

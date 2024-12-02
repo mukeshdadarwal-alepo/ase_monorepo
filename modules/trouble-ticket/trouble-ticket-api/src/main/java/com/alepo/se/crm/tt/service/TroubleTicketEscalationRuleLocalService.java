@@ -236,6 +236,15 @@ public interface TroubleTicketEscalationRuleLocalService extends BaseLocalServic
     public TroubleTicketEscalationRule fetchTroubleTicketEscalationRule(long troubleTicketEscalationRuleIndex);
 
 
+    /**
+     * Finds TroubleTicketEscalationRule objects by category and subcategory indices.
+     *
+     * @param categoryIndex The category index to search for escalation rules.
+     * @param subCategoryIndex The subcategory index to search for escalation rules within
+     *            the given category.
+     * @return A list of matching TroubleTicketEscalationRule
+     *         objects. @AIGeneratedComment.
+     */
     public List<TroubleTicketEscalationRule> findByEscalationRuleByCategoryAndSubCategory(long categoryIndex, long subCategoryIndex)
             throws SystemException;
 
@@ -244,26 +253,61 @@ public interface TroubleTicketEscalationRuleLocalService extends BaseLocalServic
     public ActionableDynamicQuery getActionableDynamicQuery();
 
 
+    /**
+     * Determines the appropriate escalation rules for a given trouble ticket based on its
+     * category and subcategory indices.
+     *
+     * @param ticket The TroubleTickets object for which the escalation rules need to be
+     *            determined.
+     * @param categoryIndex The category index associated with the trouble ticket.
+     * @param subCategoryIndex The subcategory index associated with the trouble ticket.
+     * @return A list of TroubleTicketEscalationRule objects that are relevant to the
+     *         ticket's category and subcategory. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public List<TroubleTicketEscalationRule> getAppropriateEscalationRuleByCategoryAndSubCategory(TroubleTickets ticket, long categoryIndex,
             long subCategoryIndex);
 
 
     /**
-     * @return Escalation rule with combination of Category & Sub category and Category &
-     *         any.
-     * @throws SystemException
+     * Retrieves a list of TroubleTicketEscalationRule objects based on the specified
+     * category and subcategory indices.
+     *
+     * @param categoryIndex The index of the category used to filter the escalation rules.
+     * @param subCategoryIndex The index of the subcategory used to further filter the
+     *            escalation rules.
+     * @return A list of TroubleTicketEscalationRule objects for the specified category
+     *         and subcategory. @AIGeneratedComment.
      */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public List<TroubleTicketEscalationRule> getEscalationRuleByCategoryAndSubCategory(long categoryIndex, long subCategoryIndex)
             throws SystemException;
 
 
+    /**
+     * Retrieves a list of TroubleTicketEscalationRule objects for a specific affiliate
+     * based on the given category and subcategory indices.
+     *
+     * @param categoryIndex The index of the category to filter the escalation rules.
+     * @param subCategoryIndex The index of the subcategory to further refine the rules.
+     * @return A list of TroubleTicketEscalationRule objects matching the specified
+     *         category and subcategory for an affiliate. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public List<TroubleTicketEscalationRule> getEscalationRuleByCategoryAndSubCategoryForAffiliate(long categoryIndex, long subCategoryIndex)
             throws SystemException;
 
 
+    /**
+     * Fetches a list of TroubleTicketEscalationRule objects for a specific department
+     * based on the provided category and subcategory indices.
+     *
+     * @param categoryIndex The index representing the category of interest.
+     * @param subCategoryIndex The index representing the subcategory within the specified
+     *            category.
+     * @return A list of TroubleTicketEscalationRule objects applicable to the department
+     *         for the given category and subcategory. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public List<TroubleTicketEscalationRule> getEscalationRuleByCategoryAndSubCategoryForDepartment(long categoryIndex, long subCategoryIndex)
             throws SystemException;

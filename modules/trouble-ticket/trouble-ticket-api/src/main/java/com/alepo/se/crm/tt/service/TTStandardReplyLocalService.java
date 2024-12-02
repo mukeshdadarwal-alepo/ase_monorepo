@@ -301,6 +301,15 @@ public interface TTStandardReplyLocalService extends BaseLocalService, Persisted
     public TTStandardReply getTTStandardReply(long ttStandardReplyIndex) throws PortalException;
 
 
+    /**
+     * Retrieves the TTStandardReply object based on the provided title.
+     *
+     * @param title The title of the TTStandardReply to retrieve.
+     * @return The TTStandardReply object corresponding to the given title, or null if not
+     *         found.
+     * @throws SystemException if a system-level error occurs during the retrieval
+     *             process. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public TTStandardReply getTTStandardReplyByTitle(String title) throws SystemException;
 

@@ -253,6 +253,13 @@ public class TroubleTicketsLocalServiceUtil
     }
 
 
+    /**
+     * Retrieves the history of a given trouble ticket.
+     *
+     * @param troubleTicket The trouble ticket object for which history is to be
+     *            retrieved.
+     * @return The history of the specified trouble ticket. @AIGeneratedComment.
+     */
     public static com.alepo.se.crm.tt.model.TroubleTicketsHistory getHistory(TroubleTickets troubleTicket)
     {
         return getService().getHistory(troubleTicket);
@@ -266,10 +273,12 @@ public class TroubleTicketsLocalServiceUtil
 
 
     /**
-     * This method return subscriber trouble ticket open count.
+     * Retrieves the count of open trouble tickets for a specific subscriber.
      *
-     * @param subscriberIndex
-     * @return
+     * @param subscriberIndex The index of the subscriber to query for open trouble
+     *            tickets.
+     * @return The number of open trouble tickets associated with the
+     *         subscriber. @AIGeneratedComment.
      */
     public static Integer getOpenTroubleTicketCountOfSubscriber(long subscriberIndex)
     {
@@ -297,12 +306,29 @@ public class TroubleTicketsLocalServiceUtil
     }
 
 
+    /**
+     * Retrieves the total count of trouble tickets for a specific subscriber regardless
+     * of status.
+     *
+     * @param subscriberIndex The index of the subscriber whose total ticket count is
+     *            being queried.
+     * @return The total count of trouble tickets for the subscriber. @AIGeneratedComment.
+     */
     public static Integer getTroubleTicketCount(long subscriberIndex)
     {
         return getService().getTroubleTicketCount(subscriberIndex);
     }
 
 
+    /**
+     * Retrieves the count of trouble tickets for a specific subscriber filtered by
+     * status.
+     *
+     * @param subscriberIndex The index of the subscriber whose tickets are being queried.
+     * @param status The status filter for counting trouble tickets.
+     * @return The count of trouble tickets matching the subscriber index and
+     *         status. @AIGeneratedComment.
+     */
     public static Integer getTroubleTicketCount(long subscriberIndex, int status)
     {
         return getService().getTroubleTicketCount(subscriberIndex, status);
@@ -361,12 +387,12 @@ public class TroubleTicketsLocalServiceUtil
 
 
     /**
-     * Updates the hierarchy type of an existing trouble ticket.
+     * Updates the hierarchy type of a given trouble ticket.
      *
-     * @param troubleTicket The {@code TroubleTickets} object containing the updated
-     *            hierarchy type information.
-     * @return The updated {@code TroubleTickets} object after the hierarchy type has been
-     *         modified.
+     * @param troubleTicket The trouble ticket object with updated hierarchy type
+     *            information.
+     * @return The updated trouble ticket object reflecting the new hierarchy
+     *         type. @AIGeneratedComment.
      */
     public static TroubleTickets updateTicketHierarchyType(TroubleTickets troubleTicket)
     {

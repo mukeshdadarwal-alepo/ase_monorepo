@@ -298,6 +298,16 @@ public class TTReplyDeptLocalServiceWrapper implements ServiceWrapper<TTReplyDep
     }
 
 
+    /**
+     * Retrieves a list of TTReplyDept entities associated with the given standard reply
+     * index.
+     *
+     * @param ttStandardReplyIndex The index of the standard reply used to filter
+     *            TTReplyDept entities.
+     * @return A list of TTReplyDept entities that match the given standard reply index.
+     * @throws SystemException if there is an error accessing the
+     *             data. @AIGeneratedComment.
+     */
     @Override
     public java.util.List<com.alepo.se.crm.tt.model.TTReplyDept> getTTReplyDeptByStandardReplyIndex(long ttStandardReplyIndex)
             throws com.liferay.portal.kernel.exception.SystemException

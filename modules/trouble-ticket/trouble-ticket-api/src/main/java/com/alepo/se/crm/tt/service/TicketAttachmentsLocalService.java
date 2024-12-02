@@ -269,6 +269,15 @@ public interface TicketAttachmentsLocalService extends BaseLocalService, Persist
     public TicketAttachments getTicketAttachments(long attachmentIndex) throws PortalException;
 
 
+    /**
+     * Retrieves a list of TicketAttachments associated with a given ticket index.
+     *
+     * @param ticketIndex The index of the ticket for which attachments are to be
+     *            retrieved.
+     * @return A list of TicketAttachments corresponding to the specified ticket index.
+     * @throws SystemException If there is an issue accessing the data
+     *             source. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public List<TicketAttachments> getTicketAttachmentsByTicketIndex(long ticketIndex) throws SystemException;
 

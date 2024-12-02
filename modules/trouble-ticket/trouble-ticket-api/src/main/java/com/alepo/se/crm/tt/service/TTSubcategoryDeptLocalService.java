@@ -233,6 +233,16 @@ public interface TTSubcategoryDeptLocalService extends BaseLocalService, Persist
     public TTSubcategoryDept fetchTTSubcategoryDept(long ttSubcategoryDeptIndex);
 
 
+    /**
+     * Retrieves a list of TTSubcategoryDept entities associated with a specific category
+     * department.
+     *
+     * @param categoryIndex The index of the category department to search for.
+     * @return A list of TTSubcategoryDept entities that belong to the specified category
+     *         department.
+     * @throws SystemException if there is an error accessing the data
+     *             source. @AIGeneratedComment.
+     */
     public List<TTSubcategoryDept> findByCategoryDepartment(long categoryIndex) throws SystemException;
 
 
@@ -260,6 +270,17 @@ public interface TTSubcategoryDeptLocalService extends BaseLocalService, Persist
     public PersistedModel getPersistedModel(Serializable primaryKeyObj) throws PortalException;
 
 
+    /**
+     * Fetches a list of TTSubcategoryDept entities based on the subcategory index
+     * provided.
+     *
+     * @param subcategoryIndex The index of the subcategory for which departments are to
+     *            be retrieved.
+     * @return A list of TTSubcategoryDept entities related to the given subcategory
+     *         index.
+     * @throws SystemException if there is a problem with the data access
+     *             layer. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public List<TTSubcategoryDept> getSubcategoryDept(long subcategoryIndex) throws SystemException;
 

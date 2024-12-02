@@ -252,6 +252,15 @@ public class AppliedEscalationRuleLocalServiceWrapper implements AppliedEscalati
     }
 
 
+    /**
+     * Finds all applied escalation rules associated with a specific trouble ticket.
+     *
+     * @param troubleTicketIndex The index of the trouble ticket whose escalation rules
+     *            are to be retrieved.
+     * @return A list of AppliedEscalationRule objects associated with the trouble ticket.
+     * @throws SystemException If there is a system-level error during the retrieval
+     *             process. @AIGeneratedComment.
+     */
     @Override
     public java.util.List<com.alepo.se.crm.tt.model.AppliedEscalationRule> findByTroubleTicket(long troubleTicketIndex)
             throws com.liferay.portal.kernel.exception.SystemException
@@ -283,6 +292,14 @@ public class AppliedEscalationRuleLocalServiceWrapper implements AppliedEscalati
     }
 
 
+    /**
+     * Retrieves the count of applied escalation rules for a given trouble ticket.
+     *
+     * @param troubleTicketIndex The index of the trouble ticket for which to count the
+     *            applied escalation rules.
+     * @return The number of applied escalation rules associated with the trouble
+     *         ticket. @AIGeneratedComment.
+     */
     @Override
     public int getAppliedEscalationRuleCount(long troubleTicketIndex)
     {

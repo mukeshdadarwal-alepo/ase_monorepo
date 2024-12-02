@@ -266,6 +266,16 @@ public interface TTReplyDeptLocalService extends BaseLocalService, PersistedMode
     public TTReplyDept getTTReplyDept(long ttReplyDeptIndex) throws PortalException;
 
 
+    /**
+     * Retrieves a list of TTReplyDept entities associated with the given standard reply
+     * index.
+     *
+     * @param ttStandardReplyIndex The index of the standard reply used to filter
+     *            TTReplyDept entities.
+     * @return A list of TTReplyDept entities that match the given standard reply index.
+     * @throws SystemException if there is an error accessing the
+     *             data. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public List<TTReplyDept> getTTReplyDeptByStandardReplyIndex(long ttStandardReplyIndex) throws SystemException;
 
