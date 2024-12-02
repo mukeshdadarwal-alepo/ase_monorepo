@@ -70,13 +70,14 @@ public class BankTypesModelImpl extends BaseModelImpl<BankTypes> implements Bank
      * model instance should use the <code>BankTypes</code> interface instead.
      */
     public static final String TABLE_NAME = "banktypes";
-    public static final Object[][] TABLE_COLUMNS = {{"bankTypeIndex", Types.BIGINT}, {"bankName", Types.VARCHAR}, {"bankDescription", Types.VARCHAR},
-            {"bankCategory", Types.INTEGER}, {"ServiceUnitType", Types.VARCHAR}, {"isActive", Types.INTEGER}, {"isSharedBank", Types.BOOLEAN},
-            {"creditLimitTokenLabel", Types.VARCHAR}, {"usageMonitorKey", Types.VARCHAR}, {"GLCodeForOverageUsage", Types.INTEGER},
-            {"IsExternalBank", Types.INTEGER}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"bankTypeIndex", Types.BIGINT}, {"bankName", Types.VARCHAR},
+            {"bankDescription", Types.VARCHAR}, {"bankCategory", Types.INTEGER}, {"ServiceUnitType", Types.VARCHAR}, {"isActive", Types.INTEGER},
+            {"isSharedBank", Types.BOOLEAN}, {"creditLimitTokenLabel", Types.VARCHAR}, {"usageMonitorKey", Types.VARCHAR},
+            {"GLCodeForOverageUsage", Types.INTEGER}, {"IsExternalBank", Types.INTEGER}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("bankTypeIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("bankName", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("bankDescription", Types.VARCHAR);
@@ -89,7 +90,7 @@ public class BankTypesModelImpl extends BaseModelImpl<BankTypes> implements Bank
         TABLE_COLUMNS_MAP.put("GLCodeForOverageUsage", Types.INTEGER);
         TABLE_COLUMNS_MAP.put("IsExternalBank", Types.INTEGER);
     }
-    public static final String TABLE_SQL_CREATE = "create table banktypes (bankTypeIndex LONG not null primary key,bankName VARCHAR(75) null,bankDescription VARCHAR(75) null,bankCategory INTEGER,ServiceUnitType VARCHAR(75) null,isActive INTEGER,isSharedBank BOOLEAN,creditLimitTokenLabel VARCHAR(75) null,usageMonitorKey VARCHAR(75) null,GLCodeForOverageUsage INTEGER,IsExternalBank INTEGER)";
+    public static final String TABLE_SQL_CREATE = "create table banktypes (companyId LONG,bankTypeIndex LONG not null primary key,bankName VARCHAR(75) null,bankDescription VARCHAR(75) null,bankCategory INTEGER,ServiceUnitType VARCHAR(75) null,isActive INTEGER,isSharedBank BOOLEAN,creditLimitTokenLabel VARCHAR(75) null,usageMonitorKey VARCHAR(75) null,GLCodeForOverageUsage INTEGER,IsExternalBank INTEGER)";
     public static final String TABLE_SQL_DROP = "drop table banktypes";
     public static final String ORDER_BY_JPQL = " ORDER BY bankTypes.bankTypeIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY banktypes.bankTypeIndex ASC";
@@ -115,7 +116,12 @@ public class BankTypesModelImpl extends BaseModelImpl<BankTypes> implements Bank
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long ISACTIVE_COLUMN_BITMASK = 8L;
+    public static final long COMPANYID_COLUMN_BITMASK = 8L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long ISACTIVE_COLUMN_BITMASK = 16L;
 
 
     /**
@@ -151,6 +157,7 @@ public class BankTypesModelImpl extends BaseModelImpl<BankTypes> implements Bank
             return null;
         }
         BankTypes model = new BankTypesImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setBankTypeIndex(soapModel.getBankTypeIndex());
         model.setBankName(soapModel.getBankName());
         model.setBankDescription(soapModel.getBankDescription());
@@ -308,6 +315,8 @@ public class BankTypesModelImpl extends BaseModelImpl<BankTypes> implements Bank
     {
         Map<String, Function<BankTypes, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<BankTypes, Object>>();
         Map<String, BiConsumer<BankTypes, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<BankTypes, ?>>();
+        attributeGetterFunctions.put("companyId", BankTypes::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<BankTypes, Long>) BankTypes::setCompanyId);
         attributeGetterFunctions.put("bankTypeIndex", BankTypes::getBankTypeIndex);
         attributeSetterBiConsumers.put("bankTypeIndex", (BiConsumer<BankTypes, Long>) BankTypes::setBankTypeIndex);
         attributeGetterFunctions.put("bankName", BankTypes::getBankName);
@@ -332,6 +341,36 @@ public class BankTypesModelImpl extends BaseModelImpl<BankTypes> implements Bank
         attributeSetterBiConsumers.put("isExternalBank", (BiConsumer<BankTypes, Integer>) BankTypes::setIsExternalBank);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -648,7 +687,7 @@ public class BankTypesModelImpl extends BaseModelImpl<BankTypes> implements Bank
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, BankTypes.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), BankTypes.class.getName(), getPrimaryKey());
     }
 
 
@@ -676,6 +715,7 @@ public class BankTypesModelImpl extends BaseModelImpl<BankTypes> implements Bank
     public Object clone()
     {
         BankTypesImpl bankTypesImpl = new BankTypesImpl();
+        bankTypesImpl.setCompanyId(getCompanyId());
         bankTypesImpl.setBankTypeIndex(getBankTypeIndex());
         bankTypesImpl.setBankName(getBankName());
         bankTypesImpl.setBankDescription(getBankDescription());
@@ -776,6 +816,7 @@ public class BankTypesModelImpl extends BaseModelImpl<BankTypes> implements Bank
     public CacheModel<BankTypes> toCacheModel()
     {
         BankTypesCacheModel bankTypesCacheModel = new BankTypesCacheModel();
+        bankTypesCacheModel.companyId = getCompanyId();
         bankTypesCacheModel.bankTypeIndex = getBankTypeIndex();
         bankTypesCacheModel.bankName = getBankName();
         String bankName = bankTypesCacheModel.bankName;
@@ -868,6 +909,7 @@ public class BankTypesModelImpl extends BaseModelImpl<BankTypes> implements Bank
         private static final Function<InvocationHandler, BankTypes> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _bankTypeIndex;
     private String _bankName;
     private String _bankDescription;
@@ -910,6 +952,7 @@ public class BankTypesModelImpl extends BaseModelImpl<BankTypes> implements Bank
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("bankTypeIndex", _bankTypeIndex);
         _columnOriginalValues.put("bankName", _bankName);
         _columnOriginalValues.put("bankDescription", _bankDescription);
@@ -944,17 +987,18 @@ public class BankTypesModelImpl extends BaseModelImpl<BankTypes> implements Bank
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("bankTypeIndex", 1L);
-        columnBitmasks.put("bankName", 2L);
-        columnBitmasks.put("bankDescription", 4L);
-        columnBitmasks.put("bankCategory", 8L);
-        columnBitmasks.put("ServiceUnitType", 16L);
-        columnBitmasks.put("isActive", 32L);
-        columnBitmasks.put("isSharedBank", 64L);
-        columnBitmasks.put("creditLimitTokenLabel", 128L);
-        columnBitmasks.put("usageMonitorKey", 256L);
-        columnBitmasks.put("GLCodeForOverageUsage", 512L);
-        columnBitmasks.put("IsExternalBank", 1024L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("bankTypeIndex", 2L);
+        columnBitmasks.put("bankName", 4L);
+        columnBitmasks.put("bankDescription", 8L);
+        columnBitmasks.put("bankCategory", 16L);
+        columnBitmasks.put("ServiceUnitType", 32L);
+        columnBitmasks.put("isActive", 64L);
+        columnBitmasks.put("isSharedBank", 128L);
+        columnBitmasks.put("creditLimitTokenLabel", 256L);
+        columnBitmasks.put("usageMonitorKey", 512L);
+        columnBitmasks.put("GLCodeForOverageUsage", 1024L);
+        columnBitmasks.put("IsExternalBank", 2048L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

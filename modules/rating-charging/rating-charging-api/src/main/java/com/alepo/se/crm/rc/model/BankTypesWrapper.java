@@ -40,6 +40,7 @@ public class BankTypesWrapper extends BaseModelWrapper<BankTypes> implements Ban
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("bankTypeIndex", getBankTypeIndex());
         attributes.put("bankName", getBankName());
         attributes.put("bankDescription", getBankDescription());
@@ -58,6 +59,11 @@ public class BankTypesWrapper extends BaseModelWrapper<BankTypes> implements Ban
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long bankTypeIndex = (Long) attributes.get("bankTypeIndex");
         if (bankTypeIndex != null)
         {
@@ -161,6 +167,18 @@ public class BankTypesWrapper extends BaseModelWrapper<BankTypes> implements Ban
     public long getBankTypeIndex()
     {
         return model.getBankTypeIndex();
+    }
+
+
+    /**
+     * Returns the company ID of this bank types.
+     *
+     * @return the company ID of this bank types
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -366,6 +384,18 @@ public class BankTypesWrapper extends BaseModelWrapper<BankTypes> implements Ban
     public void setBankTypeIndex(long bankTypeIndex)
     {
         model.setBankTypeIndex(bankTypeIndex);
+    }
+
+
+    /**
+     * Sets the company ID of this bank types.
+     *
+     * @param companyId the company ID of this bank types
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

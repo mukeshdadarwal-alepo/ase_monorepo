@@ -28,6 +28,7 @@ public class BankTypesTable extends BaseTable<BankTypesTable>
 {
 
     public static final BankTypesTable INSTANCE = new BankTypesTable();
+    public final Column<BankTypesTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<BankTypesTable, Long> bankTypeIndex = createColumn("bankTypeIndex", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<BankTypesTable, String> bankName = createColumn("bankName", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
     public final Column<BankTypesTable, String> bankDescription = createColumn("bankDescription", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);

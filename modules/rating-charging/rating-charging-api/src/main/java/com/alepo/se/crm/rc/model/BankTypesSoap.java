@@ -32,6 +32,7 @@ public class BankTypesSoap implements Serializable
     public static BankTypesSoap toSoapModel(BankTypes model)
     {
         BankTypesSoap soapModel = new BankTypesSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setBankTypeIndex(model.getBankTypeIndex());
         soapModel.setBankName(model.getBankName());
         soapModel.setBankDescription(model.getBankDescription());
@@ -102,6 +103,18 @@ public class BankTypesSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setBankTypeIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -242,6 +255,7 @@ public class BankTypesSoap implements Serializable
         _isExternalBank = isExternalBank;
     }
 
+    private long _companyId;
     private long _bankTypeIndex;
     private String _bankName;
     private String _bankDescription;

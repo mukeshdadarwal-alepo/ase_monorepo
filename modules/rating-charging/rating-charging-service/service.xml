@@ -284,30 +284,41 @@
 		<column name="valueInputControl" type="int" />
 	</entity>
 	<entity name="BankTypes" table="banktypes" local-service="true" cache-enabled="true">
-		<column name="bankTypeIndex" type="long" primary="true" />
-		<column name="bankName" type="String" />
-		<column name="bankDescription" type="String" />
-		<column name="bankCategory" type="int" />
-		<column name="serviceUnitType" type="String" db-name="ServiceUnitType" />
-		<column name="isActive" type="int" />
-		<column name="isSharedBank" type="boolean" />
-		<column name="creditLimitTokenLabel" type="String"
-			convert-null="false" />
-		<column name="usageMonitorKey" type="String" />
-		<column name="glCodeForOverageUsage" type="int"
-			db-name="GLCodeForOverageUsage" />
-		<column name="isExternalBank" type="int" db-name="IsExternalBank" />
-		<finder return-type="bankCategory" name="BankCategory">
-			<finder-column name="bankTypeIndex" />
-		</finder>
-		<finder return-type="BankTypes" name="BankName">
-			<finder-column name="bankName" />
-		</finder>
-		<finder return-type="Collection" name="Status">
-			<finder-column name="isActive" />
-		</finder>
-		<finder return-type="Collection" name="BankTypesByCategory">
-			<finder-column name="bankCategory" />
-		</finder>
-	</entity>
+        <!-- Add companyId as the first column after primary key -->
+        <column name="companyId" type="long"/>
+        <column name="bankTypeIndex" type="long" primary="true" />
+        <column name="bankName" type="String" />
+        <column name="bankDescription" type="String" />
+        <column name="bankCategory" type="int" />
+        <column name="serviceUnitType" type="String" db-name="ServiceUnitType" />
+        <column name="isActive" type="int" />
+        <column name="isSharedBank" type="boolean" />
+        <column name="creditLimitTokenLabel" type="String" convert-null="false" />
+        <column name="usageMonitorKey" type="String" />
+        <column name="glCodeForOverageUsage" type="int" db-name="GLCodeForOverageUsage" />
+        <column name="isExternalBank" type="int" db-name="IsExternalBank" />
+        
+        <!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
+        
+        <!-- Existing finders -->
+        <finder return-type="bankCategory" name="BankCategory">
+            <finder-column name="bankTypeIndex" />
+            <finder-column name="companyId" />
+        </finder>
+        <finder return-type="BankTypes" name="BankName">
+            <finder-column name="bankName" />
+            <finder-column name="companyId" />
+        </finder>
+        <finder return-type="Collection" name="Status">
+            <finder-column name="isActive" />
+            <finder-column name="companyId" />
+        </finder>
+        <finder return-type="Collection" name="BankTypesByCategory">
+            <finder-column name="bankCategory" />
+            <finder-column name="companyId" />
+        </finder>
+    </entity>
 </service-builder>

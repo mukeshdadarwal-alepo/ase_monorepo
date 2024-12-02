@@ -137,153 +137,19 @@ public class BankTypesUtil
 
 
     /**
-     * Returns the bank types where bankTypeIndex = &#63; or throws a
-     * <code>NoSuchBankTypesException</code> if it could not be found.
+     * Returns all the bank typeses where companyId = &#63;.
      *
-     * @param bankTypeIndex the bank type index
-     * @return the matching bank types
-     * @throws NoSuchBankTypesException if a matching bank types could not be found
-     */
-    public static BankTypes findByBankCategory(long bankTypeIndex) throws com.alepo.se.crm.rc.exception.NoSuchBankTypesException
-    {
-        return getPersistence().findByBankCategory(bankTypeIndex);
-    }
-
-
-    /**
-     * Returns the bank types where bankTypeIndex = &#63; or returns <code>null</code> if
-     * it could not be found. Uses the finder cache.
-     *
-     * @param bankTypeIndex the bank type index
-     * @return the matching bank types, or <code>null</code> if a matching bank types
-     *         could not be found
-     */
-    public static BankTypes fetchByBankCategory(long bankTypeIndex)
-    {
-        return getPersistence().fetchByBankCategory(bankTypeIndex);
-    }
-
-
-    /**
-     * Returns the bank types where bankTypeIndex = &#63; or returns <code>null</code> if
-     * it could not be found, optionally using the finder cache.
-     *
-     * @param bankTypeIndex the bank type index
-     * @param useFinderCache whether to use the finder cache
-     * @return the matching bank types, or <code>null</code> if a matching bank types
-     *         could not be found
-     */
-    public static BankTypes fetchByBankCategory(long bankTypeIndex, boolean useFinderCache)
-    {
-        return getPersistence().fetchByBankCategory(bankTypeIndex, useFinderCache);
-    }
-
-
-    /**
-     * Removes the bank types where bankTypeIndex = &#63; from the database.
-     *
-     * @param bankTypeIndex the bank type index
-     * @return the bank types that was removed
-     */
-    public static BankTypes removeByBankCategory(long bankTypeIndex) throws com.alepo.se.crm.rc.exception.NoSuchBankTypesException
-    {
-        return getPersistence().removeByBankCategory(bankTypeIndex);
-    }
-
-
-    /**
-     * Returns the number of bank typeses where bankTypeIndex = &#63;.
-     *
-     * @param bankTypeIndex the bank type index
-     * @return the number of matching bank typeses
-     */
-    public static int countByBankCategory(long bankTypeIndex)
-    {
-        return getPersistence().countByBankCategory(bankTypeIndex);
-    }
-
-
-    /**
-     * Returns the bank types where bankName = &#63; or throws a
-     * <code>NoSuchBankTypesException</code> if it could not be found.
-     *
-     * @param bankName the bank name
-     * @return the matching bank types
-     * @throws NoSuchBankTypesException if a matching bank types could not be found
-     */
-    public static BankTypes findByBankName(String bankName) throws com.alepo.se.crm.rc.exception.NoSuchBankTypesException
-    {
-        return getPersistence().findByBankName(bankName);
-    }
-
-
-    /**
-     * Returns the bank types where bankName = &#63; or returns <code>null</code> if it
-     * could not be found. Uses the finder cache.
-     *
-     * @param bankName the bank name
-     * @return the matching bank types, or <code>null</code> if a matching bank types
-     *         could not be found
-     */
-    public static BankTypes fetchByBankName(String bankName)
-    {
-        return getPersistence().fetchByBankName(bankName);
-    }
-
-
-    /**
-     * Returns the bank types where bankName = &#63; or returns <code>null</code> if it
-     * could not be found, optionally using the finder cache.
-     *
-     * @param bankName the bank name
-     * @param useFinderCache whether to use the finder cache
-     * @return the matching bank types, or <code>null</code> if a matching bank types
-     *         could not be found
-     */
-    public static BankTypes fetchByBankName(String bankName, boolean useFinderCache)
-    {
-        return getPersistence().fetchByBankName(bankName, useFinderCache);
-    }
-
-
-    /**
-     * Removes the bank types where bankName = &#63; from the database.
-     *
-     * @param bankName the bank name
-     * @return the bank types that was removed
-     */
-    public static BankTypes removeByBankName(String bankName) throws com.alepo.se.crm.rc.exception.NoSuchBankTypesException
-    {
-        return getPersistence().removeByBankName(bankName);
-    }
-
-
-    /**
-     * Returns the number of bank typeses where bankName = &#63;.
-     *
-     * @param bankName the bank name
-     * @return the number of matching bank typeses
-     */
-    public static int countByBankName(String bankName)
-    {
-        return getPersistence().countByBankName(bankName);
-    }
-
-
-    /**
-     * Returns all the bank typeses where isActive = &#63;.
-     *
-     * @param isActive the is active
+     * @param companyId the company ID
      * @return the matching bank typeses
      */
-    public static List<BankTypes> findByStatus(int isActive)
+    public static List<BankTypes> findByCompanyId(long companyId)
     {
-        return getPersistence().findByStatus(isActive);
+        return getPersistence().findByCompanyId(companyId);
     }
 
 
     /**
-     * Returns a range of all the bank typeses where isActive = &#63;.
+     * Returns a range of all the bank typeses where companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -296,19 +162,19 @@ public class BankTypesUtil
      * include the default ORDER BY logic from <code>BankTypesModelImpl</code>.
      * </p>
      *
-     * @param isActive the is active
+     * @param companyId the company ID
      * @param start the lower bound of the range of bank typeses
      * @param end the upper bound of the range of bank typeses (not inclusive)
      * @return the range of matching bank typeses
      */
-    public static List<BankTypes> findByStatus(int isActive, int start, int end)
+    public static List<BankTypes> findByCompanyId(long companyId, int start, int end)
     {
-        return getPersistence().findByStatus(isActive, start, end);
+        return getPersistence().findByCompanyId(companyId, start, end);
     }
 
 
     /**
-     * Returns an ordered range of all the bank typeses where isActive = &#63;.
+     * Returns an ordered range of all the bank typeses where companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -321,21 +187,21 @@ public class BankTypesUtil
      * include the default ORDER BY logic from <code>BankTypesModelImpl</code>.
      * </p>
      *
-     * @param isActive the is active
+     * @param companyId the company ID
      * @param start the lower bound of the range of bank typeses
      * @param end the upper bound of the range of bank typeses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching bank typeses
      */
-    public static List<BankTypes> findByStatus(int isActive, int start, int end, OrderByComparator<BankTypes> orderByComparator)
+    public static List<BankTypes> findByCompanyId(long companyId, int start, int end, OrderByComparator<BankTypes> orderByComparator)
     {
-        return getPersistence().findByStatus(isActive, start, end, orderByComparator);
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
     }
 
 
     /**
-     * Returns an ordered range of all the bank typeses where isActive = &#63;.
+     * Returns an ordered range of all the bank typeses where companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -348,7 +214,7 @@ public class BankTypesUtil
      * include the default ORDER BY logic from <code>BankTypesModelImpl</code>.
      * </p>
      *
-     * @param isActive the is active
+     * @param companyId the company ID
      * @param start the lower bound of the range of bank typeses
      * @param end the upper bound of the range of bank typeses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -356,131 +222,280 @@ public class BankTypesUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching bank typeses
      */
-    public static List<BankTypes> findByStatus(int isActive, int start, int end, OrderByComparator<BankTypes> orderByComparator,
+    public static List<BankTypes> findByCompanyId(long companyId, int start, int end, OrderByComparator<BankTypes> orderByComparator,
             boolean useFinderCache)
     {
-        return getPersistence().findByStatus(isActive, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
-     * Returns the first bank types in the ordered set where isActive = &#63;.
+     * Returns the first bank types in the ordered set where companyId = &#63;.
      *
-     * @param isActive the is active
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching bank types
      * @throws NoSuchBankTypesException if a matching bank types could not be found
      */
-    public static BankTypes findByStatus_First(int isActive, OrderByComparator<BankTypes> orderByComparator)
+    public static BankTypes findByCompanyId_First(long companyId, OrderByComparator<BankTypes> orderByComparator)
             throws com.alepo.se.crm.rc.exception.NoSuchBankTypesException
     {
-        return getPersistence().findByStatus_First(isActive, orderByComparator);
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the first bank types in the ordered set where isActive = &#63;.
+     * Returns the first bank types in the ordered set where companyId = &#63;.
      *
-     * @param isActive the is active
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching bank types, or <code>null</code> if a matching bank
      *         types could not be found
      */
-    public static BankTypes fetchByStatus_First(int isActive, OrderByComparator<BankTypes> orderByComparator)
+    public static BankTypes fetchByCompanyId_First(long companyId, OrderByComparator<BankTypes> orderByComparator)
     {
-        return getPersistence().fetchByStatus_First(isActive, orderByComparator);
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last bank types in the ordered set where isActive = &#63;.
+     * Returns the last bank types in the ordered set where companyId = &#63;.
      *
-     * @param isActive the is active
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching bank types
      * @throws NoSuchBankTypesException if a matching bank types could not be found
      */
-    public static BankTypes findByStatus_Last(int isActive, OrderByComparator<BankTypes> orderByComparator)
+    public static BankTypes findByCompanyId_Last(long companyId, OrderByComparator<BankTypes> orderByComparator)
             throws com.alepo.se.crm.rc.exception.NoSuchBankTypesException
     {
-        return getPersistence().findByStatus_Last(isActive, orderByComparator);
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last bank types in the ordered set where isActive = &#63;.
+     * Returns the last bank types in the ordered set where companyId = &#63;.
      *
-     * @param isActive the is active
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching bank types, or <code>null</code> if a matching bank types
      *         could not be found
      */
-    public static BankTypes fetchByStatus_Last(int isActive, OrderByComparator<BankTypes> orderByComparator)
+    public static BankTypes fetchByCompanyId_Last(long companyId, OrderByComparator<BankTypes> orderByComparator)
     {
-        return getPersistence().fetchByStatus_Last(isActive, orderByComparator);
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
     }
 
 
     /**
      * Returns the bank typeses before and after the current bank types in the ordered set
-     * where isActive = &#63;.
+     * where companyId = &#63;.
      *
      * @param bankTypeIndex the primary key of the current bank types
-     * @param isActive the is active
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next bank types
      * @throws NoSuchBankTypesException if a bank types with the primary key could not be
      *             found
      */
-    public static BankTypes[] findByStatus_PrevAndNext(long bankTypeIndex, int isActive, OrderByComparator<BankTypes> orderByComparator)
+    public static BankTypes[] findByCompanyId_PrevAndNext(long bankTypeIndex, long companyId, OrderByComparator<BankTypes> orderByComparator)
             throws com.alepo.se.crm.rc.exception.NoSuchBankTypesException
     {
-        return getPersistence().findByStatus_PrevAndNext(bankTypeIndex, isActive, orderByComparator);
+        return getPersistence().findByCompanyId_PrevAndNext(bankTypeIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Removes all the bank typeses where isActive = &#63; from the database.
+     * Removes all the bank typeses where companyId = &#63; from the database.
      *
-     * @param isActive the is active
+     * @param companyId the company ID
      */
-    public static void removeByStatus(int isActive)
+    public static void removeByCompanyId(long companyId)
     {
-        getPersistence().removeByStatus(isActive);
+        getPersistence().removeByCompanyId(companyId);
     }
 
 
     /**
-     * Returns the number of bank typeses where isActive = &#63;.
+     * Returns the number of bank typeses where companyId = &#63;.
      *
-     * @param isActive the is active
+     * @param companyId the company ID
      * @return the number of matching bank typeses
      */
-    public static int countByStatus(int isActive)
+    public static int countByCompanyId(long companyId)
     {
-        return getPersistence().countByStatus(isActive);
+        return getPersistence().countByCompanyId(companyId);
     }
 
 
     /**
-     * Returns all the bank typeses where bankCategory = &#63;.
+     * Returns the bank types where bankTypeIndex = &#63; and companyId = &#63; or throws
+     * a <code>NoSuchBankTypesException</code> if it could not be found.
      *
-     * @param bankCategory the bank category
+     * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
+     * @return the matching bank types
+     * @throws NoSuchBankTypesException if a matching bank types could not be found
+     */
+    public static BankTypes findByBankCategory(long bankTypeIndex, long companyId) throws com.alepo.se.crm.rc.exception.NoSuchBankTypesException
+    {
+        return getPersistence().findByBankCategory(bankTypeIndex, companyId);
+    }
+
+
+    /**
+     * Returns the bank types where bankTypeIndex = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found. Uses the finder cache.
+     *
+     * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
+     * @return the matching bank types, or <code>null</code> if a matching bank types
+     *         could not be found
+     */
+    public static BankTypes fetchByBankCategory(long bankTypeIndex, long companyId)
+    {
+        return getPersistence().fetchByBankCategory(bankTypeIndex, companyId);
+    }
+
+
+    /**
+     * Returns the bank types where bankTypeIndex = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found, optionally using the finder cache.
+     *
+     * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
+     * @param useFinderCache whether to use the finder cache
+     * @return the matching bank types, or <code>null</code> if a matching bank types
+     *         could not be found
+     */
+    public static BankTypes fetchByBankCategory(long bankTypeIndex, long companyId, boolean useFinderCache)
+    {
+        return getPersistence().fetchByBankCategory(bankTypeIndex, companyId, useFinderCache);
+    }
+
+
+    /**
+     * Removes the bank types where bankTypeIndex = &#63; and companyId = &#63; from the
+     * database.
+     *
+     * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
+     * @return the bank types that was removed
+     */
+    public static BankTypes removeByBankCategory(long bankTypeIndex, long companyId) throws com.alepo.se.crm.rc.exception.NoSuchBankTypesException
+    {
+        return getPersistence().removeByBankCategory(bankTypeIndex, companyId);
+    }
+
+
+    /**
+     * Returns the number of bank typeses where bankTypeIndex = &#63; and companyId =
+     * &#63;.
+     *
+     * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
+     * @return the number of matching bank typeses
+     */
+    public static int countByBankCategory(long bankTypeIndex, long companyId)
+    {
+        return getPersistence().countByBankCategory(bankTypeIndex, companyId);
+    }
+
+
+    /**
+     * Returns the bank types where bankName = &#63; and companyId = &#63; or throws a
+     * <code>NoSuchBankTypesException</code> if it could not be found.
+     *
+     * @param bankName the bank name
+     * @param companyId the company ID
+     * @return the matching bank types
+     * @throws NoSuchBankTypesException if a matching bank types could not be found
+     */
+    public static BankTypes findByBankName(String bankName, long companyId) throws com.alepo.se.crm.rc.exception.NoSuchBankTypesException
+    {
+        return getPersistence().findByBankName(bankName, companyId);
+    }
+
+
+    /**
+     * Returns the bank types where bankName = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found. Uses the finder cache.
+     *
+     * @param bankName the bank name
+     * @param companyId the company ID
+     * @return the matching bank types, or <code>null</code> if a matching bank types
+     *         could not be found
+     */
+    public static BankTypes fetchByBankName(String bankName, long companyId)
+    {
+        return getPersistence().fetchByBankName(bankName, companyId);
+    }
+
+
+    /**
+     * Returns the bank types where bankName = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found, optionally using the finder cache.
+     *
+     * @param bankName the bank name
+     * @param companyId the company ID
+     * @param useFinderCache whether to use the finder cache
+     * @return the matching bank types, or <code>null</code> if a matching bank types
+     *         could not be found
+     */
+    public static BankTypes fetchByBankName(String bankName, long companyId, boolean useFinderCache)
+    {
+        return getPersistence().fetchByBankName(bankName, companyId, useFinderCache);
+    }
+
+
+    /**
+     * Removes the bank types where bankName = &#63; and companyId = &#63; from the
+     * database.
+     *
+     * @param bankName the bank name
+     * @param companyId the company ID
+     * @return the bank types that was removed
+     */
+    public static BankTypes removeByBankName(String bankName, long companyId) throws com.alepo.se.crm.rc.exception.NoSuchBankTypesException
+    {
+        return getPersistence().removeByBankName(bankName, companyId);
+    }
+
+
+    /**
+     * Returns the number of bank typeses where bankName = &#63; and companyId = &#63;.
+     *
+     * @param bankName the bank name
+     * @param companyId the company ID
+     * @return the number of matching bank typeses
+     */
+    public static int countByBankName(String bankName, long companyId)
+    {
+        return getPersistence().countByBankName(bankName, companyId);
+    }
+
+
+    /**
+     * Returns all the bank typeses where isActive = &#63; and companyId = &#63;.
+     *
+     * @param isActive the is active
+     * @param companyId the company ID
      * @return the matching bank typeses
      */
-    public static List<BankTypes> findByBankTypesByCategory(int bankCategory)
+    public static List<BankTypes> findByStatus(int isActive, long companyId)
     {
-        return getPersistence().findByBankTypesByCategory(bankCategory);
+        return getPersistence().findByStatus(isActive, companyId);
     }
 
 
     /**
-     * Returns a range of all the bank typeses where bankCategory = &#63;.
+     * Returns a range of all the bank typeses where isActive = &#63; and companyId =
+     * &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -493,19 +508,21 @@ public class BankTypesUtil
      * include the default ORDER BY logic from <code>BankTypesModelImpl</code>.
      * </p>
      *
-     * @param bankCategory the bank category
+     * @param isActive the is active
+     * @param companyId the company ID
      * @param start the lower bound of the range of bank typeses
      * @param end the upper bound of the range of bank typeses (not inclusive)
      * @return the range of matching bank typeses
      */
-    public static List<BankTypes> findByBankTypesByCategory(int bankCategory, int start, int end)
+    public static List<BankTypes> findByStatus(int isActive, long companyId, int start, int end)
     {
-        return getPersistence().findByBankTypesByCategory(bankCategory, start, end);
+        return getPersistence().findByStatus(isActive, companyId, start, end);
     }
 
 
     /**
-     * Returns an ordered range of all the bank typeses where bankCategory = &#63;.
+     * Returns an ordered range of all the bank typeses where isActive = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -518,21 +535,23 @@ public class BankTypesUtil
      * include the default ORDER BY logic from <code>BankTypesModelImpl</code>.
      * </p>
      *
-     * @param bankCategory the bank category
+     * @param isActive the is active
+     * @param companyId the company ID
      * @param start the lower bound of the range of bank typeses
      * @param end the upper bound of the range of bank typeses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching bank typeses
      */
-    public static List<BankTypes> findByBankTypesByCategory(int bankCategory, int start, int end, OrderByComparator<BankTypes> orderByComparator)
+    public static List<BankTypes> findByStatus(int isActive, long companyId, int start, int end, OrderByComparator<BankTypes> orderByComparator)
     {
-        return getPersistence().findByBankTypesByCategory(bankCategory, start, end, orderByComparator);
+        return getPersistence().findByStatus(isActive, companyId, start, end, orderByComparator);
     }
 
 
     /**
-     * Returns an ordered range of all the bank typeses where bankCategory = &#63;.
+     * Returns an ordered range of all the bank typeses where isActive = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -545,7 +564,8 @@ public class BankTypesUtil
      * include the default ORDER BY logic from <code>BankTypesModelImpl</code>.
      * </p>
      *
-     * @param bankCategory the bank category
+     * @param isActive the is active
+     * @param companyId the company ID
      * @param start the lower bound of the range of bank typeses
      * @param end the upper bound of the range of bank typeses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -553,114 +573,344 @@ public class BankTypesUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching bank typeses
      */
-    public static List<BankTypes> findByBankTypesByCategory(int bankCategory, int start, int end, OrderByComparator<BankTypes> orderByComparator,
+    public static List<BankTypes> findByStatus(int isActive, long companyId, int start, int end, OrderByComparator<BankTypes> orderByComparator,
             boolean useFinderCache)
     {
-        return getPersistence().findByBankTypesByCategory(bankCategory, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findByStatus(isActive, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
-     * Returns the first bank types in the ordered set where bankCategory = &#63;.
+     * Returns the first bank types in the ordered set where isActive = &#63; and
+     * companyId = &#63;.
      *
-     * @param bankCategory the bank category
+     * @param isActive the is active
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching bank types
      * @throws NoSuchBankTypesException if a matching bank types could not be found
      */
-    public static BankTypes findByBankTypesByCategory_First(int bankCategory, OrderByComparator<BankTypes> orderByComparator)
+    public static BankTypes findByStatus_First(int isActive, long companyId, OrderByComparator<BankTypes> orderByComparator)
             throws com.alepo.se.crm.rc.exception.NoSuchBankTypesException
     {
-        return getPersistence().findByBankTypesByCategory_First(bankCategory, orderByComparator);
+        return getPersistence().findByStatus_First(isActive, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the first bank types in the ordered set where bankCategory = &#63;.
+     * Returns the first bank types in the ordered set where isActive = &#63; and
+     * companyId = &#63;.
      *
-     * @param bankCategory the bank category
+     * @param isActive the is active
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching bank types, or <code>null</code> if a matching bank
      *         types could not be found
      */
-    public static BankTypes fetchByBankTypesByCategory_First(int bankCategory, OrderByComparator<BankTypes> orderByComparator)
+    public static BankTypes fetchByStatus_First(int isActive, long companyId, OrderByComparator<BankTypes> orderByComparator)
     {
-        return getPersistence().fetchByBankTypesByCategory_First(bankCategory, orderByComparator);
+        return getPersistence().fetchByStatus_First(isActive, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last bank types in the ordered set where bankCategory = &#63;.
+     * Returns the last bank types in the ordered set where isActive = &#63; and companyId
+     * = &#63;.
      *
-     * @param bankCategory the bank category
+     * @param isActive the is active
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching bank types
      * @throws NoSuchBankTypesException if a matching bank types could not be found
      */
-    public static BankTypes findByBankTypesByCategory_Last(int bankCategory, OrderByComparator<BankTypes> orderByComparator)
+    public static BankTypes findByStatus_Last(int isActive, long companyId, OrderByComparator<BankTypes> orderByComparator)
             throws com.alepo.se.crm.rc.exception.NoSuchBankTypesException
     {
-        return getPersistence().findByBankTypesByCategory_Last(bankCategory, orderByComparator);
+        return getPersistence().findByStatus_Last(isActive, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last bank types in the ordered set where bankCategory = &#63;.
+     * Returns the last bank types in the ordered set where isActive = &#63; and companyId
+     * = &#63;.
      *
-     * @param bankCategory the bank category
+     * @param isActive the is active
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching bank types, or <code>null</code> if a matching bank types
      *         could not be found
      */
-    public static BankTypes fetchByBankTypesByCategory_Last(int bankCategory, OrderByComparator<BankTypes> orderByComparator)
+    public static BankTypes fetchByStatus_Last(int isActive, long companyId, OrderByComparator<BankTypes> orderByComparator)
     {
-        return getPersistence().fetchByBankTypesByCategory_Last(bankCategory, orderByComparator);
+        return getPersistence().fetchByStatus_Last(isActive, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the bank typeses before and after the current bank types in the ordered set
-     * where bankCategory = &#63;.
+     * where isActive = &#63; and companyId = &#63;.
      *
      * @param bankTypeIndex the primary key of the current bank types
-     * @param bankCategory the bank category
+     * @param isActive the is active
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next bank types
      * @throws NoSuchBankTypesException if a bank types with the primary key could not be
      *             found
      */
-    public static BankTypes[] findByBankTypesByCategory_PrevAndNext(long bankTypeIndex, int bankCategory,
+    public static BankTypes[] findByStatus_PrevAndNext(long bankTypeIndex, int isActive, long companyId,
             OrderByComparator<BankTypes> orderByComparator) throws com.alepo.se.crm.rc.exception.NoSuchBankTypesException
     {
-        return getPersistence().findByBankTypesByCategory_PrevAndNext(bankTypeIndex, bankCategory, orderByComparator);
+        return getPersistence().findByStatus_PrevAndNext(bankTypeIndex, isActive, companyId, orderByComparator);
     }
 
 
     /**
-     * Removes all the bank typeses where bankCategory = &#63; from the database.
+     * Removes all the bank typeses where isActive = &#63; and companyId = &#63; from the
+     * database.
      *
-     * @param bankCategory the bank category
+     * @param isActive the is active
+     * @param companyId the company ID
      */
-    public static void removeByBankTypesByCategory(int bankCategory)
+    public static void removeByStatus(int isActive, long companyId)
     {
-        getPersistence().removeByBankTypesByCategory(bankCategory);
+        getPersistence().removeByStatus(isActive, companyId);
     }
 
 
     /**
-     * Returns the number of bank typeses where bankCategory = &#63;.
+     * Returns the number of bank typeses where isActive = &#63; and companyId = &#63;.
      *
-     * @param bankCategory the bank category
+     * @param isActive the is active
+     * @param companyId the company ID
      * @return the number of matching bank typeses
      */
-    public static int countByBankTypesByCategory(int bankCategory)
+    public static int countByStatus(int isActive, long companyId)
     {
-        return getPersistence().countByBankTypesByCategory(bankCategory);
+        return getPersistence().countByStatus(isActive, companyId);
+    }
+
+
+    /**
+     * Returns all the bank typeses where bankCategory = &#63; and companyId = &#63;.
+     *
+     * @param bankCategory the bank category
+     * @param companyId the company ID
+     * @return the matching bank typeses
+     */
+    public static List<BankTypes> findByBankTypesByCategory(int bankCategory, long companyId)
+    {
+        return getPersistence().findByBankTypesByCategory(bankCategory, companyId);
+    }
+
+
+    /**
+     * Returns a range of all the bank typeses where bankCategory = &#63; and companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>BankTypesModelImpl</code>.
+     * </p>
+     *
+     * @param bankCategory the bank category
+     * @param companyId the company ID
+     * @param start the lower bound of the range of bank typeses
+     * @param end the upper bound of the range of bank typeses (not inclusive)
+     * @return the range of matching bank typeses
+     */
+    public static List<BankTypes> findByBankTypesByCategory(int bankCategory, long companyId, int start, int end)
+    {
+        return getPersistence().findByBankTypesByCategory(bankCategory, companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the bank typeses where bankCategory = &#63; and
+     * companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>BankTypesModelImpl</code>.
+     * </p>
+     *
+     * @param bankCategory the bank category
+     * @param companyId the company ID
+     * @param start the lower bound of the range of bank typeses
+     * @param end the upper bound of the range of bank typeses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching bank typeses
+     */
+    public static List<BankTypes> findByBankTypesByCategory(int bankCategory, long companyId, int start, int end,
+            OrderByComparator<BankTypes> orderByComparator)
+    {
+        return getPersistence().findByBankTypesByCategory(bankCategory, companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the bank typeses where bankCategory = &#63; and
+     * companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>BankTypesModelImpl</code>.
+     * </p>
+     *
+     * @param bankCategory the bank category
+     * @param companyId the company ID
+     * @param start the lower bound of the range of bank typeses
+     * @param end the upper bound of the range of bank typeses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching bank typeses
+     */
+    public static List<BankTypes> findByBankTypesByCategory(int bankCategory, long companyId, int start, int end,
+            OrderByComparator<BankTypes> orderByComparator, boolean useFinderCache)
+    {
+        return getPersistence().findByBankTypesByCategory(bankCategory, companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first bank types in the ordered set where bankCategory = &#63; and
+     * companyId = &#63;.
+     *
+     * @param bankCategory the bank category
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching bank types
+     * @throws NoSuchBankTypesException if a matching bank types could not be found
+     */
+    public static BankTypes findByBankTypesByCategory_First(int bankCategory, long companyId, OrderByComparator<BankTypes> orderByComparator)
+            throws com.alepo.se.crm.rc.exception.NoSuchBankTypesException
+    {
+        return getPersistence().findByBankTypesByCategory_First(bankCategory, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first bank types in the ordered set where bankCategory = &#63; and
+     * companyId = &#63;.
+     *
+     * @param bankCategory the bank category
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching bank types, or <code>null</code> if a matching bank
+     *         types could not be found
+     */
+    public static BankTypes fetchByBankTypesByCategory_First(int bankCategory, long companyId, OrderByComparator<BankTypes> orderByComparator)
+    {
+        return getPersistence().fetchByBankTypesByCategory_First(bankCategory, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last bank types in the ordered set where bankCategory = &#63; and
+     * companyId = &#63;.
+     *
+     * @param bankCategory the bank category
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching bank types
+     * @throws NoSuchBankTypesException if a matching bank types could not be found
+     */
+    public static BankTypes findByBankTypesByCategory_Last(int bankCategory, long companyId, OrderByComparator<BankTypes> orderByComparator)
+            throws com.alepo.se.crm.rc.exception.NoSuchBankTypesException
+    {
+        return getPersistence().findByBankTypesByCategory_Last(bankCategory, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last bank types in the ordered set where bankCategory = &#63; and
+     * companyId = &#63;.
+     *
+     * @param bankCategory the bank category
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching bank types, or <code>null</code> if a matching bank types
+     *         could not be found
+     */
+    public static BankTypes fetchByBankTypesByCategory_Last(int bankCategory, long companyId, OrderByComparator<BankTypes> orderByComparator)
+    {
+        return getPersistence().fetchByBankTypesByCategory_Last(bankCategory, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the bank typeses before and after the current bank types in the ordered set
+     * where bankCategory = &#63; and companyId = &#63;.
+     *
+     * @param bankTypeIndex the primary key of the current bank types
+     * @param bankCategory the bank category
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next bank types
+     * @throws NoSuchBankTypesException if a bank types with the primary key could not be
+     *             found
+     */
+    public static BankTypes[] findByBankTypesByCategory_PrevAndNext(long bankTypeIndex, int bankCategory, long companyId,
+            OrderByComparator<BankTypes> orderByComparator) throws com.alepo.se.crm.rc.exception.NoSuchBankTypesException
+    {
+        return getPersistence().findByBankTypesByCategory_PrevAndNext(bankTypeIndex, bankCategory, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the bank typeses where bankCategory = &#63; and companyId = &#63; from
+     * the database.
+     *
+     * @param bankCategory the bank category
+     * @param companyId the company ID
+     */
+    public static void removeByBankTypesByCategory(int bankCategory, long companyId)
+    {
+        getPersistence().removeByBankTypesByCategory(bankCategory, companyId);
+    }
+
+
+    /**
+     * Returns the number of bank typeses where bankCategory = &#63; and companyId =
+     * &#63;.
+     *
+     * @param bankCategory the bank category
+     * @param companyId the company ID
+     * @return the number of matching bank typeses
+     */
+    public static int countByBankTypesByCategory(int bankCategory, long companyId)
+    {
+        return getPersistence().countByBankTypesByCategory(bankCategory, companyId);
     }
 
 

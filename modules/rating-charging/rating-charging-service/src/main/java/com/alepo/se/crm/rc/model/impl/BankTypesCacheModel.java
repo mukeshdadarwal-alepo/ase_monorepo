@@ -62,8 +62,10 @@ public class BankTypesCacheModel implements CacheModel<BankTypes>, Externalizabl
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(23);
-        sb.append("{bankTypeIndex=");
+        StringBundler sb = new StringBundler(25);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", bankTypeIndex=");
         sb.append(bankTypeIndex);
         sb.append(", bankName=");
         sb.append(bankName);
@@ -94,6 +96,7 @@ public class BankTypesCacheModel implements CacheModel<BankTypes>, Externalizabl
     public BankTypes toEntityModel()
     {
         BankTypesImpl bankTypesImpl = new BankTypesImpl();
+        bankTypesImpl.setCompanyId(companyId);
         bankTypesImpl.setBankTypeIndex(bankTypeIndex);
         if (bankName == null)
         {
@@ -141,6 +144,7 @@ public class BankTypesCacheModel implements CacheModel<BankTypes>, Externalizabl
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         bankTypeIndex = objectInput.readLong();
         bankName = objectInput.readUTF();
         bankDescription = objectInput.readUTF();
@@ -158,6 +162,7 @@ public class BankTypesCacheModel implements CacheModel<BankTypes>, Externalizabl
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(bankTypeIndex);
         if (bankName == null)
         {
@@ -206,6 +211,7 @@ public class BankTypesCacheModel implements CacheModel<BankTypes>, Externalizabl
         objectOutput.writeInt(isExternalBank);
     }
 
+    public long companyId;
     public long bankTypeIndex;
     public String bankName;
     public String bankDescription;

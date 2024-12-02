@@ -42,120 +42,16 @@ public interface BankTypesPersistence extends BasePersistence<BankTypes>
      * ServiceBuilder to regenerate this interface.
      */
     /**
-     * Returns the bank types where bankTypeIndex = &#63; or throws a
-     * <code>NoSuchBankTypesException</code> if it could not be found.
+     * Returns all the bank typeses where companyId = &#63;.
      *
-     * @param bankTypeIndex the bank type index
-     * @return the matching bank types
-     * @throws NoSuchBankTypesException if a matching bank types could not be found
-     */
-    public BankTypes findByBankCategory(long bankTypeIndex) throws NoSuchBankTypesException;
-
-
-    /**
-     * Returns the bank types where bankTypeIndex = &#63; or returns <code>null</code> if
-     * it could not be found. Uses the finder cache.
-     *
-     * @param bankTypeIndex the bank type index
-     * @return the matching bank types, or <code>null</code> if a matching bank types
-     *         could not be found
-     */
-    public BankTypes fetchByBankCategory(long bankTypeIndex);
-
-
-    /**
-     * Returns the bank types where bankTypeIndex = &#63; or returns <code>null</code> if
-     * it could not be found, optionally using the finder cache.
-     *
-     * @param bankTypeIndex the bank type index
-     * @param useFinderCache whether to use the finder cache
-     * @return the matching bank types, or <code>null</code> if a matching bank types
-     *         could not be found
-     */
-    public BankTypes fetchByBankCategory(long bankTypeIndex, boolean useFinderCache);
-
-
-    /**
-     * Removes the bank types where bankTypeIndex = &#63; from the database.
-     *
-     * @param bankTypeIndex the bank type index
-     * @return the bank types that was removed
-     */
-    public BankTypes removeByBankCategory(long bankTypeIndex) throws NoSuchBankTypesException;
-
-
-    /**
-     * Returns the number of bank typeses where bankTypeIndex = &#63;.
-     *
-     * @param bankTypeIndex the bank type index
-     * @return the number of matching bank typeses
-     */
-    public int countByBankCategory(long bankTypeIndex);
-
-
-    /**
-     * Returns the bank types where bankName = &#63; or throws a
-     * <code>NoSuchBankTypesException</code> if it could not be found.
-     *
-     * @param bankName the bank name
-     * @return the matching bank types
-     * @throws NoSuchBankTypesException if a matching bank types could not be found
-     */
-    public BankTypes findByBankName(String bankName) throws NoSuchBankTypesException;
-
-
-    /**
-     * Returns the bank types where bankName = &#63; or returns <code>null</code> if it
-     * could not be found. Uses the finder cache.
-     *
-     * @param bankName the bank name
-     * @return the matching bank types, or <code>null</code> if a matching bank types
-     *         could not be found
-     */
-    public BankTypes fetchByBankName(String bankName);
-
-
-    /**
-     * Returns the bank types where bankName = &#63; or returns <code>null</code> if it
-     * could not be found, optionally using the finder cache.
-     *
-     * @param bankName the bank name
-     * @param useFinderCache whether to use the finder cache
-     * @return the matching bank types, or <code>null</code> if a matching bank types
-     *         could not be found
-     */
-    public BankTypes fetchByBankName(String bankName, boolean useFinderCache);
-
-
-    /**
-     * Removes the bank types where bankName = &#63; from the database.
-     *
-     * @param bankName the bank name
-     * @return the bank types that was removed
-     */
-    public BankTypes removeByBankName(String bankName) throws NoSuchBankTypesException;
-
-
-    /**
-     * Returns the number of bank typeses where bankName = &#63;.
-     *
-     * @param bankName the bank name
-     * @return the number of matching bank typeses
-     */
-    public int countByBankName(String bankName);
-
-
-    /**
-     * Returns all the bank typeses where isActive = &#63;.
-     *
-     * @param isActive the is active
+     * @param companyId the company ID
      * @return the matching bank typeses
      */
-    public java.util.List<BankTypes> findByStatus(int isActive);
+    public java.util.List<BankTypes> findByCompanyId(long companyId);
 
 
     /**
-     * Returns a range of all the bank typeses where isActive = &#63;.
+     * Returns a range of all the bank typeses where companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -168,16 +64,16 @@ public interface BankTypesPersistence extends BasePersistence<BankTypes>
      * include the default ORDER BY logic from <code>BankTypesModelImpl</code>.
      * </p>
      *
-     * @param isActive the is active
+     * @param companyId the company ID
      * @param start the lower bound of the range of bank typeses
      * @param end the upper bound of the range of bank typeses (not inclusive)
      * @return the range of matching bank typeses
      */
-    public java.util.List<BankTypes> findByStatus(int isActive, int start, int end);
+    public java.util.List<BankTypes> findByCompanyId(long companyId, int start, int end);
 
 
     /**
-     * Returns an ordered range of all the bank typeses where isActive = &#63;.
+     * Returns an ordered range of all the bank typeses where companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -190,19 +86,19 @@ public interface BankTypesPersistence extends BasePersistence<BankTypes>
      * include the default ORDER BY logic from <code>BankTypesModelImpl</code>.
      * </p>
      *
-     * @param isActive the is active
+     * @param companyId the company ID
      * @param start the lower bound of the range of bank typeses
      * @param end the upper bound of the range of bank typeses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching bank typeses
      */
-    public java.util.List<BankTypes> findByStatus(int isActive, int start, int end,
+    public java.util.List<BankTypes> findByCompanyId(long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<BankTypes> orderByComparator);
 
 
     /**
-     * Returns an ordered range of all the bank typeses where isActive = &#63;.
+     * Returns an ordered range of all the bank typeses where companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -215,7 +111,7 @@ public interface BankTypesPersistence extends BasePersistence<BankTypes>
      * include the default ORDER BY logic from <code>BankTypesModelImpl</code>.
      * </p>
      *
-     * @param isActive the is active
+     * @param companyId the company ID
      * @param start the lower bound of the range of bank typeses
      * @param end the upper bound of the range of bank typeses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -223,104 +119,223 @@ public interface BankTypesPersistence extends BasePersistence<BankTypes>
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching bank typeses
      */
-    public java.util.List<BankTypes> findByStatus(int isActive, int start, int end,
+    public java.util.List<BankTypes> findByCompanyId(long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<BankTypes> orderByComparator, boolean useFinderCache);
 
 
     /**
-     * Returns the first bank types in the ordered set where isActive = &#63;.
+     * Returns the first bank types in the ordered set where companyId = &#63;.
      *
-     * @param isActive the is active
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching bank types
      * @throws NoSuchBankTypesException if a matching bank types could not be found
      */
-    public BankTypes findByStatus_First(int isActive, com.liferay.portal.kernel.util.OrderByComparator<BankTypes> orderByComparator)
+    public BankTypes findByCompanyId_First(long companyId, com.liferay.portal.kernel.util.OrderByComparator<BankTypes> orderByComparator)
             throws NoSuchBankTypesException;
 
 
     /**
-     * Returns the first bank types in the ordered set where isActive = &#63;.
+     * Returns the first bank types in the ordered set where companyId = &#63;.
      *
-     * @param isActive the is active
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching bank types, or <code>null</code> if a matching bank
      *         types could not be found
      */
-    public BankTypes fetchByStatus_First(int isActive, com.liferay.portal.kernel.util.OrderByComparator<BankTypes> orderByComparator);
+    public BankTypes fetchByCompanyId_First(long companyId, com.liferay.portal.kernel.util.OrderByComparator<BankTypes> orderByComparator);
 
 
     /**
-     * Returns the last bank types in the ordered set where isActive = &#63;.
+     * Returns the last bank types in the ordered set where companyId = &#63;.
      *
-     * @param isActive the is active
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching bank types
      * @throws NoSuchBankTypesException if a matching bank types could not be found
      */
-    public BankTypes findByStatus_Last(int isActive, com.liferay.portal.kernel.util.OrderByComparator<BankTypes> orderByComparator)
+    public BankTypes findByCompanyId_Last(long companyId, com.liferay.portal.kernel.util.OrderByComparator<BankTypes> orderByComparator)
             throws NoSuchBankTypesException;
 
 
     /**
-     * Returns the last bank types in the ordered set where isActive = &#63;.
+     * Returns the last bank types in the ordered set where companyId = &#63;.
      *
-     * @param isActive the is active
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching bank types, or <code>null</code> if a matching bank types
      *         could not be found
      */
-    public BankTypes fetchByStatus_Last(int isActive, com.liferay.portal.kernel.util.OrderByComparator<BankTypes> orderByComparator);
+    public BankTypes fetchByCompanyId_Last(long companyId, com.liferay.portal.kernel.util.OrderByComparator<BankTypes> orderByComparator);
 
 
     /**
      * Returns the bank typeses before and after the current bank types in the ordered set
-     * where isActive = &#63;.
+     * where companyId = &#63;.
      *
      * @param bankTypeIndex the primary key of the current bank types
-     * @param isActive the is active
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next bank types
      * @throws NoSuchBankTypesException if a bank types with the primary key could not be
      *             found
      */
-    public BankTypes[] findByStatus_PrevAndNext(long bankTypeIndex, int isActive,
+    public BankTypes[] findByCompanyId_PrevAndNext(long bankTypeIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<BankTypes> orderByComparator) throws NoSuchBankTypesException;
 
 
     /**
-     * Removes all the bank typeses where isActive = &#63; from the database.
+     * Removes all the bank typeses where companyId = &#63; from the database.
      *
-     * @param isActive the is active
+     * @param companyId the company ID
      */
-    public void removeByStatus(int isActive);
+    public void removeByCompanyId(long companyId);
 
 
     /**
-     * Returns the number of bank typeses where isActive = &#63;.
+     * Returns the number of bank typeses where companyId = &#63;.
      *
-     * @param isActive the is active
+     * @param companyId the company ID
      * @return the number of matching bank typeses
      */
-    public int countByStatus(int isActive);
+    public int countByCompanyId(long companyId);
 
 
     /**
-     * Returns all the bank typeses where bankCategory = &#63;.
+     * Returns the bank types where bankTypeIndex = &#63; and companyId = &#63; or throws
+     * a <code>NoSuchBankTypesException</code> if it could not be found.
      *
-     * @param bankCategory the bank category
+     * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
+     * @return the matching bank types
+     * @throws NoSuchBankTypesException if a matching bank types could not be found
+     */
+    public BankTypes findByBankCategory(long bankTypeIndex, long companyId) throws NoSuchBankTypesException;
+
+
+    /**
+     * Returns the bank types where bankTypeIndex = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found. Uses the finder cache.
+     *
+     * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
+     * @return the matching bank types, or <code>null</code> if a matching bank types
+     *         could not be found
+     */
+    public BankTypes fetchByBankCategory(long bankTypeIndex, long companyId);
+
+
+    /**
+     * Returns the bank types where bankTypeIndex = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found, optionally using the finder cache.
+     *
+     * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
+     * @param useFinderCache whether to use the finder cache
+     * @return the matching bank types, or <code>null</code> if a matching bank types
+     *         could not be found
+     */
+    public BankTypes fetchByBankCategory(long bankTypeIndex, long companyId, boolean useFinderCache);
+
+
+    /**
+     * Removes the bank types where bankTypeIndex = &#63; and companyId = &#63; from the
+     * database.
+     *
+     * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
+     * @return the bank types that was removed
+     */
+    public BankTypes removeByBankCategory(long bankTypeIndex, long companyId) throws NoSuchBankTypesException;
+
+
+    /**
+     * Returns the number of bank typeses where bankTypeIndex = &#63; and companyId =
+     * &#63;.
+     *
+     * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
+     * @return the number of matching bank typeses
+     */
+    public int countByBankCategory(long bankTypeIndex, long companyId);
+
+
+    /**
+     * Returns the bank types where bankName = &#63; and companyId = &#63; or throws a
+     * <code>NoSuchBankTypesException</code> if it could not be found.
+     *
+     * @param bankName the bank name
+     * @param companyId the company ID
+     * @return the matching bank types
+     * @throws NoSuchBankTypesException if a matching bank types could not be found
+     */
+    public BankTypes findByBankName(String bankName, long companyId) throws NoSuchBankTypesException;
+
+
+    /**
+     * Returns the bank types where bankName = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found. Uses the finder cache.
+     *
+     * @param bankName the bank name
+     * @param companyId the company ID
+     * @return the matching bank types, or <code>null</code> if a matching bank types
+     *         could not be found
+     */
+    public BankTypes fetchByBankName(String bankName, long companyId);
+
+
+    /**
+     * Returns the bank types where bankName = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found, optionally using the finder cache.
+     *
+     * @param bankName the bank name
+     * @param companyId the company ID
+     * @param useFinderCache whether to use the finder cache
+     * @return the matching bank types, or <code>null</code> if a matching bank types
+     *         could not be found
+     */
+    public BankTypes fetchByBankName(String bankName, long companyId, boolean useFinderCache);
+
+
+    /**
+     * Removes the bank types where bankName = &#63; and companyId = &#63; from the
+     * database.
+     *
+     * @param bankName the bank name
+     * @param companyId the company ID
+     * @return the bank types that was removed
+     */
+    public BankTypes removeByBankName(String bankName, long companyId) throws NoSuchBankTypesException;
+
+
+    /**
+     * Returns the number of bank typeses where bankName = &#63; and companyId = &#63;.
+     *
+     * @param bankName the bank name
+     * @param companyId the company ID
+     * @return the number of matching bank typeses
+     */
+    public int countByBankName(String bankName, long companyId);
+
+
+    /**
+     * Returns all the bank typeses where isActive = &#63; and companyId = &#63;.
+     *
+     * @param isActive the is active
+     * @param companyId the company ID
      * @return the matching bank typeses
      */
-    public java.util.List<BankTypes> findByBankTypesByCategory(int bankCategory);
+    public java.util.List<BankTypes> findByStatus(int isActive, long companyId);
 
 
     /**
-     * Returns a range of all the bank typeses where bankCategory = &#63;.
+     * Returns a range of all the bank typeses where isActive = &#63; and companyId =
+     * &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -333,16 +348,18 @@ public interface BankTypesPersistence extends BasePersistence<BankTypes>
      * include the default ORDER BY logic from <code>BankTypesModelImpl</code>.
      * </p>
      *
-     * @param bankCategory the bank category
+     * @param isActive the is active
+     * @param companyId the company ID
      * @param start the lower bound of the range of bank typeses
      * @param end the upper bound of the range of bank typeses (not inclusive)
      * @return the range of matching bank typeses
      */
-    public java.util.List<BankTypes> findByBankTypesByCategory(int bankCategory, int start, int end);
+    public java.util.List<BankTypes> findByStatus(int isActive, long companyId, int start, int end);
 
 
     /**
-     * Returns an ordered range of all the bank typeses where bankCategory = &#63;.
+     * Returns an ordered range of all the bank typeses where isActive = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -355,19 +372,21 @@ public interface BankTypesPersistence extends BasePersistence<BankTypes>
      * include the default ORDER BY logic from <code>BankTypesModelImpl</code>.
      * </p>
      *
-     * @param bankCategory the bank category
+     * @param isActive the is active
+     * @param companyId the company ID
      * @param start the lower bound of the range of bank typeses
      * @param end the upper bound of the range of bank typeses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching bank typeses
      */
-    public java.util.List<BankTypes> findByBankTypesByCategory(int bankCategory, int start, int end,
+    public java.util.List<BankTypes> findByStatus(int isActive, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<BankTypes> orderByComparator);
 
 
     /**
-     * Returns an ordered range of all the bank typeses where bankCategory = &#63;.
+     * Returns an ordered range of all the bank typeses where isActive = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -380,7 +399,8 @@ public interface BankTypesPersistence extends BasePersistence<BankTypes>
      * include the default ORDER BY logic from <code>BankTypesModelImpl</code>.
      * </p>
      *
-     * @param bankCategory the bank category
+     * @param isActive the is active
+     * @param companyId the company ID
      * @param start the lower bound of the range of bank typeses
      * @param end the upper bound of the range of bank typeses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -388,92 +408,290 @@ public interface BankTypesPersistence extends BasePersistence<BankTypes>
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching bank typeses
      */
-    public java.util.List<BankTypes> findByBankTypesByCategory(int bankCategory, int start, int end,
+    public java.util.List<BankTypes> findByStatus(int isActive, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<BankTypes> orderByComparator, boolean useFinderCache);
 
 
     /**
-     * Returns the first bank types in the ordered set where bankCategory = &#63;.
+     * Returns the first bank types in the ordered set where isActive = &#63; and
+     * companyId = &#63;.
      *
-     * @param bankCategory the bank category
+     * @param isActive the is active
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching bank types
      * @throws NoSuchBankTypesException if a matching bank types could not be found
      */
-    public BankTypes findByBankTypesByCategory_First(int bankCategory, com.liferay.portal.kernel.util.OrderByComparator<BankTypes> orderByComparator)
+    public BankTypes findByStatus_First(int isActive, long companyId, com.liferay.portal.kernel.util.OrderByComparator<BankTypes> orderByComparator)
             throws NoSuchBankTypesException;
 
 
     /**
-     * Returns the first bank types in the ordered set where bankCategory = &#63;.
+     * Returns the first bank types in the ordered set where isActive = &#63; and
+     * companyId = &#63;.
      *
-     * @param bankCategory the bank category
+     * @param isActive the is active
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching bank types, or <code>null</code> if a matching bank
      *         types could not be found
      */
-    public BankTypes fetchByBankTypesByCategory_First(int bankCategory,
-            com.liferay.portal.kernel.util.OrderByComparator<BankTypes> orderByComparator);
+    public BankTypes fetchByStatus_First(int isActive, long companyId, com.liferay.portal.kernel.util.OrderByComparator<BankTypes> orderByComparator);
 
 
     /**
-     * Returns the last bank types in the ordered set where bankCategory = &#63;.
+     * Returns the last bank types in the ordered set where isActive = &#63; and companyId
+     * = &#63;.
      *
-     * @param bankCategory the bank category
+     * @param isActive the is active
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching bank types
      * @throws NoSuchBankTypesException if a matching bank types could not be found
      */
-    public BankTypes findByBankTypesByCategory_Last(int bankCategory, com.liferay.portal.kernel.util.OrderByComparator<BankTypes> orderByComparator)
+    public BankTypes findByStatus_Last(int isActive, long companyId, com.liferay.portal.kernel.util.OrderByComparator<BankTypes> orderByComparator)
             throws NoSuchBankTypesException;
 
 
     /**
-     * Returns the last bank types in the ordered set where bankCategory = &#63;.
+     * Returns the last bank types in the ordered set where isActive = &#63; and companyId
+     * = &#63;.
      *
-     * @param bankCategory the bank category
+     * @param isActive the is active
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching bank types, or <code>null</code> if a matching bank types
      *         could not be found
      */
-    public BankTypes fetchByBankTypesByCategory_Last(int bankCategory, com.liferay.portal.kernel.util.OrderByComparator<BankTypes> orderByComparator);
+    public BankTypes fetchByStatus_Last(int isActive, long companyId, com.liferay.portal.kernel.util.OrderByComparator<BankTypes> orderByComparator);
 
 
     /**
      * Returns the bank typeses before and after the current bank types in the ordered set
-     * where bankCategory = &#63;.
+     * where isActive = &#63; and companyId = &#63;.
      *
      * @param bankTypeIndex the primary key of the current bank types
-     * @param bankCategory the bank category
+     * @param isActive the is active
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next bank types
      * @throws NoSuchBankTypesException if a bank types with the primary key could not be
      *             found
      */
-    public BankTypes[] findByBankTypesByCategory_PrevAndNext(long bankTypeIndex, int bankCategory,
+    public BankTypes[] findByStatus_PrevAndNext(long bankTypeIndex, int isActive, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<BankTypes> orderByComparator) throws NoSuchBankTypesException;
 
 
     /**
-     * Removes all the bank typeses where bankCategory = &#63; from the database.
+     * Removes all the bank typeses where isActive = &#63; and companyId = &#63; from the
+     * database.
      *
-     * @param bankCategory the bank category
+     * @param isActive the is active
+     * @param companyId the company ID
      */
-    public void removeByBankTypesByCategory(int bankCategory);
+    public void removeByStatus(int isActive, long companyId);
 
 
     /**
-     * Returns the number of bank typeses where bankCategory = &#63;.
+     * Returns the number of bank typeses where isActive = &#63; and companyId = &#63;.
      *
-     * @param bankCategory the bank category
+     * @param isActive the is active
+     * @param companyId the company ID
      * @return the number of matching bank typeses
      */
-    public int countByBankTypesByCategory(int bankCategory);
+    public int countByStatus(int isActive, long companyId);
+
+
+    /**
+     * Returns all the bank typeses where bankCategory = &#63; and companyId = &#63;.
+     *
+     * @param bankCategory the bank category
+     * @param companyId the company ID
+     * @return the matching bank typeses
+     */
+    public java.util.List<BankTypes> findByBankTypesByCategory(int bankCategory, long companyId);
+
+
+    /**
+     * Returns a range of all the bank typeses where bankCategory = &#63; and companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>BankTypesModelImpl</code>.
+     * </p>
+     *
+     * @param bankCategory the bank category
+     * @param companyId the company ID
+     * @param start the lower bound of the range of bank typeses
+     * @param end the upper bound of the range of bank typeses (not inclusive)
+     * @return the range of matching bank typeses
+     */
+    public java.util.List<BankTypes> findByBankTypesByCategory(int bankCategory, long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the bank typeses where bankCategory = &#63; and
+     * companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>BankTypesModelImpl</code>.
+     * </p>
+     *
+     * @param bankCategory the bank category
+     * @param companyId the company ID
+     * @param start the lower bound of the range of bank typeses
+     * @param end the upper bound of the range of bank typeses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching bank typeses
+     */
+    public java.util.List<BankTypes> findByBankTypesByCategory(int bankCategory, long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<BankTypes> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the bank typeses where bankCategory = &#63; and
+     * companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>BankTypesModelImpl</code>.
+     * </p>
+     *
+     * @param bankCategory the bank category
+     * @param companyId the company ID
+     * @param start the lower bound of the range of bank typeses
+     * @param end the upper bound of the range of bank typeses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching bank typeses
+     */
+    public java.util.List<BankTypes> findByBankTypesByCategory(int bankCategory, long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<BankTypes> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first bank types in the ordered set where bankCategory = &#63; and
+     * companyId = &#63;.
+     *
+     * @param bankCategory the bank category
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching bank types
+     * @throws NoSuchBankTypesException if a matching bank types could not be found
+     */
+    public BankTypes findByBankTypesByCategory_First(int bankCategory, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<BankTypes> orderByComparator) throws NoSuchBankTypesException;
+
+
+    /**
+     * Returns the first bank types in the ordered set where bankCategory = &#63; and
+     * companyId = &#63;.
+     *
+     * @param bankCategory the bank category
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching bank types, or <code>null</code> if a matching bank
+     *         types could not be found
+     */
+    public BankTypes fetchByBankTypesByCategory_First(int bankCategory, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<BankTypes> orderByComparator);
+
+
+    /**
+     * Returns the last bank types in the ordered set where bankCategory = &#63; and
+     * companyId = &#63;.
+     *
+     * @param bankCategory the bank category
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching bank types
+     * @throws NoSuchBankTypesException if a matching bank types could not be found
+     */
+    public BankTypes findByBankTypesByCategory_Last(int bankCategory, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<BankTypes> orderByComparator) throws NoSuchBankTypesException;
+
+
+    /**
+     * Returns the last bank types in the ordered set where bankCategory = &#63; and
+     * companyId = &#63;.
+     *
+     * @param bankCategory the bank category
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching bank types, or <code>null</code> if a matching bank types
+     *         could not be found
+     */
+    public BankTypes fetchByBankTypesByCategory_Last(int bankCategory, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<BankTypes> orderByComparator);
+
+
+    /**
+     * Returns the bank typeses before and after the current bank types in the ordered set
+     * where bankCategory = &#63; and companyId = &#63;.
+     *
+     * @param bankTypeIndex the primary key of the current bank types
+     * @param bankCategory the bank category
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next bank types
+     * @throws NoSuchBankTypesException if a bank types with the primary key could not be
+     *             found
+     */
+    public BankTypes[] findByBankTypesByCategory_PrevAndNext(long bankTypeIndex, int bankCategory, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<BankTypes> orderByComparator) throws NoSuchBankTypesException;
+
+
+    /**
+     * Removes all the bank typeses where bankCategory = &#63; and companyId = &#63; from
+     * the database.
+     *
+     * @param bankCategory the bank category
+     * @param companyId the company ID
+     */
+    public void removeByBankTypesByCategory(int bankCategory, long companyId);
+
+
+    /**
+     * Returns the number of bank typeses where bankCategory = &#63; and companyId =
+     * &#63;.
+     *
+     * @param bankCategory the bank category
+     * @param companyId the company ID
+     * @return the number of matching bank typeses
+     */
+    public int countByBankTypesByCategory(int bankCategory, long companyId);
 
 
     /**

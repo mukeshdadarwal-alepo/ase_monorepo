@@ -53,6 +53,7 @@ create table TieredTariffPolicy (
 );
 
 create table banktypes (
+	companyId LONG,
 	bankTypeIndex LONG not null primary key,
 	bankName VARCHAR(75) null,
 	bankDescription VARCHAR(75) null,

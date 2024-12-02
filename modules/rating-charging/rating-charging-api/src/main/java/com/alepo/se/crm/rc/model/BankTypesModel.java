@@ -13,6 +13,7 @@ package com.alepo.se.crm.rc.model;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import org.osgi.annotation.versioning.ProviderType;
 
@@ -35,7 +36,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface BankTypesModel extends BaseModel<BankTypes>
+public interface BankTypesModel extends BaseModel<BankTypes>, ShardedModel
 {
 
     /*
@@ -58,6 +59,24 @@ public interface BankTypesModel extends BaseModel<BankTypes>
      * @param primaryKey the primary key of this bank types
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this bank types.
+     *
+     * @return the company ID of this bank types
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this bank types.
+     *
+     * @param companyId the company ID of this bank types
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

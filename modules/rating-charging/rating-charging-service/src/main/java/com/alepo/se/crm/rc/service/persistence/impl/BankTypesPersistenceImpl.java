@@ -33,6 +33,7 @@ import com.liferay.portal.kernel.dao.orm.SessionFactory;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 import com.liferay.portal.kernel.service.persistence.impl.BasePersistenceImpl;
 import com.liferay.portal.kernel.util.HashMapDictionary;
@@ -90,441 +91,26 @@ public class BankTypesPersistenceImpl extends BasePersistenceImpl<BankTypes> imp
     private FinderPath _finderPathWithPaginationFindAll;
     private FinderPath _finderPathWithoutPaginationFindAll;
     private FinderPath _finderPathCountAll;
-    private FinderPath _finderPathFetchByBankCategory;
-    private FinderPath _finderPathCountByBankCategory;
+    private FinderPath _finderPathWithPaginationFindByCompanyId;
+    private FinderPath _finderPathWithoutPaginationFindByCompanyId;
+    private FinderPath _finderPathCountByCompanyId;
 
 
     /**
-     * Returns the bank types where bankTypeIndex = &#63; or throws a
-     * <code>NoSuchBankTypesException</code> if it could not be found.
+     * Returns all the bank typeses where companyId = &#63;.
      *
-     * @param bankTypeIndex the bank type index
-     * @return the matching bank types
-     * @throws NoSuchBankTypesException if a matching bank types could not be found
-     */
-    @Override
-    public BankTypes findByBankCategory(long bankTypeIndex) throws NoSuchBankTypesException
-    {
-        BankTypes bankTypes = fetchByBankCategory(bankTypeIndex);
-        if (bankTypes == null)
-        {
-            StringBundler sb = new StringBundler(4);
-            sb.append(_NO_SUCH_ENTITY_WITH_KEY);
-            sb.append("bankTypeIndex=");
-            sb.append(bankTypeIndex);
-            sb.append("}");
-            if (_log.isDebugEnabled())
-            {
-                _log.debug(sb.toString());
-            }
-            throw new NoSuchBankTypesException(sb.toString());
-        }
-        return bankTypes;
-    }
-
-
-    /**
-     * Returns the bank types where bankTypeIndex = &#63; or returns <code>null</code> if
-     * it could not be found. Uses the finder cache.
-     *
-     * @param bankTypeIndex the bank type index
-     * @return the matching bank types, or <code>null</code> if a matching bank types
-     *         could not be found
-     */
-    @Override
-    public BankTypes fetchByBankCategory(long bankTypeIndex)
-    {
-        return fetchByBankCategory(bankTypeIndex, true);
-    }
-
-
-    /**
-     * Returns the bank types where bankTypeIndex = &#63; or returns <code>null</code> if
-     * it could not be found, optionally using the finder cache.
-     *
-     * @param bankTypeIndex the bank type index
-     * @param useFinderCache whether to use the finder cache
-     * @return the matching bank types, or <code>null</code> if a matching bank types
-     *         could not be found
-     */
-    @Override
-    public BankTypes fetchByBankCategory(long bankTypeIndex, boolean useFinderCache)
-    {
-        Object[] finderArgs = null;
-        if (useFinderCache)
-        {
-            finderArgs = new Object[]{bankTypeIndex};
-        }
-        Object result = null;
-        if (useFinderCache)
-        {
-            result = finderCache.getResult(_finderPathFetchByBankCategory, finderArgs);
-        }
-        if (result instanceof BankTypes)
-        {
-            BankTypes bankTypes = (BankTypes) result;
-            if (bankTypeIndex != bankTypes.getBankTypeIndex())
-            {
-                result = null;
-            }
-        }
-        if (result == null)
-        {
-            StringBundler sb = new StringBundler(3);
-            sb.append(_SQL_SELECT_BANKTYPES_WHERE);
-            sb.append(_FINDER_COLUMN_BANKCATEGORY_BANKTYPEINDEX_2);
-            String sql = sb.toString();
-            Session session = null;
-            try
-            {
-                session = openSession();
-                Query query = session.createQuery(sql);
-                QueryPos queryPos = QueryPos.getInstance(query);
-                queryPos.add(bankTypeIndex);
-                List<BankTypes> list = query.list();
-                if (list.isEmpty())
-                {
-                    if (useFinderCache)
-                    {
-                        finderCache.putResult(_finderPathFetchByBankCategory, finderArgs, list);
-                    }
-                }
-                else
-                {
-                    if (list.size() > 1)
-                    {
-                        Collections.sort(list, Collections.reverseOrder());
-                        if (_log.isWarnEnabled())
-                        {
-                            if (!useFinderCache)
-                            {
-                                finderArgs = new Object[]{bankTypeIndex};
-                            }
-                            _log.warn("BankTypesPersistenceImpl.fetchByBankCategory(long, boolean) with parameters (" + StringUtil.merge(finderArgs)
-                                    + ") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
-                        }
-                    }
-                    BankTypes bankTypes = list.get(0);
-                    result = bankTypes;
-                    cacheResult(bankTypes);
-                }
-            }
-            catch (Exception exception)
-            {
-                throw processException(exception);
-            }
-            finally
-            {
-                closeSession(session);
-            }
-        }
-        if (result instanceof List<?>)
-        {
-            return null;
-        }
-        else
-        {
-            return (BankTypes) result;
-        }
-    }
-
-
-    /**
-     * Removes the bank types where bankTypeIndex = &#63; from the database.
-     *
-     * @param bankTypeIndex the bank type index
-     * @return the bank types that was removed
-     */
-    @Override
-    public BankTypes removeByBankCategory(long bankTypeIndex) throws NoSuchBankTypesException
-    {
-        BankTypes bankTypes = findByBankCategory(bankTypeIndex);
-        return remove(bankTypes);
-    }
-
-
-    /**
-     * Returns the number of bank typeses where bankTypeIndex = &#63;.
-     *
-     * @param bankTypeIndex the bank type index
-     * @return the number of matching bank typeses
-     */
-    @Override
-    public int countByBankCategory(long bankTypeIndex)
-    {
-        FinderPath finderPath = _finderPathCountByBankCategory;
-        Object[] finderArgs = new Object[]{bankTypeIndex};
-        Long count = (Long) finderCache.getResult(finderPath, finderArgs);
-        if (count == null)
-        {
-            StringBundler sb = new StringBundler(2);
-            sb.append(_SQL_COUNT_BANKTYPES_WHERE);
-            sb.append(_FINDER_COLUMN_BANKCATEGORY_BANKTYPEINDEX_2);
-            String sql = sb.toString();
-            Session session = null;
-            try
-            {
-                session = openSession();
-                Query query = session.createQuery(sql);
-                QueryPos queryPos = QueryPos.getInstance(query);
-                queryPos.add(bankTypeIndex);
-                count = (Long) query.uniqueResult();
-                finderCache.putResult(finderPath, finderArgs, count);
-            }
-            catch (Exception exception)
-            {
-                throw processException(exception);
-            }
-            finally
-            {
-                closeSession(session);
-            }
-        }
-        return count.intValue();
-    }
-
-    private static final String _FINDER_COLUMN_BANKCATEGORY_BANKTYPEINDEX_2 = "bankTypes.bankTypeIndex = ?";
-    private FinderPath _finderPathFetchByBankName;
-    private FinderPath _finderPathCountByBankName;
-
-
-    /**
-     * Returns the bank types where bankName = &#63; or throws a
-     * <code>NoSuchBankTypesException</code> if it could not be found.
-     *
-     * @param bankName the bank name
-     * @return the matching bank types
-     * @throws NoSuchBankTypesException if a matching bank types could not be found
-     */
-    @Override
-    public BankTypes findByBankName(String bankName) throws NoSuchBankTypesException
-    {
-        BankTypes bankTypes = fetchByBankName(bankName);
-        if (bankTypes == null)
-        {
-            StringBundler sb = new StringBundler(4);
-            sb.append(_NO_SUCH_ENTITY_WITH_KEY);
-            sb.append("bankName=");
-            sb.append(bankName);
-            sb.append("}");
-            if (_log.isDebugEnabled())
-            {
-                _log.debug(sb.toString());
-            }
-            throw new NoSuchBankTypesException(sb.toString());
-        }
-        return bankTypes;
-    }
-
-
-    /**
-     * Returns the bank types where bankName = &#63; or returns <code>null</code> if it
-     * could not be found. Uses the finder cache.
-     *
-     * @param bankName the bank name
-     * @return the matching bank types, or <code>null</code> if a matching bank types
-     *         could not be found
-     */
-    @Override
-    public BankTypes fetchByBankName(String bankName)
-    {
-        return fetchByBankName(bankName, true);
-    }
-
-
-    /**
-     * Returns the bank types where bankName = &#63; or returns <code>null</code> if it
-     * could not be found, optionally using the finder cache.
-     *
-     * @param bankName the bank name
-     * @param useFinderCache whether to use the finder cache
-     * @return the matching bank types, or <code>null</code> if a matching bank types
-     *         could not be found
-     */
-    @Override
-    public BankTypes fetchByBankName(String bankName, boolean useFinderCache)
-    {
-        bankName = Objects.toString(bankName, "");
-        Object[] finderArgs = null;
-        if (useFinderCache)
-        {
-            finderArgs = new Object[]{bankName};
-        }
-        Object result = null;
-        if (useFinderCache)
-        {
-            result = finderCache.getResult(_finderPathFetchByBankName, finderArgs);
-        }
-        if (result instanceof BankTypes)
-        {
-            BankTypes bankTypes = (BankTypes) result;
-            if (!Objects.equals(bankName, bankTypes.getBankName()))
-            {
-                result = null;
-            }
-        }
-        if (result == null)
-        {
-            StringBundler sb = new StringBundler(3);
-            sb.append(_SQL_SELECT_BANKTYPES_WHERE);
-            boolean bindBankName = false;
-            if (bankName.isEmpty())
-            {
-                sb.append(_FINDER_COLUMN_BANKNAME_BANKNAME_3);
-            }
-            else
-            {
-                bindBankName = true;
-                sb.append(_FINDER_COLUMN_BANKNAME_BANKNAME_2);
-            }
-            String sql = sb.toString();
-            Session session = null;
-            try
-            {
-                session = openSession();
-                Query query = session.createQuery(sql);
-                QueryPos queryPos = QueryPos.getInstance(query);
-                if (bindBankName)
-                {
-                    queryPos.add(bankName);
-                }
-                List<BankTypes> list = query.list();
-                if (list.isEmpty())
-                {
-                    if (useFinderCache)
-                    {
-                        finderCache.putResult(_finderPathFetchByBankName, finderArgs, list);
-                    }
-                }
-                else
-                {
-                    if (list.size() > 1)
-                    {
-                        Collections.sort(list, Collections.reverseOrder());
-                        if (_log.isWarnEnabled())
-                        {
-                            if (!useFinderCache)
-                            {
-                                finderArgs = new Object[]{bankName};
-                            }
-                            _log.warn("BankTypesPersistenceImpl.fetchByBankName(String, boolean) with parameters (" + StringUtil.merge(finderArgs)
-                                    + ") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
-                        }
-                    }
-                    BankTypes bankTypes = list.get(0);
-                    result = bankTypes;
-                    cacheResult(bankTypes);
-                }
-            }
-            catch (Exception exception)
-            {
-                throw processException(exception);
-            }
-            finally
-            {
-                closeSession(session);
-            }
-        }
-        if (result instanceof List<?>)
-        {
-            return null;
-        }
-        else
-        {
-            return (BankTypes) result;
-        }
-    }
-
-
-    /**
-     * Removes the bank types where bankName = &#63; from the database.
-     *
-     * @param bankName the bank name
-     * @return the bank types that was removed
-     */
-    @Override
-    public BankTypes removeByBankName(String bankName) throws NoSuchBankTypesException
-    {
-        BankTypes bankTypes = findByBankName(bankName);
-        return remove(bankTypes);
-    }
-
-
-    /**
-     * Returns the number of bank typeses where bankName = &#63;.
-     *
-     * @param bankName the bank name
-     * @return the number of matching bank typeses
-     */
-    @Override
-    public int countByBankName(String bankName)
-    {
-        bankName = Objects.toString(bankName, "");
-        FinderPath finderPath = _finderPathCountByBankName;
-        Object[] finderArgs = new Object[]{bankName};
-        Long count = (Long) finderCache.getResult(finderPath, finderArgs);
-        if (count == null)
-        {
-            StringBundler sb = new StringBundler(2);
-            sb.append(_SQL_COUNT_BANKTYPES_WHERE);
-            boolean bindBankName = false;
-            if (bankName.isEmpty())
-            {
-                sb.append(_FINDER_COLUMN_BANKNAME_BANKNAME_3);
-            }
-            else
-            {
-                bindBankName = true;
-                sb.append(_FINDER_COLUMN_BANKNAME_BANKNAME_2);
-            }
-            String sql = sb.toString();
-            Session session = null;
-            try
-            {
-                session = openSession();
-                Query query = session.createQuery(sql);
-                QueryPos queryPos = QueryPos.getInstance(query);
-                if (bindBankName)
-                {
-                    queryPos.add(bankName);
-                }
-                count = (Long) query.uniqueResult();
-                finderCache.putResult(finderPath, finderArgs, count);
-            }
-            catch (Exception exception)
-            {
-                throw processException(exception);
-            }
-            finally
-            {
-                closeSession(session);
-            }
-        }
-        return count.intValue();
-    }
-
-    private static final String _FINDER_COLUMN_BANKNAME_BANKNAME_2 = "bankTypes.bankName = ?";
-    private static final String _FINDER_COLUMN_BANKNAME_BANKNAME_3 = "(bankTypes.bankName IS NULL OR bankTypes.bankName = '')";
-    private FinderPath _finderPathWithPaginationFindByStatus;
-    private FinderPath _finderPathWithoutPaginationFindByStatus;
-    private FinderPath _finderPathCountByStatus;
-
-
-    /**
-     * Returns all the bank typeses where isActive = &#63;.
-     *
-     * @param isActive the is active
+     * @param companyId the company ID
      * @return the matching bank typeses
      */
     @Override
-    public List<BankTypes> findByStatus(int isActive)
+    public List<BankTypes> findByCompanyId(long companyId)
     {
-        return findByStatus(isActive, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
-     * Returns a range of all the bank typeses where isActive = &#63;.
+     * Returns a range of all the bank typeses where companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -537,20 +123,20 @@ public class BankTypesPersistenceImpl extends BasePersistenceImpl<BankTypes> imp
      * include the default ORDER BY logic from <code>BankTypesModelImpl</code>.
      * </p>
      *
-     * @param isActive the is active
+     * @param companyId the company ID
      * @param start the lower bound of the range of bank typeses
      * @param end the upper bound of the range of bank typeses (not inclusive)
      * @return the range of matching bank typeses
      */
     @Override
-    public List<BankTypes> findByStatus(int isActive, int start, int end)
+    public List<BankTypes> findByCompanyId(long companyId, int start, int end)
     {
-        return findByStatus(isActive, start, end, null);
+        return findByCompanyId(companyId, start, end, null);
     }
 
 
     /**
-     * Returns an ordered range of all the bank typeses where isActive = &#63;.
+     * Returns an ordered range of all the bank typeses where companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -563,7 +149,7 @@ public class BankTypesPersistenceImpl extends BasePersistenceImpl<BankTypes> imp
      * include the default ORDER BY logic from <code>BankTypesModelImpl</code>.
      * </p>
      *
-     * @param isActive the is active
+     * @param companyId the company ID
      * @param start the lower bound of the range of bank typeses
      * @param end the upper bound of the range of bank typeses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -571,14 +157,14 @@ public class BankTypesPersistenceImpl extends BasePersistenceImpl<BankTypes> imp
      * @return the ordered range of matching bank typeses
      */
     @Override
-    public List<BankTypes> findByStatus(int isActive, int start, int end, OrderByComparator<BankTypes> orderByComparator)
+    public List<BankTypes> findByCompanyId(long companyId, int start, int end, OrderByComparator<BankTypes> orderByComparator)
     {
-        return findByStatus(isActive, start, end, orderByComparator, true);
+        return findByCompanyId(companyId, start, end, orderByComparator, true);
     }
 
 
     /**
-     * Returns an ordered range of all the bank typeses where isActive = &#63;.
+     * Returns an ordered range of all the bank typeses where companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -591,7 +177,7 @@ public class BankTypesPersistenceImpl extends BasePersistenceImpl<BankTypes> imp
      * include the default ORDER BY logic from <code>BankTypesModelImpl</code>.
      * </p>
      *
-     * @param isActive the is active
+     * @param companyId the company ID
      * @param start the lower bound of the range of bank typeses
      * @param end the upper bound of the range of bank typeses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -600,7 +186,7 @@ public class BankTypesPersistenceImpl extends BasePersistenceImpl<BankTypes> imp
      * @return the ordered range of matching bank typeses
      */
     @Override
-    public List<BankTypes> findByStatus(int isActive, int start, int end, OrderByComparator<BankTypes> orderByComparator, boolean useFinderCache)
+    public List<BankTypes> findByCompanyId(long companyId, int start, int end, OrderByComparator<BankTypes> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
         Object[] finderArgs = null;
@@ -608,14 +194,14 @@ public class BankTypesPersistenceImpl extends BasePersistenceImpl<BankTypes> imp
         {
             if (useFinderCache)
             {
-                finderPath = _finderPathWithoutPaginationFindByStatus;
-                finderArgs = new Object[]{isActive};
+                finderPath = _finderPathWithoutPaginationFindByCompanyId;
+                finderArgs = new Object[]{companyId};
             }
         }
         else if (useFinderCache)
         {
-            finderPath = _finderPathWithPaginationFindByStatus;
-            finderArgs = new Object[]{isActive, start, end, orderByComparator};
+            finderPath = _finderPathWithPaginationFindByCompanyId;
+            finderArgs = new Object[]{companyId, start, end, orderByComparator};
         }
         List<BankTypes> list = null;
         if (useFinderCache)
@@ -625,7 +211,7 @@ public class BankTypesPersistenceImpl extends BasePersistenceImpl<BankTypes> imp
             {
                 for (BankTypes bankTypes : list)
                 {
-                    if (isActive != bankTypes.getIsActive())
+                    if (companyId != bankTypes.getCompanyId())
                     {
                         list = null;
                         break;
@@ -645,7 +231,7 @@ public class BankTypesPersistenceImpl extends BasePersistenceImpl<BankTypes> imp
                 sb = new StringBundler(3);
             }
             sb.append(_SQL_SELECT_BANKTYPES_WHERE);
-            sb.append(_FINDER_COLUMN_STATUS_ISACTIVE_2);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -661,7 +247,7 @@ public class BankTypesPersistenceImpl extends BasePersistenceImpl<BankTypes> imp
                 session = openSession();
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
-                queryPos.add(isActive);
+                queryPos.add(companyId);
                 list = (List<BankTypes>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -683,44 +269,44 @@ public class BankTypesPersistenceImpl extends BasePersistenceImpl<BankTypes> imp
 
 
     /**
-     * Returns the first bank types in the ordered set where isActive = &#63;.
+     * Returns the first bank types in the ordered set where companyId = &#63;.
      *
-     * @param isActive the is active
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching bank types
      * @throws NoSuchBankTypesException if a matching bank types could not be found
      */
     @Override
-    public BankTypes findByStatus_First(int isActive, OrderByComparator<BankTypes> orderByComparator) throws NoSuchBankTypesException
+    public BankTypes findByCompanyId_First(long companyId, OrderByComparator<BankTypes> orderByComparator) throws NoSuchBankTypesException
     {
-        BankTypes bankTypes = fetchByStatus_First(isActive, orderByComparator);
+        BankTypes bankTypes = fetchByCompanyId_First(companyId, orderByComparator);
         if (bankTypes != null)
         {
             return bankTypes;
         }
         StringBundler sb = new StringBundler(4);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
-        sb.append("isActive=");
-        sb.append(isActive);
+        sb.append("companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchBankTypesException(sb.toString());
     }
 
 
     /**
-     * Returns the first bank types in the ordered set where isActive = &#63;.
+     * Returns the first bank types in the ordered set where companyId = &#63;.
      *
-     * @param isActive the is active
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching bank types, or <code>null</code> if a matching bank
      *         types could not be found
      */
     @Override
-    public BankTypes fetchByStatus_First(int isActive, OrderByComparator<BankTypes> orderByComparator)
+    public BankTypes fetchByCompanyId_First(long companyId, OrderByComparator<BankTypes> orderByComparator)
     {
-        List<BankTypes> list = findByStatus(isActive, 0, 1, orderByComparator);
+        List<BankTypes> list = findByCompanyId(companyId, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -730,49 +316,49 @@ public class BankTypesPersistenceImpl extends BasePersistenceImpl<BankTypes> imp
 
 
     /**
-     * Returns the last bank types in the ordered set where isActive = &#63;.
+     * Returns the last bank types in the ordered set where companyId = &#63;.
      *
-     * @param isActive the is active
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching bank types
      * @throws NoSuchBankTypesException if a matching bank types could not be found
      */
     @Override
-    public BankTypes findByStatus_Last(int isActive, OrderByComparator<BankTypes> orderByComparator) throws NoSuchBankTypesException
+    public BankTypes findByCompanyId_Last(long companyId, OrderByComparator<BankTypes> orderByComparator) throws NoSuchBankTypesException
     {
-        BankTypes bankTypes = fetchByStatus_Last(isActive, orderByComparator);
+        BankTypes bankTypes = fetchByCompanyId_Last(companyId, orderByComparator);
         if (bankTypes != null)
         {
             return bankTypes;
         }
         StringBundler sb = new StringBundler(4);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
-        sb.append("isActive=");
-        sb.append(isActive);
+        sb.append("companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchBankTypesException(sb.toString());
     }
 
 
     /**
-     * Returns the last bank types in the ordered set where isActive = &#63;.
+     * Returns the last bank types in the ordered set where companyId = &#63;.
      *
-     * @param isActive the is active
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching bank types, or <code>null</code> if a matching bank types
      *         could not be found
      */
     @Override
-    public BankTypes fetchByStatus_Last(int isActive, OrderByComparator<BankTypes> orderByComparator)
+    public BankTypes fetchByCompanyId_Last(long companyId, OrderByComparator<BankTypes> orderByComparator)
     {
-        int count = countByStatus(isActive);
+        int count = countByCompanyId(companyId);
         if (count == 0)
         {
             return null;
         }
-        List<BankTypes> list = findByStatus(isActive, count - 1, count, orderByComparator);
+        List<BankTypes> list = findByCompanyId(companyId, count - 1, count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -783,10 +369,10 @@ public class BankTypesPersistenceImpl extends BasePersistenceImpl<BankTypes> imp
 
     /**
      * Returns the bank typeses before and after the current bank types in the ordered set
-     * where isActive = &#63;.
+     * where companyId = &#63;.
      *
      * @param bankTypeIndex the primary key of the current bank types
-     * @param isActive the is active
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next bank types
@@ -794,7 +380,7 @@ public class BankTypesPersistenceImpl extends BasePersistenceImpl<BankTypes> imp
      *             found
      */
     @Override
-    public BankTypes[] findByStatus_PrevAndNext(long bankTypeIndex, int isActive, OrderByComparator<BankTypes> orderByComparator)
+    public BankTypes[] findByCompanyId_PrevAndNext(long bankTypeIndex, long companyId, OrderByComparator<BankTypes> orderByComparator)
             throws NoSuchBankTypesException
     {
         BankTypes bankTypes = findByPrimaryKey(bankTypeIndex);
@@ -803,9 +389,9 @@ public class BankTypesPersistenceImpl extends BasePersistenceImpl<BankTypes> imp
         {
             session = openSession();
             BankTypes[] array = new BankTypesImpl[3];
-            array[0] = getByStatus_PrevAndNext(session, bankTypes, isActive, orderByComparator, true);
+            array[0] = getByCompanyId_PrevAndNext(session, bankTypes, companyId, orderByComparator, true);
             array[1] = bankTypes;
-            array[2] = getByStatus_PrevAndNext(session, bankTypes, isActive, orderByComparator, false);
+            array[2] = getByCompanyId_PrevAndNext(session, bankTypes, companyId, orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -819,8 +405,8 @@ public class BankTypesPersistenceImpl extends BasePersistenceImpl<BankTypes> imp
     }
 
 
-    protected BankTypes getByStatus_PrevAndNext(Session session, BankTypes bankTypes, int isActive, OrderByComparator<BankTypes> orderByComparator,
-            boolean previous)
+    protected BankTypes getByCompanyId_PrevAndNext(Session session, BankTypes bankTypes, long companyId,
+            OrderByComparator<BankTypes> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
@@ -833,7 +419,953 @@ public class BankTypesPersistenceImpl extends BasePersistenceImpl<BankTypes> imp
             sb = new StringBundler(3);
         }
         sb.append(_SQL_SELECT_BANKTYPES_WHERE);
+        sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+        if (orderByComparator != null)
+        {
+            String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
+            if (orderByConditionFields.length > 0)
+            {
+                sb.append(WHERE_AND);
+            }
+            for (int i = 0; i < orderByConditionFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByConditionFields[i]);
+                if ((i + 1) < orderByConditionFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN);
+                    }
+                }
+            }
+            sb.append(ORDER_BY_CLAUSE);
+            String[] orderByFields = orderByComparator.getOrderByFields();
+            for (int i = 0; i < orderByFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByFields[i]);
+                if ((i + 1) < orderByFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC);
+                    }
+                }
+            }
+        }
+        else
+        {
+            sb.append(BankTypesModelImpl.ORDER_BY_JPQL);
+        }
+        String sql = sb.toString();
+        Query query = session.createQuery(sql);
+        query.setFirstResult(0);
+        query.setMaxResults(2);
+        QueryPos queryPos = QueryPos.getInstance(query);
+        queryPos.add(companyId);
+        if (orderByComparator != null)
+        {
+            for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(bankTypes))
+            {
+                queryPos.add(orderByConditionValue);
+            }
+        }
+        List<BankTypes> list = query.list();
+        if (list.size() == 2)
+        {
+            return list.get(1);
+        }
+        else
+        {
+            return null;
+        }
+    }
+
+
+    /**
+     * Removes all the bank typeses where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    @Override
+    public void removeByCompanyId(long companyId)
+    {
+        for (BankTypes bankTypes : findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        {
+            remove(bankTypes);
+        }
+    }
+
+
+    /**
+     * Returns the number of bank typeses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching bank typeses
+     */
+    @Override
+    public int countByCompanyId(long companyId)
+    {
+        FinderPath finderPath = _finderPathCountByCompanyId;
+        Object[] finderArgs = new Object[]{companyId};
+        Long count = (Long) finderCache.getResult(finderPath, finderArgs);
+        if (count == null)
+        {
+            StringBundler sb = new StringBundler(2);
+            sb.append(_SQL_COUNT_BANKTYPES_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                count = (Long) query.uniqueResult();
+                finderCache.putResult(finderPath, finderArgs, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+    private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "bankTypes.companyId = ?";
+    private FinderPath _finderPathFetchByBankCategory;
+    private FinderPath _finderPathCountByBankCategory;
+
+
+    /**
+     * Returns the bank types where bankTypeIndex = &#63; and companyId = &#63; or throws
+     * a <code>NoSuchBankTypesException</code> if it could not be found.
+     *
+     * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
+     * @return the matching bank types
+     * @throws NoSuchBankTypesException if a matching bank types could not be found
+     */
+    @Override
+    public BankTypes findByBankCategory(long bankTypeIndex, long companyId) throws NoSuchBankTypesException
+    {
+        BankTypes bankTypes = fetchByBankCategory(bankTypeIndex, companyId);
+        if (bankTypes == null)
+        {
+            StringBundler sb = new StringBundler(6);
+            sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+            sb.append("bankTypeIndex=");
+            sb.append(bankTypeIndex);
+            sb.append(", companyId=");
+            sb.append(companyId);
+            sb.append("}");
+            if (_log.isDebugEnabled())
+            {
+                _log.debug(sb.toString());
+            }
+            throw new NoSuchBankTypesException(sb.toString());
+        }
+        return bankTypes;
+    }
+
+
+    /**
+     * Returns the bank types where bankTypeIndex = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found. Uses the finder cache.
+     *
+     * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
+     * @return the matching bank types, or <code>null</code> if a matching bank types
+     *         could not be found
+     */
+    @Override
+    public BankTypes fetchByBankCategory(long bankTypeIndex, long companyId)
+    {
+        return fetchByBankCategory(bankTypeIndex, companyId, true);
+    }
+
+
+    /**
+     * Returns the bank types where bankTypeIndex = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found, optionally using the finder cache.
+     *
+     * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
+     * @param useFinderCache whether to use the finder cache
+     * @return the matching bank types, or <code>null</code> if a matching bank types
+     *         could not be found
+     */
+    @Override
+    public BankTypes fetchByBankCategory(long bankTypeIndex, long companyId, boolean useFinderCache)
+    {
+        Object[] finderArgs = null;
+        if (useFinderCache)
+        {
+            finderArgs = new Object[]{bankTypeIndex, companyId};
+        }
+        Object result = null;
+        if (useFinderCache)
+        {
+            result = finderCache.getResult(_finderPathFetchByBankCategory, finderArgs);
+        }
+        if (result instanceof BankTypes)
+        {
+            BankTypes bankTypes = (BankTypes) result;
+            if ((bankTypeIndex != bankTypes.getBankTypeIndex()) || (companyId != bankTypes.getCompanyId()))
+            {
+                result = null;
+            }
+        }
+        if (result == null)
+        {
+            StringBundler sb = new StringBundler(4);
+            sb.append(_SQL_SELECT_BANKTYPES_WHERE);
+            sb.append(_FINDER_COLUMN_BANKCATEGORY_BANKTYPEINDEX_2);
+            sb.append(_FINDER_COLUMN_BANKCATEGORY_COMPANYID_2);
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(bankTypeIndex);
+                queryPos.add(companyId);
+                List<BankTypes> list = query.list();
+                if (list.isEmpty())
+                {
+                    if (useFinderCache)
+                    {
+                        finderCache.putResult(_finderPathFetchByBankCategory, finderArgs, list);
+                    }
+                }
+                else
+                {
+                    if (list.size() > 1)
+                    {
+                        Collections.sort(list, Collections.reverseOrder());
+                        if (_log.isWarnEnabled())
+                        {
+                            if (!useFinderCache)
+                            {
+                                finderArgs = new Object[]{bankTypeIndex, companyId};
+                            }
+                            _log.warn("BankTypesPersistenceImpl.fetchByBankCategory(long, long, boolean) with parameters ("
+                                    + StringUtil.merge(finderArgs)
+                                    + ") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
+                        }
+                    }
+                    BankTypes bankTypes = list.get(0);
+                    result = bankTypes;
+                    cacheResult(bankTypes);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        if (result instanceof List<?>)
+        {
+            return null;
+        }
+        else
+        {
+            return (BankTypes) result;
+        }
+    }
+
+
+    /**
+     * Removes the bank types where bankTypeIndex = &#63; and companyId = &#63; from the
+     * database.
+     *
+     * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
+     * @return the bank types that was removed
+     */
+    @Override
+    public BankTypes removeByBankCategory(long bankTypeIndex, long companyId) throws NoSuchBankTypesException
+    {
+        BankTypes bankTypes = findByBankCategory(bankTypeIndex, companyId);
+        return remove(bankTypes);
+    }
+
+
+    /**
+     * Returns the number of bank typeses where bankTypeIndex = &#63; and companyId =
+     * &#63;.
+     *
+     * @param bankTypeIndex the bank type index
+     * @param companyId the company ID
+     * @return the number of matching bank typeses
+     */
+    @Override
+    public int countByBankCategory(long bankTypeIndex, long companyId)
+    {
+        FinderPath finderPath = _finderPathCountByBankCategory;
+        Object[] finderArgs = new Object[]{bankTypeIndex, companyId};
+        Long count = (Long) finderCache.getResult(finderPath, finderArgs);
+        if (count == null)
+        {
+            StringBundler sb = new StringBundler(3);
+            sb.append(_SQL_COUNT_BANKTYPES_WHERE);
+            sb.append(_FINDER_COLUMN_BANKCATEGORY_BANKTYPEINDEX_2);
+            sb.append(_FINDER_COLUMN_BANKCATEGORY_COMPANYID_2);
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(bankTypeIndex);
+                queryPos.add(companyId);
+                count = (Long) query.uniqueResult();
+                finderCache.putResult(finderPath, finderArgs, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+    private static final String _FINDER_COLUMN_BANKCATEGORY_BANKTYPEINDEX_2 = "bankTypes.bankTypeIndex = ? AND ";
+    private static final String _FINDER_COLUMN_BANKCATEGORY_COMPANYID_2 = "bankTypes.companyId = ?";
+    private FinderPath _finderPathFetchByBankName;
+    private FinderPath _finderPathCountByBankName;
+
+
+    /**
+     * Returns the bank types where bankName = &#63; and companyId = &#63; or throws a
+     * <code>NoSuchBankTypesException</code> if it could not be found.
+     *
+     * @param bankName the bank name
+     * @param companyId the company ID
+     * @return the matching bank types
+     * @throws NoSuchBankTypesException if a matching bank types could not be found
+     */
+    @Override
+    public BankTypes findByBankName(String bankName, long companyId) throws NoSuchBankTypesException
+    {
+        BankTypes bankTypes = fetchByBankName(bankName, companyId);
+        if (bankTypes == null)
+        {
+            StringBundler sb = new StringBundler(6);
+            sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+            sb.append("bankName=");
+            sb.append(bankName);
+            sb.append(", companyId=");
+            sb.append(companyId);
+            sb.append("}");
+            if (_log.isDebugEnabled())
+            {
+                _log.debug(sb.toString());
+            }
+            throw new NoSuchBankTypesException(sb.toString());
+        }
+        return bankTypes;
+    }
+
+
+    /**
+     * Returns the bank types where bankName = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found. Uses the finder cache.
+     *
+     * @param bankName the bank name
+     * @param companyId the company ID
+     * @return the matching bank types, or <code>null</code> if a matching bank types
+     *         could not be found
+     */
+    @Override
+    public BankTypes fetchByBankName(String bankName, long companyId)
+    {
+        return fetchByBankName(bankName, companyId, true);
+    }
+
+
+    /**
+     * Returns the bank types where bankName = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found, optionally using the finder cache.
+     *
+     * @param bankName the bank name
+     * @param companyId the company ID
+     * @param useFinderCache whether to use the finder cache
+     * @return the matching bank types, or <code>null</code> if a matching bank types
+     *         could not be found
+     */
+    @Override
+    public BankTypes fetchByBankName(String bankName, long companyId, boolean useFinderCache)
+    {
+        bankName = Objects.toString(bankName, "");
+        Object[] finderArgs = null;
+        if (useFinderCache)
+        {
+            finderArgs = new Object[]{bankName, companyId};
+        }
+        Object result = null;
+        if (useFinderCache)
+        {
+            result = finderCache.getResult(_finderPathFetchByBankName, finderArgs);
+        }
+        if (result instanceof BankTypes)
+        {
+            BankTypes bankTypes = (BankTypes) result;
+            if (!Objects.equals(bankName, bankTypes.getBankName()) || (companyId != bankTypes.getCompanyId()))
+            {
+                result = null;
+            }
+        }
+        if (result == null)
+        {
+            StringBundler sb = new StringBundler(4);
+            sb.append(_SQL_SELECT_BANKTYPES_WHERE);
+            boolean bindBankName = false;
+            if (bankName.isEmpty())
+            {
+                sb.append(_FINDER_COLUMN_BANKNAME_BANKNAME_3);
+            }
+            else
+            {
+                bindBankName = true;
+                sb.append(_FINDER_COLUMN_BANKNAME_BANKNAME_2);
+            }
+            sb.append(_FINDER_COLUMN_BANKNAME_COMPANYID_2);
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                if (bindBankName)
+                {
+                    queryPos.add(bankName);
+                }
+                queryPos.add(companyId);
+                List<BankTypes> list = query.list();
+                if (list.isEmpty())
+                {
+                    if (useFinderCache)
+                    {
+                        finderCache.putResult(_finderPathFetchByBankName, finderArgs, list);
+                    }
+                }
+                else
+                {
+                    if (list.size() > 1)
+                    {
+                        Collections.sort(list, Collections.reverseOrder());
+                        if (_log.isWarnEnabled())
+                        {
+                            if (!useFinderCache)
+                            {
+                                finderArgs = new Object[]{bankName, companyId};
+                            }
+                            _log.warn("BankTypesPersistenceImpl.fetchByBankName(String, long, boolean) with parameters ("
+                                    + StringUtil.merge(finderArgs)
+                                    + ") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
+                        }
+                    }
+                    BankTypes bankTypes = list.get(0);
+                    result = bankTypes;
+                    cacheResult(bankTypes);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        if (result instanceof List<?>)
+        {
+            return null;
+        }
+        else
+        {
+            return (BankTypes) result;
+        }
+    }
+
+
+    /**
+     * Removes the bank types where bankName = &#63; and companyId = &#63; from the
+     * database.
+     *
+     * @param bankName the bank name
+     * @param companyId the company ID
+     * @return the bank types that was removed
+     */
+    @Override
+    public BankTypes removeByBankName(String bankName, long companyId) throws NoSuchBankTypesException
+    {
+        BankTypes bankTypes = findByBankName(bankName, companyId);
+        return remove(bankTypes);
+    }
+
+
+    /**
+     * Returns the number of bank typeses where bankName = &#63; and companyId = &#63;.
+     *
+     * @param bankName the bank name
+     * @param companyId the company ID
+     * @return the number of matching bank typeses
+     */
+    @Override
+    public int countByBankName(String bankName, long companyId)
+    {
+        bankName = Objects.toString(bankName, "");
+        FinderPath finderPath = _finderPathCountByBankName;
+        Object[] finderArgs = new Object[]{bankName, companyId};
+        Long count = (Long) finderCache.getResult(finderPath, finderArgs);
+        if (count == null)
+        {
+            StringBundler sb = new StringBundler(3);
+            sb.append(_SQL_COUNT_BANKTYPES_WHERE);
+            boolean bindBankName = false;
+            if (bankName.isEmpty())
+            {
+                sb.append(_FINDER_COLUMN_BANKNAME_BANKNAME_3);
+            }
+            else
+            {
+                bindBankName = true;
+                sb.append(_FINDER_COLUMN_BANKNAME_BANKNAME_2);
+            }
+            sb.append(_FINDER_COLUMN_BANKNAME_COMPANYID_2);
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                if (bindBankName)
+                {
+                    queryPos.add(bankName);
+                }
+                queryPos.add(companyId);
+                count = (Long) query.uniqueResult();
+                finderCache.putResult(finderPath, finderArgs, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+    private static final String _FINDER_COLUMN_BANKNAME_BANKNAME_2 = "bankTypes.bankName = ? AND ";
+    private static final String _FINDER_COLUMN_BANKNAME_BANKNAME_3 = "(bankTypes.bankName IS NULL OR bankTypes.bankName = '') AND ";
+    private static final String _FINDER_COLUMN_BANKNAME_COMPANYID_2 = "bankTypes.companyId = ?";
+    private FinderPath _finderPathWithPaginationFindByStatus;
+    private FinderPath _finderPathWithoutPaginationFindByStatus;
+    private FinderPath _finderPathCountByStatus;
+
+
+    /**
+     * Returns all the bank typeses where isActive = &#63; and companyId = &#63;.
+     *
+     * @param isActive the is active
+     * @param companyId the company ID
+     * @return the matching bank typeses
+     */
+    @Override
+    public List<BankTypes> findByStatus(int isActive, long companyId)
+    {
+        return findByStatus(isActive, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+    }
+
+
+    /**
+     * Returns a range of all the bank typeses where isActive = &#63; and companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>BankTypesModelImpl</code>.
+     * </p>
+     *
+     * @param isActive the is active
+     * @param companyId the company ID
+     * @param start the lower bound of the range of bank typeses
+     * @param end the upper bound of the range of bank typeses (not inclusive)
+     * @return the range of matching bank typeses
+     */
+    @Override
+    public List<BankTypes> findByStatus(int isActive, long companyId, int start, int end)
+    {
+        return findByStatus(isActive, companyId, start, end, null);
+    }
+
+
+    /**
+     * Returns an ordered range of all the bank typeses where isActive = &#63; and
+     * companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>BankTypesModelImpl</code>.
+     * </p>
+     *
+     * @param isActive the is active
+     * @param companyId the company ID
+     * @param start the lower bound of the range of bank typeses
+     * @param end the upper bound of the range of bank typeses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching bank typeses
+     */
+    @Override
+    public List<BankTypes> findByStatus(int isActive, long companyId, int start, int end, OrderByComparator<BankTypes> orderByComparator)
+    {
+        return findByStatus(isActive, companyId, start, end, orderByComparator, true);
+    }
+
+
+    /**
+     * Returns an ordered range of all the bank typeses where isActive = &#63; and
+     * companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>BankTypesModelImpl</code>.
+     * </p>
+     *
+     * @param isActive the is active
+     * @param companyId the company ID
+     * @param start the lower bound of the range of bank typeses
+     * @param end the upper bound of the range of bank typeses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching bank typeses
+     */
+    @Override
+    public List<BankTypes> findByStatus(int isActive, long companyId, int start, int end, OrderByComparator<BankTypes> orderByComparator,
+            boolean useFinderCache)
+    {
+        FinderPath finderPath = null;
+        Object[] finderArgs = null;
+        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
+        {
+            if (useFinderCache)
+            {
+                finderPath = _finderPathWithoutPaginationFindByStatus;
+                finderArgs = new Object[]{isActive, companyId};
+            }
+        }
+        else if (useFinderCache)
+        {
+            finderPath = _finderPathWithPaginationFindByStatus;
+            finderArgs = new Object[]{isActive, companyId, start, end, orderByComparator};
+        }
+        List<BankTypes> list = null;
+        if (useFinderCache)
+        {
+            list = (List<BankTypes>) finderCache.getResult(finderPath, finderArgs);
+            if ((list != null) && !list.isEmpty())
+            {
+                for (BankTypes bankTypes : list)
+                {
+                    if ((isActive != bankTypes.getIsActive()) || (companyId != bankTypes.getCompanyId()))
+                    {
+                        list = null;
+                        break;
+                    }
+                }
+            }
+        }
+        if (list == null)
+        {
+            StringBundler sb = null;
+            if (orderByComparator != null)
+            {
+                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
+            }
+            else
+            {
+                sb = new StringBundler(4);
+            }
+            sb.append(_SQL_SELECT_BANKTYPES_WHERE);
+            sb.append(_FINDER_COLUMN_STATUS_ISACTIVE_2);
+            sb.append(_FINDER_COLUMN_STATUS_COMPANYID_2);
+            if (orderByComparator != null)
+            {
+                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+            }
+            else
+            {
+                sb.append(BankTypesModelImpl.ORDER_BY_JPQL);
+            }
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(isActive);
+                queryPos.add(companyId);
+                list = (List<BankTypes>) QueryUtil.list(query, getDialect(), start, end);
+                cacheResult(list);
+                if (useFinderCache)
+                {
+                    finderCache.putResult(finderPath, finderArgs, list);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return list;
+    }
+
+
+    /**
+     * Returns the first bank types in the ordered set where isActive = &#63; and
+     * companyId = &#63;.
+     *
+     * @param isActive the is active
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching bank types
+     * @throws NoSuchBankTypesException if a matching bank types could not be found
+     */
+    @Override
+    public BankTypes findByStatus_First(int isActive, long companyId, OrderByComparator<BankTypes> orderByComparator) throws NoSuchBankTypesException
+    {
+        BankTypes bankTypes = fetchByStatus_First(isActive, companyId, orderByComparator);
+        if (bankTypes != null)
+        {
+            return bankTypes;
+        }
+        StringBundler sb = new StringBundler(6);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("isActive=");
+        sb.append(isActive);
+        sb.append(", companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchBankTypesException(sb.toString());
+    }
+
+
+    /**
+     * Returns the first bank types in the ordered set where isActive = &#63; and
+     * companyId = &#63;.
+     *
+     * @param isActive the is active
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching bank types, or <code>null</code> if a matching bank
+     *         types could not be found
+     */
+    @Override
+    public BankTypes fetchByStatus_First(int isActive, long companyId, OrderByComparator<BankTypes> orderByComparator)
+    {
+        List<BankTypes> list = findByStatus(isActive, companyId, 0, 1, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the last bank types in the ordered set where isActive = &#63; and companyId
+     * = &#63;.
+     *
+     * @param isActive the is active
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching bank types
+     * @throws NoSuchBankTypesException if a matching bank types could not be found
+     */
+    @Override
+    public BankTypes findByStatus_Last(int isActive, long companyId, OrderByComparator<BankTypes> orderByComparator) throws NoSuchBankTypesException
+    {
+        BankTypes bankTypes = fetchByStatus_Last(isActive, companyId, orderByComparator);
+        if (bankTypes != null)
+        {
+            return bankTypes;
+        }
+        StringBundler sb = new StringBundler(6);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("isActive=");
+        sb.append(isActive);
+        sb.append(", companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchBankTypesException(sb.toString());
+    }
+
+
+    /**
+     * Returns the last bank types in the ordered set where isActive = &#63; and companyId
+     * = &#63;.
+     *
+     * @param isActive the is active
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching bank types, or <code>null</code> if a matching bank types
+     *         could not be found
+     */
+    @Override
+    public BankTypes fetchByStatus_Last(int isActive, long companyId, OrderByComparator<BankTypes> orderByComparator)
+    {
+        int count = countByStatus(isActive, companyId);
+        if (count == 0)
+        {
+            return null;
+        }
+        List<BankTypes> list = findByStatus(isActive, companyId, count - 1, count, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the bank typeses before and after the current bank types in the ordered set
+     * where isActive = &#63; and companyId = &#63;.
+     *
+     * @param bankTypeIndex the primary key of the current bank types
+     * @param isActive the is active
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next bank types
+     * @throws NoSuchBankTypesException if a bank types with the primary key could not be
+     *             found
+     */
+    @Override
+    public BankTypes[] findByStatus_PrevAndNext(long bankTypeIndex, int isActive, long companyId, OrderByComparator<BankTypes> orderByComparator)
+            throws NoSuchBankTypesException
+    {
+        BankTypes bankTypes = findByPrimaryKey(bankTypeIndex);
+        Session session = null;
+        try
+        {
+            session = openSession();
+            BankTypes[] array = new BankTypesImpl[3];
+            array[0] = getByStatus_PrevAndNext(session, bankTypes, isActive, companyId, orderByComparator, true);
+            array[1] = bankTypes;
+            array[2] = getByStatus_PrevAndNext(session, bankTypes, isActive, companyId, orderByComparator, false);
+            return array;
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+    }
+
+
+    protected BankTypes getByStatus_PrevAndNext(Session session, BankTypes bankTypes, int isActive, long companyId,
+            OrderByComparator<BankTypes> orderByComparator, boolean previous)
+    {
+        StringBundler sb = null;
+        if (orderByComparator != null)
+        {
+            sb = new StringBundler(
+                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+        }
+        else
+        {
+            sb = new StringBundler(4);
+        }
+        sb.append(_SQL_SELECT_BANKTYPES_WHERE);
         sb.append(_FINDER_COLUMN_STATUS_ISACTIVE_2);
+        sb.append(_FINDER_COLUMN_STATUS_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -908,6 +1440,7 @@ public class BankTypesPersistenceImpl extends BasePersistenceImpl<BankTypes> imp
         query.setMaxResults(2);
         QueryPos queryPos = QueryPos.getInstance(query);
         queryPos.add(isActive);
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(bankTypes))
@@ -928,14 +1461,16 @@ public class BankTypesPersistenceImpl extends BasePersistenceImpl<BankTypes> imp
 
 
     /**
-     * Removes all the bank typeses where isActive = &#63; from the database.
+     * Removes all the bank typeses where isActive = &#63; and companyId = &#63; from the
+     * database.
      *
      * @param isActive the is active
+     * @param companyId the company ID
      */
     @Override
-    public void removeByStatus(int isActive)
+    public void removeByStatus(int isActive, long companyId)
     {
-        for (BankTypes bankTypes : findByStatus(isActive, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        for (BankTypes bankTypes : findByStatus(isActive, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(bankTypes);
         }
@@ -943,22 +1478,24 @@ public class BankTypesPersistenceImpl extends BasePersistenceImpl<BankTypes> imp
 
 
     /**
-     * Returns the number of bank typeses where isActive = &#63;.
+     * Returns the number of bank typeses where isActive = &#63; and companyId = &#63;.
      *
      * @param isActive the is active
+     * @param companyId the company ID
      * @return the number of matching bank typeses
      */
     @Override
-    public int countByStatus(int isActive)
+    public int countByStatus(int isActive, long companyId)
     {
         FinderPath finderPath = _finderPathCountByStatus;
-        Object[] finderArgs = new Object[]{isActive};
+        Object[] finderArgs = new Object[]{isActive, companyId};
         Long count = (Long) finderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(2);
+            StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_BANKTYPES_WHERE);
             sb.append(_FINDER_COLUMN_STATUS_ISACTIVE_2);
+            sb.append(_FINDER_COLUMN_STATUS_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -967,6 +1504,7 @@ public class BankTypesPersistenceImpl extends BasePersistenceImpl<BankTypes> imp
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(isActive);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 finderCache.putResult(finderPath, finderArgs, count);
             }
@@ -982,27 +1520,30 @@ public class BankTypesPersistenceImpl extends BasePersistenceImpl<BankTypes> imp
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_STATUS_ISACTIVE_2 = "bankTypes.isActive = ?";
+    private static final String _FINDER_COLUMN_STATUS_ISACTIVE_2 = "bankTypes.isActive = ? AND ";
+    private static final String _FINDER_COLUMN_STATUS_COMPANYID_2 = "bankTypes.companyId = ?";
     private FinderPath _finderPathWithPaginationFindByBankTypesByCategory;
     private FinderPath _finderPathWithoutPaginationFindByBankTypesByCategory;
     private FinderPath _finderPathCountByBankTypesByCategory;
 
 
     /**
-     * Returns all the bank typeses where bankCategory = &#63;.
+     * Returns all the bank typeses where bankCategory = &#63; and companyId = &#63;.
      *
      * @param bankCategory the bank category
+     * @param companyId the company ID
      * @return the matching bank typeses
      */
     @Override
-    public List<BankTypes> findByBankTypesByCategory(int bankCategory)
+    public List<BankTypes> findByBankTypesByCategory(int bankCategory, long companyId)
     {
-        return findByBankTypesByCategory(bankCategory, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findByBankTypesByCategory(bankCategory, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
-     * Returns a range of all the bank typeses where bankCategory = &#63;.
+     * Returns a range of all the bank typeses where bankCategory = &#63; and companyId =
+     * &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1016,19 +1557,21 @@ public class BankTypesPersistenceImpl extends BasePersistenceImpl<BankTypes> imp
      * </p>
      *
      * @param bankCategory the bank category
+     * @param companyId the company ID
      * @param start the lower bound of the range of bank typeses
      * @param end the upper bound of the range of bank typeses (not inclusive)
      * @return the range of matching bank typeses
      */
     @Override
-    public List<BankTypes> findByBankTypesByCategory(int bankCategory, int start, int end)
+    public List<BankTypes> findByBankTypesByCategory(int bankCategory, long companyId, int start, int end)
     {
-        return findByBankTypesByCategory(bankCategory, start, end, null);
+        return findByBankTypesByCategory(bankCategory, companyId, start, end, null);
     }
 
 
     /**
-     * Returns an ordered range of all the bank typeses where bankCategory = &#63;.
+     * Returns an ordered range of all the bank typeses where bankCategory = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1042,6 +1585,7 @@ public class BankTypesPersistenceImpl extends BasePersistenceImpl<BankTypes> imp
      * </p>
      *
      * @param bankCategory the bank category
+     * @param companyId the company ID
      * @param start the lower bound of the range of bank typeses
      * @param end the upper bound of the range of bank typeses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -1049,14 +1593,16 @@ public class BankTypesPersistenceImpl extends BasePersistenceImpl<BankTypes> imp
      * @return the ordered range of matching bank typeses
      */
     @Override
-    public List<BankTypes> findByBankTypesByCategory(int bankCategory, int start, int end, OrderByComparator<BankTypes> orderByComparator)
+    public List<BankTypes> findByBankTypesByCategory(int bankCategory, long companyId, int start, int end,
+            OrderByComparator<BankTypes> orderByComparator)
     {
-        return findByBankTypesByCategory(bankCategory, start, end, orderByComparator, true);
+        return findByBankTypesByCategory(bankCategory, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
-     * Returns an ordered range of all the bank typeses where bankCategory = &#63;.
+     * Returns an ordered range of all the bank typeses where bankCategory = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1070,6 +1616,7 @@ public class BankTypesPersistenceImpl extends BasePersistenceImpl<BankTypes> imp
      * </p>
      *
      * @param bankCategory the bank category
+     * @param companyId the company ID
      * @param start the lower bound of the range of bank typeses
      * @param end the upper bound of the range of bank typeses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -1078,8 +1625,8 @@ public class BankTypesPersistenceImpl extends BasePersistenceImpl<BankTypes> imp
      * @return the ordered range of matching bank typeses
      */
     @Override
-    public List<BankTypes> findByBankTypesByCategory(int bankCategory, int start, int end, OrderByComparator<BankTypes> orderByComparator,
-            boolean useFinderCache)
+    public List<BankTypes> findByBankTypesByCategory(int bankCategory, long companyId, int start, int end,
+            OrderByComparator<BankTypes> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
         Object[] finderArgs = null;
@@ -1088,13 +1635,13 @@ public class BankTypesPersistenceImpl extends BasePersistenceImpl<BankTypes> imp
             if (useFinderCache)
             {
                 finderPath = _finderPathWithoutPaginationFindByBankTypesByCategory;
-                finderArgs = new Object[]{bankCategory};
+                finderArgs = new Object[]{bankCategory, companyId};
             }
         }
         else if (useFinderCache)
         {
             finderPath = _finderPathWithPaginationFindByBankTypesByCategory;
-            finderArgs = new Object[]{bankCategory, start, end, orderByComparator};
+            finderArgs = new Object[]{bankCategory, companyId, start, end, orderByComparator};
         }
         List<BankTypes> list = null;
         if (useFinderCache)
@@ -1104,7 +1651,7 @@ public class BankTypesPersistenceImpl extends BasePersistenceImpl<BankTypes> imp
             {
                 for (BankTypes bankTypes : list)
                 {
-                    if (bankCategory != bankTypes.getBankCategory())
+                    if ((bankCategory != bankTypes.getBankCategory()) || (companyId != bankTypes.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -1117,14 +1664,15 @@ public class BankTypesPersistenceImpl extends BasePersistenceImpl<BankTypes> imp
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(3);
+                sb = new StringBundler(4);
             }
             sb.append(_SQL_SELECT_BANKTYPES_WHERE);
             sb.append(_FINDER_COLUMN_BANKTYPESBYCATEGORY_BANKCATEGORY_2);
+            sb.append(_FINDER_COLUMN_BANKTYPESBYCATEGORY_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -1141,6 +1689,7 @@ public class BankTypesPersistenceImpl extends BasePersistenceImpl<BankTypes> imp
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(bankCategory);
+                queryPos.add(companyId);
                 list = (List<BankTypes>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -1162,44 +1711,51 @@ public class BankTypesPersistenceImpl extends BasePersistenceImpl<BankTypes> imp
 
 
     /**
-     * Returns the first bank types in the ordered set where bankCategory = &#63;.
+     * Returns the first bank types in the ordered set where bankCategory = &#63; and
+     * companyId = &#63;.
      *
      * @param bankCategory the bank category
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching bank types
      * @throws NoSuchBankTypesException if a matching bank types could not be found
      */
     @Override
-    public BankTypes findByBankTypesByCategory_First(int bankCategory, OrderByComparator<BankTypes> orderByComparator) throws NoSuchBankTypesException
+    public BankTypes findByBankTypesByCategory_First(int bankCategory, long companyId, OrderByComparator<BankTypes> orderByComparator)
+            throws NoSuchBankTypesException
     {
-        BankTypes bankTypes = fetchByBankTypesByCategory_First(bankCategory, orderByComparator);
+        BankTypes bankTypes = fetchByBankTypesByCategory_First(bankCategory, companyId, orderByComparator);
         if (bankTypes != null)
         {
             return bankTypes;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("bankCategory=");
         sb.append(bankCategory);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchBankTypesException(sb.toString());
     }
 
 
     /**
-     * Returns the first bank types in the ordered set where bankCategory = &#63;.
+     * Returns the first bank types in the ordered set where bankCategory = &#63; and
+     * companyId = &#63;.
      *
      * @param bankCategory the bank category
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching bank types, or <code>null</code> if a matching bank
      *         types could not be found
      */
     @Override
-    public BankTypes fetchByBankTypesByCategory_First(int bankCategory, OrderByComparator<BankTypes> orderByComparator)
+    public BankTypes fetchByBankTypesByCategory_First(int bankCategory, long companyId, OrderByComparator<BankTypes> orderByComparator)
     {
-        List<BankTypes> list = findByBankTypesByCategory(bankCategory, 0, 1, orderByComparator);
+        List<BankTypes> list = findByBankTypesByCategory(bankCategory, companyId, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -1209,49 +1765,56 @@ public class BankTypesPersistenceImpl extends BasePersistenceImpl<BankTypes> imp
 
 
     /**
-     * Returns the last bank types in the ordered set where bankCategory = &#63;.
+     * Returns the last bank types in the ordered set where bankCategory = &#63; and
+     * companyId = &#63;.
      *
      * @param bankCategory the bank category
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching bank types
      * @throws NoSuchBankTypesException if a matching bank types could not be found
      */
     @Override
-    public BankTypes findByBankTypesByCategory_Last(int bankCategory, OrderByComparator<BankTypes> orderByComparator) throws NoSuchBankTypesException
+    public BankTypes findByBankTypesByCategory_Last(int bankCategory, long companyId, OrderByComparator<BankTypes> orderByComparator)
+            throws NoSuchBankTypesException
     {
-        BankTypes bankTypes = fetchByBankTypesByCategory_Last(bankCategory, orderByComparator);
+        BankTypes bankTypes = fetchByBankTypesByCategory_Last(bankCategory, companyId, orderByComparator);
         if (bankTypes != null)
         {
             return bankTypes;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("bankCategory=");
         sb.append(bankCategory);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchBankTypesException(sb.toString());
     }
 
 
     /**
-     * Returns the last bank types in the ordered set where bankCategory = &#63;.
+     * Returns the last bank types in the ordered set where bankCategory = &#63; and
+     * companyId = &#63;.
      *
      * @param bankCategory the bank category
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching bank types, or <code>null</code> if a matching bank types
      *         could not be found
      */
     @Override
-    public BankTypes fetchByBankTypesByCategory_Last(int bankCategory, OrderByComparator<BankTypes> orderByComparator)
+    public BankTypes fetchByBankTypesByCategory_Last(int bankCategory, long companyId, OrderByComparator<BankTypes> orderByComparator)
     {
-        int count = countByBankTypesByCategory(bankCategory);
+        int count = countByBankTypesByCategory(bankCategory, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<BankTypes> list = findByBankTypesByCategory(bankCategory, count - 1, count, orderByComparator);
+        List<BankTypes> list = findByBankTypesByCategory(bankCategory, companyId, count - 1, count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -1262,10 +1825,11 @@ public class BankTypesPersistenceImpl extends BasePersistenceImpl<BankTypes> imp
 
     /**
      * Returns the bank typeses before and after the current bank types in the ordered set
-     * where bankCategory = &#63;.
+     * where bankCategory = &#63; and companyId = &#63;.
      *
      * @param bankTypeIndex the primary key of the current bank types
      * @param bankCategory the bank category
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next bank types
@@ -1273,8 +1837,8 @@ public class BankTypesPersistenceImpl extends BasePersistenceImpl<BankTypes> imp
      *             found
      */
     @Override
-    public BankTypes[] findByBankTypesByCategory_PrevAndNext(long bankTypeIndex, int bankCategory, OrderByComparator<BankTypes> orderByComparator)
-            throws NoSuchBankTypesException
+    public BankTypes[] findByBankTypesByCategory_PrevAndNext(long bankTypeIndex, int bankCategory, long companyId,
+            OrderByComparator<BankTypes> orderByComparator) throws NoSuchBankTypesException
     {
         BankTypes bankTypes = findByPrimaryKey(bankTypeIndex);
         Session session = null;
@@ -1282,9 +1846,9 @@ public class BankTypesPersistenceImpl extends BasePersistenceImpl<BankTypes> imp
         {
             session = openSession();
             BankTypes[] array = new BankTypesImpl[3];
-            array[0] = getByBankTypesByCategory_PrevAndNext(session, bankTypes, bankCategory, orderByComparator, true);
+            array[0] = getByBankTypesByCategory_PrevAndNext(session, bankTypes, bankCategory, companyId, orderByComparator, true);
             array[1] = bankTypes;
-            array[2] = getByBankTypesByCategory_PrevAndNext(session, bankTypes, bankCategory, orderByComparator, false);
+            array[2] = getByBankTypesByCategory_PrevAndNext(session, bankTypes, bankCategory, companyId, orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -1298,21 +1862,22 @@ public class BankTypesPersistenceImpl extends BasePersistenceImpl<BankTypes> imp
     }
 
 
-    protected BankTypes getByBankTypesByCategory_PrevAndNext(Session session, BankTypes bankTypes, int bankCategory,
+    protected BankTypes getByBankTypesByCategory_PrevAndNext(Session session, BankTypes bankTypes, int bankCategory, long companyId,
             OrderByComparator<BankTypes> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(3);
+            sb = new StringBundler(4);
         }
         sb.append(_SQL_SELECT_BANKTYPES_WHERE);
         sb.append(_FINDER_COLUMN_BANKTYPESBYCATEGORY_BANKCATEGORY_2);
+        sb.append(_FINDER_COLUMN_BANKTYPESBYCATEGORY_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -1387,6 +1952,7 @@ public class BankTypesPersistenceImpl extends BasePersistenceImpl<BankTypes> imp
         query.setMaxResults(2);
         QueryPos queryPos = QueryPos.getInstance(query);
         queryPos.add(bankCategory);
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(bankTypes))
@@ -1407,14 +1973,16 @@ public class BankTypesPersistenceImpl extends BasePersistenceImpl<BankTypes> imp
 
 
     /**
-     * Removes all the bank typeses where bankCategory = &#63; from the database.
+     * Removes all the bank typeses where bankCategory = &#63; and companyId = &#63; from
+     * the database.
      *
      * @param bankCategory the bank category
+     * @param companyId the company ID
      */
     @Override
-    public void removeByBankTypesByCategory(int bankCategory)
+    public void removeByBankTypesByCategory(int bankCategory, long companyId)
     {
-        for (BankTypes bankTypes : findByBankTypesByCategory(bankCategory, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        for (BankTypes bankTypes : findByBankTypesByCategory(bankCategory, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(bankTypes);
         }
@@ -1422,22 +1990,25 @@ public class BankTypesPersistenceImpl extends BasePersistenceImpl<BankTypes> imp
 
 
     /**
-     * Returns the number of bank typeses where bankCategory = &#63;.
+     * Returns the number of bank typeses where bankCategory = &#63; and companyId =
+     * &#63;.
      *
      * @param bankCategory the bank category
+     * @param companyId the company ID
      * @return the number of matching bank typeses
      */
     @Override
-    public int countByBankTypesByCategory(int bankCategory)
+    public int countByBankTypesByCategory(int bankCategory, long companyId)
     {
         FinderPath finderPath = _finderPathCountByBankTypesByCategory;
-        Object[] finderArgs = new Object[]{bankCategory};
+        Object[] finderArgs = new Object[]{bankCategory, companyId};
         Long count = (Long) finderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(2);
+            StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_BANKTYPES_WHERE);
             sb.append(_FINDER_COLUMN_BANKTYPESBYCATEGORY_BANKCATEGORY_2);
+            sb.append(_FINDER_COLUMN_BANKTYPESBYCATEGORY_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -1446,6 +2017,7 @@ public class BankTypesPersistenceImpl extends BasePersistenceImpl<BankTypes> imp
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(bankCategory);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 finderCache.putResult(finderPath, finderArgs, count);
             }
@@ -1461,7 +2033,8 @@ public class BankTypesPersistenceImpl extends BasePersistenceImpl<BankTypes> imp
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_BANKTYPESBYCATEGORY_BANKCATEGORY_2 = "bankTypes.bankCategory = ?";
+    private static final String _FINDER_COLUMN_BANKTYPESBYCATEGORY_BANKCATEGORY_2 = "bankTypes.bankCategory = ? AND ";
+    private static final String _FINDER_COLUMN_BANKTYPESBYCATEGORY_COMPANYID_2 = "bankTypes.companyId = ?";
 
 
     public BankTypesPersistenceImpl()
@@ -1487,8 +2060,8 @@ public class BankTypesPersistenceImpl extends BasePersistenceImpl<BankTypes> imp
     public void cacheResult(BankTypes bankTypes)
     {
         entityCache.putResult(BankTypesImpl.class, bankTypes.getPrimaryKey(), bankTypes);
-        finderCache.putResult(_finderPathFetchByBankCategory, new Object[]{bankTypes.getBankTypeIndex()}, bankTypes);
-        finderCache.putResult(_finderPathFetchByBankName, new Object[]{bankTypes.getBankName()}, bankTypes);
+        finderCache.putResult(_finderPathFetchByBankCategory, new Object[]{bankTypes.getBankTypeIndex(), bankTypes.getCompanyId()}, bankTypes);
+        finderCache.putResult(_finderPathFetchByBankName, new Object[]{bankTypes.getBankName(), bankTypes.getCompanyId()}, bankTypes);
     }
 
 
@@ -1564,10 +2137,10 @@ public class BankTypesPersistenceImpl extends BasePersistenceImpl<BankTypes> imp
 
     protected void cacheUniqueFindersCache(BankTypesModelImpl bankTypesModelImpl)
     {
-        Object[] args = new Object[]{bankTypesModelImpl.getBankTypeIndex()};
+        Object[] args = new Object[]{bankTypesModelImpl.getBankTypeIndex(), bankTypesModelImpl.getCompanyId()};
         finderCache.putResult(_finderPathCountByBankCategory, args, Long.valueOf(1));
         finderCache.putResult(_finderPathFetchByBankCategory, args, bankTypesModelImpl);
-        args = new Object[]{bankTypesModelImpl.getBankName()};
+        args = new Object[]{bankTypesModelImpl.getBankName(), bankTypesModelImpl.getCompanyId()};
         finderCache.putResult(_finderPathCountByBankName, args, Long.valueOf(1));
         finderCache.putResult(_finderPathFetchByBankName, args, bankTypesModelImpl);
     }
@@ -1586,6 +2159,7 @@ public class BankTypesPersistenceImpl extends BasePersistenceImpl<BankTypes> imp
         BankTypes bankTypes = new BankTypesImpl();
         bankTypes.setNew(true);
         bankTypes.setPrimaryKey(bankTypeIndex);
+        bankTypes.setCompanyId(CompanyThreadLocal.getCompanyId());
         return bankTypes;
     }
 
@@ -2027,28 +2601,37 @@ public class BankTypesPersistenceImpl extends BasePersistenceImpl<BankTypes> imp
         _finderPathWithoutPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0], new String[0],
                 true);
         _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
-        _finderPathFetchByBankCategory = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchByBankCategory", new String[]{Long.class.getName()},
-                new String[]{"bankTypeIndex"}, true);
+        _finderPathWithPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"companyId"}, true);
+        _finderPathWithoutPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, true);
+        _finderPathCountByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, false);
+        _finderPathFetchByBankCategory = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchByBankCategory",
+                new String[]{Long.class.getName(), Long.class.getName()}, new String[]{"bankTypeIndex", "companyId"}, true);
         _finderPathCountByBankCategory = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByBankCategory",
-                new String[]{Long.class.getName()}, new String[]{"bankTypeIndex"}, false);
-        _finderPathFetchByBankName = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchByBankName", new String[]{String.class.getName()},
-                new String[]{"bankName"}, true);
+                new String[]{Long.class.getName(), Long.class.getName()}, new String[]{"bankTypeIndex", "companyId"}, false);
+        _finderPathFetchByBankName = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchByBankName",
+                new String[]{String.class.getName(), Long.class.getName()}, new String[]{"bankName", "companyId"}, true);
         _finderPathCountByBankName = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByBankName",
-                new String[]{String.class.getName()}, new String[]{"bankName"}, false);
-        _finderPathWithPaginationFindByStatus = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByStatus",
-                new String[]{Integer.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"isActive"}, true);
+                new String[]{String.class.getName(), Long.class.getName()}, new String[]{"bankName", "companyId"}, false);
+        _finderPathWithPaginationFindByStatus = new FinderPath(
+                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByStatus", new String[]{Integer.class.getName(), Long.class.getName(),
+                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"isActive", "companyId"}, true);
         _finderPathWithoutPaginationFindByStatus = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByStatus",
-                new String[]{Integer.class.getName()}, new String[]{"isActive"}, true);
-        _finderPathCountByStatus = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByStatus", new String[]{Integer.class.getName()},
-                new String[]{"isActive"}, false);
-        _finderPathWithPaginationFindByBankTypesByCategory = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByBankTypesByCategory",
-                new String[]{Integer.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"bankCategory"}, true);
+                new String[]{Integer.class.getName(), Long.class.getName()}, new String[]{"isActive", "companyId"}, true);
+        _finderPathCountByStatus = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByStatus",
+                new String[]{Integer.class.getName(), Long.class.getName()}, new String[]{"isActive", "companyId"}, false);
+        _finderPathWithPaginationFindByBankTypesByCategory = new FinderPath(
+                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByBankTypesByCategory", new String[]{Integer.class.getName(), Long.class.getName(),
+                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"bankCategory", "companyId"}, true);
         _finderPathWithoutPaginationFindByBankTypesByCategory = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByBankTypesByCategory",
-                new String[]{Integer.class.getName()}, new String[]{"bankCategory"}, true);
+                new String[]{Integer.class.getName(), Long.class.getName()}, new String[]{"bankCategory", "companyId"}, true);
         _finderPathCountByBankTypesByCategory = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByBankTypesByCategory",
-                new String[]{Integer.class.getName()}, new String[]{"bankCategory"}, false);
+                new String[]{Integer.class.getName(), Long.class.getName()}, new String[]{"bankCategory", "companyId"}, false);
     }
 
 
