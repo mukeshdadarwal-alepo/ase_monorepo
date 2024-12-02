@@ -2940,6 +2940,10 @@ JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.esim.EsimActivati
 [eSimHandleDownloadProgressInfo]
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.esim.EsimActivationProcessor@|@handleDownloadProgressInfo
 
+[eSimStateChange]
+JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@eid,iccid
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.esim.EsimActivationProcessor@|@esimStateChange
+
 [addQrCode][The Operation is used to add the QR code record for the subscriber]
 JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@subscriberIndex
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.qrcode.QRCodeProcessor@|@addQrCode
