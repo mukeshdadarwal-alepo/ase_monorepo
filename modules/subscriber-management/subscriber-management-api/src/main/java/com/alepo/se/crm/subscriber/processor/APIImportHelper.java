@@ -197,7 +197,7 @@ public class APIImportHelper implements Runnable
         {
             logger_.info("Starting bulk import by API");
             BatchImportLogs importObj = BatchImportLogsLocalServiceUtil.createBatchImportLogs(batchImportLogIndex);
-            importObj.setIdentifier("");
+            importObj.setIdentifier(StringPool.SPACE);
             importObj.setImportDate(new Date());
             importObj.setImportedBy(ctx.getUser().getScreenName());
             importObj.setStatus(1);
