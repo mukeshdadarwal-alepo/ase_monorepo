@@ -110,7 +110,7 @@
 			<alepo-core:tr> <alepo-core:td> <label><liferay-ui:message key="finalize.user.parent" /> </label></td> </tr>
 		<%} %> --%>
 			<alepo-core:div class="col-md-12 pb-2 px-4">
-				<alepo-core:div class="row">
+				<alepo-core:div class="row mt-1">
 					<label><liferay-ui:message key="finalize.user" /></label>
 				</alepo-core:div>
 				<alepo-core:div class="row">

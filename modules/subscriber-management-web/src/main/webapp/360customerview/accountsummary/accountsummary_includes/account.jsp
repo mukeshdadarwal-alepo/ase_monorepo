@@ -203,9 +203,9 @@
 		    }else if($(this).parent().attr('class').indexOf('freeze')>-1){
 		    	confirmFreezeDialog("Freeze",400,375);
 		    }else if($(this).parent().attr('class').indexOf('finalizeUserEop')>-1){
-		    	modalPopup('<liferay-ui:message key="FINALISEUSER_EOP" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/finalizeUser.jsp&endPeriod=true',550,245);
+		    	modalPopup('<liferay-ui:message key="FINALISEUSER_EOP" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/finalizeUser.jsp&endPeriod=true',550,310);
 		    }else if($(this).parent().attr('class').indexOf('finalize')>-1){
-		    	modalPopup('<liferay-ui:message key="FINALISE_USER" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/finalizeUser.jsp',550,245);
+		    	modalPopup('<liferay-ui:message key="FINALISE_USER" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/finalizeUser.jsp',550,310);
 		    }else if($(this).parent().attr('class').indexOf('revokeSuspendDunning')>-1){
 		    	revokeSuspendDunningPopup();
 		    }else if($(this).parent().attr('class').indexOf('resumeDunning')>-1){
