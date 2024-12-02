@@ -245,6 +245,12 @@ public class DispatchOrderDetailWrapper extends BaseModelWrapper<DispatchOrderDe
     }
 
 
+    /**
+     * Retrieves the name of the inventory type associated with this dispatch order. The
+     * inventory type name is typically used for display purposes and categorization.
+     *
+     * @return The name of the inventory type as a String. @AIGeneratedComment.
+     */
     @Override
     public String getInventoryTypeName()
     {

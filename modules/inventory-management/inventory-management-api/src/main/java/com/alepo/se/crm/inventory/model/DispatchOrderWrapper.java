@@ -261,6 +261,14 @@ public class DispatchOrderWrapper extends BaseModelWrapper<DispatchOrder> implem
     }
 
 
+    /**
+     * Fetches a list of DispatchOrderDetail objects associated with the current dispatch
+     * order. Each DispatchOrderDetail contains information about a specific part of the
+     * dispatch, such as item details, quantities, and shipment information.
+     *
+     * @return A list of DispatchOrderDetail objects representing the details of the
+     *         dispatch order. @AIGeneratedComment.
+     */
     @Override
     public java.util.List<DispatchOrderDetail> getDispatchOrderDetail()
     {
@@ -304,6 +312,13 @@ public class DispatchOrderWrapper extends BaseModelWrapper<DispatchOrder> implem
     }
 
 
+    /**
+     * Retrieves the name of the user or system process that has processed the order. This
+     * method is useful for audit trails and tracking order processing.
+     *
+     * @return The name of the user or system process that processed the
+     *         order. @AIGeneratedComment.
+     */
     @Override
     public String getOrderProcessedBy()
     {

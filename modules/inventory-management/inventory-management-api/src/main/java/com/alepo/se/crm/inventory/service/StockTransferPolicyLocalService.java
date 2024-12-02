@@ -301,32 +301,72 @@ public interface StockTransferPolicyLocalService extends BaseLocalService, Persi
     public StockTransferPolicy getStockTransferPolicy(long policyIndex) throws PortalException;
 
 
+    /**
+     * Retrieves a list of stock transfer policies associated with a specific affiliate.
+     *
+     * @param affiliateIndex The index of the affiliate to get the stock transfer policies
+     *            for.
+     * @return A list of StockTransferPolicy objects associated with the given affiliate
+     *         index. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public List<StockTransferPolicy> getStockTransferPolicyByAffiliate(Long affiliateIndex);
 
 
     /**
-     * Returns stocktransferPolicy from .
+     * Fetches the stock transfer policy by its name.
      *
-     * @param policyName
-     * @return
+     * @param policyName The name of the stock transfer policy to retrieve.
+     * @return The StockTransferPolicy object with the specified name, or null if it does
+     *         not exist. @AIGeneratedComment.
      */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public StockTransferPolicy getStockTransferPolicyName(String policyName);
 
 
+    /**
+     * Retrieves the stock transfer policy associated with the given affiliate index.
+     *
+     * @param affiliateIndex The index of the affiliate whose stock transfer policy is to
+     *            be retrieved.
+     * @return The StockTransferPolicy object for the specified affiliate index, or null
+     *         if not found. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public StockTransferPolicy getStockTransferPolicyWithAffiliateIndex(long affiliateIndex);
 
 
+    /**
+     * Verifies whether transfers outside the affiliate's hierarchy are allowed.
+     *
+     * @param affiliateIndex The index of the affiliate to verify the policy for.
+     * @return True if transfers outside the hierarchy are permitted, false
+     *         otherwise. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public boolean isAllowedOutsideHierarchcy(long affiliateIndex);
 
 
+    /**
+     * Checks if external to internal transfers are permitted for the specified affiliate
+     * index.
+     *
+     * @param affiliateIndex The index of the affiliate to check the transfer policy for.
+     * @return True if external to internal transfers are allowed, false
+     *         otherwise. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public boolean isAllowExternalToInternalTransfers(long affiliateIndex);
 
 
+    /**
+     * Determines if transfers upwards in the hierarchy are allowed for the given
+     * affiliate.
+     *
+     * @param affiliateIndex The index of the affiliate to check the policy for.
+     * @return True if transfers upwards in the hierarchy are permitted, false
+     *         otherwise. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public boolean isAllowTransfersUpwardsInHierarchy(long affiliateIndex);
 

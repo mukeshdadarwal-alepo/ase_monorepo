@@ -302,7 +302,7 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
         }
         logger.info("Check if this inventory is available");
         if ((inventoryRepository.getStatus() == AVAVILABLE_INVENTORY && inventoryRepository.getUserIndex() == 0l
-                && getInventoryStatus(inventoryItem).equalsIgnoreCase("Available") )
+                && getInventoryStatus(inventoryItem).equalsIgnoreCase("Available"))
                 || (isCapacityAvailable(inventoryRepository) && inventoryRepository.getUserIndex() == subscriberIndex))
         {
             return true;

@@ -11,8 +11,6 @@
  */
 package com.alepo.se.crm.inventory.service;
 
-import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
-import com.alepo.se.crm.inventory.exception.*;
 import com.alepo.se.crm.inventory.model.CustomQuery;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
@@ -50,7 +48,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
 public interface CustomQueryLocalService extends BaseLocalService, PersistedModelLocalService
 {
 

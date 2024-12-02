@@ -108,6 +108,17 @@ public interface StockTransferPolicyDetailLocalService extends BaseLocalService,
     public PersistedModel deletePersistedModel(PersistedModel persistedModel) throws PortalException;
 
 
+    /**
+     * Deletes a stock transfer policy and its associated details from the system. This
+     * method ensures that all relevant records are removed when a policy is no longer
+     * needed.
+     *
+     * @param policyIndex The index of the policy to be deleted.
+     * @return The deleted StockTransferPolicy object.
+     * @throws SystemException If a system-level error occurs during deletion.
+     * @throws PortalException If a portal-specific error occurs during
+     *             deletion. @AIGeneratedComment.
+     */
     public StockTransferPolicy deletePolicyAndDetails(long policyIndex) throws PortalException, SystemException;
 
 
@@ -250,18 +261,61 @@ public interface StockTransferPolicyDetailLocalService extends BaseLocalService,
     public IndexableActionableDynamicQuery getIndexableActionableDynamicQuery();
 
 
+    /**
+     * Retrieves a map of inventory type IDs to StockTransferPolicyDetail objects based on
+     * a given policy index. This method is used to obtain cost details for different
+     * inventory types under a specific policy.
+     *
+     * @param policyIndex The index of the policy for which to retrieve cost details.
+     * @return A Map with keys being inventory type IDs and values being
+     *         StockTransferPolicyDetail objects. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public Map<Long, StockTransferPolicyDetail> getInventoryTypeWiseCostByPolicyIndex(long policyIndex);
 
 
+    /**
+     * Retrieves a map of inventory type IDs to StockTransferPolicyDetail objects based on
+     * a given policy name. This method is used to obtain cost details for different
+     * inventory types under a specified policy.
+     *
+     * @param policyName The name of the policy for which to retrieve cost details.
+     * @param inventoryrepositoryIndex An array of inventory repository indexes used for
+     *            the lookup.
+     * @return A Map with keys being inventory type IDs and values being
+     *         StockTransferPolicyDetail objects. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public Map<Long, StockTransferPolicyDetail> getInventoryTypeWiseCostByPolicyName(String policyName, String[] inventoryrepositoryIndex);
 
 
+    /**
+     * Retrieves a map of inventory type IDs to StockTransferPolicyDetail objects for a
+     * specific affiliate. This method is useful for analyzing the cost associated with
+     * stock transfers for each inventory type within an affiliate.
+     *
+     * @param affiliateIndex The index of the affiliate for which to retrieve the cost
+     *            details.
+     * @return A Map with keys being inventory type IDs and values being
+     *         StockTransferPolicyDetail objects. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public Map<Long, StockTransferPolicyDetail> getInventoryTypeWiseCostForAffiliate(long affiliateIndex);
 
 
+    /**
+     * Retrieves a map of inventory type IDs to StockTransferPolicyDetail objects for a
+     * specific affiliate and policy. This method is particularly useful for determining
+     * the cost implications of stock transfers for an affiliate under a given policy.
+     *
+     * @param affiliateIndex The index of the affiliate for which to retrieve the cost
+     *            details.
+     * @param policyIndex The index of the policy applied to the affiliate.
+     * @param inventoryrepositoryIndex An array of inventory repository indexes used for
+     *            the lookup.
+     * @return A Map with keys being inventory type IDs and values being
+     *         StockTransferPolicyDetail objects. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public Map<Long, StockTransferPolicyDetail> getInventoryTypeWiseCostForAffiliate(long affiliateIndex, long policyIndex,
             String[] inventoryrepositoryIndex);
@@ -283,6 +337,14 @@ public interface StockTransferPolicyDetailLocalService extends BaseLocalService,
     public PersistedModel getPersistedModel(Serializable primaryKeyObj) throws PortalException;
 
 
+    /**
+     * Retrieves a list of StockTransferPolicyDetail objects associated with a given
+     * policy index. This method is typically used to fetch all cost details related to a
+     * particular stock transfer policy.
+     *
+     * @param policyIndex The index of the policy for which to retrieve the details.
+     * @return A List of StockTransferPolicyDetail objects. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public List<StockTransferPolicyDetail> getPolicyDetailsByPolicyIndex(long policyIndex);
 
@@ -300,6 +362,16 @@ public interface StockTransferPolicyDetailLocalService extends BaseLocalService,
     public StockTransferPolicyDetail getStockTransferPolicyDetail(StockTransferPolicyDetailPK stockTransferPolicyDetailPK) throws PortalException;
 
 
+    /**
+     * Retrieves the StockTransferPolicyDetail for a specific policy and inventory type.
+     * This method is used to get detailed cost information for stock transfers of a
+     * particular inventory type under a given policy.
+     *
+     * @param policyIndex The index of the policy.
+     * @param inventoryTypeIndex The index of the inventory type.
+     * @return The StockTransferPolicyDetail object if found, otherwise
+     *         null. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public StockTransferPolicyDetail getStockTransferPolicyDetailByPolicyAndInventory(long policyIndex, long inventoryTypeIndex);
 

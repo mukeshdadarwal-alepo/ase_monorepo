@@ -67,9 +67,11 @@ public class InventoryRepoHistoryAdvice
         InventoryRepository inventoryRepository = (InventoryRepository) jp.getArgs()[0];
         String username = getUsername();
         String subscriberId;
-        if(DelegateHandlerThreadLocal.getThreadObect().getContext() != null){
+        if (DelegateHandlerThreadLocal.getThreadObect().getContext() != null)
+        {
             subscriberId = (String) DelegateHandlerThreadLocal.getThreadObect().getContext().getValue("subscriberId");
-        }else
+        }
+        else
         {
             subscriberId = getUserId(String.valueOf(inventoryRepository.getUserIndex()));
         }

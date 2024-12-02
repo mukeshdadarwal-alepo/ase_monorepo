@@ -16,6 +16,8 @@ import com.alepo.se.crm.inventory.service.InventoryTypeService;
 import com.alepo.se.crm.inventory.service.InventoryTypeServiceUtil;
 import com.alepo.se.crm.inventory.service.persistence.AirtimeReversalsPersistence;
 import com.alepo.se.crm.inventory.service.persistence.AirtimeTransactionPersistence;
+import com.alepo.se.crm.inventory.service.persistence.CustomQueryFinder;
+import com.alepo.se.crm.inventory.service.persistence.CustomQueryPersistence;
 import com.alepo.se.crm.inventory.service.persistence.DispatchOrderDetailPersistence;
 import com.alepo.se.crm.inventory.service.persistence.DispatchOrderPersistence;
 import com.alepo.se.crm.inventory.service.persistence.InventoryDepletionThresholdPersistence;
@@ -163,6 +165,10 @@ public abstract class InventoryTypeServiceBaseImpl extends BaseServiceImpl imple
     protected AirtimeReversalsPersistence airtimeReversalsPersistence;
     @Reference
     protected AirtimeTransactionPersistence airtimeTransactionPersistence;
+    @Reference
+    protected CustomQueryPersistence customQueryPersistence;
+    @Reference
+    protected CustomQueryFinder customQueryFinder;
     @Reference
     protected DispatchOrderPersistence dispatchOrderPersistence;
     @Reference

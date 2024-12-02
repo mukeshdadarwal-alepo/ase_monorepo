@@ -237,6 +237,15 @@ public interface SalesReturnDetailLocalService extends BaseLocalService, Persist
     public ActionableDynamicQuery getActionableDynamicQuery();
 
 
+    /**
+     * Retrieves the SalesReturnDetail object associated with the given dispatch order
+     * item index.
+     *
+     * @param dispatchOrderItemIndex The index of the dispatch order item for which the
+     *            details are to be retrieved.
+     * @return The SalesReturnDetail object corresponding to the dispatch order item
+     *         index, or null if not found. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public SalesReturnDetail getByDispatchOrderItemIndex(long dispatchOrderItemIndex);
 

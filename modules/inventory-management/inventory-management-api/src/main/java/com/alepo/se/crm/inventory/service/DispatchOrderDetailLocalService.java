@@ -272,6 +272,17 @@ public interface DispatchOrderDetailLocalService extends BaseLocalService, Persi
     public List<DispatchOrderDetail> getDispatchOrderDetails(int start, int end);
 
 
+    /**
+     * Retrieves a list of DispatchOrderDetail objects associated with a specific dispatch
+     * order index.
+     *
+     * @param dispatchOrderIndex The index of the dispatch order whose details are to be
+     *            retrieved.
+     * @return A list of DispatchOrderDetail objects related to the specified dispatch
+     *         order index.
+     * @throws SystemException If there is a system-level error during the retrieval
+     *             process. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public List<DispatchOrderDetail> getDispatchOrderDetails(long dispatchOrderIndex) throws SystemException;
 

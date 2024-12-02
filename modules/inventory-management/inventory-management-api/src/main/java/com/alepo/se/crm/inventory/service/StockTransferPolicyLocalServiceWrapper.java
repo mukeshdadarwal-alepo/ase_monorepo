@@ -342,6 +342,14 @@ public class StockTransferPolicyLocalServiceWrapper implements ServiceWrapper<St
     }
 
 
+    /**
+     * Retrieves a list of stock transfer policies associated with a specific affiliate.
+     *
+     * @param affiliateIndex The index of the affiliate to get the stock transfer policies
+     *            for.
+     * @return A list of StockTransferPolicy objects associated with the given affiliate
+     *         index. @AIGeneratedComment.
+     */
     @Override
     public java.util.List<com.alepo.se.crm.inventory.model.StockTransferPolicy> getStockTransferPolicyByAffiliate(Long affiliateIndex)
     {
@@ -350,10 +358,11 @@ public class StockTransferPolicyLocalServiceWrapper implements ServiceWrapper<St
 
 
     /**
-     * Returns stocktransferPolicy from .
+     * Fetches the stock transfer policy by its name.
      *
-     * @param policyName
-     * @return
+     * @param policyName The name of the stock transfer policy to retrieve.
+     * @return The StockTransferPolicy object with the specified name, or null if it does
+     *         not exist. @AIGeneratedComment.
      */
     @Override
     public com.alepo.se.crm.inventory.model.StockTransferPolicy getStockTransferPolicyName(String policyName)
@@ -362,6 +371,14 @@ public class StockTransferPolicyLocalServiceWrapper implements ServiceWrapper<St
     }
 
 
+    /**
+     * Retrieves the stock transfer policy associated with the given affiliate index.
+     *
+     * @param affiliateIndex The index of the affiliate whose stock transfer policy is to
+     *            be retrieved.
+     * @return The StockTransferPolicy object for the specified affiliate index, or null
+     *         if not found. @AIGeneratedComment.
+     */
     @Override
     public com.alepo.se.crm.inventory.model.StockTransferPolicy getStockTransferPolicyWithAffiliateIndex(long affiliateIndex)
     {
@@ -369,6 +386,13 @@ public class StockTransferPolicyLocalServiceWrapper implements ServiceWrapper<St
     }
 
 
+    /**
+     * Verifies whether transfers outside the affiliate's hierarchy are allowed.
+     *
+     * @param affiliateIndex The index of the affiliate to verify the policy for.
+     * @return True if transfers outside the hierarchy are permitted, false
+     *         otherwise. @AIGeneratedComment.
+     */
     @Override
     public boolean isAllowedOutsideHierarchcy(long affiliateIndex)
     {
@@ -376,6 +400,14 @@ public class StockTransferPolicyLocalServiceWrapper implements ServiceWrapper<St
     }
 
 
+    /**
+     * Checks if external to internal transfers are permitted for the specified affiliate
+     * index.
+     *
+     * @param affiliateIndex The index of the affiliate to check the transfer policy for.
+     * @return True if external to internal transfers are allowed, false
+     *         otherwise. @AIGeneratedComment.
+     */
     @Override
     public boolean isAllowExternalToInternalTransfers(long affiliateIndex)
     {
@@ -383,6 +415,14 @@ public class StockTransferPolicyLocalServiceWrapper implements ServiceWrapper<St
     }
 
 
+    /**
+     * Determines if transfers upwards in the hierarchy are allowed for the given
+     * affiliate.
+     *
+     * @param affiliateIndex The index of the affiliate to check the policy for.
+     * @return True if transfers upwards in the hierarchy are permitted, false
+     *         otherwise. @AIGeneratedComment.
+     */
     @Override
     public boolean isAllowTransfersUpwardsInHierarchy(long affiliateIndex)
     {

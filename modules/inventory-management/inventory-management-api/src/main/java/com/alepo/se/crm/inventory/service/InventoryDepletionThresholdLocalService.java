@@ -239,10 +239,28 @@ public interface InventoryDepletionThresholdLocalService extends BaseLocalServic
     public ActionableDynamicQuery getActionableDynamicQuery();
 
 
+    /**
+     * Fetches a list of InventoryDepletionThreshold objects associated with a specific
+     * affiliate index.
+     *
+     * @param affiliateIndex The index of the affiliate for which inventory depletion
+     *            thresholds are to be fetched.
+     * @return A list of InventoryDepletionThreshold objects for the given affiliate
+     *         index. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public List<InventoryDepletionThreshold> getByAffiliateIndex(long affiliateIndex);
 
 
+    /**
+     * Retrieves a map of inventory type indexes to their corresponding depletion
+     * threshold values for a given affiliate.
+     *
+     * @param affiliateIndex The index of the affiliate for which the depletion thresholds
+     *            are to be retrieved.
+     * @return A map where the keys are inventory type indexes and the values are the
+     *         associated depletion threshold values. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public Map<Long, Long> getDepletionThresholdList(long affiliateIndex);
 
@@ -263,6 +281,15 @@ public interface InventoryDepletionThresholdLocalService extends BaseLocalServic
     public InventoryDepletionThreshold getInventoryDepletionThreshold(long thresholdIndex) throws PortalException;
 
 
+    /**
+     * Retrieves a specific InventoryDepletionThreshold based on the affiliate index and
+     * inventory type index.
+     *
+     * @param affiliateIndex The index of the affiliate.
+     * @param inventoryTypeIndex The index of the inventory type.
+     * @return The InventoryDepletionThreshold object corresponding to the given indexes,
+     *         or null if not found. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public InventoryDepletionThreshold getInventoryDepletionThreshold(long affiliateIndex, long inventoryTypeIndex);
 
