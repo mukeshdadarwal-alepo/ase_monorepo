@@ -1,12 +1,16 @@
 package com.alepo.se.crm.subscriber.activity.processor.esim;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.administrator.exception.NoSuchOperationsEventException;
+import com.alepo.se.administrator.model.OperationsEvent;
+import com.alepo.se.administrator.service.OperationsEventLocalServiceUtil;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.crm.inventory.enums.InventoryState;
 import com.alepo.se.crm.inventory.exception.NoSuchInventoryRepositoryException;
 import com.alepo.se.crm.inventory.model.InventoryRepository;
 import com.alepo.se.crm.inventory.service.InventoryRepositoryLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
+import com.alepo.se.crm.subscriber.activity.processor.history.SubscriberOperationsHistoryUtil;
 import com.alepo.se.utils.PipelineOperationsConstants;
 import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.handler.DelegateContext;
@@ -16,6 +20,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.liferay.petra.string.StringPool;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
@@ -115,13 +120,14 @@ public class EsimAcitivityUtil
     private static void processLocalInventory(String iccidValue, DelegateContext ctx)
     {
         DelegateResponse downloadOrderResponse = DelegateHandler.getInstance().process(ctx, PipelineOperationsConstants.ESIMDOWNLOADORDER);
+        logOperationsHistory(ctx);
         if (downloadOrderResponse.getStatusCode() == 0 || downloadOrderResponse.getStatusCode() == 200)
         {
             updateInventory(iccidValue);
         }
         else
         {
-            logger.debug("Operation " + PipelineOperationsConstants.ESIMDOWNLOADORDER + "is failed");
+            logger.error("Failed to perform operation " + PipelineOperationsConstants.ESIMDOWNLOADORDER);
             throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_ERROR_DURING_INVENTORY_ALLOCATION);
         }
     }
@@ -130,6 +136,7 @@ public class EsimAcitivityUtil
     private static void processExternalInventory(DelegateContext ctx)
     {
         DelegateResponse downloadOrderResponse = DelegateHandler.getInstance().process(ctx, PipelineOperationsConstants.ESIMDOWNLOADORDER);
+        logOperationsHistory(ctx);
         if (downloadOrderResponse.getStatusCode() == 0 || downloadOrderResponse.getStatusCode() == 200)
         {
             try
@@ -157,26 +164,28 @@ public class EsimAcitivityUtil
     }
 
 
+    private static void logOperationsHistory(DelegateContext ctx)
+    {
+        try
+        {
+            OperationsEvent event = OperationsEventLocalServiceUtil.getOperationsEvent(PipelineOperationsConstants.ESIMDOWNLOADORDER);
+            if (event != null && event.isOperationHistorySupported())
+            {
+                SubscriberOperationsHistoryUtil.writeOperationsHistory(event.getCommandName(), event, ctx);
+            }
+        }
+        catch (NoSuchOperationsEventException | SystemException e)
+        {
+            logger.error("Failed to log operations history for " + PipelineOperationsConstants.ESIMDOWNLOADORDER + e.getMessage());
+        }
+    }
+
+
     private static void updateInventory(String iccidValue)
     {
         InventoryRepository inventory = InventoryRepositoryLocalServiceUtil.getInventoryRepository(iccidValue);
-        if (inventory != null)
-        {
-            if (getInventoryConfiguration())
-            {
-                inventory.setEsimStatus(InventoryState.LINKED.getIntValue());
-            }
-            else
-            {
-                inventory.setEsimStatus(InventoryState.ALLOCATED.getIntValue());
-            }
-            InventoryRepositoryLocalServiceUtil.updateInventoryRepository(inventory);
-        }
-        else
-        {
-            logger.error("ICCID inventory " + iccidValue + " is not found");
-            throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_INVENTORY_NOT_FOUND, iccidValue);
-        }
+        inventory.setEsimStatus(InventoryState.LINKED.getIntValue());
+        InventoryRepositoryLocalServiceUtil.updateInventoryRepository(inventory);
     }
 
 
