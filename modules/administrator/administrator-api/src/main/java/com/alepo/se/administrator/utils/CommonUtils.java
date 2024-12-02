@@ -410,12 +410,16 @@ public final class CommonUtils
         StringBuilder strBuilder = new StringBuilder();
         DecimalFormat df = new DecimalFormat("#.###");
         df.setRoundingMode(RoundingMode.HALF_UP);
-
-        if (total >= 1024 * 1024 * 1024) {
+        if (total >= 1024 * 1024 * 1024)
+        {
             strBuilder.append(df.format(total / (1024 * 1024 * 1024))).append(" GB");
-        } else if (total >= 1024 * 1024) {
+        }
+        else if (total >= 1024 * 1024)
+        {
             strBuilder.append(df.format(total / (1024 * 1024))).append(" MB");
-        } else {
+        }
+        else
+        {
             // Always display in KB, even for values less than 1 KB
             strBuilder.append(df.format(total / 1024)).append(" KB");
         }

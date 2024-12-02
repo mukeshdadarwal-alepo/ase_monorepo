@@ -121,7 +121,8 @@ public class DatatableUtil
             {
                 // If no GROUP BY clause is found, replace the SELECT clause with
                 // COUNT(*).
-                if (resultQuery.toLowerCase().contains("select distinct")) {
+                if (resultQuery.toLowerCase().contains("select distinct"))
+                {
                     return "SELECT COUNT(*) FROM (" + resultQuery + ") AS subquery";
                 }
                 else

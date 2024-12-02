@@ -562,7 +562,7 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
                             whereClause.append(" AND ").append(columnName.replace("[d]", "")).append(" ")
                                     .append(AjaxHelper.getSQLOperator(columnCondition)).append(dateFunction);
                             filterParametersList.add(new SimpleDateFormat(AjaxHelper.DATABASE_DATE_FORMAT)
-                            .format(DateParserHelper.getInstance().parseDate(actualValue, columnCondition, inputEntry.getKey())));
+                                    .format(DateParserHelper.getInstance().parseDate(actualValue, columnCondition, inputEntry.getKey())));
                         }
                         else if (columnName.contains(IPSTRING))
                         {

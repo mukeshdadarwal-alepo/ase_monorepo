@@ -11,7 +11,6 @@
  */
 package com.alepo.se.administrator.service;
 
-import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.administrator.model.CustomQuery;
 import com.alepo.se.administrator.specs.QueryContext;
 
