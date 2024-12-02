@@ -31,7 +31,8 @@ Export-Package: \
 	com.alepo.se.workflow.license,\
 	com.alepo.se.workflow.*,\
 	com.alepo.se.utils.*,\
-	com.alepo.billing.client
+	com.alepo.billing.client,\
+	com.alepo.se.administrator.query
 Import-Package: \
 	!com.thoughtworks.xstream.*,\
 	\
