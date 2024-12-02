@@ -1863,7 +1863,8 @@ public class SubscriberImpl extends SubscriberBaseImpl
      */
     public String getStartDateString()
     {
-        if (getStartDate() != null) {
+        if (getStartDate() != null)
+        {
             DateParserHelper dateParserHelper = DateParserHelper.getInstance();
             return dateParserHelper.getFormattedDateOnly(getStartDate());
         }

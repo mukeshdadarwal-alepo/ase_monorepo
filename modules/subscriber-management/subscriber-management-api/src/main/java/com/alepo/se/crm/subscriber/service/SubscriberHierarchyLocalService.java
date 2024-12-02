@@ -234,12 +234,43 @@ public interface SubscriberHierarchyLocalService extends BaseLocalService, Persi
     public SubscriberHierarchy fetchSubscriberHierarchy(long subscriberIndex);
 
 
+    /**
+     * Finds and returns a list of SubscriberHierarchy objects that have the specified
+     * subscriber index as their parent. This method is typically used to retrieve all
+     * direct children in the hierarchy.
+     *
+     * @param parentSubscriberIndex The subscriber index of the parent for which child
+     *            hierarchies are to be found.
+     * @return A list of SubscriberHierarchy objects that are children of the specified
+     *         parent subscriber.
+     * @throws SystemException If there is a system-level error during the
+     *             operation. @AIGeneratedComment.
+     */
     public List<SubscriberHierarchy> findByParentSubscriberIndex(long parentSubscriberIndex) throws SystemException;
 
 
+    /**
+     * Finds and returns the SubscriberHierarchy object associated with the given
+     * subscriber ID. This method provides a way to retrieve hierarchy data based on a
+     * subscriber's unique identifier.
+     *
+     * @param subscriberId The unique identifier of the subscriber.
+     * @return The SubscriberHierarchy object corresponding to the given subscriber ID, or
+     *         null if not found. @AIGeneratedComment.
+     */
     public SubscriberHierarchy findBySubscriberId(String subscriberId);
 
 
+    /**
+     * Retrieves the SubscriberHierarchy object associated with the specified subscriber
+     * index. This method is used to fetch the hierarchy information of a single
+     * subscriber based on their index.
+     *
+     * @param SubscriberIndex The index of the subscriber whose hierarchy information is
+     *            being requested.
+     * @return The SubscriberHierarchy object for the given subscriber index, or null if
+     *         it does not exist. @AIGeneratedComment.
+     */
     public SubscriberHierarchy findBySubscriberIndex(long SubscriberIndex);
 
 
@@ -248,10 +279,14 @@ public interface SubscriberHierarchyLocalService extends BaseLocalService, Persi
 
 
     /**
-     * Method to get the subscriber hierarchy.
+     * Retrieves a map of subscriber hierarchy levels and their corresponding
+     * SubscriberHierarchy objects for a given subscriber. The map's keys represent the
+     * hierarchy levels, and the values are the SubscriberHierarchy objects at each level.
      *
-     * @param subscriberIndex the subscriber index.
-     * @return the map of level and {@link SubscriberHierarchy} object
+     * @param subscriberIndex The unique index of the subscriber for whom the hierarchy is
+     *            to be retrieved.
+     * @return A Map where the keys are integers representing hierarchy levels and the
+     *         values are SubscriberHierarchy objects. @AIGeneratedComment.
      */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public Map<Integer, SubscriberHierarchy> getHierarchyForSubscriber(Long subscriberIndex);

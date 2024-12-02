@@ -102,6 +102,16 @@ public interface ServicesTransactionsUpdateHistoryLocalService extends BaseLocal
     public ServicesTransactionsUpdateHistory createServicesTransactionsUpdateHistory(long historyIndex);
 
 
+    /**
+     * Creates a new ServicesTransactions entry that represents an update history for a
+     * service transaction. This method takes an existing transaction object, records its
+     * update history, and saves it to the database.
+     *
+     * @param transaction The ServicesTransactions object to record the update history
+     *            for.
+     * @return The newly created ServicesTransactions object that contains the update
+     *         history. @AIGeneratedComment.
+     */
     public ServicesTransactions createServicesTransactionsUpdateHistory(ServicesTransactions transaction);
 
 
@@ -314,6 +324,16 @@ public interface ServicesTransactionsUpdateHistoryLocalService extends BaseLocal
     public ServicesTransactionsUpdateHistory getServicesTransactionsUpdateHistory(long historyIndex) throws PortalException;
 
 
+    /**
+     * Retrieves a ServicesTransactionsUpdateHistory record from the database. This method
+     * fetches the transaction history associated with a given
+     * ServicesTransactionsUpdateHistory object.
+     *
+     * @param addServicesTransactionsUpdateHistory The ServicesTransactionsUpdateHistory
+     *            object used to query the database.
+     * @return The corresponding ServicesTransactionsUpdateHistory object from the
+     *         database if found, otherwise null. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public ServicesTransactionsUpdateHistory getTransactionHistoryFromDB(ServicesTransactionsUpdateHistory addServicesTransactionsUpdateHistory)
             throws SystemException;

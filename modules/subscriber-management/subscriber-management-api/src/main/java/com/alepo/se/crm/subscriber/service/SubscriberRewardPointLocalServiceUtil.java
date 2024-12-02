@@ -48,6 +48,17 @@ public class SubscriberRewardPointLocalServiceUtil
      * SubscriberRewardPointLocalServiceImpl</code> and rerun ServiceBuilder to regenerate
      * this class.
      */
+    /**
+     * Adds reward points to a subscriber's account. This method creates a new
+     * SubscriberRewardPoint entry with the provided points and associates it with the
+     * given subscriber index.
+     *
+     * @param subscriberIndex The unique identifier for the subscriber.
+     * @param rewardPoint The number of reward points to add to the subscriber's account.
+     * @return The newly created SubscriberRewardPoint object.
+     * @throws SystemException If there is an issue creating the record in the data
+     *             source. @AIGeneratedComment.
+     */
     public static SubscriberRewardPoint addSubscriberRewardPoint(long subscriberIndex, long rewardPoint) throws SystemException
     {
         return getService().addSubscriberRewardPoint(subscriberIndex, rewardPoint);
@@ -55,12 +66,18 @@ public class SubscriberRewardPointLocalServiceUtil
 
 
     /**
-     * Reward point accrual for subscriber
+     * Adds reward points to a subscriber's account with associated service options. This
+     * method creates a new SubscriberRewardPoint entry with the provided points, links it
+     * to the given subscriber index, and associates it with the specified service
+     * options.
      *
-     * @param subscriberIndex
-     * @param rewardPoint
-     * @return
-     * @throws SystemException
+     * @param subscriberIndex The unique identifier for the subscriber.
+     * @param rewardPoint The number of reward points to add.
+     * @param serviceOptionsidx A list of service option identifiers that the reward
+     *            points are associated with.
+     * @return The newly created SubscriberRewardPoint object.
+     * @throws SystemException If there is an issue creating the record in the data
+     *             source. @AIGeneratedComment.
      */
     public static SubscriberRewardPoint addSubscriberRewardPoint(long subscriberIndex, long rewardPoint, List<Long> serviceOptionsidx)
             throws SystemException
@@ -264,10 +281,13 @@ public class SubscriberRewardPointLocalServiceUtil
 
 
     /**
-     * Mark subscriber reward Point as expired
+     * Expires a specific SubscriberRewardPoint entry. This method marks the reward points
+     * as expired in the system, effectively removing their availability for redemption by
+     * the subscriber.
      *
-     * @param subscriberRewardPoint
-     * @throws SystemException
+     * @param subscriberRewardPoint The SubscriberRewardPoint object to be expired.
+     * @throws SystemException If there is an issue updating the record in the data
+     *             source. @AIGeneratedComment.
      */
     public static void expireSubscriberRewardPoint(SubscriberRewardPoint subscriberRewardPoint) throws SystemException
     {
@@ -288,11 +308,14 @@ public class SubscriberRewardPointLocalServiceUtil
 
 
     /**
-     * List active reward Point
+     * Retrieves a list of active reward points for a given subscriber. This method
+     * fetches all reward points that are currently active and not expired for the
+     * subscriber.
      *
-     * @param subscriberIndex
-     * @return
-     * @throws SystemException
+     * @param subscriberIndex The unique identifier for the subscriber.
+     * @return A list of active SubscriberRewardPoint objects for the subscriber.
+     * @throws SystemException If there is an issue accessing the data
+     *             source. @AIGeneratedComment.
      */
     public static List<SubscriberRewardPoint> getActiveRewardPoints(long subscriberIndex) throws SystemException
     {
@@ -301,11 +324,15 @@ public class SubscriberRewardPointLocalServiceUtil
 
 
     /**
-     * Get all subscriber reward points which are less then passed date
+     * Retrieves a list of SubscriberRewardPoint entries that are set to expire on the
+     * given date. This method is used to identify all reward points that need to be
+     * expired from the system.
      *
-     * @param currentDate
-     * @return
-     * @throws SystemException
+     * @param currentDate The date to check for expiring reward points.
+     * @return A list of SubscriberRewardPoint objects that are due to expire on the
+     *         specified date.
+     * @throws SystemException If there is an issue accessing the data
+     *             source. @AIGeneratedComment.
      */
     public static List<SubscriberRewardPoint> getExpireRewardPoint(java.util.Date currentDate) throws SystemException
     {
@@ -340,11 +367,14 @@ public class SubscriberRewardPointLocalServiceUtil
 
 
     /**
-     * The total reward point of a subscriber
+     * Retrieves the total reward points for a given subscriber index. This method queries
+     * the database to find the sum of all active reward points associated with the
+     * subscriber.
      *
-     * @param subscriberIndex
-     * @return
-     * @throws SystemException
+     * @param subscriberIndex The unique identifier for the subscriber.
+     * @return The total reward points associated with the subscriber index.
+     * @throws SystemException If there is an issue accessing the data
+     *             source. @AIGeneratedComment.
      */
     public static long getRewardPoint(long subscriberIndex) throws SystemException
     {
@@ -403,11 +433,15 @@ public class SubscriberRewardPointLocalServiceUtil
 
 
     /**
-     * Function is used to redeem subscriber point
+     * Redeems a specified number of reward points for a subscriber. This method deducts
+     * the given number of reward points from the subscriber's total points, provided that
+     * the subscriber has enough points to redeem.
      *
-     * @param subscriberIndex
-     * @param rewardPointToReedem
-     * @throws SystemException
+     * @param subscriberIndex The unique identifier for the subscriber whose points are to
+     *            be redeemed.
+     * @param rewardPointToReedem The number of reward points to redeem.
+     * @throws SystemException If there is an issue with the redemption process or data
+     *             access. @AIGeneratedComment.
      */
     public static void redeemSubscriberPoint(long subscriberIndex, long rewardPointToReedem) throws SystemException
     {

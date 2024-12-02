@@ -155,6 +155,16 @@ public class SubscriptionIdentifierWrapper extends BaseModelWrapper<Subscription
     }
 
 
+    /**
+     * Determines if an external activation process is required for the subscription. This
+     * method checks the subscription's current state and related business rules to decide
+     * whether external systems need to be notified about the activation.
+     *
+     * @return true if external activation is required, false otherwise.
+     * @throws PortalException if there is an issue with the portal's current state or
+     *             configurations.
+     * @throws SystemException if there is a system-level error. @AIGeneratedComment.
+     */
     @Override
     public boolean isExternalActivationRequired()
             throws com.liferay.portal.kernel.exception.PortalException, com.liferay.portal.kernel.exception.SystemException
@@ -163,6 +173,16 @@ public class SubscriptionIdentifierWrapper extends BaseModelWrapper<Subscription
     }
 
 
+    /**
+     * Determines if an external cancellation process is required for the subscription.
+     * This method checks the subscription's current state and related business rules to
+     * decide whether external systems need to be notified about the cancellation.
+     *
+     * @return true if external cancellation is required, false otherwise.
+     * @throws PortalException if there is an issue with the portal's current state or
+     *             configurations.
+     * @throws SystemException if there is a system-level error. @AIGeneratedComment.
+     */
     @Override
     public boolean isExternalCancellationRequired()
             throws com.liferay.portal.kernel.exception.PortalException, com.liferay.portal.kernel.exception.SystemException

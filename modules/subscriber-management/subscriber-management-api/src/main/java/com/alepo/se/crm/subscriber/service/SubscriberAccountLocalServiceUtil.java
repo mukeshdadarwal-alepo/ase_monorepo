@@ -292,6 +292,16 @@ public class SubscriberAccountLocalServiceUtil
     }
 
 
+    /**
+     * Retrieves the SubscriberAccount object associated with the given subscriber index.
+     * If the subscriber index does not correspond to an existing account, this method may
+     * return null or throw an exception, depending on the implementation.
+     *
+     * @param subscriberIndex The unique index of the subscriber to retrieve the account
+     *            for.
+     * @return The SubscriberAccount object for the specified subscriber index, or null if
+     *         not found. @AIGeneratedComment.
+     */
     public static SubscriberAccount getSubscriberAccountBySubscriberIndex(long subscriberIndex)
     {
         return getService().getSubscriberAccountBySubscriberIndex(subscriberIndex);

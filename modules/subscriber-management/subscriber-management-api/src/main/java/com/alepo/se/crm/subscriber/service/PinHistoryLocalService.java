@@ -231,6 +231,16 @@ public interface PinHistoryLocalService extends BaseLocalService, PersistedModel
     public PinHistory fetchPinHistory(long pinHistoryIndex);
 
 
+    /**
+     * Retrieves a list of PinHistory objects associated with a given subscriber index.
+     * This method is typically used to fetch the pin change history for a specific
+     * subscriber.
+     *
+     * @param subscriberIndex The index of the subscriber whose pin history is being
+     *            requested.
+     * @return A list of PinHistory objects corresponding to the subscriber's pin
+     *         changes. @AIGeneratedComment.
+     */
     public List<PinHistory> findBySubscriberIndex(Long subscriberIndex);
 
 

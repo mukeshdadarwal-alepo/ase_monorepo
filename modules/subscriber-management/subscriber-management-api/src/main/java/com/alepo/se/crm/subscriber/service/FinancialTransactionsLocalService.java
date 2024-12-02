@@ -65,6 +65,26 @@ public interface FinancialTransactionsLocalService extends BaseLocalService, Per
      * FinancialTransactionsLocalServiceUtil} if injection and service tracking are not
      * available.
      */
+    /**
+     * Adds a financial transaction record to the system. This method is responsible for
+     * creating a new financial transaction with the provided details such as creation
+     * date, operation event index, total amount, transaction type, subscriber index, and
+     * other relevant information.
+     *
+     * @param createDate The date and time when the transaction was created.
+     * @param operationEventIndex The index of the operation event associated with this
+     *            transaction.
+     * @param total The total amount of the transaction.
+     * @param transactionType The type of transaction being performed.
+     * @param subscriberIndex The index of the subscriber involved in the transaction.
+     * @param performBy The identifier of the user or system that performed the
+     *            transaction.
+     * @param balance The balance after the transaction was performed.
+     * @param totalInPreferredCurrency The total amount in the preferred currency.
+     * @param remark Any additional remarks or notes associated with the transaction.
+     * @param referenceNumber A unique reference number for the
+     *            transaction. @AIGeneratedComment.
+     */
     public void addFinancialTransactions(Date createDate, long operationEventIndex, double total, long transactionType, long subscriberIndex,
             String performBy, double balance, double totalInPreferredCurrency, String remark, long referenceNumber)
             throws NoSuchOperationsEventException, SystemException;

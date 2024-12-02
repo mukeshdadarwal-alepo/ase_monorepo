@@ -302,6 +302,14 @@ public class SMDPRequestLogsLocalServiceWrapper implements ServiceWrapper<SMDPRe
     }
 
 
+    @Override
+    public com.alepo.se.crm.subscriber.model.SMDPRequestLogs getSMDPRequestLogsByTransactionId(String transactionId)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchSMDPRequestLogsException
+    {
+        return _smdpRequestLogsLocalService.getSMDPRequestLogsByTransactionId(transactionId);
+    }
+
+
     /**
      * Returns a range of all the smdp request logses.
      *
@@ -371,14 +379,6 @@ public class SMDPRequestLogsLocalServiceWrapper implements ServiceWrapper<SMDPRe
     public void setWrappedService(SMDPRequestLogsLocalService smdpRequestLogsLocalService)
     {
         _smdpRequestLogsLocalService = smdpRequestLogsLocalService;
-    }
-
-
-    @Override
-    public com.alepo.se.crm.subscriber.model.SMDPRequestLogs getSMDPRequestLogsByTransactionId(String transactionId)
-            throws com.alepo.se.crm.subscriber.exception.NoSuchSMDPRequestLogsException
-    {
-        return _smdpRequestLogsLocalService.getSMDPRequestLogsByTransactionId(transactionId);
     }
 
     private SMDPRequestLogsLocalService _smdpRequestLogsLocalService;

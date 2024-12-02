@@ -165,6 +165,17 @@ public class BankInstancesWrapper extends BaseModelWrapper<BankInstances> implem
     }
 
 
+    /**
+     * Retrieves the user's actual balance including the unit of currency.
+     *
+     * This method provides the actual balance available to the user, formatted as a
+     * string with the appropriate currency unit. It is useful for display purposes and
+     * for user-facing interfaces where understanding the balance in terms of the currency
+     * is important.
+     *
+     * @return A string representing the user's actual balance with the currency
+     *         unit. @AIGeneratedComment.
+     */
     @Override
     public String getActualUserBalanceWithUnit()
     {
@@ -208,6 +219,16 @@ public class BankInstancesWrapper extends BaseModelWrapper<BankInstances> implem
     }
 
 
+    /**
+     * Retrieves the name of the bank instance. This method may interact with external
+     * systems or databases, hence it can throw PortalException or SystemException if
+     * issues occur during the retrieval process.
+     *
+     * @return The name of the bank instance.
+     * @throws PortalException If there is an issue specific to the portal's operation.
+     * @throws SystemException If there is a system-level issue preventing retrieval of
+     *             the bank name. @AIGeneratedComment.
+     */
     @Override
     public String getBankName() throws com.liferay.portal.kernel.exception.PortalException, com.liferay.portal.kernel.exception.SystemException
     {
@@ -215,6 +236,15 @@ public class BankInstancesWrapper extends BaseModelWrapper<BankInstances> implem
     }
 
 
+    /**
+     * Gets the type of bank account.
+     *
+     * This method returns a string indicating the type of bank account, such as checking,
+     * savings, corporate, etc. It is used to differentiate between various account types
+     * that the bank may offer.
+     *
+     * @return The type of the bank account as a string. @AIGeneratedComment.
+     */
     @Override
     public String getBankType()
     {
@@ -246,6 +276,16 @@ public class BankInstancesWrapper extends BaseModelWrapper<BankInstances> implem
     }
 
 
+    /**
+     * Returns a string representation of the credit limit.
+     *
+     * This method is used to fetch the credit limit of the bank account in a string
+     * format, which may include formatting for currency or other local preferences. It is
+     * typically used for display on user interfaces or in communications to the account
+     * holder.
+     *
+     * @return The credit limit as a formatted string. @AIGeneratedComment.
+     */
     @Override
     public String getCreditLimitString()
     {
@@ -253,6 +293,16 @@ public class BankInstancesWrapper extends BaseModelWrapper<BankInstances> implem
     }
 
 
+    /**
+     * Retrieves the amount of credit limit that has been used.
+     *
+     * This method calculates and returns the used portion of the credit limit as a
+     * string. It is useful for generating statements and for users to keep track of their
+     * credit usage against their total credit limit.
+     *
+     * @return A string representing the used amount of the credit
+     *         limit. @AIGeneratedComment.
+     */
     @Override
     public String getCreditLimitUsed()
     {
@@ -273,7 +323,14 @@ public class BankInstancesWrapper extends BaseModelWrapper<BankInstances> implem
 
 
     /**
-     * Returns the credit line validity for a subscriber.
+     * Gets the validity period of the credit line associated with the bank account.
+     *
+     * This method returns a string representation of the time period during which the
+     * credit line remains valid. It is typically used for displaying to the end user or
+     * for record-keeping purposes.
+     *
+     * @return A string representing the validity period of the credit
+     *         line. @AIGeneratedComment.
      */
     @Override
     public String getCreditLineValidity()
@@ -306,6 +363,16 @@ public class BankInstancesWrapper extends BaseModelWrapper<BankInstances> implem
     }
 
 
+    /**
+     * Checks if the credit limit has been utilized.
+     *
+     * This method is a boolean check to determine whether any portion of the credit limit
+     * has been used. It is useful for quickly ascertaining the credit usage status
+     * without needing to know the exact amount used.
+     *
+     * @return true if the credit limit has been used, false
+     *         otherwise. @AIGeneratedComment.
+     */
     @Override
     public boolean getIsCreditLimitUsed()
     {
@@ -325,6 +392,14 @@ public class BankInstancesWrapper extends BaseModelWrapper<BankInstances> implem
     }
 
 
+    /**
+     * Calculates and returns the percentage usage of the bank instance's resources. This
+     * method computes the ratio of used resources to total resources and formats it as a
+     * percentage string for display purposes.
+     *
+     * @return The usage percentage of the bank instance's resources as a formatted
+     *         string. @AIGeneratedComment.
+     */
     @Override
     public String getPercentUsage()
     {
@@ -393,9 +468,13 @@ public class BankInstancesWrapper extends BaseModelWrapper<BankInstances> implem
 
 
     /**
-     * Returns the bank instance state of a subscriber.
+     * Retrieves the current state of the BankInstance.
      *
-     * @return subscriber state
+     * This method provides access to the state information of the bank instance, which
+     * includes various statuses such as active, inactive, pending, etc.
+     *
+     * @return The current state of the BankInstance as a BankInstanceState enum
+     *         value. @AIGeneratedComment.
      */
     @Override
     public com.alepo.se.crm.subscriber.enums.BankInstanceState getState()
@@ -428,6 +507,14 @@ public class BankInstancesWrapper extends BaseModelWrapper<BankInstances> implem
     }
 
 
+    /**
+     * Retrieves the total balance of the bank instance formatted with the appropriate
+     * currency unit. This method uses the DecimalFormat instance 'df' to format the
+     * numerical total balance value into a currency string representation.
+     *
+     * @return The formatted total balance string with the currency
+     *         unit. @AIGeneratedComment.
+     */
     @Override
     public String getTotalWithUnit()
     {
@@ -435,6 +522,16 @@ public class BankInstancesWrapper extends BaseModelWrapper<BankInstances> implem
     }
 
 
+    /**
+     * Obtains the account usage with the appropriate unit of measure.
+     *
+     * This method provides the amount of the account that has been used, including the
+     * unit of measure, such as dollars, euros, etc. It is useful for creating clear and
+     * understandable account statements or notifications.
+     *
+     * @return A string representing the account usage with its unit of
+     *         measure. @AIGeneratedComment.
+     */
     @Override
     public String getUsageWithUnit()
     {
@@ -442,6 +539,16 @@ public class BankInstancesWrapper extends BaseModelWrapper<BankInstances> implem
     }
 
 
+    /**
+     * Calculates and returns the percentage of the balance that has been used.
+     *
+     * This method is responsible for determining what fraction of the total account
+     * balance has been spent and returns it as a percentage in string format. This is
+     * particularly useful for visual representations such as progress bars or pie charts
+     * in user interfaces.
+     *
+     * @return A string representing the used balance percentage. @AIGeneratedComment.
+     */
     @Override
     public String getUsedBalancePercentage()
     {
@@ -461,6 +568,16 @@ public class BankInstancesWrapper extends BaseModelWrapper<BankInstances> implem
     }
 
 
+    /**
+     * Gets the stringified version of the account validity date.
+     *
+     * This method is responsible for converting the validity date of the bank account
+     * into a human-readable string format, which can be used for display or reporting
+     * purposes.
+     *
+     * @return A string representation of the account's validity
+     *         date. @AIGeneratedComment.
+     */
     @Override
     public String getValidityDateStringified()
     {
@@ -468,6 +585,15 @@ public class BankInstancesWrapper extends BaseModelWrapper<BankInstances> implem
     }
 
 
+    /**
+     * Determines if the current bank instance represents the main wallet. This method may
+     * need to perform checks or queries that can throw exceptions if errors occur.
+     *
+     * @return true if the bank instance is the main wallet; false otherwise.
+     * @throws PortalException If a portal-specific error occurs during the check.
+     * @throws SystemException If a system-level error occurs that prevents determining if
+     *             it's the main wallet. @AIGeneratedComment.
+     */
     @Override
     public boolean isMainWallet() throws com.liferay.portal.kernel.exception.PortalException, com.liferay.portal.kernel.exception.SystemException
     {
@@ -475,6 +601,16 @@ public class BankInstancesWrapper extends BaseModelWrapper<BankInstances> implem
     }
 
 
+    /**
+     * Checks whether the bank instance is a wallet bank. The method performs necessary
+     * logic to determine the type of bank instance and may throw exceptions if it
+     * encounters any issues during the process.
+     *
+     * @return true if the bank instance is a wallet bank; false otherwise.
+     * @throws PortalException If there is an issue specific to the portal's operation.
+     * @throws SystemException If there is a system-level issue preventing the
+     *             determination. @AIGeneratedComment.
+     */
     @Override
     public boolean isWalletBank() throws com.liferay.portal.kernel.exception.PortalException, com.liferay.portal.kernel.exception.SystemException
     {

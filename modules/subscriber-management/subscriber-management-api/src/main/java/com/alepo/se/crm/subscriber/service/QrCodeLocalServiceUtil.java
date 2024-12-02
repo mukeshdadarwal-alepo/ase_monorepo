@@ -288,6 +288,12 @@ public class QrCodeLocalServiceUtil
     }
 
 
+    public static QrCode getQrCodeBySubscriberIndex(long subscriberIndex)
+    {
+        return getService().getQrCodeBySubscriberIndex(subscriberIndex);
+    }
+
+
     /**
      * Returns a range of all the qr codes.
      *
@@ -346,12 +352,6 @@ public class QrCodeLocalServiceUtil
     public static QrCodeLocalService getService()
     {
         return _service;
-    }
-
-
-    public static QrCode getQrCodeBySubscriberIndex(long subscriberIndex)
-    {
-        return getService().getQrCodeBySubscriberIndex(subscriberIndex);
     }
 
     private static volatile QrCodeLocalService _service;

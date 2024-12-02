@@ -75,6 +75,14 @@ public class PasswordHistoryWrapper extends BaseModelWrapper<PasswordHistory> im
     }
 
 
+    /**
+     * Decrypts the provided encrypted password and returns the plaintext version. This
+     * method uses the system's decryption algorithm configured for password security to
+     * convert an encrypted password back into its original plaintext form.
+     *
+     * @param password_ The encrypted password to be decrypted.
+     * @return The decrypted plaintext password. @AIGeneratedComment.
+     */
     @Override
     public String decryptPassword(String password_)
     {
@@ -82,6 +90,14 @@ public class PasswordHistoryWrapper extends BaseModelWrapper<PasswordHistory> im
     }
 
 
+    /**
+     * Encrypts the provided plaintext password and returns the encrypted version. This
+     * method uses the system's encryption algorithm configured for password security to
+     * convert a plaintext password into a secure, encrypted form.
+     *
+     * @param password_ The plaintext password to be encrypted.
+     * @return The encrypted password. @AIGeneratedComment.
+     */
     @Override
     public String enryptPassword(String password_)
     {

@@ -64,5 +64,12 @@ public interface UserDocuments extends PersistedModel, UserDocumentsModel
     };
 
 
+    /**
+     * Retrieves the file path formatted for display in a web browser. This method ensures
+     * that the file path is safe and correctly encoded for inclusion in a URL.
+     *
+     * @return A string representing the encoded file path suitable for browser
+     *         display. @AIGeneratedComment.
+     */
     public String getFilePathForBrowserDisplay();
 }

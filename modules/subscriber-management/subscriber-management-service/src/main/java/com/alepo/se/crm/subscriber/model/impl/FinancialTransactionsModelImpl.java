@@ -120,6 +120,7 @@ public class FinancialTransactionsModelImpl extends BaseModelImpl<FinancialTrans
     @Deprecated
     public static final long FINANCIALTRANSACTIONINDEX_COLUMN_BITMASK = 1L;
 
+
     /**
      * @deprecated As of Athanasius (7.3.x), with no direct replacement
      */
@@ -319,6 +320,7 @@ public class FinancialTransactionsModelImpl extends BaseModelImpl<FinancialTrans
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
     }
+
 
     @Override
     public long getFinancialTransactionIndex()
@@ -1258,6 +1260,7 @@ public class FinancialTransactionsModelImpl extends BaseModelImpl<FinancialTrans
     private int _status;
     private Date _lastUpdateDate;
 
+
     public <T> T getColumnValue(String columnName)
     {
         columnName = _attributeNames.getOrDefault(columnName, columnName);
@@ -1328,6 +1331,7 @@ public class FinancialTransactionsModelImpl extends BaseModelImpl<FinancialTrans
         _attributeNames = Collections.unmodifiableMap(attributeNames);
     }
     private transient Map<String, Object> _columnOriginalValues;
+
 
     public static long getColumnBitmask(String columnName)
     {

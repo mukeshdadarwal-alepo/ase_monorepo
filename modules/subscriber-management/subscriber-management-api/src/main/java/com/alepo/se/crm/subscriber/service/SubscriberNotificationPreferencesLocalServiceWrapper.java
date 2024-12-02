@@ -35,10 +35,15 @@ public class SubscriberNotificationPreferencesLocalServiceWrapper
 
 
     /**
-     * @param eventName
-     * @param subscriberIndex
-     * @throws SystemException
-     * @throws PortalException
+     * Adds a subscription notification preference for a specific event and subscriber.
+     * This method creates a new entry in the database linking the subscriber to the
+     * event, enabling them to receive notifications when the event occurs.
+     *
+     * @param eventName The name of the event to subscribe to.
+     * @param subscriberIndex The index of the subscriber who wants to receive
+     *            notifications.
+     * @throws SystemException If there is a system-level failure.
+     * @throws PortalException If there is a portal-level failure. @AIGeneratedComment.
      */
     @Override
     public void addSubNotificationPreferences(String eventName, long subscriberIndex)
@@ -109,10 +114,15 @@ public class SubscriberNotificationPreferencesLocalServiceWrapper
 
 
     /**
-     * @param eventName
-     * @param subscriberIndex
-     * @throws SystemException
-     * @throws PortalException
+     * Deletes a subscription notification preference for a given event and subscriber
+     * index. This removes the association between a subscriber and an event, effectively
+     * stopping future notifications for that event.
+     *
+     * @param eventName The name of the event for which to delete the subscription.
+     * @param subscriberIndex The index of the subscriber whose subscription is to be
+     *            deleted.
+     * @return The deleted SubscriberNotificationPreferences
+     *         instance. @AIGeneratedComment.
      */
     @Override
     public com.alepo.se.crm.subscriber.model.SubscriberNotificationPreferences deleteSubNotificationPreferences(String eventName,
@@ -292,8 +302,13 @@ public class SubscriberNotificationPreferencesLocalServiceWrapper
 
 
     /**
-     * @param eventName
-     * @return
+     * Retrieves a list of subscription notification preferences for a specific event
+     * name. This method returns all subscriber indices that are subscribed to the given
+     * event.
+     *
+     * @param eventName The name of the event for which to find subscription preferences.
+     * @return A list of SubscriberNotificationPreferences associated with the given event
+     *         name. @AIGeneratedComment.
      */
     @Override
     public java.util.List<com.alepo.se.crm.subscriber.model.SubscriberNotificationPreferences> findByEventName(String eventName)
@@ -303,9 +318,15 @@ public class SubscriberNotificationPreferencesLocalServiceWrapper
 
 
     /**
-     * @param eventName
-     * @param subscriberIndex
-     * @return
+     * Finds the subscription notification preference for a specific event and subscriber
+     * index. This method returns the particular subscription preference linking a
+     * subscriber to an event, allowing for individual preference retrieval.
+     *
+     * @param eventName The name of the event linked to the subscription.
+     * @param subscriberIndex The index of the subscriber for whom to find the
+     *            subscription preference.
+     * @return The SubscriberNotificationPreferences instance if found, otherwise
+     *         null. @AIGeneratedComment.
      */
     @Override
     public com.alepo.se.crm.subscriber.model.SubscriberNotificationPreferences findByEventNameAndSubscriberIndex(String eventName,
@@ -316,8 +337,14 @@ public class SubscriberNotificationPreferencesLocalServiceWrapper
 
 
     /**
-     * @param SubscriberIndex
-     * @return
+     * Retrieves a list of subscription notification preferences for a specific subscriber
+     * index. This method fetches all the events to which a subscriber is subscribed,
+     * based on their index.
+     *
+     * @param SubscriberIndex The index of the subscriber for whom to find subscription
+     *            preferences.
+     * @return A list of SubscriberNotificationPreferences associated with the given
+     *         subscriber index. @AIGeneratedComment.
      */
     @Override
     public java.util.List<com.alepo.se.crm.subscriber.model.SubscriberNotificationPreferences> findBySubscriberIndex(long SubscriberIndex)

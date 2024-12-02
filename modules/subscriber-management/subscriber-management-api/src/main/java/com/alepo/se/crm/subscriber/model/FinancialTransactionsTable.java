@@ -74,6 +74,7 @@ public class FinancialTransactionsTable extends BaseTable<FinancialTransactionsT
     public final Column<FinancialTransactionsTable, Date> lastUpdateDate = createColumn("LastUpdateDate", Date.class, Types.TIMESTAMP,
             Column.FLAG_DEFAULT);
 
+
     private FinancialTransactionsTable()
     {
         super("financialTransactions", FinancialTransactionsTable::new);

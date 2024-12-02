@@ -292,6 +292,13 @@ public class SMDPRequestLogsLocalServiceUtil
     }
 
 
+    public static SMDPRequestLogs getSMDPRequestLogsByTransactionId(String transactionId)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchSMDPRequestLogsException
+    {
+        return getService().getSMDPRequestLogsByTransactionId(transactionId);
+    }
+
+
     /**
      * Returns a range of all the smdp request logses.
      *
@@ -350,13 +357,6 @@ public class SMDPRequestLogsLocalServiceUtil
     public static SMDPRequestLogsLocalService getService()
     {
         return _service;
-    }
-
-
-    public static SMDPRequestLogs getSMDPRequestLogsByTransactionId(String transactionId)
-            throws com.alepo.se.crm.subscriber.exception.NoSuchSMDPRequestLogsException
-    {
-        return getService().getSMDPRequestLogsByTransactionId(transactionId);
     }
 
     private static volatile SMDPRequestLogsLocalService _service;

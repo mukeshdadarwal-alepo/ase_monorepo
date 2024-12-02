@@ -68,12 +68,34 @@ public class SubscriberDetailLocalServiceUtil
     }
 
 
+    /**
+     * Adds a new subscriber's details as an affiliate in the system. This method creates
+     * a new affiliate record for the subscriber, which can be used for managing affiliate
+     * relationships, tracking commissions, or other affiliate-related activities.
+     *
+     * @param subscriberDetail The SubscriberDetail object to be added as an affiliate.
+     * @return The SubscriberDetail object after it has been successfully added as an
+     *         affiliate.
+     * @throws PortalException If there is an issue with the portal's internal processes
+     *             during the addition.
+     * @throws SystemException If there is an issue with the system's internal processes
+     *             during the addition. @AIGeneratedComment.
+     */
     public static SubscriberDetail addSubscriberDetailAsAffiliate(SubscriberDetail subscriberDetail) throws PortalException, SystemException
     {
         return getService().addSubscriberDetailAsAffiliate(subscriberDetail);
     }
 
 
+    /**
+     * Compares the given SubscriberDetail object with its original data in the system.
+     * This method is used to identify any discrepancies or changes between the current
+     * state of the subscriber's details and the original state when first recorded.
+     *
+     * @param subscriberDetail The SubscriberDetail object to compare with the original.
+     * @return A map with keys representing the fields compared and values as Result
+     *         objects indicating the comparison outcome. @AIGeneratedComment.
+     */
     public static Map<String, com.alepo.se.administrator.utils.Result> compareWithOriginal(SubscriberDetail subscriberDetail)
     {
         return getService().compareWithOriginal(subscriberDetail);
@@ -268,11 +290,17 @@ public class SubscriberDetailLocalServiceUtil
 
 
     /**
-     * Returns the list of affiliate subscribers.
+     * Retrieves a list of subscribers associated with a given affiliate index. This
+     * method is used to obtain all subscribers that are linked to a specific affiliate,
+     * which may be necessary for reporting, commission calculations, or tracking
+     * affiliate performance.
      *
-     * @param affiliateIndex the affiliate index
-     * @return List of affiliate Subscriber
-     * @throws SystemException the system exception
+     * @param affiliateIndex The index of the affiliate whose subscribers are to be
+     *            retrieved.
+     * @return A list of SubscriberDetail objects representing the subscribers associated
+     *         with the affiliate.
+     * @throws SystemException If there is an issue with the system's internal processes
+     *             during the retrieval. @AIGeneratedComment.
      */
     public static List<SubscriberDetail> getAffiliateSubscribers(Long affiliateIndex) throws SystemException
     {
@@ -280,6 +308,18 @@ public class SubscriberDetailLocalServiceUtil
     }
 
 
+    /**
+     * Retrieves a list of SubscriberDetail objects that represent the child accounts of a
+     * given parent subscriber. This method is used in scenarios where subscriber accounts
+     * are hierarchically organized and it is necessary to obtain the details of all child
+     * accounts under a specific parent account.
+     *
+     * @param parentSubscriberIndex The index of the parent subscriber whose child account
+     *            details are to be retrieved.
+     * @return A list of SubscriberDetail objects corresponding to the child subscribers.
+     * @throws SystemException If there is an issue with the system's internal processes
+     *             during the retrieval. @AIGeneratedComment.
+     */
     public static List<SubscriberDetail> getChlidSubscriberDetails(int parentSubscriberIndex) throws SystemException
     {
         return getService().getChlidSubscriberDetails(parentSubscriberIndex);
@@ -352,13 +392,16 @@ public class SubscriberDetailLocalServiceUtil
 
 
     /**
-     * Returns the subscriber details via subscriber id.
+     * Fetches subscriber details using the subscriber ID as a key. This method retrieves
+     * the details of a subscriber from the system using their unique subscriber ID. If
+     * the subscriber ID does not exist in the system, a NoSuchSubscriberException is
+     * thrown.
      *
-     * @param subscriberID the subscriber id
-     * @return the subscriber details
-     * @throws NoSuchSubscriberException the no such subscriber exception
-     * @throws PortalException the portal exception
-     * @throws SystemException the system exception
+     * @param subscriberID The unique identifier for the subscriber.
+     * @return The SubscriberDetail object containing the subscriber's information.
+     * @throws NoSuchSubscriberException If the subscriber ID is not found.
+     * @throws PortalException If a portal-specific error occurs.
+     * @throws SystemException If a system-level error occurs. @AIGeneratedComment.
      */
     public static SubscriberDetail getSubscriberDetails(String subscriberID)
             throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberException, PortalException, SystemException
@@ -367,6 +410,18 @@ public class SubscriberDetailLocalServiceUtil
     }
 
 
+    /**
+     * Retrieves subscriber details based on the provided email address. This method looks
+     * up the subscriber in the system using their email and returns the associated
+     * details. If no subscriber is found with the given email, a
+     * NoSuchSubscriberException is thrown.
+     *
+     * @param email The email address associated with the subscriber's account.
+     * @return The SubscriberDetail object containing the subscriber's information.
+     * @throws NoSuchSubscriberException If the subscriber cannot be found.
+     * @throws PortalException If a portal-specific error occurs.
+     * @throws SystemException If a system-level error occurs. @AIGeneratedComment.
+     */
     public static SubscriberDetail getSubscriberDetailsByEmail(String email)
             throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberException, PortalException, SystemException
     {
@@ -375,13 +430,16 @@ public class SubscriberDetailLocalServiceUtil
 
 
     /**
-     * Returns the subscriber details via mobile number.
+     * Retrieves subscriber details based on the provided mobile number. This method
+     * searches for a subscriber by their mobile number and returns the corresponding
+     * details. If the mobile number does not match any subscriber, a
+     * NoSuchSubscriberException is thrown.
      *
-     * @param mobile the subscriber id
-     * @return the subscriber details
-     * @throws NoSuchSubscriberException the no such subscriber exception
-     * @throws PortalException the portal exception
-     * @throws SystemException the system exception
+     * @param mobile The mobile number associated with the subscriber's account.
+     * @return The SubscriberDetail object containing the subscriber's information.
+     * @throws NoSuchSubscriberException If the subscriber cannot be found.
+     * @throws PortalException If a portal-specific error occurs.
+     * @throws SystemException If a system-level error occurs. @AIGeneratedComment.
      */
     public static SubscriberDetail getSubscriberDetailsByMobile(String mobile)
             throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberException, PortalException, SystemException
@@ -401,12 +459,34 @@ public class SubscriberDetailLocalServiceUtil
     }
 
 
+    /**
+     * Retrieves the type of user account based on the subscriber index provided. This
+     * method is used to determine the category or classification of a user's account such
+     * as personal, business, or any other predefined type within the system.
+     *
+     * @param subscriberIndex The unique index of the subscriber to find the account type
+     *            for.
+     * @return The account type as a String. @AIGeneratedComment.
+     */
     public static String getUserAccountType(long subscriberIndex)
     {
         return getService().getUserAccountType(subscriberIndex);
     }
 
 
+    /**
+     * Performs the necessary reset actions on a subscriber's account when it reaches
+     * expiration. This method may involve resetting account balances, usage counters, or
+     * other relevant data that needs to be cleared or set to a default state at the end
+     * of a billing cycle or subscription period.
+     *
+     * @param subscriberIndex The unique index of the subscriber whose account needs to be
+     *            reset upon expiration.
+     * @throws PortalException If there is an issue with the portal's internal processes
+     *             during the reset action.
+     * @throws SystemException If there is an issue with the system's internal processes
+     *             during the reset action. @AIGeneratedComment.
+     */
     public static void resetOnExpirationAction(long subscriberIndex) throws PortalException, SystemException
     {
         getService().resetOnExpirationAction(subscriberIndex);
@@ -414,11 +494,16 @@ public class SubscriberDetailLocalServiceUtil
 
 
     /**
-     * Updates the old subscriber details.
+     * Reverts changes to a subscriber's details in the event of a transaction failure.
+     * This method is used to roll back any changes made to a subscriber's details if a
+     * part of the transaction cannot be completed successfully. It helps maintain data
+     * integrity by ensuring that partial updates do not persist.
      *
-     * @param subscriberDetail
-     * @return
-     * @throws SystemException
+     * @param subscriberDetail The SubscriberDetail object containing the subscriber's
+     *            information to revert.
+     * @return The original SubscriberDetail object before the changes were applied.
+     * @throws SystemException If a system-level error occurs during the rollback
+     *             process. @AIGeneratedComment.
      */
     public static SubscriberDetail rollBackSubscriberDetail(SubscriberDetail subscriberDetail) throws SystemException
     {
@@ -427,12 +512,18 @@ public class SubscriberDetailLocalServiceUtil
 
 
     /**
-     * Sets the affiliate index. Throws exception if the affiliate name is not valid and
-     * if affiliate is not Active.
+     * Sets the affiliate index for a given subscriber's details. This method updates the
+     * subscriber's detail record to associate it with an affiliate, which may be used for
+     * tracking referrals, commissions, or other affiliate-related activities.
      *
-     * @param subscriberDetail the new affiliate index
-     * @throws AlepoRollBackException the alepo roll back exception
-     * @throws SystemException the system exception
+     * @param subscriberDetail The SubscriberDetail object to update with an affiliate
+     *            index.
+     * @throws AlepoRollBackException If there is a transaction rollback due to an error
+     *             during the update process.
+     * @throws SystemException If there is an issue with the system's internal processes
+     *             during the update.
+     * @throws PortalException If there is an issue with the portal's internal processes
+     *             during the update. @AIGeneratedComment.
      */
     public static void setAffiliateIndex(SubscriberDetail subscriberDetail)
             throws com.alepo.se.administrator.custom.exception.AlepoRollBackException, PortalException, SystemException
@@ -442,12 +533,20 @@ public class SubscriberDetailLocalServiceUtil
 
 
     /**
-     * Sets the new plan index for EOP switch.
+     * Sets a new product plan index for a subscriber at the end of the current plan
+     * (EOP). This method is typically called to transition a subscriber to a new plan
+     * upon the completion or expiration of their current plan. It handles the necessary
+     * updates to the subscriber's plan index.
      *
-     * @param subscriberIndex
-     * @param productIndex
-     * @throws PortalException
-     * @throws SystemException
+     * @param subscriberIndex The unique index of the subscriber whose plan index is to be
+     *            updated.
+     * @param productIndex The index of the new product plan to assign to the subscriber.
+     * @throws PortalException If there is an issue with the portal's internal processes
+     *             during the plan update.
+     * @throws SystemException If there is an issue with the system's internal processes
+     *             during the plan update.
+     * @throws AlepoRollBackException If there is a transaction rollback due to an error
+     *             during the update process. @AIGeneratedComment.
      */
     public static void setNewPlanIndexForEOP(long subscriberIndex, int productIndex)
             throws com.alepo.se.administrator.custom.exception.AlepoRollBackException, PortalException, SystemException

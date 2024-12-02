@@ -367,6 +367,18 @@ public class BillingAllowancePromotionLocalServiceWrapper
     }
 
 
+    /**
+     * Updates the billing allowance promotion details in the database. This method takes
+     * a status code and a BillingAllowancePromotion object as input, updates the
+     * corresponding record in the database with the new details, and returns the updated
+     * BillingAllowancePromotion object.
+     *
+     * @param statusCode The status code that indicates the new state of the promotion.
+     * @param billingAllowancePromotion The BillingAllowancePromotion object containing
+     *            the updated details.
+     * @return The updated BillingAllowancePromotion object after persisting changes to
+     *         the database. @AIGeneratedComment.
+     */
     @Override
     public com.alepo.se.crm.subscriber.model.BillingAllowancePromotion updateBillingAllowancePromotion(long statusCode,
             com.alepo.se.crm.subscriber.model.BillingAllowancePromotion billingAllowancePromotion)
