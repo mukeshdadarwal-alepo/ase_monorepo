@@ -110,7 +110,6 @@ public class RolloverPolicyUtility
         double rolloverBalance = 0d;
         logger.info("Is carry forward across cycle: "+policy.isCarryForwardAcrossCycles());
         if (!policy.isCarryForwardAcrossCycles()) {
-            logger.info("rollOveredBalance:"+ rolloverBalance);
             return rolloverBalance;
         }
         if (policy.getRolloverAmountType() == customRolloverAmount)
