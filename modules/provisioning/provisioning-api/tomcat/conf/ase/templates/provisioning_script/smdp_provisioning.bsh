@@ -5,7 +5,7 @@ import com.alepo.se.crm.inventory.enums.InventoryState;
 import com.alepo.se.crm.subscriber.activity.processor.esim.EsimAcitivityUtil;
 import org.json.JSONObject;
 
-logger.info("==============================================================");
+logger.info("=========eSIM Provisioning: IN===============================================");
 logger.info("Provisioning Script");
 org.apache.log4j.MDC.put("RequestId",provisioningParam.get("transactionId"));
 logger.info("=============================================================="+provisioningParam.get("transactionId"));
@@ -26,7 +26,7 @@ logger.info("isEsimService: " + isEsimService);
 
 DelegateResponse operationResponse = null;
 
-if(isEsimService)
+if(!isEsimService)
 {
 	logger.info("ESIM parameter is not set as true. Skipping provisioning.");
 	response.setStatusCode(0);
@@ -50,7 +50,7 @@ else {
 	}
 	
 	logger.info(":: "+provisioningParam.get("PROVISIONING_HOOK")+" ::"+HOOK_OPERATION);
-	if(onAdd || onUpdate)
+	if(onAdd)
 	{
 		ctx.setValue("iccid", iccid);
 		ctx.setValue("eid", provisioningParam.get("EID"));
@@ -189,6 +189,5 @@ else {
 			response.setStatusMessage("Internal error during eSIM provisioning: " + e.getMessage());
 		}	
 	}
-	logger.info("=========eSIM Provisioning: OUT=========");
-
-logger.info("## SMDP+ ON ADD Provisioning Script ##");
+}
+logger.info("=========eSIM Provisioning: OUT===============================================");
