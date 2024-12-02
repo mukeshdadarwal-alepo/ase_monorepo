@@ -130,4 +130,10 @@ public interface ServicesTransactions extends PersistedModel, ServicesTransactio
 
 
     public boolean isEsimService();
+
+
+    public boolean isAllowEsimServiceCancellation(boolean forceCancellationOfEsimService, String iccidValue);
+
+
+    public String getICCID();
 }
