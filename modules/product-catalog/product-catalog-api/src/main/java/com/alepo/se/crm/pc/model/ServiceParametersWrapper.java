@@ -200,6 +200,11 @@ public class ServiceParametersWrapper extends BaseModelWrapper<ServiceParameters
     }
 
 
+    /**
+     * Retrieves the default value of a service parameter.
+     *
+     * @return The default value of the service parameter. @AIGeneratedComment.
+     */
     @Override
     public String getDefaultValue()
     {
@@ -447,6 +452,12 @@ public class ServiceParametersWrapper extends BaseModelWrapper<ServiceParameters
     }
 
 
+    /**
+     * Checks if the current service parameters are set as identifiers for an addon.
+     *
+     * @return True if the current service parameters are identifiers for an addon, false
+     *         otherwise. @AIGeneratedComment.
+     */
     @Override
     public boolean isIdentifierForAddon()
     {
@@ -454,6 +465,14 @@ public class ServiceParametersWrapper extends BaseModelWrapper<ServiceParameters
     }
 
 
+    /**
+     * Determines if the service option at the specified index is an identifier for an
+     * addon.
+     *
+     * @param serviceOptionIndex The index of the service option to check.
+     * @return True if the service option at the given index is an identifier for an
+     *         addon, false otherwise. @AIGeneratedComment.
+     */
     @Override
     public boolean isIdentifierForAddon(int serviceOptionIndex)
     {
@@ -505,6 +524,12 @@ public class ServiceParametersWrapper extends BaseModelWrapper<ServiceParameters
     }
 
 
+    /**
+     * Sets the default value for a service parameter.
+     *
+     * @param value_ The default value to set for the service
+     *            parameter. @AIGeneratedComment.
+     */
     @Override
     public void setDefaultValue(String value_)
     {

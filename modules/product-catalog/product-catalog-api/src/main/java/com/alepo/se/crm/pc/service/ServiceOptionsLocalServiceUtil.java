@@ -67,13 +67,17 @@ public class ServiceOptionsLocalServiceUtil
 
 
     /**
-     * This method clone serviceOption
+     * Clones an existing service option to create a new one with a given name. This
+     * method is used to duplicate service options while preserving the original's
+     * properties.
      *
-     * @param newServiceOptionName
-     * @param oldServiceOptionIndex
-     * @return clone service Options with new Name
-     * @throws SystemException
-     * @throws PortalException
+     * @param newServiceOptionName The name for the new service option.
+     * @param oldServiceOptionIndex The index of the service option to be cloned.
+     * @return A new ServiceOptions object with properties copied from the original.
+     * @throws PortalException If the cloning process encounters any portal-specific
+     *             exceptions.
+     * @throws SystemException If a system-level error occurs during the cloning
+     *             process. @AIGeneratedComment.
      */
     public static ServiceOptions cloneServiceOption(String newServiceOptionName, long oldServiceOptionIndex) throws PortalException, SystemException
     {
@@ -298,13 +302,14 @@ public class ServiceOptionsLocalServiceUtil
 
 
     /**
-     * @param serviceTxnEndDate
-     * @param serviceOption
-     * @param rateCutterPriority
-     * @return
-     * @throws PortalException
-     * @throws SystemException
-     * @throws AlepoRollBackException
+     * Generates a JSON string representing the priority tokens associated with a service
+     * option. The method takes into account the service transaction end date to determine
+     * token priorities.
+     *
+     * @param serviceTxnEndDate The end date of the service transaction.
+     * @param serviceOption The service option for which the priority tokens are to be
+     *            generated.
+     * @return JSON string representation of the priority tokens. @AIGeneratedComment.
      */
     public static String getPriorityTokensJSON(java.util.Date serviceTxnEndDate, ServiceOptions serviceOption)
             throws com.alepo.se.administrator.custom.exception.AlepoRollBackException, PortalException, SystemException
@@ -328,12 +333,14 @@ public class ServiceOptionsLocalServiceUtil
 
 
     /**
-     * Returns the service option object based on service option name.
+     * Retrieves the ServiceOptions object based on the service option name. Throws a
+     * NoSuchServiceOptionsException if the ServiceOptions cannot be found.
      *
-     * @param serviceOptionName the service option name
-     * @return the service options
-     * @throws NoSuchServiceOptionsException the no such service options exception
-     * @throws SystemException the system exception
+     * @param serviceOptionName The name of the service option to retrieve.
+     * @return The ServiceOptions object associated with the given name.
+     * @throws NoSuchServiceOptionsException if the ServiceOptions does not exist.
+     * @throws SystemException if there is a system error during
+     *             retrieval. @AIGeneratedComment.
      */
     public static ServiceOptions getServiceOptions(String serviceOptionName)
             throws com.alepo.se.crm.pc.exception.NoSuchServiceOptionsException, SystemException
@@ -343,13 +350,17 @@ public class ServiceOptionsLocalServiceUtil
 
 
     /**
-     * Returns the service options on the basis of service name and service option name.
+     * Retrieves the ServiceOptions object for a specific service name and service option
+     * name. Throws a PortalException if the service cannot be found, or a SystemException
+     * on other errors.
      *
-     * @param serviceName the service name
-     * @param serviceOptionName the service option name
-     * @return the service options
-     * @throws PortalException the portal exception
-     * @throws SystemException the system exception
+     * @param serviceName The name of the service.
+     * @param serviceOptionName The name of the service option.
+     * @return The ServiceOptions object associated with the given service and option
+     *         names.
+     * @throws PortalException if the service name is not found.
+     * @throws SystemException if there is a system error during
+     *             retrieval. @AIGeneratedComment.
      */
     public static ServiceOptions getServiceOptions(String serviceName, String serviceOptionName) throws PortalException, SystemException
     {
@@ -357,6 +368,15 @@ public class ServiceOptionsLocalServiceUtil
     }
 
 
+    /**
+     * Retrieves a list of service options associated with a given plan. This method is
+     * typically used to display or manage the service options for a particular plan.
+     *
+     * @param planIndex The index of the plan whose service options are to be retrieved.
+     * @return A list of service options associated with the specified plan.
+     * @throws AlepoRollBackException If an error occurs that necessitates a rollback of
+     *             the transaction. @AIGeneratedComment.
+     */
     public static List<Object> getServiceOptionsAssociatedWithPlan(Long planIndex)
             throws com.alepo.se.administrator.custom.exception.AlepoRollBackException
     {
@@ -400,12 +420,32 @@ public class ServiceOptionsLocalServiceUtil
     }
 
 
+    /**
+     * Checks if a service is associated with the given service index.
+     *
+     * @param serviceIndex The index of the service to check association for.
+     * @return True if the service is associated, false otherwise.
+     * @throws SystemException if there is a system error while performing the
+     *             check. @AIGeneratedComment.
+     */
     public static boolean isServiceAssociated(Long serviceIndex) throws SystemException
     {
         return getService().isServiceAssociated(serviceIndex);
     }
 
 
+    /**
+     * Checks whether a given service option is available to a specific user. This method
+     * is used to enforce service availability rules based on user eligibility.
+     *
+     * @param serviceName The name of the service to check for availability.
+     * @param serviceOptionName The name of the service option to check within the
+     *            service.
+     * @param subscriberIndex The index of the subscriber to check for service option
+     *            availability.
+     * @throws AlepoRollBackException If an error occurs that necessitates a rollback of
+     *             the transaction. @AIGeneratedComment.
+     */
     public static void isServiceOptionAvailableToUser(String serviceName, String serviceOptionName, Long subscriberIndex)
             throws com.alepo.se.administrator.custom.exception.AlepoRollBackException
     {
@@ -432,6 +472,18 @@ public class ServiceOptionsLocalServiceUtil
     }
 
 
+    /**
+     * Validates the number of purchases for a given service option by a subscriber. This
+     * method ensures that the subscriber does not exceed the allowed number of purchases
+     * within a specified period.
+     *
+     * @param serviceOptions The service option to validate the purchase count for.
+     * @param subscriberIndex The index of the subscriber whose purchases are being
+     *            validated.
+     * @param currentDate The current date used for validation purposes.
+     * @throws AlepoRollBackException If the validation fails and requires a transaction
+     *             rollback. @AIGeneratedComment.
+     */
     public static void validatePurchaseCount(ServiceOptions serviceOptions, Long subscriberIndex, java.util.Date currentDate)
             throws com.alepo.se.administrator.custom.exception.AlepoRollBackException
     {
@@ -440,13 +492,14 @@ public class ServiceOptionsLocalServiceUtil
 
 
     /**
-     * Validates the services and checks whether the user tokens matches with service
-     * tokens.
+     * Validates the provided ServiceOptions against business rules using the subscriber's
+     * token. Throws an exception if validation fails.
      *
-     * @param serviceOptions the service options
-     * @param subscriberToken the subscriber token
-     * @return boolean
-     * @throws AlepoRollBackException the alepo roll back exception
+     * @param serviceOptions The ServiceOptions to validate.
+     * @param subscriberToken The token associated with the subscriber for additional
+     *            validation.
+     * @throws AlepoRollBackException if validation fails and a rollback is
+     *             required. @AIGeneratedComment.
      */
     public static void validateServices(ServiceOptions serviceOptions, String subscriberToken)
             throws com.alepo.se.administrator.custom.exception.AlepoRollBackException

@@ -268,13 +268,15 @@ public class ServiceOptionsWrapper extends BaseModelWrapper<ServiceOptions> impl
 
 
     /**
-     * Calculates the priority tokens based on service end date.
+     * Calculates priority tokens based on the service end date.
      *
-     * @param serviceEndDate
-     * @return
-     * @throws PortalException
-     * @throws SystemException
-     * @throws AlepoRollBackException
+     * @param serviceEndDate The end date of the service for which the priority tokens are
+     *            calculated.
+     * @return The calculated priority tokens.
+     * @throws PortalException If there is a portal-related exception.
+     * @throws SystemException If there is a system-related exception.
+     * @throws AlepoRollBackException If there is an exception that requires transaction
+     *             rollback. @AIGeneratedComment.
      */
     @Override
     public String calaculateProrityTokens(Date serviceEndDate) throws com.alepo.se.administrator.custom.exception.AlepoRollBackException,
@@ -284,6 +286,15 @@ public class ServiceOptionsWrapper extends BaseModelWrapper<ServiceOptions> impl
     }
 
 
+    /**
+     * Calculates the rating tokens based on current service data.
+     *
+     * @return The calculated rating tokens.
+     * @throws PortalException If there is a portal-related exception.
+     * @throws SystemException If there is a system-related exception.
+     * @throws AlepoRollBackException If there is an exception that requires transaction
+     *             rollback. @AIGeneratedComment.
+     */
     @Override
     public String calculateRatingTokens() throws com.alepo.se.administrator.custom.exception.AlepoRollBackException,
             com.liferay.portal.kernel.exception.PortalException, com.liferay.portal.kernel.exception.SystemException
@@ -292,6 +303,14 @@ public class ServiceOptionsWrapper extends BaseModelWrapper<ServiceOptions> impl
     }
 
 
+    /**
+     * Calculates the rating tokens for Closed User Group (CUG) service based on the old
+     * rating token and CUG ID.
+     *
+     * @param oldRatingToken The previous rating token before updating the CUG service.
+     * @param cugId The identifier of the CUG service.
+     * @return The new calculated rating token for the CUG service. @AIGeneratedComment.
+     */
     @Override
     public String calculateRatingTokensForCUGService(String oldRatingToken, String cugId)
             throws com.alepo.se.administrator.custom.exception.AlepoRollBackException, com.liferay.portal.kernel.exception.PortalException,
@@ -301,6 +320,14 @@ public class ServiceOptionsWrapper extends BaseModelWrapper<ServiceOptions> impl
     }
 
 
+    /**
+     * Calculates the service tokens for Closed User Group (CUG) service based on the old
+     * service token and CUG ID.
+     *
+     * @param oldServiceToken The previous service token before updating the CUG service.
+     * @param cugId The identifier of the CUG service.
+     * @return The new calculated service token for the CUG service. @AIGeneratedComment.
+     */
     @Override
     public String calculateServiceTokensForCUGService(String oldServiceToken, String cugId)
     {
@@ -309,11 +336,12 @@ public class ServiceOptionsWrapper extends BaseModelWrapper<ServiceOptions> impl
 
 
     /**
-     * Returns the service option's bank credit tokens.
+     * Fetches the credit limit token from the system.
      *
-     * @return the credit limit token
-     * @throws PortalException the portal exception
-     * @throws SystemException the system exception
+     * @return The fetched credit limit token.
+     * @throws PortalException If there is a portal-related exception.
+     * @throws SystemException If there is a system-related
+     *             exception. @AIGeneratedComment.
      */
     @Override
     public String fetchCreditLimitToken()
@@ -324,12 +352,14 @@ public class ServiceOptionsWrapper extends BaseModelWrapper<ServiceOptions> impl
 
 
     /**
-     * Fetches the service and returns the service object on which service option is
-     * linked.
+     * Fetches the service associated with the current service options. This method may
+     * throw exceptions if there are issues accessing the service.
      *
-     * @return
-     * @throws PortalException
-     * @throws SystemException
+     * @return The Services object corresponding to the service options, or null if not
+     *         found.
+     * @throws PortalException if there is an issue with the portal's internal logic.
+     * @throws SystemException if there is a system-level error while fetching the
+     *             service. @AIGeneratedComment.
      */
     @Override
     public Services fetchService() throws com.liferay.portal.kernel.exception.PortalException, com.liferay.portal.kernel.exception.SystemException
@@ -674,6 +704,11 @@ public class ServiceOptionsWrapper extends BaseModelWrapper<ServiceOptions> impl
     }
 
 
+    /**
+     * Retrieves the name of the service.
+     *
+     * @return The name of the service. @AIGeneratedComment.
+     */
     @Override
     public String getServiceName()
     {
@@ -718,12 +753,13 @@ public class ServiceOptionsWrapper extends BaseModelWrapper<ServiceOptions> impl
 
 
     /**
-     * Returns the service option type. The possible value are AutoRenew,
-     * ExpireAfterCycles, FixedValidity or Perpetual.
+     * Retrieves the type of service option associated with this instance. If the service
+     * option type does not exist, a NoSuchServiceOptionsException is thrown.
      *
-     * @return AotuRenew,ExpierAfterCycles,fixedValidity
-     * @throws NoSuchServiceOptionsException the no such service options exception
-     * @throws SystemException the system exception
+     * @return The ServiceOptionType enum value representing the type of service option.
+     * @throws NoSuchServiceOptionsException if the service option type cannot be found.
+     * @throws SystemException if there is a system-level error while performing the
+     *             operation. @AIGeneratedComment.
      */
     @Override
     public com.alepo.se.crm.pc.constants.ServiceOptionType getServiceOptionType()
@@ -806,10 +842,12 @@ public class ServiceOptionsWrapper extends BaseModelWrapper<ServiceOptions> impl
 
 
     /**
-     * Returns true, if service option has bank associated with it.
+     * Checks whether a bank is associated with the service options. This method could
+     * throw a SystemException if there is an error accessing the system resources.
      *
-     * @return true or false
-     * @throws SystemException the system exception
+     * @return True if a bank is associated, false otherwise.
+     * @throws SystemException if there is a system-level error during the
+     *             check. @AIGeneratedComment.
      */
     @Override
     public boolean hasBank() throws com.liferay.portal.kernel.exception.SystemException
@@ -818,6 +856,12 @@ public class ServiceOptionsWrapper extends BaseModelWrapper<ServiceOptions> impl
     }
 
 
+    /**
+     * Checks if the inventory parameter is set in the current context.
+     *
+     * @return True if the inventory parameter exists, false
+     *         otherwise. @AIGeneratedComment.
+     */
     @Override
     public boolean hasInventoryParameter()
     {
@@ -1411,9 +1455,10 @@ public class ServiceOptionsWrapper extends BaseModelWrapper<ServiceOptions> impl
 
 
     /**
-     * Validates whether the service option is active and available for use.
+     * Validates the current state of the object.
      *
-     * @throws AlepoRollBackException the alepo roll back exception
+     * @throws AlepoRollBackException If validation fails and a rollback is
+     *             required. @AIGeneratedComment.
      */
     @Override
     public void validate() throws com.alepo.se.administrator.custom.exception.AlepoRollBackException

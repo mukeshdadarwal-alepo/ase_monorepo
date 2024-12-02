@@ -81,11 +81,25 @@ public interface ServiceAllowanceLocalService extends BaseLocalService, Persiste
     public ServiceAllowance addServiceAllowance(ServiceAllowance serviceAllowance) throws SystemException;
 
 
+    /**
+     * Clears the cache of service allowances. This method should be called when the
+     * cached data is no longer valid or needs to be refreshed.
+     *
+     * @AIGeneratedComment.
+     */
     public void clearCache();
 
 
     /**
-     * clone existing serviceOption bank with update service Options
+     * Clones the service allowance from one service option to another. This method copies
+     * the allowance configurations from an existing service option to a new one.
+     *
+     * @param oldServiceOptionIndex The index of the service option from which to clone
+     *            allowances.
+     * @param newServiceOptionIndex The index of the service option to which the
+     *            allowances will be cloned.
+     * @throws SystemException if there is an error during the cloning
+     *             process. @AIGeneratedComment.
      */
     public void cloneServiceAllowance(long oldServiceOptionIndex, long newServiceOptionIndex) throws SystemException;
 
@@ -314,49 +328,60 @@ public interface ServiceAllowanceLocalService extends BaseLocalService, Persiste
 
 
     /**
-     * Returns the banks associated with service options based on bank type index. Only
-     * one bank type can be associated with one service option.
+     * Retrieves a specific service bank based on the bank type and service option
+     * indices. This method fetches a single service allowance bank from the system using
+     * its identifying indices.
      *
-     * @param bankTyeIndex the bank tye index
-     * @param serviceOptionIndex the service option index
-     * @return the service bank
-     * @throws SystemException the system exception
+     * @param bankTyeIndex The index of the bank type.
+     * @param serviceOptionIndex The index of the service option.
+     * @return The retrieved service allowance bank object, or null if not found.
+     * @throws SystemException if there is an error during the retrieval
+     *             process. @AIGeneratedComment.
      */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public ServiceAllowance getServiceBank(Long bankTyeIndex, Long serviceOptionIndex) throws SystemException;
 
 
     /**
-     * Returns the list of banks associated with service options.
+     * Retrieves all service banks associated with a given service option. This method
+     * fetches a list of all service allowance banks linked to a specific service option.
      *
-     * @param serviceOptionIndex the service option index
-     * @return the service option banks
-     * @throws SystemException the system exception
+     * @param serviceOptionIndex The index of the service option for which to retrieve the
+     *            banks.
+     * @return A list of service allowance banks associated with the specified service
+     *         option.
+     * @throws SystemException if there is an error during the retrieval
+     *             process. @AIGeneratedComment.
      */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public List<ServiceAllowance> getServiceOptionBanks(long serviceOptionIndex) throws SystemException;
 
 
     /**
-     * Adds the service allowance for service option bank value accepted as
-     * "bankTypeIndex:isUnlimited:bankCreditValue:bankCreditLimitValue:bankValidityValue:carryForwordBank"
-     * .
+     * Adds a new service bank with the specified value to a service option. This method
+     * creates a new service allowance bank and associates it with the given service
+     * option.
      *
-     * @param bankValue the bank value
-     * @param serviceOptionIndex the service option index
-     * @return the service allowance
-     * @throws SystemException the system exception
-     * @throws AlepoRollBackException the alepo roll back exception
-     * @throws PortalException the portal exception
+     * @param bankValue The value to assign to the new service bank.
+     * @param serviceOptionIndex The index of the service option to which the new bank
+     *            will be added.
+     * @return The newly created service allowance bank object.
+     * @throws SystemException if there is an error during the creation process.
+     * @throws AlepoRollBackException if a rollback occurs during the process.
+     * @throws PortalException if a portal-specific exception occurs. @AIGeneratedComment.
      */
     public ServiceAllowance serviceBankAdd(String bankValue, Long serviceOptionIndex) throws AlepoRollBackException, PortalException, SystemException;
 
 
     /**
-     * Deletes all the banks associated with service option.
+     * Deletes all service banks associated with the specified service option. This method
+     * removes all service allowance banks linked to a service option from persistent
+     * storage.
      *
-     * @param serviceOptionIndex the service option index
-     * @throws SystemException the system exception
+     * @param serviceOptionIndex The index of the service option whose banks are to be
+     *            deleted.
+     * @throws SystemException if there is an error during the deletion
+     *             process. @AIGeneratedComment.
      */
     public void serviceBanksDelete(Long serviceOptionIndex) throws SystemException;
 

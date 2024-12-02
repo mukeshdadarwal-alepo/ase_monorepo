@@ -73,7 +73,7 @@ public class CloneServiceDefination extends RequestProcessorAbstract
         Services services = (Services) ctx.getValue("ENTITY");
         try
         {
-            TagsAndTokensLocalServiceUtil.addTagsAndTokens(services.getServiceIndex(), Services.class,ctx.getValue("serviceTag").toString());
+            TagsAndTokensLocalServiceUtil.addTagsAndTokens(services.getServiceIndex(), Services.class, ctx.getValue("serviceTag").toString());
             List<ServiceParameters> oldServiceParameters = ServiceParametersLocalServiceUtil.getServiceParamters((int) serviceIndexForClone);
             if (!oldServiceParameters.isEmpty())
             {

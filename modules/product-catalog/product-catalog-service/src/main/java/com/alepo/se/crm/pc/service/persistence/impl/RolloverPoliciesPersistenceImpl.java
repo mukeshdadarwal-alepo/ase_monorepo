@@ -327,6 +327,7 @@ public class RolloverPoliciesPersistenceImpl extends BasePersistenceImpl<Rollove
         dbColumnNames.put("rolloverBank", "rolloverbank");
         dbColumnNames.put("maxBankLimit", "maxbanklimit");
         dbColumnNames.put("validFor", "validfor");
+        dbColumnNames.put("carryForwardAcrossCycles", "carryforwardacrosscycles");
         setDBColumnNames(dbColumnNames);
         setModelClass(RolloverPolicies.class);
         setModelImplClass(RolloverPoliciesImpl.class);
@@ -930,8 +931,9 @@ public class RolloverPoliciesPersistenceImpl extends BasePersistenceImpl<Rollove
     private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY = "No RolloverPolicies exists with the primary key ";
     private static final String _NO_SUCH_ENTITY_WITH_KEY = "No RolloverPolicies exists with the key {";
     private static final Log _log = LogFactoryUtil.getLog(RolloverPoliciesPersistenceImpl.class);
-    private static final Set<String> _badColumnNames = SetUtil.fromArray(new String[]{"rolloverPolicyIndex", "rolloverPolicyName", "bankCategory",
-            "rolloverAmountType", "rolloverAmount", "carryForwardRolloverAmountInto", "rolloverBank", "maxBankLimit", "validFor"});
+    private static final Set<String> _badColumnNames = SetUtil
+            .fromArray(new String[]{"rolloverPolicyIndex", "rolloverPolicyName", "bankCategory", "rolloverAmountType", "rolloverAmount",
+                    "carryForwardRolloverAmountInto", "rolloverBank", "maxBankLimit", "validFor", "carryForwardAcrossCycles"});
 
 
     @Override

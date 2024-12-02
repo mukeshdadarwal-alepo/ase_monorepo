@@ -247,11 +247,11 @@ public class FeesTypeLocalServiceWrapper implements FeesTypeLocalService, Servic
 
 
     /**
-     * Finds FeesType by the fee category.
+     * Retrieves a list of FeesType objects based on the fee category.
      *
-     * @param category The category of the fee
-     * @return A list of FeesType found for the given fee category, or null if not found
-     *         or an error occurs
+     * @param category The category of fees to filter by.
+     * @return A list of FeesType objects that belong to the specified
+     *         category. @AIGeneratedComment.
      */
     @Override
     public java.util.List<com.alepo.se.crm.pc.model.FeesType> findByFeeCategory(int category)
@@ -260,6 +260,13 @@ public class FeesTypeLocalServiceWrapper implements FeesTypeLocalService, Servic
     }
 
 
+    /**
+     * Finds a FeesType object by its General Ledger (GL) code.
+     *
+     * @param glCode The GL code associated with the FeesType.
+     * @return The FeesType object with the corresponding GL code, or null if not
+     *         found. @AIGeneratedComment.
+     */
     @Override
     public com.alepo.se.crm.pc.model.FeesType findByGLCode(int glCode)
     {
@@ -267,6 +274,14 @@ public class FeesTypeLocalServiceWrapper implements FeesTypeLocalService, Servic
     }
 
 
+    /**
+     * Searches for a FeesType by its name.
+     *
+     * @param name The name of the FeesType to find.
+     * @return The FeesType object with the specified name.
+     * @throws NoSuchFeesTypeException If no FeesType with the given name is found.
+     * @throws SystemException If a system error occurs. @AIGeneratedComment.
+     */
     @Override
     public com.alepo.se.crm.pc.model.FeesType findByName(String name)
             throws com.alepo.se.crm.pc.exception.NoSuchFeesTypeException, com.liferay.portal.kernel.exception.SystemException

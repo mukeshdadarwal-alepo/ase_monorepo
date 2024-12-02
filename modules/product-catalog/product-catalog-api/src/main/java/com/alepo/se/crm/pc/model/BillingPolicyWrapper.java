@@ -346,9 +346,10 @@ public class BillingPolicyWrapper extends BaseModelWrapper<BillingPolicy> implem
 
 
     /**
-     * Returns the number of days in a billing cycle duration.
+     * Retrieves the duration of the billing policy.
      *
-     * @return the billing policy duration
+     * @return The duration, in days, of the billing policy as an
+     *         integer. @AIGeneratedComment.
      */
     @Override
     public int getBillingPolicyDuration()

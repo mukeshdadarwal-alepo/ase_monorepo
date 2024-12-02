@@ -233,6 +233,12 @@ public interface TaxTypesExtendedLocalService extends BaseLocalService, Persiste
     public TaxTypesExtended fetchTaxTypesExtended(long taxTypeExtendedIndex);
 
 
+    /**
+     * Retrieves the TaxTypesExtended entity based on the provided tax type index.
+     *
+     * @param taxTypeIndex The index of the tax type to search for.
+     * @return The TaxTypesExtended entity if found, otherwise null. @AIGeneratedComment.
+     */
     public TaxTypesExtended findByTaxTypeIndex(long taxTypeIndex);
 
 
