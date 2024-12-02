@@ -246,7 +246,7 @@ if (hasCustomInfo || hasCustomField || hasCustomNumField) {
                             for (var i = 0; i < maxLength; i++) {
 
                                 if (i < setupfeeName.length) {
-                                        serviceHtml += '<tr class="b-btm"><td style="text-align: left">'+setupfeeName[i].value+'</td>';
+                                        serviceHtml += '<tr class="b-btm"><td style="text-align: left" class="pl-0">'+setupfeeName[i].value+'</td>';
                                  }
                                 if (i < actual_setupfeeAmount.length) {
                                         var actual_setupwaiveramount = document.getElementById(serviceName+"_SetupFeeWaiverAmount_"+setupfeeName[i].value)?.value ?? 0;
@@ -261,7 +261,7 @@ if (hasCustomInfo || hasCustomField || hasCustomNumField) {
                             for (var i = 0; i < maxLength; i++) {
 
                                 if (i < depositfeeName.length) {
-                                        serviceHtml += '<tr class="b-btm"><td style="text-align: left">'+depositfeeName[i].value+ '</td>';
+                                        serviceHtml += '<tr class="b-btm"><td style="text-align: left" class="pl-0">'+depositfeeName[i].value+ '</td>';
                                 }
 
                                  if (i < actual_depositfeeAmount.length) {
