@@ -13,6 +13,7 @@ package com.alepo.se.crm.billing.service.persistence;
 
 import com.alepo.se.crm.billing.exception.NoSuchCashRegisterException;
 import com.alepo.se.crm.billing.model.CashRegister;
+
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 
 import org.osgi.annotation.versioning.ProviderType;

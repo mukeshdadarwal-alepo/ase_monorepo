@@ -13,6 +13,7 @@ package com.alepo.se.crm.billing.service.persistence;
 
 import com.alepo.se.crm.billing.exception.NoSuchManualBillingException;
 import com.alepo.se.crm.billing.model.ManualBilling;
+
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 
 import org.osgi.annotation.versioning.ProviderType;

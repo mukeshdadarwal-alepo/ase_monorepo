@@ -75,7 +75,8 @@ public class InstalmentChargeModelImpl extends BaseModelImpl<InstalmentCharge> i
     public static final String TABLE_NAME = "instalmentcharge";
     public static final Object[][] TABLE_COLUMNS = {{"InstalmentChargeIndex", Types.BIGINT}, {"ServiceOptionIndex", Types.BIGINT},
             {"ServiceIndex", Types.BIGINT}, {"Billed", Types.INTEGER}, {"Charge", Types.DOUBLE}, {"UserIndex", Types.BIGINT},
-            {"ChargeDate", Types.TIMESTAMP}, {"BillDate", Types.TIMESTAMP}, {"ProductIndex", Types.BIGINT}, {"ChargeType", Types.INTEGER}};
+            {"ChargeDate", Types.TIMESTAMP}, {"BillDate", Types.TIMESTAMP}, {"ProductIndex", Types.BIGINT}, {"ChargeType", Types.INTEGER},
+            {"instalmentNumber", Types.INTEGER}, {"billIndex", Types.BIGINT}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
@@ -89,8 +90,10 @@ public class InstalmentChargeModelImpl extends BaseModelImpl<InstalmentCharge> i
         TABLE_COLUMNS_MAP.put("BillDate", Types.TIMESTAMP);
         TABLE_COLUMNS_MAP.put("ProductIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("ChargeType", Types.INTEGER);
+        TABLE_COLUMNS_MAP.put("instalmentNumber", Types.INTEGER);
+        TABLE_COLUMNS_MAP.put("billIndex", Types.BIGINT);
     }
-    public static final String TABLE_SQL_CREATE = "create table instalmentcharge (InstalmentChargeIndex LONG not null primary key,ServiceOptionIndex LONG,ServiceIndex LONG,Billed INTEGER,Charge DOUBLE,UserIndex LONG,ChargeDate DATE null,BillDate DATE null,ProductIndex LONG,ChargeType INTEGER)";
+    public static final String TABLE_SQL_CREATE = "create table instalmentcharge (InstalmentChargeIndex LONG not null primary key,ServiceOptionIndex LONG,ServiceIndex LONG,Billed INTEGER,Charge DOUBLE,UserIndex LONG,ChargeDate DATE null,BillDate DATE null,ProductIndex LONG,ChargeType INTEGER,instalmentNumber INTEGER,billIndex LONG)";
     public static final String TABLE_SQL_DROP = "drop table instalmentcharge";
     public static final String ORDER_BY_JPQL = " ORDER BY instalmentCharge.instalmentChargeIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY instalmentcharge.InstalmentChargeIndex ASC";
@@ -167,6 +170,8 @@ public class InstalmentChargeModelImpl extends BaseModelImpl<InstalmentCharge> i
         model.setBillDate(soapModel.getBillDate());
         model.setProductIndex(soapModel.getProductIndex());
         model.setChargeType(soapModel.getChargeType());
+        model.setInstalmentNumber(soapModel.getInstalmentNumber());
+        model.setBillIndex(soapModel.getBillIndex());
         return model;
     }
 
@@ -333,6 +338,10 @@ public class InstalmentChargeModelImpl extends BaseModelImpl<InstalmentCharge> i
         attributeSetterBiConsumers.put("productIndex", (BiConsumer<InstalmentCharge, Long>) InstalmentCharge::setProductIndex);
         attributeGetterFunctions.put("chargeType", InstalmentCharge::getChargeType);
         attributeSetterBiConsumers.put("chargeType", (BiConsumer<InstalmentCharge, Integer>) InstalmentCharge::setChargeType);
+        attributeGetterFunctions.put("instalmentNumber", InstalmentCharge::getInstalmentNumber);
+        attributeSetterBiConsumers.put("instalmentNumber", (BiConsumer<InstalmentCharge, Integer>) InstalmentCharge::setInstalmentNumber);
+        attributeGetterFunctions.put("billIndex", InstalmentCharge::getBillIndex);
+        attributeSetterBiConsumers.put("billIndex", (BiConsumer<InstalmentCharge, Long>) InstalmentCharge::setBillIndex);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
     }
@@ -572,6 +581,44 @@ public class InstalmentChargeModelImpl extends BaseModelImpl<InstalmentCharge> i
     }
 
 
+    @JSON
+    @Override
+    public int getInstalmentNumber()
+    {
+        return _instalmentNumber;
+    }
+
+
+    @Override
+    public void setInstalmentNumber(int instalmentNumber)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _instalmentNumber = instalmentNumber;
+    }
+
+
+    @JSON
+    @Override
+    public long getBillIndex()
+    {
+        return _billIndex;
+    }
+
+
+    @Override
+    public void setBillIndex(long billIndex)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _billIndex = billIndex;
+    }
+
+
     public long getColumnBitmask()
     {
         if (_columnBitmask > 0)
@@ -634,6 +681,8 @@ public class InstalmentChargeModelImpl extends BaseModelImpl<InstalmentCharge> i
         instalmentChargeImpl.setBillDate(getBillDate());
         instalmentChargeImpl.setProductIndex(getProductIndex());
         instalmentChargeImpl.setChargeType(getChargeType());
+        instalmentChargeImpl.setInstalmentNumber(getInstalmentNumber());
+        instalmentChargeImpl.setBillIndex(getBillIndex());
         instalmentChargeImpl.resetOriginalValues();
         return instalmentChargeImpl;
     }
@@ -765,6 +814,8 @@ public class InstalmentChargeModelImpl extends BaseModelImpl<InstalmentCharge> i
             instalmentChargeCacheModel.productIndex = productIndex;
         }
         instalmentChargeCacheModel.chargeType = getChargeType();
+        instalmentChargeCacheModel.instalmentNumber = getInstalmentNumber();
+        instalmentChargeCacheModel.billIndex = getBillIndex();
         return instalmentChargeCacheModel;
     }
 
@@ -831,6 +882,8 @@ public class InstalmentChargeModelImpl extends BaseModelImpl<InstalmentCharge> i
     private Date _billDate;
     private Long _productIndex;
     private int _chargeType;
+    private int _instalmentNumber;
+    private long _billIndex;
 
 
     public <T> T getColumnValue(String columnName)
@@ -872,6 +925,8 @@ public class InstalmentChargeModelImpl extends BaseModelImpl<InstalmentCharge> i
         _columnOriginalValues.put("BillDate", _billDate);
         _columnOriginalValues.put("ProductIndex", _productIndex);
         _columnOriginalValues.put("ChargeType", _chargeType);
+        _columnOriginalValues.put("instalmentNumber", _instalmentNumber);
+        _columnOriginalValues.put("billIndex", _billIndex);
     }
 
     private static final Map<String, String> _attributeNames;
@@ -912,6 +967,8 @@ public class InstalmentChargeModelImpl extends BaseModelImpl<InstalmentCharge> i
         columnBitmasks.put("BillDate", 128L);
         columnBitmasks.put("ProductIndex", 256L);
         columnBitmasks.put("ChargeType", 512L);
+        columnBitmasks.put("instalmentNumber", 1024L);
+        columnBitmasks.put("billIndex", 2048L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

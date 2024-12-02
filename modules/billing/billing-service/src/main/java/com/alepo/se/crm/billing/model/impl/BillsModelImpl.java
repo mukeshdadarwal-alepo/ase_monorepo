@@ -80,7 +80,9 @@ public class BillsModelImpl extends BaseModelImpl<Bills> implements BillsModel
             {"ForeignCurrencyTotal", Types.DOUBLE}, {"ForeignCurrencySubTotal", Types.DOUBLE}, {"UnpaidAmount", Types.DOUBLE},
             {"PayBydate", Types.TIMESTAMP}, {"SendForAllocation", Types.BOOLEAN}, {"Status", Types.INTEGER}, {"ReferenceBillIndex", Types.INTEGER},
             {"CustomField1", Types.VARCHAR}, {"CustomField2", Types.VARCHAR}, {"CustomField3", Types.VARCHAR}, {"CustomField4", Types.VARCHAR},
-            {"CustomField5", Types.VARCHAR}, {"LastUpdateDate", Types.TIMESTAMP}};
+            {"CustomField5", Types.VARCHAR}, {"LastUpdateDate", Types.TIMESTAMP}, {"ExternalRefNo", Types.VARCHAR},
+            {"UsagePeriodStartDate", Types.TIMESTAMP}, {"UsagePeriodEndDate", Types.TIMESTAMP}, {"SrcAcctIndex", Types.INTEGER},
+            {"descAcctIndex", Types.INTEGER}, {"BillingFunctionalCode", Types.INTEGER}, {"BillTestTargetIndex", Types.INTEGER}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
@@ -119,8 +121,15 @@ public class BillsModelImpl extends BaseModelImpl<Bills> implements BillsModel
         TABLE_COLUMNS_MAP.put("CustomField4", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("CustomField5", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("LastUpdateDate", Types.TIMESTAMP);
+        TABLE_COLUMNS_MAP.put("ExternalRefNo", Types.VARCHAR);
+        TABLE_COLUMNS_MAP.put("UsagePeriodStartDate", Types.TIMESTAMP);
+        TABLE_COLUMNS_MAP.put("UsagePeriodEndDate", Types.TIMESTAMP);
+        TABLE_COLUMNS_MAP.put("SrcAcctIndex", Types.INTEGER);
+        TABLE_COLUMNS_MAP.put("descAcctIndex", Types.INTEGER);
+        TABLE_COLUMNS_MAP.put("BillingFunctionalCode", Types.INTEGER);
+        TABLE_COLUMNS_MAP.put("BillTestTargetIndex", Types.INTEGER);
     }
-    public static final String TABLE_SQL_CREATE = "create table bills (BillIndex LONG not null primary key,BillType INTEGER,UserIndex LONG,PaymentNumber INTEGER,BillStartDate DATE null,BillEndDate DATE null,CreateDate DATE null,Emailed BOOLEAN,Charged BOOLEAN,EmailedSessions BOOLEAN,Exported1 BOOLEAN,Exported2 BOOLEAN,PaymentBalance DOUBLE,Total DOUBLE,SubTotal DOUBLE,Exported3 INTEGER,DueDate DATE null,InvoicePath VARCHAR(75) null,PreferredCurrency VARCHAR(75) null,TotalForeignCurrencyCharge DOUBLE,ToForeignCurrencyExchRate DOUBLE,FromForeignCurrencyExchRate DOUBLE,ForeignCurrencyTotal DOUBLE,ForeignCurrencySubTotal DOUBLE,UnpaidAmount DOUBLE,PayBydate DATE null,SendForAllocation BOOLEAN,IsActive BOOLEAN,ReferenceBillIndex INTEGER,CustomField1 VARCHAR(75) null,CustomField2 VARCHAR(75) null,CustomField3 VARCHAR(75) null,CustomField4 VARCHAR(75) null,CustomField5 VARCHAR(75) null,LastUpdateDate DATE null)";
+    public static final String TABLE_SQL_CREATE = "create table bills (BillIndex LONG not null primary key,BillType INTEGER,UserIndex LONG,PaymentNumber INTEGER,BillStartDate DATE null,BillEndDate DATE null,CreateDate DATE null,Emailed BOOLEAN,Charged BOOLEAN,EmailedSessions BOOLEAN,Exported1 BOOLEAN,Exported2 BOOLEAN,PaymentBalance DOUBLE,Total DOUBLE,SubTotal DOUBLE,Exported3 INTEGER,DueDate DATE null,InvoicePath VARCHAR(75) null,PreferredCurrency VARCHAR(75) null,TotalForeignCurrencyCharge DOUBLE,ToForeignCurrencyExchRate DOUBLE,FromForeignCurrencyExchRate DOUBLE,ForeignCurrencyTotal DOUBLE,ForeignCurrencySubTotal DOUBLE,UnpaidAmount DOUBLE,PayBydate DATE null,SendForAllocation BOOLEAN,Status INTEGER,ReferenceBillIndex INTEGER,CustomField1 VARCHAR(75) null,CustomField2 VARCHAR(75) null,CustomField3 VARCHAR(75) null,CustomField4 VARCHAR(75) null,CustomField5 VARCHAR(75) null,LastUpdateDate DATE null,ExternalRefNo VARCHAR(75) null,UsagePeriodStartDate DATE null,UsagePeriodEndDate DATE null,SrcAcctIndex INTEGER,descAcctIndex INTEGER,BillingFunctionalCode INTEGER,BillTestTargetIndex INTEGER)";
     public static final String TABLE_SQL_DROP = "drop table bills";
     public static final String ORDER_BY_JPQL = " ORDER BY bills.createDate ASC";
     public static final String ORDER_BY_SQL = " ORDER BY bills.CreateDate ASC";
@@ -222,6 +231,13 @@ public class BillsModelImpl extends BaseModelImpl<Bills> implements BillsModel
         model.setCustomField4(soapModel.getCustomField4());
         model.setCustomField5(soapModel.getCustomField5());
         model.setLastUpdateDate(soapModel.getLastUpdateDate());
+        model.setExternalRefNo(soapModel.getExternalRefNo());
+        model.setUsagePeriodStartDate(soapModel.getUsagePeriodStartDate());
+        model.setUsagePeriodEndDate(soapModel.getUsagePeriodEndDate());
+        model.setSrcAcctIndex(soapModel.getSrcAcctIndex());
+        model.setDescAcctIndex(soapModel.getDescAcctIndex());
+        model.setBillingFunctionalCode(soapModel.getBillingFunctionalCode());
+        model.setBillTestTargetIndex(soapModel.getBillTestTargetIndex());
         return model;
     }
 
@@ -438,6 +454,20 @@ public class BillsModelImpl extends BaseModelImpl<Bills> implements BillsModel
         attributeSetterBiConsumers.put("customField5", (BiConsumer<Bills, String>) Bills::setCustomField5);
         attributeGetterFunctions.put("lastUpdateDate", Bills::getLastUpdateDate);
         attributeSetterBiConsumers.put("lastUpdateDate", (BiConsumer<Bills, Date>) Bills::setLastUpdateDate);
+        attributeGetterFunctions.put("externalRefNo", Bills::getExternalRefNo);
+        attributeSetterBiConsumers.put("externalRefNo", (BiConsumer<Bills, String>) Bills::setExternalRefNo);
+        attributeGetterFunctions.put("usagePeriodStartDate", Bills::getUsagePeriodStartDate);
+        attributeSetterBiConsumers.put("usagePeriodStartDate", (BiConsumer<Bills, Date>) Bills::setUsagePeriodStartDate);
+        attributeGetterFunctions.put("usagePeriodEndDate", Bills::getUsagePeriodEndDate);
+        attributeSetterBiConsumers.put("usagePeriodEndDate", (BiConsumer<Bills, Date>) Bills::setUsagePeriodEndDate);
+        attributeGetterFunctions.put("srcAcctIndex", Bills::getSrcAcctIndex);
+        attributeSetterBiConsumers.put("srcAcctIndex", (BiConsumer<Bills, Integer>) Bills::setSrcAcctIndex);
+        attributeGetterFunctions.put("descAcctIndex", Bills::getDescAcctIndex);
+        attributeSetterBiConsumers.put("descAcctIndex", (BiConsumer<Bills, Integer>) Bills::setDescAcctIndex);
+        attributeGetterFunctions.put("billingFunctionalCode", Bills::getBillingFunctionalCode);
+        attributeSetterBiConsumers.put("billingFunctionalCode", (BiConsumer<Bills, Integer>) Bills::setBillingFunctionalCode);
+        attributeGetterFunctions.put("billTestTargetIndex", Bills::getBillTestTargetIndex);
+        attributeSetterBiConsumers.put("billTestTargetIndex", (BiConsumer<Bills, Integer>) Bills::setBillTestTargetIndex);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
     }
@@ -1249,6 +1279,146 @@ public class BillsModelImpl extends BaseModelImpl<Bills> implements BillsModel
     }
 
 
+    @JSON
+    @Override
+    public String getExternalRefNo()
+    {
+        if (_externalRefNo == null)
+        {
+            return "";
+        }
+        else
+        {
+            return _externalRefNo;
+        }
+    }
+
+
+    @Override
+    public void setExternalRefNo(String externalRefNo)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _externalRefNo = externalRefNo;
+    }
+
+
+    @JSON
+    @Override
+    public Date getUsagePeriodStartDate()
+    {
+        return _usagePeriodStartDate;
+    }
+
+
+    @Override
+    public void setUsagePeriodStartDate(Date usagePeriodStartDate)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _usagePeriodStartDate = usagePeriodStartDate;
+    }
+
+
+    @JSON
+    @Override
+    public Date getUsagePeriodEndDate()
+    {
+        return _usagePeriodEndDate;
+    }
+
+
+    @Override
+    public void setUsagePeriodEndDate(Date usagePeriodEndDate)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _usagePeriodEndDate = usagePeriodEndDate;
+    }
+
+
+    @JSON
+    @Override
+    public int getSrcAcctIndex()
+    {
+        return _srcAcctIndex;
+    }
+
+
+    @Override
+    public void setSrcAcctIndex(int srcAcctIndex)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _srcAcctIndex = srcAcctIndex;
+    }
+
+
+    @JSON
+    @Override
+    public int getDescAcctIndex()
+    {
+        return _descAcctIndex;
+    }
+
+
+    @Override
+    public void setDescAcctIndex(int descAcctIndex)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _descAcctIndex = descAcctIndex;
+    }
+
+
+    @JSON
+    @Override
+    public int getBillingFunctionalCode()
+    {
+        return _billingFunctionalCode;
+    }
+
+
+    @Override
+    public void setBillingFunctionalCode(int billingFunctionalCode)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _billingFunctionalCode = billingFunctionalCode;
+    }
+
+
+    @JSON
+    @Override
+    public int getBillTestTargetIndex()
+    {
+        return _billTestTargetIndex;
+    }
+
+
+    @Override
+    public void setBillTestTargetIndex(int billTestTargetIndex)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _billTestTargetIndex = billTestTargetIndex;
+    }
+
+
     public long getColumnBitmask()
     {
         if (_columnBitmask > 0)
@@ -1336,6 +1506,13 @@ public class BillsModelImpl extends BaseModelImpl<Bills> implements BillsModel
         billsImpl.setCustomField4(getCustomField4());
         billsImpl.setCustomField5(getCustomField5());
         billsImpl.setLastUpdateDate(getLastUpdateDate());
+        billsImpl.setExternalRefNo(getExternalRefNo());
+        billsImpl.setUsagePeriodStartDate(getUsagePeriodStartDate());
+        billsImpl.setUsagePeriodEndDate(getUsagePeriodEndDate());
+        billsImpl.setSrcAcctIndex(getSrcAcctIndex());
+        billsImpl.setDescAcctIndex(getDescAcctIndex());
+        billsImpl.setBillingFunctionalCode(getBillingFunctionalCode());
+        billsImpl.setBillTestTargetIndex(getBillTestTargetIndex());
         billsImpl.resetOriginalValues();
         return billsImpl;
     }
@@ -1537,6 +1714,34 @@ public class BillsModelImpl extends BaseModelImpl<Bills> implements BillsModel
         {
             billsCacheModel.lastUpdateDate = Long.MIN_VALUE;
         }
+        billsCacheModel.externalRefNo = getExternalRefNo();
+        String externalRefNo = billsCacheModel.externalRefNo;
+        if ((externalRefNo != null) && (externalRefNo.length() == 0))
+        {
+            billsCacheModel.externalRefNo = null;
+        }
+        Date usagePeriodStartDate = getUsagePeriodStartDate();
+        if (usagePeriodStartDate != null)
+        {
+            billsCacheModel.usagePeriodStartDate = usagePeriodStartDate.getTime();
+        }
+        else
+        {
+            billsCacheModel.usagePeriodStartDate = Long.MIN_VALUE;
+        }
+        Date usagePeriodEndDate = getUsagePeriodEndDate();
+        if (usagePeriodEndDate != null)
+        {
+            billsCacheModel.usagePeriodEndDate = usagePeriodEndDate.getTime();
+        }
+        else
+        {
+            billsCacheModel.usagePeriodEndDate = Long.MIN_VALUE;
+        }
+        billsCacheModel.srcAcctIndex = getSrcAcctIndex();
+        billsCacheModel.descAcctIndex = getDescAcctIndex();
+        billsCacheModel.billingFunctionalCode = getBillingFunctionalCode();
+        billsCacheModel.billTestTargetIndex = getBillTestTargetIndex();
         return billsCacheModel;
     }
 
@@ -1628,6 +1833,13 @@ public class BillsModelImpl extends BaseModelImpl<Bills> implements BillsModel
     private String _customField4;
     private String _customField5;
     private Date _lastUpdateDate;
+    private String _externalRefNo;
+    private Date _usagePeriodStartDate;
+    private Date _usagePeriodEndDate;
+    private int _srcAcctIndex;
+    private int _descAcctIndex;
+    private int _billingFunctionalCode;
+    private int _billTestTargetIndex;
 
 
     public <T> T getColumnValue(String columnName)
@@ -1694,6 +1906,13 @@ public class BillsModelImpl extends BaseModelImpl<Bills> implements BillsModel
         _columnOriginalValues.put("CustomField4", _customField4);
         _columnOriginalValues.put("CustomField5", _customField5);
         _columnOriginalValues.put("LastUpdateDate", _lastUpdateDate);
+        _columnOriginalValues.put("ExternalRefNo", _externalRefNo);
+        _columnOriginalValues.put("UsagePeriodStartDate", _usagePeriodStartDate);
+        _columnOriginalValues.put("UsagePeriodEndDate", _usagePeriodEndDate);
+        _columnOriginalValues.put("SrcAcctIndex", _srcAcctIndex);
+        _columnOriginalValues.put("descAcctIndex", _descAcctIndex);
+        _columnOriginalValues.put("BillingFunctionalCode", _billingFunctionalCode);
+        _columnOriginalValues.put("BillTestTargetIndex", _billTestTargetIndex);
     }
 
     private static final Map<String, String> _attributeNames;
@@ -1735,6 +1954,12 @@ public class BillsModelImpl extends BaseModelImpl<Bills> implements BillsModel
         attributeNames.put("CustomField4", "customField4");
         attributeNames.put("CustomField5", "customField5");
         attributeNames.put("LastUpdateDate", "lastUpdateDate");
+        attributeNames.put("ExternalRefNo", "externalRefNo");
+        attributeNames.put("UsagePeriodStartDate", "usagePeriodStartDate");
+        attributeNames.put("UsagePeriodEndDate", "usagePeriodEndDate");
+        attributeNames.put("SrcAcctIndex", "srcAcctIndex");
+        attributeNames.put("BillingFunctionalCode", "billingFunctionalCode");
+        attributeNames.put("BillTestTargetIndex", "billTestTargetIndex");
         _attributeNames = Collections.unmodifiableMap(attributeNames);
     }
     private transient Map<String, Object> _columnOriginalValues;
@@ -1784,6 +2009,13 @@ public class BillsModelImpl extends BaseModelImpl<Bills> implements BillsModel
         columnBitmasks.put("CustomField4", 4294967296L);
         columnBitmasks.put("CustomField5", 8589934592L);
         columnBitmasks.put("LastUpdateDate", 17179869184L);
+        columnBitmasks.put("ExternalRefNo", 34359738368L);
+        columnBitmasks.put("UsagePeriodStartDate", 68719476736L);
+        columnBitmasks.put("UsagePeriodEndDate", 137438953472L);
+        columnBitmasks.put("SrcAcctIndex", 274877906944L);
+        columnBitmasks.put("descAcctIndex", 549755813888L);
+        columnBitmasks.put("BillingFunctionalCode", 1099511627776L);
+        columnBitmasks.put("BillTestTargetIndex", 2199023255552L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

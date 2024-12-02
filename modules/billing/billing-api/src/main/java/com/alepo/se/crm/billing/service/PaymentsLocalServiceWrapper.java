@@ -11,13 +11,7 @@
  */
 package com.alepo.se.crm.billing.service;
 
-import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
-import com.alepo.se.crm.billing.model.Payments;
-import com.liferay.portal.kernel.exception.PortalException;
-import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.service.ServiceWrapper;
-
-import java.util.List;
 
 
 /**
@@ -37,15 +31,22 @@ public class PaymentsLocalServiceWrapper implements PaymentsLocalService, Servic
 
 
     /**
-     * This method persists payments into the db.
+     * Adds a payment record for a subscriber. It includes details such as the amount,
+     * transaction type, payment method, and associated fees. The payment can be fully
+     * allocated, partially allocated, or unallocated based on the UnAllocatedAmount.
      *
-     * @param amount
-     * @param subscriberIndex
-     * @param loginUserScreenName
-     * @param description
-     * @param transactionType
-     * @param method
-     * @throws SystemException
+     * @param amount The amount of the payment.
+     * @param subscriberIndex The index of the subscriber making the payment.
+     * @param loginUserScreenName The screen name of the user logged in and recording the
+     *            payment.
+     * @param description A description of the payment.
+     * @param transactionType The type of transaction.
+     * @param method The method of payment.
+     * @param transactionFee The transaction fee applied to the payment.
+     * @param UnAllocatedAmount The amount of the payment that remains unallocated.
+     * @throws SystemException if there is an error during the payment addition.
+     * @throws AlepoRollBackException if there is a failure in transaction and rollback is
+     *             required. @AIGeneratedComment.
      */
     @Override
     public void addPayments(double amount, long subscriberIndex, String loginUserScreenName, String description, String transactionType, int method,
@@ -77,17 +78,23 @@ public class PaymentsLocalServiceWrapper implements PaymentsLocalService, Servic
 
 
     /**
-     * Executes the post payment against a specific amount.
+     * Processes an aging post-payment by allocating the payment to the appropriate
+     * invoices based on the provided allocation map. It updates the payment and invoice
+     * records accordingly.
      *
-     * @param payment the payment
-     * @param allocateedInvoiceAmountMap Map object
-     * @param loginUserScreenName login screen name
-     * @param description payment description
-     * @param transactionType the transaction type
-     * @return the payments
-     * @throws AlepoRollBackException the alepo rollback exception
-     * @throws SystemException the system exception
-     * @throws PortalException the portal exception
+     * @param payment The payment to be processed.
+     * @param allocateedInvoiceAmountMap A map indicating how the payment should be
+     *            allocated to invoices.
+     * @param loginUserScreenName The screen name of the user logged in and processing the
+     *            payment.
+     * @param description A description of the transaction.
+     * @param transactionType The type of transaction being processed.
+     * @return The updated Payments object after allocation.
+     * @throws AlepoRollBackException if there is a transaction failure necessitating a
+     *             rollback.
+     * @throws SystemException if there is an error during payment processing.
+     * @throws PortalException if there is an issue with the portal's configuration or
+     *             state. @AIGeneratedComment.
      */
     @Override
     public com.alepo.se.crm.billing.model.Payments agingPostPayment(com.alepo.se.crm.billing.model.Payments payment,
@@ -310,6 +317,14 @@ public class PaymentsLocalServiceWrapper implements PaymentsLocalService, Servic
     }
 
 
+    /**
+     * Retrieves the most recent payment made by a subscriber.
+     *
+     * @param subscriberIndex The index of the subscriber whose last payment is to be
+     *            retrieved.
+     * @return The latest Payments object if a payment exists, or null if the subscriber
+     *         has no payments. @AIGeneratedComment.
+     */
     @Override
     public com.alepo.se.crm.billing.model.Payments getLastPayment(long subscriberIndex)
     {
@@ -318,10 +333,14 @@ public class PaymentsLocalServiceWrapper implements PaymentsLocalService, Servic
 
 
     /**
-     * fetch payments of the subscribers having unallocated payment amount.
+     * Retrieves a list of negative unallocated payments for a given subscriber. Negative
+     * unallocated payments represent debts or amounts owed by the subscriber.
      *
-     * @param subscriberIndex
-     * @return
+     * @param subscriberIndex The index of the subscriber whose negative unallocated
+     *            payments are to be retrieved.
+     * @return A list of Payments objects representing the subscriber's debts.
+     * @throws SystemException if there is an error accessing the
+     *             data. @AIGeneratedComment.
      */
     @Override
     public java.util.List<com.alepo.se.crm.billing.model.Payments> getNegativeUnallocatedPayments(long subscriberIndex)
@@ -406,11 +425,23 @@ public class PaymentsLocalServiceWrapper implements PaymentsLocalService, Servic
     }
 
 
+    @Override
+    public java.util.List<com.alepo.se.crm.billing.model.Payments> getReversalPaymentsNumberList(long reversalPaymentNumber)
+    {
+        return _paymentsLocalService.getReversalPaymentsNumberList(reversalPaymentNumber);
+    }
+
+
     /**
-     * fetch payments of the subscribers having unallocated payment amount.
+     * Retrieves a list of unallocated payments for a given subscriber. Unallocated
+     * payments are payments that have not yet been assigned to any invoice or debt.
      *
-     * @param subscriberIndex
-     * @return
+     * @param subscriberIndex The index of the subscriber whose unallocated payments are
+     *            to be retrieved.
+     * @return A list of Payments objects representing the subscriber's unallocated
+     *         payments.
+     * @throws SystemException if there is an error accessing the
+     *             data. @AIGeneratedComment.
      */
     @Override
     public java.util.List<com.alepo.se.crm.billing.model.Payments> getUnallocatedPayments(long subscriberIndex)
@@ -421,16 +452,16 @@ public class PaymentsLocalServiceWrapper implements PaymentsLocalService, Servic
 
 
     /**
-     * Executes the post payment against a specific amount.
+     * Posts a payment to the system. This method handles the recording of a payment
+     * transaction, potentially using a voucher card as the payment method.
      *
-     * @param payment the payment
-     * @param loginUserScreenName the login user screen name
-     * @param description the description
-     * @param voucherCardId the voucher card id
-     * @param transactionType the transaction type
-     * @return the payments
-     * @throws SystemException the system exception
-     * @throws PortalException the portal exception
+     * @param payment The payment to be posted.
+     * @param loginUserScreenName The screen name of the user logged in and posting the
+     *            payment.
+     * @param description A description of the payment.
+     * @param voucherCardId The ID of the voucher card used, if applicable.
+     * @param transactionType The type of transaction being posted.
+     * @return The Payments object representing the posted payment. @AIGeneratedComment.
      */
     @Override
     public com.alepo.se.crm.billing.model.Payments postPayment(com.alepo.se.crm.billing.model.Payments payment, String loginUserScreenName,
@@ -442,6 +473,26 @@ public class PaymentsLocalServiceWrapper implements PaymentsLocalService, Servic
     }
 
 
+    /**
+     * Posts a payment against a specific invoice. This method allows for full or partial
+     * payment of an invoice and handles currency conversion if necessary.
+     *
+     * @param payment The payment to be posted.
+     * @param invoiceNumber The invoice number to which the payment is to be applied.
+     * @param loginUserScreenName The screen name of the user logged in and posting the
+     *            payment.
+     * @param description A description of the payment.
+     * @param transactionType The type of transaction being posted.
+     * @param paymentCurrency The currency of the payment.
+     * @param partialInvoicePayment A flag indicating if the payment is a partial payment
+     *            of the invoice.
+     * @param partialPaymentAmount The amount to be paid if it is a partial payment.
+     * @return The Payments object representing the posted payment.
+     * @throws AlepoRollBackException if there is a transaction failure necessitating a
+     *             rollback.
+     * @throws SystemException if there is an error during payment
+     *             processing. @AIGeneratedComment.
+     */
     @Override
     public com.alepo.se.crm.billing.model.Payments postPaymentByInvoice(com.alepo.se.crm.billing.model.Payments payment, long invoiceNumber,
             String loginUserScreenName, String description, String transactionType, String paymentCurrency, boolean partialInvoicePayment,
@@ -453,6 +504,18 @@ public class PaymentsLocalServiceWrapper implements PaymentsLocalService, Servic
     }
 
 
+    /**
+     * Settles a negative unallocated payment for a subscriber. It applies the specified
+     * amount towards reducing the subscriber's debt starting from the current payment
+     * number.
+     *
+     * @param subscriberIndex The index of the subscriber.
+     * @param currentPaymentNumber The payment number from which to start debt reduction.
+     * @param amount The amount to settle the debt.
+     * @return The remaining debt amount after settlement.
+     * @throws SystemException if there is an error during the debt reduction
+     *             process. @AIGeneratedComment.
+     */
     @Override
     public double settleNegativeUnallocatedPayment(long subscriberIndex, long currentPaymentNumber, double amount)
             throws com.liferay.portal.kernel.exception.SystemException
@@ -461,6 +524,18 @@ public class PaymentsLocalServiceWrapper implements PaymentsLocalService, Servic
     }
 
 
+    /**
+     * Settles a positive unallocated payment for a subscriber. It applies the specified
+     * amount towards the subscriber's unallocated payments starting from the current
+     * payment number.
+     *
+     * @param subscriberIndex The index of the subscriber.
+     * @param currentPaymentNumber The payment number from which to start settlement.
+     * @param amount The amount to settle.
+     * @return The remaining unallocated amount after settlement.
+     * @throws SystemException if there is an error during the settlement
+     *             process. @AIGeneratedComment.
+     */
     @Override
     public double settlePostiveUnallocatedPayment(long subscriberIndex, long currentPaymentNumber, double amount)
             throws com.liferay.portal.kernel.exception.SystemException
@@ -493,12 +568,6 @@ public class PaymentsLocalServiceWrapper implements PaymentsLocalService, Servic
     public PaymentsLocalService getWrappedService()
     {
         return _paymentsLocalService;
-    }
-    
-    @Override
-    public List<Payments> getReversalPaymentsNumberList(long paymentNumber)
-    {
-        return _paymentsLocalService.getReversalPaymentsNumberList(paymentNumber);
     }
 
 

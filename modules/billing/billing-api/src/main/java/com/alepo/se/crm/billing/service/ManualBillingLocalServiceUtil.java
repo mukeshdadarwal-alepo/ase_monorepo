@@ -12,6 +12,7 @@
 package com.alepo.se.crm.billing.service;
 
 import com.alepo.se.crm.billing.model.ManualBilling;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.exception.PortalException;
@@ -20,6 +21,7 @@ import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 
 
@@ -44,6 +46,18 @@ public class ManualBillingLocalServiceUtil
      * <code>com.alepo.se.crm.billing.service.impl.ManualBillingLocalServiceImpl</code>
      * and rerun ServiceBuilder to regenerate this class.
      */
+    /**
+     * Adds a manual billing entry for a subscriber without specifying a GL code. This
+     * method creates a new manual billing record with the given details.
+     *
+     * @param subscriberIndex The index of the subscriber for whom the manual billing is
+     *            to be added.
+     * @param transactionType The type of transaction being recorded.
+     * @param loggedInUserid The user ID of the user adding the manual billing.
+     * @param description A description of the manual billing transaction.
+     * @param amount The amount to be billed manually.
+     * @return The newly created ManualBilling object. @AIGeneratedComment.
+     */
     public static ManualBilling addManualBilling(long subscriberIndex, String transactionType, long loggedInUserid, String description, float amount)
             throws SystemException
     {
@@ -51,6 +65,21 @@ public class ManualBillingLocalServiceUtil
     }
 
 
+    /**
+     * Adds a manual billing entry for a subscriber. This method creates a new manual
+     * billing record with the given details and associates it with the specified GL code.
+     *
+     * @param subscriberIndex The index of the subscriber for whom the manual billing is
+     *            to be added.
+     * @param transactionType The type of transaction being recorded.
+     * @param loggedInUserid The user ID of the user adding the manual billing.
+     * @param description A description of the manual billing transaction.
+     * @param amount The amount to be billed manually.
+     * @param glcode The general ledger (GL) code associated with this transaction.
+     * @return The newly created ManualBilling object.
+     * @throws SystemException if there is an error during the creation of the manual
+     *             billing record. @AIGeneratedComment.
+     */
     public static ManualBilling addManualBilling(long subscriberIndex, String transactionType, long loggedInUserid, String description, float amount,
             int glcode) throws SystemException
     {

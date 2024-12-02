@@ -11,8 +11,8 @@
  */
 package com.alepo.se.crm.billing.service;
 
-import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.billing.model.CashRegister;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.exception.PortalException;
@@ -21,6 +21,7 @@ import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 
 
@@ -266,6 +267,17 @@ public class CashRegisterLocalServiceUtil
     }
 
 
+    /**
+     * Retrieves the CashRegister assigned to the user with the given screen name.
+     *
+     * @param screenName The screen name of the user whose assigned CashRegister is to be
+     *            retrieved.
+     * @return The CashRegister assigned to the user, or null if no assignment is found.
+     * @throws PortalException if the user cannot be found or if there's a portal-level
+     *             issue.
+     * @throws SystemException if there is a system-level error during the retrieval
+     *             process. @AIGeneratedComment.
+     */
     public static CashRegister getCashRegisterAsignee(String screenName) throws PortalException, SystemException
     {
         return getService().getCashRegisterAsignee(screenName);

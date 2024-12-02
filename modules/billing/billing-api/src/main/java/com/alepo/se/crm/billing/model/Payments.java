@@ -64,8 +64,21 @@ public interface Payments extends PaymentsModel, PersistedModel
     };
 
 
+    /**
+     * Retrieves the creation date of the payment as a formatted string. The formatting
+     * details are encapsulated within the method and depend on the implementation.
+     *
+     * @return The creation date of the payment in a String format. @AIGeneratedComment.
+     */
     public String getCreateDateString();
 
 
+    /**
+     * Retrieves a string representation of the payment amount formatted according to the
+     * currency format. The actual number formatting is performed by the DecimalFormat
+     * instance 'df' which is initialized with a currency format pattern.
+     *
+     * @return The formatted amount string. @AIGeneratedComment.
+     */
     public String getAmountString();
 }

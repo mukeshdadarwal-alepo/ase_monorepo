@@ -64,7 +64,7 @@ public class InstalmentChargeCacheModel implements CacheModel<InstalmentCharge>,
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(21);
+        StringBundler sb = new StringBundler(25);
         sb.append("{instalmentChargeIndex=");
         sb.append(instalmentChargeIndex);
         sb.append(", serviceOptionIndex=");
@@ -85,6 +85,10 @@ public class InstalmentChargeCacheModel implements CacheModel<InstalmentCharge>,
         sb.append(productIndex);
         sb.append(", chargeType=");
         sb.append(chargeType);
+        sb.append(", instalmentNumber=");
+        sb.append(instalmentNumber);
+        sb.append(", billIndex=");
+        sb.append(billIndex);
         sb.append("}");
         return sb.toString();
     }
@@ -118,6 +122,8 @@ public class InstalmentChargeCacheModel implements CacheModel<InstalmentCharge>,
         }
         instalmentChargeImpl.setProductIndex(productIndex);
         instalmentChargeImpl.setChargeType(chargeType);
+        instalmentChargeImpl.setInstalmentNumber(instalmentNumber);
+        instalmentChargeImpl.setBillIndex(billIndex);
         instalmentChargeImpl.resetOriginalValues();
         return instalmentChargeImpl;
     }
@@ -136,6 +142,8 @@ public class InstalmentChargeCacheModel implements CacheModel<InstalmentCharge>,
         billDate = objectInput.readLong();
         productIndex = objectInput.readLong();
         chargeType = objectInput.readInt();
+        instalmentNumber = objectInput.readInt();
+        billIndex = objectInput.readLong();
     }
 
 
@@ -152,6 +160,8 @@ public class InstalmentChargeCacheModel implements CacheModel<InstalmentCharge>,
         objectOutput.writeLong(billDate);
         objectOutput.writeLong(productIndex);
         objectOutput.writeInt(chargeType);
+        objectOutput.writeInt(instalmentNumber);
+        objectOutput.writeLong(billIndex);
     }
 
     public long instalmentChargeIndex;
@@ -164,4 +174,6 @@ public class InstalmentChargeCacheModel implements CacheModel<InstalmentCharge>,
     public long billDate;
     public long productIndex;
     public int chargeType;
+    public int instalmentNumber;
+    public long billIndex;
 }

@@ -13,6 +13,7 @@ package com.alepo.se.crm.billing.service;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.billing.model.ProvisioningTransaction;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
@@ -31,6 +32,7 @@ import com.liferay.portal.kernel.transaction.Transactional;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 
 import org.osgi.annotation.versioning.ProviderType;
@@ -303,14 +305,16 @@ public interface ProvisioningTransactionLocalService extends BaseLocalService, P
 
 
     /**
-     * Returns the list of provisioning transaction from provisioning transaction table on
-     * the basis of an invoice Number. Returns null if no provisioning transactions exist
-     * against the invoice number.
+     * Retrieves a list of ProvisioningTransaction objects associated with a given invoice
+     * number. This method is used to fetch transactions that are linked to a specific
+     * billing cycle.
      *
-     * @param invoiceNo the invoice no
-     * @return the provisioning transactions with bill index
-     * @throws SystemException the system exception
-     * @throws AlepoRollBackException the alepo roll back exception
+     * @param invoiceNo The invoice number used to identify the billing cycle.
+     * @return A List of ProvisioningTransaction objects associated with the provided
+     *         invoice number.
+     * @throws SystemException if there is a system-level error.
+     * @throws AlepoRollBackException if there is a rollback condition
+     *             encountered. @AIGeneratedComment.
      */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public List<ProvisioningTransaction> getProvisioningTransactionsWithBillIndex(Long invoiceNo) throws AlepoRollBackException, SystemException;

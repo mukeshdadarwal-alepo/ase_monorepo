@@ -56,6 +56,9 @@ public class BillsSectionsWrapper extends BaseModelWrapper<BillsSections> implem
         attributes.put("customField4", getCustomField4());
         attributes.put("customField5", getCustomField5());
         attributes.put("serviceTransactionIndex", getServiceTransactionIndex());
+        attributes.put("serviceOptionIndex", getServiceOptionIndex());
+        attributes.put("productIndex", getProductIndex());
+        attributes.put("serviceIdentifier", getServiceIdentifier());
         return attributes;
     }
 
@@ -142,6 +145,21 @@ public class BillsSectionsWrapper extends BaseModelWrapper<BillsSections> implem
         if (serviceTransactionIndex != null)
         {
             setServiceTransactionIndex(serviceTransactionIndex);
+        }
+        Integer serviceOptionIndex = (Integer) attributes.get("serviceOptionIndex");
+        if (serviceOptionIndex != null)
+        {
+            setServiceOptionIndex(serviceOptionIndex);
+        }
+        Integer productIndex = (Integer) attributes.get("productIndex");
+        if (productIndex != null)
+        {
+            setProductIndex(productIndex);
+        }
+        String serviceIdentifier = (String) attributes.get("serviceIdentifier");
+        if (serviceIdentifier != null)
+        {
+            setServiceIdentifier(serviceIdentifier);
         }
     }
 
@@ -315,6 +333,18 @@ public class BillsSectionsWrapper extends BaseModelWrapper<BillsSections> implem
 
 
     /**
+     * Returns the product index of this bills sections.
+     *
+     * @return the product index of this bills sections
+     */
+    @Override
+    public int getProductIndex()
+    {
+        return model.getProductIndex();
+    }
+
+
+    /**
      * Returns the remark of this bills sections.
      *
      * @return the remark of this bills sections
@@ -323,6 +353,30 @@ public class BillsSectionsWrapper extends BaseModelWrapper<BillsSections> implem
     public String getRemark()
     {
         return model.getRemark();
+    }
+
+
+    /**
+     * Returns the service identifier of this bills sections.
+     *
+     * @return the service identifier of this bills sections
+     */
+    @Override
+    public String getServiceIdentifier()
+    {
+        return model.getServiceIdentifier();
+    }
+
+
+    /**
+     * Returns the service option index of this bills sections.
+     *
+     * @return the service option index of this bills sections
+     */
+    @Override
+    public int getServiceOptionIndex()
+    {
+        return model.getServiceOptionIndex();
     }
 
 
@@ -526,6 +580,18 @@ public class BillsSectionsWrapper extends BaseModelWrapper<BillsSections> implem
 
 
     /**
+     * Sets the product index of this bills sections.
+     *
+     * @param productIndex the product index of this bills sections
+     */
+    @Override
+    public void setProductIndex(int productIndex)
+    {
+        model.setProductIndex(productIndex);
+    }
+
+
+    /**
      * Sets the remark of this bills sections.
      *
      * @param remark the remark of this bills sections
@@ -534,6 +600,30 @@ public class BillsSectionsWrapper extends BaseModelWrapper<BillsSections> implem
     public void setRemark(String remark)
     {
         model.setRemark(remark);
+    }
+
+
+    /**
+     * Sets the service identifier of this bills sections.
+     *
+     * @param serviceIdentifier the service identifier of this bills sections
+     */
+    @Override
+    public void setServiceIdentifier(String serviceIdentifier)
+    {
+        model.setServiceIdentifier(serviceIdentifier);
+    }
+
+
+    /**
+     * Sets the service option index of this bills sections.
+     *
+     * @param serviceOptionIndex the service option index of this bills sections
+     */
+    @Override
+    public void setServiceOptionIndex(int serviceOptionIndex)
+    {
+        model.setServiceOptionIndex(serviceOptionIndex);
     }
 
 

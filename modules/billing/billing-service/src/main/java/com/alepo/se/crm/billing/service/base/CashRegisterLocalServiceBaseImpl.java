@@ -11,7 +11,6 @@
  */
 package com.alepo.se.crm.billing.service.base;
 
-import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.billing.model.CashRegister;
 import com.alepo.se.crm.billing.service.CashRegisterLocalService;
 import com.alepo.se.crm.billing.service.CashRegisterLocalServiceUtil;
@@ -22,6 +21,8 @@ import com.alepo.se.crm.billing.service.persistence.CashRegisterAuditPersistence
 import com.alepo.se.crm.billing.service.persistence.CashRegisterLedgerPersistence;
 import com.alepo.se.crm.billing.service.persistence.CashRegisterPersistence;
 import com.alepo.se.crm.billing.service.persistence.CurrencyExchangeRatesPersistence;
+import com.alepo.se.crm.billing.service.persistence.CustomQueryFinder;
+import com.alepo.se.crm.billing.service.persistence.CustomQueryPersistence;
 import com.alepo.se.crm.billing.service.persistence.InstalmentChargePersistence;
 import com.alepo.se.crm.billing.service.persistence.ManualBillingPersistence;
 import com.alepo.se.crm.billing.service.persistence.PaymentAllocationPersistence;
@@ -537,6 +538,10 @@ public abstract class CashRegisterLocalServiceBaseImpl extends BaseLocalServiceI
     protected CashRegisterLedgerPersistence cashRegisterLedgerPersistence;
     @Reference
     protected CurrencyExchangeRatesPersistence currencyExchangeRatesPersistence;
+    @Reference
+    protected CustomQueryPersistence customQueryPersistence;
+    @Reference
+    protected CustomQueryFinder customQueryFinder;
     @Reference
     protected InstalmentChargePersistence instalmentChargePersistence;
     @Reference

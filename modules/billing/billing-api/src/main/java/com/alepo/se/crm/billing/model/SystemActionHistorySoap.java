@@ -12,6 +12,7 @@
 package com.alepo.se.crm.billing.model;
 
 import java.io.Serializable;
+
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -37,6 +38,7 @@ public class SystemActionHistorySoap implements Serializable
         soapModel.setStartTime(model.getStartTime());
         soapModel.setEndTime(model.getEndTime());
         soapModel.setStatus(model.getStatus());
+        soapModel.setMaxBillingErrorAllowed(model.getMaxBillingErrorAllowed());
         return soapModel;
     }
 
@@ -158,9 +160,22 @@ public class SystemActionHistorySoap implements Serializable
         _status = status;
     }
 
+
+    public int getMaxBillingErrorAllowed()
+    {
+        return _maxBillingErrorAllowed;
+    }
+
+
+    public void setMaxBillingErrorAllowed(int maxBillingErrorAllowed)
+    {
+        _maxBillingErrorAllowed = maxBillingErrorAllowed;
+    }
+
     private int _actionType;
     private Date _actionDate;
     private Date _startTime;
     private Date _endTime;
     private String _status;
+    private int _maxBillingErrorAllowed;
 }

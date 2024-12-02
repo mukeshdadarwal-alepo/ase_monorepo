@@ -92,6 +92,7 @@ public class BillsPersistenceImpl extends BasePersistenceImpl<Bills> implements 
     private FinderPath _finderPathFetchByBills;
     private FinderPath _finderPathCountByBills;
 
+
     /**
      * Returns the bills where billIndex = &#63; and userIndex = &#63; or throws a
      * <code>NoSuchBillsException</code> if it could not be found.
@@ -297,6 +298,7 @@ public class BillsPersistenceImpl extends BasePersistenceImpl<Bills> implements 
     private FinderPath _finderPathWithPaginationFindByBillsBySubscriberIndex;
     private FinderPath _finderPathWithoutPaginationFindByBillsBySubscriberIndex;
     private FinderPath _finderPathCountByBillsBySubscriberIndex;
+
 
     /**
      * Returns all the billses where userIndex = &#63;.
@@ -773,6 +775,7 @@ public class BillsPersistenceImpl extends BasePersistenceImpl<Bills> implements 
     private static final String _FINDER_COLUMN_BILLSBYSUBSCRIBERINDEX_USERINDEX_2 = "bills.userIndex = ?";
     private FinderPath _finderPathWithPaginationFindByUnPaidAmount;
     private FinderPath _finderPathWithPaginationCountByUnPaidAmount;
+
 
     /**
      * Returns all the billses where userIndex = &#63; and unpaidAmount &gt; &#63; and
@@ -1294,6 +1297,7 @@ public class BillsPersistenceImpl extends BasePersistenceImpl<Bills> implements 
     private static final String _FINDER_COLUMN_UNPAIDAMOUNT_UNPAIDAMOUNT_2 = "bills.unpaidAmount > ? AND ";
     private static final String _FINDER_COLUMN_UNPAIDAMOUNT_STATUS_2 = "bills.status = ?";
 
+
     public BillsPersistenceImpl()
     {
         Map<String, String> dbColumnNames = new HashMap<String, String>();
@@ -1332,6 +1336,12 @@ public class BillsPersistenceImpl extends BasePersistenceImpl<Bills> implements 
         dbColumnNames.put("customField4", "CustomField4");
         dbColumnNames.put("customField5", "CustomField5");
         dbColumnNames.put("lastUpdateDate", "LastUpdateDate");
+        dbColumnNames.put("externalRefNo", "ExternalRefNo");
+        dbColumnNames.put("usagePeriodStartDate", "UsagePeriodStartDate");
+        dbColumnNames.put("usagePeriodEndDate", "UsagePeriodEndDate");
+        dbColumnNames.put("srcAcctIndex", "SrcAcctIndex");
+        dbColumnNames.put("billingFunctionalCode", "BillingFunctionalCode");
+        dbColumnNames.put("billTestTargetIndex", "BillTestTargetIndex");
         setDBColumnNames(dbColumnNames);
         setModelClass(Bills.class);
         setModelImplClass(BillsImpl.class);
@@ -1944,8 +1954,9 @@ public class BillsPersistenceImpl extends BasePersistenceImpl<Bills> implements 
             .fromArray(new String[]{"billIndex", "billType", "userIndex", "paymentNumber", "billStartDate", "billEndDate", "createDate", "emailed",
                     "charged", "emailedSessions", "exported1", "exported2", "paymentBalance", "total", "subTotal", "exported3", "dueDate",
                     "invoicePath", "preferredCurrency", "totalForeignCurrencyCharge", "toForeignCurrencyExchRate", "fromForeignCurrencyExchRate",
-                    "foreignCurrencyTotal", "foreignCurrencySubTotal", "unpaidAmount", "payBydate", "sendForAllocation", "isActive",
-                    "referenceBillIndex", "customField1", "customField2", "customField3", "customField4", "customField5", "lastUpdateDate"});
+                    "foreignCurrencyTotal", "foreignCurrencySubTotal", "unpaidAmount", "payBydate", "sendForAllocation", "status",
+                    "referenceBillIndex", "customField1", "customField2", "customField3", "customField4", "customField5", "lastUpdateDate",
+                    "externalRefNo", "usagePeriodStartDate", "usagePeriodEndDate", "srcAcctIndex", "billingFunctionalCode", "billTestTargetIndex"});
 
 
     @Override

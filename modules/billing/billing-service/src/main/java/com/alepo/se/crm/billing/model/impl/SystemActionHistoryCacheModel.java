@@ -64,7 +64,7 @@ public class SystemActionHistoryCacheModel implements CacheModel<SystemActionHis
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(11);
+        StringBundler sb = new StringBundler(13);
         sb.append("{actionType=");
         sb.append(actionType);
         sb.append(", actionDate=");
@@ -75,6 +75,8 @@ public class SystemActionHistoryCacheModel implements CacheModel<SystemActionHis
         sb.append(endTime);
         sb.append(", status=");
         sb.append(status);
+        sb.append(", maxBillingErrorAllowed=");
+        sb.append(maxBillingErrorAllowed);
         sb.append("}");
         return sb.toString();
     }
@@ -117,6 +119,7 @@ public class SystemActionHistoryCacheModel implements CacheModel<SystemActionHis
         {
             systemActionHistoryImpl.setStatus(status);
         }
+        systemActionHistoryImpl.setMaxBillingErrorAllowed(maxBillingErrorAllowed);
         systemActionHistoryImpl.resetOriginalValues();
         return systemActionHistoryImpl;
     }
@@ -130,6 +133,7 @@ public class SystemActionHistoryCacheModel implements CacheModel<SystemActionHis
         startTime = objectInput.readLong();
         endTime = objectInput.readLong();
         status = objectInput.readUTF();
+        maxBillingErrorAllowed = objectInput.readInt();
     }
 
 
@@ -148,6 +152,7 @@ public class SystemActionHistoryCacheModel implements CacheModel<SystemActionHis
         {
             objectOutput.writeUTF(status);
         }
+        objectOutput.writeInt(maxBillingErrorAllowed);
     }
 
     public int actionType;
@@ -155,4 +160,5 @@ public class SystemActionHistoryCacheModel implements CacheModel<SystemActionHis
     public long startTime;
     public long endTime;
     public String status;
+    public int maxBillingErrorAllowed;
 }

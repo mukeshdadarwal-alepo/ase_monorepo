@@ -12,6 +12,7 @@
 package com.alepo.se.crm.billing.service;
 
 import com.alepo.se.crm.billing.model.InstalmentCharge;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.exception.PortalException;
@@ -20,6 +21,7 @@ import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 
 
@@ -251,6 +253,20 @@ public class InstalmentChargeLocalServiceUtil
     }
 
 
+    /**
+     * Retrieves a list of InstalmentCharge objects that represent the balance setup fee
+     * for a given subscriber, product, and service option. This method filters the
+     * charges based on the charge type provided.
+     *
+     * @param subscriberIndex The index of the subscriber for whom the charges are being
+     *            retrieved.
+     * @param productIndex The index of the product associated with the charges.
+     * @param serviceOptionIndex The index of the service option associated with the
+     *            charges.
+     * @param chargeType The type of charge to be retrieved.
+     * @return A list of InstalmentCharge objects corresponding to the balance setup
+     *         fees. @AIGeneratedComment.
+     */
     public static List<InstalmentCharge> getBalanceSetupFee(long subscriberIndex, long productIndex, long serviceOptionIndex, int chargeType)
             throws PortalException, SystemException
     {
