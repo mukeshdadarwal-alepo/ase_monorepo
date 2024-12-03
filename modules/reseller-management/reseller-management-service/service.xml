@@ -6,7 +6,7 @@
 	<!-- Reseller-management -->
 	<entity name="Affiliates" table="affiliates" local-service="true"
 		cache-enabled="true">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="affiliateIndex" type="long" primary="true"
 			db-name="affiliateIndex" />
 		<column name="affiliateName" type="String" db-name="affiliateName" />
@@ -72,7 +72,7 @@
         </finder>
 	</entity>
 	<entity name="AffiliateHierarchy" table="affiliateHierarchy" local-service="true" cache-enabled="true">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="affiliateIndex" type="long" db-name="affiliateIndex" primary="true"/>
 		<column name="affiliateName" type="String" db-name="affiliateName"/>
 		<column name="parentAffiliateIndex" type="Long" db-name="parentAffiliateIndex"/>
@@ -114,7 +114,7 @@
 	</entity>
 	<entity name="AffiliateCommission" table="AffiliateCommission"
 		local-service="true" cache-enabled="true">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="affiliateCommissionIndex" type="long" primary="true"
 			db-name="AffiliateCommissionIndex" />
 		<column name="affiliateUserIndex" type="int" db-name="AffiliateUserIndex" />
@@ -130,7 +130,7 @@
         </finder>
 	</entity>
 	<entity name="AirTimeReversalPolicy" table="airtimereversalpolicy" local-service="true" cache-enabled="false">
-        <column name="companyId" type="long" primary="true"/>
+        <column name="companyId" type="long"/>
         <column name="airtimeReversalPolicyIndex" type="long" primary="true" db-name="airtimereversalpolicyindex"></column>
         <column name="policyName" type="String" db-name="policyname"></column>
         <column name="description" type="String" db-name="description"></column>
@@ -146,7 +146,7 @@
     </entity>
     
     <entity name="AffiliateAllowances" table="affiliateAllowances" local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="bankInstanceIndex" type="long" primary="true" db-name="bankInstanceIndex"></column>
 		<column name="affiliateIndex" type="Long" db-name="affiliateIndex"></column>
 		<column name="bankTypeIndex" type="Long" db-name="bankTypeIndex"></column>
