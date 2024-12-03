@@ -6,7 +6,7 @@
 	<namespace>reports</namespace>
 	<entity name="Reports" table="reports" local-service="true"
 		cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="reportIndex" type="long" primary="true"
 			db-name="ReportIndex" />
 		<column name="reportLanguageKey" type="String"
@@ -23,7 +23,7 @@
 	</entity>
 	<entity name="ReportRoleMapping" table="reportrolemapping"
 		local-service="true" cache-enabled="false" remote-service="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="mappingIndex" type="long" primary="true"
 			db-name="mappingIndex" />
 		<column name="reportIndex" type="long" db-name="reportIndex" />
