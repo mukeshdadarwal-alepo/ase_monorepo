@@ -5,12 +5,18 @@
 	<namespace>provisioning</namespace>
 	<!-- Provisioning -->
 	<entity name="CorrelationIds" table="correlationids" local-service="true" cache-enabled="false">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="serviceTransactionIndex" type="long" primary="true" db-name="servicetransactionindex" />
 		<column name="externalSystemName" type="String" primary="true" db-name="externalsystemname" />
 		<column name="externalSystemId" type="String" db-name="externalsystemid" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	
 	<entity name="ProvisioningLogs" table="ProvisioningLogs" local-service="true" cache-enabled="false">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="provisioningLogIndex" type="long" primary="true" db-name="provisioningLogIndex" />
 		<column name="provisioningLogIdentifier" type="String" db-name="provisioningLogIdentifier" />
 		<column name="userIndex" type="long" db-name="userIndex" />
@@ -29,26 +35,36 @@
 		<finder name="ProvisioningTransactionIdAndUserIndex" return-type="ProvisioningLogs" unique="true">
 			<finder-column name="provisioningTransactionId" />
 			<finder-column name="userIndex" />
+			<finder-column name="companyId" />
 		</finder>
 		<finder name="ProvisioningTransactionIdAndUserIndexAndDate" return-type="ProvisioningLogs" unique="true">
 			<finder-column name="provisioningTransactionId" />
 			<finder-column name="userIndex" />
 			<finder-column name="dateOfProvisioning" />
+			<finder-column name="companyId" />
 		</finder>
 		<finder name="ProvisioningTransactionId" return-type="ProvisioningLogs" unique="true">
 			<finder-column name="provisioningTransactionId" />
+			<finder-column name="companyId" />
 		</finder>
 		<finder name="UserIndexAndTransactionIndex" return-type="Collection">
 			<finder-column name="userIndex" />
 			<finder-column name="serviceTransactionIndex" />
+			<finder-column name="companyId" />
 		</finder>
 		<finder name="ProvisioningIndexAndDate" return-type="ProvisioningLogs" unique="true">
 			<finder-column name="provisioningLogIndex" />
 			<finder-column name="dateOfProvisioning" />
+			<finder-column name="companyId" />
 		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	
 	<entity name="ProvisioningRetryLogs" table="ProvisioningRetryLogs" local-service="true" cache-enabled="false">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="provisioningRetryLogIndex" type="long" primary="true" db-name="provisioningRetryLogIndex" />
 		<column name="provisioningLogIndex" type="long" db-name="provisioningLogIndex" />
 		<column name="command" type="String" db-name="command" />
@@ -56,9 +72,14 @@
 		<column name="retriedByUser" type="long" db-name="retriedByUser" />
 		<column name="errorMessage" type="String" db-name="ErrorMessage" />
 		<column name="errorCode" type="String" db-name="ErrorCode" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	
 	<entity name="ExternalTransactionLog" table="externaltransactionlog" local-service="true" cache-enabled="false">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="transactionLogIndex" type="int" db-name="TransactionLogIndex" primary="true" />
 		<column name="transactionTime" type="Date" db-name="TransactionTime" />
 		<column name="userId" type="String" db-name="UserId" />
@@ -68,9 +89,14 @@
 		<column name="transactionResult" type="int" db-name="TransactionResult" />
 		<column name="responseCode" type="int" db-name="ResponseCode" />
 		<column name="requestType" type="int" db-name="RequestType" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	
     <entity name="ProvisioningTargets" table="ProvisioningTargets" local-service="true" cache-enabled="true">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="provisioningTargetIndex" type="long" primary="true" db-name="provisioningTargetIndex" />
 		<column name="provisioningTargetName" type="String" db-name="provisioningTargetName" />
 		<column name="provisioningTargetLabel" type="String" db-name="provisioningTargetLabel" />
@@ -89,23 +115,36 @@
 		</order>
 		<finder name="provisioningTargetName" return-type="ProvisioningTargets" unique="true">
 			<finder-column name="provisioningTargetName" />
+			<finder-column name="companyId" />
 		</finder>
 		<finder name="Status" return-type="Collection">
 			<finder-column name="active" />
+			<finder-column name="companyId" />
 		</finder>
 		<finder name="IsAsync" return-type="Collection">
 			<finder-column name="async" />
+			<finder-column name="companyId" />
 		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	
 	<entity name="ProvisioningTargetParameters" table="ProvisioningTargetParameters"
 		local-service="true" cache-enabled="true">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="targetParameterIndex" type="long" primary="true" db-name="targetParameterIndex" />
 		<column name="targetParameterName" type="String" db-name="targetParameterName" />
 		<column name="provisioningTargetIndex" type="long" db-name="provisioningTargetIndex" />
 		<column name="parameterDescription" type="String" db-name="description" />
 		<finder name="ProvisioningTargetIndex" return-type="Collection">
 			<finder-column name="provisioningTargetIndex" />
+			<finder-column name="companyId" />
 		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 </service-builder>
