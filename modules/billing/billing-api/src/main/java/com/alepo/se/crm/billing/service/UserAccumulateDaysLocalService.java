@@ -11,6 +11,7 @@
  */
 package com.alepo.se.crm.billing.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.administrator.exception.NoSuchOperationsEventException;
 import com.alepo.se.crm.billing.model.UserAccumulateDays;
 import com.alepo.se.crm.rc.exception.NoSuchBankTypesException;
@@ -49,7 +50,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
 public interface UserAccumulateDaysLocalService extends BaseLocalService, PersistedModelLocalService
 {
 
