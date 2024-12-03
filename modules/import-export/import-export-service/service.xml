@@ -8,7 +8,7 @@
 	<!-- ExportTemplate -->
 	<entity name="ExportTemplate" table="exporttemplate"
 		local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="templateIndex" type="long" primary="true"
 			db-name="templateIndex" />
 		<column name="templateName" type="String" db-name="templateName" />
@@ -30,7 +30,7 @@
 	<!-- Import Utility Entities -->
 	<entity name="BatchImportLogs" table="batchimportlogs"
 		local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="batchImportLogIndex" type="long" primary="true"
 			db-name="BatchImportLogIndex" />
 		<column name="identifier" type="String" db-name="Identifier" />
@@ -47,7 +47,7 @@
 	</entity>
 	<entity name="BatchImportFiles" table="batchimportfiles"
 		local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="batchImportLogIndex" type="long" primary="true"
 			db-name="BatchImportLogIndex" />
 		<column name="importFileContents" type="String" db-name="ImportFileContents" />
@@ -58,7 +58,7 @@
 	</entity>
 	<entity name="BatchImportedRecords" table="batchimportedrecords"
 		local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="recordIndex" type="long" primary="true" db-name="recordIndex" />
 		<column name="batchImportLogIndex" type="long" db-name="batchImportLogIndex" />
 		<column name="errorCode" type="String" db-name="ErrorCode" />
