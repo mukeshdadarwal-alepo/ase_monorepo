@@ -29,7 +29,7 @@
 <% if(request.getParameter("fromHome") != null && !request.getParameter("fromHome").equals("")) { %>
 	<input id="cancel-button" type="button" value="Cancel" onClick="Liferay.Popup.close(this)">
 <%} %>
-
+<link href="<%=ctxPath%>/css/custom.css" rel="stylesheet" type="text/css" />
 <script type="text/javascript">
 $(document).ready(function() {
 	$("select[multiple]").multiSelect({ oneOrMoreSelected: '*',showTooltip:true });
