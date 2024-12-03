@@ -14,7 +14,6 @@ package com.alepo.se.notification.service;
 import com.alepo.notification.processors.vo.TriggerRequest;
 import com.alepo.notification.processors.vo.TriggerResponse;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
-import com.alepo.se.notification.exception.*;
 
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
@@ -62,10 +61,15 @@ public interface NotificationService extends BaseService
 
 
     /**
-     * Triggers the request.
+     * Processes an array of TriggerRequest events and returns an array of TriggerResponse
+     * objects. This method serves as the entry point for triggering and processing a
+     * batch of events, each of which will receive an individual response indicating the
+     * result of the processing.
      *
-     * @param events the events
-     * @return the trigger response[]
+     * @param events An array of TriggerRequest objects representing the events to be
+     *            processed.
+     * @return An array of TriggerResponse objects corresponding to the input events, each
+     *         containing the result of processing. @AIGeneratedComment.
      */
     public TriggerResponse[] trigger(TriggerRequest[] events);
 }

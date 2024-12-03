@@ -75,7 +75,8 @@ public class NotificationLogModelImpl extends BaseModelImpl<NotificationLog> imp
     public static final String TABLE_NAME = "notificationlogs";
     public static final Object[][] TABLE_COLUMNS = {{"notificationLogId", Types.BIGINT}, {"notificationId", Types.BIGINT},
             {"createdDate", Types.TIMESTAMP}, {"processDate", Types.TIMESTAMP}, {"responseCode", Types.INTEGER}, {"responseString", Types.VARCHAR},
-            {"currentRetryCount", Types.INTEGER}};
+            {"currentRetryCount", Types.INTEGER}, {"Contents", Types.VARCHAR}, {"EventName", Types.VARCHAR}, {"EventTypeIndex", Types.BIGINT},
+            {"TimeToLive", Types.BIGINT}, {"Sync", Types.BOOLEAN}, {"SerializedObj", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
@@ -86,8 +87,14 @@ public class NotificationLogModelImpl extends BaseModelImpl<NotificationLog> imp
         TABLE_COLUMNS_MAP.put("responseCode", Types.INTEGER);
         TABLE_COLUMNS_MAP.put("responseString", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("currentRetryCount", Types.INTEGER);
+        TABLE_COLUMNS_MAP.put("Contents", Types.VARCHAR);
+        TABLE_COLUMNS_MAP.put("EventName", Types.VARCHAR);
+        TABLE_COLUMNS_MAP.put("EventTypeIndex", Types.BIGINT);
+        TABLE_COLUMNS_MAP.put("TimeToLive", Types.BIGINT);
+        TABLE_COLUMNS_MAP.put("Sync", Types.BOOLEAN);
+        TABLE_COLUMNS_MAP.put("SerializedObj", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table notificationlogs (notificationLogId LONG not null primary key,notificationId LONG,createdDate DATE null,processDate DATE null,responseCode INTEGER,responseString VARCHAR(75) null,currentRetryCount INTEGER)";
+    public static final String TABLE_SQL_CREATE = "create table notificationlogs (notificationLogId LONG not null primary key,notificationId LONG,createdDate DATE null,processDate DATE null,responseCode INTEGER,responseString VARCHAR(75) null,currentRetryCount INTEGER,Contents VARCHAR(75) null,EventName VARCHAR(75) null,EventTypeIndex LONG,TimeToLive LONG,Sync BOOLEAN,SerializedObj VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table notificationlogs";
     public static final String ORDER_BY_JPQL = " ORDER BY notificationLog.notificationLogId ASC";
     public static final String ORDER_BY_SQL = " ORDER BY notificationlogs.notificationLogId ASC";
@@ -146,6 +153,12 @@ public class NotificationLogModelImpl extends BaseModelImpl<NotificationLog> imp
         model.setResponseCode(soapModel.getResponseCode());
         model.setResponseString(soapModel.getResponseString());
         model.setCurrentRetryCount(soapModel.getCurrentRetryCount());
+        model.setContents(soapModel.getContents());
+        model.setEventName(soapModel.getEventName());
+        model.setEventTypeIndex(soapModel.getEventTypeIndex());
+        model.setTimeToLive(soapModel.getTimeToLive());
+        model.setSync(soapModel.isSync());
+        model.setSerializedObj(soapModel.getSerializedObj());
         return model;
     }
 
@@ -306,6 +319,18 @@ public class NotificationLogModelImpl extends BaseModelImpl<NotificationLog> imp
         attributeSetterBiConsumers.put("responseString", (BiConsumer<NotificationLog, String>) NotificationLog::setResponseString);
         attributeGetterFunctions.put("currentRetryCount", NotificationLog::getCurrentRetryCount);
         attributeSetterBiConsumers.put("currentRetryCount", (BiConsumer<NotificationLog, Integer>) NotificationLog::setCurrentRetryCount);
+        attributeGetterFunctions.put("contents", NotificationLog::getContents);
+        attributeSetterBiConsumers.put("contents", (BiConsumer<NotificationLog, String>) NotificationLog::setContents);
+        attributeGetterFunctions.put("eventName", NotificationLog::getEventName);
+        attributeSetterBiConsumers.put("eventName", (BiConsumer<NotificationLog, String>) NotificationLog::setEventName);
+        attributeGetterFunctions.put("eventTypeIndex", NotificationLog::getEventTypeIndex);
+        attributeSetterBiConsumers.put("eventTypeIndex", (BiConsumer<NotificationLog, Long>) NotificationLog::setEventTypeIndex);
+        attributeGetterFunctions.put("timeToLive", NotificationLog::getTimeToLive);
+        attributeSetterBiConsumers.put("timeToLive", (BiConsumer<NotificationLog, Long>) NotificationLog::setTimeToLive);
+        attributeGetterFunctions.put("sync", NotificationLog::getSync);
+        attributeSetterBiConsumers.put("sync", (BiConsumer<NotificationLog, Boolean>) NotificationLog::setSync);
+        attributeGetterFunctions.put("serializedObj", NotificationLog::getSerializedObj);
+        attributeSetterBiConsumers.put("serializedObj", (BiConsumer<NotificationLog, String>) NotificationLog::setSerializedObj);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
     }
@@ -462,6 +487,149 @@ public class NotificationLogModelImpl extends BaseModelImpl<NotificationLog> imp
     }
 
 
+    @JSON
+    @Override
+    public String getContents()
+    {
+        if (_contents == null)
+        {
+            return "";
+        }
+        else
+        {
+            return _contents;
+        }
+    }
+
+
+    @Override
+    public void setContents(String contents)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _contents = contents;
+    }
+
+
+    @JSON
+    @Override
+    public String getEventName()
+    {
+        if (_eventName == null)
+        {
+            return "";
+        }
+        else
+        {
+            return _eventName;
+        }
+    }
+
+
+    @Override
+    public void setEventName(String eventName)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _eventName = eventName;
+    }
+
+
+    @JSON
+    @Override
+    public long getEventTypeIndex()
+    {
+        return _eventTypeIndex;
+    }
+
+
+    @Override
+    public void setEventTypeIndex(long eventTypeIndex)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _eventTypeIndex = eventTypeIndex;
+    }
+
+
+    @JSON
+    @Override
+    public long getTimeToLive()
+    {
+        return _timeToLive;
+    }
+
+
+    @Override
+    public void setTimeToLive(long timeToLive)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _timeToLive = timeToLive;
+    }
+
+
+    @JSON
+    @Override
+    public boolean getSync()
+    {
+        return _sync;
+    }
+
+
+    @JSON
+    @Override
+    public boolean isSync()
+    {
+        return _sync;
+    }
+
+
+    @Override
+    public void setSync(boolean sync)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _sync = sync;
+    }
+
+
+    @JSON
+    @Override
+    public String getSerializedObj()
+    {
+        if (_serializedObj == null)
+        {
+            return "";
+        }
+        else
+        {
+            return _serializedObj;
+        }
+    }
+
+
+    @Override
+    public void setSerializedObj(String serializedObj)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _serializedObj = serializedObj;
+    }
+
+
     public long getColumnBitmask()
     {
         if (_columnBitmask > 0)
@@ -521,6 +689,12 @@ public class NotificationLogModelImpl extends BaseModelImpl<NotificationLog> imp
         notificationLogImpl.setResponseCode(getResponseCode());
         notificationLogImpl.setResponseString(getResponseString());
         notificationLogImpl.setCurrentRetryCount(getCurrentRetryCount());
+        notificationLogImpl.setContents(getContents());
+        notificationLogImpl.setEventName(getEventName());
+        notificationLogImpl.setEventTypeIndex(getEventTypeIndex());
+        notificationLogImpl.setTimeToLive(getTimeToLive());
+        notificationLogImpl.setSync(isSync());
+        notificationLogImpl.setSerializedObj(getSerializedObj());
         notificationLogImpl.resetOriginalValues();
         return notificationLogImpl;
     }
@@ -638,6 +812,27 @@ public class NotificationLogModelImpl extends BaseModelImpl<NotificationLog> imp
             notificationLogCacheModel.responseString = null;
         }
         notificationLogCacheModel.currentRetryCount = getCurrentRetryCount();
+        notificationLogCacheModel.contents = getContents();
+        String contents = notificationLogCacheModel.contents;
+        if ((contents != null) && (contents.length() == 0))
+        {
+            notificationLogCacheModel.contents = null;
+        }
+        notificationLogCacheModel.eventName = getEventName();
+        String eventName = notificationLogCacheModel.eventName;
+        if ((eventName != null) && (eventName.length() == 0))
+        {
+            notificationLogCacheModel.eventName = null;
+        }
+        notificationLogCacheModel.eventTypeIndex = getEventTypeIndex();
+        notificationLogCacheModel.timeToLive = getTimeToLive();
+        notificationLogCacheModel.sync = isSync();
+        notificationLogCacheModel.serializedObj = getSerializedObj();
+        String serializedObj = notificationLogCacheModel.serializedObj;
+        if ((serializedObj != null) && (serializedObj.length() == 0))
+        {
+            notificationLogCacheModel.serializedObj = null;
+        }
         return notificationLogCacheModel;
     }
 
@@ -701,10 +896,17 @@ public class NotificationLogModelImpl extends BaseModelImpl<NotificationLog> imp
     private int _responseCode;
     private String _responseString;
     private int _currentRetryCount;
+    private String _contents;
+    private String _eventName;
+    private long _eventTypeIndex;
+    private long _timeToLive;
+    private boolean _sync;
+    private String _serializedObj;
 
 
     public <T> T getColumnValue(String columnName)
     {
+        columnName = _attributeNames.getOrDefault(columnName, columnName);
         Function<NotificationLog, Object> function = _attributeGetterFunctions.get(columnName);
         if (function == null)
         {
@@ -738,8 +940,26 @@ public class NotificationLogModelImpl extends BaseModelImpl<NotificationLog> imp
         _columnOriginalValues.put("responseCode", _responseCode);
         _columnOriginalValues.put("responseString", _responseString);
         _columnOriginalValues.put("currentRetryCount", _currentRetryCount);
+        _columnOriginalValues.put("Contents", _contents);
+        _columnOriginalValues.put("EventName", _eventName);
+        _columnOriginalValues.put("EventTypeIndex", _eventTypeIndex);
+        _columnOriginalValues.put("TimeToLive", _timeToLive);
+        _columnOriginalValues.put("Sync", _sync);
+        _columnOriginalValues.put("SerializedObj", _serializedObj);
     }
 
+    private static final Map<String, String> _attributeNames;
+    static
+    {
+        Map<String, String> attributeNames = new HashMap<>();
+        attributeNames.put("Contents", "contents");
+        attributeNames.put("EventName", "eventName");
+        attributeNames.put("EventTypeIndex", "eventTypeIndex");
+        attributeNames.put("TimeToLive", "timeToLive");
+        attributeNames.put("Sync", "sync");
+        attributeNames.put("SerializedObj", "serializedObj");
+        _attributeNames = Collections.unmodifiableMap(attributeNames);
+    }
     private transient Map<String, Object> _columnOriginalValues;
 
 
@@ -759,6 +979,12 @@ public class NotificationLogModelImpl extends BaseModelImpl<NotificationLog> imp
         columnBitmasks.put("responseCode", 16L);
         columnBitmasks.put("responseString", 32L);
         columnBitmasks.put("currentRetryCount", 64L);
+        columnBitmasks.put("Contents", 128L);
+        columnBitmasks.put("EventName", 256L);
+        columnBitmasks.put("EventTypeIndex", 512L);
+        columnBitmasks.put("TimeToLive", 1024L);
+        columnBitmasks.put("Sync", 2048L);
+        columnBitmasks.put("SerializedObj", 4096L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

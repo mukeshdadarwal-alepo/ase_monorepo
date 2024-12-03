@@ -40,6 +40,12 @@ public class NotificationLogSoap implements Serializable
         soapModel.setResponseCode(model.getResponseCode());
         soapModel.setResponseString(model.getResponseString());
         soapModel.setCurrentRetryCount(model.getCurrentRetryCount());
+        soapModel.setContents(model.getContents());
+        soapModel.setEventName(model.getEventName());
+        soapModel.setEventTypeIndex(model.getEventTypeIndex());
+        soapModel.setTimeToLive(model.getTimeToLive());
+        soapModel.setSync(model.isSync());
+        soapModel.setSerializedObj(model.getSerializedObj());
         return soapModel;
     }
 
@@ -185,6 +191,84 @@ public class NotificationLogSoap implements Serializable
         _currentRetryCount = currentRetryCount;
     }
 
+
+    public String getContents()
+    {
+        return _contents;
+    }
+
+
+    public void setContents(String contents)
+    {
+        _contents = contents;
+    }
+
+
+    public String getEventName()
+    {
+        return _eventName;
+    }
+
+
+    public void setEventName(String eventName)
+    {
+        _eventName = eventName;
+    }
+
+
+    public long getEventTypeIndex()
+    {
+        return _eventTypeIndex;
+    }
+
+
+    public void setEventTypeIndex(long eventTypeIndex)
+    {
+        _eventTypeIndex = eventTypeIndex;
+    }
+
+
+    public long getTimeToLive()
+    {
+        return _timeToLive;
+    }
+
+
+    public void setTimeToLive(long timeToLive)
+    {
+        _timeToLive = timeToLive;
+    }
+
+
+    public boolean getSync()
+    {
+        return _sync;
+    }
+
+
+    public boolean isSync()
+    {
+        return _sync;
+    }
+
+
+    public void setSync(boolean sync)
+    {
+        _sync = sync;
+    }
+
+
+    public String getSerializedObj()
+    {
+        return _serializedObj;
+    }
+
+
+    public void setSerializedObj(String serializedObj)
+    {
+        _serializedObj = serializedObj;
+    }
+
     private long _notificationLogId;
     private long _notificationId;
     private Date _createdDate;
@@ -192,4 +276,10 @@ public class NotificationLogSoap implements Serializable
     private int _responseCode;
     private String _responseString;
     private int _currentRetryCount;
+    private String _contents;
+    private String _eventName;
+    private long _eventTypeIndex;
+    private long _timeToLive;
+    private boolean _sync;
+    private String _serializedObj;
 }

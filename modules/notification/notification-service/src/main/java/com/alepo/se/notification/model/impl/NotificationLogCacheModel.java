@@ -64,7 +64,7 @@ public class NotificationLogCacheModel implements CacheModel<NotificationLog>, E
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(15);
+        StringBundler sb = new StringBundler(27);
         sb.append("{notificationLogId=");
         sb.append(notificationLogId);
         sb.append(", notificationId=");
@@ -79,6 +79,18 @@ public class NotificationLogCacheModel implements CacheModel<NotificationLog>, E
         sb.append(responseString);
         sb.append(", currentRetryCount=");
         sb.append(currentRetryCount);
+        sb.append(", contents=");
+        sb.append(contents);
+        sb.append(", eventName=");
+        sb.append(eventName);
+        sb.append(", eventTypeIndex=");
+        sb.append(eventTypeIndex);
+        sb.append(", timeToLive=");
+        sb.append(timeToLive);
+        sb.append(", sync=");
+        sb.append(sync);
+        sb.append(", serializedObj=");
+        sb.append(serializedObj);
         sb.append("}");
         return sb.toString();
     }
@@ -116,6 +128,33 @@ public class NotificationLogCacheModel implements CacheModel<NotificationLog>, E
             notificationLogImpl.setResponseString(responseString);
         }
         notificationLogImpl.setCurrentRetryCount(currentRetryCount);
+        if (contents == null)
+        {
+            notificationLogImpl.setContents("");
+        }
+        else
+        {
+            notificationLogImpl.setContents(contents);
+        }
+        if (eventName == null)
+        {
+            notificationLogImpl.setEventName("");
+        }
+        else
+        {
+            notificationLogImpl.setEventName(eventName);
+        }
+        notificationLogImpl.setEventTypeIndex(eventTypeIndex);
+        notificationLogImpl.setTimeToLive(timeToLive);
+        notificationLogImpl.setSync(sync);
+        if (serializedObj == null)
+        {
+            notificationLogImpl.setSerializedObj("");
+        }
+        else
+        {
+            notificationLogImpl.setSerializedObj(serializedObj);
+        }
         notificationLogImpl.resetOriginalValues();
         return notificationLogImpl;
     }
@@ -131,6 +170,12 @@ public class NotificationLogCacheModel implements CacheModel<NotificationLog>, E
         responseCode = objectInput.readInt();
         responseString = objectInput.readUTF();
         currentRetryCount = objectInput.readInt();
+        contents = objectInput.readUTF();
+        eventName = objectInput.readUTF();
+        eventTypeIndex = objectInput.readLong();
+        timeToLive = objectInput.readLong();
+        sync = objectInput.readBoolean();
+        serializedObj = objectInput.readUTF();
     }
 
 
@@ -151,6 +196,33 @@ public class NotificationLogCacheModel implements CacheModel<NotificationLog>, E
             objectOutput.writeUTF(responseString);
         }
         objectOutput.writeInt(currentRetryCount);
+        if (contents == null)
+        {
+            objectOutput.writeUTF("");
+        }
+        else
+        {
+            objectOutput.writeUTF(contents);
+        }
+        if (eventName == null)
+        {
+            objectOutput.writeUTF("");
+        }
+        else
+        {
+            objectOutput.writeUTF(eventName);
+        }
+        objectOutput.writeLong(eventTypeIndex);
+        objectOutput.writeLong(timeToLive);
+        objectOutput.writeBoolean(sync);
+        if (serializedObj == null)
+        {
+            objectOutput.writeUTF("");
+        }
+        else
+        {
+            objectOutput.writeUTF(serializedObj);
+        }
     }
 
     public long notificationLogId;
@@ -160,4 +232,10 @@ public class NotificationLogCacheModel implements CacheModel<NotificationLog>, E
     public int responseCode;
     public String responseString;
     public int currentRetryCount;
+    public String contents;
+    public String eventName;
+    public long eventTypeIndex;
+    public long timeToLive;
+    public boolean sync;
+    public String serializedObj;
 }
