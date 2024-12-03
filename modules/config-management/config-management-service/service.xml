@@ -6,14 +6,20 @@
 	<!-- Central Configuration Mapping -->
 	<entity name="ConfNodeType" table="confnodetypes"
 		local-service="true" cache-enabled="false">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="recId" type="long" primary="true" db-name="recid" />
 		<column name="typeName" type="String" />
 		<column name="description" type="String" />
 		<column name="params" type="String" />
 		<column name="installationPath" type="String" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<entity name="ConfNode" table="confnodes" local-service="true"
 		cache-enabled="false">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="recId" type="long" primary="true" db-name="recid" />
 		<column name="nodeType" type="long" />
 		<column name="host" type="String" />
@@ -23,16 +29,26 @@
 		<column name="jmxPassword" type="String" />
 		<column name="isMaster" type="int" />
 		<column name="port" type="int" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<entity name="LogPath" table="logpaths" local-service="true"
 		cache-enabled="false">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="recId" type="long" primary="true" db-name="recid" />
 		<column name="nodeType" type="long" />
 		<column name="pathName" type="String" />
 		<column name="path" type="String" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<entity name="ConfFilePath" table="conffilepaths"
 		local-service="true" cache-enabled="false">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="recId" type="long" primary="true" db-name="recid" />
 		<column name="nodeType" type="long" />
 		<column name="pathName" type="String" />
@@ -41,10 +57,15 @@
 		<column name="operationIds" type="String" />
 		<column name="isHidden" type="int" />
 		<column name="isSpecial" type="int" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<!-- Operations / Commands Configurations -->
 	<entity name="ConfOperations" table="confoperations"
 		local-service="true" cache-enabled="false">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="recId" type="long" primary="true" db-name="recid" />
 		<column name="operationName" type="String" />
 		<column name="operationType" type="String" />
@@ -53,10 +74,15 @@
 		<column name="nodeType" type="long" />
 		<column name="isGlobal" type="int" />
 		<column name="isAsync" type="int" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<!-- Configurations Seq -->
 	<entity name="Configurations" table="configurations"
 		local-service="true" cache-enabled="false">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="configId" type="long" primary="true"
 			db-name="configId" />
 		<column name="updatingHost" type="String" />
@@ -68,26 +94,41 @@
 		<column name="clusterOperation" type="int" />
 		<column name="nodeTypeId" type="long" />
 		<column name="updatingUser" type="String" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<entity name="ConfigurationNodes" table="configurationnodes"
 		local-service="true" cache-enabled="false">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="recId" type="long" primary="true" db-name="recid" />
 		<column name="nodeId" type="long" />
 		<column name="svnVersion" type="long" />
 		<column name="configId" type="long" />
 		<column name="isProcessed" type="int" />
 		<column name="updatedDate" type="Date" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<entity name="DSCNotification" table="dscnotifications"
 		local-service="true" cache-enabled="false">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="recId" type="long" primary="true" db-name="recid" />
 		<column name="configurationId" type="long" />
 		<column name="nodeId" type="long" />
 		<column name="notifyPort" type="String" />
 		<column name="modifiedData" type="String" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<entity name="TraceConfigurations" table="TraceConfigurations"
 		local-service="true" cache-enabled="false">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="recId" type="long" primary="true" db-name="recid" />
 		<column name="attributeName" type="String" />
 		<column name="attributeValue" type="String" />
@@ -96,5 +137,9 @@
 		<column name="nodeType" type="long" />
 		<column name="hostAddress" type="String" />
 		<column name="TraceFlag" type="boolean" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 </service-builder>
