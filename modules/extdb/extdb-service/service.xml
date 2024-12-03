@@ -6,7 +6,7 @@
 	<!-- CustomQuery -->
 	<entity name="CustomQuery" table="QustomQuery" data-source="extDataSource"
 		local-service="true" remote-service="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="queryId" type="long" primary="true" />
 	</entity>
 </service-builder>
