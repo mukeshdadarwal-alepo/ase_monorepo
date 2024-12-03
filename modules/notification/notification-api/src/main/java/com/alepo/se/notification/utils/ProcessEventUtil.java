@@ -2,7 +2,6 @@ package com.alepo.se.notification.utils;
 
 import com.alepo.notification.processors.vo.DataItem;
 import com.alepo.notification.processors.vo.TriggerRequest;
-import com.alepo.notification.processors.vo.TriggerResponse;
 import com.alepo.se.notification.service.NotificationServiceUtil;
 
 
@@ -63,11 +62,6 @@ public class ProcessEventUtil
         // Prepare and execute the trigger request
         TriggerRequest[] requestArr = new TriggerRequest[1];
         requestArr[0] = request;
-        TriggerResponse[] trigger = NotificationServiceUtil.trigger(requestArr);
-        // Extract notification ID if response exists
-        if (trigger != null && trigger.length > 0)
-        {
-            trigger[0].getNotificationId();
-        }
+        NotificationServiceUtil.trigger(requestArr);
     }
 }
