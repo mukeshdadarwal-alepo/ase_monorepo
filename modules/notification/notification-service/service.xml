@@ -7,14 +7,14 @@
 	<!-- web-service -->
 	<entity name="Notification" table="supplier" local-service="true"
 		remote-service="true">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<!-- Add finder for companyId -->
         <finder name="CompanyId" return-type="Collection">
             <finder-column name="companyId" />
         </finder>
 	</entity>
 	<entity name="Event" table="event" local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="eventname" type="String" primary="true" db-name="eventname" />
 		<column name="eventtype" type="int" />
 		<column name="subject" type="String" />
@@ -35,7 +35,7 @@
         </finder>
 	</entity>
 	<entity name="EventType" table="eventtype" local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="eventtypeid" type="int" primary="true" db-name="eventtypeid" />
 		<column name="classname" type="String" />
 		<column name="typename" type="String" />
@@ -48,7 +48,7 @@
 	</entity>
 	<entity name="EventVariables" table="eventvariables"
 		local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="variableName" type="String" primary="true"
 			db-name="variableName" />
 		<column name="executeScript" type="String" />
@@ -59,7 +59,7 @@
 	</entity>
 	<entity name="SMPPConfiguration" table="smppconfigurations"
 		local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="recId" type="int" primary="true" db-name="recid" />
 		<column name="host" type="String" />
 		<column name="port" type="String" />
@@ -82,7 +82,7 @@
 	</entity>
 	<entity name="NotificationObj" table="notifications"
 		local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="notificationId" type="long" primary="true"
 			db-name="notificationId" />
 		<column name="contents" type="String" />
@@ -103,7 +103,7 @@
 	</entity>
 	<entity name="NotificationLog" table="notificationlogs"
 		local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="notificationLogId" type="long" primary="true"
 			db-name="notificationLogId" />
 		<column name="notificationId" type="long" />
@@ -129,7 +129,7 @@
 	</entity>
 	<entity name="EmailRule" table="emailrule" local-service="true"
 		cache-enabled="true">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="ruleIndex" type="long" primary="true" db-name="ruleIndex"></column>
 		<column name="ruleName" type="String" db-name="ruleName"></column>
 		<column name="run" type="String" db-name="run"></column>
@@ -150,7 +150,7 @@
         </finder>
 	</entity>
 	<entity name="EmailRuleLog" table="emailRuleLog" local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="emailRuleLogIndex" type="long" primary="true" db-name="emailRuleLogIndex"></column>
 		<column name="executionTime" type="Date" db-name="executionTime"/>
 		<column name="ruleName" type="String" db-name="ruleName"></column>
@@ -160,7 +160,7 @@
         </finder>
 	</entity>
 	<entity name="EmailRuleTransactionLog" table="emailRuleTransactionLog" local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="emailRuleTransactionLogIndex" type="long" primary="true" db-name="emailRuleTransactionLogIndex"></column>
 		<column name="emailRuleLogIndex" type="long" db-name="emailRuleLogIndex"></column>
 		<column name="userIndex" type="String" db-name="userIndex"/>
