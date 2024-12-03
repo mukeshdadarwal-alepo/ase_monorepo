@@ -6,7 +6,7 @@
 	<!-- Central Configuration Mapping -->
 	<entity name="ConfNodeType" table="confnodetypes"
 		local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="recId" type="long" primary="true" db-name="recid" />
 		<column name="typeName" type="String" />
 		<column name="description" type="String" />
@@ -19,7 +19,7 @@
 	</entity>
 	<entity name="ConfNode" table="confnodes" local-service="true"
 		cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="recId" type="long" primary="true" db-name="recid" />
 		<column name="nodeType" type="long" />
 		<column name="host" type="String" />
@@ -36,7 +36,7 @@
 	</entity>
 	<entity name="LogPath" table="logpaths" local-service="true"
 		cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="recId" type="long" primary="true" db-name="recid" />
 		<column name="nodeType" type="long" />
 		<column name="pathName" type="String" />
@@ -48,7 +48,7 @@
 	</entity>
 	<entity name="ConfFilePath" table="conffilepaths"
 		local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="recId" type="long" primary="true" db-name="recid" />
 		<column name="nodeType" type="long" />
 		<column name="pathName" type="String" />
@@ -65,7 +65,7 @@
 	<!-- Operations / Commands Configurations -->
 	<entity name="ConfOperations" table="confoperations"
 		local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="recId" type="long" primary="true" db-name="recid" />
 		<column name="operationName" type="String" />
 		<column name="operationType" type="String" />
@@ -82,7 +82,7 @@
 	<!-- Configurations Seq -->
 	<entity name="Configurations" table="configurations"
 		local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="configId" type="long" primary="true"
 			db-name="configId" />
 		<column name="updatingHost" type="String" />
@@ -101,7 +101,7 @@
 	</entity>
 	<entity name="ConfigurationNodes" table="configurationnodes"
 		local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="recId" type="long" primary="true" db-name="recid" />
 		<column name="nodeId" type="long" />
 		<column name="svnVersion" type="long" />
@@ -115,7 +115,7 @@
 	</entity>
 	<entity name="DSCNotification" table="dscnotifications"
 		local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="recId" type="long" primary="true" db-name="recid" />
 		<column name="configurationId" type="long" />
 		<column name="nodeId" type="long" />
@@ -128,7 +128,7 @@
 	</entity>
 	<entity name="TraceConfigurations" table="TraceConfigurations"
 		local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="recId" type="long" primary="true" db-name="recid" />
 		<column name="attributeName" type="String" />
 		<column name="attributeValue" type="String" />
