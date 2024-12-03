@@ -6,7 +6,7 @@
 	<!-- Inventory-management -->
 	<entity name="InventoryRepository" table="inventoryrepository"
 		local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="inventoryRepositoryIndex" type="long" primary="true"
 			db-name="InventoryRepositoryIndex" /> <!--Not Null -->
 		<column name="inventoryItem" type="String" db-name="InventoryItem" /> <!--Not Null -->
@@ -135,7 +135,7 @@
 	</entity>
 	<entity name="InventoryType" table="inventorytype"
 		local-service="true" cache-enabled="true">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="inventoryTypeIndex" type="long" primary="true"
 			db-name="InventoryTypeIndex" /> <!--Not Null -->
 		<column name="inventoryTypeName" type="String" db-name="InventoryTypeName" /> <!--Not Null -->
@@ -217,7 +217,7 @@
 
 	<entity name="StockTransferNotes" table="StockTransferNotes"
 		local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="noteIndex" type="long" primary="true" db-name="NoteIndex" />
 		<column name="transferType" type="String" db-name="TransferType" />
 		<column name="creationTime" type="Date" db-name="CreationTime" />
@@ -241,7 +241,7 @@
 
 	<entity name="StockTransferItems" table="StockTransferItems"
 		local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="transferItemIndex" type="long" primary="true"
 			db-name="TransferItemIndex" />
 		<column name="itemIndex" type="long" db-name="ItemIndex" />
@@ -257,7 +257,7 @@
 	</entity>
 	<entity name="StockTransferNoteDetail" table="StockTransferNoteDetail" local-service="true"
 		cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="stockTransferNoteDetailIndex" type="long" primary="true"
 			db-name="stockTransferNoteDetailIndex" />
 		<column name="noteIndex" type="long" db-name="NoteIndex" />
@@ -281,7 +281,7 @@
 
 	<entity name="SalesOrder" table="SalesOrder" local-service="true"
 		cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="salesOrderIndex" type="long" primary="true"
 			db-name="SalesOrderIndex" />
 		<column name="salesOrderDate" type="Date" db-name="SalesOrderDate" />
@@ -308,7 +308,7 @@
 
 	<entity name="SalesOrderDetail" table="SalesOrderDetail"
 		local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="salesOrderDetailIndex" type="long" primary="true"
 			db-name="SalesOrderDetailIndex" />
 		<column name="salesOrderIndex" type="long" db-name="SalesOrderIndex" />
@@ -339,7 +339,7 @@
 
 	<entity name="DispatchOrder" table="DispatchOrder"
 		local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="dispatchOrderIndex" type="long" primary="true"
 			db-name="DispatchOrderIndex" />
 		<column name="DispatchDate" type="Date" db-name="DispatchDate" />
@@ -368,7 +368,7 @@
 
 	<entity name="DispatchOrderDetail" table="DispatchOrderDetail"
 		local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="dispatchOrderDetailIndex" type="long" primary="true"
 			db-name="DispatchOrderDetailIndex" />
 		<column name="dispatchOrderIndex" type="long" db-name="DispatchOrderIndex" />
@@ -398,7 +398,7 @@
 	
 	<entity name="SalesReturn" table="SalesReturn"
 		local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="returnIndex" type="long" primary="true" db-name="returnIndex" />
 		<column name="dispatchOrderIndex" type="long" db-name="DispatchOrderIndex" />
 		<column name="refundTotal" type="double" db-name="RefundTotal" />
@@ -413,7 +413,7 @@
 	
 	<entity name="SalesReturnDetail" table="SalesReturnDetail"
 		local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="returnDetailIndex" type="long" primary="true" db-name="returnDetailIndex" />
 		<column name="returnIndex" type="long" db-name="returnIndex" />
 		<column name="dispatchOrderItemIndex" type="long" db-name="DispatchOrderItemIndex" />
@@ -432,7 +432,7 @@
 
 	<entity name="InventoryTypeConfig" table="InventoryTypeConfig"
 		local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="configIndex" type="long" primary="true" db-name="configIndex" />
 		<column name="inventorySalesConfigName" type="String" db-name="inventorySalesConfigName" />
 		<column name="description" type="String" db-name="description" />
@@ -450,7 +450,7 @@
         </finder>
 	</entity>
 	<entity name="InventoryDepletionThreshold" table="InventoryDepletionThreshold" local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="thresholdIndex" type="long" primary="true" db-name="thresholdIndex"></column>
 		<column name="inventoryTypeIndex" type="long" db-name="InventoryTypeIndex"></column>
 		<column name="affiliateIndex" type="long" db-name="affiliateIndex"></column>
@@ -470,7 +470,7 @@
         </finder>
 	</entity>
 	<entity name="StockTransferHistory" table="StockTransferHistory" local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="id" type="long" primary="true" db-name="id"></column>
 		<column name="stockTransferId" type="long" db-name="stockTransferId"></column>
 		<column name="status" type="int" db-name="status"></column>
@@ -488,7 +488,7 @@
 	<!-- Affiliate Wise Inventory Price -->
 	<entity name="StockTransferPolicy" table="stockTransferPolicy"
 		local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="policyIndex" type="long" primary="true"  db-name="policyIndex" />
 		<column name="affiliateIndex" type="long" db-name="affiliateIndex" />
 		<column name="description" type="String" db-name="description" />
@@ -513,7 +513,7 @@
 	<!-- Affiliate Wise Inventory Price -->
 	<entity name="StockTransferPolicyDetail" table="stockTransferPolicyDetail"
 		local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="policyDetailIndex" type="long" primary="true"  db-name="policyDetailIndex" />
 		<column name="policyIndex" type="long" db-name="policyIndex" />
 		<column name="taxTypeIndex" type="long" db-name="taxTypeIndex" />
@@ -536,7 +536,7 @@
         </finder>
 	</entity>
 	<entity name="AirtimeTransaction" table="airtimeTransaction" local-service="true" cache-enabled="true">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="airtimeTransactionIndex" type="long" primary="true" db-name="airtimeTransactionIndex"></column>
 		<column name="historyIndex" type="long" db-name="historyIndex"></column>
 		<column name="afiliateIndex" type="long" db-name="afiliateIndex"></column>
@@ -578,7 +578,7 @@
         </finder>
 	</entity>
 	<entity name="InventoryRepositoryHistory" table="inventoryRepositoryHistory" local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="inventoryRepositoryHistoryIndex" type="long" primary="true" db-name="inventoryRepositoryHistoryIndex"/> 
 		<column name="inventoryRepositoryIndex" type="long" db-name="inventoryRepositoryIndex"/>
 		<column name="quarantinePeriod" type="int" db-name="QuarantinePeriod" />
@@ -614,7 +614,7 @@
         </finder>
 	</entity>
 	<entity name="AirtimeReversals" table="airtimereversals" local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="airtimeReversalIndex" type="long" primary="true"  db-name="AIRTIMEREVERSALINDEX" />
 		<column name="salesOrderIndex" type="long" db-name="SALESORDERINDEX" />
 		<column name="dispatchOrderDetailIndex" type="long" db-name="DISPATCHORDERDETAILINDEX" />
@@ -644,7 +644,7 @@
   <!-- CustomQuery -->
 	<entity name="CustomQuery" table="QustomQuery"
 		local-service="true" remote-service="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="queryId" type="long" primary="true" />
 		<!-- Add finder for companyId -->
         <finder name="CompanyId" return-type="Collection">
