@@ -529,7 +529,7 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
                 if (inputMap.containsKey(inputEntry.getKey()))
                 {
                     TableData columnData = inputEntry.getValue();
-                    if (columnData == null)
+                    if (columnData == null )
                     {
                         continue;
                     }
@@ -559,10 +559,14 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
                             {
                                 logger_.error("Database Type: " + DBManagerUtil.getDB().getDBType().getName() + " Not Supported");
                             }
+                            if(StringUtils.isEmpty(actualValue))
+                            {
+                                continue;
+                            }
                             whereClause.append(" AND ").append(columnName.replace("[d]", "")).append(" ")
                                     .append(AjaxHelper.getSQLOperator(columnCondition)).append(dateFunction);
                             filterParametersList.add(new SimpleDateFormat(AjaxHelper.DATABASE_DATE_FORMAT)
-                            .format(DateParserHelper.getInstance().parseDate(actualValue, columnCondition, inputEntry.getKey())));
+                                        .format(DateParserHelper.getInstance().parseDate(actualValue, columnCondition, inputEntry.getKey())));
                         }
                         else if (columnName.contains(IPSTRING))
                         {
