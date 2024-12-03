@@ -5,21 +5,32 @@
 	<namespace>subscriber</namespace>
 	<entity name="CustomerViewTab" table="customerviewtabs"
 		local-service="true" cache-enabled="true">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="tabIndex" type="long" primary="true" db-name="tabIndex" />
 		<column name="tabName" type="String" db-name="tabName" />
 		<column name="portletId" type="String" db-name="portletId" />
 		<column name="cmd" type="String" db-name="cmd" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<entity name="CustomerViewHistoryTab" table="customerviewhistorytabs"
 		local-service="true" cache-enabled="true">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="tabIndex" type="long" primary="true" db-name="tabIndex" />
 		<column name="tabName" type="String" db-name="tabName" />
 		<column name="portletId" type="String" db-name="portletId" />
 		<column name="cmd" type="String" db-name="cmd" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<!-- Subscriber-Management -->
 	<entity name="UserDocuments" table="userdocuments"
 		local-service="true" cache-enabled="false">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="documentIndex" type="long" primary="true"
 			db-name="DocumentIndex" />
 		<column name="document" type="String" db-name="Document" />
@@ -40,11 +51,17 @@
 		<finder return-type="UserDocuments" name="SubscriberDocument" >
 			<finder-column name="subscriberIndex" />
 			<finder-column name="document" />
+			<finder-column name="companyId" />
 		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 
 	<entity name="SubscriberDetail" table="userdetails"
 		local-service="true" cache-enabled="false">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="userIndex" type="long" primary="true" db-name="UserIndex" />
 		<column name="firstName" type="String" db-name="Firstname" />
 		<column name="middleName" type="String" db-name="MiddleName" />
@@ -149,19 +166,27 @@
 		<column name="userSubCategory" type="String" db-name="UserSubCategory" />
 		<finder return-type="SubscriberDetail" name="Mobile">
 			<finder-column name="mobile" />
+			<finder-column name="companyId" />
 		</finder>
 		<finder return-type="SubscriberDetail" name="Email">
 			<finder-column name="email" />
+			<finder-column name="companyId" />
 		</finder>
 		<finder return-type="Collection" name="AffiliateIndex">
 			<finder-column name="affiliateIndex" />
 		</finder>
 		<finder return-type="Collection" name="ChlidSubscribers">
 			<finder-column name="mbrUserIndex" />
+			<finder-column name="companyId" />
 		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<entity name="Subscriber" table="users" local-service="true"
 		cache-enabled="false">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="subscriberIndex" type="long" primary="true" db-name="UserIndex" />
 		<column name="subscriberId" type="String" db-name="UserId" />
 		<column name="location" type="String" db-name="Location" />
@@ -240,19 +265,28 @@
 		
 		<finder return-type="Subscriber" name="subscriberId">
 			<finder-column name="subscriberId" />
+			<finder-column name="companyId" />
 		</finder>
 		<finder return-type="Subscriber" name="SubscriberAssociatedWithToken">
 			<finder-column name="deviceToken" />
+			<finder-column name="companyId" />
 		</finder>
 		<finder name="SubscriberAssociatedWithPlan" return-type="Collection">
 			<finder-column name="PIndex" />
+			<finder-column name="companyId" />
 		</finder>
 		<finder name="ActiveSubscriber" return-type="Collection">
 			<finder-column name="userActive" />
+			<finder-column name="companyId" />
 		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<entity name="ServicesTransactions" table="servicestransactions"
 		local-service="true" cache-enabled="false">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="serviceTransactionIndex" type="long" primary="true" db-name="ServiceTransactionIndex" />
 		<column name="serviceIndex" type="int" db-name="ServiceIndex" />
 		<column name="userIndex" type="long" db-name="userIndex" />
@@ -321,6 +355,7 @@
 			<finder-column name="serviceOptionIndex" />
 			<finder-column name="state" />
 			<finder-column name="endDate" />
+			<finder-column name="companyId" />
 		</finder>
 		<finder return-type="ServicesTransactions" name="AutrenewdServiceTransaction">
 			<finder-column name="userIndex" />
@@ -328,71 +363,90 @@
 			<finder-column name="serviceIndex" />
 			<finder-column name="serviceOptionIndex" />
 			<finder-column name="state" />
+			<finder-column name="companyId" />
 		</finder>
 		<finder return-type="Collection" name="ActiveServicesTransactions">
 			<finder-column name="userIndex" />
 			<finder-column name="planIndex" />
 			<finder-column name="state" />
 			<finder-column name="endDate" comparator=">=" />
+			<finder-column name="companyId" />
 		</finder>
 		<finder return-type="Collection" name="ExpierServicesTransactions">
 			<finder-column name="userIndex" />
 			<finder-column name="planIndex" />
 			<finder-column name="endDate" comparator="&lt;" />
+			<finder-column name="companyId" />
 		</finder>
 		<finder return-type="Collection" name="ServicesTransactions">
 			<finder-column name="userIndex" />
 			<finder-column name="planIndex" />
 			<finder-column name="state" />
+			<finder-column name="companyId" />
 		</finder>
 		<finder return-type="Collection" name="ServicesTransactionsStateNotEqual">
 			<finder-column name="userIndex" />
 			<finder-column name="planIndex" />
 			<finder-column name="state" comparator="!=" />
+			<finder-column name="companyId" />
 		</finder>
 		<finder return-type="Collection" name="ServiceIndexAndUserIndexAndState">
 			<finder-column name="userIndex" />
 			<finder-column name="serviceIndex" />
 			<finder-column name="planIndex" />
 			<finder-column name="state" comparator="!=" />
+			<finder-column name="companyId" />
 		</finder>
 		<finder return-type="Collection" name="ServiceAndServiceOption">
 			<finder-column name="userIndex" />
 			<finder-column name="serviceIndex" />
 			<finder-column name="serviceOptionIndex" />
+			<finder-column name="companyId" />
 		</finder>
 		<finder return-type="Collection" name="ServiceTransactionFromServiceIndex">
 			<finder-column name="serviceIndex"></finder-column>
+			<finder-column name="companyId" />
 		</finder>
 		<finder return-type="Collection" name="ServiceTransactionFromServiceOptionIndex">
 			<finder-column name="serviceIndex"></finder-column>
 			<finder-column name="serviceOptionIndex"></finder-column>
+			<finder-column name="companyId" />
 		</finder>
 		<finder return-type="Collection" name="ByServiceOptionIndex">
 			<finder-column name="userIndex" />
 			<finder-column name="serviceOptionIndex"></finder-column>
 			<finder-column name="state" comparator="!=" />
+			<finder-column name="companyId" />
 		</finder>
 		<finder return-type="ServicesTransactions" name="SubscriberIndexAndServiceIndex">
 			<finder-column name="userIndex" />
 			<finder-column name="serviceIndex"/>
+			<finder-column name="companyId" />
 		</finder>
 		<finder return-type="Collection" name="SubscriberIndex">
 			<finder-column name="userIndex" />
+			<finder-column name="companyId" />
 		</finder>
 		<finder return-type="Collection" name="SubscriptionIdentifierIndex">
 			<finder-column name="subscriptionIdentifierIndex" />
 			<finder-column name="state" comparator="!=" />
+			<finder-column name="companyId" />
 		</finder>
 		<finder return-type="Collection" name="SubscriptionIdentifierIndexAndState">
 			<finder-column name="subscriptionIdentifierIndex" />
 			<finder-column name="state" comparator="=" />
+			<finder-column name="companyId" />
 		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 
 
 	<entity name="ServicesTransactionsUpdateHistory" table="servicestransupdatehistory"
 		local-service="true" cache-enabled="false">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="historyIndex" type="long" db-name="historyIndex"
 			primary="true" />
 		<column name="serviceTransactionIndex" type="Long"
@@ -452,21 +506,31 @@
 		<column name="LastModify" type="Date" db-name="LastModify" />
 		<column name="SubscriptionIndex" type="int" db-name="SubscriptionIndex" />
 		<column name="LasthistoryIndex" type="int" db-name="LasthistoryIndex" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<!-- Dunning -->
 	<entity name="DunningNotificationLogs" table="dunningnotificationlogs"
 		local-service="true" cache-enabled="false">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="notificationLogIndex" type="long" primary="true"
 			db-name="notificationLogIndex" />
 		<column name="userIndex" type="int" db-name="userIndex" />
 		<column name="hotLineStatus" type="int" db-name="hotLineStatus" />
 		<column name="timeStamp" type="Date" db-name="timeStamp" />
 		<column name="isAcknowledged" type="int" db-name="isAcknowledged" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 
 	<!-- Bank audit-trails -->
 	<entity name="UserBankLog" table="userbanklog" local-service="true"
 		cache-enabled="false" remote-service="true">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="userBanklogIndex" type="long" primary="true"
 			db-name="UserBanklogIndex" />
 		<column name="createDate" type="Date" db-name="CreateDate" />
@@ -477,9 +541,14 @@
 		<column name="bankTypeIndex" type="int" db-name="BankTypeIndex" />
 		<column name="transactionValue" type="double" db-name="TransactionValue" />
 		<column name="operationsEventIndex" type="double" db-name="OperationsEventIndex" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<entity name="UserPromotion" table="userPromotion"
 		local-service="true" cache-enabled="false">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="userPromotionIndex" type="long" primary="true"
 			db-name="UserPromotionIndex" />
 		<column name="userIndex" type="int" db-name="UserIndex" />
@@ -488,10 +557,15 @@
 			db-name="PromotionalOfferIndex" />
 		<column name="priority" type="int" db-name="Priority" />
 		<column name="purchased" type="int" db-name="Purchased" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<!-- Campaign-Management -->
 	<entity name="ManualPromotion" table="manualPromotion"
 		local-service="true" cache-enabled="false">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="manualPromotionIndex" type="long" primary="true"
 			db-name="ManualPromotionIndex" />
 		<column name="userIndex" type="int" db-name="UserIndex" />
@@ -499,6 +573,10 @@
 			db-name="PromotionalOfferIndex" />
 		<column name="offerGivenBy" type="int" db-name="OfferGivenBy" />
 		<column name="offerGivenDate" type="Date" db-name="OfferGivenDate" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 
 
@@ -506,6 +584,7 @@
 	<!--subscriber banks -->
 	<entity name="BankInstances" table="bankinstances" cache-enabled="false"
 		local-service="true">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="bankInstanceIndex" type="long" primary="true" />
 		<column name="subscriptionIndex" type="long" />
 		<column name="bankTypeIndex" type="long" db-name="BankTypeIndex" />
@@ -525,51 +604,62 @@
 		<column name="reservedUnits" type="Double" db-name="reservedUnits" />
 		<finder return-type="Collection" name="SubscriberBanks">
 			<finder-column name="crmSystemId" />
+			<finder-column name="companyId" />
 		</finder>
 		<finder return-type="Collection" name="SubscriberActiveBanks">
 			<finder-column name="crmSystemId" />
 			<finder-column name="validityDate" comparator=">=" />
+			<finder-column name="companyId" />
 		</finder>
 		<finder return-type="Collection" name="SubscriberExpiredBanks">
 			<finder-column name="crmSystemId" />
 			<finder-column name="validityDate" comparator="&lt;" />
+			<finder-column name="companyId" />
 		</finder>
 		<finder return-type="BankInstances" name="SubscriberBankOnBankTypeBase">
 			<finder-column name="crmSystemId" />
 			<finder-column name="bankTypeIndex" />
+			<finder-column name="companyId" />
 		</finder>
 		<finder return-type="BankInstances" name="BankWithTypeAndServiceTransactionIndex">
 			<finder-column name="crmSystemId" />
 			<finder-column name="bankTypeIndex" />
 			<finder-column name="associatedServices" />
+			<finder-column name="companyId" />
 		</finder>
 		<finder return-type="Collection" name="ServiceTransactionIndex">
 			<finder-column name="crmSystemId" />
 			<finder-column name="associatedServices" />
 			<finder-column name="subscriptionIdentifierIndex"/>
+			<finder-column name="companyId" />
 		</finder>
 		<finder return-type="Collection" name="SubscriberBankofNagetiveBalance">
 			<finder-column name="crmSystemId" />
 			<finder-column name="balance" comparator="&lt;" />
+			<finder-column name="companyId" />
 		</finder>
 		<finder return-type="Collection" name="WalletBalance">
 			<finder-column name="crmSystemId" />
 			<finder-column name="validityDate" comparator=">=" />
 			<finder-column name="bankTypeIndex" />
+			<finder-column name="companyId" />
 		</finder>
 		<finder return-type="Collection" name="SubscriptionIdentifierIndex">
 			<finder-column name="crmSystemId" />
 			<finder-column name="subscriptionIdentifierIndex" />
+			<finder-column name="companyId" />
 		</finder>
 		<finder return-type="Collection" name="SubscriptionIdentifierIndexAndValidity">
 			<finder-column name="crmSystemId" />
 			<finder-column name="subscriptionIdentifierIndex" />
 			<finder-column name="validityDate" comparator=">=" />
+			<finder-column name="companyId" />
 		</finder>
 		<finder return-type="BankInstances" name="BankTypeIndexAndSubscriptionIdentifierIndex">
 			<finder-column name="crmSystemId" />
 			<finder-column name="bankTypeIndex" />
 			<finder-column name="subscriptionIdentifierIndex"/>
+			<finder-column name="companyId" />
 		</finder>
 		<!-- // TODO: The implementation of this method should return a unique instance!-->
 		<finder return-type="Collection" name="BankTypeIndexAndSubscriptionIdentifierIndexAndValidity">
@@ -577,32 +667,46 @@
 			<finder-column name="bankTypeIndex" />
 			<finder-column name="subscriptionIdentifierIndex"/>
 			<finder-column name="validityDate" comparator=">=" />
+			<finder-column name="companyId" />
 		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	
 	<entity name="ServiceTransactionsBankMapping" table="serviceTransactionBankMapping"
 		local-service="true" cache-enabled="false">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="serviceTransactionBankIndex" type="long" primary="true" />
 		<column name="serviceTransactionIndex" type="Long" />
 		<column name="bankInstanceIndex" type="Long" />
 		
 		<finder return-type="Collection" name="ServiceTransactionIndex">
 			<finder-column name="serviceTransactionIndex" />
+			<finder-column name="companyId" />
 		</finder>
 		
 		<finder return-type="ServiceTransactionsBankMapping" name="BankInstanceIndex">
 			<finder-column name="bankInstanceIndex" />
+			<finder-column name="companyId" />
 		</finder>
 		
 		<finder return-type="ServiceTransactionsBankMapping" name="BankAndServiceIndex">
 			<finder-column name="bankInstanceIndex" />
 			<finder-column name="serviceTransactionIndex" />
+			<finder-column name="companyId" />
 		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 		
 	</entity>
 	
 	<entity name="CreditTransferHistory" table="creditTransferHistory"
 		local-service="true" cache-enabled="false">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="historyIndex" type="long" primary="true" />
 		<column name="sourceSubscriberIndex" type="Long" />
 		<column name="destSubscriberIndex" type="Long" />
@@ -615,9 +719,14 @@
 		<column name="comments" type="String" />
 		<column name="gifterSubscriptionIdentifier" type="String" />
 		<column name="gifteeSubscriptionIdentifier" type="String" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	
 	<entity name="RewardPointsStatement" table="rewardPointsStatement" local-service="true" cache-enabled="false">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="historyIndex" type="long" primary="true" />
 		<column name="subscriberIndex" type="Long" />
 		<column name="transactionValue" type="Long" />
@@ -629,9 +738,14 @@
 		<column name="performedBy" type="String" />
 		<column name="comments" type="String" />
 		<column name="paymentNumber" type="Long" db-name="PaymentNumber"></column>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	
 	<entity name="CreditLineStatement" table="creditLineStatements" local-service="true" cache-enabled="false">
+	  <column name="companyId" type="long" primary="true"/>
 	  <column name="statementIndex" type="long" db-name="StatementIndex" primary="true"/>
 	  <column name="bankInstanceIndex" type="Long" db-name="BankInstanceIndex"/>
 	  <column name="subscriberIndex" type="Long" db-name="SubscriberIndex"/>
@@ -645,10 +759,15 @@
 	  <column name="resetBy" type="String" db-name="ResetBy" />
 	  <column name="feeRecovered" type="boolean" db-name="feeRecovered" />
 	  <column name="chargeToRecover" type="double" db-name="ChargeToRecover" />
+	  <!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	
 	<entity name="BillingAllowancePromotion" table="BillingAllowancePromotion" 
 	 local-service="true" cache-enabled="false">
+	  <column name="companyId" type="long" primary="true"/>
 	  <column name="promotionIndex" type="long" db-name="PromotionIndex" primary="true"/>
 	  <column name="subscriberIndex" type="Long" db-name="SubscriberIndex"/>
 	  <column name="offerId" type="String" db-name="OfferId"/>
@@ -656,9 +775,14 @@
 	  <column name="promotionApplied" type="boolean" />
 	  <column name="promotionappliedDate" type="Date"/>
 	  <column name="retryCount" type="int"/>
+	  <!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	
 	<entity name="SubscriberRewardPoint" table="subscriberRewardPoints" local-service="true" cache-enabled="false">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="rewardPointIndex" type="long" primary="true" />
 		<column name="subscriberIndex" type="long" db-name="userIndex" />
 		<column name="earnedDate" type="Date" />
@@ -672,14 +796,21 @@
 	    	<finder-column name="subscriberIndex"/>
 		   <finder-column name="expiryDate" comparator=">="/>
 		   <finder-column name="rewardPoint" comparator=">"/>
+		   <finder-column name="companyId" />
 	    </finder>
 	    <finder return-type="Collection" name="SubscriberExpireRewardPoint">
 		   <finder-column name="expiryDate" comparator="&lt;"/>
 		    <finder-column name="expired" />
+		    <finder-column name="companyId" />
 	    </finder>
+	    <!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	
 	<entity name="FreezeRequests" table="freezeRequests" local-service="true" cache-enabled="false">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="freezeRequestIndex" type="long" primary="true" db-name="FreezeRequestIndex"/>
 		<column name="subscriberIndex" type="long" db-name="SubscriberIndex"/>
 		<column name="freezeRequestDate" type="Date" db-name="FreezeRequestDate"/>
@@ -694,13 +825,20 @@
 		<column name="responseMessage" type="String" db-name="ResponseMessage" />
 		<finder name="SubscriberRequests" return-type="Collection">
 			<finder-column name="subscriberIndex" />
+			<finder-column name="companyId" />
 		</finder>
 		<finder name="SubscriberActiveRequests" return-type="Collection">
 			<finder-column name="subscriberIndex" />
+			<finder-column name="companyId" />
 		</finder>
+	    <!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	
 	<entity name="SubscriberAccount" table="blogs" local-service="true" cache-enabled="false">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="accountIndex" type="long" primary="true" db-name="BlogIndex" />
 		<column name="subscriberIndex" type="long" db-name="CNF1" />
 		<column name="status" type="int" db-name="CNF2" />
@@ -730,8 +868,13 @@
 		<finder return-type="SubscriberAccount" name="SubscriberAccountBySubscriberIndex" >
 			<finder-column name="subscriberIndex" />
 		</finder>
+	    <!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<entity name="FinancialTransactions" table="financialTransactions" local-service="true" cache-enabled="true" remote-service="false">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="financialTransactionIndex" type="long" primary="true" db-name="financialTransactionIndex" />
 		<column name="createDate" type="Date" db-name="createDate" />
 		<column name="subscriberIndex" type="long" db-name="userIndex" />
@@ -760,8 +903,13 @@
 		<column name="customDate5" type="Date" db-name="customDate5" />
 		<column name="status" type="int" db-name="Status" />
 		<column name="lastUpdateDate" type="Date" db-name="LastUpdateDate" />
+	    <!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 		<entity name="BillTestTarget" table="billTestTarget" local-service="true" cache-enabled="false">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="billTestTargetIndex" type="long" primary="true" db-name="billTestTargetIndex"></column>
 		<column name="billTestTargetName" type="String" db-name="billTestTargetName"></column>
 		<column name="billTestTargetDescription" type="String" db-name="billTestTargetDescription"></column>
@@ -786,9 +934,15 @@
 		<column name="customDate5" type="Date" db-name="customDate5"></column>
 		<finder return-type="BillTestTarget" name="BillTestTargetByTargetName">
 			<finder-column name="billTestTargetName"></finder-column>
+			<finder-column name="companyId" />
 		</finder>
+	    <!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<entity name="BillTestUsers" table="billtestusers" local-service="true" cache-enabled="false">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="id" type="long" db-name="id" primary="true"></column>
 		<column name="billTestTargetIndex" type="long" db-name="billTestTargetIndex"></column>
 		<column name="userIndex" type="long" db-name="userIndex"></column>
@@ -814,8 +968,13 @@
 			<finder-column name="billTestTargetIndex"></finder-column>
 			<finder-column name="userIndex"></finder-column>
 		</finder>
+	    <!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<entity name="SubscriptionIdentifier" table="subscriptionIdentifier" local-service="true" cache-enabled="false">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="subscriptionIdentifierIndex" type="long" db-name="subscriptionIdentifierIndex" primary="true"/>
 		<column name="subscriberIndex" type="long" db-name="subscriberIndex"/>
 		<column name="identifierKey" type="String" db-name="identifierKey"/>
@@ -826,38 +985,51 @@
 			<finder-column name="identifierKey"/>
 			<finder-column name="identifierValue"/>
 			<finder-column name="subscriptionType"/>
+			<finder-column name="companyId" />
 		</finder>
 		<finder return-type="SubscriptionIdentifier" name="SubscriberAndIdentifier">
 			<finder-column name="subscriberIndex"/>
 			<finder-column name="identifierKey"/>
 			<finder-column name="identifierValue"/>
+			<finder-column name="companyId" />
 		</finder>
 		<finder return-type="Collection" name="SubscriberTypeAndIdentifier">
 			<finder-column name="subscriberIndex"/>
 			<finder-column name="identifierKey"/>
 			<finder-column name="subscriptionType"/>
+			<finder-column name="companyId" />
 		</finder>
 		<finder return-type="Collection" name="SubscriberIndexAndType">
 			<finder-column name="subscriberIndex"/>
 			<finder-column name="subscriptionType"/>
+			<finder-column name="companyId" />
 		</finder>
 		<finder return-type="Collection" name="SubscriberIndex">
 			<finder-column name="subscriberIndex"/>
+			<finder-column name="companyId" />
 		</finder>
 		<finder return-type="SubscriptionIdentifier" name="IdentifierKeyAndValue">
 			<finder-column name="identifierKey"/>
 			<finder-column name="identifierValue"/>
+			<finder-column name="companyId" />
 		</finder>
 		<finder return-type="Collection" name="SubscriberAndIdentifierKey">
 			<finder-column name="subscriberIndex"/>
 			<finder-column name="identifierKey"/>
+			<finder-column name="companyId" />
 		</finder>
 		<finder return-type="SubscriptionIdentifier" name="IdentifierValue">
 			<finder-column name="identifierValue"/>
+			<finder-column name="companyId" />
 		</finder>
+	    <!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	
 	<entity name="ServiceStatusHistory" table="ServiceStatusHistory" local-service="true" cache-enabled="true">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="serviceStatusHistoryIndex" type="long" primary="true" db-name="serviceStatusHistoryIndex"></column>
 		<column name="subscriberIndex" type="long" db-name="subscriberIndex"></column>
 		<column name="serviceTransactionIndex" type="long" db-name="serviceTransactionIndex"></column>
@@ -881,9 +1053,15 @@
 		<column name="customDate5" type="Date" db-name="customDate5"></column>
 		<finder name="getServiceStatusHistorybySubscriber" return-type="ServiceStatusHistory">
 			<finder-column name="subscriberIndex" />
+			<finder-column name="companyId" />
 		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<entity name="AirtimeTransferHistory" table="airtimeTransferHistory" local-service="true" cache-enabled="true">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="historyIndex" type="long" primary="true" db-name="historyIndex"></column>
 		<column name="transferFrom" type="String" db-name="transferFrom"></column>
 		<column name="transferTo" type="String" db-name="transferTo"></column>
@@ -917,9 +1095,14 @@
 		<finder name="sourceSubscriberIndex" return-type="airtimeTransferHistory">
 			<finder-column name="transferFrom" />
 		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	
 	<entity name="SubscriberOTPLog" table="SubscriberOTPLog" local-service="true" cache-enabled="false">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="logIndex" type="long" primary="true" db-name="logIndex"></column>
 		<column name="subscriberIndex" type="long" db-name="subscriberIndex"></column>
 		<column name="emailOrMobile" type="String" db-name="emailOrMobile"></column>
@@ -930,24 +1113,37 @@
 		<finder return-type="SubscriberOTPLog" name="EmailOrMobile">
 			<finder-column name="emailOrMobile"/>
 		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	
 	<entity name="SubscriberNotificationPreferences" table="userNotificationPreferences" local-service="true" cache-enabled="false">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="eventName" type="String" primary="true" db-name="eventName"></column>
 		<column name="subscriberIndex" type="long" primary="true" db-name="USERINDEX"></column>		
 		<finder return-type="SubscriberNotificationPreferences" name="EventNameAndSubscriberIndex">
 			<finder-column name="eventName"/>
 			<finder-column name="subscriberIndex"/>
+			<finder-column name="companyId" />
 		</finder>
 		<finder return-type="Collection" name="EventName">
-			<finder-column name="eventName"/>			
+			<finder-column name="eventName"/>
+			<finder-column name="companyId" />			
 		</finder>
 		<finder return-type="Collection" name="SubscriberIndex">			
 			<finder-column name="subscriberIndex"/>
+			<finder-column name="companyId" />
 		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	
 	<entity name="ChatbotLogs" table="chatbotlogs" local-service="true" cache-enabled="false">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="chatbotLogIndex" type="long" primary="true" db-name="chatbotlogindex"></column>
 		<column name="subscriberId" type="String" db-name="subscriberid"></column>
 		<column name="subscriberIndex" type="long" db-name="subscriberindex"></column>
@@ -957,13 +1153,20 @@
 		<column name="status" type="int" db-name="status"></column>
 		<finder return-type="Collection" name="SubscriberId">
 			<finder-column name="subscriberId"/>
+			<finder-column name="companyId" />
 		</finder>
 		<finder return-type="Collection" name="SubscriberIndex">
 			<finder-column name="subscriberIndex"/>
+			<finder-column name="companyId" />
 		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	
 	<entity name="SubscriberHierarchy" table="userhierarchy" local-service="true" cache-enabled="false">
+        <column name="companyId" type="long" primary="true"/>
         <column name="subscriberIndex" type="long" primary="true" db-name="subscriberindex"></column>
         <column name="subscriberId" type="String" db-name="subscriberid"></column>
         <column name="subscriberName" type="String" db-name="subscribername"></column>
@@ -974,26 +1177,40 @@
         <column name="level" type="int" db-name="level"></column>
         <finder return-type="SubscriberHierarchy" name="SubscriberId">
           <finder-column name="subscriberId"/>
+          <finder-column name="companyId" />
         </finder>
         <finder return-type="SubscriberHierarchy" name="SubscriberIndex">
           <finder-column name="subscriberIndex"/>
+          <finder-column name="companyId" />
         </finder>
         <finder return-type="Collection" name="ParentSubscriberIndex">
 			<finder-column name="parentSubscriberIndex"/>
+			<finder-column name="companyId" />
 		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
     </entity>
     
     <entity name="PasswordHistory" table="passwordhistory" local-service="true" cache-enabled="false">
+        <column name="companyId" type="long" primary="true"/>
         <column name="passwordHistoryIndex" type="long" primary="true" db-name="passwordHistoryIndex"></column>
         <column name="subscriberIndex" type="long" db-name="subscriberIndex"></column>
         <column name="password" type="String" db-name="password"></column>
         <column name="updatedTimeStamp" type="Date" db-name="updatedTimeStamp"></column>
         <finder return-type="Collection" name="SubscriberIndex">
           <finder-column name="subscriberIndex"/>
+          <finder-column name="companyId" />
+        </finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
         </finder>
     </entity>
 	
 	<entity name="RecurringGiftTransfer" table="recurringgifttransfer" local-service="true" cache-enabled="false">
+        <column name="companyId" type="long" primary="true"/>
         <column name="recurringGiftTransferIndex" type="long" primary="true" db-name="recurringGiftTransferIndex"></column>
         <column name="gifterSubscriptionIdentifier" type="String"  db-name="GifterSubscriptionIdentifier"></column>
 		<column name="gifterSubscriberIndex" type="long"  db-name="gifterSubscriberIndex"></column>
@@ -1009,29 +1226,44 @@
 		<column name="comments" type="String" db-name="comments"></column>
 		<finder return-type="Collection" name="RecurringGiftTransferByGifterSubscriptionIdentifier">
           <finder-column name="gifterSubscriptionIdentifier"/>
+          <finder-column name="companyId" />
         </finder>
 		<finder return-type="Collection" name="RecurringGiftTransferByGifteeSubscriptionIdentifier">
           <finder-column name="gifteeSubscriptionIdentifier"/>
+          <finder-column name="companyId" />
         </finder>
 		<finder return-type="Collection" name="RecurringGiftTransferByGifterSubscriberIndex">
           <finder-column name="gifterSubscriberIndex"/>
+          <finder-column name="companyId" />
         </finder>
 		<finder return-type="Collection" name="RecurringGiftTransferByGifteeSubscriberIndex">
           <finder-column name="gifteeSubscriberIndex"/>
+          <finder-column name="companyId" />
+        </finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
         </finder>
     </entity>
 	
     <entity name="PinHistory" table="pinhistory" local-service="true" cache-enabled="false">
+        <column name="companyId" type="long" primary="true"/>
         <column name="pinHistoryIndex" type="long" primary="true" db-name="pinhistoryindex"></column>
         <column name="subscriberIndex" type="long" db-name="subscriberindex"></column>
         <column name="pin" type="String" db-name="pin"></column>
         <column name="updatedTimeStamp" type="Date" db-name="updatedtimestamp"></column>
         <finder return-type="Collection" name="SubscriberIndex">
           <finder-column name="subscriberIndex"/>
+          <finder-column name="companyId" />
+        </finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
         </finder>
     </entity>
     
    <entity name="SubscriberRewardPointHistory" table="subscriberrewardpointhistory" local-service="true" cache-enabled="false">
+        <column name="companyId" type="long" primary="true"/>
         <column name="rewardPointHistoryIndex" type="long" primary="true" db-name="rewardpointhistoryindex"></column>
         <column name="userIndex" type="long" db-name="userindex"></column>
         <column name="serviceOptionIndex" type="long" db-name="serviceoptionindex"></column>
@@ -1040,10 +1272,16 @@
         <column name="rewardPoints" type="Long" db-name="rewardpoints"></column>
         <finder return-type="Collection" name="ServiceOptionIndex">
           <finder-column name="serviceOptionIndex"/>
+          <finder-column name="companyId" />
+        </finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
         </finder>
     </entity>
   
   <entity name="RefillHistoryLog" table="refillhistorylog" local-service="true" cache-enabled="false">
+        <column name="companyId" type="long" primary="true"/>
         <column name="refillhistoryindex" type="long" primary="true" db-name="refillhistoryindex"></column>
         <column name="pcofferid" type="String" db-name="pcofferid"></column>
         <column name="offercost" type="Double" db-name="offercost"></column>
@@ -1057,18 +1295,28 @@
         <column name="performedby" type="String" db-name="performedby"></column>
         <column name="sources" type="String" db-name="sources"></column>
         <column name="remark" type="String" db-name="remark"></column>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
     </entity>
     
     <entity name="RefillHistoryAllowance" table="refillhistoryallowance" local-service="true" cache-enabled="false">
+        <column name="companyId" type="long" primary="true"/>
         <column name="refillhistoryallowanceindex" type="long" primary="true" db-name="refillhistoryallowanceindex"></column>
         <column name="refillhistoryindex" type="long" db-name="refillhistoryindex"></column>
         <column name="allowances" type="String" db-name="allowances"></column>
         <column name="validity" type="Date" db-name="validity"></column>
         <column name="banktypeindex" type="Long" db-name="banktypeindex"></column>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
     </entity>
   
   	<entity name="CustomerPasswordPolicy" table="customerpasswordpolicy"
 		local-service="true" cache-enabled="true" remote-service="false">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="policyIndex" type="long" primary="true" db-name="policyindex" />
 		<column name="pattern" type="String" db-name="pattern" />
 		<column name="uniquePasswordCount" type="int" db-name="uniquepasswordcount" />
@@ -1081,9 +1329,14 @@
 		<column name="notificationEnabled" type="boolean" db-name="notificationenabled" />
 		<column name="notificationPeriod" type="int" db-name="notificationperiod" />
 		<column name="notificationPeriodUnit" type="int" db-name="notificationperiodunit" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	
 	<entity name="SMDPRequestLogs" table="smdprequestlogs" local-service="true" cache-enabled="false">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="smdpRequestLogIndex" type="long" primary="true" db-name="smdpRequestLogIndex"></column>
 		<column name="subscriberId" type="String" db-name="subscriberid"></column>
 		<column name="subscriberIndex" type="long" db-name="subscriberindex"></column>
@@ -1098,19 +1351,28 @@
 		<finder return-type="Collection" name="SMDPSubscriberLogs">
 			<finder-column name="subscriberId"/>
 			<finder-column name="apiName"/>
+			<finder-column name="companyId" />
 		</finder>
 		<finder return-type="SMDPRequestLogs" name="transactionId">
 			<finder-column name="transactionId"/>
+			<finder-column name="companyId" />
 		</finder>
 		<finder return-type="Collection" name="SubscriberId">
 			<finder-column name="subscriberId"/>
+			<finder-column name="companyId" />
 		</finder>
 		<finder return-type="Collection" name="SubscriberIndex">
 			<finder-column name="subscriberIndex"/>
+			<finder-column name="companyId" />
 		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	
 	<entity name="QrCode" table="qrcode" local-service="true" cache-enabled="false">
+    	<column name="companyId" type="long" primary="true"/>
     	<column name="qrCodeIndex" type="long" primary="true" db-name="QrCodeIndex"></column>
         <column name="generateDate" type="Date" db-name="GenerateDate"></column>
         <column name="expiryDate" type="Date" db-name="ExpiryDate"></column>
@@ -1122,10 +1384,16 @@
         <column name="entityIndex" type="Long" db-name="EntityIndex"></column>
         <finder return-type="QrCode" name="SubscriberIndex">
         	<finder-column name="subscriberIndex"/>
+        	<finder-column name="companyId" />
+        </finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
         </finder>
     </entity>
     
     <entity name="QrCodeHistory" table="qrcodehistory" local-service="true" cache-enabled="false">
+    	<column name="companyId" type="long" primary="true"/>
     	<column name="qrCodeHistoryIndex" type="long" primary="true" db-name="QrCodeHistoryIndex"></column>
     	<column name="historyDate" type="Date" db-name="HistoryDate"></column>
     	<column name="qrCodeIndex" type="long" db-name="QrCodeIndex"></column>
@@ -1139,17 +1407,28 @@
         <column name="entityIndex" type="Long" db-name="EntityIndex"></column>
         <finder return-type="Collection" name="SubscriberIndex">
         	<finder-column name="subscriberIndex"/>
+        	<finder-column name="companyId" />
+        </finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
         </finder>
     </entity>
 	
 	<!-- CustomQuery -->
 	<entity name="CustomQuery" table="QustomQuery"
 		local-service="true" remote-service="false">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="queryId" type="long" primary="true" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	
 	
     <entity name="SwitchProductConfigEOP" table="switchproductconfigeop" local-service="true" cache-enabled="false">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="planChangeRequestIndex" type="long" primary="true" db-name="PlanChangeRequestIndex" />
 		<column name="userIndex" type="long" db-name="UserIndex" />
 		<column name="planIndex" type="long" db-name="PlanIndex" />
@@ -1158,20 +1437,29 @@
 		<column name="operationType" type="String" db-name="OperationType" />
 		<finder name="UserIndex" return-type="Collection">
 			<finder-column name="userIndex" />
+			<finder-column name="companyId" />
 		</finder>
 		<finder name="EffectiveDate" return-type="Collection">
 			<finder-column name="effectiveDate" />
+			<finder-column name="companyId" />
 		</finder>
 		<finder name="PlanIndex" return-type="Collection">
 			<finder-column name="planIndex" />
+			<finder-column name="companyId" />
 		</finder>
 		<finder name="UserIndexAndOperationType" return-type="Collection">
 			<finder-column name="userIndex" />
 			<finder-column name="operationType" />
+			<finder-column name="companyId" />
 		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	
 	<entity name="SwitchProductConfigEOPDetails" table="switchproductconfigeopdetails" local-service="true" cache-enabled="false">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="planChangeDetailsIndex" type="long" primary="true" db-name="PlanChangeDetailsIndex" />
 		<column name="planChangeRequestIndex" type="long" db-name="PlanChangeRequestIndex" />
 		<column name="serviceTransactionIndex" type="long" db-name="ServiceTransactionIndex" />
@@ -1235,29 +1523,40 @@
 		<column name="commandState" type="int" db-name="CommandState" />
 		<finder name="PlanChangeRequest" return-type="Collection">
 			<finder-column name="planChangeRequestIndex" />
+			<finder-column name="companyId" />
 		</finder>
 		<finder name="PlanChangeRequestIndexAndServiceTransactionIndex" return-type="SwitchProductConfigEOPDetails">
 			<finder-column name="planChangeRequestIndex" />
 			<finder-column name="serviceTransactionIndex" />
+			<finder-column name="companyId" />
 		</finder>
 		<finder name="ServiceTransactionIndex" return-type="SwitchProductConfigEOPDetails">
 			<finder-column name="serviceTransactionIndex" />
+			<finder-column name="companyId" />
 		</finder>
 		<finder name="UserIndex" return-type="Collection">
 			<finder-column name="userIndex" />
+			<finder-column name="companyId" />
 		</finder>
 		<finder name="UserIndexAndCommandState" return-type="Collection">
 			<finder-column name="userIndex" />
 			<finder-column name="commandState" />
+			<finder-column name="companyId" />
 		</finder>
 		<finder name="UserIndexAndServiceTransactionIndex" return-type="Collection">
 			<finder-column name="userIndex" />
 			<finder-column name="serviceTransactionIndex" />
+			<finder-column name="companyId" />
 		</finder>
 		<finder name="SubscriptionIdentifierIndexAndState" return-type="Collection">
 			<finder-column name="subscriptionIdentifierIndex" />
 			<finder-column name="state" comparator="!=" />
+			<finder-column name="companyId" />
 		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	
 </service-builder>
