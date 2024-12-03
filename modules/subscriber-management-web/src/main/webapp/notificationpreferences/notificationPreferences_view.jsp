@@ -36,10 +36,7 @@
 						 checkALLSlider += '<div class="slider round"></div></label>';
 						 parentEle.html(checkALLSlider);         
 				         validateSelectAll('<%=eventType%>');
-				         
-				         setTimeout(function() {
-				             $('.chkbx-width').removeClass('sorting_asc');
-				         }, 500);
+
 					});	
 					function validateSelectAll(eventType)
 					{
@@ -145,7 +142,7 @@
 					queryId="<%=queryToProcess%>"
 					pushVariables="<%=pushVariables%>"
 					languageKeyPrefix="UserNotificationPreferences"
-					hiddenColumnsIndex="1,3,4" addVisible="false"  deleteVisible="false">
+					hiddenColumnsIndex="1,3,4" addVisible="false"  deleteVisible="false" aaSorting="[]">
 					<searchColumnCriterias columnName="table.event.displayName">
 					 eq=Is,like=Contains
 					</searchColumnCriterias>
