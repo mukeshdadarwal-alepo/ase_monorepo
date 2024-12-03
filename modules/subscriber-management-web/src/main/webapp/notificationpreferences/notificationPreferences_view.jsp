@@ -36,7 +36,6 @@
 						 checkALLSlider += '<div class="slider round"></div></label>';
 						 parentEle.html(checkALLSlider);         
 				         validateSelectAll('<%=eventType%>');
-
 					});	
 					function validateSelectAll(eventType)
 					{
