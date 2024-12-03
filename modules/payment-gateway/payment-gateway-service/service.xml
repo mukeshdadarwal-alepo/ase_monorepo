@@ -5,6 +5,7 @@
 	<namespace>paymentgateway</namespace>
 	<entity name="PaymentGatewayConfig" table="PaymentGatewayConfig"
 		local-service="true" cache-enabled="false" remote-service="false">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="gatewayIndex" type="long" primary="true" db-name="gatewayIndex" />
 		<column name="gatewayName" type="String" db-name="gatewayName" />
 		<column name="gatewayURL" type="String" db-name="gatewayURL" />
@@ -62,10 +63,16 @@
 		<column name="secretkey" type="String" db-name="Secretkey"/>
 		<finder name="Name" return-type="PaymentGatewayConfig" unique="true">
 			<finder-column name="gatewayName" />
+			<finder-column name="companyId" />
 		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<entity name="PaymentGatewayParameters" table="PaymentGatewayParameters"
 		local-service="true" cache-enabled="false" remote-service="false">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="parameterIndex" type="long" primary="true" db-name="parameterIndex" />
 		<column name="gatewayIndex" type="long" db-name="gatewayIndex" />
 		<column name="parameterName" type="String" db-name="parameterName" />
@@ -73,10 +80,16 @@
 		<column name="requestParam" type="boolean" db-name="requestParam" />
 		<finder name="fetchByGatewayIndex" return-type="Collection">
 			<finder-column name="gatewayIndex" />
+			<finder-column name="companyId" />
 		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<entity name="WebPaymentLogs" table="WebPaymentLogs"
 		local-service="true" cache-enabled="false" remote-service="false">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="paymentLogIndex" type="long" primary="true" db-name="paymentLogIndex" />
 		<column name="version" type="long" />
 		<column name="gatewayIndex" type="long" db-name="gatewayIndex" />
@@ -95,32 +108,53 @@
 		<column name="userIpAddress" type="String" db-name="userIpAddress" />
 		<column name="transactionFee" type="float" db-name="Transactionfee"></column>
 		<column name="invoiceNumber" type="String" db-name="InvoiceNumber"></column>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<entity name="WebPaymentRequestParams" table="WebPaymentRequestParams"
 		local-service="true" cache-enabled="false" remote-service="false">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="paymentLogIndex" type="long" db-name="paymentLogIndex" />
 		<column name="parameterIndex" type="long" primary="true" db-name="parameterIndex" />
 		<column name="parameterName" type="String" db-name="parameterName" />
 		<column name="parameterValue" type="String" db-name="parameterValue" />
 		<finder name="fetchByPaymentLogIndex" return-type="Collection">
 			<finder-column name="paymentLogIndex" />
+			<finder-column name="companyId" />
 		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<entity name="WebPaymentResponseParams" table="WebPaymentResponseParams"
 		local-service="true" cache-enabled="false" remote-service="false">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="paymentLogIndex" type="long" db-name="paymentLogIndex" />
 		<column name="parameterIndex" type="long" primary="true" db-name="parameterIndex" />
 		<column name="parameterName" type="String" db-name="parameterName" />
 		<column name="parameterValue" type="String" db-name="parameterValue" />
 		<finder name="fetchByPaymentLogIndex" return-type="Collection">
 			<finder-column name="paymentLogIndex" />
+			<finder-column name="companyId" />
 		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<entity name="WebPaymentRetryResponse" table="WebPaymentRetryResponse"
 		local-service="true" cache-enabled="false" remote-service="false">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="responseLogIndex" type="long" primary="true" db-name="responseLogIndex" />
 		<column name="paymentLogIndex" type="long" db-name="paymentLogIndex" />
 		<column name="responseString" type="String" db-name="responseString" />
 		<column name="processingDate" type="Date" db-name="processingDate" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 </service-builder>
