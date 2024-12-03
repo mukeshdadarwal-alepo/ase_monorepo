@@ -5,7 +5,7 @@
 	<namespace>subscriber</namespace>
 	<entity name="CustomerViewTab" table="customerviewtabs"
 		local-service="true" cache-enabled="true">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="tabIndex" type="long" primary="true" db-name="tabIndex" />
 		<column name="tabName" type="String" db-name="tabName" />
 		<column name="portletId" type="String" db-name="portletId" />
@@ -17,7 +17,7 @@
 	</entity>
 	<entity name="CustomerViewHistoryTab" table="customerviewhistorytabs"
 		local-service="true" cache-enabled="true">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="tabIndex" type="long" primary="true" db-name="tabIndex" />
 		<column name="tabName" type="String" db-name="tabName" />
 		<column name="portletId" type="String" db-name="portletId" />
@@ -30,7 +30,7 @@
 	<!-- Subscriber-Management -->
 	<entity name="UserDocuments" table="userdocuments"
 		local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="documentIndex" type="long" primary="true"
 			db-name="DocumentIndex" />
 		<column name="document" type="String" db-name="Document" />
@@ -61,7 +61,7 @@
 
 	<entity name="SubscriberDetail" table="userdetails"
 		local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="userIndex" type="long" primary="true" db-name="UserIndex" />
 		<column name="firstName" type="String" db-name="Firstname" />
 		<column name="middleName" type="String" db-name="MiddleName" />
@@ -186,7 +186,7 @@
 	</entity>
 	<entity name="Subscriber" table="users" local-service="true"
 		cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="subscriberIndex" type="long" primary="true" db-name="UserIndex" />
 		<column name="subscriberId" type="String" db-name="UserId" />
 		<column name="location" type="String" db-name="Location" />
@@ -286,7 +286,7 @@
 	</entity>
 	<entity name="ServicesTransactions" table="servicestransactions"
 		local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="serviceTransactionIndex" type="long" primary="true" db-name="ServiceTransactionIndex" />
 		<column name="serviceIndex" type="int" db-name="ServiceIndex" />
 		<column name="userIndex" type="long" db-name="userIndex" />
@@ -446,7 +446,7 @@
 
 	<entity name="ServicesTransactionsUpdateHistory" table="servicestransupdatehistory"
 		local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="historyIndex" type="long" db-name="historyIndex"
 			primary="true" />
 		<column name="serviceTransactionIndex" type="Long"
@@ -514,7 +514,7 @@
 	<!-- Dunning -->
 	<entity name="DunningNotificationLogs" table="dunningnotificationlogs"
 		local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="notificationLogIndex" type="long" primary="true"
 			db-name="notificationLogIndex" />
 		<column name="userIndex" type="int" db-name="userIndex" />
@@ -530,7 +530,7 @@
 	<!-- Bank audit-trails -->
 	<entity name="UserBankLog" table="userbanklog" local-service="true"
 		cache-enabled="false" remote-service="true">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="userBanklogIndex" type="long" primary="true"
 			db-name="UserBanklogIndex" />
 		<column name="createDate" type="Date" db-name="CreateDate" />
@@ -548,7 +548,7 @@
 	</entity>
 	<entity name="UserPromotion" table="userPromotion"
 		local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="userPromotionIndex" type="long" primary="true"
 			db-name="UserPromotionIndex" />
 		<column name="userIndex" type="int" db-name="UserIndex" />
@@ -565,7 +565,7 @@
 	<!-- Campaign-Management -->
 	<entity name="ManualPromotion" table="manualPromotion"
 		local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="manualPromotionIndex" type="long" primary="true"
 			db-name="ManualPromotionIndex" />
 		<column name="userIndex" type="int" db-name="UserIndex" />
@@ -584,7 +584,7 @@
 	<!--subscriber banks -->
 	<entity name="BankInstances" table="bankinstances" cache-enabled="false"
 		local-service="true">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="bankInstanceIndex" type="long" primary="true" />
 		<column name="subscriptionIndex" type="long" />
 		<column name="bankTypeIndex" type="long" db-name="BankTypeIndex" />
@@ -677,7 +677,7 @@
 	
 	<entity name="ServiceTransactionsBankMapping" table="serviceTransactionBankMapping"
 		local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="serviceTransactionBankIndex" type="long" primary="true" />
 		<column name="serviceTransactionIndex" type="Long" />
 		<column name="bankInstanceIndex" type="Long" />
@@ -706,7 +706,7 @@
 	
 	<entity name="CreditTransferHistory" table="creditTransferHistory"
 		local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="historyIndex" type="long" primary="true" />
 		<column name="sourceSubscriberIndex" type="Long" />
 		<column name="destSubscriberIndex" type="Long" />
@@ -726,7 +726,7 @@
 	</entity>
 	
 	<entity name="RewardPointsStatement" table="rewardPointsStatement" local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="historyIndex" type="long" primary="true" />
 		<column name="subscriberIndex" type="Long" />
 		<column name="transactionValue" type="Long" />
@@ -745,7 +745,7 @@
 	</entity>
 	
 	<entity name="CreditLineStatement" table="creditLineStatements" local-service="true" cache-enabled="false">
-	  <column name="companyId" type="long" primary="true"/>
+	  <column name="companyId" type="long"/>
 	  <column name="statementIndex" type="long" db-name="StatementIndex" primary="true"/>
 	  <column name="bankInstanceIndex" type="Long" db-name="BankInstanceIndex"/>
 	  <column name="subscriberIndex" type="Long" db-name="SubscriberIndex"/>
@@ -767,7 +767,7 @@
 	
 	<entity name="BillingAllowancePromotion" table="BillingAllowancePromotion" 
 	 local-service="true" cache-enabled="false">
-	  <column name="companyId" type="long" primary="true"/>
+	  <column name="companyId" type="long"/>
 	  <column name="promotionIndex" type="long" db-name="PromotionIndex" primary="true"/>
 	  <column name="subscriberIndex" type="Long" db-name="SubscriberIndex"/>
 	  <column name="offerId" type="String" db-name="OfferId"/>
@@ -782,7 +782,7 @@
 	</entity>
 	
 	<entity name="SubscriberRewardPoint" table="subscriberRewardPoints" local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="rewardPointIndex" type="long" primary="true" />
 		<column name="subscriberIndex" type="long" db-name="userIndex" />
 		<column name="earnedDate" type="Date" />
@@ -810,7 +810,7 @@
 	</entity>
 	
 	<entity name="FreezeRequests" table="freezeRequests" local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="freezeRequestIndex" type="long" primary="true" db-name="FreezeRequestIndex"/>
 		<column name="subscriberIndex" type="long" db-name="SubscriberIndex"/>
 		<column name="freezeRequestDate" type="Date" db-name="FreezeRequestDate"/>
@@ -838,7 +838,7 @@
 	</entity>
 	
 	<entity name="SubscriberAccount" table="blogs" local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="accountIndex" type="long" primary="true" db-name="BlogIndex" />
 		<column name="subscriberIndex" type="long" db-name="CNF1" />
 		<column name="status" type="int" db-name="CNF2" />
@@ -874,7 +874,7 @@
         </finder>
 	</entity>
 	<entity name="FinancialTransactions" table="financialTransactions" local-service="true" cache-enabled="true" remote-service="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="financialTransactionIndex" type="long" primary="true" db-name="financialTransactionIndex" />
 		<column name="createDate" type="Date" db-name="createDate" />
 		<column name="subscriberIndex" type="long" db-name="userIndex" />
@@ -909,7 +909,7 @@
         </finder>
 	</entity>
 		<entity name="BillTestTarget" table="billTestTarget" local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="billTestTargetIndex" type="long" primary="true" db-name="billTestTargetIndex"></column>
 		<column name="billTestTargetName" type="String" db-name="billTestTargetName"></column>
 		<column name="billTestTargetDescription" type="String" db-name="billTestTargetDescription"></column>
@@ -942,7 +942,7 @@
         </finder>
 	</entity>
 	<entity name="BillTestUsers" table="billtestusers" local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="id" type="long" db-name="id" primary="true"></column>
 		<column name="billTestTargetIndex" type="long" db-name="billTestTargetIndex"></column>
 		<column name="userIndex" type="long" db-name="userIndex"></column>
@@ -974,7 +974,7 @@
         </finder>
 	</entity>
 	<entity name="SubscriptionIdentifier" table="subscriptionIdentifier" local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="subscriptionIdentifierIndex" type="long" db-name="subscriptionIdentifierIndex" primary="true"/>
 		<column name="subscriberIndex" type="long" db-name="subscriberIndex"/>
 		<column name="identifierKey" type="String" db-name="identifierKey"/>
@@ -1029,7 +1029,7 @@
 	</entity>
 	
 	<entity name="ServiceStatusHistory" table="ServiceStatusHistory" local-service="true" cache-enabled="true">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="serviceStatusHistoryIndex" type="long" primary="true" db-name="serviceStatusHistoryIndex"></column>
 		<column name="subscriberIndex" type="long" db-name="subscriberIndex"></column>
 		<column name="serviceTransactionIndex" type="long" db-name="serviceTransactionIndex"></column>
@@ -1061,7 +1061,7 @@
         </finder>
 	</entity>
 	<entity name="AirtimeTransferHistory" table="airtimeTransferHistory" local-service="true" cache-enabled="true">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="historyIndex" type="long" primary="true" db-name="historyIndex"></column>
 		<column name="transferFrom" type="String" db-name="transferFrom"></column>
 		<column name="transferTo" type="String" db-name="transferTo"></column>
@@ -1102,7 +1102,7 @@
 	</entity>
 	
 	<entity name="SubscriberOTPLog" table="SubscriberOTPLog" local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="logIndex" type="long" primary="true" db-name="logIndex"></column>
 		<column name="subscriberIndex" type="long" db-name="subscriberIndex"></column>
 		<column name="emailOrMobile" type="String" db-name="emailOrMobile"></column>
@@ -1120,7 +1120,7 @@
 	</entity>
 	
 	<entity name="SubscriberNotificationPreferences" table="userNotificationPreferences" local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="eventName" type="String" primary="true" db-name="eventName"></column>
 		<column name="subscriberIndex" type="long" primary="true" db-name="USERINDEX"></column>		
 		<finder return-type="SubscriberNotificationPreferences" name="EventNameAndSubscriberIndex">
@@ -1143,7 +1143,7 @@
 	</entity>
 	
 	<entity name="ChatbotLogs" table="chatbotlogs" local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="chatbotLogIndex" type="long" primary="true" db-name="chatbotlogindex"></column>
 		<column name="subscriberId" type="String" db-name="subscriberid"></column>
 		<column name="subscriberIndex" type="long" db-name="subscriberindex"></column>
@@ -1166,7 +1166,7 @@
 	</entity>
 	
 	<entity name="SubscriberHierarchy" table="userhierarchy" local-service="true" cache-enabled="false">
-        <column name="companyId" type="long" primary="true"/>
+        <column name="companyId" type="long"/>
         <column name="subscriberIndex" type="long" primary="true" db-name="subscriberindex"></column>
         <column name="subscriberId" type="String" db-name="subscriberid"></column>
         <column name="subscriberName" type="String" db-name="subscribername"></column>
@@ -1194,7 +1194,7 @@
     </entity>
     
     <entity name="PasswordHistory" table="passwordhistory" local-service="true" cache-enabled="false">
-        <column name="companyId" type="long" primary="true"/>
+        <column name="companyId" type="long"/>
         <column name="passwordHistoryIndex" type="long" primary="true" db-name="passwordHistoryIndex"></column>
         <column name="subscriberIndex" type="long" db-name="subscriberIndex"></column>
         <column name="password" type="String" db-name="password"></column>
@@ -1210,7 +1210,7 @@
     </entity>
 	
 	<entity name="RecurringGiftTransfer" table="recurringgifttransfer" local-service="true" cache-enabled="false">
-        <column name="companyId" type="long" primary="true"/>
+        <column name="companyId" type="long"/>
         <column name="recurringGiftTransferIndex" type="long" primary="true" db-name="recurringGiftTransferIndex"></column>
         <column name="gifterSubscriptionIdentifier" type="String"  db-name="GifterSubscriptionIdentifier"></column>
 		<column name="gifterSubscriberIndex" type="long"  db-name="gifterSubscriberIndex"></column>
@@ -1247,7 +1247,7 @@
     </entity>
 	
     <entity name="PinHistory" table="pinhistory" local-service="true" cache-enabled="false">
-        <column name="companyId" type="long" primary="true"/>
+        <column name="companyId" type="long"/>
         <column name="pinHistoryIndex" type="long" primary="true" db-name="pinhistoryindex"></column>
         <column name="subscriberIndex" type="long" db-name="subscriberindex"></column>
         <column name="pin" type="String" db-name="pin"></column>
@@ -1263,7 +1263,7 @@
     </entity>
     
    <entity name="SubscriberRewardPointHistory" table="subscriberrewardpointhistory" local-service="true" cache-enabled="false">
-        <column name="companyId" type="long" primary="true"/>
+        <column name="companyId" type="long"/>
         <column name="rewardPointHistoryIndex" type="long" primary="true" db-name="rewardpointhistoryindex"></column>
         <column name="userIndex" type="long" db-name="userindex"></column>
         <column name="serviceOptionIndex" type="long" db-name="serviceoptionindex"></column>
@@ -1281,7 +1281,7 @@
     </entity>
   
   <entity name="RefillHistoryLog" table="refillhistorylog" local-service="true" cache-enabled="false">
-        <column name="companyId" type="long" primary="true"/>
+        <column name="companyId" type="long"/>
         <column name="refillhistoryindex" type="long" primary="true" db-name="refillhistoryindex"></column>
         <column name="pcofferid" type="String" db-name="pcofferid"></column>
         <column name="offercost" type="Double" db-name="offercost"></column>
@@ -1302,7 +1302,7 @@
     </entity>
     
     <entity name="RefillHistoryAllowance" table="refillhistoryallowance" local-service="true" cache-enabled="false">
-        <column name="companyId" type="long" primary="true"/>
+        <column name="companyId" type="long"/>
         <column name="refillhistoryallowanceindex" type="long" primary="true" db-name="refillhistoryallowanceindex"></column>
         <column name="refillhistoryindex" type="long" db-name="refillhistoryindex"></column>
         <column name="allowances" type="String" db-name="allowances"></column>
@@ -1316,7 +1316,7 @@
   
   	<entity name="CustomerPasswordPolicy" table="customerpasswordpolicy"
 		local-service="true" cache-enabled="true" remote-service="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="policyIndex" type="long" primary="true" db-name="policyindex" />
 		<column name="pattern" type="String" db-name="pattern" />
 		<column name="uniquePasswordCount" type="int" db-name="uniquepasswordcount" />
@@ -1336,7 +1336,7 @@
 	</entity>
 	
 	<entity name="SMDPRequestLogs" table="smdprequestlogs" local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="smdpRequestLogIndex" type="long" primary="true" db-name="smdpRequestLogIndex"></column>
 		<column name="subscriberId" type="String" db-name="subscriberid"></column>
 		<column name="subscriberIndex" type="long" db-name="subscriberindex"></column>
@@ -1372,7 +1372,7 @@
 	</entity>
 	
 	<entity name="QrCode" table="qrcode" local-service="true" cache-enabled="false">
-    	<column name="companyId" type="long" primary="true"/>
+    	<column name="companyId" type="long"/>
     	<column name="qrCodeIndex" type="long" primary="true" db-name="QrCodeIndex"></column>
         <column name="generateDate" type="Date" db-name="GenerateDate"></column>
         <column name="expiryDate" type="Date" db-name="ExpiryDate"></column>
@@ -1393,7 +1393,7 @@
     </entity>
     
     <entity name="QrCodeHistory" table="qrcodehistory" local-service="true" cache-enabled="false">
-    	<column name="companyId" type="long" primary="true"/>
+    	<column name="companyId" type="long"/>
     	<column name="qrCodeHistoryIndex" type="long" primary="true" db-name="QrCodeHistoryIndex"></column>
     	<column name="historyDate" type="Date" db-name="HistoryDate"></column>
     	<column name="qrCodeIndex" type="long" db-name="QrCodeIndex"></column>
@@ -1418,7 +1418,7 @@
 	<!-- CustomQuery -->
 	<entity name="CustomQuery" table="QustomQuery"
 		local-service="true" remote-service="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="queryId" type="long" primary="true" />
 		<!-- Add finder for companyId -->
         <finder name="CompanyId" return-type="Collection">
@@ -1428,7 +1428,7 @@
 	
 	
     <entity name="SwitchProductConfigEOP" table="switchproductconfigeop" local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="planChangeRequestIndex" type="long" primary="true" db-name="PlanChangeRequestIndex" />
 		<column name="userIndex" type="long" db-name="UserIndex" />
 		<column name="planIndex" type="long" db-name="PlanIndex" />
@@ -1459,7 +1459,7 @@
 	</entity>
 	
 	<entity name="SwitchProductConfigEOPDetails" table="switchproductconfigeopdetails" local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="planChangeDetailsIndex" type="long" primary="true" db-name="PlanChangeDetailsIndex" />
 		<column name="planChangeRequestIndex" type="long" db-name="PlanChangeRequestIndex" />
 		<column name="serviceTransactionIndex" type="long" db-name="ServiceTransactionIndex" />
