@@ -5,7 +5,7 @@
 	<namespace>ratingcharging</namespace>
 	<!-- PLPMembers -->
 	<entity name="PLPMembers" table="plpmembers" local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="subscriptionIndex" type="long" db-name="SubscriptionIndex" primary="true" />
 		<column name="plpMember" type="String" db-name="plpMember"  />
 		<column name="plpMemberExpiry" type="Date" db-name="ExpiryDate"/>
@@ -18,7 +18,7 @@
 	<!-- rating-charging -->
 	<entity name="PublicHolidays" table="publicholidays"
 		local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="publicHolidayIndex" type="long" primary="true"
 			db-name="PublicHolidayIndex" />  <!--Not Null -->
 		<column name="holidayTitle" type="String" db-name="HolidayTitle" /> <!--Not Null -->
@@ -31,7 +31,7 @@
 	</entity>
 	<entity name="HolidayPolicy" table="holidaypolicy"
 		local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="holidayPolicyIndex" type="long" primary="true"
 			db-name="HolidayPolicyIndex" />
 		<column name="holidayPolicyName" type="String" db-name="HolidayPolicyName" />
@@ -43,7 +43,7 @@
 	</entity>
 	<entity name="ZoneRateNames" table="zoneratenames"
 		local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="zoneRateID" type="long" primary="true" db-name="ZoneRateID" />
 		<column name="zoneRateName" type="String" db-name="ZoneRateName" />
 		<column name="zoneRateDescription" type="String" db-name="ZoneRateDescription"
@@ -61,7 +61,7 @@
 	</entity>
 	<entity name="ZoneRates" table="zonerates" local-service="true"
 		cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="zoneRateID" type="long" primary="true" db-name="ZoneRateID" />
 		<column name="numberPrefix" type="String" db-name="NumberPrefix"
 			primary="true" />
@@ -84,7 +84,7 @@
 	</entity>
 	<entity name="CUG" table="cug" local-service="true"
 		cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="cugIndex" type="long" db-name="CugIndex" />
 		<column name="cugId" type="String" primary="true" db-name="CugId" />
 		<column name="ratingIdentifier" type="String" db-name="RatingIdentifier" />
@@ -97,7 +97,7 @@
 	</entity>
 	<entity name="CUGMembers" table="cugmembers" local-service="true"
 		cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="cugId" type="String" db-name="CugId" primary="true" />
 		<column name="msisdnNumber" type="String" db-name="MsisdnNumber"
 			primary="true" />
@@ -108,7 +108,7 @@
 	</entity>
 	<entity name="RateReferenceTables" table="ratereferencetables"
 		local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="rateReferenceTableIndex" type="long" primary="true"
 			db-name="RateReferenceTableIndex" />
 		<column name="referenceTableName" type="String" db-name="ReferenceTableName" />
@@ -120,7 +120,7 @@
 	</entity>
 	<entity name="ChargeableEvent" table="ChargeableEvent"
 		local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="chargeableEventIndex" type="long" primary="true"
 			db-name="ChargeableEventIndex" />
 		<column name="eventName" type="String" db-name="EventName" />
@@ -155,7 +155,7 @@
 	</entity>
 	<entity name="Sessions" table="sessions" local-service="true"
 		cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="sessionId" type="String" primary="true" />
 		<column name="originHost" type="String" />
 		<column name="destinationHost" type="String" />
@@ -176,7 +176,7 @@
 
 	<entity name="RatePlan" table="rateplan" local-service="true"
 		cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="ratePlanIndex" type="long" primary="true"
 			db-name="RatePlanIndex" />
 		<column name="name" type="String" db-name="Name" />
@@ -219,7 +219,7 @@
 
 	<entity name="RatePlanPeriod" table="rateplanperiod"
 		local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="ratePlanIndex" type="int" primary="true" db-name="RatePlanIndex" />
 		<column name="daysInWeek" type="int" primary="true" db-name="DaysInWeek" />
 		<column name="startTime" type="int" primary="true" db-name="StartTime" />
@@ -258,7 +258,7 @@
 
 	<entity name="TieredTariffPolicy" table="TieredTariffPolicy"
 		local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="tieredTariffPolicyIndex" type="long" primary="true"
 			db-name="TieredTariffPolicyIndex" />
 		<column name="name" type="String" db-name="Name" />
@@ -282,7 +282,7 @@
 
 	<entity name="TieredTariff" table="TieredTariff" local-service="true"
 		cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="tieredTariffIndex" type="long" primary="true"
 			db-name="TieredTariffIndex" />
 		<column name="tieredTariffPolicyIndex" type="int"
@@ -301,7 +301,7 @@
 
 	<entity name="Subscriptions" table="subscriptions"
 		local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="subscriptionIndex" type="long" primary="true" />
 		<column name="msisdn" type="String" convert-null="false" />
 		<column name="imsi" type="String" convert-null="false" />
@@ -349,7 +349,7 @@
 
 	<entity name="MessageAttributes" table="messageattributes"
 		local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="messageAttributeIndex" type="long" primary="true" />
 		<column name="applicationInterface" type="String" />
 		<column name="attributeName" type="String" />
