@@ -118,24 +118,6 @@ function hideSearch(searchForm, listForm){
 	$('[name="check"]').show();
 }
 
-function syncAccordionIcon() {
-    $('.alepo-list-search').each(function() {
-        const accordionToggle = $(this).find('.accordion-toggle');
-        const collapseElement = $($(this).data('target'));
-
-        // Check if the collapse is actually shown
-        if (collapseElement.hasClass('show')) {
-            // Accordion is open
-            accordionToggle.removeClass('collapsed');
-            $(this).attr('aria-expanded', 'true');
-        } else {
-            // Accordion is closed
-            accordionToggle.addClass('collapsed');
-            $(this).attr('aria-expanded', 'false');
-        }
-    });
-}
-
 function showSearch(searchForm, listForm) {
     $(searchForm).parent().parent().addClass('show');
     $('.search-button', listForm).hide();
