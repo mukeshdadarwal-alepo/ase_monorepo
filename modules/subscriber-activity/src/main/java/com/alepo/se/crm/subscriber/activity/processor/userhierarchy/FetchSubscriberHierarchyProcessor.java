@@ -2,6 +2,7 @@ package com.alepo.se.crm.subscriber.activity.processor.userhierarchy;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.crm.pc.constants.ProductCatalogErrorKeys;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.model.SubscriberHierarchy;
 import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
@@ -115,6 +116,7 @@ public class FetchSubscriberHierarchyProcessor extends RequestProcessorAbstract
             if (MapUtils.isEmpty(hierarchyMap))
             {
                 LOGGER.info("Subscriber entry not found in hierarchy");
+                delegateResponse.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_SUBSCRIBER_HIERARCHY_DOES_NOT_EXIST);
                 return;
             }
             List<SubscriberHierarchy> hierarchies = new ArrayList<>();

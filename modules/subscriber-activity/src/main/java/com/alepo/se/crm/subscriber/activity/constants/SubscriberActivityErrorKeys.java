@@ -270,5 +270,6 @@ public interface SubscriberActivityErrorKeys extends BasicErrorCodes
     public static final String KEY_EID_CONTAINS_SPACES="EID_CONTAINS_SPACES";
     public static final String KEY_EID_HEX_VALIDATION="EID_HEX_VALIDATION";
     public static final String KEY_INVENTORY_NOT_FOUND="INVENTORY_NOT_FOUND";
-    public static final String KEY_ERROR_DURING_INVENTORY_ALLOCATION="ERROR_DURING_INVENTORY_ALLOCATION";    
+    public static final String KEY_ERROR_DURING_INVENTORY_ALLOCATION="ERROR_DURING_INVENTORY_ALLOCATION";
+    public static final String KEY_SUBSCRIBER_HIERARCHY_DOES_NOT_EXIST="SUBSCRIBER_HIERARCHY_DOES_NOT_EXIST";
 }
