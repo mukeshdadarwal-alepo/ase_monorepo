@@ -8,6 +8,7 @@
 	<!-- ExportTemplate -->
 	<entity name="ExportTemplate" table="exporttemplate"
 		local-service="true" cache-enabled="false">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="templateIndex" type="long" primary="true"
 			db-name="templateIndex" />
 		<column name="templateName" type="String" db-name="templateName" />
@@ -21,10 +22,15 @@
 		<column name="outputFormat" type="int" db-name="outputFormat" />
 		<column name="queryType" type="int" db-name="queryType" />
 		<column name="queryId" type="String" db-name="queryId" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<!-- Import Utility Entities -->
 	<entity name="BatchImportLogs" table="batchimportlogs"
 		local-service="true" cache-enabled="false">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="batchImportLogIndex" type="long" primary="true"
 			db-name="BatchImportLogIndex" />
 		<column name="identifier" type="String" db-name="Identifier" />
@@ -34,19 +40,33 @@
 		<column name="importDate" type="Date" db-name="ImportDate" />
 		<column name="importedBy" type="String" db-name="ImportedBy" />
 		<column name="importFileName" type="String" db-name="ImportFileName" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<entity name="BatchImportFiles" table="batchimportfiles"
 		local-service="true" cache-enabled="false">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="batchImportLogIndex" type="long" primary="true"
 			db-name="BatchImportLogIndex" />
 		<column name="importFileContents" type="String" db-name="ImportFileContents" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<entity name="BatchImportedRecords" table="batchimportedrecords"
 		local-service="true" cache-enabled="false">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="recordIndex" type="long" primary="true" db-name="recordIndex" />
 		<column name="batchImportLogIndex" type="long" db-name="batchImportLogIndex" />
 		<column name="errorCode" type="String" db-name="ErrorCode" />
 		<column name="errorMessage" type="String" db-name="ErrorMessage" />
 		<column name="recordData" type="String" db-name="RecordData" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 </service-builder>
