@@ -5,7 +5,7 @@
 	<namespace>provisioning</namespace>
 	<!-- Provisioning -->
 	<entity name="CorrelationIds" table="correlationids" local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="serviceTransactionIndex" type="long" primary="true" db-name="servicetransactionindex" />
 		<column name="externalSystemName" type="String" primary="true" db-name="externalsystemname" />
 		<column name="externalSystemId" type="String" db-name="externalsystemid" />
@@ -16,7 +16,7 @@
 	</entity>
 	
 	<entity name="ProvisioningLogs" table="ProvisioningLogs" local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="provisioningLogIndex" type="long" primary="true" db-name="provisioningLogIndex" />
 		<column name="provisioningLogIdentifier" type="String" db-name="provisioningLogIdentifier" />
 		<column name="userIndex" type="long" db-name="userIndex" />
@@ -64,7 +64,7 @@
 	</entity>
 	
 	<entity name="ProvisioningRetryLogs" table="ProvisioningRetryLogs" local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="provisioningRetryLogIndex" type="long" primary="true" db-name="provisioningRetryLogIndex" />
 		<column name="provisioningLogIndex" type="long" db-name="provisioningLogIndex" />
 		<column name="command" type="String" db-name="command" />
@@ -79,7 +79,7 @@
 	</entity>
 	
 	<entity name="ExternalTransactionLog" table="externaltransactionlog" local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="transactionLogIndex" type="int" db-name="TransactionLogIndex" primary="true" />
 		<column name="transactionTime" type="Date" db-name="TransactionTime" />
 		<column name="userId" type="String" db-name="UserId" />
@@ -96,7 +96,7 @@
 	</entity>
 	
     <entity name="ProvisioningTargets" table="ProvisioningTargets" local-service="true" cache-enabled="true">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="provisioningTargetIndex" type="long" primary="true" db-name="provisioningTargetIndex" />
 		<column name="provisioningTargetName" type="String" db-name="provisioningTargetName" />
 		<column name="provisioningTargetLabel" type="String" db-name="provisioningTargetLabel" />
@@ -133,7 +133,7 @@
 	
 	<entity name="ProvisioningTargetParameters" table="ProvisioningTargetParameters"
 		local-service="true" cache-enabled="true">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="targetParameterIndex" type="long" primary="true" db-name="targetParameterIndex" />
 		<column name="targetParameterName" type="String" db-name="targetParameterName" />
 		<column name="provisioningTargetIndex" type="long" db-name="provisioningTargetIndex" />
