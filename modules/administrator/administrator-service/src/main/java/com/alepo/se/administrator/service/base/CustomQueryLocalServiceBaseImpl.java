@@ -11,6 +11,7 @@
  */
 package com.alepo.se.administrator.service.base;
 
+import com.alepo.se.administrator.exception.*;
 import com.alepo.se.administrator.model.CustomQuery;
 import com.alepo.se.administrator.service.CustomQueryLocalService;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;

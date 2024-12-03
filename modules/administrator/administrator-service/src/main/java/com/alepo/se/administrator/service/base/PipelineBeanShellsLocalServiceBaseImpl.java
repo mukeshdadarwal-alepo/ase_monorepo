@@ -11,6 +11,7 @@
  */
 package com.alepo.se.administrator.service.base;
 
+import com.alepo.se.administrator.exception.*;
 import com.alepo.se.administrator.model.PipelineBeanShells;
 import com.alepo.se.administrator.service.PipelineBeanShellsLocalService;
 import com.alepo.se.administrator.service.PipelineBeanShellsLocalServiceUtil;

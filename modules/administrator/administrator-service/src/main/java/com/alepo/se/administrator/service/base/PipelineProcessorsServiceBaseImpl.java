@@ -11,6 +11,7 @@
  */
 package com.alepo.se.administrator.service.base;
 
+import com.alepo.se.administrator.exception.*;
 import com.alepo.se.administrator.model.PipelineProcessors;
 import com.alepo.se.administrator.service.PipelineProcessorsService;
 import com.alepo.se.administrator.service.PipelineProcessorsServiceUtil;

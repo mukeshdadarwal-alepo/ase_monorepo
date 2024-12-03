@@ -11,6 +11,7 @@
  */
 package com.alepo.se.administrator.service.base;
 
+import com.alepo.se.administrator.exception.*;
 import com.alepo.se.administrator.model.SqlQuery;
 import com.alepo.se.administrator.service.SqlQueryService;
 import com.alepo.se.administrator.service.SqlQueryServiceUtil;

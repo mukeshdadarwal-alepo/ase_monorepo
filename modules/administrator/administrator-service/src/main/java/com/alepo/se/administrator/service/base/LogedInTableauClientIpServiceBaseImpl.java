@@ -11,6 +11,7 @@
  */
 package com.alepo.se.administrator.service.base;
 
+import com.alepo.se.administrator.exception.*;
 import com.alepo.se.administrator.model.LogedInTableauClientIp;
 import com.alepo.se.administrator.service.LogedInTableauClientIpService;
 import com.alepo.se.administrator.service.LogedInTableauClientIpServiceUtil;
