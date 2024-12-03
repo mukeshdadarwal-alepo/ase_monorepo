@@ -7,6 +7,7 @@
 	<!-- RoleMapping -->
 	<entity name="RoleMapping" table="rolemapping"
 		local-service="true" cache-enabled="true" remote-service="false">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="mappingIndex" type="long" primary="true"
 			db-name="mappingIndex" />
 		<column name="parentRole" type="String" db-name="parentRole" />
@@ -19,22 +20,37 @@
 			db-name="ipBindingFrom" />
 		<column name="ipBindingTo" type="long" db-name="ipBindingTo" />
 		<column name="staticIps" type="String" db-name="staticIps" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<entity name="UserGroupExtended" table="UserGroupExtended"
 		local-service="true" cache-enabled="true" remote-service="false">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="userGroupId" type="long" primary="true"
 			db-name="UserGroupId" />
 		<column name="email" type="String" db-name="Email" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<entity name="UserGroupOwner" table="UserGroupOwner"
 		local-service="true" cache-enabled="true" remote-service="false">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="userGroupIdIndex" type="long" primary="true"
 			db-name="UserGroupOwnerIndex" />
 		<column name="userGroupId" type="long" db-name="UserGroupId" />
 		<column name="userId" type="long" db-name="UserId" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<entity name="SystemUserExtended" table="SystemUserExtended" 
 		local-service="true" cache-enabled="true" remote-service="false">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="userId" type="long" primary="true" db-name="userId" />
 		<column name="otpEnabled" type="boolean" db-name="otpEnabled" />
 		<column name="otpMethod" type="String" db-name="otpMethod" />
@@ -69,14 +85,21 @@
 		<column name="keycloakId" type="String" db-name="keycloakId" />
 		<finder return-type="SystemUserExtended" name="DeviceToken">
 			<finder-column name="deviceToken" />
+			<finder-column name="companyId" />
 		</finder>
 		<finder return-type="SystemUserExtended" name="MobileNumber">
 			<finder-column name="mobile" />
+			<finder-column name="companyId" />
 		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<!-- Portlet Fields Table -->
 	<entity name="PortletFieldsTable" table="portletfieldstable"
 		local-service="true" cache-enabled="true" remote-service="false">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="id" type="long" primary="true" db-name="id"></column>
 		<column name="portletName" type="String" db-name="PortletName"></column>
 		<column name="controllName" type="String"
@@ -89,12 +112,18 @@
 			db-name="SystemMandatory" />
 		<finder return-type="Collection" name="PortletName">
 			<finder-column name="portletName" />
+			<finder-column name="companyId" />
 		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<!-- Portlet Fields Permission -->
 	<entity name="PortletFieldsPermission"
 		table="portletfieldspermission" local-service="true"
 		cache-enabled="true" remote-service="false">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="id" type="long" primary="true" db-name="id"></column>
 		<column name="portletFieldId" type="long"
 			db-name="PortletFieldId"></column>
@@ -107,10 +136,16 @@
 		<finder return-type="Collection" name="PortletNameAndRoleName">
 			<finder-column name="portletName" />
 			<finder-column name="roleName" />
+			<finder-column name="companyId" />
 		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<entity name="LoginTracker" table="logintracker"
 		local-service="true" remote-service="false" cache-enabled="false">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="loginTrackerIndex" type="long" primary="true"
 			db-name="LoginTrackerIndex" />
 		<column name="eventDate" type="Date" db-name="EventDate" />
@@ -118,11 +153,16 @@
 		<column name="host" type="String" db-name="Host" />
 		<column name="status" type="int" db-name="Status" />
 		<column name="comments" type="String" db-name="Comments" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 
 	<!-- Announcement -->
 	<entity name="Announcement" table="announcement"
 		local-service="true" cache-enabled="true">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="announcementId" type="long" primary="true"
 			db-name="AnnouncementId" />
 		<column name="createDate" type="Date" db-name="CreateDate" />
@@ -138,5 +178,9 @@
 		<column name="category" type="String" db-name="Category" />
 		<column name="priority" type="String" db-name="Priority" />
 		<column name="isDeleted" type="boolean" db-name="IsDeleted" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 </service-builder>
