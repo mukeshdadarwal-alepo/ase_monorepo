@@ -5,7 +5,7 @@
 	<namespace>troubletickets</namespace>
 	<!-- TroubleTickets -->
 	<entity name="TroubleTickets" table="troubletickets" local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="troubleTicketIndex" type="long" primary="true" db-name="TroubleTicketIndex" />
 		<column name="troubleTicketType" type="String" />
 		<column name="problemDescription" type="String" db-name="ProblemDescription" />
@@ -64,7 +64,7 @@
 	<!-- TroubleTicketsHistory -->
 	<entity name="TroubleTicketsHistory" table="troubleticketshistory"
 		local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="troubleTicketIndex" type="long" db-name="TroubleTicketIndex" 	primary="true" />
 		<column name="troubleTicketType" type="String" />
 		<column name="historyDate" type="Date" db-name="HistoryDate"/>
@@ -124,7 +124,7 @@
 	<!-- Start Standard reply entities	-->
 	<entity name="TTStandardReply" table="ttstandardreply"
 		local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="ttStandardReplyIndex" type="long" primary="true" />
 		<column name="title" type="String" />
 		<column name="status" type="int" />
@@ -142,7 +142,7 @@
 	</entity>
 	
 	<entity name="TTReplyDept" table="ttreplydept" local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="ttReplyDeptIndex" type="long" primary="true" />
 		<column name="ttStandardReplyIndex" type="long" />
 		<column name="userGroupIndex" type="long" />
@@ -158,7 +158,7 @@
 	<!-- End Standard reply entities	-->
 	
 	<entity name="TroubleTicketCategory" table="troubleTicketcategory" local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="ttCategoryIndex" type="long" primary="true" />
 		<column name="ttType" type="String" />
 		<column name="ttCategoryName" type="String" />
@@ -176,7 +176,7 @@
 	
 	<!-- Start subcategory entities	-->
 	<entity name="TroubleTicketSubcategory" table="troubleTicketsubcategory" local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="ttSubcategoryIndex" type="long" primary="true" />
 		<column name="ttSubcategoryName" type="String" />
 		<column name="ttSubcategoryDescription" type="String" />
@@ -201,7 +201,7 @@
 	</entity>
 	
 	<entity name="TTSubcategoryDept" table="TTSubcategoryDept" local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="ttSubcategoryDeptIndex" type="long" primary="true" />
 		<column name="ttCategoryIndex" type="long" />
 		<column name="ttSubcategoryIndex" type="long" />
@@ -223,7 +223,7 @@
 	<!-- End subcategory entities	-->
 	
 	<entity name="EntityLocks" table="entitylocks" local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="lockIndex" type="long" primary="true" />
 		<column name="entity" type="String" />
 		<column name="lockID" type="long" />
@@ -238,7 +238,7 @@
 	</entity>
 	
 	<entity name="TicketAttachments" table="ticketAttachments" local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="attachmentIndex" type="long" primary="true" db-name="attachmentIndex" />
 		<column name="description" type="String" db-name="Description" />
 		<column name="contents" type="String" db-name="Contents" />
@@ -260,7 +260,7 @@
 
 	<!-- Escalation Rule entities -->
 	<entity name="TroubleTicketEscalationRule" table="troubleTicketEscalationRule" local-service="true" cache-enabled="true">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="troubleTicketEscalationRuleIndex" type="long" primary="true" db-name="TroubleTicketEscalationRuleIndex"/>
 		<column name="categoryIndex" type="long" db-name="CategoryIndex"/>
 		<column name="subCategoryIndex" type="long" db-name="SubCategoryIndex"/>
@@ -302,7 +302,7 @@
 	
 	<!-- Escalation Job entities -->
 	<entity name="EscalationJob" table="escalationJob" local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="escalationJobIndex" type="long" primary="true" db-name="EscalationJobIndex"></column>
 		<column name="troubleTicketIndex" type="long" db-name="TroubleTicketIndex"></column>
 		<column name="createDate" type="Date" db-name="CreateDate" />
@@ -322,7 +322,7 @@
 	
 	<!-- Escalation Job entities -->
 	<entity name="AppliedEscalationRule" table="ttappliedescalationrule" local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="appliedEscalationRuleIndex" type="long" primary="true" db-name="AppliedEscalationRuleIndex"></column>
 		<column name="troubleTicketIndex" type="long" db-name="TroubleTicketIndex"></column>
 		<column name="escalationRuleIndex" type="long" db-name="EscalationRuleIndex"/>
@@ -337,7 +337,7 @@
 	</entity>
 	
 	<entity name="TicketHierarchy" table="tickethierarchy" local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="ticketIndex" type="long" primary="true" db-name="ticketIndex"></column>
 		<column name="parentTicketIndex" type="long" db-name="parentTicketIndex"></column>
 		<column name="rootTicketIndex" type="long" db-name="rootTicketIndex" />
