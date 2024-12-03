@@ -7,7 +7,7 @@
 
 	<!-- SubscriberDetailHistory -->
 	<entity name="SubscriberDetailHistory" table="userdetailshistory" local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="historyDate" type="Date" db-name="HistoryDate" />
 		<column name="userIndex" type="long" db-name="UserIndex" primary="true" />
 		<column name="firstName" type="String" db-name="Firstname" />
@@ -119,7 +119,7 @@
 
 	<!-- SubscriberHistory -->
 	<entity name="SubscriberHistory" table="usershistory" local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="historyDate" type="Date" db-name="HistoryDate" />
 		<column name="userIndex" type="long" db-name="UserIndex" primary="true" />
 		<column name="userId" type="String" db-name="UserId" />
@@ -203,7 +203,7 @@
 	
 	<!-- BankInstancesHistory -->
 	<entity name="BankInstancesHistory" table="bankinstanceshistory" local-service="true" cache-enabled="false">
-		<column name="companyId" type="long" primary="true"/>
+		<column name="companyId" type="long"/>
 		<column name="bankInstanceIndex" type="long" db-name="BankInstanceIndex" primary="true" />
 		<column name="subscriptionIndex" type="long" db-name="SubscriptionIndex" />
 		<column name="bankTypeIndex" type="long" db-name="BankTypeIndex" />
