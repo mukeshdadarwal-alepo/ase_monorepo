@@ -80,6 +80,7 @@ dependencies {
 
 buildService {
 	apiDir = "../payment-gateway-api/src/main/java"
+	buildNumberIncrement=false
 }
 
 jacocoTestReport {
