@@ -11,7 +11,6 @@
  */
 package com.alepo.se.administrator.service.base;
 
-import com.alepo.se.administrator.exception.*;
 import com.alepo.se.administrator.model.DataTableViewPreferences;
 import com.alepo.se.administrator.service.DataTableViewPreferencesLocalService;
 import com.alepo.se.administrator.service.DataTableViewPreferencesLocalServiceUtil;

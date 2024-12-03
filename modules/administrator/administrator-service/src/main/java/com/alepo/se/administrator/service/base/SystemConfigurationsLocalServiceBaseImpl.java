@@ -11,7 +11,6 @@
  */
 package com.alepo.se.administrator.service.base;
 
-import com.alepo.se.administrator.exception.*;
 import com.alepo.se.administrator.model.SystemConfigurations;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalService;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;

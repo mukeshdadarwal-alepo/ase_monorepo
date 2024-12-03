@@ -11,7 +11,6 @@
  */
 package com.alepo.se.administrator.service.base;
 
-import com.alepo.se.administrator.exception.*;
 import com.alepo.se.administrator.model.CustomFieldsEntity;
 import com.alepo.se.administrator.service.CustomFieldsEntityLocalService;
 import com.alepo.se.administrator.service.CustomFieldsEntityLocalServiceUtil;

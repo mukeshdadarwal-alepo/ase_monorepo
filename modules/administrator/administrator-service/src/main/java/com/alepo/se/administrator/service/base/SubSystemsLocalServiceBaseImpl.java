@@ -11,7 +11,6 @@
  */
 package com.alepo.se.administrator.service.base;
 
-import com.alepo.se.administrator.exception.*;
 import com.alepo.se.administrator.model.SubSystems;
 import com.alepo.se.administrator.service.SubSystemsLocalService;
 import com.alepo.se.administrator.service.SubSystemsLocalServiceUtil;
