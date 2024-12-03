@@ -4,6 +4,7 @@
 <service-builder dependency-injector="ds" package-path="com.alepo.se.crm.pc">
 	<namespace>productcatalog</namespace>
 	<entity name="DiscountPolicies" table="discountpolicies" local-service="true" cache-enabled="true">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="discountPolicyIndex" type="long" primary="true" db-name="DiscountPolicyIndex" />
 		<column name="discountPolicyName" type="String" db-name="DiscountPolicyName" />
 		<column name="active" type="boolean" db-name="Active" />
@@ -26,14 +27,21 @@
 		<column name="endDate" type="Date" db-name="EndDate" />
 		<finder name="discountPolicyName" return-type="DiscountPolicies" unique="true">
 			<finder-column name="discountPolicyName" />
+			<finder-column name="companyId" />
 		</finder>
 		<finder name="discountPoliciesByNoOfRentals" return-type="DiscountPolicies" unique="true">
 			<finder-column name="noOfRentals" />
+			<finder-column name="companyId" />
 		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 
 	<entity name="TaxTypes" table="taxtypes" local-service="true"
 		cache-enabled="true">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="taxTypeIndex" type="long" primary="true" db-name="TaxTypeIndex" /> <!--Not Null -->
 		<column name="name" type="String" db-name="Name" />  <!--Not Null -->
 		<column name="state" type="String" db-name="State" />
@@ -55,9 +63,15 @@
 		<column name="inclusive" type="boolean" db-name="inclusive" />
 		<finder name="Name" return-type="TaxTypes" unique="true">
 			<finder-column name="name" />
+			<finder-column name="companyId" />
 		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<entity name="BillingPolicy" table="billingPolicies" local-service="true" cache-enabled="true">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="billingPolicyIndex" type="long" primary="true" />
 		<column name="billingPolicyName" type="String" />
 		<column name="description" type="String" />
@@ -105,13 +119,20 @@
 		<column name="refundRecurringFee" type="int" db-name="RefundRecurringFee"/>
 		<finder name="taxTypeIndex" return-type="Collection">
 			<finder-column name="taxPolicyIndex" />
+			<finder-column name="companyId" />
 		</finder>
 		<finder name="BillingPolicyName" return-type="BillingPolicy" unique="true">
 			<finder-column name="billingPolicyName" />
+			<finder-column name="companyId" />
 		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<entity name="Plan" table="plans" local-service="true"
 		cache-enabled="true">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="planIndex" type="long" primary="true" />
 		<column name="planName" type="String" />
 		<column name="description" type="String" />
@@ -128,13 +149,20 @@
 		<column name="availableOnDays" type="int" />
 		<finder return-type="Plan" name="planName">
 			<finder-column name="planName" />
+			<finder-column name="companyId" />
 		</finder>
 		<finder name="BillingIndex" return-type="Collection">
 			<finder-column name="billingPolicyIndex" />
+			<finder-column name="companyId" />
 		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<entity name="AccountsSwitchFees" table="accountsswitchfees"
 		local-service="true" cache-enabled="true">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="accountsSwitchFeesIndex" type="long" primary="true"
 			db-name="AccountsSwitchFeesIndex" />
 		<column name="origAccountIndex" type="int" db-name="OrigAccountIndex" />
@@ -161,9 +189,14 @@
 		<column name="customNumField3" type="int" db-name="CustomNumField3" />
 		<column name="customNumField4" type="int" db-name="CustomNumField4" />
 		<column name="customNumField5" type="int" db-name="CustomNumField5" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<entity name="PromotionalPolicy" table="promotionalpolicy"
 		local-service="true" cache-enabled="true">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="promotionalPolicyIndex" type="long" primary="true"
 			db-name="PromotionalPolicyIndex" />  <!--Not Null -->
 		<column name="name" type="String" db-name="Name" /> <!--Not Null -->
@@ -172,9 +205,14 @@
 		<column name="actionData" type="int" db-name="ActionData" />
 		<column name="description" type="String" db-name="Description" />
 		<column name="promotionalGlCode" type="int" db-name="PromotionalGLCode" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<entity name="InternetUsageActivity" table="internetusageactivity"
 		local-service="true" cache-enabled="false">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="activityID" type="long" primary="true" db-name="ActivityID" />
 		<column name="activityGroupID" type="String" db-name="ActivityGroup" />
 		<column name="activityName" type="String" db-name="ActivityName" />
@@ -185,9 +223,14 @@
 		<column name="usageCalcFactorInBytes" type="long"
 			db-name="UsageCalcFactorInBytes" />
 		<column name="isActive" type="boolean" db-name="isActive" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<entity name="UsageActivityRange" table="usageactivityrange"
 		local-service="true" cache-enabled="false">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="activityRangeID" type="long" primary="true"
 			db-name="ActivityRangeID" />
 		<column name="activityID" type="int" db-name="ActivityID" />
@@ -195,9 +238,14 @@
 		<column name="lowUsageValue" type="int" db-name="LowUsageValue" />
 		<column name="normalUsageValue" type="int" db-name="NormalUsageValue" />
 		<column name="heavyUsageValue" type="int" db-name="HeavyUsageValue" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<entity name="PackageAdvisor" table="packageadvisor"
 		local-service="true" cache-enabled="false">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="packageAdvisorID" type="long" primary="true"
 			db-name="PackageAdvisorID" />
 		<column name="planID" type="int" db-name="PlanID" />
@@ -210,9 +258,14 @@
 			db-name="MaxBandwidthIndicator" />
 		<column name="bandwidthUnit" type="String" db-name="BandwidthUnit" />
 		<column name="SuitablePlanPeriod" type="String" db-name="SuitablePlanPeriod" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<entity name="PackageAdvisorLog" table="packageadvisorlog"
 		local-service="true" cache-enabled="false">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="packageAdvisorLogIndex" type="long" primary="true"
 			db-name="PackageAdvisorLogIndex" />
 		<column name="sessionID" type="String" db-name="sessionID" />
@@ -222,9 +275,14 @@
 		<column name="inputBillType" type="String" db-name="InputBillType" />
 		<column name="timestamp" type="Date" db-name="Timestamp" />
 		<column name="suggestedPlanList" type="String" db-name="SuggestedPlanList" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<entity name="PackageAdvisorActivityLog" table="packageadvisoractivitylog"
 		local-service="true" cache-enabled="false">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="packageAdvisorActivityLogID" type="long" primary="true"
 			db-name="PackageAdvisorActivityLogID" />
 		<column name="packageAdvisorLogIndex" type="long"
@@ -232,9 +290,14 @@
 		<column name="activityName" type="String" db-name="ActivityName" />
 		<column name="ActivityUsageValue" type="int" db-name="ActivityUsageValue" />
 		<column name="activityUsagePeriod" type="String" db-name="ActivityUsagePeriod" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<entity name="PromotionalOffer" table="promotionalOffer"
 		local-service="true" cache-enabled="true">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="promotionalOfferIndex" type="long" primary="true"
 			db-name="PromotionalOfferIndex" />
 		<column name="promotionalOfferName" type="String" db-name="PromotionalOfferName" />
@@ -246,9 +309,14 @@
 		<column name="priority" type="int" db-name="Priority" />
 		<column name="products" type="String" db-name="Products" />
 		<column name="promotionType" type="int" db-name="PromotionType" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<entity name="Services" table="services" local-service="true"
 		cache-enabled="true">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="serviceIndex" type="long" primary="true" db-name="ServiceIndex" />
 		<column name="serviceName" type="String" db-name="ServiceName" />
 		<column name="description" type="String" db-name="Description" />
@@ -260,17 +328,25 @@
 		<column name="serviceDisplayName" type="String" db-name="ServiceDisplayName" />
 		<finder name="ServiceName" return-type="Services" unique="true">
 			<finder-column name="serviceName" />
+			<finder-column name="companyId" />
 		</finder>
 		<finder name="SubscriptionTypeAndServiceIndex" return-type="ServiceName">
 			<finder-column name="subscriptionType" />
 			<finder-column name="serviceIndex" />
+			<finder-column name="companyId" />
 		</finder>
 		<finder name="SubscriptionType" return-type="Collection">
 			<finder-column name="subscriptionType" />
+			<finder-column name="companyId" />
 		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<entity name="ServiceParameters" table="ServiceParameters"
 		local-service="true" cache-enabled="true">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="serviceParameterIndex" type="long" primary="true" />
 		<column name="serviceIndex" type="int" />
 		<column name="serviceOptionIndex" type="int" />
@@ -299,30 +375,41 @@
 		<finder name="OverridenAllParameter" return-type="Collection">
 			<finder-column name="serviceIndex" />
 			<finder-column name="serviceOptionIndex" />
+			<finder-column name="companyId" />
 		</finder>
 		<finder name="OverridenParameterName" return-type="ServiceParameters">
 			<finder-column name="parameterName" />
 			<finder-column name="serviceIndex" />
 			<finder-column name="serviceOptionIndex" />
+			<finder-column name="companyId" />
 		</finder>	
 		<finder name="ServiceAndOptionIndex" return-type="ServiceParameters">
 			<finder-column name="serviceIndex" />
 			<finder-column name="serviceOptionIndex" />
 			<finder-column name="serviceTransactionColumn"/>
+			<finder-column name="companyId" />
 		</finder>
 		<finder name="InventoryType" return-type="Collection">
 			<finder-column name="inventoryTypeIndex" />
+			<finder-column name="companyId" />
 		</finder>
 		<finder name="SubscriptionIdentifierParameter" return-type="Collection">
 			<finder-column name="serviceIdentifier"/>
+			<finder-column name="companyId" />
 		</finder>
 		<finder name="ServiceAndSubscriptionIdentifierParameter" return-type="Collection">
 			<finder-column name="serviceIndex" />
 			<finder-column name="serviceIdentifier"/>
+			<finder-column name="companyId" />
 		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<entity name="ServiceOptions" table="serviceoptions"
 		local-service="true" cache-enabled="true">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="serviceOptionIndex" type="long" primary="true"
 			db-name="ServiceOptionIndex" />
 		<column name="serviceIndex" type="int" db-name="ServiceIndex" />
@@ -363,26 +450,40 @@
 		<finder return-type="ServiceOptions" name="ServiceIndexAndServiceOptionName">
 			<finder-column name="serviceIndex" />
 			<finder-column name="serviceOptionName" />
+			<finder-column name="companyId" />
 		</finder>
 		<finder return-type="ServiceOptions" name="ServiceOptionName">
 			<finder-column name="serviceOptionName" />
+			<finder-column name="companyId" />
 		</finder>
 		<finder return-type="Collection" name="ServiceOptionNames">
 			<finder-column name="serviceIndex" />
+			<finder-column name="companyId" />
 		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<entity name="TagsAndTokens" table="tagsandtokens"
 		local-service="true" cache-enabled="true">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="entity" type="String" primary="true" db-name="entity" />
 		<column name="entityIndex" type="long" primary="true" db-name="entityindex" />
 		<column name="type" type="int" db-name="type" />
 		<column name="tagToken" type="String" primary="true" db-name="tag_token" />
 		<finder return-type="Collection" name="TagsAndTokensByPlan">
 			<finder-column name="entityIndex" />
+			<finder-column name="companyId" />
 		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	
 	<entity name="PlanServiceOptions" table="planserviceoptions" local-service="true" cache-enabled="true">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="planServiceOptionIndex" type="long" primary="true" db-name="planserviceoptionindex" />
 		<column name="serviceIndex" type="long" db-name="serviceindex" />
 		<column name="serviceOptionIndex" type="long" db-name="serviceoptionindex" />
@@ -391,27 +492,41 @@
 			<finder-column name="planIndex" />
 			<finder-column name="serviceIndex" />
 			<finder-column name="serviceOptionIndex" />
+			<finder-column name="companyId" />
 		</finder>	
 		<finder return-type="Collection" name="PlanServiceOptionsByPlan">
 			<finder-column name="planIndex" />
+			<finder-column name="companyId" />
 		</finder>
 		<finder return-type="Collection" name="ServiceOption">
 			<finder-column name="serviceOptionIndex" />
+			<finder-column name="companyId" />
 		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 
 	<entity name="RewardPointPolicies" table="rewardPointPolicies" local-service="true" cache-enabled="true">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="rewardPointPolicyIndex" type="long" primary="true" db-name="RewardPointPolicyIndex" />
 		<column name="planIndex" type="long" db-name="PlanIndex" />
 		<column name="rewardPoints" type="int" db-name="RewardPoints" />
 		<column name="amount" type="float" db-name="Amount" />
 		<finder name="PlanIndex" return-type="Collection">
 			<finder-column name="planIndex" />
+			<finder-column name="companyId" />
 		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	
 	<entity name="CreditTransferPolicy" table="creditTransferPolicy"
 		local-service="true" cache-enabled="true">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="creditTransferPolicyIndex" type="long" primary="true"
 			db-name="CreditTransferPolicyIndex" />
 		<column name="policyName" type="String" 
@@ -433,11 +548,17 @@
 		<finder return-type="CreditTransferPolicy" name="GifterAndGifteePlan">			
 			<finder-column name="allowedPlanIndex"/>
 			<finder-column name="destPlanIndex"/>
+			<finder-column name="companyId" />
 		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	
 	<entity name="CreditTransferLimits" table="creditTransferLimits"
 		local-service="true" cache-enabled="true">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="creditTransferLimitIndex" type="long" primary="true" db-name="CREDITTRANSFERLIMITINDEX" />
 		<column name="creditTransferPolicyIndex" type="Long" db-name="CREDITTRANSFERPOLICYINDEX" />
 		<column name="bankTypeIndex" type="Long" db-name="BANKTYPEINDEX" />
@@ -462,17 +583,24 @@
 		<column name="customDate5" type="Date" db-name="CUSTOMDATE5"/>
 		<finder return-type="Collection" name="CreditTransferPolicyIndex">			
 			<finder-column name="creditTransferPolicyIndex" />
+			<finder-column name="companyId" />
 		</finder>
 		<finder return-type="CreditTransferLimits" name="PolicyLimitypeAndBank">			
 			<finder-column name="creditTransferPolicyIndex" />
 			<finder-column name="limitType" />
 			<finder-column name="bankTypeIndex" />
+			<finder-column name="companyId" />
 		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	
 	<!-- Datapass -->
 	<entity name="LocationMapping" table="locationMapping"
 		local-service="true" remote-service="false" cache-enabled="true">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="locationMappingIndex" type="long" primary="true"
 			db-name="LocationMappingIndex" />
 		<column name="portalId" type="String" db-name="PortalId" />
@@ -488,18 +616,28 @@
 		<column name="locationDescription" type="String" db-name="locationDescription" />
 		<column name="accessControllerMAC" type="String" db-name="AccessControllerMAC" />
 		<column name="nasIndex" type="Integer" db-name="NASIndex" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<entity name="ProductLocation" table="productLocation"
 		local-service="true" cache-enabled="true">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="productlocationindex" type="long" primary="true"
 			db-name="productlocationindex" />
 		<column name="planIndex" type="Long" db-name="PlanIndex" />
 		<column name="locationIndex" type="int" db-name="locationIndex" />
 		<column name="affiliateIndex" type="int" db-name="affiliateIndex" />
 		<column name="ppCardTemplateIndex" type="long" db-name="PPCardTemplateIndex" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<entity name="ParameterMapping" table="ParameterMapping"
 		local-service="true" cache-enabled="true">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="parameterMappingIndex" type="long" primary="true"
 			db-name="parameterMappingIndex" />
 		<column name="provisioningTargetIndex" type="long"
@@ -511,16 +649,24 @@
 			return-type="Collection">
 			<finder-column name="provisioningTargetIndex" />
 			<finder-column name="serviceParameterIndex" />
+			<finder-column name="companyId" />
 		</finder>
 		<finder name="ServiceParameter" return-type="Collection">
 			<finder-column name="serviceParameterIndex" />
+			<finder-column name="companyId" />
 		</finder>
 		<finder name="ProvisioningTargetIndex" return-type="Collection">
 			<finder-column name="provisioningTargetIndex" />
+			<finder-column name="companyId" />
 		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 
 	<entity name="ServiceAllowance" table="ServiceAllowances" local-service="true" cache-enabled="true">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="ServiceAllowanceIndex" type="long" primary="true" />
 		<column name="serviceOptionIndex" type="long" />
 		<column name="bankTypeIndex" type="long" />
@@ -532,34 +678,53 @@
 		<column name="rolloverpoliciesindex" type="long" />
 		<finder name="ServiceOptionIndex" return-type="Collection">
 			<finder-column name="serviceOptionIndex" />
+			<finder-column name="companyId" />
 		</finder>
 		<finder name="ServiceOptionAndBankType" return-type="Collection">
 			<finder-column name="serviceOptionIndex" />
 			<finder-column name="bankTypeIndex" />
+			<finder-column name="companyId" />
 		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 
 	<entity name="AffiliatePlan" table="AffiliatePlans"
 		local-service="true" cache-enabled="true">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="affiliatePlanIndex" type="long" primary="true" />
 		<column name="affiliateIndex" type="long" />
 		<column name="planIndex" type="long" />
 		<finder name="AffiliatePlans" return-type="Collection">
 			<finder-column name="planIndex" />
+			<finder-column name="companyId" />
 		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 
 	<entity name="LocationPlanMapping" table="LocationPlanMappings"
 		local-service="true" cache-enabled="true">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="locationPlanMappingIndex" type="long" primary="true" />
 		<column name="locationIndex" type="long" />
 		<column name="planIndex" type="long" />
 		<finder name="PlanLocations" return-type="Collection">
 			<finder-column name="planIndex" />
+			<finder-column name="companyId" />
 		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	
 	<entity name="FreezeAccountPolicy" table="freezeAccountPolicy" local-service="true" cache-enabled="true">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="freezeAccountPolicyIndex" type="long" primary="true" db-name="FreezeAccountPolicyIndex"/>
 		<column name="freezeAccountPolicyName" type="String" db-name="FreezeAccountPolicyName"/>
 		<column name="description" type="String" db-name="Description"/>
@@ -573,13 +738,20 @@
 		<column name="glCodePerBillingCycle" type="int" db-name="GlCodePerBillingCycle" />
 		<finder name="FreezeAccountPolicyName" return-type="FreezeAccountPolicy" unique="true">
 			<finder-column name="freezeAccountPolicyName" />
+			<finder-column name="companyId" />
 		</finder>
 		<finder name="ActiveFreezePolicies" return-type="Collection">
 			<finder-column name="active" />
+			<finder-column name="companyId" />
 		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	
 	<entity name="PaymentPromotionPolicy" table="paymentPromotionPolicy" local-service="true" cache-enabled="true">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="promotionIndex" type="long" primary="true" db-name="PromotionIndex"/>
 		<column name="paymentMethod" type="long" db-name="PaymentMethod"/>
 		<column name="description" type="String" db-name="Description"/>
@@ -589,10 +761,16 @@
 		<column name="createDate" type="Date" db-name="CreateDate" />
 		<finder name="PaymentMethod" return-type="PaymentPromotionPolicy">
    			<finder-column name="paymentMethod" />
+   			<finder-column name="companyId" />
   		</finder>
+  		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	
 	<entity name="PaymentPromotionPolicyDetail" table="paymentPromotionPolicyDetail" local-service="true" cache-enabled="true">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="promotionDetailIndex" type="long" primary="true" db-name="PromotionDetailIndex"/>
 		<column name="promotionIndex" type="long" db-name="PromotionIndex"/>
 		<column name="minAmount" type="Double" db-name="MinAmount"/>
@@ -602,14 +780,21 @@
 		<column name="rewardPoints" type="int" db-name="RewardPoints" />
 		<finder name="PromotionIndex" return-type="Collection">
    			<finder-column name="promotionIndex" />
+   			<finder-column name="companyId" />
   		</finder>
   		<finder name="PromotionAndDetail" return-type="PaymentPromotionPolicyDetail">
    			<finder-column name="promotionDetailIndex" />
    			<finder-column name="promotionIndex" />
+   			<finder-column name="companyId" />
   		</finder>
+  		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	
 	<entity name="Contract" table="contract" local-service="true" cache-enabled="true">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="contractIndex" type="long" primary="true" db-name="ContractIndex"/>
 		<column name="name" type="String" db-name="Name"/>
 		<column name="description" type="String" db-name="Description"/>
@@ -638,19 +823,31 @@
 		<column name="customDate5" type="Date" db-name="CustomDate5"/>
   		<finder name="Name" return-type="Contract">
 			<finder-column name="name" />
+			<finder-column name="companyId" />
 		</finder>
+  		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	
 	<entity name="PlanContractMapping" table="planContractMapping" local-service="true" cache-enabled="true">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="planContractMappingIndex" type="long" primary="true" db-name="PlanContractMappingIndex"></column>
 		<column name="planIndex" type="long" db-name="PlanIndex"></column>
 		<column name="contractIndex" type="long" db-name="ContractIndex"></column>
 		<finder return-type="Collection" name="PlanContracts">
 			<finder-column name="planIndex" />
+			<finder-column name="companyId" />
 		</finder>
+  		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	
 	<entity name="FeesType" table="feesType" local-service="true" cache-enabled="true">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="feeTypeIndex" type="long" primary="true" db-name="FeeTypeIndex"></column>
 		<column name="name" type="String" db-name="Name"></column>
 		<column name="description" type="String" db-name="Description"></column>
@@ -658,16 +855,24 @@
 		<column name="feeCategory" type="int" db-name="FeeCategory"></column>
 		<finder return-type="FeesType" name="Name">
 			<finder-column name="name"/>
+			<finder-column name="companyId" />
 		</finder>
 		<finder return-type="FeesType" name="GLCode">
 			<finder-column name="glCode"/>
+			<finder-column name="companyId" />
 		</finder>	
 		<finder return-type="Collection" name="FeeCategory">
 			<finder-column name="feeCategory"/>
- 		</finder>	
+			<finder-column name="companyId" />
+		</finder>
+  		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	
 	<entity name="ServiceOptionsFees" table="serviceOptionsFees" local-service="true" cache-enabled="true">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="serviceOptionFeeIndex" type="long" primary="true" db-name="ServiceOptionFeeIndex"/>
 		<column name="serviceOptionIndex" type="Long" db-name="ServiceOptionIndex"/>
 		<column name="feeTypeIndex" type="long" db-name="FeeTypeIndex"></column>
@@ -678,18 +883,26 @@
 		<column name="feeCategory" type="int" db-name="FeeCategory"/>
 		<finder name="ServiceOption" return-type="Collection">
 			<finder-column name="serviceOptionIndex" />
+			<finder-column name="companyId" />
 		</finder>
 		<finder name="ServiceOptionAndFeeType" return-type="ServiceOptionsFees">
 			<finder-column name="serviceOptionIndex" />
 			<finder-column name="feeTypeIndex" />
+			<finder-column name="companyId" />
 		</finder>
 		<finder name="ServiceOptionAndFeeCategory" return-type="Collection">
 			<finder-column name="serviceOptionIndex" />
 			<finder-column name="feeCategory" />
+			<finder-column name="companyId" />
 		</finder>
+  		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	
 	<entity name="ServiceOptionContractFees" table="serviceOptionContractFees" local-service="true" cache-enabled="true">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="serviceOptionContractFeeIndex" type="long" primary="true" db-name="ServiceOptionContractFeeIndex"></column>
 		<column name="serviceOptionIndex" type="long" db-name="ServiceOptionIndex"/>
 		<column name="contractIndex" type="long" db-name="ContractIndex"/>
@@ -702,15 +915,22 @@
 		</order>
 		<finder name="ServiceOption" return-type="Collection">
 			<finder-column name="serviceOptionIndex" />
+			<finder-column name="companyId" />
 		</finder>
 		<finder name="ContractSpecificFee" return-type="Collection">
 			<finder-column name="serviceOptionIndex" />
 			<finder-column name="feeTypeIndex" />
 			<finder-column name="contractIndex" />
+			<finder-column name="companyId" />
 		</finder>
+  		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	
 	<entity name="ChargePolicy" table="ChargePolicy" local-service="true" cache-enabled="true">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="chargePolicyIndex" type="long" primary="true" db-name="chargePolicyIndex"></column>
 		<column name="chargeType" type="int" db-name="chargeType"></column>
 		<column name="chargePolicyName" type="String" db-name="chargePolicyName"></column>
@@ -736,10 +956,16 @@
 		<column name="customDate5" type="Date" db-name="customDate5"></column>
 		<finder name="ChargePolicyName" return-type="ChargePolicy">
 			<finder-column name="chargePolicyName" />
+			<finder-column name="companyId" />
 		</finder>
+  		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	
 	<entity name="RolloverPolicies" table="rolloverpolicies" local-service="true" cache-enabled="true">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="rolloverPolicyIndex" type="long" primary="true" db-name="rolloverpolicyindex"></column>
 		<column name="rolloverPolicyName" type="String" db-name="rolloverpolicyname"></column>
 		<column name="description" type="String" db-name="description"></column>
@@ -753,10 +979,16 @@
 		<column name="carryForwardAcrossCycles" type="boolean" db-name="carryforwardacrosscycles"></column>
 		<finder name="RolloverPoliciesName" return-type="RolloverPolicies">
 			<finder-column name="rolloverPolicyName" />
+			<finder-column name="companyId" />
 		</finder>
+  		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	
 	<entity name="TaxTypesExtended" table="taxtypesextended" local-service="true" cache-enabled="true">
+		<column name="companyId" type="long" primary="true"/>
 		<column name="taxTypeExtendedIndex" type="long" primary="true" db-name="TAXTYPEEXTENDEDINDEX"></column>
 		<column name="taxTypeIndex" type="long" db-name="TAXTYPEINDEX"></column>
 		<column name="taxFourDesc" type="String" db-name="TAX4DESC"></column>
@@ -789,6 +1021,11 @@
 		<column name="taxTenGlCode" type="int" db-name="TAX10GLCODE"></column>
 		<finder name="TaxTypeIndex" return-type="TaxTypesExtended">
 			<finder-column name="taxTypeIndex" />
+			<finder-column name="companyId" />
 		</finder>
+  		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 </service-builder>
