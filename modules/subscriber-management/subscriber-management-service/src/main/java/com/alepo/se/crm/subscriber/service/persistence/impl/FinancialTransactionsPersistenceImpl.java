@@ -85,6 +85,7 @@ public class FinancialTransactionsPersistenceImpl extends BasePersistenceImpl<Fi
     private FinderPath _finderPathWithoutPaginationFindAll;
     private FinderPath _finderPathCountAll;
 
+
     public FinancialTransactionsPersistenceImpl()
     {
         Map<String, String> dbColumnNames = new HashMap<String, String>();
@@ -673,6 +674,7 @@ public class FinancialTransactionsPersistenceImpl extends BasePersistenceImpl<Fi
     private static final Log _log = LogFactoryUtil.getLog(FinancialTransactionsPersistenceImpl.class);
     private static final Set<String> _badColumnNames = SetUtil
             .fromArray(new String[]{"subscriberIndex", "totalInPreferredCurrency", "status", "lastUpdateDate"});
+
 
     @Override
     protected FinderCache getFinderCache()

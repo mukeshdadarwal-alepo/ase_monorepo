@@ -207,6 +207,12 @@ public class SubscriberAccountWrapper extends BaseModelWrapper<SubscriberAccount
     }
 
 
+    /**
+     * Retrieves the name of the account holder. This method returns the stored name of
+     * the individual or entity that holds the account.
+     *
+     * @return The account holder's name as a String. @AIGeneratedComment.
+     */
     @Override
     public String getAccountHoldersName()
     {
@@ -226,6 +232,12 @@ public class SubscriberAccountWrapper extends BaseModelWrapper<SubscriberAccount
     }
 
 
+    /**
+     * Retrieves the account number associated with the bank account. This method returns
+     * the stored account number which is a unique identifier for the account.
+     *
+     * @return The account number as a String. @AIGeneratedComment.
+     */
     @Override
     public String getAccountNumber()
     {
@@ -233,6 +245,12 @@ public class SubscriberAccountWrapper extends BaseModelWrapper<SubscriberAccount
     }
 
 
+    /**
+     * Retrieves the account type of the current instance. The account type is used to
+     * categorize the type of account for business logic differentiation.
+     *
+     * @return The account type of the instance, or null if not set. @AIGeneratedComment.
+     */
     @Override
     public String getAccountType()
     {
@@ -240,6 +258,12 @@ public class SubscriberAccountWrapper extends BaseModelWrapper<SubscriberAccount
     }
 
 
+    /**
+     * Retrieves the name of the bank where the account is held. This method returns the
+     * stored name of the bank.
+     *
+     * @return The name of the bank as a String. @AIGeneratedComment.
+     */
     @Override
     public String getBankName()
     {
@@ -247,6 +271,12 @@ public class SubscriberAccountWrapper extends BaseModelWrapper<SubscriberAccount
     }
 
 
+    /**
+     * Retrieves the address of the branch associated with the account. This method
+     * returns the stored address value representing the physical location of the branch.
+     *
+     * @return The address of the branch as a String. @AIGeneratedComment.
+     */
     @Override
     public String getBranchAddress()
     {
@@ -254,6 +284,12 @@ public class SubscriberAccountWrapper extends BaseModelWrapper<SubscriberAccount
     }
 
 
+    /**
+     * Retrieves the branch code associated with the account. This method returns the
+     * stored branch code which is a unique identifier for the branch of the bank.
+     *
+     * @return The code of the branch as a String. @AIGeneratedComment.
+     */
     @Override
     public String getBranchCode()
     {
@@ -285,6 +321,12 @@ public class SubscriberAccountWrapper extends BaseModelWrapper<SubscriberAccount
     }
 
 
+    /**
+     * Retrieves the value of the custom field 10 from the current instance. This field
+     * typically holds additional, context-specific information.
+     *
+     * @return The value of custom field 10, or null if not set. @AIGeneratedComment.
+     */
     @Override
     public String getCustomField10()
     {
@@ -292,6 +334,12 @@ public class SubscriberAccountWrapper extends BaseModelWrapper<SubscriberAccount
     }
 
 
+    /**
+     * Retrieves the value of the custom field 7 from the current instance. Custom field 7
+     * is designed to hold additional data that may be necessary for certain operations.
+     *
+     * @return The value of custom field 7, or null if not set. @AIGeneratedComment.
+     */
     @Override
     public String getCustomField7()
     {
@@ -299,6 +347,13 @@ public class SubscriberAccountWrapper extends BaseModelWrapper<SubscriberAccount
     }
 
 
+    /**
+     * Retrieves the value of the custom field 8 from the current instance. The custom
+     * field 8 is often used for additional information that needs to be associated with
+     * an object.
+     *
+     * @return The value of custom field 8, or null if not set. @AIGeneratedComment.
+     */
     @Override
     public String getCustomField8()
     {
@@ -306,6 +361,12 @@ public class SubscriberAccountWrapper extends BaseModelWrapper<SubscriberAccount
     }
 
 
+    /**
+     * Retrieves the value of the custom field 9 from the current instance. This field is
+     * intended for storing additional data that does not fit in predefined fields.
+     *
+     * @return The value of custom field 9, or null if not set. @AIGeneratedComment.
+     */
     @Override
     public String getCustomField9()
     {
@@ -608,6 +669,13 @@ public class SubscriberAccountWrapper extends BaseModelWrapper<SubscriberAccount
     }
 
 
+    /**
+     * Sets the name of the account holder. This method updates the account holder's name
+     * property with the provided name.
+     *
+     * @param accountHoldersName_ The new name of the account holder to
+     *            set. @AIGeneratedComment.
+     */
     @Override
     public void setAccountHoldersName(String accountHoldersName_)
     {
@@ -627,6 +695,12 @@ public class SubscriberAccountWrapper extends BaseModelWrapper<SubscriberAccount
     }
 
 
+    /**
+     * Sets the account number associated with the bank account. This method updates the
+     * account number property with the provided account number.
+     *
+     * @param accountNumber_ The new account number to set. @AIGeneratedComment.
+     */
     @Override
     public void setAccountNumber(String accountNumber_)
     {
@@ -634,6 +708,12 @@ public class SubscriberAccountWrapper extends BaseModelWrapper<SubscriberAccount
     }
 
 
+    /**
+     * Sets the account type for the current instance. This method allows the
+     * classification of the account which can be important for various business rules.
+     *
+     * @param accountType_ The new account type to be set. @AIGeneratedComment.
+     */
     @Override
     public void setAccountType(String accountType_)
     {
@@ -641,6 +721,12 @@ public class SubscriberAccountWrapper extends BaseModelWrapper<SubscriberAccount
     }
 
 
+    /**
+     * Sets the name of the bank where the account is held. This method updates the bank
+     * name property with the provided name.
+     *
+     * @param bankName_ The new name of the bank to set. @AIGeneratedComment.
+     */
     @Override
     public void setBankName(String bankName_)
     {
@@ -648,6 +734,12 @@ public class SubscriberAccountWrapper extends BaseModelWrapper<SubscriberAccount
     }
 
 
+    /**
+     * Sets the address of the branch associated with the account. This method updates the
+     * branch address property with the provided address.
+     *
+     * @param branchAddress_ The new address of the branch to set. @AIGeneratedComment.
+     */
     @Override
     public void setBranchAddress(String branchAddress_)
     {
@@ -655,6 +747,12 @@ public class SubscriberAccountWrapper extends BaseModelWrapper<SubscriberAccount
     }
 
 
+    /**
+     * Sets the branch code associated with the account. This method updates the branch
+     * code property with the provided code.
+     *
+     * @param branchCode_ The new code of the branch to set. @AIGeneratedComment.
+     */
     @Override
     public void setBranchCode(String branchCode_)
     {
@@ -686,6 +784,12 @@ public class SubscriberAccountWrapper extends BaseModelWrapper<SubscriberAccount
     }
 
 
+    /**
+     * Sets the value of the custom field 10 for the current instance. Custom field 10 is
+     * used to store additional, context-specific information.
+     *
+     * @param customField10_ The new value for custom field 10. @AIGeneratedComment.
+     */
     @Override
     public void setCustomField10(String customField10_)
     {
@@ -693,6 +797,12 @@ public class SubscriberAccountWrapper extends BaseModelWrapper<SubscriberAccount
     }
 
 
+    /**
+     * Sets the value of the custom field 7 for the current instance. This custom field is
+     * intended to capture extra information that may be needed for processing.
+     *
+     * @param customField7_ The new value for custom field 7. @AIGeneratedComment.
+     */
     @Override
     public void setCustomField7(String customField7_)
     {
@@ -700,6 +810,13 @@ public class SubscriberAccountWrapper extends BaseModelWrapper<SubscriberAccount
     }
 
 
+    /**
+     * Sets the value of the custom field 8 for the current instance. The custom field 8
+     * is a flexible attribute that can be used for extra information pertinent to the
+     * object.
+     *
+     * @param customField8_ The new value for custom field 8. @AIGeneratedComment.
+     */
     @Override
     public void setCustomField8(String customField8_)
     {
@@ -707,6 +824,12 @@ public class SubscriberAccountWrapper extends BaseModelWrapper<SubscriberAccount
     }
 
 
+    /**
+     * Sets the value of the custom field 9 for the current instance. Custom field 9 can
+     * be used to store extra data that may be required for specific use cases.
+     *
+     * @param customField9_ The new value for custom field 9. @AIGeneratedComment.
+     */
     @Override
     public void setCustomField9(String customField9_)
     {

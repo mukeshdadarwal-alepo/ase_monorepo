@@ -11,8 +11,10 @@
  */
 package com.alepo.se.crm.subscriber.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.subscriber.exception.NoSuchSMDPRequestLogsException;
 import com.alepo.se.crm.subscriber.model.SMDPRequestLogs;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
@@ -31,6 +33,7 @@ import com.liferay.portal.kernel.transaction.Transactional;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 
 import org.osgi.annotation.versioning.ProviderType;
@@ -46,7 +49,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
 public interface SMDPRequestLogsLocalService extends BaseLocalService, PersistedModelLocalService
 {
 
@@ -268,6 +271,10 @@ public interface SMDPRequestLogsLocalService extends BaseLocalService, Persisted
     public SMDPRequestLogs getSMDPRequestLogs(long smdpRequestLogIndex) throws PortalException;
 
 
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public SMDPRequestLogs getSMDPRequestLogsByTransactionId(String transactionId) throws NoSuchSMDPRequestLogsException;
+
+
     /**
      * Returns a range of all the smdp request logses.
      *
@@ -315,8 +322,4 @@ public interface SMDPRequestLogsLocalService extends BaseLocalService, Persisted
      */
     @Indexable(type = IndexableType.REINDEX)
     public SMDPRequestLogs updateSMDPRequestLogs(SMDPRequestLogs smdpRequestLogs);
-
-
-    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-    public SMDPRequestLogs getSMDPRequestLogsByTransactionId(String transactionId) throws NoSuchSMDPRequestLogsException;
 }

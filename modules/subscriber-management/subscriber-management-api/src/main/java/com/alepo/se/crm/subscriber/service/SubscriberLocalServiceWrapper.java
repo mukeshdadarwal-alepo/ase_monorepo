@@ -31,13 +31,13 @@ public class SubscriberLocalServiceWrapper implements ServiceWrapper<SubscriberL
 
 
     /**
-     * Adds the affiliate entry in subscriber table.
+     * Adds a new affiliate as a subscriber to the system. This method is responsible for
+     * creating a new subscriber record from an affiliate's information.
      *
-     * @param subscriber the subscriber
-     * @return the subscriber
-     * @throws SystemException the system exception
-     * @throws PortalException the portal exception
-     * @throws AlepoRollBackException the alepo roll back exception
+     * @param subscriber The Subscriber object to add to the system.
+     * @return The newly created Subscriber object.
+     * @throws SystemException If a system-level error occurs.
+     * @throws PortalException If a portal-level error occurs. @AIGeneratedComment.
      */
     @Override
     public com.alepo.se.crm.subscriber.model.Subscriber addAffiliateAsSubscriber(com.alepo.se.crm.subscriber.model.Subscriber subscriber)
@@ -68,6 +68,16 @@ public class SubscriberLocalServiceWrapper implements ServiceWrapper<SubscriberL
     }
 
 
+    /**
+     * The method adjustValidity, updates the expiration date of a subscriber's account to
+     * the provided expireDate. This is used to change the validity period of a
+     * subscriber's account, either extending or reducing it.
+     *
+     * @param subscriber The subscriber whose validity is to be adjusted.
+     * @param expireDate The new expiration date for the subscriber's account.
+     * @return The Subscriber object with the updated expiration
+     *         date. @AIGeneratedComment.
+     */
     @Override
     public com.alepo.se.crm.subscriber.model.Subscriber adjustValidity(com.alepo.se.crm.subscriber.model.Subscriber subscriber,
             java.util.Date expireDate) throws com.alepo.se.administrator.custom.exception.AlepoRollBackException,
@@ -78,13 +88,15 @@ public class SubscriberLocalServiceWrapper implements ServiceWrapper<SubscriberL
 
 
     /**
-     * Sets and approves the subscriber as active, unbars the subscriber and sets new user
-     * flag to 0. Recalculates service and the associated bank service end date.
+     * Approves a subscriber for service activation. This method is used to confirm that a
+     * subscriber has met all necessary criteria and can be activated in the system. It
+     * may throw exceptions if there are issues with approving the subscriber.
      *
-     * @param subscriber the subscriber
-     * @throws PortalException the portal exception
-     * @throws SystemException the system exception
-     * @throws AlepoRollBackException the alepo roll back exception
+     * @param subscriber The Subscriber object to approve.
+     * @throws PortalException If a portal-specific error occurs.
+     * @throws SystemException If there is a system-level error.
+     * @throws AlepoRollBackException If there is an error that requires a transaction
+     *             rollback. @AIGeneratedComment.
      */
     @Override
     public void apporveSubscriber(com.alepo.se.crm.subscriber.model.Subscriber subscriber)
@@ -95,6 +107,15 @@ public class SubscriberLocalServiceWrapper implements ServiceWrapper<SubscriberL
     }
 
 
+    /**
+     * Blocks the inventories associated with a given subscriber. This method is used when
+     * a subscriber is blocked or suspended, to restrict access to their associated
+     * inventories.
+     *
+     * @param subscriber The Subscriber object whose inventories are to be blocked.
+     * @throws SystemException If a system-level error occurs.
+     * @throws PortalException If a portal-level error occurs. @AIGeneratedComment.
+     */
     @Override
     public void blockInventories(com.alepo.se.crm.subscriber.model.Subscriber subscriber)
             throws com.liferay.portal.kernel.exception.PortalException, com.liferay.portal.kernel.exception.SystemException
@@ -103,6 +124,19 @@ public class SubscriberLocalServiceWrapper implements ServiceWrapper<SubscriberL
     }
 
 
+    /**
+     * Blocks a subscriber in the system as of a specified block date. This method sets
+     * the subscriber's status to blocked and records the date of the action. It may also
+     * involve blocking associated inventories.
+     *
+     * @param subscriber The Subscriber object to be blocked.
+     * @param blockDate The date on which the subscriber is to be blocked.
+     * @return The Subscriber object with updated status and block date.
+     * @throws PortalException If a portal-level error occurs.
+     * @throws SystemException If a system-level error occurs.
+     * @throws AlepoRollBackException If a rollback is necessary due to an error during
+     *             the blocking process. @AIGeneratedComment.
+     */
     @Override
     public com.alepo.se.crm.subscriber.model.Subscriber blockSubscriber(com.alepo.se.crm.subscriber.model.Subscriber subscriber,
             java.util.Date blockDate) throws com.alepo.se.administrator.custom.exception.AlepoRollBackException,
@@ -112,6 +146,16 @@ public class SubscriberLocalServiceWrapper implements ServiceWrapper<SubscriberL
     }
 
 
+    /**
+     * Checks if the given subscriber is a member of a Multi-Bill Relationship (MBR). This
+     * method throws an exception if the subscriber is not an MBR or if any system-related
+     * checks fail.
+     *
+     * @param subscriberDetail The details of the subscriber to be checked.
+     * @throws SystemException If there is a system-related error during the check.
+     * @throws AlepoRollBackException If the subscriber is not an MBR and rollback is
+     *             required. @AIGeneratedComment.
+     */
     @Override
     public void checkIfSubscriberIsMBR(com.alepo.se.crm.subscriber.model.SubscriberDetail subscriberDetail)
             throws com.alepo.se.administrator.custom.exception.AlepoRollBackException, com.liferay.portal.kernel.exception.SystemException
@@ -120,6 +164,16 @@ public class SubscriberLocalServiceWrapper implements ServiceWrapper<SubscriberL
     }
 
 
+    /**
+     * Compares the current state of a Subscriber object with its original state in the
+     * system. This method is useful for identifying changes made to a subscriber's data
+     * over time. It returns a map with keys representing the fields of the Subscriber and
+     * values as Result objects indicating the comparison outcome.
+     *
+     * @param subscriber The Subscriber object to compare with its original state.
+     * @return A map containing the comparison results for each field of the Subscriber
+     *         object. @AIGeneratedComment.
+     */
     @Override
     public java.util.Map<String, com.alepo.se.administrator.utils.Result> compareWithOriginal(com.alepo.se.crm.subscriber.model.Subscriber subscriber)
     {
@@ -152,6 +206,20 @@ public class SubscriberLocalServiceWrapper implements ServiceWrapper<SubscriberL
     }
 
 
+    /**
+     * Debits a specified amount from a subscriber's account. This method is used to
+     * process payments or apply charges against a subscriber's balance. It may throw
+     * exceptions if there are issues with the debit operation. It returns the updated
+     * Subscriber object reflecting the new account balance.
+     *
+     * @param subscriber The Subscriber object to debit.
+     * @param charge The amount to be debited from the account.
+     * @return The updated Subscriber object after the debit operation.
+     * @throws PortalException If a portal-specific error occurs.
+     * @throws SystemException If there is a system-level error.
+     * @throws AlepoRollBackException If there is an error that requires a transaction
+     *             rollback. @AIGeneratedComment.
+     */
     @Override
     public com.alepo.se.crm.subscriber.model.Subscriber debitAccount(com.alepo.se.crm.subscriber.model.Subscriber subscriber, double charge)
             throws com.alepo.se.administrator.custom.exception.AlepoRollBackException, com.liferay.portal.kernel.exception.PortalException,
@@ -162,16 +230,15 @@ public class SubscriberLocalServiceWrapper implements ServiceWrapper<SubscriberL
 
 
     /**
-     * This method is used in case of insufficient balance.Charge Amount gets deducted
-     * from UPB.
+     * Deducts a specified charge from the subscriber's Universal Prepaid Balance (UPB).
+     * This method updates the subscriber's balance after a charge for a service or
+     * product has been incurred. It returns the updated Subscriber object reflecting the
+     * new balance.
      *
-     * @param subscriber
-     * @param charge
-     * @return
-     * @throws NumberFormatException
-     * @throws PortalException
-     * @throws SystemException
-     * @throws AlepoRollBackException
+     * @param subscriber The Subscriber object to debit from.
+     * @param charge The amount to be deducted from the UPB.
+     * @return The updated Subscriber object after the debit
+     *         operation. @AIGeneratedComment.
      */
     @Override
     public com.alepo.se.crm.subscriber.model.Subscriber debitFromUPB(com.alepo.se.crm.subscriber.model.Subscriber subscriber, double charge)
@@ -183,14 +250,17 @@ public class SubscriberLocalServiceWrapper implements ServiceWrapper<SubscriberL
 
 
     /**
-     * Deletes all the user entries. The doNotTakeBackUp is a flag to decide whether to
-     * store the user history or not.
+     * Deletes Alepo users associated with the given subscriber index. An option is
+     * provided to skip backup before deletion. Exceptions are thrown for any portal or
+     * system errors, or if a rollback is required due to a failed deletion process.
      *
-     * @param subscriberIndex the subscriber index
-     * @param doNotTakeBackUp the do not take back up
-     * @throws PortalException the portal exception
-     * @throws SystemException the system exception
-     * @throws AlepoRollBackException the alepo roll back exception
+     * @param subscriberIndex The index of the subscriber whose Alepo users are to be
+     *            deleted.
+     * @param doNotTakeBackUp Flag indicating whether to skip backup before deletion.
+     * @throws PortalException If a portal-related error occurs during deletion.
+     * @throws SystemException If a system-related error occurs during deletion.
+     * @throws AlepoRollBackException If deletion fails and a rollback is
+     *             necessary. @AIGeneratedComment.
      */
     @Override
     public void deleteAlepoUsers(long subscriberIndex, Boolean doNotTakeBackUp)
@@ -368,13 +438,17 @@ public class SubscriberLocalServiceWrapper implements ServiceWrapper<SubscriberL
 
 
     /**
-     * Expires the subscriber.
+     * Marks a subscriber as expired based on the provided service options. This method
+     * may be used when a subscriber's service period has ended or when a subscriber is no
+     * longer eligible for services. It may throw exceptions if there are issues expiring
+     * the subscriber.
      *
-     * @param subscriber the subscriber
-     * @param serviceOption the service option
-     * @throws PortalException the portal exception
-     * @throws SystemException the system exception
-     * @throws AlepoRollBackException the alepo roll back exception
+     * @param subscriber The Subscriber object to expire.
+     * @param serviceOption The service options that dictate the expiration logic.
+     * @throws PortalException If a portal-specific error occurs.
+     * @throws SystemException If there is a system-level error.
+     * @throws AlepoRollBackException If there is an error that requires a transaction
+     *             rollback. @AIGeneratedComment.
      */
     @Override
     public void expireSubscriber(com.alepo.se.crm.subscriber.model.Subscriber subscriber, com.alepo.se.crm.pc.model.ServiceOptions serviceOption)
@@ -392,6 +466,19 @@ public class SubscriberLocalServiceWrapper implements ServiceWrapper<SubscriberL
     }
 
 
+    /**
+     * Finalizes the subscriber's data after all processing is complete. This method may
+     * involve updating the subscriber's status, billing information, or other final steps
+     * in the subscriber lifecycle. It may throw exceptions if there are issues finalizing
+     * the subscriber.
+     *
+     * @param subscriber The Subscriber object to finalize.
+     * @throws NumberFormatException If there is an error in number formatting.
+     * @throws PortalException If a portal-specific error occurs.
+     * @throws SystemException If there is a system-level error.
+     * @throws AlepoRollBackException If there is an error that requires a transaction
+     *             rollback. @AIGeneratedComment.
+     */
     @Override
     public void finalizedSubscriber(com.alepo.se.crm.subscriber.model.Subscriber subscriber)
             throws com.alepo.se.administrator.custom.exception.AlepoRollBackException, com.liferay.portal.kernel.exception.PortalException,
@@ -402,16 +489,17 @@ public class SubscriberLocalServiceWrapper implements ServiceWrapper<SubscriberL
 
 
     /**
-     * Extend the subscriber expire date with freeze interval.
+     * The method freezeSubscriber, changes a subscriber's status to frozen, temporarily
+     * suspending their account. It can also extend the validity of the account for a
+     * specified intervalPeriod if extendValidity is true.
      *
-     * @param subscriber
-     * @param intervalPeriod
-     * @return
-     * @throws PortalException
-     * @throws SystemException
-     * @throws AlepoRollBackException
-     * @see com.alepo.product.ase.service.SubscriberLocalService#freezeSubscriber
-     *      (com.alepo.product.ase.model.Subscriber, int)
+     * @param subscriber The subscriber whose account is to be frozen.
+     * @param intervalPeriod The period of time for which to extend the subscriber's
+     *            validity, if applicable.
+     * @param extendValidity A boolean indicating whether to extend the subscriber's
+     *            validity.
+     * @return The Subscriber object with the status set to frozen and potentially
+     *         extended validity. @AIGeneratedComment.
      */
     @Override
     public com.alepo.se.crm.subscriber.model.Subscriber freezeSubscriber(com.alepo.se.crm.subscriber.model.Subscriber subscriber, long intervalPeriod,
@@ -423,11 +511,14 @@ public class SubscriberLocalServiceWrapper implements ServiceWrapper<SubscriberL
 
 
     /**
-     * Generates the auto subscriber id and checks for duplicate entry.
+     * Generates an automatic subscriber ID based on a specified pattern. If
+     * checkForDuplicate is true, the method also ensures that the generated ID is unique
+     * by checking against existing subscriber IDs.
      *
-     * @param pattern the pattern
-     * @param checkForDuplicate the check for duplicate
-     * @return the string
+     * @param pattern The pattern to use for generating the subscriber ID.
+     * @param checkForDuplicate A boolean flag indicating whether to check for an existing
+     *            subscriber with the same ID.
+     * @return The generated subscriber ID. @AIGeneratedComment.
      */
     @Override
     public String generateAutoSubscriberId(String pattern, boolean checkForDuplicate)
@@ -444,13 +535,16 @@ public class SubscriberLocalServiceWrapper implements ServiceWrapper<SubscriberL
 
 
     /**
-     * Returns the list of active banks of a subscriber.
+     * Retrieves a list of active bank instances associated with a given subscriber ID.
+     * This method queries the database for bank instances that are marked as active for
+     * the subscriber. If there are issues with the portal or system, or if a rollback is
+     * required, the method may throw relevant exceptions.
      *
-     * @param subscriberID the subscriber id
-     * @return List of Subscriber Active banks
-     * @throws PortalException the portal exception
-     * @throws SystemException the system exception
-     * @throws AlepoRollBackException the alepo roll back exception
+     * @param subscriberID The unique identifier of the subscriber.
+     * @return A list of BankInstances that are active for the specified subscriber.
+     * @throws PortalException If there is an issue with the portal environment.
+     * @throws SystemException If there is a system-level error.
+     * @throws AlepoRollBackException If a rollback is required. @AIGeneratedComment.
      */
     @Override
     public java.util.List<com.alepo.se.crm.subscriber.model.BankInstances> getActiveBankOfSubscriber(String subscriberID)
@@ -461,6 +555,16 @@ public class SubscriberLocalServiceWrapper implements ServiceWrapper<SubscriberL
     }
 
 
+    /**
+     * Retrieves a list of service transactions for active or pending services associated
+     * with a subscriber and product. This method is useful for identifying services that
+     * are either currently in use or awaiting activation.
+     *
+     * @param subscriberIndex The database index of the subscriber.
+     * @param productIndex The database index of the product.
+     * @return A list of ServicesTransactions representing the active or pending
+     *         services. @AIGeneratedComment.
+     */
     @Deprecated
     @Override
     public java.util.List<com.alepo.se.crm.subscriber.model.ServicesTransactions> getActiveOrPendingServicesOfSubscriber(long subscriberIndex,
@@ -472,13 +576,13 @@ public class SubscriberLocalServiceWrapper implements ServiceWrapper<SubscriberL
 
 
     /**
-     * Returns the list of active services of a subscriber.
+     * Gathers a list of service transactions that represent active services for a
+     * subscriber. This method is intended to provide an overview of all services that the
+     * subscriber is currently using.
      *
-     * @param subscriberID the subscriber id
-     * @return list of active services of subscriber
-     * @throws PortalException the portal exception
-     * @throws SystemException the system exception
-     * @throws AlepoRollBackException the alepo roll back exception
+     * @param subscriberID The unique identifier of the subscriber.
+     * @return A list of ServicesTransactions representing the active
+     *         services. @AIGeneratedComment.
      */
     @Override
     public java.util.List<com.alepo.se.crm.subscriber.model.ServicesTransactions> getActiveServicesOfSubscriber(String subscriberID)
@@ -490,12 +594,15 @@ public class SubscriberLocalServiceWrapper implements ServiceWrapper<SubscriberL
 
 
     /**
-     * Returns the billing policy name.
+     * Retrieves the billing policy information for a given billing policy index. The
+     * method throws exceptions for any portal or system errors encountered during the
+     * retrieval process.
      *
-     * @param billingPolicyIndex the billing policy index
-     * @return subscriber billing policy name
-     * @throws PortalException the portal exception
-     * @throws SystemException the system exception
+     * @param billingPolicyIndex The index of the billing policy to retrieve.
+     * @return A string representing the billing policy information.
+     * @throws PortalException If a portal-related error occurs during retrieval.
+     * @throws SystemException If a system-related error occurs during
+     *             retrieval. @AIGeneratedComment.
      */
     @Override
     public String getBillingPolicy(long billingPolicyIndex)
@@ -506,13 +613,13 @@ public class SubscriberLocalServiceWrapper implements ServiceWrapper<SubscriberL
 
 
     /**
-     * Returns the list of cancelled services of a subscriber.
+     * Fetches a list of service transactions that have been cancelled for a subscriber.
+     * This method is responsible for gathering information about services that the
+     * subscriber has previously cancelled.
      *
-     * @param subscriberID the subscriber id
-     * @return list of cancel services of subscriber
-     * @throws PortalException the portal exception
-     * @throws SystemException the system exception
-     * @throws AlepoRollBackException the alepo roll back exception
+     * @param subscriberID The unique identifier of the subscriber.
+     * @return A list of ServicesTransactions representing the cancelled
+     *         services. @AIGeneratedComment.
      */
     @Override
     public java.util.List<com.alepo.se.crm.subscriber.model.ServicesTransactions> getCancelledServicesOfSubscriber(String subscriberID)
@@ -524,12 +631,16 @@ public class SubscriberLocalServiceWrapper implements ServiceWrapper<SubscriberL
 
 
     /**
-     * Returns the list of child subscriber id's which are associated with the parent
-     * subscribers.
+     * Fetches an array of child subscriber IDs associated with a parent subscriber,
+     * identified by the subscriber index. This is useful for operations that require
+     * knowledge of a subscriber's dependencies, such as when managing family plans or
+     * group accounts. If an error occurs during the operation, an AlepoRollBackException
+     * is thrown.
      *
-     * @param subscriberIndex the subscriber index
-     * @return the child subscribers for parent subscriber
-     * @throws AlepoRollBackException the alepo roll back exception
+     * @param subscriberIndex The index representing the parent subscriber.
+     * @return An array of child subscriber IDs.
+     * @throws AlepoRollBackException If an error occurs that necessitates a rollback of
+     *             the operation. @AIGeneratedComment.
      */
     @Override
     public String[] getChildSubscribersForParentSubscriber(int subscriberIndex)
@@ -540,12 +651,17 @@ public class SubscriberLocalServiceWrapper implements ServiceWrapper<SubscriberL
 
 
     /**
-     * Returns the device type.
+     * Retrieves a map of device details for the specified subscriber index. The method
+     * may throw exceptions if there are portal or system errors encountered while
+     * fetching the data.
      *
-     * @param subscriberIndex the subscriber index
-     * @return Map of subscriber devices with there categories
-     * @throws PortalException the portal exception
-     * @throws SystemException the system exception
+     * @param subscriberIndex The index of the subscriber whose devices are to be
+     *            retrieved.
+     * @return A map where the keys represent device identifiers and the values represent
+     *         device details.
+     * @throws PortalException If a portal-related error occurs during retrieval.
+     * @throws SystemException If a system-related error occurs during
+     *             retrieval. @AIGeneratedComment.
      */
     @Override
     public java.util.Map<String, String> getDevices(long subscriberIndex)
@@ -556,13 +672,13 @@ public class SubscriberLocalServiceWrapper implements ServiceWrapper<SubscriberL
 
 
     /**
-     * Returns the list of expired services of a subscriber.
+     * Retrieves a list of service transactions for services that have expired for a given
+     * subscriber. This method assists in identifying services that are no longer valid
+     * because their validity period has ended.
      *
-     * @param subscriberID the subscriber id
-     * @return list of expire services of subscriber
-     * @throws PortalException the portal exception
-     * @throws SystemException the system exception
-     * @throws AlepoRollBackException the alepo roll back exception
+     * @param subscriberID The unique identifier of the subscriber.
+     * @return A list of ServicesTransactions representing the expired
+     *         services. @AIGeneratedComment.
      */
     @Override
     public java.util.List<com.alepo.se.crm.subscriber.model.ServicesTransactions> getExpireServicesOfSubscriber(String subscriberID)
@@ -604,12 +720,15 @@ public class SubscriberLocalServiceWrapper implements ServiceWrapper<SubscriberL
 
 
     /**
-     * Returns the plan name.
+     * Retrieves the plan information associated with the given product index. This method
+     * throws exceptions if portal or system errors are encountered during the retrieval.
      *
-     * @param productIndex the product index
-     * @return subscriber plan name
-     * @throws PortalException the portal exception
-     * @throws SystemException the system exception
+     * @param productIndex The index of the product for which the plan information is to
+     *            be retrieved.
+     * @return A string representing the plan information.
+     * @throws PortalException If a portal-related error occurs during retrieval.
+     * @throws SystemException If a system-related error occurs during
+     *             retrieval. @AIGeneratedComment.
      */
     @Override
     public String getPlan(long productIndex)
@@ -634,12 +753,16 @@ public class SubscriberLocalServiceWrapper implements ServiceWrapper<SubscriberL
 
 
     /**
-     * Returns the subscriber via subscriber id.
+     * Retrieves a Subscriber object based on the provided subscriber ID. If the
+     * subscriber does not exist, a NoSuchSubscriberException is thrown. This method is
+     * typically used to access subscriber details within the system's subscriber
+     * management functionalities.
      *
-     * @param subscriberID the subscriber id
-     * @return subscriber
-     * @throws SystemException the system exception
-     * @throws NoSuchSubscriberException the no such subscriber exception
+     * @param subscriberID The unique identifier of the subscriber to retrieve.
+     * @return The Subscriber object corresponding to the provided ID.
+     * @throws SystemException If a system-level error occurs.
+     * @throws NoSuchSubscriberException If the subscriber with the given ID does not
+     *             exist. @AIGeneratedComment.
      */
     @Override
     public com.alepo.se.crm.subscriber.model.Subscriber getSubscriber(String subscriberID)
@@ -650,12 +773,15 @@ public class SubscriberLocalServiceWrapper implements ServiceWrapper<SubscriberL
 
 
     /**
-     * Returns the list of subscribers associated with plan index.
+     * Retrieves a list of subscribers associated with a particular plan index. This
+     * method is useful for identifying all subscribers that are subscribed to a specific
+     * plan within the system.
      *
-     * @param planIndex the plan index
-     * @return list of subscribers
-     * @throws SystemException the system exception
-     * @throws NoSuchSubscriberException the no such subscriber exception
+     * @param planIndex The index of the plan in the database.
+     * @return A list of Subscriber objects that are associated with the specified plan.
+     * @throws SystemException If there is a system-level error.
+     * @throws NoSuchSubscriberException If no subscribers are associated with the given
+     *             plan index. @AIGeneratedComment.
      */
     @Override
     public java.util.List<com.alepo.se.crm.subscriber.model.Subscriber> getSubscriberAssociatedWithPlan(int planIndex)
@@ -665,6 +791,17 @@ public class SubscriberLocalServiceWrapper implements ServiceWrapper<SubscriberL
     }
 
 
+    /**
+     * Retrieves the subscriber associated with a specific token. This method is used to
+     * link a token, typically from an authentication or session process, to a
+     * subscriber's account.
+     *
+     * @param token The token associated with the subscriber.
+     * @return The Subscriber object linked to the given token.
+     * @throws SystemException If there is a system-level error.
+     * @throws NoSuchSubscriberException If no subscriber is associated with the provided
+     *             token. @AIGeneratedComment.
+     */
     @Override
     public com.alepo.se.crm.subscriber.model.Subscriber getSubscriberAssociatedWithToken(String token)
             throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberException, com.liferay.portal.kernel.exception.SystemException
@@ -673,6 +810,17 @@ public class SubscriberLocalServiceWrapper implements ServiceWrapper<SubscriberL
     }
 
 
+    /**
+     * Retrieves a subscriber based on a specific service identifier. This method is
+     * commonly used to find a subscriber's information using a unique identifier such as
+     * a phone number or account ID.
+     *
+     * @param identifierKey The key representing the type of identifier, such as 'phone
+     *            number'.
+     * @param identifierValue The value of the identifier to search for.
+     * @return The Subscriber object that matches the given service identifier, or null if
+     *         not found. @AIGeneratedComment.
+     */
     @Override
     public com.alepo.se.crm.subscriber.model.Subscriber getSubscriberByServiceIdentifier(String identifierKey, String identifierValue)
             throws com.alepo.se.administrator.custom.exception.AlepoRollBackException, com.liferay.portal.kernel.exception.PortalException,
@@ -721,13 +869,13 @@ public class SubscriberLocalServiceWrapper implements ServiceWrapper<SubscriberL
 
 
     /**
-     * Returns the list of suspended services of a subscriber.
+     * Obtains a list of service transactions representing services that have been
+     * suspended for a subscriber. This method is used to keep track of services that are
+     * currently not active due to suspension.
      *
-     * @param subscriberID the subscriber id
-     * @return list of suspended services of subscriber
-     * @throws PortalException the portal exception
-     * @throws SystemException the system exception
-     * @throws AlepoRollBackException the alepo roll back exception
+     * @param subscriberID The unique identifier of the subscriber.
+     * @return A list of ServicesTransactions representing the suspended
+     *         services. @AIGeneratedComment.
      */
     @Override
     public java.util.List<com.alepo.se.crm.subscriber.model.ServicesTransactions> getSuspendedServicesOfSubscriber(String subscriberID)
@@ -739,10 +887,12 @@ public class SubscriberLocalServiceWrapper implements ServiceWrapper<SubscriberL
 
 
     /**
-     * Returns the total count of active subscribers.
+     * Calculates the total number of active subscribers in the system. This method throws
+     * a SystemException if there is a failure in retrieving the information.
      *
-     * @return Count of Active total subscribers
-     * @throws SystemException the system exception
+     * @return The total number of active subscribers as a Long.
+     * @throws SystemException If there is an error during the retrieval
+     *             process. @AIGeneratedComment.
      */
     @Override
     public Long getTotalActiveSubscribers() throws com.liferay.portal.kernel.exception.SystemException
@@ -752,10 +902,12 @@ public class SubscriberLocalServiceWrapper implements ServiceWrapper<SubscriberL
 
 
     /**
-     * Returns the total count of subscribers.
+     * Retrieves the total number of subscribers in the system. This method throws a
+     * SystemException if there is an error in obtaining the count.
      *
-     * @return Count of total subscribers
-     * @throws SystemException the system exception
+     * @return The total number of subscribers as a Long.
+     * @throws SystemException If there is an error during the retrieval
+     *             process. @AIGeneratedComment.
      */
     @Override
     public Long getTotalSubscribers() throws com.liferay.portal.kernel.exception.SystemException
@@ -764,6 +916,16 @@ public class SubscriberLocalServiceWrapper implements ServiceWrapper<SubscriberL
     }
 
 
+    /**
+     * Facilitates the transfer of a payment balance from one subscriber to another as a
+     * gift. This method is responsible for debiting the source subscriber's account and
+     * crediting the destination subscriber's account by the specified amount.
+     *
+     * @param sourceSubscriber The subscriber who is gifting the balance.
+     * @param destinationSubscriber The subscriber who is receiving the balance.
+     * @param amount The amount of balance to be transferred.
+     * @param comments Additional comments regarding the transaction. @AIGeneratedComment.
+     */
     @Override
     public void giftPaymentBalance(com.alepo.se.crm.subscriber.model.Subscriber sourceSubscriber,
             com.alepo.se.crm.subscriber.model.Subscriber destinationSubscriber, float amount, String comments)
@@ -775,13 +937,15 @@ public class SubscriberLocalServiceWrapper implements ServiceWrapper<SubscriberL
 
 
     /**
-     * Return true when subscriber has active perpetual service available.
+     * Checks whether there is an active perpetual service available for a subscriber.
+     * This method determines if the subscriber has any service that does not have an
+     * expiration date and is currently active.
      *
-     * @param subscriberID
-     * @return
-     * @throws PortalException
-     * @throws SystemException
-     * @throws AlepoRollBackException
+     * @param subscriberID The unique identifier of the subscriber.
+     * @return True if an active perpetual service is available, otherwise false.
+     * @throws PortalException If there is an issue with the portal environment.
+     * @throws SystemException If there is a system-level error.
+     * @throws AlepoRollBackException If a rollback is required. @AIGeneratedComment.
      */
     @Override
     public boolean isActivePerpetualServiceAvailableOfSubscriber(String subscriberID)
@@ -793,10 +957,16 @@ public class SubscriberLocalServiceWrapper implements ServiceWrapper<SubscriberL
 
 
     /**
-     * @param subscriber
-     * @throws PortalException
-     * @throws SystemException
-     * @throws AlepoRollBackException
+     * Processes the unsuspension of a child subscriber in the system. This method is
+     * responsible for updating the status of a child subscriber from suspended to active.
+     * It may include additional steps such as reactivating associated inventories and
+     * services.
+     *
+     * @param subscriber The child Subscriber object to unsuspend.
+     * @throws PortalException If a portal-level error occurs.
+     * @throws SystemException If a system-level error occurs.
+     * @throws AlepoRollBackException If a rollback is necessary due to an error during
+     *             the unsuspension process. @AIGeneratedComment.
      */
     @Override
     public void processUnSuspendChildSubscriber(com.alepo.se.crm.subscriber.model.Subscriber subscriber)
@@ -808,13 +978,14 @@ public class SubscriberLocalServiceWrapper implements ServiceWrapper<SubscriberL
 
 
     /**
-     * Deletes the tokens of a subscriber.
+     * The method removeSubscriberTokens, removes any authentication tokens or session
+     * identifiers associated with the subscriber's account for the specified service
+     * option. This is typically used to log out a subscriber from a particular service or
+     * to clear session data.
      *
-     * @param subscriber the subscriber
-     * @param serviceOption the service option
-     * @throws PortalException the portal exception
-     * @throws SystemException the system exception
-     * @throws AlepoRollBackException the alepo roll back exception
+     * @param subscriber The subscriber whose tokens are to be removed.
+     * @param serviceOption The service option for which the subscriber's tokens are to be
+     *            cleared. @AIGeneratedComment.
      */
     @Override
     public void removeSubscriberTokens(com.alepo.se.crm.subscriber.model.Subscriber subscriber,
@@ -826,15 +997,14 @@ public class SubscriberLocalServiceWrapper implements ServiceWrapper<SubscriberL
 
 
     /**
-     * Renews the token for the subscriber.
+     * The method renewSubscriberToken, renews the authentication token associated with
+     * the subscriber's account using the given service transaction. This is typically
+     * used to refresh session tokens to maintain an active session for the subscriber.
      *
-     * @param serviceTransaction the service transaction
-     * @param subscriber the subscriber
-     * @return the subscriber
-     * @throws NumberFormatException the number format exception
-     * @throws PortalException the portal exception
-     * @throws SystemException the system exception
-     * @throws AlepoRollBackException the alepo roll back exception
+     * @param serviceTransaction The service transaction used to renew the subscriber's
+     *            token.
+     * @param subscriber The subscriber whose token is to be renewed.
+     * @return The Subscriber object with the renewed token. @AIGeneratedComment.
      */
     @Override
     public com.alepo.se.crm.subscriber.model.Subscriber renewSubscriberToken(
@@ -846,6 +1016,17 @@ public class SubscriberLocalServiceWrapper implements ServiceWrapper<SubscriberL
     }
 
 
+    /**
+     * The method revokePaymentPendingInCaseOfOnboarding, revokes the payment pending
+     * status during the onboarding process. This is particularly useful when the
+     * onboarding process is interrupted and the payment status needs to be reset.
+     *
+     * @param subscriber The subscriber whose payment pending status needs to be revoked.
+     * @throws AlepoRollBackException If there is a rollback error during the operation.
+     * @throws PortalException If there is a portal-level error during the operation.
+     * @throws SystemException If there is a system-level error during the
+     *             operation. @AIGeneratedComment.
+     */
     @Override
     public void revokePaymentPendingInCaseOfOnboarding(com.alepo.se.crm.subscriber.model.Subscriber subscriber)
             throws com.alepo.se.administrator.custom.exception.AlepoRollBackException, com.liferay.portal.kernel.exception.PortalException,
@@ -856,14 +1037,18 @@ public class SubscriberLocalServiceWrapper implements ServiceWrapper<SubscriberL
 
 
     /**
-     * Updates the subscriber and roll back the details.
+     * The method rollBackSubscriber, reverts the changes made to a subscriber's account
+     * in the event of an error or transaction failure. It ensures that the subscriber's
+     * account is restored to its previous state before the failed operation.
      *
-     * @param subscriber
-     * @return
-     * @throws SystemException
-     * @throws NumberFormatException
-     * @throws PortalException
-     * @throws AlepoRollBackException
+     * @param subscriber The subscriber whose changes are to be rolled back.
+     * @return The Subscriber object with its state restored to the pre-operation
+     *         condition.
+     * @throws SystemException If there is a system-level error during the rollback.
+     * @throws NumberFormatException If there is an error in number formatting during the
+     *             rollback.
+     * @throws PortalException If there is a portal-level error during the
+     *             rollback. @AIGeneratedComment.
      */
     @Override
     public com.alepo.se.crm.subscriber.model.Subscriber rollBackSubscriber(com.alepo.se.crm.subscriber.model.Subscriber subscriber)
@@ -874,13 +1059,17 @@ public class SubscriberLocalServiceWrapper implements ServiceWrapper<SubscriberL
 
 
     /**
-     * update subscribers state to dunning
+     * Sets the dunning status of a subscriber based on certain criteria. The dunning
+     * process involves the steps taken to collect debts from subscribers who are overdue
+     * on payments. This method may throw exceptions if there are issues updating the
+     * dunning status.
      *
-     * @param subscriber
-     * @throws NumberFormatException
-     * @throws PortalException
-     * @throws SystemException
-     * @throws AlepoRollBackException
+     * @param subscriber The Subscriber object whose dunning status needs to be updated.
+     * @throws NumberFormatException If there is an error in number formatting.
+     * @throws PortalException If a portal-specific error occurs.
+     * @throws SystemException If there is a system-level error.
+     * @throws AlepoRollBackException If there is an error that requires a transaction
+     *             rollback. @AIGeneratedComment.
      */
     @Override
     public void setDunningStatus(com.alepo.se.crm.subscriber.model.Subscriber subscriber)
@@ -892,14 +1081,16 @@ public class SubscriberLocalServiceWrapper implements ServiceWrapper<SubscriberL
 
 
     /**
-     * The setProductIndex has other functional updates on other column that's why it is
-     * moved from SubscriberImpl.java
+     * Updates the product index associated with a subscriber. The product index may be
+     * used to track the subscriber's current product or service package. This method may
+     * throw exceptions if there are issues updating the product index.
      *
-     * @param subscriber
-     * @param productIndex
-     * @throws PortalException
-     * @throws SystemException
-     * @throws AlepoRollBackException
+     * @param subscriber The Subscriber object to update.
+     * @param productIndex The new product index to assign to the subscriber.
+     * @throws PortalException If a portal-specific error occurs.
+     * @throws SystemException If there is a system-level error.
+     * @throws AlepoRollBackException If there is an error that requires a transaction
+     *             rollback. @AIGeneratedComment.
      */
     @Deprecated
     @Override
@@ -912,12 +1103,17 @@ public class SubscriberLocalServiceWrapper implements ServiceWrapper<SubscriberL
 
 
     /**
-     * Sets and/or updates the tokens.
+     * Sets tokens for a subscriber based on default service options. This method can
+     * throw exceptions due to portal or system errors, or if a rollback is needed after a
+     * failure.
      *
-     * @param subscriber the new tokens
-     * @throws PortalException the portal exception
-     * @throws SystemException the system exception
-     * @throws AlepoRollBackException the alepo roll back exception
+     * @param subscriber The subscriber object to which the tokens are to be set.
+     * @throws PortalException If a portal-related error occurs during the token setting
+     *             process.
+     * @throws SystemException If a system-related error occurs during the token setting
+     *             process.
+     * @throws AlepoRollBackException If the token setting process fails and a rollback is
+     *             required. @AIGeneratedComment.
      */
     @Deprecated
     @Override
@@ -930,13 +1126,16 @@ public class SubscriberLocalServiceWrapper implements ServiceWrapper<SubscriberL
 
 
     /**
-     * Sets and/or updates the tokens.
+     * Sets tokens for a subscriber based on the provided service options. This method may
+     * throw exceptions if there are errors related to the portal, system, or if a
+     * rollback is required.
      *
-     * @param subscriber
-     * @param serviceOption the new tokens
-     * @throws PortalException the portal exception
-     * @throws SystemException the system exception
-     * @throws AlepoRollBackException the alepo roll back exception
+     * @param subscriber The subscriber object to which the tokens are to be set.
+     * @param serviceOption The service options that determine the tokens to be set.
+     * @throws PortalException If a portal-related error occurs during the process.
+     * @throws SystemException If a system-related error occurs during the process.
+     * @throws AlepoRollBackException If the process fails and a rollback is
+     *             necessary. @AIGeneratedComment.
      */
     @Override
     public void setTokens(com.alepo.se.crm.subscriber.model.Subscriber subscriber, com.alepo.se.crm.pc.model.ServiceOptions serviceOption)
@@ -947,6 +1146,18 @@ public class SubscriberLocalServiceWrapper implements ServiceWrapper<SubscriberL
     }
 
 
+    /**
+     * Initiates services for a subscriber upon their first connection to the network.
+     * This method is typically called as part of the subscriber onboarding process when a
+     * new connection is detected. It may throw exceptions if there are issues starting
+     * the services.
+     *
+     * @param subscriber The Subscriber object for which services are to be started.
+     * @throws PortalException If a portal-specific error occurs.
+     * @throws SystemException If there is a system-level error.
+     * @throws AlepoRollBackException If there is an error that requires a transaction
+     *             rollback. @AIGeneratedComment.
+     */
     @Override
     public void startOnFirstConnect(com.alepo.se.crm.subscriber.model.Subscriber subscriber)
             throws com.alepo.se.administrator.custom.exception.AlepoRollBackException, com.liferay.portal.kernel.exception.PortalException,
@@ -956,6 +1167,19 @@ public class SubscriberLocalServiceWrapper implements ServiceWrapper<SubscriberL
     }
 
 
+    /**
+     * Suspends a subscriber in the system as of a specified suspension date. This method
+     * changes the subscriber's status to suspended and logs the suspension date. It may
+     * also involve suspending associated inventories.
+     *
+     * @param subscriber The Subscriber object to be suspended.
+     * @param suspendDate The date on which the subscriber is to be suspended.
+     * @return The Subscriber object with updated status and suspension date.
+     * @throws PortalException If a portal-level error occurs.
+     * @throws SystemException If a system-level error occurs.
+     * @throws AlepoRollBackException If a rollback is necessary due to an error during
+     *             the suspension process. @AIGeneratedComment.
+     */
     @Override
     public com.alepo.se.crm.subscriber.model.Subscriber suspendSubscriber(com.alepo.se.crm.subscriber.model.Subscriber subscriber,
             java.util.Date suspendDate) throws com.alepo.se.administrator.custom.exception.AlepoRollBackException,
@@ -965,6 +1189,15 @@ public class SubscriberLocalServiceWrapper implements ServiceWrapper<SubscriberL
     }
 
 
+    /**
+     * Unblocks the inventories associated with a given subscriber. This method is
+     * typically called when a subscriber is no longer blocked or suspended, and access to
+     * their associated inventories should be restored.
+     *
+     * @param subscriber The Subscriber object whose inventories are to be unblocked.
+     * @throws SystemException If a system-level error occurs.
+     * @throws PortalException If a portal-level error occurs. @AIGeneratedComment.
+     */
     @Override
     public void unblockInventories(com.alepo.se.crm.subscriber.model.Subscriber subscriber)
             throws com.liferay.portal.kernel.exception.PortalException, com.liferay.portal.kernel.exception.SystemException
@@ -973,6 +1206,18 @@ public class SubscriberLocalServiceWrapper implements ServiceWrapper<SubscriberL
     }
 
 
+    /**
+     * Unblocks a previously blocked subscriber in the system. This method changes the
+     * subscriber's status to active and may involve additional steps such as unblocking
+     * associated inventories.
+     *
+     * @param subscriber The Subscriber object to be unblocked.
+     * @return The Subscriber object with updated status.
+     * @throws PortalException If a portal-level error occurs.
+     * @throws SystemException If a system-level error occurs.
+     * @throws AlepoRollBackException If a rollback is necessary due to an error during
+     *             the unblocking process. @AIGeneratedComment.
+     */
     @Override
     public com.alepo.se.crm.subscriber.model.Subscriber unblockSubscriber(com.alepo.se.crm.subscriber.model.Subscriber subscriber)
             throws com.alepo.se.administrator.custom.exception.AlepoRollBackException, com.liferay.portal.kernel.exception.PortalException,
@@ -983,16 +1228,17 @@ public class SubscriberLocalServiceWrapper implements ServiceWrapper<SubscriberL
 
 
     /**
-     * Set the subscriber expire date with unfreeze interval.
+     * The method unfreezeSubscriber, restores a subscriber's account from a frozen state
+     * to active status. It optionally extends the validity of the subscriber's account
+     * based on the intervalPeriod provided.
      *
-     * @param subscriber
-     * @param intervalPeriod
-     * @return
-     * @throws PortalException
-     * @throws SystemException
-     * @throws AlepoRollBackException
-     * @see com.alepo.product.ase.service.SubscriberLocalService#unfreezeSubscriber
-     *      (com.alepo.product.ase.model.Subscriber, int)
+     * @param subscriber The subscriber to be unfrozen.
+     * @param intervalPeriod The period of time for which to extend the subscriber's
+     *            validity, if applicable.
+     * @param extendValidity A boolean indicating whether to extend the subscriber's
+     *            validity.
+     * @return The Subscriber object with updated status and potentially extended
+     *         validity. @AIGeneratedComment.
      */
     @Override
     public com.alepo.se.crm.subscriber.model.Subscriber unfreezeSubscriber(com.alepo.se.crm.subscriber.model.Subscriber subscriber,
@@ -1003,6 +1249,18 @@ public class SubscriberLocalServiceWrapper implements ServiceWrapper<SubscriberL
     }
 
 
+    /**
+     * The method unSuspendSubscriber, reactivates a previously suspended subscriber in
+     * the system. It ensures that the subscriber's account is active and can utilize
+     * services again.
+     *
+     * @param subscriber The subscriber to be unsuspended.
+     * @return The Subscriber object with updated status after unsuspension.
+     * @throws PortalException If there is a portal-level error during the operation.
+     * @throws SystemException If there is a system-level error during the operation.
+     * @throws AlepoRollBackException If there is a rollback error during the
+     *             operation. @AIGeneratedComment.
+     */
     @Override
     public com.alepo.se.crm.subscriber.model.Subscriber unSuspendSubscriber(com.alepo.se.crm.subscriber.model.Subscriber subscriber)
             throws com.alepo.se.administrator.custom.exception.AlepoRollBackException, com.liferay.portal.kernel.exception.PortalException,
@@ -1013,13 +1271,14 @@ public class SubscriberLocalServiceWrapper implements ServiceWrapper<SubscriberL
 
 
     /**
-     * Updates the affiliate entry in subscriber table.
+     * Updates an existing affiliate's information in the system to that of a standard
+     * subscriber. This method may involve updating various fields and statuses associated
+     * with the Subscriber object.
      *
-     * @param subscriber the subscriber
-     * @return the subscriber
-     * @throws SystemException the system exception
-     * @throws PortalException the portal exception
-     * @throws AlepoRollBackException the alepo roll back exception
+     * @param subscriber The Subscriber object containing updated information.
+     * @return The updated Subscriber object after saving changes to the database.
+     * @throws SystemException If a system-level error occurs.
+     * @throws PortalException If a portal-level error occurs. @AIGeneratedComment.
      */
     @Override
     public com.alepo.se.crm.subscriber.model.Subscriber updateAffiliateAsSubscriber(com.alepo.se.crm.subscriber.model.Subscriber subscriber)
@@ -1052,6 +1311,17 @@ public class SubscriberLocalServiceWrapper implements ServiceWrapper<SubscriberL
     }
 
 
+    /**
+     * The method updateSubscriberPaymentBalance, updates the payment balance of a
+     * subscriber based on a transaction amount. This could be used for adding credit to a
+     * subscriber's account or deducting charges.
+     *
+     * @param subscriber The subscriber whose payment balance is to be updated.
+     * @param transactionAmount The amount by which the subscriber's balance will be
+     *            updated.
+     * @return The Subscriber object with the updated payment
+     *         balance. @AIGeneratedComment.
+     */
     @Override
     public com.alepo.se.crm.subscriber.model.Subscriber updateSubscriberPaymentBalance(com.alepo.se.crm.subscriber.model.Subscriber subscriber,
             double transactionAmount) throws com.alepo.se.administrator.custom.exception.AlepoRollBackException,

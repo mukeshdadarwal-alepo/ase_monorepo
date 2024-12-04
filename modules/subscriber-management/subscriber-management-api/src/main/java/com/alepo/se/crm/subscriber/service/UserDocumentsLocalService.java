@@ -11,6 +11,7 @@
  */
 package com.alepo.se.crm.subscriber.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.subscriber.model.UserDocuments;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
@@ -48,7 +49,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
 public interface UserDocumentsLocalService extends BaseLocalService, PersistedModelLocalService
 {
 
@@ -103,6 +104,14 @@ public interface UserDocumentsLocalService extends BaseLocalService, PersistedMo
     public PersistedModel deletePersistedModel(PersistedModel persistedModel) throws PortalException;
 
 
+    /**
+     * Deletes the photo of a subscriber identified by the subscriber index. This method
+     * removes the associated UserDocuments entity that contains the subscriber's photo,
+     * effectively deleting the photo from the system.
+     *
+     * @param subscriberIndex The unique index of the subscriber whose photo is to be
+     *            deleted. @AIGeneratedComment.
+     */
     public void deletePhotoOfSubscriber(long subscriberIndex);
 
 
@@ -259,6 +268,15 @@ public interface UserDocumentsLocalService extends BaseLocalService, PersistedMo
     public PersistedModel getPersistedModel(Serializable primaryKeyObj) throws PortalException;
 
 
+    /**
+     * Retrieves the profile picture associated with a given subscriber. The method
+     * fetches the UserDocuments entity where the subscriber's picture is stored.
+     *
+     * @param subscriberIndex The unique index of the subscriber whose picture is to be
+     *            retrieved.
+     * @return The UserDocuments entity containing the subscriber's picture, or null if
+     *         not found. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public UserDocuments getSubscriberPic(long subscriberIndex);
 
@@ -306,6 +324,16 @@ public interface UserDocumentsLocalService extends BaseLocalService, PersistedMo
     public int getUserDocumentsesCount();
 
 
+    /**
+     * Checks if a photo is associated with the given subscriber index. This method
+     * determines whether a subscriber's photo exists in the system by checking the
+     * corresponding UserDocuments entity.
+     *
+     * @param subscriberIndex The unique index of the subscriber to check for a photo.
+     * @return true if a photo is present, false otherwise.
+     * @throws SystemException If there is a system-level failure during the
+     *             operation. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public boolean isPhotoPresent(long subscriberIndex) throws SystemException;
 
@@ -329,7 +357,16 @@ public interface UserDocumentsLocalService extends BaseLocalService, PersistedMo
 
 
     /**
-     * This method is used to upload the user document for verification.
+     * Handles the upload of a document and creates a new UserDocuments entity. This
+     * method takes a map of parameters which includes the necessary information to upload
+     * a document and creates a UserDocuments entity to represent this document in the
+     * system.
+     *
+     * @param keyparamMap A map containing the parameters required for the document
+     *            upload.
+     * @return The newly created UserDocuments entity representing the uploaded document.
+     * @throws SystemException If there is a system-level failure during the upload
+     *             process. @AIGeneratedComment.
      */
     public UserDocuments uploadDocument(Map<String, Object> keyparamMap) throws SystemException;
 }

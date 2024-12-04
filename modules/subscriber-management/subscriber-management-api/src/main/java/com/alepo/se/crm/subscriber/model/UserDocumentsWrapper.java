@@ -267,6 +267,13 @@ public class UserDocumentsWrapper extends BaseModelWrapper<UserDocuments> implem
     }
 
 
+    /**
+     * Retrieves the file path formatted for display in a web browser. This method ensures
+     * that the file path is safe and correctly encoded for inclusion in a URL.
+     *
+     * @return A string representing the encoded file path suitable for browser
+     *         display. @AIGeneratedComment.
+     */
     @Override
     public String getFilePathForBrowserDisplay()
     {

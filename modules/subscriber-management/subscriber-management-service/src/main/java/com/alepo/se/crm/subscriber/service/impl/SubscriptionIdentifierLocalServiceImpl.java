@@ -116,7 +116,8 @@ public class SubscriptionIdentifierLocalServiceImpl extends SubscriptionIdentifi
     {
         return manageSubscriptionIdentifierEntity(serviceParameter, identifierValue, servicesTransaction, true);
     }
-    
+
+
     public SubscriptionIdentifier manageSubscriptionIdentifierEntity(ServiceParameters addonParams, String identifierValue,
             SwitchProductConfigEOPDetails switchTransaction, boolean isDependentRequest)
             throws PortalException, SystemException, AlepoRollBackException
@@ -339,6 +340,7 @@ public class SubscriptionIdentifierLocalServiceImpl extends SubscriptionIdentifi
         }
     }
 
+
     private void updateDependantServicesTransaction(String identifierKey, String newIdentifierValue, SwitchProductConfigEOPDetails primaryTransaction,
             ServiceParameters serviceParams, long newSubscriptionIdentifierIndex)
     {
@@ -380,6 +382,7 @@ public class SubscriptionIdentifierLocalServiceImpl extends SubscriptionIdentifi
         SwitchProductConfigEOPDetailsLocalServiceUtil.storeParameterValue(identifierValue, serviceTransactionColumn, "SwitchProductConfigEOPDetails",
                 switchTransaction);
     }
+
 
     /**
      * Updates the store with the given identifier value in the specified service

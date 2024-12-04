@@ -66,7 +66,12 @@ public interface SubscriberRewardPoint extends PersistedModel, SubscriberRewardP
 
 
     /**
-     * Return reward point expire date in alepo format
+     * Retrieves the expiry date of the reward points as a formatted string. This method
+     * formats the expiry date according to a predefined date format and returns it as a
+     * string for display or logging purposes.
+     *
+     * @return A string representing the formatted expiry date of the reward
+     *         points. @AIGeneratedComment.
      */
     public String getExpiryDateString();
 }

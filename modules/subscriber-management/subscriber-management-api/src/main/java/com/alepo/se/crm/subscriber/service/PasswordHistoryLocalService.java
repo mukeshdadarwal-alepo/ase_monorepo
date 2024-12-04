@@ -11,6 +11,7 @@
  */
 package com.alepo.se.crm.subscriber.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.subscriber.model.PasswordHistory;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
@@ -47,7 +48,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
 public interface PasswordHistoryLocalService extends BaseLocalService, PersistedModelLocalService
 {
 
@@ -233,6 +234,16 @@ public interface PasswordHistoryLocalService extends BaseLocalService, Persisted
     public PasswordHistory fetchPasswordHistory(long passwordHistoryIndex);
 
 
+    /**
+     * Retrieves a list of PasswordHistory entities associated with a given subscriber
+     * index. This method is typically used to audit or verify past passwords used by a
+     * subscriber.
+     *
+     * @param subscriberIndex The unique identifier of the subscriber whose password
+     *            history is being queried.
+     * @return A list of PasswordHistory objects associated with the subscriber index, or
+     *         an empty list if no history is found. @AIGeneratedComment.
+     */
     public List<PasswordHistory> findBySubscriberIndex(Long subscriberIndex);
 
 

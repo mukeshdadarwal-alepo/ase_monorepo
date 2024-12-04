@@ -78,6 +78,21 @@ public class ServiceTransactionsBankMappingLocalServiceUtil
     }
 
 
+    /**
+     * The method createServiceBankMapping creates a new ServiceTransactionsBankMapping
+     * object and associates it with the provided service transaction, bank instance, and
+     * bank type indices. This is typically used to establish a new relationship between a
+     * service transaction and a bank instance within the system.
+     *
+     * @param serviceTransactionIndex The index of the service transaction to be
+     *            associated with the bank instance.
+     * @param bankInstancesIndex The index of the bank instance to be associated with the
+     *            service transaction.
+     * @param bankTypeIndex The index of the bank type to be associated with the service
+     *            transaction.
+     * @return The newly created ServiceTransactionsBankMapping
+     *         object. @AIGeneratedComment.
+     */
     public static ServiceTransactionsBankMapping createServiceBankMapping(long serviceTransactionIndex, long bankInstancesIndex, long bankTypeIndex)
             throws com.alepo.se.administrator.custom.exception.AlepoRollBackException, PortalException, SystemException
     {
@@ -85,6 +100,18 @@ public class ServiceTransactionsBankMappingLocalServiceUtil
     }
 
 
+    /**
+     * The method createServiceBankMappingForMigration is used to create a mapping between
+     * service transactions and bank instances specifically for data migration purposes.
+     * It associates a given service transaction with a bank instance and bank type,
+     * ensuring that the data reflects the correct mapping after a system migration.
+     *
+     * @param serviceTransactionIndex The index of the service transaction to be mapped.
+     * @param bankInstancesIndex The index of the bank instance to be associated with the
+     *            service transaction.
+     * @param bankTypeIndex The index of the bank type to be associated with the service
+     *            transaction. @AIGeneratedComment.
+     */
     public static void createServiceBankMappingForMigration(long serviceTransactionIndex, long bankInstancesIndex, long bankTypeIndex)
             throws com.alepo.se.administrator.custom.exception.AlepoRollBackException, PortalException, SystemException
     {
@@ -268,6 +295,18 @@ public class ServiceTransactionsBankMappingLocalServiceUtil
     }
 
 
+    /**
+     * The method findByServiceTransactionIndex retrieves a list of
+     * ServiceTransactionsBankMapping objects that are associated with the specified
+     * service transaction index. This is useful for identifying all bank mappings related
+     * to a particular service transaction.
+     *
+     * @param serviceTransactionIndex The service transaction index for which to find
+     *            associated bank mappings.
+     * @return A list of ServiceTransactionsBankMapping objects.
+     * @throws SystemException If there is a system-level error.
+     * @throws PortalException If a portal-specific error occurs. @AIGeneratedComment.
+     */
     public static List<ServiceTransactionsBankMapping> findByServiceTransactionIndex(long serviceTransactionIndex)
             throws PortalException, SystemException
     {
@@ -281,12 +320,36 @@ public class ServiceTransactionsBankMappingLocalServiceUtil
     }
 
 
+    /**
+     * The method getAssociatedServiceTransactions retrieves a list of service
+     * transactions that are linked to a specific bank instance. This is used to identify
+     * all service transactions that a bank instance is involved with, which can be
+     * critical for transaction auditing and reporting.
+     *
+     * @param bankInstanceIndex The bank instance index to find associated service
+     *            transactions for.
+     * @return A list of ServiceTransactionsBankMapping objects representing the
+     *         associated service transactions.
+     * @throws SystemException If there is a system-level error. @AIGeneratedComment.
+     */
     public static List<ServiceTransactionsBankMapping> getAssociatedServiceTransactions(long bankInstanceIndex) throws SystemException
     {
         return getService().getAssociatedServiceTransactions(bankInstanceIndex);
     }
 
 
+    /**
+     * The method getAssoiceteServiceTransactions is likely intended to retrieve a list of
+     * service transactions associated with a given bank instance. However, there appears
+     * to be a typo in the method name. Assuming it is meant to be
+     * 'getAssociatedServiceTransactions', it would serve the same purpose as the
+     * similarly named method above, but without throwing exceptions.
+     *
+     * @param bankInstanceIndex The bank instance index to find associated service
+     *            transactions for.
+     * @return A list of ServiceTransactionsBankMapping objects representing the
+     *         associated service transactions. @AIGeneratedComment.
+     */
     public static List<ServiceTransactionsBankMapping> getAssoiceteServiceTransactions(long bankInstanceIndex)
             throws com.alepo.se.administrator.custom.exception.AlepoRollBackException, PortalException, SystemException
     {
@@ -294,6 +357,16 @@ public class ServiceTransactionsBankMappingLocalServiceUtil
     }
 
 
+    /**
+     * The method getBankInstanceIndices retrieves a list of bank instance indices
+     * associated with a given service transaction index. This can be used when it's
+     * necessary to know all the banks involved in a specific service transaction.
+     *
+     * @param serviceTransactionIndex The index of the service transaction for which to
+     *            retrieve bank instance indices.
+     * @return A list of bank instance indices.
+     * @throws SystemException If there is a system-level error. @AIGeneratedComment.
+     */
     public static List<Long> getBankInstanceIndices(long serviceTransactionIndex) throws SystemException
     {
         return getService().getBankInstanceIndices(serviceTransactionIndex);
@@ -326,6 +399,18 @@ public class ServiceTransactionsBankMappingLocalServiceUtil
     }
 
 
+    /**
+     * The method getServiceBankMapping retrieves the ServiceTransactionsBankMapping
+     * object for a given bank instance index. This allows for the retrieval of the
+     * service transaction and bank type associated with a particular bank instance.
+     *
+     * @param bankInstancesIndex The index of the bank instance for which to retrieve the
+     *            service bank mapping.
+     * @return The ServiceTransactionsBankMapping object associated with the specified
+     *         bank instance index.
+     * @throws SystemException If there is a system-level error.
+     * @throws PortalException If a portal-specific error occurs. @AIGeneratedComment.
+     */
     public static ServiceTransactionsBankMapping getServiceBankMapping(long bankInstancesIndex) throws PortalException, SystemException
     {
         return getService().getServiceBankMapping(bankInstancesIndex);
@@ -384,12 +469,33 @@ public class ServiceTransactionsBankMappingLocalServiceUtil
     }
 
 
+    /**
+     * The method isBankAssociateWithOneService checks if a given bank instance is
+     * associated with exactly one service. It returns true if the bank instance is linked
+     * to only one service, otherwise false. This can be used to enforce business rules
+     * around bank and service associations.
+     *
+     * @param bankInstanceIndex The index of the bank instance to check.
+     * @return true if the bank instance is associated with exactly one service, false
+     *         otherwise.
+     * @throws SystemException If there is a system-level error.
+     * @throws PortalException If a portal-specific error occurs. @AIGeneratedComment.
+     */
     public static boolean isBankAssociateWithOneService(long bankInstanceIndex) throws PortalException, SystemException
     {
         return getService().isBankAssociateWithOneService(bankInstanceIndex);
     }
 
 
+    /**
+     * The method refresh is used to reload a ServiceTransactionsBankMapping object from
+     * the database. It ensures that the most current data is retrieved, which can be
+     * important after changes have been made to the database.
+     *
+     * @param serviceTransactionsBankMapping The ServiceTransactionsBankMapping object to
+     *            refresh with up-to-date data.
+     * @return The refreshed ServiceTransactionsBankMapping object. @AIGeneratedComment.
+     */
     public static ServiceTransactionsBankMapping refresh(ServiceTransactionsBankMapping serviceTransactionsBankMapping)
             throws com.alepo.se.administrator.custom.exception.AlepoRollBackException, SystemException
     {

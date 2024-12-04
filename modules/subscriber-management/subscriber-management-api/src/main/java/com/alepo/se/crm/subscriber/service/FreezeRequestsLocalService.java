@@ -12,7 +12,6 @@
 package com.alepo.se.crm.subscriber.service;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
-import com.alepo.se.crm.subscriber.exception.*;
 import com.alepo.se.crm.subscriber.model.FreezeRequests;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;

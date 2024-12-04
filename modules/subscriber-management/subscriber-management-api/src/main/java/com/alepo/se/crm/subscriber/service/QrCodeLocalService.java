@@ -11,6 +11,7 @@
  */
 package com.alepo.se.crm.subscriber.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.subscriber.model.QrCode;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
@@ -47,7 +48,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
 public interface QrCodeLocalService extends BaseLocalService, PersistedModelLocalService
 {
 
@@ -265,6 +266,10 @@ public interface QrCodeLocalService extends BaseLocalService, PersistedModelLoca
     public QrCode getQrCode(long qrCodeIndex) throws PortalException;
 
 
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public QrCode getQrCodeBySubscriberIndex(long subscriberIndex);
+
+
     /**
      * Returns a range of all the qr codes.
      *
@@ -312,8 +317,4 @@ public interface QrCodeLocalService extends BaseLocalService, PersistedModelLoca
      */
     @Indexable(type = IndexableType.REINDEX)
     public QrCode updateQrCode(QrCode qrCode);
-
-
-    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-    public QrCode getQrCodeBySubscriberIndex(long subscriberIndex);
 }
