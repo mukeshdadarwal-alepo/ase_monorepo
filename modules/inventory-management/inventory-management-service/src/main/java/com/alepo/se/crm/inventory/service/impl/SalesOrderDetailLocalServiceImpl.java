@@ -28,6 +28,16 @@ import org.osgi.service.component.annotations.Component;
 public class SalesOrderDetailLocalServiceImpl extends SalesOrderDetailLocalServiceBaseImpl
 {
 
+    @Override
+    public SalesOrderDetail addSalesOrderDetail(SalesOrderDetail salesOrderDetail)
+    {
+        salesOrderDetail.setNew(true);
+        salesOrderDetail.setDeviceType(
+                Optional.ofNullable(salesOrderDetail.getDeviceType()).filter(deviceType -> !deviceType.isBlank()).orElse(StringPool.SPACE));
+        return super.addSalesOrderDetail(salesOrderDetail);
+    }
+
+
     /**
      * Retrieves a list of undispached SalesOrderDetail instances for a given affiliate
      * and system user. This method is useful for identifying orders that have been placed
