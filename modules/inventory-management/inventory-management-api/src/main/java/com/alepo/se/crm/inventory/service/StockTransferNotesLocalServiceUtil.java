@@ -254,11 +254,13 @@ public class StockTransferNotesLocalServiceUtil
 
 
     /**
-     * Returns the list of stock-transfer note for affiliates.
+     * Retrieves a list of stock transfer notes for a given affiliate.
      *
-     * @param affiliateName the affiliate name
-     * @return the affiliate stocks
-     * @throws SystemException the system exception
+     * @param affiliateName The name of the affiliate whose stock transfer notes are to be
+     *            retrieved.
+     * @return A list of StockTransferNotes associated with the specified affiliate name.
+     * @throws SystemException if there is an issue accessing the
+     *             data. @AIGeneratedComment.
      */
     public static List<StockTransferNotes> getAffiliateStocks(String affiliateName) throws SystemException
     {

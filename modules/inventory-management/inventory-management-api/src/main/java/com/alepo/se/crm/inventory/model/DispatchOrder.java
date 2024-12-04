@@ -64,8 +64,23 @@ public interface DispatchOrder extends DispatchOrderModel, PersistedModel
     };
 
 
+    /**
+     * Fetches a list of DispatchOrderDetail objects associated with the current dispatch
+     * order. Each DispatchOrderDetail contains information about a specific part of the
+     * dispatch, such as item details, quantities, and shipment information.
+     *
+     * @return A list of DispatchOrderDetail objects representing the details of the
+     *         dispatch order. @AIGeneratedComment.
+     */
     public java.util.List<DispatchOrderDetail> getDispatchOrderDetail();
 
 
+    /**
+     * Retrieves the name of the user or system process that has processed the order. This
+     * method is useful for audit trails and tracking order processing.
+     *
+     * @return The name of the user or system process that processed the
+     *         order. @AIGeneratedComment.
+     */
     public String getOrderProcessedBy();
 }

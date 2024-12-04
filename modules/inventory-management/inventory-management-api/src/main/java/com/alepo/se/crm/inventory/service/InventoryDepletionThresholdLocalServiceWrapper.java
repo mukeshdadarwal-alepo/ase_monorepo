@@ -261,6 +261,15 @@ public class InventoryDepletionThresholdLocalServiceWrapper
     }
 
 
+    /**
+     * Fetches a list of InventoryDepletionThreshold objects associated with a specific
+     * affiliate index.
+     *
+     * @param affiliateIndex The index of the affiliate for which inventory depletion
+     *            thresholds are to be fetched.
+     * @return A list of InventoryDepletionThreshold objects for the given affiliate
+     *         index. @AIGeneratedComment.
+     */
     @Override
     public java.util.List<com.alepo.se.crm.inventory.model.InventoryDepletionThreshold> getByAffiliateIndex(long affiliateIndex)
     {
@@ -268,6 +277,15 @@ public class InventoryDepletionThresholdLocalServiceWrapper
     }
 
 
+    /**
+     * Retrieves a map of inventory type indexes to their corresponding depletion
+     * threshold values for a given affiliate.
+     *
+     * @param affiliateIndex The index of the affiliate for which the depletion thresholds
+     *            are to be retrieved.
+     * @return A map where the keys are inventory type indexes and the values are the
+     *         associated depletion threshold values. @AIGeneratedComment.
+     */
     @Override
     public java.util.Map<Long, Long> getDepletionThresholdList(long affiliateIndex)
     {
@@ -298,6 +316,15 @@ public class InventoryDepletionThresholdLocalServiceWrapper
     }
 
 
+    /**
+     * Retrieves a specific InventoryDepletionThreshold based on the affiliate index and
+     * inventory type index.
+     *
+     * @param affiliateIndex The index of the affiliate.
+     * @param inventoryTypeIndex The index of the inventory type.
+     * @return The InventoryDepletionThreshold object corresponding to the given indexes,
+     *         or null if not found. @AIGeneratedComment.
+     */
     @Override
     public com.alepo.se.crm.inventory.model.InventoryDepletionThreshold getInventoryDepletionThreshold(long affiliateIndex, long inventoryTypeIndex)
     {

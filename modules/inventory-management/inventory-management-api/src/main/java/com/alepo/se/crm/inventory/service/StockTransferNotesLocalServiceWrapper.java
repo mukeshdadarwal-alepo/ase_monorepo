@@ -259,11 +259,13 @@ public class StockTransferNotesLocalServiceWrapper implements ServiceWrapper<Sto
 
 
     /**
-     * Returns the list of stock-transfer note for affiliates.
+     * Retrieves a list of stock transfer notes for a given affiliate.
      *
-     * @param affiliateName the affiliate name
-     * @return the affiliate stocks
-     * @throws SystemException the system exception
+     * @param affiliateName The name of the affiliate whose stock transfer notes are to be
+     *            retrieved.
+     * @return A list of StockTransferNotes associated with the specified affiliate name.
+     * @throws SystemException if there is an issue accessing the
+     *             data. @AIGeneratedComment.
      */
     @Override
     public java.util.List<com.alepo.se.crm.inventory.model.StockTransferNotes> getAffiliateStocks(String affiliateName)

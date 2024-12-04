@@ -328,6 +328,14 @@ public class StockTransferPolicyLocalServiceUtil
     }
 
 
+    /**
+     * Retrieves a list of stock transfer policies associated with a specific affiliate.
+     *
+     * @param affiliateIndex The index of the affiliate to get the stock transfer policies
+     *            for.
+     * @return A list of StockTransferPolicy objects associated with the given affiliate
+     *         index. @AIGeneratedComment.
+     */
     public static List<StockTransferPolicy> getStockTransferPolicyByAffiliate(Long affiliateIndex)
     {
         return getService().getStockTransferPolicyByAffiliate(affiliateIndex);
@@ -335,10 +343,11 @@ public class StockTransferPolicyLocalServiceUtil
 
 
     /**
-     * Returns stocktransferPolicy from .
+     * Fetches the stock transfer policy by its name.
      *
-     * @param policyName
-     * @return
+     * @param policyName The name of the stock transfer policy to retrieve.
+     * @return The StockTransferPolicy object with the specified name, or null if it does
+     *         not exist. @AIGeneratedComment.
      */
     public static StockTransferPolicy getStockTransferPolicyName(String policyName)
     {
@@ -346,24 +355,55 @@ public class StockTransferPolicyLocalServiceUtil
     }
 
 
+    /**
+     * Retrieves the stock transfer policy associated with the given affiliate index.
+     *
+     * @param affiliateIndex The index of the affiliate whose stock transfer policy is to
+     *            be retrieved.
+     * @return The StockTransferPolicy object for the specified affiliate index, or null
+     *         if not found. @AIGeneratedComment.
+     */
     public static StockTransferPolicy getStockTransferPolicyWithAffiliateIndex(long affiliateIndex)
     {
         return getService().getStockTransferPolicyWithAffiliateIndex(affiliateIndex);
     }
 
 
+    /**
+     * Verifies whether transfers outside the affiliate's hierarchy are allowed.
+     *
+     * @param affiliateIndex The index of the affiliate to verify the policy for.
+     * @return True if transfers outside the hierarchy are permitted, false
+     *         otherwise. @AIGeneratedComment.
+     */
     public static boolean isAllowedOutsideHierarchcy(long affiliateIndex)
     {
         return getService().isAllowedOutsideHierarchcy(affiliateIndex);
     }
 
 
+    /**
+     * Checks if external to internal transfers are permitted for the specified affiliate
+     * index.
+     *
+     * @param affiliateIndex The index of the affiliate to check the transfer policy for.
+     * @return True if external to internal transfers are allowed, false
+     *         otherwise. @AIGeneratedComment.
+     */
     public static boolean isAllowExternalToInternalTransfers(long affiliateIndex)
     {
         return getService().isAllowExternalToInternalTransfers(affiliateIndex);
     }
 
 
+    /**
+     * Determines if transfers upwards in the hierarchy are allowed for the given
+     * affiliate.
+     *
+     * @param affiliateIndex The index of the affiliate to check the policy for.
+     * @return True if transfers upwards in the hierarchy are permitted, false
+     *         otherwise. @AIGeneratedComment.
+     */
     public static boolean isAllowTransfersUpwardsInHierarchy(long affiliateIndex)
     {
         return getService().isAllowTransfersUpwardsInHierarchy(affiliateIndex);

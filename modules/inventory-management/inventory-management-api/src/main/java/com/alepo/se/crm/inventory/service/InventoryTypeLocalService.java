@@ -50,7 +50,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
 public interface InventoryTypeLocalService extends BaseLocalService, PersistedModelLocalService
 {
 
@@ -242,27 +242,52 @@ public interface InventoryTypeLocalService extends BaseLocalService, PersistedMo
 
 
     /**
-     * This method returns all the inventoryTypes having same salable tags.
+     * Retrieves a list of all InventoryType objects that are marked with the specified
+     * saleable tag.
      *
-     * @param tagName
-     * @return
-     * @throws SystemException
+     * @param tagName The tag name to filter the InventoryType objects by.
+     * @return A list of InventoryType objects that have the specified saleable tag.
+     * @throws SystemException if there is a system error while retrieving the inventory
+     *             types. @AIGeneratedComment.
      */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public List<InventoryType> getAllInventoryBySalableTag(String tagName) throws SystemException;
 
 
+    /**
+     * Retrieves a list of all InventoryType objects that are marked as saleable.
+     *
+     * @return A list of all saleable InventoryType objects.
+     * @throws SystemException if there is a system error while retrieving the
+     *             inventory. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public List<InventoryType> getAllSaleableInventory() throws SystemException;
 
 
     /**
-     * This method will return all the Salable Tags available in the Inventory Type.
+     * Retrieves all unique tags associated with saleable inventory items.
+     *
+     * @return A set of unique tags from saleable inventory items.
+     * @throws SystemException if there is a system error while retrieving the
+     *             tags. @AIGeneratedComment.
      */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public Set<String> getAllSaleableTags() throws SystemException;
 
 
+    /**
+     * Retrieves a list of InventoryType objects filtered by category and subcategory.
+     *
+     * @param category The category ID to filter by.
+     * @param subCategory The subcategory ID to filter by.
+     * @return A list of InventoryType objects that match the given category and
+     *         subcategory.
+     * @throws NoSuchInventoryTypeException if no InventoryType is found for the provided
+     *             category and subcategory.
+     * @throws SystemException if there is a system error while retrieving the
+     *             data. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public List<InventoryType> getByCategoryAndSubcategory(int category, int subCategory) throws NoSuchInventoryTypeException, SystemException;
 
@@ -282,6 +307,16 @@ public interface InventoryTypeLocalService extends BaseLocalService, PersistedMo
     public InventoryType getInventoryType(long inventoryTypeIndex) throws PortalException;
 
 
+    /**
+     * Retrieves an InventoryType object based on the given inventory type name.
+     *
+     * @param inventoryTypeName The name of the inventory type to retrieve.
+     * @return The InventoryType object associated with the given name.
+     * @throws NoSuchInventoryTypeException if the inventory type name does not correspond
+     *             to an existing inventory type.
+     * @throws SystemException if there is a system-level error during
+     *             retrieval. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public InventoryType getInventoryType(String inventoryTypeName) throws NoSuchInventoryTypeException, SystemException;
 
@@ -334,10 +369,26 @@ public interface InventoryTypeLocalService extends BaseLocalService, PersistedMo
     public PersistedModel getPersistedModel(Serializable primaryKeyObj) throws PortalException;
 
 
+    /**
+     * Retrieves a list of saleable devices from the inventory.
+     *
+     * @return A list of InventoryType objects representing saleable devices.
+     * @throws NoSuchInventoryTypeException if no saleable device InventoryType is found.
+     * @throws SystemException if there is a system error while retrieving the
+     *             devices. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public List<InventoryType> getSaleableDevices() throws NoSuchInventoryTypeException, SystemException;
 
 
+    /**
+     * Retrieves a list of saleable vouchers from the inventory.
+     *
+     * @return A list of InventoryType objects representing saleable vouchers.
+     * @throws NoSuchInventoryTypeException if no saleable voucher InventoryType is found.
+     * @throws SystemException if there is a system error while retrieving the
+     *             vouchers. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public List<InventoryType> getSaleableVouchers() throws NoSuchInventoryTypeException, SystemException;
 

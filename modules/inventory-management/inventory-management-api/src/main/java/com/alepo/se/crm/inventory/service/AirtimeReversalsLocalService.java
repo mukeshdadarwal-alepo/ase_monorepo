@@ -11,6 +11,7 @@
  */
 package com.alepo.se.crm.inventory.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.inventory.model.AirtimeReversals;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
@@ -47,7 +48,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
 public interface AirtimeReversalsLocalService extends BaseLocalService, PersistedModelLocalService
 {
 
@@ -233,6 +234,14 @@ public interface AirtimeReversalsLocalService extends BaseLocalService, Persiste
     public AirtimeReversals fetchAirtimeReversals(long airtimeReversalIndex);
 
 
+    /**
+     * Retrieves the AirtimeReversals entity associated with the specified dispatch order
+     * detail index.
+     *
+     * @param index The index of the dispatch order detail to fetch the corresponding
+     *            AirtimeReversals entity.
+     * @return The AirtimeReversals entity if found, otherwise null. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public AirtimeReversals fetchBydispatchOrderDetailIndex(long index);
 

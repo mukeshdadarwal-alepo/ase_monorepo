@@ -16,6 +16,8 @@ import com.alepo.se.crm.inventory.service.SalesOrderDetailLocalService;
 import com.alepo.se.crm.inventory.service.SalesOrderDetailLocalServiceUtil;
 import com.alepo.se.crm.inventory.service.persistence.AirtimeReversalsPersistence;
 import com.alepo.se.crm.inventory.service.persistence.AirtimeTransactionPersistence;
+import com.alepo.se.crm.inventory.service.persistence.CustomQueryFinder;
+import com.alepo.se.crm.inventory.service.persistence.CustomQueryPersistence;
 import com.alepo.se.crm.inventory.service.persistence.DispatchOrderDetailPersistence;
 import com.alepo.se.crm.inventory.service.persistence.DispatchOrderPersistence;
 import com.alepo.se.crm.inventory.service.persistence.InventoryDepletionThresholdPersistence;
@@ -35,7 +37,6 @@ import com.alepo.se.crm.inventory.service.persistence.StockTransferPolicyDetailP
 import com.alepo.se.crm.inventory.service.persistence.StockTransferPolicyPersistence;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
-import com.liferay.petra.string.StringPool;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.dao.db.DB;
 import com.liferay.portal.kernel.dao.db.DBManagerUtil;
@@ -65,7 +66,6 @@ import java.io.Serializable;
 import java.lang.reflect.Field;
 
 import java.util.List;
-import java.util.Optional;
 
 import javax.sql.DataSource;
 
@@ -119,8 +119,6 @@ public abstract class SalesOrderDetailLocalServiceBaseImpl extends BaseLocalServ
     public SalesOrderDetail addSalesOrderDetail(SalesOrderDetail salesOrderDetail)
     {
         salesOrderDetail.setNew(true);
-        salesOrderDetail.setDeviceType(
-                Optional.ofNullable(salesOrderDetail.getDeviceType()).filter(deviceType -> !deviceType.isBlank()).orElse(StringPool.SPACE));
         return salesOrderDetailPersistence.update(salesOrderDetail);
     }
 
@@ -534,6 +532,10 @@ public abstract class SalesOrderDetailLocalServiceBaseImpl extends BaseLocalServ
     protected AirtimeReversalsPersistence airtimeReversalsPersistence;
     @Reference
     protected AirtimeTransactionPersistence airtimeTransactionPersistence;
+    @Reference
+    protected CustomQueryPersistence customQueryPersistence;
+    @Reference
+    protected CustomQueryFinder customQueryFinder;
     @Reference
     protected DispatchOrderPersistence dispatchOrderPersistence;
     @Reference

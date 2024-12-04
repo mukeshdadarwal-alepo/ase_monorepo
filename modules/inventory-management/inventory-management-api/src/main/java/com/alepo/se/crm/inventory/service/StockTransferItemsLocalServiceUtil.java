@@ -253,6 +253,15 @@ public class StockTransferItemsLocalServiceUtil
     }
 
 
+    /**
+     * Retrieves a list of StockTransferItems associated with a given transfer note index.
+     *
+     * @param noteIndex The index of the transfer note to search for related stock
+     *            transfer items.
+     * @return A list of StockTransferItems corresponding to the specified note index.
+     * @throws SystemException if there is an error accessing the data
+     *             source. @AIGeneratedComment.
+     */
     public static List<StockTransferItems> getByTransferNoteIndex(long noteIndex) throws SystemException
     {
         return getService().getByTransferNoteIndex(noteIndex);

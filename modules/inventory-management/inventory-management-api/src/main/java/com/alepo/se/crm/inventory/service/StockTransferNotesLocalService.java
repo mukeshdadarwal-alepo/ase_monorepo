@@ -11,6 +11,7 @@
  */
 package com.alepo.se.crm.inventory.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.inventory.model.StockTransferNotes;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
@@ -47,7 +48,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
 public interface StockTransferNotesLocalService extends BaseLocalService, PersistedModelLocalService
 {
 
@@ -238,11 +239,13 @@ public interface StockTransferNotesLocalService extends BaseLocalService, Persis
 
 
     /**
-     * Returns the list of stock-transfer note for affiliates.
+     * Retrieves a list of stock transfer notes for a given affiliate.
      *
-     * @param affiliateName the affiliate name
-     * @return the affiliate stocks
-     * @throws SystemException the system exception
+     * @param affiliateName The name of the affiliate whose stock transfer notes are to be
+     *            retrieved.
+     * @return A list of StockTransferNotes associated with the specified affiliate name.
+     * @throws SystemException if there is an issue accessing the
+     *             data. @AIGeneratedComment.
      */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public List<StockTransferNotes> getAffiliateStocks(String affiliateName) throws SystemException;

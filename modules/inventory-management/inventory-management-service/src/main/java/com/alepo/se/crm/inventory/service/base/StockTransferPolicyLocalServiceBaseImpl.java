@@ -16,6 +16,8 @@ import com.alepo.se.crm.inventory.service.StockTransferPolicyLocalService;
 import com.alepo.se.crm.inventory.service.StockTransferPolicyLocalServiceUtil;
 import com.alepo.se.crm.inventory.service.persistence.AirtimeReversalsPersistence;
 import com.alepo.se.crm.inventory.service.persistence.AirtimeTransactionPersistence;
+import com.alepo.se.crm.inventory.service.persistence.CustomQueryFinder;
+import com.alepo.se.crm.inventory.service.persistence.CustomQueryPersistence;
 import com.alepo.se.crm.inventory.service.persistence.DispatchOrderDetailPersistence;
 import com.alepo.se.crm.inventory.service.persistence.DispatchOrderPersistence;
 import com.alepo.se.crm.inventory.service.persistence.InventoryDepletionThresholdPersistence;
@@ -530,6 +532,10 @@ public abstract class StockTransferPolicyLocalServiceBaseImpl extends BaseLocalS
     protected AirtimeReversalsPersistence airtimeReversalsPersistence;
     @Reference
     protected AirtimeTransactionPersistence airtimeTransactionPersistence;
+    @Reference
+    protected CustomQueryPersistence customQueryPersistence;
+    @Reference
+    protected CustomQueryFinder customQueryFinder;
     @Reference
     protected DispatchOrderPersistence dispatchOrderPersistence;
     @Reference

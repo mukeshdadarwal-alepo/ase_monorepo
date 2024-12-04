@@ -250,6 +250,14 @@ public class AirtimeReversalsLocalServiceWrapper implements AirtimeReversalsLoca
     }
 
 
+    /**
+     * Retrieves the AirtimeReversals entity associated with the specified dispatch order
+     * detail index.
+     *
+     * @param index The index of the dispatch order detail to fetch the corresponding
+     *            AirtimeReversals entity.
+     * @return The AirtimeReversals entity if found, otherwise null. @AIGeneratedComment.
+     */
     @Override
     public com.alepo.se.crm.inventory.model.AirtimeReversals fetchBydispatchOrderDetailIndex(long index)
     {

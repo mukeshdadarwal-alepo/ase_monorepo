@@ -11,7 +11,6 @@
  */
 package com.alepo.se.crm.inventory.service.base;
 
-import com.alepo.se.crm.inventory.exception.*;
 import com.alepo.se.crm.inventory.model.CustomQuery;
 import com.alepo.se.crm.inventory.service.CustomQueryLocalService;
 import com.alepo.se.crm.inventory.service.CustomQueryLocalServiceUtil;

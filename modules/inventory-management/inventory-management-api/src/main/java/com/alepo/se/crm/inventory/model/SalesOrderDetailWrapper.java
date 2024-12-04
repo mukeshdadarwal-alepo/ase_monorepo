@@ -182,6 +182,13 @@ public class SalesOrderDetailWrapper extends BaseModelWrapper<SalesOrderDetail> 
     }
 
 
+    /**
+     * Retrieves the name of the inventory type for the current inventory item. This
+     * method fetches the descriptive name of the inventory type, which can be used for
+     * display purposes.
+     *
+     * @return The name of the inventory type as a String. @AIGeneratedComment.
+     */
     @Override
     public String getInventoryTypeName()
     {
