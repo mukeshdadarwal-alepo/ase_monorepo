@@ -11,6 +11,7 @@
  */
 package com.alepo.se.crm.inventory.service.base;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.inventory.model.InventoryType;
 import com.alepo.se.crm.inventory.service.InventoryTypeLocalService;
 import com.alepo.se.crm.inventory.service.InventoryTypeLocalServiceUtil;
