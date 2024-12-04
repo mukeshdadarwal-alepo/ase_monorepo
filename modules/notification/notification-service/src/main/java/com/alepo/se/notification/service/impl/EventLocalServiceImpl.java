@@ -11,9 +11,12 @@
  */
 package com.alepo.se.notification.service.impl;
 
+import com.alepo.se.notification.model.Event;
 import com.alepo.se.notification.service.base.EventLocalServiceBaseImpl;
-
+import com.liferay.petra.string.StringPool;
 import com.liferay.portal.aop.AopService;
+
+import java.util.Optional;
 
 import org.osgi.service.component.annotations.Component;
 
@@ -38,6 +41,7 @@ import org.osgi.service.component.annotations.Component;
 @Component(property = "model.class.name=com.alepo.se.notification.model.Event", service = AopService.class)
 public class EventLocalServiceImpl extends EventLocalServiceBaseImpl
 {
+
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -46,4 +50,18 @@ public class EventLocalServiceImpl extends EventLocalServiceBaseImpl
      * <code>org.osgi.util.tracker.ServiceTracker</code> or use
      * <code>com.alepo.se.notification.service.EventLocalServiceUtil</code>.
      */
+    @Override
+    public Event addEvent(Event event)
+    {
+        event.setDisplayName(Optional.ofNullable(event.getDisplayName()).filter(displayName -> !displayName.isBlank()).orElse(StringPool.SPACE));
+        return super.addEvent(event);
+    }
+
+
+    @Override
+    public Event updateEvent(Event event)
+    {
+        event.setDisplayName(Optional.ofNullable(event.getDisplayName()).filter(displayName -> !displayName.isBlank()).orElse(StringPool.SPACE));
+        return super.updateEvent(event);
+    }
 }

@@ -38,11 +38,13 @@ import com.liferay.portal.kernel.service.persistence.impl.BasePersistenceImpl;
 import com.liferay.portal.kernel.util.HashMapDictionary;
 import com.liferay.portal.kernel.util.OrderByComparator;
 import com.liferay.portal.kernel.util.ProxyUtil;
+import com.liferay.portal.kernel.util.SetUtil;
 
 import java.io.Serializable;
 
 import java.lang.reflect.InvocationHandler;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -572,6 +574,14 @@ public class NotificationLogPersistenceImpl extends BasePersistenceImpl<Notifica
 
     public NotificationLogPersistenceImpl()
     {
+        Map<String, String> dbColumnNames = new HashMap<String, String>();
+        dbColumnNames.put("contents", "Contents");
+        dbColumnNames.put("eventName", "EventName");
+        dbColumnNames.put("eventTypeIndex", "EventTypeIndex");
+        dbColumnNames.put("timeToLive", "TimeToLive");
+        dbColumnNames.put("sync", "Sync");
+        dbColumnNames.put("serializedObj", "SerializedObj");
+        setDBColumnNames(dbColumnNames);
         setModelClass(NotificationLog.class);
         setModelImplClass(NotificationLogImpl.class);
         setModelPKClass(long.class);
@@ -1067,6 +1077,13 @@ public class NotificationLogPersistenceImpl extends BasePersistenceImpl<Notifica
 
 
     @Override
+    public Set<String> getBadColumnNames()
+    {
+        return _badColumnNames;
+    }
+
+
+    @Override
     protected EntityCache getEntityCache()
     {
         return dummyEntityCache;
@@ -1156,6 +1173,8 @@ public class NotificationLogPersistenceImpl extends BasePersistenceImpl<Notifica
     private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY = "No NotificationLog exists with the primary key ";
     private static final String _NO_SUCH_ENTITY_WITH_KEY = "No NotificationLog exists with the key {";
     private static final Log _log = LogFactoryUtil.getLog(NotificationLogPersistenceImpl.class);
+    private static final Set<String> _badColumnNames = SetUtil
+            .fromArray(new String[]{"contents", "eventName", "eventTypeIndex", "timeToLive", "sync", "serializedObj"});
 
 
     @Override

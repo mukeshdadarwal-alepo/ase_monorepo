@@ -40,6 +40,12 @@ public class NotificationLogTable extends BaseTable<NotificationLogTable>
             Column.FLAG_DEFAULT);
     public final Column<NotificationLogTable, Integer> currentRetryCount = createColumn("currentRetryCount", Integer.class, Types.INTEGER,
             Column.FLAG_DEFAULT);
+    public final Column<NotificationLogTable, String> contents = createColumn("Contents", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+    public final Column<NotificationLogTable, String> eventName = createColumn("EventName", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+    public final Column<NotificationLogTable, Long> eventTypeIndex = createColumn("EventTypeIndex", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
+    public final Column<NotificationLogTable, Long> timeToLive = createColumn("TimeToLive", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
+    public final Column<NotificationLogTable, Boolean> sync = createColumn("Sync", Boolean.class, Types.BOOLEAN, Column.FLAG_DEFAULT);
+    public final Column<NotificationLogTable, String> serializedObj = createColumn("SerializedObj", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 
 
     private NotificationLogTable()
