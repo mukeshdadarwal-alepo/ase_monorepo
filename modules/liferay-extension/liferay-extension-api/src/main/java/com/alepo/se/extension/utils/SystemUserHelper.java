@@ -824,8 +824,7 @@ public class SystemUserHelper
             extendedUser.setUserId(user.getUserId());
             SystemUserExtendedLocalServiceUtil.updateSystemUserExtended(extendedUser);
             serviceContext = new ServiceContext();
-            SystemUserExtendedLocalServiceUtil.updatePhones(user.getUserId(), Contact.class.getName(), user.getContactId(), phones,
-                        serviceContext);
+            SystemUserExtendedLocalServiceUtil.updatePhones(user.getUserId(), Contact.class.getName(), user.getContactId(), phones, serviceContext);
         }
         int status = userActiveFlag ? 0 : 5;
         user.setStatus(status);

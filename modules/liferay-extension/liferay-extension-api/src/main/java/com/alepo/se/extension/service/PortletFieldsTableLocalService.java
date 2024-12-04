@@ -11,6 +11,7 @@
  */
 package com.alepo.se.extension.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.extension.model.PortletFieldsTable;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
@@ -47,7 +48,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
 public interface PortletFieldsTableLocalService extends BaseLocalService, PersistedModelLocalService
 {
 
@@ -237,6 +238,17 @@ public interface PortletFieldsTableLocalService extends BaseLocalService, Persis
     public ActionableDynamicQuery getActionableDynamicQuery();
 
 
+    /**
+     * Retrieves a list of PortletFieldsTable entries associated with the specified
+     * portlet name. This method is used to fetch all the field configurations for a given
+     * portlet. If no entries are found, an empty list is returned.
+     *
+     * @param portletName The name of the portlet to retrieve the fields configuration.
+     * @return A list of PortletFieldsTable objects corresponding to the portlet name
+     *         provided.
+     * @throws SystemException If there is an issue accessing the data
+     *             source. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public List<PortletFieldsTable> getByPortletName(String portletName) throws SystemException;
 
