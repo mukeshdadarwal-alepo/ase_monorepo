@@ -371,7 +371,7 @@
 					}
 					if (keys.some(key => key.toLowerCase().includes('iccid'))) {
 					<%
-					try{
+					try {
 						InventoryType inventoryType= InventoryTypeLocalServiceUtil.getInventoryType("ICCID");
    						int inventoryTypeIndex = (int) inventoryType.getInventoryTypeIndex();
 						InventoryRepository inventory = InventoryRepositoryLocalServiceUtil.getInventoryRepositoryBySubscriberAndInventory(Long.parseLong(userIndex),inventoryTypeIndex);
