@@ -5,8 +5,11 @@ import com.alepo.se.workflow.handler.DelegateResponse;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
+import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.service.ServiceContextThreadLocal;
 
 import java.util.List;
+import java.util.Optional;
 
 import javax.ws.rs.container.ContainerRequestContext;
 import javax.ws.rs.core.Response;
@@ -14,6 +17,9 @@ import javax.ws.rs.core.Response;
 
 public interface AuthFilter
 {
+
+    String VERSION = "version";
+
 
     default public void authenticate(ContainerRequestContext requestContext, List<String> authorization, String authScheme)
     {
@@ -30,6 +36,17 @@ public interface AuthFilter
             requestContext.abortWith(AuthFilter.getAuthError(BasicErrorCodes.KEY_AUTHENTICATION_FAILURE));
             return;
         }
+        // Process version header if authentication successful
+        processVersionHeader(requestContext);
+    }
+
+
+    private void processVersionHeader(ContainerRequestContext requestContext)
+    {
+        String version = Optional.ofNullable(requestContext.getHeaders().get(VERSION)).filter(header -> !header.isEmpty())
+                .map(header -> header.get(0)).orElse("12.x");
+        ServiceContext serviceContext = ServiceContextThreadLocal.getServiceContext();
+        serviceContext.setAttribute(VERSION, "CRM" + StringPool.DASH + version);
     }
 
 
