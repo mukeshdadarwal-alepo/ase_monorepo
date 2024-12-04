@@ -297,6 +297,19 @@ public class AccountsSwitchFeesLocalServiceUtil
     }
 
 
+    /**
+     * Retrieves a list of fees associated with account switching for multiple scenarios.
+     * This method compiles fees for different operation codes or conditions based on the
+     * provided context, source and destination product indices.
+     *
+     * @param ctxMap The context map containing additional information required for fee
+     *            calculation.
+     * @param productIndex The index of the source product.
+     * @param destProductIndex The index of the destination product.
+     * @param operationCode The operation code that may affect the fee calculation.
+     * @return A list of AccountsSwitchFees objects, each representing fees for a
+     *         potential account switch scenario. @AIGeneratedComment.
+     */
     public static List<AccountsSwitchFees> getAccountsSwitchFeess(Map<String, Object> ctxMap, int productIndex, int destProductIndex,
             String operationCode) throws SystemException
     {
@@ -304,6 +317,19 @@ public class AccountsSwitchFeesLocalServiceUtil
     }
 
 
+    /**
+     * Retrieves the fee associated with switching accounts from one product to another.
+     * The method uses context information, source and destination product indices, and an
+     * operation code to determine the appropriate switching fee.
+     *
+     * @param ctxMap The context map containing additional information required for fee
+     *            calculation.
+     * @param productIndex The index of the source product.
+     * @param destProductIndex The index of the destination product.
+     * @param OperationCode The operation code representing the type of account switch.
+     * @return AccountsSwitchFees object representing the calculated fee for the account
+     *         switch. @AIGeneratedComment.
+     */
     public static AccountsSwitchFees getAccountSwithingFee(Map<String, Object> ctxMap, int productIndex, int destProductIndex, String OperationCode)
             throws PortalException, SystemException
     {

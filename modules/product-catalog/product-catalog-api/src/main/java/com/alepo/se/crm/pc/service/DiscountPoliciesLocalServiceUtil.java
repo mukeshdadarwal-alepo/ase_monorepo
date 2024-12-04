@@ -257,11 +257,12 @@ public class DiscountPoliciesLocalServiceUtil
 
 
     /**
-     * Returns the active discount policies. If no active discount policy is available,
-     * returns the empty list
+     * Retrieves a list of all active discount policies. This method compiles a list of
+     * discount policies that are currently active and available for use.
      *
-     * @return active discount policies list
-     * @throws SystemException
+     * @return A List of DiscountPolicies that are active.
+     * @throws SystemException if there is an error accessing the policy
+     *             data. @AIGeneratedComment.
      */
     public static List<DiscountPolicies> getActiveDiscountPolicies() throws SystemException
     {
@@ -283,12 +284,31 @@ public class DiscountPoliciesLocalServiceUtil
     }
 
 
+    /**
+     * Retrieves a discount policy by its name. This method searches for a discount policy
+     * that matches the given name and returns it if found.
+     *
+     * @param discountPolicyName The name of the discount policy to retrieve.
+     * @return The DiscountPolicies object corresponding to the given name, or null if no
+     *         matching policy is found.
+     * @throws SystemException if there is an error accessing the policy
+     *             data. @AIGeneratedComment.
+     */
     public static DiscountPolicies getDiscountPolicies(String discountPolicyName) throws SystemException
     {
         return getService().getDiscountPolicies(discountPolicyName);
     }
 
 
+    /**
+     * Retrieves the discount policies based on the number of rentals. This method fetches
+     * discount policies that are applicable for a specific number of rental transactions.
+     *
+     * @param noOfRentals The number of rentals to find applicable discount policies for.
+     * @return DiscountPolicies object containing the applicable discount policies.
+     * @throws SystemException if there is an error accessing the policy
+     *             data. @AIGeneratedComment.
+     */
     public static DiscountPolicies getDiscountPoliciesByNoOfRentals(int noOfRentals) throws SystemException
     {
         return getService().getDiscountPoliciesByNoOfRentals(noOfRentals);
@@ -358,12 +378,16 @@ public class DiscountPoliciesLocalServiceUtil
 
 
     /**
-     * Check given disount policy has advance payment promotion type
+     * Checks if the discount policy identified by the index is of the type 'Advance
+     * Payment Promotion'. This method is used to determine if a particular discount
+     * policy encourages advance payments.
      *
-     * @param discountPolicyIndex the discount policy index
-     * @return true or false
-     * @throws PortalException the portal exception
-     * @throws SystemException the system exception
+     * @param discountPolicyIndex The index of the discount policy to check.
+     * @return True if the discount policy is an 'Advance Payment Promotion' type, false
+     *         otherwise.
+     * @throws PortalException if the discount policy index is not valid.
+     * @throws SystemException if there is an error accessing the policy
+     *             data. @AIGeneratedComment.
      */
     public static boolean isAdvancePaymentPromotionType(long discountPolicyIndex) throws PortalException, SystemException
     {
@@ -372,15 +396,16 @@ public class DiscountPoliciesLocalServiceUtil
 
 
     /**
-     * Checks whether the given discount policy index is of same type (discount type means
-     * REFERRAL or FLAT). Returns true if discount policy index is of same type else
-     * returns false.
+     * Checks for the existence of a discount policy with the given index. This method is
+     * used to verify if a discount policy with the specified index already exists to
+     * prevent duplicates.
      *
-     * @param discountPolicyIndex the discount policy index
-     * @return true or false
-     * @throws NumberFormatException the number format exception
-     * @throws PortalException the portal exception
-     * @throws SystemException the system exception
+     * @param discountPolicyIndex The index of the discount policy to check for
+     *            duplication.
+     * @return True if a duplicate discount policy exists, false otherwise.
+     * @throws NumberFormatException if the discount policy index is not a valid number.
+     * @throws SystemException if there is an error accessing the policy
+     *             data. @AIGeneratedComment.
      */
     public static boolean isDuplicateDiscoutType(String discountPolicyIndex) throws NumberFormatException, SystemException
     {

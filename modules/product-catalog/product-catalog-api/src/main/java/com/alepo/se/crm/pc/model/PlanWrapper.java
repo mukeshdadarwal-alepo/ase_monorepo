@@ -135,6 +135,14 @@ public class PlanWrapper extends BaseModelWrapper<Plan> implements ModelWrapper<
     }
 
 
+    /**
+     * Retrieves the current BillingPolicy instance.
+     *
+     * @return The BillingPolicy instance representing the current billing rules and
+     *         calculations.
+     * @throws PortalException if there is a portal-related exception.
+     * @throws SystemException if there is a system-level error. @AIGeneratedComment.
+     */
     @Override
     public BillingPolicy billingPolicy()
             throws com.liferay.portal.kernel.exception.PortalException, com.liferay.portal.kernel.exception.SystemException
@@ -143,6 +151,17 @@ public class PlanWrapper extends BaseModelWrapper<Plan> implements ModelWrapper<
     }
 
 
+    /**
+     * Checks if the current billing policy has been withdrawn.
+     *
+     * This method ensures that operations are not performed against a withdrawn billing
+     * policy. An exception is thrown if the policy is found to be withdrawn.
+     *
+     * @throws PortalException if there is a portal-related exception.
+     * @throws SystemException if there is a system-level error.
+     * @throws AlepoRollBackException if the billing policy is withdrawn and a rollback is
+     *             required. @AIGeneratedComment.
+     */
     @Override
     public void checkIfBillingPolicyIsWithdrawn() throws com.alepo.se.administrator.custom.exception.AlepoRollBackException,
             com.liferay.portal.kernel.exception.PortalException, com.liferay.portal.kernel.exception.SystemException
@@ -151,6 +170,15 @@ public class PlanWrapper extends BaseModelWrapper<Plan> implements ModelWrapper<
     }
 
 
+    /**
+     * Validates if the plan is available for purchase based on the current date.
+     *
+     * This method checks whether the plan's availability date range aligns with the
+     * current date. If the plan is not available, an AlepoRollBackException is thrown.
+     *
+     * @throws AlepoRollBackException if the plan is not available for purchase on the
+     *             current date. @AIGeneratedComment.
+     */
     @Override
     public void checkPlanIsAvailableToPurchaseByDate() throws com.alepo.se.administrator.custom.exception.AlepoRollBackException
     {
@@ -158,6 +186,15 @@ public class PlanWrapper extends BaseModelWrapper<Plan> implements ModelWrapper<
     }
 
 
+    /**
+     * Validates if the plan is available for purchase on the current day of the week.
+     *
+     * This method checks if the plan has restrictions on specific days of the week. An
+     * exception is thrown if the plan is not available for purchase on the current day.
+     *
+     * @throws AlepoRollBackException if the plan is not available on the current
+     *             day. @AIGeneratedComment.
+     */
     @Override
     public void checkPlanIsAvailableToPurchaseByDay() throws com.alepo.se.administrator.custom.exception.AlepoRollBackException
     {
@@ -557,6 +594,16 @@ public class PlanWrapper extends BaseModelWrapper<Plan> implements ModelWrapper<
     }
 
 
+    /**
+     * Performs validation checks to ensure the plan is eligible for purchase.
+     *
+     * This method encompasses various checks such as availability, restrictions, and
+     * prerequisites. If any validation fails, an AlepoRollBackException is thrown to
+     * indicate the purchase cannot proceed.
+     *
+     * @throws AlepoRollBackException if the validation fails and the purchase cannot
+     *             proceed. @AIGeneratedComment.
+     */
     @Override
     public void validatePlanForPurchase() throws com.alepo.se.administrator.custom.exception.AlepoRollBackException
     {

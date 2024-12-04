@@ -11,6 +11,7 @@
  */
 package com.alepo.se.crm.pc.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.pc.model.AccountsSwitchFees;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
@@ -48,7 +49,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
 public interface AccountsSwitchFeesLocalService extends BaseLocalService, PersistedModelLocalService
 {
 
@@ -278,11 +279,37 @@ public interface AccountsSwitchFeesLocalService extends BaseLocalService, Persis
     public int getAccountsSwitchFeesesCount();
 
 
+    /**
+     * Retrieves a list of fees associated with account switching for multiple scenarios.
+     * This method compiles fees for different operation codes or conditions based on the
+     * provided context, source and destination product indices.
+     *
+     * @param ctxMap The context map containing additional information required for fee
+     *            calculation.
+     * @param productIndex The index of the source product.
+     * @param destProductIndex The index of the destination product.
+     * @param operationCode The operation code that may affect the fee calculation.
+     * @return A list of AccountsSwitchFees objects, each representing fees for a
+     *         potential account switch scenario. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public List<AccountsSwitchFees> getAccountsSwitchFeess(Map<String, Object> ctxMap, int productIndex, int destProductIndex, String operationCode)
             throws SystemException;
 
 
+    /**
+     * Retrieves the fee associated with switching accounts from one product to another.
+     * The method uses context information, source and destination product indices, and an
+     * operation code to determine the appropriate switching fee.
+     *
+     * @param ctxMap The context map containing additional information required for fee
+     *            calculation.
+     * @param productIndex The index of the source product.
+     * @param destProductIndex The index of the destination product.
+     * @param OperationCode The operation code representing the type of account switch.
+     * @return AccountsSwitchFees object representing the calculated fee for the account
+     *         switch. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public AccountsSwitchFees getAccountSwithingFee(Map<String, Object> ctxMap, int productIndex, int destProductIndex, String OperationCode)
             throws PortalException, SystemException;

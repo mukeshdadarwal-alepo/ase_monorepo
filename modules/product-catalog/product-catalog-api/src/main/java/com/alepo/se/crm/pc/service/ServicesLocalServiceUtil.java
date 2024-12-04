@@ -65,6 +65,13 @@ public class ServicesLocalServiceUtil
     }
 
 
+    /**
+     * Clears the cache of services. This method is used to remove all cached service
+     * entries to ensure that subsequent requests for services will retrieve the most
+     * up-to-date information from the persistent store.
+     *
+     * @AIGeneratedComment.
+     */
     public static void clearCache()
     {
         getService().clearCache();
@@ -301,11 +308,15 @@ public class ServicesLocalServiceUtil
 
 
     /**
-     * Returns the service object.
+     * Retrieves a service by its name. This method looks up a service in the persistent
+     * store based on its name. It throws SystemException or NoSuchServicesException if
+     * there are issues with retrieval or if the service is not found.
      *
-     * @param serviceName the service name
-     * @return services Object
-     * @throws SystemException the system exception
+     * @param serviceName The name of the service to retrieve.
+     * @return The Services object associated with the given name, or null if not found.
+     * @throws SystemException if there is a system-level error during the retrieval.
+     * @throws NoSuchServicesException if the service with the given name is not
+     *             found. @AIGeneratedComment.
      */
     public static Services getServices(String serviceName) throws com.alepo.se.crm.pc.exception.NoSuchServicesException, SystemException
     {
@@ -314,11 +325,16 @@ public class ServicesLocalServiceUtil
 
 
     /**
-     * Returns the true when subscription type found.
+     * Retrieves a list of services by subscription type. This method queries the
+     * persistent store for services that match a given subscription type. It throws
+     * SystemException or NoSuchServicesException if there are issues with retrieval or if
+     * no services are found.
      *
-     * @param serviceName the service name
-     * @return services Object
-     * @throws SystemException the system exception
+     * @param subscriptionType The subscription type to filter the services by.
+     * @return A list of Services objects that match the given subscription type.
+     * @throws SystemException if there is a system-level error during the retrieval.
+     * @throws NoSuchServicesException if no services are found for the given subscription
+     *             type. @AIGeneratedComment.
      */
     public static List<Services> getServicesBySubscriptionType(String subscriptionType)
             throws com.alepo.se.crm.pc.exception.NoSuchServicesException, SystemException
@@ -364,11 +380,18 @@ public class ServicesLocalServiceUtil
 
 
     /**
-     * Returns the true when subscription type found.
+     * Checks if a subscription type is present for a given service index. This method
+     * determines whether a specific subscription type is associated with a service
+     * identified by the service index. It throws SystemException or
+     * NoSuchServicesException if there are retrieval issues or if the service is not
+     * found.
      *
-     * @param serviceName the service name
-     * @return services Object
-     * @throws SystemException the system exception
+     * @param serviceIndex The index of the service to check.
+     * @param subscriptionType The subscription type to look for.
+     * @return True if the subscription type is associated with the service, false
+     *         otherwise.
+     * @throws SystemException if there is a system-level error during the check.
+     * @throws NoSuchServicesException if the service is not found. @AIGeneratedComment.
      */
     public static boolean isSubscriptionTypePresent(long serviceIndex, String subscriptionType)
             throws com.alepo.se.crm.pc.exception.NoSuchServicesException, SystemException

@@ -11,6 +11,7 @@
  */
 package com.alepo.se.crm.pc.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.pc.exception.NoSuchFeesTypeException;
 import com.alepo.se.crm.pc.model.FeesType;
 
@@ -48,7 +49,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
 public interface FeesTypeLocalService extends BaseLocalService, PersistedModelLocalService
 {
 
@@ -232,18 +233,33 @@ public interface FeesTypeLocalService extends BaseLocalService, PersistedModelLo
 
 
     /**
-     * Finds FeesType by the fee category.
+     * Retrieves a list of FeesType objects based on the fee category.
      *
-     * @param category The category of the fee
-     * @return A list of FeesType found for the given fee category, or null if not found
-     *         or an error occurs
+     * @param category The category of fees to filter by.
+     * @return A list of FeesType objects that belong to the specified
+     *         category. @AIGeneratedComment.
      */
     public List<FeesType> findByFeeCategory(int category);
 
 
+    /**
+     * Finds a FeesType object by its General Ledger (GL) code.
+     *
+     * @param glCode The GL code associated with the FeesType.
+     * @return The FeesType object with the corresponding GL code, or null if not
+     *         found. @AIGeneratedComment.
+     */
     public FeesType findByGLCode(int glCode);
 
 
+    /**
+     * Searches for a FeesType by its name.
+     *
+     * @param name The name of the FeesType to find.
+     * @return The FeesType object with the specified name.
+     * @throws NoSuchFeesTypeException If no FeesType with the given name is found.
+     * @throws SystemException If a system error occurs. @AIGeneratedComment.
+     */
     public FeesType findByName(String name) throws NoSuchFeesTypeException, SystemException;
 
 

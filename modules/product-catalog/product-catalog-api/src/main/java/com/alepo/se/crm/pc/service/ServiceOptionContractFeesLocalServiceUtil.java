@@ -67,8 +67,18 @@ public class ServiceOptionContractFeesLocalServiceUtil
 
 
     /**
-     * clone existing ServiceOptionContractFees from existing ServiceOption to new
-     * ServiceOption
+     * Clones the contract fees associated with an old service option to a new service
+     * option. This method is used when creating a new service option that should inherit
+     * the contract fees from an existing service option.
+     *
+     * @param oldServiceOptionIndex The index of the old service option whose contract
+     *            fees are to be cloned.
+     * @param newServiceOptionIndex The index of the new service option to which the
+     *            contract fees will be associated.
+     * @throws SystemException If there is a system-level error during the cloning
+     *             process.
+     * @throws PortalException If there are issues specific to the portal's business
+     *             logic. @AIGeneratedComment.
      */
     public static void cloneServiceOptionContractFees(long oldServiceOptionIndex, long newServiceOptionIndex) throws PortalException, SystemException
     {
@@ -149,6 +159,18 @@ public class ServiceOptionContractFeesLocalServiceUtil
     }
 
 
+    /**
+     * Deletes all contract fees associated with a specific service option. This method is
+     * typically called when a service option is being removed and all related contract
+     * fees need to be cleaned up to maintain data integrity.
+     *
+     * @param serviceOptionIndex The index of the service option whose contract fees are
+     *            to be deleted.
+     * @throws SystemException If there is a system-level error during the deletion
+     *             process.
+     * @throws PortalException If there are issues specific to the portal's business
+     *             logic. @AIGeneratedComment.
+     */
     public static void deleteServiceOptionContractFeesByServiceOption(long serviceOptionIndex) throws PortalException, SystemException
     {
         getService().deleteServiceOptionContractFeesByServiceOption(serviceOptionIndex);
@@ -266,14 +288,17 @@ public class ServiceOptionContractFeesLocalServiceUtil
 
 
     /**
-     * This method return contract specific charge for the given service option and GL
-     * code.
+     * Retrieves a specific service option contract fee entry based on the service option
+     * index, GL code, and contract index. This method is used to locate a particular
+     * contract fee entry that matches the given criteria, typically for display or
+     * further processing.
      *
-     * @param serviceOptionIndex
-     * @param glCode
-     * @param contractIndex
-     * @return
-     * @throws SystemException
+     * @param serviceOptionIndex The index of the service option to search within.
+     * @param glCode The GL code associated with the contract fee.
+     * @param contractIndex The index of the contract to which the fee is associated.
+     * @return The matching ServiceOptionContractFees entry, or null if no match is found.
+     * @throws SystemException If there is a system-level error during the search
+     *             process. @AIGeneratedComment.
      */
     public static ServiceOptionContractFees findByContractSpecificFee(long serviceOptionIndex, long glCode, long contractIndex) throws SystemException
     {
@@ -281,6 +306,17 @@ public class ServiceOptionContractFeesLocalServiceUtil
     }
 
 
+    /**
+     * Finds all contract fee entries associated with a given service option. This method
+     * is typically used to retrieve all fees for a particular service option, for
+     * example, when displaying them to an administrator or processing them as part of a
+     * billing routine.
+     *
+     * @param serviceOptionIndex The index of the service option whose contract fees are
+     *            to be retrieved.
+     * @return A list of ServiceOptionContractFees associated with the specified service
+     *         option. @AIGeneratedComment.
+     */
     public static List<ServiceOptionContractFees> findByServiceOption(long serviceOptionIndex)
     {
         return getService().findByServiceOption(serviceOptionIndex);

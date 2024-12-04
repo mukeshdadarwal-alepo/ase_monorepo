@@ -105,10 +105,16 @@ public class ServicesWrapper extends BaseModelWrapper<Services> implements Model
 
 
     /**
-     * Fetches the service type value of given service type.
+     * Fetches the service type value as a JSON object.
      *
-     * @return
-     * @throws SystemException
+     * This method retrieves service type information from the system, which is typically
+     * used for processing service-related operations. The result is formatted as a JSON
+     * object for easy manipulation and integration with other components.
+     *
+     * @return A JSONObject containing the service type value.
+     * @throws SystemException if there is a system-related exception.
+     * @throws AlepoRollBackException if there is an exception that requires transaction
+     *             rollback. @AIGeneratedComment.
      */
     @Override
     public com.liferay.portal.kernel.json.JSONObject fetchServiceTypeValue()
@@ -118,6 +124,17 @@ public class ServicesWrapper extends BaseModelWrapper<Services> implements Model
     }
 
 
+    /**
+     * Retrieves the add command for a given target system.
+     *
+     * This method is used to obtain the specific command that should be sent to an
+     * external system to add or activate a service. It is an essential part of the
+     * service provisioning process, enabling the integration with external systems.
+     *
+     * @param targetSystem The target system where the service is to be added.
+     * @return The add command string for the specified target
+     *         system. @AIGeneratedComment.
+     */
     @Override
     public String getAddCommmandByTarget(String targetSystem)
     {
@@ -185,6 +202,17 @@ public class ServicesWrapper extends BaseModelWrapper<Services> implements Model
     }
 
 
+    /**
+     * Retrieves the remove command for a given target system.
+     *
+     * This method is used to obtain the specific command that should be sent to an
+     * external system to remove or deactivate a service. It is part of the service
+     * lifecycle management where services may need to be removed from external systems.
+     *
+     * @param targetSystem The target system from which the service is to be removed.
+     * @return The remove command string for the specified target
+     *         system. @AIGeneratedComment.
+     */
     @Override
     public String getRemoveCommmandByTarget(String targetSystem)
     {
@@ -252,6 +280,17 @@ public class ServicesWrapper extends BaseModelWrapper<Services> implements Model
     }
 
 
+    /**
+     * Retrieves the update command for a given target system.
+     *
+     * This method is used to obtain the specific command that should be sent to an
+     * external system to update a service. It supports service lifecycle management by
+     * enabling updates to services in external systems.
+     *
+     * @param targetSystem The target system where the service is to be updated.
+     * @return The update command string for the specified target
+     *         system. @AIGeneratedComment.
+     */
     @Override
     public String getUpdateCommmandByTarget(String targetSystem)
     {
@@ -259,6 +298,17 @@ public class ServicesWrapper extends BaseModelWrapper<Services> implements Model
     }
 
 
+    /**
+     * Determines if an external activation is required for the service.
+     *
+     * This method checks specific business rules or conditions to decide if an external
+     * system needs to be notified about an activation event.
+     *
+     * @return True if external activation is required, false otherwise.
+     * @throws PortalException if there is a portal-related exception.
+     * @throws SystemException if there is a system-related
+     *             exception. @AIGeneratedComment.
+     */
     @Override
     public boolean isExternalActivationRequired()
             throws com.liferay.portal.kernel.exception.PortalException, com.liferay.portal.kernel.exception.SystemException
@@ -267,6 +317,17 @@ public class ServicesWrapper extends BaseModelWrapper<Services> implements Model
     }
 
 
+    /**
+     * Determines if an external cancellation is required for the service.
+     *
+     * This method checks specific business rules or conditions to decide if an external
+     * system needs to be notified about a cancellation event.
+     *
+     * @return True if external cancellation is required, false otherwise.
+     * @throws PortalException if there is a portal-related exception.
+     * @throws SystemException if there is a system-related
+     *             exception. @AIGeneratedComment.
+     */
     @Override
     public boolean isExternalCancellationRequired()
             throws com.liferay.portal.kernel.exception.PortalException, com.liferay.portal.kernel.exception.SystemException

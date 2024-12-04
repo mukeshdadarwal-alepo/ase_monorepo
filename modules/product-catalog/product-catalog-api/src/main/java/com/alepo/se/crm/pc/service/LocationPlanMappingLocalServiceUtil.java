@@ -89,12 +89,14 @@ public class LocationPlanMappingLocalServiceUtil
 
 
     /**
-     * Creates the plan location mapping. Adds multiple entry for same plan index for
-     * various location.
+     * Creates mappings between a plan and multiple locations. The locations parameter
+     * contains location indexes separated by commas.
      *
-     * @param planIndex the plan index
-     * @param locations the locations
-     * @throws SystemException the system exception
+     * @param planIndex The index of the plan for which mappings are to be created.
+     * @param locations A comma-separated string of location indexes to be mapped to the
+     *            plan.
+     * @throws SystemException if there is an error while creating the
+     *             mappings. @AIGeneratedComment.
      */
     public static void createPlanLocationMapping(long planIndex, String locations) throws SystemException
     {
@@ -323,6 +325,14 @@ public class LocationPlanMappingLocalServiceUtil
     }
 
 
+    /**
+     * Retrieves a list of location identifiers associated with a given plan index.
+     *
+     * @param planIndex The index of the plan for which to retrieve location identifiers.
+     * @return A list of location identifiers.
+     * @throws SystemException if there is an error accessing the
+     *             data. @AIGeneratedComment.
+     */
     public static List<Long> getLocations(long planIndex) throws SystemException
     {
         return getService().getLocations(planIndex);
@@ -350,11 +360,13 @@ public class LocationPlanMappingLocalServiceUtil
 
 
     /**
-     * Returns the list of location plan mapping.
+     * Fetches a list of LocationPlanMapping objects for a specific plan index. Each
+     * object represents a mapping between a plan and a location.
      *
-     * @param planIndex the plan index
-     * @return the plan location list
-     * @throws SystemException the system exception
+     * @param planIndex The plan index used to retrieve the mappings.
+     * @return A list of LocationPlanMapping objects.
+     * @throws SystemException if there is an error during the data retrieval
+     *             process. @AIGeneratedComment.
      */
     public static List<LocationPlanMapping> getPlanLocationList(long planIndex) throws SystemException
     {
@@ -363,10 +375,11 @@ public class LocationPlanMappingLocalServiceUtil
 
 
     /**
-     * Deletes all the plan location mapping.
+     * Removes all mappings between locations and a specific plan indexed by planIndex.
      *
-     * @param planIndex the plan index
-     * @throws SystemException the system exception
+     * @param planIndex The index of the plan for which mappings should be removed.
+     * @throws SystemException if there is an error while removing the
+     *             mappings. @AIGeneratedComment.
      */
     public static void removePlanLocationMapping(long planIndex) throws SystemException
     {

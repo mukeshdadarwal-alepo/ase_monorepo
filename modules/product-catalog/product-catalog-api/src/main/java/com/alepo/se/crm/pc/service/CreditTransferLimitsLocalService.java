@@ -11,6 +11,7 @@
  */
 package com.alepo.se.crm.pc.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.pc.model.CreditTransferLimits;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
@@ -47,7 +48,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
 public interface CreditTransferLimitsLocalService extends BaseLocalService, PersistedModelLocalService
 {
 
@@ -235,20 +236,28 @@ public interface CreditTransferLimitsLocalService extends BaseLocalService, Pers
 
 
     /**
-     * @param creditTransferPolicyIndex
-     * @return
-     * @throws PortalException
-     * @throws SystemException
+     * Finds all CreditTransferLimits entities associated with a particular credit
+     * transfer policy index. This method is used to retrieve all limit configurations for
+     * a given policy.
+     *
+     * @param creditTransferPolicyIndex The credit transfer policy index to search for.
+     * @return A list of CreditTransferLimits entities.
+     * @throws PortalException if a portal-specific error occurs.
+     * @throws SystemException if a system-level error occurs. @AIGeneratedComment.
      */
     public List<CreditTransferLimits> findByCreditTransferPolicyIndex(long creditTransferPolicyIndex) throws PortalException, SystemException;
 
 
     /**
-     * @param creditTransferPolicyIndex
-     * @param limitType
-     * @return
-     * @throws PortalException
-     * @throws SystemException
+     * Retrieves a CreditTransferLimits entity based on a combination of credit transfer
+     * policy index, limit type, and bank type index. This method is useful for obtaining
+     * specific limit settings that apply to a particular policy at a given bank.
+     *
+     * @param creditTransferPolicyIndex The index of the credit transfer policy.
+     * @param limitType The type of limit to retrieve (e.g., daily, monthly).
+     * @param bankTypeIndex The index of the bank type.
+     * @return The CreditTransferLimits entity matching the criteria, or null if not
+     *         found. @AIGeneratedComment.
      */
     public CreditTransferLimits findByPolicyLimitypeAndBank(long creditTransferPolicyIndex, int limitType, long bankTypeIndex);
 

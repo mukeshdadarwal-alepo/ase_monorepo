@@ -64,6 +64,17 @@ public class PlanLocalServiceUtil
     }
 
 
+    /**
+     * Clears the cache for the plan data.
+     *
+     * This method is used to remove all cached plan data to ensure that any subsequent
+     * requests for plan information will receive the most up-to-date data from the
+     * source.
+     *
+     * @throws SystemException if a system-level error occurs during cache clearing.
+     * @throws NoSuchPlanException if the specified plan does not
+     *             exist. @AIGeneratedComment.
+     */
     public static void clearCache() throws com.alepo.se.crm.pc.exception.NoSuchPlanException, SystemException
     {
         getService().clearCache();
@@ -256,6 +267,16 @@ public class PlanLocalServiceUtil
     }
 
 
+    /**
+     * Retrieves all plans that do not have a configuration reword policy set.
+     *
+     * This method is used to fetch all plans that are not governed by a specific reword
+     * policy, usually for administrative or auditing purposes.
+     *
+     * @return A list of Plan objects that do not have a configuration reword policy.
+     * @throws SystemException if a system-level error occurs.
+     * @throws NoSuchPlanException if no such plans are found. @AIGeneratedComment.
+     */
     public static List<Plan> getAllNonConfigRewordPolicyPlans() throws com.alepo.se.crm.pc.exception.NoSuchPlanException, SystemException
     {
         return getService().getAllNonConfigRewordPolicyPlans();
@@ -301,6 +322,15 @@ public class PlanLocalServiceUtil
     }
 
 
+    /**
+     * Retrieves a plan by its name.
+     *
+     * @param planName The name of the plan to retrieve.
+     * @return The Plan object corresponding to the given name, or null if no such plan
+     *         exists.
+     * @throws SystemException if a system-level error occurs during the retrieval
+     *             process. @AIGeneratedComment.
+     */
     public static Plan getPlan(String planName) throws SystemException
     {
         return getService().getPlan(planName);
@@ -308,12 +338,12 @@ public class PlanLocalServiceUtil
 
 
     /**
-     * Returns the plan name.
+     * Retrieves the name of the plan corresponding to the given index.
      *
-     * @param planIndex the plan index
-     * @return Plan name
-     * @throws PortalException the portal exception
-     * @throws SystemException the system exception
+     * @param planIndex The index of the plan whose name is to be retrieved.
+     * @return The name of the plan, or null if no plan exists for the given index.
+     * @throws PortalException if a portal-specific error occurs.
+     * @throws SystemException if a system-level error occurs. @AIGeneratedComment.
      */
     public static String getPlanName(Long planIndex) throws PortalException, SystemException
     {
@@ -347,12 +377,14 @@ public class PlanLocalServiceUtil
 
 
     /**
-     * Returns the plan details based on billing policy index.
+     * Retrieves a list of plans associated with a specific billing policy index.
      *
-     * @param billingIndex the billing index
-     * @return Plan Object
-     * @throws SystemException the system exception
-     * @throws NoSuchPlanException the no such plan exception
+     * @param billingIndex The index of the billing policy to filter plans by.
+     * @return A list of Plan objects that are associated with the specified billing
+     *         policy.
+     * @throws SystemException if a system-level error occurs.
+     * @throws NoSuchPlanException if there are no plans associated with the given billing
+     *             policy index. @AIGeneratedComment.
      */
     public static List<Plan> getPlansByBillingPolicy(long billingIndex) throws com.alepo.se.crm.pc.exception.NoSuchPlanException, SystemException
     {
@@ -372,12 +404,12 @@ public class PlanLocalServiceUtil
 
 
     /**
-     * Checks whether the given plan index is auto-approved or not.
+     * Checks if the plan with the given index is set to auto-approve.
      *
-     * @param planIndex the plan index
-     * @return true or false
-     * @throws SystemException the system exception
-     * @throws PortalException the portal exception
+     * @param planIndex The index of the plan to check.
+     * @return True if the plan is set to auto-approve, false otherwise.
+     * @throws SystemException if a system-level error occurs.
+     * @throws PortalException if a portal-specific error occurs. @AIGeneratedComment.
      */
     public static boolean isPlanAutoApprove(Long planIndex) throws PortalException, SystemException
     {

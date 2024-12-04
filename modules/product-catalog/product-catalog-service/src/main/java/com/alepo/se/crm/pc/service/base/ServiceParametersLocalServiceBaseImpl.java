@@ -12,7 +12,6 @@
 package com.alepo.se.crm.pc.service.base;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
-import com.alepo.se.crm.pc.exception.*;
 import com.alepo.se.crm.pc.model.ServiceParameters;
 import com.alepo.se.crm.pc.service.ServiceParametersLocalService;
 import com.alepo.se.crm.pc.service.ServiceParametersLocalServiceUtil;
