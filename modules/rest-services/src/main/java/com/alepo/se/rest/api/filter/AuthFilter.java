@@ -18,7 +18,8 @@ import javax.ws.rs.core.Response;
 public interface AuthFilter
 {
 
-    String VERSION = "version";
+    String API_HEADER_VERSION = "version";
+    String DEFAULT_VERSION = "12.x";
 
 
     default public void authenticate(ContainerRequestContext requestContext, List<String> authorization, String authScheme)
@@ -43,10 +44,10 @@ public interface AuthFilter
 
     private void processVersionHeader(ContainerRequestContext requestContext)
     {
-        String version = Optional.ofNullable(requestContext.getHeaders().get(VERSION)).filter(header -> !header.isEmpty())
-                .map(header -> header.get(0)).orElse("12.x");
+        String version = Optional.ofNullable(requestContext.getHeaders().get(API_HEADER_VERSION)).filter(header -> !header.isEmpty())
+                .map(header -> header.get(0)).orElse(DEFAULT_VERSION);
         ServiceContext serviceContext = ServiceContextThreadLocal.getServiceContext();
-        serviceContext.setAttribute(VERSION, "CRM" + StringPool.DASH + version);
+        serviceContext.setAttribute(API_HEADER_VERSION, "CRM" + StringPool.DASH + version);
     }
 
 
