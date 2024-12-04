@@ -13,6 +13,7 @@ import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.List;
 
@@ -209,7 +210,8 @@ public class RatePlanLocalServiceImpl extends RatePlanLocalServiceBaseImpl
      */
     public RatePlan getRatePlanByNameAndIdentifiers(Integer ratingGroupIdentifier, Integer serviceIdentifier) throws SystemException
     {
-        return this.ratePlanPersistence.fetchByRatePlanByNameAndIdentifiers(ratingGroupIdentifier, serviceIdentifier);
+        return this.ratePlanPersistence.fetchByRatePlanByNameAndIdentifiers(ratingGroupIdentifier, serviceIdentifier,
+                CompanyThreadLocal.getCompanyId());
     }
 
 
