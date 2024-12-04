@@ -11,13 +11,14 @@
  */
 package com.alepo.se.crm.billing.service.persistence;
 
-import com.alepo.se.crm.billing.exception.NoSuchManualBillingException;
 import com.alepo.se.crm.billing.model.ManualBilling;
+
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.service.ServiceContext;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 import java.util.Map;
 import java.util.Set;

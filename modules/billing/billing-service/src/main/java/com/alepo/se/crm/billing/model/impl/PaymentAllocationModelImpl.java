@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -119,7 +120,12 @@ public class PaymentAllocationModelImpl extends BaseModelImpl<PaymentAllocation>
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long PAYMENTALLOCATIONINDEX_COLUMN_BITMASK = 1L;
+    public static final long PAYMENTINDEX_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long PAYMENTALLOCATIONINDEX_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -435,6 +441,17 @@ public class PaymentAllocationModelImpl extends BaseModelImpl<PaymentAllocation>
             _setColumnOriginalValues();
         }
         _paymentIndex = paymentIndex;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalPaymentIndex()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("PaymentIndex"));
     }
 
 

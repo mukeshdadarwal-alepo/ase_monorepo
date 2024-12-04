@@ -122,17 +122,22 @@ public class PaymentsModelImpl extends BaseModelImpl<Payments> implements Paymen
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long UNALLOCATEDAMOUNT_COLUMN_BITMASK = 1L;
+    public static final long REVERSALPAYMENTNUMBER_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long USERINDEX_COLUMN_BITMASK = 2L;
+    public static final long UNALLOCATEDAMOUNT_COLUMN_BITMASK = 2L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long PAYMENTNUMBER_COLUMN_BITMASK = 4L;
+    public static final long USERINDEX_COLUMN_BITMASK = 4L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long PAYMENTNUMBER_COLUMN_BITMASK = 8L;
 
 
     /**
@@ -1059,6 +1064,17 @@ public class PaymentsModelImpl extends BaseModelImpl<Payments> implements Paymen
             _setColumnOriginalValues();
         }
         _reversalPaymentNumber = reversalPaymentNumber;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalReversalPaymentNumber()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("ReversalPaymentNumber"));
     }
 
 

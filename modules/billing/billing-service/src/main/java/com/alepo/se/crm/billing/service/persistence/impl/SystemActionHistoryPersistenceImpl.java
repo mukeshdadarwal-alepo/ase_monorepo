@@ -94,6 +94,7 @@ public class SystemActionHistoryPersistenceImpl extends BasePersistenceImpl<Syst
         dbColumnNames.put("startTime", "StartTime");
         dbColumnNames.put("endTime", "EndTime");
         dbColumnNames.put("status", "Status");
+        dbColumnNames.put("maxBillingErrorAllowed", "MaxBillingErrorAllowed");
         setDBColumnNames(dbColumnNames);
         setModelClass(SystemActionHistory.class);
         setModelImplClass(SystemActionHistoryImpl.class);
@@ -665,7 +666,8 @@ public class SystemActionHistoryPersistenceImpl extends BasePersistenceImpl<Syst
     private static final String _ORDER_BY_ENTITY_ALIAS = "systemActionHistory.";
     private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY = "No SystemActionHistory exists with the primary key ";
     private static final Log _log = LogFactoryUtil.getLog(SystemActionHistoryPersistenceImpl.class);
-    private static final Set<String> _badColumnNames = SetUtil.fromArray(new String[]{"actionType", "actionDate", "startTime", "endTime", "status"});
+    private static final Set<String> _badColumnNames = SetUtil
+            .fromArray(new String[]{"actionType", "actionDate", "startTime", "endTime", "status", "maxBillingErrorAllowed"});
 
 
     @Override

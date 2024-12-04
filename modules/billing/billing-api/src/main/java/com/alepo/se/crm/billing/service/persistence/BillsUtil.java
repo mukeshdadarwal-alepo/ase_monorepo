@@ -11,8 +11,8 @@
  */
 package com.alepo.se.crm.billing.service.persistence;
 
-import com.alepo.se.crm.billing.exception.NoSuchBillsException;
 import com.alepo.se.crm.billing.model.Bills;
+
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.service.ServiceContext;
 import com.liferay.portal.kernel.util.OrderByComparator;
@@ -45,13 +45,13 @@ import org.osgi.util.tracker.ServiceTracker;
  */
 public class BillsUtil
 {
+
     /*
      * NOTE FOR DEVELOPERS:
      *
      * Never modify this class directly. Modify <code>service.xml</code> and rerun
      * ServiceBuilder to regenerate this class.
      */
-
     /**
      * @see com.liferay.portal.kernel.service.persistence.BasePersistence#clearCache()
      */

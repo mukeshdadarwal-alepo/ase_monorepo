@@ -12,6 +12,7 @@
 package com.alepo.se.crm.billing.service;
 
 import com.alepo.se.crm.billing.model.CurrencyExchangeRates;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.exception.PortalException;
@@ -20,6 +21,7 @@ import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 
 
@@ -64,6 +66,15 @@ public class CurrencyExchangeRatesLocalServiceUtil
     }
 
 
+    /**
+     * Converts a specified amount of money to a different currency. The conversion uses
+     * the current exchange rate for the specified foreign currency.
+     *
+     * @param amount The amount of money to convert.
+     * @param foreignCurrency The code of the foreign currency to convert to.
+     * @throws AlepoRollBackException If there is an error during the conversion
+     *             process. @AIGeneratedComment.
+     */
     public static com.liferay.portal.kernel.json.JSONObject convertCurrency(double amount, String foreignCurrency)
             throws com.alepo.se.administrator.custom.exception.AlepoRollBackException
     {
@@ -71,6 +82,16 @@ public class CurrencyExchangeRatesLocalServiceUtil
     }
 
 
+    /**
+     * Converts the currency of a subscriber's bill to a specified foreign currency. This
+     * method uses the current exchange rate to calculate the converted amounts.
+     *
+     * @param subscriberIndex The index of the subscriber whose bill is to be converted.
+     * @param invoiceNumber The invoice number of the bill to convert.
+     * @param foreignCurrency The code of the foreign currency to convert to.
+     * @throws AlepoRollBackException If there is an error during the conversion
+     *             process. @AIGeneratedComment.
+     */
     public static com.liferay.portal.kernel.json.JSONObject convertCurrencyForBill(long subscriberIndex, long invoiceNumber, String foreignCurrency)
             throws com.alepo.se.administrator.custom.exception.AlepoRollBackException
     {
@@ -265,6 +286,14 @@ public class CurrencyExchangeRatesLocalServiceUtil
     }
 
 
+    /**
+     * Retrieves the exchange rate between two specified currencies.
+     *
+     * @param fromCurrency The currency code to convert from.
+     * @param toCurrency The currency code to convert to.
+     * @return The CurrencyExchangeRates object containing the exchange rate
+     *         information. @AIGeneratedComment.
+     */
     public static CurrencyExchangeRates getCurrencyExchangeRate(String fromCurrency, String toCurrency)
             throws com.alepo.se.crm.billing.exception.NoSuchCurrencyExchangeRatesException, SystemException
     {

@@ -51,6 +51,8 @@ public class InstalmentChargeWrapper extends BaseModelWrapper<InstalmentCharge> 
         attributes.put("billDate", getBillDate());
         attributes.put("productIndex", getProductIndex());
         attributes.put("chargeType", getChargeType());
+        attributes.put("instalmentNumber", getInstalmentNumber());
+        attributes.put("billIndex", getBillIndex());
         return attributes;
     }
 
@@ -108,6 +110,16 @@ public class InstalmentChargeWrapper extends BaseModelWrapper<InstalmentCharge> 
         {
             setChargeType(chargeType);
         }
+        Integer instalmentNumber = (Integer) attributes.get("instalmentNumber");
+        if (instalmentNumber != null)
+        {
+            setInstalmentNumber(instalmentNumber);
+        }
+        Long billIndex = (Long) attributes.get("billIndex");
+        if (billIndex != null)
+        {
+            setBillIndex(billIndex);
+        }
     }
 
 
@@ -132,6 +144,18 @@ public class InstalmentChargeWrapper extends BaseModelWrapper<InstalmentCharge> 
     public int getBilled()
     {
         return model.getBilled();
+    }
+
+
+    /**
+     * Returns the bill index of this instalment charge.
+     *
+     * @return the bill index of this instalment charge
+     */
+    @Override
+    public long getBillIndex()
+    {
+        return model.getBillIndex();
     }
 
 
@@ -180,6 +204,18 @@ public class InstalmentChargeWrapper extends BaseModelWrapper<InstalmentCharge> 
     public long getInstalmentChargeIndex()
     {
         return model.getInstalmentChargeIndex();
+    }
+
+
+    /**
+     * Returns the instalment number of this instalment charge.
+     *
+     * @return the instalment number of this instalment charge
+     */
+    @Override
+    public int getInstalmentNumber()
+    {
+        return model.getInstalmentNumber();
     }
 
 
@@ -275,6 +311,18 @@ public class InstalmentChargeWrapper extends BaseModelWrapper<InstalmentCharge> 
 
 
     /**
+     * Sets the bill index of this instalment charge.
+     *
+     * @param billIndex the bill index of this instalment charge
+     */
+    @Override
+    public void setBillIndex(long billIndex)
+    {
+        model.setBillIndex(billIndex);
+    }
+
+
+    /**
      * Sets the charge of this instalment charge.
      *
      * @param charge the charge of this instalment charge
@@ -319,6 +367,18 @@ public class InstalmentChargeWrapper extends BaseModelWrapper<InstalmentCharge> 
     public void setInstalmentChargeIndex(long instalmentChargeIndex)
     {
         model.setInstalmentChargeIndex(instalmentChargeIndex);
+    }
+
+
+    /**
+     * Sets the instalment number of this instalment charge.
+     *
+     * @param instalmentNumber the instalment number of this instalment charge
+     */
+    @Override
+    public void setInstalmentNumber(int instalmentNumber)
+    {
+        model.setInstalmentNumber(instalmentNumber);
     }
 
 

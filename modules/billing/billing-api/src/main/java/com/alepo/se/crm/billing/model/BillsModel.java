@@ -677,4 +677,117 @@ public interface BillsModel extends BaseModel<Bills>
      * @param lastUpdateDate the last update date of this bills
      */
     public void setLastUpdateDate(Date lastUpdateDate);
+
+
+    /**
+     * Returns the external ref no of this bills.
+     *
+     * @return the external ref no of this bills
+     */
+    @AutoEscape
+    public String getExternalRefNo();
+
+
+    /**
+     * Sets the external ref no of this bills.
+     *
+     * @param externalRefNo the external ref no of this bills
+     */
+    public void setExternalRefNo(String externalRefNo);
+
+
+    /**
+     * Returns the usage period start date of this bills.
+     *
+     * @return the usage period start date of this bills
+     */
+    public Date getUsagePeriodStartDate();
+
+
+    /**
+     * Sets the usage period start date of this bills.
+     *
+     * @param usagePeriodStartDate the usage period start date of this bills
+     */
+    public void setUsagePeriodStartDate(Date usagePeriodStartDate);
+
+
+    /**
+     * Returns the usage period end date of this bills.
+     *
+     * @return the usage period end date of this bills
+     */
+    public Date getUsagePeriodEndDate();
+
+
+    /**
+     * Sets the usage period end date of this bills.
+     *
+     * @param usagePeriodEndDate the usage period end date of this bills
+     */
+    public void setUsagePeriodEndDate(Date usagePeriodEndDate);
+
+
+    /**
+     * Returns the src acct index of this bills.
+     *
+     * @return the src acct index of this bills
+     */
+    public int getSrcAcctIndex();
+
+
+    /**
+     * Sets the src acct index of this bills.
+     *
+     * @param srcAcctIndex the src acct index of this bills
+     */
+    public void setSrcAcctIndex(int srcAcctIndex);
+
+
+    /**
+     * Returns the desc acct index of this bills.
+     *
+     * @return the desc acct index of this bills
+     */
+    public int getDescAcctIndex();
+
+
+    /**
+     * Sets the desc acct index of this bills.
+     *
+     * @param descAcctIndex the desc acct index of this bills
+     */
+    public void setDescAcctIndex(int descAcctIndex);
+
+
+    /**
+     * Returns the billing functional code of this bills.
+     *
+     * @return the billing functional code of this bills
+     */
+    public int getBillingFunctionalCode();
+
+
+    /**
+     * Sets the billing functional code of this bills.
+     *
+     * @param billingFunctionalCode the billing functional code of this bills
+     */
+    public void setBillingFunctionalCode(int billingFunctionalCode);
+
+
+    /**
+     * Returns the bill test target index of this bills.
+     *
+     * @return the bill test target index of this bills
+     */
+    public int getBillTestTargetIndex();
+
+
+    /**
+     * Sets the bill test target index of this bills.
+     *
+     * @param billTestTargetIndex the bill test target index of this bills
+     */
+    public void setBillTestTargetIndex(int billTestTargetIndex);
 }

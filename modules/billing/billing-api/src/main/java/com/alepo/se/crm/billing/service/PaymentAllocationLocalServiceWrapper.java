@@ -11,12 +11,7 @@
  */
 package com.alepo.se.crm.billing.service;
 
-import com.alepo.se.crm.billing.model.PaymentAllocation;
-import com.liferay.portal.kernel.exception.PortalException;
-import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.service.ServiceWrapper;
-
-import java.util.List;
 
 
 /**
@@ -36,11 +31,16 @@ public class PaymentAllocationLocalServiceWrapper implements PaymentAllocationLo
 
 
     /**
-     * @param payment
-     * @param bill
-     * @param amountToAllocate
-     * @return
-     * @throws SystemException
+     * Allocates a specified amount to an aging payment. This method is used to manage the
+     * allocation of funds to bills that are past due, which is part of the accounts
+     * receivable aging process.
+     *
+     * @param payment The payment to which the allocation is being made.
+     * @param bill The bill that is receiving the payment allocation.
+     * @param amountToAllocate The amount of money to allocate to the bill.
+     * @return The PaymentAllocation instance representing the allocation.
+     * @throws SystemException If an error occurs during the allocation
+     *             process. @AIGeneratedComment.
      */
     @Override
     public com.alepo.se.crm.billing.model.PaymentAllocation addAgingPaymentAllocation(com.alepo.se.crm.billing.model.Payments payment,
@@ -51,12 +51,16 @@ public class PaymentAllocationLocalServiceWrapper implements PaymentAllocationLo
 
 
     /**
-     * @param userIndex
-     * @param paymentNumber
-     * @param allocatedAmount
-     * @param debitPaymentIndex
-     * @return
-     * @throws SystemException
+     * Adds a debited payment allocation for a user. This method creates a
+     * PaymentAllocation instance and associates it with the user's payment, specifying
+     * the amount allocated and the index of the debit payment.
+     *
+     * @param userIndex The index of the user.
+     * @param paymentNumber The payment number to which the allocation should be added.
+     * @param allocatedAmount The amount that is being allocated to the payment.
+     * @param debitPaymentIndex The index of the debit payment associated with the
+     *            allocation.
+     * @return The newly created PaymentAllocation instance. @AIGeneratedComment.
      */
     @Override
     public com.alepo.se.crm.billing.model.PaymentAllocation addForDebitedPaymentAllocation(long userIndex, long paymentNumber, double allocatedAmount,
@@ -86,6 +90,17 @@ public class PaymentAllocationLocalServiceWrapper implements PaymentAllocationLo
     }
 
 
+    /**
+     * Processes payment allocations based on the number of rentals, using the provided
+     * payment data and a JSON object. This method ensures that each rental is associated
+     * with a corresponding payment allocation.
+     *
+     * @param payment The payment for which allocations are to be added.
+     * @param noOfRentals The number of rentals to consider for payment allocation.
+     * @param json The JSON object containing additional data required for allocation.
+     * @return A list of PaymentAllocation instances created for the given number of
+     *         rentals. @AIGeneratedComment.
+     */
     @Override
     public java.util.List<com.alepo.se.crm.billing.model.PaymentAllocation> addPaymentAllocationByNoOfRentals(
             com.alepo.se.crm.billing.model.Payments payment, int noOfRentals, com.liferay.portal.kernel.json.JSONObject json)
@@ -302,10 +317,26 @@ public class PaymentAllocationLocalServiceWrapper implements PaymentAllocationLo
     }
 
 
+    /**
+     * Retrieves the total amount of advance payment made by the subscriber identified by
+     * the subscriber index.
+     *
+     * @param subscriberIndex The unique index of the subscriber for whom the advance
+     *            payment is to be retrieved.
+     * @return The total amount of advance payment for the specified
+     *         subscriber. @AIGeneratedComment.
+     */
     @Override
     public double getAdvancePayment(Long subscriberIndex)
     {
         return _paymentAllocationLocalService.getAdvancePayment(subscriberIndex);
+    }
+
+
+    @Override
+    public java.util.List<com.alepo.se.crm.billing.model.PaymentAllocation> getAllocatedPaymentsDetails(long paymentNumber)
+    {
+        return _paymentAllocationLocalService.getAllocatedPaymentsDetails(paymentNumber);
     }
 
 
@@ -419,12 +450,7 @@ public class PaymentAllocationLocalServiceWrapper implements PaymentAllocationLo
     {
         return _paymentAllocationLocalService;
     }
-    
-    @Override
-    public List<PaymentAllocation> getAllocatedPaymentsDetails(long paymentNumber)
-    {
-        return _paymentAllocationLocalService.getAllocatedPaymentsDetails(paymentNumber);
-    }
+
 
     @Override
     public void setWrappedService(PaymentAllocationLocalService paymentAllocationLocalService)

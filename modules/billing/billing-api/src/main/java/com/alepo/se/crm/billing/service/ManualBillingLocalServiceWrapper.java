@@ -11,7 +11,6 @@
  */
 package com.alepo.se.crm.billing.service;
 
-import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.service.ServiceWrapper;
 
 
@@ -31,6 +30,18 @@ public class ManualBillingLocalServiceWrapper implements ManualBillingLocalServi
     }
 
 
+    /**
+     * Adds a manual billing entry for a subscriber without specifying a GL code. This
+     * method creates a new manual billing record with the given details.
+     *
+     * @param subscriberIndex The index of the subscriber for whom the manual billing is
+     *            to be added.
+     * @param transactionType The type of transaction being recorded.
+     * @param loggedInUserid The user ID of the user adding the manual billing.
+     * @param description A description of the manual billing transaction.
+     * @param amount The amount to be billed manually.
+     * @return The newly created ManualBilling object. @AIGeneratedComment.
+     */
     @Override
     public com.alepo.se.crm.billing.model.ManualBilling addManualBilling(long subscriberIndex, String transactionType, long loggedInUserid,
             String description, float amount) throws com.liferay.portal.kernel.exception.SystemException
@@ -39,6 +50,21 @@ public class ManualBillingLocalServiceWrapper implements ManualBillingLocalServi
     }
 
 
+    /**
+     * Adds a manual billing entry for a subscriber. This method creates a new manual
+     * billing record with the given details and associates it with the specified GL code.
+     *
+     * @param subscriberIndex The index of the subscriber for whom the manual billing is
+     *            to be added.
+     * @param transactionType The type of transaction being recorded.
+     * @param loggedInUserid The user ID of the user adding the manual billing.
+     * @param description A description of the manual billing transaction.
+     * @param amount The amount to be billed manually.
+     * @param glcode The general ledger (GL) code associated with this transaction.
+     * @return The newly created ManualBilling object.
+     * @throws SystemException if there is an error during the creation of the manual
+     *             billing record. @AIGeneratedComment.
+     */
     @Override
     public com.alepo.se.crm.billing.model.ManualBilling addManualBilling(long subscriberIndex, String transactionType, long loggedInUserid,
             String description, float amount, int glcode) throws com.liferay.portal.kernel.exception.SystemException

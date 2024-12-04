@@ -220,4 +220,36 @@ public interface InstalmentChargeModel extends BaseModel<InstalmentCharge>
      * @param chargeType the charge type of this instalment charge
      */
     public void setChargeType(int chargeType);
+
+
+    /**
+     * Returns the instalment number of this instalment charge.
+     *
+     * @return the instalment number of this instalment charge
+     */
+    public int getInstalmentNumber();
+
+
+    /**
+     * Sets the instalment number of this instalment charge.
+     *
+     * @param instalmentNumber the instalment number of this instalment charge
+     */
+    public void setInstalmentNumber(int instalmentNumber);
+
+
+    /**
+     * Returns the bill index of this instalment charge.
+     *
+     * @return the bill index of this instalment charge
+     */
+    public long getBillIndex();
+
+
+    /**
+     * Sets the bill index of this instalment charge.
+     *
+     * @param billIndex the bill index of this instalment charge
+     */
+    public void setBillIndex(long billIndex);
 }

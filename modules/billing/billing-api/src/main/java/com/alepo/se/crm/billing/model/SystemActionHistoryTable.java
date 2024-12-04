@@ -15,6 +15,7 @@ import com.liferay.petra.sql.dsl.Column;
 import com.liferay.petra.sql.dsl.base.BaseTable;
 
 import java.sql.Types;
+
 import java.util.Date;
 
 
@@ -34,6 +35,8 @@ public class SystemActionHistoryTable extends BaseTable<SystemActionHistoryTable
     public final Column<SystemActionHistoryTable, Date> startTime = createColumn("StartTime", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);
     public final Column<SystemActionHistoryTable, Date> endTime = createColumn("EndTime", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);
     public final Column<SystemActionHistoryTable, String> status = createColumn("Status", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+    public final Column<SystemActionHistoryTable, Integer> maxBillingErrorAllowed = createColumn("MaxBillingErrorAllowed", Integer.class,
+            Types.INTEGER, Column.FLAG_DEFAULT);
 
 
     private SystemActionHistoryTable()

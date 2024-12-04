@@ -105,6 +105,8 @@ public class BillsSectionsPersistenceImpl extends BasePersistenceImpl<BillsSecti
         dbColumnNames.put("customField4", "CustomField4");
         dbColumnNames.put("customField5", "CustomField5");
         dbColumnNames.put("serviceTransactionIndex", "ServiceTransactionIndex");
+        dbColumnNames.put("serviceOptionIndex", "ServiceOptionIndex");
+        dbColumnNames.put("productIndex", "ProductIndex");
         setDBColumnNames(dbColumnNames);
         setModelClass(BillsSections.class);
         setModelImplClass(BillsSectionsImpl.class);
@@ -685,7 +687,7 @@ public class BillsSectionsPersistenceImpl extends BasePersistenceImpl<BillsSecti
     private static final Log _log = LogFactoryUtil.getLog(BillsSectionsPersistenceImpl.class);
     private static final Set<String> _badColumnNames = SetUtil.fromArray(new String[]{"billSectionIndex", "billIndex", "type", "charge", "infoOne",
             "infoTwo", "infoThree", "remark", "glCode", "foreignCurrencyCharge", "customField1", "customField2", "customField3", "customField4",
-            "customField5", "serviceTransactionIndex"});
+            "customField5", "serviceTransactionIndex", "serviceOptionIndex", "productIndex"});
     private static final Set<String> _compoundPKColumnNames = SetUtil.fromArray(new String[]{"billSectionIndex", "billIndex"});
 
 

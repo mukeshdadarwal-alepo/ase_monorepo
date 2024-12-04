@@ -11,7 +11,6 @@
  */
 package com.alepo.se.crm.billing.service.persistence;
 
-import com.alepo.se.crm.billing.exception.NoSuchPaymentsException;
 import com.alepo.se.crm.billing.model.Payments;
 
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
