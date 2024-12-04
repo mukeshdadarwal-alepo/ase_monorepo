@@ -13,8 +13,8 @@ import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
-import com.liferay.portal.kernel.util.PortalUtil;
 
 import java.net.InetAddress;
 import java.text.DateFormat;
@@ -72,7 +72,7 @@ public final class GenerateRenewServiceRecords
             provisioningTarget = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets(externalSystem);
             alepoRest = ProvisioningHelper.getProvisioningRestClient(provisioningTarget);
             executor = Executors.newFixedThreadPool(numberOfThrads);
-            channelId = UserLocalServiceUtil.getDefaultUser(PortalUtil.getDefaultCompanyId()).getScreenName();
+            channelId = UserLocalServiceUtil.getDefaultUser(CompanyThreadLocal.getCompanyId()).getScreenName();
             renewBanksOperationsEventIndex = OperationsEventLocalServiceUtil.getOperationsEvent("RenewServiceBank").getOperationsEventIndex();
             MDC.put("RequestId", UUID.randomUUID().toString());
             MDC.put("subscriberId", SchedulerName);
@@ -270,8 +270,8 @@ public final class GenerateRenewServiceRecords
                      *
                      * @AIGeneratedComment.
                      */
-                    final Integer offset = new Integer(i);
-                    final Integer maxResults = new Integer(limit);
+                    final Integer offset = Integer.valueOf(i);
+                    final Integer maxResults = Integer.valueOf(limit);
                     processOperation(queryId, offset, maxResults, ffmJobDefiniation);
                 }
             }
