@@ -31,7 +31,6 @@ public class SalesOrderDetailLocalServiceImpl extends SalesOrderDetailLocalServi
     @Override
     public SalesOrderDetail addSalesOrderDetail(SalesOrderDetail salesOrderDetail)
     {
-        salesOrderDetail.setNew(true);
         salesOrderDetail.setDeviceType(
                 Optional.ofNullable(salesOrderDetail.getDeviceType()).filter(deviceType -> !deviceType.isBlank()).orElse(StringPool.SPACE));
         return super.addSalesOrderDetail(salesOrderDetail);
