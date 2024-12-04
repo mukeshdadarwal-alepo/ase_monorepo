@@ -11,6 +11,7 @@
  */
 package com.alepo.se.crm.provisioning.service.base;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
 import com.alepo.se.crm.provisioning.service.ProvisioningTargetsLocalService;
 import com.alepo.se.crm.provisioning.service.ProvisioningTargetsLocalServiceUtil;
