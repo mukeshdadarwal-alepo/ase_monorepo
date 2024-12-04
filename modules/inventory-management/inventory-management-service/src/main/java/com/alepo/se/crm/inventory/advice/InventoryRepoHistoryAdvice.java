@@ -19,6 +19,7 @@ import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 import com.liferay.portal.kernel.util.PortalUtil;
 
@@ -157,7 +158,7 @@ public class InventoryRepoHistoryAdvice
             }
             else
             {
-                return UserLocalServiceUtil.getDefaultUser(PortalUtil.getDefaultCompanyId()).getScreenName();
+                return UserLocalServiceUtil.getDefaultUser(CompanyThreadLocal.getCompanyId()).getScreenName();
             }
         }
         catch (Exception e)
