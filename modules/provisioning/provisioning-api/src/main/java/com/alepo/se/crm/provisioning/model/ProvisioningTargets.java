@@ -65,11 +65,34 @@ public interface ProvisioningTargets extends PersistedModel, ProvisioningTargets
     };
 
 
+    /**
+     * Sets the password for the web service endpoint authentication. This password is
+     * stored securely and used during communication with the web service.
+     *
+     * @param password_ The password String to set for the web service
+     *            endpoint. @AIGeneratedComment.
+     */
     public void setWebServiceEndPointPassword(String password_);
 
 
+    /**
+     * Retrieves the password used for authenticating with the web service endpoint. This
+     * method is typically used when establishing a secure connection with the web
+     * service.
+     *
+     * @return The password as a String used for the web service endpoint
+     *         authentication. @AIGeneratedComment.
+     */
     public String getWebServiceEndPointPassword();
 
 
+    /**
+     * Overrides the standard toString method to provide a string representation of the
+     * ProvisioningTargetsImpl object. This may include important state information useful
+     * for logging or debugging purposes.
+     *
+     * @return A string representation of the ProvisioningTargetsImpl
+     *         instance. @AIGeneratedComment.
+     */
     public String toString();
 }

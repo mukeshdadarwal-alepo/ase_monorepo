@@ -12,7 +12,6 @@
 package com.alepo.se.crm.provisioning.service;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
-import com.alepo.se.crm.provisioning.exception.*;
 import com.alepo.se.crm.provisioning.model.ExternalTransactionLog;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;

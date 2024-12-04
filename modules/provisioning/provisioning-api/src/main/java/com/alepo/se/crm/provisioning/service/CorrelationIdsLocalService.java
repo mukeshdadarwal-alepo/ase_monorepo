@@ -12,7 +12,6 @@
 package com.alepo.se.crm.provisioning.service;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
-import com.alepo.se.crm.provisioning.exception.*;
 import com.alepo.se.crm.provisioning.model.CorrelationIds;
 import com.alepo.se.crm.provisioning.service.persistence.CorrelationIdsPK;
 
@@ -304,6 +303,20 @@ public interface CorrelationIdsLocalService extends BaseLocalService, PersistedM
     public PersistedModel getPersistedModel(Serializable primaryKeyObj) throws PortalException;
 
 
+    /**
+     * Retrieves a unique transaction index for a given subscription. This method is used
+     * to generate a transaction index that correlates service usage with a specific
+     * subscription. It ensures that each transaction is uniquely identifiable and can be
+     * tracked for billing and auditing purposes.
+     *
+     * @param subscriptionIndex The index of the subscription for which to generate a
+     *            transaction index.
+     * @return A unique long value representing the transaction index.
+     * @throws SystemException If there is a system-level failure during the index
+     *             retrieval.
+     * @throws AlepoRollBackException If there is a failure that necessitates transaction
+     *             rollback. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public long getServiceTransactionIndex(long subscriptionIndex) throws AlepoRollBackException, SystemException;
 
