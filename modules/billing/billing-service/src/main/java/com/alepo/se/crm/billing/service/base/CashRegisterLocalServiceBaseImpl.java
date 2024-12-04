@@ -11,6 +11,7 @@
  */
 package com.alepo.se.crm.billing.service.base;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.billing.model.CashRegister;
 import com.alepo.se.crm.billing.service.CashRegisterLocalService;
 import com.alepo.se.crm.billing.service.CashRegisterLocalServiceUtil;
