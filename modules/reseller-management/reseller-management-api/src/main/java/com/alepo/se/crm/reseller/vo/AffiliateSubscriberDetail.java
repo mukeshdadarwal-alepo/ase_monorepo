@@ -358,7 +358,7 @@ public class AffiliateSubscriberDetail
      */
     public void set_country(long object)
     {
-        this._country =  object;
+        this._country = object;
     }
 
 

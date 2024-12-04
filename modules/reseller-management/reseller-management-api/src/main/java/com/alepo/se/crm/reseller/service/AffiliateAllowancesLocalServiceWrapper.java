@@ -251,6 +251,15 @@ public class AffiliateAllowancesLocalServiceWrapper implements AffiliateAllowanc
     }
 
 
+    /**
+     * Fetches a single AffiliateAllowances entry based on the affiliate index and bank
+     * type index.
+     *
+     * @param affiliateIndex The index of the affiliate.
+     * @param bankTypeIndex The index of the bank type.
+     * @return The AffiliateAllowances object if found, or null if not
+     *         found. @AIGeneratedComment.
+     */
     @Override
     public com.alepo.se.crm.reseller.model.AffiliateAllowances fetchByAffiliateIndexAndBankTypeIndex(long affiliateIndex, long bankTypeIndex)
     {
@@ -258,6 +267,14 @@ public class AffiliateAllowancesLocalServiceWrapper implements AffiliateAllowanc
     }
 
 
+    /**
+     * Retrieves a list of AffiliateAllowances for a given affiliate index.
+     *
+     * @param affiliateIndex The index of the affiliate for which allowances are to be
+     *            retrieved.
+     * @return A list of AffiliateAllowances associated with the specified affiliate
+     *         index. @AIGeneratedComment.
+     */
     @Override
     public java.util.List<com.alepo.se.crm.reseller.model.AffiliateAllowances> findByAffiliateIndex(long affiliateIndex)
     {

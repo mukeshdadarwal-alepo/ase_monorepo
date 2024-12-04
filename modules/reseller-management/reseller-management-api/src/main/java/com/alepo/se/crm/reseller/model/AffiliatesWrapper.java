@@ -273,6 +273,15 @@ public class AffiliatesWrapper extends BaseModelWrapper<Affiliates> implements A
     }
 
 
+    /**
+     * Retrieves a list of affiliate allowances for all banks. This method fetches
+     * allowances data associated with various banking affiliates.
+     *
+     * @return A list of AffiliateAllowances objects representing the allowances for each
+     *         bank.
+     * @throws PortalException if there is an issue with the portal's internal logic.
+     * @throws SystemException if there is a system-level error. @AIGeneratedComment.
+     */
     @Override
     public java.util.List<AffiliateAllowances> affiliateAllBanks()
             throws com.liferay.portal.kernel.exception.PortalException, com.liferay.portal.kernel.exception.SystemException
@@ -281,6 +290,14 @@ public class AffiliatesWrapper extends BaseModelWrapper<Affiliates> implements A
     }
 
 
+    /**
+     * Calculates the balance of an account considering the maximum allowed debt. This
+     * method ensures that the balance does not exceed the predefined debt limit.
+     *
+     * @return The calculated balance after considering the maximum debt.
+     * @throws PortalException if there is an issue with the portal's internal logic.
+     * @throws SystemException if there is a system-level error. @AIGeneratedComment.
+     */
     @Override
     public double balanceWithMaxDebt() throws com.liferay.portal.kernel.exception.PortalException, com.liferay.portal.kernel.exception.SystemException
     {
@@ -288,6 +305,15 @@ public class AffiliatesWrapper extends BaseModelWrapper<Affiliates> implements A
     }
 
 
+    /**
+     * Fetches a list of affiliate allowances from all wallet banks. This method is
+     * responsible for gathering the allowances from wallet-linked banks.
+     *
+     * @return A list of AffiliateAllowances objects that represent the allowances from
+     *         wallet banks.
+     * @throws PortalException if there is an issue with the portal's internal logic.
+     * @throws SystemException if there is a system-level error. @AIGeneratedComment.
+     */
     @Override
     public java.util.List<AffiliateAllowances> fetchAllWalletBanks()
             throws com.liferay.portal.kernel.exception.PortalException, com.liferay.portal.kernel.exception.SystemException
