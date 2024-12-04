@@ -41,6 +41,7 @@ import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.User;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.PortalUtil;
@@ -539,7 +540,7 @@ public class PipelineWorkflowUtil
         }
         else
         {
-            user = UserLocalServiceUtil.getDefaultUser(PortalUtil.getDefaultCompanyId());
+            user = UserLocalServiceUtil.getDefaultUser(CompanyThreadLocal.getCompanyId());
         }
         ctx.setUser(user);
         ctx.setPerformedBy(user.getUserId());

@@ -37,6 +37,7 @@ import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.User;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.ServiceContextThreadLocal;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
@@ -829,7 +830,7 @@ public class DelegateHandler implements DelegateHandlerService
             }
             else
             {
-                user = UserLocalServiceUtil.getDefaultUser(PortalUtil.getDefaultCompanyId());
+                user = UserLocalServiceUtil.getDefaultUser(CompanyThreadLocal.getCompanyId());
                 UserObjectThreadLocal.setObject(new UserThreadObject(user));
             }
             ctx.setUser(user);
