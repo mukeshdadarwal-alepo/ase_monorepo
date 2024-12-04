@@ -47,10 +47,16 @@ public class DateParserHelper
     {
         initialize();
     }
-    public static DateParserHelper getInstance() {
+
+
+    public static DateParserHelper getInstance()
+    {
         return new DateParserHelper();
     }
-    private void initialize() {
+
+
+    private void initialize()
+    {
         Map<String, String> miscMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "Misc");
         globalDateFormat = GetterUtil.getString(miscMap.get("admin.date.format")).trim();
         globalTimeFormat = GetterUtil.getString(miscMap.get("admin.time.format")).trim();
@@ -107,7 +113,6 @@ public class DateParserHelper
                 if (actualValue.contains(":"))
                 {
                     dateValue = parseWithFormat(actualValue, apiDateTimeFormat);
-
                 }
                 else
                 {
@@ -123,9 +128,10 @@ public class DateParserHelper
         return dateValue;
     }
 
-     /**
-     * Formats a given Date object into a date string using the globalDateOnlyFormat.
-     * If formatting with globalDateOnlyFormat fails, it falls back to apiDateOnlyFormat.
+
+    /**
+     * Formats a given Date object into a date string using the globalDateOnlyFormat. If
+     * formatting with globalDateOnlyFormat fails, it falls back to apiDateOnlyFormat.
      *
      * @param date The Date object to format.
      * @return A formatted date string.
@@ -147,6 +153,7 @@ public class DateParserHelper
         }
         return formattedDate;
     }
+
 
     /**
      * Formats a given Date object into a date string using the globalDateTimeFormat. If
@@ -186,7 +193,7 @@ public class DateParserHelper
      * 
      * @AIGeneratedComment.
      */
-     private Date parseWithFormat(String value, SimpleDateFormat format) throws ParseException
+    private Date parseWithFormat(String value, SimpleDateFormat format) throws ParseException
     {
         synchronized (format)
         {
