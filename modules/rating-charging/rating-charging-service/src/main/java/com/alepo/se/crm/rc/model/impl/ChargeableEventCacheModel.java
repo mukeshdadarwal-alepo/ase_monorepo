@@ -64,8 +64,10 @@ public class ChargeableEventCacheModel implements CacheModel<ChargeableEvent>, E
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(49);
-        sb.append("{chargeableEventIndex=");
+        StringBundler sb = new StringBundler(51);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", chargeableEventIndex=");
         sb.append(chargeableEventIndex);
         sb.append(", eventName=");
         sb.append(eventName);
@@ -122,6 +124,7 @@ public class ChargeableEventCacheModel implements CacheModel<ChargeableEvent>, E
     public ChargeableEvent toEntityModel()
     {
         ChargeableEventImpl chargeableEventImpl = new ChargeableEventImpl();
+        chargeableEventImpl.setCompanyId(companyId);
         chargeableEventImpl.setChargeableEventIndex(chargeableEventIndex);
         if (eventName == null)
         {
@@ -252,6 +255,7 @@ public class ChargeableEventCacheModel implements CacheModel<ChargeableEvent>, E
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         chargeableEventIndex = objectInput.readLong();
         eventName = objectInput.readUTF();
         applicationInterface = objectInput.readInt();
@@ -282,6 +286,7 @@ public class ChargeableEventCacheModel implements CacheModel<ChargeableEvent>, E
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(chargeableEventIndex);
         if (eventName == null)
         {
@@ -385,6 +390,7 @@ public class ChargeableEventCacheModel implements CacheModel<ChargeableEvent>, E
         objectOutput.writeInt(lastUpdatedBy);
     }
 
+    public long companyId;
     public long chargeableEventIndex;
     public String eventName;
     public int applicationInterface;

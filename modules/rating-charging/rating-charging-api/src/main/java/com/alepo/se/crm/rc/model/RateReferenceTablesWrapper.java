@@ -43,6 +43,7 @@ public class RateReferenceTablesWrapper extends BaseModelWrapper<RateReferenceTa
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("rateReferenceTableIndex", getRateReferenceTableIndex());
         attributes.put("referenceTableName", getReferenceTableName());
         attributes.put("description", getDescription());
@@ -53,6 +54,11 @@ public class RateReferenceTablesWrapper extends BaseModelWrapper<RateReferenceTa
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long rateReferenceTableIndex = (Long) attributes.get("rateReferenceTableIndex");
         if (rateReferenceTableIndex != null)
         {
@@ -68,6 +74,18 @@ public class RateReferenceTablesWrapper extends BaseModelWrapper<RateReferenceTa
         {
             setDescription(description);
         }
+    }
+
+
+    /**
+     * Returns the company ID of this rate reference tables.
+     *
+     * @return the company ID of this rate reference tables
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -123,6 +141,18 @@ public class RateReferenceTablesWrapper extends BaseModelWrapper<RateReferenceTa
     public void persist()
     {
         model.persist();
+    }
+
+
+    /**
+     * Sets the company ID of this rate reference tables.
+     *
+     * @param companyId the company ID of this rate reference tables
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

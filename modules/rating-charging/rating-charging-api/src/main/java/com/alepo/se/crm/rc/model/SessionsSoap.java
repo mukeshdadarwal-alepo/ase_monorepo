@@ -33,6 +33,7 @@ public class SessionsSoap implements Serializable
     public static SessionsSoap toSoapModel(Sessions model)
     {
         SessionsSoap soapModel = new SessionsSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setSessionId(model.getSessionId());
         soapModel.setOriginHost(model.getOriginHost());
         soapModel.setDestinationHost(model.getDestinationHost());
@@ -104,6 +105,18 @@ public class SessionsSoap implements Serializable
     public void setPrimaryKey(String pk)
     {
         setSessionId(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -250,6 +263,7 @@ public class SessionsSoap implements Serializable
         _acculumulatedBanks = acculumulatedBanks;
     }
 
+    private long _companyId;
     private String _sessionId;
     private String _originHost;
     private String _destinationHost;

@@ -40,6 +40,7 @@ public class TieredTariffWrapper extends BaseModelWrapper<TieredTariff> implemen
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("tieredTariffIndex", getTieredTariffIndex());
         attributes.put("tieredTariffPolicyIndex", getTieredTariffPolicyIndex());
         attributes.put("timeOnline", getTimeOnline());
@@ -55,6 +56,11 @@ public class TieredTariffWrapper extends BaseModelWrapper<TieredTariff> implemen
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long tieredTariffIndex = (Long) attributes.get("tieredTariffIndex");
         if (tieredTariffIndex != null)
         {
@@ -107,6 +113,18 @@ public class TieredTariffWrapper extends BaseModelWrapper<TieredTariff> implemen
     public int getBankForFixedCharge()
     {
         return model.getBankForFixedCharge();
+    }
+
+
+    /**
+     * Returns the company ID of this tiered tariff.
+     *
+     * @return the company ID of this tiered tariff
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -222,6 +240,18 @@ public class TieredTariffWrapper extends BaseModelWrapper<TieredTariff> implemen
     public void setBankForFixedCharge(int bankForFixedCharge)
     {
         model.setBankForFixedCharge(bankForFixedCharge);
+    }
+
+
+    /**
+     * Sets the company ID of this tiered tariff.
+     *
+     * @param companyId the company ID of this tiered tariff
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

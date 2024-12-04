@@ -32,6 +32,7 @@ public class HolidayPolicySoap implements Serializable
     public static HolidayPolicySoap toSoapModel(HolidayPolicy model)
     {
         HolidayPolicySoap soapModel = new HolidayPolicySoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setHolidayPolicyIndex(model.getHolidayPolicyIndex());
         soapModel.setHolidayPolicyName(model.getHolidayPolicyName());
         soapModel.setDescription(model.getDescription());
@@ -97,6 +98,18 @@ public class HolidayPolicySoap implements Serializable
     }
 
 
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
+    }
+
+
     public long getHolidayPolicyIndex()
     {
         return _holidayPolicyIndex;
@@ -132,6 +145,7 @@ public class HolidayPolicySoap implements Serializable
         _description = description;
     }
 
+    private long _companyId;
     private long _holidayPolicyIndex;
     private String _holidayPolicyName;
     private String _description;

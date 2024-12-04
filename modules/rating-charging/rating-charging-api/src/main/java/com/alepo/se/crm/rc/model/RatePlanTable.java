@@ -28,6 +28,7 @@ public class RatePlanTable extends BaseTable<RatePlanTable>
 {
 
     public static final RatePlanTable INSTANCE = new RatePlanTable();
+    public final Column<RatePlanTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<RatePlanTable, Long> ratePlanIndex = createColumn("RatePlanIndex", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<RatePlanTable, String> name = createColumn("Name", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
     public final Column<RatePlanTable, Integer> ratingGroupIdentifier = createColumn("RatingGroupIdentifier", Integer.class, Types.INTEGER,

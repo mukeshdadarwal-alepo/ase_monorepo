@@ -40,6 +40,7 @@ public class CUGMembersWrapper extends BaseModelWrapper<CUGMembers> implements C
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("cugId", getCugId());
         attributes.put("msisdnNumber", getMsisdnNumber());
         return attributes;
@@ -49,6 +50,11 @@ public class CUGMembersWrapper extends BaseModelWrapper<CUGMembers> implements C
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         String cugId = (String) attributes.get("cugId");
         if (cugId != null)
         {
@@ -59,6 +65,18 @@ public class CUGMembersWrapper extends BaseModelWrapper<CUGMembers> implements C
         {
             setMsisdnNumber(msisdnNumber);
         }
+    }
+
+
+    /**
+     * Returns the company ID of this cug members.
+     *
+     * @return the company ID of this cug members
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -102,6 +120,18 @@ public class CUGMembersWrapper extends BaseModelWrapper<CUGMembers> implements C
     public void persist()
     {
         model.persist();
+    }
+
+
+    /**
+     * Sets the company ID of this cug members.
+     *
+     * @param companyId the company ID of this cug members
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

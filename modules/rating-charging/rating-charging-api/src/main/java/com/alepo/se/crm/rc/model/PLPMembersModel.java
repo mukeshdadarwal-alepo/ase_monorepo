@@ -15,6 +15,7 @@ import com.alepo.se.crm.rc.service.persistence.PLPMembersPK;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import java.util.Date;
 
@@ -39,7 +40,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface PLPMembersModel extends BaseModel<PLPMembers>
+public interface PLPMembersModel extends BaseModel<PLPMembers>, ShardedModel
 {
 
     /*
@@ -62,6 +63,24 @@ public interface PLPMembersModel extends BaseModel<PLPMembers>
      * @param primaryKey the primary key of this plp members
      */
     public void setPrimaryKey(PLPMembersPK primaryKey);
+
+
+    /**
+     * Returns the company ID of this plp members.
+     *
+     * @return the company ID of this plp members
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this plp members.
+     *
+     * @param companyId the company ID of this plp members
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

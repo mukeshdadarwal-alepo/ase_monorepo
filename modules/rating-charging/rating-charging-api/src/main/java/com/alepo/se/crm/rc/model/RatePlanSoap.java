@@ -32,6 +32,7 @@ public class RatePlanSoap implements Serializable
     public static RatePlanSoap toSoapModel(RatePlan model)
     {
         RatePlanSoap soapModel = new RatePlanSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setRatePlanIndex(model.getRatePlanIndex());
         soapModel.setName(model.getName());
         soapModel.setRatingGroupIdentifier(model.getRatingGroupIdentifier());
@@ -116,6 +117,18 @@ public class RatePlanSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setRatePlanIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -430,6 +443,7 @@ public class RatePlanSoap implements Serializable
         _isPcrf = isPcrf;
     }
 
+    private long _companyId;
     private long _ratePlanIndex;
     private String _name;
     private Integer _ratingGroupIdentifier;

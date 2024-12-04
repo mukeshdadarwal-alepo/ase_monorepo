@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -70,18 +71,19 @@ public class ZoneRateNamesModelImpl extends BaseModelImpl<ZoneRateNames> impleme
      * names model instance should use the <code>ZoneRateNames</code> interface instead.
      */
     public static final String TABLE_NAME = "zoneratenames";
-    public static final Object[][] TABLE_COLUMNS = {{"ZoneRateID", Types.BIGINT}, {"ZoneRateName", Types.VARCHAR},
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"ZoneRateID", Types.BIGINT}, {"ZoneRateName", Types.VARCHAR},
             {"ZoneRateDescription", Types.VARCHAR}, {"AffiliateIndex", Types.INTEGER}, {"IsRoute", Types.INTEGER}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("ZoneRateID", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("ZoneRateName", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("ZoneRateDescription", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("AffiliateIndex", Types.INTEGER);
         TABLE_COLUMNS_MAP.put("IsRoute", Types.INTEGER);
     }
-    public static final String TABLE_SQL_CREATE = "create table zoneratenames (ZoneRateID LONG not null primary key,ZoneRateName VARCHAR(75) null,ZoneRateDescription VARCHAR(75) null,AffiliateIndex INTEGER,IsRoute INTEGER)";
+    public static final String TABLE_SQL_CREATE = "create table zoneratenames (companyId LONG,ZoneRateID LONG not null primary key,ZoneRateName VARCHAR(75) null,ZoneRateDescription VARCHAR(75) null,AffiliateIndex INTEGER,IsRoute INTEGER)";
     public static final String TABLE_SQL_DROP = "drop table zoneratenames";
     public static final String ORDER_BY_JPQL = " ORDER BY zoneRateNames.zoneRateID ASC";
     public static final String ORDER_BY_SQL = " ORDER BY zoneratenames.ZoneRateID ASC";
@@ -92,12 +94,17 @@ public class ZoneRateNamesModelImpl extends BaseModelImpl<ZoneRateNames> impleme
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long ZONERATENAME_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long ZONERATEID_COLUMN_BITMASK = 2L;
+    public static final long ZONERATENAME_COLUMN_BITMASK = 2L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long ZONERATEID_COLUMN_BITMASK = 4L;
 
 
     /**
@@ -133,6 +140,7 @@ public class ZoneRateNamesModelImpl extends BaseModelImpl<ZoneRateNames> impleme
             return null;
         }
         ZoneRateNames model = new ZoneRateNamesImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setZoneRateID(soapModel.getZoneRateID());
         model.setZoneRateName(soapModel.getZoneRateName());
         model.setZoneRateDescription(soapModel.getZoneRateDescription());
@@ -284,6 +292,8 @@ public class ZoneRateNamesModelImpl extends BaseModelImpl<ZoneRateNames> impleme
     {
         Map<String, Function<ZoneRateNames, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<ZoneRateNames, Object>>();
         Map<String, BiConsumer<ZoneRateNames, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<ZoneRateNames, ?>>();
+        attributeGetterFunctions.put("companyId", ZoneRateNames::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<ZoneRateNames, Long>) ZoneRateNames::setCompanyId);
         attributeGetterFunctions.put("zoneRateID", ZoneRateNames::getZoneRateID);
         attributeSetterBiConsumers.put("zoneRateID", (BiConsumer<ZoneRateNames, Long>) ZoneRateNames::setZoneRateID);
         attributeGetterFunctions.put("zoneRateName", ZoneRateNames::getZoneRateName);
@@ -296,6 +306,36 @@ public class ZoneRateNamesModelImpl extends BaseModelImpl<ZoneRateNames> impleme
         attributeSetterBiConsumers.put("isRoute", (BiConsumer<ZoneRateNames, Integer>) ZoneRateNames::setIsRoute);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -436,7 +476,7 @@ public class ZoneRateNamesModelImpl extends BaseModelImpl<ZoneRateNames> impleme
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, ZoneRateNames.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), ZoneRateNames.class.getName(), getPrimaryKey());
     }
 
 
@@ -464,6 +504,7 @@ public class ZoneRateNamesModelImpl extends BaseModelImpl<ZoneRateNames> impleme
     public Object clone()
     {
         ZoneRateNamesImpl zoneRateNamesImpl = new ZoneRateNamesImpl();
+        zoneRateNamesImpl.setCompanyId(getCompanyId());
         zoneRateNamesImpl.setZoneRateID(getZoneRateID());
         zoneRateNamesImpl.setZoneRateName(getZoneRateName());
         zoneRateNamesImpl.setZoneRateDescription(getZoneRateDescription());
@@ -558,6 +599,7 @@ public class ZoneRateNamesModelImpl extends BaseModelImpl<ZoneRateNames> impleme
     public CacheModel<ZoneRateNames> toCacheModel()
     {
         ZoneRateNamesCacheModel zoneRateNamesCacheModel = new ZoneRateNamesCacheModel();
+        zoneRateNamesCacheModel.companyId = getCompanyId();
         zoneRateNamesCacheModel.zoneRateID = getZoneRateID();
         zoneRateNamesCacheModel.zoneRateName = getZoneRateName();
         String zoneRateName = zoneRateNamesCacheModel.zoneRateName;
@@ -629,6 +671,7 @@ public class ZoneRateNamesModelImpl extends BaseModelImpl<ZoneRateNames> impleme
         private static final Function<InvocationHandler, ZoneRateNames> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _zoneRateID;
     private String _zoneRateName;
     private String _zoneRateDescription;
@@ -665,6 +708,7 @@ public class ZoneRateNamesModelImpl extends BaseModelImpl<ZoneRateNames> impleme
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("ZoneRateID", _zoneRateID);
         _columnOriginalValues.put("ZoneRateName", _zoneRateName);
         _columnOriginalValues.put("ZoneRateDescription", _zoneRateDescription);
@@ -695,11 +739,12 @@ public class ZoneRateNamesModelImpl extends BaseModelImpl<ZoneRateNames> impleme
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("ZoneRateID", 1L);
-        columnBitmasks.put("ZoneRateName", 2L);
-        columnBitmasks.put("ZoneRateDescription", 4L);
-        columnBitmasks.put("AffiliateIndex", 8L);
-        columnBitmasks.put("IsRoute", 16L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("ZoneRateID", 2L);
+        columnBitmasks.put("ZoneRateName", 4L);
+        columnBitmasks.put("ZoneRateDescription", 8L);
+        columnBitmasks.put("AffiliateIndex", 16L);
+        columnBitmasks.put("IsRoute", 32L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

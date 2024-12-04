@@ -34,6 +34,7 @@ public class CUGMembersSoap implements Serializable
     public static CUGMembersSoap toSoapModel(CUGMembers model)
     {
         CUGMembersSoap soapModel = new CUGMembersSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setCugId(model.getCugId());
         soapModel.setMsisdnNumber(model.getMsisdnNumber());
         return soapModel;
@@ -99,6 +100,18 @@ public class CUGMembersSoap implements Serializable
     }
 
 
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
+    }
+
+
     public String getCugId()
     {
         return _cugId;
@@ -122,6 +135,7 @@ public class CUGMembersSoap implements Serializable
         _msisdnNumber = msisdnNumber;
     }
 
+    private long _companyId;
     private String _cugId;
     private String _msisdnNumber;
 }

@@ -15,6 +15,7 @@ import com.alepo.se.crm.rc.service.persistence.RatePlanPeriodPK;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import org.osgi.annotation.versioning.ProviderType;
 
@@ -37,7 +38,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface RatePlanPeriodModel extends BaseModel<RatePlanPeriod>
+public interface RatePlanPeriodModel extends BaseModel<RatePlanPeriod>, ShardedModel
 {
 
     /*
@@ -60,6 +61,24 @@ public interface RatePlanPeriodModel extends BaseModel<RatePlanPeriod>
      * @param primaryKey the primary key of this rate plan period
      */
     public void setPrimaryKey(RatePlanPeriodPK primaryKey);
+
+
+    /**
+     * Returns the company ID of this rate plan period.
+     *
+     * @return the company ID of this rate plan period
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this rate plan period.
+     *
+     * @param companyId the company ID of this rate plan period
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

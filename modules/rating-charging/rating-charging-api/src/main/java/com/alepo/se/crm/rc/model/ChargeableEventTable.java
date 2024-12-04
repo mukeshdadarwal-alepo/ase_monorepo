@@ -30,6 +30,7 @@ public class ChargeableEventTable extends BaseTable<ChargeableEventTable>
 {
 
     public static final ChargeableEventTable INSTANCE = new ChargeableEventTable();
+    public final Column<ChargeableEventTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<ChargeableEventTable, Long> chargeableEventIndex = createColumn("ChargeableEventIndex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<ChargeableEventTable, String> eventName = createColumn("EventName", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);

@@ -64,8 +64,10 @@ public class SubscriptionsCacheModel implements CacheModel<Subscriptions>, Exter
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(79);
-        sb.append("{subscriptionIndex=");
+        StringBundler sb = new StringBundler(81);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", subscriptionIndex=");
         sb.append(subscriptionIndex);
         sb.append(", msisdn=");
         sb.append(msisdn);
@@ -152,6 +154,7 @@ public class SubscriptionsCacheModel implements CacheModel<Subscriptions>, Exter
     public Subscriptions toEntityModel()
     {
         SubscriptionsImpl subscriptionsImpl = new SubscriptionsImpl();
+        subscriptionsImpl.setCompanyId(companyId);
         subscriptionsImpl.setSubscriptionIndex(subscriptionIndex);
         subscriptionsImpl.setMsisdn(msisdn);
         subscriptionsImpl.setImsi(imsi);
@@ -339,6 +342,7 @@ public class SubscriptionsCacheModel implements CacheModel<Subscriptions>, Exter
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         subscriptionIndex = objectInput.readLong();
         msisdn = objectInput.readUTF();
         imsi = objectInput.readUTF();
@@ -384,6 +388,7 @@ public class SubscriptionsCacheModel implements CacheModel<Subscriptions>, Exter
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(subscriptionIndex);
         if (msisdn == null)
         {
@@ -572,6 +577,7 @@ public class SubscriptionsCacheModel implements CacheModel<Subscriptions>, Exter
         objectOutput.writeInt(subscriptionActive);
     }
 
+    public long companyId;
     public long subscriptionIndex;
     public String msisdn;
     public String imsi;

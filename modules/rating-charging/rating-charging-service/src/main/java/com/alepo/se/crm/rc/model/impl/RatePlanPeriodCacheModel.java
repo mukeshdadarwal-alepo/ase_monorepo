@@ -63,8 +63,10 @@ public class RatePlanPeriodCacheModel implements CacheModel<RatePlanPeriod>, Ext
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(51);
-        sb.append("{ratePlanIndex=");
+        StringBundler sb = new StringBundler(53);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", ratePlanIndex=");
         sb.append(ratePlanIndex);
         sb.append(", daysInWeek=");
         sb.append(daysInWeek);
@@ -123,6 +125,7 @@ public class RatePlanPeriodCacheModel implements CacheModel<RatePlanPeriod>, Ext
     public RatePlanPeriod toEntityModel()
     {
         RatePlanPeriodImpl ratePlanPeriodImpl = new RatePlanPeriodImpl();
+        ratePlanPeriodImpl.setCompanyId(companyId);
         ratePlanPeriodImpl.setRatePlanIndex(ratePlanIndex);
         ratePlanPeriodImpl.setDaysInWeek(daysInWeek);
         ratePlanPeriodImpl.setStartTime(startTime);
@@ -191,6 +194,7 @@ public class RatePlanPeriodCacheModel implements CacheModel<RatePlanPeriod>, Ext
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         ratePlanIndex = objectInput.readInt();
         daysInWeek = objectInput.readInt();
         startTime = objectInput.readInt();
@@ -223,6 +227,7 @@ public class RatePlanPeriodCacheModel implements CacheModel<RatePlanPeriod>, Ext
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeInt(ratePlanIndex);
         objectOutput.writeInt(daysInWeek);
         objectOutput.writeInt(startTime);
@@ -285,6 +290,7 @@ public class RatePlanPeriodCacheModel implements CacheModel<RatePlanPeriod>, Ext
         objectOutput.writeInt(ratePlanPeriodIndex);
     }
 
+    public long companyId;
     public int ratePlanIndex;
     public int daysInWeek;
     public int startTime;

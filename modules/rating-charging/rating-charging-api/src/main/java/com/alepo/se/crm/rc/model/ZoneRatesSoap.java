@@ -34,6 +34,7 @@ public class ZoneRatesSoap implements Serializable
     public static ZoneRatesSoap toSoapModel(ZoneRates model)
     {
         ZoneRatesSoap soapModel = new ZoneRatesSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setZoneRateID(model.getZoneRateID());
         soapModel.setNumberPrefix(model.getNumberPrefix());
         soapModel.setConnectFee(model.getConnectFee());
@@ -107,6 +108,18 @@ public class ZoneRatesSoap implements Serializable
     {
         setZoneRateID(pk.zoneRateID);
         setNumberPrefix(pk.numberPrefix);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -271,6 +284,7 @@ public class ZoneRatesSoap implements Serializable
         _destinationBanks = destinationBanks;
     }
 
+    private long _companyId;
     private long _zoneRateID;
     private String _numberPrefix;
     private float _connectFee;

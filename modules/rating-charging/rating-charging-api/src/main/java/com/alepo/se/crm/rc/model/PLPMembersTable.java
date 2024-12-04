@@ -30,6 +30,7 @@ public class PLPMembersTable extends BaseTable<PLPMembersTable>
 {
 
     public static final PLPMembersTable INSTANCE = new PLPMembersTable();
+    public final Column<PLPMembersTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<PLPMembersTable, Long> subscriptionIndex = createColumn("SubscriptionIndex", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<PLPMembersTable, String> plpMember = createColumn("plpMember", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
     public final Column<PLPMembersTable, Date> plpMemberExpiry = createColumn("ExpiryDate", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);

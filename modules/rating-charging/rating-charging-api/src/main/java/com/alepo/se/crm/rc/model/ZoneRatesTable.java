@@ -28,6 +28,7 @@ public class ZoneRatesTable extends BaseTable<ZoneRatesTable>
 {
 
     public static final ZoneRatesTable INSTANCE = new ZoneRatesTable();
+    public final Column<ZoneRatesTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<ZoneRatesTable, Long> zoneRateID = createColumn("ZoneRateID", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<ZoneRatesTable, String> numberPrefix = createColumn("NumberPrefix", String.class, Types.VARCHAR, Column.FLAG_PRIMARY);
     public final Column<ZoneRatesTable, Float> connectFee = createColumn("ConnectFee", Float.class, Types.FLOAT, Column.FLAG_DEFAULT);

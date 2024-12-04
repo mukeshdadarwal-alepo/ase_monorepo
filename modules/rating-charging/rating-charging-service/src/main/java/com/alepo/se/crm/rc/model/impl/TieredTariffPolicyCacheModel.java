@@ -62,8 +62,10 @@ public class TieredTariffPolicyCacheModel implements CacheModel<TieredTariffPoli
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(27);
-        sb.append("{tieredTariffPolicyIndex=");
+        StringBundler sb = new StringBundler(29);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", tieredTariffPolicyIndex=");
         sb.append(tieredTariffPolicyIndex);
         sb.append(", name=");
         sb.append(name);
@@ -98,6 +100,7 @@ public class TieredTariffPolicyCacheModel implements CacheModel<TieredTariffPoli
     public TieredTariffPolicy toEntityModel()
     {
         TieredTariffPolicyImpl tieredTariffPolicyImpl = new TieredTariffPolicyImpl();
+        tieredTariffPolicyImpl.setCompanyId(companyId);
         tieredTariffPolicyImpl.setTieredTariffPolicyIndex(tieredTariffPolicyIndex);
         if (name == null)
         {
@@ -147,6 +150,7 @@ public class TieredTariffPolicyCacheModel implements CacheModel<TieredTariffPoli
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         tieredTariffPolicyIndex = objectInput.readLong();
         name = objectInput.readUTF();
         description = objectInput.readUTF();
@@ -166,6 +170,7 @@ public class TieredTariffPolicyCacheModel implements CacheModel<TieredTariffPoli
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(tieredTariffPolicyIndex);
         if (name == null)
         {
@@ -209,6 +214,7 @@ public class TieredTariffPolicyCacheModel implements CacheModel<TieredTariffPoli
         objectOutput.writeInt(isPcrf);
     }
 
+    public long companyId;
     public long tieredTariffPolicyIndex;
     public String name;
     public String description;

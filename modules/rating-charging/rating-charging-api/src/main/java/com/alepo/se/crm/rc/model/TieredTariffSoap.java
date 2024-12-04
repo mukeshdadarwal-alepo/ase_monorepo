@@ -32,6 +32,7 @@ public class TieredTariffSoap implements Serializable
     public static TieredTariffSoap toSoapModel(TieredTariff model)
     {
         TieredTariffSoap soapModel = new TieredTariffSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setTieredTariffIndex(model.getTieredTariffIndex());
         soapModel.setTieredTariffPolicyIndex(model.getTieredTariffPolicyIndex());
         soapModel.setTimeOnline(model.getTimeOnline());
@@ -99,6 +100,18 @@ public class TieredTariffSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setTieredTariffIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -197,6 +210,7 @@ public class TieredTariffSoap implements Serializable
         _bankForFixedCharge = bankForFixedCharge;
     }
 
+    private long _companyId;
     private long _tieredTariffIndex;
     private int _tieredTariffPolicyIndex;
     private int _timeOnline;

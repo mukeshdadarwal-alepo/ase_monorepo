@@ -40,6 +40,7 @@ public class HolidayPolicyWrapper extends BaseModelWrapper<HolidayPolicy> implem
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("holidayPolicyIndex", getHolidayPolicyIndex());
         attributes.put("holidayPolicyName", getHolidayPolicyName());
         attributes.put("description", getDescription());
@@ -50,6 +51,11 @@ public class HolidayPolicyWrapper extends BaseModelWrapper<HolidayPolicy> implem
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long holidayPolicyIndex = (Long) attributes.get("holidayPolicyIndex");
         if (holidayPolicyIndex != null)
         {
@@ -65,6 +71,18 @@ public class HolidayPolicyWrapper extends BaseModelWrapper<HolidayPolicy> implem
         {
             setDescription(description);
         }
+    }
+
+
+    /**
+     * Returns the company ID of this holiday policy.
+     *
+     * @return the company ID of this holiday policy
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -120,6 +138,18 @@ public class HolidayPolicyWrapper extends BaseModelWrapper<HolidayPolicy> implem
     public void persist()
     {
         model.persist();
+    }
+
+
+    /**
+     * Sets the company ID of this holiday policy.
+     *
+     * @param companyId the company ID of this holiday policy
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

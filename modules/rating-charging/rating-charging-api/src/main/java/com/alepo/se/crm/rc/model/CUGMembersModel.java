@@ -15,6 +15,7 @@ import com.alepo.se.crm.rc.service.persistence.CUGMembersPK;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import org.osgi.annotation.versioning.ProviderType;
 
@@ -37,7 +38,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface CUGMembersModel extends BaseModel<CUGMembers>
+public interface CUGMembersModel extends BaseModel<CUGMembers>, ShardedModel
 {
 
     /*
@@ -60,6 +61,24 @@ public interface CUGMembersModel extends BaseModel<CUGMembers>
      * @param primaryKey the primary key of this cug members
      */
     public void setPrimaryKey(CUGMembersPK primaryKey);
+
+
+    /**
+     * Returns the company ID of this cug members.
+     *
+     * @return the company ID of this cug members
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this cug members.
+     *
+     * @param companyId the company ID of this cug members
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

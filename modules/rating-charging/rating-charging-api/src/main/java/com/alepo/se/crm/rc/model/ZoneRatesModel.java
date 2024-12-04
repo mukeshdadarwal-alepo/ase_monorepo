@@ -15,6 +15,7 @@ import com.alepo.se.crm.rc.service.persistence.ZoneRatesPK;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import org.osgi.annotation.versioning.ProviderType;
 
@@ -37,7 +38,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface ZoneRatesModel extends BaseModel<ZoneRates>
+public interface ZoneRatesModel extends BaseModel<ZoneRates>, ShardedModel
 {
 
     /*
@@ -60,6 +61,24 @@ public interface ZoneRatesModel extends BaseModel<ZoneRates>
      * @param primaryKey the primary key of this zone rates
      */
     public void setPrimaryKey(ZoneRatesPK primaryKey);
+
+
+    /**
+     * Returns the company ID of this zone rates.
+     *
+     * @return the company ID of this zone rates
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this zone rates.
+     *
+     * @param companyId the company ID of this zone rates
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

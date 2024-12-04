@@ -22,6 +22,7 @@ import com.liferay.portal.kernel.json.JSON;
 import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -67,14 +68,15 @@ public class CUGMembersModelImpl extends BaseModelImpl<CUGMembers> implements CU
      * members model instance should use the <code>CUGMembers</code> interface instead.
      */
     public static final String TABLE_NAME = "cugmembers";
-    public static final Object[][] TABLE_COLUMNS = {{"CugId", Types.VARCHAR}, {"MsisdnNumber", Types.VARCHAR}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"CugId", Types.VARCHAR}, {"MsisdnNumber", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("CugId", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("MsisdnNumber", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table cugmembers (CugId VARCHAR(75) not null,MsisdnNumber VARCHAR(75) not null,primary key (CugId, MsisdnNumber))";
+    public static final String TABLE_SQL_CREATE = "create table cugmembers (companyId LONG,CugId VARCHAR(75) not null,MsisdnNumber VARCHAR(75) not null,primary key (CugId, MsisdnNumber))";
     public static final String TABLE_SQL_DROP = "drop table cugmembers";
     public static final String ORDER_BY_JPQL = " ORDER BY cugMembers.id.cugId ASC, cugMembers.id.msisdnNumber ASC";
     public static final String ORDER_BY_SQL = " ORDER BY cugmembers.CugId ASC, cugmembers.MsisdnNumber ASC";
@@ -85,12 +87,17 @@ public class CUGMembersModelImpl extends BaseModelImpl<CUGMembers> implements CU
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long CUGID_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long MSISDNNUMBER_COLUMN_BITMASK = 2L;
+    public static final long CUGID_COLUMN_BITMASK = 2L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long MSISDNNUMBER_COLUMN_BITMASK = 4L;
 
 
     /**
@@ -126,6 +133,7 @@ public class CUGMembersModelImpl extends BaseModelImpl<CUGMembers> implements CU
             return null;
         }
         CUGMembers model = new CUGMembersImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setCugId(soapModel.getCugId());
         model.setMsisdnNumber(soapModel.getMsisdnNumber());
         return model;
@@ -275,12 +283,44 @@ public class CUGMembersModelImpl extends BaseModelImpl<CUGMembers> implements CU
     {
         Map<String, Function<CUGMembers, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<CUGMembers, Object>>();
         Map<String, BiConsumer<CUGMembers, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<CUGMembers, ?>>();
+        attributeGetterFunctions.put("companyId", CUGMembers::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<CUGMembers, Long>) CUGMembers::setCompanyId);
         attributeGetterFunctions.put("cugId", CUGMembers::getCugId);
         attributeSetterBiConsumers.put("cugId", (BiConsumer<CUGMembers, String>) CUGMembers::setCugId);
         attributeGetterFunctions.put("msisdnNumber", CUGMembers::getMsisdnNumber);
         attributeSetterBiConsumers.put("msisdnNumber", (BiConsumer<CUGMembers, String>) CUGMembers::setMsisdnNumber);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -373,6 +413,7 @@ public class CUGMembersModelImpl extends BaseModelImpl<CUGMembers> implements CU
     public Object clone()
     {
         CUGMembersImpl cugMembersImpl = new CUGMembersImpl();
+        cugMembersImpl.setCompanyId(getCompanyId());
         cugMembersImpl.setCugId(getCugId());
         cugMembersImpl.setMsisdnNumber(getMsisdnNumber());
         cugMembersImpl.resetOriginalValues();
@@ -454,6 +495,7 @@ public class CUGMembersModelImpl extends BaseModelImpl<CUGMembers> implements CU
     {
         CUGMembersCacheModel cugMembersCacheModel = new CUGMembersCacheModel();
         cugMembersCacheModel.cugMembersPK = getPrimaryKey();
+        cugMembersCacheModel.companyId = getCompanyId();
         cugMembersCacheModel.cugId = getCugId();
         String cugId = cugMembersCacheModel.cugId;
         if ((cugId != null) && (cugId.length() == 0))
@@ -522,6 +564,7 @@ public class CUGMembersModelImpl extends BaseModelImpl<CUGMembers> implements CU
         private static final Function<InvocationHandler, CUGMembers> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private String _cugId;
     private String _msisdnNumber;
 
@@ -555,6 +598,7 @@ public class CUGMembersModelImpl extends BaseModelImpl<CUGMembers> implements CU
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("CugId", _cugId);
         _columnOriginalValues.put("MsisdnNumber", _msisdnNumber);
     }
@@ -579,8 +623,9 @@ public class CUGMembersModelImpl extends BaseModelImpl<CUGMembers> implements CU
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("CugId", 1L);
-        columnBitmasks.put("MsisdnNumber", 2L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("CugId", 2L);
+        columnBitmasks.put("MsisdnNumber", 4L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

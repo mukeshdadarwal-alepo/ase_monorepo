@@ -33,6 +33,7 @@ public class SubscriptionsSoap implements Serializable
     public static SubscriptionsSoap toSoapModel(Subscriptions model)
     {
         SubscriptionsSoap soapModel = new SubscriptionsSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setSubscriptionIndex(model.getSubscriptionIndex());
         soapModel.setMsisdn(model.getMsisdn());
         soapModel.setImsi(model.getImsi());
@@ -131,6 +132,18 @@ public class SubscriptionsSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setSubscriptionIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -607,6 +620,7 @@ public class SubscriptionsSoap implements Serializable
         _subscriptionActive = subscriptionActive;
     }
 
+    private long _companyId;
     private long _subscriptionIndex;
     private String _msisdn;
     private String _imsi;

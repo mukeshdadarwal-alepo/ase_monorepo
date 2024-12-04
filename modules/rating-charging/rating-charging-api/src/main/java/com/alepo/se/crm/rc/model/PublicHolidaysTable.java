@@ -30,6 +30,7 @@ public class PublicHolidaysTable extends BaseTable<PublicHolidaysTable>
 {
 
     public static final PublicHolidaysTable INSTANCE = new PublicHolidaysTable();
+    public final Column<PublicHolidaysTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<PublicHolidaysTable, Long> publicHolidayIndex = createColumn("PublicHolidayIndex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<PublicHolidaysTable, String> holidayTitle = createColumn("HolidayTitle", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);

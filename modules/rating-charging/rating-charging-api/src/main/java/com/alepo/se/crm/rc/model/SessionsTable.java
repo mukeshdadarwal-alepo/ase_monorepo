@@ -30,6 +30,7 @@ public class SessionsTable extends BaseTable<SessionsTable>
 {
 
     public static final SessionsTable INSTANCE = new SessionsTable();
+    public final Column<SessionsTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<SessionsTable, String> sessionId = createColumn("sessionId", String.class, Types.VARCHAR, Column.FLAG_PRIMARY);
     public final Column<SessionsTable, String> originHost = createColumn("originHost", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
     public final Column<SessionsTable, String> destinationHost = createColumn("destinationHost", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);

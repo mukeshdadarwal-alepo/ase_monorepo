@@ -1,4 +1,5 @@
 create table ChargeableEvent (
+	companyId LONG,
 	ChargeableEventIndex LONG not null primary key,
 	EventName VARCHAR(75) null,
 	ApplicationInterface INTEGER,
@@ -26,6 +27,7 @@ create table ChargeableEvent (
 );
 
 create table TieredTariff (
+	companyId LONG,
 	TieredTariffIndex LONG not null primary key,
 	TieredTariffPolicyIndex INTEGER,
 	TimeOnline INTEGER,
@@ -37,6 +39,7 @@ create table TieredTariff (
 );
 
 create table TieredTariffPolicy (
+	companyId LONG,
 	TieredTariffPolicyIndex LONG not null primary key,
 	Name VARCHAR(75) null,
 	Description VARCHAR(75) null,
@@ -68,6 +71,7 @@ create table banktypes (
 );
 
 create table cug (
+	companyId LONG,
 	CugIndex LONG,
 	CugId VARCHAR(75) not null primary key,
 	RatingIdentifier VARCHAR(75) null,
@@ -76,18 +80,21 @@ create table cug (
 );
 
 create table cugmembers (
+	companyId LONG,
 	CugId VARCHAR(75) not null,
 	MsisdnNumber VARCHAR(75) not null,
 	primary key (CugId, MsisdnNumber)
 );
 
 create table holidaypolicy (
+	companyId LONG,
 	HolidayPolicyIndex LONG not null primary key,
 	HolidayPolicyName VARCHAR(75) null,
 	Description VARCHAR(75) null
 );
 
 create table messageattributes (
+	companyId LONG,
 	messageAttributeIndex LONG not null primary key,
 	applicationInterface VARCHAR(75) null,
 	attributeName VARCHAR(75) null,
@@ -101,6 +108,7 @@ create table messageattributes (
 );
 
 create table plpmembers (
+	companyId LONG,
 	SubscriptionIndex LONG not null,
 	plpMember VARCHAR(75) null,
 	ExpiryDate DATE null,
@@ -109,6 +117,7 @@ create table plpmembers (
 );
 
 create table publicholidays (
+	companyId LONG,
 	PublicHolidayIndex LONG not null primary key,
 	HolidayTitle VARCHAR(75) null,
 	HolidayDate DATE null,
@@ -116,6 +125,7 @@ create table publicholidays (
 );
 
 create table rateplan (
+	companyId LONG,
 	RatePlanIndex LONG not null primary key,
 	Name VARCHAR(75) null,
 	RatingGroupIdentifier INTEGER,
@@ -144,6 +154,7 @@ create table rateplan (
 );
 
 create table rateplanperiod (
+	companyId LONG,
 	RatePlanIndex INTEGER not null,
 	DaysInWeek INTEGER not null,
 	StartTime INTEGER not null,
@@ -173,12 +184,14 @@ create table rateplanperiod (
 );
 
 create table ratereferencetables (
+	companyId LONG,
 	RateReferenceTableIndex LONG not null primary key,
 	ReferenceTableName VARCHAR(75) null,
 	Description VARCHAR(75) null
 );
 
 create table sessions (
+	companyId LONG,
 	sessionId VARCHAR(75) not null primary key,
 	originHost VARCHAR(75) null,
 	destinationHost VARCHAR(75) null,
@@ -194,6 +207,7 @@ create table sessions (
 );
 
 create table subscriptions (
+	companyId LONG,
 	subscriptionIndex LONG not null primary key,
 	msisdn VARCHAR(75) null,
 	imsi VARCHAR(75) null,
@@ -236,6 +250,7 @@ create table subscriptions (
 );
 
 create table zoneratenames (
+	companyId LONG,
 	ZoneRateID LONG not null primary key,
 	ZoneRateName VARCHAR(75) null,
 	ZoneRateDescription VARCHAR(75) null,
@@ -244,6 +259,7 @@ create table zoneratenames (
 );
 
 create table zonerates (
+	companyId LONG,
 	ZoneRateID LONG not null,
 	NumberPrefix VARCHAR(75) not null,
 	ConnectFee DOUBLE,

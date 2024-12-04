@@ -41,6 +41,7 @@ public class SessionsWrapper extends BaseModelWrapper<Sessions> implements Model
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("sessionId", getSessionId());
         attributes.put("originHost", getOriginHost());
         attributes.put("destinationHost", getDestinationHost());
@@ -60,6 +61,11 @@ public class SessionsWrapper extends BaseModelWrapper<Sessions> implements Model
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         String sessionId = (String) attributes.get("sessionId");
         if (sessionId != null)
         {
@@ -144,6 +150,18 @@ public class SessionsWrapper extends BaseModelWrapper<Sessions> implements Model
     public String getChargeLabel()
     {
         return model.getChargeLabel();
+    }
+
+
+    /**
+     * Returns the company ID of this sessions.
+     *
+     * @return the company ID of this sessions
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -307,6 +325,18 @@ public class SessionsWrapper extends BaseModelWrapper<Sessions> implements Model
     public void setChargeLabel(String chargeLabel)
     {
         model.setChargeLabel(chargeLabel);
+    }
+
+
+    /**
+     * Sets the company ID of this sessions.
+     *
+     * @param companyId the company ID of this sessions
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

@@ -40,6 +40,7 @@ public class ZoneRateNamesWrapper extends BaseModelWrapper<ZoneRateNames> implem
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("zoneRateID", getZoneRateID());
         attributes.put("zoneRateName", getZoneRateName());
         attributes.put("zoneRateDescription", getZoneRateDescription());
@@ -52,6 +53,11 @@ public class ZoneRateNamesWrapper extends BaseModelWrapper<ZoneRateNames> implem
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long zoneRateID = (Long) attributes.get("zoneRateID");
         if (zoneRateID != null)
         {
@@ -89,6 +95,18 @@ public class ZoneRateNamesWrapper extends BaseModelWrapper<ZoneRateNames> implem
     public int getAffiliateIndex()
     {
         return model.getAffiliateIndex();
+    }
+
+
+    /**
+     * Returns the company ID of this zone rate names.
+     *
+     * @return the company ID of this zone rate names
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -168,6 +186,18 @@ public class ZoneRateNamesWrapper extends BaseModelWrapper<ZoneRateNames> implem
     public void setAffiliateIndex(int affiliateIndex)
     {
         model.setAffiliateIndex(affiliateIndex);
+    }
+
+
+    /**
+     * Sets the company ID of this zone rate names.
+     *
+     * @param companyId the company ID of this zone rate names
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

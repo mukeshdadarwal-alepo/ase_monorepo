@@ -41,6 +41,7 @@ public class PublicHolidaysWrapper extends BaseModelWrapper<PublicHolidays> impl
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("publicHolidayIndex", getPublicHolidayIndex());
         attributes.put("holidayTitle", getHolidayTitle());
         attributes.put("holidayDate", getHolidayDate());
@@ -52,6 +53,11 @@ public class PublicHolidaysWrapper extends BaseModelWrapper<PublicHolidays> impl
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long publicHolidayIndex = (Long) attributes.get("publicHolidayIndex");
         if (publicHolidayIndex != null)
         {
@@ -72,6 +78,18 @@ public class PublicHolidaysWrapper extends BaseModelWrapper<PublicHolidays> impl
         {
             setHolidayPolicyIndex(holidayPolicyIndex);
         }
+    }
+
+
+    /**
+     * Returns the company ID of this public holidays.
+     *
+     * @return the company ID of this public holidays
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -139,6 +157,18 @@ public class PublicHolidaysWrapper extends BaseModelWrapper<PublicHolidays> impl
     public void persist()
     {
         model.persist();
+    }
+
+
+    /**
+     * Sets the company ID of this public holidays.
+     *
+     * @param companyId the company ID of this public holidays
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

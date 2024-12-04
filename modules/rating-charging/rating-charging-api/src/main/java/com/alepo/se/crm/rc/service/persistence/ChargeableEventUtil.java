@@ -138,6 +138,205 @@ public class ChargeableEventUtil
 
 
     /**
+     * Returns all the chargeable events where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching chargeable events
+     */
+    public static List<ChargeableEvent> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the chargeable events where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ChargeableEventModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of chargeable events
+     * @param end the upper bound of the range of chargeable events (not inclusive)
+     * @return the range of matching chargeable events
+     */
+    public static List<ChargeableEvent> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the chargeable events where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ChargeableEventModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of chargeable events
+     * @param end the upper bound of the range of chargeable events (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching chargeable events
+     */
+    public static List<ChargeableEvent> findByCompanyId(long companyId, int start, int end, OrderByComparator<ChargeableEvent> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the chargeable events where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ChargeableEventModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of chargeable events
+     * @param end the upper bound of the range of chargeable events (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching chargeable events
+     */
+    public static List<ChargeableEvent> findByCompanyId(long companyId, int start, int end, OrderByComparator<ChargeableEvent> orderByComparator,
+            boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first chargeable event in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching chargeable event
+     * @throws NoSuchChargeableEventException if a matching chargeable event could not be
+     *             found
+     */
+    public static ChargeableEvent findByCompanyId_First(long companyId, OrderByComparator<ChargeableEvent> orderByComparator)
+            throws com.alepo.se.crm.rc.exception.NoSuchChargeableEventException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first chargeable event in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching chargeable event, or <code>null</code> if a matching
+     *         chargeable event could not be found
+     */
+    public static ChargeableEvent fetchByCompanyId_First(long companyId, OrderByComparator<ChargeableEvent> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last chargeable event in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching chargeable event
+     * @throws NoSuchChargeableEventException if a matching chargeable event could not be
+     *             found
+     */
+    public static ChargeableEvent findByCompanyId_Last(long companyId, OrderByComparator<ChargeableEvent> orderByComparator)
+            throws com.alepo.se.crm.rc.exception.NoSuchChargeableEventException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last chargeable event in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching chargeable event, or <code>null</code> if a matching
+     *         chargeable event could not be found
+     */
+    public static ChargeableEvent fetchByCompanyId_Last(long companyId, OrderByComparator<ChargeableEvent> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the chargeable events before and after the current chargeable event in the
+     * ordered set where companyId = &#63;.
+     *
+     * @param chargeableEventIndex the primary key of the current chargeable event
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next chargeable event
+     * @throws NoSuchChargeableEventException if a chargeable event with the primary key
+     *             could not be found
+     */
+    public static ChargeableEvent[] findByCompanyId_PrevAndNext(long chargeableEventIndex, long companyId,
+            OrderByComparator<ChargeableEvent> orderByComparator) throws com.alepo.se.crm.rc.exception.NoSuchChargeableEventException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(chargeableEventIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the chargeable events where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of chargeable events where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching chargeable events
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
+    }
+
+
+    /**
      * Caches the chargeable event in the entity cache if it is enabled.
      *
      * @param chargeableEvent the chargeable event

@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -71,7 +72,7 @@ public class ChargeableEventModelImpl extends BaseModelImpl<ChargeableEvent> imp
      * event model instance should use the <code>ChargeableEvent</code> interface instead.
      */
     public static final String TABLE_NAME = "ChargeableEvent";
-    public static final Object[][] TABLE_COLUMNS = {{"ChargeableEventIndex", Types.BIGINT}, {"EventName", Types.VARCHAR},
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"ChargeableEventIndex", Types.BIGINT}, {"EventName", Types.VARCHAR},
             {"ApplicationInterface", Types.INTEGER}, {"EventDescription", Types.VARCHAR}, {"isActive", Types.BOOLEAN}, {"Command", Types.INTEGER},
             {"Priority", Types.INTEGER}, {"Service", Types.INTEGER}, {"MessageType", Types.VARCHAR}, {"MessageClass", Types.VARCHAR},
             {"Direction", Types.VARCHAR}, {"DestCategory", Types.VARCHAR}, {"SubscriberLocation", Types.VARCHAR},
@@ -82,6 +83,7 @@ public class ChargeableEventModelImpl extends BaseModelImpl<ChargeableEvent> imp
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("ChargeableEventIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("EventName", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("ApplicationInterface", Types.INTEGER);
@@ -107,7 +109,7 @@ public class ChargeableEventModelImpl extends BaseModelImpl<ChargeableEvent> imp
         TABLE_COLUMNS_MAP.put("LastUpdatedOn", Types.TIMESTAMP);
         TABLE_COLUMNS_MAP.put("LastUpdatedBy", Types.INTEGER);
     }
-    public static final String TABLE_SQL_CREATE = "create table ChargeableEvent (ChargeableEventIndex LONG not null primary key,EventName VARCHAR(75) null,ApplicationInterface INTEGER,EventDescription VARCHAR(75) null,isActive BOOLEAN,Command INTEGER,Priority INTEGER,Service INTEGER,MessageType VARCHAR(75) null,MessageClass VARCHAR(75) null,Direction VARCHAR(75) null,DestCategory VARCHAR(75) null,SubscriberLocation VARCHAR(75) null,ChargingEventLabel VARCHAR(75) null,ConfiguredRequest VARCHAR(75) null,GeneratedRequestScript VARCHAR(75) null,GeneratedScriptHash INTEGER,ModifiedRequestScript VARCHAR(75) null,RequestLuaUpdatedOn DATE null,RequestLuaUpdatedby INTEGER,CreatedOn DATE null,CreatedBy INTEGER,LastUpdatedOn DATE null,LastUpdatedBy INTEGER)";
+    public static final String TABLE_SQL_CREATE = "create table ChargeableEvent (companyId LONG,ChargeableEventIndex LONG not null primary key,EventName VARCHAR(75) null,ApplicationInterface INTEGER,EventDescription VARCHAR(75) null,isActive BOOLEAN,Command INTEGER,Priority INTEGER,Service INTEGER,MessageType VARCHAR(75) null,MessageClass VARCHAR(75) null,Direction VARCHAR(75) null,DestCategory VARCHAR(75) null,SubscriberLocation VARCHAR(75) null,ChargingEventLabel VARCHAR(75) null,ConfiguredRequest VARCHAR(75) null,GeneratedRequestScript VARCHAR(75) null,GeneratedScriptHash INTEGER,ModifiedRequestScript VARCHAR(75) null,RequestLuaUpdatedOn DATE null,RequestLuaUpdatedby INTEGER,CreatedOn DATE null,CreatedBy INTEGER,LastUpdatedOn DATE null,LastUpdatedBy INTEGER)";
     public static final String TABLE_SQL_DROP = "drop table ChargeableEvent";
     public static final String ORDER_BY_JPQL = " ORDER BY chargeableEvent.chargeableEventIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY ChargeableEvent.ChargeableEventIndex ASC";
@@ -118,7 +120,12 @@ public class ChargeableEventModelImpl extends BaseModelImpl<ChargeableEvent> imp
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long CHARGEABLEEVENTINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long CHARGEABLEEVENTINDEX_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -154,6 +161,7 @@ public class ChargeableEventModelImpl extends BaseModelImpl<ChargeableEvent> imp
             return null;
         }
         ChargeableEvent model = new ChargeableEventImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setChargeableEventIndex(soapModel.getChargeableEventIndex());
         model.setEventName(soapModel.getEventName());
         model.setApplicationInterface(soapModel.getApplicationInterface());
@@ -324,6 +332,8 @@ public class ChargeableEventModelImpl extends BaseModelImpl<ChargeableEvent> imp
     {
         Map<String, Function<ChargeableEvent, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<ChargeableEvent, Object>>();
         Map<String, BiConsumer<ChargeableEvent, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<ChargeableEvent, ?>>();
+        attributeGetterFunctions.put("companyId", ChargeableEvent::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<ChargeableEvent, Long>) ChargeableEvent::setCompanyId);
         attributeGetterFunctions.put("chargeableEventIndex", ChargeableEvent::getChargeableEventIndex);
         attributeSetterBiConsumers.put("chargeableEventIndex", (BiConsumer<ChargeableEvent, Long>) ChargeableEvent::setChargeableEventIndex);
         attributeGetterFunctions.put("eventName", ChargeableEvent::getEventName);
@@ -374,6 +384,36 @@ public class ChargeableEventModelImpl extends BaseModelImpl<ChargeableEvent> imp
         attributeSetterBiConsumers.put("lastUpdatedBy", (BiConsumer<ChargeableEvent, Integer>) ChargeableEvent::setLastUpdatedBy);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -942,7 +982,7 @@ public class ChargeableEventModelImpl extends BaseModelImpl<ChargeableEvent> imp
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, ChargeableEvent.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), ChargeableEvent.class.getName(), getPrimaryKey());
     }
 
 
@@ -970,6 +1010,7 @@ public class ChargeableEventModelImpl extends BaseModelImpl<ChargeableEvent> imp
     public Object clone()
     {
         ChargeableEventImpl chargeableEventImpl = new ChargeableEventImpl();
+        chargeableEventImpl.setCompanyId(getCompanyId());
         chargeableEventImpl.setChargeableEventIndex(getChargeableEventIndex());
         chargeableEventImpl.setEventName(getEventName());
         chargeableEventImpl.setApplicationInterface(getApplicationInterface());
@@ -1083,6 +1124,7 @@ public class ChargeableEventModelImpl extends BaseModelImpl<ChargeableEvent> imp
     public CacheModel<ChargeableEvent> toCacheModel()
     {
         ChargeableEventCacheModel chargeableEventCacheModel = new ChargeableEventCacheModel();
+        chargeableEventCacheModel.companyId = getCompanyId();
         chargeableEventCacheModel.chargeableEventIndex = getChargeableEventIndex();
         chargeableEventCacheModel.eventName = getEventName();
         String eventName = chargeableEventCacheModel.eventName;
@@ -1242,6 +1284,7 @@ public class ChargeableEventModelImpl extends BaseModelImpl<ChargeableEvent> imp
         private static final Function<InvocationHandler, ChargeableEvent> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _chargeableEventIndex;
     private String _eventName;
     private int _applicationInterface;
@@ -1297,6 +1340,7 @@ public class ChargeableEventModelImpl extends BaseModelImpl<ChargeableEvent> imp
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("ChargeableEventIndex", _chargeableEventIndex);
         _columnOriginalValues.put("EventName", _eventName);
         _columnOriginalValues.put("ApplicationInterface", _applicationInterface);
@@ -1364,30 +1408,31 @@ public class ChargeableEventModelImpl extends BaseModelImpl<ChargeableEvent> imp
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("ChargeableEventIndex", 1L);
-        columnBitmasks.put("EventName", 2L);
-        columnBitmasks.put("ApplicationInterface", 4L);
-        columnBitmasks.put("EventDescription", 8L);
-        columnBitmasks.put("isActive", 16L);
-        columnBitmasks.put("Command", 32L);
-        columnBitmasks.put("Priority", 64L);
-        columnBitmasks.put("Service", 128L);
-        columnBitmasks.put("MessageType", 256L);
-        columnBitmasks.put("MessageClass", 512L);
-        columnBitmasks.put("Direction", 1024L);
-        columnBitmasks.put("DestCategory", 2048L);
-        columnBitmasks.put("SubscriberLocation", 4096L);
-        columnBitmasks.put("ChargingEventLabel", 8192L);
-        columnBitmasks.put("ConfiguredRequest", 16384L);
-        columnBitmasks.put("GeneratedRequestScript", 32768L);
-        columnBitmasks.put("GeneratedScriptHash", 65536L);
-        columnBitmasks.put("ModifiedRequestScript", 131072L);
-        columnBitmasks.put("RequestLuaUpdatedOn", 262144L);
-        columnBitmasks.put("RequestLuaUpdatedby", 524288L);
-        columnBitmasks.put("CreatedOn", 1048576L);
-        columnBitmasks.put("CreatedBy", 2097152L);
-        columnBitmasks.put("LastUpdatedOn", 4194304L);
-        columnBitmasks.put("LastUpdatedBy", 8388608L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("ChargeableEventIndex", 2L);
+        columnBitmasks.put("EventName", 4L);
+        columnBitmasks.put("ApplicationInterface", 8L);
+        columnBitmasks.put("EventDescription", 16L);
+        columnBitmasks.put("isActive", 32L);
+        columnBitmasks.put("Command", 64L);
+        columnBitmasks.put("Priority", 128L);
+        columnBitmasks.put("Service", 256L);
+        columnBitmasks.put("MessageType", 512L);
+        columnBitmasks.put("MessageClass", 1024L);
+        columnBitmasks.put("Direction", 2048L);
+        columnBitmasks.put("DestCategory", 4096L);
+        columnBitmasks.put("SubscriberLocation", 8192L);
+        columnBitmasks.put("ChargingEventLabel", 16384L);
+        columnBitmasks.put("ConfiguredRequest", 32768L);
+        columnBitmasks.put("GeneratedRequestScript", 65536L);
+        columnBitmasks.put("GeneratedScriptHash", 131072L);
+        columnBitmasks.put("ModifiedRequestScript", 262144L);
+        columnBitmasks.put("RequestLuaUpdatedOn", 524288L);
+        columnBitmasks.put("RequestLuaUpdatedby", 1048576L);
+        columnBitmasks.put("CreatedOn", 2097152L);
+        columnBitmasks.put("CreatedBy", 4194304L);
+        columnBitmasks.put("LastUpdatedOn", 8388608L);
+        columnBitmasks.put("LastUpdatedBy", 16777216L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

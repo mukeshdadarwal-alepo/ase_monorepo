@@ -42,6 +42,170 @@ public interface CUGPersistence extends BasePersistence<CUG>
      * ServiceBuilder to regenerate this interface.
      */
     /**
+     * Returns all the cugs where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching cugs
+     */
+    public java.util.List<CUG> findByCompanyId(long companyId);
+
+
+    /**
+     * Returns a range of all the cugs where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>CUGModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of cugs
+     * @param end the upper bound of the range of cugs (not inclusive)
+     * @return the range of matching cugs
+     */
+    public java.util.List<CUG> findByCompanyId(long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the cugs where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>CUGModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of cugs
+     * @param end the upper bound of the range of cugs (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching cugs
+     */
+    public java.util.List<CUG> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<CUG> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the cugs where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>CUGModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of cugs
+     * @param end the upper bound of the range of cugs (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching cugs
+     */
+    public java.util.List<CUG> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<CUG> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first cug in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching cug
+     * @throws NoSuchCUGException if a matching cug could not be found
+     */
+    public CUG findByCompanyId_First(long companyId, com.liferay.portal.kernel.util.OrderByComparator<CUG> orderByComparator)
+            throws NoSuchCUGException;
+
+
+    /**
+     * Returns the first cug in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching cug, or <code>null</code> if a matching cug could not be
+     *         found
+     */
+    public CUG fetchByCompanyId_First(long companyId, com.liferay.portal.kernel.util.OrderByComparator<CUG> orderByComparator);
+
+
+    /**
+     * Returns the last cug in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching cug
+     * @throws NoSuchCUGException if a matching cug could not be found
+     */
+    public CUG findByCompanyId_Last(long companyId, com.liferay.portal.kernel.util.OrderByComparator<CUG> orderByComparator)
+            throws NoSuchCUGException;
+
+
+    /**
+     * Returns the last cug in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching cug, or <code>null</code> if a matching cug could not be
+     *         found
+     */
+    public CUG fetchByCompanyId_Last(long companyId, com.liferay.portal.kernel.util.OrderByComparator<CUG> orderByComparator);
+
+
+    /**
+     * Returns the cugs before and after the current cug in the ordered set where
+     * companyId = &#63;.
+     *
+     * @param cugId the primary key of the current cug
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next cug
+     * @throws NoSuchCUGException if a cug with the primary key could not be found
+     */
+    public CUG[] findByCompanyId_PrevAndNext(String cugId, long companyId, com.liferay.portal.kernel.util.OrderByComparator<CUG> orderByComparator)
+            throws NoSuchCUGException;
+
+
+    /**
+     * Removes all the cugs where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public void removeByCompanyId(long companyId);
+
+
+    /**
+     * Returns the number of cugs where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching cugs
+     */
+    public int countByCompanyId(long companyId);
+
+
+    /**
      * Caches the cug in the entity cache if it is enabled.
      *
      * @param cug the cug

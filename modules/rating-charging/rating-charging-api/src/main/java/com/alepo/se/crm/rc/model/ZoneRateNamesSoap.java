@@ -32,6 +32,7 @@ public class ZoneRateNamesSoap implements Serializable
     public static ZoneRateNamesSoap toSoapModel(ZoneRateNames model)
     {
         ZoneRateNamesSoap soapModel = new ZoneRateNamesSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setZoneRateID(model.getZoneRateID());
         soapModel.setZoneRateName(model.getZoneRateName());
         soapModel.setZoneRateDescription(model.getZoneRateDescription());
@@ -99,6 +100,18 @@ public class ZoneRateNamesSoap implements Serializable
     }
 
 
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
+    }
+
+
     public long getZoneRateID()
     {
         return _zoneRateID;
@@ -158,6 +171,7 @@ public class ZoneRateNamesSoap implements Serializable
         _isRoute = isRoute;
     }
 
+    private long _companyId;
     private long _zoneRateID;
     private String _zoneRateName;
     private String _zoneRateDescription;

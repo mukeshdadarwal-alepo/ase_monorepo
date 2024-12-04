@@ -32,6 +32,7 @@ public class RateReferenceTablesSoap implements Serializable
     public static RateReferenceTablesSoap toSoapModel(RateReferenceTables model)
     {
         RateReferenceTablesSoap soapModel = new RateReferenceTablesSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setRateReferenceTableIndex(model.getRateReferenceTableIndex());
         soapModel.setReferenceTableName(model.getReferenceTableName());
         soapModel.setDescription(model.getDescription());
@@ -97,6 +98,18 @@ public class RateReferenceTablesSoap implements Serializable
     }
 
 
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
+    }
+
+
     public long getRateReferenceTableIndex()
     {
         return _rateReferenceTableIndex;
@@ -132,6 +145,7 @@ public class RateReferenceTablesSoap implements Serializable
         _description = description;
     }
 
+    private long _companyId;
     private long _rateReferenceTableIndex;
     private String _referenceTableName;
     private String _description;

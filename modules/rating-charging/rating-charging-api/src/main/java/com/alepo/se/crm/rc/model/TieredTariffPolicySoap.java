@@ -32,6 +32,7 @@ public class TieredTariffPolicySoap implements Serializable
     public static TieredTariffPolicySoap toSoapModel(TieredTariffPolicy model)
     {
         TieredTariffPolicySoap soapModel = new TieredTariffPolicySoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setTieredTariffPolicyIndex(model.getTieredTariffPolicyIndex());
         soapModel.setName(model.getName());
         soapModel.setDescription(model.getDescription());
@@ -104,6 +105,18 @@ public class TieredTariffPolicySoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setTieredTariffPolicyIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -268,6 +281,7 @@ public class TieredTariffPolicySoap implements Serializable
         _isPcrf = isPcrf;
     }
 
+    private long _companyId;
     private long _tieredTariffPolicyIndex;
     private String _name;
     private String _description;

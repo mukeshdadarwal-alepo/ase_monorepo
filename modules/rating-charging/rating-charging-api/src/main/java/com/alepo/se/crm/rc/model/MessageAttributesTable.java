@@ -28,6 +28,7 @@ public class MessageAttributesTable extends BaseTable<MessageAttributesTable>
 {
 
     public static final MessageAttributesTable INSTANCE = new MessageAttributesTable();
+    public final Column<MessageAttributesTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<MessageAttributesTable, Long> messageAttributeIndex = createColumn("messageAttributeIndex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<MessageAttributesTable, String> applicationInterface = createColumn("applicationInterface", String.class, Types.VARCHAR,

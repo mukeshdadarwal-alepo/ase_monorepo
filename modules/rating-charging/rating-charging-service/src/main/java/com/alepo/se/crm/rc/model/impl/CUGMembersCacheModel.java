@@ -63,8 +63,10 @@ public class CUGMembersCacheModel implements CacheModel<CUGMembers>, Externaliza
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(5);
-        sb.append("{cugId=");
+        StringBundler sb = new StringBundler(7);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", cugId=");
         sb.append(cugId);
         sb.append(", msisdnNumber=");
         sb.append(msisdnNumber);
@@ -77,6 +79,7 @@ public class CUGMembersCacheModel implements CacheModel<CUGMembers>, Externaliza
     public CUGMembers toEntityModel()
     {
         CUGMembersImpl cugMembersImpl = new CUGMembersImpl();
+        cugMembersImpl.setCompanyId(companyId);
         if (cugId == null)
         {
             cugMembersImpl.setCugId("");
@@ -101,6 +104,7 @@ public class CUGMembersCacheModel implements CacheModel<CUGMembers>, Externaliza
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         cugId = objectInput.readUTF();
         msisdnNumber = objectInput.readUTF();
         cugMembersPK = new CUGMembersPK(cugId, msisdnNumber);
@@ -110,6 +114,7 @@ public class CUGMembersCacheModel implements CacheModel<CUGMembers>, Externaliza
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         if (cugId == null)
         {
             objectOutput.writeUTF("");
@@ -128,6 +133,7 @@ public class CUGMembersCacheModel implements CacheModel<CUGMembers>, Externaliza
         }
     }
 
+    public long companyId;
     public String cugId;
     public String msisdnNumber;
     public transient CUGMembersPK cugMembersPK;

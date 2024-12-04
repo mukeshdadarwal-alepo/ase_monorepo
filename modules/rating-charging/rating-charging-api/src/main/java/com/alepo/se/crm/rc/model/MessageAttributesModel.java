@@ -13,6 +13,7 @@ package com.alepo.se.crm.rc.model;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import org.osgi.annotation.versioning.ProviderType;
 
@@ -35,7 +36,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface MessageAttributesModel extends BaseModel<MessageAttributes>
+public interface MessageAttributesModel extends BaseModel<MessageAttributes>, ShardedModel
 {
 
     /*
@@ -59,6 +60,24 @@ public interface MessageAttributesModel extends BaseModel<MessageAttributes>
      * @param primaryKey the primary key of this message attributes
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this message attributes.
+     *
+     * @return the company ID of this message attributes
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this message attributes.
+     *
+     * @param companyId the company ID of this message attributes
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

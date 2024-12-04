@@ -13,6 +13,7 @@ package com.alepo.se.crm.rc.model;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import org.osgi.annotation.versioning.ProviderType;
 
@@ -35,7 +36,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface ZoneRateNamesModel extends BaseModel<ZoneRateNames>
+public interface ZoneRateNamesModel extends BaseModel<ZoneRateNames>, ShardedModel
 {
 
     /*
@@ -58,6 +59,24 @@ public interface ZoneRateNamesModel extends BaseModel<ZoneRateNames>
      * @param primaryKey the primary key of this zone rate names
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this zone rate names.
+     *
+     * @return the company ID of this zone rate names
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this zone rate names.
+     *
+     * @param companyId the company ID of this zone rate names
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

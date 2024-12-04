@@ -62,8 +62,10 @@ public class RatePlanCacheModel implements CacheModel<RatePlan>, Externalizable
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(51);
-        sb.append("{ratePlanIndex=");
+        StringBundler sb = new StringBundler(53);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", ratePlanIndex=");
         sb.append(ratePlanIndex);
         sb.append(", name=");
         sb.append(name);
@@ -122,6 +124,7 @@ public class RatePlanCacheModel implements CacheModel<RatePlan>, Externalizable
     public RatePlan toEntityModel()
     {
         RatePlanImpl ratePlanImpl = new RatePlanImpl();
+        ratePlanImpl.setCompanyId(companyId);
         ratePlanImpl.setRatePlanIndex(ratePlanIndex);
         if (name == null)
         {
@@ -197,6 +200,7 @@ public class RatePlanCacheModel implements CacheModel<RatePlan>, Externalizable
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         ratePlanIndex = objectInput.readLong();
         name = objectInput.readUTF();
         ratingGroupIdentifier = objectInput.readInt();
@@ -228,6 +232,7 @@ public class RatePlanCacheModel implements CacheModel<RatePlan>, Externalizable
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(ratePlanIndex);
         if (name == null)
         {
@@ -297,6 +302,7 @@ public class RatePlanCacheModel implements CacheModel<RatePlan>, Externalizable
         objectOutput.writeInt(isPcrf);
     }
 
+    public long companyId;
     public long ratePlanIndex;
     public String name;
     public int ratingGroupIdentifier;

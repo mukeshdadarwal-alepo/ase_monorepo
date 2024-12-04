@@ -13,6 +13,7 @@ package com.alepo.se.crm.rc.model;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import org.osgi.annotation.versioning.ProviderType;
 
@@ -33,7 +34,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface CUGModel extends BaseModel<CUG>
+public interface CUGModel extends BaseModel<CUG>, ShardedModel
 {
 
     /*
@@ -56,6 +57,24 @@ public interface CUGModel extends BaseModel<CUG>
      * @param primaryKey the primary key of this cug
      */
     public void setPrimaryKey(String primaryKey);
+
+
+    /**
+     * Returns the company ID of this cug.
+     *
+     * @return the company ID of this cug
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this cug.
+     *
+     * @param companyId the company ID of this cug
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

@@ -63,8 +63,10 @@ public class ZoneRatesCacheModel implements CacheModel<ZoneRates>, Externalizabl
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(27);
-        sb.append("{zoneRateID=");
+        StringBundler sb = new StringBundler(29);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", zoneRateID=");
         sb.append(zoneRateID);
         sb.append(", numberPrefix=");
         sb.append(numberPrefix);
@@ -99,6 +101,7 @@ public class ZoneRatesCacheModel implements CacheModel<ZoneRates>, Externalizabl
     public ZoneRates toEntityModel()
     {
         ZoneRatesImpl zoneRatesImpl = new ZoneRatesImpl();
+        zoneRatesImpl.setCompanyId(companyId);
         zoneRatesImpl.setZoneRateID(zoneRateID);
         if (numberPrefix == null)
         {
@@ -155,6 +158,7 @@ public class ZoneRatesCacheModel implements CacheModel<ZoneRates>, Externalizabl
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         zoneRateID = objectInput.readLong();
         numberPrefix = objectInput.readUTF();
         connectFee = objectInput.readFloat();
@@ -175,6 +179,7 @@ public class ZoneRatesCacheModel implements CacheModel<ZoneRates>, Externalizabl
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(zoneRateID);
         if (numberPrefix == null)
         {
@@ -225,6 +230,7 @@ public class ZoneRatesCacheModel implements CacheModel<ZoneRates>, Externalizabl
         }
     }
 
+    public long companyId;
     public long zoneRateID;
     public String numberPrefix;
     public float connectFee;

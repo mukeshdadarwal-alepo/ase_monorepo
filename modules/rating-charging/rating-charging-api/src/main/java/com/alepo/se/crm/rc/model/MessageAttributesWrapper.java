@@ -40,6 +40,7 @@ public class MessageAttributesWrapper extends BaseModelWrapper<MessageAttributes
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("messageAttributeIndex", getMessageAttributeIndex());
         attributes.put("applicationInterface", getApplicationInterface());
         attributes.put("attributeName", getAttributeName());
@@ -57,6 +58,11 @@ public class MessageAttributesWrapper extends BaseModelWrapper<MessageAttributes
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long messageAttributeIndex = (Long) attributes.get("messageAttributeIndex");
         if (messageAttributeIndex != null)
         {
@@ -155,6 +161,18 @@ public class MessageAttributesWrapper extends BaseModelWrapper<MessageAttributes
     public String getAttributeType()
     {
         return model.getAttributeType();
+    }
+
+
+    /**
+     * Returns the company ID of this message attributes.
+     *
+     * @return the company ID of this message attributes
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -307,6 +325,18 @@ public class MessageAttributesWrapper extends BaseModelWrapper<MessageAttributes
     public void setAttributeType(String attributeType)
     {
         model.setAttributeType(attributeType);
+    }
+
+
+    /**
+     * Sets the company ID of this message attributes.
+     *
+     * @param companyId the company ID of this message attributes
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

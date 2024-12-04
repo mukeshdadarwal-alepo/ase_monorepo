@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -70,16 +71,17 @@ public class HolidayPolicyModelImpl extends BaseModelImpl<HolidayPolicy> impleme
      * policy model instance should use the <code>HolidayPolicy</code> interface instead.
      */
     public static final String TABLE_NAME = "holidaypolicy";
-    public static final Object[][] TABLE_COLUMNS = {{"HolidayPolicyIndex", Types.BIGINT}, {"HolidayPolicyName", Types.VARCHAR},
-            {"Description", Types.VARCHAR}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"HolidayPolicyIndex", Types.BIGINT},
+            {"HolidayPolicyName", Types.VARCHAR}, {"Description", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("HolidayPolicyIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("HolidayPolicyName", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("Description", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table holidaypolicy (HolidayPolicyIndex LONG not null primary key,HolidayPolicyName VARCHAR(75) null,Description VARCHAR(75) null)";
+    public static final String TABLE_SQL_CREATE = "create table holidaypolicy (companyId LONG,HolidayPolicyIndex LONG not null primary key,HolidayPolicyName VARCHAR(75) null,Description VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table holidaypolicy";
     public static final String ORDER_BY_JPQL = " ORDER BY holidayPolicy.holidayPolicyIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY holidaypolicy.HolidayPolicyIndex ASC";
@@ -90,7 +92,12 @@ public class HolidayPolicyModelImpl extends BaseModelImpl<HolidayPolicy> impleme
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long HOLIDAYPOLICYINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long HOLIDAYPOLICYINDEX_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -126,6 +133,7 @@ public class HolidayPolicyModelImpl extends BaseModelImpl<HolidayPolicy> impleme
             return null;
         }
         HolidayPolicy model = new HolidayPolicyImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setHolidayPolicyIndex(soapModel.getHolidayPolicyIndex());
         model.setHolidayPolicyName(soapModel.getHolidayPolicyName());
         model.setDescription(soapModel.getDescription());
@@ -275,6 +283,8 @@ public class HolidayPolicyModelImpl extends BaseModelImpl<HolidayPolicy> impleme
     {
         Map<String, Function<HolidayPolicy, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<HolidayPolicy, Object>>();
         Map<String, BiConsumer<HolidayPolicy, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<HolidayPolicy, ?>>();
+        attributeGetterFunctions.put("companyId", HolidayPolicy::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<HolidayPolicy, Long>) HolidayPolicy::setCompanyId);
         attributeGetterFunctions.put("holidayPolicyIndex", HolidayPolicy::getHolidayPolicyIndex);
         attributeSetterBiConsumers.put("holidayPolicyIndex", (BiConsumer<HolidayPolicy, Long>) HolidayPolicy::setHolidayPolicyIndex);
         attributeGetterFunctions.put("holidayPolicyName", HolidayPolicy::getHolidayPolicyName);
@@ -283,6 +293,36 @@ public class HolidayPolicyModelImpl extends BaseModelImpl<HolidayPolicy> impleme
         attributeSetterBiConsumers.put("description", (BiConsumer<HolidayPolicy, String>) HolidayPolicy::setDescription);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -381,7 +421,7 @@ public class HolidayPolicyModelImpl extends BaseModelImpl<HolidayPolicy> impleme
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, HolidayPolicy.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), HolidayPolicy.class.getName(), getPrimaryKey());
     }
 
 
@@ -409,6 +449,7 @@ public class HolidayPolicyModelImpl extends BaseModelImpl<HolidayPolicy> impleme
     public Object clone()
     {
         HolidayPolicyImpl holidayPolicyImpl = new HolidayPolicyImpl();
+        holidayPolicyImpl.setCompanyId(getCompanyId());
         holidayPolicyImpl.setHolidayPolicyIndex(getHolidayPolicyIndex());
         holidayPolicyImpl.setHolidayPolicyName(getHolidayPolicyName());
         holidayPolicyImpl.setDescription(getDescription());
@@ -501,6 +542,7 @@ public class HolidayPolicyModelImpl extends BaseModelImpl<HolidayPolicy> impleme
     public CacheModel<HolidayPolicy> toCacheModel()
     {
         HolidayPolicyCacheModel holidayPolicyCacheModel = new HolidayPolicyCacheModel();
+        holidayPolicyCacheModel.companyId = getCompanyId();
         holidayPolicyCacheModel.holidayPolicyIndex = getHolidayPolicyIndex();
         holidayPolicyCacheModel.holidayPolicyName = getHolidayPolicyName();
         String holidayPolicyName = holidayPolicyCacheModel.holidayPolicyName;
@@ -570,6 +612,7 @@ public class HolidayPolicyModelImpl extends BaseModelImpl<HolidayPolicy> impleme
         private static final Function<InvocationHandler, HolidayPolicy> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _holidayPolicyIndex;
     private String _holidayPolicyName;
     private String _description;
@@ -604,6 +647,7 @@ public class HolidayPolicyModelImpl extends BaseModelImpl<HolidayPolicy> impleme
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("HolidayPolicyIndex", _holidayPolicyIndex);
         _columnOriginalValues.put("HolidayPolicyName", _holidayPolicyName);
         _columnOriginalValues.put("Description", _description);
@@ -630,9 +674,10 @@ public class HolidayPolicyModelImpl extends BaseModelImpl<HolidayPolicy> impleme
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("HolidayPolicyIndex", 1L);
-        columnBitmasks.put("HolidayPolicyName", 2L);
-        columnBitmasks.put("Description", 4L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("HolidayPolicyIndex", 2L);
+        columnBitmasks.put("HolidayPolicyName", 4L);
+        columnBitmasks.put("Description", 8L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

@@ -28,6 +28,7 @@ public class TieredTariffPolicyTable extends BaseTable<TieredTariffPolicyTable>
 {
 
     public static final TieredTariffPolicyTable INSTANCE = new TieredTariffPolicyTable();
+    public final Column<TieredTariffPolicyTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<TieredTariffPolicyTable, Long> tieredTariffPolicyIndex = createColumn("TieredTariffPolicyIndex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<TieredTariffPolicyTable, String> name = createColumn("Name", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);

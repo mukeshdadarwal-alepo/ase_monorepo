@@ -64,8 +64,10 @@ public class PublicHolidaysCacheModel implements CacheModel<PublicHolidays>, Ext
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(9);
-        sb.append("{publicHolidayIndex=");
+        StringBundler sb = new StringBundler(11);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", publicHolidayIndex=");
         sb.append(publicHolidayIndex);
         sb.append(", holidayTitle=");
         sb.append(holidayTitle);
@@ -82,6 +84,7 @@ public class PublicHolidaysCacheModel implements CacheModel<PublicHolidays>, Ext
     public PublicHolidays toEntityModel()
     {
         PublicHolidaysImpl publicHolidaysImpl = new PublicHolidaysImpl();
+        publicHolidaysImpl.setCompanyId(companyId);
         publicHolidaysImpl.setPublicHolidayIndex(publicHolidayIndex);
         if (holidayTitle == null)
         {
@@ -108,6 +111,7 @@ public class PublicHolidaysCacheModel implements CacheModel<PublicHolidays>, Ext
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         publicHolidayIndex = objectInput.readLong();
         holidayTitle = objectInput.readUTF();
         holidayDate = objectInput.readLong();
@@ -118,6 +122,7 @@ public class PublicHolidaysCacheModel implements CacheModel<PublicHolidays>, Ext
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(publicHolidayIndex);
         if (holidayTitle == null)
         {
@@ -131,6 +136,7 @@ public class PublicHolidaysCacheModel implements CacheModel<PublicHolidays>, Ext
         objectOutput.writeInt(holidayPolicyIndex);
     }
 
+    public long companyId;
     public long publicHolidayIndex;
     public String holidayTitle;
     public long holidayDate;

@@ -28,6 +28,7 @@ public class CUGTable extends BaseTable<CUGTable>
 {
 
     public static final CUGTable INSTANCE = new CUGTable();
+    public final Column<CUGTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<CUGTable, Long> cugIndex = createColumn("CugIndex", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<CUGTable, String> cugId = createColumn("CugId", String.class, Types.VARCHAR, Column.FLAG_PRIMARY);
     public final Column<CUGTable, String> ratingIdentifier = createColumn("RatingIdentifier", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);

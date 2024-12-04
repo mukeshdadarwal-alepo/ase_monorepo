@@ -40,6 +40,7 @@ public class CUGWrapper extends BaseModelWrapper<CUG> implements CUG, ModelWrapp
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("cugIndex", getCugIndex());
         attributes.put("cugId", getCugId());
         attributes.put("ratingIdentifier", getRatingIdentifier());
@@ -52,6 +53,11 @@ public class CUGWrapper extends BaseModelWrapper<CUG> implements CUG, ModelWrapp
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long cugIndex = (Long) attributes.get("cugIndex");
         if (cugIndex != null)
         {
@@ -89,6 +95,18 @@ public class CUGWrapper extends BaseModelWrapper<CUG> implements CUG, ModelWrapp
     public Integer getBillingGroupId()
     {
         return model.getBillingGroupId();
+    }
+
+
+    /**
+     * Returns the company ID of this cug.
+     *
+     * @return the company ID of this cug
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -168,6 +186,18 @@ public class CUGWrapper extends BaseModelWrapper<CUG> implements CUG, ModelWrapp
     public void setBillingGroupId(Integer billingGroupId)
     {
         model.setBillingGroupId(billingGroupId);
+    }
+
+
+    /**
+     * Sets the company ID of this cug.
+     *
+     * @param companyId the company ID of this cug
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

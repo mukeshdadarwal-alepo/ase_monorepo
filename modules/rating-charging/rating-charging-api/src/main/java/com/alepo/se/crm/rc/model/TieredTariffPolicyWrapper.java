@@ -40,6 +40,7 @@ public class TieredTariffPolicyWrapper extends BaseModelWrapper<TieredTariffPoli
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("tieredTariffPolicyIndex", getTieredTariffPolicyIndex());
         attributes.put("name", getName());
         attributes.put("description", getDescription());
@@ -60,6 +61,11 @@ public class TieredTariffPolicyWrapper extends BaseModelWrapper<TieredTariffPoli
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long tieredTariffPolicyIndex = (Long) attributes.get("tieredTariffPolicyIndex");
         if (tieredTariffPolicyIndex != null)
         {
@@ -149,6 +155,18 @@ public class TieredTariffPolicyWrapper extends BaseModelWrapper<TieredTariffPoli
     public int getAffiliateIndex()
     {
         return model.getAffiliateIndex();
+    }
+
+
+    /**
+     * Returns the company ID of this tiered tariff policy.
+     *
+     * @return the company ID of this tiered tariff policy
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -337,6 +355,18 @@ public class TieredTariffPolicyWrapper extends BaseModelWrapper<TieredTariffPoli
     public void setAffiliateIndex(int affiliateIndex)
     {
         model.setAffiliateIndex(affiliateIndex);
+    }
+
+
+    /**
+     * Sets the company ID of this tiered tariff policy.
+     *
+     * @param companyId the company ID of this tiered tariff policy
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

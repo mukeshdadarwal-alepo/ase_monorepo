@@ -62,8 +62,10 @@ public class MessageAttributesCacheModel implements CacheModel<MessageAttributes
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(21);
-        sb.append("{messageAttributeIndex=");
+        StringBundler sb = new StringBundler(23);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", messageAttributeIndex=");
         sb.append(messageAttributeIndex);
         sb.append(", applicationInterface=");
         sb.append(applicationInterface);
@@ -92,6 +94,7 @@ public class MessageAttributesCacheModel implements CacheModel<MessageAttributes
     public MessageAttributes toEntityModel()
     {
         MessageAttributesImpl messageAttributesImpl = new MessageAttributesImpl();
+        messageAttributesImpl.setCompanyId(companyId);
         messageAttributesImpl.setMessageAttributeIndex(messageAttributeIndex);
         if (applicationInterface == null)
         {
@@ -145,6 +148,7 @@ public class MessageAttributesCacheModel implements CacheModel<MessageAttributes
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         messageAttributeIndex = objectInput.readLong();
         applicationInterface = objectInput.readUTF();
         attributeName = objectInput.readUTF();
@@ -161,6 +165,7 @@ public class MessageAttributesCacheModel implements CacheModel<MessageAttributes
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(messageAttributeIndex);
         if (applicationInterface == null)
         {
@@ -208,6 +213,7 @@ public class MessageAttributesCacheModel implements CacheModel<MessageAttributes
         objectOutput.writeInt(valueInputControl);
     }
 
+    public long companyId;
     public long messageAttributeIndex;
     public String applicationInterface;
     public String attributeName;

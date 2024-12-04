@@ -42,6 +42,174 @@ public interface ChargeableEventPersistence extends BasePersistence<ChargeableEv
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
     /**
+     * Returns all the chargeable events where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching chargeable events
+     */
+    public java.util.List<ChargeableEvent> findByCompanyId(long companyId);
+
+
+    /**
+     * Returns a range of all the chargeable events where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ChargeableEventModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of chargeable events
+     * @param end the upper bound of the range of chargeable events (not inclusive)
+     * @return the range of matching chargeable events
+     */
+    public java.util.List<ChargeableEvent> findByCompanyId(long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the chargeable events where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ChargeableEventModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of chargeable events
+     * @param end the upper bound of the range of chargeable events (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching chargeable events
+     */
+    public java.util.List<ChargeableEvent> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<ChargeableEvent> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the chargeable events where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ChargeableEventModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of chargeable events
+     * @param end the upper bound of the range of chargeable events (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching chargeable events
+     */
+    public java.util.List<ChargeableEvent> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<ChargeableEvent> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first chargeable event in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching chargeable event
+     * @throws NoSuchChargeableEventException if a matching chargeable event could not be
+     *             found
+     */
+    public ChargeableEvent findByCompanyId_First(long companyId, com.liferay.portal.kernel.util.OrderByComparator<ChargeableEvent> orderByComparator)
+            throws NoSuchChargeableEventException;
+
+
+    /**
+     * Returns the first chargeable event in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching chargeable event, or <code>null</code> if a matching
+     *         chargeable event could not be found
+     */
+    public ChargeableEvent fetchByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<ChargeableEvent> orderByComparator);
+
+
+    /**
+     * Returns the last chargeable event in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching chargeable event
+     * @throws NoSuchChargeableEventException if a matching chargeable event could not be
+     *             found
+     */
+    public ChargeableEvent findByCompanyId_Last(long companyId, com.liferay.portal.kernel.util.OrderByComparator<ChargeableEvent> orderByComparator)
+            throws NoSuchChargeableEventException;
+
+
+    /**
+     * Returns the last chargeable event in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching chargeable event, or <code>null</code> if a matching
+     *         chargeable event could not be found
+     */
+    public ChargeableEvent fetchByCompanyId_Last(long companyId, com.liferay.portal.kernel.util.OrderByComparator<ChargeableEvent> orderByComparator);
+
+
+    /**
+     * Returns the chargeable events before and after the current chargeable event in the
+     * ordered set where companyId = &#63;.
+     *
+     * @param chargeableEventIndex the primary key of the current chargeable event
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next chargeable event
+     * @throws NoSuchChargeableEventException if a chargeable event with the primary key
+     *             could not be found
+     */
+    public ChargeableEvent[] findByCompanyId_PrevAndNext(long chargeableEventIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<ChargeableEvent> orderByComparator) throws NoSuchChargeableEventException;
+
+
+    /**
+     * Removes all the chargeable events where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public void removeByCompanyId(long companyId);
+
+
+    /**
+     * Returns the number of chargeable events where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching chargeable events
+     */
+    public int countByCompanyId(long companyId);
+
+
+    /**
      * Caches the chargeable event in the entity cache if it is enabled.
      *
      * @param chargeableEvent the chargeable event

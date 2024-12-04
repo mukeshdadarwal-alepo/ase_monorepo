@@ -22,6 +22,7 @@ import com.liferay.portal.kernel.json.JSON;
 import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -68,17 +69,18 @@ public class PLPMembersModelImpl extends BaseModelImpl<PLPMembers> implements PL
      * members model instance should use the <code>PLPMembers</code> interface instead.
      */
     public static final String TABLE_NAME = "plpmembers";
-    public static final Object[][] TABLE_COLUMNS = {{"SubscriptionIndex", Types.BIGINT}, {"plpMember", Types.VARCHAR},
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"SubscriptionIndex", Types.BIGINT}, {"plpMember", Types.VARCHAR},
             {"ExpiryDate", Types.TIMESTAMP}, {"ServiceTransactionIndex", Types.BIGINT}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("SubscriptionIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("plpMember", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("ExpiryDate", Types.TIMESTAMP);
         TABLE_COLUMNS_MAP.put("ServiceTransactionIndex", Types.BIGINT);
     }
-    public static final String TABLE_SQL_CREATE = "create table plpmembers (SubscriptionIndex LONG not null,plpMember VARCHAR(75) null,ExpiryDate DATE null,ServiceTransactionIndex LONG not null,primary key (SubscriptionIndex, ServiceTransactionIndex))";
+    public static final String TABLE_SQL_CREATE = "create table plpmembers (companyId LONG,SubscriptionIndex LONG not null,plpMember VARCHAR(75) null,ExpiryDate DATE null,ServiceTransactionIndex LONG not null,primary key (SubscriptionIndex, ServiceTransactionIndex))";
     public static final String TABLE_SQL_DROP = "drop table plpmembers";
     public static final String ORDER_BY_JPQL = " ORDER BY plpMembers.id.subscriptionIndex ASC, plpMembers.id.serviceTransactionIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY plpmembers.SubscriptionIndex ASC, plpmembers.ServiceTransactionIndex ASC";
@@ -89,12 +91,17 @@ public class PLPMembersModelImpl extends BaseModelImpl<PLPMembers> implements PL
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long SUBSCRIPTIONINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long SERVICETRANSACTIONINDEX_COLUMN_BITMASK = 2L;
+    public static final long SUBSCRIPTIONINDEX_COLUMN_BITMASK = 2L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long SERVICETRANSACTIONINDEX_COLUMN_BITMASK = 4L;
 
 
     /**
@@ -130,6 +137,7 @@ public class PLPMembersModelImpl extends BaseModelImpl<PLPMembers> implements PL
             return null;
         }
         PLPMembers model = new PLPMembersImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setSubscriptionIndex(soapModel.getSubscriptionIndex());
         model.setPlpMember(soapModel.getPlpMember());
         model.setPlpMemberExpiry(soapModel.getPlpMemberExpiry());
@@ -281,6 +289,8 @@ public class PLPMembersModelImpl extends BaseModelImpl<PLPMembers> implements PL
     {
         Map<String, Function<PLPMembers, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<PLPMembers, Object>>();
         Map<String, BiConsumer<PLPMembers, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<PLPMembers, ?>>();
+        attributeGetterFunctions.put("companyId", PLPMembers::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<PLPMembers, Long>) PLPMembers::setCompanyId);
         attributeGetterFunctions.put("subscriptionIndex", PLPMembers::getSubscriptionIndex);
         attributeSetterBiConsumers.put("subscriptionIndex", (BiConsumer<PLPMembers, Long>) PLPMembers::setSubscriptionIndex);
         attributeGetterFunctions.put("plpMember", PLPMembers::getPlpMember);
@@ -291,6 +301,36 @@ public class PLPMembersModelImpl extends BaseModelImpl<PLPMembers> implements PL
         attributeSetterBiConsumers.put("serviceTransactionIndex", (BiConsumer<PLPMembers, Long>) PLPMembers::setServiceTransactionIndex);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -414,6 +454,7 @@ public class PLPMembersModelImpl extends BaseModelImpl<PLPMembers> implements PL
     public Object clone()
     {
         PLPMembersImpl plpMembersImpl = new PLPMembersImpl();
+        plpMembersImpl.setCompanyId(getCompanyId());
         plpMembersImpl.setSubscriptionIndex(getSubscriptionIndex());
         plpMembersImpl.setPlpMember(getPlpMember());
         plpMembersImpl.setPlpMemberExpiry(getPlpMemberExpiry());
@@ -497,6 +538,7 @@ public class PLPMembersModelImpl extends BaseModelImpl<PLPMembers> implements PL
     {
         PLPMembersCacheModel plpMembersCacheModel = new PLPMembersCacheModel();
         plpMembersCacheModel.plpMembersPK = getPrimaryKey();
+        plpMembersCacheModel.companyId = getCompanyId();
         plpMembersCacheModel.subscriptionIndex = getSubscriptionIndex();
         plpMembersCacheModel.plpMember = getPlpMember();
         String plpMember = plpMembersCacheModel.plpMember;
@@ -570,6 +612,7 @@ public class PLPMembersModelImpl extends BaseModelImpl<PLPMembers> implements PL
         private static final Function<InvocationHandler, PLPMembers> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _subscriptionIndex;
     private String _plpMember;
     private Date _plpMemberExpiry;
@@ -605,6 +648,7 @@ public class PLPMembersModelImpl extends BaseModelImpl<PLPMembers> implements PL
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("SubscriptionIndex", _subscriptionIndex);
         _columnOriginalValues.put("plpMember", _plpMember);
         _columnOriginalValues.put("ExpiryDate", _plpMemberExpiry);
@@ -632,10 +676,11 @@ public class PLPMembersModelImpl extends BaseModelImpl<PLPMembers> implements PL
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("SubscriptionIndex", 1L);
-        columnBitmasks.put("plpMember", 2L);
-        columnBitmasks.put("ExpiryDate", 4L);
-        columnBitmasks.put("ServiceTransactionIndex", 8L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("SubscriptionIndex", 2L);
+        columnBitmasks.put("plpMember", 4L);
+        columnBitmasks.put("ExpiryDate", 8L);
+        columnBitmasks.put("ServiceTransactionIndex", 16L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

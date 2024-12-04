@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -72,13 +73,13 @@ public class SubscriptionsModelImpl extends BaseModelImpl<Subscriptions> impleme
      * instead.
      */
     public static final String TABLE_NAME = "subscriptions";
-    public static final Object[][] TABLE_COLUMNS = {{"subscriptionIndex", Types.BIGINT}, {"msisdn", Types.VARCHAR}, {"imsi", Types.VARCHAR},
-            {"sip_uri", Types.VARCHAR}, {"user_nai", Types.VARCHAR}, {"subscriberId", Types.VARCHAR}, {"parentAccountId", Types.INTEGER},
-            {"subscriptionCategory", Types.VARCHAR}, {"subscriptionTokens", Types.VARCHAR}, {"ratingTokens", Types.VARCHAR},
-            {"priorityTokens", Types.VARCHAR}, {"emailAddress", Types.VARCHAR}, {"mobile", Types.VARCHAR}, {"customField1", Types.VARCHAR},
-            {"customField2", Types.VARCHAR}, {"customField3", Types.VARCHAR}, {"customField4", Types.VARCHAR}, {"customField5", Types.VARCHAR},
-            {"customField6", Types.VARCHAR}, {"customField7", Types.VARCHAR}, {"customField8", Types.VARCHAR}, {"customField9", Types.VARCHAR},
-            {"customField10", Types.VARCHAR}, {"customNumField1", Types.INTEGER}, {"customNumField2", Types.INTEGER},
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"subscriptionIndex", Types.BIGINT}, {"msisdn", Types.VARCHAR},
+            {"imsi", Types.VARCHAR}, {"sip_uri", Types.VARCHAR}, {"user_nai", Types.VARCHAR}, {"subscriberId", Types.VARCHAR},
+            {"parentAccountId", Types.INTEGER}, {"subscriptionCategory", Types.VARCHAR}, {"subscriptionTokens", Types.VARCHAR},
+            {"ratingTokens", Types.VARCHAR}, {"priorityTokens", Types.VARCHAR}, {"emailAddress", Types.VARCHAR}, {"mobile", Types.VARCHAR},
+            {"customField1", Types.VARCHAR}, {"customField2", Types.VARCHAR}, {"customField3", Types.VARCHAR}, {"customField4", Types.VARCHAR},
+            {"customField5", Types.VARCHAR}, {"customField6", Types.VARCHAR}, {"customField7", Types.VARCHAR}, {"customField8", Types.VARCHAR},
+            {"customField9", Types.VARCHAR}, {"customField10", Types.VARCHAR}, {"customNumField1", Types.INTEGER}, {"customNumField2", Types.INTEGER},
             {"customNumField3", Types.INTEGER}, {"customNumField4", Types.INTEGER}, {"customNumField5", Types.INTEGER},
             {"customNumField6", Types.INTEGER}, {"customNumField7", Types.INTEGER}, {"customNumField8", Types.INTEGER},
             {"customNumField9", Types.INTEGER}, {"customNumField10", Types.INTEGER}, {"expiryDate", Types.TIMESTAMP},
@@ -87,6 +88,7 @@ public class SubscriptionsModelImpl extends BaseModelImpl<Subscriptions> impleme
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("subscriptionIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("msisdn", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("imsi", Types.VARCHAR);
@@ -127,7 +129,7 @@ public class SubscriptionsModelImpl extends BaseModelImpl<Subscriptions> impleme
         TABLE_COLUMNS_MAP.put("UPBCharge", Types.BOOLEAN);
         TABLE_COLUMNS_MAP.put("subscriptionActive", Types.INTEGER);
     }
-    public static final String TABLE_SQL_CREATE = "create table subscriptions (subscriptionIndex LONG not null primary key,msisdn VARCHAR(75) null,imsi VARCHAR(75) null,sip_uri VARCHAR(75) null,user_nai VARCHAR(75) null,subscriberId VARCHAR(75) null,parentAccountId INTEGER,subscriptionCategory VARCHAR(75) null,subscriptionTokens VARCHAR(75) null,ratingTokens VARCHAR(75) null,priorityTokens VARCHAR(75) null,emailAddress VARCHAR(75) null,mobile VARCHAR(75) null,customField1 VARCHAR(75) null,customField2 VARCHAR(75) null,customField3 VARCHAR(75) null,customField4 VARCHAR(75) null,customField5 VARCHAR(75) null,customField6 VARCHAR(75) null,customField7 VARCHAR(75) null,customField8 VARCHAR(75) null,customField9 VARCHAR(75) null,customField10 VARCHAR(75) null,customNumField1 INTEGER,customNumField2 INTEGER,customNumField3 INTEGER,customNumField4 INTEGER,customNumField5 INTEGER,customNumField6 INTEGER,customNumField7 INTEGER,customNumField8 INTEGER,customNumField9 INTEGER,customNumField10 INTEGER,expiryDate DATE null,gracePeriodExpiration DATE null,startDate DATE null,barringStatus INTEGER,UPBCharge BOOLEAN,subscriptionActive INTEGER)";
+    public static final String TABLE_SQL_CREATE = "create table subscriptions (companyId LONG,subscriptionIndex LONG not null primary key,msisdn VARCHAR(75) null,imsi VARCHAR(75) null,sip_uri VARCHAR(75) null,user_nai VARCHAR(75) null,subscriberId VARCHAR(75) null,parentAccountId INTEGER,subscriptionCategory VARCHAR(75) null,subscriptionTokens VARCHAR(75) null,ratingTokens VARCHAR(75) null,priorityTokens VARCHAR(75) null,emailAddress VARCHAR(75) null,mobile VARCHAR(75) null,customField1 VARCHAR(75) null,customField2 VARCHAR(75) null,customField3 VARCHAR(75) null,customField4 VARCHAR(75) null,customField5 VARCHAR(75) null,customField6 VARCHAR(75) null,customField7 VARCHAR(75) null,customField8 VARCHAR(75) null,customField9 VARCHAR(75) null,customField10 VARCHAR(75) null,customNumField1 INTEGER,customNumField2 INTEGER,customNumField3 INTEGER,customNumField4 INTEGER,customNumField5 INTEGER,customNumField6 INTEGER,customNumField7 INTEGER,customNumField8 INTEGER,customNumField9 INTEGER,customNumField10 INTEGER,expiryDate DATE null,gracePeriodExpiration DATE null,startDate DATE null,barringStatus INTEGER,UPBCharge BOOLEAN,subscriptionActive INTEGER)";
     public static final String TABLE_SQL_DROP = "drop table subscriptions";
     public static final String ORDER_BY_JPQL = " ORDER BY subscriptions.subscriptionIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY subscriptions.subscriptionIndex ASC";
@@ -138,7 +140,12 @@ public class SubscriptionsModelImpl extends BaseModelImpl<Subscriptions> impleme
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long SUBSCRIPTIONINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long SUBSCRIPTIONINDEX_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -174,6 +181,7 @@ public class SubscriptionsModelImpl extends BaseModelImpl<Subscriptions> impleme
             return null;
         }
         Subscriptions model = new SubscriptionsImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setSubscriptionIndex(soapModel.getSubscriptionIndex());
         model.setMsisdn(soapModel.getMsisdn());
         model.setImsi(soapModel.getImsi());
@@ -359,6 +367,8 @@ public class SubscriptionsModelImpl extends BaseModelImpl<Subscriptions> impleme
     {
         Map<String, Function<Subscriptions, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<Subscriptions, Object>>();
         Map<String, BiConsumer<Subscriptions, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<Subscriptions, ?>>();
+        attributeGetterFunctions.put("companyId", Subscriptions::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<Subscriptions, Long>) Subscriptions::setCompanyId);
         attributeGetterFunctions.put("subscriptionIndex", Subscriptions::getSubscriptionIndex);
         attributeSetterBiConsumers.put("subscriptionIndex", (BiConsumer<Subscriptions, Long>) Subscriptions::setSubscriptionIndex);
         attributeGetterFunctions.put("msisdn", Subscriptions::getMsisdn);
@@ -439,6 +449,36 @@ public class SubscriptionsModelImpl extends BaseModelImpl<Subscriptions> impleme
         attributeSetterBiConsumers.put("subscriptionActive", (BiConsumer<Subscriptions, Integer>) Subscriptions::setSubscriptionActive);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -1334,7 +1374,7 @@ public class SubscriptionsModelImpl extends BaseModelImpl<Subscriptions> impleme
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, Subscriptions.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), Subscriptions.class.getName(), getPrimaryKey());
     }
 
 
@@ -1362,6 +1402,7 @@ public class SubscriptionsModelImpl extends BaseModelImpl<Subscriptions> impleme
     public Object clone()
     {
         SubscriptionsImpl subscriptionsImpl = new SubscriptionsImpl();
+        subscriptionsImpl.setCompanyId(getCompanyId());
         subscriptionsImpl.setSubscriptionIndex(getSubscriptionIndex());
         subscriptionsImpl.setMsisdn(getMsisdn());
         subscriptionsImpl.setImsi(getImsi());
@@ -1490,6 +1531,7 @@ public class SubscriptionsModelImpl extends BaseModelImpl<Subscriptions> impleme
     public CacheModel<Subscriptions> toCacheModel()
     {
         SubscriptionsCacheModel subscriptionsCacheModel = new SubscriptionsCacheModel();
+        subscriptionsCacheModel.companyId = getCompanyId();
         subscriptionsCacheModel.subscriptionIndex = getSubscriptionIndex();
         subscriptionsCacheModel.msisdn = getMsisdn();
         String msisdn = subscriptionsCacheModel.msisdn;
@@ -1714,6 +1756,7 @@ public class SubscriptionsModelImpl extends BaseModelImpl<Subscriptions> impleme
         private static final Function<InvocationHandler, Subscriptions> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _subscriptionIndex;
     private String _msisdn;
     private String _imsi;
@@ -1784,6 +1827,7 @@ public class SubscriptionsModelImpl extends BaseModelImpl<Subscriptions> impleme
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("subscriptionIndex", _subscriptionIndex);
         _columnOriginalValues.put("msisdn", _msisdn);
         _columnOriginalValues.put("imsi", _imsi);
@@ -1844,45 +1888,46 @@ public class SubscriptionsModelImpl extends BaseModelImpl<Subscriptions> impleme
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("subscriptionIndex", 1L);
-        columnBitmasks.put("msisdn", 2L);
-        columnBitmasks.put("imsi", 4L);
-        columnBitmasks.put("sip_uri", 8L);
-        columnBitmasks.put("user_nai", 16L);
-        columnBitmasks.put("subscriberId", 32L);
-        columnBitmasks.put("parentAccountId", 64L);
-        columnBitmasks.put("subscriptionCategory", 128L);
-        columnBitmasks.put("subscriptionTokens", 256L);
-        columnBitmasks.put("ratingTokens", 512L);
-        columnBitmasks.put("priorityTokens", 1024L);
-        columnBitmasks.put("emailAddress", 2048L);
-        columnBitmasks.put("mobile", 4096L);
-        columnBitmasks.put("customField1", 8192L);
-        columnBitmasks.put("customField2", 16384L);
-        columnBitmasks.put("customField3", 32768L);
-        columnBitmasks.put("customField4", 65536L);
-        columnBitmasks.put("customField5", 131072L);
-        columnBitmasks.put("customField6", 262144L);
-        columnBitmasks.put("customField7", 524288L);
-        columnBitmasks.put("customField8", 1048576L);
-        columnBitmasks.put("customField9", 2097152L);
-        columnBitmasks.put("customField10", 4194304L);
-        columnBitmasks.put("customNumField1", 8388608L);
-        columnBitmasks.put("customNumField2", 16777216L);
-        columnBitmasks.put("customNumField3", 33554432L);
-        columnBitmasks.put("customNumField4", 67108864L);
-        columnBitmasks.put("customNumField5", 134217728L);
-        columnBitmasks.put("customNumField6", 268435456L);
-        columnBitmasks.put("customNumField7", 536870912L);
-        columnBitmasks.put("customNumField8", 1073741824L);
-        columnBitmasks.put("customNumField9", 2147483648L);
-        columnBitmasks.put("customNumField10", 4294967296L);
-        columnBitmasks.put("expiryDate", 8589934592L);
-        columnBitmasks.put("gracePeriodExpiration", 17179869184L);
-        columnBitmasks.put("startDate", 34359738368L);
-        columnBitmasks.put("barringStatus", 68719476736L);
-        columnBitmasks.put("UPBCharge", 137438953472L);
-        columnBitmasks.put("subscriptionActive", 274877906944L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("subscriptionIndex", 2L);
+        columnBitmasks.put("msisdn", 4L);
+        columnBitmasks.put("imsi", 8L);
+        columnBitmasks.put("sip_uri", 16L);
+        columnBitmasks.put("user_nai", 32L);
+        columnBitmasks.put("subscriberId", 64L);
+        columnBitmasks.put("parentAccountId", 128L);
+        columnBitmasks.put("subscriptionCategory", 256L);
+        columnBitmasks.put("subscriptionTokens", 512L);
+        columnBitmasks.put("ratingTokens", 1024L);
+        columnBitmasks.put("priorityTokens", 2048L);
+        columnBitmasks.put("emailAddress", 4096L);
+        columnBitmasks.put("mobile", 8192L);
+        columnBitmasks.put("customField1", 16384L);
+        columnBitmasks.put("customField2", 32768L);
+        columnBitmasks.put("customField3", 65536L);
+        columnBitmasks.put("customField4", 131072L);
+        columnBitmasks.put("customField5", 262144L);
+        columnBitmasks.put("customField6", 524288L);
+        columnBitmasks.put("customField7", 1048576L);
+        columnBitmasks.put("customField8", 2097152L);
+        columnBitmasks.put("customField9", 4194304L);
+        columnBitmasks.put("customField10", 8388608L);
+        columnBitmasks.put("customNumField1", 16777216L);
+        columnBitmasks.put("customNumField2", 33554432L);
+        columnBitmasks.put("customNumField3", 67108864L);
+        columnBitmasks.put("customNumField4", 134217728L);
+        columnBitmasks.put("customNumField5", 268435456L);
+        columnBitmasks.put("customNumField6", 536870912L);
+        columnBitmasks.put("customNumField7", 1073741824L);
+        columnBitmasks.put("customNumField8", 2147483648L);
+        columnBitmasks.put("customNumField9", 4294967296L);
+        columnBitmasks.put("customNumField10", 8589934592L);
+        columnBitmasks.put("expiryDate", 17179869184L);
+        columnBitmasks.put("gracePeriodExpiration", 34359738368L);
+        columnBitmasks.put("startDate", 68719476736L);
+        columnBitmasks.put("barringStatus", 137438953472L);
+        columnBitmasks.put("UPBCharge", 274877906944L);
+        columnBitmasks.put("subscriptionActive", 549755813888L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

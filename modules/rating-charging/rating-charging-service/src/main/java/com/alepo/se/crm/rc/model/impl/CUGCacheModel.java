@@ -62,8 +62,10 @@ public class CUGCacheModel implements CacheModel<CUG>, Externalizable
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(11);
-        sb.append("{cugIndex=");
+        StringBundler sb = new StringBundler(13);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", cugIndex=");
         sb.append(cugIndex);
         sb.append(", cugId=");
         sb.append(cugId);
@@ -82,6 +84,7 @@ public class CUGCacheModel implements CacheModel<CUG>, Externalizable
     public CUG toEntityModel()
     {
         CUGImpl cugImpl = new CUGImpl();
+        cugImpl.setCompanyId(companyId);
         cugImpl.setCugIndex(cugIndex);
         if (cugId == null)
         {
@@ -116,6 +119,7 @@ public class CUGCacheModel implements CacheModel<CUG>, Externalizable
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         cugIndex = objectInput.readLong();
         cugId = objectInput.readUTF();
         ratingIdentifier = objectInput.readUTF();
@@ -127,6 +131,7 @@ public class CUGCacheModel implements CacheModel<CUG>, Externalizable
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(cugIndex);
         if (cugId == null)
         {
@@ -155,6 +160,7 @@ public class CUGCacheModel implements CacheModel<CUG>, Externalizable
         }
     }
 
+    public long companyId;
     public long cugIndex;
     public String cugId;
     public String ratingIdentifier;

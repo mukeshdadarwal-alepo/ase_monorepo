@@ -138,19 +138,22 @@ public class RatePlanPeriodUtil
 
 
     /**
-     * Returns all the rate plan periods where ratePlanIndex = &#63;.
+     * Returns all the rate plan periods where ratePlanIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param ratePlanIndex the rate plan index
+     * @param companyId the company ID
      * @return the matching rate plan periods
      */
-    public static List<RatePlanPeriod> findByRatePlanPeriodByRatePlanIndex(int ratePlanIndex)
+    public static List<RatePlanPeriod> findByRatePlanPeriodByRatePlanIndex(int ratePlanIndex, long companyId)
     {
-        return getPersistence().findByRatePlanPeriodByRatePlanIndex(ratePlanIndex);
+        return getPersistence().findByRatePlanPeriodByRatePlanIndex(ratePlanIndex, companyId);
     }
 
 
     /**
-     * Returns a range of all the rate plan periods where ratePlanIndex = &#63;.
+     * Returns a range of all the rate plan periods where ratePlanIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -164,18 +167,20 @@ public class RatePlanPeriodUtil
      * </p>
      *
      * @param ratePlanIndex the rate plan index
+     * @param companyId the company ID
      * @param start the lower bound of the range of rate plan periods
      * @param end the upper bound of the range of rate plan periods (not inclusive)
      * @return the range of matching rate plan periods
      */
-    public static List<RatePlanPeriod> findByRatePlanPeriodByRatePlanIndex(int ratePlanIndex, int start, int end)
+    public static List<RatePlanPeriod> findByRatePlanPeriodByRatePlanIndex(int ratePlanIndex, long companyId, int start, int end)
     {
-        return getPersistence().findByRatePlanPeriodByRatePlanIndex(ratePlanIndex, start, end);
+        return getPersistence().findByRatePlanPeriodByRatePlanIndex(ratePlanIndex, companyId, start, end);
     }
 
 
     /**
-     * Returns an ordered range of all the rate plan periods where ratePlanIndex = &#63;.
+     * Returns an ordered range of all the rate plan periods where ratePlanIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -189,21 +194,23 @@ public class RatePlanPeriodUtil
      * </p>
      *
      * @param ratePlanIndex the rate plan index
+     * @param companyId the company ID
      * @param start the lower bound of the range of rate plan periods
      * @param end the upper bound of the range of rate plan periods (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching rate plan periods
      */
-    public static List<RatePlanPeriod> findByRatePlanPeriodByRatePlanIndex(int ratePlanIndex, int start, int end,
+    public static List<RatePlanPeriod> findByRatePlanPeriodByRatePlanIndex(int ratePlanIndex, long companyId, int start, int end,
             OrderByComparator<RatePlanPeriod> orderByComparator)
     {
-        return getPersistence().findByRatePlanPeriodByRatePlanIndex(ratePlanIndex, start, end, orderByComparator);
+        return getPersistence().findByRatePlanPeriodByRatePlanIndex(ratePlanIndex, companyId, start, end, orderByComparator);
     }
 
 
     /**
-     * Returns an ordered range of all the rate plan periods where ratePlanIndex = &#63;.
+     * Returns an ordered range of all the rate plan periods where ratePlanIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -217,6 +224,7 @@ public class RatePlanPeriodUtil
      * </p>
      *
      * @param ratePlanIndex the rate plan index
+     * @param companyId the company ID
      * @param start the lower bound of the range of rate plan periods
      * @param end the upper bound of the range of rate plan periods (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -224,83 +232,94 @@ public class RatePlanPeriodUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching rate plan periods
      */
-    public static List<RatePlanPeriod> findByRatePlanPeriodByRatePlanIndex(int ratePlanIndex, int start, int end,
+    public static List<RatePlanPeriod> findByRatePlanPeriodByRatePlanIndex(int ratePlanIndex, long companyId, int start, int end,
             OrderByComparator<RatePlanPeriod> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findByRatePlanPeriodByRatePlanIndex(ratePlanIndex, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findByRatePlanPeriodByRatePlanIndex(ratePlanIndex, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
-     * Returns the first rate plan period in the ordered set where ratePlanIndex = &#63;.
+     * Returns the first rate plan period in the ordered set where ratePlanIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param ratePlanIndex the rate plan index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching rate plan period
      * @throws NoSuchRatePlanPeriodException if a matching rate plan period could not be
      *             found
      */
-    public static RatePlanPeriod findByRatePlanPeriodByRatePlanIndex_First(int ratePlanIndex, OrderByComparator<RatePlanPeriod> orderByComparator)
-            throws com.alepo.se.crm.rc.exception.NoSuchRatePlanPeriodException
+    public static RatePlanPeriod findByRatePlanPeriodByRatePlanIndex_First(int ratePlanIndex, long companyId,
+            OrderByComparator<RatePlanPeriod> orderByComparator) throws com.alepo.se.crm.rc.exception.NoSuchRatePlanPeriodException
     {
-        return getPersistence().findByRatePlanPeriodByRatePlanIndex_First(ratePlanIndex, orderByComparator);
+        return getPersistence().findByRatePlanPeriodByRatePlanIndex_First(ratePlanIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the first rate plan period in the ordered set where ratePlanIndex = &#63;.
+     * Returns the first rate plan period in the ordered set where ratePlanIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param ratePlanIndex the rate plan index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching rate plan period, or <code>null</code> if a matching
      *         rate plan period could not be found
      */
-    public static RatePlanPeriod fetchByRatePlanPeriodByRatePlanIndex_First(int ratePlanIndex, OrderByComparator<RatePlanPeriod> orderByComparator)
+    public static RatePlanPeriod fetchByRatePlanPeriodByRatePlanIndex_First(int ratePlanIndex, long companyId,
+            OrderByComparator<RatePlanPeriod> orderByComparator)
     {
-        return getPersistence().fetchByRatePlanPeriodByRatePlanIndex_First(ratePlanIndex, orderByComparator);
+        return getPersistence().fetchByRatePlanPeriodByRatePlanIndex_First(ratePlanIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last rate plan period in the ordered set where ratePlanIndex = &#63;.
+     * Returns the last rate plan period in the ordered set where ratePlanIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param ratePlanIndex the rate plan index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching rate plan period
      * @throws NoSuchRatePlanPeriodException if a matching rate plan period could not be
      *             found
      */
-    public static RatePlanPeriod findByRatePlanPeriodByRatePlanIndex_Last(int ratePlanIndex, OrderByComparator<RatePlanPeriod> orderByComparator)
-            throws com.alepo.se.crm.rc.exception.NoSuchRatePlanPeriodException
+    public static RatePlanPeriod findByRatePlanPeriodByRatePlanIndex_Last(int ratePlanIndex, long companyId,
+            OrderByComparator<RatePlanPeriod> orderByComparator) throws com.alepo.se.crm.rc.exception.NoSuchRatePlanPeriodException
     {
-        return getPersistence().findByRatePlanPeriodByRatePlanIndex_Last(ratePlanIndex, orderByComparator);
+        return getPersistence().findByRatePlanPeriodByRatePlanIndex_Last(ratePlanIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last rate plan period in the ordered set where ratePlanIndex = &#63;.
+     * Returns the last rate plan period in the ordered set where ratePlanIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param ratePlanIndex the rate plan index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching rate plan period, or <code>null</code> if a matching rate
      *         plan period could not be found
      */
-    public static RatePlanPeriod fetchByRatePlanPeriodByRatePlanIndex_Last(int ratePlanIndex, OrderByComparator<RatePlanPeriod> orderByComparator)
+    public static RatePlanPeriod fetchByRatePlanPeriodByRatePlanIndex_Last(int ratePlanIndex, long companyId,
+            OrderByComparator<RatePlanPeriod> orderByComparator)
     {
-        return getPersistence().fetchByRatePlanPeriodByRatePlanIndex_Last(ratePlanIndex, orderByComparator);
+        return getPersistence().fetchByRatePlanPeriodByRatePlanIndex_Last(ratePlanIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the rate plan periods before and after the current rate plan period in the
-     * ordered set where ratePlanIndex = &#63;.
+     * ordered set where ratePlanIndex = &#63; and companyId = &#63;.
      *
      * @param ratePlanPeriodPK the primary key of the current rate plan period
      * @param ratePlanIndex the rate plan index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next rate plan period
@@ -308,32 +327,235 @@ public class RatePlanPeriodUtil
      *             could not be found
      */
     public static RatePlanPeriod[] findByRatePlanPeriodByRatePlanIndex_PrevAndNext(RatePlanPeriodPK ratePlanPeriodPK, int ratePlanIndex,
-            OrderByComparator<RatePlanPeriod> orderByComparator) throws com.alepo.se.crm.rc.exception.NoSuchRatePlanPeriodException
+            long companyId, OrderByComparator<RatePlanPeriod> orderByComparator) throws com.alepo.se.crm.rc.exception.NoSuchRatePlanPeriodException
     {
-        return getPersistence().findByRatePlanPeriodByRatePlanIndex_PrevAndNext(ratePlanPeriodPK, ratePlanIndex, orderByComparator);
+        return getPersistence().findByRatePlanPeriodByRatePlanIndex_PrevAndNext(ratePlanPeriodPK, ratePlanIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Removes all the rate plan periods where ratePlanIndex = &#63; from the database.
+     * Removes all the rate plan periods where ratePlanIndex = &#63; and companyId = &#63;
+     * from the database.
      *
      * @param ratePlanIndex the rate plan index
+     * @param companyId the company ID
      */
-    public static void removeByRatePlanPeriodByRatePlanIndex(int ratePlanIndex)
+    public static void removeByRatePlanPeriodByRatePlanIndex(int ratePlanIndex, long companyId)
     {
-        getPersistence().removeByRatePlanPeriodByRatePlanIndex(ratePlanIndex);
+        getPersistence().removeByRatePlanPeriodByRatePlanIndex(ratePlanIndex, companyId);
     }
 
 
     /**
-     * Returns the number of rate plan periods where ratePlanIndex = &#63;.
+     * Returns the number of rate plan periods where ratePlanIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param ratePlanIndex the rate plan index
+     * @param companyId the company ID
      * @return the number of matching rate plan periods
      */
-    public static int countByRatePlanPeriodByRatePlanIndex(int ratePlanIndex)
+    public static int countByRatePlanPeriodByRatePlanIndex(int ratePlanIndex, long companyId)
     {
-        return getPersistence().countByRatePlanPeriodByRatePlanIndex(ratePlanIndex);
+        return getPersistence().countByRatePlanPeriodByRatePlanIndex(ratePlanIndex, companyId);
+    }
+
+
+    /**
+     * Returns all the rate plan periods where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching rate plan periods
+     */
+    public static List<RatePlanPeriod> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the rate plan periods where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>RatePlanPeriodModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of rate plan periods
+     * @param end the upper bound of the range of rate plan periods (not inclusive)
+     * @return the range of matching rate plan periods
+     */
+    public static List<RatePlanPeriod> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the rate plan periods where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>RatePlanPeriodModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of rate plan periods
+     * @param end the upper bound of the range of rate plan periods (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching rate plan periods
+     */
+    public static List<RatePlanPeriod> findByCompanyId(long companyId, int start, int end, OrderByComparator<RatePlanPeriod> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the rate plan periods where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>RatePlanPeriodModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of rate plan periods
+     * @param end the upper bound of the range of rate plan periods (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching rate plan periods
+     */
+    public static List<RatePlanPeriod> findByCompanyId(long companyId, int start, int end, OrderByComparator<RatePlanPeriod> orderByComparator,
+            boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first rate plan period in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching rate plan period
+     * @throws NoSuchRatePlanPeriodException if a matching rate plan period could not be
+     *             found
+     */
+    public static RatePlanPeriod findByCompanyId_First(long companyId, OrderByComparator<RatePlanPeriod> orderByComparator)
+            throws com.alepo.se.crm.rc.exception.NoSuchRatePlanPeriodException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first rate plan period in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching rate plan period, or <code>null</code> if a matching
+     *         rate plan period could not be found
+     */
+    public static RatePlanPeriod fetchByCompanyId_First(long companyId, OrderByComparator<RatePlanPeriod> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last rate plan period in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching rate plan period
+     * @throws NoSuchRatePlanPeriodException if a matching rate plan period could not be
+     *             found
+     */
+    public static RatePlanPeriod findByCompanyId_Last(long companyId, OrderByComparator<RatePlanPeriod> orderByComparator)
+            throws com.alepo.se.crm.rc.exception.NoSuchRatePlanPeriodException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last rate plan period in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching rate plan period, or <code>null</code> if a matching rate
+     *         plan period could not be found
+     */
+    public static RatePlanPeriod fetchByCompanyId_Last(long companyId, OrderByComparator<RatePlanPeriod> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the rate plan periods before and after the current rate plan period in the
+     * ordered set where companyId = &#63;.
+     *
+     * @param ratePlanPeriodPK the primary key of the current rate plan period
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next rate plan period
+     * @throws NoSuchRatePlanPeriodException if a rate plan period with the primary key
+     *             could not be found
+     */
+    public static RatePlanPeriod[] findByCompanyId_PrevAndNext(RatePlanPeriodPK ratePlanPeriodPK, long companyId,
+            OrderByComparator<RatePlanPeriod> orderByComparator) throws com.alepo.se.crm.rc.exception.NoSuchRatePlanPeriodException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(ratePlanPeriodPK, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the rate plan periods where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of rate plan periods where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching rate plan periods
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
     }
 
 

@@ -41,6 +41,7 @@ public class ChargeableEventWrapper extends BaseModelWrapper<ChargeableEvent> im
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("chargeableEventIndex", getChargeableEventIndex());
         attributes.put("eventName", getEventName());
         attributes.put("applicationInterface", getApplicationInterface());
@@ -72,6 +73,11 @@ public class ChargeableEventWrapper extends BaseModelWrapper<ChargeableEvent> im
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long chargeableEventIndex = (Long) attributes.get("chargeableEventIndex");
         if (chargeableEventIndex != null)
         {
@@ -240,6 +246,18 @@ public class ChargeableEventWrapper extends BaseModelWrapper<ChargeableEvent> im
     public int getCommand()
     {
         return model.getCommand();
+    }
+
+
+    /**
+     * Returns the company ID of this chargeable event.
+     *
+     * @return the company ID of this chargeable event
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -560,6 +578,18 @@ public class ChargeableEventWrapper extends BaseModelWrapper<ChargeableEvent> im
     public void setCommand(int command)
     {
         model.setCommand(command);
+    }
+
+
+    /**
+     * Sets the company ID of this chargeable event.
+     *
+     * @param companyId the company ID of this chargeable event
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

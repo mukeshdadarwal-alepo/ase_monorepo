@@ -21,6 +21,7 @@ import com.liferay.portal.kernel.json.JSON;
 import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -67,13 +68,15 @@ public class SessionsModelImpl extends BaseModelImpl<Sessions> implements Sessio
      * model instance should use the <code>Sessions</code> interface instead.
      */
     public static final String TABLE_NAME = "sessions";
-    public static final Object[][] TABLE_COLUMNS = {{"sessionId", Types.VARCHAR}, {"originHost", Types.VARCHAR}, {"destinationHost", Types.VARCHAR},
-            {"originRealm", Types.VARCHAR}, {"framedIpAddress", Types.INTEGER}, {"startDateTime", Types.TIMESTAMP},
-            {"lastUpdateTime", Types.TIMESTAMP}, {"policyName", Types.VARCHAR}, {"subscriptionIndex", Types.BIGINT},
-            {"destinationRealm", Types.VARCHAR}, {"chargeLabel", Types.VARCHAR}, {"acculumulatedBanks", Types.VARCHAR}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"sessionId", Types.VARCHAR}, {"originHost", Types.VARCHAR},
+            {"destinationHost", Types.VARCHAR}, {"originRealm", Types.VARCHAR}, {"framedIpAddress", Types.INTEGER},
+            {"startDateTime", Types.TIMESTAMP}, {"lastUpdateTime", Types.TIMESTAMP}, {"policyName", Types.VARCHAR},
+            {"subscriptionIndex", Types.BIGINT}, {"destinationRealm", Types.VARCHAR}, {"chargeLabel", Types.VARCHAR},
+            {"acculumulatedBanks", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("sessionId", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("originHost", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("destinationHost", Types.VARCHAR);
@@ -87,7 +90,7 @@ public class SessionsModelImpl extends BaseModelImpl<Sessions> implements Sessio
         TABLE_COLUMNS_MAP.put("chargeLabel", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("acculumulatedBanks", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table sessions (sessionId VARCHAR(75) not null primary key,originHost VARCHAR(75) null,destinationHost VARCHAR(75) null,originRealm VARCHAR(75) null,framedIpAddress INTEGER,startDateTime DATE null,lastUpdateTime DATE null,policyName VARCHAR(75) null,subscriptionIndex LONG,destinationRealm VARCHAR(75) null,chargeLabel VARCHAR(75) null,acculumulatedBanks VARCHAR(75) null)";
+    public static final String TABLE_SQL_CREATE = "create table sessions (companyId LONG,sessionId VARCHAR(75) not null primary key,originHost VARCHAR(75) null,destinationHost VARCHAR(75) null,originRealm VARCHAR(75) null,framedIpAddress INTEGER,startDateTime DATE null,lastUpdateTime DATE null,policyName VARCHAR(75) null,subscriptionIndex LONG,destinationRealm VARCHAR(75) null,chargeLabel VARCHAR(75) null,acculumulatedBanks VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table sessions";
     public static final String ORDER_BY_JPQL = " ORDER BY sessions.sessionId ASC";
     public static final String ORDER_BY_SQL = " ORDER BY sessions.sessionId ASC";
@@ -98,7 +101,12 @@ public class SessionsModelImpl extends BaseModelImpl<Sessions> implements Sessio
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long SESSIONID_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long SESSIONID_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -134,6 +142,7 @@ public class SessionsModelImpl extends BaseModelImpl<Sessions> implements Sessio
             return null;
         }
         Sessions model = new SessionsImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setSessionId(soapModel.getSessionId());
         model.setOriginHost(soapModel.getOriginHost());
         model.setDestinationHost(soapModel.getDestinationHost());
@@ -292,6 +301,8 @@ public class SessionsModelImpl extends BaseModelImpl<Sessions> implements Sessio
     {
         Map<String, Function<Sessions, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<Sessions, Object>>();
         Map<String, BiConsumer<Sessions, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<Sessions, ?>>();
+        attributeGetterFunctions.put("companyId", Sessions::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<Sessions, Long>) Sessions::setCompanyId);
         attributeGetterFunctions.put("sessionId", Sessions::getSessionId);
         attributeSetterBiConsumers.put("sessionId", (BiConsumer<Sessions, String>) Sessions::setSessionId);
         attributeGetterFunctions.put("originHost", Sessions::getOriginHost);
@@ -318,6 +329,36 @@ public class SessionsModelImpl extends BaseModelImpl<Sessions> implements Sessio
         attributeSetterBiConsumers.put("acculumulatedBanks", (BiConsumer<Sessions, String>) Sessions::setAcculumulatedBanks);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -642,6 +683,7 @@ public class SessionsModelImpl extends BaseModelImpl<Sessions> implements Sessio
     public Object clone()
     {
         SessionsImpl sessionsImpl = new SessionsImpl();
+        sessionsImpl.setCompanyId(getCompanyId());
         sessionsImpl.setSessionId(getSessionId());
         sessionsImpl.setOriginHost(getOriginHost());
         sessionsImpl.setDestinationHost(getDestinationHost());
@@ -732,6 +774,7 @@ public class SessionsModelImpl extends BaseModelImpl<Sessions> implements Sessio
     public CacheModel<Sessions> toCacheModel()
     {
         SessionsCacheModel sessionsCacheModel = new SessionsCacheModel();
+        sessionsCacheModel.companyId = getCompanyId();
         sessionsCacheModel.sessionId = getSessionId();
         String sessionId = sessionsCacheModel.sessionId;
         if ((sessionId != null) && (sessionId.length() == 0))
@@ -856,6 +899,7 @@ public class SessionsModelImpl extends BaseModelImpl<Sessions> implements Sessio
         private static final Function<InvocationHandler, Sessions> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private String _sessionId;
     private String _originHost;
     private String _destinationHost;
@@ -898,6 +942,7 @@ public class SessionsModelImpl extends BaseModelImpl<Sessions> implements Sessio
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("sessionId", _sessionId);
         _columnOriginalValues.put("originHost", _originHost);
         _columnOriginalValues.put("destinationHost", _destinationHost);
@@ -924,18 +969,19 @@ public class SessionsModelImpl extends BaseModelImpl<Sessions> implements Sessio
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("sessionId", 1L);
-        columnBitmasks.put("originHost", 2L);
-        columnBitmasks.put("destinationHost", 4L);
-        columnBitmasks.put("originRealm", 8L);
-        columnBitmasks.put("framedIpAddress", 16L);
-        columnBitmasks.put("startDateTime", 32L);
-        columnBitmasks.put("lastUpdateTime", 64L);
-        columnBitmasks.put("policyName", 128L);
-        columnBitmasks.put("subscriptionIndex", 256L);
-        columnBitmasks.put("destinationRealm", 512L);
-        columnBitmasks.put("chargeLabel", 1024L);
-        columnBitmasks.put("acculumulatedBanks", 2048L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("sessionId", 2L);
+        columnBitmasks.put("originHost", 4L);
+        columnBitmasks.put("destinationHost", 8L);
+        columnBitmasks.put("originRealm", 16L);
+        columnBitmasks.put("framedIpAddress", 32L);
+        columnBitmasks.put("startDateTime", 64L);
+        columnBitmasks.put("lastUpdateTime", 128L);
+        columnBitmasks.put("policyName", 256L);
+        columnBitmasks.put("subscriptionIndex", 512L);
+        columnBitmasks.put("destinationRealm", 1024L);
+        columnBitmasks.put("chargeLabel", 2048L);
+        columnBitmasks.put("acculumulatedBanks", 4096L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

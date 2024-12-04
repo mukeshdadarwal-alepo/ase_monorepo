@@ -69,16 +69,18 @@ public class RatePlanPeriodModelImpl extends BaseModelImpl<RatePlanPeriod> imple
      * period model instance should use the <code>RatePlanPeriod</code> interface instead.
      */
     public static final String TABLE_NAME = "rateplanperiod";
-    public static final Object[][] TABLE_COLUMNS = {{"RatePlanIndex", Types.INTEGER}, {"DaysInWeek", Types.INTEGER}, {"StartTime", Types.INTEGER},
-            {"HolidayPolicyIndex", Types.INTEGER}, {"MinuteRatio", Types.FLOAT}, {"TimeDeduct", Types.INTEGER}, {"TransferRatio", Types.FLOAT},
-            {"TransferDeduct", Types.INTEGER}, {"MaxSessLength", Types.INTEGER}, {"ZoneRateID", Types.INTEGER}, {"UsageSectionCode", Types.INTEGER},
-            {"CheckForCredit", Types.BOOLEAN}, {"MinuteRatioQuery", Types.VARCHAR}, {"TransferRatioQuery", Types.VARCHAR},
-            {"PolicyIndex", Types.BIGINT}, {"bankDeduction", Types.VARCHAR}, {"EndTime", Types.INTEGER}, {"BankstoDeduct", Types.VARCHAR},
-            {"RateDisplayUnit", Types.INTEGER}, {"Rate", Types.DOUBLE}, {"RateQuery", Types.VARCHAR}, {"RateSpecifiedAS", Types.INTEGER},
-            {"PulseUnit", Types.INTEGER}, {"EnablePulseRating", Types.INTEGER}, {"RatePlanPeriodIndex", Types.INTEGER}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"RatePlanIndex", Types.INTEGER}, {"DaysInWeek", Types.INTEGER},
+            {"StartTime", Types.INTEGER}, {"HolidayPolicyIndex", Types.INTEGER}, {"MinuteRatio", Types.FLOAT}, {"TimeDeduct", Types.INTEGER},
+            {"TransferRatio", Types.FLOAT}, {"TransferDeduct", Types.INTEGER}, {"MaxSessLength", Types.INTEGER}, {"ZoneRateID", Types.INTEGER},
+            {"UsageSectionCode", Types.INTEGER}, {"CheckForCredit", Types.BOOLEAN}, {"MinuteRatioQuery", Types.VARCHAR},
+            {"TransferRatioQuery", Types.VARCHAR}, {"PolicyIndex", Types.BIGINT}, {"bankDeduction", Types.VARCHAR}, {"EndTime", Types.INTEGER},
+            {"BankstoDeduct", Types.VARCHAR}, {"RateDisplayUnit", Types.INTEGER}, {"Rate", Types.DOUBLE}, {"RateQuery", Types.VARCHAR},
+            {"RateSpecifiedAS", Types.INTEGER}, {"PulseUnit", Types.INTEGER}, {"EnablePulseRating", Types.INTEGER},
+            {"RatePlanPeriodIndex", Types.INTEGER}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("RatePlanIndex", Types.INTEGER);
         TABLE_COLUMNS_MAP.put("DaysInWeek", Types.INTEGER);
         TABLE_COLUMNS_MAP.put("StartTime", Types.INTEGER);
@@ -105,7 +107,7 @@ public class RatePlanPeriodModelImpl extends BaseModelImpl<RatePlanPeriod> imple
         TABLE_COLUMNS_MAP.put("EnablePulseRating", Types.INTEGER);
         TABLE_COLUMNS_MAP.put("RatePlanPeriodIndex", Types.INTEGER);
     }
-    public static final String TABLE_SQL_CREATE = "create table rateplanperiod (RatePlanIndex INTEGER not null,DaysInWeek INTEGER not null,StartTime INTEGER not null,HolidayPolicyIndex INTEGER not null,MinuteRatio DOUBLE,TimeDeduct INTEGER,TransferRatio DOUBLE,TransferDeduct INTEGER,MaxSessLength INTEGER,ZoneRateID INTEGER,UsageSectionCode INTEGER,CheckForCredit BOOLEAN,MinuteRatioQuery VARCHAR(75) null,TransferRatioQuery VARCHAR(75) null,PolicyIndex LONG,bankDeduction VARCHAR(75) null,EndTime INTEGER,BankstoDeduct VARCHAR(75) null,RateDisplayUnit INTEGER,Rate DOUBLE,RateQuery VARCHAR(75) null,RateSpecifiedAS INTEGER,PulseUnit INTEGER,EnablePulseRating INTEGER,RatePlanPeriodIndex INTEGER,primary key (RatePlanIndex, DaysInWeek, StartTime, HolidayPolicyIndex))";
+    public static final String TABLE_SQL_CREATE = "create table rateplanperiod (companyId LONG,RatePlanIndex INTEGER not null,DaysInWeek INTEGER not null,StartTime INTEGER not null,HolidayPolicyIndex INTEGER not null,MinuteRatio DOUBLE,TimeDeduct INTEGER,TransferRatio DOUBLE,TransferDeduct INTEGER,MaxSessLength INTEGER,ZoneRateID INTEGER,UsageSectionCode INTEGER,CheckForCredit BOOLEAN,MinuteRatioQuery VARCHAR(75) null,TransferRatioQuery VARCHAR(75) null,PolicyIndex LONG,bankDeduction VARCHAR(75) null,EndTime INTEGER,BankstoDeduct VARCHAR(75) null,RateDisplayUnit INTEGER,Rate DOUBLE,RateQuery VARCHAR(75) null,RateSpecifiedAS INTEGER,PulseUnit INTEGER,EnablePulseRating INTEGER,RatePlanPeriodIndex INTEGER,primary key (RatePlanIndex, DaysInWeek, StartTime, HolidayPolicyIndex))";
     public static final String TABLE_SQL_DROP = "drop table rateplanperiod";
     public static final String ORDER_BY_JPQL = " ORDER BY ratePlanPeriod.id.ratePlanIndex ASC, ratePlanPeriod.id.daysInWeek ASC, ratePlanPeriod.id.startTime ASC, ratePlanPeriod.id.holidayPolicyIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY rateplanperiod.RatePlanIndex ASC, rateplanperiod.DaysInWeek ASC, rateplanperiod.StartTime ASC, rateplanperiod.HolidayPolicyIndex ASC";
@@ -116,22 +118,27 @@ public class RatePlanPeriodModelImpl extends BaseModelImpl<RatePlanPeriod> imple
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long RATEPLANINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long DAYSINWEEK_COLUMN_BITMASK = 2L;
+    public static final long RATEPLANINDEX_COLUMN_BITMASK = 2L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long STARTTIME_COLUMN_BITMASK = 4L;
+    public static final long DAYSINWEEK_COLUMN_BITMASK = 4L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long HOLIDAYPOLICYINDEX_COLUMN_BITMASK = 8L;
+    public static final long STARTTIME_COLUMN_BITMASK = 8L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long HOLIDAYPOLICYINDEX_COLUMN_BITMASK = 16L;
 
 
     /**
@@ -167,6 +174,7 @@ public class RatePlanPeriodModelImpl extends BaseModelImpl<RatePlanPeriod> imple
             return null;
         }
         RatePlanPeriod model = new RatePlanPeriodImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setRatePlanIndex(soapModel.getRatePlanIndex());
         model.setDaysInWeek(soapModel.getDaysInWeek());
         model.setStartTime(soapModel.getStartTime());
@@ -341,6 +349,8 @@ public class RatePlanPeriodModelImpl extends BaseModelImpl<RatePlanPeriod> imple
     {
         Map<String, Function<RatePlanPeriod, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<RatePlanPeriod, Object>>();
         Map<String, BiConsumer<RatePlanPeriod, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<RatePlanPeriod, ?>>();
+        attributeGetterFunctions.put("companyId", RatePlanPeriod::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<RatePlanPeriod, Long>) RatePlanPeriod::setCompanyId);
         attributeGetterFunctions.put("ratePlanIndex", RatePlanPeriod::getRatePlanIndex);
         attributeSetterBiConsumers.put("ratePlanIndex", (BiConsumer<RatePlanPeriod, Integer>) RatePlanPeriod::setRatePlanIndex);
         attributeGetterFunctions.put("daysInWeek", RatePlanPeriod::getDaysInWeek);
@@ -393,6 +403,36 @@ public class RatePlanPeriodModelImpl extends BaseModelImpl<RatePlanPeriod> imple
         attributeSetterBiConsumers.put("ratePlanPeriodIndex", (BiConsumer<RatePlanPeriod, Integer>) RatePlanPeriod::setRatePlanPeriodIndex);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -962,6 +1002,7 @@ public class RatePlanPeriodModelImpl extends BaseModelImpl<RatePlanPeriod> imple
     public Object clone()
     {
         RatePlanPeriodImpl ratePlanPeriodImpl = new RatePlanPeriodImpl();
+        ratePlanPeriodImpl.setCompanyId(getCompanyId());
         ratePlanPeriodImpl.setRatePlanIndex(getRatePlanIndex());
         ratePlanPeriodImpl.setDaysInWeek(getDaysInWeek());
         ratePlanPeriodImpl.setStartTime(getStartTime());
@@ -1066,6 +1107,7 @@ public class RatePlanPeriodModelImpl extends BaseModelImpl<RatePlanPeriod> imple
     {
         RatePlanPeriodCacheModel ratePlanPeriodCacheModel = new RatePlanPeriodCacheModel();
         ratePlanPeriodCacheModel.ratePlanPeriodPK = getPrimaryKey();
+        ratePlanPeriodCacheModel.companyId = getCompanyId();
         ratePlanPeriodCacheModel.ratePlanIndex = getRatePlanIndex();
         ratePlanPeriodCacheModel.daysInWeek = getDaysInWeek();
         ratePlanPeriodCacheModel.startTime = getStartTime();
@@ -1176,6 +1218,7 @@ public class RatePlanPeriodModelImpl extends BaseModelImpl<RatePlanPeriod> imple
         private static final Function<InvocationHandler, RatePlanPeriod> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private int _ratePlanIndex;
     private int _daysInWeek;
     private int _startTime;
@@ -1232,6 +1275,7 @@ public class RatePlanPeriodModelImpl extends BaseModelImpl<RatePlanPeriod> imple
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("RatePlanIndex", _ratePlanIndex);
         _columnOriginalValues.put("DaysInWeek", _daysInWeek);
         _columnOriginalValues.put("StartTime", _startTime);
@@ -1301,31 +1345,32 @@ public class RatePlanPeriodModelImpl extends BaseModelImpl<RatePlanPeriod> imple
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("RatePlanIndex", 1L);
-        columnBitmasks.put("DaysInWeek", 2L);
-        columnBitmasks.put("StartTime", 4L);
-        columnBitmasks.put("HolidayPolicyIndex", 8L);
-        columnBitmasks.put("MinuteRatio", 16L);
-        columnBitmasks.put("TimeDeduct", 32L);
-        columnBitmasks.put("TransferRatio", 64L);
-        columnBitmasks.put("TransferDeduct", 128L);
-        columnBitmasks.put("MaxSessLength", 256L);
-        columnBitmasks.put("ZoneRateID", 512L);
-        columnBitmasks.put("UsageSectionCode", 1024L);
-        columnBitmasks.put("CheckForCredit", 2048L);
-        columnBitmasks.put("MinuteRatioQuery", 4096L);
-        columnBitmasks.put("TransferRatioQuery", 8192L);
-        columnBitmasks.put("PolicyIndex", 16384L);
-        columnBitmasks.put("bankDeduction", 32768L);
-        columnBitmasks.put("EndTime", 65536L);
-        columnBitmasks.put("BankstoDeduct", 131072L);
-        columnBitmasks.put("RateDisplayUnit", 262144L);
-        columnBitmasks.put("Rate", 524288L);
-        columnBitmasks.put("RateQuery", 1048576L);
-        columnBitmasks.put("RateSpecifiedAS", 2097152L);
-        columnBitmasks.put("PulseUnit", 4194304L);
-        columnBitmasks.put("EnablePulseRating", 8388608L);
-        columnBitmasks.put("RatePlanPeriodIndex", 16777216L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("RatePlanIndex", 2L);
+        columnBitmasks.put("DaysInWeek", 4L);
+        columnBitmasks.put("StartTime", 8L);
+        columnBitmasks.put("HolidayPolicyIndex", 16L);
+        columnBitmasks.put("MinuteRatio", 32L);
+        columnBitmasks.put("TimeDeduct", 64L);
+        columnBitmasks.put("TransferRatio", 128L);
+        columnBitmasks.put("TransferDeduct", 256L);
+        columnBitmasks.put("MaxSessLength", 512L);
+        columnBitmasks.put("ZoneRateID", 1024L);
+        columnBitmasks.put("UsageSectionCode", 2048L);
+        columnBitmasks.put("CheckForCredit", 4096L);
+        columnBitmasks.put("MinuteRatioQuery", 8192L);
+        columnBitmasks.put("TransferRatioQuery", 16384L);
+        columnBitmasks.put("PolicyIndex", 32768L);
+        columnBitmasks.put("bankDeduction", 65536L);
+        columnBitmasks.put("EndTime", 131072L);
+        columnBitmasks.put("BankstoDeduct", 262144L);
+        columnBitmasks.put("RateDisplayUnit", 524288L);
+        columnBitmasks.put("Rate", 1048576L);
+        columnBitmasks.put("RateQuery", 2097152L);
+        columnBitmasks.put("RateSpecifiedAS", 4194304L);
+        columnBitmasks.put("PulseUnit", 8388608L);
+        columnBitmasks.put("EnablePulseRating", 16777216L);
+        columnBitmasks.put("RatePlanPeriodIndex", 33554432L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

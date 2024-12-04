@@ -40,6 +40,7 @@ public class ZoneRatesWrapper extends BaseModelWrapper<ZoneRates> implements Mod
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("zoneRateID", getZoneRateID());
         attributes.put("numberPrefix", getNumberPrefix());
         attributes.put("connectFee", getConnectFee());
@@ -60,6 +61,11 @@ public class ZoneRatesWrapper extends BaseModelWrapper<ZoneRates> implements Mod
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long zoneRateID = (Long) attributes.get("zoneRateID");
         if (zoneRateID != null)
         {
@@ -149,6 +155,18 @@ public class ZoneRatesWrapper extends BaseModelWrapper<ZoneRates> implements Mod
     public boolean getBlockNumberPrefix()
     {
         return model.getBlockNumberPrefix();
+    }
+
+
+    /**
+     * Returns the company ID of this zone rates.
+     *
+     * @return the company ID of this zone rates
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -337,6 +355,18 @@ public class ZoneRatesWrapper extends BaseModelWrapper<ZoneRates> implements Mod
     public void setBlockNumberPrefix(boolean blockNumberPrefix)
     {
         model.setBlockNumberPrefix(blockNumberPrefix);
+    }
+
+
+    /**
+     * Sets the company ID of this zone rates.
+     *
+     * @param companyId the company ID of this zone rates
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

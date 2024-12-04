@@ -13,6 +13,7 @@ package com.alepo.se.crm.rc.model;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import java.util.Date;
 
@@ -37,7 +38,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface ChargeableEventModel extends BaseModel<ChargeableEvent>
+public interface ChargeableEventModel extends BaseModel<ChargeableEvent>, ShardedModel
 {
 
     /*
@@ -61,6 +62,24 @@ public interface ChargeableEventModel extends BaseModel<ChargeableEvent>
      * @param primaryKey the primary key of this chargeable event
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this chargeable event.
+     *
+     * @return the company ID of this chargeable event
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this chargeable event.
+     *
+     * @param companyId the company ID of this chargeable event
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

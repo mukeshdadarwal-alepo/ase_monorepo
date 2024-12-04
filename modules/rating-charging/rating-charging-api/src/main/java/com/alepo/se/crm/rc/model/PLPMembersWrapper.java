@@ -41,6 +41,7 @@ public class PLPMembersWrapper extends BaseModelWrapper<PLPMembers> implements M
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("subscriptionIndex", getSubscriptionIndex());
         attributes.put("plpMember", getPlpMember());
         attributes.put("plpMemberExpiry", getPlpMemberExpiry());
@@ -52,6 +53,11 @@ public class PLPMembersWrapper extends BaseModelWrapper<PLPMembers> implements M
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long subscriptionIndex = (Long) attributes.get("subscriptionIndex");
         if (subscriptionIndex != null)
         {
@@ -72,6 +78,18 @@ public class PLPMembersWrapper extends BaseModelWrapper<PLPMembers> implements M
         {
             setServiceTransactionIndex(serviceTransactionIndex);
         }
+    }
+
+
+    /**
+     * Returns the company ID of this plp members.
+     *
+     * @return the company ID of this plp members
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -139,6 +157,18 @@ public class PLPMembersWrapper extends BaseModelWrapper<PLPMembers> implements M
     public void persist()
     {
         model.persist();
+    }
+
+
+    /**
+     * Sets the company ID of this plp members.
+     *
+     * @param companyId the company ID of this plp members
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

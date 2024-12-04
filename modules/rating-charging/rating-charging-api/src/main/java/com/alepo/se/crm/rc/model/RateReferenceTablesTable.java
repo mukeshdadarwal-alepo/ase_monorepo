@@ -28,6 +28,7 @@ public class RateReferenceTablesTable extends BaseTable<RateReferenceTablesTable
 {
 
     public static final RateReferenceTablesTable INSTANCE = new RateReferenceTablesTable();
+    public final Column<RateReferenceTablesTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<RateReferenceTablesTable, Long> rateReferenceTableIndex = createColumn("RateReferenceTableIndex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<RateReferenceTablesTable, String> referenceTableName = createColumn("ReferenceTableName", String.class, Types.VARCHAR,

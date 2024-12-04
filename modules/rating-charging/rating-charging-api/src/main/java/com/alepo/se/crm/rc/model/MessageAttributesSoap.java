@@ -32,6 +32,7 @@ public class MessageAttributesSoap implements Serializable
     public static MessageAttributesSoap toSoapModel(MessageAttributes model)
     {
         MessageAttributesSoap soapModel = new MessageAttributesSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setMessageAttributeIndex(model.getMessageAttributeIndex());
         soapModel.setApplicationInterface(model.getApplicationInterface());
         soapModel.setAttributeName(model.getAttributeName());
@@ -101,6 +102,18 @@ public class MessageAttributesSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setMessageAttributeIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -229,6 +242,7 @@ public class MessageAttributesSoap implements Serializable
         _valueInputControl = valueInputControl;
     }
 
+    private long _companyId;
     private long _messageAttributeIndex;
     private String _applicationInterface;
     private String _attributeName;

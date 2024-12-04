@@ -30,6 +30,7 @@ public class SubscriptionsTable extends BaseTable<SubscriptionsTable>
 {
 
     public static final SubscriptionsTable INSTANCE = new SubscriptionsTable();
+    public final Column<SubscriptionsTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<SubscriptionsTable, Long> subscriptionIndex = createColumn("subscriptionIndex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<SubscriptionsTable, String> msisdn = createColumn("msisdn", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);

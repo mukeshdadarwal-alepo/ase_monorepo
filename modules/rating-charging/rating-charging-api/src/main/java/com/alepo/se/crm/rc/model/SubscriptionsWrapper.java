@@ -41,6 +41,7 @@ public class SubscriptionsWrapper extends BaseModelWrapper<Subscriptions> implem
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("subscriptionIndex", getSubscriptionIndex());
         attributes.put("msisdn", getMsisdn());
         attributes.put("imsi", getImsi());
@@ -87,6 +88,11 @@ public class SubscriptionsWrapper extends BaseModelWrapper<Subscriptions> implem
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long subscriptionIndex = (Long) attributes.get("subscriptionIndex");
         if (subscriptionIndex != null)
         {
@@ -294,6 +300,18 @@ public class SubscriptionsWrapper extends BaseModelWrapper<Subscriptions> implem
     public int getBarringStatus()
     {
         return model.getBarringStatus();
+    }
+
+
+    /**
+     * Returns the company ID of this subscriptions.
+     *
+     * @return the company ID of this subscriptions
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -794,6 +812,18 @@ public class SubscriptionsWrapper extends BaseModelWrapper<Subscriptions> implem
     public void setBarringStatus(int barringStatus)
     {
         model.setBarringStatus(barringStatus);
+    }
+
+
+    /**
+     * Sets the company ID of this subscriptions.
+     *
+     * @param companyId the company ID of this subscriptions
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

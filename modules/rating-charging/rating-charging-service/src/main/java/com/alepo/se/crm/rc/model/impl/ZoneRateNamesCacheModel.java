@@ -62,8 +62,10 @@ public class ZoneRateNamesCacheModel implements CacheModel<ZoneRateNames>, Exter
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(11);
-        sb.append("{zoneRateID=");
+        StringBundler sb = new StringBundler(13);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", zoneRateID=");
         sb.append(zoneRateID);
         sb.append(", zoneRateName=");
         sb.append(zoneRateName);
@@ -82,6 +84,7 @@ public class ZoneRateNamesCacheModel implements CacheModel<ZoneRateNames>, Exter
     public ZoneRateNames toEntityModel()
     {
         ZoneRateNamesImpl zoneRateNamesImpl = new ZoneRateNamesImpl();
+        zoneRateNamesImpl.setCompanyId(companyId);
         zoneRateNamesImpl.setZoneRateID(zoneRateID);
         if (zoneRateName == null)
         {
@@ -102,6 +105,7 @@ public class ZoneRateNamesCacheModel implements CacheModel<ZoneRateNames>, Exter
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         zoneRateID = objectInput.readLong();
         zoneRateName = objectInput.readUTF();
         zoneRateDescription = objectInput.readUTF();
@@ -113,6 +117,7 @@ public class ZoneRateNamesCacheModel implements CacheModel<ZoneRateNames>, Exter
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(zoneRateID);
         if (zoneRateName == null)
         {
@@ -134,6 +139,7 @@ public class ZoneRateNamesCacheModel implements CacheModel<ZoneRateNames>, Exter
         objectOutput.writeInt(isRoute);
     }
 
+    public long companyId;
     public long zoneRateID;
     public String zoneRateName;
     public String zoneRateDescription;

@@ -64,8 +64,10 @@ public class SessionsCacheModel implements CacheModel<Sessions>, Externalizable
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(25);
-        sb.append("{sessionId=");
+        StringBundler sb = new StringBundler(27);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", sessionId=");
         sb.append(sessionId);
         sb.append(", originHost=");
         sb.append(originHost);
@@ -98,6 +100,7 @@ public class SessionsCacheModel implements CacheModel<Sessions>, Externalizable
     public Sessions toEntityModel()
     {
         SessionsImpl sessionsImpl = new SessionsImpl();
+        sessionsImpl.setCompanyId(companyId);
         if (sessionId == null)
         {
             sessionsImpl.setSessionId("");
@@ -188,6 +191,7 @@ public class SessionsCacheModel implements CacheModel<Sessions>, Externalizable
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         sessionId = objectInput.readUTF();
         originHost = objectInput.readUTF();
         destinationHost = objectInput.readUTF();
@@ -206,6 +210,7 @@ public class SessionsCacheModel implements CacheModel<Sessions>, Externalizable
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         if (sessionId == null)
         {
             objectOutput.writeUTF("");
@@ -276,6 +281,7 @@ public class SessionsCacheModel implements CacheModel<Sessions>, Externalizable
         }
     }
 
+    public long companyId;
     public String sessionId;
     public String originHost;
     public String destinationHost;

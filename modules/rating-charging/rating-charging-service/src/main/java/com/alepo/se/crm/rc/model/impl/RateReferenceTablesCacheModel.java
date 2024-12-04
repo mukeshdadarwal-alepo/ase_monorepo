@@ -62,8 +62,10 @@ public class RateReferenceTablesCacheModel implements CacheModel<RateReferenceTa
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(7);
-        sb.append("{rateReferenceTableIndex=");
+        StringBundler sb = new StringBundler(9);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", rateReferenceTableIndex=");
         sb.append(rateReferenceTableIndex);
         sb.append(", referenceTableName=");
         sb.append(referenceTableName);
@@ -78,6 +80,7 @@ public class RateReferenceTablesCacheModel implements CacheModel<RateReferenceTa
     public RateReferenceTables toEntityModel()
     {
         RateReferenceTablesImpl rateReferenceTablesImpl = new RateReferenceTablesImpl();
+        rateReferenceTablesImpl.setCompanyId(companyId);
         rateReferenceTablesImpl.setRateReferenceTableIndex(rateReferenceTableIndex);
         if (referenceTableName == null)
         {
@@ -103,6 +106,7 @@ public class RateReferenceTablesCacheModel implements CacheModel<RateReferenceTa
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         rateReferenceTableIndex = objectInput.readLong();
         referenceTableName = objectInput.readUTF();
         description = objectInput.readUTF();
@@ -112,6 +116,7 @@ public class RateReferenceTablesCacheModel implements CacheModel<RateReferenceTa
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(rateReferenceTableIndex);
         if (referenceTableName == null)
         {
@@ -131,6 +136,7 @@ public class RateReferenceTablesCacheModel implements CacheModel<RateReferenceTa
         }
     }
 
+    public long companyId;
     public long rateReferenceTableIndex;
     public String referenceTableName;
     public String description;

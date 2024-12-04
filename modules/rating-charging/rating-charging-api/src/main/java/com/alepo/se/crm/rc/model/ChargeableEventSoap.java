@@ -33,6 +33,7 @@ public class ChargeableEventSoap implements Serializable
     public static ChargeableEventSoap toSoapModel(ChargeableEvent model)
     {
         ChargeableEventSoap soapModel = new ChargeableEventSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setChargeableEventIndex(model.getChargeableEventIndex());
         soapModel.setEventName(model.getEventName());
         soapModel.setApplicationInterface(model.getApplicationInterface());
@@ -116,6 +117,18 @@ public class ChargeableEventSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setChargeableEventIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -412,6 +425,7 @@ public class ChargeableEventSoap implements Serializable
         _lastUpdatedBy = lastUpdatedBy;
     }
 
+    private long _companyId;
     private long _chargeableEventIndex;
     private String _eventName;
     private int _applicationInterface;

@@ -70,7 +70,7 @@ public class RatePlanModelImpl extends BaseModelImpl<RatePlan> implements RatePl
      * model instance should use the <code>RatePlan</code> interface instead.
      */
     public static final String TABLE_NAME = "rateplan";
-    public static final Object[][] TABLE_COLUMNS = {{"RatePlanIndex", Types.BIGINT}, {"Name", Types.VARCHAR},
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"RatePlanIndex", Types.BIGINT}, {"Name", Types.VARCHAR},
             {"RatingGroupIdentifier", Types.INTEGER}, {"ServiceIdentifier", Types.INTEGER}, {"ServiceUnitType", Types.VARCHAR},
             {"Quota", Types.DOUBLE}, {"QuotaUnit", Types.INTEGER}, {"QuotaThreshold", Types.DOUBLE}, {"QuotaThresholdUnit", Types.INTEGER},
             {"RatingMethod", Types.INTEGER}, {"IsActive", Types.INTEGER}, {"Balanceexpiryaction", Types.INTEGER},
@@ -81,6 +81,7 @@ public class RatePlanModelImpl extends BaseModelImpl<RatePlan> implements RatePl
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("RatePlanIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("Name", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("RatingGroupIdentifier", Types.INTEGER);
@@ -107,7 +108,7 @@ public class RatePlanModelImpl extends BaseModelImpl<RatePlan> implements RatePl
         TABLE_COLUMNS_MAP.put("VolumeQuota", Types.INTEGER);
         TABLE_COLUMNS_MAP.put("IsPcrf", Types.INTEGER);
     }
-    public static final String TABLE_SQL_CREATE = "create table rateplan (RatePlanIndex LONG not null primary key,Name VARCHAR(75) null,RatingGroupIdentifier INTEGER,ServiceIdentifier INTEGER,ServiceUnitType VARCHAR(75) null,Quota DOUBLE,QuotaUnit INTEGER,QuotaThreshold DOUBLE,QuotaThresholdUnit INTEGER,RatingMethod INTEGER,IsActive INTEGER,Balanceexpiryaction INTEGER,RedirectAddressType INTEGER,RedirectAddress VARCHAR(75) null,RestrictionFilterRule VARCHAR(75) null,RestrictionFilterID VARCHAR(75) null,Description VARCHAR(75) null,AffiliateIndex INTEGER,ChargeChild BOOLEAN,ChargeParent BOOLEAN,TimeQuota INTEGER,TimeQuotaThreshold INTEGER,VolumeQuotaThreshold INTEGER,VolumeQuota INTEGER,IsPcrf INTEGER)";
+    public static final String TABLE_SQL_CREATE = "create table rateplan (companyId LONG,RatePlanIndex LONG not null primary key,Name VARCHAR(75) null,RatingGroupIdentifier INTEGER,ServiceIdentifier INTEGER,ServiceUnitType VARCHAR(75) null,Quota DOUBLE,QuotaUnit INTEGER,QuotaThreshold DOUBLE,QuotaThresholdUnit INTEGER,RatingMethod INTEGER,IsActive INTEGER,Balanceexpiryaction INTEGER,RedirectAddressType INTEGER,RedirectAddress VARCHAR(75) null,RestrictionFilterRule VARCHAR(75) null,RestrictionFilterID VARCHAR(75) null,Description VARCHAR(75) null,AffiliateIndex INTEGER,ChargeChild BOOLEAN,ChargeParent BOOLEAN,TimeQuota INTEGER,TimeQuotaThreshold INTEGER,VolumeQuotaThreshold INTEGER,VolumeQuota INTEGER,IsPcrf INTEGER)";
     public static final String TABLE_SQL_DROP = "drop table rateplan";
     public static final String ORDER_BY_JPQL = " ORDER BY ratePlan.ratePlanIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY rateplan.RatePlanIndex ASC";
@@ -118,17 +119,22 @@ public class RatePlanModelImpl extends BaseModelImpl<RatePlan> implements RatePl
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long RATINGGROUPIDENTIFIER_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long SERVICEIDENTIFIER_COLUMN_BITMASK = 2L;
+    public static final long RATINGGROUPIDENTIFIER_COLUMN_BITMASK = 2L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long RATEPLANINDEX_COLUMN_BITMASK = 4L;
+    public static final long SERVICEIDENTIFIER_COLUMN_BITMASK = 4L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long RATEPLANINDEX_COLUMN_BITMASK = 8L;
 
 
     /**
@@ -164,6 +170,7 @@ public class RatePlanModelImpl extends BaseModelImpl<RatePlan> implements RatePl
             return null;
         }
         RatePlan model = new RatePlanImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setRatePlanIndex(soapModel.getRatePlanIndex());
         model.setName(soapModel.getName());
         model.setRatingGroupIdentifier(soapModel.getRatingGroupIdentifier());
@@ -335,6 +342,8 @@ public class RatePlanModelImpl extends BaseModelImpl<RatePlan> implements RatePl
     {
         Map<String, Function<RatePlan, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<RatePlan, Object>>();
         Map<String, BiConsumer<RatePlan, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<RatePlan, ?>>();
+        attributeGetterFunctions.put("companyId", RatePlan::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<RatePlan, Long>) RatePlan::setCompanyId);
         attributeGetterFunctions.put("ratePlanIndex", RatePlan::getRatePlanIndex);
         attributeSetterBiConsumers.put("ratePlanIndex", (BiConsumer<RatePlan, Long>) RatePlan::setRatePlanIndex);
         attributeGetterFunctions.put("name", RatePlan::getName);
@@ -387,6 +396,36 @@ public class RatePlanModelImpl extends BaseModelImpl<RatePlan> implements RatePl
         attributeSetterBiConsumers.put("isPcrf", (BiConsumer<RatePlan, Integer>) RatePlan::setIsPcrf);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -969,7 +1008,7 @@ public class RatePlanModelImpl extends BaseModelImpl<RatePlan> implements RatePl
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, RatePlan.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), RatePlan.class.getName(), getPrimaryKey());
     }
 
 
@@ -997,6 +1036,7 @@ public class RatePlanModelImpl extends BaseModelImpl<RatePlan> implements RatePl
     public Object clone()
     {
         RatePlanImpl ratePlanImpl = new RatePlanImpl();
+        ratePlanImpl.setCompanyId(getCompanyId());
         ratePlanImpl.setRatePlanIndex(getRatePlanIndex());
         ratePlanImpl.setName(getName());
         ratePlanImpl.setRatingGroupIdentifier(getRatingGroupIdentifier());
@@ -1111,6 +1151,7 @@ public class RatePlanModelImpl extends BaseModelImpl<RatePlan> implements RatePl
     public CacheModel<RatePlan> toCacheModel()
     {
         RatePlanCacheModel ratePlanCacheModel = new RatePlanCacheModel();
+        ratePlanCacheModel.companyId = getCompanyId();
         ratePlanCacheModel.ratePlanIndex = getRatePlanIndex();
         ratePlanCacheModel.name = getName();
         String name = ratePlanCacheModel.name;
@@ -1234,6 +1275,7 @@ public class RatePlanModelImpl extends BaseModelImpl<RatePlan> implements RatePl
         private static final Function<InvocationHandler, RatePlan> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _ratePlanIndex;
     private String _name;
     private Integer _ratingGroupIdentifier;
@@ -1290,6 +1332,7 @@ public class RatePlanModelImpl extends BaseModelImpl<RatePlan> implements RatePl
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("RatePlanIndex", _ratePlanIndex);
         _columnOriginalValues.put("Name", _name);
         _columnOriginalValues.put("RatingGroupIdentifier", _ratingGroupIdentifier);
@@ -1360,31 +1403,32 @@ public class RatePlanModelImpl extends BaseModelImpl<RatePlan> implements RatePl
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("RatePlanIndex", 1L);
-        columnBitmasks.put("Name", 2L);
-        columnBitmasks.put("RatingGroupIdentifier", 4L);
-        columnBitmasks.put("ServiceIdentifier", 8L);
-        columnBitmasks.put("ServiceUnitType", 16L);
-        columnBitmasks.put("Quota", 32L);
-        columnBitmasks.put("QuotaUnit", 64L);
-        columnBitmasks.put("QuotaThreshold", 128L);
-        columnBitmasks.put("QuotaThresholdUnit", 256L);
-        columnBitmasks.put("RatingMethod", 512L);
-        columnBitmasks.put("IsActive", 1024L);
-        columnBitmasks.put("Balanceexpiryaction", 2048L);
-        columnBitmasks.put("RedirectAddressType", 4096L);
-        columnBitmasks.put("RedirectAddress", 8192L);
-        columnBitmasks.put("RestrictionFilterRule", 16384L);
-        columnBitmasks.put("RestrictionFilterID", 32768L);
-        columnBitmasks.put("Description", 65536L);
-        columnBitmasks.put("AffiliateIndex", 131072L);
-        columnBitmasks.put("ChargeChild", 262144L);
-        columnBitmasks.put("ChargeParent", 524288L);
-        columnBitmasks.put("TimeQuota", 1048576L);
-        columnBitmasks.put("TimeQuotaThreshold", 2097152L);
-        columnBitmasks.put("VolumeQuotaThreshold", 4194304L);
-        columnBitmasks.put("VolumeQuota", 8388608L);
-        columnBitmasks.put("IsPcrf", 16777216L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("RatePlanIndex", 2L);
+        columnBitmasks.put("Name", 4L);
+        columnBitmasks.put("RatingGroupIdentifier", 8L);
+        columnBitmasks.put("ServiceIdentifier", 16L);
+        columnBitmasks.put("ServiceUnitType", 32L);
+        columnBitmasks.put("Quota", 64L);
+        columnBitmasks.put("QuotaUnit", 128L);
+        columnBitmasks.put("QuotaThreshold", 256L);
+        columnBitmasks.put("QuotaThresholdUnit", 512L);
+        columnBitmasks.put("RatingMethod", 1024L);
+        columnBitmasks.put("IsActive", 2048L);
+        columnBitmasks.put("Balanceexpiryaction", 4096L);
+        columnBitmasks.put("RedirectAddressType", 8192L);
+        columnBitmasks.put("RedirectAddress", 16384L);
+        columnBitmasks.put("RestrictionFilterRule", 32768L);
+        columnBitmasks.put("RestrictionFilterID", 65536L);
+        columnBitmasks.put("Description", 131072L);
+        columnBitmasks.put("AffiliateIndex", 262144L);
+        columnBitmasks.put("ChargeChild", 524288L);
+        columnBitmasks.put("ChargeParent", 1048576L);
+        columnBitmasks.put("TimeQuota", 2097152L);
+        columnBitmasks.put("TimeQuotaThreshold", 4194304L);
+        columnBitmasks.put("VolumeQuotaThreshold", 8388608L);
+        columnBitmasks.put("VolumeQuota", 16777216L);
+        columnBitmasks.put("IsPcrf", 33554432L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

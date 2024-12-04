@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -71,12 +72,14 @@ public class MessageAttributesModelImpl extends BaseModelImpl<MessageAttributes>
      * instead.
      */
     public static final String TABLE_NAME = "messageattributes";
-    public static final Object[][] TABLE_COLUMNS = {{"messageAttributeIndex", Types.BIGINT}, {"applicationInterface", Types.VARCHAR},
-            {"attributeName", Types.VARCHAR}, {"attributeCode", Types.VARCHAR}, {"attributeType", Types.VARCHAR}, {"vendorId", Types.VARCHAR},
-            {"parentAttributeId", Types.BIGINT}, {"isParent", Types.BOOLEAN}, {"formId", Types.INTEGER}, {"valueInputControl", Types.INTEGER}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"messageAttributeIndex", Types.BIGINT},
+            {"applicationInterface", Types.VARCHAR}, {"attributeName", Types.VARCHAR}, {"attributeCode", Types.VARCHAR},
+            {"attributeType", Types.VARCHAR}, {"vendorId", Types.VARCHAR}, {"parentAttributeId", Types.BIGINT}, {"isParent", Types.BOOLEAN},
+            {"formId", Types.INTEGER}, {"valueInputControl", Types.INTEGER}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("messageAttributeIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("applicationInterface", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("attributeName", Types.VARCHAR);
@@ -88,7 +91,7 @@ public class MessageAttributesModelImpl extends BaseModelImpl<MessageAttributes>
         TABLE_COLUMNS_MAP.put("formId", Types.INTEGER);
         TABLE_COLUMNS_MAP.put("valueInputControl", Types.INTEGER);
     }
-    public static final String TABLE_SQL_CREATE = "create table messageattributes (messageAttributeIndex LONG not null primary key,applicationInterface VARCHAR(75) null,attributeName VARCHAR(75) null,attributeCode VARCHAR(75) null,attributeType VARCHAR(75) null,vendorId VARCHAR(75) null,parentAttributeId LONG,isParent BOOLEAN,formId INTEGER,valueInputControl INTEGER)";
+    public static final String TABLE_SQL_CREATE = "create table messageattributes (companyId LONG,messageAttributeIndex LONG not null primary key,applicationInterface VARCHAR(75) null,attributeName VARCHAR(75) null,attributeCode VARCHAR(75) null,attributeType VARCHAR(75) null,vendorId VARCHAR(75) null,parentAttributeId LONG,isParent BOOLEAN,formId INTEGER,valueInputControl INTEGER)";
     public static final String TABLE_SQL_DROP = "drop table messageattributes";
     public static final String ORDER_BY_JPQL = " ORDER BY messageAttributes.messageAttributeIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY messageattributes.messageAttributeIndex ASC";
@@ -99,7 +102,12 @@ public class MessageAttributesModelImpl extends BaseModelImpl<MessageAttributes>
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long MESSAGEATTRIBUTEINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long MESSAGEATTRIBUTEINDEX_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -135,6 +143,7 @@ public class MessageAttributesModelImpl extends BaseModelImpl<MessageAttributes>
             return null;
         }
         MessageAttributes model = new MessageAttributesImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setMessageAttributeIndex(soapModel.getMessageAttributeIndex());
         model.setApplicationInterface(soapModel.getApplicationInterface());
         model.setAttributeName(soapModel.getAttributeName());
@@ -291,6 +300,8 @@ public class MessageAttributesModelImpl extends BaseModelImpl<MessageAttributes>
     {
         Map<String, Function<MessageAttributes, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<MessageAttributes, Object>>();
         Map<String, BiConsumer<MessageAttributes, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<MessageAttributes, ?>>();
+        attributeGetterFunctions.put("companyId", MessageAttributes::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<MessageAttributes, Long>) MessageAttributes::setCompanyId);
         attributeGetterFunctions.put("messageAttributeIndex", MessageAttributes::getMessageAttributeIndex);
         attributeSetterBiConsumers.put("messageAttributeIndex", (BiConsumer<MessageAttributes, Long>) MessageAttributes::setMessageAttributeIndex);
         attributeGetterFunctions.put("applicationInterface", MessageAttributes::getApplicationInterface);
@@ -313,6 +324,36 @@ public class MessageAttributesModelImpl extends BaseModelImpl<MessageAttributes>
         attributeSetterBiConsumers.put("valueInputControl", (BiConsumer<MessageAttributes, Integer>) MessageAttributes::setValueInputControl);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -573,7 +614,7 @@ public class MessageAttributesModelImpl extends BaseModelImpl<MessageAttributes>
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, MessageAttributes.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), MessageAttributes.class.getName(), getPrimaryKey());
     }
 
 
@@ -601,6 +642,7 @@ public class MessageAttributesModelImpl extends BaseModelImpl<MessageAttributes>
     public Object clone()
     {
         MessageAttributesImpl messageAttributesImpl = new MessageAttributesImpl();
+        messageAttributesImpl.setCompanyId(getCompanyId());
         messageAttributesImpl.setMessageAttributeIndex(getMessageAttributeIndex());
         messageAttributesImpl.setApplicationInterface(getApplicationInterface());
         messageAttributesImpl.setAttributeName(getAttributeName());
@@ -700,6 +742,7 @@ public class MessageAttributesModelImpl extends BaseModelImpl<MessageAttributes>
     public CacheModel<MessageAttributes> toCacheModel()
     {
         MessageAttributesCacheModel messageAttributesCacheModel = new MessageAttributesCacheModel();
+        messageAttributesCacheModel.companyId = getCompanyId();
         messageAttributesCacheModel.messageAttributeIndex = getMessageAttributeIndex();
         messageAttributesCacheModel.applicationInterface = getApplicationInterface();
         String applicationInterface = messageAttributesCacheModel.applicationInterface;
@@ -791,6 +834,7 @@ public class MessageAttributesModelImpl extends BaseModelImpl<MessageAttributes>
         private static final Function<InvocationHandler, MessageAttributes> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _messageAttributeIndex;
     private String _applicationInterface;
     private String _attributeName;
@@ -831,6 +875,7 @@ public class MessageAttributesModelImpl extends BaseModelImpl<MessageAttributes>
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("messageAttributeIndex", _messageAttributeIndex);
         _columnOriginalValues.put("applicationInterface", _applicationInterface);
         _columnOriginalValues.put("attributeName", _attributeName);
@@ -855,16 +900,17 @@ public class MessageAttributesModelImpl extends BaseModelImpl<MessageAttributes>
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("messageAttributeIndex", 1L);
-        columnBitmasks.put("applicationInterface", 2L);
-        columnBitmasks.put("attributeName", 4L);
-        columnBitmasks.put("attributeCode", 8L);
-        columnBitmasks.put("attributeType", 16L);
-        columnBitmasks.put("vendorId", 32L);
-        columnBitmasks.put("parentAttributeId", 64L);
-        columnBitmasks.put("isParent", 128L);
-        columnBitmasks.put("formId", 256L);
-        columnBitmasks.put("valueInputControl", 512L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("messageAttributeIndex", 2L);
+        columnBitmasks.put("applicationInterface", 4L);
+        columnBitmasks.put("attributeName", 8L);
+        columnBitmasks.put("attributeCode", 16L);
+        columnBitmasks.put("attributeType", 32L);
+        columnBitmasks.put("vendorId", 64L);
+        columnBitmasks.put("parentAttributeId", 128L);
+        columnBitmasks.put("isParent", 256L);
+        columnBitmasks.put("formId", 512L);
+        columnBitmasks.put("valueInputControl", 1024L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

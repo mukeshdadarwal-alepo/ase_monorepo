@@ -35,6 +35,7 @@ public class PLPMembersSoap implements Serializable
     public static PLPMembersSoap toSoapModel(PLPMembers model)
     {
         PLPMembersSoap soapModel = new PLPMembersSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setSubscriptionIndex(model.getSubscriptionIndex());
         soapModel.setPlpMember(model.getPlpMember());
         soapModel.setPlpMemberExpiry(model.getPlpMemberExpiry());
@@ -102,6 +103,18 @@ public class PLPMembersSoap implements Serializable
     }
 
 
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
+    }
+
+
     public long getSubscriptionIndex()
     {
         return _subscriptionIndex;
@@ -149,6 +162,7 @@ public class PLPMembersSoap implements Serializable
         _serviceTransactionIndex = serviceTransactionIndex;
     }
 
+    private long _companyId;
     private long _subscriptionIndex;
     private String _plpMember;
     private Date _plpMemberExpiry;

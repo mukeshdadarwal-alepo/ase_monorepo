@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -71,16 +72,17 @@ public class RateReferenceTablesModelImpl extends BaseModelImpl<RateReferenceTab
      * interface instead.
      */
     public static final String TABLE_NAME = "ratereferencetables";
-    public static final Object[][] TABLE_COLUMNS = {{"RateReferenceTableIndex", Types.BIGINT}, {"ReferenceTableName", Types.VARCHAR},
-            {"Description", Types.VARCHAR}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"RateReferenceTableIndex", Types.BIGINT},
+            {"ReferenceTableName", Types.VARCHAR}, {"Description", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("RateReferenceTableIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("ReferenceTableName", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("Description", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table ratereferencetables (RateReferenceTableIndex LONG not null primary key,ReferenceTableName VARCHAR(75) null,Description VARCHAR(75) null)";
+    public static final String TABLE_SQL_CREATE = "create table ratereferencetables (companyId LONG,RateReferenceTableIndex LONG not null primary key,ReferenceTableName VARCHAR(75) null,Description VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table ratereferencetables";
     public static final String ORDER_BY_JPQL = " ORDER BY rateReferenceTables.rateReferenceTableIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY ratereferencetables.RateReferenceTableIndex ASC";
@@ -91,7 +93,12 @@ public class RateReferenceTablesModelImpl extends BaseModelImpl<RateReferenceTab
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long RATEREFERENCETABLEINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long RATEREFERENCETABLEINDEX_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -127,6 +134,7 @@ public class RateReferenceTablesModelImpl extends BaseModelImpl<RateReferenceTab
             return null;
         }
         RateReferenceTables model = new RateReferenceTablesImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setRateReferenceTableIndex(soapModel.getRateReferenceTableIndex());
         model.setReferenceTableName(soapModel.getReferenceTableName());
         model.setDescription(soapModel.getDescription());
@@ -276,6 +284,8 @@ public class RateReferenceTablesModelImpl extends BaseModelImpl<RateReferenceTab
     {
         Map<String, Function<RateReferenceTables, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<RateReferenceTables, Object>>();
         Map<String, BiConsumer<RateReferenceTables, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<RateReferenceTables, ?>>();
+        attributeGetterFunctions.put("companyId", RateReferenceTables::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<RateReferenceTables, Long>) RateReferenceTables::setCompanyId);
         attributeGetterFunctions.put("rateReferenceTableIndex", RateReferenceTables::getRateReferenceTableIndex);
         attributeSetterBiConsumers.put("rateReferenceTableIndex",
                 (BiConsumer<RateReferenceTables, Long>) RateReferenceTables::setRateReferenceTableIndex);
@@ -285,6 +295,36 @@ public class RateReferenceTablesModelImpl extends BaseModelImpl<RateReferenceTab
         attributeSetterBiConsumers.put("description", (BiConsumer<RateReferenceTables, String>) RateReferenceTables::setDescription);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -383,7 +423,7 @@ public class RateReferenceTablesModelImpl extends BaseModelImpl<RateReferenceTab
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, RateReferenceTables.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), RateReferenceTables.class.getName(), getPrimaryKey());
     }
 
 
@@ -411,6 +451,7 @@ public class RateReferenceTablesModelImpl extends BaseModelImpl<RateReferenceTab
     public Object clone()
     {
         RateReferenceTablesImpl rateReferenceTablesImpl = new RateReferenceTablesImpl();
+        rateReferenceTablesImpl.setCompanyId(getCompanyId());
         rateReferenceTablesImpl.setRateReferenceTableIndex(getRateReferenceTableIndex());
         rateReferenceTablesImpl.setReferenceTableName(getReferenceTableName());
         rateReferenceTablesImpl.setDescription(getDescription());
@@ -503,6 +544,7 @@ public class RateReferenceTablesModelImpl extends BaseModelImpl<RateReferenceTab
     public CacheModel<RateReferenceTables> toCacheModel()
     {
         RateReferenceTablesCacheModel rateReferenceTablesCacheModel = new RateReferenceTablesCacheModel();
+        rateReferenceTablesCacheModel.companyId = getCompanyId();
         rateReferenceTablesCacheModel.rateReferenceTableIndex = getRateReferenceTableIndex();
         rateReferenceTablesCacheModel.referenceTableName = getReferenceTableName();
         String referenceTableName = rateReferenceTablesCacheModel.referenceTableName;
@@ -572,6 +614,7 @@ public class RateReferenceTablesModelImpl extends BaseModelImpl<RateReferenceTab
         private static final Function<InvocationHandler, RateReferenceTables> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _rateReferenceTableIndex;
     private String _referenceTableName;
     private String _description;
@@ -606,6 +649,7 @@ public class RateReferenceTablesModelImpl extends BaseModelImpl<RateReferenceTab
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("RateReferenceTableIndex", _rateReferenceTableIndex);
         _columnOriginalValues.put("ReferenceTableName", _referenceTableName);
         _columnOriginalValues.put("Description", _description);
@@ -632,9 +676,10 @@ public class RateReferenceTablesModelImpl extends BaseModelImpl<RateReferenceTab
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("RateReferenceTableIndex", 1L);
-        columnBitmasks.put("ReferenceTableName", 2L);
-        columnBitmasks.put("Description", 4L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("RateReferenceTableIndex", 2L);
+        columnBitmasks.put("ReferenceTableName", 4L);
+        columnBitmasks.put("Description", 8L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

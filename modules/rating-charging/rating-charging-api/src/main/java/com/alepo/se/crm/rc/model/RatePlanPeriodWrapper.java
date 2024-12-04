@@ -40,6 +40,7 @@ public class RatePlanPeriodWrapper extends BaseModelWrapper<RatePlanPeriod> impl
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("ratePlanIndex", getRatePlanIndex());
         attributes.put("daysInWeek", getDaysInWeek());
         attributes.put("startTime", getStartTime());
@@ -72,6 +73,11 @@ public class RatePlanPeriodWrapper extends BaseModelWrapper<RatePlanPeriod> impl
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Integer ratePlanIndex = (Integer) attributes.get("ratePlanIndex");
         if (ratePlanIndex != null)
         {
@@ -233,6 +239,18 @@ public class RatePlanPeriodWrapper extends BaseModelWrapper<RatePlanPeriod> impl
     public boolean getCheckForCredit()
     {
         return model.getCheckForCredit();
+    }
+
+
+    /**
+     * Returns the company ID of this rate plan period.
+     *
+     * @return the company ID of this rate plan period
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -565,6 +583,18 @@ public class RatePlanPeriodWrapper extends BaseModelWrapper<RatePlanPeriod> impl
     public void setCheckForCredit(boolean checkForCredit)
     {
         model.setCheckForCredit(checkForCredit);
+    }
+
+
+    /**
+     * Sets the company ID of this rate plan period.
+     *
+     * @param companyId the company ID of this rate plan period
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

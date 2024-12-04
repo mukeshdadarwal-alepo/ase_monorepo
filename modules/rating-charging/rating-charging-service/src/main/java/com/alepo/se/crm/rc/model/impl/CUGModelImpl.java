@@ -21,6 +21,7 @@ import com.liferay.portal.kernel.json.JSON;
 import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -65,18 +66,19 @@ public class CUGModelImpl extends BaseModelImpl<CUG> implements CUGModel
      * instance should use the <code>CUG</code> interface instead.
      */
     public static final String TABLE_NAME = "cug";
-    public static final Object[][] TABLE_COLUMNS = {{"CugIndex", Types.BIGINT}, {"CugId", Types.VARCHAR}, {"RatingIdentifier", Types.VARCHAR},
-            {"BillingGroupId", Types.INTEGER}, {"CugDescription", Types.VARCHAR}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"CugIndex", Types.BIGINT}, {"CugId", Types.VARCHAR},
+            {"RatingIdentifier", Types.VARCHAR}, {"BillingGroupId", Types.INTEGER}, {"CugDescription", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("CugIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("CugId", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("RatingIdentifier", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("BillingGroupId", Types.INTEGER);
         TABLE_COLUMNS_MAP.put("CugDescription", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table cug (CugIndex LONG,CugId VARCHAR(75) not null primary key,RatingIdentifier VARCHAR(75) null,BillingGroupId INTEGER,CugDescription VARCHAR(75) null)";
+    public static final String TABLE_SQL_CREATE = "create table cug (companyId LONG,CugIndex LONG,CugId VARCHAR(75) not null primary key,RatingIdentifier VARCHAR(75) null,BillingGroupId INTEGER,CugDescription VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table cug";
     public static final String ORDER_BY_JPQL = " ORDER BY cug.cugId ASC";
     public static final String ORDER_BY_SQL = " ORDER BY cug.CugId ASC";
@@ -87,7 +89,12 @@ public class CUGModelImpl extends BaseModelImpl<CUG> implements CUGModel
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long CUGID_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long CUGID_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -123,6 +130,7 @@ public class CUGModelImpl extends BaseModelImpl<CUG> implements CUGModel
             return null;
         }
         CUG model = new CUGImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setCugIndex(soapModel.getCugIndex());
         model.setCugId(soapModel.getCugId());
         model.setRatingIdentifier(soapModel.getRatingIdentifier());
@@ -274,6 +282,8 @@ public class CUGModelImpl extends BaseModelImpl<CUG> implements CUGModel
     {
         Map<String, Function<CUG, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<CUG, Object>>();
         Map<String, BiConsumer<CUG, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<CUG, ?>>();
+        attributeGetterFunctions.put("companyId", CUG::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<CUG, Long>) CUG::setCompanyId);
         attributeGetterFunctions.put("cugIndex", CUG::getCugIndex);
         attributeSetterBiConsumers.put("cugIndex", (BiConsumer<CUG, Long>) CUG::setCugIndex);
         attributeGetterFunctions.put("cugId", CUG::getCugId);
@@ -286,6 +296,36 @@ public class CUGModelImpl extends BaseModelImpl<CUG> implements CUGModel
         attributeSetterBiConsumers.put("cugDescription", (BiConsumer<CUG, String>) CUG::setCugDescription);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -442,6 +482,7 @@ public class CUGModelImpl extends BaseModelImpl<CUG> implements CUGModel
     public Object clone()
     {
         CUGImpl cugImpl = new CUGImpl();
+        cugImpl.setCompanyId(getCompanyId());
         cugImpl.setCugIndex(getCugIndex());
         cugImpl.setCugId(getCugId());
         cugImpl.setRatingIdentifier(getRatingIdentifier());
@@ -525,6 +566,7 @@ public class CUGModelImpl extends BaseModelImpl<CUG> implements CUGModel
     public CacheModel<CUG> toCacheModel()
     {
         CUGCacheModel cugCacheModel = new CUGCacheModel();
+        cugCacheModel.companyId = getCompanyId();
         cugCacheModel.cugIndex = getCugIndex();
         cugCacheModel.cugId = getCugId();
         String cugId = cugCacheModel.cugId;
@@ -605,6 +647,7 @@ public class CUGModelImpl extends BaseModelImpl<CUG> implements CUGModel
         private static final Function<InvocationHandler, CUG> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _cugIndex;
     private String _cugId;
     private String _ratingIdentifier;
@@ -641,6 +684,7 @@ public class CUGModelImpl extends BaseModelImpl<CUG> implements CUGModel
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("CugIndex", _cugIndex);
         _columnOriginalValues.put("CugId", _cugId);
         _columnOriginalValues.put("RatingIdentifier", _ratingIdentifier);
@@ -671,11 +715,12 @@ public class CUGModelImpl extends BaseModelImpl<CUG> implements CUGModel
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("CugIndex", 1L);
-        columnBitmasks.put("CugId", 2L);
-        columnBitmasks.put("RatingIdentifier", 4L);
-        columnBitmasks.put("BillingGroupId", 8L);
-        columnBitmasks.put("CugDescription", 16L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("CugIndex", 2L);
+        columnBitmasks.put("CugId", 4L);
+        columnBitmasks.put("RatingIdentifier", 8L);
+        columnBitmasks.put("BillingGroupId", 16L);
+        columnBitmasks.put("CugDescription", 32L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

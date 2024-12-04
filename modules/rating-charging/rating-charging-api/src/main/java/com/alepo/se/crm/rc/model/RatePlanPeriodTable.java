@@ -28,6 +28,7 @@ public class RatePlanPeriodTable extends BaseTable<RatePlanPeriodTable>
 {
 
     public static final RatePlanPeriodTable INSTANCE = new RatePlanPeriodTable();
+    public final Column<RatePlanPeriodTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<RatePlanPeriodTable, Integer> ratePlanIndex = createColumn("RatePlanIndex", Integer.class, Types.INTEGER,
             Column.FLAG_PRIMARY);
     public final Column<RatePlanPeriodTable, Integer> daysInWeek = createColumn("DaysInWeek", Integer.class, Types.INTEGER, Column.FLAG_PRIMARY);

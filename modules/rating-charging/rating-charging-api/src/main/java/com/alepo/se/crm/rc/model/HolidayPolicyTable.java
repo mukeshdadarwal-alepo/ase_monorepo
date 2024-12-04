@@ -28,6 +28,7 @@ public class HolidayPolicyTable extends BaseTable<HolidayPolicyTable>
 {
 
     public static final HolidayPolicyTable INSTANCE = new HolidayPolicyTable();
+    public final Column<HolidayPolicyTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<HolidayPolicyTable, Long> holidayPolicyIndex = createColumn("HolidayPolicyIndex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<HolidayPolicyTable, String> holidayPolicyName = createColumn("HolidayPolicyName", String.class, Types.VARCHAR,

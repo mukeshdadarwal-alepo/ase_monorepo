@@ -22,6 +22,7 @@ import com.liferay.portal.kernel.json.JSON;
 import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -67,13 +68,14 @@ public class ZoneRatesModelImpl extends BaseModelImpl<ZoneRates> implements Zone
      * model instance should use the <code>ZoneRates</code> interface instead.
      */
     public static final String TABLE_NAME = "zonerates";
-    public static final Object[][] TABLE_COLUMNS = {{"ZoneRateID", Types.BIGINT}, {"NumberPrefix", Types.VARCHAR}, {"ConnectFee", Types.FLOAT},
-            {"FirstUnitSec", Types.INTEGER}, {"NextUnitSec", Types.INTEGER}, {"PerMinFeeFirstUnit", Types.FLOAT}, {"PerMinFeeNextUnit", Types.FLOAT},
-            {"CountryCode", Types.VARCHAR}, {"Area", Types.VARCHAR}, {"RouteHints", Types.VARCHAR}, {"BlockNumberPrefix", Types.BOOLEAN},
-            {"TimeBillingMetaGroupIndex", Types.INTEGER}, {"DestinationBanks", Types.VARCHAR}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"ZoneRateID", Types.BIGINT}, {"NumberPrefix", Types.VARCHAR},
+            {"ConnectFee", Types.FLOAT}, {"FirstUnitSec", Types.INTEGER}, {"NextUnitSec", Types.INTEGER}, {"PerMinFeeFirstUnit", Types.FLOAT},
+            {"PerMinFeeNextUnit", Types.FLOAT}, {"CountryCode", Types.VARCHAR}, {"Area", Types.VARCHAR}, {"RouteHints", Types.VARCHAR},
+            {"BlockNumberPrefix", Types.BOOLEAN}, {"TimeBillingMetaGroupIndex", Types.INTEGER}, {"DestinationBanks", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("ZoneRateID", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("NumberPrefix", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("ConnectFee", Types.FLOAT);
@@ -88,7 +90,7 @@ public class ZoneRatesModelImpl extends BaseModelImpl<ZoneRates> implements Zone
         TABLE_COLUMNS_MAP.put("TimeBillingMetaGroupIndex", Types.INTEGER);
         TABLE_COLUMNS_MAP.put("DestinationBanks", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table zonerates (ZoneRateID LONG not null,NumberPrefix VARCHAR(75) not null,ConnectFee DOUBLE,FirstUnitSec INTEGER,NextUnitSec INTEGER,PerMinFeeFirstUnit DOUBLE,PerMinFeeNextUnit DOUBLE,CountryCode VARCHAR(75) null,Area VARCHAR(75) null,RouteHints VARCHAR(75) null,BlockNumberPrefix BOOLEAN,TimeBillingMetaGroupIndex INTEGER,DestinationBanks VARCHAR(75) null,primary key (ZoneRateID, NumberPrefix))";
+    public static final String TABLE_SQL_CREATE = "create table zonerates (companyId LONG,ZoneRateID LONG not null,NumberPrefix VARCHAR(75) not null,ConnectFee DOUBLE,FirstUnitSec INTEGER,NextUnitSec INTEGER,PerMinFeeFirstUnit DOUBLE,PerMinFeeNextUnit DOUBLE,CountryCode VARCHAR(75) null,Area VARCHAR(75) null,RouteHints VARCHAR(75) null,BlockNumberPrefix BOOLEAN,TimeBillingMetaGroupIndex INTEGER,DestinationBanks VARCHAR(75) null,primary key (ZoneRateID, NumberPrefix))";
     public static final String TABLE_SQL_DROP = "drop table zonerates";
     public static final String ORDER_BY_JPQL = " ORDER BY zoneRates.id.zoneRateID ASC, zoneRates.id.numberPrefix ASC";
     public static final String ORDER_BY_SQL = " ORDER BY zonerates.ZoneRateID ASC, zonerates.NumberPrefix ASC";
@@ -99,12 +101,17 @@ public class ZoneRatesModelImpl extends BaseModelImpl<ZoneRates> implements Zone
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long ZONERATEID_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long NUMBERPREFIX_COLUMN_BITMASK = 2L;
+    public static final long ZONERATEID_COLUMN_BITMASK = 2L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long NUMBERPREFIX_COLUMN_BITMASK = 4L;
 
 
     /**
@@ -140,6 +147,7 @@ public class ZoneRatesModelImpl extends BaseModelImpl<ZoneRates> implements Zone
             return null;
         }
         ZoneRates model = new ZoneRatesImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setZoneRateID(soapModel.getZoneRateID());
         model.setNumberPrefix(soapModel.getNumberPrefix());
         model.setConnectFee(soapModel.getConnectFee());
@@ -300,6 +308,8 @@ public class ZoneRatesModelImpl extends BaseModelImpl<ZoneRates> implements Zone
     {
         Map<String, Function<ZoneRates, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<ZoneRates, Object>>();
         Map<String, BiConsumer<ZoneRates, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<ZoneRates, ?>>();
+        attributeGetterFunctions.put("companyId", ZoneRates::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<ZoneRates, Long>) ZoneRates::setCompanyId);
         attributeGetterFunctions.put("zoneRateID", ZoneRates::getZoneRateID);
         attributeSetterBiConsumers.put("zoneRateID", (BiConsumer<ZoneRates, Long>) ZoneRates::setZoneRateID);
         attributeGetterFunctions.put("numberPrefix", ZoneRates::getNumberPrefix);
@@ -328,6 +338,36 @@ public class ZoneRatesModelImpl extends BaseModelImpl<ZoneRates> implements Zone
         attributeSetterBiConsumers.put("destinationBanks", (BiConsumer<ZoneRates, String>) ZoneRates::setDestinationBanks);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -658,6 +698,7 @@ public class ZoneRatesModelImpl extends BaseModelImpl<ZoneRates> implements Zone
     public Object clone()
     {
         ZoneRatesImpl zoneRatesImpl = new ZoneRatesImpl();
+        zoneRatesImpl.setCompanyId(getCompanyId());
         zoneRatesImpl.setZoneRateID(getZoneRateID());
         zoneRatesImpl.setNumberPrefix(getNumberPrefix());
         zoneRatesImpl.setConnectFee(getConnectFee());
@@ -750,6 +791,7 @@ public class ZoneRatesModelImpl extends BaseModelImpl<ZoneRates> implements Zone
     {
         ZoneRatesCacheModel zoneRatesCacheModel = new ZoneRatesCacheModel();
         zoneRatesCacheModel.zoneRatesPK = getPrimaryKey();
+        zoneRatesCacheModel.companyId = getCompanyId();
         zoneRatesCacheModel.zoneRateID = getZoneRateID();
         zoneRatesCacheModel.numberPrefix = getNumberPrefix();
         String numberPrefix = zoneRatesCacheModel.numberPrefix;
@@ -844,6 +886,7 @@ public class ZoneRatesModelImpl extends BaseModelImpl<ZoneRates> implements Zone
         private static final Function<InvocationHandler, ZoneRates> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _zoneRateID;
     private String _numberPrefix;
     private float _connectFee;
@@ -888,6 +931,7 @@ public class ZoneRatesModelImpl extends BaseModelImpl<ZoneRates> implements Zone
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("ZoneRateID", _zoneRateID);
         _columnOriginalValues.put("NumberPrefix", _numberPrefix);
         _columnOriginalValues.put("ConnectFee", _connectFee);
@@ -934,19 +978,20 @@ public class ZoneRatesModelImpl extends BaseModelImpl<ZoneRates> implements Zone
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("ZoneRateID", 1L);
-        columnBitmasks.put("NumberPrefix", 2L);
-        columnBitmasks.put("ConnectFee", 4L);
-        columnBitmasks.put("FirstUnitSec", 8L);
-        columnBitmasks.put("NextUnitSec", 16L);
-        columnBitmasks.put("PerMinFeeFirstUnit", 32L);
-        columnBitmasks.put("PerMinFeeNextUnit", 64L);
-        columnBitmasks.put("CountryCode", 128L);
-        columnBitmasks.put("Area", 256L);
-        columnBitmasks.put("RouteHints", 512L);
-        columnBitmasks.put("BlockNumberPrefix", 1024L);
-        columnBitmasks.put("TimeBillingMetaGroupIndex", 2048L);
-        columnBitmasks.put("DestinationBanks", 4096L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("ZoneRateID", 2L);
+        columnBitmasks.put("NumberPrefix", 4L);
+        columnBitmasks.put("ConnectFee", 8L);
+        columnBitmasks.put("FirstUnitSec", 16L);
+        columnBitmasks.put("NextUnitSec", 32L);
+        columnBitmasks.put("PerMinFeeFirstUnit", 64L);
+        columnBitmasks.put("PerMinFeeNextUnit", 128L);
+        columnBitmasks.put("CountryCode", 256L);
+        columnBitmasks.put("Area", 512L);
+        columnBitmasks.put("RouteHints", 1024L);
+        columnBitmasks.put("BlockNumberPrefix", 2048L);
+        columnBitmasks.put("TimeBillingMetaGroupIndex", 4096L);
+        columnBitmasks.put("DestinationBanks", 8192L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

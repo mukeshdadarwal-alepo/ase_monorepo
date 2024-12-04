@@ -34,6 +34,7 @@ public class RatePlanPeriodSoap implements Serializable
     public static RatePlanPeriodSoap toSoapModel(RatePlanPeriod model)
     {
         RatePlanPeriodSoap soapModel = new RatePlanPeriodSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setRatePlanIndex(model.getRatePlanIndex());
         soapModel.setDaysInWeek(model.getDaysInWeek());
         soapModel.setStartTime(model.getStartTime());
@@ -121,6 +122,18 @@ public class RatePlanPeriodSoap implements Serializable
         setDaysInWeek(pk.daysInWeek);
         setStartTime(pk.startTime);
         setHolidayPolicyIndex(pk.holidayPolicyIndex);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -429,6 +442,7 @@ public class RatePlanPeriodSoap implements Serializable
         _ratePlanPeriodIndex = ratePlanPeriodIndex;
     }
 
+    private long _companyId;
     private int _ratePlanIndex;
     private int _daysInWeek;
     private int _startTime;

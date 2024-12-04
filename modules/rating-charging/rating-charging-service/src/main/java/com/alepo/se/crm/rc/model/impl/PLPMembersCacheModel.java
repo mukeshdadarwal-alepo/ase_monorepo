@@ -65,8 +65,10 @@ public class PLPMembersCacheModel implements CacheModel<PLPMembers>, Externaliza
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(9);
-        sb.append("{subscriptionIndex=");
+        StringBundler sb = new StringBundler(11);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", subscriptionIndex=");
         sb.append(subscriptionIndex);
         sb.append(", plpMember=");
         sb.append(plpMember);
@@ -83,6 +85,7 @@ public class PLPMembersCacheModel implements CacheModel<PLPMembers>, Externaliza
     public PLPMembers toEntityModel()
     {
         PLPMembersImpl plpMembersImpl = new PLPMembersImpl();
+        plpMembersImpl.setCompanyId(companyId);
         plpMembersImpl.setSubscriptionIndex(subscriptionIndex);
         if (plpMember == null)
         {
@@ -109,6 +112,7 @@ public class PLPMembersCacheModel implements CacheModel<PLPMembers>, Externaliza
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         subscriptionIndex = objectInput.readLong();
         plpMember = objectInput.readUTF();
         plpMemberExpiry = objectInput.readLong();
@@ -120,6 +124,7 @@ public class PLPMembersCacheModel implements CacheModel<PLPMembers>, Externaliza
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(subscriptionIndex);
         if (plpMember == null)
         {
@@ -133,6 +138,7 @@ public class PLPMembersCacheModel implements CacheModel<PLPMembers>, Externaliza
         objectOutput.writeLong(serviceTransactionIndex);
     }
 
+    public long companyId;
     public long subscriptionIndex;
     public String plpMember;
     public long plpMemberExpiry;

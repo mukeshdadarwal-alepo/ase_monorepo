@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -70,12 +71,13 @@ public class TieredTariffModelImpl extends BaseModelImpl<TieredTariff> implement
      * tariff model instance should use the <code>TieredTariff</code> interface instead.
      */
     public static final String TABLE_NAME = "TieredTariff";
-    public static final Object[][] TABLE_COLUMNS = {{"TieredTariffIndex", Types.BIGINT}, {"TieredTariffPolicyIndex", Types.INTEGER},
-            {"TimeOnline", Types.INTEGER}, {"Tier", Types.DOUBLE}, {"TierUnit", Types.INTEGER}, {"RatePlanIndex", Types.INTEGER},
-            {"FixedCharge", Types.DOUBLE}, {"BankForFixedCharge", Types.INTEGER}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"TieredTariffIndex", Types.BIGINT},
+            {"TieredTariffPolicyIndex", Types.INTEGER}, {"TimeOnline", Types.INTEGER}, {"Tier", Types.DOUBLE}, {"TierUnit", Types.INTEGER},
+            {"RatePlanIndex", Types.INTEGER}, {"FixedCharge", Types.DOUBLE}, {"BankForFixedCharge", Types.INTEGER}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("TieredTariffIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("TieredTariffPolicyIndex", Types.INTEGER);
         TABLE_COLUMNS_MAP.put("TimeOnline", Types.INTEGER);
@@ -85,7 +87,7 @@ public class TieredTariffModelImpl extends BaseModelImpl<TieredTariff> implement
         TABLE_COLUMNS_MAP.put("FixedCharge", Types.DOUBLE);
         TABLE_COLUMNS_MAP.put("BankForFixedCharge", Types.INTEGER);
     }
-    public static final String TABLE_SQL_CREATE = "create table TieredTariff (TieredTariffIndex LONG not null primary key,TieredTariffPolicyIndex INTEGER,TimeOnline INTEGER,Tier DOUBLE,TierUnit INTEGER,RatePlanIndex INTEGER,FixedCharge DOUBLE,BankForFixedCharge INTEGER)";
+    public static final String TABLE_SQL_CREATE = "create table TieredTariff (companyId LONG,TieredTariffIndex LONG not null primary key,TieredTariffPolicyIndex INTEGER,TimeOnline INTEGER,Tier DOUBLE,TierUnit INTEGER,RatePlanIndex INTEGER,FixedCharge DOUBLE,BankForFixedCharge INTEGER)";
     public static final String TABLE_SQL_DROP = "drop table TieredTariff";
     public static final String ORDER_BY_JPQL = " ORDER BY tieredTariff.tieredTariffIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY TieredTariff.TieredTariffIndex ASC";
@@ -96,7 +98,12 @@ public class TieredTariffModelImpl extends BaseModelImpl<TieredTariff> implement
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long TIEREDTARIFFINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long TIEREDTARIFFINDEX_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -132,6 +139,7 @@ public class TieredTariffModelImpl extends BaseModelImpl<TieredTariff> implement
             return null;
         }
         TieredTariff model = new TieredTariffImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setTieredTariffIndex(soapModel.getTieredTariffIndex());
         model.setTieredTariffPolicyIndex(soapModel.getTieredTariffPolicyIndex());
         model.setTimeOnline(soapModel.getTimeOnline());
@@ -286,6 +294,8 @@ public class TieredTariffModelImpl extends BaseModelImpl<TieredTariff> implement
     {
         Map<String, Function<TieredTariff, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<TieredTariff, Object>>();
         Map<String, BiConsumer<TieredTariff, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<TieredTariff, ?>>();
+        attributeGetterFunctions.put("companyId", TieredTariff::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<TieredTariff, Long>) TieredTariff::setCompanyId);
         attributeGetterFunctions.put("tieredTariffIndex", TieredTariff::getTieredTariffIndex);
         attributeSetterBiConsumers.put("tieredTariffIndex", (BiConsumer<TieredTariff, Long>) TieredTariff::setTieredTariffIndex);
         attributeGetterFunctions.put("tieredTariffPolicyIndex", TieredTariff::getTieredTariffPolicyIndex);
@@ -304,6 +314,36 @@ public class TieredTariffModelImpl extends BaseModelImpl<TieredTariff> implement
         attributeSetterBiConsumers.put("bankForFixedCharge", (BiConsumer<TieredTariff, Integer>) TieredTariff::setBankForFixedCharge);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -483,7 +523,7 @@ public class TieredTariffModelImpl extends BaseModelImpl<TieredTariff> implement
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, TieredTariff.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), TieredTariff.class.getName(), getPrimaryKey());
     }
 
 
@@ -511,6 +551,7 @@ public class TieredTariffModelImpl extends BaseModelImpl<TieredTariff> implement
     public Object clone()
     {
         TieredTariffImpl tieredTariffImpl = new TieredTariffImpl();
+        tieredTariffImpl.setCompanyId(getCompanyId());
         tieredTariffImpl.setTieredTariffIndex(getTieredTariffIndex());
         tieredTariffImpl.setTieredTariffPolicyIndex(getTieredTariffPolicyIndex());
         tieredTariffImpl.setTimeOnline(getTimeOnline());
@@ -608,6 +649,7 @@ public class TieredTariffModelImpl extends BaseModelImpl<TieredTariff> implement
     public CacheModel<TieredTariff> toCacheModel()
     {
         TieredTariffCacheModel tieredTariffCacheModel = new TieredTariffCacheModel();
+        tieredTariffCacheModel.companyId = getCompanyId();
         tieredTariffCacheModel.tieredTariffIndex = getTieredTariffIndex();
         tieredTariffCacheModel.tieredTariffPolicyIndex = getTieredTariffPolicyIndex();
         tieredTariffCacheModel.timeOnline = getTimeOnline();
@@ -672,6 +714,7 @@ public class TieredTariffModelImpl extends BaseModelImpl<TieredTariff> implement
         private static final Function<InvocationHandler, TieredTariff> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _tieredTariffIndex;
     private int _tieredTariffPolicyIndex;
     private int _timeOnline;
@@ -711,6 +754,7 @@ public class TieredTariffModelImpl extends BaseModelImpl<TieredTariff> implement
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("TieredTariffIndex", _tieredTariffIndex);
         _columnOriginalValues.put("TieredTariffPolicyIndex", _tieredTariffPolicyIndex);
         _columnOriginalValues.put("TimeOnline", _timeOnline);
@@ -747,14 +791,15 @@ public class TieredTariffModelImpl extends BaseModelImpl<TieredTariff> implement
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("TieredTariffIndex", 1L);
-        columnBitmasks.put("TieredTariffPolicyIndex", 2L);
-        columnBitmasks.put("TimeOnline", 4L);
-        columnBitmasks.put("Tier", 8L);
-        columnBitmasks.put("TierUnit", 16L);
-        columnBitmasks.put("RatePlanIndex", 32L);
-        columnBitmasks.put("FixedCharge", 64L);
-        columnBitmasks.put("BankForFixedCharge", 128L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("TieredTariffIndex", 2L);
+        columnBitmasks.put("TieredTariffPolicyIndex", 4L);
+        columnBitmasks.put("TimeOnline", 8L);
+        columnBitmasks.put("Tier", 16L);
+        columnBitmasks.put("TierUnit", 32L);
+        columnBitmasks.put("RatePlanIndex", 64L);
+        columnBitmasks.put("FixedCharge", 128L);
+        columnBitmasks.put("BankForFixedCharge", 256L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

@@ -28,6 +28,7 @@ public class CUGMembersTable extends BaseTable<CUGMembersTable>
 {
 
     public static final CUGMembersTable INSTANCE = new CUGMembersTable();
+    public final Column<CUGMembersTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<CUGMembersTable, String> cugId = createColumn("CugId", String.class, Types.VARCHAR, Column.FLAG_PRIMARY);
     public final Column<CUGMembersTable, String> msisdnNumber = createColumn("MsisdnNumber", String.class, Types.VARCHAR, Column.FLAG_PRIMARY);
 

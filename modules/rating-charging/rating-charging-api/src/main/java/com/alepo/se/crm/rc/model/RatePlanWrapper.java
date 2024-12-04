@@ -40,6 +40,7 @@ public class RatePlanWrapper extends BaseModelWrapper<RatePlan> implements Model
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("ratePlanIndex", getRatePlanIndex());
         attributes.put("name", getName());
         attributes.put("ratingGroupIdentifier", getRatingGroupIdentifier());
@@ -72,6 +73,11 @@ public class RatePlanWrapper extends BaseModelWrapper<RatePlan> implements Model
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long ratePlanIndex = (Long) attributes.get("ratePlanIndex");
         if (ratePlanIndex != null)
         {
@@ -245,6 +251,18 @@ public class RatePlanWrapper extends BaseModelWrapper<RatePlan> implements Model
     public boolean getChargeParent()
     {
         return model.getChargeParent();
+    }
+
+
+    /**
+     * Returns the company ID of this rate plan.
+     *
+     * @return the company ID of this rate plan
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -590,6 +608,18 @@ public class RatePlanWrapper extends BaseModelWrapper<RatePlan> implements Model
     public void setChargeParent(boolean chargeParent)
     {
         model.setChargeParent(chargeParent);
+    }
+
+
+    /**
+     * Sets the company ID of this rate plan.
+     *
+     * @param companyId the company ID of this rate plan
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

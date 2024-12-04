@@ -62,8 +62,10 @@ public class TieredTariffCacheModel implements CacheModel<TieredTariff>, Externa
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(17);
-        sb.append("{tieredTariffIndex=");
+        StringBundler sb = new StringBundler(19);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", tieredTariffIndex=");
         sb.append(tieredTariffIndex);
         sb.append(", tieredTariffPolicyIndex=");
         sb.append(tieredTariffPolicyIndex);
@@ -88,6 +90,7 @@ public class TieredTariffCacheModel implements CacheModel<TieredTariff>, Externa
     public TieredTariff toEntityModel()
     {
         TieredTariffImpl tieredTariffImpl = new TieredTariffImpl();
+        tieredTariffImpl.setCompanyId(companyId);
         tieredTariffImpl.setTieredTariffIndex(tieredTariffIndex);
         tieredTariffImpl.setTieredTariffPolicyIndex(tieredTariffPolicyIndex);
         tieredTariffImpl.setTimeOnline(timeOnline);
@@ -104,6 +107,7 @@ public class TieredTariffCacheModel implements CacheModel<TieredTariff>, Externa
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         tieredTariffIndex = objectInput.readLong();
         tieredTariffPolicyIndex = objectInput.readInt();
         timeOnline = objectInput.readInt();
@@ -118,6 +122,7 @@ public class TieredTariffCacheModel implements CacheModel<TieredTariff>, Externa
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(tieredTariffIndex);
         objectOutput.writeInt(tieredTariffPolicyIndex);
         objectOutput.writeInt(timeOnline);
@@ -128,6 +133,7 @@ public class TieredTariffCacheModel implements CacheModel<TieredTariff>, Externa
         objectOutput.writeInt(bankForFixedCharge);
     }
 
+    public long companyId;
     public long tieredTariffIndex;
     public int tieredTariffPolicyIndex;
     public int timeOnline;

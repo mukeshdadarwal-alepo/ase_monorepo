@@ -32,6 +32,7 @@ public class CUGSoap implements Serializable
     public static CUGSoap toSoapModel(CUG model)
     {
         CUGSoap soapModel = new CUGSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setCugIndex(model.getCugIndex());
         soapModel.setCugId(model.getCugId());
         soapModel.setRatingIdentifier(model.getRatingIdentifier());
@@ -99,6 +100,18 @@ public class CUGSoap implements Serializable
     }
 
 
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
+    }
+
+
     public long getCugIndex()
     {
         return _cugIndex;
@@ -158,6 +171,7 @@ public class CUGSoap implements Serializable
         _cugDescription = cugDescription;
     }
 
+    private long _companyId;
     private long _cugIndex;
     private String _cugId;
     private String _ratingIdentifier;
