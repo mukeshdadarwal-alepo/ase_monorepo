@@ -1,3 +1,4 @@
+<%@page import="com.liferay.portal.kernel.security.auth.CompanyThreadLocal"%>
 <%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
 <%@page import="com.liferay.portal.kernel.util.PortalUtil"%>
 <%@page import="java.util.Map"%>
@@ -41,7 +42,7 @@
         }
         else if (filter_clause.equalsIgnoreCase("systemUsersOnline"))
         {
-            Map sessionUsers = LiveUsers.getSessionUsers(PortalUtil.getDefaultCompanyId());
+            Map sessionUsers = LiveUsers.getSessionUsers(CompanyThreadLocal.getCompanyId());
             totalCount = String.valueOf(sessionUsers.size());
         }
         else if (filter_clause.equalsIgnoreCase("totalActiveUsers"))
