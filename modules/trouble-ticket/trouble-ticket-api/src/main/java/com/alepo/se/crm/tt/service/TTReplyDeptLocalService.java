@@ -11,6 +11,7 @@
  */
 package com.alepo.se.crm.tt.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.tt.model.TTReplyDept;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
@@ -47,7 +48,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
 public interface TTReplyDeptLocalService extends BaseLocalService, PersistedModelLocalService
 {
 
@@ -266,6 +267,16 @@ public interface TTReplyDeptLocalService extends BaseLocalService, PersistedMode
     public TTReplyDept getTTReplyDept(long ttReplyDeptIndex) throws PortalException;
 
 
+    /**
+     * Retrieves a list of TTReplyDept entities associated with the given standard reply
+     * index.
+     *
+     * @param ttStandardReplyIndex The index of the standard reply used to filter
+     *            TTReplyDept entities.
+     * @return A list of TTReplyDept entities that match the given standard reply index.
+     * @throws SystemException if there is an error accessing the
+     *             data. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public List<TTReplyDept> getTTReplyDeptByStandardReplyIndex(long ttStandardReplyIndex) throws SystemException;
 

@@ -340,6 +340,15 @@ public class TTStandardReplyLocalServiceWrapper implements ServiceWrapper<TTStan
     }
 
 
+    /**
+     * Retrieves the TTStandardReply object based on the provided title.
+     *
+     * @param title The title of the TTStandardReply to retrieve.
+     * @return The TTStandardReply object corresponding to the given title, or null if not
+     *         found.
+     * @throws SystemException if a system-level error occurs during the retrieval
+     *             process. @AIGeneratedComment.
+     */
     @Override
     public com.alepo.se.crm.tt.model.TTStandardReply getTTStandardReplyByTitle(String title)
             throws com.liferay.portal.kernel.exception.SystemException

@@ -11,6 +11,7 @@
  */
 package com.alepo.se.crm.tt.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.tt.model.AppliedEscalationRule;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
@@ -47,7 +48,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
 public interface AppliedEscalationRuleLocalService extends BaseLocalService, PersistedModelLocalService
 {
 
@@ -234,6 +235,15 @@ public interface AppliedEscalationRuleLocalService extends BaseLocalService, Per
     public AppliedEscalationRule fetchAppliedEscalationRule(long appliedEscalationRuleIndex);
 
 
+    /**
+     * Finds all applied escalation rules associated with a specific trouble ticket.
+     *
+     * @param troubleTicketIndex The index of the trouble ticket whose escalation rules
+     *            are to be retrieved.
+     * @return A list of AppliedEscalationRule objects associated with the trouble ticket.
+     * @throws SystemException If there is a system-level error during the retrieval
+     *             process. @AIGeneratedComment.
+     */
     public List<AppliedEscalationRule> findByTroubleTicket(long troubleTicketIndex) throws SystemException;
 
 
@@ -253,6 +263,14 @@ public interface AppliedEscalationRuleLocalService extends BaseLocalService, Per
     public AppliedEscalationRule getAppliedEscalationRule(long appliedEscalationRuleIndex) throws PortalException;
 
 
+    /**
+     * Retrieves the count of applied escalation rules for a given trouble ticket.
+     *
+     * @param troubleTicketIndex The index of the trouble ticket for which to count the
+     *            applied escalation rules.
+     * @return The number of applied escalation rules associated with the trouble
+     *         ticket. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public int getAppliedEscalationRuleCount(long troubleTicketIndex);
 

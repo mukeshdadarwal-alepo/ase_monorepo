@@ -246,6 +246,16 @@ public class TTSubcategoryDeptLocalServiceUtil
     }
 
 
+    /**
+     * Retrieves a list of TTSubcategoryDept entities associated with a specific category
+     * department.
+     *
+     * @param categoryIndex The index of the category department to search for.
+     * @return A list of TTSubcategoryDept entities that belong to the specified category
+     *         department.
+     * @throws SystemException if there is an error accessing the data
+     *             source. @AIGeneratedComment.
+     */
     public static List<TTSubcategoryDept> findByCategoryDepartment(long categoryIndex) throws SystemException
     {
         return getService().findByCategoryDepartment(categoryIndex);
@@ -284,6 +294,17 @@ public class TTSubcategoryDeptLocalServiceUtil
     }
 
 
+    /**
+     * Fetches a list of TTSubcategoryDept entities based on the subcategory index
+     * provided.
+     *
+     * @param subcategoryIndex The index of the subcategory for which departments are to
+     *            be retrieved.
+     * @return A list of TTSubcategoryDept entities related to the given subcategory
+     *         index.
+     * @throws SystemException if there is a problem with the data access
+     *             layer. @AIGeneratedComment.
+     */
     public static List<TTSubcategoryDept> getSubcategoryDept(long subcategoryIndex) throws SystemException
     {
         return getService().getSubcategoryDept(subcategoryIndex);

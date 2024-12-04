@@ -11,6 +11,7 @@
  */
 package com.alepo.se.crm.tt.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.tt.model.TTStandardReply;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
@@ -47,7 +48,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
 public interface TTStandardReplyLocalService extends BaseLocalService, PersistedModelLocalService
 {
 
@@ -301,6 +302,15 @@ public interface TTStandardReplyLocalService extends BaseLocalService, Persisted
     public TTStandardReply getTTStandardReply(long ttStandardReplyIndex) throws PortalException;
 
 
+    /**
+     * Retrieves the TTStandardReply object based on the provided title.
+     *
+     * @param title The title of the TTStandardReply to retrieve.
+     * @return The TTStandardReply object corresponding to the given title, or null if not
+     *         found.
+     * @throws SystemException if a system-level error occurs during the retrieval
+     *             process. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public TTStandardReply getTTStandardReplyByTitle(String title) throws SystemException;
 

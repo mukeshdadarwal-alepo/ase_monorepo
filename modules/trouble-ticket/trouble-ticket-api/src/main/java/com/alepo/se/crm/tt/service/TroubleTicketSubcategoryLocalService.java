@@ -11,6 +11,7 @@
  */
 package com.alepo.se.crm.tt.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.tt.model.TroubleTicketSubcategory;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
@@ -47,7 +48,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
 public interface TroubleTicketSubcategoryLocalService extends BaseLocalService, PersistedModelLocalService
 {
 
@@ -303,11 +304,13 @@ public interface TroubleTicketSubcategoryLocalService extends BaseLocalService, 
 
 
     /**
-     * Returns the TroubleTicketSubcategory .
+     * Retrieves the TroubleTicketSubcategory object associated with the given subcategory
+     * name.
      *
-     * @param ttSubcategoryName the TroubleTicketSubcategory name
-     * @return TroubleTicketSubcategory Object
-     * @throws SystemException the system exception
+     * @param ttSubcategoryName The name of the trouble ticket subcategory to retrieve.
+     * @return The TroubleTicketSubcategory object if found, otherwise null.
+     * @throws SystemException if there is an error accessing the data
+     *             source. @AIGeneratedComment.
      */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public TroubleTicketSubcategory getTroubleTicketSubcategory(String ttSubcategoryName) throws SystemException;

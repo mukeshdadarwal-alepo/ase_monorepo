@@ -64,6 +64,7 @@ public final class EscalateJobsProcessor
 
     private static Log logger = LogFactoryUtil.getLog(EscalateJobsProcessor.class);
 
+
     /**
      * Private constructor for EscalateJobsProcessor. This constructor is private to
      * prevent instantiation from outside the class, enforcing the singleton pattern. It

@@ -11,6 +11,7 @@
  */
 package com.alepo.se.crm.tt.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.tt.model.TicketAttachments;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
@@ -47,7 +48,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
 public interface TicketAttachmentsLocalService extends BaseLocalService, PersistedModelLocalService
 {
 
@@ -269,6 +270,15 @@ public interface TicketAttachmentsLocalService extends BaseLocalService, Persist
     public TicketAttachments getTicketAttachments(long attachmentIndex) throws PortalException;
 
 
+    /**
+     * Retrieves a list of TicketAttachments associated with a given ticket index.
+     *
+     * @param ticketIndex The index of the ticket for which attachments are to be
+     *            retrieved.
+     * @return A list of TicketAttachments corresponding to the specified ticket index.
+     * @throws SystemException If there is an issue accessing the data
+     *             source. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public List<TicketAttachments> getTicketAttachmentsByTicketIndex(long ticketIndex) throws SystemException;
 

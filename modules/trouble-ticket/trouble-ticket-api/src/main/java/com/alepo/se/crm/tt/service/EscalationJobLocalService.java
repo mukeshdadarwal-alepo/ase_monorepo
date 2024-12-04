@@ -11,6 +11,7 @@
  */
 package com.alepo.se.crm.tt.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.tt.exception.NoSuchEscalationJobException;
 import com.alepo.se.crm.tt.model.EscalationJob;
 
@@ -48,7 +49,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
 public interface EscalationJobLocalService extends BaseLocalService, PersistedModelLocalService
 {
 
@@ -232,6 +233,16 @@ public interface EscalationJobLocalService extends BaseLocalService, PersistedMo
     public EscalationJob fetchEscalationJob(long escalationJobIndex);
 
 
+    /**
+     * Retrieves the EscalationJob associated with the given trouble ticket index.
+     *
+     * @param troubleTicketIndex The index of the trouble ticket.
+     * @return The EscalationJob corresponding to the specified trouble ticket index.
+     * @throws NoSuchEscalationJobException if no EscalationJob is found for the given
+     *             index.
+     * @throws SystemException if a system-level error occurs during the
+     *             operation. @AIGeneratedComment.
+     */
     public EscalationJob findByTrroubleTicket(long troubleTicketIndex) throws NoSuchEscalationJobException, SystemException;
 
 
