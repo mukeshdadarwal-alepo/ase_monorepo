@@ -4,6 +4,11 @@
 <%@page import="com.alepo.se.crm.subscriber.enums.*" %>
 <%@ page import="com.alepo.se.crm.subscriber.activity.processor.utils.SubscriberConfigEOPUtil" %>
 <%@ page import="java.util.Set" %>
+<%@ page import="com.alepo.se.crm.inventory.model.InventoryRepository" %>
+<%@ page import="com.alepo.se.crm.inventory.service.InventoryRepositoryLocalServiceUtil" %>
+<%@ page import="com.alepo.se.crm.inventory.enums.InventoryState" %>
+<%@ page import="com.alepo.se.crm.inventory.service.InventoryTypeLocalServiceUtil" %>
+<%@ page import="com.alepo.se.crm.inventory.model.InventoryType" %>
 
 <%
 	Log logger=LogFactoryUtil.getLog("managedaddonservices_list_jsp");
@@ -350,18 +355,34 @@
 				if(data.statusCode==0 && data.additional){
 					var obj=data.additional;
 					var keys=Object.keys(data.additional);
-					
+
 					if(aData['providesTokens']==='ESIM')
 					{
 						rowOut += '<tr>';
-						rowOut += '<td width="10%" ><label><liferay-ui:message key="esim_activation" /></td><td><a class="viewQRClass" onclick="viewQRCode()"><liferay-ui:message key="esim_view_detail" /></a></td>';
+						rowOut += '<td width="15%" ><div class="pt-1"><label><liferay-ui:message key="esim_activation" /></label></div></td><td><a class="viewQRClass" onclick="viewQRCode()"><liferay-ui:message key="esim_view_detail" /></a></td>';
 						rowOut += '</tr>';
 					}
 					for(var index=0;index<keys.length;index++){
+						// Skip if the key is "ESIM" (case-insensitive)
+							if (keys[index].toLowerCase() === 'esim') continue;
 						 	rowOut += '<tr>';			
-						 	rowOut += '<td width="10%" ><label><liferay-ui:message key="'+keys[index]+'" /></label></td><td >' + obj[keys[index]] + '</td>';
+						 	rowOut += '<td width="15%"><div class="pt-1"><label><liferay-ui:message key="'+keys[index]+'" /></label></div></td><td >' + obj[keys[index]] + '</td>';
 						 	rowOut += '</tr>';
-					 }
+					}
+					if (keys.some(key => key.toLowerCase().includes('iccid'))) {
+					<%
+					try{
+						InventoryType inventoryType= InventoryTypeLocalServiceUtil.getInventoryType("ICCID");
+   						int inventoryTypeIndex = (int) inventoryType.getInventoryTypeIndex();
+						InventoryRepository inventory = InventoryRepositoryLocalServiceUtil.getInventoryRepositoryBySubscriberAndInventory(Long.parseLong(userIndex),inventoryTypeIndex);
+						String esim= InventoryState.getInventoryStateName(inventory.getEsimStatus()).getFormattedName();
+						%>
+						rowOut += '<tr>';
+						rowOut += '<td width="15%" ><div class="pt-1"><label><liferay-ui:message key="ESIM_INVENTORY_REPOSITORY_STATUS_FROM" /></label></div></td><td ><%=esim%></td>';
+						rowOut += '</tr>';
+					<%}catch(Exception e){
+
+					} %>}
 				}
 				else
 				{
