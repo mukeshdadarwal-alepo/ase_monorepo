@@ -149,7 +149,9 @@ public class RestConverter
     {
         Response responseObject = RestConverter.createResponseObject(delegateResponse);
         //
-        RestResponse restResponse = new RestResponse();
+        ServiceContext serviceContext = ServiceContextThreadLocal.getServiceContext();
+        String version = String.valueOf(serviceContext.getAttribute("version"));
+        RestResponse restResponse = new RestResponse(version);
         restResponse.setErrorCode(responseObject.getErrorCode());
         restResponse.setErrorMessage(responseObject.getErrorMessage());
         KeyParam[] responseKeyParam = responseObject.getKeyParam();
