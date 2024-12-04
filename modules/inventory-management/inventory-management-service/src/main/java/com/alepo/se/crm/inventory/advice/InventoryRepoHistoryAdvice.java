@@ -21,7 +21,6 @@ import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
-import com.liferay.portal.kernel.util.PortalUtil;
 
 import java.util.Date;
 import java.util.List;
@@ -55,7 +54,7 @@ public class InventoryRepoHistoryAdvice
      * Acts as an advice method for aspect-oriented programming around inventory
      * repository methods. It is triggered before or after the execution of
      * inventory-related methods, depending on the configuration.
-     * 
+     *
      * @param jp The join point providing reflective access to both the method being
      *            called and its arguments.
      *
@@ -68,11 +67,9 @@ public class InventoryRepoHistoryAdvice
         InventoryRepository inventoryRepository = (InventoryRepository) jp.getArgs()[0];
         String username = getUsername();
         String subscriberId;
-        if (DelegateHandlerThreadLocal.getThreadObect().getContext() != null)
-        {
+        if(DelegateHandlerThreadLocal.getThreadObect().getContext() != null){
             subscriberId = (String) DelegateHandlerThreadLocal.getThreadObect().getContext().getValue("subscriberId");
-        }
-        else
+        }else
         {
             subscriberId = getUserId(String.valueOf(inventoryRepository.getUserIndex()));
         }
@@ -145,7 +142,7 @@ public class InventoryRepoHistoryAdvice
     /**
      * Retrieves the username of the currently authenticated user. This method is used
      * internally to associate actions with the user who is currently logged in.
-     * 
+     *
      * @return The username of the authenticated user.
      *
      * @AIGeneratedComment.
