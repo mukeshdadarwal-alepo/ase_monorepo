@@ -4,6 +4,7 @@ import com.alepo.se.crm.tt.model.AppliedEscalationRule;
 import com.alepo.se.crm.tt.service.base.AppliedEscalationRuleLocalServiceBaseImpl;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.List;
 
@@ -37,7 +38,7 @@ public class AppliedEscalationRuleLocalServiceImpl extends AppliedEscalationRule
      */
     public List<AppliedEscalationRule> findByTroubleTicket(long troubleTicketIndex) throws SystemException
     {
-        return this.appliedEscalationRulePersistence.findByEscalationByTroubleTicket(troubleTicketIndex);
+        return this.appliedEscalationRulePersistence.findByEscalationByTroubleTicket(troubleTicketIndex, CompanyThreadLocal.getCompanyId());
     }
 
 
