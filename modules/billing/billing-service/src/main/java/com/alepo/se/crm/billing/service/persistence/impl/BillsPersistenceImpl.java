@@ -1336,6 +1336,12 @@ public class BillsPersistenceImpl extends BasePersistenceImpl<Bills> implements 
         dbColumnNames.put("customField4", "CustomField4");
         dbColumnNames.put("customField5", "CustomField5");
         dbColumnNames.put("lastUpdateDate", "LastUpdateDate");
+        dbColumnNames.put("externalRefNo", "ExternalRefNo");
+        dbColumnNames.put("usagePeriodStartDate", "UsagePeriodStartDate");
+        dbColumnNames.put("usagePeriodEndDate", "UsagePeriodEndDate");
+        dbColumnNames.put("srcAcctIndex", "SrcAcctIndex");
+        dbColumnNames.put("billingFunctionalCode", "BillingFunctionalCode");
+        dbColumnNames.put("billTestTargetIndex", "BillTestTargetIndex");
         setDBColumnNames(dbColumnNames);
         setModelClass(Bills.class);
         setModelImplClass(BillsImpl.class);
@@ -1948,8 +1954,9 @@ public class BillsPersistenceImpl extends BasePersistenceImpl<Bills> implements 
             .fromArray(new String[]{"billIndex", "billType", "userIndex", "paymentNumber", "billStartDate", "billEndDate", "createDate", "emailed",
                     "charged", "emailedSessions", "exported1", "exported2", "paymentBalance", "total", "subTotal", "exported3", "dueDate",
                     "invoicePath", "preferredCurrency", "totalForeignCurrencyCharge", "toForeignCurrencyExchRate", "fromForeignCurrencyExchRate",
-                    "foreignCurrencyTotal", "foreignCurrencySubTotal", "unpaidAmount", "payBydate", "sendForAllocation", "isActive",
-                    "referenceBillIndex", "customField1", "customField2", "customField3", "customField4", "customField5", "lastUpdateDate"});
+                    "foreignCurrencyTotal", "foreignCurrencySubTotal", "unpaidAmount", "payBydate", "sendForAllocation", "status",
+                    "referenceBillIndex", "customField1", "customField2", "customField3", "customField4", "customField5", "lastUpdateDate",
+                    "externalRefNo", "usagePeriodStartDate", "usagePeriodEndDate", "srcAcctIndex", "billingFunctionalCode", "billTestTargetIndex"});
 
 
     @Override

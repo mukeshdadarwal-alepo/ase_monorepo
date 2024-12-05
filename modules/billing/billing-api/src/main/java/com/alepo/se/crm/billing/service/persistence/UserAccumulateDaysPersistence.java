@@ -13,6 +13,7 @@ package com.alepo.se.crm.billing.service.persistence;
 
 import com.alepo.se.crm.billing.exception.NoSuchUserAccumulateDaysException;
 import com.alepo.se.crm.billing.model.UserAccumulateDays;
+
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 
 import java.util.Date;

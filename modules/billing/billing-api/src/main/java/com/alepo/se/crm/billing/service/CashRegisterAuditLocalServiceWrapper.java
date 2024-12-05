@@ -11,7 +11,6 @@
  */
 package com.alepo.se.crm.billing.service;
 
-import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.service.ServiceWrapper;
 
 
@@ -258,6 +257,17 @@ public class CashRegisterAuditLocalServiceWrapper implements CashRegisterAuditLo
     }
 
 
+    /**
+     * Retrieves a CashRegisterAudit object by its cash register ID and status. This
+     * method is used to find a specific audit entry in the system based on the unique
+     * identifier of the cash register and its processing status.
+     *
+     * @param cashRegisterId The unique identifier of the cash register.
+     * @param status The processing status of the cash register audit.
+     * @return The CashRegisterAudit object if found, otherwise null.
+     * @throws SystemException if there is a problem accessing the system
+     *             resources. @AIGeneratedComment.
+     */
     @Override
     public com.alepo.se.crm.billing.model.CashRegisterAudit getByCashRegisterIdAndStatus(String cashRegisterId, int status)
             throws com.liferay.portal.kernel.exception.SystemException

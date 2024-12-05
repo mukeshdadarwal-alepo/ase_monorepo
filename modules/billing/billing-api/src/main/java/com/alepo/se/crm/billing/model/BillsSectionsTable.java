@@ -46,6 +46,11 @@ public class BillsSectionsTable extends BaseTable<BillsSectionsTable>
     public final Column<BillsSectionsTable, String> customField5 = createColumn("CustomField5", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
     public final Column<BillsSectionsTable, Long> serviceTransactionIndex = createColumn("ServiceTransactionIndex", Long.class, Types.BIGINT,
             Column.FLAG_DEFAULT);
+    public final Column<BillsSectionsTable, Integer> serviceOptionIndex = createColumn("ServiceOptionIndex", Integer.class, Types.INTEGER,
+            Column.FLAG_DEFAULT);
+    public final Column<BillsSectionsTable, Integer> productIndex = createColumn("ProductIndex", Integer.class, Types.INTEGER, Column.FLAG_DEFAULT);
+    public final Column<BillsSectionsTable, String> serviceIdentifier = createColumn("serviceIdentifier", String.class, Types.VARCHAR,
+            Column.FLAG_DEFAULT);
 
 
     private BillsSectionsTable()

@@ -70,7 +70,7 @@ public class SystemActionHistoryModelImpl extends BaseModelImpl<SystemActionHist
      */
     public static final String TABLE_NAME = "systemactionhistory";
     public static final Object[][] TABLE_COLUMNS = {{"ActionType", Types.INTEGER}, {"ActionDate", Types.TIMESTAMP}, {"StartTime", Types.TIMESTAMP},
-            {"EndTime", Types.TIMESTAMP}, {"Status", Types.VARCHAR}};
+            {"EndTime", Types.TIMESTAMP}, {"Status", Types.VARCHAR}, {"MaxBillingErrorAllowed", Types.INTEGER}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
@@ -79,8 +79,9 @@ public class SystemActionHistoryModelImpl extends BaseModelImpl<SystemActionHist
         TABLE_COLUMNS_MAP.put("StartTime", Types.TIMESTAMP);
         TABLE_COLUMNS_MAP.put("EndTime", Types.TIMESTAMP);
         TABLE_COLUMNS_MAP.put("Status", Types.VARCHAR);
+        TABLE_COLUMNS_MAP.put("MaxBillingErrorAllowed", Types.INTEGER);
     }
-    public static final String TABLE_SQL_CREATE = "create table systemactionhistory (ActionType INTEGER not null primary key,ActionDate DATE null,StartTime DATE null,EndTime DATE null,Status VARCHAR(75) null)";
+    public static final String TABLE_SQL_CREATE = "create table systemactionhistory (ActionType INTEGER not null primary key,ActionDate DATE null,StartTime DATE null,EndTime DATE null,Status VARCHAR(75) null,MaxBillingErrorAllowed INTEGER)";
     public static final String TABLE_SQL_DROP = "drop table systemactionhistory";
     public static final String ORDER_BY_JPQL = " ORDER BY systemActionHistory.actionType ASC";
     public static final String ORDER_BY_SQL = " ORDER BY systemactionhistory.ActionType ASC";
@@ -132,6 +133,7 @@ public class SystemActionHistoryModelImpl extends BaseModelImpl<SystemActionHist
         model.setStartTime(soapModel.getStartTime());
         model.setEndTime(soapModel.getEndTime());
         model.setStatus(soapModel.getStatus());
+        model.setMaxBillingErrorAllowed(soapModel.getMaxBillingErrorAllowed());
         return model;
     }
 
@@ -288,6 +290,9 @@ public class SystemActionHistoryModelImpl extends BaseModelImpl<SystemActionHist
         attributeSetterBiConsumers.put("endTime", (BiConsumer<SystemActionHistory, Date>) SystemActionHistory::setEndTime);
         attributeGetterFunctions.put("status", SystemActionHistory::getStatus);
         attributeSetterBiConsumers.put("status", (BiConsumer<SystemActionHistory, String>) SystemActionHistory::setStatus);
+        attributeGetterFunctions.put("maxBillingErrorAllowed", SystemActionHistory::getMaxBillingErrorAllowed);
+        attributeSetterBiConsumers.put("maxBillingErrorAllowed",
+                (BiConsumer<SystemActionHistory, Integer>) SystemActionHistory::setMaxBillingErrorAllowed);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
     }
@@ -395,6 +400,25 @@ public class SystemActionHistoryModelImpl extends BaseModelImpl<SystemActionHist
     }
 
 
+    @JSON
+    @Override
+    public int getMaxBillingErrorAllowed()
+    {
+        return _maxBillingErrorAllowed;
+    }
+
+
+    @Override
+    public void setMaxBillingErrorAllowed(int maxBillingErrorAllowed)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _maxBillingErrorAllowed = maxBillingErrorAllowed;
+    }
+
+
     public long getColumnBitmask()
     {
         if (_columnBitmask > 0)
@@ -437,6 +461,7 @@ public class SystemActionHistoryModelImpl extends BaseModelImpl<SystemActionHist
         systemActionHistoryImpl.setStartTime(getStartTime());
         systemActionHistoryImpl.setEndTime(getEndTime());
         systemActionHistoryImpl.setStatus(getStatus());
+        systemActionHistoryImpl.setMaxBillingErrorAllowed(getMaxBillingErrorAllowed());
         systemActionHistoryImpl.resetOriginalValues();
         return systemActionHistoryImpl;
     }
@@ -560,6 +585,7 @@ public class SystemActionHistoryModelImpl extends BaseModelImpl<SystemActionHist
         {
             systemActionHistoryCacheModel.status = null;
         }
+        systemActionHistoryCacheModel.maxBillingErrorAllowed = getMaxBillingErrorAllowed();
         return systemActionHistoryCacheModel;
     }
 
@@ -621,6 +647,7 @@ public class SystemActionHistoryModelImpl extends BaseModelImpl<SystemActionHist
     private Date _startTime;
     private Date _endTime;
     private String _status;
+    private int _maxBillingErrorAllowed;
 
 
     public <T> T getColumnValue(String columnName)
@@ -657,6 +684,7 @@ public class SystemActionHistoryModelImpl extends BaseModelImpl<SystemActionHist
         _columnOriginalValues.put("StartTime", _startTime);
         _columnOriginalValues.put("EndTime", _endTime);
         _columnOriginalValues.put("Status", _status);
+        _columnOriginalValues.put("MaxBillingErrorAllowed", _maxBillingErrorAllowed);
     }
 
     private static final Map<String, String> _attributeNames;
@@ -668,6 +696,7 @@ public class SystemActionHistoryModelImpl extends BaseModelImpl<SystemActionHist
         attributeNames.put("StartTime", "startTime");
         attributeNames.put("EndTime", "endTime");
         attributeNames.put("Status", "status");
+        attributeNames.put("MaxBillingErrorAllowed", "maxBillingErrorAllowed");
         _attributeNames = Collections.unmodifiableMap(attributeNames);
     }
     private transient Map<String, Object> _columnOriginalValues;
@@ -687,6 +716,7 @@ public class SystemActionHistoryModelImpl extends BaseModelImpl<SystemActionHist
         columnBitmasks.put("StartTime", 4L);
         columnBitmasks.put("EndTime", 8L);
         columnBitmasks.put("Status", 16L);
+        columnBitmasks.put("MaxBillingErrorAllowed", 32L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

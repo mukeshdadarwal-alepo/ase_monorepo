@@ -142,4 +142,21 @@ public interface SystemActionHistoryModel extends BaseModel<SystemActionHistory>
      * @param status the status of this system action history
      */
     public void setStatus(String status);
+
+
+    /**
+     * Returns the max billing error allowed of this system action history.
+     *
+     * @return the max billing error allowed of this system action history
+     */
+    public int getMaxBillingErrorAllowed();
+
+
+    /**
+     * Sets the max billing error allowed of this system action history.
+     *
+     * @param maxBillingErrorAllowed the max billing error allowed of this system action
+     *            history
+     */
+    public void setMaxBillingErrorAllowed(int maxBillingErrorAllowed);
 }

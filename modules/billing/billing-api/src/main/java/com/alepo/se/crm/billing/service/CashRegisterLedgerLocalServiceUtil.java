@@ -12,6 +12,7 @@
 package com.alepo.se.crm.billing.service;
 
 import com.alepo.se.crm.billing.model.CashRegisterLedger;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.exception.PortalException;
@@ -20,6 +21,7 @@ import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 
 
@@ -327,6 +329,29 @@ public class CashRegisterLedgerLocalServiceUtil
     }
 
 
+    /**
+     * Logs a transaction in the cash register ledger.
+     *
+     * This method records a transaction with details such as amount, transaction type,
+     * remarks, and adjustment type. It also includes metadata like the screen name where
+     * the transaction was initiated, the operation performed, and a reference number. The
+     * payment method and transaction number are also logged, along with the change
+     * returned if applicable.
+     *
+     * @param cashRegisterIndex The index of the cash register where the transaction is
+     *            logged.
+     * @param amount The amount of the transaction.
+     * @param transactionType The type of the transaction (e.g., sale, refund).
+     * @param remarks Additional remarks for the transaction.
+     * @param adjustmentType The type of adjustment if any (e.g., discount, surcharge).
+     * @param screenName The name of the screen where the transaction was initiated.
+     * @param operation The operation performed (e.g., add, update).
+     * @param reference An optional reference number for the transaction.
+     * @param paymentMethod The payment method used (e.g., cash, credit card).
+     * @param number The transaction number or identifier.
+     * @param changeReturn The change returned to the customer, if
+     *            any. @AIGeneratedComment.
+     */
     public static void logCashRegisterLedger(Long cashRegisterIndex, double amount, String transactionType, String remarks, String adjustmentType,
             String screenName, String operation, Integer reference, int paymentMethod, String number, double changeReturn)
             throws PortalException, SystemException

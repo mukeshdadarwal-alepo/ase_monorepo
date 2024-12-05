@@ -33,6 +33,7 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface BillsPersistence extends BasePersistence<Bills>
 {
+
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -40,7 +41,6 @@ public interface BillsPersistence extends BasePersistence<Bills>
      * access the bills persistence. Modify <code>service.xml</code> and rerun
      * ServiceBuilder to regenerate this interface.
      */
-
     /**
      * Returns the bills where billIndex = &#63; and userIndex = &#63; or throws a
      * <code>NoSuchBillsException</code> if it could not be found.

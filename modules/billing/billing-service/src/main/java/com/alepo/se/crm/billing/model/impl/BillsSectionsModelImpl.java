@@ -73,7 +73,8 @@ public class BillsSectionsModelImpl extends BaseModelImpl<BillsSections> impleme
             {"Charge", Types.FLOAT}, {"Info1", Types.INTEGER}, {"Info2", Types.INTEGER}, {"Info3", Types.INTEGER}, {"Remark", Types.VARCHAR},
             {"GLCode", Types.INTEGER}, {"ForeignCurrencyCharge", Types.FLOAT}, {"CustomField1", Types.VARCHAR}, {"CustomField2", Types.VARCHAR},
             {"CustomField3", Types.VARCHAR}, {"CustomField4", Types.VARCHAR}, {"CustomField5", Types.VARCHAR},
-            {"ServiceTransactionIndex", Types.BIGINT}};
+            {"ServiceTransactionIndex", Types.BIGINT}, {"ServiceOptionIndex", Types.INTEGER}, {"ProductIndex", Types.INTEGER},
+            {"serviceIdentifier", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
@@ -93,8 +94,11 @@ public class BillsSectionsModelImpl extends BaseModelImpl<BillsSections> impleme
         TABLE_COLUMNS_MAP.put("CustomField4", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("CustomField5", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("ServiceTransactionIndex", Types.BIGINT);
+        TABLE_COLUMNS_MAP.put("ServiceOptionIndex", Types.INTEGER);
+        TABLE_COLUMNS_MAP.put("ProductIndex", Types.INTEGER);
+        TABLE_COLUMNS_MAP.put("serviceIdentifier", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table billssections (BillSectionIndex LONG not null,BillIndex INTEGER not null,Type INTEGER,Charge DOUBLE,Info1 INTEGER,Info2 INTEGER,Info3 INTEGER,Remark VARCHAR(75) null,GLCode INTEGER,ForeignCurrencyCharge DOUBLE,CustomField1 VARCHAR(75) null,CustomField2 VARCHAR(75) null,CustomField3 VARCHAR(75) null,CustomField4 VARCHAR(75) null,CustomField5 VARCHAR(75) null,ServiceTransactionIndex LONG,primary key (BillSectionIndex, BillIndex))";
+    public static final String TABLE_SQL_CREATE = "create table billssections (BillSectionIndex LONG not null,BillIndex INTEGER not null,Type INTEGER,Charge DOUBLE,Info1 INTEGER,Info2 INTEGER,Info3 INTEGER,Remark VARCHAR(75) null,GLCode INTEGER,ForeignCurrencyCharge DOUBLE,CustomField1 VARCHAR(75) null,CustomField2 VARCHAR(75) null,CustomField3 VARCHAR(75) null,CustomField4 VARCHAR(75) null,CustomField5 VARCHAR(75) null,ServiceTransactionIndex LONG,ServiceOptionIndex INTEGER,ProductIndex INTEGER,serviceIdentifier VARCHAR(75) null,primary key (BillSectionIndex, BillIndex))";
     public static final String TABLE_SQL_DROP = "drop table billssections";
     public static final String ORDER_BY_JPQL = " ORDER BY billsSections.id.billSectionIndex ASC, billsSections.id.billIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY billssections.BillSectionIndex ASC, billssections.BillIndex ASC";
@@ -162,6 +166,9 @@ public class BillsSectionsModelImpl extends BaseModelImpl<BillsSections> impleme
         model.setCustomField4(soapModel.getCustomField4());
         model.setCustomField5(soapModel.getCustomField5());
         model.setServiceTransactionIndex(soapModel.getServiceTransactionIndex());
+        model.setServiceOptionIndex(soapModel.getServiceOptionIndex());
+        model.setProductIndex(soapModel.getProductIndex());
+        model.setServiceIdentifier(soapModel.getServiceIdentifier());
         return model;
     }
 
@@ -341,6 +348,12 @@ public class BillsSectionsModelImpl extends BaseModelImpl<BillsSections> impleme
         attributeSetterBiConsumers.put("customField5", (BiConsumer<BillsSections, String>) BillsSections::setCustomField5);
         attributeGetterFunctions.put("serviceTransactionIndex", BillsSections::getServiceTransactionIndex);
         attributeSetterBiConsumers.put("serviceTransactionIndex", (BiConsumer<BillsSections, Long>) BillsSections::setServiceTransactionIndex);
+        attributeGetterFunctions.put("serviceOptionIndex", BillsSections::getServiceOptionIndex);
+        attributeSetterBiConsumers.put("serviceOptionIndex", (BiConsumer<BillsSections, Integer>) BillsSections::setServiceOptionIndex);
+        attributeGetterFunctions.put("productIndex", BillsSections::getProductIndex);
+        attributeSetterBiConsumers.put("productIndex", (BiConsumer<BillsSections, Integer>) BillsSections::setProductIndex);
+        attributeGetterFunctions.put("serviceIdentifier", BillsSections::getServiceIdentifier);
+        attributeSetterBiConsumers.put("serviceIdentifier", (BiConsumer<BillsSections, String>) BillsSections::setServiceIdentifier);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
     }
@@ -692,6 +705,70 @@ public class BillsSectionsModelImpl extends BaseModelImpl<BillsSections> impleme
     }
 
 
+    @JSON
+    @Override
+    public int getServiceOptionIndex()
+    {
+        return _serviceOptionIndex;
+    }
+
+
+    @Override
+    public void setServiceOptionIndex(int serviceOptionIndex)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _serviceOptionIndex = serviceOptionIndex;
+    }
+
+
+    @JSON
+    @Override
+    public int getProductIndex()
+    {
+        return _productIndex;
+    }
+
+
+    @Override
+    public void setProductIndex(int productIndex)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _productIndex = productIndex;
+    }
+
+
+    @JSON
+    @Override
+    public String getServiceIdentifier()
+    {
+        if (_serviceIdentifier == null)
+        {
+            return "";
+        }
+        else
+        {
+            return _serviceIdentifier;
+        }
+    }
+
+
+    @Override
+    public void setServiceIdentifier(String serviceIdentifier)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _serviceIdentifier = serviceIdentifier;
+    }
+
+
     public long getColumnBitmask()
     {
         if (_columnBitmask > 0)
@@ -745,6 +822,9 @@ public class BillsSectionsModelImpl extends BaseModelImpl<BillsSections> impleme
         billsSectionsImpl.setCustomField4(getCustomField4());
         billsSectionsImpl.setCustomField5(getCustomField5());
         billsSectionsImpl.setServiceTransactionIndex(getServiceTransactionIndex());
+        billsSectionsImpl.setServiceOptionIndex(getServiceOptionIndex());
+        billsSectionsImpl.setProductIndex(getProductIndex());
+        billsSectionsImpl.setServiceIdentifier(getServiceIdentifier());
         billsSectionsImpl.resetOriginalValues();
         return billsSectionsImpl;
     }
@@ -874,6 +954,14 @@ public class BillsSectionsModelImpl extends BaseModelImpl<BillsSections> impleme
         {
             billsSectionsCacheModel.serviceTransactionIndex = serviceTransactionIndex;
         }
+        billsSectionsCacheModel.serviceOptionIndex = getServiceOptionIndex();
+        billsSectionsCacheModel.productIndex = getProductIndex();
+        billsSectionsCacheModel.serviceIdentifier = getServiceIdentifier();
+        String serviceIdentifier = billsSectionsCacheModel.serviceIdentifier;
+        if ((serviceIdentifier != null) && (serviceIdentifier.length() == 0))
+        {
+            billsSectionsCacheModel.serviceIdentifier = null;
+        }
         return billsSectionsCacheModel;
     }
 
@@ -946,6 +1034,9 @@ public class BillsSectionsModelImpl extends BaseModelImpl<BillsSections> impleme
     private String _customField4;
     private String _customField5;
     private Long _serviceTransactionIndex;
+    private int _serviceOptionIndex;
+    private int _productIndex;
+    private String _serviceIdentifier;
 
 
     public <T> T getColumnValue(String columnName)
@@ -993,6 +1084,9 @@ public class BillsSectionsModelImpl extends BaseModelImpl<BillsSections> impleme
         _columnOriginalValues.put("CustomField4", _customField4);
         _columnOriginalValues.put("CustomField5", _customField5);
         _columnOriginalValues.put("ServiceTransactionIndex", _serviceTransactionIndex);
+        _columnOriginalValues.put("ServiceOptionIndex", _serviceOptionIndex);
+        _columnOriginalValues.put("ProductIndex", _productIndex);
+        _columnOriginalValues.put("serviceIdentifier", _serviceIdentifier);
     }
 
     private static final Map<String, String> _attributeNames;
@@ -1015,6 +1109,8 @@ public class BillsSectionsModelImpl extends BaseModelImpl<BillsSections> impleme
         attributeNames.put("CustomField4", "customField4");
         attributeNames.put("CustomField5", "customField5");
         attributeNames.put("ServiceTransactionIndex", "serviceTransactionIndex");
+        attributeNames.put("ServiceOptionIndex", "serviceOptionIndex");
+        attributeNames.put("ProductIndex", "productIndex");
         _attributeNames = Collections.unmodifiableMap(attributeNames);
     }
     private transient Map<String, Object> _columnOriginalValues;
@@ -1045,6 +1141,9 @@ public class BillsSectionsModelImpl extends BaseModelImpl<BillsSections> impleme
         columnBitmasks.put("CustomField4", 8192L);
         columnBitmasks.put("CustomField5", 16384L);
         columnBitmasks.put("ServiceTransactionIndex", 32768L);
+        columnBitmasks.put("ServiceOptionIndex", 65536L);
+        columnBitmasks.put("ProductIndex", 131072L);
+        columnBitmasks.put("serviceIdentifier", 262144L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

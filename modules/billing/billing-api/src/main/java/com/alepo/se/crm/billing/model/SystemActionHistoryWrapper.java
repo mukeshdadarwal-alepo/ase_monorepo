@@ -49,6 +49,7 @@ public class SystemActionHistoryWrapper extends BaseModelWrapper<SystemActionHis
         attributes.put("startTime", getStartTime());
         attributes.put("endTime", getEndTime());
         attributes.put("status", getStatus());
+        attributes.put("maxBillingErrorAllowed", getMaxBillingErrorAllowed());
         return attributes;
     }
 
@@ -80,6 +81,11 @@ public class SystemActionHistoryWrapper extends BaseModelWrapper<SystemActionHis
         if (status != null)
         {
             setStatus(status);
+        }
+        Integer maxBillingErrorAllowed = (Integer) attributes.get("maxBillingErrorAllowed");
+        if (maxBillingErrorAllowed != null)
+        {
+            setMaxBillingErrorAllowed(maxBillingErrorAllowed);
         }
     }
 
@@ -117,6 +123,18 @@ public class SystemActionHistoryWrapper extends BaseModelWrapper<SystemActionHis
     public Date getEndTime()
     {
         return model.getEndTime();
+    }
+
+
+    /**
+     * Returns the max billing error allowed of this system action history.
+     *
+     * @return the max billing error allowed of this system action history
+     */
+    @Override
+    public int getMaxBillingErrorAllowed()
+    {
+        return model.getMaxBillingErrorAllowed();
     }
 
 
@@ -196,6 +214,19 @@ public class SystemActionHistoryWrapper extends BaseModelWrapper<SystemActionHis
     public void setEndTime(Date endTime)
     {
         model.setEndTime(endTime);
+    }
+
+
+    /**
+     * Sets the max billing error allowed of this system action history.
+     *
+     * @param maxBillingErrorAllowed the max billing error allowed of this system action
+     *            history
+     */
+    @Override
+    public void setMaxBillingErrorAllowed(int maxBillingErrorAllowed)
+    {
+        model.setMaxBillingErrorAllowed(maxBillingErrorAllowed);
     }
 
 

@@ -11,9 +11,6 @@
  */
 package com.alepo.se.crm.billing.service;
 
-import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
-import com.liferay.portal.kernel.exception.PortalException;
-import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.service.ServiceWrapper;
 
 
@@ -276,6 +273,17 @@ public class CashRegisterLocalServiceWrapper implements CashRegisterLocalService
     }
 
 
+    /**
+     * Retrieves the CashRegister assigned to the user with the given screen name.
+     *
+     * @param screenName The screen name of the user whose assigned CashRegister is to be
+     *            retrieved.
+     * @return The CashRegister assigned to the user, or null if no assignment is found.
+     * @throws PortalException if the user cannot be found or if there's a portal-level
+     *             issue.
+     * @throws SystemException if there is a system-level error during the retrieval
+     *             process. @AIGeneratedComment.
+     */
     @Override
     public com.alepo.se.crm.billing.model.CashRegister getCashRegisterAsignee(String screenName)
             throws com.liferay.portal.kernel.exception.PortalException, com.liferay.portal.kernel.exception.SystemException

@@ -12,6 +12,7 @@
 package com.alepo.se.crm.billing.model;
 
 import com.alepo.se.crm.billing.service.persistence.BillsSectionsPK;
+
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
 
@@ -321,4 +322,53 @@ public interface BillsSectionsModel extends BaseModel<BillsSections>
      * @param serviceTransactionIndex the service transaction index of this bills sections
      */
     public void setServiceTransactionIndex(Long serviceTransactionIndex);
+
+
+    /**
+     * Returns the service option index of this bills sections.
+     *
+     * @return the service option index of this bills sections
+     */
+    public int getServiceOptionIndex();
+
+
+    /**
+     * Sets the service option index of this bills sections.
+     *
+     * @param serviceOptionIndex the service option index of this bills sections
+     */
+    public void setServiceOptionIndex(int serviceOptionIndex);
+
+
+    /**
+     * Returns the product index of this bills sections.
+     *
+     * @return the product index of this bills sections
+     */
+    public int getProductIndex();
+
+
+    /**
+     * Sets the product index of this bills sections.
+     *
+     * @param productIndex the product index of this bills sections
+     */
+    public void setProductIndex(int productIndex);
+
+
+    /**
+     * Returns the service identifier of this bills sections.
+     *
+     * @return the service identifier of this bills sections
+     */
+    @AutoEscape
+    public String getServiceIdentifier();
+
+
+    /**
+     * Sets the service identifier of this bills sections.
+     *
+     * @param serviceIdentifier the service identifier of this bills sections
+     */
+    public void setServiceIdentifier(String serviceIdentifier);
 }
