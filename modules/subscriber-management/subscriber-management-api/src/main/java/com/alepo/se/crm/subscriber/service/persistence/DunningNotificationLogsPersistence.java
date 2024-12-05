@@ -43,6 +43,192 @@ public interface DunningNotificationLogsPersistence extends BasePersistence<Dunn
      * interface.
      */
     /**
+     * Returns all the dunning notification logses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching dunning notification logses
+     */
+    public java.util.List<DunningNotificationLogs> findByCompanyId(long companyId);
+
+
+    /**
+     * Returns a range of all the dunning notification logses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>DunningNotificationLogsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of dunning notification logses
+     * @param end the upper bound of the range of dunning notification logses (not
+     *            inclusive)
+     * @return the range of matching dunning notification logses
+     */
+    public java.util.List<DunningNotificationLogs> findByCompanyId(long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the dunning notification logses where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>DunningNotificationLogsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of dunning notification logses
+     * @param end the upper bound of the range of dunning notification logses (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching dunning notification logses
+     */
+    public java.util.List<DunningNotificationLogs> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<DunningNotificationLogs> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the dunning notification logses where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>DunningNotificationLogsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of dunning notification logses
+     * @param end the upper bound of the range of dunning notification logses (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching dunning notification logses
+     */
+    public java.util.List<DunningNotificationLogs> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<DunningNotificationLogs> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first dunning notification logs in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching dunning notification logs
+     * @throws NoSuchDunningNotificationLogsException if a matching dunning notification
+     *             logs could not be found
+     */
+    public DunningNotificationLogs findByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<DunningNotificationLogs> orderByComparator)
+            throws NoSuchDunningNotificationLogsException;
+
+
+    /**
+     * Returns the first dunning notification logs in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching dunning notification logs, or <code>null</code> if a
+     *         matching dunning notification logs could not be found
+     */
+    public DunningNotificationLogs fetchByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<DunningNotificationLogs> orderByComparator);
+
+
+    /**
+     * Returns the last dunning notification logs in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching dunning notification logs
+     * @throws NoSuchDunningNotificationLogsException if a matching dunning notification
+     *             logs could not be found
+     */
+    public DunningNotificationLogs findByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<DunningNotificationLogs> orderByComparator)
+            throws NoSuchDunningNotificationLogsException;
+
+
+    /**
+     * Returns the last dunning notification logs in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching dunning notification logs, or <code>null</code> if a
+     *         matching dunning notification logs could not be found
+     */
+    public DunningNotificationLogs fetchByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<DunningNotificationLogs> orderByComparator);
+
+
+    /**
+     * Returns the dunning notification logses before and after the current dunning
+     * notification logs in the ordered set where companyId = &#63;.
+     *
+     * @param notificationLogIndex the primary key of the current dunning notification
+     *            logs
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next dunning notification logs
+     * @throws NoSuchDunningNotificationLogsException if a dunning notification logs with
+     *             the primary key could not be found
+     */
+    public DunningNotificationLogs[] findByCompanyId_PrevAndNext(long notificationLogIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<DunningNotificationLogs> orderByComparator)
+            throws NoSuchDunningNotificationLogsException;
+
+
+    /**
+     * Removes all the dunning notification logses where companyId = &#63; from the
+     * database.
+     *
+     * @param companyId the company ID
+     */
+    public void removeByCompanyId(long companyId);
+
+
+    /**
+     * Returns the number of dunning notification logses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching dunning notification logses
+     */
+    public int countByCompanyId(long companyId);
+
+
+    /**
      * Caches the dunning notification logs in the entity cache if it is enabled.
      *
      * @param dunningNotificationLogs the dunning notification logs

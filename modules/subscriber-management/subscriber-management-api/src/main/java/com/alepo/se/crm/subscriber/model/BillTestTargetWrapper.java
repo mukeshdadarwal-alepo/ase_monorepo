@@ -41,6 +41,7 @@ public class BillTestTargetWrapper extends BaseModelWrapper<BillTestTarget> impl
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("billTestTargetIndex", getBillTestTargetIndex());
         attributes.put("billTestTargetName", getBillTestTargetName());
         attributes.put("billTestTargetDescription", getBillTestTargetDescription());
@@ -70,6 +71,11 @@ public class BillTestTargetWrapper extends BaseModelWrapper<BillTestTarget> impl
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long billTestTargetIndex = (Long) attributes.get("billTestTargetIndex");
         if (billTestTargetIndex != null)
         {
@@ -216,6 +222,18 @@ public class BillTestTargetWrapper extends BaseModelWrapper<BillTestTarget> impl
     public String getBillTestTargetName()
     {
         return model.getBillTestTargetName();
+    }
+
+
+    /**
+     * Returns the company ID of this bill test target.
+     *
+     * @return the company ID of this bill test target
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -500,6 +518,18 @@ public class BillTestTargetWrapper extends BaseModelWrapper<BillTestTarget> impl
     public void setBillTestTargetName(String billTestTargetName)
     {
         model.setBillTestTargetName(billTestTargetName);
+    }
+
+
+    /**
+     * Sets the company ID of this bill test target.
+     *
+     * @param companyId the company ID of this bill test target
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

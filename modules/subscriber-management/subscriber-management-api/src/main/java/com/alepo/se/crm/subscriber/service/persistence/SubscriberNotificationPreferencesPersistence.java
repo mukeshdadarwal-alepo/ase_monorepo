@@ -46,82 +46,90 @@ public interface SubscriberNotificationPreferencesPersistence extends BasePersis
      */
     /**
      * Returns the subscriber notification preferences where eventName = &#63; and
-     * subscriberIndex = &#63; or throws a
+     * subscriberIndex = &#63; and companyId = &#63; or throws a
      * <code>NoSuchSubscriberNotificationPreferencesException</code> if it could not be
      * found.
      *
      * @param eventName the event name
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @return the matching subscriber notification preferences
      * @throws NoSuchSubscriberNotificationPreferencesException if a matching subscriber
      *             notification preferences could not be found
      */
-    public SubscriberNotificationPreferences findByEventNameAndSubscriberIndex(String eventName, long subscriberIndex)
+    public SubscriberNotificationPreferences findByEventNameAndSubscriberIndex(String eventName, long subscriberIndex, long companyId)
             throws NoSuchSubscriberNotificationPreferencesException;
 
 
     /**
      * Returns the subscriber notification preferences where eventName = &#63; and
-     * subscriberIndex = &#63; or returns <code>null</code> if it could not be found. Uses
-     * the finder cache.
+     * subscriberIndex = &#63; and companyId = &#63; or returns <code>null</code> if it
+     * could not be found. Uses the finder cache.
      *
      * @param eventName the event name
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @return the matching subscriber notification preferences, or <code>null</code> if a
      *         matching subscriber notification preferences could not be found
      */
-    public SubscriberNotificationPreferences fetchByEventNameAndSubscriberIndex(String eventName, long subscriberIndex);
+    public SubscriberNotificationPreferences fetchByEventNameAndSubscriberIndex(String eventName, long subscriberIndex, long companyId);
 
 
     /**
      * Returns the subscriber notification preferences where eventName = &#63; and
-     * subscriberIndex = &#63; or returns <code>null</code> if it could not be found,
-     * optionally using the finder cache.
+     * subscriberIndex = &#63; and companyId = &#63; or returns <code>null</code> if it
+     * could not be found, optionally using the finder cache.
      *
      * @param eventName the event name
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching subscriber notification preferences, or <code>null</code> if a
      *         matching subscriber notification preferences could not be found
      */
-    public SubscriberNotificationPreferences fetchByEventNameAndSubscriberIndex(String eventName, long subscriberIndex, boolean useFinderCache);
+    public SubscriberNotificationPreferences fetchByEventNameAndSubscriberIndex(String eventName, long subscriberIndex, long companyId,
+            boolean useFinderCache);
 
 
     /**
      * Removes the subscriber notification preferences where eventName = &#63; and
-     * subscriberIndex = &#63; from the database.
+     * subscriberIndex = &#63; and companyId = &#63; from the database.
      *
      * @param eventName the event name
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @return the subscriber notification preferences that was removed
      */
-    public SubscriberNotificationPreferences removeByEventNameAndSubscriberIndex(String eventName, long subscriberIndex)
+    public SubscriberNotificationPreferences removeByEventNameAndSubscriberIndex(String eventName, long subscriberIndex, long companyId)
             throws NoSuchSubscriberNotificationPreferencesException;
 
 
     /**
      * Returns the number of subscriber notification preferenceses where eventName = &#63;
-     * and subscriberIndex = &#63;.
+     * and subscriberIndex = &#63; and companyId = &#63;.
      *
      * @param eventName the event name
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @return the number of matching subscriber notification preferenceses
      */
-    public int countByEventNameAndSubscriberIndex(String eventName, long subscriberIndex);
+    public int countByEventNameAndSubscriberIndex(String eventName, long subscriberIndex, long companyId);
 
 
     /**
-     * Returns all the subscriber notification preferenceses where eventName = &#63;.
+     * Returns all the subscriber notification preferenceses where eventName = &#63; and
+     * companyId = &#63;.
      *
      * @param eventName the event name
+     * @param companyId the company ID
      * @return the matching subscriber notification preferenceses
      */
-    public java.util.List<SubscriberNotificationPreferences> findByEventName(String eventName);
+    public java.util.List<SubscriberNotificationPreferences> findByEventName(String eventName, long companyId);
 
 
     /**
      * Returns a range of all the subscriber notification preferenceses where eventName =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -136,17 +144,18 @@ public interface SubscriberNotificationPreferencesPersistence extends BasePersis
      * </p>
      *
      * @param eventName the event name
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscriber notification preferenceses
      * @param end the upper bound of the range of subscriber notification preferenceses
      *            (not inclusive)
      * @return the range of matching subscriber notification preferenceses
      */
-    public java.util.List<SubscriberNotificationPreferences> findByEventName(String eventName, int start, int end);
+    public java.util.List<SubscriberNotificationPreferences> findByEventName(String eventName, long companyId, int start, int end);
 
 
     /**
      * Returns an ordered range of all the subscriber notification preferenceses where
-     * eventName = &#63;.
+     * eventName = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -161,6 +170,7 @@ public interface SubscriberNotificationPreferencesPersistence extends BasePersis
      * </p>
      *
      * @param eventName the event name
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscriber notification preferenceses
      * @param end the upper bound of the range of subscriber notification preferenceses
      *            (not inclusive)
@@ -168,13 +178,13 @@ public interface SubscriberNotificationPreferencesPersistence extends BasePersis
      *            <code>null</code>)
      * @return the ordered range of matching subscriber notification preferenceses
      */
-    public java.util.List<SubscriberNotificationPreferences> findByEventName(String eventName, int start, int end,
+    public java.util.List<SubscriberNotificationPreferences> findByEventName(String eventName, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<SubscriberNotificationPreferences> orderByComparator);
 
 
     /**
      * Returns an ordered range of all the subscriber notification preferenceses where
-     * eventName = &#63;.
+     * eventName = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -189,6 +199,7 @@ public interface SubscriberNotificationPreferencesPersistence extends BasePersis
      * </p>
      *
      * @param eventName the event name
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscriber notification preferenceses
      * @param end the upper bound of the range of subscriber notification preferenceses
      *            (not inclusive)
@@ -197,78 +208,84 @@ public interface SubscriberNotificationPreferencesPersistence extends BasePersis
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching subscriber notification preferenceses
      */
-    public java.util.List<SubscriberNotificationPreferences> findByEventName(String eventName, int start, int end,
+    public java.util.List<SubscriberNotificationPreferences> findByEventName(String eventName, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<SubscriberNotificationPreferences> orderByComparator, boolean useFinderCache);
 
 
     /**
      * Returns the first subscriber notification preferences in the ordered set where
-     * eventName = &#63;.
+     * eventName = &#63; and companyId = &#63;.
      *
      * @param eventName the event name
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching subscriber notification preferences
      * @throws NoSuchSubscriberNotificationPreferencesException if a matching subscriber
      *             notification preferences could not be found
      */
-    public SubscriberNotificationPreferences findByEventName_First(String eventName,
+    public SubscriberNotificationPreferences findByEventName_First(String eventName, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<SubscriberNotificationPreferences> orderByComparator)
             throws NoSuchSubscriberNotificationPreferencesException;
 
 
     /**
      * Returns the first subscriber notification preferences in the ordered set where
-     * eventName = &#63;.
+     * eventName = &#63; and companyId = &#63;.
      *
      * @param eventName the event name
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching subscriber notification preferences, or
      *         <code>null</code> if a matching subscriber notification preferences could
      *         not be found
      */
-    public SubscriberNotificationPreferences fetchByEventName_First(String eventName,
+    public SubscriberNotificationPreferences fetchByEventName_First(String eventName, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<SubscriberNotificationPreferences> orderByComparator);
 
 
     /**
      * Returns the last subscriber notification preferences in the ordered set where
-     * eventName = &#63;.
+     * eventName = &#63; and companyId = &#63;.
      *
      * @param eventName the event name
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching subscriber notification preferences
      * @throws NoSuchSubscriberNotificationPreferencesException if a matching subscriber
      *             notification preferences could not be found
      */
-    public SubscriberNotificationPreferences findByEventName_Last(String eventName,
+    public SubscriberNotificationPreferences findByEventName_Last(String eventName, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<SubscriberNotificationPreferences> orderByComparator)
             throws NoSuchSubscriberNotificationPreferencesException;
 
 
     /**
      * Returns the last subscriber notification preferences in the ordered set where
-     * eventName = &#63;.
+     * eventName = &#63; and companyId = &#63;.
      *
      * @param eventName the event name
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching subscriber notification preferences, or <code>null</code>
      *         if a matching subscriber notification preferences could not be found
      */
-    public SubscriberNotificationPreferences fetchByEventName_Last(String eventName,
+    public SubscriberNotificationPreferences fetchByEventName_Last(String eventName, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<SubscriberNotificationPreferences> orderByComparator);
 
 
     /**
      * Returns the subscriber notification preferenceses before and after the current
-     * subscriber notification preferences in the ordered set where eventName = &#63;.
+     * subscriber notification preferences in the ordered set where eventName = &#63; and
+     * companyId = &#63;.
      *
      * @param subscriberNotificationPreferencesPK the primary key of the current
      *            subscriber notification preferences
      * @param eventName the event name
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next subscriber notification preferences
@@ -276,42 +293,45 @@ public interface SubscriberNotificationPreferencesPersistence extends BasePersis
      *             notification preferences with the primary key could not be found
      */
     public SubscriberNotificationPreferences[] findByEventName_PrevAndNext(SubscriberNotificationPreferencesPK subscriberNotificationPreferencesPK,
-            String eventName, com.liferay.portal.kernel.util.OrderByComparator<SubscriberNotificationPreferences> orderByComparator)
+            String eventName, long companyId, com.liferay.portal.kernel.util.OrderByComparator<SubscriberNotificationPreferences> orderByComparator)
             throws NoSuchSubscriberNotificationPreferencesException;
 
 
     /**
-     * Removes all the subscriber notification preferenceses where eventName = &#63; from
-     * the database.
+     * Removes all the subscriber notification preferenceses where eventName = &#63; and
+     * companyId = &#63; from the database.
      *
      * @param eventName the event name
+     * @param companyId the company ID
      */
-    public void removeByEventName(String eventName);
+    public void removeByEventName(String eventName, long companyId);
 
 
     /**
-     * Returns the number of subscriber notification preferenceses where eventName =
-     * &#63;.
+     * Returns the number of subscriber notification preferenceses where eventName = &#63;
+     * and companyId = &#63;.
      *
      * @param eventName the event name
+     * @param companyId the company ID
      * @return the number of matching subscriber notification preferenceses
      */
-    public int countByEventName(String eventName);
+    public int countByEventName(String eventName, long companyId);
 
 
     /**
-     * Returns all the subscriber notification preferenceses where subscriberIndex =
-     * &#63;.
+     * Returns all the subscriber notification preferenceses where subscriberIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @return the matching subscriber notification preferenceses
      */
-    public java.util.List<SubscriberNotificationPreferences> findBySubscriberIndex(long subscriberIndex);
+    public java.util.List<SubscriberNotificationPreferences> findBySubscriberIndex(long subscriberIndex, long companyId);
 
 
     /**
      * Returns a range of all the subscriber notification preferenceses where
-     * subscriberIndex = &#63;.
+     * subscriberIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -326,17 +346,18 @@ public interface SubscriberNotificationPreferencesPersistence extends BasePersis
      * </p>
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscriber notification preferenceses
      * @param end the upper bound of the range of subscriber notification preferenceses
      *            (not inclusive)
      * @return the range of matching subscriber notification preferenceses
      */
-    public java.util.List<SubscriberNotificationPreferences> findBySubscriberIndex(long subscriberIndex, int start, int end);
+    public java.util.List<SubscriberNotificationPreferences> findBySubscriberIndex(long subscriberIndex, long companyId, int start, int end);
 
 
     /**
      * Returns an ordered range of all the subscriber notification preferenceses where
-     * subscriberIndex = &#63;.
+     * subscriberIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -351,6 +372,7 @@ public interface SubscriberNotificationPreferencesPersistence extends BasePersis
      * </p>
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscriber notification preferenceses
      * @param end the upper bound of the range of subscriber notification preferenceses
      *            (not inclusive)
@@ -358,13 +380,13 @@ public interface SubscriberNotificationPreferencesPersistence extends BasePersis
      *            <code>null</code>)
      * @return the ordered range of matching subscriber notification preferenceses
      */
-    public java.util.List<SubscriberNotificationPreferences> findBySubscriberIndex(long subscriberIndex, int start, int end,
+    public java.util.List<SubscriberNotificationPreferences> findBySubscriberIndex(long subscriberIndex, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<SubscriberNotificationPreferences> orderByComparator);
 
 
     /**
      * Returns an ordered range of all the subscriber notification preferenceses where
-     * subscriberIndex = &#63;.
+     * subscriberIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -379,6 +401,7 @@ public interface SubscriberNotificationPreferencesPersistence extends BasePersis
      * </p>
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscriber notification preferenceses
      * @param end the upper bound of the range of subscriber notification preferenceses
      *            (not inclusive)
@@ -387,79 +410,84 @@ public interface SubscriberNotificationPreferencesPersistence extends BasePersis
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching subscriber notification preferenceses
      */
-    public java.util.List<SubscriberNotificationPreferences> findBySubscriberIndex(long subscriberIndex, int start, int end,
+    public java.util.List<SubscriberNotificationPreferences> findBySubscriberIndex(long subscriberIndex, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<SubscriberNotificationPreferences> orderByComparator, boolean useFinderCache);
 
 
     /**
      * Returns the first subscriber notification preferences in the ordered set where
-     * subscriberIndex = &#63;.
+     * subscriberIndex = &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching subscriber notification preferences
      * @throws NoSuchSubscriberNotificationPreferencesException if a matching subscriber
      *             notification preferences could not be found
      */
-    public SubscriberNotificationPreferences findBySubscriberIndex_First(long subscriberIndex,
+    public SubscriberNotificationPreferences findBySubscriberIndex_First(long subscriberIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<SubscriberNotificationPreferences> orderByComparator)
             throws NoSuchSubscriberNotificationPreferencesException;
 
 
     /**
      * Returns the first subscriber notification preferences in the ordered set where
-     * subscriberIndex = &#63;.
+     * subscriberIndex = &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching subscriber notification preferences, or
      *         <code>null</code> if a matching subscriber notification preferences could
      *         not be found
      */
-    public SubscriberNotificationPreferences fetchBySubscriberIndex_First(long subscriberIndex,
+    public SubscriberNotificationPreferences fetchBySubscriberIndex_First(long subscriberIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<SubscriberNotificationPreferences> orderByComparator);
 
 
     /**
      * Returns the last subscriber notification preferences in the ordered set where
-     * subscriberIndex = &#63;.
+     * subscriberIndex = &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching subscriber notification preferences
      * @throws NoSuchSubscriberNotificationPreferencesException if a matching subscriber
      *             notification preferences could not be found
      */
-    public SubscriberNotificationPreferences findBySubscriberIndex_Last(long subscriberIndex,
+    public SubscriberNotificationPreferences findBySubscriberIndex_Last(long subscriberIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<SubscriberNotificationPreferences> orderByComparator)
             throws NoSuchSubscriberNotificationPreferencesException;
 
 
     /**
      * Returns the last subscriber notification preferences in the ordered set where
-     * subscriberIndex = &#63;.
+     * subscriberIndex = &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching subscriber notification preferences, or <code>null</code>
      *         if a matching subscriber notification preferences could not be found
      */
-    public SubscriberNotificationPreferences fetchBySubscriberIndex_Last(long subscriberIndex,
+    public SubscriberNotificationPreferences fetchBySubscriberIndex_Last(long subscriberIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<SubscriberNotificationPreferences> orderByComparator);
 
 
     /**
      * Returns the subscriber notification preferenceses before and after the current
      * subscriber notification preferences in the ordered set where subscriberIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param subscriberNotificationPreferencesPK the primary key of the current
      *            subscriber notification preferences
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next subscriber notification preferences
@@ -467,28 +495,219 @@ public interface SubscriberNotificationPreferencesPersistence extends BasePersis
      *             notification preferences with the primary key could not be found
      */
     public SubscriberNotificationPreferences[] findBySubscriberIndex_PrevAndNext(
-            SubscriberNotificationPreferencesPK subscriberNotificationPreferencesPK, long subscriberIndex,
+            SubscriberNotificationPreferencesPK subscriberNotificationPreferencesPK, long subscriberIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<SubscriberNotificationPreferences> orderByComparator)
             throws NoSuchSubscriberNotificationPreferencesException;
 
 
     /**
      * Removes all the subscriber notification preferenceses where subscriberIndex = &#63;
-     * from the database.
+     * and companyId = &#63; from the database.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      */
-    public void removeBySubscriberIndex(long subscriberIndex);
+    public void removeBySubscriberIndex(long subscriberIndex, long companyId);
 
 
     /**
      * Returns the number of subscriber notification preferenceses where subscriberIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @return the number of matching subscriber notification preferenceses
      */
-    public int countBySubscriberIndex(long subscriberIndex);
+    public int countBySubscriberIndex(long subscriberIndex, long companyId);
+
+
+    /**
+     * Returns all the subscriber notification preferenceses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching subscriber notification preferenceses
+     */
+    public java.util.List<SubscriberNotificationPreferences> findByCompanyId(long companyId);
+
+
+    /**
+     * Returns a range of all the subscriber notification preferenceses where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>SubscriberNotificationPreferencesModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of subscriber notification preferenceses
+     * @param end the upper bound of the range of subscriber notification preferenceses
+     *            (not inclusive)
+     * @return the range of matching subscriber notification preferenceses
+     */
+    public java.util.List<SubscriberNotificationPreferences> findByCompanyId(long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the subscriber notification preferenceses where
+     * companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>SubscriberNotificationPreferencesModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of subscriber notification preferenceses
+     * @param end the upper bound of the range of subscriber notification preferenceses
+     *            (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching subscriber notification preferenceses
+     */
+    public java.util.List<SubscriberNotificationPreferences> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<SubscriberNotificationPreferences> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the subscriber notification preferenceses where
+     * companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>SubscriberNotificationPreferencesModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of subscriber notification preferenceses
+     * @param end the upper bound of the range of subscriber notification preferenceses
+     *            (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching subscriber notification preferenceses
+     */
+    public java.util.List<SubscriberNotificationPreferences> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<SubscriberNotificationPreferences> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first subscriber notification preferences in the ordered set where
+     * companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching subscriber notification preferences
+     * @throws NoSuchSubscriberNotificationPreferencesException if a matching subscriber
+     *             notification preferences could not be found
+     */
+    public SubscriberNotificationPreferences findByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<SubscriberNotificationPreferences> orderByComparator)
+            throws NoSuchSubscriberNotificationPreferencesException;
+
+
+    /**
+     * Returns the first subscriber notification preferences in the ordered set where
+     * companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching subscriber notification preferences, or
+     *         <code>null</code> if a matching subscriber notification preferences could
+     *         not be found
+     */
+    public SubscriberNotificationPreferences fetchByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<SubscriberNotificationPreferences> orderByComparator);
+
+
+    /**
+     * Returns the last subscriber notification preferences in the ordered set where
+     * companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching subscriber notification preferences
+     * @throws NoSuchSubscriberNotificationPreferencesException if a matching subscriber
+     *             notification preferences could not be found
+     */
+    public SubscriberNotificationPreferences findByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<SubscriberNotificationPreferences> orderByComparator)
+            throws NoSuchSubscriberNotificationPreferencesException;
+
+
+    /**
+     * Returns the last subscriber notification preferences in the ordered set where
+     * companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching subscriber notification preferences, or <code>null</code>
+     *         if a matching subscriber notification preferences could not be found
+     */
+    public SubscriberNotificationPreferences fetchByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<SubscriberNotificationPreferences> orderByComparator);
+
+
+    /**
+     * Returns the subscriber notification preferenceses before and after the current
+     * subscriber notification preferences in the ordered set where companyId = &#63;.
+     *
+     * @param subscriberNotificationPreferencesPK the primary key of the current
+     *            subscriber notification preferences
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next subscriber notification preferences
+     * @throws NoSuchSubscriberNotificationPreferencesException if a subscriber
+     *             notification preferences with the primary key could not be found
+     */
+    public SubscriberNotificationPreferences[] findByCompanyId_PrevAndNext(SubscriberNotificationPreferencesPK subscriberNotificationPreferencesPK,
+            long companyId, com.liferay.portal.kernel.util.OrderByComparator<SubscriberNotificationPreferences> orderByComparator)
+            throws NoSuchSubscriberNotificationPreferencesException;
+
+
+    /**
+     * Removes all the subscriber notification preferenceses where companyId = &#63; from
+     * the database.
+     *
+     * @param companyId the company ID
+     */
+    public void removeByCompanyId(long companyId);
+
+
+    /**
+     * Returns the number of subscriber notification preferenceses where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching subscriber notification preferenceses
+     */
+    public int countByCompanyId(long companyId);
 
 
     /**

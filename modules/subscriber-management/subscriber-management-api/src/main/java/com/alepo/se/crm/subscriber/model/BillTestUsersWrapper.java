@@ -41,6 +41,7 @@ public class BillTestUsersWrapper extends BaseModelWrapper<BillTestUsers> implem
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("id", getId());
         attributes.put("billTestTargetIndex", getBillTestTargetIndex());
         attributes.put("userIndex", getUserIndex());
@@ -66,6 +67,11 @@ public class BillTestUsersWrapper extends BaseModelWrapper<BillTestUsers> implem
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long id = (Long) attributes.get("id");
         if (id != null)
         {
@@ -168,6 +174,18 @@ public class BillTestUsersWrapper extends BaseModelWrapper<BillTestUsers> implem
     public long getBillTestTargetIndex()
     {
         return model.getBillTestTargetIndex();
+    }
+
+
+    /**
+     * Returns the company ID of this bill test users.
+     *
+     * @return the company ID of this bill test users
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -403,6 +421,18 @@ public class BillTestUsersWrapper extends BaseModelWrapper<BillTestUsers> implem
     public void setBillTestTargetIndex(long billTestTargetIndex)
     {
         model.setBillTestTargetIndex(billTestTargetIndex);
+    }
+
+
+    /**
+     * Sets the company ID of this bill test users.
+     *
+     * @param companyId the company ID of this bill test users
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

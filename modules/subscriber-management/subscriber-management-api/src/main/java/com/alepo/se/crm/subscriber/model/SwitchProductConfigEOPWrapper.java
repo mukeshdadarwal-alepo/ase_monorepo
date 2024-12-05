@@ -44,6 +44,7 @@ public class SwitchProductConfigEOPWrapper extends BaseModelWrapper<SwitchProduc
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("planChangeRequestIndex", getPlanChangeRequestIndex());
         attributes.put("userIndex", getUserIndex());
         attributes.put("planIndex", getPlanIndex());
@@ -57,6 +58,11 @@ public class SwitchProductConfigEOPWrapper extends BaseModelWrapper<SwitchProduc
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long planChangeRequestIndex = (Long) attributes.get("planChangeRequestIndex");
         if (planChangeRequestIndex != null)
         {
@@ -87,6 +93,18 @@ public class SwitchProductConfigEOPWrapper extends BaseModelWrapper<SwitchProduc
         {
             setOperationType(operationType);
         }
+    }
+
+
+    /**
+     * Returns the company ID of this switch product config eop.
+     *
+     * @return the company ID of this switch product config eop
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -178,6 +196,18 @@ public class SwitchProductConfigEOPWrapper extends BaseModelWrapper<SwitchProduc
     public void persist()
     {
         model.persist();
+    }
+
+
+    /**
+     * Sets the company ID of this switch product config eop.
+     *
+     * @param companyId the company ID of this switch product config eop
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

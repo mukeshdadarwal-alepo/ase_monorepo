@@ -41,6 +41,7 @@ public class UserDocumentsWrapper extends BaseModelWrapper<UserDocuments> implem
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("documentIndex", getDocumentIndex());
         attributes.put("document", getDocument());
         attributes.put("documentType", getDocumentType());
@@ -64,6 +65,11 @@ public class UserDocumentsWrapper extends BaseModelWrapper<UserDocuments> implem
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long documentIndex = (Long) attributes.get("documentIndex");
         if (documentIndex != null)
         {
@@ -144,6 +150,18 @@ public class UserDocumentsWrapper extends BaseModelWrapper<UserDocuments> implem
         {
             setIsAffiliateDocument(isAffiliateDocument);
         }
+    }
+
+
+    /**
+     * Returns the company ID of this user documents.
+     *
+     * @return the company ID of this user documents
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -382,6 +400,18 @@ public class UserDocumentsWrapper extends BaseModelWrapper<UserDocuments> implem
     public void persist()
     {
         model.persist();
+    }
+
+
+    /**
+     * Sets the company ID of this user documents.
+     *
+     * @param companyId the company ID of this user documents
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

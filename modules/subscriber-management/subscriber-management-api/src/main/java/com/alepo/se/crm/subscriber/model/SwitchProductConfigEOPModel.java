@@ -13,6 +13,7 @@ package com.alepo.se.crm.subscriber.model;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import java.util.Date;
 
@@ -37,7 +38,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface SwitchProductConfigEOPModel extends BaseModel<SwitchProductConfigEOP>
+public interface SwitchProductConfigEOPModel extends BaseModel<SwitchProductConfigEOP>, ShardedModel
 {
 
     /*
@@ -61,6 +62,24 @@ public interface SwitchProductConfigEOPModel extends BaseModel<SwitchProductConf
      * @param primaryKey the primary key of this switch product config eop
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this switch product config eop.
+     *
+     * @return the company ID of this switch product config eop
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this switch product config eop.
+     *
+     * @param companyId the company ID of this switch product config eop
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

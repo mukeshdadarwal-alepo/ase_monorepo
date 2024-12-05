@@ -33,6 +33,7 @@ public class SubscriberOTPLogSoap implements Serializable
     public static SubscriberOTPLogSoap toSoapModel(SubscriberOTPLog model)
     {
         SubscriberOTPLogSoap soapModel = new SubscriberOTPLogSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setLogIndex(model.getLogIndex());
         soapModel.setSubscriberIndex(model.getSubscriberIndex());
         soapModel.setEmailOrMobile(model.getEmailOrMobile());
@@ -99,6 +100,18 @@ public class SubscriberOTPLogSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setLogIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -185,6 +198,7 @@ public class SubscriberOTPLogSoap implements Serializable
         _invalidAttempts = invalidAttempts;
     }
 
+    private long _companyId;
     private long _logIndex;
     private long _subscriberIndex;
     private String _emailOrMobile;

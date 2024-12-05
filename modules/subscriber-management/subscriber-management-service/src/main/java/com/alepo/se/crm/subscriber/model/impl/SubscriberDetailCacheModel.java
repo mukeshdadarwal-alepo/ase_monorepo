@@ -64,8 +64,10 @@ public class SubscriberDetailCacheModel implements CacheModel<SubscriberDetail>,
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(203);
-        sb.append("{userIndex=");
+        StringBundler sb = new StringBundler(205);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", userIndex=");
         sb.append(userIndex);
         sb.append(", firstName=");
         sb.append(firstName);
@@ -276,6 +278,7 @@ public class SubscriberDetailCacheModel implements CacheModel<SubscriberDetail>,
     public SubscriberDetail toEntityModel()
     {
         SubscriberDetailImpl subscriberDetailImpl = new SubscriberDetailImpl();
+        subscriberDetailImpl.setCompanyId(companyId);
         subscriberDetailImpl.setUserIndex(userIndex);
         if (firstName == null)
         {
@@ -973,6 +976,7 @@ public class SubscriberDetailCacheModel implements CacheModel<SubscriberDetail>,
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         userIndex = objectInput.readLong();
         firstName = objectInput.readUTF();
         middleName = objectInput.readUTF();
@@ -1080,6 +1084,7 @@ public class SubscriberDetailCacheModel implements CacheModel<SubscriberDetail>,
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(userIndex);
         if (firstName == null)
         {
@@ -1701,6 +1706,7 @@ public class SubscriberDetailCacheModel implements CacheModel<SubscriberDetail>,
         }
     }
 
+    public long companyId;
     public long userIndex;
     public String firstName;
     public String middleName;

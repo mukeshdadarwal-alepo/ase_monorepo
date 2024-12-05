@@ -33,6 +33,7 @@ public class QrCodeHistorySoap implements Serializable
     public static QrCodeHistorySoap toSoapModel(QrCodeHistory model)
     {
         QrCodeHistorySoap soapModel = new QrCodeHistorySoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setQrCodeHistoryIndex(model.getQrCodeHistoryIndex());
         soapModel.setHistoryDate(model.getHistoryDate());
         soapModel.setQrCodeIndex(model.getQrCodeIndex());
@@ -103,6 +104,18 @@ public class QrCodeHistorySoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setQrCodeHistoryIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -237,6 +250,7 @@ public class QrCodeHistorySoap implements Serializable
         _entityIndex = entityIndex;
     }
 
+    private long _companyId;
     private long _qrCodeHistoryIndex;
     private Date _historyDate;
     private long _qrCodeIndex;

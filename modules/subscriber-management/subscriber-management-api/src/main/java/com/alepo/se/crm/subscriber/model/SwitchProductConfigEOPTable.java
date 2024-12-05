@@ -30,6 +30,7 @@ public class SwitchProductConfigEOPTable extends BaseTable<SwitchProductConfigEO
 {
 
     public static final SwitchProductConfigEOPTable INSTANCE = new SwitchProductConfigEOPTable();
+    public final Column<SwitchProductConfigEOPTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<SwitchProductConfigEOPTable, Long> planChangeRequestIndex = createColumn("PlanChangeRequestIndex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<SwitchProductConfigEOPTable, Long> userIndex = createColumn("UserIndex", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);

@@ -73,11 +73,13 @@ public class SwitchProductConfigEOPModelImpl extends BaseModelImpl<SwitchProduct
      * <code>SwitchProductConfigEOP</code> interface instead.
      */
     public static final String TABLE_NAME = "switchproductconfigeop";
-    public static final Object[][] TABLE_COLUMNS = {{"PlanChangeRequestIndex", Types.BIGINT}, {"UserIndex", Types.BIGINT},
-            {"PlanIndex", Types.BIGINT}, {"CreateDate", Types.TIMESTAMP}, {"EffectiveDate", Types.TIMESTAMP}, {"OperationType", Types.VARCHAR}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"PlanChangeRequestIndex", Types.BIGINT},
+            {"UserIndex", Types.BIGINT}, {"PlanIndex", Types.BIGINT}, {"CreateDate", Types.TIMESTAMP}, {"EffectiveDate", Types.TIMESTAMP},
+            {"OperationType", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("PlanChangeRequestIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("UserIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("PlanIndex", Types.BIGINT);
@@ -85,7 +87,7 @@ public class SwitchProductConfigEOPModelImpl extends BaseModelImpl<SwitchProduct
         TABLE_COLUMNS_MAP.put("EffectiveDate", Types.TIMESTAMP);
         TABLE_COLUMNS_MAP.put("OperationType", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table switchproductconfigeop (PlanChangeRequestIndex LONG not null primary key,UserIndex LONG,PlanIndex LONG,CreateDate DATE null,EffectiveDate DATE null,OperationType VARCHAR(75) null)";
+    public static final String TABLE_SQL_CREATE = "create table switchproductconfigeop (companyId LONG,PlanChangeRequestIndex LONG not null primary key,UserIndex LONG,PlanIndex LONG,CreateDate DATE null,EffectiveDate DATE null,OperationType VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table switchproductconfigeop";
     public static final String ORDER_BY_JPQL = " ORDER BY switchProductConfigEOP.planChangeRequestIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY switchproductconfigeop.PlanChangeRequestIndex ASC";
@@ -96,27 +98,32 @@ public class SwitchProductConfigEOPModelImpl extends BaseModelImpl<SwitchProduct
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long EFFECTIVEDATE_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long OPERATIONTYPE_COLUMN_BITMASK = 2L;
+    public static final long EFFECTIVEDATE_COLUMN_BITMASK = 2L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long PLANINDEX_COLUMN_BITMASK = 4L;
+    public static final long OPERATIONTYPE_COLUMN_BITMASK = 4L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long USERINDEX_COLUMN_BITMASK = 8L;
+    public static final long PLANINDEX_COLUMN_BITMASK = 8L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long PLANCHANGEREQUESTINDEX_COLUMN_BITMASK = 16L;
+    public static final long USERINDEX_COLUMN_BITMASK = 16L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long PLANCHANGEREQUESTINDEX_COLUMN_BITMASK = 32L;
 
 
     /**
@@ -152,6 +159,7 @@ public class SwitchProductConfigEOPModelImpl extends BaseModelImpl<SwitchProduct
             return null;
         }
         SwitchProductConfigEOP model = new SwitchProductConfigEOPImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setPlanChangeRequestIndex(soapModel.getPlanChangeRequestIndex());
         model.setUserIndex(soapModel.getUserIndex());
         model.setPlanIndex(soapModel.getPlanIndex());
@@ -306,6 +314,8 @@ public class SwitchProductConfigEOPModelImpl extends BaseModelImpl<SwitchProduct
     {
         Map<String, Function<SwitchProductConfigEOP, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<SwitchProductConfigEOP, Object>>();
         Map<String, BiConsumer<SwitchProductConfigEOP, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<SwitchProductConfigEOP, ?>>();
+        attributeGetterFunctions.put("companyId", SwitchProductConfigEOP::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<SwitchProductConfigEOP, Long>) SwitchProductConfigEOP::setCompanyId);
         attributeGetterFunctions.put("planChangeRequestIndex", SwitchProductConfigEOP::getPlanChangeRequestIndex);
         attributeSetterBiConsumers.put("planChangeRequestIndex",
                 (BiConsumer<SwitchProductConfigEOP, Long>) SwitchProductConfigEOP::setPlanChangeRequestIndex);
@@ -321,6 +331,36 @@ public class SwitchProductConfigEOPModelImpl extends BaseModelImpl<SwitchProduct
         attributeSetterBiConsumers.put("operationType", (BiConsumer<SwitchProductConfigEOP, String>) SwitchProductConfigEOP::setOperationType);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -513,7 +553,7 @@ public class SwitchProductConfigEOPModelImpl extends BaseModelImpl<SwitchProduct
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, SwitchProductConfigEOP.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), SwitchProductConfigEOP.class.getName(), getPrimaryKey());
     }
 
 
@@ -541,6 +581,7 @@ public class SwitchProductConfigEOPModelImpl extends BaseModelImpl<SwitchProduct
     public Object clone()
     {
         SwitchProductConfigEOPImpl switchProductConfigEOPImpl = new SwitchProductConfigEOPImpl();
+        switchProductConfigEOPImpl.setCompanyId(getCompanyId());
         switchProductConfigEOPImpl.setPlanChangeRequestIndex(getPlanChangeRequestIndex());
         switchProductConfigEOPImpl.setUserIndex(getUserIndex());
         switchProductConfigEOPImpl.setPlanIndex(getPlanIndex());
@@ -636,6 +677,7 @@ public class SwitchProductConfigEOPModelImpl extends BaseModelImpl<SwitchProduct
     public CacheModel<SwitchProductConfigEOP> toCacheModel()
     {
         SwitchProductConfigEOPCacheModel switchProductConfigEOPCacheModel = new SwitchProductConfigEOPCacheModel();
+        switchProductConfigEOPCacheModel.companyId = getCompanyId();
         switchProductConfigEOPCacheModel.planChangeRequestIndex = getPlanChangeRequestIndex();
         switchProductConfigEOPCacheModel.userIndex = getUserIndex();
         switchProductConfigEOPCacheModel.planIndex = getPlanIndex();
@@ -719,6 +761,7 @@ public class SwitchProductConfigEOPModelImpl extends BaseModelImpl<SwitchProduct
         private static final Function<InvocationHandler, SwitchProductConfigEOP> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _planChangeRequestIndex;
     private long _userIndex;
     private long _planIndex;
@@ -756,6 +799,7 @@ public class SwitchProductConfigEOPModelImpl extends BaseModelImpl<SwitchProduct
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("PlanChangeRequestIndex", _planChangeRequestIndex);
         _columnOriginalValues.put("UserIndex", _userIndex);
         _columnOriginalValues.put("PlanIndex", _planIndex);
@@ -788,12 +832,13 @@ public class SwitchProductConfigEOPModelImpl extends BaseModelImpl<SwitchProduct
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("PlanChangeRequestIndex", 1L);
-        columnBitmasks.put("UserIndex", 2L);
-        columnBitmasks.put("PlanIndex", 4L);
-        columnBitmasks.put("CreateDate", 8L);
-        columnBitmasks.put("EffectiveDate", 16L);
-        columnBitmasks.put("OperationType", 32L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("PlanChangeRequestIndex", 2L);
+        columnBitmasks.put("UserIndex", 4L);
+        columnBitmasks.put("PlanIndex", 8L);
+        columnBitmasks.put("CreateDate", 16L);
+        columnBitmasks.put("EffectiveDate", 32L);
+        columnBitmasks.put("OperationType", 64L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

@@ -72,13 +72,14 @@ public class QrCodeHistoryModelImpl extends BaseModelImpl<QrCodeHistory> impleme
      * history model instance should use the <code>QrCodeHistory</code> interface instead.
      */
     public static final String TABLE_NAME = "qrcodehistory";
-    public static final Object[][] TABLE_COLUMNS = {{"QrCodeHistoryIndex", Types.BIGINT}, {"HistoryDate", Types.TIMESTAMP},
-            {"QrCodeIndex", Types.BIGINT}, {"GenerateDate", Types.TIMESTAMP}, {"ExpiryDate", Types.TIMESTAMP}, {"SentTime", Types.TIMESTAMP},
-            {"Status", Types.INTEGER}, {"QrCodeString", Types.VARCHAR}, {"SubscriberIndex", Types.BIGINT}, {"Entity", Types.VARCHAR},
-            {"EntityIndex", Types.BIGINT}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"QrCodeHistoryIndex", Types.BIGINT},
+            {"HistoryDate", Types.TIMESTAMP}, {"QrCodeIndex", Types.BIGINT}, {"GenerateDate", Types.TIMESTAMP}, {"ExpiryDate", Types.TIMESTAMP},
+            {"SentTime", Types.TIMESTAMP}, {"Status", Types.INTEGER}, {"QrCodeString", Types.VARCHAR}, {"SubscriberIndex", Types.BIGINT},
+            {"Entity", Types.VARCHAR}, {"EntityIndex", Types.BIGINT}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("QrCodeHistoryIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("HistoryDate", Types.TIMESTAMP);
         TABLE_COLUMNS_MAP.put("QrCodeIndex", Types.BIGINT);
@@ -91,7 +92,7 @@ public class QrCodeHistoryModelImpl extends BaseModelImpl<QrCodeHistory> impleme
         TABLE_COLUMNS_MAP.put("Entity", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("EntityIndex", Types.BIGINT);
     }
-    public static final String TABLE_SQL_CREATE = "create table qrcodehistory (QrCodeHistoryIndex LONG not null primary key,HistoryDate DATE null,QrCodeIndex LONG,GenerateDate DATE null,ExpiryDate DATE null,SentTime DATE null,Status INTEGER,QrCodeString VARCHAR(75) null,SubscriberIndex LONG,Entity VARCHAR(75) null,EntityIndex LONG)";
+    public static final String TABLE_SQL_CREATE = "create table qrcodehistory (companyId LONG,QrCodeHistoryIndex LONG not null primary key,HistoryDate DATE null,QrCodeIndex LONG,GenerateDate DATE null,ExpiryDate DATE null,SentTime DATE null,Status INTEGER,QrCodeString VARCHAR(75) null,SubscriberIndex LONG,Entity VARCHAR(75) null,EntityIndex LONG)";
     public static final String TABLE_SQL_DROP = "drop table qrcodehistory";
     public static final String ORDER_BY_JPQL = " ORDER BY qrCodeHistory.qrCodeHistoryIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY qrcodehistory.QrCodeHistoryIndex ASC";
@@ -102,12 +103,17 @@ public class QrCodeHistoryModelImpl extends BaseModelImpl<QrCodeHistory> impleme
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long SUBSCRIBERINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long QRCODEHISTORYINDEX_COLUMN_BITMASK = 2L;
+    public static final long SUBSCRIBERINDEX_COLUMN_BITMASK = 2L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long QRCODEHISTORYINDEX_COLUMN_BITMASK = 4L;
 
 
     /**
@@ -143,6 +149,7 @@ public class QrCodeHistoryModelImpl extends BaseModelImpl<QrCodeHistory> impleme
             return null;
         }
         QrCodeHistory model = new QrCodeHistoryImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setQrCodeHistoryIndex(soapModel.getQrCodeHistoryIndex());
         model.setHistoryDate(soapModel.getHistoryDate());
         model.setQrCodeIndex(soapModel.getQrCodeIndex());
@@ -300,6 +307,8 @@ public class QrCodeHistoryModelImpl extends BaseModelImpl<QrCodeHistory> impleme
     {
         Map<String, Function<QrCodeHistory, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<QrCodeHistory, Object>>();
         Map<String, BiConsumer<QrCodeHistory, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<QrCodeHistory, ?>>();
+        attributeGetterFunctions.put("companyId", QrCodeHistory::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<QrCodeHistory, Long>) QrCodeHistory::setCompanyId);
         attributeGetterFunctions.put("qrCodeHistoryIndex", QrCodeHistory::getQrCodeHistoryIndex);
         attributeSetterBiConsumers.put("qrCodeHistoryIndex", (BiConsumer<QrCodeHistory, Long>) QrCodeHistory::setQrCodeHistoryIndex);
         attributeGetterFunctions.put("historyDate", QrCodeHistory::getHistoryDate);
@@ -324,6 +333,36 @@ public class QrCodeHistoryModelImpl extends BaseModelImpl<QrCodeHistory> impleme
         attributeSetterBiConsumers.put("entityIndex", (BiConsumer<QrCodeHistory, Long>) QrCodeHistory::setEntityIndex);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -585,7 +624,7 @@ public class QrCodeHistoryModelImpl extends BaseModelImpl<QrCodeHistory> impleme
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, QrCodeHistory.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), QrCodeHistory.class.getName(), getPrimaryKey());
     }
 
 
@@ -613,6 +652,7 @@ public class QrCodeHistoryModelImpl extends BaseModelImpl<QrCodeHistory> impleme
     public Object clone()
     {
         QrCodeHistoryImpl qrCodeHistoryImpl = new QrCodeHistoryImpl();
+        qrCodeHistoryImpl.setCompanyId(getCompanyId());
         qrCodeHistoryImpl.setQrCodeHistoryIndex(getQrCodeHistoryIndex());
         qrCodeHistoryImpl.setHistoryDate(getHistoryDate());
         qrCodeHistoryImpl.setQrCodeIndex(getQrCodeIndex());
@@ -713,6 +753,7 @@ public class QrCodeHistoryModelImpl extends BaseModelImpl<QrCodeHistory> impleme
     public CacheModel<QrCodeHistory> toCacheModel()
     {
         QrCodeHistoryCacheModel qrCodeHistoryCacheModel = new QrCodeHistoryCacheModel();
+        qrCodeHistoryCacheModel.companyId = getCompanyId();
         qrCodeHistoryCacheModel.qrCodeHistoryIndex = getQrCodeHistoryIndex();
         Date historyDate = getHistoryDate();
         if (historyDate != null)
@@ -830,6 +871,7 @@ public class QrCodeHistoryModelImpl extends BaseModelImpl<QrCodeHistory> impleme
         private static final Function<InvocationHandler, QrCodeHistory> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _qrCodeHistoryIndex;
     private Date _historyDate;
     private long _qrCodeIndex;
@@ -872,6 +914,7 @@ public class QrCodeHistoryModelImpl extends BaseModelImpl<QrCodeHistory> impleme
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("QrCodeHistoryIndex", _qrCodeHistoryIndex);
         _columnOriginalValues.put("HistoryDate", _historyDate);
         _columnOriginalValues.put("QrCodeIndex", _qrCodeIndex);
@@ -914,17 +957,18 @@ public class QrCodeHistoryModelImpl extends BaseModelImpl<QrCodeHistory> impleme
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("QrCodeHistoryIndex", 1L);
-        columnBitmasks.put("HistoryDate", 2L);
-        columnBitmasks.put("QrCodeIndex", 4L);
-        columnBitmasks.put("GenerateDate", 8L);
-        columnBitmasks.put("ExpiryDate", 16L);
-        columnBitmasks.put("SentTime", 32L);
-        columnBitmasks.put("Status", 64L);
-        columnBitmasks.put("QrCodeString", 128L);
-        columnBitmasks.put("SubscriberIndex", 256L);
-        columnBitmasks.put("Entity", 512L);
-        columnBitmasks.put("EntityIndex", 1024L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("QrCodeHistoryIndex", 2L);
+        columnBitmasks.put("HistoryDate", 4L);
+        columnBitmasks.put("QrCodeIndex", 8L);
+        columnBitmasks.put("GenerateDate", 16L);
+        columnBitmasks.put("ExpiryDate", 32L);
+        columnBitmasks.put("SentTime", 64L);
+        columnBitmasks.put("Status", 128L);
+        columnBitmasks.put("QrCodeString", 256L);
+        columnBitmasks.put("SubscriberIndex", 512L);
+        columnBitmasks.put("Entity", 1024L);
+        columnBitmasks.put("EntityIndex", 2048L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

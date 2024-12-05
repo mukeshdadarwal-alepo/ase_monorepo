@@ -30,6 +30,7 @@ public class PasswordHistoryTable extends BaseTable<PasswordHistoryTable>
 {
 
     public static final PasswordHistoryTable INSTANCE = new PasswordHistoryTable();
+    public final Column<PasswordHistoryTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<PasswordHistoryTable, Long> passwordHistoryIndex = createColumn("passwordHistoryIndex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<PasswordHistoryTable, Long> subscriberIndex = createColumn("subscriberIndex", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);

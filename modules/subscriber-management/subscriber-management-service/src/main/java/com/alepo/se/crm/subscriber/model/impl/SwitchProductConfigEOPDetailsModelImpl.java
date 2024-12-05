@@ -73,13 +73,13 @@ public class SwitchProductConfigEOPDetailsModelImpl extends BaseModelImpl<Switch
      * <code>SwitchProductConfigEOPDetails</code> interface instead.
      */
     public static final String TABLE_NAME = "switchproductconfigeopdetails";
-    public static final Object[][] TABLE_COLUMNS = {{"PlanChangeDetailsIndex", Types.BIGINT}, {"PlanChangeRequestIndex", Types.BIGINT},
-            {"ServiceTransactionIndex", Types.BIGINT}, {"SubscriptionIndex", Types.INTEGER}, {"ServiceIndex", Types.INTEGER},
-            {"UserIndex", Types.BIGINT}, {"StartDate", Types.TIMESTAMP}, {"EndDate", Types.TIMESTAMP}, {"LastModify", Types.TIMESTAMP},
-            {"InputData1", Types.VARCHAR}, {"InputData2", Types.VARCHAR}, {"InputData3", Types.VARCHAR}, {"InputData4", Types.VARCHAR},
-            {"InputData5", Types.VARCHAR}, {"InputData6", Types.VARCHAR}, {"InputData7", Types.VARCHAR}, {"InputData8", Types.VARCHAR},
-            {"InputData9", Types.VARCHAR}, {"InputData10", Types.VARCHAR}, {"ProvisioningStatus", Types.INTEGER}, {"State", Types.INTEGER},
-            {"ServiceBillState", Types.INTEGER}, {"ServiceCycleCount", Types.INTEGER}, {"AlertsCount", Types.INTEGER},
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"PlanChangeDetailsIndex", Types.BIGINT},
+            {"PlanChangeRequestIndex", Types.BIGINT}, {"ServiceTransactionIndex", Types.BIGINT}, {"SubscriptionIndex", Types.INTEGER},
+            {"ServiceIndex", Types.INTEGER}, {"UserIndex", Types.BIGINT}, {"StartDate", Types.TIMESTAMP}, {"EndDate", Types.TIMESTAMP},
+            {"LastModify", Types.TIMESTAMP}, {"InputData1", Types.VARCHAR}, {"InputData2", Types.VARCHAR}, {"InputData3", Types.VARCHAR},
+            {"InputData4", Types.VARCHAR}, {"InputData5", Types.VARCHAR}, {"InputData6", Types.VARCHAR}, {"InputData7", Types.VARCHAR},
+            {"InputData8", Types.VARCHAR}, {"InputData9", Types.VARCHAR}, {"InputData10", Types.VARCHAR}, {"ProvisioningStatus", Types.INTEGER},
+            {"State", Types.INTEGER}, {"ServiceBillState", Types.INTEGER}, {"ServiceCycleCount", Types.INTEGER}, {"AlertsCount", Types.INTEGER},
             {"ServiceOptionIndex", Types.INTEGER}, {"InputData11", Types.VARCHAR}, {"InputData12", Types.VARCHAR}, {"InputData13", Types.VARCHAR},
             {"InputData14", Types.VARCHAR}, {"InputData15", Types.VARCHAR}, {"InputData16", Types.VARCHAR}, {"InputData17", Types.VARCHAR},
             {"InputData18", Types.VARCHAR}, {"InputData19", Types.VARCHAR}, {"InputData20", Types.VARCHAR}, {"InputData21", Types.VARCHAR},
@@ -93,6 +93,7 @@ public class SwitchProductConfigEOPDetailsModelImpl extends BaseModelImpl<Switch
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("PlanChangeDetailsIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("PlanChangeRequestIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("ServiceTransactionIndex", Types.BIGINT);
@@ -155,7 +156,7 @@ public class SwitchProductConfigEOPDetailsModelImpl extends BaseModelImpl<Switch
         TABLE_COLUMNS_MAP.put("BillingActionPerformed", Types.INTEGER);
         TABLE_COLUMNS_MAP.put("CommandState", Types.INTEGER);
     }
-    public static final String TABLE_SQL_CREATE = "create table switchproductconfigeopdetails (PlanChangeDetailsIndex LONG not null primary key,PlanChangeRequestIndex LONG,ServiceTransactionIndex LONG,SubscriptionIndex INTEGER,ServiceIndex INTEGER,UserIndex LONG,StartDate DATE null,EndDate DATE null,LastModify DATE null,InputData1 VARCHAR(75) null,InputData2 VARCHAR(75) null,InputData3 VARCHAR(75) null,InputData4 VARCHAR(75) null,InputData5 VARCHAR(75) null,InputData6 VARCHAR(75) null,InputData7 VARCHAR(75) null,InputData8 VARCHAR(75) null,InputData9 VARCHAR(75) null,InputData10 VARCHAR(75) null,ProvisioningStatus INTEGER,State INTEGER,ServiceBillState INTEGER,ServiceCycleCount INTEGER,AlertsCount INTEGER,ServiceOptionIndex INTEGER,InputData11 VARCHAR(75) null,InputData12 VARCHAR(75) null,InputData13 VARCHAR(75) null,InputData14 VARCHAR(75) null,InputData15 VARCHAR(75) null,InputData16 VARCHAR(75) null,InputData17 VARCHAR(75) null,InputData18 VARCHAR(75) null,InputData19 VARCHAR(75) null,InputData20 VARCHAR(75) null,InputData21 VARCHAR(75) null,InputData22 VARCHAR(75) null,InputData23 VARCHAR(75) null,InputData24 VARCHAR(75) null,InputData25 VARCHAR(75) null,InputData26 VARCHAR(75) null,InputData27 VARCHAR(75) null,InputData28 VARCHAR(75) null,InputData29 VARCHAR(75) null,InputData30 VARCHAR(75) null,PlanIndex LONG,ServiceTokens VARCHAR(75) null,RatingTokens VARCHAR(75) null,PriorityTokens VARCHAR(75) null,SuspendDate DATE null,BarringStatus INTEGER,LastHistoryIndex LONG,Deposit VARCHAR(75) null,DepositWaiverAmount VARCHAR(75) null,ProrateCoefficient DOUBLE,SubscriptionIdentifierIndex LONG,SetupFeeWaiverAmount VARCHAR(75) null,Item VARCHAR(75) null,RenewalOptions INTEGER,BillingActionPerformed INTEGER,CommandState INTEGER)";
+    public static final String TABLE_SQL_CREATE = "create table switchproductconfigeopdetails (companyId LONG,PlanChangeDetailsIndex LONG not null primary key,PlanChangeRequestIndex LONG,ServiceTransactionIndex LONG,SubscriptionIndex INTEGER,ServiceIndex INTEGER,UserIndex LONG,StartDate DATE null,EndDate DATE null,LastModify DATE null,InputData1 VARCHAR(75) null,InputData2 VARCHAR(75) null,InputData3 VARCHAR(75) null,InputData4 VARCHAR(75) null,InputData5 VARCHAR(75) null,InputData6 VARCHAR(75) null,InputData7 VARCHAR(75) null,InputData8 VARCHAR(75) null,InputData9 VARCHAR(75) null,InputData10 VARCHAR(75) null,ProvisioningStatus INTEGER,State INTEGER,ServiceBillState INTEGER,ServiceCycleCount INTEGER,AlertsCount INTEGER,ServiceOptionIndex INTEGER,InputData11 VARCHAR(75) null,InputData12 VARCHAR(75) null,InputData13 VARCHAR(75) null,InputData14 VARCHAR(75) null,InputData15 VARCHAR(75) null,InputData16 VARCHAR(75) null,InputData17 VARCHAR(75) null,InputData18 VARCHAR(75) null,InputData19 VARCHAR(75) null,InputData20 VARCHAR(75) null,InputData21 VARCHAR(75) null,InputData22 VARCHAR(75) null,InputData23 VARCHAR(75) null,InputData24 VARCHAR(75) null,InputData25 VARCHAR(75) null,InputData26 VARCHAR(75) null,InputData27 VARCHAR(75) null,InputData28 VARCHAR(75) null,InputData29 VARCHAR(75) null,InputData30 VARCHAR(75) null,PlanIndex LONG,ServiceTokens VARCHAR(75) null,RatingTokens VARCHAR(75) null,PriorityTokens VARCHAR(75) null,SuspendDate DATE null,BarringStatus INTEGER,LastHistoryIndex LONG,Deposit VARCHAR(75) null,DepositWaiverAmount VARCHAR(75) null,ProrateCoefficient DOUBLE,SubscriptionIdentifierIndex LONG,SetupFeeWaiverAmount VARCHAR(75) null,Item VARCHAR(75) null,RenewalOptions INTEGER,BillingActionPerformed INTEGER,CommandState INTEGER)";
     public static final String TABLE_SQL_DROP = "drop table switchproductconfigeopdetails";
     public static final String ORDER_BY_JPQL = " ORDER BY switchProductConfigEOPDetails.planChangeDetailsIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY switchproductconfigeopdetails.PlanChangeDetailsIndex ASC";
@@ -171,32 +172,37 @@ public class SwitchProductConfigEOPDetailsModelImpl extends BaseModelImpl<Switch
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long PLANCHANGEREQUESTINDEX_COLUMN_BITMASK = 2L;
+    public static final long COMPANYID_COLUMN_BITMASK = 2L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long SERVICETRANSACTIONINDEX_COLUMN_BITMASK = 4L;
+    public static final long PLANCHANGEREQUESTINDEX_COLUMN_BITMASK = 4L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long STATE_COLUMN_BITMASK = 8L;
+    public static final long SERVICETRANSACTIONINDEX_COLUMN_BITMASK = 8L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long SUBSCRIPTIONIDENTIFIERINDEX_COLUMN_BITMASK = 16L;
+    public static final long STATE_COLUMN_BITMASK = 16L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long USERINDEX_COLUMN_BITMASK = 32L;
+    public static final long SUBSCRIPTIONIDENTIFIERINDEX_COLUMN_BITMASK = 32L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long PLANCHANGEDETAILSINDEX_COLUMN_BITMASK = 64L;
+    public static final long USERINDEX_COLUMN_BITMASK = 64L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long PLANCHANGEDETAILSINDEX_COLUMN_BITMASK = 128L;
 
 
     /**
@@ -232,6 +238,7 @@ public class SwitchProductConfigEOPDetailsModelImpl extends BaseModelImpl<Switch
             return null;
         }
         SwitchProductConfigEOPDetails model = new SwitchProductConfigEOPDetailsImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setPlanChangeDetailsIndex(soapModel.getPlanChangeDetailsIndex());
         model.setPlanChangeRequestIndex(soapModel.getPlanChangeRequestIndex());
         model.setServiceTransactionIndex(soapModel.getServiceTransactionIndex());
@@ -441,6 +448,8 @@ public class SwitchProductConfigEOPDetailsModelImpl extends BaseModelImpl<Switch
     {
         Map<String, Function<SwitchProductConfigEOPDetails, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<SwitchProductConfigEOPDetails, Object>>();
         Map<String, BiConsumer<SwitchProductConfigEOPDetails, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<SwitchProductConfigEOPDetails, ?>>();
+        attributeGetterFunctions.put("companyId", SwitchProductConfigEOPDetails::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<SwitchProductConfigEOPDetails, Long>) SwitchProductConfigEOPDetails::setCompanyId);
         attributeGetterFunctions.put("planChangeDetailsIndex", SwitchProductConfigEOPDetails::getPlanChangeDetailsIndex);
         attributeSetterBiConsumers.put("planChangeDetailsIndex",
                 (BiConsumer<SwitchProductConfigEOPDetails, Long>) SwitchProductConfigEOPDetails::setPlanChangeDetailsIndex);
@@ -618,6 +627,36 @@ public class SwitchProductConfigEOPDetailsModelImpl extends BaseModelImpl<Switch
                 (BiConsumer<SwitchProductConfigEOPDetails, Integer>) SwitchProductConfigEOPDetails::setCommandState);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -2129,7 +2168,7 @@ public class SwitchProductConfigEOPDetailsModelImpl extends BaseModelImpl<Switch
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, SwitchProductConfigEOPDetails.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), SwitchProductConfigEOPDetails.class.getName(), getPrimaryKey());
     }
 
 
@@ -2157,6 +2196,7 @@ public class SwitchProductConfigEOPDetailsModelImpl extends BaseModelImpl<Switch
     public Object clone()
     {
         SwitchProductConfigEOPDetailsImpl switchProductConfigEOPDetailsImpl = new SwitchProductConfigEOPDetailsImpl();
+        switchProductConfigEOPDetailsImpl.setCompanyId(getCompanyId());
         switchProductConfigEOPDetailsImpl.setPlanChangeDetailsIndex(getPlanChangeDetailsIndex());
         switchProductConfigEOPDetailsImpl.setPlanChangeRequestIndex(getPlanChangeRequestIndex());
         switchProductConfigEOPDetailsImpl.setServiceTransactionIndex(getServiceTransactionIndex());
@@ -2307,6 +2347,7 @@ public class SwitchProductConfigEOPDetailsModelImpl extends BaseModelImpl<Switch
     public CacheModel<SwitchProductConfigEOPDetails> toCacheModel()
     {
         SwitchProductConfigEOPDetailsCacheModel switchProductConfigEOPDetailsCacheModel = new SwitchProductConfigEOPDetailsCacheModel();
+        switchProductConfigEOPDetailsCacheModel.companyId = getCompanyId();
         switchProductConfigEOPDetailsCacheModel.planChangeDetailsIndex = getPlanChangeDetailsIndex();
         switchProductConfigEOPDetailsCacheModel.planChangeRequestIndex = getPlanChangeRequestIndex();
         switchProductConfigEOPDetailsCacheModel.serviceTransactionIndex = getServiceTransactionIndex();
@@ -2645,6 +2686,7 @@ public class SwitchProductConfigEOPDetailsModelImpl extends BaseModelImpl<Switch
         private static final Function<InvocationHandler, SwitchProductConfigEOPDetails> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _planChangeDetailsIndex;
     private long _planChangeRequestIndex;
     private long _serviceTransactionIndex;
@@ -2737,6 +2779,7 @@ public class SwitchProductConfigEOPDetailsModelImpl extends BaseModelImpl<Switch
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("PlanChangeDetailsIndex", _planChangeDetailsIndex);
         _columnOriginalValues.put("PlanChangeRequestIndex", _planChangeRequestIndex);
         _columnOriginalValues.put("ServiceTransactionIndex", _serviceTransactionIndex);
@@ -2879,67 +2922,68 @@ public class SwitchProductConfigEOPDetailsModelImpl extends BaseModelImpl<Switch
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("PlanChangeDetailsIndex", 1L);
-        columnBitmasks.put("PlanChangeRequestIndex", 2L);
-        columnBitmasks.put("ServiceTransactionIndex", 4L);
-        columnBitmasks.put("SubscriptionIndex", 8L);
-        columnBitmasks.put("ServiceIndex", 16L);
-        columnBitmasks.put("UserIndex", 32L);
-        columnBitmasks.put("StartDate", 64L);
-        columnBitmasks.put("EndDate", 128L);
-        columnBitmasks.put("LastModify", 256L);
-        columnBitmasks.put("InputData1", 512L);
-        columnBitmasks.put("InputData2", 1024L);
-        columnBitmasks.put("InputData3", 2048L);
-        columnBitmasks.put("InputData4", 4096L);
-        columnBitmasks.put("InputData5", 8192L);
-        columnBitmasks.put("InputData6", 16384L);
-        columnBitmasks.put("InputData7", 32768L);
-        columnBitmasks.put("InputData8", 65536L);
-        columnBitmasks.put("InputData9", 131072L);
-        columnBitmasks.put("InputData10", 262144L);
-        columnBitmasks.put("ProvisioningStatus", 524288L);
-        columnBitmasks.put("State", 1048576L);
-        columnBitmasks.put("ServiceBillState", 2097152L);
-        columnBitmasks.put("ServiceCycleCount", 4194304L);
-        columnBitmasks.put("AlertsCount", 8388608L);
-        columnBitmasks.put("ServiceOptionIndex", 16777216L);
-        columnBitmasks.put("InputData11", 33554432L);
-        columnBitmasks.put("InputData12", 67108864L);
-        columnBitmasks.put("InputData13", 134217728L);
-        columnBitmasks.put("InputData14", 268435456L);
-        columnBitmasks.put("InputData15", 536870912L);
-        columnBitmasks.put("InputData16", 1073741824L);
-        columnBitmasks.put("InputData17", 2147483648L);
-        columnBitmasks.put("InputData18", 4294967296L);
-        columnBitmasks.put("InputData19", 8589934592L);
-        columnBitmasks.put("InputData20", 17179869184L);
-        columnBitmasks.put("InputData21", 34359738368L);
-        columnBitmasks.put("InputData22", 68719476736L);
-        columnBitmasks.put("InputData23", 137438953472L);
-        columnBitmasks.put("InputData24", 274877906944L);
-        columnBitmasks.put("InputData25", 549755813888L);
-        columnBitmasks.put("InputData26", 1099511627776L);
-        columnBitmasks.put("InputData27", 2199023255552L);
-        columnBitmasks.put("InputData28", 4398046511104L);
-        columnBitmasks.put("InputData29", 8796093022208L);
-        columnBitmasks.put("InputData30", 17592186044416L);
-        columnBitmasks.put("PlanIndex", 35184372088832L);
-        columnBitmasks.put("ServiceTokens", 70368744177664L);
-        columnBitmasks.put("RatingTokens", 140737488355328L);
-        columnBitmasks.put("PriorityTokens", 281474976710656L);
-        columnBitmasks.put("SuspendDate", 562949953421312L);
-        columnBitmasks.put("BarringStatus", 1125899906842624L);
-        columnBitmasks.put("LastHistoryIndex", 2251799813685248L);
-        columnBitmasks.put("Deposit", 4503599627370496L);
-        columnBitmasks.put("DepositWaiverAmount", 9007199254740992L);
-        columnBitmasks.put("ProrateCoefficient", 18014398509481984L);
-        columnBitmasks.put("SubscriptionIdentifierIndex", 36028797018963968L);
-        columnBitmasks.put("SetupFeeWaiverAmount", 72057594037927936L);
-        columnBitmasks.put("Item", 144115188075855872L);
-        columnBitmasks.put("RenewalOptions", 288230376151711744L);
-        columnBitmasks.put("BillingActionPerformed", 576460752303423488L);
-        columnBitmasks.put("CommandState", 1152921504606846976L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("PlanChangeDetailsIndex", 2L);
+        columnBitmasks.put("PlanChangeRequestIndex", 4L);
+        columnBitmasks.put("ServiceTransactionIndex", 8L);
+        columnBitmasks.put("SubscriptionIndex", 16L);
+        columnBitmasks.put("ServiceIndex", 32L);
+        columnBitmasks.put("UserIndex", 64L);
+        columnBitmasks.put("StartDate", 128L);
+        columnBitmasks.put("EndDate", 256L);
+        columnBitmasks.put("LastModify", 512L);
+        columnBitmasks.put("InputData1", 1024L);
+        columnBitmasks.put("InputData2", 2048L);
+        columnBitmasks.put("InputData3", 4096L);
+        columnBitmasks.put("InputData4", 8192L);
+        columnBitmasks.put("InputData5", 16384L);
+        columnBitmasks.put("InputData6", 32768L);
+        columnBitmasks.put("InputData7", 65536L);
+        columnBitmasks.put("InputData8", 131072L);
+        columnBitmasks.put("InputData9", 262144L);
+        columnBitmasks.put("InputData10", 524288L);
+        columnBitmasks.put("ProvisioningStatus", 1048576L);
+        columnBitmasks.put("State", 2097152L);
+        columnBitmasks.put("ServiceBillState", 4194304L);
+        columnBitmasks.put("ServiceCycleCount", 8388608L);
+        columnBitmasks.put("AlertsCount", 16777216L);
+        columnBitmasks.put("ServiceOptionIndex", 33554432L);
+        columnBitmasks.put("InputData11", 67108864L);
+        columnBitmasks.put("InputData12", 134217728L);
+        columnBitmasks.put("InputData13", 268435456L);
+        columnBitmasks.put("InputData14", 536870912L);
+        columnBitmasks.put("InputData15", 1073741824L);
+        columnBitmasks.put("InputData16", 2147483648L);
+        columnBitmasks.put("InputData17", 4294967296L);
+        columnBitmasks.put("InputData18", 8589934592L);
+        columnBitmasks.put("InputData19", 17179869184L);
+        columnBitmasks.put("InputData20", 34359738368L);
+        columnBitmasks.put("InputData21", 68719476736L);
+        columnBitmasks.put("InputData22", 137438953472L);
+        columnBitmasks.put("InputData23", 274877906944L);
+        columnBitmasks.put("InputData24", 549755813888L);
+        columnBitmasks.put("InputData25", 1099511627776L);
+        columnBitmasks.put("InputData26", 2199023255552L);
+        columnBitmasks.put("InputData27", 4398046511104L);
+        columnBitmasks.put("InputData28", 8796093022208L);
+        columnBitmasks.put("InputData29", 17592186044416L);
+        columnBitmasks.put("InputData30", 35184372088832L);
+        columnBitmasks.put("PlanIndex", 70368744177664L);
+        columnBitmasks.put("ServiceTokens", 140737488355328L);
+        columnBitmasks.put("RatingTokens", 281474976710656L);
+        columnBitmasks.put("PriorityTokens", 562949953421312L);
+        columnBitmasks.put("SuspendDate", 1125899906842624L);
+        columnBitmasks.put("BarringStatus", 2251799813685248L);
+        columnBitmasks.put("LastHistoryIndex", 4503599627370496L);
+        columnBitmasks.put("Deposit", 9007199254740992L);
+        columnBitmasks.put("DepositWaiverAmount", 18014398509481984L);
+        columnBitmasks.put("ProrateCoefficient", 36028797018963968L);
+        columnBitmasks.put("SubscriptionIdentifierIndex", 72057594037927936L);
+        columnBitmasks.put("SetupFeeWaiverAmount", 144115188075855872L);
+        columnBitmasks.put("Item", 288230376151711744L);
+        columnBitmasks.put("RenewalOptions", 576460752303423488L);
+        columnBitmasks.put("BillingActionPerformed", 1152921504606846976L);
+        columnBitmasks.put("CommandState", 2305843009213693952L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

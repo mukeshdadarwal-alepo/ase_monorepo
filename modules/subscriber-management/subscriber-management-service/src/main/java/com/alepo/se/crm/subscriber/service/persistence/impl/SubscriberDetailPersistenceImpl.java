@@ -33,6 +33,7 @@ import com.liferay.portal.kernel.dao.orm.SessionFactory;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 import com.liferay.portal.kernel.service.persistence.impl.BasePersistenceImpl;
 import com.liferay.portal.kernel.util.HashMapDictionary;
@@ -96,24 +97,27 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
 
 
     /**
-     * Returns the subscriber detail where mobile = &#63; or throws a
-     * <code>NoSuchSubscriberDetailException</code> if it could not be found.
+     * Returns the subscriber detail where mobile = &#63; and companyId = &#63; or throws
+     * a <code>NoSuchSubscriberDetailException</code> if it could not be found.
      *
      * @param mobile the mobile
+     * @param companyId the company ID
      * @return the matching subscriber detail
      * @throws NoSuchSubscriberDetailException if a matching subscriber detail could not
      *             be found
      */
     @Override
-    public SubscriberDetail findByMobile(String mobile) throws NoSuchSubscriberDetailException
+    public SubscriberDetail findByMobile(String mobile, long companyId) throws NoSuchSubscriberDetailException
     {
-        SubscriberDetail subscriberDetail = fetchByMobile(mobile);
+        SubscriberDetail subscriberDetail = fetchByMobile(mobile, companyId);
         if (subscriberDetail == null)
         {
-            StringBundler sb = new StringBundler(4);
+            StringBundler sb = new StringBundler(6);
             sb.append(_NO_SUCH_ENTITY_WITH_KEY);
             sb.append("mobile=");
             sb.append(mobile);
+            sb.append(", companyId=");
+            sb.append(companyId);
             sb.append("}");
             if (_log.isDebugEnabled())
             {
@@ -126,37 +130,39 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
 
 
     /**
-     * Returns the subscriber detail where mobile = &#63; or returns <code>null</code> if
-     * it could not be found. Uses the finder cache.
+     * Returns the subscriber detail where mobile = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param mobile the mobile
+     * @param companyId the company ID
      * @return the matching subscriber detail, or <code>null</code> if a matching
      *         subscriber detail could not be found
      */
     @Override
-    public SubscriberDetail fetchByMobile(String mobile)
+    public SubscriberDetail fetchByMobile(String mobile, long companyId)
     {
-        return fetchByMobile(mobile, true);
+        return fetchByMobile(mobile, companyId, true);
     }
 
 
     /**
-     * Returns the subscriber detail where mobile = &#63; or returns <code>null</code> if
-     * it could not be found, optionally using the finder cache.
+     * Returns the subscriber detail where mobile = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found, optionally using the finder cache.
      *
      * @param mobile the mobile
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching subscriber detail, or <code>null</code> if a matching
      *         subscriber detail could not be found
      */
     @Override
-    public SubscriberDetail fetchByMobile(String mobile, boolean useFinderCache)
+    public SubscriberDetail fetchByMobile(String mobile, long companyId, boolean useFinderCache)
     {
         mobile = Objects.toString(mobile, "");
         Object[] finderArgs = null;
         if (useFinderCache)
         {
-            finderArgs = new Object[]{mobile};
+            finderArgs = new Object[]{mobile, companyId};
         }
         Object result = null;
         if (useFinderCache)
@@ -166,14 +172,14 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
         if (result instanceof SubscriberDetail)
         {
             SubscriberDetail subscriberDetail = (SubscriberDetail) result;
-            if (!Objects.equals(mobile, subscriberDetail.getMobile()))
+            if (!Objects.equals(mobile, subscriberDetail.getMobile()) || (companyId != subscriberDetail.getCompanyId()))
             {
                 result = null;
             }
         }
         if (result == null)
         {
-            StringBundler sb = new StringBundler(3);
+            StringBundler sb = new StringBundler(4);
             sb.append(_SQL_SELECT_SUBSCRIBERDETAIL_WHERE);
             boolean bindMobile = false;
             if (mobile.isEmpty())
@@ -185,6 +191,7 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
                 bindMobile = true;
                 sb.append(_FINDER_COLUMN_MOBILE_MOBILE_2);
             }
+            sb.append(_FINDER_COLUMN_MOBILE_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -196,6 +203,7 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
                 {
                     queryPos.add(mobile);
                 }
+                queryPos.add(companyId);
                 List<SubscriberDetail> list = query.list();
                 if (list.isEmpty())
                 {
@@ -213,9 +221,9 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
                         {
                             if (!useFinderCache)
                             {
-                                finderArgs = new Object[]{mobile};
+                                finderArgs = new Object[]{mobile, companyId};
                             }
-                            _log.warn("SubscriberDetailPersistenceImpl.fetchByMobile(String, boolean) with parameters ("
+                            _log.warn("SubscriberDetailPersistenceImpl.fetchByMobile(String, long, boolean) with parameters ("
                                     + StringUtil.merge(finderArgs)
                                     + ") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
                         }
@@ -246,35 +254,39 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
 
 
     /**
-     * Removes the subscriber detail where mobile = &#63; from the database.
+     * Removes the subscriber detail where mobile = &#63; and companyId = &#63; from the
+     * database.
      *
      * @param mobile the mobile
+     * @param companyId the company ID
      * @return the subscriber detail that was removed
      */
     @Override
-    public SubscriberDetail removeByMobile(String mobile) throws NoSuchSubscriberDetailException
+    public SubscriberDetail removeByMobile(String mobile, long companyId) throws NoSuchSubscriberDetailException
     {
-        SubscriberDetail subscriberDetail = findByMobile(mobile);
+        SubscriberDetail subscriberDetail = findByMobile(mobile, companyId);
         return remove(subscriberDetail);
     }
 
 
     /**
-     * Returns the number of subscriber details where mobile = &#63;.
+     * Returns the number of subscriber details where mobile = &#63; and companyId =
+     * &#63;.
      *
      * @param mobile the mobile
+     * @param companyId the company ID
      * @return the number of matching subscriber details
      */
     @Override
-    public int countByMobile(String mobile)
+    public int countByMobile(String mobile, long companyId)
     {
         mobile = Objects.toString(mobile, "");
         FinderPath finderPath = _finderPathCountByMobile;
-        Object[] finderArgs = new Object[]{mobile};
+        Object[] finderArgs = new Object[]{mobile, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(2);
+            StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_SUBSCRIBERDETAIL_WHERE);
             boolean bindMobile = false;
             if (mobile.isEmpty())
@@ -286,6 +298,7 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
                 bindMobile = true;
                 sb.append(_FINDER_COLUMN_MOBILE_MOBILE_2);
             }
+            sb.append(_FINDER_COLUMN_MOBILE_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -297,6 +310,7 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
                 {
                     queryPos.add(mobile);
                 }
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -312,31 +326,35 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_MOBILE_MOBILE_2 = "subscriberDetail.mobile = ?";
-    private static final String _FINDER_COLUMN_MOBILE_MOBILE_3 = "(subscriberDetail.mobile IS NULL OR subscriberDetail.mobile = '')";
+    private static final String _FINDER_COLUMN_MOBILE_MOBILE_2 = "subscriberDetail.mobile = ? AND ";
+    private static final String _FINDER_COLUMN_MOBILE_MOBILE_3 = "(subscriberDetail.mobile IS NULL OR subscriberDetail.mobile = '') AND ";
+    private static final String _FINDER_COLUMN_MOBILE_COMPANYID_2 = "subscriberDetail.companyId = ?";
     private FinderPath _finderPathFetchByEmail;
     private FinderPath _finderPathCountByEmail;
 
 
     /**
-     * Returns the subscriber detail where email = &#63; or throws a
+     * Returns the subscriber detail where email = &#63; and companyId = &#63; or throws a
      * <code>NoSuchSubscriberDetailException</code> if it could not be found.
      *
      * @param email the email
+     * @param companyId the company ID
      * @return the matching subscriber detail
      * @throws NoSuchSubscriberDetailException if a matching subscriber detail could not
      *             be found
      */
     @Override
-    public SubscriberDetail findByEmail(String email) throws NoSuchSubscriberDetailException
+    public SubscriberDetail findByEmail(String email, long companyId) throws NoSuchSubscriberDetailException
     {
-        SubscriberDetail subscriberDetail = fetchByEmail(email);
+        SubscriberDetail subscriberDetail = fetchByEmail(email, companyId);
         if (subscriberDetail == null)
         {
-            StringBundler sb = new StringBundler(4);
+            StringBundler sb = new StringBundler(6);
             sb.append(_NO_SUCH_ENTITY_WITH_KEY);
             sb.append("email=");
             sb.append(email);
+            sb.append(", companyId=");
+            sb.append(companyId);
             sb.append("}");
             if (_log.isDebugEnabled())
             {
@@ -349,37 +367,39 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
 
 
     /**
-     * Returns the subscriber detail where email = &#63; or returns <code>null</code> if
-     * it could not be found. Uses the finder cache.
+     * Returns the subscriber detail where email = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param email the email
+     * @param companyId the company ID
      * @return the matching subscriber detail, or <code>null</code> if a matching
      *         subscriber detail could not be found
      */
     @Override
-    public SubscriberDetail fetchByEmail(String email)
+    public SubscriberDetail fetchByEmail(String email, long companyId)
     {
-        return fetchByEmail(email, true);
+        return fetchByEmail(email, companyId, true);
     }
 
 
     /**
-     * Returns the subscriber detail where email = &#63; or returns <code>null</code> if
-     * it could not be found, optionally using the finder cache.
+     * Returns the subscriber detail where email = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found, optionally using the finder cache.
      *
      * @param email the email
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching subscriber detail, or <code>null</code> if a matching
      *         subscriber detail could not be found
      */
     @Override
-    public SubscriberDetail fetchByEmail(String email, boolean useFinderCache)
+    public SubscriberDetail fetchByEmail(String email, long companyId, boolean useFinderCache)
     {
         email = Objects.toString(email, "");
         Object[] finderArgs = null;
         if (useFinderCache)
         {
-            finderArgs = new Object[]{email};
+            finderArgs = new Object[]{email, companyId};
         }
         Object result = null;
         if (useFinderCache)
@@ -389,14 +409,14 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
         if (result instanceof SubscriberDetail)
         {
             SubscriberDetail subscriberDetail = (SubscriberDetail) result;
-            if (!Objects.equals(email, subscriberDetail.getEmail()))
+            if (!Objects.equals(email, subscriberDetail.getEmail()) || (companyId != subscriberDetail.getCompanyId()))
             {
                 result = null;
             }
         }
         if (result == null)
         {
-            StringBundler sb = new StringBundler(3);
+            StringBundler sb = new StringBundler(4);
             sb.append(_SQL_SELECT_SUBSCRIBERDETAIL_WHERE);
             boolean bindEmail = false;
             if (email.isEmpty())
@@ -408,6 +428,7 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
                 bindEmail = true;
                 sb.append(_FINDER_COLUMN_EMAIL_EMAIL_2);
             }
+            sb.append(_FINDER_COLUMN_EMAIL_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -419,6 +440,7 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
                 {
                     queryPos.add(email);
                 }
+                queryPos.add(companyId);
                 List<SubscriberDetail> list = query.list();
                 if (list.isEmpty())
                 {
@@ -436,9 +458,10 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
                         {
                             if (!useFinderCache)
                             {
-                                finderArgs = new Object[]{email};
+                                finderArgs = new Object[]{email, companyId};
                             }
-                            _log.warn("SubscriberDetailPersistenceImpl.fetchByEmail(String, boolean) with parameters (" + StringUtil.merge(finderArgs)
+                            _log.warn("SubscriberDetailPersistenceImpl.fetchByEmail(String, long, boolean) with parameters ("
+                                    + StringUtil.merge(finderArgs)
                                     + ") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
                         }
                     }
@@ -468,35 +491,38 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
 
 
     /**
-     * Removes the subscriber detail where email = &#63; from the database.
+     * Removes the subscriber detail where email = &#63; and companyId = &#63; from the
+     * database.
      *
      * @param email the email
+     * @param companyId the company ID
      * @return the subscriber detail that was removed
      */
     @Override
-    public SubscriberDetail removeByEmail(String email) throws NoSuchSubscriberDetailException
+    public SubscriberDetail removeByEmail(String email, long companyId) throws NoSuchSubscriberDetailException
     {
-        SubscriberDetail subscriberDetail = findByEmail(email);
+        SubscriberDetail subscriberDetail = findByEmail(email, companyId);
         return remove(subscriberDetail);
     }
 
 
     /**
-     * Returns the number of subscriber details where email = &#63;.
+     * Returns the number of subscriber details where email = &#63; and companyId = &#63;.
      *
      * @param email the email
+     * @param companyId the company ID
      * @return the number of matching subscriber details
      */
     @Override
-    public int countByEmail(String email)
+    public int countByEmail(String email, long companyId)
     {
         email = Objects.toString(email, "");
         FinderPath finderPath = _finderPathCountByEmail;
-        Object[] finderArgs = new Object[]{email};
+        Object[] finderArgs = new Object[]{email, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(2);
+            StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_SUBSCRIBERDETAIL_WHERE);
             boolean bindEmail = false;
             if (email.isEmpty())
@@ -508,6 +534,7 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
                 bindEmail = true;
                 sb.append(_FINDER_COLUMN_EMAIL_EMAIL_2);
             }
+            sb.append(_FINDER_COLUMN_EMAIL_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -519,6 +546,7 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
                 {
                     queryPos.add(email);
                 }
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -534,8 +562,9 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_EMAIL_EMAIL_2 = "subscriberDetail.email = ?";
-    private static final String _FINDER_COLUMN_EMAIL_EMAIL_3 = "(subscriberDetail.email IS NULL OR subscriberDetail.email = '')";
+    private static final String _FINDER_COLUMN_EMAIL_EMAIL_2 = "subscriberDetail.email = ? AND ";
+    private static final String _FINDER_COLUMN_EMAIL_EMAIL_3 = "(subscriberDetail.email IS NULL OR subscriberDetail.email = '') AND ";
+    private static final String _FINDER_COLUMN_EMAIL_COMPANYID_2 = "subscriberDetail.companyId = ?";
     private FinderPath _finderPathWithPaginationFindByAffiliateIndex;
     private FinderPath _finderPathWithoutPaginationFindByAffiliateIndex;
     private FinderPath _finderPathCountByAffiliateIndex;
@@ -1029,20 +1058,23 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
 
 
     /**
-     * Returns all the subscriber details where mbrUserIndex = &#63;.
+     * Returns all the subscriber details where mbrUserIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param mbrUserIndex the mbr user index
+     * @param companyId the company ID
      * @return the matching subscriber details
      */
     @Override
-    public List<SubscriberDetail> findByChlidSubscribers(int mbrUserIndex)
+    public List<SubscriberDetail> findByChlidSubscribers(int mbrUserIndex, long companyId)
     {
-        return findByChlidSubscribers(mbrUserIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findByChlidSubscribers(mbrUserIndex, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
-     * Returns a range of all the subscriber details where mbrUserIndex = &#63;.
+     * Returns a range of all the subscriber details where mbrUserIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1056,19 +1088,21 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
      * </p>
      *
      * @param mbrUserIndex the mbr user index
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscriber details
      * @param end the upper bound of the range of subscriber details (not inclusive)
      * @return the range of matching subscriber details
      */
     @Override
-    public List<SubscriberDetail> findByChlidSubscribers(int mbrUserIndex, int start, int end)
+    public List<SubscriberDetail> findByChlidSubscribers(int mbrUserIndex, long companyId, int start, int end)
     {
-        return findByChlidSubscribers(mbrUserIndex, start, end, null);
+        return findByChlidSubscribers(mbrUserIndex, companyId, start, end, null);
     }
 
 
     /**
-     * Returns an ordered range of all the subscriber details where mbrUserIndex = &#63;.
+     * Returns an ordered range of all the subscriber details where mbrUserIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1082,6 +1116,7 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
      * </p>
      *
      * @param mbrUserIndex the mbr user index
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscriber details
      * @param end the upper bound of the range of subscriber details (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -1089,14 +1124,16 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
      * @return the ordered range of matching subscriber details
      */
     @Override
-    public List<SubscriberDetail> findByChlidSubscribers(int mbrUserIndex, int start, int end, OrderByComparator<SubscriberDetail> orderByComparator)
+    public List<SubscriberDetail> findByChlidSubscribers(int mbrUserIndex, long companyId, int start, int end,
+            OrderByComparator<SubscriberDetail> orderByComparator)
     {
-        return findByChlidSubscribers(mbrUserIndex, start, end, orderByComparator, true);
+        return findByChlidSubscribers(mbrUserIndex, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
-     * Returns an ordered range of all the subscriber details where mbrUserIndex = &#63;.
+     * Returns an ordered range of all the subscriber details where mbrUserIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1110,6 +1147,7 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
      * </p>
      *
      * @param mbrUserIndex the mbr user index
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscriber details
      * @param end the upper bound of the range of subscriber details (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -1118,8 +1156,8 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
      * @return the ordered range of matching subscriber details
      */
     @Override
-    public List<SubscriberDetail> findByChlidSubscribers(int mbrUserIndex, int start, int end, OrderByComparator<SubscriberDetail> orderByComparator,
-            boolean useFinderCache)
+    public List<SubscriberDetail> findByChlidSubscribers(int mbrUserIndex, long companyId, int start, int end,
+            OrderByComparator<SubscriberDetail> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
         Object[] finderArgs = null;
@@ -1128,13 +1166,13 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
             if (useFinderCache)
             {
                 finderPath = _finderPathWithoutPaginationFindByChlidSubscribers;
-                finderArgs = new Object[]{mbrUserIndex};
+                finderArgs = new Object[]{mbrUserIndex, companyId};
             }
         }
         else if (useFinderCache)
         {
             finderPath = _finderPathWithPaginationFindByChlidSubscribers;
-            finderArgs = new Object[]{mbrUserIndex, start, end, orderByComparator};
+            finderArgs = new Object[]{mbrUserIndex, companyId, start, end, orderByComparator};
         }
         List<SubscriberDetail> list = null;
         if (useFinderCache)
@@ -1144,7 +1182,7 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
             {
                 for (SubscriberDetail subscriberDetail : list)
                 {
-                    if (mbrUserIndex != subscriberDetail.getMbrUserIndex())
+                    if ((mbrUserIndex != subscriberDetail.getMbrUserIndex()) || (companyId != subscriberDetail.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -1157,14 +1195,15 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(3);
+                sb = new StringBundler(4);
             }
             sb.append(_SQL_SELECT_SUBSCRIBERDETAIL_WHERE);
             sb.append(_FINDER_COLUMN_CHLIDSUBSCRIBERS_MBRUSERINDEX_2);
+            sb.append(_FINDER_COLUMN_CHLIDSUBSCRIBERS_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -1181,6 +1220,7 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(mbrUserIndex);
+                queryPos.add(companyId);
                 list = (List<SubscriberDetail>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -1202,9 +1242,11 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
 
 
     /**
-     * Returns the first subscriber detail in the ordered set where mbrUserIndex = &#63;.
+     * Returns the first subscriber detail in the ordered set where mbrUserIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param mbrUserIndex the mbr user index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching subscriber detail
@@ -1212,36 +1254,40 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
      *             be found
      */
     @Override
-    public SubscriberDetail findByChlidSubscribers_First(int mbrUserIndex, OrderByComparator<SubscriberDetail> orderByComparator)
+    public SubscriberDetail findByChlidSubscribers_First(int mbrUserIndex, long companyId, OrderByComparator<SubscriberDetail> orderByComparator)
             throws NoSuchSubscriberDetailException
     {
-        SubscriberDetail subscriberDetail = fetchByChlidSubscribers_First(mbrUserIndex, orderByComparator);
+        SubscriberDetail subscriberDetail = fetchByChlidSubscribers_First(mbrUserIndex, companyId, orderByComparator);
         if (subscriberDetail != null)
         {
             return subscriberDetail;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("mbrUserIndex=");
         sb.append(mbrUserIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchSubscriberDetailException(sb.toString());
     }
 
 
     /**
-     * Returns the first subscriber detail in the ordered set where mbrUserIndex = &#63;.
+     * Returns the first subscriber detail in the ordered set where mbrUserIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param mbrUserIndex the mbr user index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching subscriber detail, or <code>null</code> if a matching
      *         subscriber detail could not be found
      */
     @Override
-    public SubscriberDetail fetchByChlidSubscribers_First(int mbrUserIndex, OrderByComparator<SubscriberDetail> orderByComparator)
+    public SubscriberDetail fetchByChlidSubscribers_First(int mbrUserIndex, long companyId, OrderByComparator<SubscriberDetail> orderByComparator)
     {
-        List<SubscriberDetail> list = findByChlidSubscribers(mbrUserIndex, 0, 1, orderByComparator);
+        List<SubscriberDetail> list = findByChlidSubscribers(mbrUserIndex, companyId, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -1251,9 +1297,11 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
 
 
     /**
-     * Returns the last subscriber detail in the ordered set where mbrUserIndex = &#63;.
+     * Returns the last subscriber detail in the ordered set where mbrUserIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param mbrUserIndex the mbr user index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching subscriber detail
@@ -1261,41 +1309,45 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
      *             be found
      */
     @Override
-    public SubscriberDetail findByChlidSubscribers_Last(int mbrUserIndex, OrderByComparator<SubscriberDetail> orderByComparator)
+    public SubscriberDetail findByChlidSubscribers_Last(int mbrUserIndex, long companyId, OrderByComparator<SubscriberDetail> orderByComparator)
             throws NoSuchSubscriberDetailException
     {
-        SubscriberDetail subscriberDetail = fetchByChlidSubscribers_Last(mbrUserIndex, orderByComparator);
+        SubscriberDetail subscriberDetail = fetchByChlidSubscribers_Last(mbrUserIndex, companyId, orderByComparator);
         if (subscriberDetail != null)
         {
             return subscriberDetail;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("mbrUserIndex=");
         sb.append(mbrUserIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchSubscriberDetailException(sb.toString());
     }
 
 
     /**
-     * Returns the last subscriber detail in the ordered set where mbrUserIndex = &#63;.
+     * Returns the last subscriber detail in the ordered set where mbrUserIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param mbrUserIndex the mbr user index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching subscriber detail, or <code>null</code> if a matching
      *         subscriber detail could not be found
      */
     @Override
-    public SubscriberDetail fetchByChlidSubscribers_Last(int mbrUserIndex, OrderByComparator<SubscriberDetail> orderByComparator)
+    public SubscriberDetail fetchByChlidSubscribers_Last(int mbrUserIndex, long companyId, OrderByComparator<SubscriberDetail> orderByComparator)
     {
-        int count = countByChlidSubscribers(mbrUserIndex);
+        int count = countByChlidSubscribers(mbrUserIndex, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<SubscriberDetail> list = findByChlidSubscribers(mbrUserIndex, count - 1, count, orderByComparator);
+        List<SubscriberDetail> list = findByChlidSubscribers(mbrUserIndex, companyId, count - 1, count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -1306,10 +1358,11 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
 
     /**
      * Returns the subscriber details before and after the current subscriber detail in
-     * the ordered set where mbrUserIndex = &#63;.
+     * the ordered set where mbrUserIndex = &#63; and companyId = &#63;.
      *
      * @param userIndex the primary key of the current subscriber detail
      * @param mbrUserIndex the mbr user index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next subscriber detail
@@ -1317,7 +1370,7 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
      *             could not be found
      */
     @Override
-    public SubscriberDetail[] findByChlidSubscribers_PrevAndNext(long userIndex, int mbrUserIndex,
+    public SubscriberDetail[] findByChlidSubscribers_PrevAndNext(long userIndex, int mbrUserIndex, long companyId,
             OrderByComparator<SubscriberDetail> orderByComparator) throws NoSuchSubscriberDetailException
     {
         SubscriberDetail subscriberDetail = findByPrimaryKey(userIndex);
@@ -1326,9 +1379,9 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
         {
             session = openSession();
             SubscriberDetail[] array = new SubscriberDetailImpl[3];
-            array[0] = getByChlidSubscribers_PrevAndNext(session, subscriberDetail, mbrUserIndex, orderByComparator, true);
+            array[0] = getByChlidSubscribers_PrevAndNext(session, subscriberDetail, mbrUserIndex, companyId, orderByComparator, true);
             array[1] = subscriberDetail;
-            array[2] = getByChlidSubscribers_PrevAndNext(session, subscriberDetail, mbrUserIndex, orderByComparator, false);
+            array[2] = getByChlidSubscribers_PrevAndNext(session, subscriberDetail, mbrUserIndex, companyId, orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -1342,21 +1395,22 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
     }
 
 
-    protected SubscriberDetail getByChlidSubscribers_PrevAndNext(Session session, SubscriberDetail subscriberDetail, int mbrUserIndex,
+    protected SubscriberDetail getByChlidSubscribers_PrevAndNext(Session session, SubscriberDetail subscriberDetail, int mbrUserIndex, long companyId,
             OrderByComparator<SubscriberDetail> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(3);
+            sb = new StringBundler(4);
         }
         sb.append(_SQL_SELECT_SUBSCRIBERDETAIL_WHERE);
         sb.append(_FINDER_COLUMN_CHLIDSUBSCRIBERS_MBRUSERINDEX_2);
+        sb.append(_FINDER_COLUMN_CHLIDSUBSCRIBERS_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -1431,6 +1485,7 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
         query.setMaxResults(2);
         QueryPos queryPos = QueryPos.getInstance(query);
         queryPos.add(mbrUserIndex);
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(subscriberDetail))
@@ -1451,14 +1506,16 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
 
 
     /**
-     * Removes all the subscriber details where mbrUserIndex = &#63; from the database.
+     * Removes all the subscriber details where mbrUserIndex = &#63; and companyId = &#63;
+     * from the database.
      *
      * @param mbrUserIndex the mbr user index
+     * @param companyId the company ID
      */
     @Override
-    public void removeByChlidSubscribers(int mbrUserIndex)
+    public void removeByChlidSubscribers(int mbrUserIndex, long companyId)
     {
-        for (SubscriberDetail subscriberDetail : findByChlidSubscribers(mbrUserIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        for (SubscriberDetail subscriberDetail : findByChlidSubscribers(mbrUserIndex, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(subscriberDetail);
         }
@@ -1466,22 +1523,25 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
 
 
     /**
-     * Returns the number of subscriber details where mbrUserIndex = &#63;.
+     * Returns the number of subscriber details where mbrUserIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param mbrUserIndex the mbr user index
+     * @param companyId the company ID
      * @return the number of matching subscriber details
      */
     @Override
-    public int countByChlidSubscribers(int mbrUserIndex)
+    public int countByChlidSubscribers(int mbrUserIndex, long companyId)
     {
         FinderPath finderPath = _finderPathCountByChlidSubscribers;
-        Object[] finderArgs = new Object[]{mbrUserIndex};
+        Object[] finderArgs = new Object[]{mbrUserIndex, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(2);
+            StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_SUBSCRIBERDETAIL_WHERE);
             sb.append(_FINDER_COLUMN_CHLIDSUBSCRIBERS_MBRUSERINDEX_2);
+            sb.append(_FINDER_COLUMN_CHLIDSUBSCRIBERS_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -1490,6 +1550,7 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(mbrUserIndex);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -1505,7 +1566,491 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_CHLIDSUBSCRIBERS_MBRUSERINDEX_2 = "subscriberDetail.mbrUserIndex = ?";
+    private static final String _FINDER_COLUMN_CHLIDSUBSCRIBERS_MBRUSERINDEX_2 = "subscriberDetail.mbrUserIndex = ? AND ";
+    private static final String _FINDER_COLUMN_CHLIDSUBSCRIBERS_COMPANYID_2 = "subscriberDetail.companyId = ?";
+    private FinderPath _finderPathWithPaginationFindByCompanyId;
+    private FinderPath _finderPathWithoutPaginationFindByCompanyId;
+    private FinderPath _finderPathCountByCompanyId;
+
+
+    /**
+     * Returns all the subscriber details where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching subscriber details
+     */
+    @Override
+    public List<SubscriberDetail> findByCompanyId(long companyId)
+    {
+        return findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+    }
+
+
+    /**
+     * Returns a range of all the subscriber details where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SubscriberDetailModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of subscriber details
+     * @param end the upper bound of the range of subscriber details (not inclusive)
+     * @return the range of matching subscriber details
+     */
+    @Override
+    public List<SubscriberDetail> findByCompanyId(long companyId, int start, int end)
+    {
+        return findByCompanyId(companyId, start, end, null);
+    }
+
+
+    /**
+     * Returns an ordered range of all the subscriber details where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SubscriberDetailModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of subscriber details
+     * @param end the upper bound of the range of subscriber details (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching subscriber details
+     */
+    @Override
+    public List<SubscriberDetail> findByCompanyId(long companyId, int start, int end, OrderByComparator<SubscriberDetail> orderByComparator)
+    {
+        return findByCompanyId(companyId, start, end, orderByComparator, true);
+    }
+
+
+    /**
+     * Returns an ordered range of all the subscriber details where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SubscriberDetailModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of subscriber details
+     * @param end the upper bound of the range of subscriber details (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching subscriber details
+     */
+    @Override
+    public List<SubscriberDetail> findByCompanyId(long companyId, int start, int end, OrderByComparator<SubscriberDetail> orderByComparator,
+            boolean useFinderCache)
+    {
+        FinderPath finderPath = null;
+        Object[] finderArgs = null;
+        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
+        {
+            if (useFinderCache)
+            {
+                finderPath = _finderPathWithoutPaginationFindByCompanyId;
+                finderArgs = new Object[]{companyId};
+            }
+        }
+        else if (useFinderCache)
+        {
+            finderPath = _finderPathWithPaginationFindByCompanyId;
+            finderArgs = new Object[]{companyId, start, end, orderByComparator};
+        }
+        List<SubscriberDetail> list = null;
+        if (useFinderCache)
+        {
+            list = (List<SubscriberDetail>) dummyFinderCache.getResult(finderPath, finderArgs);
+            if ((list != null) && !list.isEmpty())
+            {
+                for (SubscriberDetail subscriberDetail : list)
+                {
+                    if (companyId != subscriberDetail.getCompanyId())
+                    {
+                        list = null;
+                        break;
+                    }
+                }
+            }
+        }
+        if (list == null)
+        {
+            StringBundler sb = null;
+            if (orderByComparator != null)
+            {
+                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+            }
+            else
+            {
+                sb = new StringBundler(3);
+            }
+            sb.append(_SQL_SELECT_SUBSCRIBERDETAIL_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            if (orderByComparator != null)
+            {
+                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+            }
+            else
+            {
+                sb.append(SubscriberDetailModelImpl.ORDER_BY_JPQL);
+            }
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                list = (List<SubscriberDetail>) QueryUtil.list(query, getDialect(), start, end);
+                cacheResult(list);
+                if (useFinderCache)
+                {
+                    dummyFinderCache.putResult(finderPath, finderArgs, list);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return list;
+    }
+
+
+    /**
+     * Returns the first subscriber detail in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching subscriber detail
+     * @throws NoSuchSubscriberDetailException if a matching subscriber detail could not
+     *             be found
+     */
+    @Override
+    public SubscriberDetail findByCompanyId_First(long companyId, OrderByComparator<SubscriberDetail> orderByComparator)
+            throws NoSuchSubscriberDetailException
+    {
+        SubscriberDetail subscriberDetail = fetchByCompanyId_First(companyId, orderByComparator);
+        if (subscriberDetail != null)
+        {
+            return subscriberDetail;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchSubscriberDetailException(sb.toString());
+    }
+
+
+    /**
+     * Returns the first subscriber detail in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching subscriber detail, or <code>null</code> if a matching
+     *         subscriber detail could not be found
+     */
+    @Override
+    public SubscriberDetail fetchByCompanyId_First(long companyId, OrderByComparator<SubscriberDetail> orderByComparator)
+    {
+        List<SubscriberDetail> list = findByCompanyId(companyId, 0, 1, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the last subscriber detail in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching subscriber detail
+     * @throws NoSuchSubscriberDetailException if a matching subscriber detail could not
+     *             be found
+     */
+    @Override
+    public SubscriberDetail findByCompanyId_Last(long companyId, OrderByComparator<SubscriberDetail> orderByComparator)
+            throws NoSuchSubscriberDetailException
+    {
+        SubscriberDetail subscriberDetail = fetchByCompanyId_Last(companyId, orderByComparator);
+        if (subscriberDetail != null)
+        {
+            return subscriberDetail;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchSubscriberDetailException(sb.toString());
+    }
+
+
+    /**
+     * Returns the last subscriber detail in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching subscriber detail, or <code>null</code> if a matching
+     *         subscriber detail could not be found
+     */
+    @Override
+    public SubscriberDetail fetchByCompanyId_Last(long companyId, OrderByComparator<SubscriberDetail> orderByComparator)
+    {
+        int count = countByCompanyId(companyId);
+        if (count == 0)
+        {
+            return null;
+        }
+        List<SubscriberDetail> list = findByCompanyId(companyId, count - 1, count, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the subscriber details before and after the current subscriber detail in
+     * the ordered set where companyId = &#63;.
+     *
+     * @param userIndex the primary key of the current subscriber detail
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next subscriber detail
+     * @throws NoSuchSubscriberDetailException if a subscriber detail with the primary key
+     *             could not be found
+     */
+    @Override
+    public SubscriberDetail[] findByCompanyId_PrevAndNext(long userIndex, long companyId, OrderByComparator<SubscriberDetail> orderByComparator)
+            throws NoSuchSubscriberDetailException
+    {
+        SubscriberDetail subscriberDetail = findByPrimaryKey(userIndex);
+        Session session = null;
+        try
+        {
+            session = openSession();
+            SubscriberDetail[] array = new SubscriberDetailImpl[3];
+            array[0] = getByCompanyId_PrevAndNext(session, subscriberDetail, companyId, orderByComparator, true);
+            array[1] = subscriberDetail;
+            array[2] = getByCompanyId_PrevAndNext(session, subscriberDetail, companyId, orderByComparator, false);
+            return array;
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+    }
+
+
+    protected SubscriberDetail getByCompanyId_PrevAndNext(Session session, SubscriberDetail subscriberDetail, long companyId,
+            OrderByComparator<SubscriberDetail> orderByComparator, boolean previous)
+    {
+        StringBundler sb = null;
+        if (orderByComparator != null)
+        {
+            sb = new StringBundler(
+                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+        }
+        else
+        {
+            sb = new StringBundler(3);
+        }
+        sb.append(_SQL_SELECT_SUBSCRIBERDETAIL_WHERE);
+        sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+        if (orderByComparator != null)
+        {
+            String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
+            if (orderByConditionFields.length > 0)
+            {
+                sb.append(WHERE_AND);
+            }
+            for (int i = 0; i < orderByConditionFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByConditionFields[i]);
+                if ((i + 1) < orderByConditionFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN);
+                    }
+                }
+            }
+            sb.append(ORDER_BY_CLAUSE);
+            String[] orderByFields = orderByComparator.getOrderByFields();
+            for (int i = 0; i < orderByFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByFields[i]);
+                if ((i + 1) < orderByFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC);
+                    }
+                }
+            }
+        }
+        else
+        {
+            sb.append(SubscriberDetailModelImpl.ORDER_BY_JPQL);
+        }
+        String sql = sb.toString();
+        Query query = session.createQuery(sql);
+        query.setFirstResult(0);
+        query.setMaxResults(2);
+        QueryPos queryPos = QueryPos.getInstance(query);
+        queryPos.add(companyId);
+        if (orderByComparator != null)
+        {
+            for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(subscriberDetail))
+            {
+                queryPos.add(orderByConditionValue);
+            }
+        }
+        List<SubscriberDetail> list = query.list();
+        if (list.size() == 2)
+        {
+            return list.get(1);
+        }
+        else
+        {
+            return null;
+        }
+    }
+
+
+    /**
+     * Removes all the subscriber details where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    @Override
+    public void removeByCompanyId(long companyId)
+    {
+        for (SubscriberDetail subscriberDetail : findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        {
+            remove(subscriberDetail);
+        }
+    }
+
+
+    /**
+     * Returns the number of subscriber details where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching subscriber details
+     */
+    @Override
+    public int countByCompanyId(long companyId)
+    {
+        FinderPath finderPath = _finderPathCountByCompanyId;
+        Object[] finderArgs = new Object[]{companyId};
+        Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
+        if (count == null)
+        {
+            StringBundler sb = new StringBundler(2);
+            sb.append(_SQL_COUNT_SUBSCRIBERDETAIL_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                count = (Long) query.uniqueResult();
+                dummyFinderCache.putResult(finderPath, finderArgs, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+    private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "subscriberDetail.companyId = ?";
 
 
     public SubscriberDetailPersistenceImpl()
@@ -1619,8 +2164,10 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
     public void cacheResult(SubscriberDetail subscriberDetail)
     {
         dummyEntityCache.putResult(SubscriberDetailImpl.class, subscriberDetail.getPrimaryKey(), subscriberDetail);
-        dummyFinderCache.putResult(_finderPathFetchByMobile, new Object[]{subscriberDetail.getMobile()}, subscriberDetail);
-        dummyFinderCache.putResult(_finderPathFetchByEmail, new Object[]{subscriberDetail.getEmail()}, subscriberDetail);
+        dummyFinderCache.putResult(_finderPathFetchByMobile, new Object[]{subscriberDetail.getMobile(), subscriberDetail.getCompanyId()},
+                subscriberDetail);
+        dummyFinderCache.putResult(_finderPathFetchByEmail, new Object[]{subscriberDetail.getEmail(), subscriberDetail.getCompanyId()},
+                subscriberDetail);
     }
 
 
@@ -1696,10 +2243,10 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
 
     protected void cacheUniqueFindersCache(SubscriberDetailModelImpl subscriberDetailModelImpl)
     {
-        Object[] args = new Object[]{subscriberDetailModelImpl.getMobile()};
+        Object[] args = new Object[]{subscriberDetailModelImpl.getMobile(), subscriberDetailModelImpl.getCompanyId()};
         dummyFinderCache.putResult(_finderPathCountByMobile, args, Long.valueOf(1));
         dummyFinderCache.putResult(_finderPathFetchByMobile, args, subscriberDetailModelImpl);
-        args = new Object[]{subscriberDetailModelImpl.getEmail()};
+        args = new Object[]{subscriberDetailModelImpl.getEmail(), subscriberDetailModelImpl.getCompanyId()};
         dummyFinderCache.putResult(_finderPathCountByEmail, args, Long.valueOf(1));
         dummyFinderCache.putResult(_finderPathFetchByEmail, args, subscriberDetailModelImpl);
     }
@@ -1718,6 +2265,7 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
         SubscriberDetail subscriberDetail = new SubscriberDetailImpl();
         subscriberDetail.setNew(true);
         subscriberDetail.setPrimaryKey(userIndex);
+        subscriberDetail.setCompanyId(CompanyThreadLocal.getCompanyId());
         return subscriberDetail;
     }
 
@@ -2159,14 +2707,14 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
         _finderPathWithoutPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0], new String[0],
                 true);
         _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
-        _finderPathFetchByMobile = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchByMobile", new String[]{String.class.getName()},
-                new String[]{"Mobile"}, true);
-        _finderPathCountByMobile = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByMobile", new String[]{String.class.getName()},
-                new String[]{"Mobile"}, false);
-        _finderPathFetchByEmail = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchByEmail", new String[]{String.class.getName()},
-                new String[]{"Email"}, true);
-        _finderPathCountByEmail = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByEmail", new String[]{String.class.getName()},
-                new String[]{"Email"}, false);
+        _finderPathFetchByMobile = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchByMobile",
+                new String[]{String.class.getName(), Long.class.getName()}, new String[]{"Mobile", "companyId"}, true);
+        _finderPathCountByMobile = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByMobile",
+                new String[]{String.class.getName(), Long.class.getName()}, new String[]{"Mobile", "companyId"}, false);
+        _finderPathFetchByEmail = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchByEmail", new String[]{String.class.getName(), Long.class.getName()},
+                new String[]{"Email", "companyId"}, true);
+        _finderPathCountByEmail = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByEmail",
+                new String[]{String.class.getName(), Long.class.getName()}, new String[]{"Email", "companyId"}, false);
         _finderPathWithPaginationFindByAffiliateIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByAffiliateIndex",
                 new String[]{Integer.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
                 new String[]{"AffiliateIndex"}, true);
@@ -2174,13 +2722,21 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
                 new String[]{Integer.class.getName()}, new String[]{"AffiliateIndex"}, true);
         _finderPathCountByAffiliateIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByAffiliateIndex",
                 new String[]{Integer.class.getName()}, new String[]{"AffiliateIndex"}, false);
-        _finderPathWithPaginationFindByChlidSubscribers = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByChlidSubscribers",
-                new String[]{Integer.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"MbrUserindex"}, true);
+        _finderPathWithPaginationFindByChlidSubscribers = new FinderPath(
+                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByChlidSubscribers", new String[]{Integer.class.getName(), Long.class.getName(),
+                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"MbrUserindex", "companyId"}, true);
         _finderPathWithoutPaginationFindByChlidSubscribers = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByChlidSubscribers",
-                new String[]{Integer.class.getName()}, new String[]{"MbrUserindex"}, true);
+                new String[]{Integer.class.getName(), Long.class.getName()}, new String[]{"MbrUserindex", "companyId"}, true);
         _finderPathCountByChlidSubscribers = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByChlidSubscribers",
-                new String[]{Integer.class.getName()}, new String[]{"MbrUserindex"}, false);
+                new String[]{Integer.class.getName(), Long.class.getName()}, new String[]{"MbrUserindex", "companyId"}, false);
+        _finderPathWithPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"companyId"}, true);
+        _finderPathWithoutPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, true);
+        _finderPathCountByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, false);
     }
 
 

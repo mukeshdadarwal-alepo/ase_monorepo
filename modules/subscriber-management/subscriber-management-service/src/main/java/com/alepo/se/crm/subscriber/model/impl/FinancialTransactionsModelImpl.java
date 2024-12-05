@@ -22,6 +22,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -67,17 +68,18 @@ public class FinancialTransactionsModelImpl extends BaseModelImpl<FinancialTrans
      * interface instead.
      */
     public static final String TABLE_NAME = "financialTransactions";
-    public static final Object[][] TABLE_COLUMNS = {{"financialTransactionIndex", Types.BIGINT}, {"createDate", Types.TIMESTAMP},
-            {"userIndex", Types.BIGINT}, {"operationEventIndex", Types.BIGINT}, {"balance", Types.DOUBLE}, {"totalinpreferredcurrency", Types.DOUBLE},
-            {"transType", Types.BIGINT}, {"reference", Types.BIGINT}, {"total", Types.DOUBLE}, {"remark", Types.VARCHAR},
-            {"performedBy", Types.VARCHAR}, {"customInfo1", Types.VARCHAR}, {"customInfo2", Types.VARCHAR}, {"customInfo3", Types.VARCHAR},
-            {"customInfo4", Types.VARCHAR}, {"customInfo5", Types.VARCHAR}, {"customNumField1", Types.BIGINT}, {"customNumField2", Types.BIGINT},
-            {"customNumField3", Types.BIGINT}, {"customNumField4", Types.BIGINT}, {"customNumField5", Types.BIGINT}, {"customDate1", Types.TIMESTAMP},
-            {"customDate2", Types.TIMESTAMP}, {"customDate3", Types.TIMESTAMP}, {"customDate4", Types.TIMESTAMP}, {"customDate5", Types.TIMESTAMP},
-            {"Status", Types.INTEGER}, {"LastUpdateDate", Types.TIMESTAMP}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"financialTransactionIndex", Types.BIGINT},
+            {"createDate", Types.TIMESTAMP}, {"userIndex", Types.BIGINT}, {"operationEventIndex", Types.BIGINT}, {"balance", Types.DOUBLE},
+            {"totalinpreferredcurrency", Types.DOUBLE}, {"transType", Types.BIGINT}, {"reference", Types.BIGINT}, {"total", Types.DOUBLE},
+            {"remark", Types.VARCHAR}, {"performedBy", Types.VARCHAR}, {"customInfo1", Types.VARCHAR}, {"customInfo2", Types.VARCHAR},
+            {"customInfo3", Types.VARCHAR}, {"customInfo4", Types.VARCHAR}, {"customInfo5", Types.VARCHAR}, {"customNumField1", Types.BIGINT},
+            {"customNumField2", Types.BIGINT}, {"customNumField3", Types.BIGINT}, {"customNumField4", Types.BIGINT},
+            {"customNumField5", Types.BIGINT}, {"customDate1", Types.TIMESTAMP}, {"customDate2", Types.TIMESTAMP}, {"customDate3", Types.TIMESTAMP},
+            {"customDate4", Types.TIMESTAMP}, {"customDate5", Types.TIMESTAMP}, {"Status", Types.INTEGER}, {"LastUpdateDate", Types.TIMESTAMP}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("financialTransactionIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("createDate", Types.TIMESTAMP);
         TABLE_COLUMNS_MAP.put("userIndex", Types.BIGINT);
@@ -107,7 +109,7 @@ public class FinancialTransactionsModelImpl extends BaseModelImpl<FinancialTrans
         TABLE_COLUMNS_MAP.put("Status", Types.INTEGER);
         TABLE_COLUMNS_MAP.put("LastUpdateDate", Types.TIMESTAMP);
     }
-    public static final String TABLE_SQL_CREATE = "create table financialTransactions (financialTransactionIndex LONG not null primary key,createDate DATE null,userIndex LONG,operationEventIndex LONG,balance DOUBLE,totalinpreferredcurrency DOUBLE,transType LONG,reference LONG,total DOUBLE,remark VARCHAR(75) null,performedBy VARCHAR(75) null,customInfo1 VARCHAR(75) null,customInfo2 VARCHAR(75) null,customInfo3 VARCHAR(75) null,customInfo4 VARCHAR(75) null,customInfo5 VARCHAR(75) null,customNumField1 LONG,customNumField2 LONG,customNumField3 LONG,customNumField4 LONG,customNumField5 LONG,customDate1 DATE null,customDate2 DATE null,customDate3 DATE null,customDate4 DATE null,customDate5 DATE null,Status INTEGER,LastUpdateDate DATE null)";
+    public static final String TABLE_SQL_CREATE = "create table financialTransactions (companyId LONG,financialTransactionIndex LONG not null primary key,createDate DATE null,userIndex LONG,operationEventIndex LONG,balance DOUBLE,totalinpreferredcurrency DOUBLE,transType LONG,reference LONG,total DOUBLE,remark VARCHAR(75) null,performedBy VARCHAR(75) null,customInfo1 VARCHAR(75) null,customInfo2 VARCHAR(75) null,customInfo3 VARCHAR(75) null,customInfo4 VARCHAR(75) null,customInfo5 VARCHAR(75) null,customNumField1 LONG,customNumField2 LONG,customNumField3 LONG,customNumField4 LONG,customNumField5 LONG,customDate1 DATE null,customDate2 DATE null,customDate3 DATE null,customDate4 DATE null,customDate5 DATE null,Status INTEGER,LastUpdateDate DATE null)";
     public static final String TABLE_SQL_DROP = "drop table financialTransactions";
     public static final String ORDER_BY_JPQL = " ORDER BY financialTransactions.financialTransactionIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY financialTransactions.financialTransactionIndex ASC";
@@ -118,7 +120,12 @@ public class FinancialTransactionsModelImpl extends BaseModelImpl<FinancialTrans
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long FINANCIALTRANSACTIONINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long FINANCIALTRANSACTIONINDEX_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -258,6 +265,8 @@ public class FinancialTransactionsModelImpl extends BaseModelImpl<FinancialTrans
     {
         Map<String, Function<FinancialTransactions, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<FinancialTransactions, Object>>();
         Map<String, BiConsumer<FinancialTransactions, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<FinancialTransactions, ?>>();
+        attributeGetterFunctions.put("companyId", FinancialTransactions::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<FinancialTransactions, Long>) FinancialTransactions::setCompanyId);
         attributeGetterFunctions.put("financialTransactionIndex", FinancialTransactions::getFinancialTransactionIndex);
         attributeSetterBiConsumers.put("financialTransactionIndex",
                 (BiConsumer<FinancialTransactions, Long>) FinancialTransactions::setFinancialTransactionIndex);
@@ -319,6 +328,35 @@ public class FinancialTransactionsModelImpl extends BaseModelImpl<FinancialTrans
         attributeSetterBiConsumers.put("lastUpdateDate", (BiConsumer<FinancialTransactions, Date>) FinancialTransactions::setLastUpdateDate);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -899,7 +937,7 @@ public class FinancialTransactionsModelImpl extends BaseModelImpl<FinancialTrans
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, FinancialTransactions.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), FinancialTransactions.class.getName(), getPrimaryKey());
     }
 
 
@@ -927,6 +965,7 @@ public class FinancialTransactionsModelImpl extends BaseModelImpl<FinancialTrans
     public Object clone()
     {
         FinancialTransactionsImpl financialTransactionsImpl = new FinancialTransactionsImpl();
+        financialTransactionsImpl.setCompanyId(getCompanyId());
         financialTransactionsImpl.setFinancialTransactionIndex(getFinancialTransactionIndex());
         financialTransactionsImpl.setCreateDate(getCreateDate());
         financialTransactionsImpl.setSubscriberIndex(getSubscriberIndex());
@@ -1044,6 +1083,7 @@ public class FinancialTransactionsModelImpl extends BaseModelImpl<FinancialTrans
     public CacheModel<FinancialTransactions> toCacheModel()
     {
         FinancialTransactionsCacheModel financialTransactionsCacheModel = new FinancialTransactionsCacheModel();
+        financialTransactionsCacheModel.companyId = getCompanyId();
         financialTransactionsCacheModel.financialTransactionIndex = getFinancialTransactionIndex();
         Date createDate = getCreateDate();
         if (createDate != null)
@@ -1231,6 +1271,7 @@ public class FinancialTransactionsModelImpl extends BaseModelImpl<FinancialTrans
         private static final Function<InvocationHandler, FinancialTransactions> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _financialTransactionIndex;
     private Date _createDate;
     private long _subscriberIndex;
@@ -1290,6 +1331,7 @@ public class FinancialTransactionsModelImpl extends BaseModelImpl<FinancialTrans
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("financialTransactionIndex", _financialTransactionIndex);
         _columnOriginalValues.put("createDate", _createDate);
         _columnOriginalValues.put("userIndex", _subscriberIndex);
@@ -1342,34 +1384,35 @@ public class FinancialTransactionsModelImpl extends BaseModelImpl<FinancialTrans
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("financialTransactionIndex", 1L);
-        columnBitmasks.put("createDate", 2L);
-        columnBitmasks.put("userIndex", 4L);
-        columnBitmasks.put("operationEventIndex", 8L);
-        columnBitmasks.put("balance", 16L);
-        columnBitmasks.put("totalinpreferredcurrency", 32L);
-        columnBitmasks.put("transType", 64L);
-        columnBitmasks.put("reference", 128L);
-        columnBitmasks.put("total", 256L);
-        columnBitmasks.put("remark", 512L);
-        columnBitmasks.put("performedBy", 1024L);
-        columnBitmasks.put("customInfo1", 2048L);
-        columnBitmasks.put("customInfo2", 4096L);
-        columnBitmasks.put("customInfo3", 8192L);
-        columnBitmasks.put("customInfo4", 16384L);
-        columnBitmasks.put("customInfo5", 32768L);
-        columnBitmasks.put("customNumField1", 65536L);
-        columnBitmasks.put("customNumField2", 131072L);
-        columnBitmasks.put("customNumField3", 262144L);
-        columnBitmasks.put("customNumField4", 524288L);
-        columnBitmasks.put("customNumField5", 1048576L);
-        columnBitmasks.put("customDate1", 2097152L);
-        columnBitmasks.put("customDate2", 4194304L);
-        columnBitmasks.put("customDate3", 8388608L);
-        columnBitmasks.put("customDate4", 16777216L);
-        columnBitmasks.put("customDate5", 33554432L);
-        columnBitmasks.put("Status", 67108864L);
-        columnBitmasks.put("LastUpdateDate", 134217728L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("financialTransactionIndex", 2L);
+        columnBitmasks.put("createDate", 4L);
+        columnBitmasks.put("userIndex", 8L);
+        columnBitmasks.put("operationEventIndex", 16L);
+        columnBitmasks.put("balance", 32L);
+        columnBitmasks.put("totalinpreferredcurrency", 64L);
+        columnBitmasks.put("transType", 128L);
+        columnBitmasks.put("reference", 256L);
+        columnBitmasks.put("total", 512L);
+        columnBitmasks.put("remark", 1024L);
+        columnBitmasks.put("performedBy", 2048L);
+        columnBitmasks.put("customInfo1", 4096L);
+        columnBitmasks.put("customInfo2", 8192L);
+        columnBitmasks.put("customInfo3", 16384L);
+        columnBitmasks.put("customInfo4", 32768L);
+        columnBitmasks.put("customInfo5", 65536L);
+        columnBitmasks.put("customNumField1", 131072L);
+        columnBitmasks.put("customNumField2", 262144L);
+        columnBitmasks.put("customNumField3", 524288L);
+        columnBitmasks.put("customNumField4", 1048576L);
+        columnBitmasks.put("customNumField5", 2097152L);
+        columnBitmasks.put("customDate1", 4194304L);
+        columnBitmasks.put("customDate2", 8388608L);
+        columnBitmasks.put("customDate3", 16777216L);
+        columnBitmasks.put("customDate4", 33554432L);
+        columnBitmasks.put("customDate5", 67108864L);
+        columnBitmasks.put("Status", 134217728L);
+        columnBitmasks.put("LastUpdateDate", 268435456L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

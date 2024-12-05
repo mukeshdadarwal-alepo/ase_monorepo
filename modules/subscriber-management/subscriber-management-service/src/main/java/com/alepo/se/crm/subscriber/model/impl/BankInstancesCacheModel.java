@@ -64,8 +64,10 @@ public class BankInstancesCacheModel implements CacheModel<BankInstances>, Exter
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(35);
-        sb.append("{bankInstanceIndex=");
+        StringBundler sb = new StringBundler(37);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", bankInstanceIndex=");
         sb.append(bankInstanceIndex);
         sb.append(", subscriptionIndex=");
         sb.append(subscriptionIndex);
@@ -108,6 +110,7 @@ public class BankInstancesCacheModel implements CacheModel<BankInstances>, Exter
     public BankInstances toEntityModel()
     {
         BankInstancesImpl bankInstancesImpl = new BankInstancesImpl();
+        bankInstancesImpl.setCompanyId(companyId);
         bankInstancesImpl.setBankInstanceIndex(bankInstanceIndex);
         bankInstancesImpl.setSubscriptionIndex(subscriptionIndex);
         bankInstancesImpl.setBankTypeIndex(bankTypeIndex);
@@ -168,6 +171,7 @@ public class BankInstancesCacheModel implements CacheModel<BankInstances>, Exter
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         bankInstanceIndex = objectInput.readLong();
         subscriptionIndex = objectInput.readLong();
         bankTypeIndex = objectInput.readLong();
@@ -191,6 +195,7 @@ public class BankInstancesCacheModel implements CacheModel<BankInstances>, Exter
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(bankInstanceIndex);
         objectOutput.writeLong(subscriptionIndex);
         objectOutput.writeLong(bankTypeIndex);
@@ -231,6 +236,7 @@ public class BankInstancesCacheModel implements CacheModel<BankInstances>, Exter
         objectOutput.writeDouble(reservedUnits);
     }
 
+    public long companyId;
     public long bankInstanceIndex;
     public long subscriptionIndex;
     public long bankTypeIndex;

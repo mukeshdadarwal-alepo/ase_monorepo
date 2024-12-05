@@ -139,667 +139,22 @@ public class SwitchProductConfigEOPUtil
 
 
     /**
-     * Returns all the switch product config eops where userIndex = &#63;.
+     * Returns all the switch product config eops where userIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param userIndex the user index
+     * @param companyId the company ID
      * @return the matching switch product config eops
      */
-    public static List<SwitchProductConfigEOP> findByUserIndex(long userIndex)
+    public static List<SwitchProductConfigEOP> findByUserIndex(long userIndex, long companyId)
     {
-        return getPersistence().findByUserIndex(userIndex);
-    }
-
-
-    /**
-     * Returns a range of all the switch product config eops where userIndex = &#63;.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from
-     * <code>SwitchProductConfigEOPModelImpl</code>.
-     * </p>
-     *
-     * @param userIndex the user index
-     * @param start the lower bound of the range of switch product config eops
-     * @param end the upper bound of the range of switch product config eops (not
-     *            inclusive)
-     * @return the range of matching switch product config eops
-     */
-    public static List<SwitchProductConfigEOP> findByUserIndex(long userIndex, int start, int end)
-    {
-        return getPersistence().findByUserIndex(userIndex, start, end);
-    }
-
-
-    /**
-     * Returns an ordered range of all the switch product config eops where userIndex =
-     * &#63;.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from
-     * <code>SwitchProductConfigEOPModelImpl</code>.
-     * </p>
-     *
-     * @param userIndex the user index
-     * @param start the lower bound of the range of switch product config eops
-     * @param end the upper bound of the range of switch product config eops (not
-     *            inclusive)
-     * @param orderByComparator the comparator to order the results by (optionally
-     *            <code>null</code>)
-     * @return the ordered range of matching switch product config eops
-     */
-    public static List<SwitchProductConfigEOP> findByUserIndex(long userIndex, int start, int end,
-            OrderByComparator<SwitchProductConfigEOP> orderByComparator)
-    {
-        return getPersistence().findByUserIndex(userIndex, start, end, orderByComparator);
-    }
-
-
-    /**
-     * Returns an ordered range of all the switch product config eops where userIndex =
-     * &#63;.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from
-     * <code>SwitchProductConfigEOPModelImpl</code>.
-     * </p>
-     *
-     * @param userIndex the user index
-     * @param start the lower bound of the range of switch product config eops
-     * @param end the upper bound of the range of switch product config eops (not
-     *            inclusive)
-     * @param orderByComparator the comparator to order the results by (optionally
-     *            <code>null</code>)
-     * @param useFinderCache whether to use the finder cache
-     * @return the ordered range of matching switch product config eops
-     */
-    public static List<SwitchProductConfigEOP> findByUserIndex(long userIndex, int start, int end,
-            OrderByComparator<SwitchProductConfigEOP> orderByComparator, boolean useFinderCache)
-    {
-        return getPersistence().findByUserIndex(userIndex, start, end, orderByComparator, useFinderCache);
-    }
-
-
-    /**
-     * Returns the first switch product config eop in the ordered set where userIndex =
-     * &#63;.
-     *
-     * @param userIndex the user index
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the first matching switch product config eop
-     * @throws NoSuchSwitchProductConfigEOPException if a matching switch product config
-     *             eop could not be found
-     */
-    public static SwitchProductConfigEOP findByUserIndex_First(long userIndex, OrderByComparator<SwitchProductConfigEOP> orderByComparator)
-            throws com.alepo.se.crm.subscriber.exception.NoSuchSwitchProductConfigEOPException
-    {
-        return getPersistence().findByUserIndex_First(userIndex, orderByComparator);
-    }
-
-
-    /**
-     * Returns the first switch product config eop in the ordered set where userIndex =
-     * &#63;.
-     *
-     * @param userIndex the user index
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the first matching switch product config eop, or <code>null</code> if a
-     *         matching switch product config eop could not be found
-     */
-    public static SwitchProductConfigEOP fetchByUserIndex_First(long userIndex, OrderByComparator<SwitchProductConfigEOP> orderByComparator)
-    {
-        return getPersistence().fetchByUserIndex_First(userIndex, orderByComparator);
-    }
-
-
-    /**
-     * Returns the last switch product config eop in the ordered set where userIndex =
-     * &#63;.
-     *
-     * @param userIndex the user index
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the last matching switch product config eop
-     * @throws NoSuchSwitchProductConfigEOPException if a matching switch product config
-     *             eop could not be found
-     */
-    public static SwitchProductConfigEOP findByUserIndex_Last(long userIndex, OrderByComparator<SwitchProductConfigEOP> orderByComparator)
-            throws com.alepo.se.crm.subscriber.exception.NoSuchSwitchProductConfigEOPException
-    {
-        return getPersistence().findByUserIndex_Last(userIndex, orderByComparator);
-    }
-
-
-    /**
-     * Returns the last switch product config eop in the ordered set where userIndex =
-     * &#63;.
-     *
-     * @param userIndex the user index
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the last matching switch product config eop, or <code>null</code> if a
-     *         matching switch product config eop could not be found
-     */
-    public static SwitchProductConfigEOP fetchByUserIndex_Last(long userIndex, OrderByComparator<SwitchProductConfigEOP> orderByComparator)
-    {
-        return getPersistence().fetchByUserIndex_Last(userIndex, orderByComparator);
-    }
-
-
-    /**
-     * Returns the switch product config eops before and after the current switch product
-     * config eop in the ordered set where userIndex = &#63;.
-     *
-     * @param planChangeRequestIndex the primary key of the current switch product config
-     *            eop
-     * @param userIndex the user index
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the previous, current, and next switch product config eop
-     * @throws NoSuchSwitchProductConfigEOPException if a switch product config eop with
-     *             the primary key could not be found
-     */
-    public static SwitchProductConfigEOP[] findByUserIndex_PrevAndNext(long planChangeRequestIndex, long userIndex,
-            OrderByComparator<SwitchProductConfigEOP> orderByComparator)
-            throws com.alepo.se.crm.subscriber.exception.NoSuchSwitchProductConfigEOPException
-    {
-        return getPersistence().findByUserIndex_PrevAndNext(planChangeRequestIndex, userIndex, orderByComparator);
-    }
-
-
-    /**
-     * Removes all the switch product config eops where userIndex = &#63; from the
-     * database.
-     *
-     * @param userIndex the user index
-     */
-    public static void removeByUserIndex(long userIndex)
-    {
-        getPersistence().removeByUserIndex(userIndex);
-    }
-
-
-    /**
-     * Returns the number of switch product config eops where userIndex = &#63;.
-     *
-     * @param userIndex the user index
-     * @return the number of matching switch product config eops
-     */
-    public static int countByUserIndex(long userIndex)
-    {
-        return getPersistence().countByUserIndex(userIndex);
-    }
-
-
-    /**
-     * Returns all the switch product config eops where effectiveDate = &#63;.
-     *
-     * @param effectiveDate the effective date
-     * @return the matching switch product config eops
-     */
-    public static List<SwitchProductConfigEOP> findByEffectiveDate(Date effectiveDate)
-    {
-        return getPersistence().findByEffectiveDate(effectiveDate);
-    }
-
-
-    /**
-     * Returns a range of all the switch product config eops where effectiveDate = &#63;.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from
-     * <code>SwitchProductConfigEOPModelImpl</code>.
-     * </p>
-     *
-     * @param effectiveDate the effective date
-     * @param start the lower bound of the range of switch product config eops
-     * @param end the upper bound of the range of switch product config eops (not
-     *            inclusive)
-     * @return the range of matching switch product config eops
-     */
-    public static List<SwitchProductConfigEOP> findByEffectiveDate(Date effectiveDate, int start, int end)
-    {
-        return getPersistence().findByEffectiveDate(effectiveDate, start, end);
-    }
-
-
-    /**
-     * Returns an ordered range of all the switch product config eops where effectiveDate
-     * = &#63;.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from
-     * <code>SwitchProductConfigEOPModelImpl</code>.
-     * </p>
-     *
-     * @param effectiveDate the effective date
-     * @param start the lower bound of the range of switch product config eops
-     * @param end the upper bound of the range of switch product config eops (not
-     *            inclusive)
-     * @param orderByComparator the comparator to order the results by (optionally
-     *            <code>null</code>)
-     * @return the ordered range of matching switch product config eops
-     */
-    public static List<SwitchProductConfigEOP> findByEffectiveDate(Date effectiveDate, int start, int end,
-            OrderByComparator<SwitchProductConfigEOP> orderByComparator)
-    {
-        return getPersistence().findByEffectiveDate(effectiveDate, start, end, orderByComparator);
-    }
-
-
-    /**
-     * Returns an ordered range of all the switch product config eops where effectiveDate
-     * = &#63;.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from
-     * <code>SwitchProductConfigEOPModelImpl</code>.
-     * </p>
-     *
-     * @param effectiveDate the effective date
-     * @param start the lower bound of the range of switch product config eops
-     * @param end the upper bound of the range of switch product config eops (not
-     *            inclusive)
-     * @param orderByComparator the comparator to order the results by (optionally
-     *            <code>null</code>)
-     * @param useFinderCache whether to use the finder cache
-     * @return the ordered range of matching switch product config eops
-     */
-    public static List<SwitchProductConfigEOP> findByEffectiveDate(Date effectiveDate, int start, int end,
-            OrderByComparator<SwitchProductConfigEOP> orderByComparator, boolean useFinderCache)
-    {
-        return getPersistence().findByEffectiveDate(effectiveDate, start, end, orderByComparator, useFinderCache);
-    }
-
-
-    /**
-     * Returns the first switch product config eop in the ordered set where effectiveDate
-     * = &#63;.
-     *
-     * @param effectiveDate the effective date
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the first matching switch product config eop
-     * @throws NoSuchSwitchProductConfigEOPException if a matching switch product config
-     *             eop could not be found
-     */
-    public static SwitchProductConfigEOP findByEffectiveDate_First(Date effectiveDate, OrderByComparator<SwitchProductConfigEOP> orderByComparator)
-            throws com.alepo.se.crm.subscriber.exception.NoSuchSwitchProductConfigEOPException
-    {
-        return getPersistence().findByEffectiveDate_First(effectiveDate, orderByComparator);
-    }
-
-
-    /**
-     * Returns the first switch product config eop in the ordered set where effectiveDate
-     * = &#63;.
-     *
-     * @param effectiveDate the effective date
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the first matching switch product config eop, or <code>null</code> if a
-     *         matching switch product config eop could not be found
-     */
-    public static SwitchProductConfigEOP fetchByEffectiveDate_First(Date effectiveDate, OrderByComparator<SwitchProductConfigEOP> orderByComparator)
-    {
-        return getPersistence().fetchByEffectiveDate_First(effectiveDate, orderByComparator);
-    }
-
-
-    /**
-     * Returns the last switch product config eop in the ordered set where effectiveDate =
-     * &#63;.
-     *
-     * @param effectiveDate the effective date
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the last matching switch product config eop
-     * @throws NoSuchSwitchProductConfigEOPException if a matching switch product config
-     *             eop could not be found
-     */
-    public static SwitchProductConfigEOP findByEffectiveDate_Last(Date effectiveDate, OrderByComparator<SwitchProductConfigEOP> orderByComparator)
-            throws com.alepo.se.crm.subscriber.exception.NoSuchSwitchProductConfigEOPException
-    {
-        return getPersistence().findByEffectiveDate_Last(effectiveDate, orderByComparator);
-    }
-
-
-    /**
-     * Returns the last switch product config eop in the ordered set where effectiveDate =
-     * &#63;.
-     *
-     * @param effectiveDate the effective date
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the last matching switch product config eop, or <code>null</code> if a
-     *         matching switch product config eop could not be found
-     */
-    public static SwitchProductConfigEOP fetchByEffectiveDate_Last(Date effectiveDate, OrderByComparator<SwitchProductConfigEOP> orderByComparator)
-    {
-        return getPersistence().fetchByEffectiveDate_Last(effectiveDate, orderByComparator);
-    }
-
-
-    /**
-     * Returns the switch product config eops before and after the current switch product
-     * config eop in the ordered set where effectiveDate = &#63;.
-     *
-     * @param planChangeRequestIndex the primary key of the current switch product config
-     *            eop
-     * @param effectiveDate the effective date
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the previous, current, and next switch product config eop
-     * @throws NoSuchSwitchProductConfigEOPException if a switch product config eop with
-     *             the primary key could not be found
-     */
-    public static SwitchProductConfigEOP[] findByEffectiveDate_PrevAndNext(long planChangeRequestIndex, Date effectiveDate,
-            OrderByComparator<SwitchProductConfigEOP> orderByComparator)
-            throws com.alepo.se.crm.subscriber.exception.NoSuchSwitchProductConfigEOPException
-    {
-        return getPersistence().findByEffectiveDate_PrevAndNext(planChangeRequestIndex, effectiveDate, orderByComparator);
-    }
-
-
-    /**
-     * Removes all the switch product config eops where effectiveDate = &#63; from the
-     * database.
-     *
-     * @param effectiveDate the effective date
-     */
-    public static void removeByEffectiveDate(Date effectiveDate)
-    {
-        getPersistence().removeByEffectiveDate(effectiveDate);
-    }
-
-
-    /**
-     * Returns the number of switch product config eops where effectiveDate = &#63;.
-     *
-     * @param effectiveDate the effective date
-     * @return the number of matching switch product config eops
-     */
-    public static int countByEffectiveDate(Date effectiveDate)
-    {
-        return getPersistence().countByEffectiveDate(effectiveDate);
-    }
-
-
-    /**
-     * Returns all the switch product config eops where planIndex = &#63;.
-     *
-     * @param planIndex the plan index
-     * @return the matching switch product config eops
-     */
-    public static List<SwitchProductConfigEOP> findByPlanIndex(long planIndex)
-    {
-        return getPersistence().findByPlanIndex(planIndex);
-    }
-
-
-    /**
-     * Returns a range of all the switch product config eops where planIndex = &#63;.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from
-     * <code>SwitchProductConfigEOPModelImpl</code>.
-     * </p>
-     *
-     * @param planIndex the plan index
-     * @param start the lower bound of the range of switch product config eops
-     * @param end the upper bound of the range of switch product config eops (not
-     *            inclusive)
-     * @return the range of matching switch product config eops
-     */
-    public static List<SwitchProductConfigEOP> findByPlanIndex(long planIndex, int start, int end)
-    {
-        return getPersistence().findByPlanIndex(planIndex, start, end);
-    }
-
-
-    /**
-     * Returns an ordered range of all the switch product config eops where planIndex =
-     * &#63;.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from
-     * <code>SwitchProductConfigEOPModelImpl</code>.
-     * </p>
-     *
-     * @param planIndex the plan index
-     * @param start the lower bound of the range of switch product config eops
-     * @param end the upper bound of the range of switch product config eops (not
-     *            inclusive)
-     * @param orderByComparator the comparator to order the results by (optionally
-     *            <code>null</code>)
-     * @return the ordered range of matching switch product config eops
-     */
-    public static List<SwitchProductConfigEOP> findByPlanIndex(long planIndex, int start, int end,
-            OrderByComparator<SwitchProductConfigEOP> orderByComparator)
-    {
-        return getPersistence().findByPlanIndex(planIndex, start, end, orderByComparator);
-    }
-
-
-    /**
-     * Returns an ordered range of all the switch product config eops where planIndex =
-     * &#63;.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from
-     * <code>SwitchProductConfigEOPModelImpl</code>.
-     * </p>
-     *
-     * @param planIndex the plan index
-     * @param start the lower bound of the range of switch product config eops
-     * @param end the upper bound of the range of switch product config eops (not
-     *            inclusive)
-     * @param orderByComparator the comparator to order the results by (optionally
-     *            <code>null</code>)
-     * @param useFinderCache whether to use the finder cache
-     * @return the ordered range of matching switch product config eops
-     */
-    public static List<SwitchProductConfigEOP> findByPlanIndex(long planIndex, int start, int end,
-            OrderByComparator<SwitchProductConfigEOP> orderByComparator, boolean useFinderCache)
-    {
-        return getPersistence().findByPlanIndex(planIndex, start, end, orderByComparator, useFinderCache);
-    }
-
-
-    /**
-     * Returns the first switch product config eop in the ordered set where planIndex =
-     * &#63;.
-     *
-     * @param planIndex the plan index
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the first matching switch product config eop
-     * @throws NoSuchSwitchProductConfigEOPException if a matching switch product config
-     *             eop could not be found
-     */
-    public static SwitchProductConfigEOP findByPlanIndex_First(long planIndex, OrderByComparator<SwitchProductConfigEOP> orderByComparator)
-            throws com.alepo.se.crm.subscriber.exception.NoSuchSwitchProductConfigEOPException
-    {
-        return getPersistence().findByPlanIndex_First(planIndex, orderByComparator);
-    }
-
-
-    /**
-     * Returns the first switch product config eop in the ordered set where planIndex =
-     * &#63;.
-     *
-     * @param planIndex the plan index
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the first matching switch product config eop, or <code>null</code> if a
-     *         matching switch product config eop could not be found
-     */
-    public static SwitchProductConfigEOP fetchByPlanIndex_First(long planIndex, OrderByComparator<SwitchProductConfigEOP> orderByComparator)
-    {
-        return getPersistence().fetchByPlanIndex_First(planIndex, orderByComparator);
-    }
-
-
-    /**
-     * Returns the last switch product config eop in the ordered set where planIndex =
-     * &#63;.
-     *
-     * @param planIndex the plan index
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the last matching switch product config eop
-     * @throws NoSuchSwitchProductConfigEOPException if a matching switch product config
-     *             eop could not be found
-     */
-    public static SwitchProductConfigEOP findByPlanIndex_Last(long planIndex, OrderByComparator<SwitchProductConfigEOP> orderByComparator)
-            throws com.alepo.se.crm.subscriber.exception.NoSuchSwitchProductConfigEOPException
-    {
-        return getPersistence().findByPlanIndex_Last(planIndex, orderByComparator);
-    }
-
-
-    /**
-     * Returns the last switch product config eop in the ordered set where planIndex =
-     * &#63;.
-     *
-     * @param planIndex the plan index
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the last matching switch product config eop, or <code>null</code> if a
-     *         matching switch product config eop could not be found
-     */
-    public static SwitchProductConfigEOP fetchByPlanIndex_Last(long planIndex, OrderByComparator<SwitchProductConfigEOP> orderByComparator)
-    {
-        return getPersistence().fetchByPlanIndex_Last(planIndex, orderByComparator);
-    }
-
-
-    /**
-     * Returns the switch product config eops before and after the current switch product
-     * config eop in the ordered set where planIndex = &#63;.
-     *
-     * @param planChangeRequestIndex the primary key of the current switch product config
-     *            eop
-     * @param planIndex the plan index
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the previous, current, and next switch product config eop
-     * @throws NoSuchSwitchProductConfigEOPException if a switch product config eop with
-     *             the primary key could not be found
-     */
-    public static SwitchProductConfigEOP[] findByPlanIndex_PrevAndNext(long planChangeRequestIndex, long planIndex,
-            OrderByComparator<SwitchProductConfigEOP> orderByComparator)
-            throws com.alepo.se.crm.subscriber.exception.NoSuchSwitchProductConfigEOPException
-    {
-        return getPersistence().findByPlanIndex_PrevAndNext(planChangeRequestIndex, planIndex, orderByComparator);
-    }
-
-
-    /**
-     * Removes all the switch product config eops where planIndex = &#63; from the
-     * database.
-     *
-     * @param planIndex the plan index
-     */
-    public static void removeByPlanIndex(long planIndex)
-    {
-        getPersistence().removeByPlanIndex(planIndex);
-    }
-
-
-    /**
-     * Returns the number of switch product config eops where planIndex = &#63;.
-     *
-     * @param planIndex the plan index
-     * @return the number of matching switch product config eops
-     */
-    public static int countByPlanIndex(long planIndex)
-    {
-        return getPersistence().countByPlanIndex(planIndex);
-    }
-
-
-    /**
-     * Returns all the switch product config eops where userIndex = &#63; and
-     * operationType = &#63;.
-     *
-     * @param userIndex the user index
-     * @param operationType the operation type
-     * @return the matching switch product config eops
-     */
-    public static List<SwitchProductConfigEOP> findByUserIndexAndOperationType(long userIndex, String operationType)
-    {
-        return getPersistence().findByUserIndexAndOperationType(userIndex, operationType);
+        return getPersistence().findByUserIndex(userIndex, companyId);
     }
 
 
     /**
      * Returns a range of all the switch product config eops where userIndex = &#63; and
-     * operationType = &#63;.
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -814,21 +169,21 @@ public class SwitchProductConfigEOPUtil
      * </p>
      *
      * @param userIndex the user index
-     * @param operationType the operation type
+     * @param companyId the company ID
      * @param start the lower bound of the range of switch product config eops
      * @param end the upper bound of the range of switch product config eops (not
      *            inclusive)
      * @return the range of matching switch product config eops
      */
-    public static List<SwitchProductConfigEOP> findByUserIndexAndOperationType(long userIndex, String operationType, int start, int end)
+    public static List<SwitchProductConfigEOP> findByUserIndex(long userIndex, long companyId, int start, int end)
     {
-        return getPersistence().findByUserIndexAndOperationType(userIndex, operationType, start, end);
+        return getPersistence().findByUserIndex(userIndex, companyId, start, end);
     }
 
 
     /**
      * Returns an ordered range of all the switch product config eops where userIndex =
-     * &#63; and operationType = &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -843,7 +198,7 @@ public class SwitchProductConfigEOPUtil
      * </p>
      *
      * @param userIndex the user index
-     * @param operationType the operation type
+     * @param companyId the company ID
      * @param start the lower bound of the range of switch product config eops
      * @param end the upper bound of the range of switch product config eops (not
      *            inclusive)
@@ -851,16 +206,16 @@ public class SwitchProductConfigEOPUtil
      *            <code>null</code>)
      * @return the ordered range of matching switch product config eops
      */
-    public static List<SwitchProductConfigEOP> findByUserIndexAndOperationType(long userIndex, String operationType, int start, int end,
+    public static List<SwitchProductConfigEOP> findByUserIndex(long userIndex, long companyId, int start, int end,
             OrderByComparator<SwitchProductConfigEOP> orderByComparator)
     {
-        return getPersistence().findByUserIndexAndOperationType(userIndex, operationType, start, end, orderByComparator);
+        return getPersistence().findByUserIndex(userIndex, companyId, start, end, orderByComparator);
     }
 
 
     /**
      * Returns an ordered range of all the switch product config eops where userIndex =
-     * &#63; and operationType = &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -875,7 +230,7 @@ public class SwitchProductConfigEOPUtil
      * </p>
      *
      * @param userIndex the user index
-     * @param operationType the operation type
+     * @param companyId the company ID
      * @param start the lower bound of the range of switch product config eops
      * @param end the upper bound of the range of switch product config eops (not
      *            inclusive)
@@ -884,97 +239,807 @@ public class SwitchProductConfigEOPUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching switch product config eops
      */
-    public static List<SwitchProductConfigEOP> findByUserIndexAndOperationType(long userIndex, String operationType, int start, int end,
+    public static List<SwitchProductConfigEOP> findByUserIndex(long userIndex, long companyId, int start, int end,
             OrderByComparator<SwitchProductConfigEOP> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findByUserIndexAndOperationType(userIndex, operationType, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findByUserIndex(userIndex, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
      * Returns the first switch product config eop in the ordered set where userIndex =
-     * &#63; and operationType = &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
-     * @param operationType the operation type
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching switch product config eop
      * @throws NoSuchSwitchProductConfigEOPException if a matching switch product config
      *             eop could not be found
      */
-    public static SwitchProductConfigEOP findByUserIndexAndOperationType_First(long userIndex, String operationType,
+    public static SwitchProductConfigEOP findByUserIndex_First(long userIndex, long companyId,
             OrderByComparator<SwitchProductConfigEOP> orderByComparator)
             throws com.alepo.se.crm.subscriber.exception.NoSuchSwitchProductConfigEOPException
     {
-        return getPersistence().findByUserIndexAndOperationType_First(userIndex, operationType, orderByComparator);
+        return getPersistence().findByUserIndex_First(userIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the first switch product config eop in the ordered set where userIndex =
-     * &#63; and operationType = &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
-     * @param operationType the operation type
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching switch product config eop, or <code>null</code> if a
      *         matching switch product config eop could not be found
      */
-    public static SwitchProductConfigEOP fetchByUserIndexAndOperationType_First(long userIndex, String operationType,
+    public static SwitchProductConfigEOP fetchByUserIndex_First(long userIndex, long companyId,
             OrderByComparator<SwitchProductConfigEOP> orderByComparator)
     {
-        return getPersistence().fetchByUserIndexAndOperationType_First(userIndex, operationType, orderByComparator);
+        return getPersistence().fetchByUserIndex_First(userIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last switch product config eop in the ordered set where userIndex =
-     * &#63; and operationType = &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
-     * @param operationType the operation type
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching switch product config eop
      * @throws NoSuchSwitchProductConfigEOPException if a matching switch product config
      *             eop could not be found
      */
-    public static SwitchProductConfigEOP findByUserIndexAndOperationType_Last(long userIndex, String operationType,
+    public static SwitchProductConfigEOP findByUserIndex_Last(long userIndex, long companyId,
             OrderByComparator<SwitchProductConfigEOP> orderByComparator)
             throws com.alepo.se.crm.subscriber.exception.NoSuchSwitchProductConfigEOPException
     {
-        return getPersistence().findByUserIndexAndOperationType_Last(userIndex, operationType, orderByComparator);
+        return getPersistence().findByUserIndex_Last(userIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last switch product config eop in the ordered set where userIndex =
-     * &#63; and operationType = &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
-     * @param operationType the operation type
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching switch product config eop, or <code>null</code> if a
      *         matching switch product config eop could not be found
      */
-    public static SwitchProductConfigEOP fetchByUserIndexAndOperationType_Last(long userIndex, String operationType,
+    public static SwitchProductConfigEOP fetchByUserIndex_Last(long userIndex, long companyId,
             OrderByComparator<SwitchProductConfigEOP> orderByComparator)
     {
-        return getPersistence().fetchByUserIndexAndOperationType_Last(userIndex, operationType, orderByComparator);
+        return getPersistence().fetchByUserIndex_Last(userIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the switch product config eops before and after the current switch product
-     * config eop in the ordered set where userIndex = &#63; and operationType = &#63;.
+     * config eop in the ordered set where userIndex = &#63; and companyId = &#63;.
+     *
+     * @param planChangeRequestIndex the primary key of the current switch product config
+     *            eop
+     * @param userIndex the user index
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next switch product config eop
+     * @throws NoSuchSwitchProductConfigEOPException if a switch product config eop with
+     *             the primary key could not be found
+     */
+    public static SwitchProductConfigEOP[] findByUserIndex_PrevAndNext(long planChangeRequestIndex, long userIndex, long companyId,
+            OrderByComparator<SwitchProductConfigEOP> orderByComparator)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchSwitchProductConfigEOPException
+    {
+        return getPersistence().findByUserIndex_PrevAndNext(planChangeRequestIndex, userIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the switch product config eops where userIndex = &#63; and companyId =
+     * &#63; from the database.
+     *
+     * @param userIndex the user index
+     * @param companyId the company ID
+     */
+    public static void removeByUserIndex(long userIndex, long companyId)
+    {
+        getPersistence().removeByUserIndex(userIndex, companyId);
+    }
+
+
+    /**
+     * Returns the number of switch product config eops where userIndex = &#63; and
+     * companyId = &#63;.
+     *
+     * @param userIndex the user index
+     * @param companyId the company ID
+     * @return the number of matching switch product config eops
+     */
+    public static int countByUserIndex(long userIndex, long companyId)
+    {
+        return getPersistence().countByUserIndex(userIndex, companyId);
+    }
+
+
+    /**
+     * Returns all the switch product config eops where effectiveDate = &#63; and
+     * companyId = &#63;.
+     *
+     * @param effectiveDate the effective date
+     * @param companyId the company ID
+     * @return the matching switch product config eops
+     */
+    public static List<SwitchProductConfigEOP> findByEffectiveDate(Date effectiveDate, long companyId)
+    {
+        return getPersistence().findByEffectiveDate(effectiveDate, companyId);
+    }
+
+
+    /**
+     * Returns a range of all the switch product config eops where effectiveDate = &#63;
+     * and companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>SwitchProductConfigEOPModelImpl</code>.
+     * </p>
+     *
+     * @param effectiveDate the effective date
+     * @param companyId the company ID
+     * @param start the lower bound of the range of switch product config eops
+     * @param end the upper bound of the range of switch product config eops (not
+     *            inclusive)
+     * @return the range of matching switch product config eops
+     */
+    public static List<SwitchProductConfigEOP> findByEffectiveDate(Date effectiveDate, long companyId, int start, int end)
+    {
+        return getPersistence().findByEffectiveDate(effectiveDate, companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the switch product config eops where effectiveDate
+     * = &#63; and companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>SwitchProductConfigEOPModelImpl</code>.
+     * </p>
+     *
+     * @param effectiveDate the effective date
+     * @param companyId the company ID
+     * @param start the lower bound of the range of switch product config eops
+     * @param end the upper bound of the range of switch product config eops (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching switch product config eops
+     */
+    public static List<SwitchProductConfigEOP> findByEffectiveDate(Date effectiveDate, long companyId, int start, int end,
+            OrderByComparator<SwitchProductConfigEOP> orderByComparator)
+    {
+        return getPersistence().findByEffectiveDate(effectiveDate, companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the switch product config eops where effectiveDate
+     * = &#63; and companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>SwitchProductConfigEOPModelImpl</code>.
+     * </p>
+     *
+     * @param effectiveDate the effective date
+     * @param companyId the company ID
+     * @param start the lower bound of the range of switch product config eops
+     * @param end the upper bound of the range of switch product config eops (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching switch product config eops
+     */
+    public static List<SwitchProductConfigEOP> findByEffectiveDate(Date effectiveDate, long companyId, int start, int end,
+            OrderByComparator<SwitchProductConfigEOP> orderByComparator, boolean useFinderCache)
+    {
+        return getPersistence().findByEffectiveDate(effectiveDate, companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first switch product config eop in the ordered set where effectiveDate
+     * = &#63; and companyId = &#63;.
+     *
+     * @param effectiveDate the effective date
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching switch product config eop
+     * @throws NoSuchSwitchProductConfigEOPException if a matching switch product config
+     *             eop could not be found
+     */
+    public static SwitchProductConfigEOP findByEffectiveDate_First(Date effectiveDate, long companyId,
+            OrderByComparator<SwitchProductConfigEOP> orderByComparator)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchSwitchProductConfigEOPException
+    {
+        return getPersistence().findByEffectiveDate_First(effectiveDate, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first switch product config eop in the ordered set where effectiveDate
+     * = &#63; and companyId = &#63;.
+     *
+     * @param effectiveDate the effective date
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching switch product config eop, or <code>null</code> if a
+     *         matching switch product config eop could not be found
+     */
+    public static SwitchProductConfigEOP fetchByEffectiveDate_First(Date effectiveDate, long companyId,
+            OrderByComparator<SwitchProductConfigEOP> orderByComparator)
+    {
+        return getPersistence().fetchByEffectiveDate_First(effectiveDate, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last switch product config eop in the ordered set where effectiveDate =
+     * &#63; and companyId = &#63;.
+     *
+     * @param effectiveDate the effective date
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching switch product config eop
+     * @throws NoSuchSwitchProductConfigEOPException if a matching switch product config
+     *             eop could not be found
+     */
+    public static SwitchProductConfigEOP findByEffectiveDate_Last(Date effectiveDate, long companyId,
+            OrderByComparator<SwitchProductConfigEOP> orderByComparator)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchSwitchProductConfigEOPException
+    {
+        return getPersistence().findByEffectiveDate_Last(effectiveDate, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last switch product config eop in the ordered set where effectiveDate =
+     * &#63; and companyId = &#63;.
+     *
+     * @param effectiveDate the effective date
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching switch product config eop, or <code>null</code> if a
+     *         matching switch product config eop could not be found
+     */
+    public static SwitchProductConfigEOP fetchByEffectiveDate_Last(Date effectiveDate, long companyId,
+            OrderByComparator<SwitchProductConfigEOP> orderByComparator)
+    {
+        return getPersistence().fetchByEffectiveDate_Last(effectiveDate, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the switch product config eops before and after the current switch product
+     * config eop in the ordered set where effectiveDate = &#63; and companyId = &#63;.
+     *
+     * @param planChangeRequestIndex the primary key of the current switch product config
+     *            eop
+     * @param effectiveDate the effective date
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next switch product config eop
+     * @throws NoSuchSwitchProductConfigEOPException if a switch product config eop with
+     *             the primary key could not be found
+     */
+    public static SwitchProductConfigEOP[] findByEffectiveDate_PrevAndNext(long planChangeRequestIndex, Date effectiveDate, long companyId,
+            OrderByComparator<SwitchProductConfigEOP> orderByComparator)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchSwitchProductConfigEOPException
+    {
+        return getPersistence().findByEffectiveDate_PrevAndNext(planChangeRequestIndex, effectiveDate, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the switch product config eops where effectiveDate = &#63; and
+     * companyId = &#63; from the database.
+     *
+     * @param effectiveDate the effective date
+     * @param companyId the company ID
+     */
+    public static void removeByEffectiveDate(Date effectiveDate, long companyId)
+    {
+        getPersistence().removeByEffectiveDate(effectiveDate, companyId);
+    }
+
+
+    /**
+     * Returns the number of switch product config eops where effectiveDate = &#63; and
+     * companyId = &#63;.
+     *
+     * @param effectiveDate the effective date
+     * @param companyId the company ID
+     * @return the number of matching switch product config eops
+     */
+    public static int countByEffectiveDate(Date effectiveDate, long companyId)
+    {
+        return getPersistence().countByEffectiveDate(effectiveDate, companyId);
+    }
+
+
+    /**
+     * Returns all the switch product config eops where planIndex = &#63; and companyId =
+     * &#63;.
+     *
+     * @param planIndex the plan index
+     * @param companyId the company ID
+     * @return the matching switch product config eops
+     */
+    public static List<SwitchProductConfigEOP> findByPlanIndex(long planIndex, long companyId)
+    {
+        return getPersistence().findByPlanIndex(planIndex, companyId);
+    }
+
+
+    /**
+     * Returns a range of all the switch product config eops where planIndex = &#63; and
+     * companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>SwitchProductConfigEOPModelImpl</code>.
+     * </p>
+     *
+     * @param planIndex the plan index
+     * @param companyId the company ID
+     * @param start the lower bound of the range of switch product config eops
+     * @param end the upper bound of the range of switch product config eops (not
+     *            inclusive)
+     * @return the range of matching switch product config eops
+     */
+    public static List<SwitchProductConfigEOP> findByPlanIndex(long planIndex, long companyId, int start, int end)
+    {
+        return getPersistence().findByPlanIndex(planIndex, companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the switch product config eops where planIndex =
+     * &#63; and companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>SwitchProductConfigEOPModelImpl</code>.
+     * </p>
+     *
+     * @param planIndex the plan index
+     * @param companyId the company ID
+     * @param start the lower bound of the range of switch product config eops
+     * @param end the upper bound of the range of switch product config eops (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching switch product config eops
+     */
+    public static List<SwitchProductConfigEOP> findByPlanIndex(long planIndex, long companyId, int start, int end,
+            OrderByComparator<SwitchProductConfigEOP> orderByComparator)
+    {
+        return getPersistence().findByPlanIndex(planIndex, companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the switch product config eops where planIndex =
+     * &#63; and companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>SwitchProductConfigEOPModelImpl</code>.
+     * </p>
+     *
+     * @param planIndex the plan index
+     * @param companyId the company ID
+     * @param start the lower bound of the range of switch product config eops
+     * @param end the upper bound of the range of switch product config eops (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching switch product config eops
+     */
+    public static List<SwitchProductConfigEOP> findByPlanIndex(long planIndex, long companyId, int start, int end,
+            OrderByComparator<SwitchProductConfigEOP> orderByComparator, boolean useFinderCache)
+    {
+        return getPersistence().findByPlanIndex(planIndex, companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first switch product config eop in the ordered set where planIndex =
+     * &#63; and companyId = &#63;.
+     *
+     * @param planIndex the plan index
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching switch product config eop
+     * @throws NoSuchSwitchProductConfigEOPException if a matching switch product config
+     *             eop could not be found
+     */
+    public static SwitchProductConfigEOP findByPlanIndex_First(long planIndex, long companyId,
+            OrderByComparator<SwitchProductConfigEOP> orderByComparator)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchSwitchProductConfigEOPException
+    {
+        return getPersistence().findByPlanIndex_First(planIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first switch product config eop in the ordered set where planIndex =
+     * &#63; and companyId = &#63;.
+     *
+     * @param planIndex the plan index
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching switch product config eop, or <code>null</code> if a
+     *         matching switch product config eop could not be found
+     */
+    public static SwitchProductConfigEOP fetchByPlanIndex_First(long planIndex, long companyId,
+            OrderByComparator<SwitchProductConfigEOP> orderByComparator)
+    {
+        return getPersistence().fetchByPlanIndex_First(planIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last switch product config eop in the ordered set where planIndex =
+     * &#63; and companyId = &#63;.
+     *
+     * @param planIndex the plan index
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching switch product config eop
+     * @throws NoSuchSwitchProductConfigEOPException if a matching switch product config
+     *             eop could not be found
+     */
+    public static SwitchProductConfigEOP findByPlanIndex_Last(long planIndex, long companyId,
+            OrderByComparator<SwitchProductConfigEOP> orderByComparator)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchSwitchProductConfigEOPException
+    {
+        return getPersistence().findByPlanIndex_Last(planIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last switch product config eop in the ordered set where planIndex =
+     * &#63; and companyId = &#63;.
+     *
+     * @param planIndex the plan index
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching switch product config eop, or <code>null</code> if a
+     *         matching switch product config eop could not be found
+     */
+    public static SwitchProductConfigEOP fetchByPlanIndex_Last(long planIndex, long companyId,
+            OrderByComparator<SwitchProductConfigEOP> orderByComparator)
+    {
+        return getPersistence().fetchByPlanIndex_Last(planIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the switch product config eops before and after the current switch product
+     * config eop in the ordered set where planIndex = &#63; and companyId = &#63;.
+     *
+     * @param planChangeRequestIndex the primary key of the current switch product config
+     *            eop
+     * @param planIndex the plan index
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next switch product config eop
+     * @throws NoSuchSwitchProductConfigEOPException if a switch product config eop with
+     *             the primary key could not be found
+     */
+    public static SwitchProductConfigEOP[] findByPlanIndex_PrevAndNext(long planChangeRequestIndex, long planIndex, long companyId,
+            OrderByComparator<SwitchProductConfigEOP> orderByComparator)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchSwitchProductConfigEOPException
+    {
+        return getPersistence().findByPlanIndex_PrevAndNext(planChangeRequestIndex, planIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the switch product config eops where planIndex = &#63; and companyId =
+     * &#63; from the database.
+     *
+     * @param planIndex the plan index
+     * @param companyId the company ID
+     */
+    public static void removeByPlanIndex(long planIndex, long companyId)
+    {
+        getPersistence().removeByPlanIndex(planIndex, companyId);
+    }
+
+
+    /**
+     * Returns the number of switch product config eops where planIndex = &#63; and
+     * companyId = &#63;.
+     *
+     * @param planIndex the plan index
+     * @param companyId the company ID
+     * @return the number of matching switch product config eops
+     */
+    public static int countByPlanIndex(long planIndex, long companyId)
+    {
+        return getPersistence().countByPlanIndex(planIndex, companyId);
+    }
+
+
+    /**
+     * Returns all the switch product config eops where userIndex = &#63; and
+     * operationType = &#63; and companyId = &#63;.
+     *
+     * @param userIndex the user index
+     * @param operationType the operation type
+     * @param companyId the company ID
+     * @return the matching switch product config eops
+     */
+    public static List<SwitchProductConfigEOP> findByUserIndexAndOperationType(long userIndex, String operationType, long companyId)
+    {
+        return getPersistence().findByUserIndexAndOperationType(userIndex, operationType, companyId);
+    }
+
+
+    /**
+     * Returns a range of all the switch product config eops where userIndex = &#63; and
+     * operationType = &#63; and companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>SwitchProductConfigEOPModelImpl</code>.
+     * </p>
+     *
+     * @param userIndex the user index
+     * @param operationType the operation type
+     * @param companyId the company ID
+     * @param start the lower bound of the range of switch product config eops
+     * @param end the upper bound of the range of switch product config eops (not
+     *            inclusive)
+     * @return the range of matching switch product config eops
+     */
+    public static List<SwitchProductConfigEOP> findByUserIndexAndOperationType(long userIndex, String operationType, long companyId, int start,
+            int end)
+    {
+        return getPersistence().findByUserIndexAndOperationType(userIndex, operationType, companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the switch product config eops where userIndex =
+     * &#63; and operationType = &#63; and companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>SwitchProductConfigEOPModelImpl</code>.
+     * </p>
+     *
+     * @param userIndex the user index
+     * @param operationType the operation type
+     * @param companyId the company ID
+     * @param start the lower bound of the range of switch product config eops
+     * @param end the upper bound of the range of switch product config eops (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching switch product config eops
+     */
+    public static List<SwitchProductConfigEOP> findByUserIndexAndOperationType(long userIndex, String operationType, long companyId, int start,
+            int end, OrderByComparator<SwitchProductConfigEOP> orderByComparator)
+    {
+        return getPersistence().findByUserIndexAndOperationType(userIndex, operationType, companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the switch product config eops where userIndex =
+     * &#63; and operationType = &#63; and companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>SwitchProductConfigEOPModelImpl</code>.
+     * </p>
+     *
+     * @param userIndex the user index
+     * @param operationType the operation type
+     * @param companyId the company ID
+     * @param start the lower bound of the range of switch product config eops
+     * @param end the upper bound of the range of switch product config eops (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching switch product config eops
+     */
+    public static List<SwitchProductConfigEOP> findByUserIndexAndOperationType(long userIndex, String operationType, long companyId, int start,
+            int end, OrderByComparator<SwitchProductConfigEOP> orderByComparator, boolean useFinderCache)
+    {
+        return getPersistence().findByUserIndexAndOperationType(userIndex, operationType, companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first switch product config eop in the ordered set where userIndex =
+     * &#63; and operationType = &#63; and companyId = &#63;.
+     *
+     * @param userIndex the user index
+     * @param operationType the operation type
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching switch product config eop
+     * @throws NoSuchSwitchProductConfigEOPException if a matching switch product config
+     *             eop could not be found
+     */
+    public static SwitchProductConfigEOP findByUserIndexAndOperationType_First(long userIndex, String operationType, long companyId,
+            OrderByComparator<SwitchProductConfigEOP> orderByComparator)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchSwitchProductConfigEOPException
+    {
+        return getPersistence().findByUserIndexAndOperationType_First(userIndex, operationType, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first switch product config eop in the ordered set where userIndex =
+     * &#63; and operationType = &#63; and companyId = &#63;.
+     *
+     * @param userIndex the user index
+     * @param operationType the operation type
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching switch product config eop, or <code>null</code> if a
+     *         matching switch product config eop could not be found
+     */
+    public static SwitchProductConfigEOP fetchByUserIndexAndOperationType_First(long userIndex, String operationType, long companyId,
+            OrderByComparator<SwitchProductConfigEOP> orderByComparator)
+    {
+        return getPersistence().fetchByUserIndexAndOperationType_First(userIndex, operationType, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last switch product config eop in the ordered set where userIndex =
+     * &#63; and operationType = &#63; and companyId = &#63;.
+     *
+     * @param userIndex the user index
+     * @param operationType the operation type
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching switch product config eop
+     * @throws NoSuchSwitchProductConfigEOPException if a matching switch product config
+     *             eop could not be found
+     */
+    public static SwitchProductConfigEOP findByUserIndexAndOperationType_Last(long userIndex, String operationType, long companyId,
+            OrderByComparator<SwitchProductConfigEOP> orderByComparator)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchSwitchProductConfigEOPException
+    {
+        return getPersistence().findByUserIndexAndOperationType_Last(userIndex, operationType, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last switch product config eop in the ordered set where userIndex =
+     * &#63; and operationType = &#63; and companyId = &#63;.
+     *
+     * @param userIndex the user index
+     * @param operationType the operation type
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching switch product config eop, or <code>null</code> if a
+     *         matching switch product config eop could not be found
+     */
+    public static SwitchProductConfigEOP fetchByUserIndexAndOperationType_Last(long userIndex, String operationType, long companyId,
+            OrderByComparator<SwitchProductConfigEOP> orderByComparator)
+    {
+        return getPersistence().fetchByUserIndexAndOperationType_Last(userIndex, operationType, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the switch product config eops before and after the current switch product
+     * config eop in the ordered set where userIndex = &#63; and operationType = &#63; and
+     * companyId = &#63;.
      *
      * @param planChangeRequestIndex the primary key of the current switch product config
      *            eop
      * @param userIndex the user index
      * @param operationType the operation type
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next switch product config eop
@@ -982,37 +1047,255 @@ public class SwitchProductConfigEOPUtil
      *             the primary key could not be found
      */
     public static SwitchProductConfigEOP[] findByUserIndexAndOperationType_PrevAndNext(long planChangeRequestIndex, long userIndex,
-            String operationType, OrderByComparator<SwitchProductConfigEOP> orderByComparator)
+            String operationType, long companyId, OrderByComparator<SwitchProductConfigEOP> orderByComparator)
             throws com.alepo.se.crm.subscriber.exception.NoSuchSwitchProductConfigEOPException
     {
-        return getPersistence().findByUserIndexAndOperationType_PrevAndNext(planChangeRequestIndex, userIndex, operationType, orderByComparator);
+        return getPersistence().findByUserIndexAndOperationType_PrevAndNext(planChangeRequestIndex, userIndex, operationType, companyId,
+                orderByComparator);
     }
 
 
     /**
      * Removes all the switch product config eops where userIndex = &#63; and
-     * operationType = &#63; from the database.
+     * operationType = &#63; and companyId = &#63; from the database.
      *
      * @param userIndex the user index
      * @param operationType the operation type
+     * @param companyId the company ID
      */
-    public static void removeByUserIndexAndOperationType(long userIndex, String operationType)
+    public static void removeByUserIndexAndOperationType(long userIndex, String operationType, long companyId)
     {
-        getPersistence().removeByUserIndexAndOperationType(userIndex, operationType);
+        getPersistence().removeByUserIndexAndOperationType(userIndex, operationType, companyId);
     }
 
 
     /**
      * Returns the number of switch product config eops where userIndex = &#63; and
-     * operationType = &#63;.
+     * operationType = &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param operationType the operation type
+     * @param companyId the company ID
      * @return the number of matching switch product config eops
      */
-    public static int countByUserIndexAndOperationType(long userIndex, String operationType)
+    public static int countByUserIndexAndOperationType(long userIndex, String operationType, long companyId)
     {
-        return getPersistence().countByUserIndexAndOperationType(userIndex, operationType);
+        return getPersistence().countByUserIndexAndOperationType(userIndex, operationType, companyId);
+    }
+
+
+    /**
+     * Returns all the switch product config eops where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching switch product config eops
+     */
+    public static List<SwitchProductConfigEOP> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the switch product config eops where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>SwitchProductConfigEOPModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of switch product config eops
+     * @param end the upper bound of the range of switch product config eops (not
+     *            inclusive)
+     * @return the range of matching switch product config eops
+     */
+    public static List<SwitchProductConfigEOP> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the switch product config eops where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>SwitchProductConfigEOPModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of switch product config eops
+     * @param end the upper bound of the range of switch product config eops (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching switch product config eops
+     */
+    public static List<SwitchProductConfigEOP> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<SwitchProductConfigEOP> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the switch product config eops where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>SwitchProductConfigEOPModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of switch product config eops
+     * @param end the upper bound of the range of switch product config eops (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching switch product config eops
+     */
+    public static List<SwitchProductConfigEOP> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<SwitchProductConfigEOP> orderByComparator, boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first switch product config eop in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching switch product config eop
+     * @throws NoSuchSwitchProductConfigEOPException if a matching switch product config
+     *             eop could not be found
+     */
+    public static SwitchProductConfigEOP findByCompanyId_First(long companyId, OrderByComparator<SwitchProductConfigEOP> orderByComparator)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchSwitchProductConfigEOPException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first switch product config eop in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching switch product config eop, or <code>null</code> if a
+     *         matching switch product config eop could not be found
+     */
+    public static SwitchProductConfigEOP fetchByCompanyId_First(long companyId, OrderByComparator<SwitchProductConfigEOP> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last switch product config eop in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching switch product config eop
+     * @throws NoSuchSwitchProductConfigEOPException if a matching switch product config
+     *             eop could not be found
+     */
+    public static SwitchProductConfigEOP findByCompanyId_Last(long companyId, OrderByComparator<SwitchProductConfigEOP> orderByComparator)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchSwitchProductConfigEOPException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last switch product config eop in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching switch product config eop, or <code>null</code> if a
+     *         matching switch product config eop could not be found
+     */
+    public static SwitchProductConfigEOP fetchByCompanyId_Last(long companyId, OrderByComparator<SwitchProductConfigEOP> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the switch product config eops before and after the current switch product
+     * config eop in the ordered set where companyId = &#63;.
+     *
+     * @param planChangeRequestIndex the primary key of the current switch product config
+     *            eop
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next switch product config eop
+     * @throws NoSuchSwitchProductConfigEOPException if a switch product config eop with
+     *             the primary key could not be found
+     */
+    public static SwitchProductConfigEOP[] findByCompanyId_PrevAndNext(long planChangeRequestIndex, long companyId,
+            OrderByComparator<SwitchProductConfigEOP> orderByComparator)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchSwitchProductConfigEOPException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(planChangeRequestIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the switch product config eops where companyId = &#63; from the
+     * database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of switch product config eops where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching switch product config eops
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
     }
 
 

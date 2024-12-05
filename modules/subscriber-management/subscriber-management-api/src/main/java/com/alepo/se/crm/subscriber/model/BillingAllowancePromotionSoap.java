@@ -33,6 +33,7 @@ public class BillingAllowancePromotionSoap implements Serializable
     public static BillingAllowancePromotionSoap toSoapModel(BillingAllowancePromotion model)
     {
         BillingAllowancePromotionSoap soapModel = new BillingAllowancePromotionSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setPromotionIndex(model.getPromotionIndex());
         soapModel.setSubscriberIndex(model.getSubscriberIndex());
         soapModel.setOfferId(model.getOfferId());
@@ -99,6 +100,18 @@ public class BillingAllowancePromotionSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setPromotionIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -191,6 +204,7 @@ public class BillingAllowancePromotionSoap implements Serializable
         _retryCount = retryCount;
     }
 
+    private long _companyId;
     private long _promotionIndex;
     private Long _subscriberIndex;
     private String _offerId;

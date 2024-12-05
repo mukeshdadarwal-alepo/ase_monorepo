@@ -138,19 +138,22 @@ public class PasswordHistoryUtil
 
 
     /**
-     * Returns all the password histories where subscriberIndex = &#63;.
+     * Returns all the password histories where subscriberIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @return the matching password histories
      */
-    public static List<PasswordHistory> findBySubscriberIndex(long subscriberIndex)
+    public static List<PasswordHistory> findBySubscriberIndex(long subscriberIndex, long companyId)
     {
-        return getPersistence().findBySubscriberIndex(subscriberIndex);
+        return getPersistence().findBySubscriberIndex(subscriberIndex, companyId);
     }
 
 
     /**
-     * Returns a range of all the password histories where subscriberIndex = &#63;.
+     * Returns a range of all the password histories where subscriberIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -164,19 +167,20 @@ public class PasswordHistoryUtil
      * </p>
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param start the lower bound of the range of password histories
      * @param end the upper bound of the range of password histories (not inclusive)
      * @return the range of matching password histories
      */
-    public static List<PasswordHistory> findBySubscriberIndex(long subscriberIndex, int start, int end)
+    public static List<PasswordHistory> findBySubscriberIndex(long subscriberIndex, long companyId, int start, int end)
     {
-        return getPersistence().findBySubscriberIndex(subscriberIndex, start, end);
+        return getPersistence().findBySubscriberIndex(subscriberIndex, companyId, start, end);
     }
 
 
     /**
      * Returns an ordered range of all the password histories where subscriberIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -190,22 +194,23 @@ public class PasswordHistoryUtil
      * </p>
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param start the lower bound of the range of password histories
      * @param end the upper bound of the range of password histories (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching password histories
      */
-    public static List<PasswordHistory> findBySubscriberIndex(long subscriberIndex, int start, int end,
+    public static List<PasswordHistory> findBySubscriberIndex(long subscriberIndex, long companyId, int start, int end,
             OrderByComparator<PasswordHistory> orderByComparator)
     {
-        return getPersistence().findBySubscriberIndex(subscriberIndex, start, end, orderByComparator);
+        return getPersistence().findBySubscriberIndex(subscriberIndex, companyId, start, end, orderByComparator);
     }
 
 
     /**
      * Returns an ordered range of all the password histories where subscriberIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -219,6 +224,7 @@ public class PasswordHistoryUtil
      * </p>
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param start the lower bound of the range of password histories
      * @param end the upper bound of the range of password histories (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -226,118 +232,330 @@ public class PasswordHistoryUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching password histories
      */
-    public static List<PasswordHistory> findBySubscriberIndex(long subscriberIndex, int start, int end,
+    public static List<PasswordHistory> findBySubscriberIndex(long subscriberIndex, long companyId, int start, int end,
             OrderByComparator<PasswordHistory> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findBySubscriberIndex(subscriberIndex, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findBySubscriberIndex(subscriberIndex, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
-     * Returns the first password history in the ordered set where subscriberIndex =
-     * &#63;.
+     * Returns the first password history in the ordered set where subscriberIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching password history
      * @throws NoSuchPasswordHistoryException if a matching password history could not be
      *             found
      */
-    public static PasswordHistory findBySubscriberIndex_First(long subscriberIndex, OrderByComparator<PasswordHistory> orderByComparator)
-            throws com.alepo.se.crm.subscriber.exception.NoSuchPasswordHistoryException
+    public static PasswordHistory findBySubscriberIndex_First(long subscriberIndex, long companyId,
+            OrderByComparator<PasswordHistory> orderByComparator) throws com.alepo.se.crm.subscriber.exception.NoSuchPasswordHistoryException
     {
-        return getPersistence().findBySubscriberIndex_First(subscriberIndex, orderByComparator);
+        return getPersistence().findBySubscriberIndex_First(subscriberIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the first password history in the ordered set where subscriberIndex =
-     * &#63;.
+     * Returns the first password history in the ordered set where subscriberIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching password history, or <code>null</code> if a matching
      *         password history could not be found
      */
-    public static PasswordHistory fetchBySubscriberIndex_First(long subscriberIndex, OrderByComparator<PasswordHistory> orderByComparator)
+    public static PasswordHistory fetchBySubscriberIndex_First(long subscriberIndex, long companyId,
+            OrderByComparator<PasswordHistory> orderByComparator)
     {
-        return getPersistence().fetchBySubscriberIndex_First(subscriberIndex, orderByComparator);
+        return getPersistence().fetchBySubscriberIndex_First(subscriberIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last password history in the ordered set where subscriberIndex = &#63;.
+     * Returns the last password history in the ordered set where subscriberIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching password history
      * @throws NoSuchPasswordHistoryException if a matching password history could not be
      *             found
      */
-    public static PasswordHistory findBySubscriberIndex_Last(long subscriberIndex, OrderByComparator<PasswordHistory> orderByComparator)
-            throws com.alepo.se.crm.subscriber.exception.NoSuchPasswordHistoryException
+    public static PasswordHistory findBySubscriberIndex_Last(long subscriberIndex, long companyId,
+            OrderByComparator<PasswordHistory> orderByComparator) throws com.alepo.se.crm.subscriber.exception.NoSuchPasswordHistoryException
     {
-        return getPersistence().findBySubscriberIndex_Last(subscriberIndex, orderByComparator);
+        return getPersistence().findBySubscriberIndex_Last(subscriberIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last password history in the ordered set where subscriberIndex = &#63;.
+     * Returns the last password history in the ordered set where subscriberIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching password history, or <code>null</code> if a matching
      *         password history could not be found
      */
-    public static PasswordHistory fetchBySubscriberIndex_Last(long subscriberIndex, OrderByComparator<PasswordHistory> orderByComparator)
+    public static PasswordHistory fetchBySubscriberIndex_Last(long subscriberIndex, long companyId,
+            OrderByComparator<PasswordHistory> orderByComparator)
     {
-        return getPersistence().fetchBySubscriberIndex_Last(subscriberIndex, orderByComparator);
+        return getPersistence().fetchBySubscriberIndex_Last(subscriberIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the password histories before and after the current password history in the
-     * ordered set where subscriberIndex = &#63;.
+     * ordered set where subscriberIndex = &#63; and companyId = &#63;.
      *
      * @param passwordHistoryIndex the primary key of the current password history
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next password history
      * @throws NoSuchPasswordHistoryException if a password history with the primary key
      *             could not be found
      */
-    public static PasswordHistory[] findBySubscriberIndex_PrevAndNext(long passwordHistoryIndex, long subscriberIndex,
+    public static PasswordHistory[] findBySubscriberIndex_PrevAndNext(long passwordHistoryIndex, long subscriberIndex, long companyId,
             OrderByComparator<PasswordHistory> orderByComparator) throws com.alepo.se.crm.subscriber.exception.NoSuchPasswordHistoryException
     {
-        return getPersistence().findBySubscriberIndex_PrevAndNext(passwordHistoryIndex, subscriberIndex, orderByComparator);
+        return getPersistence().findBySubscriberIndex_PrevAndNext(passwordHistoryIndex, subscriberIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Removes all the password histories where subscriberIndex = &#63; from the database.
+     * Removes all the password histories where subscriberIndex = &#63; and companyId =
+     * &#63; from the database.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      */
-    public static void removeBySubscriberIndex(long subscriberIndex)
+    public static void removeBySubscriberIndex(long subscriberIndex, long companyId)
     {
-        getPersistence().removeBySubscriberIndex(subscriberIndex);
+        getPersistence().removeBySubscriberIndex(subscriberIndex, companyId);
     }
 
 
     /**
-     * Returns the number of password histories where subscriberIndex = &#63;.
+     * Returns the number of password histories where subscriberIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @return the number of matching password histories
      */
-    public static int countBySubscriberIndex(long subscriberIndex)
+    public static int countBySubscriberIndex(long subscriberIndex, long companyId)
     {
-        return getPersistence().countBySubscriberIndex(subscriberIndex);
+        return getPersistence().countBySubscriberIndex(subscriberIndex, companyId);
+    }
+
+
+    /**
+     * Returns all the password histories where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching password histories
+     */
+    public static List<PasswordHistory> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the password histories where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>PasswordHistoryModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of password histories
+     * @param end the upper bound of the range of password histories (not inclusive)
+     * @return the range of matching password histories
+     */
+    public static List<PasswordHistory> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the password histories where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>PasswordHistoryModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of password histories
+     * @param end the upper bound of the range of password histories (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching password histories
+     */
+    public static List<PasswordHistory> findByCompanyId(long companyId, int start, int end, OrderByComparator<PasswordHistory> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the password histories where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>PasswordHistoryModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of password histories
+     * @param end the upper bound of the range of password histories (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching password histories
+     */
+    public static List<PasswordHistory> findByCompanyId(long companyId, int start, int end, OrderByComparator<PasswordHistory> orderByComparator,
+            boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first password history in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching password history
+     * @throws NoSuchPasswordHistoryException if a matching password history could not be
+     *             found
+     */
+    public static PasswordHistory findByCompanyId_First(long companyId, OrderByComparator<PasswordHistory> orderByComparator)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchPasswordHistoryException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first password history in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching password history, or <code>null</code> if a matching
+     *         password history could not be found
+     */
+    public static PasswordHistory fetchByCompanyId_First(long companyId, OrderByComparator<PasswordHistory> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last password history in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching password history
+     * @throws NoSuchPasswordHistoryException if a matching password history could not be
+     *             found
+     */
+    public static PasswordHistory findByCompanyId_Last(long companyId, OrderByComparator<PasswordHistory> orderByComparator)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchPasswordHistoryException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last password history in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching password history, or <code>null</code> if a matching
+     *         password history could not be found
+     */
+    public static PasswordHistory fetchByCompanyId_Last(long companyId, OrderByComparator<PasswordHistory> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the password histories before and after the current password history in the
+     * ordered set where companyId = &#63;.
+     *
+     * @param passwordHistoryIndex the primary key of the current password history
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next password history
+     * @throws NoSuchPasswordHistoryException if a password history with the primary key
+     *             could not be found
+     */
+    public static PasswordHistory[] findByCompanyId_PrevAndNext(long passwordHistoryIndex, long companyId,
+            OrderByComparator<PasswordHistory> orderByComparator) throws com.alepo.se.crm.subscriber.exception.NoSuchPasswordHistoryException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(passwordHistoryIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the password histories where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of password histories where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching password histories
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
     }
 
 

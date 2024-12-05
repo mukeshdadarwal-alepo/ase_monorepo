@@ -64,8 +64,10 @@ public class QrCodeCacheModel implements CacheModel<QrCode>, Externalizable
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(19);
-        sb.append("{qrCodeIndex=");
+        StringBundler sb = new StringBundler(21);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", qrCodeIndex=");
         sb.append(qrCodeIndex);
         sb.append(", generateDate=");
         sb.append(generateDate);
@@ -92,6 +94,7 @@ public class QrCodeCacheModel implements CacheModel<QrCode>, Externalizable
     public QrCode toEntityModel()
     {
         QrCodeImpl qrCodeImpl = new QrCodeImpl();
+        qrCodeImpl.setCompanyId(companyId);
         qrCodeImpl.setQrCodeIndex(qrCodeIndex);
         if (generateDate == Long.MIN_VALUE)
         {
@@ -144,6 +147,7 @@ public class QrCodeCacheModel implements CacheModel<QrCode>, Externalizable
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         qrCodeIndex = objectInput.readLong();
         generateDate = objectInput.readLong();
         expiryDate = objectInput.readLong();
@@ -159,6 +163,7 @@ public class QrCodeCacheModel implements CacheModel<QrCode>, Externalizable
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(qrCodeIndex);
         objectOutput.writeLong(generateDate);
         objectOutput.writeLong(expiryDate);
@@ -184,6 +189,7 @@ public class QrCodeCacheModel implements CacheModel<QrCode>, Externalizable
         objectOutput.writeLong(entityIndex);
     }
 
+    public long companyId;
     public long qrCodeIndex;
     public long generateDate;
     public long expiryDate;

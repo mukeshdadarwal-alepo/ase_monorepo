@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -72,13 +73,14 @@ public class CreditLineStatementModelImpl extends BaseModelImpl<CreditLineStatem
      * interface instead.
      */
     public static final String TABLE_NAME = "creditLineStatements";
-    public static final Object[][] TABLE_COLUMNS = {{"StatementIndex", Types.BIGINT}, {"BankInstanceIndex", Types.BIGINT},
-            {"SubscriberIndex", Types.BIGINT}, {"creditLine", Types.DOUBLE}, {"performedBy", Types.VARCHAR}, {"TransactionDate", Types.TIMESTAMP},
-            {"ExpiryDate", Types.TIMESTAMP}, {"TransactionId", Types.VARCHAR}, {"Charge", Types.DOUBLE}, {"Reset", Types.BOOLEAN},
-            {"ResetBy", Types.VARCHAR}, {"feeRecovered", Types.BOOLEAN}, {"ChargeToRecover", Types.DOUBLE}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"StatementIndex", Types.BIGINT},
+            {"BankInstanceIndex", Types.BIGINT}, {"SubscriberIndex", Types.BIGINT}, {"creditLine", Types.DOUBLE}, {"performedBy", Types.VARCHAR},
+            {"TransactionDate", Types.TIMESTAMP}, {"ExpiryDate", Types.TIMESTAMP}, {"TransactionId", Types.VARCHAR}, {"Charge", Types.DOUBLE},
+            {"Reset", Types.BOOLEAN}, {"ResetBy", Types.VARCHAR}, {"feeRecovered", Types.BOOLEAN}, {"ChargeToRecover", Types.DOUBLE}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("StatementIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("BankInstanceIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("SubscriberIndex", Types.BIGINT);
@@ -93,7 +95,7 @@ public class CreditLineStatementModelImpl extends BaseModelImpl<CreditLineStatem
         TABLE_COLUMNS_MAP.put("feeRecovered", Types.BOOLEAN);
         TABLE_COLUMNS_MAP.put("ChargeToRecover", Types.DOUBLE);
     }
-    public static final String TABLE_SQL_CREATE = "create table creditLineStatements (StatementIndex LONG not null primary key,BankInstanceIndex LONG,SubscriberIndex LONG,creditLine DOUBLE,performedBy VARCHAR(75) null,TransactionDate DATE null,ExpiryDate DATE null,TransactionId VARCHAR(75) null,Charge DOUBLE,Reset BOOLEAN,ResetBy VARCHAR(75) null,feeRecovered BOOLEAN,ChargeToRecover DOUBLE)";
+    public static final String TABLE_SQL_CREATE = "create table creditLineStatements (companyId LONG,StatementIndex LONG not null primary key,BankInstanceIndex LONG,SubscriberIndex LONG,creditLine DOUBLE,performedBy VARCHAR(75) null,TransactionDate DATE null,ExpiryDate DATE null,TransactionId VARCHAR(75) null,Charge DOUBLE,Reset BOOLEAN,ResetBy VARCHAR(75) null,feeRecovered BOOLEAN,ChargeToRecover DOUBLE)";
     public static final String TABLE_SQL_DROP = "drop table creditLineStatements";
     public static final String ORDER_BY_JPQL = " ORDER BY creditLineStatement.statementIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY creditLineStatements.StatementIndex ASC";
@@ -104,7 +106,12 @@ public class CreditLineStatementModelImpl extends BaseModelImpl<CreditLineStatem
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long STATEMENTINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long STATEMENTINDEX_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -140,6 +147,7 @@ public class CreditLineStatementModelImpl extends BaseModelImpl<CreditLineStatem
             return null;
         }
         CreditLineStatement model = new CreditLineStatementImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setStatementIndex(soapModel.getStatementIndex());
         model.setBankInstanceIndex(soapModel.getBankInstanceIndex());
         model.setSubscriberIndex(soapModel.getSubscriberIndex());
@@ -299,6 +307,8 @@ public class CreditLineStatementModelImpl extends BaseModelImpl<CreditLineStatem
     {
         Map<String, Function<CreditLineStatement, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<CreditLineStatement, Object>>();
         Map<String, BiConsumer<CreditLineStatement, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<CreditLineStatement, ?>>();
+        attributeGetterFunctions.put("companyId", CreditLineStatement::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<CreditLineStatement, Long>) CreditLineStatement::setCompanyId);
         attributeGetterFunctions.put("statementIndex", CreditLineStatement::getStatementIndex);
         attributeSetterBiConsumers.put("statementIndex", (BiConsumer<CreditLineStatement, Long>) CreditLineStatement::setStatementIndex);
         attributeGetterFunctions.put("bankInstanceIndex", CreditLineStatement::getBankInstanceIndex);
@@ -327,6 +337,36 @@ public class CreditLineStatementModelImpl extends BaseModelImpl<CreditLineStatem
         attributeSetterBiConsumers.put("chargeToRecover", (BiConsumer<CreditLineStatement, Double>) CreditLineStatement::setChargeToRecover);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -638,7 +678,7 @@ public class CreditLineStatementModelImpl extends BaseModelImpl<CreditLineStatem
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, CreditLineStatement.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), CreditLineStatement.class.getName(), getPrimaryKey());
     }
 
 
@@ -666,6 +706,7 @@ public class CreditLineStatementModelImpl extends BaseModelImpl<CreditLineStatem
     public Object clone()
     {
         CreditLineStatementImpl creditLineStatementImpl = new CreditLineStatementImpl();
+        creditLineStatementImpl.setCompanyId(getCompanyId());
         creditLineStatementImpl.setStatementIndex(getStatementIndex());
         creditLineStatementImpl.setBankInstanceIndex(getBankInstanceIndex());
         creditLineStatementImpl.setSubscriberIndex(getSubscriberIndex());
@@ -768,6 +809,7 @@ public class CreditLineStatementModelImpl extends BaseModelImpl<CreditLineStatem
     public CacheModel<CreditLineStatement> toCacheModel()
     {
         CreditLineStatementCacheModel creditLineStatementCacheModel = new CreditLineStatementCacheModel();
+        creditLineStatementCacheModel.companyId = getCompanyId();
         creditLineStatementCacheModel.statementIndex = getStatementIndex();
         Long bankInstanceIndex = getBankInstanceIndex();
         if (bankInstanceIndex != null)
@@ -876,6 +918,7 @@ public class CreditLineStatementModelImpl extends BaseModelImpl<CreditLineStatem
         private static final Function<InvocationHandler, CreditLineStatement> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _statementIndex;
     private Long _bankInstanceIndex;
     private Long _subscriberIndex;
@@ -920,6 +963,7 @@ public class CreditLineStatementModelImpl extends BaseModelImpl<CreditLineStatem
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("StatementIndex", _statementIndex);
         _columnOriginalValues.put("BankInstanceIndex", _bankInstanceIndex);
         _columnOriginalValues.put("SubscriberIndex", _subscriberIndex);
@@ -963,19 +1007,20 @@ public class CreditLineStatementModelImpl extends BaseModelImpl<CreditLineStatem
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("StatementIndex", 1L);
-        columnBitmasks.put("BankInstanceIndex", 2L);
-        columnBitmasks.put("SubscriberIndex", 4L);
-        columnBitmasks.put("creditLine", 8L);
-        columnBitmasks.put("performedBy", 16L);
-        columnBitmasks.put("TransactionDate", 32L);
-        columnBitmasks.put("ExpiryDate", 64L);
-        columnBitmasks.put("TransactionId", 128L);
-        columnBitmasks.put("Charge", 256L);
-        columnBitmasks.put("Reset", 512L);
-        columnBitmasks.put("ResetBy", 1024L);
-        columnBitmasks.put("feeRecovered", 2048L);
-        columnBitmasks.put("ChargeToRecover", 4096L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("StatementIndex", 2L);
+        columnBitmasks.put("BankInstanceIndex", 4L);
+        columnBitmasks.put("SubscriberIndex", 8L);
+        columnBitmasks.put("creditLine", 16L);
+        columnBitmasks.put("performedBy", 32L);
+        columnBitmasks.put("TransactionDate", 64L);
+        columnBitmasks.put("ExpiryDate", 128L);
+        columnBitmasks.put("TransactionId", 256L);
+        columnBitmasks.put("Charge", 512L);
+        columnBitmasks.put("Reset", 1024L);
+        columnBitmasks.put("ResetBy", 2048L);
+        columnBitmasks.put("feeRecovered", 4096L);
+        columnBitmasks.put("ChargeToRecover", 8192L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

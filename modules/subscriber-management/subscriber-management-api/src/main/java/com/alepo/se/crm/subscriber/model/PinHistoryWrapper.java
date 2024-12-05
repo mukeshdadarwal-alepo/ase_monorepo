@@ -41,6 +41,7 @@ public class PinHistoryWrapper extends BaseModelWrapper<PinHistory> implements M
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("pinHistoryIndex", getPinHistoryIndex());
         attributes.put("subscriberIndex", getSubscriberIndex());
         attributes.put("pin", getPin());
@@ -52,6 +53,11 @@ public class PinHistoryWrapper extends BaseModelWrapper<PinHistory> implements M
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long pinHistoryIndex = (Long) attributes.get("pinHistoryIndex");
         if (pinHistoryIndex != null)
         {
@@ -72,6 +78,18 @@ public class PinHistoryWrapper extends BaseModelWrapper<PinHistory> implements M
         {
             setUpdatedTimeStamp(updatedTimeStamp);
         }
+    }
+
+
+    /**
+     * Returns the company ID of this pin history.
+     *
+     * @return the company ID of this pin history
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -139,6 +157,18 @@ public class PinHistoryWrapper extends BaseModelWrapper<PinHistory> implements M
     public void persist()
     {
         model.persist();
+    }
+
+
+    /**
+     * Sets the company ID of this pin history.
+     *
+     * @param companyId the company ID of this pin history
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

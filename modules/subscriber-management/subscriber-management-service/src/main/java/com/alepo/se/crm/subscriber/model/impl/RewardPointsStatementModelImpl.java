@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -72,13 +73,14 @@ public class RewardPointsStatementModelImpl extends BaseModelImpl<RewardPointsSt
      * interface instead.
      */
     public static final String TABLE_NAME = "rewardPointsStatement";
-    public static final Object[][] TABLE_COLUMNS = {{"historyIndex", Types.BIGINT}, {"subscriberIndex", Types.BIGINT},
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"historyIndex", Types.BIGINT}, {"subscriberIndex", Types.BIGINT},
             {"transactionValue", Types.BIGINT}, {"transactionType", Types.VARCHAR}, {"operationsEventIndex", Types.BIGINT},
             {"offerName", Types.VARCHAR}, {"transactionDate", Types.TIMESTAMP}, {"expiryDate", Types.TIMESTAMP}, {"performedBy", Types.VARCHAR},
             {"comments", Types.VARCHAR}, {"PaymentNumber", Types.BIGINT}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("historyIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("subscriberIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("transactionValue", Types.BIGINT);
@@ -91,7 +93,7 @@ public class RewardPointsStatementModelImpl extends BaseModelImpl<RewardPointsSt
         TABLE_COLUMNS_MAP.put("comments", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("PaymentNumber", Types.BIGINT);
     }
-    public static final String TABLE_SQL_CREATE = "create table rewardPointsStatement (historyIndex LONG not null primary key,subscriberIndex LONG,transactionValue LONG,transactionType VARCHAR(75) null,operationsEventIndex LONG,offerName VARCHAR(75) null,transactionDate DATE null,expiryDate DATE null,performedBy VARCHAR(75) null,comments VARCHAR(75) null,PaymentNumber LONG)";
+    public static final String TABLE_SQL_CREATE = "create table rewardPointsStatement (companyId LONG,historyIndex LONG not null primary key,subscriberIndex LONG,transactionValue LONG,transactionType VARCHAR(75) null,operationsEventIndex LONG,offerName VARCHAR(75) null,transactionDate DATE null,expiryDate DATE null,performedBy VARCHAR(75) null,comments VARCHAR(75) null,PaymentNumber LONG)";
     public static final String TABLE_SQL_DROP = "drop table rewardPointsStatement";
     public static final String ORDER_BY_JPQL = " ORDER BY rewardPointsStatement.historyIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY rewardPointsStatement.historyIndex ASC";
@@ -102,7 +104,12 @@ public class RewardPointsStatementModelImpl extends BaseModelImpl<RewardPointsSt
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long HISTORYINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long HISTORYINDEX_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -138,6 +145,7 @@ public class RewardPointsStatementModelImpl extends BaseModelImpl<RewardPointsSt
             return null;
         }
         RewardPointsStatement model = new RewardPointsStatementImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setHistoryIndex(soapModel.getHistoryIndex());
         model.setSubscriberIndex(soapModel.getSubscriberIndex());
         model.setTransactionValue(soapModel.getTransactionValue());
@@ -295,6 +303,8 @@ public class RewardPointsStatementModelImpl extends BaseModelImpl<RewardPointsSt
     {
         Map<String, Function<RewardPointsStatement, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<RewardPointsStatement, Object>>();
         Map<String, BiConsumer<RewardPointsStatement, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<RewardPointsStatement, ?>>();
+        attributeGetterFunctions.put("companyId", RewardPointsStatement::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<RewardPointsStatement, Long>) RewardPointsStatement::setCompanyId);
         attributeGetterFunctions.put("historyIndex", RewardPointsStatement::getHistoryIndex);
         attributeSetterBiConsumers.put("historyIndex", (BiConsumer<RewardPointsStatement, Long>) RewardPointsStatement::setHistoryIndex);
         attributeGetterFunctions.put("subscriberIndex", RewardPointsStatement::getSubscriberIndex);
@@ -320,6 +330,36 @@ public class RewardPointsStatementModelImpl extends BaseModelImpl<RewardPointsSt
         attributeSetterBiConsumers.put("paymentNumber", (BiConsumer<RewardPointsStatement, Long>) RewardPointsStatement::setPaymentNumber);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -584,7 +624,7 @@ public class RewardPointsStatementModelImpl extends BaseModelImpl<RewardPointsSt
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, RewardPointsStatement.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), RewardPointsStatement.class.getName(), getPrimaryKey());
     }
 
 
@@ -612,6 +652,7 @@ public class RewardPointsStatementModelImpl extends BaseModelImpl<RewardPointsSt
     public Object clone()
     {
         RewardPointsStatementImpl rewardPointsStatementImpl = new RewardPointsStatementImpl();
+        rewardPointsStatementImpl.setCompanyId(getCompanyId());
         rewardPointsStatementImpl.setHistoryIndex(getHistoryIndex());
         rewardPointsStatementImpl.setSubscriberIndex(getSubscriberIndex());
         rewardPointsStatementImpl.setTransactionValue(getTransactionValue());
@@ -712,6 +753,7 @@ public class RewardPointsStatementModelImpl extends BaseModelImpl<RewardPointsSt
     public CacheModel<RewardPointsStatement> toCacheModel()
     {
         RewardPointsStatementCacheModel rewardPointsStatementCacheModel = new RewardPointsStatementCacheModel();
+        rewardPointsStatementCacheModel.companyId = getCompanyId();
         rewardPointsStatementCacheModel.historyIndex = getHistoryIndex();
         Long subscriberIndex = getSubscriberIndex();
         if (subscriberIndex != null)
@@ -831,6 +873,7 @@ public class RewardPointsStatementModelImpl extends BaseModelImpl<RewardPointsSt
         private static final Function<InvocationHandler, RewardPointsStatement> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _historyIndex;
     private Long _subscriberIndex;
     private Long _transactionValue;
@@ -873,6 +916,7 @@ public class RewardPointsStatementModelImpl extends BaseModelImpl<RewardPointsSt
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("historyIndex", _historyIndex);
         _columnOriginalValues.put("subscriberIndex", _subscriberIndex);
         _columnOriginalValues.put("transactionValue", _transactionValue);
@@ -905,17 +949,18 @@ public class RewardPointsStatementModelImpl extends BaseModelImpl<RewardPointsSt
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("historyIndex", 1L);
-        columnBitmasks.put("subscriberIndex", 2L);
-        columnBitmasks.put("transactionValue", 4L);
-        columnBitmasks.put("transactionType", 8L);
-        columnBitmasks.put("operationsEventIndex", 16L);
-        columnBitmasks.put("offerName", 32L);
-        columnBitmasks.put("transactionDate", 64L);
-        columnBitmasks.put("expiryDate", 128L);
-        columnBitmasks.put("performedBy", 256L);
-        columnBitmasks.put("comments", 512L);
-        columnBitmasks.put("PaymentNumber", 1024L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("historyIndex", 2L);
+        columnBitmasks.put("subscriberIndex", 4L);
+        columnBitmasks.put("transactionValue", 8L);
+        columnBitmasks.put("transactionType", 16L);
+        columnBitmasks.put("operationsEventIndex", 32L);
+        columnBitmasks.put("offerName", 64L);
+        columnBitmasks.put("transactionDate", 128L);
+        columnBitmasks.put("expiryDate", 256L);
+        columnBitmasks.put("performedBy", 512L);
+        columnBitmasks.put("comments", 1024L);
+        columnBitmasks.put("PaymentNumber", 2048L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

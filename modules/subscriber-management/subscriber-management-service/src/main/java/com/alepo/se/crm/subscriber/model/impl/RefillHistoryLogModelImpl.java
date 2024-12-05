@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -72,13 +73,14 @@ public class RefillHistoryLogModelImpl extends BaseModelImpl<RefillHistoryLog> i
      * instead.
      */
     public static final String TABLE_NAME = "refillhistorylog";
-    public static final Object[][] TABLE_COLUMNS = {{"refillhistoryindex", Types.BIGINT}, {"pcofferid", Types.VARCHAR}, {"offercost", Types.DOUBLE},
-            {"eventlogIndex", Types.BIGINT}, {"refilldate", Types.TIMESTAMP}, {"userindex", Types.BIGINT}, {"userid", Types.VARCHAR},
-            {"subscriptionidentifier", Types.VARCHAR}, {"affiliateindex", Types.BIGINT}, {"dispatchorderdetailindex", Types.BIGINT},
-            {"performedby", Types.VARCHAR}, {"sources", Types.VARCHAR}, {"remark", Types.VARCHAR}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"refillhistoryindex", Types.BIGINT}, {"pcofferid", Types.VARCHAR},
+            {"offercost", Types.DOUBLE}, {"eventlogIndex", Types.BIGINT}, {"refilldate", Types.TIMESTAMP}, {"userindex", Types.BIGINT},
+            {"userid", Types.VARCHAR}, {"subscriptionidentifier", Types.VARCHAR}, {"affiliateindex", Types.BIGINT},
+            {"dispatchorderdetailindex", Types.BIGINT}, {"performedby", Types.VARCHAR}, {"sources", Types.VARCHAR}, {"remark", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("refillhistoryindex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("pcofferid", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("offercost", Types.DOUBLE);
@@ -93,7 +95,7 @@ public class RefillHistoryLogModelImpl extends BaseModelImpl<RefillHistoryLog> i
         TABLE_COLUMNS_MAP.put("sources", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("remark", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table refillhistorylog (refillhistoryindex LONG not null primary key,pcofferid VARCHAR(75) null,offercost DOUBLE,eventlogIndex LONG,refilldate DATE null,userindex LONG,userid VARCHAR(75) null,subscriptionidentifier VARCHAR(75) null,affiliateindex LONG,dispatchorderdetailindex LONG,performedby VARCHAR(75) null,sources VARCHAR(75) null,remark VARCHAR(75) null)";
+    public static final String TABLE_SQL_CREATE = "create table refillhistorylog (companyId LONG,refillhistoryindex LONG not null primary key,pcofferid VARCHAR(75) null,offercost DOUBLE,eventlogIndex LONG,refilldate DATE null,userindex LONG,userid VARCHAR(75) null,subscriptionidentifier VARCHAR(75) null,affiliateindex LONG,dispatchorderdetailindex LONG,performedby VARCHAR(75) null,sources VARCHAR(75) null,remark VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table refillhistorylog";
     public static final String ORDER_BY_JPQL = " ORDER BY refillHistoryLog.refillhistoryindex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY refillhistorylog.refillhistoryindex ASC";
@@ -104,7 +106,12 @@ public class RefillHistoryLogModelImpl extends BaseModelImpl<RefillHistoryLog> i
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long REFILLHISTORYINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long REFILLHISTORYINDEX_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -140,6 +147,7 @@ public class RefillHistoryLogModelImpl extends BaseModelImpl<RefillHistoryLog> i
             return null;
         }
         RefillHistoryLog model = new RefillHistoryLogImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setRefillhistoryindex(soapModel.getRefillhistoryindex());
         model.setPcofferid(soapModel.getPcofferid());
         model.setOffercost(soapModel.getOffercost());
@@ -299,6 +307,8 @@ public class RefillHistoryLogModelImpl extends BaseModelImpl<RefillHistoryLog> i
     {
         Map<String, Function<RefillHistoryLog, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<RefillHistoryLog, Object>>();
         Map<String, BiConsumer<RefillHistoryLog, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<RefillHistoryLog, ?>>();
+        attributeGetterFunctions.put("companyId", RefillHistoryLog::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<RefillHistoryLog, Long>) RefillHistoryLog::setCompanyId);
         attributeGetterFunctions.put("refillhistoryindex", RefillHistoryLog::getRefillhistoryindex);
         attributeSetterBiConsumers.put("refillhistoryindex", (BiConsumer<RefillHistoryLog, Long>) RefillHistoryLog::setRefillhistoryindex);
         attributeGetterFunctions.put("pcofferid", RefillHistoryLog::getPcofferid);
@@ -328,6 +338,36 @@ public class RefillHistoryLogModelImpl extends BaseModelImpl<RefillHistoryLog> i
         attributeSetterBiConsumers.put("remark", (BiConsumer<RefillHistoryLog, String>) RefillHistoryLog::setRemark);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -644,7 +684,7 @@ public class RefillHistoryLogModelImpl extends BaseModelImpl<RefillHistoryLog> i
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, RefillHistoryLog.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), RefillHistoryLog.class.getName(), getPrimaryKey());
     }
 
 
@@ -672,6 +712,7 @@ public class RefillHistoryLogModelImpl extends BaseModelImpl<RefillHistoryLog> i
     public Object clone()
     {
         RefillHistoryLogImpl refillHistoryLogImpl = new RefillHistoryLogImpl();
+        refillHistoryLogImpl.setCompanyId(getCompanyId());
         refillHistoryLogImpl.setRefillhistoryindex(getRefillhistoryindex());
         refillHistoryLogImpl.setPcofferid(getPcofferid());
         refillHistoryLogImpl.setOffercost(getOffercost());
@@ -774,6 +815,7 @@ public class RefillHistoryLogModelImpl extends BaseModelImpl<RefillHistoryLog> i
     public CacheModel<RefillHistoryLog> toCacheModel()
     {
         RefillHistoryLogCacheModel refillHistoryLogCacheModel = new RefillHistoryLogCacheModel();
+        refillHistoryLogCacheModel.companyId = getCompanyId();
         refillHistoryLogCacheModel.refillhistoryindex = getRefillhistoryindex();
         refillHistoryLogCacheModel.pcofferid = getPcofferid();
         String pcofferid = refillHistoryLogCacheModel.pcofferid;
@@ -901,6 +943,7 @@ public class RefillHistoryLogModelImpl extends BaseModelImpl<RefillHistoryLog> i
         private static final Function<InvocationHandler, RefillHistoryLog> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _refillhistoryindex;
     private String _pcofferid;
     private Double _offercost;
@@ -944,6 +987,7 @@ public class RefillHistoryLogModelImpl extends BaseModelImpl<RefillHistoryLog> i
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("refillhistoryindex", _refillhistoryindex);
         _columnOriginalValues.put("pcofferid", _pcofferid);
         _columnOriginalValues.put("offercost", _offercost);
@@ -971,19 +1015,20 @@ public class RefillHistoryLogModelImpl extends BaseModelImpl<RefillHistoryLog> i
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("refillhistoryindex", 1L);
-        columnBitmasks.put("pcofferid", 2L);
-        columnBitmasks.put("offercost", 4L);
-        columnBitmasks.put("eventlogIndex", 8L);
-        columnBitmasks.put("refilldate", 16L);
-        columnBitmasks.put("userindex", 32L);
-        columnBitmasks.put("userid", 64L);
-        columnBitmasks.put("subscriptionidentifier", 128L);
-        columnBitmasks.put("affiliateindex", 256L);
-        columnBitmasks.put("dispatchorderdetailindex", 512L);
-        columnBitmasks.put("performedby", 1024L);
-        columnBitmasks.put("sources", 2048L);
-        columnBitmasks.put("remark", 4096L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("refillhistoryindex", 2L);
+        columnBitmasks.put("pcofferid", 4L);
+        columnBitmasks.put("offercost", 8L);
+        columnBitmasks.put("eventlogIndex", 16L);
+        columnBitmasks.put("refilldate", 32L);
+        columnBitmasks.put("userindex", 64L);
+        columnBitmasks.put("userid", 128L);
+        columnBitmasks.put("subscriptionidentifier", 256L);
+        columnBitmasks.put("affiliateindex", 512L);
+        columnBitmasks.put("dispatchorderdetailindex", 1024L);
+        columnBitmasks.put("performedby", 2048L);
+        columnBitmasks.put("sources", 4096L);
+        columnBitmasks.put("remark", 8192L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

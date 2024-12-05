@@ -33,6 +33,7 @@ public class SwitchProductConfigEOPSoap implements Serializable
     public static SwitchProductConfigEOPSoap toSoapModel(SwitchProductConfigEOP model)
     {
         SwitchProductConfigEOPSoap soapModel = new SwitchProductConfigEOPSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setPlanChangeRequestIndex(model.getPlanChangeRequestIndex());
         soapModel.setUserIndex(model.getUserIndex());
         soapModel.setPlanIndex(model.getPlanIndex());
@@ -98,6 +99,18 @@ public class SwitchProductConfigEOPSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setPlanChangeRequestIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -172,6 +185,7 @@ public class SwitchProductConfigEOPSoap implements Serializable
         _operationType = operationType;
     }
 
+    private long _companyId;
     private long _planChangeRequestIndex;
     private long _userIndex;
     private long _planIndex;

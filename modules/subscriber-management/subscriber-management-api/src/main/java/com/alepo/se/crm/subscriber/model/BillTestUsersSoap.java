@@ -33,6 +33,7 @@ public class BillTestUsersSoap implements Serializable
     public static BillTestUsersSoap toSoapModel(BillTestUsers model)
     {
         BillTestUsersSoap soapModel = new BillTestUsersSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setId(model.getId());
         soapModel.setBillTestTargetIndex(model.getBillTestTargetIndex());
         soapModel.setUserIndex(model.getUserIndex());
@@ -110,6 +111,18 @@ public class BillTestUsersSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setId(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -328,6 +341,7 @@ public class BillTestUsersSoap implements Serializable
         _customDate5 = customDate5;
     }
 
+    private long _companyId;
     private long _id;
     private long _billTestTargetIndex;
     private long _userIndex;

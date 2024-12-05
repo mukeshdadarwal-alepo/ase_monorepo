@@ -33,6 +33,7 @@ public class CreditTransferHistorySoap implements Serializable
     public static CreditTransferHistorySoap toSoapModel(CreditTransferHistory model)
     {
         CreditTransferHistorySoap soapModel = new CreditTransferHistorySoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setHistoryIndex(model.getHistoryIndex());
         soapModel.setSourceSubscriberIndex(model.getSourceSubscriberIndex());
         soapModel.setDestSubscriberIndex(model.getDestSubscriberIndex());
@@ -104,6 +105,18 @@ public class CreditTransferHistorySoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setHistoryIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -250,6 +263,7 @@ public class CreditTransferHistorySoap implements Serializable
         _gifteeSubscriptionIdentifier = gifteeSubscriptionIdentifier;
     }
 
+    private long _companyId;
     private long _historyIndex;
     private Long _sourceSubscriberIndex;
     private Long _destSubscriberIndex;

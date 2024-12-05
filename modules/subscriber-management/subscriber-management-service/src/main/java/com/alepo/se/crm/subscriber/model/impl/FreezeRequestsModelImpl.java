@@ -73,14 +73,15 @@ public class FreezeRequestsModelImpl extends BaseModelImpl<FreezeRequests> imple
      * instead.
      */
     public static final String TABLE_NAME = "freezeRequests";
-    public static final Object[][] TABLE_COLUMNS = {{"FreezeRequestIndex", Types.BIGINT}, {"SubscriberIndex", Types.BIGINT},
-            {"FreezeRequestDate", Types.TIMESTAMP}, {"StartFreezeDate", Types.TIMESTAMP}, {"EndFreezeDate", Types.TIMESTAMP},
-            {"UnFreezeRequestDate", Types.TIMESTAMP}, {"Status", Types.INTEGER}, {"ProcessingFee", Types.DOUBLE},
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"FreezeRequestIndex", Types.BIGINT},
+            {"SubscriberIndex", Types.BIGINT}, {"FreezeRequestDate", Types.TIMESTAMP}, {"StartFreezeDate", Types.TIMESTAMP},
+            {"EndFreezeDate", Types.TIMESTAMP}, {"UnFreezeRequestDate", Types.TIMESTAMP}, {"Status", Types.INTEGER}, {"ProcessingFee", Types.DOUBLE},
             {"operationComments", Types.VARCHAR}, {"unFreezeComments", Types.VARCHAR}, {"ResponseCode", Types.VARCHAR},
             {"ResponseMessage", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("FreezeRequestIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("SubscriberIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("FreezeRequestDate", Types.TIMESTAMP);
@@ -94,7 +95,7 @@ public class FreezeRequestsModelImpl extends BaseModelImpl<FreezeRequests> imple
         TABLE_COLUMNS_MAP.put("ResponseCode", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("ResponseMessage", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table freezeRequests (FreezeRequestIndex LONG not null primary key,SubscriberIndex LONG,FreezeRequestDate DATE null,StartFreezeDate DATE null,EndFreezeDate DATE null,UnFreezeRequestDate DATE null,Status INTEGER,ProcessingFee DOUBLE,operationComments VARCHAR(75) null,unFreezeComments VARCHAR(75) null,ResponseCode VARCHAR(75) null,ResponseMessage VARCHAR(75) null)";
+    public static final String TABLE_SQL_CREATE = "create table freezeRequests (companyId LONG,FreezeRequestIndex LONG not null primary key,SubscriberIndex LONG,FreezeRequestDate DATE null,StartFreezeDate DATE null,EndFreezeDate DATE null,UnFreezeRequestDate DATE null,Status INTEGER,ProcessingFee DOUBLE,operationComments VARCHAR(75) null,unFreezeComments VARCHAR(75) null,ResponseCode VARCHAR(75) null,ResponseMessage VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table freezeRequests";
     public static final String ORDER_BY_JPQL = " ORDER BY freezeRequests.freezeRequestIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY freezeRequests.FreezeRequestIndex ASC";
@@ -105,12 +106,17 @@ public class FreezeRequestsModelImpl extends BaseModelImpl<FreezeRequests> imple
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long SUBSCRIBERINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long FREEZEREQUESTINDEX_COLUMN_BITMASK = 2L;
+    public static final long SUBSCRIBERINDEX_COLUMN_BITMASK = 2L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long FREEZEREQUESTINDEX_COLUMN_BITMASK = 4L;
 
 
     /**
@@ -146,6 +152,7 @@ public class FreezeRequestsModelImpl extends BaseModelImpl<FreezeRequests> imple
             return null;
         }
         FreezeRequests model = new FreezeRequestsImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setFreezeRequestIndex(soapModel.getFreezeRequestIndex());
         model.setSubscriberIndex(soapModel.getSubscriberIndex());
         model.setFreezeRequestDate(soapModel.getFreezeRequestDate());
@@ -304,6 +311,8 @@ public class FreezeRequestsModelImpl extends BaseModelImpl<FreezeRequests> imple
     {
         Map<String, Function<FreezeRequests, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<FreezeRequests, Object>>();
         Map<String, BiConsumer<FreezeRequests, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<FreezeRequests, ?>>();
+        attributeGetterFunctions.put("companyId", FreezeRequests::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<FreezeRequests, Long>) FreezeRequests::setCompanyId);
         attributeGetterFunctions.put("freezeRequestIndex", FreezeRequests::getFreezeRequestIndex);
         attributeSetterBiConsumers.put("freezeRequestIndex", (BiConsumer<FreezeRequests, Long>) FreezeRequests::setFreezeRequestIndex);
         attributeGetterFunctions.put("subscriberIndex", FreezeRequests::getSubscriberIndex);
@@ -330,6 +339,36 @@ public class FreezeRequestsModelImpl extends BaseModelImpl<FreezeRequests> imple
         attributeSetterBiConsumers.put("responseMessage", (BiConsumer<FreezeRequests, String>) FreezeRequests::setResponseMessage);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -624,7 +663,7 @@ public class FreezeRequestsModelImpl extends BaseModelImpl<FreezeRequests> imple
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, FreezeRequests.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), FreezeRequests.class.getName(), getPrimaryKey());
     }
 
 
@@ -652,6 +691,7 @@ public class FreezeRequestsModelImpl extends BaseModelImpl<FreezeRequests> imple
     public Object clone()
     {
         FreezeRequestsImpl freezeRequestsImpl = new FreezeRequestsImpl();
+        freezeRequestsImpl.setCompanyId(getCompanyId());
         freezeRequestsImpl.setFreezeRequestIndex(getFreezeRequestIndex());
         freezeRequestsImpl.setSubscriberIndex(getSubscriberIndex());
         freezeRequestsImpl.setFreezeRequestDate(getFreezeRequestDate());
@@ -753,6 +793,7 @@ public class FreezeRequestsModelImpl extends BaseModelImpl<FreezeRequests> imple
     public CacheModel<FreezeRequests> toCacheModel()
     {
         FreezeRequestsCacheModel freezeRequestsCacheModel = new FreezeRequestsCacheModel();
+        freezeRequestsCacheModel.companyId = getCompanyId();
         freezeRequestsCacheModel.freezeRequestIndex = getFreezeRequestIndex();
         freezeRequestsCacheModel.subscriberIndex = getSubscriberIndex();
         Date freezeRequestDate = getFreezeRequestDate();
@@ -873,6 +914,7 @@ public class FreezeRequestsModelImpl extends BaseModelImpl<FreezeRequests> imple
         private static final Function<InvocationHandler, FreezeRequests> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _freezeRequestIndex;
     private long _subscriberIndex;
     private Date _freezeRequestDate;
@@ -916,6 +958,7 @@ public class FreezeRequestsModelImpl extends BaseModelImpl<FreezeRequests> imple
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("FreezeRequestIndex", _freezeRequestIndex);
         _columnOriginalValues.put("SubscriberIndex", _subscriberIndex);
         _columnOriginalValues.put("FreezeRequestDate", _freezeRequestDate);
@@ -958,18 +1001,19 @@ public class FreezeRequestsModelImpl extends BaseModelImpl<FreezeRequests> imple
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("FreezeRequestIndex", 1L);
-        columnBitmasks.put("SubscriberIndex", 2L);
-        columnBitmasks.put("FreezeRequestDate", 4L);
-        columnBitmasks.put("StartFreezeDate", 8L);
-        columnBitmasks.put("EndFreezeDate", 16L);
-        columnBitmasks.put("UnFreezeRequestDate", 32L);
-        columnBitmasks.put("Status", 64L);
-        columnBitmasks.put("ProcessingFee", 128L);
-        columnBitmasks.put("operationComments", 256L);
-        columnBitmasks.put("unFreezeComments", 512L);
-        columnBitmasks.put("ResponseCode", 1024L);
-        columnBitmasks.put("ResponseMessage", 2048L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("FreezeRequestIndex", 2L);
+        columnBitmasks.put("SubscriberIndex", 4L);
+        columnBitmasks.put("FreezeRequestDate", 8L);
+        columnBitmasks.put("StartFreezeDate", 16L);
+        columnBitmasks.put("EndFreezeDate", 32L);
+        columnBitmasks.put("UnFreezeRequestDate", 64L);
+        columnBitmasks.put("Status", 128L);
+        columnBitmasks.put("ProcessingFee", 256L);
+        columnBitmasks.put("operationComments", 512L);
+        columnBitmasks.put("unFreezeComments", 1024L);
+        columnBitmasks.put("ResponseCode", 2048L);
+        columnBitmasks.put("ResponseMessage", 4096L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

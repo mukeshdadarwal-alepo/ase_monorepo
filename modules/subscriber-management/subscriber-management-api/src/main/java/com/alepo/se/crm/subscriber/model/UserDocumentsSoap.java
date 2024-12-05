@@ -33,6 +33,7 @@ public class UserDocumentsSoap implements Serializable
     public static UserDocumentsSoap toSoapModel(UserDocuments model)
     {
         UserDocumentsSoap soapModel = new UserDocumentsSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setDocumentIndex(model.getDocumentIndex());
         soapModel.setDocument(model.getDocument());
         soapModel.setDocumentType(model.getDocumentType());
@@ -108,6 +109,18 @@ public class UserDocumentsSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setDocumentIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -308,6 +321,7 @@ public class UserDocumentsSoap implements Serializable
         _isAffiliateDocument = isAffiliateDocument;
     }
 
+    private long _companyId;
     private long _documentIndex;
     private String _document;
     private String _documentType;

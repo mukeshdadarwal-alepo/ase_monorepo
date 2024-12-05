@@ -279,6 +279,173 @@ public interface BillTestUsersPersistence extends BasePersistence<BillTestUsers>
 
 
     /**
+     * Returns all the bill test userses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching bill test userses
+     */
+    public java.util.List<BillTestUsers> findByCompanyId(long companyId);
+
+
+    /**
+     * Returns a range of all the bill test userses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>BillTestUsersModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of bill test userses
+     * @param end the upper bound of the range of bill test userses (not inclusive)
+     * @return the range of matching bill test userses
+     */
+    public java.util.List<BillTestUsers> findByCompanyId(long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the bill test userses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>BillTestUsersModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of bill test userses
+     * @param end the upper bound of the range of bill test userses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching bill test userses
+     */
+    public java.util.List<BillTestUsers> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<BillTestUsers> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the bill test userses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>BillTestUsersModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of bill test userses
+     * @param end the upper bound of the range of bill test userses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching bill test userses
+     */
+    public java.util.List<BillTestUsers> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<BillTestUsers> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first bill test users in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching bill test users
+     * @throws NoSuchBillTestUsersException if a matching bill test users could not be
+     *             found
+     */
+    public BillTestUsers findByCompanyId_First(long companyId, com.liferay.portal.kernel.util.OrderByComparator<BillTestUsers> orderByComparator)
+            throws NoSuchBillTestUsersException;
+
+
+    /**
+     * Returns the first bill test users in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching bill test users, or <code>null</code> if a matching bill
+     *         test users could not be found
+     */
+    public BillTestUsers fetchByCompanyId_First(long companyId, com.liferay.portal.kernel.util.OrderByComparator<BillTestUsers> orderByComparator);
+
+
+    /**
+     * Returns the last bill test users in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching bill test users
+     * @throws NoSuchBillTestUsersException if a matching bill test users could not be
+     *             found
+     */
+    public BillTestUsers findByCompanyId_Last(long companyId, com.liferay.portal.kernel.util.OrderByComparator<BillTestUsers> orderByComparator)
+            throws NoSuchBillTestUsersException;
+
+
+    /**
+     * Returns the last bill test users in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching bill test users, or <code>null</code> if a matching bill
+     *         test users could not be found
+     */
+    public BillTestUsers fetchByCompanyId_Last(long companyId, com.liferay.portal.kernel.util.OrderByComparator<BillTestUsers> orderByComparator);
+
+
+    /**
+     * Returns the bill test userses before and after the current bill test users in the
+     * ordered set where companyId = &#63;.
+     *
+     * @param id the primary key of the current bill test users
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next bill test users
+     * @throws NoSuchBillTestUsersException if a bill test users with the primary key
+     *             could not be found
+     */
+    public BillTestUsers[] findByCompanyId_PrevAndNext(long id, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<BillTestUsers> orderByComparator) throws NoSuchBillTestUsersException;
+
+
+    /**
+     * Removes all the bill test userses where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public void removeByCompanyId(long companyId);
+
+
+    /**
+     * Returns the number of bill test userses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching bill test userses
+     */
+    public int countByCompanyId(long companyId);
+
+
+    /**
      * Caches the bill test users in the entity cache if it is enabled.
      *
      * @param billTestUsers the bill test users

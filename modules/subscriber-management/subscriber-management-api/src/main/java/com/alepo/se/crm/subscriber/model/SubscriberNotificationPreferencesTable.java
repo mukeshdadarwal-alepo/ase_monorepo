@@ -28,6 +28,8 @@ public class SubscriberNotificationPreferencesTable extends BaseTable<Subscriber
 {
 
     public static final SubscriberNotificationPreferencesTable INSTANCE = new SubscriberNotificationPreferencesTable();
+    public final Column<SubscriberNotificationPreferencesTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT,
+            Column.FLAG_DEFAULT);
     public final Column<SubscriberNotificationPreferencesTable, String> eventName = createColumn("eventName", String.class, Types.VARCHAR,
             Column.FLAG_PRIMARY);
     public final Column<SubscriberNotificationPreferencesTable, Long> subscriberIndex = createColumn("USERINDEX", Long.class, Types.BIGINT,

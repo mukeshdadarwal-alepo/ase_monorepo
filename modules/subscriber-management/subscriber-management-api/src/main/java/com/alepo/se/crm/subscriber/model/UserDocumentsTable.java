@@ -30,6 +30,7 @@ public class UserDocumentsTable extends BaseTable<UserDocumentsTable>
 {
 
     public static final UserDocumentsTable INSTANCE = new UserDocumentsTable();
+    public final Column<UserDocumentsTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<UserDocumentsTable, Long> documentIndex = createColumn("DocumentIndex", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<UserDocumentsTable, String> document = createColumn("Document", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
     public final Column<UserDocumentsTable, String> documentType = createColumn("DocumentType", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);

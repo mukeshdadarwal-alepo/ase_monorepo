@@ -64,8 +64,10 @@ public class SubscriberAccountCacheModel implements CacheModel<SubscriberAccount
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(53);
-        sb.append("{accountIndex=");
+        StringBundler sb = new StringBundler(55);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", accountIndex=");
         sb.append(accountIndex);
         sb.append(", subscriberIndex=");
         sb.append(subscriberIndex);
@@ -126,6 +128,7 @@ public class SubscriberAccountCacheModel implements CacheModel<SubscriberAccount
     public SubscriberAccount toEntityModel()
     {
         SubscriberAccountImpl subscriberAccountImpl = new SubscriberAccountImpl();
+        subscriberAccountImpl.setCompanyId(companyId);
         subscriberAccountImpl.setAccountIndex(accountIndex);
         subscriberAccountImpl.setSubscriberIndex(subscriberIndex);
         subscriberAccountImpl.setStatus(status);
@@ -300,6 +303,7 @@ public class SubscriberAccountCacheModel implements CacheModel<SubscriberAccount
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         accountIndex = objectInput.readLong();
         subscriberIndex = objectInput.readLong();
         status = objectInput.readInt();
@@ -332,6 +336,7 @@ public class SubscriberAccountCacheModel implements CacheModel<SubscriberAccount
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(accountIndex);
         objectOutput.writeLong(subscriberIndex);
         objectOutput.writeInt(status);
@@ -465,6 +470,7 @@ public class SubscriberAccountCacheModel implements CacheModel<SubscriberAccount
         }
     }
 
+    public long companyId;
     public long accountIndex;
     public long subscriberIndex;
     public int status;

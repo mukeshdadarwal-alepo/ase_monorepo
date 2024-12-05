@@ -30,6 +30,7 @@ public class SubscriberOTPLogTable extends BaseTable<SubscriberOTPLogTable>
 {
 
     public static final SubscriberOTPLogTable INSTANCE = new SubscriberOTPLogTable();
+    public final Column<SubscriberOTPLogTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<SubscriberOTPLogTable, Long> logIndex = createColumn("logIndex", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<SubscriberOTPLogTable, Long> subscriberIndex = createColumn("subscriberIndex", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<SubscriberOTPLogTable, String> emailOrMobile = createColumn("emailOrMobile", String.class, Types.VARCHAR,

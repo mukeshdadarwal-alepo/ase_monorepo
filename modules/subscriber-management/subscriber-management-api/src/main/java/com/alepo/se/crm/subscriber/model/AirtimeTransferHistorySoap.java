@@ -33,6 +33,7 @@ public class AirtimeTransferHistorySoap implements Serializable
     public static AirtimeTransferHistorySoap toSoapModel(AirtimeTransferHistory model)
     {
         AirtimeTransferHistorySoap soapModel = new AirtimeTransferHistorySoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setHistoryIndex(model.getHistoryIndex());
         soapModel.setTransferFrom(model.getTransferFrom());
         soapModel.setTransferTo(model.getTransferTo());
@@ -122,6 +123,18 @@ public class AirtimeTransferHistorySoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setHistoryIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -484,6 +497,7 @@ public class AirtimeTransferHistorySoap implements Serializable
         _customNumField5 = customNumField5;
     }
 
+    private long _companyId;
     private long _historyIndex;
     private String _transferFrom;
     private String _transferTo;

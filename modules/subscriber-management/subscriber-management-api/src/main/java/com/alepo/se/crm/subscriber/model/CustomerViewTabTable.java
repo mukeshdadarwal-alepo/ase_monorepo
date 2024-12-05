@@ -28,6 +28,7 @@ public class CustomerViewTabTable extends BaseTable<CustomerViewTabTable>
 {
 
     public static final CustomerViewTabTable INSTANCE = new CustomerViewTabTable();
+    public final Column<CustomerViewTabTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<CustomerViewTabTable, Long> tabIndex = createColumn("tabIndex", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<CustomerViewTabTable, String> tabName = createColumn("tabName", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
     public final Column<CustomerViewTabTable, String> portletId = createColumn("portletId", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);

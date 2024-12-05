@@ -41,6 +41,7 @@ public class QrCodeHistoryWrapper extends BaseModelWrapper<QrCodeHistory> implem
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("qrCodeHistoryIndex", getQrCodeHistoryIndex());
         attributes.put("historyDate", getHistoryDate());
         attributes.put("qrCodeIndex", getQrCodeIndex());
@@ -59,6 +60,11 @@ public class QrCodeHistoryWrapper extends BaseModelWrapper<QrCodeHistory> implem
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long qrCodeHistoryIndex = (Long) attributes.get("qrCodeHistoryIndex");
         if (qrCodeHistoryIndex != null)
         {
@@ -114,6 +120,18 @@ public class QrCodeHistoryWrapper extends BaseModelWrapper<QrCodeHistory> implem
         {
             setEntityIndex(entityIndex);
         }
+    }
+
+
+    /**
+     * Returns the company ID of this qr code history.
+     *
+     * @return the company ID of this qr code history
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -265,6 +283,18 @@ public class QrCodeHistoryWrapper extends BaseModelWrapper<QrCodeHistory> implem
     public void persist()
     {
         model.persist();
+    }
+
+
+    /**
+     * Sets the company ID of this qr code history.
+     *
+     * @param companyId the company ID of this qr code history
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

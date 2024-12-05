@@ -73,13 +73,14 @@ public class SMDPRequestLogsModelImpl extends BaseModelImpl<SMDPRequestLogs> imp
      * instead.
      */
     public static final String TABLE_NAME = "smdprequestlogs";
-    public static final Object[][] TABLE_COLUMNS = {{"smdpRequestLogIndex", Types.BIGINT}, {"subscriberid", Types.VARCHAR},
-            {"subscriberindex", Types.BIGINT}, {"operationname", Types.VARCHAR}, {"apiName", Types.VARCHAR}, {"timestamp", Types.TIMESTAMP},
-            {"transactionid", Types.VARCHAR}, {"status", Types.INTEGER}, {"request", Types.VARCHAR}, {"response", Types.VARCHAR},
-            {"retryCount", Types.INTEGER}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"smdpRequestLogIndex", Types.BIGINT},
+            {"subscriberid", Types.VARCHAR}, {"subscriberindex", Types.BIGINT}, {"operationname", Types.VARCHAR}, {"apiName", Types.VARCHAR},
+            {"timestamp", Types.TIMESTAMP}, {"transactionid", Types.VARCHAR}, {"status", Types.INTEGER}, {"request", Types.VARCHAR},
+            {"response", Types.VARCHAR}, {"retryCount", Types.INTEGER}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("smdpRequestLogIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("subscriberid", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("subscriberindex", Types.BIGINT);
@@ -92,7 +93,7 @@ public class SMDPRequestLogsModelImpl extends BaseModelImpl<SMDPRequestLogs> imp
         TABLE_COLUMNS_MAP.put("response", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("retryCount", Types.INTEGER);
     }
-    public static final String TABLE_SQL_CREATE = "create table smdprequestlogs (smdpRequestLogIndex LONG not null primary key,subscriberid VARCHAR(75) null,subscriberindex LONG,operationname VARCHAR(75) null,apiName VARCHAR(75) null,timestamp DATE null,transactionid VARCHAR(75) null,status INTEGER,request VARCHAR(75) null,response VARCHAR(75) null,retryCount INTEGER)";
+    public static final String TABLE_SQL_CREATE = "create table smdprequestlogs (companyId LONG,smdpRequestLogIndex LONG not null primary key,subscriberid VARCHAR(75) null,subscriberindex LONG,operationname VARCHAR(75) null,apiName VARCHAR(75) null,timestamp DATE null,transactionid VARCHAR(75) null,status INTEGER,request VARCHAR(75) null,response VARCHAR(75) null,retryCount INTEGER)";
     public static final String TABLE_SQL_DROP = "drop table smdprequestlogs";
     public static final String ORDER_BY_JPQL = " ORDER BY smdpRequestLogs.smdpRequestLogIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY smdprequestlogs.smdpRequestLogIndex ASC";
@@ -108,22 +109,27 @@ public class SMDPRequestLogsModelImpl extends BaseModelImpl<SMDPRequestLogs> imp
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long SUBSCRIBERID_COLUMN_BITMASK = 2L;
+    public static final long COMPANYID_COLUMN_BITMASK = 2L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long SUBSCRIBERINDEX_COLUMN_BITMASK = 4L;
+    public static final long SUBSCRIBERID_COLUMN_BITMASK = 4L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long TRANSACTIONID_COLUMN_BITMASK = 8L;
+    public static final long SUBSCRIBERINDEX_COLUMN_BITMASK = 8L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long SMDPREQUESTLOGINDEX_COLUMN_BITMASK = 16L;
+    public static final long TRANSACTIONID_COLUMN_BITMASK = 16L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long SMDPREQUESTLOGINDEX_COLUMN_BITMASK = 32L;
 
 
     /**
@@ -159,6 +165,7 @@ public class SMDPRequestLogsModelImpl extends BaseModelImpl<SMDPRequestLogs> imp
             return null;
         }
         SMDPRequestLogs model = new SMDPRequestLogsImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setSmdpRequestLogIndex(soapModel.getSmdpRequestLogIndex());
         model.setSubscriberId(soapModel.getSubscriberId());
         model.setSubscriberIndex(soapModel.getSubscriberIndex());
@@ -316,6 +323,8 @@ public class SMDPRequestLogsModelImpl extends BaseModelImpl<SMDPRequestLogs> imp
     {
         Map<String, Function<SMDPRequestLogs, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<SMDPRequestLogs, Object>>();
         Map<String, BiConsumer<SMDPRequestLogs, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<SMDPRequestLogs, ?>>();
+        attributeGetterFunctions.put("companyId", SMDPRequestLogs::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<SMDPRequestLogs, Long>) SMDPRequestLogs::setCompanyId);
         attributeGetterFunctions.put("smdpRequestLogIndex", SMDPRequestLogs::getSmdpRequestLogIndex);
         attributeSetterBiConsumers.put("smdpRequestLogIndex", (BiConsumer<SMDPRequestLogs, Long>) SMDPRequestLogs::setSmdpRequestLogIndex);
         attributeGetterFunctions.put("subscriberId", SMDPRequestLogs::getSubscriberId);
@@ -340,6 +349,36 @@ public class SMDPRequestLogsModelImpl extends BaseModelImpl<SMDPRequestLogs> imp
         attributeSetterBiConsumers.put("retryCount", (BiConsumer<SMDPRequestLogs, Integer>) SMDPRequestLogs::setRetryCount);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -662,7 +701,7 @@ public class SMDPRequestLogsModelImpl extends BaseModelImpl<SMDPRequestLogs> imp
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, SMDPRequestLogs.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), SMDPRequestLogs.class.getName(), getPrimaryKey());
     }
 
 
@@ -690,6 +729,7 @@ public class SMDPRequestLogsModelImpl extends BaseModelImpl<SMDPRequestLogs> imp
     public Object clone()
     {
         SMDPRequestLogsImpl smdpRequestLogsImpl = new SMDPRequestLogsImpl();
+        smdpRequestLogsImpl.setCompanyId(getCompanyId());
         smdpRequestLogsImpl.setSmdpRequestLogIndex(getSmdpRequestLogIndex());
         smdpRequestLogsImpl.setSubscriberId(getSubscriberId());
         smdpRequestLogsImpl.setSubscriberIndex(getSubscriberIndex());
@@ -790,6 +830,7 @@ public class SMDPRequestLogsModelImpl extends BaseModelImpl<SMDPRequestLogs> imp
     public CacheModel<SMDPRequestLogs> toCacheModel()
     {
         SMDPRequestLogsCacheModel smdpRequestLogsCacheModel = new SMDPRequestLogsCacheModel();
+        smdpRequestLogsCacheModel.companyId = getCompanyId();
         smdpRequestLogsCacheModel.smdpRequestLogIndex = getSmdpRequestLogIndex();
         smdpRequestLogsCacheModel.subscriberId = getSubscriberId();
         String subscriberId = smdpRequestLogsCacheModel.subscriberId;
@@ -895,6 +936,7 @@ public class SMDPRequestLogsModelImpl extends BaseModelImpl<SMDPRequestLogs> imp
         private static final Function<InvocationHandler, SMDPRequestLogs> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _smdpRequestLogIndex;
     private String _subscriberId;
     private long _subscriberIndex;
@@ -937,6 +979,7 @@ public class SMDPRequestLogsModelImpl extends BaseModelImpl<SMDPRequestLogs> imp
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("smdpRequestLogIndex", _smdpRequestLogIndex);
         _columnOriginalValues.put("subscriberid", _subscriberId);
         _columnOriginalValues.put("subscriberindex", _subscriberIndex);
@@ -972,17 +1015,18 @@ public class SMDPRequestLogsModelImpl extends BaseModelImpl<SMDPRequestLogs> imp
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("smdpRequestLogIndex", 1L);
-        columnBitmasks.put("subscriberid", 2L);
-        columnBitmasks.put("subscriberindex", 4L);
-        columnBitmasks.put("operationname", 8L);
-        columnBitmasks.put("apiName", 16L);
-        columnBitmasks.put("timestamp", 32L);
-        columnBitmasks.put("transactionid", 64L);
-        columnBitmasks.put("status", 128L);
-        columnBitmasks.put("request", 256L);
-        columnBitmasks.put("response", 512L);
-        columnBitmasks.put("retryCount", 1024L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("smdpRequestLogIndex", 2L);
+        columnBitmasks.put("subscriberid", 4L);
+        columnBitmasks.put("subscriberindex", 8L);
+        columnBitmasks.put("operationname", 16L);
+        columnBitmasks.put("apiName", 32L);
+        columnBitmasks.put("timestamp", 64L);
+        columnBitmasks.put("transactionid", 128L);
+        columnBitmasks.put("status", 256L);
+        columnBitmasks.put("request", 512L);
+        columnBitmasks.put("response", 1024L);
+        columnBitmasks.put("retryCount", 2048L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

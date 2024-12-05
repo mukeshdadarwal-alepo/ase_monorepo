@@ -137,69 +137,273 @@ public class QrCodeUtil
 
 
     /**
-     * Returns the qr code where subscriberIndex = &#63; or throws a
+     * Returns the qr code where subscriberIndex = &#63; and companyId = &#63; or throws a
      * <code>NoSuchQrCodeException</code> if it could not be found.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @return the matching qr code
      * @throws NoSuchQrCodeException if a matching qr code could not be found
      */
-    public static QrCode findBySubscriberIndex(Long subscriberIndex) throws com.alepo.se.crm.subscriber.exception.NoSuchQrCodeException
+    public static QrCode findBySubscriberIndex(Long subscriberIndex, long companyId)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchQrCodeException
     {
-        return getPersistence().findBySubscriberIndex(subscriberIndex);
+        return getPersistence().findBySubscriberIndex(subscriberIndex, companyId);
     }
 
 
     /**
-     * Returns the qr code where subscriberIndex = &#63; or returns <code>null</code> if
-     * it could not be found. Uses the finder cache.
+     * Returns the qr code where subscriberIndex = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @return the matching qr code, or <code>null</code> if a matching qr code could not
      *         be found
      */
-    public static QrCode fetchBySubscriberIndex(Long subscriberIndex)
+    public static QrCode fetchBySubscriberIndex(Long subscriberIndex, long companyId)
     {
-        return getPersistence().fetchBySubscriberIndex(subscriberIndex);
+        return getPersistence().fetchBySubscriberIndex(subscriberIndex, companyId);
     }
 
 
     /**
-     * Returns the qr code where subscriberIndex = &#63; or returns <code>null</code> if
-     * it could not be found, optionally using the finder cache.
+     * Returns the qr code where subscriberIndex = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found, optionally using the finder cache.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching qr code, or <code>null</code> if a matching qr code could not
      *         be found
      */
-    public static QrCode fetchBySubscriberIndex(Long subscriberIndex, boolean useFinderCache)
+    public static QrCode fetchBySubscriberIndex(Long subscriberIndex, long companyId, boolean useFinderCache)
     {
-        return getPersistence().fetchBySubscriberIndex(subscriberIndex, useFinderCache);
+        return getPersistence().fetchBySubscriberIndex(subscriberIndex, companyId, useFinderCache);
     }
 
 
     /**
-     * Removes the qr code where subscriberIndex = &#63; from the database.
+     * Removes the qr code where subscriberIndex = &#63; and companyId = &#63; from the
+     * database.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @return the qr code that was removed
      */
-    public static QrCode removeBySubscriberIndex(Long subscriberIndex) throws com.alepo.se.crm.subscriber.exception.NoSuchQrCodeException
+    public static QrCode removeBySubscriberIndex(Long subscriberIndex, long companyId)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchQrCodeException
     {
-        return getPersistence().removeBySubscriberIndex(subscriberIndex);
+        return getPersistence().removeBySubscriberIndex(subscriberIndex, companyId);
     }
 
 
     /**
-     * Returns the number of qr codes where subscriberIndex = &#63;.
+     * Returns the number of qr codes where subscriberIndex = &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @return the number of matching qr codes
      */
-    public static int countBySubscriberIndex(Long subscriberIndex)
+    public static int countBySubscriberIndex(Long subscriberIndex, long companyId)
     {
-        return getPersistence().countBySubscriberIndex(subscriberIndex);
+        return getPersistence().countBySubscriberIndex(subscriberIndex, companyId);
+    }
+
+
+    /**
+     * Returns all the qr codes where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching qr codes
+     */
+    public static List<QrCode> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the qr codes where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>QrCodeModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of qr codes
+     * @param end the upper bound of the range of qr codes (not inclusive)
+     * @return the range of matching qr codes
+     */
+    public static List<QrCode> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the qr codes where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>QrCodeModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of qr codes
+     * @param end the upper bound of the range of qr codes (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching qr codes
+     */
+    public static List<QrCode> findByCompanyId(long companyId, int start, int end, OrderByComparator<QrCode> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the qr codes where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>QrCodeModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of qr codes
+     * @param end the upper bound of the range of qr codes (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching qr codes
+     */
+    public static List<QrCode> findByCompanyId(long companyId, int start, int end, OrderByComparator<QrCode> orderByComparator,
+            boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first qr code in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching qr code
+     * @throws NoSuchQrCodeException if a matching qr code could not be found
+     */
+    public static QrCode findByCompanyId_First(long companyId, OrderByComparator<QrCode> orderByComparator)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchQrCodeException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first qr code in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching qr code, or <code>null</code> if a matching qr code
+     *         could not be found
+     */
+    public static QrCode fetchByCompanyId_First(long companyId, OrderByComparator<QrCode> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last qr code in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching qr code
+     * @throws NoSuchQrCodeException if a matching qr code could not be found
+     */
+    public static QrCode findByCompanyId_Last(long companyId, OrderByComparator<QrCode> orderByComparator)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchQrCodeException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last qr code in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching qr code, or <code>null</code> if a matching qr code could
+     *         not be found
+     */
+    public static QrCode fetchByCompanyId_Last(long companyId, OrderByComparator<QrCode> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the qr codes before and after the current qr code in the ordered set where
+     * companyId = &#63;.
+     *
+     * @param qrCodeIndex the primary key of the current qr code
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next qr code
+     * @throws NoSuchQrCodeException if a qr code with the primary key could not be found
+     */
+    public static QrCode[] findByCompanyId_PrevAndNext(long qrCodeIndex, long companyId, OrderByComparator<QrCode> orderByComparator)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchQrCodeException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(qrCodeIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the qr codes where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of qr codes where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching qr codes
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
     }
 
 

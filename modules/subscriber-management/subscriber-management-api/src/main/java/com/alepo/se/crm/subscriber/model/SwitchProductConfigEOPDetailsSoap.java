@@ -33,6 +33,7 @@ public class SwitchProductConfigEOPDetailsSoap implements Serializable
     public static SwitchProductConfigEOPDetailsSoap toSoapModel(SwitchProductConfigEOPDetails model)
     {
         SwitchProductConfigEOPDetailsSoap soapModel = new SwitchProductConfigEOPDetailsSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setPlanChangeDetailsIndex(model.getPlanChangeDetailsIndex());
         soapModel.setPlanChangeRequestIndex(model.getPlanChangeRequestIndex());
         soapModel.setServiceTransactionIndex(model.getServiceTransactionIndex());
@@ -153,6 +154,18 @@ public class SwitchProductConfigEOPDetailsSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setPlanChangeDetailsIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -887,6 +900,7 @@ public class SwitchProductConfigEOPDetailsSoap implements Serializable
         _commandState = commandState;
     }
 
+    private long _companyId;
     private long _planChangeDetailsIndex;
     private long _planChangeRequestIndex;
     private long _serviceTransactionIndex;

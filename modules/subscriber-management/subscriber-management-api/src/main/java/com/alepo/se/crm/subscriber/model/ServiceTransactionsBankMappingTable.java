@@ -28,6 +28,8 @@ public class ServiceTransactionsBankMappingTable extends BaseTable<ServiceTransa
 {
 
     public static final ServiceTransactionsBankMappingTable INSTANCE = new ServiceTransactionsBankMappingTable();
+    public final Column<ServiceTransactionsBankMappingTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT,
+            Column.FLAG_DEFAULT);
     public final Column<ServiceTransactionsBankMappingTable, Long> serviceTransactionBankIndex = createColumn("serviceTransactionBankIndex",
             Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<ServiceTransactionsBankMappingTable, Long> serviceTransactionIndex = createColumn("serviceTransactionIndex", Long.class,

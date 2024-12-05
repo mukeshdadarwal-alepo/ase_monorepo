@@ -44,6 +44,7 @@ public class CreditLineStatementWrapper extends BaseModelWrapper<CreditLineState
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("statementIndex", getStatementIndex());
         attributes.put("bankInstanceIndex", getBankInstanceIndex());
         attributes.put("subscriberIndex", getSubscriberIndex());
@@ -64,6 +65,11 @@ public class CreditLineStatementWrapper extends BaseModelWrapper<CreditLineState
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long statementIndex = (Long) attributes.get("statementIndex");
         if (statementIndex != null)
         {
@@ -165,6 +171,18 @@ public class CreditLineStatementWrapper extends BaseModelWrapper<CreditLineState
     public double getChargeToRecover()
     {
         return model.getChargeToRecover();
+    }
+
+
+    /**
+     * Returns the company ID of this credit line statement.
+     *
+     * @return the company ID of this credit line statement
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -366,6 +384,18 @@ public class CreditLineStatementWrapper extends BaseModelWrapper<CreditLineState
     public void setChargeToRecover(double chargeToRecover)
     {
         model.setChargeToRecover(chargeToRecover);
+    }
+
+
+    /**
+     * Sets the company ID of this credit line statement.
+     *
+     * @param companyId the company ID of this credit line statement
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

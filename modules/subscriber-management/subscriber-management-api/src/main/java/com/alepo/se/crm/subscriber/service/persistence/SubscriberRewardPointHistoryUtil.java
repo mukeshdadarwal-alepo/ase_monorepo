@@ -139,20 +139,22 @@ public class SubscriberRewardPointHistoryUtil
 
 
     /**
-     * Returns all the subscriber reward point histories where serviceOptionIndex = &#63;.
+     * Returns all the subscriber reward point histories where serviceOptionIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @return the matching subscriber reward point histories
      */
-    public static List<SubscriberRewardPointHistory> findByServiceOptionIndex(long serviceOptionIndex)
+    public static List<SubscriberRewardPointHistory> findByServiceOptionIndex(long serviceOptionIndex, long companyId)
     {
-        return getPersistence().findByServiceOptionIndex(serviceOptionIndex);
+        return getPersistence().findByServiceOptionIndex(serviceOptionIndex, companyId);
     }
 
 
     /**
      * Returns a range of all the subscriber reward point histories where
-     * serviceOptionIndex = &#63;.
+     * serviceOptionIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -167,20 +169,21 @@ public class SubscriberRewardPointHistoryUtil
      * </p>
      *
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscriber reward point histories
      * @param end the upper bound of the range of subscriber reward point histories (not
      *            inclusive)
      * @return the range of matching subscriber reward point histories
      */
-    public static List<SubscriberRewardPointHistory> findByServiceOptionIndex(long serviceOptionIndex, int start, int end)
+    public static List<SubscriberRewardPointHistory> findByServiceOptionIndex(long serviceOptionIndex, long companyId, int start, int end)
     {
-        return getPersistence().findByServiceOptionIndex(serviceOptionIndex, start, end);
+        return getPersistence().findByServiceOptionIndex(serviceOptionIndex, companyId, start, end);
     }
 
 
     /**
      * Returns an ordered range of all the subscriber reward point histories where
-     * serviceOptionIndex = &#63;.
+     * serviceOptionIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -195,6 +198,7 @@ public class SubscriberRewardPointHistoryUtil
      * </p>
      *
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscriber reward point histories
      * @param end the upper bound of the range of subscriber reward point histories (not
      *            inclusive)
@@ -202,16 +206,16 @@ public class SubscriberRewardPointHistoryUtil
      *            <code>null</code>)
      * @return the ordered range of matching subscriber reward point histories
      */
-    public static List<SubscriberRewardPointHistory> findByServiceOptionIndex(long serviceOptionIndex, int start, int end,
+    public static List<SubscriberRewardPointHistory> findByServiceOptionIndex(long serviceOptionIndex, long companyId, int start, int end,
             OrderByComparator<SubscriberRewardPointHistory> orderByComparator)
     {
-        return getPersistence().findByServiceOptionIndex(serviceOptionIndex, start, end, orderByComparator);
+        return getPersistence().findByServiceOptionIndex(serviceOptionIndex, companyId, start, end, orderByComparator);
     }
 
 
     /**
      * Returns an ordered range of all the subscriber reward point histories where
-     * serviceOptionIndex = &#63;.
+     * serviceOptionIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -226,6 +230,7 @@ public class SubscriberRewardPointHistoryUtil
      * </p>
      *
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscriber reward point histories
      * @param end the upper bound of the range of subscriber reward point histories (not
      *            inclusive)
@@ -234,93 +239,98 @@ public class SubscriberRewardPointHistoryUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching subscriber reward point histories
      */
-    public static List<SubscriberRewardPointHistory> findByServiceOptionIndex(long serviceOptionIndex, int start, int end,
+    public static List<SubscriberRewardPointHistory> findByServiceOptionIndex(long serviceOptionIndex, long companyId, int start, int end,
             OrderByComparator<SubscriberRewardPointHistory> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findByServiceOptionIndex(serviceOptionIndex, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findByServiceOptionIndex(serviceOptionIndex, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
      * Returns the first subscriber reward point history in the ordered set where
-     * serviceOptionIndex = &#63;.
+     * serviceOptionIndex = &#63; and companyId = &#63;.
      *
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching subscriber reward point history
      * @throws NoSuchSubscriberRewardPointHistoryException if a matching subscriber reward
      *             point history could not be found
      */
-    public static SubscriberRewardPointHistory findByServiceOptionIndex_First(long serviceOptionIndex,
+    public static SubscriberRewardPointHistory findByServiceOptionIndex_First(long serviceOptionIndex, long companyId,
             OrderByComparator<SubscriberRewardPointHistory> orderByComparator)
             throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberRewardPointHistoryException
     {
-        return getPersistence().findByServiceOptionIndex_First(serviceOptionIndex, orderByComparator);
+        return getPersistence().findByServiceOptionIndex_First(serviceOptionIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the first subscriber reward point history in the ordered set where
-     * serviceOptionIndex = &#63;.
+     * serviceOptionIndex = &#63; and companyId = &#63;.
      *
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching subscriber reward point history, or <code>null</code> if
      *         a matching subscriber reward point history could not be found
      */
-    public static SubscriberRewardPointHistory fetchByServiceOptionIndex_First(long serviceOptionIndex,
+    public static SubscriberRewardPointHistory fetchByServiceOptionIndex_First(long serviceOptionIndex, long companyId,
             OrderByComparator<SubscriberRewardPointHistory> orderByComparator)
     {
-        return getPersistence().fetchByServiceOptionIndex_First(serviceOptionIndex, orderByComparator);
+        return getPersistence().fetchByServiceOptionIndex_First(serviceOptionIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last subscriber reward point history in the ordered set where
-     * serviceOptionIndex = &#63;.
+     * serviceOptionIndex = &#63; and companyId = &#63;.
      *
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching subscriber reward point history
      * @throws NoSuchSubscriberRewardPointHistoryException if a matching subscriber reward
      *             point history could not be found
      */
-    public static SubscriberRewardPointHistory findByServiceOptionIndex_Last(long serviceOptionIndex,
+    public static SubscriberRewardPointHistory findByServiceOptionIndex_Last(long serviceOptionIndex, long companyId,
             OrderByComparator<SubscriberRewardPointHistory> orderByComparator)
             throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberRewardPointHistoryException
     {
-        return getPersistence().findByServiceOptionIndex_Last(serviceOptionIndex, orderByComparator);
+        return getPersistence().findByServiceOptionIndex_Last(serviceOptionIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last subscriber reward point history in the ordered set where
-     * serviceOptionIndex = &#63;.
+     * serviceOptionIndex = &#63; and companyId = &#63;.
      *
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching subscriber reward point history, or <code>null</code> if
      *         a matching subscriber reward point history could not be found
      */
-    public static SubscriberRewardPointHistory fetchByServiceOptionIndex_Last(long serviceOptionIndex,
+    public static SubscriberRewardPointHistory fetchByServiceOptionIndex_Last(long serviceOptionIndex, long companyId,
             OrderByComparator<SubscriberRewardPointHistory> orderByComparator)
     {
-        return getPersistence().fetchByServiceOptionIndex_Last(serviceOptionIndex, orderByComparator);
+        return getPersistence().fetchByServiceOptionIndex_Last(serviceOptionIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the subscriber reward point histories before and after the current
-     * subscriber reward point history in the ordered set where serviceOptionIndex =
-     * &#63;.
+     * subscriber reward point history in the ordered set where serviceOptionIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param rewardPointHistoryIndex the primary key of the current subscriber reward
      *            point history
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next subscriber reward point history
@@ -328,35 +338,256 @@ public class SubscriberRewardPointHistoryUtil
      *             history with the primary key could not be found
      */
     public static SubscriberRewardPointHistory[] findByServiceOptionIndex_PrevAndNext(long rewardPointHistoryIndex, long serviceOptionIndex,
-            OrderByComparator<SubscriberRewardPointHistory> orderByComparator)
+            long companyId, OrderByComparator<SubscriberRewardPointHistory> orderByComparator)
             throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberRewardPointHistoryException
     {
-        return getPersistence().findByServiceOptionIndex_PrevAndNext(rewardPointHistoryIndex, serviceOptionIndex, orderByComparator);
+        return getPersistence().findByServiceOptionIndex_PrevAndNext(rewardPointHistoryIndex, serviceOptionIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Removes all the subscriber reward point histories where serviceOptionIndex = &#63;
-     * from the database.
+     * and companyId = &#63; from the database.
      *
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      */
-    public static void removeByServiceOptionIndex(long serviceOptionIndex)
+    public static void removeByServiceOptionIndex(long serviceOptionIndex, long companyId)
     {
-        getPersistence().removeByServiceOptionIndex(serviceOptionIndex);
+        getPersistence().removeByServiceOptionIndex(serviceOptionIndex, companyId);
     }
 
 
     /**
      * Returns the number of subscriber reward point histories where serviceOptionIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @return the number of matching subscriber reward point histories
      */
-    public static int countByServiceOptionIndex(long serviceOptionIndex)
+    public static int countByServiceOptionIndex(long serviceOptionIndex, long companyId)
     {
-        return getPersistence().countByServiceOptionIndex(serviceOptionIndex);
+        return getPersistence().countByServiceOptionIndex(serviceOptionIndex, companyId);
+    }
+
+
+    /**
+     * Returns all the subscriber reward point histories where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching subscriber reward point histories
+     */
+    public static List<SubscriberRewardPointHistory> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the subscriber reward point histories where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>SubscriberRewardPointHistoryModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of subscriber reward point histories
+     * @param end the upper bound of the range of subscriber reward point histories (not
+     *            inclusive)
+     * @return the range of matching subscriber reward point histories
+     */
+    public static List<SubscriberRewardPointHistory> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the subscriber reward point histories where
+     * companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>SubscriberRewardPointHistoryModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of subscriber reward point histories
+     * @param end the upper bound of the range of subscriber reward point histories (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching subscriber reward point histories
+     */
+    public static List<SubscriberRewardPointHistory> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<SubscriberRewardPointHistory> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the subscriber reward point histories where
+     * companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>SubscriberRewardPointHistoryModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of subscriber reward point histories
+     * @param end the upper bound of the range of subscriber reward point histories (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching subscriber reward point histories
+     */
+    public static List<SubscriberRewardPointHistory> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<SubscriberRewardPointHistory> orderByComparator, boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first subscriber reward point history in the ordered set where
+     * companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching subscriber reward point history
+     * @throws NoSuchSubscriberRewardPointHistoryException if a matching subscriber reward
+     *             point history could not be found
+     */
+    public static SubscriberRewardPointHistory findByCompanyId_First(long companyId,
+            OrderByComparator<SubscriberRewardPointHistory> orderByComparator)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberRewardPointHistoryException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first subscriber reward point history in the ordered set where
+     * companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching subscriber reward point history, or <code>null</code> if
+     *         a matching subscriber reward point history could not be found
+     */
+    public static SubscriberRewardPointHistory fetchByCompanyId_First(long companyId,
+            OrderByComparator<SubscriberRewardPointHistory> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last subscriber reward point history in the ordered set where companyId
+     * = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching subscriber reward point history
+     * @throws NoSuchSubscriberRewardPointHistoryException if a matching subscriber reward
+     *             point history could not be found
+     */
+    public static SubscriberRewardPointHistory findByCompanyId_Last(long companyId, OrderByComparator<SubscriberRewardPointHistory> orderByComparator)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberRewardPointHistoryException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last subscriber reward point history in the ordered set where companyId
+     * = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching subscriber reward point history, or <code>null</code> if
+     *         a matching subscriber reward point history could not be found
+     */
+    public static SubscriberRewardPointHistory fetchByCompanyId_Last(long companyId,
+            OrderByComparator<SubscriberRewardPointHistory> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the subscriber reward point histories before and after the current
+     * subscriber reward point history in the ordered set where companyId = &#63;.
+     *
+     * @param rewardPointHistoryIndex the primary key of the current subscriber reward
+     *            point history
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next subscriber reward point history
+     * @throws NoSuchSubscriberRewardPointHistoryException if a subscriber reward point
+     *             history with the primary key could not be found
+     */
+    public static SubscriberRewardPointHistory[] findByCompanyId_PrevAndNext(long rewardPointHistoryIndex, long companyId,
+            OrderByComparator<SubscriberRewardPointHistory> orderByComparator)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberRewardPointHistoryException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(rewardPointHistoryIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the subscriber reward point histories where companyId = &#63; from the
+     * database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of subscriber reward point histories where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching subscriber reward point histories
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
     }
 
 

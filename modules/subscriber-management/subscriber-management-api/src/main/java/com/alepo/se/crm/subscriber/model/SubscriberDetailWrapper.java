@@ -41,6 +41,7 @@ public class SubscriberDetailWrapper extends BaseModelWrapper<SubscriberDetail> 
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("userIndex", getUserIndex());
         attributes.put("firstName", getFirstName());
         attributes.put("middleName", getMiddleName());
@@ -149,6 +150,11 @@ public class SubscriberDetailWrapper extends BaseModelWrapper<SubscriberDetail> 
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long userIndex = (Long) attributes.get("userIndex");
         if (userIndex != null)
         {
@@ -800,6 +806,18 @@ public class SubscriberDetailWrapper extends BaseModelWrapper<SubscriberDetail> 
     public String getCompany()
     {
         return model.getCompany();
+    }
+
+
+    /**
+     * Returns the company ID of this subscriber detail.
+     *
+     * @return the company ID of this subscriber detail
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -2257,6 +2275,18 @@ public class SubscriberDetailWrapper extends BaseModelWrapper<SubscriberDetail> 
     public void setCompany(String company)
     {
         model.setCompany(company);
+    }
+
+
+    /**
+     * Sets the company ID of this subscriber detail.
+     *
+     * @param companyId the company ID of this subscriber detail
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -72,12 +73,13 @@ public class BillingAllowancePromotionModelImpl extends BaseModelImpl<BillingAll
      * <code>BillingAllowancePromotion</code> interface instead.
      */
     public static final String TABLE_NAME = "BillingAllowancePromotion";
-    public static final Object[][] TABLE_COLUMNS = {{"PromotionIndex", Types.BIGINT}, {"SubscriberIndex", Types.BIGINT}, {"OfferId", Types.VARCHAR},
-            {"PromotionDate", Types.TIMESTAMP}, {"promotionApplied", Types.BOOLEAN}, {"promotionappliedDate", Types.TIMESTAMP},
-            {"retryCount", Types.INTEGER}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"PromotionIndex", Types.BIGINT}, {"SubscriberIndex", Types.BIGINT},
+            {"OfferId", Types.VARCHAR}, {"PromotionDate", Types.TIMESTAMP}, {"promotionApplied", Types.BOOLEAN},
+            {"promotionappliedDate", Types.TIMESTAMP}, {"retryCount", Types.INTEGER}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("PromotionIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("SubscriberIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("OfferId", Types.VARCHAR);
@@ -86,7 +88,7 @@ public class BillingAllowancePromotionModelImpl extends BaseModelImpl<BillingAll
         TABLE_COLUMNS_MAP.put("promotionappliedDate", Types.TIMESTAMP);
         TABLE_COLUMNS_MAP.put("retryCount", Types.INTEGER);
     }
-    public static final String TABLE_SQL_CREATE = "create table BillingAllowancePromotion (PromotionIndex LONG not null primary key,SubscriberIndex LONG,OfferId VARCHAR(75) null,PromotionDate DATE null,promotionApplied BOOLEAN,promotionappliedDate DATE null,retryCount INTEGER)";
+    public static final String TABLE_SQL_CREATE = "create table BillingAllowancePromotion (companyId LONG,PromotionIndex LONG not null primary key,SubscriberIndex LONG,OfferId VARCHAR(75) null,PromotionDate DATE null,promotionApplied BOOLEAN,promotionappliedDate DATE null,retryCount INTEGER)";
     public static final String TABLE_SQL_DROP = "drop table BillingAllowancePromotion";
     public static final String ORDER_BY_JPQL = " ORDER BY billingAllowancePromotion.promotionIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY BillingAllowancePromotion.PromotionIndex ASC";
@@ -97,7 +99,12 @@ public class BillingAllowancePromotionModelImpl extends BaseModelImpl<BillingAll
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long PROMOTIONINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long PROMOTIONINDEX_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -133,6 +140,7 @@ public class BillingAllowancePromotionModelImpl extends BaseModelImpl<BillingAll
             return null;
         }
         BillingAllowancePromotion model = new BillingAllowancePromotionImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setPromotionIndex(soapModel.getPromotionIndex());
         model.setSubscriberIndex(soapModel.getSubscriberIndex());
         model.setOfferId(soapModel.getOfferId());
@@ -288,6 +296,8 @@ public class BillingAllowancePromotionModelImpl extends BaseModelImpl<BillingAll
     {
         Map<String, Function<BillingAllowancePromotion, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<BillingAllowancePromotion, Object>>();
         Map<String, BiConsumer<BillingAllowancePromotion, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<BillingAllowancePromotion, ?>>();
+        attributeGetterFunctions.put("companyId", BillingAllowancePromotion::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<BillingAllowancePromotion, Long>) BillingAllowancePromotion::setCompanyId);
         attributeGetterFunctions.put("promotionIndex", BillingAllowancePromotion::getPromotionIndex);
         attributeSetterBiConsumers.put("promotionIndex", (BiConsumer<BillingAllowancePromotion, Long>) BillingAllowancePromotion::setPromotionIndex);
         attributeGetterFunctions.put("subscriberIndex", BillingAllowancePromotion::getSubscriberIndex);
@@ -307,6 +317,36 @@ public class BillingAllowancePromotionModelImpl extends BaseModelImpl<BillingAll
         attributeSetterBiConsumers.put("retryCount", (BiConsumer<BillingAllowancePromotion, Integer>) BillingAllowancePromotion::setRetryCount);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -482,7 +522,7 @@ public class BillingAllowancePromotionModelImpl extends BaseModelImpl<BillingAll
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, BillingAllowancePromotion.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), BillingAllowancePromotion.class.getName(), getPrimaryKey());
     }
 
 
@@ -510,6 +550,7 @@ public class BillingAllowancePromotionModelImpl extends BaseModelImpl<BillingAll
     public Object clone()
     {
         BillingAllowancePromotionImpl billingAllowancePromotionImpl = new BillingAllowancePromotionImpl();
+        billingAllowancePromotionImpl.setCompanyId(getCompanyId());
         billingAllowancePromotionImpl.setPromotionIndex(getPromotionIndex());
         billingAllowancePromotionImpl.setSubscriberIndex(getSubscriberIndex());
         billingAllowancePromotionImpl.setOfferId(getOfferId());
@@ -606,6 +647,7 @@ public class BillingAllowancePromotionModelImpl extends BaseModelImpl<BillingAll
     public CacheModel<BillingAllowancePromotion> toCacheModel()
     {
         BillingAllowancePromotionCacheModel billingAllowancePromotionCacheModel = new BillingAllowancePromotionCacheModel();
+        billingAllowancePromotionCacheModel.companyId = getCompanyId();
         billingAllowancePromotionCacheModel.promotionIndex = getPromotionIndex();
         Long subscriberIndex = getSubscriberIndex();
         if (subscriberIndex != null)
@@ -694,6 +736,7 @@ public class BillingAllowancePromotionModelImpl extends BaseModelImpl<BillingAll
         private static final Function<InvocationHandler, BillingAllowancePromotion> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _promotionIndex;
     private Long _subscriberIndex;
     private String _offerId;
@@ -732,6 +775,7 @@ public class BillingAllowancePromotionModelImpl extends BaseModelImpl<BillingAll
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("PromotionIndex", _promotionIndex);
         _columnOriginalValues.put("SubscriberIndex", _subscriberIndex);
         _columnOriginalValues.put("OfferId", _offerId);
@@ -763,13 +807,14 @@ public class BillingAllowancePromotionModelImpl extends BaseModelImpl<BillingAll
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("PromotionIndex", 1L);
-        columnBitmasks.put("SubscriberIndex", 2L);
-        columnBitmasks.put("OfferId", 4L);
-        columnBitmasks.put("PromotionDate", 8L);
-        columnBitmasks.put("promotionApplied", 16L);
-        columnBitmasks.put("promotionappliedDate", 32L);
-        columnBitmasks.put("retryCount", 64L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("PromotionIndex", 2L);
+        columnBitmasks.put("SubscriberIndex", 4L);
+        columnBitmasks.put("OfferId", 8L);
+        columnBitmasks.put("PromotionDate", 16L);
+        columnBitmasks.put("promotionApplied", 32L);
+        columnBitmasks.put("promotionappliedDate", 64L);
+        columnBitmasks.put("retryCount", 128L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

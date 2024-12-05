@@ -44,6 +44,7 @@ public class ServicesTransactionsWrapper extends BaseModelWrapper<ServicesTransa
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("serviceTransactionIndex", getServiceTransactionIndex());
         attributes.put("serviceIndex", getServiceIndex());
         attributes.put("userIndex", getUserIndex());
@@ -111,6 +112,11 @@ public class ServicesTransactionsWrapper extends BaseModelWrapper<ServicesTransa
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long serviceTransactionIndex = (Long) attributes.get("serviceTransactionIndex");
         if (serviceTransactionIndex != null)
         {
@@ -579,6 +585,18 @@ public class ServicesTransactionsWrapper extends BaseModelWrapper<ServicesTransa
     public int getBillingActionCode()
     {
         return model.getBillingActionCode();
+    }
+
+
+    /**
+     * Returns the company ID of this services transactions.
+     *
+     * @return the company ID of this services transactions
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -1368,6 +1386,18 @@ public class ServicesTransactionsWrapper extends BaseModelWrapper<ServicesTransa
     public void setBillingActionCode(int billingActionCode)
     {
         model.setBillingActionCode(billingActionCode);
+    }
+
+
+    /**
+     * Sets the company ID of this services transactions.
+     *
+     * @param companyId the company ID of this services transactions
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

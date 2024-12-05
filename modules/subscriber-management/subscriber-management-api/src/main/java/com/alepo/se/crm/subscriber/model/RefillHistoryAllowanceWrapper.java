@@ -44,6 +44,7 @@ public class RefillHistoryAllowanceWrapper extends BaseModelWrapper<RefillHistor
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("refillhistoryallowanceindex", getRefillhistoryallowanceindex());
         attributes.put("refillhistoryindex", getRefillhistoryindex());
         attributes.put("allowances", getAllowances());
@@ -56,6 +57,11 @@ public class RefillHistoryAllowanceWrapper extends BaseModelWrapper<RefillHistor
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long refillhistoryallowanceindex = (Long) attributes.get("refillhistoryallowanceindex");
         if (refillhistoryallowanceindex != null)
         {
@@ -105,6 +111,18 @@ public class RefillHistoryAllowanceWrapper extends BaseModelWrapper<RefillHistor
     public Long getBanktypeindex()
     {
         return model.getBanktypeindex();
+    }
+
+
+    /**
+     * Returns the company ID of this refill history allowance.
+     *
+     * @return the company ID of this refill history allowance
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -184,6 +202,18 @@ public class RefillHistoryAllowanceWrapper extends BaseModelWrapper<RefillHistor
     public void setBanktypeindex(Long banktypeindex)
     {
         model.setBanktypeindex(banktypeindex);
+    }
+
+
+    /**
+     * Sets the company ID of this refill history allowance.
+     *
+     * @param companyId the company ID of this refill history allowance
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

@@ -13,6 +13,7 @@ package com.alepo.se.crm.subscriber.model;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import java.util.Date;
 
@@ -37,7 +38,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface SMDPRequestLogsModel extends BaseModel<SMDPRequestLogs>
+public interface SMDPRequestLogsModel extends BaseModel<SMDPRequestLogs>, ShardedModel
 {
 
     /*
@@ -61,6 +62,24 @@ public interface SMDPRequestLogsModel extends BaseModel<SMDPRequestLogs>
      * @param primaryKey the primary key of this smdp request logs
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this smdp request logs.
+     *
+     * @return the company ID of this smdp request logs
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this smdp request logs.
+     *
+     * @param companyId the company ID of this smdp request logs
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

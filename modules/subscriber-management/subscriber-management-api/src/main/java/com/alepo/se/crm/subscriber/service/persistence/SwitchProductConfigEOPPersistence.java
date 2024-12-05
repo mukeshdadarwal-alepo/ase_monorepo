@@ -45,568 +45,19 @@ public interface SwitchProductConfigEOPPersistence extends BasePersistence<Switc
      * interface.
      */
     /**
-     * Returns all the switch product config eops where userIndex = &#63;.
+     * Returns all the switch product config eops where userIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param userIndex the user index
+     * @param companyId the company ID
      * @return the matching switch product config eops
      */
-    public java.util.List<SwitchProductConfigEOP> findByUserIndex(long userIndex);
-
-
-    /**
-     * Returns a range of all the switch product config eops where userIndex = &#63;.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from
-     * <code>SwitchProductConfigEOPModelImpl</code>.
-     * </p>
-     *
-     * @param userIndex the user index
-     * @param start the lower bound of the range of switch product config eops
-     * @param end the upper bound of the range of switch product config eops (not
-     *            inclusive)
-     * @return the range of matching switch product config eops
-     */
-    public java.util.List<SwitchProductConfigEOP> findByUserIndex(long userIndex, int start, int end);
-
-
-    /**
-     * Returns an ordered range of all the switch product config eops where userIndex =
-     * &#63;.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from
-     * <code>SwitchProductConfigEOPModelImpl</code>.
-     * </p>
-     *
-     * @param userIndex the user index
-     * @param start the lower bound of the range of switch product config eops
-     * @param end the upper bound of the range of switch product config eops (not
-     *            inclusive)
-     * @param orderByComparator the comparator to order the results by (optionally
-     *            <code>null</code>)
-     * @return the ordered range of matching switch product config eops
-     */
-    public java.util.List<SwitchProductConfigEOP> findByUserIndex(long userIndex, int start, int end,
-            com.liferay.portal.kernel.util.OrderByComparator<SwitchProductConfigEOP> orderByComparator);
-
-
-    /**
-     * Returns an ordered range of all the switch product config eops where userIndex =
-     * &#63;.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from
-     * <code>SwitchProductConfigEOPModelImpl</code>.
-     * </p>
-     *
-     * @param userIndex the user index
-     * @param start the lower bound of the range of switch product config eops
-     * @param end the upper bound of the range of switch product config eops (not
-     *            inclusive)
-     * @param orderByComparator the comparator to order the results by (optionally
-     *            <code>null</code>)
-     * @param useFinderCache whether to use the finder cache
-     * @return the ordered range of matching switch product config eops
-     */
-    public java.util.List<SwitchProductConfigEOP> findByUserIndex(long userIndex, int start, int end,
-            com.liferay.portal.kernel.util.OrderByComparator<SwitchProductConfigEOP> orderByComparator, boolean useFinderCache);
-
-
-    /**
-     * Returns the first switch product config eop in the ordered set where userIndex =
-     * &#63;.
-     *
-     * @param userIndex the user index
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the first matching switch product config eop
-     * @throws NoSuchSwitchProductConfigEOPException if a matching switch product config
-     *             eop could not be found
-     */
-    public SwitchProductConfigEOP findByUserIndex_First(long userIndex,
-            com.liferay.portal.kernel.util.OrderByComparator<SwitchProductConfigEOP> orderByComparator) throws NoSuchSwitchProductConfigEOPException;
-
-
-    /**
-     * Returns the first switch product config eop in the ordered set where userIndex =
-     * &#63;.
-     *
-     * @param userIndex the user index
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the first matching switch product config eop, or <code>null</code> if a
-     *         matching switch product config eop could not be found
-     */
-    public SwitchProductConfigEOP fetchByUserIndex_First(long userIndex,
-            com.liferay.portal.kernel.util.OrderByComparator<SwitchProductConfigEOP> orderByComparator);
-
-
-    /**
-     * Returns the last switch product config eop in the ordered set where userIndex =
-     * &#63;.
-     *
-     * @param userIndex the user index
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the last matching switch product config eop
-     * @throws NoSuchSwitchProductConfigEOPException if a matching switch product config
-     *             eop could not be found
-     */
-    public SwitchProductConfigEOP findByUserIndex_Last(long userIndex,
-            com.liferay.portal.kernel.util.OrderByComparator<SwitchProductConfigEOP> orderByComparator) throws NoSuchSwitchProductConfigEOPException;
-
-
-    /**
-     * Returns the last switch product config eop in the ordered set where userIndex =
-     * &#63;.
-     *
-     * @param userIndex the user index
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the last matching switch product config eop, or <code>null</code> if a
-     *         matching switch product config eop could not be found
-     */
-    public SwitchProductConfigEOP fetchByUserIndex_Last(long userIndex,
-            com.liferay.portal.kernel.util.OrderByComparator<SwitchProductConfigEOP> orderByComparator);
-
-
-    /**
-     * Returns the switch product config eops before and after the current switch product
-     * config eop in the ordered set where userIndex = &#63;.
-     *
-     * @param planChangeRequestIndex the primary key of the current switch product config
-     *            eop
-     * @param userIndex the user index
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the previous, current, and next switch product config eop
-     * @throws NoSuchSwitchProductConfigEOPException if a switch product config eop with
-     *             the primary key could not be found
-     */
-    public SwitchProductConfigEOP[] findByUserIndex_PrevAndNext(long planChangeRequestIndex, long userIndex,
-            com.liferay.portal.kernel.util.OrderByComparator<SwitchProductConfigEOP> orderByComparator) throws NoSuchSwitchProductConfigEOPException;
-
-
-    /**
-     * Removes all the switch product config eops where userIndex = &#63; from the
-     * database.
-     *
-     * @param userIndex the user index
-     */
-    public void removeByUserIndex(long userIndex);
-
-
-    /**
-     * Returns the number of switch product config eops where userIndex = &#63;.
-     *
-     * @param userIndex the user index
-     * @return the number of matching switch product config eops
-     */
-    public int countByUserIndex(long userIndex);
-
-
-    /**
-     * Returns all the switch product config eops where effectiveDate = &#63;.
-     *
-     * @param effectiveDate the effective date
-     * @return the matching switch product config eops
-     */
-    public java.util.List<SwitchProductConfigEOP> findByEffectiveDate(Date effectiveDate);
-
-
-    /**
-     * Returns a range of all the switch product config eops where effectiveDate = &#63;.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from
-     * <code>SwitchProductConfigEOPModelImpl</code>.
-     * </p>
-     *
-     * @param effectiveDate the effective date
-     * @param start the lower bound of the range of switch product config eops
-     * @param end the upper bound of the range of switch product config eops (not
-     *            inclusive)
-     * @return the range of matching switch product config eops
-     */
-    public java.util.List<SwitchProductConfigEOP> findByEffectiveDate(Date effectiveDate, int start, int end);
-
-
-    /**
-     * Returns an ordered range of all the switch product config eops where effectiveDate
-     * = &#63;.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from
-     * <code>SwitchProductConfigEOPModelImpl</code>.
-     * </p>
-     *
-     * @param effectiveDate the effective date
-     * @param start the lower bound of the range of switch product config eops
-     * @param end the upper bound of the range of switch product config eops (not
-     *            inclusive)
-     * @param orderByComparator the comparator to order the results by (optionally
-     *            <code>null</code>)
-     * @return the ordered range of matching switch product config eops
-     */
-    public java.util.List<SwitchProductConfigEOP> findByEffectiveDate(Date effectiveDate, int start, int end,
-            com.liferay.portal.kernel.util.OrderByComparator<SwitchProductConfigEOP> orderByComparator);
-
-
-    /**
-     * Returns an ordered range of all the switch product config eops where effectiveDate
-     * = &#63;.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from
-     * <code>SwitchProductConfigEOPModelImpl</code>.
-     * </p>
-     *
-     * @param effectiveDate the effective date
-     * @param start the lower bound of the range of switch product config eops
-     * @param end the upper bound of the range of switch product config eops (not
-     *            inclusive)
-     * @param orderByComparator the comparator to order the results by (optionally
-     *            <code>null</code>)
-     * @param useFinderCache whether to use the finder cache
-     * @return the ordered range of matching switch product config eops
-     */
-    public java.util.List<SwitchProductConfigEOP> findByEffectiveDate(Date effectiveDate, int start, int end,
-            com.liferay.portal.kernel.util.OrderByComparator<SwitchProductConfigEOP> orderByComparator, boolean useFinderCache);
-
-
-    /**
-     * Returns the first switch product config eop in the ordered set where effectiveDate
-     * = &#63;.
-     *
-     * @param effectiveDate the effective date
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the first matching switch product config eop
-     * @throws NoSuchSwitchProductConfigEOPException if a matching switch product config
-     *             eop could not be found
-     */
-    public SwitchProductConfigEOP findByEffectiveDate_First(Date effectiveDate,
-            com.liferay.portal.kernel.util.OrderByComparator<SwitchProductConfigEOP> orderByComparator) throws NoSuchSwitchProductConfigEOPException;
-
-
-    /**
-     * Returns the first switch product config eop in the ordered set where effectiveDate
-     * = &#63;.
-     *
-     * @param effectiveDate the effective date
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the first matching switch product config eop, or <code>null</code> if a
-     *         matching switch product config eop could not be found
-     */
-    public SwitchProductConfigEOP fetchByEffectiveDate_First(Date effectiveDate,
-            com.liferay.portal.kernel.util.OrderByComparator<SwitchProductConfigEOP> orderByComparator);
-
-
-    /**
-     * Returns the last switch product config eop in the ordered set where effectiveDate =
-     * &#63;.
-     *
-     * @param effectiveDate the effective date
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the last matching switch product config eop
-     * @throws NoSuchSwitchProductConfigEOPException if a matching switch product config
-     *             eop could not be found
-     */
-    public SwitchProductConfigEOP findByEffectiveDate_Last(Date effectiveDate,
-            com.liferay.portal.kernel.util.OrderByComparator<SwitchProductConfigEOP> orderByComparator) throws NoSuchSwitchProductConfigEOPException;
-
-
-    /**
-     * Returns the last switch product config eop in the ordered set where effectiveDate =
-     * &#63;.
-     *
-     * @param effectiveDate the effective date
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the last matching switch product config eop, or <code>null</code> if a
-     *         matching switch product config eop could not be found
-     */
-    public SwitchProductConfigEOP fetchByEffectiveDate_Last(Date effectiveDate,
-            com.liferay.portal.kernel.util.OrderByComparator<SwitchProductConfigEOP> orderByComparator);
-
-
-    /**
-     * Returns the switch product config eops before and after the current switch product
-     * config eop in the ordered set where effectiveDate = &#63;.
-     *
-     * @param planChangeRequestIndex the primary key of the current switch product config
-     *            eop
-     * @param effectiveDate the effective date
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the previous, current, and next switch product config eop
-     * @throws NoSuchSwitchProductConfigEOPException if a switch product config eop with
-     *             the primary key could not be found
-     */
-    public SwitchProductConfigEOP[] findByEffectiveDate_PrevAndNext(long planChangeRequestIndex, Date effectiveDate,
-            com.liferay.portal.kernel.util.OrderByComparator<SwitchProductConfigEOP> orderByComparator) throws NoSuchSwitchProductConfigEOPException;
-
-
-    /**
-     * Removes all the switch product config eops where effectiveDate = &#63; from the
-     * database.
-     *
-     * @param effectiveDate the effective date
-     */
-    public void removeByEffectiveDate(Date effectiveDate);
-
-
-    /**
-     * Returns the number of switch product config eops where effectiveDate = &#63;.
-     *
-     * @param effectiveDate the effective date
-     * @return the number of matching switch product config eops
-     */
-    public int countByEffectiveDate(Date effectiveDate);
-
-
-    /**
-     * Returns all the switch product config eops where planIndex = &#63;.
-     *
-     * @param planIndex the plan index
-     * @return the matching switch product config eops
-     */
-    public java.util.List<SwitchProductConfigEOP> findByPlanIndex(long planIndex);
-
-
-    /**
-     * Returns a range of all the switch product config eops where planIndex = &#63;.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from
-     * <code>SwitchProductConfigEOPModelImpl</code>.
-     * </p>
-     *
-     * @param planIndex the plan index
-     * @param start the lower bound of the range of switch product config eops
-     * @param end the upper bound of the range of switch product config eops (not
-     *            inclusive)
-     * @return the range of matching switch product config eops
-     */
-    public java.util.List<SwitchProductConfigEOP> findByPlanIndex(long planIndex, int start, int end);
-
-
-    /**
-     * Returns an ordered range of all the switch product config eops where planIndex =
-     * &#63;.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from
-     * <code>SwitchProductConfigEOPModelImpl</code>.
-     * </p>
-     *
-     * @param planIndex the plan index
-     * @param start the lower bound of the range of switch product config eops
-     * @param end the upper bound of the range of switch product config eops (not
-     *            inclusive)
-     * @param orderByComparator the comparator to order the results by (optionally
-     *            <code>null</code>)
-     * @return the ordered range of matching switch product config eops
-     */
-    public java.util.List<SwitchProductConfigEOP> findByPlanIndex(long planIndex, int start, int end,
-            com.liferay.portal.kernel.util.OrderByComparator<SwitchProductConfigEOP> orderByComparator);
-
-
-    /**
-     * Returns an ordered range of all the switch product config eops where planIndex =
-     * &#63;.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from
-     * <code>SwitchProductConfigEOPModelImpl</code>.
-     * </p>
-     *
-     * @param planIndex the plan index
-     * @param start the lower bound of the range of switch product config eops
-     * @param end the upper bound of the range of switch product config eops (not
-     *            inclusive)
-     * @param orderByComparator the comparator to order the results by (optionally
-     *            <code>null</code>)
-     * @param useFinderCache whether to use the finder cache
-     * @return the ordered range of matching switch product config eops
-     */
-    public java.util.List<SwitchProductConfigEOP> findByPlanIndex(long planIndex, int start, int end,
-            com.liferay.portal.kernel.util.OrderByComparator<SwitchProductConfigEOP> orderByComparator, boolean useFinderCache);
-
-
-    /**
-     * Returns the first switch product config eop in the ordered set where planIndex =
-     * &#63;.
-     *
-     * @param planIndex the plan index
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the first matching switch product config eop
-     * @throws NoSuchSwitchProductConfigEOPException if a matching switch product config
-     *             eop could not be found
-     */
-    public SwitchProductConfigEOP findByPlanIndex_First(long planIndex,
-            com.liferay.portal.kernel.util.OrderByComparator<SwitchProductConfigEOP> orderByComparator) throws NoSuchSwitchProductConfigEOPException;
-
-
-    /**
-     * Returns the first switch product config eop in the ordered set where planIndex =
-     * &#63;.
-     *
-     * @param planIndex the plan index
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the first matching switch product config eop, or <code>null</code> if a
-     *         matching switch product config eop could not be found
-     */
-    public SwitchProductConfigEOP fetchByPlanIndex_First(long planIndex,
-            com.liferay.portal.kernel.util.OrderByComparator<SwitchProductConfigEOP> orderByComparator);
-
-
-    /**
-     * Returns the last switch product config eop in the ordered set where planIndex =
-     * &#63;.
-     *
-     * @param planIndex the plan index
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the last matching switch product config eop
-     * @throws NoSuchSwitchProductConfigEOPException if a matching switch product config
-     *             eop could not be found
-     */
-    public SwitchProductConfigEOP findByPlanIndex_Last(long planIndex,
-            com.liferay.portal.kernel.util.OrderByComparator<SwitchProductConfigEOP> orderByComparator) throws NoSuchSwitchProductConfigEOPException;
-
-
-    /**
-     * Returns the last switch product config eop in the ordered set where planIndex =
-     * &#63;.
-     *
-     * @param planIndex the plan index
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the last matching switch product config eop, or <code>null</code> if a
-     *         matching switch product config eop could not be found
-     */
-    public SwitchProductConfigEOP fetchByPlanIndex_Last(long planIndex,
-            com.liferay.portal.kernel.util.OrderByComparator<SwitchProductConfigEOP> orderByComparator);
-
-
-    /**
-     * Returns the switch product config eops before and after the current switch product
-     * config eop in the ordered set where planIndex = &#63;.
-     *
-     * @param planChangeRequestIndex the primary key of the current switch product config
-     *            eop
-     * @param planIndex the plan index
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the previous, current, and next switch product config eop
-     * @throws NoSuchSwitchProductConfigEOPException if a switch product config eop with
-     *             the primary key could not be found
-     */
-    public SwitchProductConfigEOP[] findByPlanIndex_PrevAndNext(long planChangeRequestIndex, long planIndex,
-            com.liferay.portal.kernel.util.OrderByComparator<SwitchProductConfigEOP> orderByComparator) throws NoSuchSwitchProductConfigEOPException;
-
-
-    /**
-     * Removes all the switch product config eops where planIndex = &#63; from the
-     * database.
-     *
-     * @param planIndex the plan index
-     */
-    public void removeByPlanIndex(long planIndex);
-
-
-    /**
-     * Returns the number of switch product config eops where planIndex = &#63;.
-     *
-     * @param planIndex the plan index
-     * @return the number of matching switch product config eops
-     */
-    public int countByPlanIndex(long planIndex);
-
-
-    /**
-     * Returns all the switch product config eops where userIndex = &#63; and
-     * operationType = &#63;.
-     *
-     * @param userIndex the user index
-     * @param operationType the operation type
-     * @return the matching switch product config eops
-     */
-    public java.util.List<SwitchProductConfigEOP> findByUserIndexAndOperationType(long userIndex, String operationType);
+    public java.util.List<SwitchProductConfigEOP> findByUserIndex(long userIndex, long companyId);
 
 
     /**
      * Returns a range of all the switch product config eops where userIndex = &#63; and
-     * operationType = &#63;.
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -621,18 +72,18 @@ public interface SwitchProductConfigEOPPersistence extends BasePersistence<Switc
      * </p>
      *
      * @param userIndex the user index
-     * @param operationType the operation type
+     * @param companyId the company ID
      * @param start the lower bound of the range of switch product config eops
      * @param end the upper bound of the range of switch product config eops (not
      *            inclusive)
      * @return the range of matching switch product config eops
      */
-    public java.util.List<SwitchProductConfigEOP> findByUserIndexAndOperationType(long userIndex, String operationType, int start, int end);
+    public java.util.List<SwitchProductConfigEOP> findByUserIndex(long userIndex, long companyId, int start, int end);
 
 
     /**
      * Returns an ordered range of all the switch product config eops where userIndex =
-     * &#63; and operationType = &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -647,7 +98,7 @@ public interface SwitchProductConfigEOPPersistence extends BasePersistence<Switc
      * </p>
      *
      * @param userIndex the user index
-     * @param operationType the operation type
+     * @param companyId the company ID
      * @param start the lower bound of the range of switch product config eops
      * @param end the upper bound of the range of switch product config eops (not
      *            inclusive)
@@ -655,13 +106,13 @@ public interface SwitchProductConfigEOPPersistence extends BasePersistence<Switc
      *            <code>null</code>)
      * @return the ordered range of matching switch product config eops
      */
-    public java.util.List<SwitchProductConfigEOP> findByUserIndexAndOperationType(long userIndex, String operationType, int start, int end,
+    public java.util.List<SwitchProductConfigEOP> findByUserIndex(long userIndex, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<SwitchProductConfigEOP> orderByComparator);
 
 
     /**
      * Returns an ordered range of all the switch product config eops where userIndex =
-     * &#63; and operationType = &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -676,7 +127,7 @@ public interface SwitchProductConfigEOPPersistence extends BasePersistence<Switc
      * </p>
      *
      * @param userIndex the user index
-     * @param operationType the operation type
+     * @param companyId the company ID
      * @param start the lower bound of the range of switch product config eops
      * @param end the upper bound of the range of switch product config eops (not
      *            inclusive)
@@ -685,80 +136,682 @@ public interface SwitchProductConfigEOPPersistence extends BasePersistence<Switc
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching switch product config eops
      */
-    public java.util.List<SwitchProductConfigEOP> findByUserIndexAndOperationType(long userIndex, String operationType, int start, int end,
+    public java.util.List<SwitchProductConfigEOP> findByUserIndex(long userIndex, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<SwitchProductConfigEOP> orderByComparator, boolean useFinderCache);
 
 
     /**
      * Returns the first switch product config eop in the ordered set where userIndex =
-     * &#63; and operationType = &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
-     * @param operationType the operation type
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching switch product config eop
      * @throws NoSuchSwitchProductConfigEOPException if a matching switch product config
      *             eop could not be found
      */
-    public SwitchProductConfigEOP findByUserIndexAndOperationType_First(long userIndex, String operationType,
+    public SwitchProductConfigEOP findByUserIndex_First(long userIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<SwitchProductConfigEOP> orderByComparator) throws NoSuchSwitchProductConfigEOPException;
 
 
     /**
      * Returns the first switch product config eop in the ordered set where userIndex =
-     * &#63; and operationType = &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
-     * @param operationType the operation type
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching switch product config eop, or <code>null</code> if a
      *         matching switch product config eop could not be found
      */
-    public SwitchProductConfigEOP fetchByUserIndexAndOperationType_First(long userIndex, String operationType,
+    public SwitchProductConfigEOP fetchByUserIndex_First(long userIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<SwitchProductConfigEOP> orderByComparator);
 
 
     /**
      * Returns the last switch product config eop in the ordered set where userIndex =
-     * &#63; and operationType = &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
-     * @param operationType the operation type
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching switch product config eop
      * @throws NoSuchSwitchProductConfigEOPException if a matching switch product config
      *             eop could not be found
      */
-    public SwitchProductConfigEOP findByUserIndexAndOperationType_Last(long userIndex, String operationType,
+    public SwitchProductConfigEOP findByUserIndex_Last(long userIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<SwitchProductConfigEOP> orderByComparator) throws NoSuchSwitchProductConfigEOPException;
 
 
     /**
      * Returns the last switch product config eop in the ordered set where userIndex =
-     * &#63; and operationType = &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
-     * @param operationType the operation type
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching switch product config eop, or <code>null</code> if a
      *         matching switch product config eop could not be found
      */
-    public SwitchProductConfigEOP fetchByUserIndexAndOperationType_Last(long userIndex, String operationType,
+    public SwitchProductConfigEOP fetchByUserIndex_Last(long userIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<SwitchProductConfigEOP> orderByComparator);
 
 
     /**
      * Returns the switch product config eops before and after the current switch product
-     * config eop in the ordered set where userIndex = &#63; and operationType = &#63;.
+     * config eop in the ordered set where userIndex = &#63; and companyId = &#63;.
+     *
+     * @param planChangeRequestIndex the primary key of the current switch product config
+     *            eop
+     * @param userIndex the user index
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next switch product config eop
+     * @throws NoSuchSwitchProductConfigEOPException if a switch product config eop with
+     *             the primary key could not be found
+     */
+    public SwitchProductConfigEOP[] findByUserIndex_PrevAndNext(long planChangeRequestIndex, long userIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<SwitchProductConfigEOP> orderByComparator) throws NoSuchSwitchProductConfigEOPException;
+
+
+    /**
+     * Removes all the switch product config eops where userIndex = &#63; and companyId =
+     * &#63; from the database.
+     *
+     * @param userIndex the user index
+     * @param companyId the company ID
+     */
+    public void removeByUserIndex(long userIndex, long companyId);
+
+
+    /**
+     * Returns the number of switch product config eops where userIndex = &#63; and
+     * companyId = &#63;.
+     *
+     * @param userIndex the user index
+     * @param companyId the company ID
+     * @return the number of matching switch product config eops
+     */
+    public int countByUserIndex(long userIndex, long companyId);
+
+
+    /**
+     * Returns all the switch product config eops where effectiveDate = &#63; and
+     * companyId = &#63;.
+     *
+     * @param effectiveDate the effective date
+     * @param companyId the company ID
+     * @return the matching switch product config eops
+     */
+    public java.util.List<SwitchProductConfigEOP> findByEffectiveDate(Date effectiveDate, long companyId);
+
+
+    /**
+     * Returns a range of all the switch product config eops where effectiveDate = &#63;
+     * and companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>SwitchProductConfigEOPModelImpl</code>.
+     * </p>
+     *
+     * @param effectiveDate the effective date
+     * @param companyId the company ID
+     * @param start the lower bound of the range of switch product config eops
+     * @param end the upper bound of the range of switch product config eops (not
+     *            inclusive)
+     * @return the range of matching switch product config eops
+     */
+    public java.util.List<SwitchProductConfigEOP> findByEffectiveDate(Date effectiveDate, long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the switch product config eops where effectiveDate
+     * = &#63; and companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>SwitchProductConfigEOPModelImpl</code>.
+     * </p>
+     *
+     * @param effectiveDate the effective date
+     * @param companyId the company ID
+     * @param start the lower bound of the range of switch product config eops
+     * @param end the upper bound of the range of switch product config eops (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching switch product config eops
+     */
+    public java.util.List<SwitchProductConfigEOP> findByEffectiveDate(Date effectiveDate, long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<SwitchProductConfigEOP> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the switch product config eops where effectiveDate
+     * = &#63; and companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>SwitchProductConfigEOPModelImpl</code>.
+     * </p>
+     *
+     * @param effectiveDate the effective date
+     * @param companyId the company ID
+     * @param start the lower bound of the range of switch product config eops
+     * @param end the upper bound of the range of switch product config eops (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching switch product config eops
+     */
+    public java.util.List<SwitchProductConfigEOP> findByEffectiveDate(Date effectiveDate, long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<SwitchProductConfigEOP> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first switch product config eop in the ordered set where effectiveDate
+     * = &#63; and companyId = &#63;.
+     *
+     * @param effectiveDate the effective date
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching switch product config eop
+     * @throws NoSuchSwitchProductConfigEOPException if a matching switch product config
+     *             eop could not be found
+     */
+    public SwitchProductConfigEOP findByEffectiveDate_First(Date effectiveDate, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<SwitchProductConfigEOP> orderByComparator) throws NoSuchSwitchProductConfigEOPException;
+
+
+    /**
+     * Returns the first switch product config eop in the ordered set where effectiveDate
+     * = &#63; and companyId = &#63;.
+     *
+     * @param effectiveDate the effective date
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching switch product config eop, or <code>null</code> if a
+     *         matching switch product config eop could not be found
+     */
+    public SwitchProductConfigEOP fetchByEffectiveDate_First(Date effectiveDate, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<SwitchProductConfigEOP> orderByComparator);
+
+
+    /**
+     * Returns the last switch product config eop in the ordered set where effectiveDate =
+     * &#63; and companyId = &#63;.
+     *
+     * @param effectiveDate the effective date
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching switch product config eop
+     * @throws NoSuchSwitchProductConfigEOPException if a matching switch product config
+     *             eop could not be found
+     */
+    public SwitchProductConfigEOP findByEffectiveDate_Last(Date effectiveDate, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<SwitchProductConfigEOP> orderByComparator) throws NoSuchSwitchProductConfigEOPException;
+
+
+    /**
+     * Returns the last switch product config eop in the ordered set where effectiveDate =
+     * &#63; and companyId = &#63;.
+     *
+     * @param effectiveDate the effective date
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching switch product config eop, or <code>null</code> if a
+     *         matching switch product config eop could not be found
+     */
+    public SwitchProductConfigEOP fetchByEffectiveDate_Last(Date effectiveDate, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<SwitchProductConfigEOP> orderByComparator);
+
+
+    /**
+     * Returns the switch product config eops before and after the current switch product
+     * config eop in the ordered set where effectiveDate = &#63; and companyId = &#63;.
+     *
+     * @param planChangeRequestIndex the primary key of the current switch product config
+     *            eop
+     * @param effectiveDate the effective date
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next switch product config eop
+     * @throws NoSuchSwitchProductConfigEOPException if a switch product config eop with
+     *             the primary key could not be found
+     */
+    public SwitchProductConfigEOP[] findByEffectiveDate_PrevAndNext(long planChangeRequestIndex, Date effectiveDate, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<SwitchProductConfigEOP> orderByComparator) throws NoSuchSwitchProductConfigEOPException;
+
+
+    /**
+     * Removes all the switch product config eops where effectiveDate = &#63; and
+     * companyId = &#63; from the database.
+     *
+     * @param effectiveDate the effective date
+     * @param companyId the company ID
+     */
+    public void removeByEffectiveDate(Date effectiveDate, long companyId);
+
+
+    /**
+     * Returns the number of switch product config eops where effectiveDate = &#63; and
+     * companyId = &#63;.
+     *
+     * @param effectiveDate the effective date
+     * @param companyId the company ID
+     * @return the number of matching switch product config eops
+     */
+    public int countByEffectiveDate(Date effectiveDate, long companyId);
+
+
+    /**
+     * Returns all the switch product config eops where planIndex = &#63; and companyId =
+     * &#63;.
+     *
+     * @param planIndex the plan index
+     * @param companyId the company ID
+     * @return the matching switch product config eops
+     */
+    public java.util.List<SwitchProductConfigEOP> findByPlanIndex(long planIndex, long companyId);
+
+
+    /**
+     * Returns a range of all the switch product config eops where planIndex = &#63; and
+     * companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>SwitchProductConfigEOPModelImpl</code>.
+     * </p>
+     *
+     * @param planIndex the plan index
+     * @param companyId the company ID
+     * @param start the lower bound of the range of switch product config eops
+     * @param end the upper bound of the range of switch product config eops (not
+     *            inclusive)
+     * @return the range of matching switch product config eops
+     */
+    public java.util.List<SwitchProductConfigEOP> findByPlanIndex(long planIndex, long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the switch product config eops where planIndex =
+     * &#63; and companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>SwitchProductConfigEOPModelImpl</code>.
+     * </p>
+     *
+     * @param planIndex the plan index
+     * @param companyId the company ID
+     * @param start the lower bound of the range of switch product config eops
+     * @param end the upper bound of the range of switch product config eops (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching switch product config eops
+     */
+    public java.util.List<SwitchProductConfigEOP> findByPlanIndex(long planIndex, long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<SwitchProductConfigEOP> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the switch product config eops where planIndex =
+     * &#63; and companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>SwitchProductConfigEOPModelImpl</code>.
+     * </p>
+     *
+     * @param planIndex the plan index
+     * @param companyId the company ID
+     * @param start the lower bound of the range of switch product config eops
+     * @param end the upper bound of the range of switch product config eops (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching switch product config eops
+     */
+    public java.util.List<SwitchProductConfigEOP> findByPlanIndex(long planIndex, long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<SwitchProductConfigEOP> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first switch product config eop in the ordered set where planIndex =
+     * &#63; and companyId = &#63;.
+     *
+     * @param planIndex the plan index
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching switch product config eop
+     * @throws NoSuchSwitchProductConfigEOPException if a matching switch product config
+     *             eop could not be found
+     */
+    public SwitchProductConfigEOP findByPlanIndex_First(long planIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<SwitchProductConfigEOP> orderByComparator) throws NoSuchSwitchProductConfigEOPException;
+
+
+    /**
+     * Returns the first switch product config eop in the ordered set where planIndex =
+     * &#63; and companyId = &#63;.
+     *
+     * @param planIndex the plan index
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching switch product config eop, or <code>null</code> if a
+     *         matching switch product config eop could not be found
+     */
+    public SwitchProductConfigEOP fetchByPlanIndex_First(long planIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<SwitchProductConfigEOP> orderByComparator);
+
+
+    /**
+     * Returns the last switch product config eop in the ordered set where planIndex =
+     * &#63; and companyId = &#63;.
+     *
+     * @param planIndex the plan index
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching switch product config eop
+     * @throws NoSuchSwitchProductConfigEOPException if a matching switch product config
+     *             eop could not be found
+     */
+    public SwitchProductConfigEOP findByPlanIndex_Last(long planIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<SwitchProductConfigEOP> orderByComparator) throws NoSuchSwitchProductConfigEOPException;
+
+
+    /**
+     * Returns the last switch product config eop in the ordered set where planIndex =
+     * &#63; and companyId = &#63;.
+     *
+     * @param planIndex the plan index
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching switch product config eop, or <code>null</code> if a
+     *         matching switch product config eop could not be found
+     */
+    public SwitchProductConfigEOP fetchByPlanIndex_Last(long planIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<SwitchProductConfigEOP> orderByComparator);
+
+
+    /**
+     * Returns the switch product config eops before and after the current switch product
+     * config eop in the ordered set where planIndex = &#63; and companyId = &#63;.
+     *
+     * @param planChangeRequestIndex the primary key of the current switch product config
+     *            eop
+     * @param planIndex the plan index
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next switch product config eop
+     * @throws NoSuchSwitchProductConfigEOPException if a switch product config eop with
+     *             the primary key could not be found
+     */
+    public SwitchProductConfigEOP[] findByPlanIndex_PrevAndNext(long planChangeRequestIndex, long planIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<SwitchProductConfigEOP> orderByComparator) throws NoSuchSwitchProductConfigEOPException;
+
+
+    /**
+     * Removes all the switch product config eops where planIndex = &#63; and companyId =
+     * &#63; from the database.
+     *
+     * @param planIndex the plan index
+     * @param companyId the company ID
+     */
+    public void removeByPlanIndex(long planIndex, long companyId);
+
+
+    /**
+     * Returns the number of switch product config eops where planIndex = &#63; and
+     * companyId = &#63;.
+     *
+     * @param planIndex the plan index
+     * @param companyId the company ID
+     * @return the number of matching switch product config eops
+     */
+    public int countByPlanIndex(long planIndex, long companyId);
+
+
+    /**
+     * Returns all the switch product config eops where userIndex = &#63; and
+     * operationType = &#63; and companyId = &#63;.
+     *
+     * @param userIndex the user index
+     * @param operationType the operation type
+     * @param companyId the company ID
+     * @return the matching switch product config eops
+     */
+    public java.util.List<SwitchProductConfigEOP> findByUserIndexAndOperationType(long userIndex, String operationType, long companyId);
+
+
+    /**
+     * Returns a range of all the switch product config eops where userIndex = &#63; and
+     * operationType = &#63; and companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>SwitchProductConfigEOPModelImpl</code>.
+     * </p>
+     *
+     * @param userIndex the user index
+     * @param operationType the operation type
+     * @param companyId the company ID
+     * @param start the lower bound of the range of switch product config eops
+     * @param end the upper bound of the range of switch product config eops (not
+     *            inclusive)
+     * @return the range of matching switch product config eops
+     */
+    public java.util.List<SwitchProductConfigEOP> findByUserIndexAndOperationType(long userIndex, String operationType, long companyId, int start,
+            int end);
+
+
+    /**
+     * Returns an ordered range of all the switch product config eops where userIndex =
+     * &#63; and operationType = &#63; and companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>SwitchProductConfigEOPModelImpl</code>.
+     * </p>
+     *
+     * @param userIndex the user index
+     * @param operationType the operation type
+     * @param companyId the company ID
+     * @param start the lower bound of the range of switch product config eops
+     * @param end the upper bound of the range of switch product config eops (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching switch product config eops
+     */
+    public java.util.List<SwitchProductConfigEOP> findByUserIndexAndOperationType(long userIndex, String operationType, long companyId, int start,
+            int end, com.liferay.portal.kernel.util.OrderByComparator<SwitchProductConfigEOP> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the switch product config eops where userIndex =
+     * &#63; and operationType = &#63; and companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>SwitchProductConfigEOPModelImpl</code>.
+     * </p>
+     *
+     * @param userIndex the user index
+     * @param operationType the operation type
+     * @param companyId the company ID
+     * @param start the lower bound of the range of switch product config eops
+     * @param end the upper bound of the range of switch product config eops (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching switch product config eops
+     */
+    public java.util.List<SwitchProductConfigEOP> findByUserIndexAndOperationType(long userIndex, String operationType, long companyId, int start,
+            int end, com.liferay.portal.kernel.util.OrderByComparator<SwitchProductConfigEOP> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first switch product config eop in the ordered set where userIndex =
+     * &#63; and operationType = &#63; and companyId = &#63;.
+     *
+     * @param userIndex the user index
+     * @param operationType the operation type
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching switch product config eop
+     * @throws NoSuchSwitchProductConfigEOPException if a matching switch product config
+     *             eop could not be found
+     */
+    public SwitchProductConfigEOP findByUserIndexAndOperationType_First(long userIndex, String operationType, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<SwitchProductConfigEOP> orderByComparator) throws NoSuchSwitchProductConfigEOPException;
+
+
+    /**
+     * Returns the first switch product config eop in the ordered set where userIndex =
+     * &#63; and operationType = &#63; and companyId = &#63;.
+     *
+     * @param userIndex the user index
+     * @param operationType the operation type
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching switch product config eop, or <code>null</code> if a
+     *         matching switch product config eop could not be found
+     */
+    public SwitchProductConfigEOP fetchByUserIndexAndOperationType_First(long userIndex, String operationType, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<SwitchProductConfigEOP> orderByComparator);
+
+
+    /**
+     * Returns the last switch product config eop in the ordered set where userIndex =
+     * &#63; and operationType = &#63; and companyId = &#63;.
+     *
+     * @param userIndex the user index
+     * @param operationType the operation type
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching switch product config eop
+     * @throws NoSuchSwitchProductConfigEOPException if a matching switch product config
+     *             eop could not be found
+     */
+    public SwitchProductConfigEOP findByUserIndexAndOperationType_Last(long userIndex, String operationType, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<SwitchProductConfigEOP> orderByComparator) throws NoSuchSwitchProductConfigEOPException;
+
+
+    /**
+     * Returns the last switch product config eop in the ordered set where userIndex =
+     * &#63; and operationType = &#63; and companyId = &#63;.
+     *
+     * @param userIndex the user index
+     * @param operationType the operation type
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching switch product config eop, or <code>null</code> if a
+     *         matching switch product config eop could not be found
+     */
+    public SwitchProductConfigEOP fetchByUserIndexAndOperationType_Last(long userIndex, String operationType, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<SwitchProductConfigEOP> orderByComparator);
+
+
+    /**
+     * Returns the switch product config eops before and after the current switch product
+     * config eop in the ordered set where userIndex = &#63; and operationType = &#63; and
+     * companyId = &#63;.
      *
      * @param planChangeRequestIndex the primary key of the current switch product config
      *            eop
      * @param userIndex the user index
      * @param operationType the operation type
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next switch product config eop
@@ -766,28 +819,214 @@ public interface SwitchProductConfigEOPPersistence extends BasePersistence<Switc
      *             the primary key could not be found
      */
     public SwitchProductConfigEOP[] findByUserIndexAndOperationType_PrevAndNext(long planChangeRequestIndex, long userIndex, String operationType,
-            com.liferay.portal.kernel.util.OrderByComparator<SwitchProductConfigEOP> orderByComparator) throws NoSuchSwitchProductConfigEOPException;
+            long companyId, com.liferay.portal.kernel.util.OrderByComparator<SwitchProductConfigEOP> orderByComparator)
+            throws NoSuchSwitchProductConfigEOPException;
 
 
     /**
      * Removes all the switch product config eops where userIndex = &#63; and
-     * operationType = &#63; from the database.
+     * operationType = &#63; and companyId = &#63; from the database.
      *
      * @param userIndex the user index
      * @param operationType the operation type
+     * @param companyId the company ID
      */
-    public void removeByUserIndexAndOperationType(long userIndex, String operationType);
+    public void removeByUserIndexAndOperationType(long userIndex, String operationType, long companyId);
 
 
     /**
      * Returns the number of switch product config eops where userIndex = &#63; and
-     * operationType = &#63;.
+     * operationType = &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param operationType the operation type
+     * @param companyId the company ID
      * @return the number of matching switch product config eops
      */
-    public int countByUserIndexAndOperationType(long userIndex, String operationType);
+    public int countByUserIndexAndOperationType(long userIndex, String operationType, long companyId);
+
+
+    /**
+     * Returns all the switch product config eops where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching switch product config eops
+     */
+    public java.util.List<SwitchProductConfigEOP> findByCompanyId(long companyId);
+
+
+    /**
+     * Returns a range of all the switch product config eops where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>SwitchProductConfigEOPModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of switch product config eops
+     * @param end the upper bound of the range of switch product config eops (not
+     *            inclusive)
+     * @return the range of matching switch product config eops
+     */
+    public java.util.List<SwitchProductConfigEOP> findByCompanyId(long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the switch product config eops where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>SwitchProductConfigEOPModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of switch product config eops
+     * @param end the upper bound of the range of switch product config eops (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching switch product config eops
+     */
+    public java.util.List<SwitchProductConfigEOP> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<SwitchProductConfigEOP> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the switch product config eops where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>SwitchProductConfigEOPModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of switch product config eops
+     * @param end the upper bound of the range of switch product config eops (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching switch product config eops
+     */
+    public java.util.List<SwitchProductConfigEOP> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<SwitchProductConfigEOP> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first switch product config eop in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching switch product config eop
+     * @throws NoSuchSwitchProductConfigEOPException if a matching switch product config
+     *             eop could not be found
+     */
+    public SwitchProductConfigEOP findByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<SwitchProductConfigEOP> orderByComparator) throws NoSuchSwitchProductConfigEOPException;
+
+
+    /**
+     * Returns the first switch product config eop in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching switch product config eop, or <code>null</code> if a
+     *         matching switch product config eop could not be found
+     */
+    public SwitchProductConfigEOP fetchByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<SwitchProductConfigEOP> orderByComparator);
+
+
+    /**
+     * Returns the last switch product config eop in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching switch product config eop
+     * @throws NoSuchSwitchProductConfigEOPException if a matching switch product config
+     *             eop could not be found
+     */
+    public SwitchProductConfigEOP findByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<SwitchProductConfigEOP> orderByComparator) throws NoSuchSwitchProductConfigEOPException;
+
+
+    /**
+     * Returns the last switch product config eop in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching switch product config eop, or <code>null</code> if a
+     *         matching switch product config eop could not be found
+     */
+    public SwitchProductConfigEOP fetchByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<SwitchProductConfigEOP> orderByComparator);
+
+
+    /**
+     * Returns the switch product config eops before and after the current switch product
+     * config eop in the ordered set where companyId = &#63;.
+     *
+     * @param planChangeRequestIndex the primary key of the current switch product config
+     *            eop
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next switch product config eop
+     * @throws NoSuchSwitchProductConfigEOPException if a switch product config eop with
+     *             the primary key could not be found
+     */
+    public SwitchProductConfigEOP[] findByCompanyId_PrevAndNext(long planChangeRequestIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<SwitchProductConfigEOP> orderByComparator) throws NoSuchSwitchProductConfigEOPException;
+
+
+    /**
+     * Removes all the switch product config eops where companyId = &#63; from the
+     * database.
+     *
+     * @param companyId the company ID
+     */
+    public void removeByCompanyId(long companyId);
+
+
+    /**
+     * Returns the number of switch product config eops where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching switch product config eops
+     */
+    public int countByCompanyId(long companyId);
 
 
     /**

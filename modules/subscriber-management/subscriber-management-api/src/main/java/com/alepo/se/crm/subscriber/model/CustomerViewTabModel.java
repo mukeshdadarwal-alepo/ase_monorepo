@@ -13,6 +13,7 @@ package com.alepo.se.crm.subscriber.model;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import org.osgi.annotation.versioning.ProviderType;
 
@@ -35,7 +36,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface CustomerViewTabModel extends BaseModel<CustomerViewTab>
+public interface CustomerViewTabModel extends BaseModel<CustomerViewTab>, ShardedModel
 {
 
     /*
@@ -59,6 +60,24 @@ public interface CustomerViewTabModel extends BaseModel<CustomerViewTab>
      * @param primaryKey the primary key of this customer view tab
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this customer view tab.
+     *
+     * @return the company ID of this customer view tab
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this customer view tab.
+     *
+     * @param companyId the company ID of this customer view tab
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

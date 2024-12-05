@@ -64,8 +64,10 @@ public class QrCodeHistoryCacheModel implements CacheModel<QrCodeHistory>, Exter
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(23);
-        sb.append("{qrCodeHistoryIndex=");
+        StringBundler sb = new StringBundler(25);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", qrCodeHistoryIndex=");
         sb.append(qrCodeHistoryIndex);
         sb.append(", historyDate=");
         sb.append(historyDate);
@@ -96,6 +98,7 @@ public class QrCodeHistoryCacheModel implements CacheModel<QrCodeHistory>, Exter
     public QrCodeHistory toEntityModel()
     {
         QrCodeHistoryImpl qrCodeHistoryImpl = new QrCodeHistoryImpl();
+        qrCodeHistoryImpl.setCompanyId(companyId);
         qrCodeHistoryImpl.setQrCodeHistoryIndex(qrCodeHistoryIndex);
         if (historyDate == Long.MIN_VALUE)
         {
@@ -157,6 +160,7 @@ public class QrCodeHistoryCacheModel implements CacheModel<QrCodeHistory>, Exter
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         qrCodeHistoryIndex = objectInput.readLong();
         historyDate = objectInput.readLong();
         qrCodeIndex = objectInput.readLong();
@@ -174,6 +178,7 @@ public class QrCodeHistoryCacheModel implements CacheModel<QrCodeHistory>, Exter
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(qrCodeHistoryIndex);
         objectOutput.writeLong(historyDate);
         objectOutput.writeLong(qrCodeIndex);
@@ -201,6 +206,7 @@ public class QrCodeHistoryCacheModel implements CacheModel<QrCodeHistory>, Exter
         objectOutput.writeLong(entityIndex);
     }
 
+    public long companyId;
     public long qrCodeHistoryIndex;
     public long historyDate;
     public long qrCodeIndex;

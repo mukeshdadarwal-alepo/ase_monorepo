@@ -64,8 +64,10 @@ public class CreditLineStatementCacheModel implements CacheModel<CreditLineState
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(27);
-        sb.append("{statementIndex=");
+        StringBundler sb = new StringBundler(29);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", statementIndex=");
         sb.append(statementIndex);
         sb.append(", bankInstanceIndex=");
         sb.append(bankInstanceIndex);
@@ -100,6 +102,7 @@ public class CreditLineStatementCacheModel implements CacheModel<CreditLineState
     public CreditLineStatement toEntityModel()
     {
         CreditLineStatementImpl creditLineStatementImpl = new CreditLineStatementImpl();
+        creditLineStatementImpl.setCompanyId(companyId);
         creditLineStatementImpl.setStatementIndex(statementIndex);
         creditLineStatementImpl.setBankInstanceIndex(bankInstanceIndex);
         creditLineStatementImpl.setSubscriberIndex(subscriberIndex);
@@ -156,6 +159,7 @@ public class CreditLineStatementCacheModel implements CacheModel<CreditLineState
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         statementIndex = objectInput.readLong();
         bankInstanceIndex = objectInput.readLong();
         subscriberIndex = objectInput.readLong();
@@ -175,6 +179,7 @@ public class CreditLineStatementCacheModel implements CacheModel<CreditLineState
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(statementIndex);
         objectOutput.writeLong(bankInstanceIndex);
         objectOutput.writeLong(subscriberIndex);
@@ -211,6 +216,7 @@ public class CreditLineStatementCacheModel implements CacheModel<CreditLineState
         objectOutput.writeDouble(chargeToRecover);
     }
 
+    public long companyId;
     public long statementIndex;
     public long bankInstanceIndex;
     public long subscriberIndex;

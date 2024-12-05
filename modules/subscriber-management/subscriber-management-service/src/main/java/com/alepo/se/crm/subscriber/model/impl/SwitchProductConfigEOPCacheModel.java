@@ -64,8 +64,10 @@ public class SwitchProductConfigEOPCacheModel implements CacheModel<SwitchProduc
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(13);
-        sb.append("{planChangeRequestIndex=");
+        StringBundler sb = new StringBundler(15);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", planChangeRequestIndex=");
         sb.append(planChangeRequestIndex);
         sb.append(", userIndex=");
         sb.append(userIndex);
@@ -86,6 +88,7 @@ public class SwitchProductConfigEOPCacheModel implements CacheModel<SwitchProduc
     public SwitchProductConfigEOP toEntityModel()
     {
         SwitchProductConfigEOPImpl switchProductConfigEOPImpl = new SwitchProductConfigEOPImpl();
+        switchProductConfigEOPImpl.setCompanyId(companyId);
         switchProductConfigEOPImpl.setPlanChangeRequestIndex(planChangeRequestIndex);
         switchProductConfigEOPImpl.setUserIndex(userIndex);
         switchProductConfigEOPImpl.setPlanIndex(planIndex);
@@ -121,6 +124,7 @@ public class SwitchProductConfigEOPCacheModel implements CacheModel<SwitchProduc
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         planChangeRequestIndex = objectInput.readLong();
         userIndex = objectInput.readLong();
         planIndex = objectInput.readLong();
@@ -133,6 +137,7 @@ public class SwitchProductConfigEOPCacheModel implements CacheModel<SwitchProduc
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(planChangeRequestIndex);
         objectOutput.writeLong(userIndex);
         objectOutput.writeLong(planIndex);
@@ -148,6 +153,7 @@ public class SwitchProductConfigEOPCacheModel implements CacheModel<SwitchProduc
         }
     }
 
+    public long companyId;
     public long planChangeRequestIndex;
     public long userIndex;
     public long planIndex;

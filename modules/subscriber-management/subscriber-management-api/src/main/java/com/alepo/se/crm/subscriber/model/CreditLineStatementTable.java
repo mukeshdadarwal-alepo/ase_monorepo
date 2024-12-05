@@ -30,6 +30,7 @@ public class CreditLineStatementTable extends BaseTable<CreditLineStatementTable
 {
 
     public static final CreditLineStatementTable INSTANCE = new CreditLineStatementTable();
+    public final Column<CreditLineStatementTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<CreditLineStatementTable, Long> statementIndex = createColumn("StatementIndex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<CreditLineStatementTable, Long> bankInstanceIndex = createColumn("BankInstanceIndex", Long.class, Types.BIGINT,

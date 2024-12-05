@@ -30,6 +30,7 @@ public class SMDPRequestLogsTable extends BaseTable<SMDPRequestLogsTable>
 {
 
     public static final SMDPRequestLogsTable INSTANCE = new SMDPRequestLogsTable();
+    public final Column<SMDPRequestLogsTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<SMDPRequestLogsTable, Long> smdpRequestLogIndex = createColumn("smdpRequestLogIndex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<SMDPRequestLogsTable, String> subscriberId = createColumn("subscriberid", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);

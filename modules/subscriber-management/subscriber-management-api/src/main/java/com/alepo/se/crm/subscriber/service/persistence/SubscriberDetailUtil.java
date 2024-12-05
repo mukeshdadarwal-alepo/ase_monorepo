@@ -138,138 +138,155 @@ public class SubscriberDetailUtil
 
 
     /**
-     * Returns the subscriber detail where mobile = &#63; or throws a
-     * <code>NoSuchSubscriberDetailException</code> if it could not be found.
+     * Returns the subscriber detail where mobile = &#63; and companyId = &#63; or throws
+     * a <code>NoSuchSubscriberDetailException</code> if it could not be found.
      *
      * @param mobile the mobile
+     * @param companyId the company ID
      * @return the matching subscriber detail
      * @throws NoSuchSubscriberDetailException if a matching subscriber detail could not
      *             be found
      */
-    public static SubscriberDetail findByMobile(String mobile) throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberDetailException
+    public static SubscriberDetail findByMobile(String mobile, long companyId)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberDetailException
     {
-        return getPersistence().findByMobile(mobile);
+        return getPersistence().findByMobile(mobile, companyId);
     }
 
 
     /**
-     * Returns the subscriber detail where mobile = &#63; or returns <code>null</code> if
-     * it could not be found. Uses the finder cache.
+     * Returns the subscriber detail where mobile = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param mobile the mobile
+     * @param companyId the company ID
      * @return the matching subscriber detail, or <code>null</code> if a matching
      *         subscriber detail could not be found
      */
-    public static SubscriberDetail fetchByMobile(String mobile)
+    public static SubscriberDetail fetchByMobile(String mobile, long companyId)
     {
-        return getPersistence().fetchByMobile(mobile);
+        return getPersistence().fetchByMobile(mobile, companyId);
     }
 
 
     /**
-     * Returns the subscriber detail where mobile = &#63; or returns <code>null</code> if
-     * it could not be found, optionally using the finder cache.
+     * Returns the subscriber detail where mobile = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found, optionally using the finder cache.
      *
      * @param mobile the mobile
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching subscriber detail, or <code>null</code> if a matching
      *         subscriber detail could not be found
      */
-    public static SubscriberDetail fetchByMobile(String mobile, boolean useFinderCache)
+    public static SubscriberDetail fetchByMobile(String mobile, long companyId, boolean useFinderCache)
     {
-        return getPersistence().fetchByMobile(mobile, useFinderCache);
+        return getPersistence().fetchByMobile(mobile, companyId, useFinderCache);
     }
 
 
     /**
-     * Removes the subscriber detail where mobile = &#63; from the database.
+     * Removes the subscriber detail where mobile = &#63; and companyId = &#63; from the
+     * database.
      *
      * @param mobile the mobile
+     * @param companyId the company ID
      * @return the subscriber detail that was removed
      */
-    public static SubscriberDetail removeByMobile(String mobile) throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberDetailException
+    public static SubscriberDetail removeByMobile(String mobile, long companyId)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberDetailException
     {
-        return getPersistence().removeByMobile(mobile);
+        return getPersistence().removeByMobile(mobile, companyId);
     }
 
 
     /**
-     * Returns the number of subscriber details where mobile = &#63;.
+     * Returns the number of subscriber details where mobile = &#63; and companyId =
+     * &#63;.
      *
      * @param mobile the mobile
+     * @param companyId the company ID
      * @return the number of matching subscriber details
      */
-    public static int countByMobile(String mobile)
+    public static int countByMobile(String mobile, long companyId)
     {
-        return getPersistence().countByMobile(mobile);
+        return getPersistence().countByMobile(mobile, companyId);
     }
 
 
     /**
-     * Returns the subscriber detail where email = &#63; or throws a
+     * Returns the subscriber detail where email = &#63; and companyId = &#63; or throws a
      * <code>NoSuchSubscriberDetailException</code> if it could not be found.
      *
      * @param email the email
+     * @param companyId the company ID
      * @return the matching subscriber detail
      * @throws NoSuchSubscriberDetailException if a matching subscriber detail could not
      *             be found
      */
-    public static SubscriberDetail findByEmail(String email) throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberDetailException
+    public static SubscriberDetail findByEmail(String email, long companyId)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberDetailException
     {
-        return getPersistence().findByEmail(email);
+        return getPersistence().findByEmail(email, companyId);
     }
 
 
     /**
-     * Returns the subscriber detail where email = &#63; or returns <code>null</code> if
-     * it could not be found. Uses the finder cache.
+     * Returns the subscriber detail where email = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param email the email
+     * @param companyId the company ID
      * @return the matching subscriber detail, or <code>null</code> if a matching
      *         subscriber detail could not be found
      */
-    public static SubscriberDetail fetchByEmail(String email)
+    public static SubscriberDetail fetchByEmail(String email, long companyId)
     {
-        return getPersistence().fetchByEmail(email);
+        return getPersistence().fetchByEmail(email, companyId);
     }
 
 
     /**
-     * Returns the subscriber detail where email = &#63; or returns <code>null</code> if
-     * it could not be found, optionally using the finder cache.
+     * Returns the subscriber detail where email = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found, optionally using the finder cache.
      *
      * @param email the email
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching subscriber detail, or <code>null</code> if a matching
      *         subscriber detail could not be found
      */
-    public static SubscriberDetail fetchByEmail(String email, boolean useFinderCache)
+    public static SubscriberDetail fetchByEmail(String email, long companyId, boolean useFinderCache)
     {
-        return getPersistence().fetchByEmail(email, useFinderCache);
+        return getPersistence().fetchByEmail(email, companyId, useFinderCache);
     }
 
 
     /**
-     * Removes the subscriber detail where email = &#63; from the database.
+     * Removes the subscriber detail where email = &#63; and companyId = &#63; from the
+     * database.
      *
      * @param email the email
+     * @param companyId the company ID
      * @return the subscriber detail that was removed
      */
-    public static SubscriberDetail removeByEmail(String email) throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberDetailException
+    public static SubscriberDetail removeByEmail(String email, long companyId)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberDetailException
     {
-        return getPersistence().removeByEmail(email);
+        return getPersistence().removeByEmail(email, companyId);
     }
 
 
     /**
-     * Returns the number of subscriber details where email = &#63;.
+     * Returns the number of subscriber details where email = &#63; and companyId = &#63;.
      *
      * @param email the email
+     * @param companyId the company ID
      * @return the number of matching subscriber details
      */
-    public static int countByEmail(String email)
+    public static int countByEmail(String email, long companyId)
     {
-        return getPersistence().countByEmail(email);
+        return getPersistence().countByEmail(email, companyId);
     }
 
 
@@ -478,19 +495,22 @@ public class SubscriberDetailUtil
 
 
     /**
-     * Returns all the subscriber details where mbrUserIndex = &#63;.
+     * Returns all the subscriber details where mbrUserIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param mbrUserIndex the mbr user index
+     * @param companyId the company ID
      * @return the matching subscriber details
      */
-    public static List<SubscriberDetail> findByChlidSubscribers(int mbrUserIndex)
+    public static List<SubscriberDetail> findByChlidSubscribers(int mbrUserIndex, long companyId)
     {
-        return getPersistence().findByChlidSubscribers(mbrUserIndex);
+        return getPersistence().findByChlidSubscribers(mbrUserIndex, companyId);
     }
 
 
     /**
-     * Returns a range of all the subscriber details where mbrUserIndex = &#63;.
+     * Returns a range of all the subscriber details where mbrUserIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -504,18 +524,20 @@ public class SubscriberDetailUtil
      * </p>
      *
      * @param mbrUserIndex the mbr user index
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscriber details
      * @param end the upper bound of the range of subscriber details (not inclusive)
      * @return the range of matching subscriber details
      */
-    public static List<SubscriberDetail> findByChlidSubscribers(int mbrUserIndex, int start, int end)
+    public static List<SubscriberDetail> findByChlidSubscribers(int mbrUserIndex, long companyId, int start, int end)
     {
-        return getPersistence().findByChlidSubscribers(mbrUserIndex, start, end);
+        return getPersistence().findByChlidSubscribers(mbrUserIndex, companyId, start, end);
     }
 
 
     /**
-     * Returns an ordered range of all the subscriber details where mbrUserIndex = &#63;.
+     * Returns an ordered range of all the subscriber details where mbrUserIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -529,21 +551,23 @@ public class SubscriberDetailUtil
      * </p>
      *
      * @param mbrUserIndex the mbr user index
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscriber details
      * @param end the upper bound of the range of subscriber details (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching subscriber details
      */
-    public static List<SubscriberDetail> findByChlidSubscribers(int mbrUserIndex, int start, int end,
+    public static List<SubscriberDetail> findByChlidSubscribers(int mbrUserIndex, long companyId, int start, int end,
             OrderByComparator<SubscriberDetail> orderByComparator)
     {
-        return getPersistence().findByChlidSubscribers(mbrUserIndex, start, end, orderByComparator);
+        return getPersistence().findByChlidSubscribers(mbrUserIndex, companyId, start, end, orderByComparator);
     }
 
 
     /**
-     * Returns an ordered range of all the subscriber details where mbrUserIndex = &#63;.
+     * Returns an ordered range of all the subscriber details where mbrUserIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -557,6 +581,7 @@ public class SubscriberDetailUtil
      * </p>
      *
      * @param mbrUserIndex the mbr user index
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscriber details
      * @param end the upper bound of the range of subscriber details (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -564,116 +589,330 @@ public class SubscriberDetailUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching subscriber details
      */
-    public static List<SubscriberDetail> findByChlidSubscribers(int mbrUserIndex, int start, int end,
+    public static List<SubscriberDetail> findByChlidSubscribers(int mbrUserIndex, long companyId, int start, int end,
             OrderByComparator<SubscriberDetail> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findByChlidSubscribers(mbrUserIndex, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findByChlidSubscribers(mbrUserIndex, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
-     * Returns the first subscriber detail in the ordered set where mbrUserIndex = &#63;.
+     * Returns the first subscriber detail in the ordered set where mbrUserIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param mbrUserIndex the mbr user index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching subscriber detail
      * @throws NoSuchSubscriberDetailException if a matching subscriber detail could not
      *             be found
      */
-    public static SubscriberDetail findByChlidSubscribers_First(int mbrUserIndex, OrderByComparator<SubscriberDetail> orderByComparator)
-            throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberDetailException
+    public static SubscriberDetail findByChlidSubscribers_First(int mbrUserIndex, long companyId,
+            OrderByComparator<SubscriberDetail> orderByComparator) throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberDetailException
     {
-        return getPersistence().findByChlidSubscribers_First(mbrUserIndex, orderByComparator);
+        return getPersistence().findByChlidSubscribers_First(mbrUserIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the first subscriber detail in the ordered set where mbrUserIndex = &#63;.
+     * Returns the first subscriber detail in the ordered set where mbrUserIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param mbrUserIndex the mbr user index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching subscriber detail, or <code>null</code> if a matching
      *         subscriber detail could not be found
      */
-    public static SubscriberDetail fetchByChlidSubscribers_First(int mbrUserIndex, OrderByComparator<SubscriberDetail> orderByComparator)
+    public static SubscriberDetail fetchByChlidSubscribers_First(int mbrUserIndex, long companyId,
+            OrderByComparator<SubscriberDetail> orderByComparator)
     {
-        return getPersistence().fetchByChlidSubscribers_First(mbrUserIndex, orderByComparator);
+        return getPersistence().fetchByChlidSubscribers_First(mbrUserIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last subscriber detail in the ordered set where mbrUserIndex = &#63;.
+     * Returns the last subscriber detail in the ordered set where mbrUserIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param mbrUserIndex the mbr user index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching subscriber detail
      * @throws NoSuchSubscriberDetailException if a matching subscriber detail could not
      *             be found
      */
-    public static SubscriberDetail findByChlidSubscribers_Last(int mbrUserIndex, OrderByComparator<SubscriberDetail> orderByComparator)
-            throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberDetailException
+    public static SubscriberDetail findByChlidSubscribers_Last(int mbrUserIndex, long companyId,
+            OrderByComparator<SubscriberDetail> orderByComparator) throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberDetailException
     {
-        return getPersistence().findByChlidSubscribers_Last(mbrUserIndex, orderByComparator);
+        return getPersistence().findByChlidSubscribers_Last(mbrUserIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last subscriber detail in the ordered set where mbrUserIndex = &#63;.
+     * Returns the last subscriber detail in the ordered set where mbrUserIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param mbrUserIndex the mbr user index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching subscriber detail, or <code>null</code> if a matching
      *         subscriber detail could not be found
      */
-    public static SubscriberDetail fetchByChlidSubscribers_Last(int mbrUserIndex, OrderByComparator<SubscriberDetail> orderByComparator)
+    public static SubscriberDetail fetchByChlidSubscribers_Last(int mbrUserIndex, long companyId,
+            OrderByComparator<SubscriberDetail> orderByComparator)
     {
-        return getPersistence().fetchByChlidSubscribers_Last(mbrUserIndex, orderByComparator);
+        return getPersistence().fetchByChlidSubscribers_Last(mbrUserIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the subscriber details before and after the current subscriber detail in
-     * the ordered set where mbrUserIndex = &#63;.
+     * the ordered set where mbrUserIndex = &#63; and companyId = &#63;.
      *
      * @param userIndex the primary key of the current subscriber detail
      * @param mbrUserIndex the mbr user index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next subscriber detail
      * @throws NoSuchSubscriberDetailException if a subscriber detail with the primary key
      *             could not be found
      */
-    public static SubscriberDetail[] findByChlidSubscribers_PrevAndNext(long userIndex, int mbrUserIndex,
+    public static SubscriberDetail[] findByChlidSubscribers_PrevAndNext(long userIndex, int mbrUserIndex, long companyId,
             OrderByComparator<SubscriberDetail> orderByComparator) throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberDetailException
     {
-        return getPersistence().findByChlidSubscribers_PrevAndNext(userIndex, mbrUserIndex, orderByComparator);
+        return getPersistence().findByChlidSubscribers_PrevAndNext(userIndex, mbrUserIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Removes all the subscriber details where mbrUserIndex = &#63; from the database.
+     * Removes all the subscriber details where mbrUserIndex = &#63; and companyId = &#63;
+     * from the database.
      *
      * @param mbrUserIndex the mbr user index
+     * @param companyId the company ID
      */
-    public static void removeByChlidSubscribers(int mbrUserIndex)
+    public static void removeByChlidSubscribers(int mbrUserIndex, long companyId)
     {
-        getPersistence().removeByChlidSubscribers(mbrUserIndex);
+        getPersistence().removeByChlidSubscribers(mbrUserIndex, companyId);
     }
 
 
     /**
-     * Returns the number of subscriber details where mbrUserIndex = &#63;.
+     * Returns the number of subscriber details where mbrUserIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param mbrUserIndex the mbr user index
+     * @param companyId the company ID
      * @return the number of matching subscriber details
      */
-    public static int countByChlidSubscribers(int mbrUserIndex)
+    public static int countByChlidSubscribers(int mbrUserIndex, long companyId)
     {
-        return getPersistence().countByChlidSubscribers(mbrUserIndex);
+        return getPersistence().countByChlidSubscribers(mbrUserIndex, companyId);
+    }
+
+
+    /**
+     * Returns all the subscriber details where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching subscriber details
+     */
+    public static List<SubscriberDetail> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the subscriber details where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SubscriberDetailModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of subscriber details
+     * @param end the upper bound of the range of subscriber details (not inclusive)
+     * @return the range of matching subscriber details
+     */
+    public static List<SubscriberDetail> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the subscriber details where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SubscriberDetailModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of subscriber details
+     * @param end the upper bound of the range of subscriber details (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching subscriber details
+     */
+    public static List<SubscriberDetail> findByCompanyId(long companyId, int start, int end, OrderByComparator<SubscriberDetail> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the subscriber details where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SubscriberDetailModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of subscriber details
+     * @param end the upper bound of the range of subscriber details (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching subscriber details
+     */
+    public static List<SubscriberDetail> findByCompanyId(long companyId, int start, int end, OrderByComparator<SubscriberDetail> orderByComparator,
+            boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first subscriber detail in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching subscriber detail
+     * @throws NoSuchSubscriberDetailException if a matching subscriber detail could not
+     *             be found
+     */
+    public static SubscriberDetail findByCompanyId_First(long companyId, OrderByComparator<SubscriberDetail> orderByComparator)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberDetailException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first subscriber detail in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching subscriber detail, or <code>null</code> if a matching
+     *         subscriber detail could not be found
+     */
+    public static SubscriberDetail fetchByCompanyId_First(long companyId, OrderByComparator<SubscriberDetail> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last subscriber detail in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching subscriber detail
+     * @throws NoSuchSubscriberDetailException if a matching subscriber detail could not
+     *             be found
+     */
+    public static SubscriberDetail findByCompanyId_Last(long companyId, OrderByComparator<SubscriberDetail> orderByComparator)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberDetailException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last subscriber detail in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching subscriber detail, or <code>null</code> if a matching
+     *         subscriber detail could not be found
+     */
+    public static SubscriberDetail fetchByCompanyId_Last(long companyId, OrderByComparator<SubscriberDetail> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the subscriber details before and after the current subscriber detail in
+     * the ordered set where companyId = &#63;.
+     *
+     * @param userIndex the primary key of the current subscriber detail
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next subscriber detail
+     * @throws NoSuchSubscriberDetailException if a subscriber detail with the primary key
+     *             could not be found
+     */
+    public static SubscriberDetail[] findByCompanyId_PrevAndNext(long userIndex, long companyId,
+            OrderByComparator<SubscriberDetail> orderByComparator) throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberDetailException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(userIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the subscriber details where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of subscriber details where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching subscriber details
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
     }
 
 

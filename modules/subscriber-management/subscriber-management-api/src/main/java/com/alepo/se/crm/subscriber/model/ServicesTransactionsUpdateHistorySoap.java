@@ -33,6 +33,7 @@ public class ServicesTransactionsUpdateHistorySoap implements Serializable
     public static ServicesTransactionsUpdateHistorySoap toSoapModel(ServicesTransactionsUpdateHistory model)
     {
         ServicesTransactionsUpdateHistorySoap soapModel = new ServicesTransactionsUpdateHistorySoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setHistoryIndex(model.getHistoryIndex());
         soapModel.setServiceTransactionIndex(model.getServiceTransactionIndex());
         soapModel.setServiceIndex(model.getServiceIndex());
@@ -149,6 +150,18 @@ public class ServicesTransactionsUpdateHistorySoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setHistoryIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -835,6 +848,7 @@ public class ServicesTransactionsUpdateHistorySoap implements Serializable
         _LasthistoryIndex = LasthistoryIndex;
     }
 
+    private long _companyId;
     private long _historyIndex;
     private Long _serviceTransactionIndex;
     private int _serviceIndex;

@@ -43,6 +43,7 @@ public class CustomerPasswordPolicyWrapper extends BaseModelWrapper<CustomerPass
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("policyIndex", getPolicyIndex());
         attributes.put("pattern", getPattern());
         attributes.put("uniquePasswordCount", getUniquePasswordCount());
@@ -62,6 +63,11 @@ public class CustomerPasswordPolicyWrapper extends BaseModelWrapper<CustomerPass
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long policyIndex = (Long) attributes.get("policyIndex");
         if (policyIndex != null)
         {
@@ -122,6 +128,18 @@ public class CustomerPasswordPolicyWrapper extends BaseModelWrapper<CustomerPass
         {
             setNotificationPeriodUnit(notificationPeriodUnit);
         }
+    }
+
+
+    /**
+     * Returns the company ID of this customer password policy.
+     *
+     * @return the company ID of this customer password policy
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -311,6 +329,18 @@ public class CustomerPasswordPolicyWrapper extends BaseModelWrapper<CustomerPass
     public void persist()
     {
         model.persist();
+    }
+
+
+    /**
+     * Sets the company ID of this customer password policy.
+     *
+     * @param companyId the company ID of this customer password policy
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

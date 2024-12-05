@@ -33,6 +33,7 @@ public class SMDPRequestLogsSoap implements Serializable
     public static SMDPRequestLogsSoap toSoapModel(SMDPRequestLogs model)
     {
         SMDPRequestLogsSoap soapModel = new SMDPRequestLogsSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setSmdpRequestLogIndex(model.getSmdpRequestLogIndex());
         soapModel.setSubscriberId(model.getSubscriberId());
         soapModel.setSubscriberIndex(model.getSubscriberIndex());
@@ -103,6 +104,18 @@ public class SMDPRequestLogsSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setSmdpRequestLogIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -237,6 +250,7 @@ public class SMDPRequestLogsSoap implements Serializable
         _retryCount = retryCount;
     }
 
+    private long _companyId;
     private long _smdpRequestLogIndex;
     private String _subscriberId;
     private long _subscriberIndex;

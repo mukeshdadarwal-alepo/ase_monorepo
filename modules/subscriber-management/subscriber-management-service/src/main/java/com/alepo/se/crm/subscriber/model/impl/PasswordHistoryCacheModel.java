@@ -64,8 +64,10 @@ public class PasswordHistoryCacheModel implements CacheModel<PasswordHistory>, E
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(9);
-        sb.append("{passwordHistoryIndex=");
+        StringBundler sb = new StringBundler(11);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", passwordHistoryIndex=");
         sb.append(passwordHistoryIndex);
         sb.append(", subscriberIndex=");
         sb.append(subscriberIndex);
@@ -82,6 +84,7 @@ public class PasswordHistoryCacheModel implements CacheModel<PasswordHistory>, E
     public PasswordHistory toEntityModel()
     {
         PasswordHistoryImpl passwordHistoryImpl = new PasswordHistoryImpl();
+        passwordHistoryImpl.setCompanyId(companyId);
         passwordHistoryImpl.setPasswordHistoryIndex(passwordHistoryIndex);
         passwordHistoryImpl.setSubscriberIndex(subscriberIndex);
         if (password == null)
@@ -108,6 +111,7 @@ public class PasswordHistoryCacheModel implements CacheModel<PasswordHistory>, E
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         passwordHistoryIndex = objectInput.readLong();
         subscriberIndex = objectInput.readLong();
         password = objectInput.readUTF();
@@ -118,6 +122,7 @@ public class PasswordHistoryCacheModel implements CacheModel<PasswordHistory>, E
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(passwordHistoryIndex);
         objectOutput.writeLong(subscriberIndex);
         if (password == null)
@@ -131,6 +136,7 @@ public class PasswordHistoryCacheModel implements CacheModel<PasswordHistory>, E
         objectOutput.writeLong(updatedTimeStamp);
     }
 
+    public long companyId;
     public long passwordHistoryIndex;
     public long subscriberIndex;
     public String password;

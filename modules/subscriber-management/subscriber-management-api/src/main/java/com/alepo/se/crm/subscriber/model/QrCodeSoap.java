@@ -33,6 +33,7 @@ public class QrCodeSoap implements Serializable
     public static QrCodeSoap toSoapModel(QrCode model)
     {
         QrCodeSoap soapModel = new QrCodeSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setQrCodeIndex(model.getQrCodeIndex());
         soapModel.setGenerateDate(model.getGenerateDate());
         soapModel.setExpiryDate(model.getExpiryDate());
@@ -101,6 +102,18 @@ public class QrCodeSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setQrCodeIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -211,6 +224,7 @@ public class QrCodeSoap implements Serializable
         _entityIndex = entityIndex;
     }
 
+    private long _companyId;
     private long _qrCodeIndex;
     private Date _generateDate;
     private Date _expiryDate;

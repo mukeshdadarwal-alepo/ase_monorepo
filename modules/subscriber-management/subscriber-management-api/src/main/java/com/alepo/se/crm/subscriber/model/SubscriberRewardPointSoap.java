@@ -33,6 +33,7 @@ public class SubscriberRewardPointSoap implements Serializable
     public static SubscriberRewardPointSoap toSoapModel(SubscriberRewardPoint model)
     {
         SubscriberRewardPointSoap soapModel = new SubscriberRewardPointSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setRewardPointIndex(model.getRewardPointIndex());
         soapModel.setSubscriberIndex(model.getSubscriberIndex());
         soapModel.setEarnedDate(model.getEarnedDate());
@@ -98,6 +99,18 @@ public class SubscriberRewardPointSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setRewardPointIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -178,6 +191,7 @@ public class SubscriberRewardPointSoap implements Serializable
         _expired = expired;
     }
 
+    private long _companyId;
     private long _rewardPointIndex;
     private long _subscriberIndex;
     private Date _earnedDate;

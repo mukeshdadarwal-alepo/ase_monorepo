@@ -64,8 +64,10 @@ public class PinHistoryCacheModel implements CacheModel<PinHistory>, Externaliza
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(9);
-        sb.append("{pinHistoryIndex=");
+        StringBundler sb = new StringBundler(11);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", pinHistoryIndex=");
         sb.append(pinHistoryIndex);
         sb.append(", subscriberIndex=");
         sb.append(subscriberIndex);
@@ -82,6 +84,7 @@ public class PinHistoryCacheModel implements CacheModel<PinHistory>, Externaliza
     public PinHistory toEntityModel()
     {
         PinHistoryImpl pinHistoryImpl = new PinHistoryImpl();
+        pinHistoryImpl.setCompanyId(companyId);
         pinHistoryImpl.setPinHistoryIndex(pinHistoryIndex);
         pinHistoryImpl.setSubscriberIndex(subscriberIndex);
         if (pin == null)
@@ -108,6 +111,7 @@ public class PinHistoryCacheModel implements CacheModel<PinHistory>, Externaliza
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         pinHistoryIndex = objectInput.readLong();
         subscriberIndex = objectInput.readLong();
         pin = objectInput.readUTF();
@@ -118,6 +122,7 @@ public class PinHistoryCacheModel implements CacheModel<PinHistory>, Externaliza
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(pinHistoryIndex);
         objectOutput.writeLong(subscriberIndex);
         if (pin == null)
@@ -131,6 +136,7 @@ public class PinHistoryCacheModel implements CacheModel<PinHistory>, Externaliza
         objectOutput.writeLong(updatedTimeStamp);
     }
 
+    public long companyId;
     public long pinHistoryIndex;
     public long subscriberIndex;
     public String pin;

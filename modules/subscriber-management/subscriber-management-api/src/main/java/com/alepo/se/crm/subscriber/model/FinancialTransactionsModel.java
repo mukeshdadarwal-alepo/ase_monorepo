@@ -13,6 +13,7 @@ package com.alepo.se.crm.subscriber.model;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import java.util.Date;
 
@@ -37,7 +38,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface FinancialTransactionsModel extends BaseModel<FinancialTransactions>
+public interface FinancialTransactionsModel extends BaseModel<FinancialTransactions>, ShardedModel
 {
 
     /*
@@ -61,6 +62,24 @@ public interface FinancialTransactionsModel extends BaseModel<FinancialTransacti
      * @param primaryKey the primary key of this financial transactions
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this financial transactions.
+     *
+     * @return the company ID of this financial transactions
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this financial transactions.
+     *
+     * @param companyId the company ID of this financial transactions
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

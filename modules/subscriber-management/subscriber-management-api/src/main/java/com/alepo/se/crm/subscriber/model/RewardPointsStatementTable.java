@@ -30,6 +30,7 @@ public class RewardPointsStatementTable extends BaseTable<RewardPointsStatementT
 {
 
     public static final RewardPointsStatementTable INSTANCE = new RewardPointsStatementTable();
+    public final Column<RewardPointsStatementTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<RewardPointsStatementTable, Long> historyIndex = createColumn("historyIndex", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<RewardPointsStatementTable, Long> subscriberIndex = createColumn("subscriberIndex", Long.class, Types.BIGINT,
             Column.FLAG_DEFAULT);

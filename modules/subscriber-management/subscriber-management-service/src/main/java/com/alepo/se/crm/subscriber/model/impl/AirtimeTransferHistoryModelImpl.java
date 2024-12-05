@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -72,18 +73,20 @@ public class AirtimeTransferHistoryModelImpl extends BaseModelImpl<AirtimeTransf
      * interface instead.
      */
     public static final String TABLE_NAME = "airtimeTransferHistory";
-    public static final Object[][] TABLE_COLUMNS = {{"historyIndex", Types.BIGINT}, {"transferFrom", Types.VARCHAR}, {"transferTo", Types.VARCHAR},
-            {"banktypeIndex", Types.BIGINT}, {"balanceTransferred", Types.DOUBLE}, {"transactionDate", Types.TIMESTAMP}, {"remark", Types.VARCHAR},
-            {"comments", Types.VARCHAR}, {"performedBy", Types.VARCHAR}, {"transferfee", Types.DOUBLE}, {"transfertype", Types.INTEGER},
-            {"senderOldBalance", Types.VARCHAR}, {"senderNewBalance", Types.VARCHAR}, {"receiverOldBalance", Types.VARCHAR},
-            {"receiverNewBalance", Types.VARCHAR}, {"CustomField1", Types.VARCHAR}, {"CustomField2", Types.VARCHAR}, {"CustomField3", Types.VARCHAR},
-            {"CustomField4", Types.VARCHAR}, {"CustomField5", Types.VARCHAR}, {"CustomDateField1", Types.TIMESTAMP},
-            {"CustomDateField2", Types.TIMESTAMP}, {"CustomDateField3", Types.TIMESTAMP}, {"CustomDateField4", Types.TIMESTAMP},
-            {"CustomDateField5", Types.TIMESTAMP}, {"CustomNumField1", Types.BIGINT}, {"CustomNumField2", Types.BIGINT},
-            {"CustomNumField3", Types.BIGINT}, {"CustomNumField4", Types.BIGINT}, {"CustomNumField5", Types.BIGINT}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"historyIndex", Types.BIGINT}, {"transferFrom", Types.VARCHAR},
+            {"transferTo", Types.VARCHAR}, {"banktypeIndex", Types.BIGINT}, {"balanceTransferred", Types.DOUBLE},
+            {"transactionDate", Types.TIMESTAMP}, {"remark", Types.VARCHAR}, {"comments", Types.VARCHAR}, {"performedBy", Types.VARCHAR},
+            {"transferfee", Types.DOUBLE}, {"transfertype", Types.INTEGER}, {"senderOldBalance", Types.VARCHAR}, {"senderNewBalance", Types.VARCHAR},
+            {"receiverOldBalance", Types.VARCHAR}, {"receiverNewBalance", Types.VARCHAR}, {"CustomField1", Types.VARCHAR},
+            {"CustomField2", Types.VARCHAR}, {"CustomField3", Types.VARCHAR}, {"CustomField4", Types.VARCHAR}, {"CustomField5", Types.VARCHAR},
+            {"CustomDateField1", Types.TIMESTAMP}, {"CustomDateField2", Types.TIMESTAMP}, {"CustomDateField3", Types.TIMESTAMP},
+            {"CustomDateField4", Types.TIMESTAMP}, {"CustomDateField5", Types.TIMESTAMP}, {"CustomNumField1", Types.BIGINT},
+            {"CustomNumField2", Types.BIGINT}, {"CustomNumField3", Types.BIGINT}, {"CustomNumField4", Types.BIGINT},
+            {"CustomNumField5", Types.BIGINT}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("historyIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("transferFrom", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("transferTo", Types.VARCHAR);
@@ -115,7 +118,7 @@ public class AirtimeTransferHistoryModelImpl extends BaseModelImpl<AirtimeTransf
         TABLE_COLUMNS_MAP.put("CustomNumField4", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("CustomNumField5", Types.BIGINT);
     }
-    public static final String TABLE_SQL_CREATE = "create table airtimeTransferHistory (historyIndex LONG not null primary key,transferFrom VARCHAR(75) null,transferTo VARCHAR(75) null,banktypeIndex LONG,balanceTransferred DOUBLE,transactionDate DATE null,remark VARCHAR(75) null,comments VARCHAR(75) null,performedBy VARCHAR(75) null,transferfee DOUBLE,transfertype INTEGER,senderOldBalance VARCHAR(75) null,senderNewBalance VARCHAR(75) null,receiverOldBalance VARCHAR(75) null,receiverNewBalance VARCHAR(75) null,CustomField1 VARCHAR(75) null,CustomField2 VARCHAR(75) null,CustomField3 VARCHAR(75) null,CustomField4 VARCHAR(75) null,CustomField5 VARCHAR(75) null,CustomDateField1 DATE null,CustomDateField2 DATE null,CustomDateField3 DATE null,CustomDateField4 DATE null,CustomDateField5 DATE null,CustomNumField1 LONG,CustomNumField2 LONG,CustomNumField3 LONG,CustomNumField4 LONG,CustomNumField5 LONG)";
+    public static final String TABLE_SQL_CREATE = "create table airtimeTransferHistory (companyId LONG,historyIndex LONG not null primary key,transferFrom VARCHAR(75) null,transferTo VARCHAR(75) null,banktypeIndex LONG,balanceTransferred DOUBLE,transactionDate DATE null,remark VARCHAR(75) null,comments VARCHAR(75) null,performedBy VARCHAR(75) null,transferfee DOUBLE,transfertype INTEGER,senderOldBalance VARCHAR(75) null,senderNewBalance VARCHAR(75) null,receiverOldBalance VARCHAR(75) null,receiverNewBalance VARCHAR(75) null,CustomField1 VARCHAR(75) null,CustomField2 VARCHAR(75) null,CustomField3 VARCHAR(75) null,CustomField4 VARCHAR(75) null,CustomField5 VARCHAR(75) null,CustomDateField1 DATE null,CustomDateField2 DATE null,CustomDateField3 DATE null,CustomDateField4 DATE null,CustomDateField5 DATE null,CustomNumField1 LONG,CustomNumField2 LONG,CustomNumField3 LONG,CustomNumField4 LONG,CustomNumField5 LONG)";
     public static final String TABLE_SQL_DROP = "drop table airtimeTransferHistory";
     public static final String ORDER_BY_JPQL = " ORDER BY airtimeTransferHistory.historyIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY airtimeTransferHistory.historyIndex ASC";
@@ -126,12 +129,17 @@ public class AirtimeTransferHistoryModelImpl extends BaseModelImpl<AirtimeTransf
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long TRANSFERFROM_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long HISTORYINDEX_COLUMN_BITMASK = 2L;
+    public static final long TRANSFERFROM_COLUMN_BITMASK = 2L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long HISTORYINDEX_COLUMN_BITMASK = 4L;
 
 
     /**
@@ -167,6 +175,7 @@ public class AirtimeTransferHistoryModelImpl extends BaseModelImpl<AirtimeTransf
             return null;
         }
         AirtimeTransferHistory model = new AirtimeTransferHistoryImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setHistoryIndex(soapModel.getHistoryIndex());
         model.setTransferFrom(soapModel.getTransferFrom());
         model.setTransferTo(soapModel.getTransferTo());
@@ -345,6 +354,8 @@ public class AirtimeTransferHistoryModelImpl extends BaseModelImpl<AirtimeTransf
     {
         Map<String, Function<AirtimeTransferHistory, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<AirtimeTransferHistory, Object>>();
         Map<String, BiConsumer<AirtimeTransferHistory, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<AirtimeTransferHistory, ?>>();
+        attributeGetterFunctions.put("companyId", AirtimeTransferHistory::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<AirtimeTransferHistory, Long>) AirtimeTransferHistory::setCompanyId);
         attributeGetterFunctions.put("historyIndex", AirtimeTransferHistory::getHistoryIndex);
         attributeSetterBiConsumers.put("historyIndex", (BiConsumer<AirtimeTransferHistory, Long>) AirtimeTransferHistory::setHistoryIndex);
         attributeGetterFunctions.put("transferFrom", AirtimeTransferHistory::getTransferFrom);
@@ -410,6 +421,36 @@ public class AirtimeTransferHistoryModelImpl extends BaseModelImpl<AirtimeTransf
         attributeSetterBiConsumers.put("customNumField5", (BiConsumer<AirtimeTransferHistory, Long>) AirtimeTransferHistory::setCustomNumField5);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -1116,7 +1157,7 @@ public class AirtimeTransferHistoryModelImpl extends BaseModelImpl<AirtimeTransf
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, AirtimeTransferHistory.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), AirtimeTransferHistory.class.getName(), getPrimaryKey());
     }
 
 
@@ -1144,6 +1185,7 @@ public class AirtimeTransferHistoryModelImpl extends BaseModelImpl<AirtimeTransf
     public Object clone()
     {
         AirtimeTransferHistoryImpl airtimeTransferHistoryImpl = new AirtimeTransferHistoryImpl();
+        airtimeTransferHistoryImpl.setCompanyId(getCompanyId());
         airtimeTransferHistoryImpl.setHistoryIndex(getHistoryIndex());
         airtimeTransferHistoryImpl.setTransferFrom(getTransferFrom());
         airtimeTransferHistoryImpl.setTransferTo(getTransferTo());
@@ -1263,6 +1305,7 @@ public class AirtimeTransferHistoryModelImpl extends BaseModelImpl<AirtimeTransf
     public CacheModel<AirtimeTransferHistory> toCacheModel()
     {
         AirtimeTransferHistoryCacheModel airtimeTransferHistoryCacheModel = new AirtimeTransferHistoryCacheModel();
+        airtimeTransferHistoryCacheModel.companyId = getCompanyId();
         airtimeTransferHistoryCacheModel.historyIndex = getHistoryIndex();
         airtimeTransferHistoryCacheModel.transferFrom = getTransferFrom();
         String transferFrom = airtimeTransferHistoryCacheModel.transferFrom;
@@ -1467,6 +1510,7 @@ public class AirtimeTransferHistoryModelImpl extends BaseModelImpl<AirtimeTransf
         private static final Function<InvocationHandler, AirtimeTransferHistory> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _historyIndex;
     private String _transferFrom;
     private String _transferTo;
@@ -1528,6 +1572,7 @@ public class AirtimeTransferHistoryModelImpl extends BaseModelImpl<AirtimeTransf
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("historyIndex", _historyIndex);
         _columnOriginalValues.put("transferFrom", _transferFrom);
         _columnOriginalValues.put("transferTo", _transferTo);
@@ -1593,36 +1638,37 @@ public class AirtimeTransferHistoryModelImpl extends BaseModelImpl<AirtimeTransf
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("historyIndex", 1L);
-        columnBitmasks.put("transferFrom", 2L);
-        columnBitmasks.put("transferTo", 4L);
-        columnBitmasks.put("banktypeIndex", 8L);
-        columnBitmasks.put("balanceTransferred", 16L);
-        columnBitmasks.put("transactionDate", 32L);
-        columnBitmasks.put("remark", 64L);
-        columnBitmasks.put("comments", 128L);
-        columnBitmasks.put("performedBy", 256L);
-        columnBitmasks.put("transferfee", 512L);
-        columnBitmasks.put("transfertype", 1024L);
-        columnBitmasks.put("senderOldBalance", 2048L);
-        columnBitmasks.put("senderNewBalance", 4096L);
-        columnBitmasks.put("receiverOldBalance", 8192L);
-        columnBitmasks.put("receiverNewBalance", 16384L);
-        columnBitmasks.put("CustomField1", 32768L);
-        columnBitmasks.put("CustomField2", 65536L);
-        columnBitmasks.put("CustomField3", 131072L);
-        columnBitmasks.put("CustomField4", 262144L);
-        columnBitmasks.put("CustomField5", 524288L);
-        columnBitmasks.put("CustomDateField1", 1048576L);
-        columnBitmasks.put("CustomDateField2", 2097152L);
-        columnBitmasks.put("CustomDateField3", 4194304L);
-        columnBitmasks.put("CustomDateField4", 8388608L);
-        columnBitmasks.put("CustomDateField5", 16777216L);
-        columnBitmasks.put("CustomNumField1", 33554432L);
-        columnBitmasks.put("CustomNumField2", 67108864L);
-        columnBitmasks.put("CustomNumField3", 134217728L);
-        columnBitmasks.put("CustomNumField4", 268435456L);
-        columnBitmasks.put("CustomNumField5", 536870912L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("historyIndex", 2L);
+        columnBitmasks.put("transferFrom", 4L);
+        columnBitmasks.put("transferTo", 8L);
+        columnBitmasks.put("banktypeIndex", 16L);
+        columnBitmasks.put("balanceTransferred", 32L);
+        columnBitmasks.put("transactionDate", 64L);
+        columnBitmasks.put("remark", 128L);
+        columnBitmasks.put("comments", 256L);
+        columnBitmasks.put("performedBy", 512L);
+        columnBitmasks.put("transferfee", 1024L);
+        columnBitmasks.put("transfertype", 2048L);
+        columnBitmasks.put("senderOldBalance", 4096L);
+        columnBitmasks.put("senderNewBalance", 8192L);
+        columnBitmasks.put("receiverOldBalance", 16384L);
+        columnBitmasks.put("receiverNewBalance", 32768L);
+        columnBitmasks.put("CustomField1", 65536L);
+        columnBitmasks.put("CustomField2", 131072L);
+        columnBitmasks.put("CustomField3", 262144L);
+        columnBitmasks.put("CustomField4", 524288L);
+        columnBitmasks.put("CustomField5", 1048576L);
+        columnBitmasks.put("CustomDateField1", 2097152L);
+        columnBitmasks.put("CustomDateField2", 4194304L);
+        columnBitmasks.put("CustomDateField3", 8388608L);
+        columnBitmasks.put("CustomDateField4", 16777216L);
+        columnBitmasks.put("CustomDateField5", 33554432L);
+        columnBitmasks.put("CustomNumField1", 67108864L);
+        columnBitmasks.put("CustomNumField2", 134217728L);
+        columnBitmasks.put("CustomNumField3", 268435456L);
+        columnBitmasks.put("CustomNumField4", 536870912L);
+        columnBitmasks.put("CustomNumField5", 1073741824L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

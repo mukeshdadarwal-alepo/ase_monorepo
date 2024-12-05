@@ -41,6 +41,7 @@ public class SubscriberAccountWrapper extends BaseModelWrapper<SubscriberAccount
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("accountIndex", getAccountIndex());
         attributes.put("subscriberIndex", getSubscriberIndex());
         attributes.put("status", getStatus());
@@ -74,6 +75,11 @@ public class SubscriberAccountWrapper extends BaseModelWrapper<SubscriberAccount
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long accountIndex = (Long) attributes.get("accountIndex");
         if (accountIndex != null)
         {
@@ -306,6 +312,18 @@ public class SubscriberAccountWrapper extends BaseModelWrapper<SubscriberAccount
     public long getCNF5()
     {
         return model.getCNF5();
+    }
+
+
+    /**
+     * Returns the company ID of this subscriber account.
+     *
+     * @return the company ID of this subscriber account
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -769,6 +787,18 @@ public class SubscriberAccountWrapper extends BaseModelWrapper<SubscriberAccount
     public void setCNF5(long CNF5)
     {
         model.setCNF5(CNF5);
+    }
+
+
+    /**
+     * Sets the company ID of this subscriber account.
+     *
+     * @param companyId the company ID of this subscriber account
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

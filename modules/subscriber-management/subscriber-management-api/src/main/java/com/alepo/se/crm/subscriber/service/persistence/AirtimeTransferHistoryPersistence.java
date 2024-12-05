@@ -96,6 +96,188 @@ public interface AirtimeTransferHistoryPersistence extends BasePersistence<Airti
 
 
     /**
+     * Returns all the airtime transfer histories where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching airtime transfer histories
+     */
+    public java.util.List<AirtimeTransferHistory> findByCompanyId(long companyId);
+
+
+    /**
+     * Returns a range of all the airtime transfer histories where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>AirtimeTransferHistoryModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of airtime transfer histories
+     * @param end the upper bound of the range of airtime transfer histories (not
+     *            inclusive)
+     * @return the range of matching airtime transfer histories
+     */
+    public java.util.List<AirtimeTransferHistory> findByCompanyId(long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the airtime transfer histories where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>AirtimeTransferHistoryModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of airtime transfer histories
+     * @param end the upper bound of the range of airtime transfer histories (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching airtime transfer histories
+     */
+    public java.util.List<AirtimeTransferHistory> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<AirtimeTransferHistory> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the airtime transfer histories where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>AirtimeTransferHistoryModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of airtime transfer histories
+     * @param end the upper bound of the range of airtime transfer histories (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching airtime transfer histories
+     */
+    public java.util.List<AirtimeTransferHistory> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<AirtimeTransferHistory> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first airtime transfer history in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching airtime transfer history
+     * @throws NoSuchAirtimeTransferHistoryException if a matching airtime transfer
+     *             history could not be found
+     */
+    public AirtimeTransferHistory findByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<AirtimeTransferHistory> orderByComparator) throws NoSuchAirtimeTransferHistoryException;
+
+
+    /**
+     * Returns the first airtime transfer history in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching airtime transfer history, or <code>null</code> if a
+     *         matching airtime transfer history could not be found
+     */
+    public AirtimeTransferHistory fetchByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<AirtimeTransferHistory> orderByComparator);
+
+
+    /**
+     * Returns the last airtime transfer history in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching airtime transfer history
+     * @throws NoSuchAirtimeTransferHistoryException if a matching airtime transfer
+     *             history could not be found
+     */
+    public AirtimeTransferHistory findByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<AirtimeTransferHistory> orderByComparator) throws NoSuchAirtimeTransferHistoryException;
+
+
+    /**
+     * Returns the last airtime transfer history in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching airtime transfer history, or <code>null</code> if a
+     *         matching airtime transfer history could not be found
+     */
+    public AirtimeTransferHistory fetchByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<AirtimeTransferHistory> orderByComparator);
+
+
+    /**
+     * Returns the airtime transfer histories before and after the current airtime
+     * transfer history in the ordered set where companyId = &#63;.
+     *
+     * @param historyIndex the primary key of the current airtime transfer history
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next airtime transfer history
+     * @throws NoSuchAirtimeTransferHistoryException if a airtime transfer history with
+     *             the primary key could not be found
+     */
+    public AirtimeTransferHistory[] findByCompanyId_PrevAndNext(long historyIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<AirtimeTransferHistory> orderByComparator) throws NoSuchAirtimeTransferHistoryException;
+
+
+    /**
+     * Removes all the airtime transfer histories where companyId = &#63; from the
+     * database.
+     *
+     * @param companyId the company ID
+     */
+    public void removeByCompanyId(long companyId);
+
+
+    /**
+     * Returns the number of airtime transfer histories where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching airtime transfer histories
+     */
+    public int countByCompanyId(long companyId);
+
+
+    /**
      * Caches the airtime transfer history in the entity cache if it is enabled.
      *
      * @param airtimeTransferHistory the airtime transfer history

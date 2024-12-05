@@ -64,8 +64,10 @@ public class RefillHistoryAllowanceCacheModel implements CacheModel<RefillHistor
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(11);
-        sb.append("{refillhistoryallowanceindex=");
+        StringBundler sb = new StringBundler(13);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", refillhistoryallowanceindex=");
         sb.append(refillhistoryallowanceindex);
         sb.append(", refillhistoryindex=");
         sb.append(refillhistoryindex);
@@ -84,6 +86,7 @@ public class RefillHistoryAllowanceCacheModel implements CacheModel<RefillHistor
     public RefillHistoryAllowance toEntityModel()
     {
         RefillHistoryAllowanceImpl refillHistoryAllowanceImpl = new RefillHistoryAllowanceImpl();
+        refillHistoryAllowanceImpl.setCompanyId(companyId);
         refillHistoryAllowanceImpl.setRefillhistoryallowanceindex(refillhistoryallowanceindex);
         refillHistoryAllowanceImpl.setRefillhistoryindex(refillhistoryindex);
         if (allowances == null)
@@ -111,6 +114,7 @@ public class RefillHistoryAllowanceCacheModel implements CacheModel<RefillHistor
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         refillhistoryallowanceindex = objectInput.readLong();
         refillhistoryindex = objectInput.readLong();
         allowances = objectInput.readUTF();
@@ -122,6 +126,7 @@ public class RefillHistoryAllowanceCacheModel implements CacheModel<RefillHistor
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(refillhistoryallowanceindex);
         objectOutput.writeLong(refillhistoryindex);
         if (allowances == null)
@@ -136,6 +141,7 @@ public class RefillHistoryAllowanceCacheModel implements CacheModel<RefillHistor
         objectOutput.writeLong(banktypeindex);
     }
 
+    public long companyId;
     public long refillhistoryallowanceindex;
     public long refillhistoryindex;
     public String allowances;

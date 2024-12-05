@@ -44,6 +44,7 @@ public class FinancialTransactionsWrapper extends BaseModelWrapper<FinancialTran
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("financialTransactionIndex", getFinancialTransactionIndex());
         attributes.put("createDate", getCreateDate());
         attributes.put("subscriberIndex", getSubscriberIndex());
@@ -79,6 +80,11 @@ public class FinancialTransactionsWrapper extends BaseModelWrapper<FinancialTran
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long financialTransactionIndex = (Long) attributes.get("financialTransactionIndex");
         if (financialTransactionIndex != null)
         {
@@ -231,6 +237,18 @@ public class FinancialTransactionsWrapper extends BaseModelWrapper<FinancialTran
     public Double getBalance()
     {
         return model.getBalance();
+    }
+
+
+    /**
+     * Returns the company ID of this financial transactions.
+     *
+     * @return the company ID of this financial transactions
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -586,6 +604,18 @@ public class FinancialTransactionsWrapper extends BaseModelWrapper<FinancialTran
     public void setBalance(Double balance)
     {
         model.setBalance(balance);
+    }
+
+
+    /**
+     * Sets the company ID of this financial transactions.
+     *
+     * @param companyId the company ID of this financial transactions
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

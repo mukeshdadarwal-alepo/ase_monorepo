@@ -208,6 +208,205 @@ public class SubscriberAccountUtil
 
 
     /**
+     * Returns all the subscriber accounts where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching subscriber accounts
+     */
+    public static List<SubscriberAccount> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the subscriber accounts where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SubscriberAccountModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of subscriber accounts
+     * @param end the upper bound of the range of subscriber accounts (not inclusive)
+     * @return the range of matching subscriber accounts
+     */
+    public static List<SubscriberAccount> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the subscriber accounts where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SubscriberAccountModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of subscriber accounts
+     * @param end the upper bound of the range of subscriber accounts (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching subscriber accounts
+     */
+    public static List<SubscriberAccount> findByCompanyId(long companyId, int start, int end, OrderByComparator<SubscriberAccount> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the subscriber accounts where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SubscriberAccountModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of subscriber accounts
+     * @param end the upper bound of the range of subscriber accounts (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching subscriber accounts
+     */
+    public static List<SubscriberAccount> findByCompanyId(long companyId, int start, int end, OrderByComparator<SubscriberAccount> orderByComparator,
+            boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first subscriber account in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching subscriber account
+     * @throws NoSuchSubscriberAccountException if a matching subscriber account could not
+     *             be found
+     */
+    public static SubscriberAccount findByCompanyId_First(long companyId, OrderByComparator<SubscriberAccount> orderByComparator)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberAccountException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first subscriber account in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching subscriber account, or <code>null</code> if a matching
+     *         subscriber account could not be found
+     */
+    public static SubscriberAccount fetchByCompanyId_First(long companyId, OrderByComparator<SubscriberAccount> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last subscriber account in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching subscriber account
+     * @throws NoSuchSubscriberAccountException if a matching subscriber account could not
+     *             be found
+     */
+    public static SubscriberAccount findByCompanyId_Last(long companyId, OrderByComparator<SubscriberAccount> orderByComparator)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberAccountException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last subscriber account in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching subscriber account, or <code>null</code> if a matching
+     *         subscriber account could not be found
+     */
+    public static SubscriberAccount fetchByCompanyId_Last(long companyId, OrderByComparator<SubscriberAccount> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the subscriber accounts before and after the current subscriber account in
+     * the ordered set where companyId = &#63;.
+     *
+     * @param accountIndex the primary key of the current subscriber account
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next subscriber account
+     * @throws NoSuchSubscriberAccountException if a subscriber account with the primary
+     *             key could not be found
+     */
+    public static SubscriberAccount[] findByCompanyId_PrevAndNext(long accountIndex, long companyId,
+            OrderByComparator<SubscriberAccount> orderByComparator) throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberAccountException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(accountIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the subscriber accounts where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of subscriber accounts where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching subscriber accounts
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
+    }
+
+
+    /**
      * Caches the subscriber account in the entity cache if it is enabled.
      *
      * @param subscriberAccount the subscriber account

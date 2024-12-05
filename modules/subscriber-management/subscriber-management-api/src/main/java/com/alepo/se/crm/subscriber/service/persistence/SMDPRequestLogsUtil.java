@@ -138,21 +138,23 @@ public class SMDPRequestLogsUtil
 
 
     /**
-     * Returns all the smdp request logses where subscriberId = &#63; and apiName = &#63;.
+     * Returns all the smdp request logses where subscriberId = &#63; and apiName = &#63;
+     * and companyId = &#63;.
      *
      * @param subscriberId the subscriber ID
      * @param apiName the api name
+     * @param companyId the company ID
      * @return the matching smdp request logses
      */
-    public static List<SMDPRequestLogs> findBySMDPSubscriberLogs(String subscriberId, String apiName)
+    public static List<SMDPRequestLogs> findBySMDPSubscriberLogs(String subscriberId, String apiName, long companyId)
     {
-        return getPersistence().findBySMDPSubscriberLogs(subscriberId, apiName);
+        return getPersistence().findBySMDPSubscriberLogs(subscriberId, apiName, companyId);
     }
 
 
     /**
      * Returns a range of all the smdp request logses where subscriberId = &#63; and
-     * apiName = &#63;.
+     * apiName = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -167,19 +169,20 @@ public class SMDPRequestLogsUtil
      *
      * @param subscriberId the subscriber ID
      * @param apiName the api name
+     * @param companyId the company ID
      * @param start the lower bound of the range of smdp request logses
      * @param end the upper bound of the range of smdp request logses (not inclusive)
      * @return the range of matching smdp request logses
      */
-    public static List<SMDPRequestLogs> findBySMDPSubscriberLogs(String subscriberId, String apiName, int start, int end)
+    public static List<SMDPRequestLogs> findBySMDPSubscriberLogs(String subscriberId, String apiName, long companyId, int start, int end)
     {
-        return getPersistence().findBySMDPSubscriberLogs(subscriberId, apiName, start, end);
+        return getPersistence().findBySMDPSubscriberLogs(subscriberId, apiName, companyId, start, end);
     }
 
 
     /**
      * Returns an ordered range of all the smdp request logses where subscriberId = &#63;
-     * and apiName = &#63;.
+     * and apiName = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -194,22 +197,23 @@ public class SMDPRequestLogsUtil
      *
      * @param subscriberId the subscriber ID
      * @param apiName the api name
+     * @param companyId the company ID
      * @param start the lower bound of the range of smdp request logses
      * @param end the upper bound of the range of smdp request logses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching smdp request logses
      */
-    public static List<SMDPRequestLogs> findBySMDPSubscriberLogs(String subscriberId, String apiName, int start, int end,
+    public static List<SMDPRequestLogs> findBySMDPSubscriberLogs(String subscriberId, String apiName, long companyId, int start, int end,
             OrderByComparator<SMDPRequestLogs> orderByComparator)
     {
-        return getPersistence().findBySMDPSubscriberLogs(subscriberId, apiName, start, end, orderByComparator);
+        return getPersistence().findBySMDPSubscriberLogs(subscriberId, apiName, companyId, start, end, orderByComparator);
     }
 
 
     /**
      * Returns an ordered range of all the smdp request logses where subscriberId = &#63;
-     * and apiName = &#63;.
+     * and apiName = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -224,6 +228,7 @@ public class SMDPRequestLogsUtil
      *
      * @param subscriberId the subscriber ID
      * @param apiName the api name
+     * @param companyId the company ID
      * @param start the lower bound of the range of smdp request logses
      * @param end the upper bound of the range of smdp request logses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -231,94 +236,100 @@ public class SMDPRequestLogsUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching smdp request logses
      */
-    public static List<SMDPRequestLogs> findBySMDPSubscriberLogs(String subscriberId, String apiName, int start, int end,
+    public static List<SMDPRequestLogs> findBySMDPSubscriberLogs(String subscriberId, String apiName, long companyId, int start, int end,
             OrderByComparator<SMDPRequestLogs> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findBySMDPSubscriberLogs(subscriberId, apiName, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findBySMDPSubscriberLogs(subscriberId, apiName, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
      * Returns the first smdp request logs in the ordered set where subscriberId = &#63;
-     * and apiName = &#63;.
+     * and apiName = &#63; and companyId = &#63;.
      *
      * @param subscriberId the subscriber ID
      * @param apiName the api name
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching smdp request logs
      * @throws NoSuchSMDPRequestLogsException if a matching smdp request logs could not be
      *             found
      */
-    public static SMDPRequestLogs findBySMDPSubscriberLogs_First(String subscriberId, String apiName,
+    public static SMDPRequestLogs findBySMDPSubscriberLogs_First(String subscriberId, String apiName, long companyId,
             OrderByComparator<SMDPRequestLogs> orderByComparator) throws com.alepo.se.crm.subscriber.exception.NoSuchSMDPRequestLogsException
     {
-        return getPersistence().findBySMDPSubscriberLogs_First(subscriberId, apiName, orderByComparator);
+        return getPersistence().findBySMDPSubscriberLogs_First(subscriberId, apiName, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the first smdp request logs in the ordered set where subscriberId = &#63;
-     * and apiName = &#63;.
+     * and apiName = &#63; and companyId = &#63;.
      *
      * @param subscriberId the subscriber ID
      * @param apiName the api name
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching smdp request logs, or <code>null</code> if a matching
      *         smdp request logs could not be found
      */
-    public static SMDPRequestLogs fetchBySMDPSubscriberLogs_First(String subscriberId, String apiName,
+    public static SMDPRequestLogs fetchBySMDPSubscriberLogs_First(String subscriberId, String apiName, long companyId,
             OrderByComparator<SMDPRequestLogs> orderByComparator)
     {
-        return getPersistence().fetchBySMDPSubscriberLogs_First(subscriberId, apiName, orderByComparator);
+        return getPersistence().fetchBySMDPSubscriberLogs_First(subscriberId, apiName, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last smdp request logs in the ordered set where subscriberId = &#63;
-     * and apiName = &#63;.
+     * and apiName = &#63; and companyId = &#63;.
      *
      * @param subscriberId the subscriber ID
      * @param apiName the api name
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching smdp request logs
      * @throws NoSuchSMDPRequestLogsException if a matching smdp request logs could not be
      *             found
      */
-    public static SMDPRequestLogs findBySMDPSubscriberLogs_Last(String subscriberId, String apiName,
+    public static SMDPRequestLogs findBySMDPSubscriberLogs_Last(String subscriberId, String apiName, long companyId,
             OrderByComparator<SMDPRequestLogs> orderByComparator) throws com.alepo.se.crm.subscriber.exception.NoSuchSMDPRequestLogsException
     {
-        return getPersistence().findBySMDPSubscriberLogs_Last(subscriberId, apiName, orderByComparator);
+        return getPersistence().findBySMDPSubscriberLogs_Last(subscriberId, apiName, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last smdp request logs in the ordered set where subscriberId = &#63;
-     * and apiName = &#63;.
+     * and apiName = &#63; and companyId = &#63;.
      *
      * @param subscriberId the subscriber ID
      * @param apiName the api name
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching smdp request logs, or <code>null</code> if a matching
      *         smdp request logs could not be found
      */
-    public static SMDPRequestLogs fetchBySMDPSubscriberLogs_Last(String subscriberId, String apiName,
+    public static SMDPRequestLogs fetchBySMDPSubscriberLogs_Last(String subscriberId, String apiName, long companyId,
             OrderByComparator<SMDPRequestLogs> orderByComparator)
     {
-        return getPersistence().fetchBySMDPSubscriberLogs_Last(subscriberId, apiName, orderByComparator);
+        return getPersistence().fetchBySMDPSubscriberLogs_Last(subscriberId, apiName, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the smdp request logses before and after the current smdp request logs in
-     * the ordered set where subscriberId = &#63; and apiName = &#63;.
+     * the ordered set where subscriberId = &#63; and apiName = &#63; and companyId =
+     * &#63;.
      *
      * @param smdpRequestLogIndex the primary key of the current smdp request logs
      * @param subscriberId the subscriber ID
      * @param apiName the api name
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next smdp request logs
@@ -326,123 +337,137 @@ public class SMDPRequestLogsUtil
      *             could not be found
      */
     public static SMDPRequestLogs[] findBySMDPSubscriberLogs_PrevAndNext(long smdpRequestLogIndex, String subscriberId, String apiName,
-            OrderByComparator<SMDPRequestLogs> orderByComparator) throws com.alepo.se.crm.subscriber.exception.NoSuchSMDPRequestLogsException
+            long companyId, OrderByComparator<SMDPRequestLogs> orderByComparator)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchSMDPRequestLogsException
     {
-        return getPersistence().findBySMDPSubscriberLogs_PrevAndNext(smdpRequestLogIndex, subscriberId, apiName, orderByComparator);
+        return getPersistence().findBySMDPSubscriberLogs_PrevAndNext(smdpRequestLogIndex, subscriberId, apiName, companyId, orderByComparator);
     }
 
 
     /**
      * Removes all the smdp request logses where subscriberId = &#63; and apiName = &#63;
-     * from the database.
+     * and companyId = &#63; from the database.
      *
      * @param subscriberId the subscriber ID
      * @param apiName the api name
+     * @param companyId the company ID
      */
-    public static void removeBySMDPSubscriberLogs(String subscriberId, String apiName)
+    public static void removeBySMDPSubscriberLogs(String subscriberId, String apiName, long companyId)
     {
-        getPersistence().removeBySMDPSubscriberLogs(subscriberId, apiName);
+        getPersistence().removeBySMDPSubscriberLogs(subscriberId, apiName, companyId);
     }
 
 
     /**
      * Returns the number of smdp request logses where subscriberId = &#63; and apiName =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param subscriberId the subscriber ID
      * @param apiName the api name
+     * @param companyId the company ID
      * @return the number of matching smdp request logses
      */
-    public static int countBySMDPSubscriberLogs(String subscriberId, String apiName)
+    public static int countBySMDPSubscriberLogs(String subscriberId, String apiName, long companyId)
     {
-        return getPersistence().countBySMDPSubscriberLogs(subscriberId, apiName);
+        return getPersistence().countBySMDPSubscriberLogs(subscriberId, apiName, companyId);
     }
 
 
     /**
-     * Returns the smdp request logs where transactionId = &#63; or throws a
-     * <code>NoSuchSMDPRequestLogsException</code> if it could not be found.
+     * Returns the smdp request logs where transactionId = &#63; and companyId = &#63; or
+     * throws a <code>NoSuchSMDPRequestLogsException</code> if it could not be found.
      *
      * @param transactionId the transaction ID
+     * @param companyId the company ID
      * @return the matching smdp request logs
      * @throws NoSuchSMDPRequestLogsException if a matching smdp request logs could not be
      *             found
      */
-    public static SMDPRequestLogs findBytransactionId(String transactionId)
+    public static SMDPRequestLogs findBytransactionId(String transactionId, long companyId)
             throws com.alepo.se.crm.subscriber.exception.NoSuchSMDPRequestLogsException
     {
-        return getPersistence().findBytransactionId(transactionId);
+        return getPersistence().findBytransactionId(transactionId, companyId);
     }
 
 
     /**
-     * Returns the smdp request logs where transactionId = &#63; or returns
-     * <code>null</code> if it could not be found. Uses the finder cache.
+     * Returns the smdp request logs where transactionId = &#63; and companyId = &#63; or
+     * returns <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param transactionId the transaction ID
+     * @param companyId the company ID
      * @return the matching smdp request logs, or <code>null</code> if a matching smdp
      *         request logs could not be found
      */
-    public static SMDPRequestLogs fetchBytransactionId(String transactionId)
+    public static SMDPRequestLogs fetchBytransactionId(String transactionId, long companyId)
     {
-        return getPersistence().fetchBytransactionId(transactionId);
+        return getPersistence().fetchBytransactionId(transactionId, companyId);
     }
 
 
     /**
-     * Returns the smdp request logs where transactionId = &#63; or returns
-     * <code>null</code> if it could not be found, optionally using the finder cache.
+     * Returns the smdp request logs where transactionId = &#63; and companyId = &#63; or
+     * returns <code>null</code> if it could not be found, optionally using the finder
+     * cache.
      *
      * @param transactionId the transaction ID
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching smdp request logs, or <code>null</code> if a matching smdp
      *         request logs could not be found
      */
-    public static SMDPRequestLogs fetchBytransactionId(String transactionId, boolean useFinderCache)
+    public static SMDPRequestLogs fetchBytransactionId(String transactionId, long companyId, boolean useFinderCache)
     {
-        return getPersistence().fetchBytransactionId(transactionId, useFinderCache);
+        return getPersistence().fetchBytransactionId(transactionId, companyId, useFinderCache);
     }
 
 
     /**
-     * Removes the smdp request logs where transactionId = &#63; from the database.
+     * Removes the smdp request logs where transactionId = &#63; and companyId = &#63;
+     * from the database.
      *
      * @param transactionId the transaction ID
+     * @param companyId the company ID
      * @return the smdp request logs that was removed
      */
-    public static SMDPRequestLogs removeBytransactionId(String transactionId)
+    public static SMDPRequestLogs removeBytransactionId(String transactionId, long companyId)
             throws com.alepo.se.crm.subscriber.exception.NoSuchSMDPRequestLogsException
     {
-        return getPersistence().removeBytransactionId(transactionId);
+        return getPersistence().removeBytransactionId(transactionId, companyId);
     }
 
 
     /**
-     * Returns the number of smdp request logses where transactionId = &#63;.
+     * Returns the number of smdp request logses where transactionId = &#63; and companyId
+     * = &#63;.
      *
      * @param transactionId the transaction ID
+     * @param companyId the company ID
      * @return the number of matching smdp request logses
      */
-    public static int countBytransactionId(String transactionId)
+    public static int countBytransactionId(String transactionId, long companyId)
     {
-        return getPersistence().countBytransactionId(transactionId);
+        return getPersistence().countBytransactionId(transactionId, companyId);
     }
 
 
     /**
-     * Returns all the smdp request logses where subscriberId = &#63;.
+     * Returns all the smdp request logses where subscriberId = &#63; and companyId =
+     * &#63;.
      *
      * @param subscriberId the subscriber ID
+     * @param companyId the company ID
      * @return the matching smdp request logses
      */
-    public static List<SMDPRequestLogs> findBySubscriberId(String subscriberId)
+    public static List<SMDPRequestLogs> findBySubscriberId(String subscriberId, long companyId)
     {
-        return getPersistence().findBySubscriberId(subscriberId);
+        return getPersistence().findBySubscriberId(subscriberId, companyId);
     }
 
 
     /**
-     * Returns a range of all the smdp request logses where subscriberId = &#63;.
+     * Returns a range of all the smdp request logses where subscriberId = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -456,18 +481,20 @@ public class SMDPRequestLogsUtil
      * </p>
      *
      * @param subscriberId the subscriber ID
+     * @param companyId the company ID
      * @param start the lower bound of the range of smdp request logses
      * @param end the upper bound of the range of smdp request logses (not inclusive)
      * @return the range of matching smdp request logses
      */
-    public static List<SMDPRequestLogs> findBySubscriberId(String subscriberId, int start, int end)
+    public static List<SMDPRequestLogs> findBySubscriberId(String subscriberId, long companyId, int start, int end)
     {
-        return getPersistence().findBySubscriberId(subscriberId, start, end);
+        return getPersistence().findBySubscriberId(subscriberId, companyId, start, end);
     }
 
 
     /**
-     * Returns an ordered range of all the smdp request logses where subscriberId = &#63;.
+     * Returns an ordered range of all the smdp request logses where subscriberId = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -481,21 +508,23 @@ public class SMDPRequestLogsUtil
      * </p>
      *
      * @param subscriberId the subscriber ID
+     * @param companyId the company ID
      * @param start the lower bound of the range of smdp request logses
      * @param end the upper bound of the range of smdp request logses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching smdp request logses
      */
-    public static List<SMDPRequestLogs> findBySubscriberId(String subscriberId, int start, int end,
+    public static List<SMDPRequestLogs> findBySubscriberId(String subscriberId, long companyId, int start, int end,
             OrderByComparator<SMDPRequestLogs> orderByComparator)
     {
-        return getPersistence().findBySubscriberId(subscriberId, start, end, orderByComparator);
+        return getPersistence().findBySubscriberId(subscriberId, companyId, start, end, orderByComparator);
     }
 
 
     /**
-     * Returns an ordered range of all the smdp request logses where subscriberId = &#63;.
+     * Returns an ordered range of all the smdp request logses where subscriberId = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -509,6 +538,7 @@ public class SMDPRequestLogsUtil
      * </p>
      *
      * @param subscriberId the subscriber ID
+     * @param companyId the company ID
      * @param start the lower bound of the range of smdp request logses
      * @param end the upper bound of the range of smdp request logses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -516,133 +546,149 @@ public class SMDPRequestLogsUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching smdp request logses
      */
-    public static List<SMDPRequestLogs> findBySubscriberId(String subscriberId, int start, int end,
+    public static List<SMDPRequestLogs> findBySubscriberId(String subscriberId, long companyId, int start, int end,
             OrderByComparator<SMDPRequestLogs> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findBySubscriberId(subscriberId, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findBySubscriberId(subscriberId, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
-     * Returns the first smdp request logs in the ordered set where subscriberId = &#63;.
+     * Returns the first smdp request logs in the ordered set where subscriberId = &#63;
+     * and companyId = &#63;.
      *
      * @param subscriberId the subscriber ID
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching smdp request logs
      * @throws NoSuchSMDPRequestLogsException if a matching smdp request logs could not be
      *             found
      */
-    public static SMDPRequestLogs findBySubscriberId_First(String subscriberId, OrderByComparator<SMDPRequestLogs> orderByComparator)
+    public static SMDPRequestLogs findBySubscriberId_First(String subscriberId, long companyId, OrderByComparator<SMDPRequestLogs> orderByComparator)
             throws com.alepo.se.crm.subscriber.exception.NoSuchSMDPRequestLogsException
     {
-        return getPersistence().findBySubscriberId_First(subscriberId, orderByComparator);
+        return getPersistence().findBySubscriberId_First(subscriberId, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the first smdp request logs in the ordered set where subscriberId = &#63;.
+     * Returns the first smdp request logs in the ordered set where subscriberId = &#63;
+     * and companyId = &#63;.
      *
      * @param subscriberId the subscriber ID
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching smdp request logs, or <code>null</code> if a matching
      *         smdp request logs could not be found
      */
-    public static SMDPRequestLogs fetchBySubscriberId_First(String subscriberId, OrderByComparator<SMDPRequestLogs> orderByComparator)
+    public static SMDPRequestLogs fetchBySubscriberId_First(String subscriberId, long companyId, OrderByComparator<SMDPRequestLogs> orderByComparator)
     {
-        return getPersistence().fetchBySubscriberId_First(subscriberId, orderByComparator);
+        return getPersistence().fetchBySubscriberId_First(subscriberId, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last smdp request logs in the ordered set where subscriberId = &#63;.
+     * Returns the last smdp request logs in the ordered set where subscriberId = &#63;
+     * and companyId = &#63;.
      *
      * @param subscriberId the subscriber ID
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching smdp request logs
      * @throws NoSuchSMDPRequestLogsException if a matching smdp request logs could not be
      *             found
      */
-    public static SMDPRequestLogs findBySubscriberId_Last(String subscriberId, OrderByComparator<SMDPRequestLogs> orderByComparator)
+    public static SMDPRequestLogs findBySubscriberId_Last(String subscriberId, long companyId, OrderByComparator<SMDPRequestLogs> orderByComparator)
             throws com.alepo.se.crm.subscriber.exception.NoSuchSMDPRequestLogsException
     {
-        return getPersistence().findBySubscriberId_Last(subscriberId, orderByComparator);
+        return getPersistence().findBySubscriberId_Last(subscriberId, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last smdp request logs in the ordered set where subscriberId = &#63;.
+     * Returns the last smdp request logs in the ordered set where subscriberId = &#63;
+     * and companyId = &#63;.
      *
      * @param subscriberId the subscriber ID
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching smdp request logs, or <code>null</code> if a matching
      *         smdp request logs could not be found
      */
-    public static SMDPRequestLogs fetchBySubscriberId_Last(String subscriberId, OrderByComparator<SMDPRequestLogs> orderByComparator)
+    public static SMDPRequestLogs fetchBySubscriberId_Last(String subscriberId, long companyId, OrderByComparator<SMDPRequestLogs> orderByComparator)
     {
-        return getPersistence().fetchBySubscriberId_Last(subscriberId, orderByComparator);
+        return getPersistence().fetchBySubscriberId_Last(subscriberId, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the smdp request logses before and after the current smdp request logs in
-     * the ordered set where subscriberId = &#63;.
+     * the ordered set where subscriberId = &#63; and companyId = &#63;.
      *
      * @param smdpRequestLogIndex the primary key of the current smdp request logs
      * @param subscriberId the subscriber ID
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next smdp request logs
      * @throws NoSuchSMDPRequestLogsException if a smdp request logs with the primary key
      *             could not be found
      */
-    public static SMDPRequestLogs[] findBySubscriberId_PrevAndNext(long smdpRequestLogIndex, String subscriberId,
+    public static SMDPRequestLogs[] findBySubscriberId_PrevAndNext(long smdpRequestLogIndex, String subscriberId, long companyId,
             OrderByComparator<SMDPRequestLogs> orderByComparator) throws com.alepo.se.crm.subscriber.exception.NoSuchSMDPRequestLogsException
     {
-        return getPersistence().findBySubscriberId_PrevAndNext(smdpRequestLogIndex, subscriberId, orderByComparator);
+        return getPersistence().findBySubscriberId_PrevAndNext(smdpRequestLogIndex, subscriberId, companyId, orderByComparator);
     }
 
 
     /**
-     * Removes all the smdp request logses where subscriberId = &#63; from the database.
+     * Removes all the smdp request logses where subscriberId = &#63; and companyId =
+     * &#63; from the database.
      *
      * @param subscriberId the subscriber ID
+     * @param companyId the company ID
      */
-    public static void removeBySubscriberId(String subscriberId)
+    public static void removeBySubscriberId(String subscriberId, long companyId)
     {
-        getPersistence().removeBySubscriberId(subscriberId);
+        getPersistence().removeBySubscriberId(subscriberId, companyId);
     }
 
 
     /**
-     * Returns the number of smdp request logses where subscriberId = &#63;.
+     * Returns the number of smdp request logses where subscriberId = &#63; and companyId
+     * = &#63;.
      *
      * @param subscriberId the subscriber ID
+     * @param companyId the company ID
      * @return the number of matching smdp request logses
      */
-    public static int countBySubscriberId(String subscriberId)
+    public static int countBySubscriberId(String subscriberId, long companyId)
     {
-        return getPersistence().countBySubscriberId(subscriberId);
+        return getPersistence().countBySubscriberId(subscriberId, companyId);
     }
 
 
     /**
-     * Returns all the smdp request logses where subscriberIndex = &#63;.
+     * Returns all the smdp request logses where subscriberIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @return the matching smdp request logses
      */
-    public static List<SMDPRequestLogs> findBySubscriberIndex(long subscriberIndex)
+    public static List<SMDPRequestLogs> findBySubscriberIndex(long subscriberIndex, long companyId)
     {
-        return getPersistence().findBySubscriberIndex(subscriberIndex);
+        return getPersistence().findBySubscriberIndex(subscriberIndex, companyId);
     }
 
 
     /**
-     * Returns a range of all the smdp request logses where subscriberIndex = &#63;.
+     * Returns a range of all the smdp request logses where subscriberIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -656,19 +702,20 @@ public class SMDPRequestLogsUtil
      * </p>
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param start the lower bound of the range of smdp request logses
      * @param end the upper bound of the range of smdp request logses (not inclusive)
      * @return the range of matching smdp request logses
      */
-    public static List<SMDPRequestLogs> findBySubscriberIndex(long subscriberIndex, int start, int end)
+    public static List<SMDPRequestLogs> findBySubscriberIndex(long subscriberIndex, long companyId, int start, int end)
     {
-        return getPersistence().findBySubscriberIndex(subscriberIndex, start, end);
+        return getPersistence().findBySubscriberIndex(subscriberIndex, companyId, start, end);
     }
 
 
     /**
      * Returns an ordered range of all the smdp request logses where subscriberIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -682,22 +729,23 @@ public class SMDPRequestLogsUtil
      * </p>
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param start the lower bound of the range of smdp request logses
      * @param end the upper bound of the range of smdp request logses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching smdp request logses
      */
-    public static List<SMDPRequestLogs> findBySubscriberIndex(long subscriberIndex, int start, int end,
+    public static List<SMDPRequestLogs> findBySubscriberIndex(long subscriberIndex, long companyId, int start, int end,
             OrderByComparator<SMDPRequestLogs> orderByComparator)
     {
-        return getPersistence().findBySubscriberIndex(subscriberIndex, start, end, orderByComparator);
+        return getPersistence().findBySubscriberIndex(subscriberIndex, companyId, start, end, orderByComparator);
     }
 
 
     /**
      * Returns an ordered range of all the smdp request logses where subscriberIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -711,6 +759,7 @@ public class SMDPRequestLogsUtil
      * </p>
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param start the lower bound of the range of smdp request logses
      * @param end the upper bound of the range of smdp request logses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -718,121 +767,330 @@ public class SMDPRequestLogsUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching smdp request logses
      */
-    public static List<SMDPRequestLogs> findBySubscriberIndex(long subscriberIndex, int start, int end,
+    public static List<SMDPRequestLogs> findBySubscriberIndex(long subscriberIndex, long companyId, int start, int end,
             OrderByComparator<SMDPRequestLogs> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findBySubscriberIndex(subscriberIndex, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findBySubscriberIndex(subscriberIndex, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
      * Returns the first smdp request logs in the ordered set where subscriberIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching smdp request logs
      * @throws NoSuchSMDPRequestLogsException if a matching smdp request logs could not be
      *             found
      */
-    public static SMDPRequestLogs findBySubscriberIndex_First(long subscriberIndex, OrderByComparator<SMDPRequestLogs> orderByComparator)
-            throws com.alepo.se.crm.subscriber.exception.NoSuchSMDPRequestLogsException
+    public static SMDPRequestLogs findBySubscriberIndex_First(long subscriberIndex, long companyId,
+            OrderByComparator<SMDPRequestLogs> orderByComparator) throws com.alepo.se.crm.subscriber.exception.NoSuchSMDPRequestLogsException
     {
-        return getPersistence().findBySubscriberIndex_First(subscriberIndex, orderByComparator);
+        return getPersistence().findBySubscriberIndex_First(subscriberIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the first smdp request logs in the ordered set where subscriberIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching smdp request logs, or <code>null</code> if a matching
      *         smdp request logs could not be found
      */
-    public static SMDPRequestLogs fetchBySubscriberIndex_First(long subscriberIndex, OrderByComparator<SMDPRequestLogs> orderByComparator)
+    public static SMDPRequestLogs fetchBySubscriberIndex_First(long subscriberIndex, long companyId,
+            OrderByComparator<SMDPRequestLogs> orderByComparator)
     {
-        return getPersistence().fetchBySubscriberIndex_First(subscriberIndex, orderByComparator);
+        return getPersistence().fetchBySubscriberIndex_First(subscriberIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last smdp request logs in the ordered set where subscriberIndex =
-     * &#63;.
+     * Returns the last smdp request logs in the ordered set where subscriberIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching smdp request logs
      * @throws NoSuchSMDPRequestLogsException if a matching smdp request logs could not be
      *             found
      */
-    public static SMDPRequestLogs findBySubscriberIndex_Last(long subscriberIndex, OrderByComparator<SMDPRequestLogs> orderByComparator)
-            throws com.alepo.se.crm.subscriber.exception.NoSuchSMDPRequestLogsException
+    public static SMDPRequestLogs findBySubscriberIndex_Last(long subscriberIndex, long companyId,
+            OrderByComparator<SMDPRequestLogs> orderByComparator) throws com.alepo.se.crm.subscriber.exception.NoSuchSMDPRequestLogsException
     {
-        return getPersistence().findBySubscriberIndex_Last(subscriberIndex, orderByComparator);
+        return getPersistence().findBySubscriberIndex_Last(subscriberIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last smdp request logs in the ordered set where subscriberIndex =
-     * &#63;.
+     * Returns the last smdp request logs in the ordered set where subscriberIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching smdp request logs, or <code>null</code> if a matching
      *         smdp request logs could not be found
      */
-    public static SMDPRequestLogs fetchBySubscriberIndex_Last(long subscriberIndex, OrderByComparator<SMDPRequestLogs> orderByComparator)
+    public static SMDPRequestLogs fetchBySubscriberIndex_Last(long subscriberIndex, long companyId,
+            OrderByComparator<SMDPRequestLogs> orderByComparator)
     {
-        return getPersistence().fetchBySubscriberIndex_Last(subscriberIndex, orderByComparator);
+        return getPersistence().fetchBySubscriberIndex_Last(subscriberIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the smdp request logses before and after the current smdp request logs in
-     * the ordered set where subscriberIndex = &#63;.
+     * the ordered set where subscriberIndex = &#63; and companyId = &#63;.
      *
      * @param smdpRequestLogIndex the primary key of the current smdp request logs
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next smdp request logs
      * @throws NoSuchSMDPRequestLogsException if a smdp request logs with the primary key
      *             could not be found
      */
-    public static SMDPRequestLogs[] findBySubscriberIndex_PrevAndNext(long smdpRequestLogIndex, long subscriberIndex,
+    public static SMDPRequestLogs[] findBySubscriberIndex_PrevAndNext(long smdpRequestLogIndex, long subscriberIndex, long companyId,
             OrderByComparator<SMDPRequestLogs> orderByComparator) throws com.alepo.se.crm.subscriber.exception.NoSuchSMDPRequestLogsException
     {
-        return getPersistence().findBySubscriberIndex_PrevAndNext(smdpRequestLogIndex, subscriberIndex, orderByComparator);
+        return getPersistence().findBySubscriberIndex_PrevAndNext(smdpRequestLogIndex, subscriberIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Removes all the smdp request logses where subscriberIndex = &#63; from the
-     * database.
+     * Removes all the smdp request logses where subscriberIndex = &#63; and companyId =
+     * &#63; from the database.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      */
-    public static void removeBySubscriberIndex(long subscriberIndex)
+    public static void removeBySubscriberIndex(long subscriberIndex, long companyId)
     {
-        getPersistence().removeBySubscriberIndex(subscriberIndex);
+        getPersistence().removeBySubscriberIndex(subscriberIndex, companyId);
     }
 
 
     /**
-     * Returns the number of smdp request logses where subscriberIndex = &#63;.
+     * Returns the number of smdp request logses where subscriberIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @return the number of matching smdp request logses
      */
-    public static int countBySubscriberIndex(long subscriberIndex)
+    public static int countBySubscriberIndex(long subscriberIndex, long companyId)
     {
-        return getPersistence().countBySubscriberIndex(subscriberIndex);
+        return getPersistence().countBySubscriberIndex(subscriberIndex, companyId);
+    }
+
+
+    /**
+     * Returns all the smdp request logses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching smdp request logses
+     */
+    public static List<SMDPRequestLogs> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the smdp request logses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SMDPRequestLogsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of smdp request logses
+     * @param end the upper bound of the range of smdp request logses (not inclusive)
+     * @return the range of matching smdp request logses
+     */
+    public static List<SMDPRequestLogs> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the smdp request logses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SMDPRequestLogsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of smdp request logses
+     * @param end the upper bound of the range of smdp request logses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching smdp request logses
+     */
+    public static List<SMDPRequestLogs> findByCompanyId(long companyId, int start, int end, OrderByComparator<SMDPRequestLogs> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the smdp request logses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SMDPRequestLogsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of smdp request logses
+     * @param end the upper bound of the range of smdp request logses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching smdp request logses
+     */
+    public static List<SMDPRequestLogs> findByCompanyId(long companyId, int start, int end, OrderByComparator<SMDPRequestLogs> orderByComparator,
+            boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first smdp request logs in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching smdp request logs
+     * @throws NoSuchSMDPRequestLogsException if a matching smdp request logs could not be
+     *             found
+     */
+    public static SMDPRequestLogs findByCompanyId_First(long companyId, OrderByComparator<SMDPRequestLogs> orderByComparator)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchSMDPRequestLogsException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first smdp request logs in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching smdp request logs, or <code>null</code> if a matching
+     *         smdp request logs could not be found
+     */
+    public static SMDPRequestLogs fetchByCompanyId_First(long companyId, OrderByComparator<SMDPRequestLogs> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last smdp request logs in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching smdp request logs
+     * @throws NoSuchSMDPRequestLogsException if a matching smdp request logs could not be
+     *             found
+     */
+    public static SMDPRequestLogs findByCompanyId_Last(long companyId, OrderByComparator<SMDPRequestLogs> orderByComparator)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchSMDPRequestLogsException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last smdp request logs in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching smdp request logs, or <code>null</code> if a matching
+     *         smdp request logs could not be found
+     */
+    public static SMDPRequestLogs fetchByCompanyId_Last(long companyId, OrderByComparator<SMDPRequestLogs> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the smdp request logses before and after the current smdp request logs in
+     * the ordered set where companyId = &#63;.
+     *
+     * @param smdpRequestLogIndex the primary key of the current smdp request logs
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next smdp request logs
+     * @throws NoSuchSMDPRequestLogsException if a smdp request logs with the primary key
+     *             could not be found
+     */
+    public static SMDPRequestLogs[] findByCompanyId_PrevAndNext(long smdpRequestLogIndex, long companyId,
+            OrderByComparator<SMDPRequestLogs> orderByComparator) throws com.alepo.se.crm.subscriber.exception.NoSuchSMDPRequestLogsException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(smdpRequestLogIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the smdp request logses where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of smdp request logses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching smdp request logses
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
     }
 
 

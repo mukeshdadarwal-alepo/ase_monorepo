@@ -40,6 +40,7 @@ public class CustomerViewTabWrapper extends BaseModelWrapper<CustomerViewTab> im
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("tabIndex", getTabIndex());
         attributes.put("tabName", getTabName());
         attributes.put("portletId", getPortletId());
@@ -51,6 +52,11 @@ public class CustomerViewTabWrapper extends BaseModelWrapper<CustomerViewTab> im
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long tabIndex = (Long) attributes.get("tabIndex");
         if (tabIndex != null)
         {
@@ -83,6 +89,18 @@ public class CustomerViewTabWrapper extends BaseModelWrapper<CustomerViewTab> im
     public String getCmd()
     {
         return model.getCmd();
+    }
+
+
+    /**
+     * Returns the company ID of this customer view tab.
+     *
+     * @return the company ID of this customer view tab
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -150,6 +168,18 @@ public class CustomerViewTabWrapper extends BaseModelWrapper<CustomerViewTab> im
     public void setCmd(String cmd)
     {
         model.setCmd(cmd);
+    }
+
+
+    /**
+     * Sets the company ID of this customer view tab.
+     *
+     * @param companyId the company ID of this customer view tab
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

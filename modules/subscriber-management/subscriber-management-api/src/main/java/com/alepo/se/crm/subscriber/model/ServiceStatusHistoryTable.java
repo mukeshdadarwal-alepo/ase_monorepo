@@ -30,6 +30,7 @@ public class ServiceStatusHistoryTable extends BaseTable<ServiceStatusHistoryTab
 {
 
     public static final ServiceStatusHistoryTable INSTANCE = new ServiceStatusHistoryTable();
+    public final Column<ServiceStatusHistoryTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<ServiceStatusHistoryTable, Long> serviceStatusHistoryIndex = createColumn("serviceStatusHistoryIndex", Long.class,
             Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<ServiceStatusHistoryTable, Long> subscriberIndex = createColumn("subscriberIndex", Long.class, Types.BIGINT,

@@ -13,6 +13,7 @@ package com.alepo.se.crm.subscriber.model;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import java.util.Date;
 
@@ -36,7 +37,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface QrCodeModel extends BaseModel<QrCode>
+public interface QrCodeModel extends BaseModel<QrCode>, ShardedModel
 {
 
     /*
@@ -59,6 +60,24 @@ public interface QrCodeModel extends BaseModel<QrCode>
      * @param primaryKey the primary key of this qr code
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this qr code.
+     *
+     * @return the company ID of this qr code
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this qr code.
+     *
+     * @param companyId the company ID of this qr code
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

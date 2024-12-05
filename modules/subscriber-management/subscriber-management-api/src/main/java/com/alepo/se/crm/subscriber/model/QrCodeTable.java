@@ -30,6 +30,7 @@ public class QrCodeTable extends BaseTable<QrCodeTable>
 {
 
     public static final QrCodeTable INSTANCE = new QrCodeTable();
+    public final Column<QrCodeTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<QrCodeTable, Long> qrCodeIndex = createColumn("QrCodeIndex", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<QrCodeTable, Date> generateDate = createColumn("GenerateDate", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);
     public final Column<QrCodeTable, Date> expiryDate = createColumn("ExpiryDate", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);

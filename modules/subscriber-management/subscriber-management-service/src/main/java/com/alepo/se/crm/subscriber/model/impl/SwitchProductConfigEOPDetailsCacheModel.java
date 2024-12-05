@@ -64,8 +64,10 @@ public class SwitchProductConfigEOPDetailsCacheModel implements CacheModel<Switc
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(123);
-        sb.append("{planChangeDetailsIndex=");
+        StringBundler sb = new StringBundler(125);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", planChangeDetailsIndex=");
         sb.append(planChangeDetailsIndex);
         sb.append(", planChangeRequestIndex=");
         sb.append(planChangeRequestIndex);
@@ -196,6 +198,7 @@ public class SwitchProductConfigEOPDetailsCacheModel implements CacheModel<Switc
     public SwitchProductConfigEOPDetails toEntityModel()
     {
         SwitchProductConfigEOPDetailsImpl switchProductConfigEOPDetailsImpl = new SwitchProductConfigEOPDetailsImpl();
+        switchProductConfigEOPDetailsImpl.setCompanyId(companyId);
         switchProductConfigEOPDetailsImpl.setPlanChangeDetailsIndex(planChangeDetailsIndex);
         switchProductConfigEOPDetailsImpl.setPlanChangeRequestIndex(planChangeRequestIndex);
         switchProductConfigEOPDetailsImpl.setServiceTransactionIndex(serviceTransactionIndex);
@@ -552,6 +555,7 @@ public class SwitchProductConfigEOPDetailsCacheModel implements CacheModel<Switc
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         planChangeDetailsIndex = objectInput.readLong();
         planChangeRequestIndex = objectInput.readLong();
         serviceTransactionIndex = objectInput.readLong();
@@ -619,6 +623,7 @@ public class SwitchProductConfigEOPDetailsCacheModel implements CacheModel<Switc
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(planChangeDetailsIndex);
         objectOutput.writeLong(planChangeRequestIndex);
         objectOutput.writeLong(serviceTransactionIndex);
@@ -941,6 +946,7 @@ public class SwitchProductConfigEOPDetailsCacheModel implements CacheModel<Switc
         objectOutput.writeInt(commandState);
     }
 
+    public long companyId;
     public long planChangeDetailsIndex;
     public long planChangeRequestIndex;
     public long serviceTransactionIndex;

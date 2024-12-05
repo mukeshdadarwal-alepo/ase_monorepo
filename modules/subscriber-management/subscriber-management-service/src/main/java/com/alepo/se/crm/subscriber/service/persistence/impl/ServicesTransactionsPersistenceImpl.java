@@ -33,6 +33,7 @@ import com.liferay.portal.kernel.dao.orm.SessionFactory;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 import com.liferay.portal.kernel.service.persistence.impl.BasePersistenceImpl;
 import com.liferay.portal.kernel.util.HashMapDictionary;
@@ -101,8 +102,8 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
     /**
      * Returns the services transactions where userIndex = &#63; and planIndex = &#63; and
      * serviceIndex = &#63; and serviceOptionIndex = &#63; and state = &#63; and endDate =
-     * &#63; or throws a <code>NoSuchServicesTransactionsException</code> if it could not
-     * be found.
+     * &#63; and companyId = &#63; or throws a
+     * <code>NoSuchServicesTransactionsException</code> if it could not be found.
      *
      * @param userIndex the user index
      * @param planIndex the plan index
@@ -110,19 +111,20 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      * @param serviceOptionIndex the service option index
      * @param state the state
      * @param endDate the end date
+     * @param companyId the company ID
      * @return the matching services transactions
      * @throws NoSuchServicesTransactionsException if a matching services transactions
      *             could not be found
      */
     @Override
     public ServicesTransactions findByFixedDateServiceTransaction(long userIndex, long planIndex, int serviceIndex, int serviceOptionIndex, int state,
-            Date endDate) throws NoSuchServicesTransactionsException
+            Date endDate, long companyId) throws NoSuchServicesTransactionsException
     {
         ServicesTransactions servicesTransactions = fetchByFixedDateServiceTransaction(userIndex, planIndex, serviceIndex, serviceOptionIndex, state,
-                endDate);
+                endDate, companyId);
         if (servicesTransactions == null)
         {
-            StringBundler sb = new StringBundler(14);
+            StringBundler sb = new StringBundler(16);
             sb.append(_NO_SUCH_ENTITY_WITH_KEY);
             sb.append("userIndex=");
             sb.append(userIndex);
@@ -136,6 +138,8 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
             sb.append(state);
             sb.append(", endDate=");
             sb.append(endDate);
+            sb.append(", companyId=");
+            sb.append(companyId);
             sb.append("}");
             if (_log.isDebugEnabled())
             {
@@ -150,7 +154,8 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
     /**
      * Returns the services transactions where userIndex = &#63; and planIndex = &#63; and
      * serviceIndex = &#63; and serviceOptionIndex = &#63; and state = &#63; and endDate =
-     * &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
+     * &#63; and companyId = &#63; or returns <code>null</code> if it could not be found.
+     * Uses the finder cache.
      *
      * @param userIndex the user index
      * @param planIndex the plan index
@@ -158,22 +163,23 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      * @param serviceOptionIndex the service option index
      * @param state the state
      * @param endDate the end date
+     * @param companyId the company ID
      * @return the matching services transactions, or <code>null</code> if a matching
      *         services transactions could not be found
      */
     @Override
     public ServicesTransactions fetchByFixedDateServiceTransaction(long userIndex, long planIndex, int serviceIndex, int serviceOptionIndex,
-            int state, Date endDate)
+            int state, Date endDate, long companyId)
     {
-        return fetchByFixedDateServiceTransaction(userIndex, planIndex, serviceIndex, serviceOptionIndex, state, endDate, true);
+        return fetchByFixedDateServiceTransaction(userIndex, planIndex, serviceIndex, serviceOptionIndex, state, endDate, companyId, true);
     }
 
 
     /**
      * Returns the services transactions where userIndex = &#63; and planIndex = &#63; and
      * serviceIndex = &#63; and serviceOptionIndex = &#63; and state = &#63; and endDate =
-     * &#63; or returns <code>null</code> if it could not be found, optionally using the
-     * finder cache.
+     * &#63; and companyId = &#63; or returns <code>null</code> if it could not be found,
+     * optionally using the finder cache.
      *
      * @param userIndex the user index
      * @param planIndex the plan index
@@ -181,18 +187,19 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      * @param serviceOptionIndex the service option index
      * @param state the state
      * @param endDate the end date
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching services transactions, or <code>null</code> if a matching
      *         services transactions could not be found
      */
     @Override
     public ServicesTransactions fetchByFixedDateServiceTransaction(long userIndex, long planIndex, int serviceIndex, int serviceOptionIndex,
-            int state, Date endDate, boolean useFinderCache)
+            int state, Date endDate, long companyId, boolean useFinderCache)
     {
         Object[] finderArgs = null;
         if (useFinderCache)
         {
-            finderArgs = new Object[]{userIndex, planIndex, serviceIndex, serviceOptionIndex, state, _getTime(endDate)};
+            finderArgs = new Object[]{userIndex, planIndex, serviceIndex, serviceOptionIndex, state, _getTime(endDate), companyId};
         }
         Object result = null;
         if (useFinderCache)
@@ -205,14 +212,14 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
             if ((userIndex != servicesTransactions.getUserIndex()) || (planIndex != servicesTransactions.getPlanIndex())
                     || (serviceIndex != servicesTransactions.getServiceIndex())
                     || (serviceOptionIndex != servicesTransactions.getServiceOptionIndex()) || (state != servicesTransactions.getState())
-                    || !Objects.equals(endDate, servicesTransactions.getEndDate()))
+                    || !Objects.equals(endDate, servicesTransactions.getEndDate()) || (companyId != servicesTransactions.getCompanyId()))
             {
                 result = null;
             }
         }
         if (result == null)
         {
-            StringBundler sb = new StringBundler(8);
+            StringBundler sb = new StringBundler(9);
             sb.append(_SQL_SELECT_SERVICESTRANSACTIONS_WHERE);
             sb.append(_FINDER_COLUMN_FIXEDDATESERVICETRANSACTION_USERINDEX_2);
             sb.append(_FINDER_COLUMN_FIXEDDATESERVICETRANSACTION_PLANINDEX_2);
@@ -229,6 +236,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
                 bindEndDate = true;
                 sb.append(_FINDER_COLUMN_FIXEDDATESERVICETRANSACTION_ENDDATE_2);
             }
+            sb.append(_FINDER_COLUMN_FIXEDDATESERVICETRANSACTION_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -245,6 +253,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
                 {
                     queryPos.add(new Timestamp(endDate.getTime()));
                 }
+                queryPos.add(companyId);
                 List<ServicesTransactions> list = query.list();
                 if (list.isEmpty())
                 {
@@ -262,10 +271,11 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
                         {
                             if (!useFinderCache)
                             {
-                                finderArgs = new Object[]{userIndex, planIndex, serviceIndex, serviceOptionIndex, state, _getTime(endDate)};
+                                finderArgs = new Object[]{userIndex, planIndex, serviceIndex, serviceOptionIndex, state, _getTime(endDate),
+                                        companyId};
                             }
                             _log.warn(
-                                    "ServicesTransactionsPersistenceImpl.fetchByFixedDateServiceTransaction(long, long, int, int, int, Date, boolean) with parameters ("
+                                    "ServicesTransactionsPersistenceImpl.fetchByFixedDateServiceTransaction(long, long, int, int, int, Date, long, boolean) with parameters ("
                                             + StringUtil.merge(finderArgs)
                                             + ") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
                         }
@@ -298,7 +308,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
     /**
      * Removes the services transactions where userIndex = &#63; and planIndex = &#63; and
      * serviceIndex = &#63; and serviceOptionIndex = &#63; and state = &#63; and endDate =
-     * &#63; from the database.
+     * &#63; and companyId = &#63; from the database.
      *
      * @param userIndex the user index
      * @param planIndex the plan index
@@ -306,14 +316,15 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      * @param serviceOptionIndex the service option index
      * @param state the state
      * @param endDate the end date
+     * @param companyId the company ID
      * @return the services transactions that was removed
      */
     @Override
     public ServicesTransactions removeByFixedDateServiceTransaction(long userIndex, long planIndex, int serviceIndex, int serviceOptionIndex,
-            int state, Date endDate) throws NoSuchServicesTransactionsException
+            int state, Date endDate, long companyId) throws NoSuchServicesTransactionsException
     {
         ServicesTransactions servicesTransactions = findByFixedDateServiceTransaction(userIndex, planIndex, serviceIndex, serviceOptionIndex, state,
-                endDate);
+                endDate, companyId);
         return remove(servicesTransactions);
     }
 
@@ -321,7 +332,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
     /**
      * Returns the number of services transactionses where userIndex = &#63; and planIndex
      * = &#63; and serviceIndex = &#63; and serviceOptionIndex = &#63; and state = &#63;
-     * and endDate = &#63;.
+     * and endDate = &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param planIndex the plan index
@@ -329,17 +340,19 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      * @param serviceOptionIndex the service option index
      * @param state the state
      * @param endDate the end date
+     * @param companyId the company ID
      * @return the number of matching services transactionses
      */
     @Override
-    public int countByFixedDateServiceTransaction(long userIndex, long planIndex, int serviceIndex, int serviceOptionIndex, int state, Date endDate)
+    public int countByFixedDateServiceTransaction(long userIndex, long planIndex, int serviceIndex, int serviceOptionIndex, int state, Date endDate,
+            long companyId)
     {
         FinderPath finderPath = _finderPathCountByFixedDateServiceTransaction;
-        Object[] finderArgs = new Object[]{userIndex, planIndex, serviceIndex, serviceOptionIndex, state, _getTime(endDate)};
+        Object[] finderArgs = new Object[]{userIndex, planIndex, serviceIndex, serviceOptionIndex, state, _getTime(endDate), companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(7);
+            StringBundler sb = new StringBundler(8);
             sb.append(_SQL_COUNT_SERVICESTRANSACTIONS_WHERE);
             sb.append(_FINDER_COLUMN_FIXEDDATESERVICETRANSACTION_USERINDEX_2);
             sb.append(_FINDER_COLUMN_FIXEDDATESERVICETRANSACTION_PLANINDEX_2);
@@ -356,6 +369,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
                 bindEndDate = true;
                 sb.append(_FINDER_COLUMN_FIXEDDATESERVICETRANSACTION_ENDDATE_2);
             }
+            sb.append(_FINDER_COLUMN_FIXEDDATESERVICETRANSACTION_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -372,6 +386,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
                 {
                     queryPos.add(new Timestamp(endDate.getTime()));
                 }
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -392,34 +407,38 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
     private static final String _FINDER_COLUMN_FIXEDDATESERVICETRANSACTION_SERVICEINDEX_2 = "servicesTransactions.serviceIndex = ? AND ";
     private static final String _FINDER_COLUMN_FIXEDDATESERVICETRANSACTION_SERVICEOPTIONINDEX_2 = "servicesTransactions.serviceOptionIndex = ? AND ";
     private static final String _FINDER_COLUMN_FIXEDDATESERVICETRANSACTION_STATE_2 = "servicesTransactions.state = ? AND ";
-    private static final String _FINDER_COLUMN_FIXEDDATESERVICETRANSACTION_ENDDATE_1 = "servicesTransactions.endDate IS NULL";
-    private static final String _FINDER_COLUMN_FIXEDDATESERVICETRANSACTION_ENDDATE_2 = "servicesTransactions.endDate = ?";
+    private static final String _FINDER_COLUMN_FIXEDDATESERVICETRANSACTION_ENDDATE_1 = "servicesTransactions.endDate IS NULL AND ";
+    private static final String _FINDER_COLUMN_FIXEDDATESERVICETRANSACTION_ENDDATE_2 = "servicesTransactions.endDate = ? AND ";
+    private static final String _FINDER_COLUMN_FIXEDDATESERVICETRANSACTION_COMPANYID_2 = "servicesTransactions.companyId = ?";
     private FinderPath _finderPathFetchByAutrenewdServiceTransaction;
     private FinderPath _finderPathCountByAutrenewdServiceTransaction;
 
 
     /**
      * Returns the services transactions where userIndex = &#63; and planIndex = &#63; and
-     * serviceIndex = &#63; and serviceOptionIndex = &#63; and state = &#63; or throws a
-     * <code>NoSuchServicesTransactionsException</code> if it could not be found.
+     * serviceIndex = &#63; and serviceOptionIndex = &#63; and state = &#63; and companyId
+     * = &#63; or throws a <code>NoSuchServicesTransactionsException</code> if it could
+     * not be found.
      *
      * @param userIndex the user index
      * @param planIndex the plan index
      * @param serviceIndex the service index
      * @param serviceOptionIndex the service option index
      * @param state the state
+     * @param companyId the company ID
      * @return the matching services transactions
      * @throws NoSuchServicesTransactionsException if a matching services transactions
      *             could not be found
      */
     @Override
-    public ServicesTransactions findByAutrenewdServiceTransaction(long userIndex, long planIndex, int serviceIndex, int serviceOptionIndex, int state)
-            throws NoSuchServicesTransactionsException
+    public ServicesTransactions findByAutrenewdServiceTransaction(long userIndex, long planIndex, int serviceIndex, int serviceOptionIndex, int state,
+            long companyId) throws NoSuchServicesTransactionsException
     {
-        ServicesTransactions servicesTransactions = fetchByAutrenewdServiceTransaction(userIndex, planIndex, serviceIndex, serviceOptionIndex, state);
+        ServicesTransactions servicesTransactions = fetchByAutrenewdServiceTransaction(userIndex, planIndex, serviceIndex, serviceOptionIndex, state,
+                companyId);
         if (servicesTransactions == null)
         {
-            StringBundler sb = new StringBundler(12);
+            StringBundler sb = new StringBundler(14);
             sb.append(_NO_SUCH_ENTITY_WITH_KEY);
             sb.append("userIndex=");
             sb.append(userIndex);
@@ -431,6 +450,8 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
             sb.append(serviceOptionIndex);
             sb.append(", state=");
             sb.append(state);
+            sb.append(", companyId=");
+            sb.append(companyId);
             sb.append("}");
             if (_log.isDebugEnabled())
             {
@@ -444,47 +465,51 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
 
     /**
      * Returns the services transactions where userIndex = &#63; and planIndex = &#63; and
-     * serviceIndex = &#63; and serviceOptionIndex = &#63; and state = &#63; or returns
-     * <code>null</code> if it could not be found. Uses the finder cache.
+     * serviceIndex = &#63; and serviceOptionIndex = &#63; and state = &#63; and companyId
+     * = &#63; or returns <code>null</code> if it could not be found. Uses the finder
+     * cache.
      *
      * @param userIndex the user index
      * @param planIndex the plan index
      * @param serviceIndex the service index
      * @param serviceOptionIndex the service option index
      * @param state the state
+     * @param companyId the company ID
      * @return the matching services transactions, or <code>null</code> if a matching
      *         services transactions could not be found
      */
     @Override
     public ServicesTransactions fetchByAutrenewdServiceTransaction(long userIndex, long planIndex, int serviceIndex, int serviceOptionIndex,
-            int state)
+            int state, long companyId)
     {
-        return fetchByAutrenewdServiceTransaction(userIndex, planIndex, serviceIndex, serviceOptionIndex, state, true);
+        return fetchByAutrenewdServiceTransaction(userIndex, planIndex, serviceIndex, serviceOptionIndex, state, companyId, true);
     }
 
 
     /**
      * Returns the services transactions where userIndex = &#63; and planIndex = &#63; and
-     * serviceIndex = &#63; and serviceOptionIndex = &#63; and state = &#63; or returns
-     * <code>null</code> if it could not be found, optionally using the finder cache.
+     * serviceIndex = &#63; and serviceOptionIndex = &#63; and state = &#63; and companyId
+     * = &#63; or returns <code>null</code> if it could not be found, optionally using the
+     * finder cache.
      *
      * @param userIndex the user index
      * @param planIndex the plan index
      * @param serviceIndex the service index
      * @param serviceOptionIndex the service option index
      * @param state the state
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching services transactions, or <code>null</code> if a matching
      *         services transactions could not be found
      */
     @Override
     public ServicesTransactions fetchByAutrenewdServiceTransaction(long userIndex, long planIndex, int serviceIndex, int serviceOptionIndex,
-            int state, boolean useFinderCache)
+            int state, long companyId, boolean useFinderCache)
     {
         Object[] finderArgs = null;
         if (useFinderCache)
         {
-            finderArgs = new Object[]{userIndex, planIndex, serviceIndex, serviceOptionIndex, state};
+            finderArgs = new Object[]{userIndex, planIndex, serviceIndex, serviceOptionIndex, state, companyId};
         }
         Object result = null;
         if (useFinderCache)
@@ -496,20 +521,22 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
             ServicesTransactions servicesTransactions = (ServicesTransactions) result;
             if ((userIndex != servicesTransactions.getUserIndex()) || (planIndex != servicesTransactions.getPlanIndex())
                     || (serviceIndex != servicesTransactions.getServiceIndex())
-                    || (serviceOptionIndex != servicesTransactions.getServiceOptionIndex()) || (state != servicesTransactions.getState()))
+                    || (serviceOptionIndex != servicesTransactions.getServiceOptionIndex()) || (state != servicesTransactions.getState())
+                    || (companyId != servicesTransactions.getCompanyId()))
             {
                 result = null;
             }
         }
         if (result == null)
         {
-            StringBundler sb = new StringBundler(7);
+            StringBundler sb = new StringBundler(8);
             sb.append(_SQL_SELECT_SERVICESTRANSACTIONS_WHERE);
             sb.append(_FINDER_COLUMN_AUTRENEWDSERVICETRANSACTION_USERINDEX_2);
             sb.append(_FINDER_COLUMN_AUTRENEWDSERVICETRANSACTION_PLANINDEX_2);
             sb.append(_FINDER_COLUMN_AUTRENEWDSERVICETRANSACTION_SERVICEINDEX_2);
             sb.append(_FINDER_COLUMN_AUTRENEWDSERVICETRANSACTION_SERVICEOPTIONINDEX_2);
             sb.append(_FINDER_COLUMN_AUTRENEWDSERVICETRANSACTION_STATE_2);
+            sb.append(_FINDER_COLUMN_AUTRENEWDSERVICETRANSACTION_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -522,6 +549,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
                 queryPos.add(serviceIndex);
                 queryPos.add(serviceOptionIndex);
                 queryPos.add(state);
+                queryPos.add(companyId);
                 List<ServicesTransactions> list = query.list();
                 if (list.isEmpty())
                 {
@@ -539,10 +567,10 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
                         {
                             if (!useFinderCache)
                             {
-                                finderArgs = new Object[]{userIndex, planIndex, serviceIndex, serviceOptionIndex, state};
+                                finderArgs = new Object[]{userIndex, planIndex, serviceIndex, serviceOptionIndex, state, companyId};
                             }
                             _log.warn(
-                                    "ServicesTransactionsPersistenceImpl.fetchByAutrenewdServiceTransaction(long, long, int, int, int, boolean) with parameters ("
+                                    "ServicesTransactionsPersistenceImpl.fetchByAutrenewdServiceTransaction(long, long, int, int, int, long, boolean) with parameters ("
                                             + StringUtil.merge(finderArgs)
                                             + ") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
                         }
@@ -574,51 +602,56 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
 
     /**
      * Removes the services transactions where userIndex = &#63; and planIndex = &#63; and
-     * serviceIndex = &#63; and serviceOptionIndex = &#63; and state = &#63; from the
-     * database.
+     * serviceIndex = &#63; and serviceOptionIndex = &#63; and state = &#63; and companyId
+     * = &#63; from the database.
      *
      * @param userIndex the user index
      * @param planIndex the plan index
      * @param serviceIndex the service index
      * @param serviceOptionIndex the service option index
      * @param state the state
+     * @param companyId the company ID
      * @return the services transactions that was removed
      */
     @Override
     public ServicesTransactions removeByAutrenewdServiceTransaction(long userIndex, long planIndex, int serviceIndex, int serviceOptionIndex,
-            int state) throws NoSuchServicesTransactionsException
+            int state, long companyId) throws NoSuchServicesTransactionsException
     {
-        ServicesTransactions servicesTransactions = findByAutrenewdServiceTransaction(userIndex, planIndex, serviceIndex, serviceOptionIndex, state);
+        ServicesTransactions servicesTransactions = findByAutrenewdServiceTransaction(userIndex, planIndex, serviceIndex, serviceOptionIndex, state,
+                companyId);
         return remove(servicesTransactions);
     }
 
 
     /**
      * Returns the number of services transactionses where userIndex = &#63; and planIndex
-     * = &#63; and serviceIndex = &#63; and serviceOptionIndex = &#63; and state = &#63;.
+     * = &#63; and serviceIndex = &#63; and serviceOptionIndex = &#63; and state = &#63;
+     * and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param planIndex the plan index
      * @param serviceIndex the service index
      * @param serviceOptionIndex the service option index
      * @param state the state
+     * @param companyId the company ID
      * @return the number of matching services transactionses
      */
     @Override
-    public int countByAutrenewdServiceTransaction(long userIndex, long planIndex, int serviceIndex, int serviceOptionIndex, int state)
+    public int countByAutrenewdServiceTransaction(long userIndex, long planIndex, int serviceIndex, int serviceOptionIndex, int state, long companyId)
     {
         FinderPath finderPath = _finderPathCountByAutrenewdServiceTransaction;
-        Object[] finderArgs = new Object[]{userIndex, planIndex, serviceIndex, serviceOptionIndex, state};
+        Object[] finderArgs = new Object[]{userIndex, planIndex, serviceIndex, serviceOptionIndex, state, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(6);
+            StringBundler sb = new StringBundler(7);
             sb.append(_SQL_COUNT_SERVICESTRANSACTIONS_WHERE);
             sb.append(_FINDER_COLUMN_AUTRENEWDSERVICETRANSACTION_USERINDEX_2);
             sb.append(_FINDER_COLUMN_AUTRENEWDSERVICETRANSACTION_PLANINDEX_2);
             sb.append(_FINDER_COLUMN_AUTRENEWDSERVICETRANSACTION_SERVICEINDEX_2);
             sb.append(_FINDER_COLUMN_AUTRENEWDSERVICETRANSACTION_SERVICEOPTIONINDEX_2);
             sb.append(_FINDER_COLUMN_AUTRENEWDSERVICETRANSACTION_STATE_2);
+            sb.append(_FINDER_COLUMN_AUTRENEWDSERVICETRANSACTION_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -631,6 +664,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
                 queryPos.add(serviceIndex);
                 queryPos.add(serviceOptionIndex);
                 queryPos.add(state);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -650,31 +684,33 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
     private static final String _FINDER_COLUMN_AUTRENEWDSERVICETRANSACTION_PLANINDEX_2 = "servicesTransactions.planIndex = ? AND ";
     private static final String _FINDER_COLUMN_AUTRENEWDSERVICETRANSACTION_SERVICEINDEX_2 = "servicesTransactions.serviceIndex = ? AND ";
     private static final String _FINDER_COLUMN_AUTRENEWDSERVICETRANSACTION_SERVICEOPTIONINDEX_2 = "servicesTransactions.serviceOptionIndex = ? AND ";
-    private static final String _FINDER_COLUMN_AUTRENEWDSERVICETRANSACTION_STATE_2 = "servicesTransactions.state = ?";
+    private static final String _FINDER_COLUMN_AUTRENEWDSERVICETRANSACTION_STATE_2 = "servicesTransactions.state = ? AND ";
+    private static final String _FINDER_COLUMN_AUTRENEWDSERVICETRANSACTION_COMPANYID_2 = "servicesTransactions.companyId = ?";
     private FinderPath _finderPathWithPaginationFindByActiveServicesTransactions;
     private FinderPath _finderPathWithPaginationCountByActiveServicesTransactions;
 
 
     /**
      * Returns all the services transactionses where userIndex = &#63; and planIndex =
-     * &#63; and state = &#63; and endDate &ge; &#63;.
+     * &#63; and state = &#63; and endDate &ge; &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param planIndex the plan index
      * @param state the state
      * @param endDate the end date
+     * @param companyId the company ID
      * @return the matching services transactionses
      */
     @Override
-    public List<ServicesTransactions> findByActiveServicesTransactions(long userIndex, long planIndex, int state, Date endDate)
+    public List<ServicesTransactions> findByActiveServicesTransactions(long userIndex, long planIndex, int state, Date endDate, long companyId)
     {
-        return findByActiveServicesTransactions(userIndex, planIndex, state, endDate, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findByActiveServicesTransactions(userIndex, planIndex, state, endDate, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
      * Returns a range of all the services transactionses where userIndex = &#63; and
-     * planIndex = &#63; and state = &#63; and endDate &ge; &#63;.
+     * planIndex = &#63; and state = &#63; and endDate &ge; &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -691,20 +727,23 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      * @param planIndex the plan index
      * @param state the state
      * @param endDate the end date
+     * @param companyId the company ID
      * @param start the lower bound of the range of services transactionses
      * @param end the upper bound of the range of services transactionses (not inclusive)
      * @return the range of matching services transactionses
      */
     @Override
-    public List<ServicesTransactions> findByActiveServicesTransactions(long userIndex, long planIndex, int state, Date endDate, int start, int end)
+    public List<ServicesTransactions> findByActiveServicesTransactions(long userIndex, long planIndex, int state, Date endDate, long companyId,
+            int start, int end)
     {
-        return findByActiveServicesTransactions(userIndex, planIndex, state, endDate, start, end, null);
+        return findByActiveServicesTransactions(userIndex, planIndex, state, endDate, companyId, start, end, null);
     }
 
 
     /**
      * Returns an ordered range of all the services transactionses where userIndex = &#63;
-     * and planIndex = &#63; and state = &#63; and endDate &ge; &#63;.
+     * and planIndex = &#63; and state = &#63; and endDate &ge; &#63; and companyId =
+     * &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -721,6 +760,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      * @param planIndex the plan index
      * @param state the state
      * @param endDate the end date
+     * @param companyId the company ID
      * @param start the lower bound of the range of services transactionses
      * @param end the upper bound of the range of services transactionses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -728,16 +768,17 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      * @return the ordered range of matching services transactionses
      */
     @Override
-    public List<ServicesTransactions> findByActiveServicesTransactions(long userIndex, long planIndex, int state, Date endDate, int start, int end,
-            OrderByComparator<ServicesTransactions> orderByComparator)
+    public List<ServicesTransactions> findByActiveServicesTransactions(long userIndex, long planIndex, int state, Date endDate, long companyId,
+            int start, int end, OrderByComparator<ServicesTransactions> orderByComparator)
     {
-        return findByActiveServicesTransactions(userIndex, planIndex, state, endDate, start, end, orderByComparator, true);
+        return findByActiveServicesTransactions(userIndex, planIndex, state, endDate, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
      * Returns an ordered range of all the services transactionses where userIndex = &#63;
-     * and planIndex = &#63; and state = &#63; and endDate &ge; &#63;.
+     * and planIndex = &#63; and state = &#63; and endDate &ge; &#63; and companyId =
+     * &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -754,6 +795,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      * @param planIndex the plan index
      * @param state the state
      * @param endDate the end date
+     * @param companyId the company ID
      * @param start the lower bound of the range of services transactionses
      * @param end the upper bound of the range of services transactionses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -762,13 +804,13 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      * @return the ordered range of matching services transactionses
      */
     @Override
-    public List<ServicesTransactions> findByActiveServicesTransactions(long userIndex, long planIndex, int state, Date endDate, int start, int end,
-            OrderByComparator<ServicesTransactions> orderByComparator, boolean useFinderCache)
+    public List<ServicesTransactions> findByActiveServicesTransactions(long userIndex, long planIndex, int state, Date endDate, long companyId,
+            int start, int end, OrderByComparator<ServicesTransactions> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
         Object[] finderArgs = null;
         finderPath = _finderPathWithPaginationFindByActiveServicesTransactions;
-        finderArgs = new Object[]{userIndex, planIndex, state, _getTime(endDate), start, end, orderByComparator};
+        finderArgs = new Object[]{userIndex, planIndex, state, _getTime(endDate), companyId, start, end, orderByComparator};
         List<ServicesTransactions> list = null;
         if (useFinderCache)
         {
@@ -778,7 +820,8 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
                 for (ServicesTransactions servicesTransactions : list)
                 {
                     if ((userIndex != servicesTransactions.getUserIndex()) || (planIndex != servicesTransactions.getPlanIndex())
-                            || (state != servicesTransactions.getState()) || (endDate.getTime() > servicesTransactions.getEndDate().getTime()))
+                            || (state != servicesTransactions.getState()) || (endDate.getTime() > servicesTransactions.getEndDate().getTime())
+                            || (companyId != servicesTransactions.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -791,11 +834,11 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(6 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(7 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(6);
+                sb = new StringBundler(7);
             }
             sb.append(_SQL_SELECT_SERVICESTRANSACTIONS_WHERE);
             sb.append(_FINDER_COLUMN_ACTIVESERVICESTRANSACTIONS_USERINDEX_2);
@@ -811,6 +854,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
                 bindEndDate = true;
                 sb.append(_FINDER_COLUMN_ACTIVESERVICESTRANSACTIONS_ENDDATE_2);
             }
+            sb.append(_FINDER_COLUMN_ACTIVESERVICESTRANSACTIONS_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -833,6 +877,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
                 {
                     queryPos.add(new Timestamp(endDate.getTime()));
                 }
+                queryPos.add(companyId);
                 list = (List<ServicesTransactions>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -855,12 +900,14 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
 
     /**
      * Returns the first services transactions in the ordered set where userIndex = &#63;
-     * and planIndex = &#63; and state = &#63; and endDate &ge; &#63;.
+     * and planIndex = &#63; and state = &#63; and endDate &ge; &#63; and companyId =
+     * &#63;.
      *
      * @param userIndex the user index
      * @param planIndex the plan index
      * @param state the state
      * @param endDate the end date
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching services transactions
@@ -868,15 +915,16 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      *             could not be found
      */
     @Override
-    public ServicesTransactions findByActiveServicesTransactions_First(long userIndex, long planIndex, int state, Date endDate,
+    public ServicesTransactions findByActiveServicesTransactions_First(long userIndex, long planIndex, int state, Date endDate, long companyId,
             OrderByComparator<ServicesTransactions> orderByComparator) throws NoSuchServicesTransactionsException
     {
-        ServicesTransactions servicesTransactions = fetchByActiveServicesTransactions_First(userIndex, planIndex, state, endDate, orderByComparator);
+        ServicesTransactions servicesTransactions = fetchByActiveServicesTransactions_First(userIndex, planIndex, state, endDate, companyId,
+                orderByComparator);
         if (servicesTransactions != null)
         {
             return servicesTransactions;
         }
-        StringBundler sb = new StringBundler(10);
+        StringBundler sb = new StringBundler(12);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("userIndex=");
         sb.append(userIndex);
@@ -886,6 +934,8 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
         sb.append(state);
         sb.append(", endDate>=");
         sb.append(endDate);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchServicesTransactionsException(sb.toString());
     }
@@ -893,22 +943,24 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
 
     /**
      * Returns the first services transactions in the ordered set where userIndex = &#63;
-     * and planIndex = &#63; and state = &#63; and endDate &ge; &#63;.
+     * and planIndex = &#63; and state = &#63; and endDate &ge; &#63; and companyId =
+     * &#63;.
      *
      * @param userIndex the user index
      * @param planIndex the plan index
      * @param state the state
      * @param endDate the end date
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching services transactions, or <code>null</code> if a
      *         matching services transactions could not be found
      */
     @Override
-    public ServicesTransactions fetchByActiveServicesTransactions_First(long userIndex, long planIndex, int state, Date endDate,
+    public ServicesTransactions fetchByActiveServicesTransactions_First(long userIndex, long planIndex, int state, Date endDate, long companyId,
             OrderByComparator<ServicesTransactions> orderByComparator)
     {
-        List<ServicesTransactions> list = findByActiveServicesTransactions(userIndex, planIndex, state, endDate, 0, 1, orderByComparator);
+        List<ServicesTransactions> list = findByActiveServicesTransactions(userIndex, planIndex, state, endDate, companyId, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -919,12 +971,14 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
 
     /**
      * Returns the last services transactions in the ordered set where userIndex = &#63;
-     * and planIndex = &#63; and state = &#63; and endDate &ge; &#63;.
+     * and planIndex = &#63; and state = &#63; and endDate &ge; &#63; and companyId =
+     * &#63;.
      *
      * @param userIndex the user index
      * @param planIndex the plan index
      * @param state the state
      * @param endDate the end date
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching services transactions
@@ -932,15 +986,16 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      *             could not be found
      */
     @Override
-    public ServicesTransactions findByActiveServicesTransactions_Last(long userIndex, long planIndex, int state, Date endDate,
+    public ServicesTransactions findByActiveServicesTransactions_Last(long userIndex, long planIndex, int state, Date endDate, long companyId,
             OrderByComparator<ServicesTransactions> orderByComparator) throws NoSuchServicesTransactionsException
     {
-        ServicesTransactions servicesTransactions = fetchByActiveServicesTransactions_Last(userIndex, planIndex, state, endDate, orderByComparator);
+        ServicesTransactions servicesTransactions = fetchByActiveServicesTransactions_Last(userIndex, planIndex, state, endDate, companyId,
+                orderByComparator);
         if (servicesTransactions != null)
         {
             return servicesTransactions;
         }
-        StringBundler sb = new StringBundler(10);
+        StringBundler sb = new StringBundler(12);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("userIndex=");
         sb.append(userIndex);
@@ -950,6 +1005,8 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
         sb.append(state);
         sb.append(", endDate>=");
         sb.append(endDate);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchServicesTransactionsException(sb.toString());
     }
@@ -957,27 +1014,30 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
 
     /**
      * Returns the last services transactions in the ordered set where userIndex = &#63;
-     * and planIndex = &#63; and state = &#63; and endDate &ge; &#63;.
+     * and planIndex = &#63; and state = &#63; and endDate &ge; &#63; and companyId =
+     * &#63;.
      *
      * @param userIndex the user index
      * @param planIndex the plan index
      * @param state the state
      * @param endDate the end date
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching services transactions, or <code>null</code> if a matching
      *         services transactions could not be found
      */
     @Override
-    public ServicesTransactions fetchByActiveServicesTransactions_Last(long userIndex, long planIndex, int state, Date endDate,
+    public ServicesTransactions fetchByActiveServicesTransactions_Last(long userIndex, long planIndex, int state, Date endDate, long companyId,
             OrderByComparator<ServicesTransactions> orderByComparator)
     {
-        int count = countByActiveServicesTransactions(userIndex, planIndex, state, endDate);
+        int count = countByActiveServicesTransactions(userIndex, planIndex, state, endDate, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<ServicesTransactions> list = findByActiveServicesTransactions(userIndex, planIndex, state, endDate, count - 1, count, orderByComparator);
+        List<ServicesTransactions> list = findByActiveServicesTransactions(userIndex, planIndex, state, endDate, companyId, count - 1, count,
+                orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -989,13 +1049,14 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
     /**
      * Returns the services transactionses before and after the current services
      * transactions in the ordered set where userIndex = &#63; and planIndex = &#63; and
-     * state = &#63; and endDate &ge; &#63;.
+     * state = &#63; and endDate &ge; &#63; and companyId = &#63;.
      *
      * @param serviceTransactionIndex the primary key of the current services transactions
      * @param userIndex the user index
      * @param planIndex the plan index
      * @param state the state
      * @param endDate the end date
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next services transactions
@@ -1004,7 +1065,8 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      */
     @Override
     public ServicesTransactions[] findByActiveServicesTransactions_PrevAndNext(long serviceTransactionIndex, long userIndex, long planIndex,
-            int state, Date endDate, OrderByComparator<ServicesTransactions> orderByComparator) throws NoSuchServicesTransactionsException
+            int state, Date endDate, long companyId, OrderByComparator<ServicesTransactions> orderByComparator)
+            throws NoSuchServicesTransactionsException
     {
         ServicesTransactions servicesTransactions = findByPrimaryKey(serviceTransactionIndex);
         Session session = null;
@@ -1012,10 +1074,10 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
         {
             session = openSession();
             ServicesTransactions[] array = new ServicesTransactionsImpl[3];
-            array[0] = getByActiveServicesTransactions_PrevAndNext(session, servicesTransactions, userIndex, planIndex, state, endDate,
+            array[0] = getByActiveServicesTransactions_PrevAndNext(session, servicesTransactions, userIndex, planIndex, state, endDate, companyId,
                     orderByComparator, true);
             array[1] = servicesTransactions;
-            array[2] = getByActiveServicesTransactions_PrevAndNext(session, servicesTransactions, userIndex, planIndex, state, endDate,
+            array[2] = getByActiveServicesTransactions_PrevAndNext(session, servicesTransactions, userIndex, planIndex, state, endDate, companyId,
                     orderByComparator, false);
             return array;
         }
@@ -1031,17 +1093,18 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
 
 
     protected ServicesTransactions getByActiveServicesTransactions_PrevAndNext(Session session, ServicesTransactions servicesTransactions,
-            long userIndex, long planIndex, int state, Date endDate, OrderByComparator<ServicesTransactions> orderByComparator, boolean previous)
+            long userIndex, long planIndex, int state, Date endDate, long companyId, OrderByComparator<ServicesTransactions> orderByComparator,
+            boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    7 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    8 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(6);
+            sb = new StringBundler(7);
         }
         sb.append(_SQL_SELECT_SERVICESTRANSACTIONS_WHERE);
         sb.append(_FINDER_COLUMN_ACTIVESERVICESTRANSACTIONS_USERINDEX_2);
@@ -1057,6 +1120,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
             bindEndDate = true;
             sb.append(_FINDER_COLUMN_ACTIVESERVICESTRANSACTIONS_ENDDATE_2);
         }
+        sb.append(_FINDER_COLUMN_ACTIVESERVICESTRANSACTIONS_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -1137,6 +1201,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
         {
             queryPos.add(new Timestamp(endDate.getTime()));
         }
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(servicesTransactions))
@@ -1158,18 +1223,20 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
 
     /**
      * Removes all the services transactionses where userIndex = &#63; and planIndex =
-     * &#63; and state = &#63; and endDate &ge; &#63; from the database.
+     * &#63; and state = &#63; and endDate &ge; &#63; and companyId = &#63; from the
+     * database.
      *
      * @param userIndex the user index
      * @param planIndex the plan index
      * @param state the state
      * @param endDate the end date
+     * @param companyId the company ID
      */
     @Override
-    public void removeByActiveServicesTransactions(long userIndex, long planIndex, int state, Date endDate)
+    public void removeByActiveServicesTransactions(long userIndex, long planIndex, int state, Date endDate, long companyId)
     {
-        for (ServicesTransactions servicesTransactions : findByActiveServicesTransactions(userIndex, planIndex, state, endDate, QueryUtil.ALL_POS,
-                QueryUtil.ALL_POS, null))
+        for (ServicesTransactions servicesTransactions : findByActiveServicesTransactions(userIndex, planIndex, state, endDate, companyId,
+                QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(servicesTransactions);
         }
@@ -1178,23 +1245,24 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
 
     /**
      * Returns the number of services transactionses where userIndex = &#63; and planIndex
-     * = &#63; and state = &#63; and endDate &ge; &#63;.
+     * = &#63; and state = &#63; and endDate &ge; &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param planIndex the plan index
      * @param state the state
      * @param endDate the end date
+     * @param companyId the company ID
      * @return the number of matching services transactionses
      */
     @Override
-    public int countByActiveServicesTransactions(long userIndex, long planIndex, int state, Date endDate)
+    public int countByActiveServicesTransactions(long userIndex, long planIndex, int state, Date endDate, long companyId)
     {
         FinderPath finderPath = _finderPathWithPaginationCountByActiveServicesTransactions;
-        Object[] finderArgs = new Object[]{userIndex, planIndex, state, _getTime(endDate)};
+        Object[] finderArgs = new Object[]{userIndex, planIndex, state, _getTime(endDate), companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(5);
+            StringBundler sb = new StringBundler(6);
             sb.append(_SQL_COUNT_SERVICESTRANSACTIONS_WHERE);
             sb.append(_FINDER_COLUMN_ACTIVESERVICESTRANSACTIONS_USERINDEX_2);
             sb.append(_FINDER_COLUMN_ACTIVESERVICESTRANSACTIONS_PLANINDEX_2);
@@ -1209,6 +1277,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
                 bindEndDate = true;
                 sb.append(_FINDER_COLUMN_ACTIVESERVICESTRANSACTIONS_ENDDATE_2);
             }
+            sb.append(_FINDER_COLUMN_ACTIVESERVICESTRANSACTIONS_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -1223,6 +1292,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
                 {
                     queryPos.add(new Timestamp(endDate.getTime()));
                 }
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -1241,31 +1311,33 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
     private static final String _FINDER_COLUMN_ACTIVESERVICESTRANSACTIONS_USERINDEX_2 = "servicesTransactions.userIndex = ? AND ";
     private static final String _FINDER_COLUMN_ACTIVESERVICESTRANSACTIONS_PLANINDEX_2 = "servicesTransactions.planIndex = ? AND ";
     private static final String _FINDER_COLUMN_ACTIVESERVICESTRANSACTIONS_STATE_2 = "servicesTransactions.state = ? AND ";
-    private static final String _FINDER_COLUMN_ACTIVESERVICESTRANSACTIONS_ENDDATE_1 = "servicesTransactions.endDate IS NULL";
-    private static final String _FINDER_COLUMN_ACTIVESERVICESTRANSACTIONS_ENDDATE_2 = "servicesTransactions.endDate >= ?";
+    private static final String _FINDER_COLUMN_ACTIVESERVICESTRANSACTIONS_ENDDATE_1 = "servicesTransactions.endDate IS NULL AND ";
+    private static final String _FINDER_COLUMN_ACTIVESERVICESTRANSACTIONS_ENDDATE_2 = "servicesTransactions.endDate >= ? AND ";
+    private static final String _FINDER_COLUMN_ACTIVESERVICESTRANSACTIONS_COMPANYID_2 = "servicesTransactions.companyId = ?";
     private FinderPath _finderPathWithPaginationFindByExpierServicesTransactions;
     private FinderPath _finderPathWithPaginationCountByExpierServicesTransactions;
 
 
     /**
      * Returns all the services transactionses where userIndex = &#63; and planIndex =
-     * &#63; and endDate &lt; &#63;.
+     * &#63; and endDate &lt; &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param planIndex the plan index
      * @param endDate the end date
+     * @param companyId the company ID
      * @return the matching services transactionses
      */
     @Override
-    public List<ServicesTransactions> findByExpierServicesTransactions(long userIndex, long planIndex, Date endDate)
+    public List<ServicesTransactions> findByExpierServicesTransactions(long userIndex, long planIndex, Date endDate, long companyId)
     {
-        return findByExpierServicesTransactions(userIndex, planIndex, endDate, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findByExpierServicesTransactions(userIndex, planIndex, endDate, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
      * Returns a range of all the services transactionses where userIndex = &#63; and
-     * planIndex = &#63; and endDate &lt; &#63;.
+     * planIndex = &#63; and endDate &lt; &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1281,20 +1353,22 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      * @param userIndex the user index
      * @param planIndex the plan index
      * @param endDate the end date
+     * @param companyId the company ID
      * @param start the lower bound of the range of services transactionses
      * @param end the upper bound of the range of services transactionses (not inclusive)
      * @return the range of matching services transactionses
      */
     @Override
-    public List<ServicesTransactions> findByExpierServicesTransactions(long userIndex, long planIndex, Date endDate, int start, int end)
+    public List<ServicesTransactions> findByExpierServicesTransactions(long userIndex, long planIndex, Date endDate, long companyId, int start,
+            int end)
     {
-        return findByExpierServicesTransactions(userIndex, planIndex, endDate, start, end, null);
+        return findByExpierServicesTransactions(userIndex, planIndex, endDate, companyId, start, end, null);
     }
 
 
     /**
      * Returns an ordered range of all the services transactionses where userIndex = &#63;
-     * and planIndex = &#63; and endDate &lt; &#63;.
+     * and planIndex = &#63; and endDate &lt; &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1310,6 +1384,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      * @param userIndex the user index
      * @param planIndex the plan index
      * @param endDate the end date
+     * @param companyId the company ID
      * @param start the lower bound of the range of services transactionses
      * @param end the upper bound of the range of services transactionses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -1317,16 +1392,16 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      * @return the ordered range of matching services transactionses
      */
     @Override
-    public List<ServicesTransactions> findByExpierServicesTransactions(long userIndex, long planIndex, Date endDate, int start, int end,
-            OrderByComparator<ServicesTransactions> orderByComparator)
+    public List<ServicesTransactions> findByExpierServicesTransactions(long userIndex, long planIndex, Date endDate, long companyId, int start,
+            int end, OrderByComparator<ServicesTransactions> orderByComparator)
     {
-        return findByExpierServicesTransactions(userIndex, planIndex, endDate, start, end, orderByComparator, true);
+        return findByExpierServicesTransactions(userIndex, planIndex, endDate, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
      * Returns an ordered range of all the services transactionses where userIndex = &#63;
-     * and planIndex = &#63; and endDate &lt; &#63;.
+     * and planIndex = &#63; and endDate &lt; &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1342,6 +1417,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      * @param userIndex the user index
      * @param planIndex the plan index
      * @param endDate the end date
+     * @param companyId the company ID
      * @param start the lower bound of the range of services transactionses
      * @param end the upper bound of the range of services transactionses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -1350,13 +1426,13 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      * @return the ordered range of matching services transactionses
      */
     @Override
-    public List<ServicesTransactions> findByExpierServicesTransactions(long userIndex, long planIndex, Date endDate, int start, int end,
-            OrderByComparator<ServicesTransactions> orderByComparator, boolean useFinderCache)
+    public List<ServicesTransactions> findByExpierServicesTransactions(long userIndex, long planIndex, Date endDate, long companyId, int start,
+            int end, OrderByComparator<ServicesTransactions> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
         Object[] finderArgs = null;
         finderPath = _finderPathWithPaginationFindByExpierServicesTransactions;
-        finderArgs = new Object[]{userIndex, planIndex, _getTime(endDate), start, end, orderByComparator};
+        finderArgs = new Object[]{userIndex, planIndex, _getTime(endDate), companyId, start, end, orderByComparator};
         List<ServicesTransactions> list = null;
         if (useFinderCache)
         {
@@ -1366,7 +1442,8 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
                 for (ServicesTransactions servicesTransactions : list)
                 {
                     if ((userIndex != servicesTransactions.getUserIndex()) || (planIndex != servicesTransactions.getPlanIndex())
-                            || (endDate.getTime() <= servicesTransactions.getEndDate().getTime()))
+                            || (endDate.getTime() <= servicesTransactions.getEndDate().getTime())
+                            || (companyId != servicesTransactions.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -1379,11 +1456,11 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(5 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(6 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(5);
+                sb = new StringBundler(6);
             }
             sb.append(_SQL_SELECT_SERVICESTRANSACTIONS_WHERE);
             sb.append(_FINDER_COLUMN_EXPIERSERVICESTRANSACTIONS_USERINDEX_2);
@@ -1398,6 +1475,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
                 bindEndDate = true;
                 sb.append(_FINDER_COLUMN_EXPIERSERVICESTRANSACTIONS_ENDDATE_2);
             }
+            sb.append(_FINDER_COLUMN_EXPIERSERVICESTRANSACTIONS_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -1419,6 +1497,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
                 {
                     queryPos.add(new Timestamp(endDate.getTime()));
                 }
+                queryPos.add(companyId);
                 list = (List<ServicesTransactions>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -1441,11 +1520,12 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
 
     /**
      * Returns the first services transactions in the ordered set where userIndex = &#63;
-     * and planIndex = &#63; and endDate &lt; &#63;.
+     * and planIndex = &#63; and endDate &lt; &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param planIndex the plan index
      * @param endDate the end date
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching services transactions
@@ -1453,15 +1533,16 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      *             could not be found
      */
     @Override
-    public ServicesTransactions findByExpierServicesTransactions_First(long userIndex, long planIndex, Date endDate,
+    public ServicesTransactions findByExpierServicesTransactions_First(long userIndex, long planIndex, Date endDate, long companyId,
             OrderByComparator<ServicesTransactions> orderByComparator) throws NoSuchServicesTransactionsException
     {
-        ServicesTransactions servicesTransactions = fetchByExpierServicesTransactions_First(userIndex, planIndex, endDate, orderByComparator);
+        ServicesTransactions servicesTransactions = fetchByExpierServicesTransactions_First(userIndex, planIndex, endDate, companyId,
+                orderByComparator);
         if (servicesTransactions != null)
         {
             return servicesTransactions;
         }
-        StringBundler sb = new StringBundler(8);
+        StringBundler sb = new StringBundler(10);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("userIndex=");
         sb.append(userIndex);
@@ -1469,6 +1550,8 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
         sb.append(planIndex);
         sb.append(", endDate<");
         sb.append(endDate);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchServicesTransactionsException(sb.toString());
     }
@@ -1476,21 +1559,22 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
 
     /**
      * Returns the first services transactions in the ordered set where userIndex = &#63;
-     * and planIndex = &#63; and endDate &lt; &#63;.
+     * and planIndex = &#63; and endDate &lt; &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param planIndex the plan index
      * @param endDate the end date
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching services transactions, or <code>null</code> if a
      *         matching services transactions could not be found
      */
     @Override
-    public ServicesTransactions fetchByExpierServicesTransactions_First(long userIndex, long planIndex, Date endDate,
+    public ServicesTransactions fetchByExpierServicesTransactions_First(long userIndex, long planIndex, Date endDate, long companyId,
             OrderByComparator<ServicesTransactions> orderByComparator)
     {
-        List<ServicesTransactions> list = findByExpierServicesTransactions(userIndex, planIndex, endDate, 0, 1, orderByComparator);
+        List<ServicesTransactions> list = findByExpierServicesTransactions(userIndex, planIndex, endDate, companyId, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -1501,11 +1585,12 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
 
     /**
      * Returns the last services transactions in the ordered set where userIndex = &#63;
-     * and planIndex = &#63; and endDate &lt; &#63;.
+     * and planIndex = &#63; and endDate &lt; &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param planIndex the plan index
      * @param endDate the end date
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching services transactions
@@ -1513,15 +1598,16 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      *             could not be found
      */
     @Override
-    public ServicesTransactions findByExpierServicesTransactions_Last(long userIndex, long planIndex, Date endDate,
+    public ServicesTransactions findByExpierServicesTransactions_Last(long userIndex, long planIndex, Date endDate, long companyId,
             OrderByComparator<ServicesTransactions> orderByComparator) throws NoSuchServicesTransactionsException
     {
-        ServicesTransactions servicesTransactions = fetchByExpierServicesTransactions_Last(userIndex, planIndex, endDate, orderByComparator);
+        ServicesTransactions servicesTransactions = fetchByExpierServicesTransactions_Last(userIndex, planIndex, endDate, companyId,
+                orderByComparator);
         if (servicesTransactions != null)
         {
             return servicesTransactions;
         }
-        StringBundler sb = new StringBundler(8);
+        StringBundler sb = new StringBundler(10);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("userIndex=");
         sb.append(userIndex);
@@ -1529,6 +1615,8 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
         sb.append(planIndex);
         sb.append(", endDate<");
         sb.append(endDate);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchServicesTransactionsException(sb.toString());
     }
@@ -1536,26 +1624,28 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
 
     /**
      * Returns the last services transactions in the ordered set where userIndex = &#63;
-     * and planIndex = &#63; and endDate &lt; &#63;.
+     * and planIndex = &#63; and endDate &lt; &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param planIndex the plan index
      * @param endDate the end date
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching services transactions, or <code>null</code> if a matching
      *         services transactions could not be found
      */
     @Override
-    public ServicesTransactions fetchByExpierServicesTransactions_Last(long userIndex, long planIndex, Date endDate,
+    public ServicesTransactions fetchByExpierServicesTransactions_Last(long userIndex, long planIndex, Date endDate, long companyId,
             OrderByComparator<ServicesTransactions> orderByComparator)
     {
-        int count = countByExpierServicesTransactions(userIndex, planIndex, endDate);
+        int count = countByExpierServicesTransactions(userIndex, planIndex, endDate, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<ServicesTransactions> list = findByExpierServicesTransactions(userIndex, planIndex, endDate, count - 1, count, orderByComparator);
+        List<ServicesTransactions> list = findByExpierServicesTransactions(userIndex, planIndex, endDate, companyId, count - 1, count,
+                orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -1567,12 +1657,13 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
     /**
      * Returns the services transactionses before and after the current services
      * transactions in the ordered set where userIndex = &#63; and planIndex = &#63; and
-     * endDate &lt; &#63;.
+     * endDate &lt; &#63; and companyId = &#63;.
      *
      * @param serviceTransactionIndex the primary key of the current services transactions
      * @param userIndex the user index
      * @param planIndex the plan index
      * @param endDate the end date
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next services transactions
@@ -1581,7 +1672,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      */
     @Override
     public ServicesTransactions[] findByExpierServicesTransactions_PrevAndNext(long serviceTransactionIndex, long userIndex, long planIndex,
-            Date endDate, OrderByComparator<ServicesTransactions> orderByComparator) throws NoSuchServicesTransactionsException
+            Date endDate, long companyId, OrderByComparator<ServicesTransactions> orderByComparator) throws NoSuchServicesTransactionsException
     {
         ServicesTransactions servicesTransactions = findByPrimaryKey(serviceTransactionIndex);
         Session session = null;
@@ -1589,11 +1680,11 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
         {
             session = openSession();
             ServicesTransactions[] array = new ServicesTransactionsImpl[3];
-            array[0] = getByExpierServicesTransactions_PrevAndNext(session, servicesTransactions, userIndex, planIndex, endDate, orderByComparator,
-                    true);
+            array[0] = getByExpierServicesTransactions_PrevAndNext(session, servicesTransactions, userIndex, planIndex, endDate, companyId,
+                    orderByComparator, true);
             array[1] = servicesTransactions;
-            array[2] = getByExpierServicesTransactions_PrevAndNext(session, servicesTransactions, userIndex, planIndex, endDate, orderByComparator,
-                    false);
+            array[2] = getByExpierServicesTransactions_PrevAndNext(session, servicesTransactions, userIndex, planIndex, endDate, companyId,
+                    orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -1608,17 +1699,17 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
 
 
     protected ServicesTransactions getByExpierServicesTransactions_PrevAndNext(Session session, ServicesTransactions servicesTransactions,
-            long userIndex, long planIndex, Date endDate, OrderByComparator<ServicesTransactions> orderByComparator, boolean previous)
+            long userIndex, long planIndex, Date endDate, long companyId, OrderByComparator<ServicesTransactions> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    6 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    7 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(5);
+            sb = new StringBundler(6);
         }
         sb.append(_SQL_SELECT_SERVICESTRANSACTIONS_WHERE);
         sb.append(_FINDER_COLUMN_EXPIERSERVICESTRANSACTIONS_USERINDEX_2);
@@ -1633,6 +1724,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
             bindEndDate = true;
             sb.append(_FINDER_COLUMN_EXPIERSERVICESTRANSACTIONS_ENDDATE_2);
         }
+        sb.append(_FINDER_COLUMN_EXPIERSERVICESTRANSACTIONS_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -1712,6 +1804,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
         {
             queryPos.add(new Timestamp(endDate.getTime()));
         }
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(servicesTransactions))
@@ -1733,16 +1826,17 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
 
     /**
      * Removes all the services transactionses where userIndex = &#63; and planIndex =
-     * &#63; and endDate &lt; &#63; from the database.
+     * &#63; and endDate &lt; &#63; and companyId = &#63; from the database.
      *
      * @param userIndex the user index
      * @param planIndex the plan index
      * @param endDate the end date
+     * @param companyId the company ID
      */
     @Override
-    public void removeByExpierServicesTransactions(long userIndex, long planIndex, Date endDate)
+    public void removeByExpierServicesTransactions(long userIndex, long planIndex, Date endDate, long companyId)
     {
-        for (ServicesTransactions servicesTransactions : findByExpierServicesTransactions(userIndex, planIndex, endDate, QueryUtil.ALL_POS,
+        for (ServicesTransactions servicesTransactions : findByExpierServicesTransactions(userIndex, planIndex, endDate, companyId, QueryUtil.ALL_POS,
                 QueryUtil.ALL_POS, null))
         {
             remove(servicesTransactions);
@@ -1752,22 +1846,23 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
 
     /**
      * Returns the number of services transactionses where userIndex = &#63; and planIndex
-     * = &#63; and endDate &lt; &#63;.
+     * = &#63; and endDate &lt; &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param planIndex the plan index
      * @param endDate the end date
+     * @param companyId the company ID
      * @return the number of matching services transactionses
      */
     @Override
-    public int countByExpierServicesTransactions(long userIndex, long planIndex, Date endDate)
+    public int countByExpierServicesTransactions(long userIndex, long planIndex, Date endDate, long companyId)
     {
         FinderPath finderPath = _finderPathWithPaginationCountByExpierServicesTransactions;
-        Object[] finderArgs = new Object[]{userIndex, planIndex, _getTime(endDate)};
+        Object[] finderArgs = new Object[]{userIndex, planIndex, _getTime(endDate), companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(4);
+            StringBundler sb = new StringBundler(5);
             sb.append(_SQL_COUNT_SERVICESTRANSACTIONS_WHERE);
             sb.append(_FINDER_COLUMN_EXPIERSERVICESTRANSACTIONS_USERINDEX_2);
             sb.append(_FINDER_COLUMN_EXPIERSERVICESTRANSACTIONS_PLANINDEX_2);
@@ -1781,6 +1876,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
                 bindEndDate = true;
                 sb.append(_FINDER_COLUMN_EXPIERSERVICESTRANSACTIONS_ENDDATE_2);
             }
+            sb.append(_FINDER_COLUMN_EXPIERSERVICESTRANSACTIONS_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -1794,6 +1890,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
                 {
                     queryPos.add(new Timestamp(endDate.getTime()));
                 }
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -1811,8 +1908,9 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
 
     private static final String _FINDER_COLUMN_EXPIERSERVICESTRANSACTIONS_USERINDEX_2 = "servicesTransactions.userIndex = ? AND ";
     private static final String _FINDER_COLUMN_EXPIERSERVICESTRANSACTIONS_PLANINDEX_2 = "servicesTransactions.planIndex = ? AND ";
-    private static final String _FINDER_COLUMN_EXPIERSERVICESTRANSACTIONS_ENDDATE_1 = "servicesTransactions.endDate IS NULL";
-    private static final String _FINDER_COLUMN_EXPIERSERVICESTRANSACTIONS_ENDDATE_2 = "servicesTransactions.endDate < ?";
+    private static final String _FINDER_COLUMN_EXPIERSERVICESTRANSACTIONS_ENDDATE_1 = "servicesTransactions.endDate IS NULL AND ";
+    private static final String _FINDER_COLUMN_EXPIERSERVICESTRANSACTIONS_ENDDATE_2 = "servicesTransactions.endDate < ? AND ";
+    private static final String _FINDER_COLUMN_EXPIERSERVICESTRANSACTIONS_COMPANYID_2 = "servicesTransactions.companyId = ?";
     private FinderPath _finderPathWithPaginationFindByServicesTransactions;
     private FinderPath _finderPathWithoutPaginationFindByServicesTransactions;
     private FinderPath _finderPathCountByServicesTransactions;
@@ -1820,23 +1918,24 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
 
     /**
      * Returns all the services transactionses where userIndex = &#63; and planIndex =
-     * &#63; and state = &#63;.
+     * &#63; and state = &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param planIndex the plan index
      * @param state the state
+     * @param companyId the company ID
      * @return the matching services transactionses
      */
     @Override
-    public List<ServicesTransactions> findByServicesTransactions(long userIndex, long planIndex, int state)
+    public List<ServicesTransactions> findByServicesTransactions(long userIndex, long planIndex, int state, long companyId)
     {
-        return findByServicesTransactions(userIndex, planIndex, state, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findByServicesTransactions(userIndex, planIndex, state, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
      * Returns a range of all the services transactionses where userIndex = &#63; and
-     * planIndex = &#63; and state = &#63;.
+     * planIndex = &#63; and state = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1852,20 +1951,21 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      * @param userIndex the user index
      * @param planIndex the plan index
      * @param state the state
+     * @param companyId the company ID
      * @param start the lower bound of the range of services transactionses
      * @param end the upper bound of the range of services transactionses (not inclusive)
      * @return the range of matching services transactionses
      */
     @Override
-    public List<ServicesTransactions> findByServicesTransactions(long userIndex, long planIndex, int state, int start, int end)
+    public List<ServicesTransactions> findByServicesTransactions(long userIndex, long planIndex, int state, long companyId, int start, int end)
     {
-        return findByServicesTransactions(userIndex, planIndex, state, start, end, null);
+        return findByServicesTransactions(userIndex, planIndex, state, companyId, start, end, null);
     }
 
 
     /**
      * Returns an ordered range of all the services transactionses where userIndex = &#63;
-     * and planIndex = &#63; and state = &#63;.
+     * and planIndex = &#63; and state = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1881,6 +1981,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      * @param userIndex the user index
      * @param planIndex the plan index
      * @param state the state
+     * @param companyId the company ID
      * @param start the lower bound of the range of services transactionses
      * @param end the upper bound of the range of services transactionses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -1888,16 +1989,16 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      * @return the ordered range of matching services transactionses
      */
     @Override
-    public List<ServicesTransactions> findByServicesTransactions(long userIndex, long planIndex, int state, int start, int end,
+    public List<ServicesTransactions> findByServicesTransactions(long userIndex, long planIndex, int state, long companyId, int start, int end,
             OrderByComparator<ServicesTransactions> orderByComparator)
     {
-        return findByServicesTransactions(userIndex, planIndex, state, start, end, orderByComparator, true);
+        return findByServicesTransactions(userIndex, planIndex, state, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
      * Returns an ordered range of all the services transactionses where userIndex = &#63;
-     * and planIndex = &#63; and state = &#63;.
+     * and planIndex = &#63; and state = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1913,6 +2014,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      * @param userIndex the user index
      * @param planIndex the plan index
      * @param state the state
+     * @param companyId the company ID
      * @param start the lower bound of the range of services transactionses
      * @param end the upper bound of the range of services transactionses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -1921,7 +2023,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      * @return the ordered range of matching services transactionses
      */
     @Override
-    public List<ServicesTransactions> findByServicesTransactions(long userIndex, long planIndex, int state, int start, int end,
+    public List<ServicesTransactions> findByServicesTransactions(long userIndex, long planIndex, int state, long companyId, int start, int end,
             OrderByComparator<ServicesTransactions> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
@@ -1931,13 +2033,13 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
             if (useFinderCache)
             {
                 finderPath = _finderPathWithoutPaginationFindByServicesTransactions;
-                finderArgs = new Object[]{userIndex, planIndex, state};
+                finderArgs = new Object[]{userIndex, planIndex, state, companyId};
             }
         }
         else if (useFinderCache)
         {
             finderPath = _finderPathWithPaginationFindByServicesTransactions;
-            finderArgs = new Object[]{userIndex, planIndex, state, start, end, orderByComparator};
+            finderArgs = new Object[]{userIndex, planIndex, state, companyId, start, end, orderByComparator};
         }
         List<ServicesTransactions> list = null;
         if (useFinderCache)
@@ -1948,1076 +2050,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
                 for (ServicesTransactions servicesTransactions : list)
                 {
                     if ((userIndex != servicesTransactions.getUserIndex()) || (planIndex != servicesTransactions.getPlanIndex())
-                            || (state != servicesTransactions.getState()))
-                    {
-                        list = null;
-                        break;
-                    }
-                }
-            }
-        }
-        if (list == null)
-        {
-            StringBundler sb = null;
-            if (orderByComparator != null)
-            {
-                sb = new StringBundler(5 + (orderByComparator.getOrderByFields().length * 2));
-            }
-            else
-            {
-                sb = new StringBundler(5);
-            }
-            sb.append(_SQL_SELECT_SERVICESTRANSACTIONS_WHERE);
-            sb.append(_FINDER_COLUMN_SERVICESTRANSACTIONS_USERINDEX_2);
-            sb.append(_FINDER_COLUMN_SERVICESTRANSACTIONS_PLANINDEX_2);
-            sb.append(_FINDER_COLUMN_SERVICESTRANSACTIONS_STATE_2);
-            if (orderByComparator != null)
-            {
-                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
-            }
-            else
-            {
-                sb.append(ServicesTransactionsModelImpl.ORDER_BY_JPQL);
-            }
-            String sql = sb.toString();
-            Session session = null;
-            try
-            {
-                session = openSession();
-                Query query = session.createQuery(sql);
-                QueryPos queryPos = QueryPos.getInstance(query);
-                queryPos.add(userIndex);
-                queryPos.add(planIndex);
-                queryPos.add(state);
-                list = (List<ServicesTransactions>) QueryUtil.list(query, getDialect(), start, end);
-                cacheResult(list);
-                if (useFinderCache)
-                {
-                    dummyFinderCache.putResult(finderPath, finderArgs, list);
-                }
-            }
-            catch (Exception exception)
-            {
-                throw processException(exception);
-            }
-            finally
-            {
-                closeSession(session);
-            }
-        }
-        return list;
-    }
-
-
-    /**
-     * Returns the first services transactions in the ordered set where userIndex = &#63;
-     * and planIndex = &#63; and state = &#63;.
-     *
-     * @param userIndex the user index
-     * @param planIndex the plan index
-     * @param state the state
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the first matching services transactions
-     * @throws NoSuchServicesTransactionsException if a matching services transactions
-     *             could not be found
-     */
-    @Override
-    public ServicesTransactions findByServicesTransactions_First(long userIndex, long planIndex, int state,
-            OrderByComparator<ServicesTransactions> orderByComparator) throws NoSuchServicesTransactionsException
-    {
-        ServicesTransactions servicesTransactions = fetchByServicesTransactions_First(userIndex, planIndex, state, orderByComparator);
-        if (servicesTransactions != null)
-        {
-            return servicesTransactions;
-        }
-        StringBundler sb = new StringBundler(8);
-        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
-        sb.append("userIndex=");
-        sb.append(userIndex);
-        sb.append(", planIndex=");
-        sb.append(planIndex);
-        sb.append(", state=");
-        sb.append(state);
-        sb.append("}");
-        throw new NoSuchServicesTransactionsException(sb.toString());
-    }
-
-
-    /**
-     * Returns the first services transactions in the ordered set where userIndex = &#63;
-     * and planIndex = &#63; and state = &#63;.
-     *
-     * @param userIndex the user index
-     * @param planIndex the plan index
-     * @param state the state
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the first matching services transactions, or <code>null</code> if a
-     *         matching services transactions could not be found
-     */
-    @Override
-    public ServicesTransactions fetchByServicesTransactions_First(long userIndex, long planIndex, int state,
-            OrderByComparator<ServicesTransactions> orderByComparator)
-    {
-        List<ServicesTransactions> list = findByServicesTransactions(userIndex, planIndex, state, 0, 1, orderByComparator);
-        if (!list.isEmpty())
-        {
-            return list.get(0);
-        }
-        return null;
-    }
-
-
-    /**
-     * Returns the last services transactions in the ordered set where userIndex = &#63;
-     * and planIndex = &#63; and state = &#63;.
-     *
-     * @param userIndex the user index
-     * @param planIndex the plan index
-     * @param state the state
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the last matching services transactions
-     * @throws NoSuchServicesTransactionsException if a matching services transactions
-     *             could not be found
-     */
-    @Override
-    public ServicesTransactions findByServicesTransactions_Last(long userIndex, long planIndex, int state,
-            OrderByComparator<ServicesTransactions> orderByComparator) throws NoSuchServicesTransactionsException
-    {
-        ServicesTransactions servicesTransactions = fetchByServicesTransactions_Last(userIndex, planIndex, state, orderByComparator);
-        if (servicesTransactions != null)
-        {
-            return servicesTransactions;
-        }
-        StringBundler sb = new StringBundler(8);
-        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
-        sb.append("userIndex=");
-        sb.append(userIndex);
-        sb.append(", planIndex=");
-        sb.append(planIndex);
-        sb.append(", state=");
-        sb.append(state);
-        sb.append("}");
-        throw new NoSuchServicesTransactionsException(sb.toString());
-    }
-
-
-    /**
-     * Returns the last services transactions in the ordered set where userIndex = &#63;
-     * and planIndex = &#63; and state = &#63;.
-     *
-     * @param userIndex the user index
-     * @param planIndex the plan index
-     * @param state the state
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the last matching services transactions, or <code>null</code> if a matching
-     *         services transactions could not be found
-     */
-    @Override
-    public ServicesTransactions fetchByServicesTransactions_Last(long userIndex, long planIndex, int state,
-            OrderByComparator<ServicesTransactions> orderByComparator)
-    {
-        int count = countByServicesTransactions(userIndex, planIndex, state);
-        if (count == 0)
-        {
-            return null;
-        }
-        List<ServicesTransactions> list = findByServicesTransactions(userIndex, planIndex, state, count - 1, count, orderByComparator);
-        if (!list.isEmpty())
-        {
-            return list.get(0);
-        }
-        return null;
-    }
-
-
-    /**
-     * Returns the services transactionses before and after the current services
-     * transactions in the ordered set where userIndex = &#63; and planIndex = &#63; and
-     * state = &#63;.
-     *
-     * @param serviceTransactionIndex the primary key of the current services transactions
-     * @param userIndex the user index
-     * @param planIndex the plan index
-     * @param state the state
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the previous, current, and next services transactions
-     * @throws NoSuchServicesTransactionsException if a services transactions with the
-     *             primary key could not be found
-     */
-    @Override
-    public ServicesTransactions[] findByServicesTransactions_PrevAndNext(long serviceTransactionIndex, long userIndex, long planIndex, int state,
-            OrderByComparator<ServicesTransactions> orderByComparator) throws NoSuchServicesTransactionsException
-    {
-        ServicesTransactions servicesTransactions = findByPrimaryKey(serviceTransactionIndex);
-        Session session = null;
-        try
-        {
-            session = openSession();
-            ServicesTransactions[] array = new ServicesTransactionsImpl[3];
-            array[0] = getByServicesTransactions_PrevAndNext(session, servicesTransactions, userIndex, planIndex, state, orderByComparator, true);
-            array[1] = servicesTransactions;
-            array[2] = getByServicesTransactions_PrevAndNext(session, servicesTransactions, userIndex, planIndex, state, orderByComparator, false);
-            return array;
-        }
-        catch (Exception exception)
-        {
-            throw processException(exception);
-        }
-        finally
-        {
-            closeSession(session);
-        }
-    }
-
-
-    protected ServicesTransactions getByServicesTransactions_PrevAndNext(Session session, ServicesTransactions servicesTransactions, long userIndex,
-            long planIndex, int state, OrderByComparator<ServicesTransactions> orderByComparator, boolean previous)
-    {
-        StringBundler sb = null;
-        if (orderByComparator != null)
-        {
-            sb = new StringBundler(
-                    6 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
-        }
-        else
-        {
-            sb = new StringBundler(5);
-        }
-        sb.append(_SQL_SELECT_SERVICESTRANSACTIONS_WHERE);
-        sb.append(_FINDER_COLUMN_SERVICESTRANSACTIONS_USERINDEX_2);
-        sb.append(_FINDER_COLUMN_SERVICESTRANSACTIONS_PLANINDEX_2);
-        sb.append(_FINDER_COLUMN_SERVICESTRANSACTIONS_STATE_2);
-        if (orderByComparator != null)
-        {
-            String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
-            if (orderByConditionFields.length > 0)
-            {
-                sb.append(WHERE_AND);
-            }
-            for (int i = 0; i < orderByConditionFields.length; i++)
-            {
-                sb.append(_ORDER_BY_ENTITY_ALIAS);
-                sb.append(orderByConditionFields[i]);
-                if ((i + 1) < orderByConditionFields.length)
-                {
-                    if (orderByComparator.isAscending() ^ previous)
-                    {
-                        sb.append(WHERE_GREATER_THAN_HAS_NEXT);
-                    }
-                    else
-                    {
-                        sb.append(WHERE_LESSER_THAN_HAS_NEXT);
-                    }
-                }
-                else
-                {
-                    if (orderByComparator.isAscending() ^ previous)
-                    {
-                        sb.append(WHERE_GREATER_THAN);
-                    }
-                    else
-                    {
-                        sb.append(WHERE_LESSER_THAN);
-                    }
-                }
-            }
-            sb.append(ORDER_BY_CLAUSE);
-            String[] orderByFields = orderByComparator.getOrderByFields();
-            for (int i = 0; i < orderByFields.length; i++)
-            {
-                sb.append(_ORDER_BY_ENTITY_ALIAS);
-                sb.append(orderByFields[i]);
-                if ((i + 1) < orderByFields.length)
-                {
-                    if (orderByComparator.isAscending() ^ previous)
-                    {
-                        sb.append(ORDER_BY_ASC_HAS_NEXT);
-                    }
-                    else
-                    {
-                        sb.append(ORDER_BY_DESC_HAS_NEXT);
-                    }
-                }
-                else
-                {
-                    if (orderByComparator.isAscending() ^ previous)
-                    {
-                        sb.append(ORDER_BY_ASC);
-                    }
-                    else
-                    {
-                        sb.append(ORDER_BY_DESC);
-                    }
-                }
-            }
-        }
-        else
-        {
-            sb.append(ServicesTransactionsModelImpl.ORDER_BY_JPQL);
-        }
-        String sql = sb.toString();
-        Query query = session.createQuery(sql);
-        query.setFirstResult(0);
-        query.setMaxResults(2);
-        QueryPos queryPos = QueryPos.getInstance(query);
-        queryPos.add(userIndex);
-        queryPos.add(planIndex);
-        queryPos.add(state);
-        if (orderByComparator != null)
-        {
-            for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(servicesTransactions))
-            {
-                queryPos.add(orderByConditionValue);
-            }
-        }
-        List<ServicesTransactions> list = query.list();
-        if (list.size() == 2)
-        {
-            return list.get(1);
-        }
-        else
-        {
-            return null;
-        }
-    }
-
-
-    /**
-     * Removes all the services transactionses where userIndex = &#63; and planIndex =
-     * &#63; and state = &#63; from the database.
-     *
-     * @param userIndex the user index
-     * @param planIndex the plan index
-     * @param state the state
-     */
-    @Override
-    public void removeByServicesTransactions(long userIndex, long planIndex, int state)
-    {
-        for (ServicesTransactions servicesTransactions : findByServicesTransactions(userIndex, planIndex, state, QueryUtil.ALL_POS, QueryUtil.ALL_POS,
-                null))
-        {
-            remove(servicesTransactions);
-        }
-    }
-
-
-    /**
-     * Returns the number of services transactionses where userIndex = &#63; and planIndex
-     * = &#63; and state = &#63;.
-     *
-     * @param userIndex the user index
-     * @param planIndex the plan index
-     * @param state the state
-     * @return the number of matching services transactionses
-     */
-    @Override
-    public int countByServicesTransactions(long userIndex, long planIndex, int state)
-    {
-        FinderPath finderPath = _finderPathCountByServicesTransactions;
-        Object[] finderArgs = new Object[]{userIndex, planIndex, state};
-        Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
-        if (count == null)
-        {
-            StringBundler sb = new StringBundler(4);
-            sb.append(_SQL_COUNT_SERVICESTRANSACTIONS_WHERE);
-            sb.append(_FINDER_COLUMN_SERVICESTRANSACTIONS_USERINDEX_2);
-            sb.append(_FINDER_COLUMN_SERVICESTRANSACTIONS_PLANINDEX_2);
-            sb.append(_FINDER_COLUMN_SERVICESTRANSACTIONS_STATE_2);
-            String sql = sb.toString();
-            Session session = null;
-            try
-            {
-                session = openSession();
-                Query query = session.createQuery(sql);
-                QueryPos queryPos = QueryPos.getInstance(query);
-                queryPos.add(userIndex);
-                queryPos.add(planIndex);
-                queryPos.add(state);
-                count = (Long) query.uniqueResult();
-                dummyFinderCache.putResult(finderPath, finderArgs, count);
-            }
-            catch (Exception exception)
-            {
-                throw processException(exception);
-            }
-            finally
-            {
-                closeSession(session);
-            }
-        }
-        return count.intValue();
-    }
-
-    private static final String _FINDER_COLUMN_SERVICESTRANSACTIONS_USERINDEX_2 = "servicesTransactions.userIndex = ? AND ";
-    private static final String _FINDER_COLUMN_SERVICESTRANSACTIONS_PLANINDEX_2 = "servicesTransactions.planIndex = ? AND ";
-    private static final String _FINDER_COLUMN_SERVICESTRANSACTIONS_STATE_2 = "servicesTransactions.state = ?";
-    private FinderPath _finderPathWithPaginationFindByServicesTransactionsStateNotEqual;
-    private FinderPath _finderPathWithPaginationCountByServicesTransactionsStateNotEqual;
-
-
-    /**
-     * Returns all the services transactionses where userIndex = &#63; and planIndex =
-     * &#63; and state &ne; &#63;.
-     *
-     * @param userIndex the user index
-     * @param planIndex the plan index
-     * @param state the state
-     * @return the matching services transactionses
-     */
-    @Override
-    public List<ServicesTransactions> findByServicesTransactionsStateNotEqual(long userIndex, long planIndex, int state)
-    {
-        return findByServicesTransactionsStateNotEqual(userIndex, planIndex, state, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
-    }
-
-
-    /**
-     * Returns a range of all the services transactionses where userIndex = &#63; and
-     * planIndex = &#63; and state &ne; &#63;.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from <code>ServicesTransactionsModelImpl</code>.
-     * </p>
-     *
-     * @param userIndex the user index
-     * @param planIndex the plan index
-     * @param state the state
-     * @param start the lower bound of the range of services transactionses
-     * @param end the upper bound of the range of services transactionses (not inclusive)
-     * @return the range of matching services transactionses
-     */
-    @Override
-    public List<ServicesTransactions> findByServicesTransactionsStateNotEqual(long userIndex, long planIndex, int state, int start, int end)
-    {
-        return findByServicesTransactionsStateNotEqual(userIndex, planIndex, state, start, end, null);
-    }
-
-
-    /**
-     * Returns an ordered range of all the services transactionses where userIndex = &#63;
-     * and planIndex = &#63; and state &ne; &#63;.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from <code>ServicesTransactionsModelImpl</code>.
-     * </p>
-     *
-     * @param userIndex the user index
-     * @param planIndex the plan index
-     * @param state the state
-     * @param start the lower bound of the range of services transactionses
-     * @param end the upper bound of the range of services transactionses (not inclusive)
-     * @param orderByComparator the comparator to order the results by (optionally
-     *            <code>null</code>)
-     * @return the ordered range of matching services transactionses
-     */
-    @Override
-    public List<ServicesTransactions> findByServicesTransactionsStateNotEqual(long userIndex, long planIndex, int state, int start, int end,
-            OrderByComparator<ServicesTransactions> orderByComparator)
-    {
-        return findByServicesTransactionsStateNotEqual(userIndex, planIndex, state, start, end, orderByComparator, true);
-    }
-
-
-    /**
-     * Returns an ordered range of all the services transactionses where userIndex = &#63;
-     * and planIndex = &#63; and state &ne; &#63;.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from <code>ServicesTransactionsModelImpl</code>.
-     * </p>
-     *
-     * @param userIndex the user index
-     * @param planIndex the plan index
-     * @param state the state
-     * @param start the lower bound of the range of services transactionses
-     * @param end the upper bound of the range of services transactionses (not inclusive)
-     * @param orderByComparator the comparator to order the results by (optionally
-     *            <code>null</code>)
-     * @param useFinderCache whether to use the finder cache
-     * @return the ordered range of matching services transactionses
-     */
-    @Override
-    public List<ServicesTransactions> findByServicesTransactionsStateNotEqual(long userIndex, long planIndex, int state, int start, int end,
-            OrderByComparator<ServicesTransactions> orderByComparator, boolean useFinderCache)
-    {
-        FinderPath finderPath = null;
-        Object[] finderArgs = null;
-        finderPath = _finderPathWithPaginationFindByServicesTransactionsStateNotEqual;
-        finderArgs = new Object[]{userIndex, planIndex, state, start, end, orderByComparator};
-        List<ServicesTransactions> list = null;
-        if (useFinderCache)
-        {
-            list = (List<ServicesTransactions>) dummyFinderCache.getResult(finderPath, finderArgs);
-            if ((list != null) && !list.isEmpty())
-            {
-                for (ServicesTransactions servicesTransactions : list)
-                {
-                    if ((userIndex != servicesTransactions.getUserIndex()) || (planIndex != servicesTransactions.getPlanIndex())
-                            || (state == servicesTransactions.getState()))
-                    {
-                        list = null;
-                        break;
-                    }
-                }
-            }
-        }
-        if (list == null)
-        {
-            StringBundler sb = null;
-            if (orderByComparator != null)
-            {
-                sb = new StringBundler(5 + (orderByComparator.getOrderByFields().length * 2));
-            }
-            else
-            {
-                sb = new StringBundler(5);
-            }
-            sb.append(_SQL_SELECT_SERVICESTRANSACTIONS_WHERE);
-            sb.append(_FINDER_COLUMN_SERVICESTRANSACTIONSSTATENOTEQUAL_USERINDEX_2);
-            sb.append(_FINDER_COLUMN_SERVICESTRANSACTIONSSTATENOTEQUAL_PLANINDEX_2);
-            sb.append(_FINDER_COLUMN_SERVICESTRANSACTIONSSTATENOTEQUAL_STATE_2);
-            if (orderByComparator != null)
-            {
-                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
-            }
-            else
-            {
-                sb.append(ServicesTransactionsModelImpl.ORDER_BY_JPQL);
-            }
-            String sql = sb.toString();
-            Session session = null;
-            try
-            {
-                session = openSession();
-                Query query = session.createQuery(sql);
-                QueryPos queryPos = QueryPos.getInstance(query);
-                queryPos.add(userIndex);
-                queryPos.add(planIndex);
-                queryPos.add(state);
-                list = (List<ServicesTransactions>) QueryUtil.list(query, getDialect(), start, end);
-                cacheResult(list);
-                if (useFinderCache)
-                {
-                    dummyFinderCache.putResult(finderPath, finderArgs, list);
-                }
-            }
-            catch (Exception exception)
-            {
-                throw processException(exception);
-            }
-            finally
-            {
-                closeSession(session);
-            }
-        }
-        return list;
-    }
-
-
-    /**
-     * Returns the first services transactions in the ordered set where userIndex = &#63;
-     * and planIndex = &#63; and state &ne; &#63;.
-     *
-     * @param userIndex the user index
-     * @param planIndex the plan index
-     * @param state the state
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the first matching services transactions
-     * @throws NoSuchServicesTransactionsException if a matching services transactions
-     *             could not be found
-     */
-    @Override
-    public ServicesTransactions findByServicesTransactionsStateNotEqual_First(long userIndex, long planIndex, int state,
-            OrderByComparator<ServicesTransactions> orderByComparator) throws NoSuchServicesTransactionsException
-    {
-        ServicesTransactions servicesTransactions = fetchByServicesTransactionsStateNotEqual_First(userIndex, planIndex, state, orderByComparator);
-        if (servicesTransactions != null)
-        {
-            return servicesTransactions;
-        }
-        StringBundler sb = new StringBundler(8);
-        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
-        sb.append("userIndex=");
-        sb.append(userIndex);
-        sb.append(", planIndex=");
-        sb.append(planIndex);
-        sb.append(", state!=");
-        sb.append(state);
-        sb.append("}");
-        throw new NoSuchServicesTransactionsException(sb.toString());
-    }
-
-
-    /**
-     * Returns the first services transactions in the ordered set where userIndex = &#63;
-     * and planIndex = &#63; and state &ne; &#63;.
-     *
-     * @param userIndex the user index
-     * @param planIndex the plan index
-     * @param state the state
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the first matching services transactions, or <code>null</code> if a
-     *         matching services transactions could not be found
-     */
-    @Override
-    public ServicesTransactions fetchByServicesTransactionsStateNotEqual_First(long userIndex, long planIndex, int state,
-            OrderByComparator<ServicesTransactions> orderByComparator)
-    {
-        List<ServicesTransactions> list = findByServicesTransactionsStateNotEqual(userIndex, planIndex, state, 0, 1, orderByComparator);
-        if (!list.isEmpty())
-        {
-            return list.get(0);
-        }
-        return null;
-    }
-
-
-    /**
-     * Returns the last services transactions in the ordered set where userIndex = &#63;
-     * and planIndex = &#63; and state &ne; &#63;.
-     *
-     * @param userIndex the user index
-     * @param planIndex the plan index
-     * @param state the state
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the last matching services transactions
-     * @throws NoSuchServicesTransactionsException if a matching services transactions
-     *             could not be found
-     */
-    @Override
-    public ServicesTransactions findByServicesTransactionsStateNotEqual_Last(long userIndex, long planIndex, int state,
-            OrderByComparator<ServicesTransactions> orderByComparator) throws NoSuchServicesTransactionsException
-    {
-        ServicesTransactions servicesTransactions = fetchByServicesTransactionsStateNotEqual_Last(userIndex, planIndex, state, orderByComparator);
-        if (servicesTransactions != null)
-        {
-            return servicesTransactions;
-        }
-        StringBundler sb = new StringBundler(8);
-        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
-        sb.append("userIndex=");
-        sb.append(userIndex);
-        sb.append(", planIndex=");
-        sb.append(planIndex);
-        sb.append(", state!=");
-        sb.append(state);
-        sb.append("}");
-        throw new NoSuchServicesTransactionsException(sb.toString());
-    }
-
-
-    /**
-     * Returns the last services transactions in the ordered set where userIndex = &#63;
-     * and planIndex = &#63; and state &ne; &#63;.
-     *
-     * @param userIndex the user index
-     * @param planIndex the plan index
-     * @param state the state
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the last matching services transactions, or <code>null</code> if a matching
-     *         services transactions could not be found
-     */
-    @Override
-    public ServicesTransactions fetchByServicesTransactionsStateNotEqual_Last(long userIndex, long planIndex, int state,
-            OrderByComparator<ServicesTransactions> orderByComparator)
-    {
-        int count = countByServicesTransactionsStateNotEqual(userIndex, planIndex, state);
-        if (count == 0)
-        {
-            return null;
-        }
-        List<ServicesTransactions> list = findByServicesTransactionsStateNotEqual(userIndex, planIndex, state, count - 1, count, orderByComparator);
-        if (!list.isEmpty())
-        {
-            return list.get(0);
-        }
-        return null;
-    }
-
-
-    /**
-     * Returns the services transactionses before and after the current services
-     * transactions in the ordered set where userIndex = &#63; and planIndex = &#63; and
-     * state &ne; &#63;.
-     *
-     * @param serviceTransactionIndex the primary key of the current services transactions
-     * @param userIndex the user index
-     * @param planIndex the plan index
-     * @param state the state
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the previous, current, and next services transactions
-     * @throws NoSuchServicesTransactionsException if a services transactions with the
-     *             primary key could not be found
-     */
-    @Override
-    public ServicesTransactions[] findByServicesTransactionsStateNotEqual_PrevAndNext(long serviceTransactionIndex, long userIndex, long planIndex,
-            int state, OrderByComparator<ServicesTransactions> orderByComparator) throws NoSuchServicesTransactionsException
-    {
-        ServicesTransactions servicesTransactions = findByPrimaryKey(serviceTransactionIndex);
-        Session session = null;
-        try
-        {
-            session = openSession();
-            ServicesTransactions[] array = new ServicesTransactionsImpl[3];
-            array[0] = getByServicesTransactionsStateNotEqual_PrevAndNext(session, servicesTransactions, userIndex, planIndex, state,
-                    orderByComparator, true);
-            array[1] = servicesTransactions;
-            array[2] = getByServicesTransactionsStateNotEqual_PrevAndNext(session, servicesTransactions, userIndex, planIndex, state,
-                    orderByComparator, false);
-            return array;
-        }
-        catch (Exception exception)
-        {
-            throw processException(exception);
-        }
-        finally
-        {
-            closeSession(session);
-        }
-    }
-
-
-    protected ServicesTransactions getByServicesTransactionsStateNotEqual_PrevAndNext(Session session, ServicesTransactions servicesTransactions,
-            long userIndex, long planIndex, int state, OrderByComparator<ServicesTransactions> orderByComparator, boolean previous)
-    {
-        StringBundler sb = null;
-        if (orderByComparator != null)
-        {
-            sb = new StringBundler(
-                    6 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
-        }
-        else
-        {
-            sb = new StringBundler(5);
-        }
-        sb.append(_SQL_SELECT_SERVICESTRANSACTIONS_WHERE);
-        sb.append(_FINDER_COLUMN_SERVICESTRANSACTIONSSTATENOTEQUAL_USERINDEX_2);
-        sb.append(_FINDER_COLUMN_SERVICESTRANSACTIONSSTATENOTEQUAL_PLANINDEX_2);
-        sb.append(_FINDER_COLUMN_SERVICESTRANSACTIONSSTATENOTEQUAL_STATE_2);
-        if (orderByComparator != null)
-        {
-            String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
-            if (orderByConditionFields.length > 0)
-            {
-                sb.append(WHERE_AND);
-            }
-            for (int i = 0; i < orderByConditionFields.length; i++)
-            {
-                sb.append(_ORDER_BY_ENTITY_ALIAS);
-                sb.append(orderByConditionFields[i]);
-                if ((i + 1) < orderByConditionFields.length)
-                {
-                    if (orderByComparator.isAscending() ^ previous)
-                    {
-                        sb.append(WHERE_GREATER_THAN_HAS_NEXT);
-                    }
-                    else
-                    {
-                        sb.append(WHERE_LESSER_THAN_HAS_NEXT);
-                    }
-                }
-                else
-                {
-                    if (orderByComparator.isAscending() ^ previous)
-                    {
-                        sb.append(WHERE_GREATER_THAN);
-                    }
-                    else
-                    {
-                        sb.append(WHERE_LESSER_THAN);
-                    }
-                }
-            }
-            sb.append(ORDER_BY_CLAUSE);
-            String[] orderByFields = orderByComparator.getOrderByFields();
-            for (int i = 0; i < orderByFields.length; i++)
-            {
-                sb.append(_ORDER_BY_ENTITY_ALIAS);
-                sb.append(orderByFields[i]);
-                if ((i + 1) < orderByFields.length)
-                {
-                    if (orderByComparator.isAscending() ^ previous)
-                    {
-                        sb.append(ORDER_BY_ASC_HAS_NEXT);
-                    }
-                    else
-                    {
-                        sb.append(ORDER_BY_DESC_HAS_NEXT);
-                    }
-                }
-                else
-                {
-                    if (orderByComparator.isAscending() ^ previous)
-                    {
-                        sb.append(ORDER_BY_ASC);
-                    }
-                    else
-                    {
-                        sb.append(ORDER_BY_DESC);
-                    }
-                }
-            }
-        }
-        else
-        {
-            sb.append(ServicesTransactionsModelImpl.ORDER_BY_JPQL);
-        }
-        String sql = sb.toString();
-        Query query = session.createQuery(sql);
-        query.setFirstResult(0);
-        query.setMaxResults(2);
-        QueryPos queryPos = QueryPos.getInstance(query);
-        queryPos.add(userIndex);
-        queryPos.add(planIndex);
-        queryPos.add(state);
-        if (orderByComparator != null)
-        {
-            for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(servicesTransactions))
-            {
-                queryPos.add(orderByConditionValue);
-            }
-        }
-        List<ServicesTransactions> list = query.list();
-        if (list.size() == 2)
-        {
-            return list.get(1);
-        }
-        else
-        {
-            return null;
-        }
-    }
-
-
-    /**
-     * Removes all the services transactionses where userIndex = &#63; and planIndex =
-     * &#63; and state &ne; &#63; from the database.
-     *
-     * @param userIndex the user index
-     * @param planIndex the plan index
-     * @param state the state
-     */
-    @Override
-    public void removeByServicesTransactionsStateNotEqual(long userIndex, long planIndex, int state)
-    {
-        for (ServicesTransactions servicesTransactions : findByServicesTransactionsStateNotEqual(userIndex, planIndex, state, QueryUtil.ALL_POS,
-                QueryUtil.ALL_POS, null))
-        {
-            remove(servicesTransactions);
-        }
-    }
-
-
-    /**
-     * Returns the number of services transactionses where userIndex = &#63; and planIndex
-     * = &#63; and state &ne; &#63;.
-     *
-     * @param userIndex the user index
-     * @param planIndex the plan index
-     * @param state the state
-     * @return the number of matching services transactionses
-     */
-    @Override
-    public int countByServicesTransactionsStateNotEqual(long userIndex, long planIndex, int state)
-    {
-        FinderPath finderPath = _finderPathWithPaginationCountByServicesTransactionsStateNotEqual;
-        Object[] finderArgs = new Object[]{userIndex, planIndex, state};
-        Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
-        if (count == null)
-        {
-            StringBundler sb = new StringBundler(4);
-            sb.append(_SQL_COUNT_SERVICESTRANSACTIONS_WHERE);
-            sb.append(_FINDER_COLUMN_SERVICESTRANSACTIONSSTATENOTEQUAL_USERINDEX_2);
-            sb.append(_FINDER_COLUMN_SERVICESTRANSACTIONSSTATENOTEQUAL_PLANINDEX_2);
-            sb.append(_FINDER_COLUMN_SERVICESTRANSACTIONSSTATENOTEQUAL_STATE_2);
-            String sql = sb.toString();
-            Session session = null;
-            try
-            {
-                session = openSession();
-                Query query = session.createQuery(sql);
-                QueryPos queryPos = QueryPos.getInstance(query);
-                queryPos.add(userIndex);
-                queryPos.add(planIndex);
-                queryPos.add(state);
-                count = (Long) query.uniqueResult();
-                dummyFinderCache.putResult(finderPath, finderArgs, count);
-            }
-            catch (Exception exception)
-            {
-                throw processException(exception);
-            }
-            finally
-            {
-                closeSession(session);
-            }
-        }
-        return count.intValue();
-    }
-
-    private static final String _FINDER_COLUMN_SERVICESTRANSACTIONSSTATENOTEQUAL_USERINDEX_2 = "servicesTransactions.userIndex = ? AND ";
-    private static final String _FINDER_COLUMN_SERVICESTRANSACTIONSSTATENOTEQUAL_PLANINDEX_2 = "servicesTransactions.planIndex = ? AND ";
-    private static final String _FINDER_COLUMN_SERVICESTRANSACTIONSSTATENOTEQUAL_STATE_2 = "servicesTransactions.state != ?";
-    private FinderPath _finderPathWithPaginationFindByServiceIndexAndUserIndexAndState;
-    private FinderPath _finderPathWithPaginationCountByServiceIndexAndUserIndexAndState;
-
-
-    /**
-     * Returns all the services transactionses where userIndex = &#63; and serviceIndex =
-     * &#63; and planIndex = &#63; and state &ne; &#63;.
-     *
-     * @param userIndex the user index
-     * @param serviceIndex the service index
-     * @param planIndex the plan index
-     * @param state the state
-     * @return the matching services transactionses
-     */
-    @Override
-    public List<ServicesTransactions> findByServiceIndexAndUserIndexAndState(long userIndex, int serviceIndex, long planIndex, int state)
-    {
-        return findByServiceIndexAndUserIndexAndState(userIndex, serviceIndex, planIndex, state, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
-    }
-
-
-    /**
-     * Returns a range of all the services transactionses where userIndex = &#63; and
-     * serviceIndex = &#63; and planIndex = &#63; and state &ne; &#63;.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from <code>ServicesTransactionsModelImpl</code>.
-     * </p>
-     *
-     * @param userIndex the user index
-     * @param serviceIndex the service index
-     * @param planIndex the plan index
-     * @param state the state
-     * @param start the lower bound of the range of services transactionses
-     * @param end the upper bound of the range of services transactionses (not inclusive)
-     * @return the range of matching services transactionses
-     */
-    @Override
-    public List<ServicesTransactions> findByServiceIndexAndUserIndexAndState(long userIndex, int serviceIndex, long planIndex, int state, int start,
-            int end)
-    {
-        return findByServiceIndexAndUserIndexAndState(userIndex, serviceIndex, planIndex, state, start, end, null);
-    }
-
-
-    /**
-     * Returns an ordered range of all the services transactionses where userIndex = &#63;
-     * and serviceIndex = &#63; and planIndex = &#63; and state &ne; &#63;.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from <code>ServicesTransactionsModelImpl</code>.
-     * </p>
-     *
-     * @param userIndex the user index
-     * @param serviceIndex the service index
-     * @param planIndex the plan index
-     * @param state the state
-     * @param start the lower bound of the range of services transactionses
-     * @param end the upper bound of the range of services transactionses (not inclusive)
-     * @param orderByComparator the comparator to order the results by (optionally
-     *            <code>null</code>)
-     * @return the ordered range of matching services transactionses
-     */
-    @Override
-    public List<ServicesTransactions> findByServiceIndexAndUserIndexAndState(long userIndex, int serviceIndex, long planIndex, int state, int start,
-            int end, OrderByComparator<ServicesTransactions> orderByComparator)
-    {
-        return findByServiceIndexAndUserIndexAndState(userIndex, serviceIndex, planIndex, state, start, end, orderByComparator, true);
-    }
-
-
-    /**
-     * Returns an ordered range of all the services transactionses where userIndex = &#63;
-     * and serviceIndex = &#63; and planIndex = &#63; and state &ne; &#63;.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from <code>ServicesTransactionsModelImpl</code>.
-     * </p>
-     *
-     * @param userIndex the user index
-     * @param serviceIndex the service index
-     * @param planIndex the plan index
-     * @param state the state
-     * @param start the lower bound of the range of services transactionses
-     * @param end the upper bound of the range of services transactionses (not inclusive)
-     * @param orderByComparator the comparator to order the results by (optionally
-     *            <code>null</code>)
-     * @param useFinderCache whether to use the finder cache
-     * @return the ordered range of matching services transactionses
-     */
-    @Override
-    public List<ServicesTransactions> findByServiceIndexAndUserIndexAndState(long userIndex, int serviceIndex, long planIndex, int state, int start,
-            int end, OrderByComparator<ServicesTransactions> orderByComparator, boolean useFinderCache)
-    {
-        FinderPath finderPath = null;
-        Object[] finderArgs = null;
-        finderPath = _finderPathWithPaginationFindByServiceIndexAndUserIndexAndState;
-        finderArgs = new Object[]{userIndex, serviceIndex, planIndex, state, start, end, orderByComparator};
-        List<ServicesTransactions> list = null;
-        if (useFinderCache)
-        {
-            list = (List<ServicesTransactions>) dummyFinderCache.getResult(finderPath, finderArgs);
-            if ((list != null) && !list.isEmpty())
-            {
-                for (ServicesTransactions servicesTransactions : list)
-                {
-                    if ((userIndex != servicesTransactions.getUserIndex()) || (serviceIndex != servicesTransactions.getServiceIndex())
-                            || (planIndex != servicesTransactions.getPlanIndex()) || (state == servicesTransactions.getState()))
+                            || (state != servicesTransactions.getState()) || (companyId != servicesTransactions.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -3037,10 +2070,1136 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
                 sb = new StringBundler(6);
             }
             sb.append(_SQL_SELECT_SERVICESTRANSACTIONS_WHERE);
+            sb.append(_FINDER_COLUMN_SERVICESTRANSACTIONS_USERINDEX_2);
+            sb.append(_FINDER_COLUMN_SERVICESTRANSACTIONS_PLANINDEX_2);
+            sb.append(_FINDER_COLUMN_SERVICESTRANSACTIONS_STATE_2);
+            sb.append(_FINDER_COLUMN_SERVICESTRANSACTIONS_COMPANYID_2);
+            if (orderByComparator != null)
+            {
+                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+            }
+            else
+            {
+                sb.append(ServicesTransactionsModelImpl.ORDER_BY_JPQL);
+            }
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(userIndex);
+                queryPos.add(planIndex);
+                queryPos.add(state);
+                queryPos.add(companyId);
+                list = (List<ServicesTransactions>) QueryUtil.list(query, getDialect(), start, end);
+                cacheResult(list);
+                if (useFinderCache)
+                {
+                    dummyFinderCache.putResult(finderPath, finderArgs, list);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return list;
+    }
+
+
+    /**
+     * Returns the first services transactions in the ordered set where userIndex = &#63;
+     * and planIndex = &#63; and state = &#63; and companyId = &#63;.
+     *
+     * @param userIndex the user index
+     * @param planIndex the plan index
+     * @param state the state
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching services transactions
+     * @throws NoSuchServicesTransactionsException if a matching services transactions
+     *             could not be found
+     */
+    @Override
+    public ServicesTransactions findByServicesTransactions_First(long userIndex, long planIndex, int state, long companyId,
+            OrderByComparator<ServicesTransactions> orderByComparator) throws NoSuchServicesTransactionsException
+    {
+        ServicesTransactions servicesTransactions = fetchByServicesTransactions_First(userIndex, planIndex, state, companyId, orderByComparator);
+        if (servicesTransactions != null)
+        {
+            return servicesTransactions;
+        }
+        StringBundler sb = new StringBundler(10);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("userIndex=");
+        sb.append(userIndex);
+        sb.append(", planIndex=");
+        sb.append(planIndex);
+        sb.append(", state=");
+        sb.append(state);
+        sb.append(", companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchServicesTransactionsException(sb.toString());
+    }
+
+
+    /**
+     * Returns the first services transactions in the ordered set where userIndex = &#63;
+     * and planIndex = &#63; and state = &#63; and companyId = &#63;.
+     *
+     * @param userIndex the user index
+     * @param planIndex the plan index
+     * @param state the state
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching services transactions, or <code>null</code> if a
+     *         matching services transactions could not be found
+     */
+    @Override
+    public ServicesTransactions fetchByServicesTransactions_First(long userIndex, long planIndex, int state, long companyId,
+            OrderByComparator<ServicesTransactions> orderByComparator)
+    {
+        List<ServicesTransactions> list = findByServicesTransactions(userIndex, planIndex, state, companyId, 0, 1, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the last services transactions in the ordered set where userIndex = &#63;
+     * and planIndex = &#63; and state = &#63; and companyId = &#63;.
+     *
+     * @param userIndex the user index
+     * @param planIndex the plan index
+     * @param state the state
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching services transactions
+     * @throws NoSuchServicesTransactionsException if a matching services transactions
+     *             could not be found
+     */
+    @Override
+    public ServicesTransactions findByServicesTransactions_Last(long userIndex, long planIndex, int state, long companyId,
+            OrderByComparator<ServicesTransactions> orderByComparator) throws NoSuchServicesTransactionsException
+    {
+        ServicesTransactions servicesTransactions = fetchByServicesTransactions_Last(userIndex, planIndex, state, companyId, orderByComparator);
+        if (servicesTransactions != null)
+        {
+            return servicesTransactions;
+        }
+        StringBundler sb = new StringBundler(10);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("userIndex=");
+        sb.append(userIndex);
+        sb.append(", planIndex=");
+        sb.append(planIndex);
+        sb.append(", state=");
+        sb.append(state);
+        sb.append(", companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchServicesTransactionsException(sb.toString());
+    }
+
+
+    /**
+     * Returns the last services transactions in the ordered set where userIndex = &#63;
+     * and planIndex = &#63; and state = &#63; and companyId = &#63;.
+     *
+     * @param userIndex the user index
+     * @param planIndex the plan index
+     * @param state the state
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching services transactions, or <code>null</code> if a matching
+     *         services transactions could not be found
+     */
+    @Override
+    public ServicesTransactions fetchByServicesTransactions_Last(long userIndex, long planIndex, int state, long companyId,
+            OrderByComparator<ServicesTransactions> orderByComparator)
+    {
+        int count = countByServicesTransactions(userIndex, planIndex, state, companyId);
+        if (count == 0)
+        {
+            return null;
+        }
+        List<ServicesTransactions> list = findByServicesTransactions(userIndex, planIndex, state, companyId, count - 1, count, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the services transactionses before and after the current services
+     * transactions in the ordered set where userIndex = &#63; and planIndex = &#63; and
+     * state = &#63; and companyId = &#63;.
+     *
+     * @param serviceTransactionIndex the primary key of the current services transactions
+     * @param userIndex the user index
+     * @param planIndex the plan index
+     * @param state the state
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next services transactions
+     * @throws NoSuchServicesTransactionsException if a services transactions with the
+     *             primary key could not be found
+     */
+    @Override
+    public ServicesTransactions[] findByServicesTransactions_PrevAndNext(long serviceTransactionIndex, long userIndex, long planIndex, int state,
+            long companyId, OrderByComparator<ServicesTransactions> orderByComparator) throws NoSuchServicesTransactionsException
+    {
+        ServicesTransactions servicesTransactions = findByPrimaryKey(serviceTransactionIndex);
+        Session session = null;
+        try
+        {
+            session = openSession();
+            ServicesTransactions[] array = new ServicesTransactionsImpl[3];
+            array[0] = getByServicesTransactions_PrevAndNext(session, servicesTransactions, userIndex, planIndex, state, companyId, orderByComparator,
+                    true);
+            array[1] = servicesTransactions;
+            array[2] = getByServicesTransactions_PrevAndNext(session, servicesTransactions, userIndex, planIndex, state, companyId, orderByComparator,
+                    false);
+            return array;
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+    }
+
+
+    protected ServicesTransactions getByServicesTransactions_PrevAndNext(Session session, ServicesTransactions servicesTransactions, long userIndex,
+            long planIndex, int state, long companyId, OrderByComparator<ServicesTransactions> orderByComparator, boolean previous)
+    {
+        StringBundler sb = null;
+        if (orderByComparator != null)
+        {
+            sb = new StringBundler(
+                    7 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+        }
+        else
+        {
+            sb = new StringBundler(6);
+        }
+        sb.append(_SQL_SELECT_SERVICESTRANSACTIONS_WHERE);
+        sb.append(_FINDER_COLUMN_SERVICESTRANSACTIONS_USERINDEX_2);
+        sb.append(_FINDER_COLUMN_SERVICESTRANSACTIONS_PLANINDEX_2);
+        sb.append(_FINDER_COLUMN_SERVICESTRANSACTIONS_STATE_2);
+        sb.append(_FINDER_COLUMN_SERVICESTRANSACTIONS_COMPANYID_2);
+        if (orderByComparator != null)
+        {
+            String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
+            if (orderByConditionFields.length > 0)
+            {
+                sb.append(WHERE_AND);
+            }
+            for (int i = 0; i < orderByConditionFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByConditionFields[i]);
+                if ((i + 1) < orderByConditionFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN);
+                    }
+                }
+            }
+            sb.append(ORDER_BY_CLAUSE);
+            String[] orderByFields = orderByComparator.getOrderByFields();
+            for (int i = 0; i < orderByFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByFields[i]);
+                if ((i + 1) < orderByFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC);
+                    }
+                }
+            }
+        }
+        else
+        {
+            sb.append(ServicesTransactionsModelImpl.ORDER_BY_JPQL);
+        }
+        String sql = sb.toString();
+        Query query = session.createQuery(sql);
+        query.setFirstResult(0);
+        query.setMaxResults(2);
+        QueryPos queryPos = QueryPos.getInstance(query);
+        queryPos.add(userIndex);
+        queryPos.add(planIndex);
+        queryPos.add(state);
+        queryPos.add(companyId);
+        if (orderByComparator != null)
+        {
+            for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(servicesTransactions))
+            {
+                queryPos.add(orderByConditionValue);
+            }
+        }
+        List<ServicesTransactions> list = query.list();
+        if (list.size() == 2)
+        {
+            return list.get(1);
+        }
+        else
+        {
+            return null;
+        }
+    }
+
+
+    /**
+     * Removes all the services transactionses where userIndex = &#63; and planIndex =
+     * &#63; and state = &#63; and companyId = &#63; from the database.
+     *
+     * @param userIndex the user index
+     * @param planIndex the plan index
+     * @param state the state
+     * @param companyId the company ID
+     */
+    @Override
+    public void removeByServicesTransactions(long userIndex, long planIndex, int state, long companyId)
+    {
+        for (ServicesTransactions servicesTransactions : findByServicesTransactions(userIndex, planIndex, state, companyId, QueryUtil.ALL_POS,
+                QueryUtil.ALL_POS, null))
+        {
+            remove(servicesTransactions);
+        }
+    }
+
+
+    /**
+     * Returns the number of services transactionses where userIndex = &#63; and planIndex
+     * = &#63; and state = &#63; and companyId = &#63;.
+     *
+     * @param userIndex the user index
+     * @param planIndex the plan index
+     * @param state the state
+     * @param companyId the company ID
+     * @return the number of matching services transactionses
+     */
+    @Override
+    public int countByServicesTransactions(long userIndex, long planIndex, int state, long companyId)
+    {
+        FinderPath finderPath = _finderPathCountByServicesTransactions;
+        Object[] finderArgs = new Object[]{userIndex, planIndex, state, companyId};
+        Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
+        if (count == null)
+        {
+            StringBundler sb = new StringBundler(5);
+            sb.append(_SQL_COUNT_SERVICESTRANSACTIONS_WHERE);
+            sb.append(_FINDER_COLUMN_SERVICESTRANSACTIONS_USERINDEX_2);
+            sb.append(_FINDER_COLUMN_SERVICESTRANSACTIONS_PLANINDEX_2);
+            sb.append(_FINDER_COLUMN_SERVICESTRANSACTIONS_STATE_2);
+            sb.append(_FINDER_COLUMN_SERVICESTRANSACTIONS_COMPANYID_2);
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(userIndex);
+                queryPos.add(planIndex);
+                queryPos.add(state);
+                queryPos.add(companyId);
+                count = (Long) query.uniqueResult();
+                dummyFinderCache.putResult(finderPath, finderArgs, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+    private static final String _FINDER_COLUMN_SERVICESTRANSACTIONS_USERINDEX_2 = "servicesTransactions.userIndex = ? AND ";
+    private static final String _FINDER_COLUMN_SERVICESTRANSACTIONS_PLANINDEX_2 = "servicesTransactions.planIndex = ? AND ";
+    private static final String _FINDER_COLUMN_SERVICESTRANSACTIONS_STATE_2 = "servicesTransactions.state = ? AND ";
+    private static final String _FINDER_COLUMN_SERVICESTRANSACTIONS_COMPANYID_2 = "servicesTransactions.companyId = ?";
+    private FinderPath _finderPathWithPaginationFindByServicesTransactionsStateNotEqual;
+    private FinderPath _finderPathWithPaginationCountByServicesTransactionsStateNotEqual;
+
+
+    /**
+     * Returns all the services transactionses where userIndex = &#63; and planIndex =
+     * &#63; and state &ne; &#63; and companyId = &#63;.
+     *
+     * @param userIndex the user index
+     * @param planIndex the plan index
+     * @param state the state
+     * @param companyId the company ID
+     * @return the matching services transactionses
+     */
+    @Override
+    public List<ServicesTransactions> findByServicesTransactionsStateNotEqual(long userIndex, long planIndex, int state, long companyId)
+    {
+        return findByServicesTransactionsStateNotEqual(userIndex, planIndex, state, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+    }
+
+
+    /**
+     * Returns a range of all the services transactionses where userIndex = &#63; and
+     * planIndex = &#63; and state &ne; &#63; and companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ServicesTransactionsModelImpl</code>.
+     * </p>
+     *
+     * @param userIndex the user index
+     * @param planIndex the plan index
+     * @param state the state
+     * @param companyId the company ID
+     * @param start the lower bound of the range of services transactionses
+     * @param end the upper bound of the range of services transactionses (not inclusive)
+     * @return the range of matching services transactionses
+     */
+    @Override
+    public List<ServicesTransactions> findByServicesTransactionsStateNotEqual(long userIndex, long planIndex, int state, long companyId, int start,
+            int end)
+    {
+        return findByServicesTransactionsStateNotEqual(userIndex, planIndex, state, companyId, start, end, null);
+    }
+
+
+    /**
+     * Returns an ordered range of all the services transactionses where userIndex = &#63;
+     * and planIndex = &#63; and state &ne; &#63; and companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ServicesTransactionsModelImpl</code>.
+     * </p>
+     *
+     * @param userIndex the user index
+     * @param planIndex the plan index
+     * @param state the state
+     * @param companyId the company ID
+     * @param start the lower bound of the range of services transactionses
+     * @param end the upper bound of the range of services transactionses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching services transactionses
+     */
+    @Override
+    public List<ServicesTransactions> findByServicesTransactionsStateNotEqual(long userIndex, long planIndex, int state, long companyId, int start,
+            int end, OrderByComparator<ServicesTransactions> orderByComparator)
+    {
+        return findByServicesTransactionsStateNotEqual(userIndex, planIndex, state, companyId, start, end, orderByComparator, true);
+    }
+
+
+    /**
+     * Returns an ordered range of all the services transactionses where userIndex = &#63;
+     * and planIndex = &#63; and state &ne; &#63; and companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ServicesTransactionsModelImpl</code>.
+     * </p>
+     *
+     * @param userIndex the user index
+     * @param planIndex the plan index
+     * @param state the state
+     * @param companyId the company ID
+     * @param start the lower bound of the range of services transactionses
+     * @param end the upper bound of the range of services transactionses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching services transactionses
+     */
+    @Override
+    public List<ServicesTransactions> findByServicesTransactionsStateNotEqual(long userIndex, long planIndex, int state, long companyId, int start,
+            int end, OrderByComparator<ServicesTransactions> orderByComparator, boolean useFinderCache)
+    {
+        FinderPath finderPath = null;
+        Object[] finderArgs = null;
+        finderPath = _finderPathWithPaginationFindByServicesTransactionsStateNotEqual;
+        finderArgs = new Object[]{userIndex, planIndex, state, companyId, start, end, orderByComparator};
+        List<ServicesTransactions> list = null;
+        if (useFinderCache)
+        {
+            list = (List<ServicesTransactions>) dummyFinderCache.getResult(finderPath, finderArgs);
+            if ((list != null) && !list.isEmpty())
+            {
+                for (ServicesTransactions servicesTransactions : list)
+                {
+                    if ((userIndex != servicesTransactions.getUserIndex()) || (planIndex != servicesTransactions.getPlanIndex())
+                            || (state == servicesTransactions.getState()) || (companyId != servicesTransactions.getCompanyId()))
+                    {
+                        list = null;
+                        break;
+                    }
+                }
+            }
+        }
+        if (list == null)
+        {
+            StringBundler sb = null;
+            if (orderByComparator != null)
+            {
+                sb = new StringBundler(6 + (orderByComparator.getOrderByFields().length * 2));
+            }
+            else
+            {
+                sb = new StringBundler(6);
+            }
+            sb.append(_SQL_SELECT_SERVICESTRANSACTIONS_WHERE);
+            sb.append(_FINDER_COLUMN_SERVICESTRANSACTIONSSTATENOTEQUAL_USERINDEX_2);
+            sb.append(_FINDER_COLUMN_SERVICESTRANSACTIONSSTATENOTEQUAL_PLANINDEX_2);
+            sb.append(_FINDER_COLUMN_SERVICESTRANSACTIONSSTATENOTEQUAL_STATE_2);
+            sb.append(_FINDER_COLUMN_SERVICESTRANSACTIONSSTATENOTEQUAL_COMPANYID_2);
+            if (orderByComparator != null)
+            {
+                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+            }
+            else
+            {
+                sb.append(ServicesTransactionsModelImpl.ORDER_BY_JPQL);
+            }
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(userIndex);
+                queryPos.add(planIndex);
+                queryPos.add(state);
+                queryPos.add(companyId);
+                list = (List<ServicesTransactions>) QueryUtil.list(query, getDialect(), start, end);
+                cacheResult(list);
+                if (useFinderCache)
+                {
+                    dummyFinderCache.putResult(finderPath, finderArgs, list);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return list;
+    }
+
+
+    /**
+     * Returns the first services transactions in the ordered set where userIndex = &#63;
+     * and planIndex = &#63; and state &ne; &#63; and companyId = &#63;.
+     *
+     * @param userIndex the user index
+     * @param planIndex the plan index
+     * @param state the state
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching services transactions
+     * @throws NoSuchServicesTransactionsException if a matching services transactions
+     *             could not be found
+     */
+    @Override
+    public ServicesTransactions findByServicesTransactionsStateNotEqual_First(long userIndex, long planIndex, int state, long companyId,
+            OrderByComparator<ServicesTransactions> orderByComparator) throws NoSuchServicesTransactionsException
+    {
+        ServicesTransactions servicesTransactions = fetchByServicesTransactionsStateNotEqual_First(userIndex, planIndex, state, companyId,
+                orderByComparator);
+        if (servicesTransactions != null)
+        {
+            return servicesTransactions;
+        }
+        StringBundler sb = new StringBundler(10);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("userIndex=");
+        sb.append(userIndex);
+        sb.append(", planIndex=");
+        sb.append(planIndex);
+        sb.append(", state!=");
+        sb.append(state);
+        sb.append(", companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchServicesTransactionsException(sb.toString());
+    }
+
+
+    /**
+     * Returns the first services transactions in the ordered set where userIndex = &#63;
+     * and planIndex = &#63; and state &ne; &#63; and companyId = &#63;.
+     *
+     * @param userIndex the user index
+     * @param planIndex the plan index
+     * @param state the state
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching services transactions, or <code>null</code> if a
+     *         matching services transactions could not be found
+     */
+    @Override
+    public ServicesTransactions fetchByServicesTransactionsStateNotEqual_First(long userIndex, long planIndex, int state, long companyId,
+            OrderByComparator<ServicesTransactions> orderByComparator)
+    {
+        List<ServicesTransactions> list = findByServicesTransactionsStateNotEqual(userIndex, planIndex, state, companyId, 0, 1, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the last services transactions in the ordered set where userIndex = &#63;
+     * and planIndex = &#63; and state &ne; &#63; and companyId = &#63;.
+     *
+     * @param userIndex the user index
+     * @param planIndex the plan index
+     * @param state the state
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching services transactions
+     * @throws NoSuchServicesTransactionsException if a matching services transactions
+     *             could not be found
+     */
+    @Override
+    public ServicesTransactions findByServicesTransactionsStateNotEqual_Last(long userIndex, long planIndex, int state, long companyId,
+            OrderByComparator<ServicesTransactions> orderByComparator) throws NoSuchServicesTransactionsException
+    {
+        ServicesTransactions servicesTransactions = fetchByServicesTransactionsStateNotEqual_Last(userIndex, planIndex, state, companyId,
+                orderByComparator);
+        if (servicesTransactions != null)
+        {
+            return servicesTransactions;
+        }
+        StringBundler sb = new StringBundler(10);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("userIndex=");
+        sb.append(userIndex);
+        sb.append(", planIndex=");
+        sb.append(planIndex);
+        sb.append(", state!=");
+        sb.append(state);
+        sb.append(", companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchServicesTransactionsException(sb.toString());
+    }
+
+
+    /**
+     * Returns the last services transactions in the ordered set where userIndex = &#63;
+     * and planIndex = &#63; and state &ne; &#63; and companyId = &#63;.
+     *
+     * @param userIndex the user index
+     * @param planIndex the plan index
+     * @param state the state
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching services transactions, or <code>null</code> if a matching
+     *         services transactions could not be found
+     */
+    @Override
+    public ServicesTransactions fetchByServicesTransactionsStateNotEqual_Last(long userIndex, long planIndex, int state, long companyId,
+            OrderByComparator<ServicesTransactions> orderByComparator)
+    {
+        int count = countByServicesTransactionsStateNotEqual(userIndex, planIndex, state, companyId);
+        if (count == 0)
+        {
+            return null;
+        }
+        List<ServicesTransactions> list = findByServicesTransactionsStateNotEqual(userIndex, planIndex, state, companyId, count - 1, count,
+                orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the services transactionses before and after the current services
+     * transactions in the ordered set where userIndex = &#63; and planIndex = &#63; and
+     * state &ne; &#63; and companyId = &#63;.
+     *
+     * @param serviceTransactionIndex the primary key of the current services transactions
+     * @param userIndex the user index
+     * @param planIndex the plan index
+     * @param state the state
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next services transactions
+     * @throws NoSuchServicesTransactionsException if a services transactions with the
+     *             primary key could not be found
+     */
+    @Override
+    public ServicesTransactions[] findByServicesTransactionsStateNotEqual_PrevAndNext(long serviceTransactionIndex, long userIndex, long planIndex,
+            int state, long companyId, OrderByComparator<ServicesTransactions> orderByComparator) throws NoSuchServicesTransactionsException
+    {
+        ServicesTransactions servicesTransactions = findByPrimaryKey(serviceTransactionIndex);
+        Session session = null;
+        try
+        {
+            session = openSession();
+            ServicesTransactions[] array = new ServicesTransactionsImpl[3];
+            array[0] = getByServicesTransactionsStateNotEqual_PrevAndNext(session, servicesTransactions, userIndex, planIndex, state, companyId,
+                    orderByComparator, true);
+            array[1] = servicesTransactions;
+            array[2] = getByServicesTransactionsStateNotEqual_PrevAndNext(session, servicesTransactions, userIndex, planIndex, state, companyId,
+                    orderByComparator, false);
+            return array;
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+    }
+
+
+    protected ServicesTransactions getByServicesTransactionsStateNotEqual_PrevAndNext(Session session, ServicesTransactions servicesTransactions,
+            long userIndex, long planIndex, int state, long companyId, OrderByComparator<ServicesTransactions> orderByComparator, boolean previous)
+    {
+        StringBundler sb = null;
+        if (orderByComparator != null)
+        {
+            sb = new StringBundler(
+                    7 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+        }
+        else
+        {
+            sb = new StringBundler(6);
+        }
+        sb.append(_SQL_SELECT_SERVICESTRANSACTIONS_WHERE);
+        sb.append(_FINDER_COLUMN_SERVICESTRANSACTIONSSTATENOTEQUAL_USERINDEX_2);
+        sb.append(_FINDER_COLUMN_SERVICESTRANSACTIONSSTATENOTEQUAL_PLANINDEX_2);
+        sb.append(_FINDER_COLUMN_SERVICESTRANSACTIONSSTATENOTEQUAL_STATE_2);
+        sb.append(_FINDER_COLUMN_SERVICESTRANSACTIONSSTATENOTEQUAL_COMPANYID_2);
+        if (orderByComparator != null)
+        {
+            String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
+            if (orderByConditionFields.length > 0)
+            {
+                sb.append(WHERE_AND);
+            }
+            for (int i = 0; i < orderByConditionFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByConditionFields[i]);
+                if ((i + 1) < orderByConditionFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN);
+                    }
+                }
+            }
+            sb.append(ORDER_BY_CLAUSE);
+            String[] orderByFields = orderByComparator.getOrderByFields();
+            for (int i = 0; i < orderByFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByFields[i]);
+                if ((i + 1) < orderByFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC);
+                    }
+                }
+            }
+        }
+        else
+        {
+            sb.append(ServicesTransactionsModelImpl.ORDER_BY_JPQL);
+        }
+        String sql = sb.toString();
+        Query query = session.createQuery(sql);
+        query.setFirstResult(0);
+        query.setMaxResults(2);
+        QueryPos queryPos = QueryPos.getInstance(query);
+        queryPos.add(userIndex);
+        queryPos.add(planIndex);
+        queryPos.add(state);
+        queryPos.add(companyId);
+        if (orderByComparator != null)
+        {
+            for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(servicesTransactions))
+            {
+                queryPos.add(orderByConditionValue);
+            }
+        }
+        List<ServicesTransactions> list = query.list();
+        if (list.size() == 2)
+        {
+            return list.get(1);
+        }
+        else
+        {
+            return null;
+        }
+    }
+
+
+    /**
+     * Removes all the services transactionses where userIndex = &#63; and planIndex =
+     * &#63; and state &ne; &#63; and companyId = &#63; from the database.
+     *
+     * @param userIndex the user index
+     * @param planIndex the plan index
+     * @param state the state
+     * @param companyId the company ID
+     */
+    @Override
+    public void removeByServicesTransactionsStateNotEqual(long userIndex, long planIndex, int state, long companyId)
+    {
+        for (ServicesTransactions servicesTransactions : findByServicesTransactionsStateNotEqual(userIndex, planIndex, state, companyId,
+                QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        {
+            remove(servicesTransactions);
+        }
+    }
+
+
+    /**
+     * Returns the number of services transactionses where userIndex = &#63; and planIndex
+     * = &#63; and state &ne; &#63; and companyId = &#63;.
+     *
+     * @param userIndex the user index
+     * @param planIndex the plan index
+     * @param state the state
+     * @param companyId the company ID
+     * @return the number of matching services transactionses
+     */
+    @Override
+    public int countByServicesTransactionsStateNotEqual(long userIndex, long planIndex, int state, long companyId)
+    {
+        FinderPath finderPath = _finderPathWithPaginationCountByServicesTransactionsStateNotEqual;
+        Object[] finderArgs = new Object[]{userIndex, planIndex, state, companyId};
+        Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
+        if (count == null)
+        {
+            StringBundler sb = new StringBundler(5);
+            sb.append(_SQL_COUNT_SERVICESTRANSACTIONS_WHERE);
+            sb.append(_FINDER_COLUMN_SERVICESTRANSACTIONSSTATENOTEQUAL_USERINDEX_2);
+            sb.append(_FINDER_COLUMN_SERVICESTRANSACTIONSSTATENOTEQUAL_PLANINDEX_2);
+            sb.append(_FINDER_COLUMN_SERVICESTRANSACTIONSSTATENOTEQUAL_STATE_2);
+            sb.append(_FINDER_COLUMN_SERVICESTRANSACTIONSSTATENOTEQUAL_COMPANYID_2);
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(userIndex);
+                queryPos.add(planIndex);
+                queryPos.add(state);
+                queryPos.add(companyId);
+                count = (Long) query.uniqueResult();
+                dummyFinderCache.putResult(finderPath, finderArgs, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+    private static final String _FINDER_COLUMN_SERVICESTRANSACTIONSSTATENOTEQUAL_USERINDEX_2 = "servicesTransactions.userIndex = ? AND ";
+    private static final String _FINDER_COLUMN_SERVICESTRANSACTIONSSTATENOTEQUAL_PLANINDEX_2 = "servicesTransactions.planIndex = ? AND ";
+    private static final String _FINDER_COLUMN_SERVICESTRANSACTIONSSTATENOTEQUAL_STATE_2 = "servicesTransactions.state != ? AND ";
+    private static final String _FINDER_COLUMN_SERVICESTRANSACTIONSSTATENOTEQUAL_COMPANYID_2 = "servicesTransactions.companyId = ?";
+    private FinderPath _finderPathWithPaginationFindByServiceIndexAndUserIndexAndState;
+    private FinderPath _finderPathWithPaginationCountByServiceIndexAndUserIndexAndState;
+
+
+    /**
+     * Returns all the services transactionses where userIndex = &#63; and serviceIndex =
+     * &#63; and planIndex = &#63; and state &ne; &#63; and companyId = &#63;.
+     *
+     * @param userIndex the user index
+     * @param serviceIndex the service index
+     * @param planIndex the plan index
+     * @param state the state
+     * @param companyId the company ID
+     * @return the matching services transactionses
+     */
+    @Override
+    public List<ServicesTransactions> findByServiceIndexAndUserIndexAndState(long userIndex, int serviceIndex, long planIndex, int state,
+            long companyId)
+    {
+        return findByServiceIndexAndUserIndexAndState(userIndex, serviceIndex, planIndex, state, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS,
+                null);
+    }
+
+
+    /**
+     * Returns a range of all the services transactionses where userIndex = &#63; and
+     * serviceIndex = &#63; and planIndex = &#63; and state &ne; &#63; and companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ServicesTransactionsModelImpl</code>.
+     * </p>
+     *
+     * @param userIndex the user index
+     * @param serviceIndex the service index
+     * @param planIndex the plan index
+     * @param state the state
+     * @param companyId the company ID
+     * @param start the lower bound of the range of services transactionses
+     * @param end the upper bound of the range of services transactionses (not inclusive)
+     * @return the range of matching services transactionses
+     */
+    @Override
+    public List<ServicesTransactions> findByServiceIndexAndUserIndexAndState(long userIndex, int serviceIndex, long planIndex, int state,
+            long companyId, int start, int end)
+    {
+        return findByServiceIndexAndUserIndexAndState(userIndex, serviceIndex, planIndex, state, companyId, start, end, null);
+    }
+
+
+    /**
+     * Returns an ordered range of all the services transactionses where userIndex = &#63;
+     * and serviceIndex = &#63; and planIndex = &#63; and state &ne; &#63; and companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ServicesTransactionsModelImpl</code>.
+     * </p>
+     *
+     * @param userIndex the user index
+     * @param serviceIndex the service index
+     * @param planIndex the plan index
+     * @param state the state
+     * @param companyId the company ID
+     * @param start the lower bound of the range of services transactionses
+     * @param end the upper bound of the range of services transactionses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching services transactionses
+     */
+    @Override
+    public List<ServicesTransactions> findByServiceIndexAndUserIndexAndState(long userIndex, int serviceIndex, long planIndex, int state,
+            long companyId, int start, int end, OrderByComparator<ServicesTransactions> orderByComparator)
+    {
+        return findByServiceIndexAndUserIndexAndState(userIndex, serviceIndex, planIndex, state, companyId, start, end, orderByComparator, true);
+    }
+
+
+    /**
+     * Returns an ordered range of all the services transactionses where userIndex = &#63;
+     * and serviceIndex = &#63; and planIndex = &#63; and state &ne; &#63; and companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ServicesTransactionsModelImpl</code>.
+     * </p>
+     *
+     * @param userIndex the user index
+     * @param serviceIndex the service index
+     * @param planIndex the plan index
+     * @param state the state
+     * @param companyId the company ID
+     * @param start the lower bound of the range of services transactionses
+     * @param end the upper bound of the range of services transactionses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching services transactionses
+     */
+    @Override
+    public List<ServicesTransactions> findByServiceIndexAndUserIndexAndState(long userIndex, int serviceIndex, long planIndex, int state,
+            long companyId, int start, int end, OrderByComparator<ServicesTransactions> orderByComparator, boolean useFinderCache)
+    {
+        FinderPath finderPath = null;
+        Object[] finderArgs = null;
+        finderPath = _finderPathWithPaginationFindByServiceIndexAndUserIndexAndState;
+        finderArgs = new Object[]{userIndex, serviceIndex, planIndex, state, companyId, start, end, orderByComparator};
+        List<ServicesTransactions> list = null;
+        if (useFinderCache)
+        {
+            list = (List<ServicesTransactions>) dummyFinderCache.getResult(finderPath, finderArgs);
+            if ((list != null) && !list.isEmpty())
+            {
+                for (ServicesTransactions servicesTransactions : list)
+                {
+                    if ((userIndex != servicesTransactions.getUserIndex()) || (serviceIndex != servicesTransactions.getServiceIndex())
+                            || (planIndex != servicesTransactions.getPlanIndex()) || (state == servicesTransactions.getState())
+                            || (companyId != servicesTransactions.getCompanyId()))
+                    {
+                        list = null;
+                        break;
+                    }
+                }
+            }
+        }
+        if (list == null)
+        {
+            StringBundler sb = null;
+            if (orderByComparator != null)
+            {
+                sb = new StringBundler(7 + (orderByComparator.getOrderByFields().length * 2));
+            }
+            else
+            {
+                sb = new StringBundler(7);
+            }
+            sb.append(_SQL_SELECT_SERVICESTRANSACTIONS_WHERE);
             sb.append(_FINDER_COLUMN_SERVICEINDEXANDUSERINDEXANDSTATE_USERINDEX_2);
             sb.append(_FINDER_COLUMN_SERVICEINDEXANDUSERINDEXANDSTATE_SERVICEINDEX_2);
             sb.append(_FINDER_COLUMN_SERVICEINDEXANDUSERINDEXANDSTATE_PLANINDEX_2);
             sb.append(_FINDER_COLUMN_SERVICEINDEXANDUSERINDEXANDSTATE_STATE_2);
+            sb.append(_FINDER_COLUMN_SERVICEINDEXANDUSERINDEXANDSTATE_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -3060,6 +3219,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
                 queryPos.add(serviceIndex);
                 queryPos.add(planIndex);
                 queryPos.add(state);
+                queryPos.add(companyId);
                 list = (List<ServicesTransactions>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -3082,12 +3242,14 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
 
     /**
      * Returns the first services transactions in the ordered set where userIndex = &#63;
-     * and serviceIndex = &#63; and planIndex = &#63; and state &ne; &#63;.
+     * and serviceIndex = &#63; and planIndex = &#63; and state &ne; &#63; and companyId =
+     * &#63;.
      *
      * @param userIndex the user index
      * @param serviceIndex the service index
      * @param planIndex the plan index
      * @param state the state
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching services transactions
@@ -3096,15 +3258,15 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      */
     @Override
     public ServicesTransactions findByServiceIndexAndUserIndexAndState_First(long userIndex, int serviceIndex, long planIndex, int state,
-            OrderByComparator<ServicesTransactions> orderByComparator) throws NoSuchServicesTransactionsException
+            long companyId, OrderByComparator<ServicesTransactions> orderByComparator) throws NoSuchServicesTransactionsException
     {
         ServicesTransactions servicesTransactions = fetchByServiceIndexAndUserIndexAndState_First(userIndex, serviceIndex, planIndex, state,
-                orderByComparator);
+                companyId, orderByComparator);
         if (servicesTransactions != null)
         {
             return servicesTransactions;
         }
-        StringBundler sb = new StringBundler(10);
+        StringBundler sb = new StringBundler(12);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("userIndex=");
         sb.append(userIndex);
@@ -3114,6 +3276,8 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
         sb.append(planIndex);
         sb.append(", state!=");
         sb.append(state);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchServicesTransactionsException(sb.toString());
     }
@@ -3121,12 +3285,14 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
 
     /**
      * Returns the first services transactions in the ordered set where userIndex = &#63;
-     * and serviceIndex = &#63; and planIndex = &#63; and state &ne; &#63;.
+     * and serviceIndex = &#63; and planIndex = &#63; and state &ne; &#63; and companyId =
+     * &#63;.
      *
      * @param userIndex the user index
      * @param serviceIndex the service index
      * @param planIndex the plan index
      * @param state the state
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching services transactions, or <code>null</code> if a
@@ -3134,9 +3300,10 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      */
     @Override
     public ServicesTransactions fetchByServiceIndexAndUserIndexAndState_First(long userIndex, int serviceIndex, long planIndex, int state,
-            OrderByComparator<ServicesTransactions> orderByComparator)
+            long companyId, OrderByComparator<ServicesTransactions> orderByComparator)
     {
-        List<ServicesTransactions> list = findByServiceIndexAndUserIndexAndState(userIndex, serviceIndex, planIndex, state, 0, 1, orderByComparator);
+        List<ServicesTransactions> list = findByServiceIndexAndUserIndexAndState(userIndex, serviceIndex, planIndex, state, companyId, 0, 1,
+                orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -3147,12 +3314,14 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
 
     /**
      * Returns the last services transactions in the ordered set where userIndex = &#63;
-     * and serviceIndex = &#63; and planIndex = &#63; and state &ne; &#63;.
+     * and serviceIndex = &#63; and planIndex = &#63; and state &ne; &#63; and companyId =
+     * &#63;.
      *
      * @param userIndex the user index
      * @param serviceIndex the service index
      * @param planIndex the plan index
      * @param state the state
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching services transactions
@@ -3161,15 +3330,15 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      */
     @Override
     public ServicesTransactions findByServiceIndexAndUserIndexAndState_Last(long userIndex, int serviceIndex, long planIndex, int state,
-            OrderByComparator<ServicesTransactions> orderByComparator) throws NoSuchServicesTransactionsException
+            long companyId, OrderByComparator<ServicesTransactions> orderByComparator) throws NoSuchServicesTransactionsException
     {
-        ServicesTransactions servicesTransactions = fetchByServiceIndexAndUserIndexAndState_Last(userIndex, serviceIndex, planIndex, state,
+        ServicesTransactions servicesTransactions = fetchByServiceIndexAndUserIndexAndState_Last(userIndex, serviceIndex, planIndex, state, companyId,
                 orderByComparator);
         if (servicesTransactions != null)
         {
             return servicesTransactions;
         }
-        StringBundler sb = new StringBundler(10);
+        StringBundler sb = new StringBundler(12);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("userIndex=");
         sb.append(userIndex);
@@ -3179,6 +3348,8 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
         sb.append(planIndex);
         sb.append(", state!=");
         sb.append(state);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchServicesTransactionsException(sb.toString());
     }
@@ -3186,12 +3357,14 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
 
     /**
      * Returns the last services transactions in the ordered set where userIndex = &#63;
-     * and serviceIndex = &#63; and planIndex = &#63; and state &ne; &#63;.
+     * and serviceIndex = &#63; and planIndex = &#63; and state &ne; &#63; and companyId =
+     * &#63;.
      *
      * @param userIndex the user index
      * @param serviceIndex the service index
      * @param planIndex the plan index
      * @param state the state
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching services transactions, or <code>null</code> if a matching
@@ -3199,15 +3372,15 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      */
     @Override
     public ServicesTransactions fetchByServiceIndexAndUserIndexAndState_Last(long userIndex, int serviceIndex, long planIndex, int state,
-            OrderByComparator<ServicesTransactions> orderByComparator)
+            long companyId, OrderByComparator<ServicesTransactions> orderByComparator)
     {
-        int count = countByServiceIndexAndUserIndexAndState(userIndex, serviceIndex, planIndex, state);
+        int count = countByServiceIndexAndUserIndexAndState(userIndex, serviceIndex, planIndex, state, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<ServicesTransactions> list = findByServiceIndexAndUserIndexAndState(userIndex, serviceIndex, planIndex, state, count - 1, count,
-                orderByComparator);
+        List<ServicesTransactions> list = findByServiceIndexAndUserIndexAndState(userIndex, serviceIndex, planIndex, state, companyId, count - 1,
+                count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -3219,13 +3392,14 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
     /**
      * Returns the services transactionses before and after the current services
      * transactions in the ordered set where userIndex = &#63; and serviceIndex = &#63;
-     * and planIndex = &#63; and state &ne; &#63;.
+     * and planIndex = &#63; and state &ne; &#63; and companyId = &#63;.
      *
      * @param serviceTransactionIndex the primary key of the current services transactions
      * @param userIndex the user index
      * @param serviceIndex the service index
      * @param planIndex the plan index
      * @param state the state
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next services transactions
@@ -3234,7 +3408,8 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      */
     @Override
     public ServicesTransactions[] findByServiceIndexAndUserIndexAndState_PrevAndNext(long serviceTransactionIndex, long userIndex, int serviceIndex,
-            long planIndex, int state, OrderByComparator<ServicesTransactions> orderByComparator) throws NoSuchServicesTransactionsException
+            long planIndex, int state, long companyId, OrderByComparator<ServicesTransactions> orderByComparator)
+            throws NoSuchServicesTransactionsException
     {
         ServicesTransactions servicesTransactions = findByPrimaryKey(serviceTransactionIndex);
         Session session = null;
@@ -3243,10 +3418,10 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
             session = openSession();
             ServicesTransactions[] array = new ServicesTransactionsImpl[3];
             array[0] = getByServiceIndexAndUserIndexAndState_PrevAndNext(session, servicesTransactions, userIndex, serviceIndex, planIndex, state,
-                    orderByComparator, true);
+                    companyId, orderByComparator, true);
             array[1] = servicesTransactions;
             array[2] = getByServiceIndexAndUserIndexAndState_PrevAndNext(session, servicesTransactions, userIndex, serviceIndex, planIndex, state,
-                    orderByComparator, false);
+                    companyId, orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -3261,23 +3436,25 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
 
 
     protected ServicesTransactions getByServiceIndexAndUserIndexAndState_PrevAndNext(Session session, ServicesTransactions servicesTransactions,
-            long userIndex, int serviceIndex, long planIndex, int state, OrderByComparator<ServicesTransactions> orderByComparator, boolean previous)
+            long userIndex, int serviceIndex, long planIndex, int state, long companyId, OrderByComparator<ServicesTransactions> orderByComparator,
+            boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    7 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    8 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(6);
+            sb = new StringBundler(7);
         }
         sb.append(_SQL_SELECT_SERVICESTRANSACTIONS_WHERE);
         sb.append(_FINDER_COLUMN_SERVICEINDEXANDUSERINDEXANDSTATE_USERINDEX_2);
         sb.append(_FINDER_COLUMN_SERVICEINDEXANDUSERINDEXANDSTATE_SERVICEINDEX_2);
         sb.append(_FINDER_COLUMN_SERVICEINDEXANDUSERINDEXANDSTATE_PLANINDEX_2);
         sb.append(_FINDER_COLUMN_SERVICEINDEXANDUSERINDEXANDSTATE_STATE_2);
+        sb.append(_FINDER_COLUMN_SERVICEINDEXANDUSERINDEXANDSTATE_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -3355,6 +3532,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
         queryPos.add(serviceIndex);
         queryPos.add(planIndex);
         queryPos.add(state);
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(servicesTransactions))
@@ -3376,17 +3554,19 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
 
     /**
      * Removes all the services transactionses where userIndex = &#63; and serviceIndex =
-     * &#63; and planIndex = &#63; and state &ne; &#63; from the database.
+     * &#63; and planIndex = &#63; and state &ne; &#63; and companyId = &#63; from the
+     * database.
      *
      * @param userIndex the user index
      * @param serviceIndex the service index
      * @param planIndex the plan index
      * @param state the state
+     * @param companyId the company ID
      */
     @Override
-    public void removeByServiceIndexAndUserIndexAndState(long userIndex, int serviceIndex, long planIndex, int state)
+    public void removeByServiceIndexAndUserIndexAndState(long userIndex, int serviceIndex, long planIndex, int state, long companyId)
     {
-        for (ServicesTransactions servicesTransactions : findByServiceIndexAndUserIndexAndState(userIndex, serviceIndex, planIndex, state,
+        for (ServicesTransactions servicesTransactions : findByServiceIndexAndUserIndexAndState(userIndex, serviceIndex, planIndex, state, companyId,
                 QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(servicesTransactions);
@@ -3396,28 +3576,31 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
 
     /**
      * Returns the number of services transactionses where userIndex = &#63; and
-     * serviceIndex = &#63; and planIndex = &#63; and state &ne; &#63;.
+     * serviceIndex = &#63; and planIndex = &#63; and state &ne; &#63; and companyId =
+     * &#63;.
      *
      * @param userIndex the user index
      * @param serviceIndex the service index
      * @param planIndex the plan index
      * @param state the state
+     * @param companyId the company ID
      * @return the number of matching services transactionses
      */
     @Override
-    public int countByServiceIndexAndUserIndexAndState(long userIndex, int serviceIndex, long planIndex, int state)
+    public int countByServiceIndexAndUserIndexAndState(long userIndex, int serviceIndex, long planIndex, int state, long companyId)
     {
         FinderPath finderPath = _finderPathWithPaginationCountByServiceIndexAndUserIndexAndState;
-        Object[] finderArgs = new Object[]{userIndex, serviceIndex, planIndex, state};
+        Object[] finderArgs = new Object[]{userIndex, serviceIndex, planIndex, state, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(5);
+            StringBundler sb = new StringBundler(6);
             sb.append(_SQL_COUNT_SERVICESTRANSACTIONS_WHERE);
             sb.append(_FINDER_COLUMN_SERVICEINDEXANDUSERINDEXANDSTATE_USERINDEX_2);
             sb.append(_FINDER_COLUMN_SERVICEINDEXANDUSERINDEXANDSTATE_SERVICEINDEX_2);
             sb.append(_FINDER_COLUMN_SERVICEINDEXANDUSERINDEXANDSTATE_PLANINDEX_2);
             sb.append(_FINDER_COLUMN_SERVICEINDEXANDUSERINDEXANDSTATE_STATE_2);
+            sb.append(_FINDER_COLUMN_SERVICEINDEXANDUSERINDEXANDSTATE_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -3429,6 +3612,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
                 queryPos.add(serviceIndex);
                 queryPos.add(planIndex);
                 queryPos.add(state);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -3447,7 +3631,8 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
     private static final String _FINDER_COLUMN_SERVICEINDEXANDUSERINDEXANDSTATE_USERINDEX_2 = "servicesTransactions.userIndex = ? AND ";
     private static final String _FINDER_COLUMN_SERVICEINDEXANDUSERINDEXANDSTATE_SERVICEINDEX_2 = "servicesTransactions.serviceIndex = ? AND ";
     private static final String _FINDER_COLUMN_SERVICEINDEXANDUSERINDEXANDSTATE_PLANINDEX_2 = "servicesTransactions.planIndex = ? AND ";
-    private static final String _FINDER_COLUMN_SERVICEINDEXANDUSERINDEXANDSTATE_STATE_2 = "servicesTransactions.state != ?";
+    private static final String _FINDER_COLUMN_SERVICEINDEXANDUSERINDEXANDSTATE_STATE_2 = "servicesTransactions.state != ? AND ";
+    private static final String _FINDER_COLUMN_SERVICEINDEXANDUSERINDEXANDSTATE_COMPANYID_2 = "servicesTransactions.companyId = ?";
     private FinderPath _finderPathWithPaginationFindByServiceAndServiceOption;
     private FinderPath _finderPathWithoutPaginationFindByServiceAndServiceOption;
     private FinderPath _finderPathCountByServiceAndServiceOption;
@@ -3455,23 +3640,24 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
 
     /**
      * Returns all the services transactionses where userIndex = &#63; and serviceIndex =
-     * &#63; and serviceOptionIndex = &#63;.
+     * &#63; and serviceOptionIndex = &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param serviceIndex the service index
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @return the matching services transactionses
      */
     @Override
-    public List<ServicesTransactions> findByServiceAndServiceOption(long userIndex, int serviceIndex, int serviceOptionIndex)
+    public List<ServicesTransactions> findByServiceAndServiceOption(long userIndex, int serviceIndex, int serviceOptionIndex, long companyId)
     {
-        return findByServiceAndServiceOption(userIndex, serviceIndex, serviceOptionIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findByServiceAndServiceOption(userIndex, serviceIndex, serviceOptionIndex, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
      * Returns a range of all the services transactionses where userIndex = &#63; and
-     * serviceIndex = &#63; and serviceOptionIndex = &#63;.
+     * serviceIndex = &#63; and serviceOptionIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -3487,20 +3673,22 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      * @param userIndex the user index
      * @param serviceIndex the service index
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param start the lower bound of the range of services transactionses
      * @param end the upper bound of the range of services transactionses (not inclusive)
      * @return the range of matching services transactionses
      */
     @Override
-    public List<ServicesTransactions> findByServiceAndServiceOption(long userIndex, int serviceIndex, int serviceOptionIndex, int start, int end)
+    public List<ServicesTransactions> findByServiceAndServiceOption(long userIndex, int serviceIndex, int serviceOptionIndex, long companyId,
+            int start, int end)
     {
-        return findByServiceAndServiceOption(userIndex, serviceIndex, serviceOptionIndex, start, end, null);
+        return findByServiceAndServiceOption(userIndex, serviceIndex, serviceOptionIndex, companyId, start, end, null);
     }
 
 
     /**
      * Returns an ordered range of all the services transactionses where userIndex = &#63;
-     * and serviceIndex = &#63; and serviceOptionIndex = &#63;.
+     * and serviceIndex = &#63; and serviceOptionIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -3516,6 +3704,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      * @param userIndex the user index
      * @param serviceIndex the service index
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param start the lower bound of the range of services transactionses
      * @param end the upper bound of the range of services transactionses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -3523,16 +3712,16 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      * @return the ordered range of matching services transactionses
      */
     @Override
-    public List<ServicesTransactions> findByServiceAndServiceOption(long userIndex, int serviceIndex, int serviceOptionIndex, int start, int end,
-            OrderByComparator<ServicesTransactions> orderByComparator)
+    public List<ServicesTransactions> findByServiceAndServiceOption(long userIndex, int serviceIndex, int serviceOptionIndex, long companyId,
+            int start, int end, OrderByComparator<ServicesTransactions> orderByComparator)
     {
-        return findByServiceAndServiceOption(userIndex, serviceIndex, serviceOptionIndex, start, end, orderByComparator, true);
+        return findByServiceAndServiceOption(userIndex, serviceIndex, serviceOptionIndex, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
      * Returns an ordered range of all the services transactionses where userIndex = &#63;
-     * and serviceIndex = &#63; and serviceOptionIndex = &#63;.
+     * and serviceIndex = &#63; and serviceOptionIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -3548,6 +3737,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      * @param userIndex the user index
      * @param serviceIndex the service index
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param start the lower bound of the range of services transactionses
      * @param end the upper bound of the range of services transactionses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -3556,8 +3746,8 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      * @return the ordered range of matching services transactionses
      */
     @Override
-    public List<ServicesTransactions> findByServiceAndServiceOption(long userIndex, int serviceIndex, int serviceOptionIndex, int start, int end,
-            OrderByComparator<ServicesTransactions> orderByComparator, boolean useFinderCache)
+    public List<ServicesTransactions> findByServiceAndServiceOption(long userIndex, int serviceIndex, int serviceOptionIndex, long companyId,
+            int start, int end, OrderByComparator<ServicesTransactions> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
         Object[] finderArgs = null;
@@ -3566,13 +3756,13 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
             if (useFinderCache)
             {
                 finderPath = _finderPathWithoutPaginationFindByServiceAndServiceOption;
-                finderArgs = new Object[]{userIndex, serviceIndex, serviceOptionIndex};
+                finderArgs = new Object[]{userIndex, serviceIndex, serviceOptionIndex, companyId};
             }
         }
         else if (useFinderCache)
         {
             finderPath = _finderPathWithPaginationFindByServiceAndServiceOption;
-            finderArgs = new Object[]{userIndex, serviceIndex, serviceOptionIndex, start, end, orderByComparator};
+            finderArgs = new Object[]{userIndex, serviceIndex, serviceOptionIndex, companyId, start, end, orderByComparator};
         }
         List<ServicesTransactions> list = null;
         if (useFinderCache)
@@ -3583,7 +3773,8 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
                 for (ServicesTransactions servicesTransactions : list)
                 {
                     if ((userIndex != servicesTransactions.getUserIndex()) || (serviceIndex != servicesTransactions.getServiceIndex())
-                            || (serviceOptionIndex != servicesTransactions.getServiceOptionIndex()))
+                            || (serviceOptionIndex != servicesTransactions.getServiceOptionIndex())
+                            || (companyId != servicesTransactions.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -3596,16 +3787,17 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(5 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(6 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(5);
+                sb = new StringBundler(6);
             }
             sb.append(_SQL_SELECT_SERVICESTRANSACTIONS_WHERE);
             sb.append(_FINDER_COLUMN_SERVICEANDSERVICEOPTION_USERINDEX_2);
             sb.append(_FINDER_COLUMN_SERVICEANDSERVICEOPTION_SERVICEINDEX_2);
             sb.append(_FINDER_COLUMN_SERVICEANDSERVICEOPTION_SERVICEOPTIONINDEX_2);
+            sb.append(_FINDER_COLUMN_SERVICEANDSERVICEOPTION_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -3624,6 +3816,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
                 queryPos.add(userIndex);
                 queryPos.add(serviceIndex);
                 queryPos.add(serviceOptionIndex);
+                queryPos.add(companyId);
                 list = (List<ServicesTransactions>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -3646,11 +3839,12 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
 
     /**
      * Returns the first services transactions in the ordered set where userIndex = &#63;
-     * and serviceIndex = &#63; and serviceOptionIndex = &#63;.
+     * and serviceIndex = &#63; and serviceOptionIndex = &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param serviceIndex the service index
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching services transactions
@@ -3658,16 +3852,16 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      *             could not be found
      */
     @Override
-    public ServicesTransactions findByServiceAndServiceOption_First(long userIndex, int serviceIndex, int serviceOptionIndex,
+    public ServicesTransactions findByServiceAndServiceOption_First(long userIndex, int serviceIndex, int serviceOptionIndex, long companyId,
             OrderByComparator<ServicesTransactions> orderByComparator) throws NoSuchServicesTransactionsException
     {
-        ServicesTransactions servicesTransactions = fetchByServiceAndServiceOption_First(userIndex, serviceIndex, serviceOptionIndex,
+        ServicesTransactions servicesTransactions = fetchByServiceAndServiceOption_First(userIndex, serviceIndex, serviceOptionIndex, companyId,
                 orderByComparator);
         if (servicesTransactions != null)
         {
             return servicesTransactions;
         }
-        StringBundler sb = new StringBundler(8);
+        StringBundler sb = new StringBundler(10);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("userIndex=");
         sb.append(userIndex);
@@ -3675,6 +3869,8 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
         sb.append(serviceIndex);
         sb.append(", serviceOptionIndex=");
         sb.append(serviceOptionIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchServicesTransactionsException(sb.toString());
     }
@@ -3682,21 +3878,23 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
 
     /**
      * Returns the first services transactions in the ordered set where userIndex = &#63;
-     * and serviceIndex = &#63; and serviceOptionIndex = &#63;.
+     * and serviceIndex = &#63; and serviceOptionIndex = &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param serviceIndex the service index
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching services transactions, or <code>null</code> if a
      *         matching services transactions could not be found
      */
     @Override
-    public ServicesTransactions fetchByServiceAndServiceOption_First(long userIndex, int serviceIndex, int serviceOptionIndex,
+    public ServicesTransactions fetchByServiceAndServiceOption_First(long userIndex, int serviceIndex, int serviceOptionIndex, long companyId,
             OrderByComparator<ServicesTransactions> orderByComparator)
     {
-        List<ServicesTransactions> list = findByServiceAndServiceOption(userIndex, serviceIndex, serviceOptionIndex, 0, 1, orderByComparator);
+        List<ServicesTransactions> list = findByServiceAndServiceOption(userIndex, serviceIndex, serviceOptionIndex, companyId, 0, 1,
+                orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -3707,11 +3905,12 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
 
     /**
      * Returns the last services transactions in the ordered set where userIndex = &#63;
-     * and serviceIndex = &#63; and serviceOptionIndex = &#63;.
+     * and serviceIndex = &#63; and serviceOptionIndex = &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param serviceIndex the service index
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching services transactions
@@ -3719,16 +3918,16 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      *             could not be found
      */
     @Override
-    public ServicesTransactions findByServiceAndServiceOption_Last(long userIndex, int serviceIndex, int serviceOptionIndex,
+    public ServicesTransactions findByServiceAndServiceOption_Last(long userIndex, int serviceIndex, int serviceOptionIndex, long companyId,
             OrderByComparator<ServicesTransactions> orderByComparator) throws NoSuchServicesTransactionsException
     {
-        ServicesTransactions servicesTransactions = fetchByServiceAndServiceOption_Last(userIndex, serviceIndex, serviceOptionIndex,
+        ServicesTransactions servicesTransactions = fetchByServiceAndServiceOption_Last(userIndex, serviceIndex, serviceOptionIndex, companyId,
                 orderByComparator);
         if (servicesTransactions != null)
         {
             return servicesTransactions;
         }
-        StringBundler sb = new StringBundler(8);
+        StringBundler sb = new StringBundler(10);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("userIndex=");
         sb.append(userIndex);
@@ -3736,6 +3935,8 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
         sb.append(serviceIndex);
         sb.append(", serviceOptionIndex=");
         sb.append(serviceOptionIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchServicesTransactionsException(sb.toString());
     }
@@ -3743,26 +3944,27 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
 
     /**
      * Returns the last services transactions in the ordered set where userIndex = &#63;
-     * and serviceIndex = &#63; and serviceOptionIndex = &#63;.
+     * and serviceIndex = &#63; and serviceOptionIndex = &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param serviceIndex the service index
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching services transactions, or <code>null</code> if a matching
      *         services transactions could not be found
      */
     @Override
-    public ServicesTransactions fetchByServiceAndServiceOption_Last(long userIndex, int serviceIndex, int serviceOptionIndex,
+    public ServicesTransactions fetchByServiceAndServiceOption_Last(long userIndex, int serviceIndex, int serviceOptionIndex, long companyId,
             OrderByComparator<ServicesTransactions> orderByComparator)
     {
-        int count = countByServiceAndServiceOption(userIndex, serviceIndex, serviceOptionIndex);
+        int count = countByServiceAndServiceOption(userIndex, serviceIndex, serviceOptionIndex, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<ServicesTransactions> list = findByServiceAndServiceOption(userIndex, serviceIndex, serviceOptionIndex, count - 1, count,
+        List<ServicesTransactions> list = findByServiceAndServiceOption(userIndex, serviceIndex, serviceOptionIndex, companyId, count - 1, count,
                 orderByComparator);
         if (!list.isEmpty())
         {
@@ -3775,12 +3977,13 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
     /**
      * Returns the services transactionses before and after the current services
      * transactions in the ordered set where userIndex = &#63; and serviceIndex = &#63;
-     * and serviceOptionIndex = &#63;.
+     * and serviceOptionIndex = &#63; and companyId = &#63;.
      *
      * @param serviceTransactionIndex the primary key of the current services transactions
      * @param userIndex the user index
      * @param serviceIndex the service index
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next services transactions
@@ -3789,7 +3992,8 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      */
     @Override
     public ServicesTransactions[] findByServiceAndServiceOption_PrevAndNext(long serviceTransactionIndex, long userIndex, int serviceIndex,
-            int serviceOptionIndex, OrderByComparator<ServicesTransactions> orderByComparator) throws NoSuchServicesTransactionsException
+            int serviceOptionIndex, long companyId, OrderByComparator<ServicesTransactions> orderByComparator)
+            throws NoSuchServicesTransactionsException
     {
         ServicesTransactions servicesTransactions = findByPrimaryKey(serviceTransactionIndex);
         Session session = null;
@@ -3797,10 +4001,10 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
         {
             session = openSession();
             ServicesTransactions[] array = new ServicesTransactionsImpl[3];
-            array[0] = getByServiceAndServiceOption_PrevAndNext(session, servicesTransactions, userIndex, serviceIndex, serviceOptionIndex,
+            array[0] = getByServiceAndServiceOption_PrevAndNext(session, servicesTransactions, userIndex, serviceIndex, serviceOptionIndex, companyId,
                     orderByComparator, true);
             array[1] = servicesTransactions;
-            array[2] = getByServiceAndServiceOption_PrevAndNext(session, servicesTransactions, userIndex, serviceIndex, serviceOptionIndex,
+            array[2] = getByServiceAndServiceOption_PrevAndNext(session, servicesTransactions, userIndex, serviceIndex, serviceOptionIndex, companyId,
                     orderByComparator, false);
             return array;
         }
@@ -3816,22 +4020,24 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
 
 
     protected ServicesTransactions getByServiceAndServiceOption_PrevAndNext(Session session, ServicesTransactions servicesTransactions,
-            long userIndex, int serviceIndex, int serviceOptionIndex, OrderByComparator<ServicesTransactions> orderByComparator, boolean previous)
+            long userIndex, int serviceIndex, int serviceOptionIndex, long companyId, OrderByComparator<ServicesTransactions> orderByComparator,
+            boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    6 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    7 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(5);
+            sb = new StringBundler(6);
         }
         sb.append(_SQL_SELECT_SERVICESTRANSACTIONS_WHERE);
         sb.append(_FINDER_COLUMN_SERVICEANDSERVICEOPTION_USERINDEX_2);
         sb.append(_FINDER_COLUMN_SERVICEANDSERVICEOPTION_SERVICEINDEX_2);
         sb.append(_FINDER_COLUMN_SERVICEANDSERVICEOPTION_SERVICEOPTIONINDEX_2);
+        sb.append(_FINDER_COLUMN_SERVICEANDSERVICEOPTION_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -3908,6 +4114,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
         queryPos.add(userIndex);
         queryPos.add(serviceIndex);
         queryPos.add(serviceOptionIndex);
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(servicesTransactions))
@@ -3929,17 +4136,18 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
 
     /**
      * Removes all the services transactionses where userIndex = &#63; and serviceIndex =
-     * &#63; and serviceOptionIndex = &#63; from the database.
+     * &#63; and serviceOptionIndex = &#63; and companyId = &#63; from the database.
      *
      * @param userIndex the user index
      * @param serviceIndex the service index
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      */
     @Override
-    public void removeByServiceAndServiceOption(long userIndex, int serviceIndex, int serviceOptionIndex)
+    public void removeByServiceAndServiceOption(long userIndex, int serviceIndex, int serviceOptionIndex, long companyId)
     {
-        for (ServicesTransactions servicesTransactions : findByServiceAndServiceOption(userIndex, serviceIndex, serviceOptionIndex, QueryUtil.ALL_POS,
-                QueryUtil.ALL_POS, null))
+        for (ServicesTransactions servicesTransactions : findByServiceAndServiceOption(userIndex, serviceIndex, serviceOptionIndex, companyId,
+                QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(servicesTransactions);
         }
@@ -3948,26 +4156,28 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
 
     /**
      * Returns the number of services transactionses where userIndex = &#63; and
-     * serviceIndex = &#63; and serviceOptionIndex = &#63;.
+     * serviceIndex = &#63; and serviceOptionIndex = &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param serviceIndex the service index
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @return the number of matching services transactionses
      */
     @Override
-    public int countByServiceAndServiceOption(long userIndex, int serviceIndex, int serviceOptionIndex)
+    public int countByServiceAndServiceOption(long userIndex, int serviceIndex, int serviceOptionIndex, long companyId)
     {
         FinderPath finderPath = _finderPathCountByServiceAndServiceOption;
-        Object[] finderArgs = new Object[]{userIndex, serviceIndex, serviceOptionIndex};
+        Object[] finderArgs = new Object[]{userIndex, serviceIndex, serviceOptionIndex, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(4);
+            StringBundler sb = new StringBundler(5);
             sb.append(_SQL_COUNT_SERVICESTRANSACTIONS_WHERE);
             sb.append(_FINDER_COLUMN_SERVICEANDSERVICEOPTION_USERINDEX_2);
             sb.append(_FINDER_COLUMN_SERVICEANDSERVICEOPTION_SERVICEINDEX_2);
             sb.append(_FINDER_COLUMN_SERVICEANDSERVICEOPTION_SERVICEOPTIONINDEX_2);
+            sb.append(_FINDER_COLUMN_SERVICEANDSERVICEOPTION_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -3978,6 +4188,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
                 queryPos.add(userIndex);
                 queryPos.add(serviceIndex);
                 queryPos.add(serviceOptionIndex);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -3995,27 +4206,31 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
 
     private static final String _FINDER_COLUMN_SERVICEANDSERVICEOPTION_USERINDEX_2 = "servicesTransactions.userIndex = ? AND ";
     private static final String _FINDER_COLUMN_SERVICEANDSERVICEOPTION_SERVICEINDEX_2 = "servicesTransactions.serviceIndex = ? AND ";
-    private static final String _FINDER_COLUMN_SERVICEANDSERVICEOPTION_SERVICEOPTIONINDEX_2 = "servicesTransactions.serviceOptionIndex = ?";
+    private static final String _FINDER_COLUMN_SERVICEANDSERVICEOPTION_SERVICEOPTIONINDEX_2 = "servicesTransactions.serviceOptionIndex = ? AND ";
+    private static final String _FINDER_COLUMN_SERVICEANDSERVICEOPTION_COMPANYID_2 = "servicesTransactions.companyId = ?";
     private FinderPath _finderPathWithPaginationFindByServiceTransactionFromServiceIndex;
     private FinderPath _finderPathWithoutPaginationFindByServiceTransactionFromServiceIndex;
     private FinderPath _finderPathCountByServiceTransactionFromServiceIndex;
 
 
     /**
-     * Returns all the services transactionses where serviceIndex = &#63;.
+     * Returns all the services transactionses where serviceIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param serviceIndex the service index
+     * @param companyId the company ID
      * @return the matching services transactionses
      */
     @Override
-    public List<ServicesTransactions> findByServiceTransactionFromServiceIndex(int serviceIndex)
+    public List<ServicesTransactions> findByServiceTransactionFromServiceIndex(int serviceIndex, long companyId)
     {
-        return findByServiceTransactionFromServiceIndex(serviceIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findByServiceTransactionFromServiceIndex(serviceIndex, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
-     * Returns a range of all the services transactionses where serviceIndex = &#63;.
+     * Returns a range of all the services transactionses where serviceIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -4029,20 +4244,21 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      * </p>
      *
      * @param serviceIndex the service index
+     * @param companyId the company ID
      * @param start the lower bound of the range of services transactionses
      * @param end the upper bound of the range of services transactionses (not inclusive)
      * @return the range of matching services transactionses
      */
     @Override
-    public List<ServicesTransactions> findByServiceTransactionFromServiceIndex(int serviceIndex, int start, int end)
+    public List<ServicesTransactions> findByServiceTransactionFromServiceIndex(int serviceIndex, long companyId, int start, int end)
     {
-        return findByServiceTransactionFromServiceIndex(serviceIndex, start, end, null);
+        return findByServiceTransactionFromServiceIndex(serviceIndex, companyId, start, end, null);
     }
 
 
     /**
      * Returns an ordered range of all the services transactionses where serviceIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -4056,6 +4272,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      * </p>
      *
      * @param serviceIndex the service index
+     * @param companyId the company ID
      * @param start the lower bound of the range of services transactionses
      * @param end the upper bound of the range of services transactionses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -4063,16 +4280,16 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      * @return the ordered range of matching services transactionses
      */
     @Override
-    public List<ServicesTransactions> findByServiceTransactionFromServiceIndex(int serviceIndex, int start, int end,
+    public List<ServicesTransactions> findByServiceTransactionFromServiceIndex(int serviceIndex, long companyId, int start, int end,
             OrderByComparator<ServicesTransactions> orderByComparator)
     {
-        return findByServiceTransactionFromServiceIndex(serviceIndex, start, end, orderByComparator, true);
+        return findByServiceTransactionFromServiceIndex(serviceIndex, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
      * Returns an ordered range of all the services transactionses where serviceIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -4086,6 +4303,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      * </p>
      *
      * @param serviceIndex the service index
+     * @param companyId the company ID
      * @param start the lower bound of the range of services transactionses
      * @param end the upper bound of the range of services transactionses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -4094,7 +4312,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      * @return the ordered range of matching services transactionses
      */
     @Override
-    public List<ServicesTransactions> findByServiceTransactionFromServiceIndex(int serviceIndex, int start, int end,
+    public List<ServicesTransactions> findByServiceTransactionFromServiceIndex(int serviceIndex, long companyId, int start, int end,
             OrderByComparator<ServicesTransactions> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
@@ -4104,13 +4322,13 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
             if (useFinderCache)
             {
                 finderPath = _finderPathWithoutPaginationFindByServiceTransactionFromServiceIndex;
-                finderArgs = new Object[]{serviceIndex};
+                finderArgs = new Object[]{serviceIndex, companyId};
             }
         }
         else if (useFinderCache)
         {
             finderPath = _finderPathWithPaginationFindByServiceTransactionFromServiceIndex;
-            finderArgs = new Object[]{serviceIndex, start, end, orderByComparator};
+            finderArgs = new Object[]{serviceIndex, companyId, start, end, orderByComparator};
         }
         List<ServicesTransactions> list = null;
         if (useFinderCache)
@@ -4120,508 +4338,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
             {
                 for (ServicesTransactions servicesTransactions : list)
                 {
-                    if (serviceIndex != servicesTransactions.getServiceIndex())
-                    {
-                        list = null;
-                        break;
-                    }
-                }
-            }
-        }
-        if (list == null)
-        {
-            StringBundler sb = null;
-            if (orderByComparator != null)
-            {
-                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
-            }
-            else
-            {
-                sb = new StringBundler(3);
-            }
-            sb.append(_SQL_SELECT_SERVICESTRANSACTIONS_WHERE);
-            sb.append(_FINDER_COLUMN_SERVICETRANSACTIONFROMSERVICEINDEX_SERVICEINDEX_2);
-            if (orderByComparator != null)
-            {
-                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
-            }
-            else
-            {
-                sb.append(ServicesTransactionsModelImpl.ORDER_BY_JPQL);
-            }
-            String sql = sb.toString();
-            Session session = null;
-            try
-            {
-                session = openSession();
-                Query query = session.createQuery(sql);
-                QueryPos queryPos = QueryPos.getInstance(query);
-                queryPos.add(serviceIndex);
-                list = (List<ServicesTransactions>) QueryUtil.list(query, getDialect(), start, end);
-                cacheResult(list);
-                if (useFinderCache)
-                {
-                    dummyFinderCache.putResult(finderPath, finderArgs, list);
-                }
-            }
-            catch (Exception exception)
-            {
-                throw processException(exception);
-            }
-            finally
-            {
-                closeSession(session);
-            }
-        }
-        return list;
-    }
-
-
-    /**
-     * Returns the first services transactions in the ordered set where serviceIndex =
-     * &#63;.
-     *
-     * @param serviceIndex the service index
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the first matching services transactions
-     * @throws NoSuchServicesTransactionsException if a matching services transactions
-     *             could not be found
-     */
-    @Override
-    public ServicesTransactions findByServiceTransactionFromServiceIndex_First(int serviceIndex,
-            OrderByComparator<ServicesTransactions> orderByComparator) throws NoSuchServicesTransactionsException
-    {
-        ServicesTransactions servicesTransactions = fetchByServiceTransactionFromServiceIndex_First(serviceIndex, orderByComparator);
-        if (servicesTransactions != null)
-        {
-            return servicesTransactions;
-        }
-        StringBundler sb = new StringBundler(4);
-        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
-        sb.append("serviceIndex=");
-        sb.append(serviceIndex);
-        sb.append("}");
-        throw new NoSuchServicesTransactionsException(sb.toString());
-    }
-
-
-    /**
-     * Returns the first services transactions in the ordered set where serviceIndex =
-     * &#63;.
-     *
-     * @param serviceIndex the service index
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the first matching services transactions, or <code>null</code> if a
-     *         matching services transactions could not be found
-     */
-    @Override
-    public ServicesTransactions fetchByServiceTransactionFromServiceIndex_First(int serviceIndex,
-            OrderByComparator<ServicesTransactions> orderByComparator)
-    {
-        List<ServicesTransactions> list = findByServiceTransactionFromServiceIndex(serviceIndex, 0, 1, orderByComparator);
-        if (!list.isEmpty())
-        {
-            return list.get(0);
-        }
-        return null;
-    }
-
-
-    /**
-     * Returns the last services transactions in the ordered set where serviceIndex =
-     * &#63;.
-     *
-     * @param serviceIndex the service index
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the last matching services transactions
-     * @throws NoSuchServicesTransactionsException if a matching services transactions
-     *             could not be found
-     */
-    @Override
-    public ServicesTransactions findByServiceTransactionFromServiceIndex_Last(int serviceIndex,
-            OrderByComparator<ServicesTransactions> orderByComparator) throws NoSuchServicesTransactionsException
-    {
-        ServicesTransactions servicesTransactions = fetchByServiceTransactionFromServiceIndex_Last(serviceIndex, orderByComparator);
-        if (servicesTransactions != null)
-        {
-            return servicesTransactions;
-        }
-        StringBundler sb = new StringBundler(4);
-        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
-        sb.append("serviceIndex=");
-        sb.append(serviceIndex);
-        sb.append("}");
-        throw new NoSuchServicesTransactionsException(sb.toString());
-    }
-
-
-    /**
-     * Returns the last services transactions in the ordered set where serviceIndex =
-     * &#63;.
-     *
-     * @param serviceIndex the service index
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the last matching services transactions, or <code>null</code> if a matching
-     *         services transactions could not be found
-     */
-    @Override
-    public ServicesTransactions fetchByServiceTransactionFromServiceIndex_Last(int serviceIndex,
-            OrderByComparator<ServicesTransactions> orderByComparator)
-    {
-        int count = countByServiceTransactionFromServiceIndex(serviceIndex);
-        if (count == 0)
-        {
-            return null;
-        }
-        List<ServicesTransactions> list = findByServiceTransactionFromServiceIndex(serviceIndex, count - 1, count, orderByComparator);
-        if (!list.isEmpty())
-        {
-            return list.get(0);
-        }
-        return null;
-    }
-
-
-    /**
-     * Returns the services transactionses before and after the current services
-     * transactions in the ordered set where serviceIndex = &#63;.
-     *
-     * @param serviceTransactionIndex the primary key of the current services transactions
-     * @param serviceIndex the service index
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the previous, current, and next services transactions
-     * @throws NoSuchServicesTransactionsException if a services transactions with the
-     *             primary key could not be found
-     */
-    @Override
-    public ServicesTransactions[] findByServiceTransactionFromServiceIndex_PrevAndNext(long serviceTransactionIndex, int serviceIndex,
-            OrderByComparator<ServicesTransactions> orderByComparator) throws NoSuchServicesTransactionsException
-    {
-        ServicesTransactions servicesTransactions = findByPrimaryKey(serviceTransactionIndex);
-        Session session = null;
-        try
-        {
-            session = openSession();
-            ServicesTransactions[] array = new ServicesTransactionsImpl[3];
-            array[0] = getByServiceTransactionFromServiceIndex_PrevAndNext(session, servicesTransactions, serviceIndex, orderByComparator, true);
-            array[1] = servicesTransactions;
-            array[2] = getByServiceTransactionFromServiceIndex_PrevAndNext(session, servicesTransactions, serviceIndex, orderByComparator, false);
-            return array;
-        }
-        catch (Exception exception)
-        {
-            throw processException(exception);
-        }
-        finally
-        {
-            closeSession(session);
-        }
-    }
-
-
-    protected ServicesTransactions getByServiceTransactionFromServiceIndex_PrevAndNext(Session session, ServicesTransactions servicesTransactions,
-            int serviceIndex, OrderByComparator<ServicesTransactions> orderByComparator, boolean previous)
-    {
-        StringBundler sb = null;
-        if (orderByComparator != null)
-        {
-            sb = new StringBundler(
-                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
-        }
-        else
-        {
-            sb = new StringBundler(3);
-        }
-        sb.append(_SQL_SELECT_SERVICESTRANSACTIONS_WHERE);
-        sb.append(_FINDER_COLUMN_SERVICETRANSACTIONFROMSERVICEINDEX_SERVICEINDEX_2);
-        if (orderByComparator != null)
-        {
-            String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
-            if (orderByConditionFields.length > 0)
-            {
-                sb.append(WHERE_AND);
-            }
-            for (int i = 0; i < orderByConditionFields.length; i++)
-            {
-                sb.append(_ORDER_BY_ENTITY_ALIAS);
-                sb.append(orderByConditionFields[i]);
-                if ((i + 1) < orderByConditionFields.length)
-                {
-                    if (orderByComparator.isAscending() ^ previous)
-                    {
-                        sb.append(WHERE_GREATER_THAN_HAS_NEXT);
-                    }
-                    else
-                    {
-                        sb.append(WHERE_LESSER_THAN_HAS_NEXT);
-                    }
-                }
-                else
-                {
-                    if (orderByComparator.isAscending() ^ previous)
-                    {
-                        sb.append(WHERE_GREATER_THAN);
-                    }
-                    else
-                    {
-                        sb.append(WHERE_LESSER_THAN);
-                    }
-                }
-            }
-            sb.append(ORDER_BY_CLAUSE);
-            String[] orderByFields = orderByComparator.getOrderByFields();
-            for (int i = 0; i < orderByFields.length; i++)
-            {
-                sb.append(_ORDER_BY_ENTITY_ALIAS);
-                sb.append(orderByFields[i]);
-                if ((i + 1) < orderByFields.length)
-                {
-                    if (orderByComparator.isAscending() ^ previous)
-                    {
-                        sb.append(ORDER_BY_ASC_HAS_NEXT);
-                    }
-                    else
-                    {
-                        sb.append(ORDER_BY_DESC_HAS_NEXT);
-                    }
-                }
-                else
-                {
-                    if (orderByComparator.isAscending() ^ previous)
-                    {
-                        sb.append(ORDER_BY_ASC);
-                    }
-                    else
-                    {
-                        sb.append(ORDER_BY_DESC);
-                    }
-                }
-            }
-        }
-        else
-        {
-            sb.append(ServicesTransactionsModelImpl.ORDER_BY_JPQL);
-        }
-        String sql = sb.toString();
-        Query query = session.createQuery(sql);
-        query.setFirstResult(0);
-        query.setMaxResults(2);
-        QueryPos queryPos = QueryPos.getInstance(query);
-        queryPos.add(serviceIndex);
-        if (orderByComparator != null)
-        {
-            for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(servicesTransactions))
-            {
-                queryPos.add(orderByConditionValue);
-            }
-        }
-        List<ServicesTransactions> list = query.list();
-        if (list.size() == 2)
-        {
-            return list.get(1);
-        }
-        else
-        {
-            return null;
-        }
-    }
-
-
-    /**
-     * Removes all the services transactionses where serviceIndex = &#63; from the
-     * database.
-     *
-     * @param serviceIndex the service index
-     */
-    @Override
-    public void removeByServiceTransactionFromServiceIndex(int serviceIndex)
-    {
-        for (ServicesTransactions servicesTransactions : findByServiceTransactionFromServiceIndex(serviceIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS,
-                null))
-        {
-            remove(servicesTransactions);
-        }
-    }
-
-
-    /**
-     * Returns the number of services transactionses where serviceIndex = &#63;.
-     *
-     * @param serviceIndex the service index
-     * @return the number of matching services transactionses
-     */
-    @Override
-    public int countByServiceTransactionFromServiceIndex(int serviceIndex)
-    {
-        FinderPath finderPath = _finderPathCountByServiceTransactionFromServiceIndex;
-        Object[] finderArgs = new Object[]{serviceIndex};
-        Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
-        if (count == null)
-        {
-            StringBundler sb = new StringBundler(2);
-            sb.append(_SQL_COUNT_SERVICESTRANSACTIONS_WHERE);
-            sb.append(_FINDER_COLUMN_SERVICETRANSACTIONFROMSERVICEINDEX_SERVICEINDEX_2);
-            String sql = sb.toString();
-            Session session = null;
-            try
-            {
-                session = openSession();
-                Query query = session.createQuery(sql);
-                QueryPos queryPos = QueryPos.getInstance(query);
-                queryPos.add(serviceIndex);
-                count = (Long) query.uniqueResult();
-                dummyFinderCache.putResult(finderPath, finderArgs, count);
-            }
-            catch (Exception exception)
-            {
-                throw processException(exception);
-            }
-            finally
-            {
-                closeSession(session);
-            }
-        }
-        return count.intValue();
-    }
-
-    private static final String _FINDER_COLUMN_SERVICETRANSACTIONFROMSERVICEINDEX_SERVICEINDEX_2 = "servicesTransactions.serviceIndex = ?";
-    private FinderPath _finderPathWithPaginationFindByServiceTransactionFromServiceOptionIndex;
-    private FinderPath _finderPathWithoutPaginationFindByServiceTransactionFromServiceOptionIndex;
-    private FinderPath _finderPathCountByServiceTransactionFromServiceOptionIndex;
-
-
-    /**
-     * Returns all the services transactionses where serviceIndex = &#63; and
-     * serviceOptionIndex = &#63;.
-     *
-     * @param serviceIndex the service index
-     * @param serviceOptionIndex the service option index
-     * @return the matching services transactionses
-     */
-    @Override
-    public List<ServicesTransactions> findByServiceTransactionFromServiceOptionIndex(int serviceIndex, int serviceOptionIndex)
-    {
-        return findByServiceTransactionFromServiceOptionIndex(serviceIndex, serviceOptionIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
-    }
-
-
-    /**
-     * Returns a range of all the services transactionses where serviceIndex = &#63; and
-     * serviceOptionIndex = &#63;.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from <code>ServicesTransactionsModelImpl</code>.
-     * </p>
-     *
-     * @param serviceIndex the service index
-     * @param serviceOptionIndex the service option index
-     * @param start the lower bound of the range of services transactionses
-     * @param end the upper bound of the range of services transactionses (not inclusive)
-     * @return the range of matching services transactionses
-     */
-    @Override
-    public List<ServicesTransactions> findByServiceTransactionFromServiceOptionIndex(int serviceIndex, int serviceOptionIndex, int start, int end)
-    {
-        return findByServiceTransactionFromServiceOptionIndex(serviceIndex, serviceOptionIndex, start, end, null);
-    }
-
-
-    /**
-     * Returns an ordered range of all the services transactionses where serviceIndex =
-     * &#63; and serviceOptionIndex = &#63;.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from <code>ServicesTransactionsModelImpl</code>.
-     * </p>
-     *
-     * @param serviceIndex the service index
-     * @param serviceOptionIndex the service option index
-     * @param start the lower bound of the range of services transactionses
-     * @param end the upper bound of the range of services transactionses (not inclusive)
-     * @param orderByComparator the comparator to order the results by (optionally
-     *            <code>null</code>)
-     * @return the ordered range of matching services transactionses
-     */
-    @Override
-    public List<ServicesTransactions> findByServiceTransactionFromServiceOptionIndex(int serviceIndex, int serviceOptionIndex, int start, int end,
-            OrderByComparator<ServicesTransactions> orderByComparator)
-    {
-        return findByServiceTransactionFromServiceOptionIndex(serviceIndex, serviceOptionIndex, start, end, orderByComparator, true);
-    }
-
-
-    /**
-     * Returns an ordered range of all the services transactionses where serviceIndex =
-     * &#63; and serviceOptionIndex = &#63;.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from <code>ServicesTransactionsModelImpl</code>.
-     * </p>
-     *
-     * @param serviceIndex the service index
-     * @param serviceOptionIndex the service option index
-     * @param start the lower bound of the range of services transactionses
-     * @param end the upper bound of the range of services transactionses (not inclusive)
-     * @param orderByComparator the comparator to order the results by (optionally
-     *            <code>null</code>)
-     * @param useFinderCache whether to use the finder cache
-     * @return the ordered range of matching services transactionses
-     */
-    @Override
-    public List<ServicesTransactions> findByServiceTransactionFromServiceOptionIndex(int serviceIndex, int serviceOptionIndex, int start, int end,
-            OrderByComparator<ServicesTransactions> orderByComparator, boolean useFinderCache)
-    {
-        FinderPath finderPath = null;
-        Object[] finderArgs = null;
-        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
-        {
-            if (useFinderCache)
-            {
-                finderPath = _finderPathWithoutPaginationFindByServiceTransactionFromServiceOptionIndex;
-                finderArgs = new Object[]{serviceIndex, serviceOptionIndex};
-            }
-        }
-        else if (useFinderCache)
-        {
-            finderPath = _finderPathWithPaginationFindByServiceTransactionFromServiceOptionIndex;
-            finderArgs = new Object[]{serviceIndex, serviceOptionIndex, start, end, orderByComparator};
-        }
-        List<ServicesTransactions> list = null;
-        if (useFinderCache)
-        {
-            list = (List<ServicesTransactions>) dummyFinderCache.getResult(finderPath, finderArgs);
-            if ((list != null) && !list.isEmpty())
-            {
-                for (ServicesTransactions servicesTransactions : list)
-                {
-                    if ((serviceIndex != servicesTransactions.getServiceIndex())
-                            || (serviceOptionIndex != servicesTransactions.getServiceOptionIndex()))
+                    if ((serviceIndex != servicesTransactions.getServiceIndex()) || (companyId != servicesTransactions.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -4641,8 +4358,8 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
                 sb = new StringBundler(4);
             }
             sb.append(_SQL_SELECT_SERVICESTRANSACTIONS_WHERE);
-            sb.append(_FINDER_COLUMN_SERVICETRANSACTIONFROMSERVICEOPTIONINDEX_SERVICEINDEX_2);
-            sb.append(_FINDER_COLUMN_SERVICETRANSACTIONFROMSERVICEOPTIONINDEX_SERVICEOPTIONINDEX_2);
+            sb.append(_FINDER_COLUMN_SERVICETRANSACTIONFROMSERVICEINDEX_SERVICEINDEX_2);
+            sb.append(_FINDER_COLUMN_SERVICETRANSACTIONFROMSERVICEINDEX_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -4659,7 +4376,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(serviceIndex);
-                queryPos.add(serviceOptionIndex);
+                queryPos.add(companyId);
                 list = (List<ServicesTransactions>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -4682,10 +4399,10 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
 
     /**
      * Returns the first services transactions in the ordered set where serviceIndex =
-     * &#63; and serviceOptionIndex = &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param serviceIndex the service index
-     * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching services transactions
@@ -4693,11 +4410,10 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      *             could not be found
      */
     @Override
-    public ServicesTransactions findByServiceTransactionFromServiceOptionIndex_First(int serviceIndex, int serviceOptionIndex,
+    public ServicesTransactions findByServiceTransactionFromServiceIndex_First(int serviceIndex, long companyId,
             OrderByComparator<ServicesTransactions> orderByComparator) throws NoSuchServicesTransactionsException
     {
-        ServicesTransactions servicesTransactions = fetchByServiceTransactionFromServiceOptionIndex_First(serviceIndex, serviceOptionIndex,
-                orderByComparator);
+        ServicesTransactions servicesTransactions = fetchByServiceTransactionFromServiceIndex_First(serviceIndex, companyId, orderByComparator);
         if (servicesTransactions != null)
         {
             return servicesTransactions;
@@ -4706,8 +4422,8 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("serviceIndex=");
         sb.append(serviceIndex);
-        sb.append(", serviceOptionIndex=");
-        sb.append(serviceOptionIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchServicesTransactionsException(sb.toString());
     }
@@ -4715,20 +4431,20 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
 
     /**
      * Returns the first services transactions in the ordered set where serviceIndex =
-     * &#63; and serviceOptionIndex = &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param serviceIndex the service index
-     * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching services transactions, or <code>null</code> if a
      *         matching services transactions could not be found
      */
     @Override
-    public ServicesTransactions fetchByServiceTransactionFromServiceOptionIndex_First(int serviceIndex, int serviceOptionIndex,
+    public ServicesTransactions fetchByServiceTransactionFromServiceIndex_First(int serviceIndex, long companyId,
             OrderByComparator<ServicesTransactions> orderByComparator)
     {
-        List<ServicesTransactions> list = findByServiceTransactionFromServiceOptionIndex(serviceIndex, serviceOptionIndex, 0, 1, orderByComparator);
+        List<ServicesTransactions> list = findByServiceTransactionFromServiceIndex(serviceIndex, companyId, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -4739,10 +4455,10 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
 
     /**
      * Returns the last services transactions in the ordered set where serviceIndex =
-     * &#63; and serviceOptionIndex = &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param serviceIndex the service index
-     * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching services transactions
@@ -4750,11 +4466,10 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      *             could not be found
      */
     @Override
-    public ServicesTransactions findByServiceTransactionFromServiceOptionIndex_Last(int serviceIndex, int serviceOptionIndex,
+    public ServicesTransactions findByServiceTransactionFromServiceIndex_Last(int serviceIndex, long companyId,
             OrderByComparator<ServicesTransactions> orderByComparator) throws NoSuchServicesTransactionsException
     {
-        ServicesTransactions servicesTransactions = fetchByServiceTransactionFromServiceOptionIndex_Last(serviceIndex, serviceOptionIndex,
-                orderByComparator);
+        ServicesTransactions servicesTransactions = fetchByServiceTransactionFromServiceIndex_Last(serviceIndex, companyId, orderByComparator);
         if (servicesTransactions != null)
         {
             return servicesTransactions;
@@ -4763,8 +4478,8 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("serviceIndex=");
         sb.append(serviceIndex);
-        sb.append(", serviceOptionIndex=");
-        sb.append(serviceOptionIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchServicesTransactionsException(sb.toString());
     }
@@ -4772,26 +4487,568 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
 
     /**
      * Returns the last services transactions in the ordered set where serviceIndex =
-     * &#63; and serviceOptionIndex = &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param serviceIndex the service index
-     * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching services transactions, or <code>null</code> if a matching
      *         services transactions could not be found
      */
     @Override
-    public ServicesTransactions fetchByServiceTransactionFromServiceOptionIndex_Last(int serviceIndex, int serviceOptionIndex,
+    public ServicesTransactions fetchByServiceTransactionFromServiceIndex_Last(int serviceIndex, long companyId,
             OrderByComparator<ServicesTransactions> orderByComparator)
     {
-        int count = countByServiceTransactionFromServiceOptionIndex(serviceIndex, serviceOptionIndex);
+        int count = countByServiceTransactionFromServiceIndex(serviceIndex, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<ServicesTransactions> list = findByServiceTransactionFromServiceOptionIndex(serviceIndex, serviceOptionIndex, count - 1, count,
+        List<ServicesTransactions> list = findByServiceTransactionFromServiceIndex(serviceIndex, companyId, count - 1, count, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the services transactionses before and after the current services
+     * transactions in the ordered set where serviceIndex = &#63; and companyId = &#63;.
+     *
+     * @param serviceTransactionIndex the primary key of the current services transactions
+     * @param serviceIndex the service index
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next services transactions
+     * @throws NoSuchServicesTransactionsException if a services transactions with the
+     *             primary key could not be found
+     */
+    @Override
+    public ServicesTransactions[] findByServiceTransactionFromServiceIndex_PrevAndNext(long serviceTransactionIndex, int serviceIndex, long companyId,
+            OrderByComparator<ServicesTransactions> orderByComparator) throws NoSuchServicesTransactionsException
+    {
+        ServicesTransactions servicesTransactions = findByPrimaryKey(serviceTransactionIndex);
+        Session session = null;
+        try
+        {
+            session = openSession();
+            ServicesTransactions[] array = new ServicesTransactionsImpl[3];
+            array[0] = getByServiceTransactionFromServiceIndex_PrevAndNext(session, servicesTransactions, serviceIndex, companyId, orderByComparator,
+                    true);
+            array[1] = servicesTransactions;
+            array[2] = getByServiceTransactionFromServiceIndex_PrevAndNext(session, servicesTransactions, serviceIndex, companyId, orderByComparator,
+                    false);
+            return array;
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+    }
+
+
+    protected ServicesTransactions getByServiceTransactionFromServiceIndex_PrevAndNext(Session session, ServicesTransactions servicesTransactions,
+            int serviceIndex, long companyId, OrderByComparator<ServicesTransactions> orderByComparator, boolean previous)
+    {
+        StringBundler sb = null;
+        if (orderByComparator != null)
+        {
+            sb = new StringBundler(
+                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+        }
+        else
+        {
+            sb = new StringBundler(4);
+        }
+        sb.append(_SQL_SELECT_SERVICESTRANSACTIONS_WHERE);
+        sb.append(_FINDER_COLUMN_SERVICETRANSACTIONFROMSERVICEINDEX_SERVICEINDEX_2);
+        sb.append(_FINDER_COLUMN_SERVICETRANSACTIONFROMSERVICEINDEX_COMPANYID_2);
+        if (orderByComparator != null)
+        {
+            String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
+            if (orderByConditionFields.length > 0)
+            {
+                sb.append(WHERE_AND);
+            }
+            for (int i = 0; i < orderByConditionFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByConditionFields[i]);
+                if ((i + 1) < orderByConditionFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN);
+                    }
+                }
+            }
+            sb.append(ORDER_BY_CLAUSE);
+            String[] orderByFields = orderByComparator.getOrderByFields();
+            for (int i = 0; i < orderByFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByFields[i]);
+                if ((i + 1) < orderByFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC);
+                    }
+                }
+            }
+        }
+        else
+        {
+            sb.append(ServicesTransactionsModelImpl.ORDER_BY_JPQL);
+        }
+        String sql = sb.toString();
+        Query query = session.createQuery(sql);
+        query.setFirstResult(0);
+        query.setMaxResults(2);
+        QueryPos queryPos = QueryPos.getInstance(query);
+        queryPos.add(serviceIndex);
+        queryPos.add(companyId);
+        if (orderByComparator != null)
+        {
+            for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(servicesTransactions))
+            {
+                queryPos.add(orderByConditionValue);
+            }
+        }
+        List<ServicesTransactions> list = query.list();
+        if (list.size() == 2)
+        {
+            return list.get(1);
+        }
+        else
+        {
+            return null;
+        }
+    }
+
+
+    /**
+     * Removes all the services transactionses where serviceIndex = &#63; and companyId =
+     * &#63; from the database.
+     *
+     * @param serviceIndex the service index
+     * @param companyId the company ID
+     */
+    @Override
+    public void removeByServiceTransactionFromServiceIndex(int serviceIndex, long companyId)
+    {
+        for (ServicesTransactions servicesTransactions : findByServiceTransactionFromServiceIndex(serviceIndex, companyId, QueryUtil.ALL_POS,
+                QueryUtil.ALL_POS, null))
+        {
+            remove(servicesTransactions);
+        }
+    }
+
+
+    /**
+     * Returns the number of services transactionses where serviceIndex = &#63; and
+     * companyId = &#63;.
+     *
+     * @param serviceIndex the service index
+     * @param companyId the company ID
+     * @return the number of matching services transactionses
+     */
+    @Override
+    public int countByServiceTransactionFromServiceIndex(int serviceIndex, long companyId)
+    {
+        FinderPath finderPath = _finderPathCountByServiceTransactionFromServiceIndex;
+        Object[] finderArgs = new Object[]{serviceIndex, companyId};
+        Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
+        if (count == null)
+        {
+            StringBundler sb = new StringBundler(3);
+            sb.append(_SQL_COUNT_SERVICESTRANSACTIONS_WHERE);
+            sb.append(_FINDER_COLUMN_SERVICETRANSACTIONFROMSERVICEINDEX_SERVICEINDEX_2);
+            sb.append(_FINDER_COLUMN_SERVICETRANSACTIONFROMSERVICEINDEX_COMPANYID_2);
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(serviceIndex);
+                queryPos.add(companyId);
+                count = (Long) query.uniqueResult();
+                dummyFinderCache.putResult(finderPath, finderArgs, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+    private static final String _FINDER_COLUMN_SERVICETRANSACTIONFROMSERVICEINDEX_SERVICEINDEX_2 = "servicesTransactions.serviceIndex = ? AND ";
+    private static final String _FINDER_COLUMN_SERVICETRANSACTIONFROMSERVICEINDEX_COMPANYID_2 = "servicesTransactions.companyId = ?";
+    private FinderPath _finderPathWithPaginationFindByServiceTransactionFromServiceOptionIndex;
+    private FinderPath _finderPathWithoutPaginationFindByServiceTransactionFromServiceOptionIndex;
+    private FinderPath _finderPathCountByServiceTransactionFromServiceOptionIndex;
+
+
+    /**
+     * Returns all the services transactionses where serviceIndex = &#63; and
+     * serviceOptionIndex = &#63; and companyId = &#63;.
+     *
+     * @param serviceIndex the service index
+     * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
+     * @return the matching services transactionses
+     */
+    @Override
+    public List<ServicesTransactions> findByServiceTransactionFromServiceOptionIndex(int serviceIndex, int serviceOptionIndex, long companyId)
+    {
+        return findByServiceTransactionFromServiceOptionIndex(serviceIndex, serviceOptionIndex, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS,
+                null);
+    }
+
+
+    /**
+     * Returns a range of all the services transactionses where serviceIndex = &#63; and
+     * serviceOptionIndex = &#63; and companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ServicesTransactionsModelImpl</code>.
+     * </p>
+     *
+     * @param serviceIndex the service index
+     * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
+     * @param start the lower bound of the range of services transactionses
+     * @param end the upper bound of the range of services transactionses (not inclusive)
+     * @return the range of matching services transactionses
+     */
+    @Override
+    public List<ServicesTransactions> findByServiceTransactionFromServiceOptionIndex(int serviceIndex, int serviceOptionIndex, long companyId,
+            int start, int end)
+    {
+        return findByServiceTransactionFromServiceOptionIndex(serviceIndex, serviceOptionIndex, companyId, start, end, null);
+    }
+
+
+    /**
+     * Returns an ordered range of all the services transactionses where serviceIndex =
+     * &#63; and serviceOptionIndex = &#63; and companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ServicesTransactionsModelImpl</code>.
+     * </p>
+     *
+     * @param serviceIndex the service index
+     * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
+     * @param start the lower bound of the range of services transactionses
+     * @param end the upper bound of the range of services transactionses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching services transactionses
+     */
+    @Override
+    public List<ServicesTransactions> findByServiceTransactionFromServiceOptionIndex(int serviceIndex, int serviceOptionIndex, long companyId,
+            int start, int end, OrderByComparator<ServicesTransactions> orderByComparator)
+    {
+        return findByServiceTransactionFromServiceOptionIndex(serviceIndex, serviceOptionIndex, companyId, start, end, orderByComparator, true);
+    }
+
+
+    /**
+     * Returns an ordered range of all the services transactionses where serviceIndex =
+     * &#63; and serviceOptionIndex = &#63; and companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ServicesTransactionsModelImpl</code>.
+     * </p>
+     *
+     * @param serviceIndex the service index
+     * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
+     * @param start the lower bound of the range of services transactionses
+     * @param end the upper bound of the range of services transactionses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching services transactionses
+     */
+    @Override
+    public List<ServicesTransactions> findByServiceTransactionFromServiceOptionIndex(int serviceIndex, int serviceOptionIndex, long companyId,
+            int start, int end, OrderByComparator<ServicesTransactions> orderByComparator, boolean useFinderCache)
+    {
+        FinderPath finderPath = null;
+        Object[] finderArgs = null;
+        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
+        {
+            if (useFinderCache)
+            {
+                finderPath = _finderPathWithoutPaginationFindByServiceTransactionFromServiceOptionIndex;
+                finderArgs = new Object[]{serviceIndex, serviceOptionIndex, companyId};
+            }
+        }
+        else if (useFinderCache)
+        {
+            finderPath = _finderPathWithPaginationFindByServiceTransactionFromServiceOptionIndex;
+            finderArgs = new Object[]{serviceIndex, serviceOptionIndex, companyId, start, end, orderByComparator};
+        }
+        List<ServicesTransactions> list = null;
+        if (useFinderCache)
+        {
+            list = (List<ServicesTransactions>) dummyFinderCache.getResult(finderPath, finderArgs);
+            if ((list != null) && !list.isEmpty())
+            {
+                for (ServicesTransactions servicesTransactions : list)
+                {
+                    if ((serviceIndex != servicesTransactions.getServiceIndex())
+                            || (serviceOptionIndex != servicesTransactions.getServiceOptionIndex())
+                            || (companyId != servicesTransactions.getCompanyId()))
+                    {
+                        list = null;
+                        break;
+                    }
+                }
+            }
+        }
+        if (list == null)
+        {
+            StringBundler sb = null;
+            if (orderByComparator != null)
+            {
+                sb = new StringBundler(5 + (orderByComparator.getOrderByFields().length * 2));
+            }
+            else
+            {
+                sb = new StringBundler(5);
+            }
+            sb.append(_SQL_SELECT_SERVICESTRANSACTIONS_WHERE);
+            sb.append(_FINDER_COLUMN_SERVICETRANSACTIONFROMSERVICEOPTIONINDEX_SERVICEINDEX_2);
+            sb.append(_FINDER_COLUMN_SERVICETRANSACTIONFROMSERVICEOPTIONINDEX_SERVICEOPTIONINDEX_2);
+            sb.append(_FINDER_COLUMN_SERVICETRANSACTIONFROMSERVICEOPTIONINDEX_COMPANYID_2);
+            if (orderByComparator != null)
+            {
+                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+            }
+            else
+            {
+                sb.append(ServicesTransactionsModelImpl.ORDER_BY_JPQL);
+            }
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(serviceIndex);
+                queryPos.add(serviceOptionIndex);
+                queryPos.add(companyId);
+                list = (List<ServicesTransactions>) QueryUtil.list(query, getDialect(), start, end);
+                cacheResult(list);
+                if (useFinderCache)
+                {
+                    dummyFinderCache.putResult(finderPath, finderArgs, list);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return list;
+    }
+
+
+    /**
+     * Returns the first services transactions in the ordered set where serviceIndex =
+     * &#63; and serviceOptionIndex = &#63; and companyId = &#63;.
+     *
+     * @param serviceIndex the service index
+     * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching services transactions
+     * @throws NoSuchServicesTransactionsException if a matching services transactions
+     *             could not be found
+     */
+    @Override
+    public ServicesTransactions findByServiceTransactionFromServiceOptionIndex_First(int serviceIndex, int serviceOptionIndex, long companyId,
+            OrderByComparator<ServicesTransactions> orderByComparator) throws NoSuchServicesTransactionsException
+    {
+        ServicesTransactions servicesTransactions = fetchByServiceTransactionFromServiceOptionIndex_First(serviceIndex, serviceOptionIndex, companyId,
                 orderByComparator);
+        if (servicesTransactions != null)
+        {
+            return servicesTransactions;
+        }
+        StringBundler sb = new StringBundler(8);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("serviceIndex=");
+        sb.append(serviceIndex);
+        sb.append(", serviceOptionIndex=");
+        sb.append(serviceOptionIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchServicesTransactionsException(sb.toString());
+    }
+
+
+    /**
+     * Returns the first services transactions in the ordered set where serviceIndex =
+     * &#63; and serviceOptionIndex = &#63; and companyId = &#63;.
+     *
+     * @param serviceIndex the service index
+     * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching services transactions, or <code>null</code> if a
+     *         matching services transactions could not be found
+     */
+    @Override
+    public ServicesTransactions fetchByServiceTransactionFromServiceOptionIndex_First(int serviceIndex, int serviceOptionIndex, long companyId,
+            OrderByComparator<ServicesTransactions> orderByComparator)
+    {
+        List<ServicesTransactions> list = findByServiceTransactionFromServiceOptionIndex(serviceIndex, serviceOptionIndex, companyId, 0, 1,
+                orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the last services transactions in the ordered set where serviceIndex =
+     * &#63; and serviceOptionIndex = &#63; and companyId = &#63;.
+     *
+     * @param serviceIndex the service index
+     * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching services transactions
+     * @throws NoSuchServicesTransactionsException if a matching services transactions
+     *             could not be found
+     */
+    @Override
+    public ServicesTransactions findByServiceTransactionFromServiceOptionIndex_Last(int serviceIndex, int serviceOptionIndex, long companyId,
+            OrderByComparator<ServicesTransactions> orderByComparator) throws NoSuchServicesTransactionsException
+    {
+        ServicesTransactions servicesTransactions = fetchByServiceTransactionFromServiceOptionIndex_Last(serviceIndex, serviceOptionIndex, companyId,
+                orderByComparator);
+        if (servicesTransactions != null)
+        {
+            return servicesTransactions;
+        }
+        StringBundler sb = new StringBundler(8);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("serviceIndex=");
+        sb.append(serviceIndex);
+        sb.append(", serviceOptionIndex=");
+        sb.append(serviceOptionIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchServicesTransactionsException(sb.toString());
+    }
+
+
+    /**
+     * Returns the last services transactions in the ordered set where serviceIndex =
+     * &#63; and serviceOptionIndex = &#63; and companyId = &#63;.
+     *
+     * @param serviceIndex the service index
+     * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching services transactions, or <code>null</code> if a matching
+     *         services transactions could not be found
+     */
+    @Override
+    public ServicesTransactions fetchByServiceTransactionFromServiceOptionIndex_Last(int serviceIndex, int serviceOptionIndex, long companyId,
+            OrderByComparator<ServicesTransactions> orderByComparator)
+    {
+        int count = countByServiceTransactionFromServiceOptionIndex(serviceIndex, serviceOptionIndex, companyId);
+        if (count == 0)
+        {
+            return null;
+        }
+        List<ServicesTransactions> list = findByServiceTransactionFromServiceOptionIndex(serviceIndex, serviceOptionIndex, companyId, count - 1,
+                count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -4803,11 +5060,12 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
     /**
      * Returns the services transactionses before and after the current services
      * transactions in the ordered set where serviceIndex = &#63; and serviceOptionIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param serviceTransactionIndex the primary key of the current services transactions
      * @param serviceIndex the service index
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next services transactions
@@ -4816,7 +5074,8 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      */
     @Override
     public ServicesTransactions[] findByServiceTransactionFromServiceOptionIndex_PrevAndNext(long serviceTransactionIndex, int serviceIndex,
-            int serviceOptionIndex, OrderByComparator<ServicesTransactions> orderByComparator) throws NoSuchServicesTransactionsException
+            int serviceOptionIndex, long companyId, OrderByComparator<ServicesTransactions> orderByComparator)
+            throws NoSuchServicesTransactionsException
     {
         ServicesTransactions servicesTransactions = findByPrimaryKey(serviceTransactionIndex);
         Session session = null;
@@ -4825,10 +5084,10 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
             session = openSession();
             ServicesTransactions[] array = new ServicesTransactionsImpl[3];
             array[0] = getByServiceTransactionFromServiceOptionIndex_PrevAndNext(session, servicesTransactions, serviceIndex, serviceOptionIndex,
-                    orderByComparator, true);
+                    companyId, orderByComparator, true);
             array[1] = servicesTransactions;
             array[2] = getByServiceTransactionFromServiceOptionIndex_PrevAndNext(session, servicesTransactions, serviceIndex, serviceOptionIndex,
-                    orderByComparator, false);
+                    companyId, orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -4843,22 +5102,23 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
 
 
     protected ServicesTransactions getByServiceTransactionFromServiceOptionIndex_PrevAndNext(Session session,
-            ServicesTransactions servicesTransactions, int serviceIndex, int serviceOptionIndex,
+            ServicesTransactions servicesTransactions, int serviceIndex, int serviceOptionIndex, long companyId,
             OrderByComparator<ServicesTransactions> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    6 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(4);
+            sb = new StringBundler(5);
         }
         sb.append(_SQL_SELECT_SERVICESTRANSACTIONS_WHERE);
         sb.append(_FINDER_COLUMN_SERVICETRANSACTIONFROMSERVICEOPTIONINDEX_SERVICEINDEX_2);
         sb.append(_FINDER_COLUMN_SERVICETRANSACTIONFROMSERVICEOPTIONINDEX_SERVICEOPTIONINDEX_2);
+        sb.append(_FINDER_COLUMN_SERVICETRANSACTIONFROMSERVICEOPTIONINDEX_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -4934,6 +5194,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
         QueryPos queryPos = QueryPos.getInstance(query);
         queryPos.add(serviceIndex);
         queryPos.add(serviceOptionIndex);
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(servicesTransactions))
@@ -4955,15 +5216,16 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
 
     /**
      * Removes all the services transactionses where serviceIndex = &#63; and
-     * serviceOptionIndex = &#63; from the database.
+     * serviceOptionIndex = &#63; and companyId = &#63; from the database.
      *
      * @param serviceIndex the service index
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      */
     @Override
-    public void removeByServiceTransactionFromServiceOptionIndex(int serviceIndex, int serviceOptionIndex)
+    public void removeByServiceTransactionFromServiceOptionIndex(int serviceIndex, int serviceOptionIndex, long companyId)
     {
-        for (ServicesTransactions servicesTransactions : findByServiceTransactionFromServiceOptionIndex(serviceIndex, serviceOptionIndex,
+        for (ServicesTransactions servicesTransactions : findByServiceTransactionFromServiceOptionIndex(serviceIndex, serviceOptionIndex, companyId,
                 QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(servicesTransactions);
@@ -4973,24 +5235,26 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
 
     /**
      * Returns the number of services transactionses where serviceIndex = &#63; and
-     * serviceOptionIndex = &#63;.
+     * serviceOptionIndex = &#63; and companyId = &#63;.
      *
      * @param serviceIndex the service index
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @return the number of matching services transactionses
      */
     @Override
-    public int countByServiceTransactionFromServiceOptionIndex(int serviceIndex, int serviceOptionIndex)
+    public int countByServiceTransactionFromServiceOptionIndex(int serviceIndex, int serviceOptionIndex, long companyId)
     {
         FinderPath finderPath = _finderPathCountByServiceTransactionFromServiceOptionIndex;
-        Object[] finderArgs = new Object[]{serviceIndex, serviceOptionIndex};
+        Object[] finderArgs = new Object[]{serviceIndex, serviceOptionIndex, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(3);
+            StringBundler sb = new StringBundler(4);
             sb.append(_SQL_COUNT_SERVICESTRANSACTIONS_WHERE);
             sb.append(_FINDER_COLUMN_SERVICETRANSACTIONFROMSERVICEOPTIONINDEX_SERVICEINDEX_2);
             sb.append(_FINDER_COLUMN_SERVICETRANSACTIONFROMSERVICEOPTIONINDEX_SERVICEOPTIONINDEX_2);
+            sb.append(_FINDER_COLUMN_SERVICETRANSACTIONFROMSERVICEOPTIONINDEX_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -5000,6 +5264,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(serviceIndex);
                 queryPos.add(serviceOptionIndex);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -5016,30 +5281,32 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
     }
 
     private static final String _FINDER_COLUMN_SERVICETRANSACTIONFROMSERVICEOPTIONINDEX_SERVICEINDEX_2 = "servicesTransactions.serviceIndex = ? AND ";
-    private static final String _FINDER_COLUMN_SERVICETRANSACTIONFROMSERVICEOPTIONINDEX_SERVICEOPTIONINDEX_2 = "servicesTransactions.serviceOptionIndex = ?";
+    private static final String _FINDER_COLUMN_SERVICETRANSACTIONFROMSERVICEOPTIONINDEX_SERVICEOPTIONINDEX_2 = "servicesTransactions.serviceOptionIndex = ? AND ";
+    private static final String _FINDER_COLUMN_SERVICETRANSACTIONFROMSERVICEOPTIONINDEX_COMPANYID_2 = "servicesTransactions.companyId = ?";
     private FinderPath _finderPathWithPaginationFindByByServiceOptionIndex;
     private FinderPath _finderPathWithPaginationCountByByServiceOptionIndex;
 
 
     /**
      * Returns all the services transactionses where userIndex = &#63; and
-     * serviceOptionIndex = &#63; and state &ne; &#63;.
+     * serviceOptionIndex = &#63; and state &ne; &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param serviceOptionIndex the service option index
      * @param state the state
+     * @param companyId the company ID
      * @return the matching services transactionses
      */
     @Override
-    public List<ServicesTransactions> findByByServiceOptionIndex(long userIndex, int serviceOptionIndex, int state)
+    public List<ServicesTransactions> findByByServiceOptionIndex(long userIndex, int serviceOptionIndex, int state, long companyId)
     {
-        return findByByServiceOptionIndex(userIndex, serviceOptionIndex, state, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findByByServiceOptionIndex(userIndex, serviceOptionIndex, state, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
      * Returns a range of all the services transactionses where userIndex = &#63; and
-     * serviceOptionIndex = &#63; and state &ne; &#63;.
+     * serviceOptionIndex = &#63; and state &ne; &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -5055,20 +5322,22 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      * @param userIndex the user index
      * @param serviceOptionIndex the service option index
      * @param state the state
+     * @param companyId the company ID
      * @param start the lower bound of the range of services transactionses
      * @param end the upper bound of the range of services transactionses (not inclusive)
      * @return the range of matching services transactionses
      */
     @Override
-    public List<ServicesTransactions> findByByServiceOptionIndex(long userIndex, int serviceOptionIndex, int state, int start, int end)
+    public List<ServicesTransactions> findByByServiceOptionIndex(long userIndex, int serviceOptionIndex, int state, long companyId, int start,
+            int end)
     {
-        return findByByServiceOptionIndex(userIndex, serviceOptionIndex, state, start, end, null);
+        return findByByServiceOptionIndex(userIndex, serviceOptionIndex, state, companyId, start, end, null);
     }
 
 
     /**
      * Returns an ordered range of all the services transactionses where userIndex = &#63;
-     * and serviceOptionIndex = &#63; and state &ne; &#63;.
+     * and serviceOptionIndex = &#63; and state &ne; &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -5084,6 +5353,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      * @param userIndex the user index
      * @param serviceOptionIndex the service option index
      * @param state the state
+     * @param companyId the company ID
      * @param start the lower bound of the range of services transactionses
      * @param end the upper bound of the range of services transactionses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -5091,16 +5361,16 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      * @return the ordered range of matching services transactionses
      */
     @Override
-    public List<ServicesTransactions> findByByServiceOptionIndex(long userIndex, int serviceOptionIndex, int state, int start, int end,
-            OrderByComparator<ServicesTransactions> orderByComparator)
+    public List<ServicesTransactions> findByByServiceOptionIndex(long userIndex, int serviceOptionIndex, int state, long companyId, int start,
+            int end, OrderByComparator<ServicesTransactions> orderByComparator)
     {
-        return findByByServiceOptionIndex(userIndex, serviceOptionIndex, state, start, end, orderByComparator, true);
+        return findByByServiceOptionIndex(userIndex, serviceOptionIndex, state, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
      * Returns an ordered range of all the services transactionses where userIndex = &#63;
-     * and serviceOptionIndex = &#63; and state &ne; &#63;.
+     * and serviceOptionIndex = &#63; and state &ne; &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -5116,6 +5386,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      * @param userIndex the user index
      * @param serviceOptionIndex the service option index
      * @param state the state
+     * @param companyId the company ID
      * @param start the lower bound of the range of services transactionses
      * @param end the upper bound of the range of services transactionses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -5124,13 +5395,13 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      * @return the ordered range of matching services transactionses
      */
     @Override
-    public List<ServicesTransactions> findByByServiceOptionIndex(long userIndex, int serviceOptionIndex, int state, int start, int end,
-            OrderByComparator<ServicesTransactions> orderByComparator, boolean useFinderCache)
+    public List<ServicesTransactions> findByByServiceOptionIndex(long userIndex, int serviceOptionIndex, int state, long companyId, int start,
+            int end, OrderByComparator<ServicesTransactions> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
         Object[] finderArgs = null;
         finderPath = _finderPathWithPaginationFindByByServiceOptionIndex;
-        finderArgs = new Object[]{userIndex, serviceOptionIndex, state, start, end, orderByComparator};
+        finderArgs = new Object[]{userIndex, serviceOptionIndex, state, companyId, start, end, orderByComparator};
         List<ServicesTransactions> list = null;
         if (useFinderCache)
         {
@@ -5140,7 +5411,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
                 for (ServicesTransactions servicesTransactions : list)
                 {
                     if ((userIndex != servicesTransactions.getUserIndex()) || (serviceOptionIndex != servicesTransactions.getServiceOptionIndex())
-                            || (state == servicesTransactions.getState()))
+                            || (state == servicesTransactions.getState()) || (companyId != servicesTransactions.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -5153,16 +5424,17 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(5 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(6 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(5);
+                sb = new StringBundler(6);
             }
             sb.append(_SQL_SELECT_SERVICESTRANSACTIONS_WHERE);
             sb.append(_FINDER_COLUMN_BYSERVICEOPTIONINDEX_USERINDEX_2);
             sb.append(_FINDER_COLUMN_BYSERVICEOPTIONINDEX_SERVICEOPTIONINDEX_2);
             sb.append(_FINDER_COLUMN_BYSERVICEOPTIONINDEX_STATE_2);
+            sb.append(_FINDER_COLUMN_BYSERVICEOPTIONINDEX_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -5181,6 +5453,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
                 queryPos.add(userIndex);
                 queryPos.add(serviceOptionIndex);
                 queryPos.add(state);
+                queryPos.add(companyId);
                 list = (List<ServicesTransactions>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -5203,11 +5476,12 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
 
     /**
      * Returns the first services transactions in the ordered set where userIndex = &#63;
-     * and serviceOptionIndex = &#63; and state &ne; &#63;.
+     * and serviceOptionIndex = &#63; and state &ne; &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param serviceOptionIndex the service option index
      * @param state the state
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching services transactions
@@ -5215,15 +5489,16 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      *             could not be found
      */
     @Override
-    public ServicesTransactions findByByServiceOptionIndex_First(long userIndex, int serviceOptionIndex, int state,
+    public ServicesTransactions findByByServiceOptionIndex_First(long userIndex, int serviceOptionIndex, int state, long companyId,
             OrderByComparator<ServicesTransactions> orderByComparator) throws NoSuchServicesTransactionsException
     {
-        ServicesTransactions servicesTransactions = fetchByByServiceOptionIndex_First(userIndex, serviceOptionIndex, state, orderByComparator);
+        ServicesTransactions servicesTransactions = fetchByByServiceOptionIndex_First(userIndex, serviceOptionIndex, state, companyId,
+                orderByComparator);
         if (servicesTransactions != null)
         {
             return servicesTransactions;
         }
-        StringBundler sb = new StringBundler(8);
+        StringBundler sb = new StringBundler(10);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("userIndex=");
         sb.append(userIndex);
@@ -5231,6 +5506,8 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
         sb.append(serviceOptionIndex);
         sb.append(", state!=");
         sb.append(state);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchServicesTransactionsException(sb.toString());
     }
@@ -5238,21 +5515,22 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
 
     /**
      * Returns the first services transactions in the ordered set where userIndex = &#63;
-     * and serviceOptionIndex = &#63; and state &ne; &#63;.
+     * and serviceOptionIndex = &#63; and state &ne; &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param serviceOptionIndex the service option index
      * @param state the state
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching services transactions, or <code>null</code> if a
      *         matching services transactions could not be found
      */
     @Override
-    public ServicesTransactions fetchByByServiceOptionIndex_First(long userIndex, int serviceOptionIndex, int state,
+    public ServicesTransactions fetchByByServiceOptionIndex_First(long userIndex, int serviceOptionIndex, int state, long companyId,
             OrderByComparator<ServicesTransactions> orderByComparator)
     {
-        List<ServicesTransactions> list = findByByServiceOptionIndex(userIndex, serviceOptionIndex, state, 0, 1, orderByComparator);
+        List<ServicesTransactions> list = findByByServiceOptionIndex(userIndex, serviceOptionIndex, state, companyId, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -5263,11 +5541,12 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
 
     /**
      * Returns the last services transactions in the ordered set where userIndex = &#63;
-     * and serviceOptionIndex = &#63; and state &ne; &#63;.
+     * and serviceOptionIndex = &#63; and state &ne; &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param serviceOptionIndex the service option index
      * @param state the state
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching services transactions
@@ -5275,15 +5554,16 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      *             could not be found
      */
     @Override
-    public ServicesTransactions findByByServiceOptionIndex_Last(long userIndex, int serviceOptionIndex, int state,
+    public ServicesTransactions findByByServiceOptionIndex_Last(long userIndex, int serviceOptionIndex, int state, long companyId,
             OrderByComparator<ServicesTransactions> orderByComparator) throws NoSuchServicesTransactionsException
     {
-        ServicesTransactions servicesTransactions = fetchByByServiceOptionIndex_Last(userIndex, serviceOptionIndex, state, orderByComparator);
+        ServicesTransactions servicesTransactions = fetchByByServiceOptionIndex_Last(userIndex, serviceOptionIndex, state, companyId,
+                orderByComparator);
         if (servicesTransactions != null)
         {
             return servicesTransactions;
         }
-        StringBundler sb = new StringBundler(8);
+        StringBundler sb = new StringBundler(10);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("userIndex=");
         sb.append(userIndex);
@@ -5291,6 +5571,8 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
         sb.append(serviceOptionIndex);
         sb.append(", state!=");
         sb.append(state);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchServicesTransactionsException(sb.toString());
     }
@@ -5298,26 +5580,28 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
 
     /**
      * Returns the last services transactions in the ordered set where userIndex = &#63;
-     * and serviceOptionIndex = &#63; and state &ne; &#63;.
+     * and serviceOptionIndex = &#63; and state &ne; &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param serviceOptionIndex the service option index
      * @param state the state
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching services transactions, or <code>null</code> if a matching
      *         services transactions could not be found
      */
     @Override
-    public ServicesTransactions fetchByByServiceOptionIndex_Last(long userIndex, int serviceOptionIndex, int state,
+    public ServicesTransactions fetchByByServiceOptionIndex_Last(long userIndex, int serviceOptionIndex, int state, long companyId,
             OrderByComparator<ServicesTransactions> orderByComparator)
     {
-        int count = countByByServiceOptionIndex(userIndex, serviceOptionIndex, state);
+        int count = countByByServiceOptionIndex(userIndex, serviceOptionIndex, state, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<ServicesTransactions> list = findByByServiceOptionIndex(userIndex, serviceOptionIndex, state, count - 1, count, orderByComparator);
+        List<ServicesTransactions> list = findByByServiceOptionIndex(userIndex, serviceOptionIndex, state, companyId, count - 1, count,
+                orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -5329,12 +5613,13 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
     /**
      * Returns the services transactionses before and after the current services
      * transactions in the ordered set where userIndex = &#63; and serviceOptionIndex =
-     * &#63; and state &ne; &#63;.
+     * &#63; and state &ne; &#63; and companyId = &#63;.
      *
      * @param serviceTransactionIndex the primary key of the current services transactions
      * @param userIndex the user index
      * @param serviceOptionIndex the service option index
      * @param state the state
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next services transactions
@@ -5343,7 +5628,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      */
     @Override
     public ServicesTransactions[] findByByServiceOptionIndex_PrevAndNext(long serviceTransactionIndex, long userIndex, int serviceOptionIndex,
-            int state, OrderByComparator<ServicesTransactions> orderByComparator) throws NoSuchServicesTransactionsException
+            int state, long companyId, OrderByComparator<ServicesTransactions> orderByComparator) throws NoSuchServicesTransactionsException
     {
         ServicesTransactions servicesTransactions = findByPrimaryKey(serviceTransactionIndex);
         Session session = null;
@@ -5351,11 +5636,11 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
         {
             session = openSession();
             ServicesTransactions[] array = new ServicesTransactionsImpl[3];
-            array[0] = getByByServiceOptionIndex_PrevAndNext(session, servicesTransactions, userIndex, serviceOptionIndex, state, orderByComparator,
-                    true);
+            array[0] = getByByServiceOptionIndex_PrevAndNext(session, servicesTransactions, userIndex, serviceOptionIndex, state, companyId,
+                    orderByComparator, true);
             array[1] = servicesTransactions;
-            array[2] = getByByServiceOptionIndex_PrevAndNext(session, servicesTransactions, userIndex, serviceOptionIndex, state, orderByComparator,
-                    false);
+            array[2] = getByByServiceOptionIndex_PrevAndNext(session, servicesTransactions, userIndex, serviceOptionIndex, state, companyId,
+                    orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -5370,22 +5655,23 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
 
 
     protected ServicesTransactions getByByServiceOptionIndex_PrevAndNext(Session session, ServicesTransactions servicesTransactions, long userIndex,
-            int serviceOptionIndex, int state, OrderByComparator<ServicesTransactions> orderByComparator, boolean previous)
+            int serviceOptionIndex, int state, long companyId, OrderByComparator<ServicesTransactions> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    6 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    7 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(5);
+            sb = new StringBundler(6);
         }
         sb.append(_SQL_SELECT_SERVICESTRANSACTIONS_WHERE);
         sb.append(_FINDER_COLUMN_BYSERVICEOPTIONINDEX_USERINDEX_2);
         sb.append(_FINDER_COLUMN_BYSERVICEOPTIONINDEX_SERVICEOPTIONINDEX_2);
         sb.append(_FINDER_COLUMN_BYSERVICEOPTIONINDEX_STATE_2);
+        sb.append(_FINDER_COLUMN_BYSERVICEOPTIONINDEX_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -5462,6 +5748,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
         queryPos.add(userIndex);
         queryPos.add(serviceOptionIndex);
         queryPos.add(state);
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(servicesTransactions))
@@ -5483,17 +5770,19 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
 
     /**
      * Removes all the services transactionses where userIndex = &#63; and
-     * serviceOptionIndex = &#63; and state &ne; &#63; from the database.
+     * serviceOptionIndex = &#63; and state &ne; &#63; and companyId = &#63; from the
+     * database.
      *
      * @param userIndex the user index
      * @param serviceOptionIndex the service option index
      * @param state the state
+     * @param companyId the company ID
      */
     @Override
-    public void removeByByServiceOptionIndex(long userIndex, int serviceOptionIndex, int state)
+    public void removeByByServiceOptionIndex(long userIndex, int serviceOptionIndex, int state, long companyId)
     {
-        for (ServicesTransactions servicesTransactions : findByByServiceOptionIndex(userIndex, serviceOptionIndex, state, QueryUtil.ALL_POS,
-                QueryUtil.ALL_POS, null))
+        for (ServicesTransactions servicesTransactions : findByByServiceOptionIndex(userIndex, serviceOptionIndex, state, companyId,
+                QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(servicesTransactions);
         }
@@ -5502,26 +5791,28 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
 
     /**
      * Returns the number of services transactionses where userIndex = &#63; and
-     * serviceOptionIndex = &#63; and state &ne; &#63;.
+     * serviceOptionIndex = &#63; and state &ne; &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param serviceOptionIndex the service option index
      * @param state the state
+     * @param companyId the company ID
      * @return the number of matching services transactionses
      */
     @Override
-    public int countByByServiceOptionIndex(long userIndex, int serviceOptionIndex, int state)
+    public int countByByServiceOptionIndex(long userIndex, int serviceOptionIndex, int state, long companyId)
     {
         FinderPath finderPath = _finderPathWithPaginationCountByByServiceOptionIndex;
-        Object[] finderArgs = new Object[]{userIndex, serviceOptionIndex, state};
+        Object[] finderArgs = new Object[]{userIndex, serviceOptionIndex, state, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(4);
+            StringBundler sb = new StringBundler(5);
             sb.append(_SQL_COUNT_SERVICESTRANSACTIONS_WHERE);
             sb.append(_FINDER_COLUMN_BYSERVICEOPTIONINDEX_USERINDEX_2);
             sb.append(_FINDER_COLUMN_BYSERVICEOPTIONINDEX_SERVICEOPTIONINDEX_2);
             sb.append(_FINDER_COLUMN_BYSERVICEOPTIONINDEX_STATE_2);
+            sb.append(_FINDER_COLUMN_BYSERVICEOPTIONINDEX_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -5532,6 +5823,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
                 queryPos.add(userIndex);
                 queryPos.add(serviceOptionIndex);
                 queryPos.add(state);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -5549,34 +5841,39 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
 
     private static final String _FINDER_COLUMN_BYSERVICEOPTIONINDEX_USERINDEX_2 = "servicesTransactions.userIndex = ? AND ";
     private static final String _FINDER_COLUMN_BYSERVICEOPTIONINDEX_SERVICEOPTIONINDEX_2 = "servicesTransactions.serviceOptionIndex = ? AND ";
-    private static final String _FINDER_COLUMN_BYSERVICEOPTIONINDEX_STATE_2 = "servicesTransactions.state != ?";
+    private static final String _FINDER_COLUMN_BYSERVICEOPTIONINDEX_STATE_2 = "servicesTransactions.state != ? AND ";
+    private static final String _FINDER_COLUMN_BYSERVICEOPTIONINDEX_COMPANYID_2 = "servicesTransactions.companyId = ?";
     private FinderPath _finderPathFetchBySubscriberIndexAndServiceIndex;
     private FinderPath _finderPathCountBySubscriberIndexAndServiceIndex;
 
 
     /**
      * Returns the services transactions where userIndex = &#63; and serviceIndex = &#63;
-     * or throws a <code>NoSuchServicesTransactionsException</code> if it could not be
-     * found.
+     * and companyId = &#63; or throws a <code>NoSuchServicesTransactionsException</code>
+     * if it could not be found.
      *
      * @param userIndex the user index
      * @param serviceIndex the service index
+     * @param companyId the company ID
      * @return the matching services transactions
      * @throws NoSuchServicesTransactionsException if a matching services transactions
      *             could not be found
      */
     @Override
-    public ServicesTransactions findBySubscriberIndexAndServiceIndex(long userIndex, int serviceIndex) throws NoSuchServicesTransactionsException
+    public ServicesTransactions findBySubscriberIndexAndServiceIndex(long userIndex, int serviceIndex, long companyId)
+            throws NoSuchServicesTransactionsException
     {
-        ServicesTransactions servicesTransactions = fetchBySubscriberIndexAndServiceIndex(userIndex, serviceIndex);
+        ServicesTransactions servicesTransactions = fetchBySubscriberIndexAndServiceIndex(userIndex, serviceIndex, companyId);
         if (servicesTransactions == null)
         {
-            StringBundler sb = new StringBundler(6);
+            StringBundler sb = new StringBundler(8);
             sb.append(_NO_SUCH_ENTITY_WITH_KEY);
             sb.append("userIndex=");
             sb.append(userIndex);
             sb.append(", serviceIndex=");
             sb.append(serviceIndex);
+            sb.append(", companyId=");
+            sb.append(companyId);
             sb.append("}");
             if (_log.isDebugEnabled())
             {
@@ -5590,38 +5887,41 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
 
     /**
      * Returns the services transactions where userIndex = &#63; and serviceIndex = &#63;
-     * or returns <code>null</code> if it could not be found. Uses the finder cache.
+     * and companyId = &#63; or returns <code>null</code> if it could not be found. Uses
+     * the finder cache.
      *
      * @param userIndex the user index
      * @param serviceIndex the service index
+     * @param companyId the company ID
      * @return the matching services transactions, or <code>null</code> if a matching
      *         services transactions could not be found
      */
     @Override
-    public ServicesTransactions fetchBySubscriberIndexAndServiceIndex(long userIndex, int serviceIndex)
+    public ServicesTransactions fetchBySubscriberIndexAndServiceIndex(long userIndex, int serviceIndex, long companyId)
     {
-        return fetchBySubscriberIndexAndServiceIndex(userIndex, serviceIndex, true);
+        return fetchBySubscriberIndexAndServiceIndex(userIndex, serviceIndex, companyId, true);
     }
 
 
     /**
      * Returns the services transactions where userIndex = &#63; and serviceIndex = &#63;
-     * or returns <code>null</code> if it could not be found, optionally using the finder
-     * cache.
+     * and companyId = &#63; or returns <code>null</code> if it could not be found,
+     * optionally using the finder cache.
      *
      * @param userIndex the user index
      * @param serviceIndex the service index
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching services transactions, or <code>null</code> if a matching
      *         services transactions could not be found
      */
     @Override
-    public ServicesTransactions fetchBySubscriberIndexAndServiceIndex(long userIndex, int serviceIndex, boolean useFinderCache)
+    public ServicesTransactions fetchBySubscriberIndexAndServiceIndex(long userIndex, int serviceIndex, long companyId, boolean useFinderCache)
     {
         Object[] finderArgs = null;
         if (useFinderCache)
         {
-            finderArgs = new Object[]{userIndex, serviceIndex};
+            finderArgs = new Object[]{userIndex, serviceIndex, companyId};
         }
         Object result = null;
         if (useFinderCache)
@@ -5631,17 +5931,19 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
         if (result instanceof ServicesTransactions)
         {
             ServicesTransactions servicesTransactions = (ServicesTransactions) result;
-            if ((userIndex != servicesTransactions.getUserIndex()) || (serviceIndex != servicesTransactions.getServiceIndex()))
+            if ((userIndex != servicesTransactions.getUserIndex()) || (serviceIndex != servicesTransactions.getServiceIndex())
+                    || (companyId != servicesTransactions.getCompanyId()))
             {
                 result = null;
             }
         }
         if (result == null)
         {
-            StringBundler sb = new StringBundler(4);
+            StringBundler sb = new StringBundler(5);
             sb.append(_SQL_SELECT_SERVICESTRANSACTIONS_WHERE);
             sb.append(_FINDER_COLUMN_SUBSCRIBERINDEXANDSERVICEINDEX_USERINDEX_2);
             sb.append(_FINDER_COLUMN_SUBSCRIBERINDEXANDSERVICEINDEX_SERVICEINDEX_2);
+            sb.append(_FINDER_COLUMN_SUBSCRIBERINDEXANDSERVICEINDEX_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -5651,6 +5953,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(userIndex);
                 queryPos.add(serviceIndex);
+                queryPos.add(companyId);
                 List<ServicesTransactions> list = query.list();
                 if (list.isEmpty())
                 {
@@ -5668,10 +5971,10 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
                         {
                             if (!useFinderCache)
                             {
-                                finderArgs = new Object[]{userIndex, serviceIndex};
+                                finderArgs = new Object[]{userIndex, serviceIndex, companyId};
                             }
                             _log.warn(
-                                    "ServicesTransactionsPersistenceImpl.fetchBySubscriberIndexAndServiceIndex(long, int, boolean) with parameters ("
+                                    "ServicesTransactionsPersistenceImpl.fetchBySubscriberIndexAndServiceIndex(long, int, long, boolean) with parameters ("
                                             + StringUtil.merge(finderArgs)
                                             + ") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
                         }
@@ -5703,40 +6006,44 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
 
     /**
      * Removes the services transactions where userIndex = &#63; and serviceIndex = &#63;
-     * from the database.
+     * and companyId = &#63; from the database.
      *
      * @param userIndex the user index
      * @param serviceIndex the service index
+     * @param companyId the company ID
      * @return the services transactions that was removed
      */
     @Override
-    public ServicesTransactions removeBySubscriberIndexAndServiceIndex(long userIndex, int serviceIndex) throws NoSuchServicesTransactionsException
+    public ServicesTransactions removeBySubscriberIndexAndServiceIndex(long userIndex, int serviceIndex, long companyId)
+            throws NoSuchServicesTransactionsException
     {
-        ServicesTransactions servicesTransactions = findBySubscriberIndexAndServiceIndex(userIndex, serviceIndex);
+        ServicesTransactions servicesTransactions = findBySubscriberIndexAndServiceIndex(userIndex, serviceIndex, companyId);
         return remove(servicesTransactions);
     }
 
 
     /**
      * Returns the number of services transactionses where userIndex = &#63; and
-     * serviceIndex = &#63;.
+     * serviceIndex = &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param serviceIndex the service index
+     * @param companyId the company ID
      * @return the number of matching services transactionses
      */
     @Override
-    public int countBySubscriberIndexAndServiceIndex(long userIndex, int serviceIndex)
+    public int countBySubscriberIndexAndServiceIndex(long userIndex, int serviceIndex, long companyId)
     {
         FinderPath finderPath = _finderPathCountBySubscriberIndexAndServiceIndex;
-        Object[] finderArgs = new Object[]{userIndex, serviceIndex};
+        Object[] finderArgs = new Object[]{userIndex, serviceIndex, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(3);
+            StringBundler sb = new StringBundler(4);
             sb.append(_SQL_COUNT_SERVICESTRANSACTIONS_WHERE);
             sb.append(_FINDER_COLUMN_SUBSCRIBERINDEXANDSERVICEINDEX_USERINDEX_2);
             sb.append(_FINDER_COLUMN_SUBSCRIBERINDEXANDSERVICEINDEX_SERVICEINDEX_2);
+            sb.append(_FINDER_COLUMN_SUBSCRIBERINDEXANDSERVICEINDEX_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -5746,6 +6053,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(userIndex);
                 queryPos.add(serviceIndex);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -5762,27 +6070,31 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
     }
 
     private static final String _FINDER_COLUMN_SUBSCRIBERINDEXANDSERVICEINDEX_USERINDEX_2 = "servicesTransactions.userIndex = ? AND ";
-    private static final String _FINDER_COLUMN_SUBSCRIBERINDEXANDSERVICEINDEX_SERVICEINDEX_2 = "servicesTransactions.serviceIndex = ?";
+    private static final String _FINDER_COLUMN_SUBSCRIBERINDEXANDSERVICEINDEX_SERVICEINDEX_2 = "servicesTransactions.serviceIndex = ? AND ";
+    private static final String _FINDER_COLUMN_SUBSCRIBERINDEXANDSERVICEINDEX_COMPANYID_2 = "servicesTransactions.companyId = ?";
     private FinderPath _finderPathWithPaginationFindBySubscriberIndex;
     private FinderPath _finderPathWithoutPaginationFindBySubscriberIndex;
     private FinderPath _finderPathCountBySubscriberIndex;
 
 
     /**
-     * Returns all the services transactionses where userIndex = &#63;.
+     * Returns all the services transactionses where userIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param userIndex the user index
+     * @param companyId the company ID
      * @return the matching services transactionses
      */
     @Override
-    public List<ServicesTransactions> findBySubscriberIndex(long userIndex)
+    public List<ServicesTransactions> findBySubscriberIndex(long userIndex, long companyId)
     {
-        return findBySubscriberIndex(userIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findBySubscriberIndex(userIndex, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
-     * Returns a range of all the services transactionses where userIndex = &#63;.
+     * Returns a range of all the services transactionses where userIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -5796,20 +6108,21 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      * </p>
      *
      * @param userIndex the user index
+     * @param companyId the company ID
      * @param start the lower bound of the range of services transactionses
      * @param end the upper bound of the range of services transactionses (not inclusive)
      * @return the range of matching services transactionses
      */
     @Override
-    public List<ServicesTransactions> findBySubscriberIndex(long userIndex, int start, int end)
+    public List<ServicesTransactions> findBySubscriberIndex(long userIndex, long companyId, int start, int end)
     {
-        return findBySubscriberIndex(userIndex, start, end, null);
+        return findBySubscriberIndex(userIndex, companyId, start, end, null);
     }
 
 
     /**
-     * Returns an ordered range of all the services transactionses where userIndex =
-     * &#63;.
+     * Returns an ordered range of all the services transactionses where userIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -5823,6 +6136,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      * </p>
      *
      * @param userIndex the user index
+     * @param companyId the company ID
      * @param start the lower bound of the range of services transactionses
      * @param end the upper bound of the range of services transactionses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -5830,16 +6144,16 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      * @return the ordered range of matching services transactionses
      */
     @Override
-    public List<ServicesTransactions> findBySubscriberIndex(long userIndex, int start, int end,
+    public List<ServicesTransactions> findBySubscriberIndex(long userIndex, long companyId, int start, int end,
             OrderByComparator<ServicesTransactions> orderByComparator)
     {
-        return findBySubscriberIndex(userIndex, start, end, orderByComparator, true);
+        return findBySubscriberIndex(userIndex, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
-     * Returns an ordered range of all the services transactionses where userIndex =
-     * &#63;.
+     * Returns an ordered range of all the services transactionses where userIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -5853,6 +6167,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      * </p>
      *
      * @param userIndex the user index
+     * @param companyId the company ID
      * @param start the lower bound of the range of services transactionses
      * @param end the upper bound of the range of services transactionses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -5861,7 +6176,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      * @return the ordered range of matching services transactionses
      */
     @Override
-    public List<ServicesTransactions> findBySubscriberIndex(long userIndex, int start, int end,
+    public List<ServicesTransactions> findBySubscriberIndex(long userIndex, long companyId, int start, int end,
             OrderByComparator<ServicesTransactions> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
@@ -5871,13 +6186,13 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
             if (useFinderCache)
             {
                 finderPath = _finderPathWithoutPaginationFindBySubscriberIndex;
-                finderArgs = new Object[]{userIndex};
+                finderArgs = new Object[]{userIndex, companyId};
             }
         }
         else if (useFinderCache)
         {
             finderPath = _finderPathWithPaginationFindBySubscriberIndex;
-            finderArgs = new Object[]{userIndex, start, end, orderByComparator};
+            finderArgs = new Object[]{userIndex, companyId, start, end, orderByComparator};
         }
         List<ServicesTransactions> list = null;
         if (useFinderCache)
@@ -5887,7 +6202,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
             {
                 for (ServicesTransactions servicesTransactions : list)
                 {
-                    if (userIndex != servicesTransactions.getUserIndex())
+                    if ((userIndex != servicesTransactions.getUserIndex()) || (companyId != servicesTransactions.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -5900,14 +6215,15 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(3);
+                sb = new StringBundler(4);
             }
             sb.append(_SQL_SELECT_SERVICESTRANSACTIONS_WHERE);
             sb.append(_FINDER_COLUMN_SUBSCRIBERINDEX_USERINDEX_2);
+            sb.append(_FINDER_COLUMN_SUBSCRIBERINDEX_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -5924,6 +6240,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(userIndex);
+                queryPos.add(companyId);
                 list = (List<ServicesTransactions>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -5945,9 +6262,11 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
 
 
     /**
-     * Returns the first services transactions in the ordered set where userIndex = &#63;.
+     * Returns the first services transactions in the ordered set where userIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param userIndex the user index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching services transactions
@@ -5955,36 +6274,41 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      *             could not be found
      */
     @Override
-    public ServicesTransactions findBySubscriberIndex_First(long userIndex, OrderByComparator<ServicesTransactions> orderByComparator)
+    public ServicesTransactions findBySubscriberIndex_First(long userIndex, long companyId, OrderByComparator<ServicesTransactions> orderByComparator)
             throws NoSuchServicesTransactionsException
     {
-        ServicesTransactions servicesTransactions = fetchBySubscriberIndex_First(userIndex, orderByComparator);
+        ServicesTransactions servicesTransactions = fetchBySubscriberIndex_First(userIndex, companyId, orderByComparator);
         if (servicesTransactions != null)
         {
             return servicesTransactions;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("userIndex=");
         sb.append(userIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchServicesTransactionsException(sb.toString());
     }
 
 
     /**
-     * Returns the first services transactions in the ordered set where userIndex = &#63;.
+     * Returns the first services transactions in the ordered set where userIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param userIndex the user index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching services transactions, or <code>null</code> if a
      *         matching services transactions could not be found
      */
     @Override
-    public ServicesTransactions fetchBySubscriberIndex_First(long userIndex, OrderByComparator<ServicesTransactions> orderByComparator)
+    public ServicesTransactions fetchBySubscriberIndex_First(long userIndex, long companyId,
+            OrderByComparator<ServicesTransactions> orderByComparator)
     {
-        List<ServicesTransactions> list = findBySubscriberIndex(userIndex, 0, 1, orderByComparator);
+        List<ServicesTransactions> list = findBySubscriberIndex(userIndex, companyId, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -5994,9 +6318,11 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
 
 
     /**
-     * Returns the last services transactions in the ordered set where userIndex = &#63;.
+     * Returns the last services transactions in the ordered set where userIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param userIndex the user index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching services transactions
@@ -6004,41 +6330,45 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      *             could not be found
      */
     @Override
-    public ServicesTransactions findBySubscriberIndex_Last(long userIndex, OrderByComparator<ServicesTransactions> orderByComparator)
+    public ServicesTransactions findBySubscriberIndex_Last(long userIndex, long companyId, OrderByComparator<ServicesTransactions> orderByComparator)
             throws NoSuchServicesTransactionsException
     {
-        ServicesTransactions servicesTransactions = fetchBySubscriberIndex_Last(userIndex, orderByComparator);
+        ServicesTransactions servicesTransactions = fetchBySubscriberIndex_Last(userIndex, companyId, orderByComparator);
         if (servicesTransactions != null)
         {
             return servicesTransactions;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("userIndex=");
         sb.append(userIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchServicesTransactionsException(sb.toString());
     }
 
 
     /**
-     * Returns the last services transactions in the ordered set where userIndex = &#63;.
+     * Returns the last services transactions in the ordered set where userIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param userIndex the user index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching services transactions, or <code>null</code> if a matching
      *         services transactions could not be found
      */
     @Override
-    public ServicesTransactions fetchBySubscriberIndex_Last(long userIndex, OrderByComparator<ServicesTransactions> orderByComparator)
+    public ServicesTransactions fetchBySubscriberIndex_Last(long userIndex, long companyId, OrderByComparator<ServicesTransactions> orderByComparator)
     {
-        int count = countBySubscriberIndex(userIndex);
+        int count = countBySubscriberIndex(userIndex, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<ServicesTransactions> list = findBySubscriberIndex(userIndex, count - 1, count, orderByComparator);
+        List<ServicesTransactions> list = findBySubscriberIndex(userIndex, companyId, count - 1, count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -6049,10 +6379,11 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
 
     /**
      * Returns the services transactionses before and after the current services
-     * transactions in the ordered set where userIndex = &#63;.
+     * transactions in the ordered set where userIndex = &#63; and companyId = &#63;.
      *
      * @param serviceTransactionIndex the primary key of the current services transactions
      * @param userIndex the user index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next services transactions
@@ -6060,7 +6391,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      *             primary key could not be found
      */
     @Override
-    public ServicesTransactions[] findBySubscriberIndex_PrevAndNext(long serviceTransactionIndex, long userIndex,
+    public ServicesTransactions[] findBySubscriberIndex_PrevAndNext(long serviceTransactionIndex, long userIndex, long companyId,
             OrderByComparator<ServicesTransactions> orderByComparator) throws NoSuchServicesTransactionsException
     {
         ServicesTransactions servicesTransactions = findByPrimaryKey(serviceTransactionIndex);
@@ -6069,9 +6400,9 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
         {
             session = openSession();
             ServicesTransactions[] array = new ServicesTransactionsImpl[3];
-            array[0] = getBySubscriberIndex_PrevAndNext(session, servicesTransactions, userIndex, orderByComparator, true);
+            array[0] = getBySubscriberIndex_PrevAndNext(session, servicesTransactions, userIndex, companyId, orderByComparator, true);
             array[1] = servicesTransactions;
-            array[2] = getBySubscriberIndex_PrevAndNext(session, servicesTransactions, userIndex, orderByComparator, false);
+            array[2] = getBySubscriberIndex_PrevAndNext(session, servicesTransactions, userIndex, companyId, orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -6086,20 +6417,21 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
 
 
     protected ServicesTransactions getBySubscriberIndex_PrevAndNext(Session session, ServicesTransactions servicesTransactions, long userIndex,
-            OrderByComparator<ServicesTransactions> orderByComparator, boolean previous)
+            long companyId, OrderByComparator<ServicesTransactions> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(3);
+            sb = new StringBundler(4);
         }
         sb.append(_SQL_SELECT_SERVICESTRANSACTIONS_WHERE);
         sb.append(_FINDER_COLUMN_SUBSCRIBERINDEX_USERINDEX_2);
+        sb.append(_FINDER_COLUMN_SUBSCRIBERINDEX_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -6174,6 +6506,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
         query.setMaxResults(2);
         QueryPos queryPos = QueryPos.getInstance(query);
         queryPos.add(userIndex);
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(servicesTransactions))
@@ -6194,14 +6527,16 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
 
 
     /**
-     * Removes all the services transactionses where userIndex = &#63; from the database.
+     * Removes all the services transactionses where userIndex = &#63; and companyId =
+     * &#63; from the database.
      *
      * @param userIndex the user index
+     * @param companyId the company ID
      */
     @Override
-    public void removeBySubscriberIndex(long userIndex)
+    public void removeBySubscriberIndex(long userIndex, long companyId)
     {
-        for (ServicesTransactions servicesTransactions : findBySubscriberIndex(userIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        for (ServicesTransactions servicesTransactions : findBySubscriberIndex(userIndex, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(servicesTransactions);
         }
@@ -6209,22 +6544,25 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
 
 
     /**
-     * Returns the number of services transactionses where userIndex = &#63;.
+     * Returns the number of services transactionses where userIndex = &#63; and companyId
+     * = &#63;.
      *
      * @param userIndex the user index
+     * @param companyId the company ID
      * @return the number of matching services transactionses
      */
     @Override
-    public int countBySubscriberIndex(long userIndex)
+    public int countBySubscriberIndex(long userIndex, long companyId)
     {
         FinderPath finderPath = _finderPathCountBySubscriberIndex;
-        Object[] finderArgs = new Object[]{userIndex};
+        Object[] finderArgs = new Object[]{userIndex, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(2);
+            StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_SERVICESTRANSACTIONS_WHERE);
             sb.append(_FINDER_COLUMN_SUBSCRIBERINDEX_USERINDEX_2);
+            sb.append(_FINDER_COLUMN_SUBSCRIBERINDEX_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -6233,6 +6571,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(userIndex);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -6248,29 +6587,31 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_SUBSCRIBERINDEX_USERINDEX_2 = "servicesTransactions.userIndex = ?";
+    private static final String _FINDER_COLUMN_SUBSCRIBERINDEX_USERINDEX_2 = "servicesTransactions.userIndex = ? AND ";
+    private static final String _FINDER_COLUMN_SUBSCRIBERINDEX_COMPANYID_2 = "servicesTransactions.companyId = ?";
     private FinderPath _finderPathWithPaginationFindBySubscriptionIdentifierIndex;
     private FinderPath _finderPathWithPaginationCountBySubscriptionIdentifierIndex;
 
 
     /**
      * Returns all the services transactionses where subscriptionIdentifierIndex = &#63;
-     * and state &ne; &#63;.
+     * and state &ne; &#63; and companyId = &#63;.
      *
      * @param subscriptionIdentifierIndex the subscription identifier index
      * @param state the state
+     * @param companyId the company ID
      * @return the matching services transactionses
      */
     @Override
-    public List<ServicesTransactions> findBySubscriptionIdentifierIndex(long subscriptionIdentifierIndex, int state)
+    public List<ServicesTransactions> findBySubscriptionIdentifierIndex(long subscriptionIdentifierIndex, int state, long companyId)
     {
-        return findBySubscriptionIdentifierIndex(subscriptionIdentifierIndex, state, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findBySubscriptionIdentifierIndex(subscriptionIdentifierIndex, state, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
      * Returns a range of all the services transactionses where
-     * subscriptionIdentifierIndex = &#63; and state &ne; &#63;.
+     * subscriptionIdentifierIndex = &#63; and state &ne; &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -6285,20 +6626,22 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      *
      * @param subscriptionIdentifierIndex the subscription identifier index
      * @param state the state
+     * @param companyId the company ID
      * @param start the lower bound of the range of services transactionses
      * @param end the upper bound of the range of services transactionses (not inclusive)
      * @return the range of matching services transactionses
      */
     @Override
-    public List<ServicesTransactions> findBySubscriptionIdentifierIndex(long subscriptionIdentifierIndex, int state, int start, int end)
+    public List<ServicesTransactions> findBySubscriptionIdentifierIndex(long subscriptionIdentifierIndex, int state, long companyId, int start,
+            int end)
     {
-        return findBySubscriptionIdentifierIndex(subscriptionIdentifierIndex, state, start, end, null);
+        return findBySubscriptionIdentifierIndex(subscriptionIdentifierIndex, state, companyId, start, end, null);
     }
 
 
     /**
      * Returns an ordered range of all the services transactionses where
-     * subscriptionIdentifierIndex = &#63; and state &ne; &#63;.
+     * subscriptionIdentifierIndex = &#63; and state &ne; &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -6313,6 +6656,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      *
      * @param subscriptionIdentifierIndex the subscription identifier index
      * @param state the state
+     * @param companyId the company ID
      * @param start the lower bound of the range of services transactionses
      * @param end the upper bound of the range of services transactionses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -6320,16 +6664,16 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      * @return the ordered range of matching services transactionses
      */
     @Override
-    public List<ServicesTransactions> findBySubscriptionIdentifierIndex(long subscriptionIdentifierIndex, int state, int start, int end,
-            OrderByComparator<ServicesTransactions> orderByComparator)
+    public List<ServicesTransactions> findBySubscriptionIdentifierIndex(long subscriptionIdentifierIndex, int state, long companyId, int start,
+            int end, OrderByComparator<ServicesTransactions> orderByComparator)
     {
-        return findBySubscriptionIdentifierIndex(subscriptionIdentifierIndex, state, start, end, orderByComparator, true);
+        return findBySubscriptionIdentifierIndex(subscriptionIdentifierIndex, state, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
      * Returns an ordered range of all the services transactionses where
-     * subscriptionIdentifierIndex = &#63; and state &ne; &#63;.
+     * subscriptionIdentifierIndex = &#63; and state &ne; &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -6344,6 +6688,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      *
      * @param subscriptionIdentifierIndex the subscription identifier index
      * @param state the state
+     * @param companyId the company ID
      * @param start the lower bound of the range of services transactionses
      * @param end the upper bound of the range of services transactionses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -6352,13 +6697,13 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      * @return the ordered range of matching services transactionses
      */
     @Override
-    public List<ServicesTransactions> findBySubscriptionIdentifierIndex(long subscriptionIdentifierIndex, int state, int start, int end,
-            OrderByComparator<ServicesTransactions> orderByComparator, boolean useFinderCache)
+    public List<ServicesTransactions> findBySubscriptionIdentifierIndex(long subscriptionIdentifierIndex, int state, long companyId, int start,
+            int end, OrderByComparator<ServicesTransactions> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
         Object[] finderArgs = null;
         finderPath = _finderPathWithPaginationFindBySubscriptionIdentifierIndex;
-        finderArgs = new Object[]{subscriptionIdentifierIndex, state, start, end, orderByComparator};
+        finderArgs = new Object[]{subscriptionIdentifierIndex, state, companyId, start, end, orderByComparator};
         List<ServicesTransactions> list = null;
         if (useFinderCache)
         {
@@ -6368,7 +6713,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
                 for (ServicesTransactions servicesTransactions : list)
                 {
                     if ((subscriptionIdentifierIndex != servicesTransactions.getSubscriptionIdentifierIndex())
-                            || (state == servicesTransactions.getState()))
+                            || (state == servicesTransactions.getState()) || (companyId != servicesTransactions.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -6381,15 +6726,16 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(5 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(4);
+                sb = new StringBundler(5);
             }
             sb.append(_SQL_SELECT_SERVICESTRANSACTIONS_WHERE);
             sb.append(_FINDER_COLUMN_SUBSCRIPTIONIDENTIFIERINDEX_SUBSCRIPTIONIDENTIFIERINDEX_2);
             sb.append(_FINDER_COLUMN_SUBSCRIPTIONIDENTIFIERINDEX_STATE_2);
+            sb.append(_FINDER_COLUMN_SUBSCRIPTIONIDENTIFIERINDEX_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -6407,6 +6753,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(subscriptionIdentifierIndex);
                 queryPos.add(state);
+                queryPos.add(companyId);
                 list = (List<ServicesTransactions>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -6429,10 +6776,11 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
 
     /**
      * Returns the first services transactions in the ordered set where
-     * subscriptionIdentifierIndex = &#63; and state &ne; &#63;.
+     * subscriptionIdentifierIndex = &#63; and state &ne; &#63; and companyId = &#63;.
      *
      * @param subscriptionIdentifierIndex the subscription identifier index
      * @param state the state
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching services transactions
@@ -6440,20 +6788,23 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      *             could not be found
      */
     @Override
-    public ServicesTransactions findBySubscriptionIdentifierIndex_First(long subscriptionIdentifierIndex, int state,
+    public ServicesTransactions findBySubscriptionIdentifierIndex_First(long subscriptionIdentifierIndex, int state, long companyId,
             OrderByComparator<ServicesTransactions> orderByComparator) throws NoSuchServicesTransactionsException
     {
-        ServicesTransactions servicesTransactions = fetchBySubscriptionIdentifierIndex_First(subscriptionIdentifierIndex, state, orderByComparator);
+        ServicesTransactions servicesTransactions = fetchBySubscriptionIdentifierIndex_First(subscriptionIdentifierIndex, state, companyId,
+                orderByComparator);
         if (servicesTransactions != null)
         {
             return servicesTransactions;
         }
-        StringBundler sb = new StringBundler(6);
+        StringBundler sb = new StringBundler(8);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("subscriptionIdentifierIndex=");
         sb.append(subscriptionIdentifierIndex);
         sb.append(", state!=");
         sb.append(state);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchServicesTransactionsException(sb.toString());
     }
@@ -6461,20 +6812,21 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
 
     /**
      * Returns the first services transactions in the ordered set where
-     * subscriptionIdentifierIndex = &#63; and state &ne; &#63;.
+     * subscriptionIdentifierIndex = &#63; and state &ne; &#63; and companyId = &#63;.
      *
      * @param subscriptionIdentifierIndex the subscription identifier index
      * @param state the state
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching services transactions, or <code>null</code> if a
      *         matching services transactions could not be found
      */
     @Override
-    public ServicesTransactions fetchBySubscriptionIdentifierIndex_First(long subscriptionIdentifierIndex, int state,
+    public ServicesTransactions fetchBySubscriptionIdentifierIndex_First(long subscriptionIdentifierIndex, int state, long companyId,
             OrderByComparator<ServicesTransactions> orderByComparator)
     {
-        List<ServicesTransactions> list = findBySubscriptionIdentifierIndex(subscriptionIdentifierIndex, state, 0, 1, orderByComparator);
+        List<ServicesTransactions> list = findBySubscriptionIdentifierIndex(subscriptionIdentifierIndex, state, companyId, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -6485,10 +6837,11 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
 
     /**
      * Returns the last services transactions in the ordered set where
-     * subscriptionIdentifierIndex = &#63; and state &ne; &#63;.
+     * subscriptionIdentifierIndex = &#63; and state &ne; &#63; and companyId = &#63;.
      *
      * @param subscriptionIdentifierIndex the subscription identifier index
      * @param state the state
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching services transactions
@@ -6496,20 +6849,23 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      *             could not be found
      */
     @Override
-    public ServicesTransactions findBySubscriptionIdentifierIndex_Last(long subscriptionIdentifierIndex, int state,
+    public ServicesTransactions findBySubscriptionIdentifierIndex_Last(long subscriptionIdentifierIndex, int state, long companyId,
             OrderByComparator<ServicesTransactions> orderByComparator) throws NoSuchServicesTransactionsException
     {
-        ServicesTransactions servicesTransactions = fetchBySubscriptionIdentifierIndex_Last(subscriptionIdentifierIndex, state, orderByComparator);
+        ServicesTransactions servicesTransactions = fetchBySubscriptionIdentifierIndex_Last(subscriptionIdentifierIndex, state, companyId,
+                orderByComparator);
         if (servicesTransactions != null)
         {
             return servicesTransactions;
         }
-        StringBundler sb = new StringBundler(6);
+        StringBundler sb = new StringBundler(8);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("subscriptionIdentifierIndex=");
         sb.append(subscriptionIdentifierIndex);
         sb.append(", state!=");
         sb.append(state);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchServicesTransactionsException(sb.toString());
     }
@@ -6517,25 +6873,27 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
 
     /**
      * Returns the last services transactions in the ordered set where
-     * subscriptionIdentifierIndex = &#63; and state &ne; &#63;.
+     * subscriptionIdentifierIndex = &#63; and state &ne; &#63; and companyId = &#63;.
      *
      * @param subscriptionIdentifierIndex the subscription identifier index
      * @param state the state
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching services transactions, or <code>null</code> if a matching
      *         services transactions could not be found
      */
     @Override
-    public ServicesTransactions fetchBySubscriptionIdentifierIndex_Last(long subscriptionIdentifierIndex, int state,
+    public ServicesTransactions fetchBySubscriptionIdentifierIndex_Last(long subscriptionIdentifierIndex, int state, long companyId,
             OrderByComparator<ServicesTransactions> orderByComparator)
     {
-        int count = countBySubscriptionIdentifierIndex(subscriptionIdentifierIndex, state);
+        int count = countBySubscriptionIdentifierIndex(subscriptionIdentifierIndex, state, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<ServicesTransactions> list = findBySubscriptionIdentifierIndex(subscriptionIdentifierIndex, state, count - 1, count, orderByComparator);
+        List<ServicesTransactions> list = findBySubscriptionIdentifierIndex(subscriptionIdentifierIndex, state, companyId, count - 1, count,
+                orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -6547,11 +6905,12 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
     /**
      * Returns the services transactionses before and after the current services
      * transactions in the ordered set where subscriptionIdentifierIndex = &#63; and state
-     * &ne; &#63;.
+     * &ne; &#63; and companyId = &#63;.
      *
      * @param serviceTransactionIndex the primary key of the current services transactions
      * @param subscriptionIdentifierIndex the subscription identifier index
      * @param state the state
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next services transactions
@@ -6560,7 +6919,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      */
     @Override
     public ServicesTransactions[] findBySubscriptionIdentifierIndex_PrevAndNext(long serviceTransactionIndex, long subscriptionIdentifierIndex,
-            int state, OrderByComparator<ServicesTransactions> orderByComparator) throws NoSuchServicesTransactionsException
+            int state, long companyId, OrderByComparator<ServicesTransactions> orderByComparator) throws NoSuchServicesTransactionsException
     {
         ServicesTransactions servicesTransactions = findByPrimaryKey(serviceTransactionIndex);
         Session session = null;
@@ -6568,10 +6927,10 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
         {
             session = openSession();
             ServicesTransactions[] array = new ServicesTransactionsImpl[3];
-            array[0] = getBySubscriptionIdentifierIndex_PrevAndNext(session, servicesTransactions, subscriptionIdentifierIndex, state,
+            array[0] = getBySubscriptionIdentifierIndex_PrevAndNext(session, servicesTransactions, subscriptionIdentifierIndex, state, companyId,
                     orderByComparator, true);
             array[1] = servicesTransactions;
-            array[2] = getBySubscriptionIdentifierIndex_PrevAndNext(session, servicesTransactions, subscriptionIdentifierIndex, state,
+            array[2] = getBySubscriptionIdentifierIndex_PrevAndNext(session, servicesTransactions, subscriptionIdentifierIndex, state, companyId,
                     orderByComparator, false);
             return array;
         }
@@ -6587,21 +6946,22 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
 
 
     protected ServicesTransactions getBySubscriptionIdentifierIndex_PrevAndNext(Session session, ServicesTransactions servicesTransactions,
-            long subscriptionIdentifierIndex, int state, OrderByComparator<ServicesTransactions> orderByComparator, boolean previous)
+            long subscriptionIdentifierIndex, int state, long companyId, OrderByComparator<ServicesTransactions> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    6 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(4);
+            sb = new StringBundler(5);
         }
         sb.append(_SQL_SELECT_SERVICESTRANSACTIONS_WHERE);
         sb.append(_FINDER_COLUMN_SUBSCRIPTIONIDENTIFIERINDEX_SUBSCRIPTIONIDENTIFIERINDEX_2);
         sb.append(_FINDER_COLUMN_SUBSCRIPTIONIDENTIFIERINDEX_STATE_2);
+        sb.append(_FINDER_COLUMN_SUBSCRIPTIONIDENTIFIERINDEX_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -6677,6 +7037,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
         QueryPos queryPos = QueryPos.getInstance(query);
         queryPos.add(subscriptionIdentifierIndex);
         queryPos.add(state);
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(servicesTransactions))
@@ -6698,16 +7059,17 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
 
     /**
      * Removes all the services transactionses where subscriptionIdentifierIndex = &#63;
-     * and state &ne; &#63; from the database.
+     * and state &ne; &#63; and companyId = &#63; from the database.
      *
      * @param subscriptionIdentifierIndex the subscription identifier index
      * @param state the state
+     * @param companyId the company ID
      */
     @Override
-    public void removeBySubscriptionIdentifierIndex(long subscriptionIdentifierIndex, int state)
+    public void removeBySubscriptionIdentifierIndex(long subscriptionIdentifierIndex, int state, long companyId)
     {
-        for (ServicesTransactions servicesTransactions : findBySubscriptionIdentifierIndex(subscriptionIdentifierIndex, state, QueryUtil.ALL_POS,
-                QueryUtil.ALL_POS, null))
+        for (ServicesTransactions servicesTransactions : findBySubscriptionIdentifierIndex(subscriptionIdentifierIndex, state, companyId,
+                QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(servicesTransactions);
         }
@@ -6716,24 +7078,26 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
 
     /**
      * Returns the number of services transactionses where subscriptionIdentifierIndex =
-     * &#63; and state &ne; &#63;.
+     * &#63; and state &ne; &#63; and companyId = &#63;.
      *
      * @param subscriptionIdentifierIndex the subscription identifier index
      * @param state the state
+     * @param companyId the company ID
      * @return the number of matching services transactionses
      */
     @Override
-    public int countBySubscriptionIdentifierIndex(long subscriptionIdentifierIndex, int state)
+    public int countBySubscriptionIdentifierIndex(long subscriptionIdentifierIndex, int state, long companyId)
     {
         FinderPath finderPath = _finderPathWithPaginationCountBySubscriptionIdentifierIndex;
-        Object[] finderArgs = new Object[]{subscriptionIdentifierIndex, state};
+        Object[] finderArgs = new Object[]{subscriptionIdentifierIndex, state, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(3);
+            StringBundler sb = new StringBundler(4);
             sb.append(_SQL_COUNT_SERVICESTRANSACTIONS_WHERE);
             sb.append(_FINDER_COLUMN_SUBSCRIPTIONIDENTIFIERINDEX_SUBSCRIPTIONIDENTIFIERINDEX_2);
             sb.append(_FINDER_COLUMN_SUBSCRIPTIONIDENTIFIERINDEX_STATE_2);
+            sb.append(_FINDER_COLUMN_SUBSCRIPTIONIDENTIFIERINDEX_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -6743,6 +7107,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(subscriptionIdentifierIndex);
                 queryPos.add(state);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -6759,7 +7124,8 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
     }
 
     private static final String _FINDER_COLUMN_SUBSCRIPTIONIDENTIFIERINDEX_SUBSCRIPTIONIDENTIFIERINDEX_2 = "servicesTransactions.subscriptionIdentifierIndex = ? AND ";
-    private static final String _FINDER_COLUMN_SUBSCRIPTIONIDENTIFIERINDEX_STATE_2 = "servicesTransactions.state != ?";
+    private static final String _FINDER_COLUMN_SUBSCRIPTIONIDENTIFIERINDEX_STATE_2 = "servicesTransactions.state != ? AND ";
+    private static final String _FINDER_COLUMN_SUBSCRIPTIONIDENTIFIERINDEX_COMPANYID_2 = "servicesTransactions.companyId = ?";
     private FinderPath _finderPathWithPaginationFindBySubscriptionIdentifierIndexAndState;
     private FinderPath _finderPathWithoutPaginationFindBySubscriptionIdentifierIndexAndState;
     private FinderPath _finderPathCountBySubscriptionIdentifierIndexAndState;
@@ -6767,22 +7133,23 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
 
     /**
      * Returns all the services transactionses where subscriptionIdentifierIndex = &#63;
-     * and state = &#63;.
+     * and state = &#63; and companyId = &#63;.
      *
      * @param subscriptionIdentifierIndex the subscription identifier index
      * @param state the state
+     * @param companyId the company ID
      * @return the matching services transactionses
      */
     @Override
-    public List<ServicesTransactions> findBySubscriptionIdentifierIndexAndState(long subscriptionIdentifierIndex, int state)
+    public List<ServicesTransactions> findBySubscriptionIdentifierIndexAndState(long subscriptionIdentifierIndex, int state, long companyId)
     {
-        return findBySubscriptionIdentifierIndexAndState(subscriptionIdentifierIndex, state, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findBySubscriptionIdentifierIndexAndState(subscriptionIdentifierIndex, state, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
      * Returns a range of all the services transactionses where
-     * subscriptionIdentifierIndex = &#63; and state = &#63;.
+     * subscriptionIdentifierIndex = &#63; and state = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -6797,20 +7164,22 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      *
      * @param subscriptionIdentifierIndex the subscription identifier index
      * @param state the state
+     * @param companyId the company ID
      * @param start the lower bound of the range of services transactionses
      * @param end the upper bound of the range of services transactionses (not inclusive)
      * @return the range of matching services transactionses
      */
     @Override
-    public List<ServicesTransactions> findBySubscriptionIdentifierIndexAndState(long subscriptionIdentifierIndex, int state, int start, int end)
+    public List<ServicesTransactions> findBySubscriptionIdentifierIndexAndState(long subscriptionIdentifierIndex, int state, long companyId,
+            int start, int end)
     {
-        return findBySubscriptionIdentifierIndexAndState(subscriptionIdentifierIndex, state, start, end, null);
+        return findBySubscriptionIdentifierIndexAndState(subscriptionIdentifierIndex, state, companyId, start, end, null);
     }
 
 
     /**
      * Returns an ordered range of all the services transactionses where
-     * subscriptionIdentifierIndex = &#63; and state = &#63;.
+     * subscriptionIdentifierIndex = &#63; and state = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -6825,6 +7194,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      *
      * @param subscriptionIdentifierIndex the subscription identifier index
      * @param state the state
+     * @param companyId the company ID
      * @param start the lower bound of the range of services transactionses
      * @param end the upper bound of the range of services transactionses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -6832,16 +7202,16 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      * @return the ordered range of matching services transactionses
      */
     @Override
-    public List<ServicesTransactions> findBySubscriptionIdentifierIndexAndState(long subscriptionIdentifierIndex, int state, int start, int end,
-            OrderByComparator<ServicesTransactions> orderByComparator)
+    public List<ServicesTransactions> findBySubscriptionIdentifierIndexAndState(long subscriptionIdentifierIndex, int state, long companyId,
+            int start, int end, OrderByComparator<ServicesTransactions> orderByComparator)
     {
-        return findBySubscriptionIdentifierIndexAndState(subscriptionIdentifierIndex, state, start, end, orderByComparator, true);
+        return findBySubscriptionIdentifierIndexAndState(subscriptionIdentifierIndex, state, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
      * Returns an ordered range of all the services transactionses where
-     * subscriptionIdentifierIndex = &#63; and state = &#63;.
+     * subscriptionIdentifierIndex = &#63; and state = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -6856,6 +7226,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      *
      * @param subscriptionIdentifierIndex the subscription identifier index
      * @param state the state
+     * @param companyId the company ID
      * @param start the lower bound of the range of services transactionses
      * @param end the upper bound of the range of services transactionses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -6864,8 +7235,8 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      * @return the ordered range of matching services transactionses
      */
     @Override
-    public List<ServicesTransactions> findBySubscriptionIdentifierIndexAndState(long subscriptionIdentifierIndex, int state, int start, int end,
-            OrderByComparator<ServicesTransactions> orderByComparator, boolean useFinderCache)
+    public List<ServicesTransactions> findBySubscriptionIdentifierIndexAndState(long subscriptionIdentifierIndex, int state, long companyId,
+            int start, int end, OrderByComparator<ServicesTransactions> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
         Object[] finderArgs = null;
@@ -6874,13 +7245,13 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
             if (useFinderCache)
             {
                 finderPath = _finderPathWithoutPaginationFindBySubscriptionIdentifierIndexAndState;
-                finderArgs = new Object[]{subscriptionIdentifierIndex, state};
+                finderArgs = new Object[]{subscriptionIdentifierIndex, state, companyId};
             }
         }
         else if (useFinderCache)
         {
             finderPath = _finderPathWithPaginationFindBySubscriptionIdentifierIndexAndState;
-            finderArgs = new Object[]{subscriptionIdentifierIndex, state, start, end, orderByComparator};
+            finderArgs = new Object[]{subscriptionIdentifierIndex, state, companyId, start, end, orderByComparator};
         }
         List<ServicesTransactions> list = null;
         if (useFinderCache)
@@ -6891,7 +7262,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
                 for (ServicesTransactions servicesTransactions : list)
                 {
                     if ((subscriptionIdentifierIndex != servicesTransactions.getSubscriptionIdentifierIndex())
-                            || (state != servicesTransactions.getState()))
+                            || (state != servicesTransactions.getState()) || (companyId != servicesTransactions.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -6904,15 +7275,16 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(5 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(4);
+                sb = new StringBundler(5);
             }
             sb.append(_SQL_SELECT_SERVICESTRANSACTIONS_WHERE);
             sb.append(_FINDER_COLUMN_SUBSCRIPTIONIDENTIFIERINDEXANDSTATE_SUBSCRIPTIONIDENTIFIERINDEX_2);
             sb.append(_FINDER_COLUMN_SUBSCRIPTIONIDENTIFIERINDEXANDSTATE_STATE_2);
+            sb.append(_FINDER_COLUMN_SUBSCRIPTIONIDENTIFIERINDEXANDSTATE_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -6930,6 +7302,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(subscriptionIdentifierIndex);
                 queryPos.add(state);
+                queryPos.add(companyId);
                 list = (List<ServicesTransactions>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -6952,10 +7325,11 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
 
     /**
      * Returns the first services transactions in the ordered set where
-     * subscriptionIdentifierIndex = &#63; and state = &#63;.
+     * subscriptionIdentifierIndex = &#63; and state = &#63; and companyId = &#63;.
      *
      * @param subscriptionIdentifierIndex the subscription identifier index
      * @param state the state
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching services transactions
@@ -6963,21 +7337,23 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      *             could not be found
      */
     @Override
-    public ServicesTransactions findBySubscriptionIdentifierIndexAndState_First(long subscriptionIdentifierIndex, int state,
+    public ServicesTransactions findBySubscriptionIdentifierIndexAndState_First(long subscriptionIdentifierIndex, int state, long companyId,
             OrderByComparator<ServicesTransactions> orderByComparator) throws NoSuchServicesTransactionsException
     {
-        ServicesTransactions servicesTransactions = fetchBySubscriptionIdentifierIndexAndState_First(subscriptionIdentifierIndex, state,
+        ServicesTransactions servicesTransactions = fetchBySubscriptionIdentifierIndexAndState_First(subscriptionIdentifierIndex, state, companyId,
                 orderByComparator);
         if (servicesTransactions != null)
         {
             return servicesTransactions;
         }
-        StringBundler sb = new StringBundler(6);
+        StringBundler sb = new StringBundler(8);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("subscriptionIdentifierIndex=");
         sb.append(subscriptionIdentifierIndex);
         sb.append(", state=");
         sb.append(state);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchServicesTransactionsException(sb.toString());
     }
@@ -6985,20 +7361,22 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
 
     /**
      * Returns the first services transactions in the ordered set where
-     * subscriptionIdentifierIndex = &#63; and state = &#63;.
+     * subscriptionIdentifierIndex = &#63; and state = &#63; and companyId = &#63;.
      *
      * @param subscriptionIdentifierIndex the subscription identifier index
      * @param state the state
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching services transactions, or <code>null</code> if a
      *         matching services transactions could not be found
      */
     @Override
-    public ServicesTransactions fetchBySubscriptionIdentifierIndexAndState_First(long subscriptionIdentifierIndex, int state,
+    public ServicesTransactions fetchBySubscriptionIdentifierIndexAndState_First(long subscriptionIdentifierIndex, int state, long companyId,
             OrderByComparator<ServicesTransactions> orderByComparator)
     {
-        List<ServicesTransactions> list = findBySubscriptionIdentifierIndexAndState(subscriptionIdentifierIndex, state, 0, 1, orderByComparator);
+        List<ServicesTransactions> list = findBySubscriptionIdentifierIndexAndState(subscriptionIdentifierIndex, state, companyId, 0, 1,
+                orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -7009,10 +7387,11 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
 
     /**
      * Returns the last services transactions in the ordered set where
-     * subscriptionIdentifierIndex = &#63; and state = &#63;.
+     * subscriptionIdentifierIndex = &#63; and state = &#63; and companyId = &#63;.
      *
      * @param subscriptionIdentifierIndex the subscription identifier index
      * @param state the state
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching services transactions
@@ -7020,21 +7399,23 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      *             could not be found
      */
     @Override
-    public ServicesTransactions findBySubscriptionIdentifierIndexAndState_Last(long subscriptionIdentifierIndex, int state,
+    public ServicesTransactions findBySubscriptionIdentifierIndexAndState_Last(long subscriptionIdentifierIndex, int state, long companyId,
             OrderByComparator<ServicesTransactions> orderByComparator) throws NoSuchServicesTransactionsException
     {
-        ServicesTransactions servicesTransactions = fetchBySubscriptionIdentifierIndexAndState_Last(subscriptionIdentifierIndex, state,
+        ServicesTransactions servicesTransactions = fetchBySubscriptionIdentifierIndexAndState_Last(subscriptionIdentifierIndex, state, companyId,
                 orderByComparator);
         if (servicesTransactions != null)
         {
             return servicesTransactions;
         }
-        StringBundler sb = new StringBundler(6);
+        StringBundler sb = new StringBundler(8);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("subscriptionIdentifierIndex=");
         sb.append(subscriptionIdentifierIndex);
         sb.append(", state=");
         sb.append(state);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchServicesTransactionsException(sb.toString());
     }
@@ -7042,25 +7423,26 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
 
     /**
      * Returns the last services transactions in the ordered set where
-     * subscriptionIdentifierIndex = &#63; and state = &#63;.
+     * subscriptionIdentifierIndex = &#63; and state = &#63; and companyId = &#63;.
      *
      * @param subscriptionIdentifierIndex the subscription identifier index
      * @param state the state
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching services transactions, or <code>null</code> if a matching
      *         services transactions could not be found
      */
     @Override
-    public ServicesTransactions fetchBySubscriptionIdentifierIndexAndState_Last(long subscriptionIdentifierIndex, int state,
+    public ServicesTransactions fetchBySubscriptionIdentifierIndexAndState_Last(long subscriptionIdentifierIndex, int state, long companyId,
             OrderByComparator<ServicesTransactions> orderByComparator)
     {
-        int count = countBySubscriptionIdentifierIndexAndState(subscriptionIdentifierIndex, state);
+        int count = countBySubscriptionIdentifierIndexAndState(subscriptionIdentifierIndex, state, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<ServicesTransactions> list = findBySubscriptionIdentifierIndexAndState(subscriptionIdentifierIndex, state, count - 1, count,
+        List<ServicesTransactions> list = findBySubscriptionIdentifierIndexAndState(subscriptionIdentifierIndex, state, companyId, count - 1, count,
                 orderByComparator);
         if (!list.isEmpty())
         {
@@ -7073,11 +7455,12 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
     /**
      * Returns the services transactionses before and after the current services
      * transactions in the ordered set where subscriptionIdentifierIndex = &#63; and state
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * @param serviceTransactionIndex the primary key of the current services transactions
      * @param subscriptionIdentifierIndex the subscription identifier index
      * @param state the state
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next services transactions
@@ -7086,7 +7469,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
      */
     @Override
     public ServicesTransactions[] findBySubscriptionIdentifierIndexAndState_PrevAndNext(long serviceTransactionIndex,
-            long subscriptionIdentifierIndex, int state, OrderByComparator<ServicesTransactions> orderByComparator)
+            long subscriptionIdentifierIndex, int state, long companyId, OrderByComparator<ServicesTransactions> orderByComparator)
             throws NoSuchServicesTransactionsException
     {
         ServicesTransactions servicesTransactions = findByPrimaryKey(serviceTransactionIndex);
@@ -7096,10 +7479,10 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
             session = openSession();
             ServicesTransactions[] array = new ServicesTransactionsImpl[3];
             array[0] = getBySubscriptionIdentifierIndexAndState_PrevAndNext(session, servicesTransactions, subscriptionIdentifierIndex, state,
-                    orderByComparator, true);
+                    companyId, orderByComparator, true);
             array[1] = servicesTransactions;
             array[2] = getBySubscriptionIdentifierIndexAndState_PrevAndNext(session, servicesTransactions, subscriptionIdentifierIndex, state,
-                    orderByComparator, false);
+                    companyId, orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -7114,21 +7497,22 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
 
 
     protected ServicesTransactions getBySubscriptionIdentifierIndexAndState_PrevAndNext(Session session, ServicesTransactions servicesTransactions,
-            long subscriptionIdentifierIndex, int state, OrderByComparator<ServicesTransactions> orderByComparator, boolean previous)
+            long subscriptionIdentifierIndex, int state, long companyId, OrderByComparator<ServicesTransactions> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    6 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(4);
+            sb = new StringBundler(5);
         }
         sb.append(_SQL_SELECT_SERVICESTRANSACTIONS_WHERE);
         sb.append(_FINDER_COLUMN_SUBSCRIPTIONIDENTIFIERINDEXANDSTATE_SUBSCRIPTIONIDENTIFIERINDEX_2);
         sb.append(_FINDER_COLUMN_SUBSCRIPTIONIDENTIFIERINDEXANDSTATE_STATE_2);
+        sb.append(_FINDER_COLUMN_SUBSCRIPTIONIDENTIFIERINDEXANDSTATE_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -7204,6 +7588,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
         QueryPos queryPos = QueryPos.getInstance(query);
         queryPos.add(subscriptionIdentifierIndex);
         queryPos.add(state);
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(servicesTransactions))
@@ -7225,15 +7610,16 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
 
     /**
      * Removes all the services transactionses where subscriptionIdentifierIndex = &#63;
-     * and state = &#63; from the database.
+     * and state = &#63; and companyId = &#63; from the database.
      *
      * @param subscriptionIdentifierIndex the subscription identifier index
      * @param state the state
+     * @param companyId the company ID
      */
     @Override
-    public void removeBySubscriptionIdentifierIndexAndState(long subscriptionIdentifierIndex, int state)
+    public void removeBySubscriptionIdentifierIndexAndState(long subscriptionIdentifierIndex, int state, long companyId)
     {
-        for (ServicesTransactions servicesTransactions : findBySubscriptionIdentifierIndexAndState(subscriptionIdentifierIndex, state,
+        for (ServicesTransactions servicesTransactions : findBySubscriptionIdentifierIndexAndState(subscriptionIdentifierIndex, state, companyId,
                 QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(servicesTransactions);
@@ -7243,24 +7629,26 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
 
     /**
      * Returns the number of services transactionses where subscriptionIdentifierIndex =
-     * &#63; and state = &#63;.
+     * &#63; and state = &#63; and companyId = &#63;.
      *
      * @param subscriptionIdentifierIndex the subscription identifier index
      * @param state the state
+     * @param companyId the company ID
      * @return the number of matching services transactionses
      */
     @Override
-    public int countBySubscriptionIdentifierIndexAndState(long subscriptionIdentifierIndex, int state)
+    public int countBySubscriptionIdentifierIndexAndState(long subscriptionIdentifierIndex, int state, long companyId)
     {
         FinderPath finderPath = _finderPathCountBySubscriptionIdentifierIndexAndState;
-        Object[] finderArgs = new Object[]{subscriptionIdentifierIndex, state};
+        Object[] finderArgs = new Object[]{subscriptionIdentifierIndex, state, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(3);
+            StringBundler sb = new StringBundler(4);
             sb.append(_SQL_COUNT_SERVICESTRANSACTIONS_WHERE);
             sb.append(_FINDER_COLUMN_SUBSCRIPTIONIDENTIFIERINDEXANDSTATE_SUBSCRIPTIONIDENTIFIERINDEX_2);
             sb.append(_FINDER_COLUMN_SUBSCRIPTIONIDENTIFIERINDEXANDSTATE_STATE_2);
+            sb.append(_FINDER_COLUMN_SUBSCRIPTIONIDENTIFIERINDEXANDSTATE_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -7270,6 +7658,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(subscriptionIdentifierIndex);
                 queryPos.add(state);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -7286,7 +7675,493 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
     }
 
     private static final String _FINDER_COLUMN_SUBSCRIPTIONIDENTIFIERINDEXANDSTATE_SUBSCRIPTIONIDENTIFIERINDEX_2 = "servicesTransactions.subscriptionIdentifierIndex = ? AND ";
-    private static final String _FINDER_COLUMN_SUBSCRIPTIONIDENTIFIERINDEXANDSTATE_STATE_2 = "servicesTransactions.state = ?";
+    private static final String _FINDER_COLUMN_SUBSCRIPTIONIDENTIFIERINDEXANDSTATE_STATE_2 = "servicesTransactions.state = ? AND ";
+    private static final String _FINDER_COLUMN_SUBSCRIPTIONIDENTIFIERINDEXANDSTATE_COMPANYID_2 = "servicesTransactions.companyId = ?";
+    private FinderPath _finderPathWithPaginationFindByCompanyId;
+    private FinderPath _finderPathWithoutPaginationFindByCompanyId;
+    private FinderPath _finderPathCountByCompanyId;
+
+
+    /**
+     * Returns all the services transactionses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching services transactionses
+     */
+    @Override
+    public List<ServicesTransactions> findByCompanyId(long companyId)
+    {
+        return findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+    }
+
+
+    /**
+     * Returns a range of all the services transactionses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ServicesTransactionsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of services transactionses
+     * @param end the upper bound of the range of services transactionses (not inclusive)
+     * @return the range of matching services transactionses
+     */
+    @Override
+    public List<ServicesTransactions> findByCompanyId(long companyId, int start, int end)
+    {
+        return findByCompanyId(companyId, start, end, null);
+    }
+
+
+    /**
+     * Returns an ordered range of all the services transactionses where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ServicesTransactionsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of services transactionses
+     * @param end the upper bound of the range of services transactionses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching services transactionses
+     */
+    @Override
+    public List<ServicesTransactions> findByCompanyId(long companyId, int start, int end, OrderByComparator<ServicesTransactions> orderByComparator)
+    {
+        return findByCompanyId(companyId, start, end, orderByComparator, true);
+    }
+
+
+    /**
+     * Returns an ordered range of all the services transactionses where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ServicesTransactionsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of services transactionses
+     * @param end the upper bound of the range of services transactionses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching services transactionses
+     */
+    @Override
+    public List<ServicesTransactions> findByCompanyId(long companyId, int start, int end, OrderByComparator<ServicesTransactions> orderByComparator,
+            boolean useFinderCache)
+    {
+        FinderPath finderPath = null;
+        Object[] finderArgs = null;
+        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
+        {
+            if (useFinderCache)
+            {
+                finderPath = _finderPathWithoutPaginationFindByCompanyId;
+                finderArgs = new Object[]{companyId};
+            }
+        }
+        else if (useFinderCache)
+        {
+            finderPath = _finderPathWithPaginationFindByCompanyId;
+            finderArgs = new Object[]{companyId, start, end, orderByComparator};
+        }
+        List<ServicesTransactions> list = null;
+        if (useFinderCache)
+        {
+            list = (List<ServicesTransactions>) dummyFinderCache.getResult(finderPath, finderArgs);
+            if ((list != null) && !list.isEmpty())
+            {
+                for (ServicesTransactions servicesTransactions : list)
+                {
+                    if (companyId != servicesTransactions.getCompanyId())
+                    {
+                        list = null;
+                        break;
+                    }
+                }
+            }
+        }
+        if (list == null)
+        {
+            StringBundler sb = null;
+            if (orderByComparator != null)
+            {
+                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+            }
+            else
+            {
+                sb = new StringBundler(3);
+            }
+            sb.append(_SQL_SELECT_SERVICESTRANSACTIONS_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            if (orderByComparator != null)
+            {
+                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+            }
+            else
+            {
+                sb.append(ServicesTransactionsModelImpl.ORDER_BY_JPQL);
+            }
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                list = (List<ServicesTransactions>) QueryUtil.list(query, getDialect(), start, end);
+                cacheResult(list);
+                if (useFinderCache)
+                {
+                    dummyFinderCache.putResult(finderPath, finderArgs, list);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return list;
+    }
+
+
+    /**
+     * Returns the first services transactions in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching services transactions
+     * @throws NoSuchServicesTransactionsException if a matching services transactions
+     *             could not be found
+     */
+    @Override
+    public ServicesTransactions findByCompanyId_First(long companyId, OrderByComparator<ServicesTransactions> orderByComparator)
+            throws NoSuchServicesTransactionsException
+    {
+        ServicesTransactions servicesTransactions = fetchByCompanyId_First(companyId, orderByComparator);
+        if (servicesTransactions != null)
+        {
+            return servicesTransactions;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchServicesTransactionsException(sb.toString());
+    }
+
+
+    /**
+     * Returns the first services transactions in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching services transactions, or <code>null</code> if a
+     *         matching services transactions could not be found
+     */
+    @Override
+    public ServicesTransactions fetchByCompanyId_First(long companyId, OrderByComparator<ServicesTransactions> orderByComparator)
+    {
+        List<ServicesTransactions> list = findByCompanyId(companyId, 0, 1, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the last services transactions in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching services transactions
+     * @throws NoSuchServicesTransactionsException if a matching services transactions
+     *             could not be found
+     */
+    @Override
+    public ServicesTransactions findByCompanyId_Last(long companyId, OrderByComparator<ServicesTransactions> orderByComparator)
+            throws NoSuchServicesTransactionsException
+    {
+        ServicesTransactions servicesTransactions = fetchByCompanyId_Last(companyId, orderByComparator);
+        if (servicesTransactions != null)
+        {
+            return servicesTransactions;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchServicesTransactionsException(sb.toString());
+    }
+
+
+    /**
+     * Returns the last services transactions in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching services transactions, or <code>null</code> if a matching
+     *         services transactions could not be found
+     */
+    @Override
+    public ServicesTransactions fetchByCompanyId_Last(long companyId, OrderByComparator<ServicesTransactions> orderByComparator)
+    {
+        int count = countByCompanyId(companyId);
+        if (count == 0)
+        {
+            return null;
+        }
+        List<ServicesTransactions> list = findByCompanyId(companyId, count - 1, count, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the services transactionses before and after the current services
+     * transactions in the ordered set where companyId = &#63;.
+     *
+     * @param serviceTransactionIndex the primary key of the current services transactions
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next services transactions
+     * @throws NoSuchServicesTransactionsException if a services transactions with the
+     *             primary key could not be found
+     */
+    @Override
+    public ServicesTransactions[] findByCompanyId_PrevAndNext(long serviceTransactionIndex, long companyId,
+            OrderByComparator<ServicesTransactions> orderByComparator) throws NoSuchServicesTransactionsException
+    {
+        ServicesTransactions servicesTransactions = findByPrimaryKey(serviceTransactionIndex);
+        Session session = null;
+        try
+        {
+            session = openSession();
+            ServicesTransactions[] array = new ServicesTransactionsImpl[3];
+            array[0] = getByCompanyId_PrevAndNext(session, servicesTransactions, companyId, orderByComparator, true);
+            array[1] = servicesTransactions;
+            array[2] = getByCompanyId_PrevAndNext(session, servicesTransactions, companyId, orderByComparator, false);
+            return array;
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+    }
+
+
+    protected ServicesTransactions getByCompanyId_PrevAndNext(Session session, ServicesTransactions servicesTransactions, long companyId,
+            OrderByComparator<ServicesTransactions> orderByComparator, boolean previous)
+    {
+        StringBundler sb = null;
+        if (orderByComparator != null)
+        {
+            sb = new StringBundler(
+                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+        }
+        else
+        {
+            sb = new StringBundler(3);
+        }
+        sb.append(_SQL_SELECT_SERVICESTRANSACTIONS_WHERE);
+        sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+        if (orderByComparator != null)
+        {
+            String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
+            if (orderByConditionFields.length > 0)
+            {
+                sb.append(WHERE_AND);
+            }
+            for (int i = 0; i < orderByConditionFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByConditionFields[i]);
+                if ((i + 1) < orderByConditionFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN);
+                    }
+                }
+            }
+            sb.append(ORDER_BY_CLAUSE);
+            String[] orderByFields = orderByComparator.getOrderByFields();
+            for (int i = 0; i < orderByFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByFields[i]);
+                if ((i + 1) < orderByFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC);
+                    }
+                }
+            }
+        }
+        else
+        {
+            sb.append(ServicesTransactionsModelImpl.ORDER_BY_JPQL);
+        }
+        String sql = sb.toString();
+        Query query = session.createQuery(sql);
+        query.setFirstResult(0);
+        query.setMaxResults(2);
+        QueryPos queryPos = QueryPos.getInstance(query);
+        queryPos.add(companyId);
+        if (orderByComparator != null)
+        {
+            for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(servicesTransactions))
+            {
+                queryPos.add(orderByConditionValue);
+            }
+        }
+        List<ServicesTransactions> list = query.list();
+        if (list.size() == 2)
+        {
+            return list.get(1);
+        }
+        else
+        {
+            return null;
+        }
+    }
+
+
+    /**
+     * Removes all the services transactionses where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    @Override
+    public void removeByCompanyId(long companyId)
+    {
+        for (ServicesTransactions servicesTransactions : findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        {
+            remove(servicesTransactions);
+        }
+    }
+
+
+    /**
+     * Returns the number of services transactionses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching services transactionses
+     */
+    @Override
+    public int countByCompanyId(long companyId)
+    {
+        FinderPath finderPath = _finderPathCountByCompanyId;
+        Object[] finderArgs = new Object[]{companyId};
+        Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
+        if (count == null)
+        {
+            StringBundler sb = new StringBundler(2);
+            sb.append(_SQL_COUNT_SERVICESTRANSACTIONS_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                count = (Long) query.uniqueResult();
+                dummyFinderCache.putResult(finderPath, finderArgs, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+    private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "servicesTransactions.companyId = ?";
 
 
     public ServicesTransactionsPersistenceImpl()
@@ -7362,14 +8237,16 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
         dummyEntityCache.putResult(ServicesTransactionsImpl.class, servicesTransactions.getPrimaryKey(), servicesTransactions);
         dummyFinderCache.putResult(_finderPathFetchByFixedDateServiceTransaction,
                 new Object[]{servicesTransactions.getUserIndex(), servicesTransactions.getPlanIndex(), servicesTransactions.getServiceIndex(),
-                        servicesTransactions.getServiceOptionIndex(), servicesTransactions.getState(), servicesTransactions.getEndDate()},
+                        servicesTransactions.getServiceOptionIndex(), servicesTransactions.getState(), servicesTransactions.getEndDate(),
+                        servicesTransactions.getCompanyId()},
                 servicesTransactions);
-        dummyFinderCache.putResult(
-                _finderPathFetchByAutrenewdServiceTransaction, new Object[]{servicesTransactions.getUserIndex(), servicesTransactions.getPlanIndex(),
-                        servicesTransactions.getServiceIndex(), servicesTransactions.getServiceOptionIndex(), servicesTransactions.getState()},
+        dummyFinderCache.putResult(_finderPathFetchByAutrenewdServiceTransaction,
+                new Object[]{servicesTransactions.getUserIndex(), servicesTransactions.getPlanIndex(), servicesTransactions.getServiceIndex(),
+                        servicesTransactions.getServiceOptionIndex(), servicesTransactions.getState(), servicesTransactions.getCompanyId()},
                 servicesTransactions);
         dummyFinderCache.putResult(_finderPathFetchBySubscriberIndexAndServiceIndex,
-                new Object[]{servicesTransactions.getUserIndex(), servicesTransactions.getServiceIndex()}, servicesTransactions);
+                new Object[]{servicesTransactions.getUserIndex(), servicesTransactions.getServiceIndex(), servicesTransactions.getCompanyId()},
+                servicesTransactions);
     }
 
 
@@ -7447,15 +8324,17 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
     {
         Object[] args = new Object[]{servicesTransactionsModelImpl.getUserIndex(), servicesTransactionsModelImpl.getPlanIndex(),
                 servicesTransactionsModelImpl.getServiceIndex(), servicesTransactionsModelImpl.getServiceOptionIndex(),
-                servicesTransactionsModelImpl.getState(), _getTime(servicesTransactionsModelImpl.getEndDate())};
+                servicesTransactionsModelImpl.getState(), _getTime(servicesTransactionsModelImpl.getEndDate()),
+                servicesTransactionsModelImpl.getCompanyId()};
         dummyFinderCache.putResult(_finderPathCountByFixedDateServiceTransaction, args, Long.valueOf(1));
         dummyFinderCache.putResult(_finderPathFetchByFixedDateServiceTransaction, args, servicesTransactionsModelImpl);
         args = new Object[]{servicesTransactionsModelImpl.getUserIndex(), servicesTransactionsModelImpl.getPlanIndex(),
                 servicesTransactionsModelImpl.getServiceIndex(), servicesTransactionsModelImpl.getServiceOptionIndex(),
-                servicesTransactionsModelImpl.getState()};
+                servicesTransactionsModelImpl.getState(), servicesTransactionsModelImpl.getCompanyId()};
         dummyFinderCache.putResult(_finderPathCountByAutrenewdServiceTransaction, args, Long.valueOf(1));
         dummyFinderCache.putResult(_finderPathFetchByAutrenewdServiceTransaction, args, servicesTransactionsModelImpl);
-        args = new Object[]{servicesTransactionsModelImpl.getUserIndex(), servicesTransactionsModelImpl.getServiceIndex()};
+        args = new Object[]{servicesTransactionsModelImpl.getUserIndex(), servicesTransactionsModelImpl.getServiceIndex(),
+                servicesTransactionsModelImpl.getCompanyId()};
         dummyFinderCache.putResult(_finderPathCountBySubscriberIndexAndServiceIndex, args, Long.valueOf(1));
         dummyFinderCache.putResult(_finderPathFetchBySubscriberIndexAndServiceIndex, args, servicesTransactionsModelImpl);
     }
@@ -7474,6 +8353,7 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
         ServicesTransactions servicesTransactions = new ServicesTransactionsImpl();
         servicesTransactions.setNew(true);
         servicesTransactions.setPrimaryKey(serviceTransactionIndex);
+        servicesTransactions.setCompanyId(CompanyThreadLocal.getCompanyId());
         return servicesTransactions;
     }
 
@@ -7918,126 +8798,147 @@ public class ServicesTransactionsPersistenceImpl extends BasePersistenceImpl<Ser
         _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
         _finderPathFetchByFixedDateServiceTransaction = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchByFixedDateServiceTransaction",
                 new String[]{Long.class.getName(), Long.class.getName(), Integer.class.getName(), Integer.class.getName(), Integer.class.getName(),
-                        Date.class.getName()},
-                new String[]{"userIndex", "PlanIndex", "ServiceIndex", "ServiceOptionIndex", "State", "EndDate"}, true);
+                        Date.class.getName(), Long.class.getName()},
+                new String[]{"userIndex", "PlanIndex", "ServiceIndex", "ServiceOptionIndex", "State", "EndDate", "companyId"}, true);
         _finderPathCountByFixedDateServiceTransaction = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
                 "countByFixedDateServiceTransaction",
                 new String[]{Long.class.getName(), Long.class.getName(), Integer.class.getName(), Integer.class.getName(), Integer.class.getName(),
-                        Date.class.getName()},
-                new String[]{"userIndex", "PlanIndex", "ServiceIndex", "ServiceOptionIndex", "State", "EndDate"}, false);
+                        Date.class.getName(), Long.class.getName()},
+                new String[]{"userIndex", "PlanIndex", "ServiceIndex", "ServiceOptionIndex", "State", "EndDate", "companyId"}, false);
         _finderPathFetchByAutrenewdServiceTransaction = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchByAutrenewdServiceTransaction",
-                new String[]{Long.class.getName(), Long.class.getName(), Integer.class.getName(), Integer.class.getName(), Integer.class.getName()},
-                new String[]{"userIndex", "PlanIndex", "ServiceIndex", "ServiceOptionIndex", "State"}, true);
+                new String[]{Long.class.getName(), Long.class.getName(), Integer.class.getName(), Integer.class.getName(), Integer.class.getName(),
+                        Long.class.getName()},
+                new String[]{"userIndex", "PlanIndex", "ServiceIndex", "ServiceOptionIndex", "State", "companyId"}, true);
         _finderPathCountByAutrenewdServiceTransaction = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
                 "countByAutrenewdServiceTransaction",
-                new String[]{Long.class.getName(), Long.class.getName(), Integer.class.getName(), Integer.class.getName(), Integer.class.getName()},
-                new String[]{"userIndex", "PlanIndex", "ServiceIndex", "ServiceOptionIndex", "State"}, false);
+                new String[]{Long.class.getName(), Long.class.getName(), Integer.class.getName(), Integer.class.getName(), Integer.class.getName(),
+                        Long.class.getName()},
+                new String[]{"userIndex", "PlanIndex", "ServiceIndex", "ServiceOptionIndex", "State", "companyId"}, false);
         _finderPathWithPaginationFindByActiveServicesTransactions = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION,
                 "findByActiveServicesTransactions",
-                new String[]{Long.class.getName(), Long.class.getName(), Integer.class.getName(), Date.class.getName(), Integer.class.getName(),
-                        Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"userIndex", "PlanIndex", "State", "EndDate"}, true);
+                new String[]{Long.class.getName(), Long.class.getName(), Integer.class.getName(), Date.class.getName(), Long.class.getName(),
+                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"userIndex", "PlanIndex", "State", "EndDate", "companyId"}, true);
         _finderPathWithPaginationCountByActiveServicesTransactions = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION,
                 "countByActiveServicesTransactions",
-                new String[]{Long.class.getName(), Long.class.getName(), Integer.class.getName(), Date.class.getName()},
-                new String[]{"userIndex", "PlanIndex", "State", "EndDate"}, false);
+                new String[]{Long.class.getName(), Long.class.getName(), Integer.class.getName(), Date.class.getName(), Long.class.getName()},
+                new String[]{"userIndex", "PlanIndex", "State", "EndDate", "companyId"}, false);
         _finderPathWithPaginationFindByExpierServicesTransactions = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION,
-                "findByExpierServicesTransactions", new String[]{Long.class.getName(), Long.class.getName(), Date.class.getName(),
-                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"userIndex", "PlanIndex", "EndDate"}, true);
+                "findByExpierServicesTransactions",
+                new String[]{Long.class.getName(), Long.class.getName(), Date.class.getName(), Long.class.getName(), Integer.class.getName(),
+                        Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"userIndex", "PlanIndex", "EndDate", "companyId"}, true);
         _finderPathWithPaginationCountByExpierServicesTransactions = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION,
-                "countByExpierServicesTransactions", new String[]{Long.class.getName(), Long.class.getName(), Date.class.getName()},
-                new String[]{"userIndex", "PlanIndex", "EndDate"}, false);
-        _finderPathWithPaginationFindByServicesTransactions = new FinderPath(
-                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByServicesTransactions", new String[]{Long.class.getName(), Long.class.getName(),
-                        Integer.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"userIndex", "PlanIndex", "State"}, true);
+                "countByExpierServicesTransactions",
+                new String[]{Long.class.getName(), Long.class.getName(), Date.class.getName(), Long.class.getName()},
+                new String[]{"userIndex", "PlanIndex", "EndDate", "companyId"}, false);
+        _finderPathWithPaginationFindByServicesTransactions = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByServicesTransactions",
+                new String[]{Long.class.getName(), Long.class.getName(), Integer.class.getName(), Long.class.getName(), Integer.class.getName(),
+                        Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"userIndex", "PlanIndex", "State", "companyId"}, true);
         _finderPathWithoutPaginationFindByServicesTransactions = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
-                "findByServicesTransactions", new String[]{Long.class.getName(), Long.class.getName(), Integer.class.getName()},
-                new String[]{"userIndex", "PlanIndex", "State"}, true);
+                "findByServicesTransactions", new String[]{Long.class.getName(), Long.class.getName(), Integer.class.getName(), Long.class.getName()},
+                new String[]{"userIndex", "PlanIndex", "State", "companyId"}, true);
         _finderPathCountByServicesTransactions = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByServicesTransactions",
-                new String[]{Long.class.getName(), Long.class.getName(), Integer.class.getName()}, new String[]{"userIndex", "PlanIndex", "State"},
-                false);
+                new String[]{Long.class.getName(), Long.class.getName(), Integer.class.getName(), Long.class.getName()},
+                new String[]{"userIndex", "PlanIndex", "State", "companyId"}, false);
         _finderPathWithPaginationFindByServicesTransactionsStateNotEqual = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION,
-                "findByServicesTransactionsStateNotEqual", new String[]{Long.class.getName(), Long.class.getName(), Integer.class.getName(),
-                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"userIndex", "PlanIndex", "State"}, true);
+                "findByServicesTransactionsStateNotEqual",
+                new String[]{Long.class.getName(), Long.class.getName(), Integer.class.getName(), Long.class.getName(), Integer.class.getName(),
+                        Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"userIndex", "PlanIndex", "State", "companyId"}, true);
         _finderPathWithPaginationCountByServicesTransactionsStateNotEqual = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION,
-                "countByServicesTransactionsStateNotEqual", new String[]{Long.class.getName(), Long.class.getName(), Integer.class.getName()},
-                new String[]{"userIndex", "PlanIndex", "State"}, false);
+                "countByServicesTransactionsStateNotEqual",
+                new String[]{Long.class.getName(), Long.class.getName(), Integer.class.getName(), Long.class.getName()},
+                new String[]{"userIndex", "PlanIndex", "State", "companyId"}, false);
         _finderPathWithPaginationFindByServiceIndexAndUserIndexAndState = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION,
                 "findByServiceIndexAndUserIndexAndState",
-                new String[]{Long.class.getName(), Integer.class.getName(), Long.class.getName(), Integer.class.getName(), Integer.class.getName(),
-                        Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"userIndex", "ServiceIndex", "PlanIndex", "State"}, true);
+                new String[]{Long.class.getName(), Integer.class.getName(), Long.class.getName(), Integer.class.getName(), Long.class.getName(),
+                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"userIndex", "ServiceIndex", "PlanIndex", "State", "companyId"}, true);
         _finderPathWithPaginationCountByServiceIndexAndUserIndexAndState = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION,
                 "countByServiceIndexAndUserIndexAndState",
-                new String[]{Long.class.getName(), Integer.class.getName(), Long.class.getName(), Integer.class.getName()},
-                new String[]{"userIndex", "ServiceIndex", "PlanIndex", "State"}, false);
+                new String[]{Long.class.getName(), Integer.class.getName(), Long.class.getName(), Integer.class.getName(), Long.class.getName()},
+                new String[]{"userIndex", "ServiceIndex", "PlanIndex", "State", "companyId"}, false);
         _finderPathWithPaginationFindByServiceAndServiceOption = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION,
-                "findByServiceAndServiceOption", new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(),
-                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"userIndex", "ServiceIndex", "ServiceOptionIndex"}, true);
+                "findByServiceAndServiceOption",
+                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), Long.class.getName(), Integer.class.getName(),
+                        Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"userIndex", "ServiceIndex", "ServiceOptionIndex", "companyId"}, true);
         _finderPathWithoutPaginationFindByServiceAndServiceOption = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
-                "findByServiceAndServiceOption", new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName()},
-                new String[]{"userIndex", "ServiceIndex", "ServiceOptionIndex"}, true);
+                "findByServiceAndServiceOption",
+                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), Long.class.getName()},
+                new String[]{"userIndex", "ServiceIndex", "ServiceOptionIndex", "companyId"}, true);
         _finderPathCountByServiceAndServiceOption = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByServiceAndServiceOption",
-                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName()},
-                new String[]{"userIndex", "ServiceIndex", "ServiceOptionIndex"}, false);
-        _finderPathWithPaginationFindByServiceTransactionFromServiceIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION,
-                "findByServiceTransactionFromServiceIndex",
-                new String[]{Integer.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"ServiceIndex"}, true);
+                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), Long.class.getName()},
+                new String[]{"userIndex", "ServiceIndex", "ServiceOptionIndex", "companyId"}, false);
+        _finderPathWithPaginationFindByServiceTransactionFromServiceIndex = new FinderPath(
+                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByServiceTransactionFromServiceIndex", new String[]{Integer.class.getName(),
+                        Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"ServiceIndex", "companyId"}, true);
         _finderPathWithoutPaginationFindByServiceTransactionFromServiceIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
-                "findByServiceTransactionFromServiceIndex", new String[]{Integer.class.getName()}, new String[]{"ServiceIndex"}, true);
+                "findByServiceTransactionFromServiceIndex", new String[]{Integer.class.getName(), Long.class.getName()},
+                new String[]{"ServiceIndex", "companyId"}, true);
         _finderPathCountByServiceTransactionFromServiceIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
-                "countByServiceTransactionFromServiceIndex", new String[]{Integer.class.getName()}, new String[]{"ServiceIndex"}, false);
+                "countByServiceTransactionFromServiceIndex", new String[]{Integer.class.getName(), Long.class.getName()},
+                new String[]{"ServiceIndex", "companyId"}, false);
         _finderPathWithPaginationFindByServiceTransactionFromServiceOptionIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION,
-                "findByServiceTransactionFromServiceOptionIndex", new String[]{Integer.class.getName(), Integer.class.getName(),
+                "findByServiceTransactionFromServiceOptionIndex", new String[]{Integer.class.getName(), Integer.class.getName(), Long.class.getName(),
                         Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"ServiceIndex", "ServiceOptionIndex"}, true);
+                new String[]{"ServiceIndex", "ServiceOptionIndex", "companyId"}, true);
         _finderPathWithoutPaginationFindByServiceTransactionFromServiceOptionIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
-                "findByServiceTransactionFromServiceOptionIndex", new String[]{Integer.class.getName(), Integer.class.getName()},
-                new String[]{"ServiceIndex", "ServiceOptionIndex"}, true);
+                "findByServiceTransactionFromServiceOptionIndex",
+                new String[]{Integer.class.getName(), Integer.class.getName(), Long.class.getName()},
+                new String[]{"ServiceIndex", "ServiceOptionIndex", "companyId"}, true);
         _finderPathCountByServiceTransactionFromServiceOptionIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
-                "countByServiceTransactionFromServiceOptionIndex", new String[]{Integer.class.getName(), Integer.class.getName()},
-                new String[]{"ServiceIndex", "ServiceOptionIndex"}, false);
-        _finderPathWithPaginationFindByByServiceOptionIndex = new FinderPath(
-                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByByServiceOptionIndex", new String[]{Long.class.getName(), Integer.class.getName(),
-                        Integer.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"userIndex", "ServiceOptionIndex", "State"}, true);
+                "countByServiceTransactionFromServiceOptionIndex",
+                new String[]{Integer.class.getName(), Integer.class.getName(), Long.class.getName()},
+                new String[]{"ServiceIndex", "ServiceOptionIndex", "companyId"}, false);
+        _finderPathWithPaginationFindByByServiceOptionIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByByServiceOptionIndex",
+                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), Long.class.getName(), Integer.class.getName(),
+                        Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"userIndex", "ServiceOptionIndex", "State", "companyId"}, true);
         _finderPathWithPaginationCountByByServiceOptionIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "countByByServiceOptionIndex",
-                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName()},
-                new String[]{"userIndex", "ServiceOptionIndex", "State"}, false);
+                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), Long.class.getName()},
+                new String[]{"userIndex", "ServiceOptionIndex", "State", "companyId"}, false);
         _finderPathFetchBySubscriberIndexAndServiceIndex = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchBySubscriberIndexAndServiceIndex",
-                new String[]{Long.class.getName(), Integer.class.getName()}, new String[]{"userIndex", "ServiceIndex"}, true);
+                new String[]{Long.class.getName(), Integer.class.getName(), Long.class.getName()},
+                new String[]{"userIndex", "ServiceIndex", "companyId"}, true);
         _finderPathCountBySubscriberIndexAndServiceIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
-                "countBySubscriberIndexAndServiceIndex", new String[]{Long.class.getName(), Integer.class.getName()},
-                new String[]{"userIndex", "ServiceIndex"}, false);
-        _finderPathWithPaginationFindBySubscriberIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findBySubscriberIndex",
-                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"userIndex"}, true);
+                "countBySubscriberIndexAndServiceIndex", new String[]{Long.class.getName(), Integer.class.getName(), Long.class.getName()},
+                new String[]{"userIndex", "ServiceIndex", "companyId"}, false);
+        _finderPathWithPaginationFindBySubscriberIndex = new FinderPath(
+                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findBySubscriberIndex", new String[]{Long.class.getName(), Long.class.getName(),
+                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"userIndex", "companyId"}, true);
         _finderPathWithoutPaginationFindBySubscriberIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findBySubscriberIndex",
-                new String[]{Long.class.getName()}, new String[]{"userIndex"}, true);
+                new String[]{Long.class.getName(), Long.class.getName()}, new String[]{"userIndex", "companyId"}, true);
         _finderPathCountBySubscriberIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countBySubscriberIndex",
-                new String[]{Long.class.getName()}, new String[]{"userIndex"}, false);
-        _finderPathWithPaginationFindBySubscriptionIdentifierIndex = new FinderPath(
-                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findBySubscriptionIdentifierIndex", new String[]{Long.class.getName(),
-                        Integer.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"subscriptionIdentifierIndex", "State"}, true);
+                new String[]{Long.class.getName(), Long.class.getName()}, new String[]{"userIndex", "companyId"}, false);
+        _finderPathWithPaginationFindBySubscriptionIdentifierIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION,
+                "findBySubscriptionIdentifierIndex", new String[]{Long.class.getName(), Integer.class.getName(), Long.class.getName(),
+                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"subscriptionIdentifierIndex", "State", "companyId"}, true);
         _finderPathWithPaginationCountBySubscriptionIdentifierIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION,
-                "countBySubscriptionIdentifierIndex", new String[]{Long.class.getName(), Integer.class.getName()},
-                new String[]{"subscriptionIdentifierIndex", "State"}, false);
-        _finderPathWithPaginationFindBySubscriptionIdentifierIndexAndState = new FinderPath(
-                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findBySubscriptionIdentifierIndexAndState", new String[]{Long.class.getName(),
-                        Integer.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"subscriptionIdentifierIndex", "State"}, true);
+                "countBySubscriptionIdentifierIndex", new String[]{Long.class.getName(), Integer.class.getName(), Long.class.getName()},
+                new String[]{"subscriptionIdentifierIndex", "State", "companyId"}, false);
+        _finderPathWithPaginationFindBySubscriptionIdentifierIndexAndState = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION,
+                "findBySubscriptionIdentifierIndexAndState", new String[]{Long.class.getName(), Integer.class.getName(), Long.class.getName(),
+                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"subscriptionIdentifierIndex", "State", "companyId"}, true);
         _finderPathWithoutPaginationFindBySubscriptionIdentifierIndexAndState = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
-                "findBySubscriptionIdentifierIndexAndState", new String[]{Long.class.getName(), Integer.class.getName()},
-                new String[]{"subscriptionIdentifierIndex", "State"}, true);
+                "findBySubscriptionIdentifierIndexAndState", new String[]{Long.class.getName(), Integer.class.getName(), Long.class.getName()},
+                new String[]{"subscriptionIdentifierIndex", "State", "companyId"}, true);
         _finderPathCountBySubscriptionIdentifierIndexAndState = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
-                "countBySubscriptionIdentifierIndexAndState", new String[]{Long.class.getName(), Integer.class.getName()},
-                new String[]{"subscriptionIdentifierIndex", "State"}, false);
+                "countBySubscriptionIdentifierIndexAndState", new String[]{Long.class.getName(), Integer.class.getName(), Long.class.getName()},
+                new String[]{"subscriptionIdentifierIndex", "State", "companyId"}, false);
+        _finderPathWithPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"companyId"}, true);
+        _finderPathWithoutPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, true);
+        _finderPathCountByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, false);
     }
 
 

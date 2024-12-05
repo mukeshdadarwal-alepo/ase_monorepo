@@ -28,6 +28,7 @@ public class SubscriptionIdentifierTable extends BaseTable<SubscriptionIdentifie
 {
 
     public static final SubscriptionIdentifierTable INSTANCE = new SubscriptionIdentifierTable();
+    public final Column<SubscriptionIdentifierTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<SubscriptionIdentifierTable, Long> subscriptionIdentifierIndex = createColumn("subscriptionIdentifierIndex", Long.class,
             Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<SubscriptionIdentifierTable, Long> subscriberIndex = createColumn("subscriberIndex", Long.class, Types.BIGINT,

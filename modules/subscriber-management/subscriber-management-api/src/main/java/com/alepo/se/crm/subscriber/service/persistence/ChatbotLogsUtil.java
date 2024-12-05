@@ -138,19 +138,21 @@ public class ChatbotLogsUtil
 
 
     /**
-     * Returns all the chatbot logses where subscriberId = &#63;.
+     * Returns all the chatbot logses where subscriberId = &#63; and companyId = &#63;.
      *
      * @param subscriberId the subscriber ID
+     * @param companyId the company ID
      * @return the matching chatbot logses
      */
-    public static List<ChatbotLogs> findBySubscriberId(String subscriberId)
+    public static List<ChatbotLogs> findBySubscriberId(String subscriberId, long companyId)
     {
-        return getPersistence().findBySubscriberId(subscriberId);
+        return getPersistence().findBySubscriberId(subscriberId, companyId);
     }
 
 
     /**
-     * Returns a range of all the chatbot logses where subscriberId = &#63;.
+     * Returns a range of all the chatbot logses where subscriberId = &#63; and companyId
+     * = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -164,18 +166,20 @@ public class ChatbotLogsUtil
      * </p>
      *
      * @param subscriberId the subscriber ID
+     * @param companyId the company ID
      * @param start the lower bound of the range of chatbot logses
      * @param end the upper bound of the range of chatbot logses (not inclusive)
      * @return the range of matching chatbot logses
      */
-    public static List<ChatbotLogs> findBySubscriberId(String subscriberId, int start, int end)
+    public static List<ChatbotLogs> findBySubscriberId(String subscriberId, long companyId, int start, int end)
     {
-        return getPersistence().findBySubscriberId(subscriberId, start, end);
+        return getPersistence().findBySubscriberId(subscriberId, companyId, start, end);
     }
 
 
     /**
-     * Returns an ordered range of all the chatbot logses where subscriberId = &#63;.
+     * Returns an ordered range of all the chatbot logses where subscriberId = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -189,20 +193,23 @@ public class ChatbotLogsUtil
      * </p>
      *
      * @param subscriberId the subscriber ID
+     * @param companyId the company ID
      * @param start the lower bound of the range of chatbot logses
      * @param end the upper bound of the range of chatbot logses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching chatbot logses
      */
-    public static List<ChatbotLogs> findBySubscriberId(String subscriberId, int start, int end, OrderByComparator<ChatbotLogs> orderByComparator)
+    public static List<ChatbotLogs> findBySubscriberId(String subscriberId, long companyId, int start, int end,
+            OrderByComparator<ChatbotLogs> orderByComparator)
     {
-        return getPersistence().findBySubscriberId(subscriberId, start, end, orderByComparator);
+        return getPersistence().findBySubscriberId(subscriberId, companyId, start, end, orderByComparator);
     }
 
 
     /**
-     * Returns an ordered range of all the chatbot logses where subscriberId = &#63;.
+     * Returns an ordered range of all the chatbot logses where subscriberId = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -216,6 +223,7 @@ public class ChatbotLogsUtil
      * </p>
      *
      * @param subscriberId the subscriber ID
+     * @param companyId the company ID
      * @param start the lower bound of the range of chatbot logses
      * @param end the upper bound of the range of chatbot logses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -223,131 +231,146 @@ public class ChatbotLogsUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching chatbot logses
      */
-    public static List<ChatbotLogs> findBySubscriberId(String subscriberId, int start, int end, OrderByComparator<ChatbotLogs> orderByComparator,
-            boolean useFinderCache)
+    public static List<ChatbotLogs> findBySubscriberId(String subscriberId, long companyId, int start, int end,
+            OrderByComparator<ChatbotLogs> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findBySubscriberId(subscriberId, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findBySubscriberId(subscriberId, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
-     * Returns the first chatbot logs in the ordered set where subscriberId = &#63;.
+     * Returns the first chatbot logs in the ordered set where subscriberId = &#63; and
+     * companyId = &#63;.
      *
      * @param subscriberId the subscriber ID
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching chatbot logs
      * @throws NoSuchChatbotLogsException if a matching chatbot logs could not be found
      */
-    public static ChatbotLogs findBySubscriberId_First(String subscriberId, OrderByComparator<ChatbotLogs> orderByComparator)
+    public static ChatbotLogs findBySubscriberId_First(String subscriberId, long companyId, OrderByComparator<ChatbotLogs> orderByComparator)
             throws com.alepo.se.crm.subscriber.exception.NoSuchChatbotLogsException
     {
-        return getPersistence().findBySubscriberId_First(subscriberId, orderByComparator);
+        return getPersistence().findBySubscriberId_First(subscriberId, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the first chatbot logs in the ordered set where subscriberId = &#63;.
+     * Returns the first chatbot logs in the ordered set where subscriberId = &#63; and
+     * companyId = &#63;.
      *
      * @param subscriberId the subscriber ID
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching chatbot logs, or <code>null</code> if a matching chatbot
      *         logs could not be found
      */
-    public static ChatbotLogs fetchBySubscriberId_First(String subscriberId, OrderByComparator<ChatbotLogs> orderByComparator)
+    public static ChatbotLogs fetchBySubscriberId_First(String subscriberId, long companyId, OrderByComparator<ChatbotLogs> orderByComparator)
     {
-        return getPersistence().fetchBySubscriberId_First(subscriberId, orderByComparator);
+        return getPersistence().fetchBySubscriberId_First(subscriberId, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last chatbot logs in the ordered set where subscriberId = &#63;.
+     * Returns the last chatbot logs in the ordered set where subscriberId = &#63; and
+     * companyId = &#63;.
      *
      * @param subscriberId the subscriber ID
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching chatbot logs
      * @throws NoSuchChatbotLogsException if a matching chatbot logs could not be found
      */
-    public static ChatbotLogs findBySubscriberId_Last(String subscriberId, OrderByComparator<ChatbotLogs> orderByComparator)
+    public static ChatbotLogs findBySubscriberId_Last(String subscriberId, long companyId, OrderByComparator<ChatbotLogs> orderByComparator)
             throws com.alepo.se.crm.subscriber.exception.NoSuchChatbotLogsException
     {
-        return getPersistence().findBySubscriberId_Last(subscriberId, orderByComparator);
+        return getPersistence().findBySubscriberId_Last(subscriberId, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last chatbot logs in the ordered set where subscriberId = &#63;.
+     * Returns the last chatbot logs in the ordered set where subscriberId = &#63; and
+     * companyId = &#63;.
      *
      * @param subscriberId the subscriber ID
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching chatbot logs, or <code>null</code> if a matching chatbot
      *         logs could not be found
      */
-    public static ChatbotLogs fetchBySubscriberId_Last(String subscriberId, OrderByComparator<ChatbotLogs> orderByComparator)
+    public static ChatbotLogs fetchBySubscriberId_Last(String subscriberId, long companyId, OrderByComparator<ChatbotLogs> orderByComparator)
     {
-        return getPersistence().fetchBySubscriberId_Last(subscriberId, orderByComparator);
+        return getPersistence().fetchBySubscriberId_Last(subscriberId, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the chatbot logses before and after the current chatbot logs in the ordered
-     * set where subscriberId = &#63;.
+     * set where subscriberId = &#63; and companyId = &#63;.
      *
      * @param chatbotLogIndex the primary key of the current chatbot logs
      * @param subscriberId the subscriber ID
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next chatbot logs
      * @throws NoSuchChatbotLogsException if a chatbot logs with the primary key could not
      *             be found
      */
-    public static ChatbotLogs[] findBySubscriberId_PrevAndNext(long chatbotLogIndex, String subscriberId,
+    public static ChatbotLogs[] findBySubscriberId_PrevAndNext(long chatbotLogIndex, String subscriberId, long companyId,
             OrderByComparator<ChatbotLogs> orderByComparator) throws com.alepo.se.crm.subscriber.exception.NoSuchChatbotLogsException
     {
-        return getPersistence().findBySubscriberId_PrevAndNext(chatbotLogIndex, subscriberId, orderByComparator);
+        return getPersistence().findBySubscriberId_PrevAndNext(chatbotLogIndex, subscriberId, companyId, orderByComparator);
     }
 
 
     /**
-     * Removes all the chatbot logses where subscriberId = &#63; from the database.
+     * Removes all the chatbot logses where subscriberId = &#63; and companyId = &#63;
+     * from the database.
      *
      * @param subscriberId the subscriber ID
+     * @param companyId the company ID
      */
-    public static void removeBySubscriberId(String subscriberId)
+    public static void removeBySubscriberId(String subscriberId, long companyId)
     {
-        getPersistence().removeBySubscriberId(subscriberId);
+        getPersistence().removeBySubscriberId(subscriberId, companyId);
     }
 
 
     /**
-     * Returns the number of chatbot logses where subscriberId = &#63;.
+     * Returns the number of chatbot logses where subscriberId = &#63; and companyId =
+     * &#63;.
      *
      * @param subscriberId the subscriber ID
+     * @param companyId the company ID
      * @return the number of matching chatbot logses
      */
-    public static int countBySubscriberId(String subscriberId)
+    public static int countBySubscriberId(String subscriberId, long companyId)
     {
-        return getPersistence().countBySubscriberId(subscriberId);
+        return getPersistence().countBySubscriberId(subscriberId, companyId);
     }
 
 
     /**
-     * Returns all the chatbot logses where subscriberIndex = &#63;.
+     * Returns all the chatbot logses where subscriberIndex = &#63; and companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @return the matching chatbot logses
      */
-    public static List<ChatbotLogs> findBySubscriberIndex(long subscriberIndex)
+    public static List<ChatbotLogs> findBySubscriberIndex(long subscriberIndex, long companyId)
     {
-        return getPersistence().findBySubscriberIndex(subscriberIndex);
+        return getPersistence().findBySubscriberIndex(subscriberIndex, companyId);
     }
 
 
     /**
-     * Returns a range of all the chatbot logses where subscriberIndex = &#63;.
+     * Returns a range of all the chatbot logses where subscriberIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -361,18 +384,20 @@ public class ChatbotLogsUtil
      * </p>
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param start the lower bound of the range of chatbot logses
      * @param end the upper bound of the range of chatbot logses (not inclusive)
      * @return the range of matching chatbot logses
      */
-    public static List<ChatbotLogs> findBySubscriberIndex(long subscriberIndex, int start, int end)
+    public static List<ChatbotLogs> findBySubscriberIndex(long subscriberIndex, long companyId, int start, int end)
     {
-        return getPersistence().findBySubscriberIndex(subscriberIndex, start, end);
+        return getPersistence().findBySubscriberIndex(subscriberIndex, companyId, start, end);
     }
 
 
     /**
-     * Returns an ordered range of all the chatbot logses where subscriberIndex = &#63;.
+     * Returns an ordered range of all the chatbot logses where subscriberIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -386,20 +411,23 @@ public class ChatbotLogsUtil
      * </p>
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param start the lower bound of the range of chatbot logses
      * @param end the upper bound of the range of chatbot logses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching chatbot logses
      */
-    public static List<ChatbotLogs> findBySubscriberIndex(long subscriberIndex, int start, int end, OrderByComparator<ChatbotLogs> orderByComparator)
+    public static List<ChatbotLogs> findBySubscriberIndex(long subscriberIndex, long companyId, int start, int end,
+            OrderByComparator<ChatbotLogs> orderByComparator)
     {
-        return getPersistence().findBySubscriberIndex(subscriberIndex, start, end, orderByComparator);
+        return getPersistence().findBySubscriberIndex(subscriberIndex, companyId, start, end, orderByComparator);
     }
 
 
     /**
-     * Returns an ordered range of all the chatbot logses where subscriberIndex = &#63;.
+     * Returns an ordered range of all the chatbot logses where subscriberIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -413,6 +441,7 @@ public class ChatbotLogsUtil
      * </p>
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param start the lower bound of the range of chatbot logses
      * @param end the upper bound of the range of chatbot logses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -420,114 +449,324 @@ public class ChatbotLogsUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching chatbot logses
      */
-    public static List<ChatbotLogs> findBySubscriberIndex(long subscriberIndex, int start, int end, OrderByComparator<ChatbotLogs> orderByComparator,
-            boolean useFinderCache)
+    public static List<ChatbotLogs> findBySubscriberIndex(long subscriberIndex, long companyId, int start, int end,
+            OrderByComparator<ChatbotLogs> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findBySubscriberIndex(subscriberIndex, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findBySubscriberIndex(subscriberIndex, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
-     * Returns the first chatbot logs in the ordered set where subscriberIndex = &#63;.
+     * Returns the first chatbot logs in the ordered set where subscriberIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching chatbot logs
      * @throws NoSuchChatbotLogsException if a matching chatbot logs could not be found
      */
-    public static ChatbotLogs findBySubscriberIndex_First(long subscriberIndex, OrderByComparator<ChatbotLogs> orderByComparator)
+    public static ChatbotLogs findBySubscriberIndex_First(long subscriberIndex, long companyId, OrderByComparator<ChatbotLogs> orderByComparator)
             throws com.alepo.se.crm.subscriber.exception.NoSuchChatbotLogsException
     {
-        return getPersistence().findBySubscriberIndex_First(subscriberIndex, orderByComparator);
+        return getPersistence().findBySubscriberIndex_First(subscriberIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the first chatbot logs in the ordered set where subscriberIndex = &#63;.
+     * Returns the first chatbot logs in the ordered set where subscriberIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching chatbot logs, or <code>null</code> if a matching chatbot
      *         logs could not be found
      */
-    public static ChatbotLogs fetchBySubscriberIndex_First(long subscriberIndex, OrderByComparator<ChatbotLogs> orderByComparator)
+    public static ChatbotLogs fetchBySubscriberIndex_First(long subscriberIndex, long companyId, OrderByComparator<ChatbotLogs> orderByComparator)
     {
-        return getPersistence().fetchBySubscriberIndex_First(subscriberIndex, orderByComparator);
+        return getPersistence().fetchBySubscriberIndex_First(subscriberIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last chatbot logs in the ordered set where subscriberIndex = &#63;.
+     * Returns the last chatbot logs in the ordered set where subscriberIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching chatbot logs
      * @throws NoSuchChatbotLogsException if a matching chatbot logs could not be found
      */
-    public static ChatbotLogs findBySubscriberIndex_Last(long subscriberIndex, OrderByComparator<ChatbotLogs> orderByComparator)
+    public static ChatbotLogs findBySubscriberIndex_Last(long subscriberIndex, long companyId, OrderByComparator<ChatbotLogs> orderByComparator)
             throws com.alepo.se.crm.subscriber.exception.NoSuchChatbotLogsException
     {
-        return getPersistence().findBySubscriberIndex_Last(subscriberIndex, orderByComparator);
+        return getPersistence().findBySubscriberIndex_Last(subscriberIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last chatbot logs in the ordered set where subscriberIndex = &#63;.
+     * Returns the last chatbot logs in the ordered set where subscriberIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching chatbot logs, or <code>null</code> if a matching chatbot
      *         logs could not be found
      */
-    public static ChatbotLogs fetchBySubscriberIndex_Last(long subscriberIndex, OrderByComparator<ChatbotLogs> orderByComparator)
+    public static ChatbotLogs fetchBySubscriberIndex_Last(long subscriberIndex, long companyId, OrderByComparator<ChatbotLogs> orderByComparator)
     {
-        return getPersistence().fetchBySubscriberIndex_Last(subscriberIndex, orderByComparator);
+        return getPersistence().fetchBySubscriberIndex_Last(subscriberIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the chatbot logses before and after the current chatbot logs in the ordered
-     * set where subscriberIndex = &#63;.
+     * set where subscriberIndex = &#63; and companyId = &#63;.
      *
      * @param chatbotLogIndex the primary key of the current chatbot logs
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next chatbot logs
      * @throws NoSuchChatbotLogsException if a chatbot logs with the primary key could not
      *             be found
      */
-    public static ChatbotLogs[] findBySubscriberIndex_PrevAndNext(long chatbotLogIndex, long subscriberIndex,
+    public static ChatbotLogs[] findBySubscriberIndex_PrevAndNext(long chatbotLogIndex, long subscriberIndex, long companyId,
             OrderByComparator<ChatbotLogs> orderByComparator) throws com.alepo.se.crm.subscriber.exception.NoSuchChatbotLogsException
     {
-        return getPersistence().findBySubscriberIndex_PrevAndNext(chatbotLogIndex, subscriberIndex, orderByComparator);
+        return getPersistence().findBySubscriberIndex_PrevAndNext(chatbotLogIndex, subscriberIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Removes all the chatbot logses where subscriberIndex = &#63; from the database.
+     * Removes all the chatbot logses where subscriberIndex = &#63; and companyId = &#63;
+     * from the database.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      */
-    public static void removeBySubscriberIndex(long subscriberIndex)
+    public static void removeBySubscriberIndex(long subscriberIndex, long companyId)
     {
-        getPersistence().removeBySubscriberIndex(subscriberIndex);
+        getPersistence().removeBySubscriberIndex(subscriberIndex, companyId);
     }
 
 
     /**
-     * Returns the number of chatbot logses where subscriberIndex = &#63;.
+     * Returns the number of chatbot logses where subscriberIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @return the number of matching chatbot logses
      */
-    public static int countBySubscriberIndex(long subscriberIndex)
+    public static int countBySubscriberIndex(long subscriberIndex, long companyId)
     {
-        return getPersistence().countBySubscriberIndex(subscriberIndex);
+        return getPersistence().countBySubscriberIndex(subscriberIndex, companyId);
+    }
+
+
+    /**
+     * Returns all the chatbot logses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching chatbot logses
+     */
+    public static List<ChatbotLogs> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the chatbot logses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ChatbotLogsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of chatbot logses
+     * @param end the upper bound of the range of chatbot logses (not inclusive)
+     * @return the range of matching chatbot logses
+     */
+    public static List<ChatbotLogs> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the chatbot logses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ChatbotLogsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of chatbot logses
+     * @param end the upper bound of the range of chatbot logses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching chatbot logses
+     */
+    public static List<ChatbotLogs> findByCompanyId(long companyId, int start, int end, OrderByComparator<ChatbotLogs> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the chatbot logses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ChatbotLogsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of chatbot logses
+     * @param end the upper bound of the range of chatbot logses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching chatbot logses
+     */
+    public static List<ChatbotLogs> findByCompanyId(long companyId, int start, int end, OrderByComparator<ChatbotLogs> orderByComparator,
+            boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first chatbot logs in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching chatbot logs
+     * @throws NoSuchChatbotLogsException if a matching chatbot logs could not be found
+     */
+    public static ChatbotLogs findByCompanyId_First(long companyId, OrderByComparator<ChatbotLogs> orderByComparator)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchChatbotLogsException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first chatbot logs in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching chatbot logs, or <code>null</code> if a matching chatbot
+     *         logs could not be found
+     */
+    public static ChatbotLogs fetchByCompanyId_First(long companyId, OrderByComparator<ChatbotLogs> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last chatbot logs in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching chatbot logs
+     * @throws NoSuchChatbotLogsException if a matching chatbot logs could not be found
+     */
+    public static ChatbotLogs findByCompanyId_Last(long companyId, OrderByComparator<ChatbotLogs> orderByComparator)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchChatbotLogsException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last chatbot logs in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching chatbot logs, or <code>null</code> if a matching chatbot
+     *         logs could not be found
+     */
+    public static ChatbotLogs fetchByCompanyId_Last(long companyId, OrderByComparator<ChatbotLogs> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the chatbot logses before and after the current chatbot logs in the ordered
+     * set where companyId = &#63;.
+     *
+     * @param chatbotLogIndex the primary key of the current chatbot logs
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next chatbot logs
+     * @throws NoSuchChatbotLogsException if a chatbot logs with the primary key could not
+     *             be found
+     */
+    public static ChatbotLogs[] findByCompanyId_PrevAndNext(long chatbotLogIndex, long companyId, OrderByComparator<ChatbotLogs> orderByComparator)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchChatbotLogsException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(chatbotLogIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the chatbot logses where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of chatbot logses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching chatbot logses
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
     }
 
 

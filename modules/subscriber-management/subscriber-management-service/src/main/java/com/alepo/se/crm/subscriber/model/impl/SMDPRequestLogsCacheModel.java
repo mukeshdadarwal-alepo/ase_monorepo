@@ -64,8 +64,10 @@ public class SMDPRequestLogsCacheModel implements CacheModel<SMDPRequestLogs>, E
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(23);
-        sb.append("{smdpRequestLogIndex=");
+        StringBundler sb = new StringBundler(25);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", smdpRequestLogIndex=");
         sb.append(smdpRequestLogIndex);
         sb.append(", subscriberId=");
         sb.append(subscriberId);
@@ -96,6 +98,7 @@ public class SMDPRequestLogsCacheModel implements CacheModel<SMDPRequestLogs>, E
     public SMDPRequestLogs toEntityModel()
     {
         SMDPRequestLogsImpl smdpRequestLogsImpl = new SMDPRequestLogsImpl();
+        smdpRequestLogsImpl.setCompanyId(companyId);
         smdpRequestLogsImpl.setSmdpRequestLogIndex(smdpRequestLogIndex);
         if (subscriberId == null)
         {
@@ -164,6 +167,7 @@ public class SMDPRequestLogsCacheModel implements CacheModel<SMDPRequestLogs>, E
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         smdpRequestLogIndex = objectInput.readLong();
         subscriberId = objectInput.readUTF();
         subscriberIndex = objectInput.readLong();
@@ -181,6 +185,7 @@ public class SMDPRequestLogsCacheModel implements CacheModel<SMDPRequestLogs>, E
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(smdpRequestLogIndex);
         if (subscriberId == null)
         {
@@ -236,6 +241,7 @@ public class SMDPRequestLogsCacheModel implements CacheModel<SMDPRequestLogs>, E
         objectOutput.writeInt(retryCount);
     }
 
+    public long companyId;
     public long smdpRequestLogIndex;
     public String subscriberId;
     public long subscriberIndex;

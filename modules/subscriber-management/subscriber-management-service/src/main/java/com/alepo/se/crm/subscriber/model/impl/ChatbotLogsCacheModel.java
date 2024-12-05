@@ -64,8 +64,10 @@ public class ChatbotLogsCacheModel implements CacheModel<ChatbotLogs>, Externali
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(15);
-        sb.append("{chatbotLogIndex=");
+        StringBundler sb = new StringBundler(17);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", chatbotLogIndex=");
         sb.append(chatbotLogIndex);
         sb.append(", subscriberId=");
         sb.append(subscriberId);
@@ -88,6 +90,7 @@ public class ChatbotLogsCacheModel implements CacheModel<ChatbotLogs>, Externali
     public ChatbotLogs toEntityModel()
     {
         ChatbotLogsImpl chatbotLogsImpl = new ChatbotLogsImpl();
+        chatbotLogsImpl.setCompanyId(companyId);
         chatbotLogsImpl.setChatbotLogIndex(chatbotLogIndex);
         if (subscriberId == null)
         {
@@ -131,6 +134,7 @@ public class ChatbotLogsCacheModel implements CacheModel<ChatbotLogs>, Externali
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         chatbotLogIndex = objectInput.readLong();
         subscriberId = objectInput.readUTF();
         subscriberIndex = objectInput.readLong();
@@ -144,6 +148,7 @@ public class ChatbotLogsCacheModel implements CacheModel<ChatbotLogs>, Externali
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(chatbotLogIndex);
         if (subscriberId == null)
         {
@@ -174,6 +179,7 @@ public class ChatbotLogsCacheModel implements CacheModel<ChatbotLogs>, Externali
         objectOutput.writeInt(status);
     }
 
+    public long companyId;
     public long chatbotLogIndex;
     public String subscriberId;
     public long subscriberIndex;

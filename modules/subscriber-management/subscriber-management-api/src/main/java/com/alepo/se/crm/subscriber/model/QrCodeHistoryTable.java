@@ -30,6 +30,7 @@ public class QrCodeHistoryTable extends BaseTable<QrCodeHistoryTable>
 {
 
     public static final QrCodeHistoryTable INSTANCE = new QrCodeHistoryTable();
+    public final Column<QrCodeHistoryTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<QrCodeHistoryTable, Long> qrCodeHistoryIndex = createColumn("QrCodeHistoryIndex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<QrCodeHistoryTable, Date> historyDate = createColumn("HistoryDate", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);

@@ -64,8 +64,10 @@ public class UserDocumentsCacheModel implements CacheModel<UserDocuments>, Exter
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(33);
-        sb.append("{documentIndex=");
+        StringBundler sb = new StringBundler(35);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", documentIndex=");
         sb.append(documentIndex);
         sb.append(", document=");
         sb.append(document);
@@ -106,6 +108,7 @@ public class UserDocumentsCacheModel implements CacheModel<UserDocuments>, Exter
     public UserDocuments toEntityModel()
     {
         UserDocumentsImpl userDocumentsImpl = new UserDocumentsImpl();
+        userDocumentsImpl.setCompanyId(companyId);
         userDocumentsImpl.setDocumentIndex(documentIndex);
         if (document == null)
         {
@@ -200,6 +203,7 @@ public class UserDocumentsCacheModel implements CacheModel<UserDocuments>, Exter
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         documentIndex = objectInput.readLong();
         document = objectInput.readUTF();
         documentType = objectInput.readUTF();
@@ -222,6 +226,7 @@ public class UserDocumentsCacheModel implements CacheModel<UserDocuments>, Exter
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(documentIndex);
         if (document == null)
         {
@@ -296,6 +301,7 @@ public class UserDocumentsCacheModel implements CacheModel<UserDocuments>, Exter
         objectOutput.writeBoolean(isAffiliateDocument);
     }
 
+    public long companyId;
     public long documentIndex;
     public String document;
     public String documentType;

@@ -138,160 +138,180 @@ public class SubscriberHierarchyUtil
 
 
     /**
-     * Returns the subscriber hierarchy where subscriberId = &#63; or throws a
-     * <code>NoSuchSubscriberHierarchyException</code> if it could not be found.
+     * Returns the subscriber hierarchy where subscriberId = &#63; and companyId = &#63;
+     * or throws a <code>NoSuchSubscriberHierarchyException</code> if it could not be
+     * found.
      *
      * @param subscriberId the subscriber ID
+     * @param companyId the company ID
      * @return the matching subscriber hierarchy
      * @throws NoSuchSubscriberHierarchyException if a matching subscriber hierarchy could
      *             not be found
      */
-    public static SubscriberHierarchy findBySubscriberId(String subscriberId)
+    public static SubscriberHierarchy findBySubscriberId(String subscriberId, long companyId)
             throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberHierarchyException
     {
-        return getPersistence().findBySubscriberId(subscriberId);
+        return getPersistence().findBySubscriberId(subscriberId, companyId);
     }
 
 
     /**
-     * Returns the subscriber hierarchy where subscriberId = &#63; or returns
-     * <code>null</code> if it could not be found. Uses the finder cache.
+     * Returns the subscriber hierarchy where subscriberId = &#63; and companyId = &#63;
+     * or returns <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param subscriberId the subscriber ID
+     * @param companyId the company ID
      * @return the matching subscriber hierarchy, or <code>null</code> if a matching
      *         subscriber hierarchy could not be found
      */
-    public static SubscriberHierarchy fetchBySubscriberId(String subscriberId)
+    public static SubscriberHierarchy fetchBySubscriberId(String subscriberId, long companyId)
     {
-        return getPersistence().fetchBySubscriberId(subscriberId);
+        return getPersistence().fetchBySubscriberId(subscriberId, companyId);
     }
 
 
     /**
-     * Returns the subscriber hierarchy where subscriberId = &#63; or returns
-     * <code>null</code> if it could not be found, optionally using the finder cache.
+     * Returns the subscriber hierarchy where subscriberId = &#63; and companyId = &#63;
+     * or returns <code>null</code> if it could not be found, optionally using the finder
+     * cache.
      *
      * @param subscriberId the subscriber ID
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching subscriber hierarchy, or <code>null</code> if a matching
      *         subscriber hierarchy could not be found
      */
-    public static SubscriberHierarchy fetchBySubscriberId(String subscriberId, boolean useFinderCache)
+    public static SubscriberHierarchy fetchBySubscriberId(String subscriberId, long companyId, boolean useFinderCache)
     {
-        return getPersistence().fetchBySubscriberId(subscriberId, useFinderCache);
+        return getPersistence().fetchBySubscriberId(subscriberId, companyId, useFinderCache);
     }
 
 
     /**
-     * Removes the subscriber hierarchy where subscriberId = &#63; from the database.
+     * Removes the subscriber hierarchy where subscriberId = &#63; and companyId = &#63;
+     * from the database.
      *
      * @param subscriberId the subscriber ID
+     * @param companyId the company ID
      * @return the subscriber hierarchy that was removed
      */
-    public static SubscriberHierarchy removeBySubscriberId(String subscriberId)
+    public static SubscriberHierarchy removeBySubscriberId(String subscriberId, long companyId)
             throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberHierarchyException
     {
-        return getPersistence().removeBySubscriberId(subscriberId);
+        return getPersistence().removeBySubscriberId(subscriberId, companyId);
     }
 
 
     /**
-     * Returns the number of subscriber hierarchies where subscriberId = &#63;.
+     * Returns the number of subscriber hierarchies where subscriberId = &#63; and
+     * companyId = &#63;.
      *
      * @param subscriberId the subscriber ID
+     * @param companyId the company ID
      * @return the number of matching subscriber hierarchies
      */
-    public static int countBySubscriberId(String subscriberId)
+    public static int countBySubscriberId(String subscriberId, long companyId)
     {
-        return getPersistence().countBySubscriberId(subscriberId);
+        return getPersistence().countBySubscriberId(subscriberId, companyId);
     }
 
 
     /**
-     * Returns the subscriber hierarchy where subscriberIndex = &#63; or throws a
-     * <code>NoSuchSubscriberHierarchyException</code> if it could not be found.
+     * Returns the subscriber hierarchy where subscriberIndex = &#63; and companyId =
+     * &#63; or throws a <code>NoSuchSubscriberHierarchyException</code> if it could not
+     * be found.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @return the matching subscriber hierarchy
      * @throws NoSuchSubscriberHierarchyException if a matching subscriber hierarchy could
      *             not be found
      */
-    public static SubscriberHierarchy findBySubscriberIndex(long subscriberIndex)
+    public static SubscriberHierarchy findBySubscriberIndex(long subscriberIndex, long companyId)
             throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberHierarchyException
     {
-        return getPersistence().findBySubscriberIndex(subscriberIndex);
+        return getPersistence().findBySubscriberIndex(subscriberIndex, companyId);
     }
 
 
     /**
-     * Returns the subscriber hierarchy where subscriberIndex = &#63; or returns
-     * <code>null</code> if it could not be found. Uses the finder cache.
+     * Returns the subscriber hierarchy where subscriberIndex = &#63; and companyId =
+     * &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @return the matching subscriber hierarchy, or <code>null</code> if a matching
      *         subscriber hierarchy could not be found
      */
-    public static SubscriberHierarchy fetchBySubscriberIndex(long subscriberIndex)
+    public static SubscriberHierarchy fetchBySubscriberIndex(long subscriberIndex, long companyId)
     {
-        return getPersistence().fetchBySubscriberIndex(subscriberIndex);
+        return getPersistence().fetchBySubscriberIndex(subscriberIndex, companyId);
     }
 
 
     /**
-     * Returns the subscriber hierarchy where subscriberIndex = &#63; or returns
-     * <code>null</code> if it could not be found, optionally using the finder cache.
+     * Returns the subscriber hierarchy where subscriberIndex = &#63; and companyId =
+     * &#63; or returns <code>null</code> if it could not be found, optionally using the
+     * finder cache.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching subscriber hierarchy, or <code>null</code> if a matching
      *         subscriber hierarchy could not be found
      */
-    public static SubscriberHierarchy fetchBySubscriberIndex(long subscriberIndex, boolean useFinderCache)
+    public static SubscriberHierarchy fetchBySubscriberIndex(long subscriberIndex, long companyId, boolean useFinderCache)
     {
-        return getPersistence().fetchBySubscriberIndex(subscriberIndex, useFinderCache);
+        return getPersistence().fetchBySubscriberIndex(subscriberIndex, companyId, useFinderCache);
     }
 
 
     /**
-     * Removes the subscriber hierarchy where subscriberIndex = &#63; from the database.
+     * Removes the subscriber hierarchy where subscriberIndex = &#63; and companyId =
+     * &#63; from the database.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @return the subscriber hierarchy that was removed
      */
-    public static SubscriberHierarchy removeBySubscriberIndex(long subscriberIndex)
+    public static SubscriberHierarchy removeBySubscriberIndex(long subscriberIndex, long companyId)
             throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberHierarchyException
     {
-        return getPersistence().removeBySubscriberIndex(subscriberIndex);
+        return getPersistence().removeBySubscriberIndex(subscriberIndex, companyId);
     }
 
 
     /**
-     * Returns the number of subscriber hierarchies where subscriberIndex = &#63;.
+     * Returns the number of subscriber hierarchies where subscriberIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @return the number of matching subscriber hierarchies
      */
-    public static int countBySubscriberIndex(long subscriberIndex)
+    public static int countBySubscriberIndex(long subscriberIndex, long companyId)
     {
-        return getPersistence().countBySubscriberIndex(subscriberIndex);
+        return getPersistence().countBySubscriberIndex(subscriberIndex, companyId);
     }
 
 
     /**
-     * Returns all the subscriber hierarchies where parentSubscriberIndex = &#63;.
+     * Returns all the subscriber hierarchies where parentSubscriberIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param parentSubscriberIndex the parent subscriber index
+     * @param companyId the company ID
      * @return the matching subscriber hierarchies
      */
-    public static List<SubscriberHierarchy> findByParentSubscriberIndex(long parentSubscriberIndex)
+    public static List<SubscriberHierarchy> findByParentSubscriberIndex(long parentSubscriberIndex, long companyId)
     {
-        return getPersistence().findByParentSubscriberIndex(parentSubscriberIndex);
+        return getPersistence().findByParentSubscriberIndex(parentSubscriberIndex, companyId);
     }
 
 
     /**
      * Returns a range of all the subscriber hierarchies where parentSubscriberIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -305,19 +325,20 @@ public class SubscriberHierarchyUtil
      * </p>
      *
      * @param parentSubscriberIndex the parent subscriber index
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscriber hierarchies
      * @param end the upper bound of the range of subscriber hierarchies (not inclusive)
      * @return the range of matching subscriber hierarchies
      */
-    public static List<SubscriberHierarchy> findByParentSubscriberIndex(long parentSubscriberIndex, int start, int end)
+    public static List<SubscriberHierarchy> findByParentSubscriberIndex(long parentSubscriberIndex, long companyId, int start, int end)
     {
-        return getPersistence().findByParentSubscriberIndex(parentSubscriberIndex, start, end);
+        return getPersistence().findByParentSubscriberIndex(parentSubscriberIndex, companyId, start, end);
     }
 
 
     /**
      * Returns an ordered range of all the subscriber hierarchies where
-     * parentSubscriberIndex = &#63;.
+     * parentSubscriberIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -331,22 +352,23 @@ public class SubscriberHierarchyUtil
      * </p>
      *
      * @param parentSubscriberIndex the parent subscriber index
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscriber hierarchies
      * @param end the upper bound of the range of subscriber hierarchies (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching subscriber hierarchies
      */
-    public static List<SubscriberHierarchy> findByParentSubscriberIndex(long parentSubscriberIndex, int start, int end,
+    public static List<SubscriberHierarchy> findByParentSubscriberIndex(long parentSubscriberIndex, long companyId, int start, int end,
             OrderByComparator<SubscriberHierarchy> orderByComparator)
     {
-        return getPersistence().findByParentSubscriberIndex(parentSubscriberIndex, start, end, orderByComparator);
+        return getPersistence().findByParentSubscriberIndex(parentSubscriberIndex, companyId, start, end, orderByComparator);
     }
 
 
     /**
      * Returns an ordered range of all the subscriber hierarchies where
-     * parentSubscriberIndex = &#63;.
+     * parentSubscriberIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -360,6 +382,7 @@ public class SubscriberHierarchyUtil
      * </p>
      *
      * @param parentSubscriberIndex the parent subscriber index
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscriber hierarchies
      * @param end the upper bound of the range of subscriber hierarchies (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -367,123 +390,332 @@ public class SubscriberHierarchyUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching subscriber hierarchies
      */
-    public static List<SubscriberHierarchy> findByParentSubscriberIndex(long parentSubscriberIndex, int start, int end,
+    public static List<SubscriberHierarchy> findByParentSubscriberIndex(long parentSubscriberIndex, long companyId, int start, int end,
             OrderByComparator<SubscriberHierarchy> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findByParentSubscriberIndex(parentSubscriberIndex, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findByParentSubscriberIndex(parentSubscriberIndex, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
      * Returns the first subscriber hierarchy in the ordered set where
-     * parentSubscriberIndex = &#63;.
+     * parentSubscriberIndex = &#63; and companyId = &#63;.
      *
      * @param parentSubscriberIndex the parent subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching subscriber hierarchy
      * @throws NoSuchSubscriberHierarchyException if a matching subscriber hierarchy could
      *             not be found
      */
-    public static SubscriberHierarchy findByParentSubscriberIndex_First(long parentSubscriberIndex,
+    public static SubscriberHierarchy findByParentSubscriberIndex_First(long parentSubscriberIndex, long companyId,
             OrderByComparator<SubscriberHierarchy> orderByComparator) throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberHierarchyException
     {
-        return getPersistence().findByParentSubscriberIndex_First(parentSubscriberIndex, orderByComparator);
+        return getPersistence().findByParentSubscriberIndex_First(parentSubscriberIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the first subscriber hierarchy in the ordered set where
-     * parentSubscriberIndex = &#63;.
+     * parentSubscriberIndex = &#63; and companyId = &#63;.
      *
      * @param parentSubscriberIndex the parent subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching subscriber hierarchy, or <code>null</code> if a matching
      *         subscriber hierarchy could not be found
      */
-    public static SubscriberHierarchy fetchByParentSubscriberIndex_First(long parentSubscriberIndex,
+    public static SubscriberHierarchy fetchByParentSubscriberIndex_First(long parentSubscriberIndex, long companyId,
             OrderByComparator<SubscriberHierarchy> orderByComparator)
     {
-        return getPersistence().fetchByParentSubscriberIndex_First(parentSubscriberIndex, orderByComparator);
+        return getPersistence().fetchByParentSubscriberIndex_First(parentSubscriberIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last subscriber hierarchy in the ordered set where
-     * parentSubscriberIndex = &#63;.
+     * parentSubscriberIndex = &#63; and companyId = &#63;.
      *
      * @param parentSubscriberIndex the parent subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching subscriber hierarchy
      * @throws NoSuchSubscriberHierarchyException if a matching subscriber hierarchy could
      *             not be found
      */
-    public static SubscriberHierarchy findByParentSubscriberIndex_Last(long parentSubscriberIndex,
+    public static SubscriberHierarchy findByParentSubscriberIndex_Last(long parentSubscriberIndex, long companyId,
             OrderByComparator<SubscriberHierarchy> orderByComparator) throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberHierarchyException
     {
-        return getPersistence().findByParentSubscriberIndex_Last(parentSubscriberIndex, orderByComparator);
+        return getPersistence().findByParentSubscriberIndex_Last(parentSubscriberIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last subscriber hierarchy in the ordered set where
-     * parentSubscriberIndex = &#63;.
+     * parentSubscriberIndex = &#63; and companyId = &#63;.
      *
      * @param parentSubscriberIndex the parent subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching subscriber hierarchy, or <code>null</code> if a matching
      *         subscriber hierarchy could not be found
      */
-    public static SubscriberHierarchy fetchByParentSubscriberIndex_Last(long parentSubscriberIndex,
+    public static SubscriberHierarchy fetchByParentSubscriberIndex_Last(long parentSubscriberIndex, long companyId,
             OrderByComparator<SubscriberHierarchy> orderByComparator)
     {
-        return getPersistence().fetchByParentSubscriberIndex_Last(parentSubscriberIndex, orderByComparator);
+        return getPersistence().fetchByParentSubscriberIndex_Last(parentSubscriberIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the subscriber hierarchies before and after the current subscriber
-     * hierarchy in the ordered set where parentSubscriberIndex = &#63;.
+     * hierarchy in the ordered set where parentSubscriberIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param subscriberIndex the primary key of the current subscriber hierarchy
      * @param parentSubscriberIndex the parent subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next subscriber hierarchy
      * @throws NoSuchSubscriberHierarchyException if a subscriber hierarchy with the
      *             primary key could not be found
      */
-    public static SubscriberHierarchy[] findByParentSubscriberIndex_PrevAndNext(long subscriberIndex, long parentSubscriberIndex,
+    public static SubscriberHierarchy[] findByParentSubscriberIndex_PrevAndNext(long subscriberIndex, long parentSubscriberIndex, long companyId,
             OrderByComparator<SubscriberHierarchy> orderByComparator) throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberHierarchyException
     {
-        return getPersistence().findByParentSubscriberIndex_PrevAndNext(subscriberIndex, parentSubscriberIndex, orderByComparator);
+        return getPersistence().findByParentSubscriberIndex_PrevAndNext(subscriberIndex, parentSubscriberIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Removes all the subscriber hierarchies where parentSubscriberIndex = &#63; from the
-     * database.
+     * Removes all the subscriber hierarchies where parentSubscriberIndex = &#63; and
+     * companyId = &#63; from the database.
      *
      * @param parentSubscriberIndex the parent subscriber index
+     * @param companyId the company ID
      */
-    public static void removeByParentSubscriberIndex(long parentSubscriberIndex)
+    public static void removeByParentSubscriberIndex(long parentSubscriberIndex, long companyId)
     {
-        getPersistence().removeByParentSubscriberIndex(parentSubscriberIndex);
+        getPersistence().removeByParentSubscriberIndex(parentSubscriberIndex, companyId);
     }
 
 
     /**
-     * Returns the number of subscriber hierarchies where parentSubscriberIndex = &#63;.
+     * Returns the number of subscriber hierarchies where parentSubscriberIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param parentSubscriberIndex the parent subscriber index
+     * @param companyId the company ID
      * @return the number of matching subscriber hierarchies
      */
-    public static int countByParentSubscriberIndex(long parentSubscriberIndex)
+    public static int countByParentSubscriberIndex(long parentSubscriberIndex, long companyId)
     {
-        return getPersistence().countByParentSubscriberIndex(parentSubscriberIndex);
+        return getPersistence().countByParentSubscriberIndex(parentSubscriberIndex, companyId);
+    }
+
+
+    /**
+     * Returns all the subscriber hierarchies where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching subscriber hierarchies
+     */
+    public static List<SubscriberHierarchy> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the subscriber hierarchies where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SubscriberHierarchyModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of subscriber hierarchies
+     * @param end the upper bound of the range of subscriber hierarchies (not inclusive)
+     * @return the range of matching subscriber hierarchies
+     */
+    public static List<SubscriberHierarchy> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the subscriber hierarchies where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SubscriberHierarchyModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of subscriber hierarchies
+     * @param end the upper bound of the range of subscriber hierarchies (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching subscriber hierarchies
+     */
+    public static List<SubscriberHierarchy> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<SubscriberHierarchy> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the subscriber hierarchies where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SubscriberHierarchyModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of subscriber hierarchies
+     * @param end the upper bound of the range of subscriber hierarchies (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching subscriber hierarchies
+     */
+    public static List<SubscriberHierarchy> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<SubscriberHierarchy> orderByComparator, boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first subscriber hierarchy in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching subscriber hierarchy
+     * @throws NoSuchSubscriberHierarchyException if a matching subscriber hierarchy could
+     *             not be found
+     */
+    public static SubscriberHierarchy findByCompanyId_First(long companyId, OrderByComparator<SubscriberHierarchy> orderByComparator)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberHierarchyException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first subscriber hierarchy in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching subscriber hierarchy, or <code>null</code> if a matching
+     *         subscriber hierarchy could not be found
+     */
+    public static SubscriberHierarchy fetchByCompanyId_First(long companyId, OrderByComparator<SubscriberHierarchy> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last subscriber hierarchy in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching subscriber hierarchy
+     * @throws NoSuchSubscriberHierarchyException if a matching subscriber hierarchy could
+     *             not be found
+     */
+    public static SubscriberHierarchy findByCompanyId_Last(long companyId, OrderByComparator<SubscriberHierarchy> orderByComparator)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberHierarchyException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last subscriber hierarchy in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching subscriber hierarchy, or <code>null</code> if a matching
+     *         subscriber hierarchy could not be found
+     */
+    public static SubscriberHierarchy fetchByCompanyId_Last(long companyId, OrderByComparator<SubscriberHierarchy> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the subscriber hierarchies before and after the current subscriber
+     * hierarchy in the ordered set where companyId = &#63;.
+     *
+     * @param subscriberIndex the primary key of the current subscriber hierarchy
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next subscriber hierarchy
+     * @throws NoSuchSubscriberHierarchyException if a subscriber hierarchy with the
+     *             primary key could not be found
+     */
+    public static SubscriberHierarchy[] findByCompanyId_PrevAndNext(long subscriberIndex, long companyId,
+            OrderByComparator<SubscriberHierarchy> orderByComparator) throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberHierarchyException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(subscriberIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the subscriber hierarchies where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of subscriber hierarchies where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching subscriber hierarchies
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
     }
 
 

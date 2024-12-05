@@ -30,6 +30,7 @@ public class SubscriberAccountTable extends BaseTable<SubscriberAccountTable>
 {
 
     public static final SubscriberAccountTable INSTANCE = new SubscriberAccountTable();
+    public final Column<SubscriberAccountTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<SubscriberAccountTable, Long> accountIndex = createColumn("BlogIndex", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<SubscriberAccountTable, Long> subscriberIndex = createColumn("CNF1", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<SubscriberAccountTable, Integer> status = createColumn("CNF2", Integer.class, Types.INTEGER, Column.FLAG_DEFAULT);

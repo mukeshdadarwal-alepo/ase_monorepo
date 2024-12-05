@@ -64,8 +64,10 @@ public class BillTestTargetCacheModel implements CacheModel<BillTestTarget>, Ext
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(45);
-        sb.append("{billTestTargetIndex=");
+        StringBundler sb = new StringBundler(47);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", billTestTargetIndex=");
         sb.append(billTestTargetIndex);
         sb.append(", billTestTargetName=");
         sb.append(billTestTargetName);
@@ -118,6 +120,7 @@ public class BillTestTargetCacheModel implements CacheModel<BillTestTarget>, Ext
     public BillTestTarget toEntityModel()
     {
         BillTestTargetImpl billTestTargetImpl = new BillTestTargetImpl();
+        billTestTargetImpl.setCompanyId(companyId);
         billTestTargetImpl.setBillTestTargetIndex(billTestTargetIndex);
         if (billTestTargetName == null)
         {
@@ -260,6 +263,7 @@ public class BillTestTargetCacheModel implements CacheModel<BillTestTarget>, Ext
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         billTestTargetIndex = objectInput.readLong();
         billTestTargetName = objectInput.readUTF();
         billTestTargetDescription = objectInput.readUTF();
@@ -288,6 +292,7 @@ public class BillTestTargetCacheModel implements CacheModel<BillTestTarget>, Ext
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(billTestTargetIndex);
         if (billTestTargetName == null)
         {
@@ -375,6 +380,7 @@ public class BillTestTargetCacheModel implements CacheModel<BillTestTarget>, Ext
         objectOutput.writeLong(customDate5);
     }
 
+    public long companyId;
     public long billTestTargetIndex;
     public String billTestTargetName;
     public String billTestTargetDescription;

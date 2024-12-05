@@ -12,6 +12,7 @@
 package com.alepo.se.crm.subscriber.model;
 
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import java.util.Date;
 
@@ -36,7 +37,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface DunningNotificationLogsModel extends BaseModel<DunningNotificationLogs>
+public interface DunningNotificationLogsModel extends BaseModel<DunningNotificationLogs>, ShardedModel
 {
 
     /*
@@ -60,6 +61,24 @@ public interface DunningNotificationLogsModel extends BaseModel<DunningNotificat
      * @param primaryKey the primary key of this dunning notification logs
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this dunning notification logs.
+     *
+     * @return the company ID of this dunning notification logs
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this dunning notification logs.
+     *
+     * @param companyId the company ID of this dunning notification logs
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

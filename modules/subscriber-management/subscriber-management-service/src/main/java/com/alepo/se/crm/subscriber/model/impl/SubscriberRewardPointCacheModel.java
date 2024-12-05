@@ -64,8 +64,10 @@ public class SubscriberRewardPointCacheModel implements CacheModel<SubscriberRew
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(13);
-        sb.append("{rewardPointIndex=");
+        StringBundler sb = new StringBundler(15);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", rewardPointIndex=");
         sb.append(rewardPointIndex);
         sb.append(", subscriberIndex=");
         sb.append(subscriberIndex);
@@ -86,6 +88,7 @@ public class SubscriberRewardPointCacheModel implements CacheModel<SubscriberRew
     public SubscriberRewardPoint toEntityModel()
     {
         SubscriberRewardPointImpl subscriberRewardPointImpl = new SubscriberRewardPointImpl();
+        subscriberRewardPointImpl.setCompanyId(companyId);
         subscriberRewardPointImpl.setRewardPointIndex(rewardPointIndex);
         subscriberRewardPointImpl.setSubscriberIndex(subscriberIndex);
         if (earnedDate == Long.MIN_VALUE)
@@ -114,6 +117,7 @@ public class SubscriberRewardPointCacheModel implements CacheModel<SubscriberRew
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         rewardPointIndex = objectInput.readLong();
         subscriberIndex = objectInput.readLong();
         earnedDate = objectInput.readLong();
@@ -126,6 +130,7 @@ public class SubscriberRewardPointCacheModel implements CacheModel<SubscriberRew
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(rewardPointIndex);
         objectOutput.writeLong(subscriberIndex);
         objectOutput.writeLong(earnedDate);
@@ -134,6 +139,7 @@ public class SubscriberRewardPointCacheModel implements CacheModel<SubscriberRew
         objectOutput.writeBoolean(expired);
     }
 
+    public long companyId;
     public long rewardPointIndex;
     public long subscriberIndex;
     public long earnedDate;

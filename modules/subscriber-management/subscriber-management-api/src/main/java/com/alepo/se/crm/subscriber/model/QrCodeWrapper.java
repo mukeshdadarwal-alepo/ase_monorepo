@@ -41,6 +41,7 @@ public class QrCodeWrapper extends BaseModelWrapper<QrCode> implements ModelWrap
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("qrCodeIndex", getQrCodeIndex());
         attributes.put("generateDate", getGenerateDate());
         attributes.put("expiryDate", getExpiryDate());
@@ -57,6 +58,11 @@ public class QrCodeWrapper extends BaseModelWrapper<QrCode> implements ModelWrap
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long qrCodeIndex = (Long) attributes.get("qrCodeIndex");
         if (qrCodeIndex != null)
         {
@@ -102,6 +108,18 @@ public class QrCodeWrapper extends BaseModelWrapper<QrCode> implements ModelWrap
         {
             setEntityIndex(entityIndex);
         }
+    }
+
+
+    /**
+     * Returns the company ID of this qr code.
+     *
+     * @return the company ID of this qr code
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -229,6 +247,18 @@ public class QrCodeWrapper extends BaseModelWrapper<QrCode> implements ModelWrap
     public void persist()
     {
         model.persist();
+    }
+
+
+    /**
+     * Sets the company ID of this qr code.
+     *
+     * @param companyId the company ID of this qr code
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

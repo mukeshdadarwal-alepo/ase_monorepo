@@ -33,6 +33,7 @@ public class RefillHistoryLogSoap implements Serializable
     public static RefillHistoryLogSoap toSoapModel(RefillHistoryLog model)
     {
         RefillHistoryLogSoap soapModel = new RefillHistoryLogSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setRefillhistoryindex(model.getRefillhistoryindex());
         soapModel.setPcofferid(model.getPcofferid());
         soapModel.setOffercost(model.getOffercost());
@@ -105,6 +106,18 @@ public class RefillHistoryLogSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setRefillhistoryindex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -263,6 +276,7 @@ public class RefillHistoryLogSoap implements Serializable
         _remark = remark;
     }
 
+    private long _companyId;
     private long _refillhistoryindex;
     private String _pcofferid;
     private Double _offercost;

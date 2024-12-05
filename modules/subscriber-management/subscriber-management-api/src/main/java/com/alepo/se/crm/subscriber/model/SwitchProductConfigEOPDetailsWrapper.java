@@ -44,6 +44,7 @@ public class SwitchProductConfigEOPDetailsWrapper extends BaseModelWrapper<Switc
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("planChangeDetailsIndex", getPlanChangeDetailsIndex());
         attributes.put("planChangeRequestIndex", getPlanChangeRequestIndex());
         attributes.put("serviceTransactionIndex", getServiceTransactionIndex());
@@ -112,6 +113,11 @@ public class SwitchProductConfigEOPDetailsWrapper extends BaseModelWrapper<Switc
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long planChangeDetailsIndex = (Long) attributes.get("planChangeDetailsIndex");
         if (planChangeDetailsIndex != null)
         {
@@ -488,6 +494,18 @@ public class SwitchProductConfigEOPDetailsWrapper extends BaseModelWrapper<Switc
     public int getCommandState()
     {
         return model.getCommandState();
+    }
+
+
+    /**
+     * Returns the company ID of this switch product config eop details.
+     *
+     * @return the company ID of this switch product config eop details
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -1241,6 +1259,18 @@ public class SwitchProductConfigEOPDetailsWrapper extends BaseModelWrapper<Switc
     public void setCommandState(int commandState)
     {
         model.setCommandState(commandState);
+    }
+
+
+    /**
+     * Sets the company ID of this switch product config eop details.
+     *
+     * @param companyId the company ID of this switch product config eop details
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

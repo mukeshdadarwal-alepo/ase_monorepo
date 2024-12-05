@@ -33,6 +33,7 @@ import com.liferay.portal.kernel.dao.orm.SessionFactory;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 import com.liferay.portal.kernel.service.persistence.impl.BasePersistenceImpl;
 import com.liferay.portal.kernel.util.HashMapDictionary;
@@ -95,22 +96,24 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
 
 
     /**
-     * Returns all the recurring gift transfers where gifterSubscriptionIdentifier =
-     * &#63;.
+     * Returns all the recurring gift transfers where gifterSubscriptionIdentifier = &#63;
+     * and companyId = &#63;.
      *
      * @param gifterSubscriptionIdentifier the gifter subscription identifier
+     * @param companyId the company ID
      * @return the matching recurring gift transfers
      */
     @Override
-    public List<RecurringGiftTransfer> findByRecurringGiftTransferByGifterSubscriptionIdentifier(String gifterSubscriptionIdentifier)
+    public List<RecurringGiftTransfer> findByRecurringGiftTransferByGifterSubscriptionIdentifier(String gifterSubscriptionIdentifier, long companyId)
     {
-        return findByRecurringGiftTransferByGifterSubscriptionIdentifier(gifterSubscriptionIdentifier, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findByRecurringGiftTransferByGifterSubscriptionIdentifier(gifterSubscriptionIdentifier, companyId, QueryUtil.ALL_POS,
+                QueryUtil.ALL_POS, null);
     }
 
 
     /**
      * Returns a range of all the recurring gift transfers where
-     * gifterSubscriptionIdentifier = &#63;.
+     * gifterSubscriptionIdentifier = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -125,21 +128,22 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
      * </p>
      *
      * @param gifterSubscriptionIdentifier the gifter subscription identifier
+     * @param companyId the company ID
      * @param start the lower bound of the range of recurring gift transfers
      * @param end the upper bound of the range of recurring gift transfers (not inclusive)
      * @return the range of matching recurring gift transfers
      */
     @Override
-    public List<RecurringGiftTransfer> findByRecurringGiftTransferByGifterSubscriptionIdentifier(String gifterSubscriptionIdentifier, int start,
-            int end)
+    public List<RecurringGiftTransfer> findByRecurringGiftTransferByGifterSubscriptionIdentifier(String gifterSubscriptionIdentifier, long companyId,
+            int start, int end)
     {
-        return findByRecurringGiftTransferByGifterSubscriptionIdentifier(gifterSubscriptionIdentifier, start, end, null);
+        return findByRecurringGiftTransferByGifterSubscriptionIdentifier(gifterSubscriptionIdentifier, companyId, start, end, null);
     }
 
 
     /**
      * Returns an ordered range of all the recurring gift transfers where
-     * gifterSubscriptionIdentifier = &#63;.
+     * gifterSubscriptionIdentifier = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -154,6 +158,7 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
      * </p>
      *
      * @param gifterSubscriptionIdentifier the gifter subscription identifier
+     * @param companyId the company ID
      * @param start the lower bound of the range of recurring gift transfers
      * @param end the upper bound of the range of recurring gift transfers (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -161,16 +166,17 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
      * @return the ordered range of matching recurring gift transfers
      */
     @Override
-    public List<RecurringGiftTransfer> findByRecurringGiftTransferByGifterSubscriptionIdentifier(String gifterSubscriptionIdentifier, int start,
-            int end, OrderByComparator<RecurringGiftTransfer> orderByComparator)
+    public List<RecurringGiftTransfer> findByRecurringGiftTransferByGifterSubscriptionIdentifier(String gifterSubscriptionIdentifier, long companyId,
+            int start, int end, OrderByComparator<RecurringGiftTransfer> orderByComparator)
     {
-        return findByRecurringGiftTransferByGifterSubscriptionIdentifier(gifterSubscriptionIdentifier, start, end, orderByComparator, true);
+        return findByRecurringGiftTransferByGifterSubscriptionIdentifier(gifterSubscriptionIdentifier, companyId, start, end, orderByComparator,
+                true);
     }
 
 
     /**
      * Returns an ordered range of all the recurring gift transfers where
-     * gifterSubscriptionIdentifier = &#63;.
+     * gifterSubscriptionIdentifier = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -185,6 +191,7 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
      * </p>
      *
      * @param gifterSubscriptionIdentifier the gifter subscription identifier
+     * @param companyId the company ID
      * @param start the lower bound of the range of recurring gift transfers
      * @param end the upper bound of the range of recurring gift transfers (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -193,8 +200,8 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
      * @return the ordered range of matching recurring gift transfers
      */
     @Override
-    public List<RecurringGiftTransfer> findByRecurringGiftTransferByGifterSubscriptionIdentifier(String gifterSubscriptionIdentifier, int start,
-            int end, OrderByComparator<RecurringGiftTransfer> orderByComparator, boolean useFinderCache)
+    public List<RecurringGiftTransfer> findByRecurringGiftTransferByGifterSubscriptionIdentifier(String gifterSubscriptionIdentifier, long companyId,
+            int start, int end, OrderByComparator<RecurringGiftTransfer> orderByComparator, boolean useFinderCache)
     {
         gifterSubscriptionIdentifier = Objects.toString(gifterSubscriptionIdentifier, "");
         FinderPath finderPath = null;
@@ -204,13 +211,13 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
             if (useFinderCache)
             {
                 finderPath = _finderPathWithoutPaginationFindByRecurringGiftTransferByGifterSubscriptionIdentifier;
-                finderArgs = new Object[]{gifterSubscriptionIdentifier};
+                finderArgs = new Object[]{gifterSubscriptionIdentifier, companyId};
             }
         }
         else if (useFinderCache)
         {
             finderPath = _finderPathWithPaginationFindByRecurringGiftTransferByGifterSubscriptionIdentifier;
-            finderArgs = new Object[]{gifterSubscriptionIdentifier, start, end, orderByComparator};
+            finderArgs = new Object[]{gifterSubscriptionIdentifier, companyId, start, end, orderByComparator};
         }
         List<RecurringGiftTransfer> list = null;
         if (useFinderCache)
@@ -220,7 +227,8 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
             {
                 for (RecurringGiftTransfer recurringGiftTransfer : list)
                 {
-                    if (!gifterSubscriptionIdentifier.equals(recurringGiftTransfer.getGifterSubscriptionIdentifier()))
+                    if (!gifterSubscriptionIdentifier.equals(recurringGiftTransfer.getGifterSubscriptionIdentifier())
+                            || (companyId != recurringGiftTransfer.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -233,11 +241,11 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(3);
+                sb = new StringBundler(4);
             }
             sb.append(_SQL_SELECT_RECURRINGGIFTTRANSFER_WHERE);
             boolean bindGifterSubscriptionIdentifier = false;
@@ -250,6 +258,7 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
                 bindGifterSubscriptionIdentifier = true;
                 sb.append(_FINDER_COLUMN_RECURRINGGIFTTRANSFERBYGIFTERSUBSCRIPTIONIDENTIFIER_GIFTERSUBSCRIPTIONIDENTIFIER_2);
             }
+            sb.append(_FINDER_COLUMN_RECURRINGGIFTTRANSFERBYGIFTERSUBSCRIPTIONIDENTIFIER_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -269,6 +278,7 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
                 {
                     queryPos.add(gifterSubscriptionIdentifier);
                 }
+                queryPos.add(companyId);
                 list = (List<RecurringGiftTransfer>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -291,9 +301,10 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
 
     /**
      * Returns the first recurring gift transfer in the ordered set where
-     * gifterSubscriptionIdentifier = &#63;.
+     * gifterSubscriptionIdentifier = &#63; and companyId = &#63;.
      *
      * @param gifterSubscriptionIdentifier the gifter subscription identifier
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching recurring gift transfer
@@ -301,19 +312,21 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
      *             could not be found
      */
     @Override
-    public RecurringGiftTransfer findByRecurringGiftTransferByGifterSubscriptionIdentifier_First(String gifterSubscriptionIdentifier,
+    public RecurringGiftTransfer findByRecurringGiftTransferByGifterSubscriptionIdentifier_First(String gifterSubscriptionIdentifier, long companyId,
             OrderByComparator<RecurringGiftTransfer> orderByComparator) throws NoSuchRecurringGiftTransferException
     {
         RecurringGiftTransfer recurringGiftTransfer = fetchByRecurringGiftTransferByGifterSubscriptionIdentifier_First(gifterSubscriptionIdentifier,
-                orderByComparator);
+                companyId, orderByComparator);
         if (recurringGiftTransfer != null)
         {
             return recurringGiftTransfer;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("gifterSubscriptionIdentifier=");
         sb.append(gifterSubscriptionIdentifier);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchRecurringGiftTransferException(sb.toString());
     }
@@ -321,19 +334,20 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
 
     /**
      * Returns the first recurring gift transfer in the ordered set where
-     * gifterSubscriptionIdentifier = &#63;.
+     * gifterSubscriptionIdentifier = &#63; and companyId = &#63;.
      *
      * @param gifterSubscriptionIdentifier the gifter subscription identifier
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching recurring gift transfer, or <code>null</code> if a
      *         matching recurring gift transfer could not be found
      */
     @Override
-    public RecurringGiftTransfer fetchByRecurringGiftTransferByGifterSubscriptionIdentifier_First(String gifterSubscriptionIdentifier,
+    public RecurringGiftTransfer fetchByRecurringGiftTransferByGifterSubscriptionIdentifier_First(String gifterSubscriptionIdentifier, long companyId,
             OrderByComparator<RecurringGiftTransfer> orderByComparator)
     {
-        List<RecurringGiftTransfer> list = findByRecurringGiftTransferByGifterSubscriptionIdentifier(gifterSubscriptionIdentifier, 0, 1,
+        List<RecurringGiftTransfer> list = findByRecurringGiftTransferByGifterSubscriptionIdentifier(gifterSubscriptionIdentifier, companyId, 0, 1,
                 orderByComparator);
         if (!list.isEmpty())
         {
@@ -345,9 +359,10 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
 
     /**
      * Returns the last recurring gift transfer in the ordered set where
-     * gifterSubscriptionIdentifier = &#63;.
+     * gifterSubscriptionIdentifier = &#63; and companyId = &#63;.
      *
      * @param gifterSubscriptionIdentifier the gifter subscription identifier
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching recurring gift transfer
@@ -355,19 +370,21 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
      *             could not be found
      */
     @Override
-    public RecurringGiftTransfer findByRecurringGiftTransferByGifterSubscriptionIdentifier_Last(String gifterSubscriptionIdentifier,
+    public RecurringGiftTransfer findByRecurringGiftTransferByGifterSubscriptionIdentifier_Last(String gifterSubscriptionIdentifier, long companyId,
             OrderByComparator<RecurringGiftTransfer> orderByComparator) throws NoSuchRecurringGiftTransferException
     {
         RecurringGiftTransfer recurringGiftTransfer = fetchByRecurringGiftTransferByGifterSubscriptionIdentifier_Last(gifterSubscriptionIdentifier,
-                orderByComparator);
+                companyId, orderByComparator);
         if (recurringGiftTransfer != null)
         {
             return recurringGiftTransfer;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("gifterSubscriptionIdentifier=");
         sb.append(gifterSubscriptionIdentifier);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchRecurringGiftTransferException(sb.toString());
     }
@@ -375,25 +392,26 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
 
     /**
      * Returns the last recurring gift transfer in the ordered set where
-     * gifterSubscriptionIdentifier = &#63;.
+     * gifterSubscriptionIdentifier = &#63; and companyId = &#63;.
      *
      * @param gifterSubscriptionIdentifier the gifter subscription identifier
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching recurring gift transfer, or <code>null</code> if a
      *         matching recurring gift transfer could not be found
      */
     @Override
-    public RecurringGiftTransfer fetchByRecurringGiftTransferByGifterSubscriptionIdentifier_Last(String gifterSubscriptionIdentifier,
+    public RecurringGiftTransfer fetchByRecurringGiftTransferByGifterSubscriptionIdentifier_Last(String gifterSubscriptionIdentifier, long companyId,
             OrderByComparator<RecurringGiftTransfer> orderByComparator)
     {
-        int count = countByRecurringGiftTransferByGifterSubscriptionIdentifier(gifterSubscriptionIdentifier);
+        int count = countByRecurringGiftTransferByGifterSubscriptionIdentifier(gifterSubscriptionIdentifier, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<RecurringGiftTransfer> list = findByRecurringGiftTransferByGifterSubscriptionIdentifier(gifterSubscriptionIdentifier, count - 1, count,
-                orderByComparator);
+        List<RecurringGiftTransfer> list = findByRecurringGiftTransferByGifterSubscriptionIdentifier(gifterSubscriptionIdentifier, companyId,
+                count - 1, count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -404,11 +422,13 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
 
     /**
      * Returns the recurring gift transfers before and after the current recurring gift
-     * transfer in the ordered set where gifterSubscriptionIdentifier = &#63;.
+     * transfer in the ordered set where gifterSubscriptionIdentifier = &#63; and
+     * companyId = &#63;.
      *
      * @param recurringGiftTransferIndex the primary key of the current recurring gift
      *            transfer
      * @param gifterSubscriptionIdentifier the gifter subscription identifier
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next recurring gift transfer
@@ -417,7 +437,7 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
      */
     @Override
     public RecurringGiftTransfer[] findByRecurringGiftTransferByGifterSubscriptionIdentifier_PrevAndNext(long recurringGiftTransferIndex,
-            String gifterSubscriptionIdentifier, OrderByComparator<RecurringGiftTransfer> orderByComparator)
+            String gifterSubscriptionIdentifier, long companyId, OrderByComparator<RecurringGiftTransfer> orderByComparator)
             throws NoSuchRecurringGiftTransferException
     {
         gifterSubscriptionIdentifier = Objects.toString(gifterSubscriptionIdentifier, "");
@@ -428,10 +448,10 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
             session = openSession();
             RecurringGiftTransfer[] array = new RecurringGiftTransferImpl[3];
             array[0] = getByRecurringGiftTransferByGifterSubscriptionIdentifier_PrevAndNext(session, recurringGiftTransfer,
-                    gifterSubscriptionIdentifier, orderByComparator, true);
+                    gifterSubscriptionIdentifier, companyId, orderByComparator, true);
             array[1] = recurringGiftTransfer;
             array[2] = getByRecurringGiftTransferByGifterSubscriptionIdentifier_PrevAndNext(session, recurringGiftTransfer,
-                    gifterSubscriptionIdentifier, orderByComparator, false);
+                    gifterSubscriptionIdentifier, companyId, orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -446,18 +466,18 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
 
 
     protected RecurringGiftTransfer getByRecurringGiftTransferByGifterSubscriptionIdentifier_PrevAndNext(Session session,
-            RecurringGiftTransfer recurringGiftTransfer, String gifterSubscriptionIdentifier,
+            RecurringGiftTransfer recurringGiftTransfer, String gifterSubscriptionIdentifier, long companyId,
             OrderByComparator<RecurringGiftTransfer> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(3);
+            sb = new StringBundler(4);
         }
         sb.append(_SQL_SELECT_RECURRINGGIFTTRANSFER_WHERE);
         boolean bindGifterSubscriptionIdentifier = false;
@@ -470,6 +490,7 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
             bindGifterSubscriptionIdentifier = true;
             sb.append(_FINDER_COLUMN_RECURRINGGIFTTRANSFERBYGIFTERSUBSCRIPTIONIDENTIFIER_GIFTERSUBSCRIPTIONIDENTIFIER_2);
         }
+        sb.append(_FINDER_COLUMN_RECURRINGGIFTTRANSFERBYGIFTERSUBSCRIPTIONIDENTIFIER_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -547,6 +568,7 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
         {
             queryPos.add(gifterSubscriptionIdentifier);
         }
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(recurringGiftTransfer))
@@ -568,15 +590,16 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
 
     /**
      * Removes all the recurring gift transfers where gifterSubscriptionIdentifier = &#63;
-     * from the database.
+     * and companyId = &#63; from the database.
      *
      * @param gifterSubscriptionIdentifier the gifter subscription identifier
+     * @param companyId the company ID
      */
     @Override
-    public void removeByRecurringGiftTransferByGifterSubscriptionIdentifier(String gifterSubscriptionIdentifier)
+    public void removeByRecurringGiftTransferByGifterSubscriptionIdentifier(String gifterSubscriptionIdentifier, long companyId)
     {
         for (RecurringGiftTransfer recurringGiftTransfer : findByRecurringGiftTransferByGifterSubscriptionIdentifier(gifterSubscriptionIdentifier,
-                QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+                companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(recurringGiftTransfer);
         }
@@ -585,21 +608,22 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
 
     /**
      * Returns the number of recurring gift transfers where gifterSubscriptionIdentifier =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param gifterSubscriptionIdentifier the gifter subscription identifier
+     * @param companyId the company ID
      * @return the number of matching recurring gift transfers
      */
     @Override
-    public int countByRecurringGiftTransferByGifterSubscriptionIdentifier(String gifterSubscriptionIdentifier)
+    public int countByRecurringGiftTransferByGifterSubscriptionIdentifier(String gifterSubscriptionIdentifier, long companyId)
     {
         gifterSubscriptionIdentifier = Objects.toString(gifterSubscriptionIdentifier, "");
         FinderPath finderPath = _finderPathCountByRecurringGiftTransferByGifterSubscriptionIdentifier;
-        Object[] finderArgs = new Object[]{gifterSubscriptionIdentifier};
+        Object[] finderArgs = new Object[]{gifterSubscriptionIdentifier, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(2);
+            StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_RECURRINGGIFTTRANSFER_WHERE);
             boolean bindGifterSubscriptionIdentifier = false;
             if (gifterSubscriptionIdentifier.isEmpty())
@@ -611,6 +635,7 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
                 bindGifterSubscriptionIdentifier = true;
                 sb.append(_FINDER_COLUMN_RECURRINGGIFTTRANSFERBYGIFTERSUBSCRIPTIONIDENTIFIER_GIFTERSUBSCRIPTIONIDENTIFIER_2);
             }
+            sb.append(_FINDER_COLUMN_RECURRINGGIFTTRANSFERBYGIFTERSUBSCRIPTIONIDENTIFIER_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -622,6 +647,7 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
                 {
                     queryPos.add(gifterSubscriptionIdentifier);
                 }
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -637,30 +663,33 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_RECURRINGGIFTTRANSFERBYGIFTERSUBSCRIPTIONIDENTIFIER_GIFTERSUBSCRIPTIONIDENTIFIER_2 = "recurringGiftTransfer.gifterSubscriptionIdentifier = ?";
-    private static final String _FINDER_COLUMN_RECURRINGGIFTTRANSFERBYGIFTERSUBSCRIPTIONIDENTIFIER_GIFTERSUBSCRIPTIONIDENTIFIER_3 = "(recurringGiftTransfer.gifterSubscriptionIdentifier IS NULL OR recurringGiftTransfer.gifterSubscriptionIdentifier = '')";
+    private static final String _FINDER_COLUMN_RECURRINGGIFTTRANSFERBYGIFTERSUBSCRIPTIONIDENTIFIER_GIFTERSUBSCRIPTIONIDENTIFIER_2 = "recurringGiftTransfer.gifterSubscriptionIdentifier = ? AND ";
+    private static final String _FINDER_COLUMN_RECURRINGGIFTTRANSFERBYGIFTERSUBSCRIPTIONIDENTIFIER_GIFTERSUBSCRIPTIONIDENTIFIER_3 = "(recurringGiftTransfer.gifterSubscriptionIdentifier IS NULL OR recurringGiftTransfer.gifterSubscriptionIdentifier = '') AND ";
+    private static final String _FINDER_COLUMN_RECURRINGGIFTTRANSFERBYGIFTERSUBSCRIPTIONIDENTIFIER_COMPANYID_2 = "recurringGiftTransfer.companyId = ?";
     private FinderPath _finderPathWithPaginationFindByRecurringGiftTransferByGifteeSubscriptionIdentifier;
     private FinderPath _finderPathWithoutPaginationFindByRecurringGiftTransferByGifteeSubscriptionIdentifier;
     private FinderPath _finderPathCountByRecurringGiftTransferByGifteeSubscriptionIdentifier;
 
 
     /**
-     * Returns all the recurring gift transfers where gifteeSubscriptionIdentifier =
-     * &#63;.
+     * Returns all the recurring gift transfers where gifteeSubscriptionIdentifier = &#63;
+     * and companyId = &#63;.
      *
      * @param gifteeSubscriptionIdentifier the giftee subscription identifier
+     * @param companyId the company ID
      * @return the matching recurring gift transfers
      */
     @Override
-    public List<RecurringGiftTransfer> findByRecurringGiftTransferByGifteeSubscriptionIdentifier(String gifteeSubscriptionIdentifier)
+    public List<RecurringGiftTransfer> findByRecurringGiftTransferByGifteeSubscriptionIdentifier(String gifteeSubscriptionIdentifier, long companyId)
     {
-        return findByRecurringGiftTransferByGifteeSubscriptionIdentifier(gifteeSubscriptionIdentifier, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findByRecurringGiftTransferByGifteeSubscriptionIdentifier(gifteeSubscriptionIdentifier, companyId, QueryUtil.ALL_POS,
+                QueryUtil.ALL_POS, null);
     }
 
 
     /**
      * Returns a range of all the recurring gift transfers where
-     * gifteeSubscriptionIdentifier = &#63;.
+     * gifteeSubscriptionIdentifier = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -675,21 +704,22 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
      * </p>
      *
      * @param gifteeSubscriptionIdentifier the giftee subscription identifier
+     * @param companyId the company ID
      * @param start the lower bound of the range of recurring gift transfers
      * @param end the upper bound of the range of recurring gift transfers (not inclusive)
      * @return the range of matching recurring gift transfers
      */
     @Override
-    public List<RecurringGiftTransfer> findByRecurringGiftTransferByGifteeSubscriptionIdentifier(String gifteeSubscriptionIdentifier, int start,
-            int end)
+    public List<RecurringGiftTransfer> findByRecurringGiftTransferByGifteeSubscriptionIdentifier(String gifteeSubscriptionIdentifier, long companyId,
+            int start, int end)
     {
-        return findByRecurringGiftTransferByGifteeSubscriptionIdentifier(gifteeSubscriptionIdentifier, start, end, null);
+        return findByRecurringGiftTransferByGifteeSubscriptionIdentifier(gifteeSubscriptionIdentifier, companyId, start, end, null);
     }
 
 
     /**
      * Returns an ordered range of all the recurring gift transfers where
-     * gifteeSubscriptionIdentifier = &#63;.
+     * gifteeSubscriptionIdentifier = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -704,6 +734,7 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
      * </p>
      *
      * @param gifteeSubscriptionIdentifier the giftee subscription identifier
+     * @param companyId the company ID
      * @param start the lower bound of the range of recurring gift transfers
      * @param end the upper bound of the range of recurring gift transfers (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -711,16 +742,17 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
      * @return the ordered range of matching recurring gift transfers
      */
     @Override
-    public List<RecurringGiftTransfer> findByRecurringGiftTransferByGifteeSubscriptionIdentifier(String gifteeSubscriptionIdentifier, int start,
-            int end, OrderByComparator<RecurringGiftTransfer> orderByComparator)
+    public List<RecurringGiftTransfer> findByRecurringGiftTransferByGifteeSubscriptionIdentifier(String gifteeSubscriptionIdentifier, long companyId,
+            int start, int end, OrderByComparator<RecurringGiftTransfer> orderByComparator)
     {
-        return findByRecurringGiftTransferByGifteeSubscriptionIdentifier(gifteeSubscriptionIdentifier, start, end, orderByComparator, true);
+        return findByRecurringGiftTransferByGifteeSubscriptionIdentifier(gifteeSubscriptionIdentifier, companyId, start, end, orderByComparator,
+                true);
     }
 
 
     /**
      * Returns an ordered range of all the recurring gift transfers where
-     * gifteeSubscriptionIdentifier = &#63;.
+     * gifteeSubscriptionIdentifier = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -735,6 +767,7 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
      * </p>
      *
      * @param gifteeSubscriptionIdentifier the giftee subscription identifier
+     * @param companyId the company ID
      * @param start the lower bound of the range of recurring gift transfers
      * @param end the upper bound of the range of recurring gift transfers (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -743,8 +776,8 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
      * @return the ordered range of matching recurring gift transfers
      */
     @Override
-    public List<RecurringGiftTransfer> findByRecurringGiftTransferByGifteeSubscriptionIdentifier(String gifteeSubscriptionIdentifier, int start,
-            int end, OrderByComparator<RecurringGiftTransfer> orderByComparator, boolean useFinderCache)
+    public List<RecurringGiftTransfer> findByRecurringGiftTransferByGifteeSubscriptionIdentifier(String gifteeSubscriptionIdentifier, long companyId,
+            int start, int end, OrderByComparator<RecurringGiftTransfer> orderByComparator, boolean useFinderCache)
     {
         gifteeSubscriptionIdentifier = Objects.toString(gifteeSubscriptionIdentifier, "");
         FinderPath finderPath = null;
@@ -754,13 +787,13 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
             if (useFinderCache)
             {
                 finderPath = _finderPathWithoutPaginationFindByRecurringGiftTransferByGifteeSubscriptionIdentifier;
-                finderArgs = new Object[]{gifteeSubscriptionIdentifier};
+                finderArgs = new Object[]{gifteeSubscriptionIdentifier, companyId};
             }
         }
         else if (useFinderCache)
         {
             finderPath = _finderPathWithPaginationFindByRecurringGiftTransferByGifteeSubscriptionIdentifier;
-            finderArgs = new Object[]{gifteeSubscriptionIdentifier, start, end, orderByComparator};
+            finderArgs = new Object[]{gifteeSubscriptionIdentifier, companyId, start, end, orderByComparator};
         }
         List<RecurringGiftTransfer> list = null;
         if (useFinderCache)
@@ -770,7 +803,8 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
             {
                 for (RecurringGiftTransfer recurringGiftTransfer : list)
                 {
-                    if (!gifteeSubscriptionIdentifier.equals(recurringGiftTransfer.getGifteeSubscriptionIdentifier()))
+                    if (!gifteeSubscriptionIdentifier.equals(recurringGiftTransfer.getGifteeSubscriptionIdentifier())
+                            || (companyId != recurringGiftTransfer.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -783,11 +817,11 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(3);
+                sb = new StringBundler(4);
             }
             sb.append(_SQL_SELECT_RECURRINGGIFTTRANSFER_WHERE);
             boolean bindGifteeSubscriptionIdentifier = false;
@@ -800,6 +834,7 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
                 bindGifteeSubscriptionIdentifier = true;
                 sb.append(_FINDER_COLUMN_RECURRINGGIFTTRANSFERBYGIFTEESUBSCRIPTIONIDENTIFIER_GIFTEESUBSCRIPTIONIDENTIFIER_2);
             }
+            sb.append(_FINDER_COLUMN_RECURRINGGIFTTRANSFERBYGIFTEESUBSCRIPTIONIDENTIFIER_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -819,6 +854,7 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
                 {
                     queryPos.add(gifteeSubscriptionIdentifier);
                 }
+                queryPos.add(companyId);
                 list = (List<RecurringGiftTransfer>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -841,9 +877,10 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
 
     /**
      * Returns the first recurring gift transfer in the ordered set where
-     * gifteeSubscriptionIdentifier = &#63;.
+     * gifteeSubscriptionIdentifier = &#63; and companyId = &#63;.
      *
      * @param gifteeSubscriptionIdentifier the giftee subscription identifier
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching recurring gift transfer
@@ -851,19 +888,21 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
      *             could not be found
      */
     @Override
-    public RecurringGiftTransfer findByRecurringGiftTransferByGifteeSubscriptionIdentifier_First(String gifteeSubscriptionIdentifier,
+    public RecurringGiftTransfer findByRecurringGiftTransferByGifteeSubscriptionIdentifier_First(String gifteeSubscriptionIdentifier, long companyId,
             OrderByComparator<RecurringGiftTransfer> orderByComparator) throws NoSuchRecurringGiftTransferException
     {
         RecurringGiftTransfer recurringGiftTransfer = fetchByRecurringGiftTransferByGifteeSubscriptionIdentifier_First(gifteeSubscriptionIdentifier,
-                orderByComparator);
+                companyId, orderByComparator);
         if (recurringGiftTransfer != null)
         {
             return recurringGiftTransfer;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("gifteeSubscriptionIdentifier=");
         sb.append(gifteeSubscriptionIdentifier);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchRecurringGiftTransferException(sb.toString());
     }
@@ -871,19 +910,20 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
 
     /**
      * Returns the first recurring gift transfer in the ordered set where
-     * gifteeSubscriptionIdentifier = &#63;.
+     * gifteeSubscriptionIdentifier = &#63; and companyId = &#63;.
      *
      * @param gifteeSubscriptionIdentifier the giftee subscription identifier
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching recurring gift transfer, or <code>null</code> if a
      *         matching recurring gift transfer could not be found
      */
     @Override
-    public RecurringGiftTransfer fetchByRecurringGiftTransferByGifteeSubscriptionIdentifier_First(String gifteeSubscriptionIdentifier,
+    public RecurringGiftTransfer fetchByRecurringGiftTransferByGifteeSubscriptionIdentifier_First(String gifteeSubscriptionIdentifier, long companyId,
             OrderByComparator<RecurringGiftTransfer> orderByComparator)
     {
-        List<RecurringGiftTransfer> list = findByRecurringGiftTransferByGifteeSubscriptionIdentifier(gifteeSubscriptionIdentifier, 0, 1,
+        List<RecurringGiftTransfer> list = findByRecurringGiftTransferByGifteeSubscriptionIdentifier(gifteeSubscriptionIdentifier, companyId, 0, 1,
                 orderByComparator);
         if (!list.isEmpty())
         {
@@ -895,9 +935,10 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
 
     /**
      * Returns the last recurring gift transfer in the ordered set where
-     * gifteeSubscriptionIdentifier = &#63;.
+     * gifteeSubscriptionIdentifier = &#63; and companyId = &#63;.
      *
      * @param gifteeSubscriptionIdentifier the giftee subscription identifier
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching recurring gift transfer
@@ -905,19 +946,21 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
      *             could not be found
      */
     @Override
-    public RecurringGiftTransfer findByRecurringGiftTransferByGifteeSubscriptionIdentifier_Last(String gifteeSubscriptionIdentifier,
+    public RecurringGiftTransfer findByRecurringGiftTransferByGifteeSubscriptionIdentifier_Last(String gifteeSubscriptionIdentifier, long companyId,
             OrderByComparator<RecurringGiftTransfer> orderByComparator) throws NoSuchRecurringGiftTransferException
     {
         RecurringGiftTransfer recurringGiftTransfer = fetchByRecurringGiftTransferByGifteeSubscriptionIdentifier_Last(gifteeSubscriptionIdentifier,
-                orderByComparator);
+                companyId, orderByComparator);
         if (recurringGiftTransfer != null)
         {
             return recurringGiftTransfer;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("gifteeSubscriptionIdentifier=");
         sb.append(gifteeSubscriptionIdentifier);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchRecurringGiftTransferException(sb.toString());
     }
@@ -925,25 +968,26 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
 
     /**
      * Returns the last recurring gift transfer in the ordered set where
-     * gifteeSubscriptionIdentifier = &#63;.
+     * gifteeSubscriptionIdentifier = &#63; and companyId = &#63;.
      *
      * @param gifteeSubscriptionIdentifier the giftee subscription identifier
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching recurring gift transfer, or <code>null</code> if a
      *         matching recurring gift transfer could not be found
      */
     @Override
-    public RecurringGiftTransfer fetchByRecurringGiftTransferByGifteeSubscriptionIdentifier_Last(String gifteeSubscriptionIdentifier,
+    public RecurringGiftTransfer fetchByRecurringGiftTransferByGifteeSubscriptionIdentifier_Last(String gifteeSubscriptionIdentifier, long companyId,
             OrderByComparator<RecurringGiftTransfer> orderByComparator)
     {
-        int count = countByRecurringGiftTransferByGifteeSubscriptionIdentifier(gifteeSubscriptionIdentifier);
+        int count = countByRecurringGiftTransferByGifteeSubscriptionIdentifier(gifteeSubscriptionIdentifier, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<RecurringGiftTransfer> list = findByRecurringGiftTransferByGifteeSubscriptionIdentifier(gifteeSubscriptionIdentifier, count - 1, count,
-                orderByComparator);
+        List<RecurringGiftTransfer> list = findByRecurringGiftTransferByGifteeSubscriptionIdentifier(gifteeSubscriptionIdentifier, companyId,
+                count - 1, count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -954,11 +998,13 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
 
     /**
      * Returns the recurring gift transfers before and after the current recurring gift
-     * transfer in the ordered set where gifteeSubscriptionIdentifier = &#63;.
+     * transfer in the ordered set where gifteeSubscriptionIdentifier = &#63; and
+     * companyId = &#63;.
      *
      * @param recurringGiftTransferIndex the primary key of the current recurring gift
      *            transfer
      * @param gifteeSubscriptionIdentifier the giftee subscription identifier
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next recurring gift transfer
@@ -967,7 +1013,7 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
      */
     @Override
     public RecurringGiftTransfer[] findByRecurringGiftTransferByGifteeSubscriptionIdentifier_PrevAndNext(long recurringGiftTransferIndex,
-            String gifteeSubscriptionIdentifier, OrderByComparator<RecurringGiftTransfer> orderByComparator)
+            String gifteeSubscriptionIdentifier, long companyId, OrderByComparator<RecurringGiftTransfer> orderByComparator)
             throws NoSuchRecurringGiftTransferException
     {
         gifteeSubscriptionIdentifier = Objects.toString(gifteeSubscriptionIdentifier, "");
@@ -978,10 +1024,10 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
             session = openSession();
             RecurringGiftTransfer[] array = new RecurringGiftTransferImpl[3];
             array[0] = getByRecurringGiftTransferByGifteeSubscriptionIdentifier_PrevAndNext(session, recurringGiftTransfer,
-                    gifteeSubscriptionIdentifier, orderByComparator, true);
+                    gifteeSubscriptionIdentifier, companyId, orderByComparator, true);
             array[1] = recurringGiftTransfer;
             array[2] = getByRecurringGiftTransferByGifteeSubscriptionIdentifier_PrevAndNext(session, recurringGiftTransfer,
-                    gifteeSubscriptionIdentifier, orderByComparator, false);
+                    gifteeSubscriptionIdentifier, companyId, orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -996,18 +1042,18 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
 
 
     protected RecurringGiftTransfer getByRecurringGiftTransferByGifteeSubscriptionIdentifier_PrevAndNext(Session session,
-            RecurringGiftTransfer recurringGiftTransfer, String gifteeSubscriptionIdentifier,
+            RecurringGiftTransfer recurringGiftTransfer, String gifteeSubscriptionIdentifier, long companyId,
             OrderByComparator<RecurringGiftTransfer> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(3);
+            sb = new StringBundler(4);
         }
         sb.append(_SQL_SELECT_RECURRINGGIFTTRANSFER_WHERE);
         boolean bindGifteeSubscriptionIdentifier = false;
@@ -1020,6 +1066,7 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
             bindGifteeSubscriptionIdentifier = true;
             sb.append(_FINDER_COLUMN_RECURRINGGIFTTRANSFERBYGIFTEESUBSCRIPTIONIDENTIFIER_GIFTEESUBSCRIPTIONIDENTIFIER_2);
         }
+        sb.append(_FINDER_COLUMN_RECURRINGGIFTTRANSFERBYGIFTEESUBSCRIPTIONIDENTIFIER_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -1097,6 +1144,7 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
         {
             queryPos.add(gifteeSubscriptionIdentifier);
         }
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(recurringGiftTransfer))
@@ -1118,15 +1166,16 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
 
     /**
      * Removes all the recurring gift transfers where gifteeSubscriptionIdentifier = &#63;
-     * from the database.
+     * and companyId = &#63; from the database.
      *
      * @param gifteeSubscriptionIdentifier the giftee subscription identifier
+     * @param companyId the company ID
      */
     @Override
-    public void removeByRecurringGiftTransferByGifteeSubscriptionIdentifier(String gifteeSubscriptionIdentifier)
+    public void removeByRecurringGiftTransferByGifteeSubscriptionIdentifier(String gifteeSubscriptionIdentifier, long companyId)
     {
         for (RecurringGiftTransfer recurringGiftTransfer : findByRecurringGiftTransferByGifteeSubscriptionIdentifier(gifteeSubscriptionIdentifier,
-                QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+                companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(recurringGiftTransfer);
         }
@@ -1135,21 +1184,22 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
 
     /**
      * Returns the number of recurring gift transfers where gifteeSubscriptionIdentifier =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param gifteeSubscriptionIdentifier the giftee subscription identifier
+     * @param companyId the company ID
      * @return the number of matching recurring gift transfers
      */
     @Override
-    public int countByRecurringGiftTransferByGifteeSubscriptionIdentifier(String gifteeSubscriptionIdentifier)
+    public int countByRecurringGiftTransferByGifteeSubscriptionIdentifier(String gifteeSubscriptionIdentifier, long companyId)
     {
         gifteeSubscriptionIdentifier = Objects.toString(gifteeSubscriptionIdentifier, "");
         FinderPath finderPath = _finderPathCountByRecurringGiftTransferByGifteeSubscriptionIdentifier;
-        Object[] finderArgs = new Object[]{gifteeSubscriptionIdentifier};
+        Object[] finderArgs = new Object[]{gifteeSubscriptionIdentifier, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(2);
+            StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_RECURRINGGIFTTRANSFER_WHERE);
             boolean bindGifteeSubscriptionIdentifier = false;
             if (gifteeSubscriptionIdentifier.isEmpty())
@@ -1161,6 +1211,7 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
                 bindGifteeSubscriptionIdentifier = true;
                 sb.append(_FINDER_COLUMN_RECURRINGGIFTTRANSFERBYGIFTEESUBSCRIPTIONIDENTIFIER_GIFTEESUBSCRIPTIONIDENTIFIER_2);
             }
+            sb.append(_FINDER_COLUMN_RECURRINGGIFTTRANSFERBYGIFTEESUBSCRIPTIONIDENTIFIER_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -1172,6 +1223,7 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
                 {
                     queryPos.add(gifteeSubscriptionIdentifier);
                 }
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -1187,29 +1239,32 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_RECURRINGGIFTTRANSFERBYGIFTEESUBSCRIPTIONIDENTIFIER_GIFTEESUBSCRIPTIONIDENTIFIER_2 = "recurringGiftTransfer.gifteeSubscriptionIdentifier = ?";
-    private static final String _FINDER_COLUMN_RECURRINGGIFTTRANSFERBYGIFTEESUBSCRIPTIONIDENTIFIER_GIFTEESUBSCRIPTIONIDENTIFIER_3 = "(recurringGiftTransfer.gifteeSubscriptionIdentifier IS NULL OR recurringGiftTransfer.gifteeSubscriptionIdentifier = '')";
+    private static final String _FINDER_COLUMN_RECURRINGGIFTTRANSFERBYGIFTEESUBSCRIPTIONIDENTIFIER_GIFTEESUBSCRIPTIONIDENTIFIER_2 = "recurringGiftTransfer.gifteeSubscriptionIdentifier = ? AND ";
+    private static final String _FINDER_COLUMN_RECURRINGGIFTTRANSFERBYGIFTEESUBSCRIPTIONIDENTIFIER_GIFTEESUBSCRIPTIONIDENTIFIER_3 = "(recurringGiftTransfer.gifteeSubscriptionIdentifier IS NULL OR recurringGiftTransfer.gifteeSubscriptionIdentifier = '') AND ";
+    private static final String _FINDER_COLUMN_RECURRINGGIFTTRANSFERBYGIFTEESUBSCRIPTIONIDENTIFIER_COMPANYID_2 = "recurringGiftTransfer.companyId = ?";
     private FinderPath _finderPathWithPaginationFindByRecurringGiftTransferByGifterSubscriberIndex;
     private FinderPath _finderPathWithoutPaginationFindByRecurringGiftTransferByGifterSubscriberIndex;
     private FinderPath _finderPathCountByRecurringGiftTransferByGifterSubscriberIndex;
 
 
     /**
-     * Returns all the recurring gift transfers where gifterSubscriberIndex = &#63;.
+     * Returns all the recurring gift transfers where gifterSubscriberIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param gifterSubscriberIndex the gifter subscriber index
+     * @param companyId the company ID
      * @return the matching recurring gift transfers
      */
     @Override
-    public List<RecurringGiftTransfer> findByRecurringGiftTransferByGifterSubscriberIndex(long gifterSubscriberIndex)
+    public List<RecurringGiftTransfer> findByRecurringGiftTransferByGifterSubscriberIndex(long gifterSubscriberIndex, long companyId)
     {
-        return findByRecurringGiftTransferByGifterSubscriberIndex(gifterSubscriberIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findByRecurringGiftTransferByGifterSubscriberIndex(gifterSubscriberIndex, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
      * Returns a range of all the recurring gift transfers where gifterSubscriberIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1224,20 +1279,22 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
      * </p>
      *
      * @param gifterSubscriberIndex the gifter subscriber index
+     * @param companyId the company ID
      * @param start the lower bound of the range of recurring gift transfers
      * @param end the upper bound of the range of recurring gift transfers (not inclusive)
      * @return the range of matching recurring gift transfers
      */
     @Override
-    public List<RecurringGiftTransfer> findByRecurringGiftTransferByGifterSubscriberIndex(long gifterSubscriberIndex, int start, int end)
+    public List<RecurringGiftTransfer> findByRecurringGiftTransferByGifterSubscriberIndex(long gifterSubscriberIndex, long companyId, int start,
+            int end)
     {
-        return findByRecurringGiftTransferByGifterSubscriberIndex(gifterSubscriberIndex, start, end, null);
+        return findByRecurringGiftTransferByGifterSubscriberIndex(gifterSubscriberIndex, companyId, start, end, null);
     }
 
 
     /**
      * Returns an ordered range of all the recurring gift transfers where
-     * gifterSubscriberIndex = &#63;.
+     * gifterSubscriberIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1252,6 +1309,7 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
      * </p>
      *
      * @param gifterSubscriberIndex the gifter subscriber index
+     * @param companyId the company ID
      * @param start the lower bound of the range of recurring gift transfers
      * @param end the upper bound of the range of recurring gift transfers (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -1259,16 +1317,16 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
      * @return the ordered range of matching recurring gift transfers
      */
     @Override
-    public List<RecurringGiftTransfer> findByRecurringGiftTransferByGifterSubscriberIndex(long gifterSubscriberIndex, int start, int end,
-            OrderByComparator<RecurringGiftTransfer> orderByComparator)
+    public List<RecurringGiftTransfer> findByRecurringGiftTransferByGifterSubscriberIndex(long gifterSubscriberIndex, long companyId, int start,
+            int end, OrderByComparator<RecurringGiftTransfer> orderByComparator)
     {
-        return findByRecurringGiftTransferByGifterSubscriberIndex(gifterSubscriberIndex, start, end, orderByComparator, true);
+        return findByRecurringGiftTransferByGifterSubscriberIndex(gifterSubscriberIndex, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
      * Returns an ordered range of all the recurring gift transfers where
-     * gifterSubscriberIndex = &#63;.
+     * gifterSubscriberIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1283,6 +1341,7 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
      * </p>
      *
      * @param gifterSubscriberIndex the gifter subscriber index
+     * @param companyId the company ID
      * @param start the lower bound of the range of recurring gift transfers
      * @param end the upper bound of the range of recurring gift transfers (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -1291,8 +1350,8 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
      * @return the ordered range of matching recurring gift transfers
      */
     @Override
-    public List<RecurringGiftTransfer> findByRecurringGiftTransferByGifterSubscriberIndex(long gifterSubscriberIndex, int start, int end,
-            OrderByComparator<RecurringGiftTransfer> orderByComparator, boolean useFinderCache)
+    public List<RecurringGiftTransfer> findByRecurringGiftTransferByGifterSubscriberIndex(long gifterSubscriberIndex, long companyId, int start,
+            int end, OrderByComparator<RecurringGiftTransfer> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
         Object[] finderArgs = null;
@@ -1301,13 +1360,13 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
             if (useFinderCache)
             {
                 finderPath = _finderPathWithoutPaginationFindByRecurringGiftTransferByGifterSubscriberIndex;
-                finderArgs = new Object[]{gifterSubscriberIndex};
+                finderArgs = new Object[]{gifterSubscriberIndex, companyId};
             }
         }
         else if (useFinderCache)
         {
             finderPath = _finderPathWithPaginationFindByRecurringGiftTransferByGifterSubscriberIndex;
-            finderArgs = new Object[]{gifterSubscriberIndex, start, end, orderByComparator};
+            finderArgs = new Object[]{gifterSubscriberIndex, companyId, start, end, orderByComparator};
         }
         List<RecurringGiftTransfer> list = null;
         if (useFinderCache)
@@ -1317,7 +1376,8 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
             {
                 for (RecurringGiftTransfer recurringGiftTransfer : list)
                 {
-                    if (gifterSubscriberIndex != recurringGiftTransfer.getGifterSubscriberIndex())
+                    if ((gifterSubscriberIndex != recurringGiftTransfer.getGifterSubscriberIndex())
+                            || (companyId != recurringGiftTransfer.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -1330,14 +1390,15 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(3);
+                sb = new StringBundler(4);
             }
             sb.append(_SQL_SELECT_RECURRINGGIFTTRANSFER_WHERE);
             sb.append(_FINDER_COLUMN_RECURRINGGIFTTRANSFERBYGIFTERSUBSCRIBERINDEX_GIFTERSUBSCRIBERINDEX_2);
+            sb.append(_FINDER_COLUMN_RECURRINGGIFTTRANSFERBYGIFTERSUBSCRIBERINDEX_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -1354,6 +1415,7 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(gifterSubscriberIndex);
+                queryPos.add(companyId);
                 list = (List<RecurringGiftTransfer>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -1376,9 +1438,10 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
 
     /**
      * Returns the first recurring gift transfer in the ordered set where
-     * gifterSubscriberIndex = &#63;.
+     * gifterSubscriberIndex = &#63; and companyId = &#63;.
      *
      * @param gifterSubscriberIndex the gifter subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching recurring gift transfer
@@ -1386,19 +1449,21 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
      *             could not be found
      */
     @Override
-    public RecurringGiftTransfer findByRecurringGiftTransferByGifterSubscriberIndex_First(long gifterSubscriberIndex,
+    public RecurringGiftTransfer findByRecurringGiftTransferByGifterSubscriberIndex_First(long gifterSubscriberIndex, long companyId,
             OrderByComparator<RecurringGiftTransfer> orderByComparator) throws NoSuchRecurringGiftTransferException
     {
-        RecurringGiftTransfer recurringGiftTransfer = fetchByRecurringGiftTransferByGifterSubscriberIndex_First(gifterSubscriberIndex,
+        RecurringGiftTransfer recurringGiftTransfer = fetchByRecurringGiftTransferByGifterSubscriberIndex_First(gifterSubscriberIndex, companyId,
                 orderByComparator);
         if (recurringGiftTransfer != null)
         {
             return recurringGiftTransfer;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("gifterSubscriberIndex=");
         sb.append(gifterSubscriberIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchRecurringGiftTransferException(sb.toString());
     }
@@ -1406,19 +1471,21 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
 
     /**
      * Returns the first recurring gift transfer in the ordered set where
-     * gifterSubscriberIndex = &#63;.
+     * gifterSubscriberIndex = &#63; and companyId = &#63;.
      *
      * @param gifterSubscriberIndex the gifter subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching recurring gift transfer, or <code>null</code> if a
      *         matching recurring gift transfer could not be found
      */
     @Override
-    public RecurringGiftTransfer fetchByRecurringGiftTransferByGifterSubscriberIndex_First(long gifterSubscriberIndex,
+    public RecurringGiftTransfer fetchByRecurringGiftTransferByGifterSubscriberIndex_First(long gifterSubscriberIndex, long companyId,
             OrderByComparator<RecurringGiftTransfer> orderByComparator)
     {
-        List<RecurringGiftTransfer> list = findByRecurringGiftTransferByGifterSubscriberIndex(gifterSubscriberIndex, 0, 1, orderByComparator);
+        List<RecurringGiftTransfer> list = findByRecurringGiftTransferByGifterSubscriberIndex(gifterSubscriberIndex, companyId, 0, 1,
+                orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -1429,9 +1496,10 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
 
     /**
      * Returns the last recurring gift transfer in the ordered set where
-     * gifterSubscriberIndex = &#63;.
+     * gifterSubscriberIndex = &#63; and companyId = &#63;.
      *
      * @param gifterSubscriberIndex the gifter subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching recurring gift transfer
@@ -1439,19 +1507,21 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
      *             could not be found
      */
     @Override
-    public RecurringGiftTransfer findByRecurringGiftTransferByGifterSubscriberIndex_Last(long gifterSubscriberIndex,
+    public RecurringGiftTransfer findByRecurringGiftTransferByGifterSubscriberIndex_Last(long gifterSubscriberIndex, long companyId,
             OrderByComparator<RecurringGiftTransfer> orderByComparator) throws NoSuchRecurringGiftTransferException
     {
-        RecurringGiftTransfer recurringGiftTransfer = fetchByRecurringGiftTransferByGifterSubscriberIndex_Last(gifterSubscriberIndex,
+        RecurringGiftTransfer recurringGiftTransfer = fetchByRecurringGiftTransferByGifterSubscriberIndex_Last(gifterSubscriberIndex, companyId,
                 orderByComparator);
         if (recurringGiftTransfer != null)
         {
             return recurringGiftTransfer;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("gifterSubscriberIndex=");
         sb.append(gifterSubscriberIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchRecurringGiftTransferException(sb.toString());
     }
@@ -1459,24 +1529,25 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
 
     /**
      * Returns the last recurring gift transfer in the ordered set where
-     * gifterSubscriberIndex = &#63;.
+     * gifterSubscriberIndex = &#63; and companyId = &#63;.
      *
      * @param gifterSubscriberIndex the gifter subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching recurring gift transfer, or <code>null</code> if a
      *         matching recurring gift transfer could not be found
      */
     @Override
-    public RecurringGiftTransfer fetchByRecurringGiftTransferByGifterSubscriberIndex_Last(long gifterSubscriberIndex,
+    public RecurringGiftTransfer fetchByRecurringGiftTransferByGifterSubscriberIndex_Last(long gifterSubscriberIndex, long companyId,
             OrderByComparator<RecurringGiftTransfer> orderByComparator)
     {
-        int count = countByRecurringGiftTransferByGifterSubscriberIndex(gifterSubscriberIndex);
+        int count = countByRecurringGiftTransferByGifterSubscriberIndex(gifterSubscriberIndex, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<RecurringGiftTransfer> list = findByRecurringGiftTransferByGifterSubscriberIndex(gifterSubscriberIndex, count - 1, count,
+        List<RecurringGiftTransfer> list = findByRecurringGiftTransferByGifterSubscriberIndex(gifterSubscriberIndex, companyId, count - 1, count,
                 orderByComparator);
         if (!list.isEmpty())
         {
@@ -1488,11 +1559,13 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
 
     /**
      * Returns the recurring gift transfers before and after the current recurring gift
-     * transfer in the ordered set where gifterSubscriberIndex = &#63;.
+     * transfer in the ordered set where gifterSubscriberIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param recurringGiftTransferIndex the primary key of the current recurring gift
      *            transfer
      * @param gifterSubscriberIndex the gifter subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next recurring gift transfer
@@ -1501,7 +1574,8 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
      */
     @Override
     public RecurringGiftTransfer[] findByRecurringGiftTransferByGifterSubscriberIndex_PrevAndNext(long recurringGiftTransferIndex,
-            long gifterSubscriberIndex, OrderByComparator<RecurringGiftTransfer> orderByComparator) throws NoSuchRecurringGiftTransferException
+            long gifterSubscriberIndex, long companyId, OrderByComparator<RecurringGiftTransfer> orderByComparator)
+            throws NoSuchRecurringGiftTransferException
     {
         RecurringGiftTransfer recurringGiftTransfer = findByPrimaryKey(recurringGiftTransferIndex);
         Session session = null;
@@ -1509,10 +1583,10 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
         {
             session = openSession();
             RecurringGiftTransfer[] array = new RecurringGiftTransferImpl[3];
-            array[0] = getByRecurringGiftTransferByGifterSubscriberIndex_PrevAndNext(session, recurringGiftTransfer, gifterSubscriberIndex,
+            array[0] = getByRecurringGiftTransferByGifterSubscriberIndex_PrevAndNext(session, recurringGiftTransfer, gifterSubscriberIndex, companyId,
                     orderByComparator, true);
             array[1] = recurringGiftTransfer;
-            array[2] = getByRecurringGiftTransferByGifterSubscriberIndex_PrevAndNext(session, recurringGiftTransfer, gifterSubscriberIndex,
+            array[2] = getByRecurringGiftTransferByGifterSubscriberIndex_PrevAndNext(session, recurringGiftTransfer, gifterSubscriberIndex, companyId,
                     orderByComparator, false);
             return array;
         }
@@ -1528,21 +1602,22 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
 
 
     protected RecurringGiftTransfer getByRecurringGiftTransferByGifterSubscriberIndex_PrevAndNext(Session session,
-            RecurringGiftTransfer recurringGiftTransfer, long gifterSubscriberIndex, OrderByComparator<RecurringGiftTransfer> orderByComparator,
-            boolean previous)
+            RecurringGiftTransfer recurringGiftTransfer, long gifterSubscriberIndex, long companyId,
+            OrderByComparator<RecurringGiftTransfer> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(3);
+            sb = new StringBundler(4);
         }
         sb.append(_SQL_SELECT_RECURRINGGIFTTRANSFER_WHERE);
         sb.append(_FINDER_COLUMN_RECURRINGGIFTTRANSFERBYGIFTERSUBSCRIBERINDEX_GIFTERSUBSCRIBERINDEX_2);
+        sb.append(_FINDER_COLUMN_RECURRINGGIFTTRANSFERBYGIFTERSUBSCRIBERINDEX_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -1617,6 +1692,7 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
         query.setMaxResults(2);
         QueryPos queryPos = QueryPos.getInstance(query);
         queryPos.add(gifterSubscriberIndex);
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(recurringGiftTransfer))
@@ -1637,15 +1713,16 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
 
 
     /**
-     * Removes all the recurring gift transfers where gifterSubscriberIndex = &#63; from
-     * the database.
+     * Removes all the recurring gift transfers where gifterSubscriberIndex = &#63; and
+     * companyId = &#63; from the database.
      *
      * @param gifterSubscriberIndex the gifter subscriber index
+     * @param companyId the company ID
      */
     @Override
-    public void removeByRecurringGiftTransferByGifterSubscriberIndex(long gifterSubscriberIndex)
+    public void removeByRecurringGiftTransferByGifterSubscriberIndex(long gifterSubscriberIndex, long companyId)
     {
-        for (RecurringGiftTransfer recurringGiftTransfer : findByRecurringGiftTransferByGifterSubscriberIndex(gifterSubscriberIndex,
+        for (RecurringGiftTransfer recurringGiftTransfer : findByRecurringGiftTransferByGifterSubscriberIndex(gifterSubscriberIndex, companyId,
                 QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(recurringGiftTransfer);
@@ -1654,22 +1731,25 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
 
 
     /**
-     * Returns the number of recurring gift transfers where gifterSubscriberIndex = &#63;.
+     * Returns the number of recurring gift transfers where gifterSubscriberIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param gifterSubscriberIndex the gifter subscriber index
+     * @param companyId the company ID
      * @return the number of matching recurring gift transfers
      */
     @Override
-    public int countByRecurringGiftTransferByGifterSubscriberIndex(long gifterSubscriberIndex)
+    public int countByRecurringGiftTransferByGifterSubscriberIndex(long gifterSubscriberIndex, long companyId)
     {
         FinderPath finderPath = _finderPathCountByRecurringGiftTransferByGifterSubscriberIndex;
-        Object[] finderArgs = new Object[]{gifterSubscriberIndex};
+        Object[] finderArgs = new Object[]{gifterSubscriberIndex, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(2);
+            StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_RECURRINGGIFTTRANSFER_WHERE);
             sb.append(_FINDER_COLUMN_RECURRINGGIFTTRANSFERBYGIFTERSUBSCRIBERINDEX_GIFTERSUBSCRIBERINDEX_2);
+            sb.append(_FINDER_COLUMN_RECURRINGGIFTTRANSFERBYGIFTERSUBSCRIBERINDEX_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -1678,6 +1758,7 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(gifterSubscriberIndex);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -1693,28 +1774,31 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_RECURRINGGIFTTRANSFERBYGIFTERSUBSCRIBERINDEX_GIFTERSUBSCRIBERINDEX_2 = "recurringGiftTransfer.gifterSubscriberIndex = ?";
+    private static final String _FINDER_COLUMN_RECURRINGGIFTTRANSFERBYGIFTERSUBSCRIBERINDEX_GIFTERSUBSCRIBERINDEX_2 = "recurringGiftTransfer.gifterSubscriberIndex = ? AND ";
+    private static final String _FINDER_COLUMN_RECURRINGGIFTTRANSFERBYGIFTERSUBSCRIBERINDEX_COMPANYID_2 = "recurringGiftTransfer.companyId = ?";
     private FinderPath _finderPathWithPaginationFindByRecurringGiftTransferByGifteeSubscriberIndex;
     private FinderPath _finderPathWithoutPaginationFindByRecurringGiftTransferByGifteeSubscriberIndex;
     private FinderPath _finderPathCountByRecurringGiftTransferByGifteeSubscriberIndex;
 
 
     /**
-     * Returns all the recurring gift transfers where gifteeSubscriberIndex = &#63;.
+     * Returns all the recurring gift transfers where gifteeSubscriberIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param gifteeSubscriberIndex the giftee subscriber index
+     * @param companyId the company ID
      * @return the matching recurring gift transfers
      */
     @Override
-    public List<RecurringGiftTransfer> findByRecurringGiftTransferByGifteeSubscriberIndex(long gifteeSubscriberIndex)
+    public List<RecurringGiftTransfer> findByRecurringGiftTransferByGifteeSubscriberIndex(long gifteeSubscriberIndex, long companyId)
     {
-        return findByRecurringGiftTransferByGifteeSubscriberIndex(gifteeSubscriberIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findByRecurringGiftTransferByGifteeSubscriberIndex(gifteeSubscriberIndex, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
      * Returns a range of all the recurring gift transfers where gifteeSubscriberIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1729,20 +1813,22 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
      * </p>
      *
      * @param gifteeSubscriberIndex the giftee subscriber index
+     * @param companyId the company ID
      * @param start the lower bound of the range of recurring gift transfers
      * @param end the upper bound of the range of recurring gift transfers (not inclusive)
      * @return the range of matching recurring gift transfers
      */
     @Override
-    public List<RecurringGiftTransfer> findByRecurringGiftTransferByGifteeSubscriberIndex(long gifteeSubscriberIndex, int start, int end)
+    public List<RecurringGiftTransfer> findByRecurringGiftTransferByGifteeSubscriberIndex(long gifteeSubscriberIndex, long companyId, int start,
+            int end)
     {
-        return findByRecurringGiftTransferByGifteeSubscriberIndex(gifteeSubscriberIndex, start, end, null);
+        return findByRecurringGiftTransferByGifteeSubscriberIndex(gifteeSubscriberIndex, companyId, start, end, null);
     }
 
 
     /**
      * Returns an ordered range of all the recurring gift transfers where
-     * gifteeSubscriberIndex = &#63;.
+     * gifteeSubscriberIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1757,6 +1843,7 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
      * </p>
      *
      * @param gifteeSubscriberIndex the giftee subscriber index
+     * @param companyId the company ID
      * @param start the lower bound of the range of recurring gift transfers
      * @param end the upper bound of the range of recurring gift transfers (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -1764,16 +1851,16 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
      * @return the ordered range of matching recurring gift transfers
      */
     @Override
-    public List<RecurringGiftTransfer> findByRecurringGiftTransferByGifteeSubscriberIndex(long gifteeSubscriberIndex, int start, int end,
-            OrderByComparator<RecurringGiftTransfer> orderByComparator)
+    public List<RecurringGiftTransfer> findByRecurringGiftTransferByGifteeSubscriberIndex(long gifteeSubscriberIndex, long companyId, int start,
+            int end, OrderByComparator<RecurringGiftTransfer> orderByComparator)
     {
-        return findByRecurringGiftTransferByGifteeSubscriberIndex(gifteeSubscriberIndex, start, end, orderByComparator, true);
+        return findByRecurringGiftTransferByGifteeSubscriberIndex(gifteeSubscriberIndex, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
      * Returns an ordered range of all the recurring gift transfers where
-     * gifteeSubscriberIndex = &#63;.
+     * gifteeSubscriberIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1788,6 +1875,7 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
      * </p>
      *
      * @param gifteeSubscriberIndex the giftee subscriber index
+     * @param companyId the company ID
      * @param start the lower bound of the range of recurring gift transfers
      * @param end the upper bound of the range of recurring gift transfers (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -1796,8 +1884,8 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
      * @return the ordered range of matching recurring gift transfers
      */
     @Override
-    public List<RecurringGiftTransfer> findByRecurringGiftTransferByGifteeSubscriberIndex(long gifteeSubscriberIndex, int start, int end,
-            OrderByComparator<RecurringGiftTransfer> orderByComparator, boolean useFinderCache)
+    public List<RecurringGiftTransfer> findByRecurringGiftTransferByGifteeSubscriberIndex(long gifteeSubscriberIndex, long companyId, int start,
+            int end, OrderByComparator<RecurringGiftTransfer> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
         Object[] finderArgs = null;
@@ -1806,13 +1894,13 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
             if (useFinderCache)
             {
                 finderPath = _finderPathWithoutPaginationFindByRecurringGiftTransferByGifteeSubscriberIndex;
-                finderArgs = new Object[]{gifteeSubscriberIndex};
+                finderArgs = new Object[]{gifteeSubscriberIndex, companyId};
             }
         }
         else if (useFinderCache)
         {
             finderPath = _finderPathWithPaginationFindByRecurringGiftTransferByGifteeSubscriberIndex;
-            finderArgs = new Object[]{gifteeSubscriberIndex, start, end, orderByComparator};
+            finderArgs = new Object[]{gifteeSubscriberIndex, companyId, start, end, orderByComparator};
         }
         List<RecurringGiftTransfer> list = null;
         if (useFinderCache)
@@ -1822,7 +1910,8 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
             {
                 for (RecurringGiftTransfer recurringGiftTransfer : list)
                 {
-                    if (gifteeSubscriberIndex != recurringGiftTransfer.getGifteeSubscriberIndex())
+                    if ((gifteeSubscriberIndex != recurringGiftTransfer.getGifteeSubscriberIndex())
+                            || (companyId != recurringGiftTransfer.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -1835,14 +1924,15 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(3);
+                sb = new StringBundler(4);
             }
             sb.append(_SQL_SELECT_RECURRINGGIFTTRANSFER_WHERE);
             sb.append(_FINDER_COLUMN_RECURRINGGIFTTRANSFERBYGIFTEESUBSCRIBERINDEX_GIFTEESUBSCRIBERINDEX_2);
+            sb.append(_FINDER_COLUMN_RECURRINGGIFTTRANSFERBYGIFTEESUBSCRIBERINDEX_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -1859,6 +1949,7 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(gifteeSubscriberIndex);
+                queryPos.add(companyId);
                 list = (List<RecurringGiftTransfer>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -1881,9 +1972,10 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
 
     /**
      * Returns the first recurring gift transfer in the ordered set where
-     * gifteeSubscriberIndex = &#63;.
+     * gifteeSubscriberIndex = &#63; and companyId = &#63;.
      *
      * @param gifteeSubscriberIndex the giftee subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching recurring gift transfer
@@ -1891,19 +1983,21 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
      *             could not be found
      */
     @Override
-    public RecurringGiftTransfer findByRecurringGiftTransferByGifteeSubscriberIndex_First(long gifteeSubscriberIndex,
+    public RecurringGiftTransfer findByRecurringGiftTransferByGifteeSubscriberIndex_First(long gifteeSubscriberIndex, long companyId,
             OrderByComparator<RecurringGiftTransfer> orderByComparator) throws NoSuchRecurringGiftTransferException
     {
-        RecurringGiftTransfer recurringGiftTransfer = fetchByRecurringGiftTransferByGifteeSubscriberIndex_First(gifteeSubscriberIndex,
+        RecurringGiftTransfer recurringGiftTransfer = fetchByRecurringGiftTransferByGifteeSubscriberIndex_First(gifteeSubscriberIndex, companyId,
                 orderByComparator);
         if (recurringGiftTransfer != null)
         {
             return recurringGiftTransfer;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("gifteeSubscriberIndex=");
         sb.append(gifteeSubscriberIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchRecurringGiftTransferException(sb.toString());
     }
@@ -1911,19 +2005,21 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
 
     /**
      * Returns the first recurring gift transfer in the ordered set where
-     * gifteeSubscriberIndex = &#63;.
+     * gifteeSubscriberIndex = &#63; and companyId = &#63;.
      *
      * @param gifteeSubscriberIndex the giftee subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching recurring gift transfer, or <code>null</code> if a
      *         matching recurring gift transfer could not be found
      */
     @Override
-    public RecurringGiftTransfer fetchByRecurringGiftTransferByGifteeSubscriberIndex_First(long gifteeSubscriberIndex,
+    public RecurringGiftTransfer fetchByRecurringGiftTransferByGifteeSubscriberIndex_First(long gifteeSubscriberIndex, long companyId,
             OrderByComparator<RecurringGiftTransfer> orderByComparator)
     {
-        List<RecurringGiftTransfer> list = findByRecurringGiftTransferByGifteeSubscriberIndex(gifteeSubscriberIndex, 0, 1, orderByComparator);
+        List<RecurringGiftTransfer> list = findByRecurringGiftTransferByGifteeSubscriberIndex(gifteeSubscriberIndex, companyId, 0, 1,
+                orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -1934,9 +2030,10 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
 
     /**
      * Returns the last recurring gift transfer in the ordered set where
-     * gifteeSubscriberIndex = &#63;.
+     * gifteeSubscriberIndex = &#63; and companyId = &#63;.
      *
      * @param gifteeSubscriberIndex the giftee subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching recurring gift transfer
@@ -1944,19 +2041,21 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
      *             could not be found
      */
     @Override
-    public RecurringGiftTransfer findByRecurringGiftTransferByGifteeSubscriberIndex_Last(long gifteeSubscriberIndex,
+    public RecurringGiftTransfer findByRecurringGiftTransferByGifteeSubscriberIndex_Last(long gifteeSubscriberIndex, long companyId,
             OrderByComparator<RecurringGiftTransfer> orderByComparator) throws NoSuchRecurringGiftTransferException
     {
-        RecurringGiftTransfer recurringGiftTransfer = fetchByRecurringGiftTransferByGifteeSubscriberIndex_Last(gifteeSubscriberIndex,
+        RecurringGiftTransfer recurringGiftTransfer = fetchByRecurringGiftTransferByGifteeSubscriberIndex_Last(gifteeSubscriberIndex, companyId,
                 orderByComparator);
         if (recurringGiftTransfer != null)
         {
             return recurringGiftTransfer;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("gifteeSubscriberIndex=");
         sb.append(gifteeSubscriberIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchRecurringGiftTransferException(sb.toString());
     }
@@ -1964,24 +2063,25 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
 
     /**
      * Returns the last recurring gift transfer in the ordered set where
-     * gifteeSubscriberIndex = &#63;.
+     * gifteeSubscriberIndex = &#63; and companyId = &#63;.
      *
      * @param gifteeSubscriberIndex the giftee subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching recurring gift transfer, or <code>null</code> if a
      *         matching recurring gift transfer could not be found
      */
     @Override
-    public RecurringGiftTransfer fetchByRecurringGiftTransferByGifteeSubscriberIndex_Last(long gifteeSubscriberIndex,
+    public RecurringGiftTransfer fetchByRecurringGiftTransferByGifteeSubscriberIndex_Last(long gifteeSubscriberIndex, long companyId,
             OrderByComparator<RecurringGiftTransfer> orderByComparator)
     {
-        int count = countByRecurringGiftTransferByGifteeSubscriberIndex(gifteeSubscriberIndex);
+        int count = countByRecurringGiftTransferByGifteeSubscriberIndex(gifteeSubscriberIndex, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<RecurringGiftTransfer> list = findByRecurringGiftTransferByGifteeSubscriberIndex(gifteeSubscriberIndex, count - 1, count,
+        List<RecurringGiftTransfer> list = findByRecurringGiftTransferByGifteeSubscriberIndex(gifteeSubscriberIndex, companyId, count - 1, count,
                 orderByComparator);
         if (!list.isEmpty())
         {
@@ -1993,11 +2093,13 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
 
     /**
      * Returns the recurring gift transfers before and after the current recurring gift
-     * transfer in the ordered set where gifteeSubscriberIndex = &#63;.
+     * transfer in the ordered set where gifteeSubscriberIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param recurringGiftTransferIndex the primary key of the current recurring gift
      *            transfer
      * @param gifteeSubscriberIndex the giftee subscriber index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next recurring gift transfer
@@ -2006,7 +2108,8 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
      */
     @Override
     public RecurringGiftTransfer[] findByRecurringGiftTransferByGifteeSubscriberIndex_PrevAndNext(long recurringGiftTransferIndex,
-            long gifteeSubscriberIndex, OrderByComparator<RecurringGiftTransfer> orderByComparator) throws NoSuchRecurringGiftTransferException
+            long gifteeSubscriberIndex, long companyId, OrderByComparator<RecurringGiftTransfer> orderByComparator)
+            throws NoSuchRecurringGiftTransferException
     {
         RecurringGiftTransfer recurringGiftTransfer = findByPrimaryKey(recurringGiftTransferIndex);
         Session session = null;
@@ -2014,10 +2117,10 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
         {
             session = openSession();
             RecurringGiftTransfer[] array = new RecurringGiftTransferImpl[3];
-            array[0] = getByRecurringGiftTransferByGifteeSubscriberIndex_PrevAndNext(session, recurringGiftTransfer, gifteeSubscriberIndex,
+            array[0] = getByRecurringGiftTransferByGifteeSubscriberIndex_PrevAndNext(session, recurringGiftTransfer, gifteeSubscriberIndex, companyId,
                     orderByComparator, true);
             array[1] = recurringGiftTransfer;
-            array[2] = getByRecurringGiftTransferByGifteeSubscriberIndex_PrevAndNext(session, recurringGiftTransfer, gifteeSubscriberIndex,
+            array[2] = getByRecurringGiftTransferByGifteeSubscriberIndex_PrevAndNext(session, recurringGiftTransfer, gifteeSubscriberIndex, companyId,
                     orderByComparator, false);
             return array;
         }
@@ -2033,21 +2136,22 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
 
 
     protected RecurringGiftTransfer getByRecurringGiftTransferByGifteeSubscriberIndex_PrevAndNext(Session session,
-            RecurringGiftTransfer recurringGiftTransfer, long gifteeSubscriberIndex, OrderByComparator<RecurringGiftTransfer> orderByComparator,
-            boolean previous)
+            RecurringGiftTransfer recurringGiftTransfer, long gifteeSubscriberIndex, long companyId,
+            OrderByComparator<RecurringGiftTransfer> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(3);
+            sb = new StringBundler(4);
         }
         sb.append(_SQL_SELECT_RECURRINGGIFTTRANSFER_WHERE);
         sb.append(_FINDER_COLUMN_RECURRINGGIFTTRANSFERBYGIFTEESUBSCRIBERINDEX_GIFTEESUBSCRIBERINDEX_2);
+        sb.append(_FINDER_COLUMN_RECURRINGGIFTTRANSFERBYGIFTEESUBSCRIBERINDEX_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -2122,6 +2226,7 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
         query.setMaxResults(2);
         QueryPos queryPos = QueryPos.getInstance(query);
         queryPos.add(gifteeSubscriberIndex);
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(recurringGiftTransfer))
@@ -2142,15 +2247,16 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
 
 
     /**
-     * Removes all the recurring gift transfers where gifteeSubscriberIndex = &#63; from
-     * the database.
+     * Removes all the recurring gift transfers where gifteeSubscriberIndex = &#63; and
+     * companyId = &#63; from the database.
      *
      * @param gifteeSubscriberIndex the giftee subscriber index
+     * @param companyId the company ID
      */
     @Override
-    public void removeByRecurringGiftTransferByGifteeSubscriberIndex(long gifteeSubscriberIndex)
+    public void removeByRecurringGiftTransferByGifteeSubscriberIndex(long gifteeSubscriberIndex, long companyId)
     {
-        for (RecurringGiftTransfer recurringGiftTransfer : findByRecurringGiftTransferByGifteeSubscriberIndex(gifteeSubscriberIndex,
+        for (RecurringGiftTransfer recurringGiftTransfer : findByRecurringGiftTransferByGifteeSubscriberIndex(gifteeSubscriberIndex, companyId,
                 QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(recurringGiftTransfer);
@@ -2159,22 +2265,25 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
 
 
     /**
-     * Returns the number of recurring gift transfers where gifteeSubscriberIndex = &#63;.
+     * Returns the number of recurring gift transfers where gifteeSubscriberIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param gifteeSubscriberIndex the giftee subscriber index
+     * @param companyId the company ID
      * @return the number of matching recurring gift transfers
      */
     @Override
-    public int countByRecurringGiftTransferByGifteeSubscriberIndex(long gifteeSubscriberIndex)
+    public int countByRecurringGiftTransferByGifteeSubscriberIndex(long gifteeSubscriberIndex, long companyId)
     {
         FinderPath finderPath = _finderPathCountByRecurringGiftTransferByGifteeSubscriberIndex;
-        Object[] finderArgs = new Object[]{gifteeSubscriberIndex};
+        Object[] finderArgs = new Object[]{gifteeSubscriberIndex, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(2);
+            StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_RECURRINGGIFTTRANSFER_WHERE);
             sb.append(_FINDER_COLUMN_RECURRINGGIFTTRANSFERBYGIFTEESUBSCRIBERINDEX_GIFTEESUBSCRIBERINDEX_2);
+            sb.append(_FINDER_COLUMN_RECURRINGGIFTTRANSFERBYGIFTEESUBSCRIBERINDEX_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -2183,6 +2292,7 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(gifteeSubscriberIndex);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -2198,7 +2308,501 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_RECURRINGGIFTTRANSFERBYGIFTEESUBSCRIBERINDEX_GIFTEESUBSCRIBERINDEX_2 = "recurringGiftTransfer.gifteeSubscriberIndex = ?";
+    private static final String _FINDER_COLUMN_RECURRINGGIFTTRANSFERBYGIFTEESUBSCRIBERINDEX_GIFTEESUBSCRIBERINDEX_2 = "recurringGiftTransfer.gifteeSubscriberIndex = ? AND ";
+    private static final String _FINDER_COLUMN_RECURRINGGIFTTRANSFERBYGIFTEESUBSCRIBERINDEX_COMPANYID_2 = "recurringGiftTransfer.companyId = ?";
+    private FinderPath _finderPathWithPaginationFindByCompanyId;
+    private FinderPath _finderPathWithoutPaginationFindByCompanyId;
+    private FinderPath _finderPathCountByCompanyId;
+
+
+    /**
+     * Returns all the recurring gift transfers where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching recurring gift transfers
+     */
+    @Override
+    public List<RecurringGiftTransfer> findByCompanyId(long companyId)
+    {
+        return findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+    }
+
+
+    /**
+     * Returns a range of all the recurring gift transfers where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>RecurringGiftTransferModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of recurring gift transfers
+     * @param end the upper bound of the range of recurring gift transfers (not inclusive)
+     * @return the range of matching recurring gift transfers
+     */
+    @Override
+    public List<RecurringGiftTransfer> findByCompanyId(long companyId, int start, int end)
+    {
+        return findByCompanyId(companyId, start, end, null);
+    }
+
+
+    /**
+     * Returns an ordered range of all the recurring gift transfers where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>RecurringGiftTransferModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of recurring gift transfers
+     * @param end the upper bound of the range of recurring gift transfers (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching recurring gift transfers
+     */
+    @Override
+    public List<RecurringGiftTransfer> findByCompanyId(long companyId, int start, int end, OrderByComparator<RecurringGiftTransfer> orderByComparator)
+    {
+        return findByCompanyId(companyId, start, end, orderByComparator, true);
+    }
+
+
+    /**
+     * Returns an ordered range of all the recurring gift transfers where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>RecurringGiftTransferModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of recurring gift transfers
+     * @param end the upper bound of the range of recurring gift transfers (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching recurring gift transfers
+     */
+    @Override
+    public List<RecurringGiftTransfer> findByCompanyId(long companyId, int start, int end, OrderByComparator<RecurringGiftTransfer> orderByComparator,
+            boolean useFinderCache)
+    {
+        FinderPath finderPath = null;
+        Object[] finderArgs = null;
+        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
+        {
+            if (useFinderCache)
+            {
+                finderPath = _finderPathWithoutPaginationFindByCompanyId;
+                finderArgs = new Object[]{companyId};
+            }
+        }
+        else if (useFinderCache)
+        {
+            finderPath = _finderPathWithPaginationFindByCompanyId;
+            finderArgs = new Object[]{companyId, start, end, orderByComparator};
+        }
+        List<RecurringGiftTransfer> list = null;
+        if (useFinderCache)
+        {
+            list = (List<RecurringGiftTransfer>) dummyFinderCache.getResult(finderPath, finderArgs);
+            if ((list != null) && !list.isEmpty())
+            {
+                for (RecurringGiftTransfer recurringGiftTransfer : list)
+                {
+                    if (companyId != recurringGiftTransfer.getCompanyId())
+                    {
+                        list = null;
+                        break;
+                    }
+                }
+            }
+        }
+        if (list == null)
+        {
+            StringBundler sb = null;
+            if (orderByComparator != null)
+            {
+                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+            }
+            else
+            {
+                sb = new StringBundler(3);
+            }
+            sb.append(_SQL_SELECT_RECURRINGGIFTTRANSFER_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            if (orderByComparator != null)
+            {
+                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+            }
+            else
+            {
+                sb.append(RecurringGiftTransferModelImpl.ORDER_BY_JPQL);
+            }
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                list = (List<RecurringGiftTransfer>) QueryUtil.list(query, getDialect(), start, end);
+                cacheResult(list);
+                if (useFinderCache)
+                {
+                    dummyFinderCache.putResult(finderPath, finderArgs, list);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return list;
+    }
+
+
+    /**
+     * Returns the first recurring gift transfer in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching recurring gift transfer
+     * @throws NoSuchRecurringGiftTransferException if a matching recurring gift transfer
+     *             could not be found
+     */
+    @Override
+    public RecurringGiftTransfer findByCompanyId_First(long companyId, OrderByComparator<RecurringGiftTransfer> orderByComparator)
+            throws NoSuchRecurringGiftTransferException
+    {
+        RecurringGiftTransfer recurringGiftTransfer = fetchByCompanyId_First(companyId, orderByComparator);
+        if (recurringGiftTransfer != null)
+        {
+            return recurringGiftTransfer;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchRecurringGiftTransferException(sb.toString());
+    }
+
+
+    /**
+     * Returns the first recurring gift transfer in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching recurring gift transfer, or <code>null</code> if a
+     *         matching recurring gift transfer could not be found
+     */
+    @Override
+    public RecurringGiftTransfer fetchByCompanyId_First(long companyId, OrderByComparator<RecurringGiftTransfer> orderByComparator)
+    {
+        List<RecurringGiftTransfer> list = findByCompanyId(companyId, 0, 1, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the last recurring gift transfer in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching recurring gift transfer
+     * @throws NoSuchRecurringGiftTransferException if a matching recurring gift transfer
+     *             could not be found
+     */
+    @Override
+    public RecurringGiftTransfer findByCompanyId_Last(long companyId, OrderByComparator<RecurringGiftTransfer> orderByComparator)
+            throws NoSuchRecurringGiftTransferException
+    {
+        RecurringGiftTransfer recurringGiftTransfer = fetchByCompanyId_Last(companyId, orderByComparator);
+        if (recurringGiftTransfer != null)
+        {
+            return recurringGiftTransfer;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchRecurringGiftTransferException(sb.toString());
+    }
+
+
+    /**
+     * Returns the last recurring gift transfer in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching recurring gift transfer, or <code>null</code> if a
+     *         matching recurring gift transfer could not be found
+     */
+    @Override
+    public RecurringGiftTransfer fetchByCompanyId_Last(long companyId, OrderByComparator<RecurringGiftTransfer> orderByComparator)
+    {
+        int count = countByCompanyId(companyId);
+        if (count == 0)
+        {
+            return null;
+        }
+        List<RecurringGiftTransfer> list = findByCompanyId(companyId, count - 1, count, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the recurring gift transfers before and after the current recurring gift
+     * transfer in the ordered set where companyId = &#63;.
+     *
+     * @param recurringGiftTransferIndex the primary key of the current recurring gift
+     *            transfer
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next recurring gift transfer
+     * @throws NoSuchRecurringGiftTransferException if a recurring gift transfer with the
+     *             primary key could not be found
+     */
+    @Override
+    public RecurringGiftTransfer[] findByCompanyId_PrevAndNext(long recurringGiftTransferIndex, long companyId,
+            OrderByComparator<RecurringGiftTransfer> orderByComparator) throws NoSuchRecurringGiftTransferException
+    {
+        RecurringGiftTransfer recurringGiftTransfer = findByPrimaryKey(recurringGiftTransferIndex);
+        Session session = null;
+        try
+        {
+            session = openSession();
+            RecurringGiftTransfer[] array = new RecurringGiftTransferImpl[3];
+            array[0] = getByCompanyId_PrevAndNext(session, recurringGiftTransfer, companyId, orderByComparator, true);
+            array[1] = recurringGiftTransfer;
+            array[2] = getByCompanyId_PrevAndNext(session, recurringGiftTransfer, companyId, orderByComparator, false);
+            return array;
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+    }
+
+
+    protected RecurringGiftTransfer getByCompanyId_PrevAndNext(Session session, RecurringGiftTransfer recurringGiftTransfer, long companyId,
+            OrderByComparator<RecurringGiftTransfer> orderByComparator, boolean previous)
+    {
+        StringBundler sb = null;
+        if (orderByComparator != null)
+        {
+            sb = new StringBundler(
+                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+        }
+        else
+        {
+            sb = new StringBundler(3);
+        }
+        sb.append(_SQL_SELECT_RECURRINGGIFTTRANSFER_WHERE);
+        sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+        if (orderByComparator != null)
+        {
+            String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
+            if (orderByConditionFields.length > 0)
+            {
+                sb.append(WHERE_AND);
+            }
+            for (int i = 0; i < orderByConditionFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByConditionFields[i]);
+                if ((i + 1) < orderByConditionFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN);
+                    }
+                }
+            }
+            sb.append(ORDER_BY_CLAUSE);
+            String[] orderByFields = orderByComparator.getOrderByFields();
+            for (int i = 0; i < orderByFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByFields[i]);
+                if ((i + 1) < orderByFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC);
+                    }
+                }
+            }
+        }
+        else
+        {
+            sb.append(RecurringGiftTransferModelImpl.ORDER_BY_JPQL);
+        }
+        String sql = sb.toString();
+        Query query = session.createQuery(sql);
+        query.setFirstResult(0);
+        query.setMaxResults(2);
+        QueryPos queryPos = QueryPos.getInstance(query);
+        queryPos.add(companyId);
+        if (orderByComparator != null)
+        {
+            for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(recurringGiftTransfer))
+            {
+                queryPos.add(orderByConditionValue);
+            }
+        }
+        List<RecurringGiftTransfer> list = query.list();
+        if (list.size() == 2)
+        {
+            return list.get(1);
+        }
+        else
+        {
+            return null;
+        }
+    }
+
+
+    /**
+     * Removes all the recurring gift transfers where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    @Override
+    public void removeByCompanyId(long companyId)
+    {
+        for (RecurringGiftTransfer recurringGiftTransfer : findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        {
+            remove(recurringGiftTransfer);
+        }
+    }
+
+
+    /**
+     * Returns the number of recurring gift transfers where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching recurring gift transfers
+     */
+    @Override
+    public int countByCompanyId(long companyId)
+    {
+        FinderPath finderPath = _finderPathCountByCompanyId;
+        Object[] finderArgs = new Object[]{companyId};
+        Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
+        if (count == null)
+        {
+            StringBundler sb = new StringBundler(2);
+            sb.append(_SQL_COUNT_RECURRINGGIFTTRANSFER_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                count = (Long) query.uniqueResult();
+                dummyFinderCache.putResult(finderPath, finderArgs, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+    private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "recurringGiftTransfer.companyId = ?";
 
 
     public RecurringGiftTransferPersistenceImpl()
@@ -2309,6 +2913,7 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
         RecurringGiftTransfer recurringGiftTransfer = new RecurringGiftTransferImpl();
         recurringGiftTransfer.setNew(true);
         recurringGiftTransfer.setPrimaryKey(recurringGiftTransferIndex);
+        recurringGiftTransfer.setCompanyId(CompanyThreadLocal.getCompanyId());
         return recurringGiftTransfer;
     }
 
@@ -2755,45 +3360,52 @@ public class RecurringGiftTransferPersistenceImpl extends BasePersistenceImpl<Re
                 true);
         _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
         _finderPathWithPaginationFindByRecurringGiftTransferByGifterSubscriptionIdentifier = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION,
-                "findByRecurringGiftTransferByGifterSubscriptionIdentifier",
-                new String[]{String.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"GifterSubscriptionIdentifier"}, true);
+                "findByRecurringGiftTransferByGifterSubscriptionIdentifier", new String[]{String.class.getName(), Long.class.getName(),
+                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"GifterSubscriptionIdentifier", "companyId"}, true);
         _finderPathWithoutPaginationFindByRecurringGiftTransferByGifterSubscriptionIdentifier = new FinderPath(
                 FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByRecurringGiftTransferByGifterSubscriptionIdentifier",
-                new String[]{String.class.getName()}, new String[]{"GifterSubscriptionIdentifier"}, true);
+                new String[]{String.class.getName(), Long.class.getName()}, new String[]{"GifterSubscriptionIdentifier", "companyId"}, true);
         _finderPathCountByRecurringGiftTransferByGifterSubscriptionIdentifier = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
-                "countByRecurringGiftTransferByGifterSubscriptionIdentifier", new String[]{String.class.getName()},
-                new String[]{"GifterSubscriptionIdentifier"}, false);
+                "countByRecurringGiftTransferByGifterSubscriptionIdentifier", new String[]{String.class.getName(), Long.class.getName()},
+                new String[]{"GifterSubscriptionIdentifier", "companyId"}, false);
         _finderPathWithPaginationFindByRecurringGiftTransferByGifteeSubscriptionIdentifier = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION,
-                "findByRecurringGiftTransferByGifteeSubscriptionIdentifier",
-                new String[]{String.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"gifteeSubscriptionIdentifier"}, true);
+                "findByRecurringGiftTransferByGifteeSubscriptionIdentifier", new String[]{String.class.getName(), Long.class.getName(),
+                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"gifteeSubscriptionIdentifier", "companyId"}, true);
         _finderPathWithoutPaginationFindByRecurringGiftTransferByGifteeSubscriptionIdentifier = new FinderPath(
                 FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByRecurringGiftTransferByGifteeSubscriptionIdentifier",
-                new String[]{String.class.getName()}, new String[]{"gifteeSubscriptionIdentifier"}, true);
+                new String[]{String.class.getName(), Long.class.getName()}, new String[]{"gifteeSubscriptionIdentifier", "companyId"}, true);
         _finderPathCountByRecurringGiftTransferByGifteeSubscriptionIdentifier = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
-                "countByRecurringGiftTransferByGifteeSubscriptionIdentifier", new String[]{String.class.getName()},
-                new String[]{"gifteeSubscriptionIdentifier"}, false);
+                "countByRecurringGiftTransferByGifteeSubscriptionIdentifier", new String[]{String.class.getName(), Long.class.getName()},
+                new String[]{"gifteeSubscriptionIdentifier", "companyId"}, false);
         _finderPathWithPaginationFindByRecurringGiftTransferByGifterSubscriberIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION,
-                "findByRecurringGiftTransferByGifterSubscriberIndex",
-                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"gifterSubscriberIndex"}, true);
+                "findByRecurringGiftTransferByGifterSubscriberIndex", new String[]{Long.class.getName(), Long.class.getName(),
+                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"gifterSubscriberIndex", "companyId"}, true);
         _finderPathWithoutPaginationFindByRecurringGiftTransferByGifterSubscriberIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
-                "findByRecurringGiftTransferByGifterSubscriberIndex", new String[]{Long.class.getName()}, new String[]{"gifterSubscriberIndex"},
-                true);
+                "findByRecurringGiftTransferByGifterSubscriberIndex", new String[]{Long.class.getName(), Long.class.getName()},
+                new String[]{"gifterSubscriberIndex", "companyId"}, true);
         _finderPathCountByRecurringGiftTransferByGifterSubscriberIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
-                "countByRecurringGiftTransferByGifterSubscriberIndex", new String[]{Long.class.getName()}, new String[]{"gifterSubscriberIndex"},
-                false);
+                "countByRecurringGiftTransferByGifterSubscriberIndex", new String[]{Long.class.getName(), Long.class.getName()},
+                new String[]{"gifterSubscriberIndex", "companyId"}, false);
         _finderPathWithPaginationFindByRecurringGiftTransferByGifteeSubscriberIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION,
-                "findByRecurringGiftTransferByGifteeSubscriberIndex",
-                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"gifteeSubscriberIndex"}, true);
+                "findByRecurringGiftTransferByGifteeSubscriberIndex", new String[]{Long.class.getName(), Long.class.getName(),
+                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"gifteeSubscriberIndex", "companyId"}, true);
         _finderPathWithoutPaginationFindByRecurringGiftTransferByGifteeSubscriberIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
-                "findByRecurringGiftTransferByGifteeSubscriberIndex", new String[]{Long.class.getName()}, new String[]{"gifteeSubscriberIndex"},
-                true);
+                "findByRecurringGiftTransferByGifteeSubscriberIndex", new String[]{Long.class.getName(), Long.class.getName()},
+                new String[]{"gifteeSubscriberIndex", "companyId"}, true);
         _finderPathCountByRecurringGiftTransferByGifteeSubscriberIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
-                "countByRecurringGiftTransferByGifteeSubscriberIndex", new String[]{Long.class.getName()}, new String[]{"gifteeSubscriberIndex"},
-                false);
+                "countByRecurringGiftTransferByGifteeSubscriberIndex", new String[]{Long.class.getName(), Long.class.getName()},
+                new String[]{"gifteeSubscriberIndex", "companyId"}, false);
+        _finderPathWithPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"companyId"}, true);
+        _finderPathWithoutPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, true);
+        _finderPathCountByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, false);
     }
 
 

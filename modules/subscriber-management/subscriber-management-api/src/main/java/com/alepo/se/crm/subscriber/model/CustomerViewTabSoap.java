@@ -32,6 +32,7 @@ public class CustomerViewTabSoap implements Serializable
     public static CustomerViewTabSoap toSoapModel(CustomerViewTab model)
     {
         CustomerViewTabSoap soapModel = new CustomerViewTabSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setTabIndex(model.getTabIndex());
         soapModel.setTabName(model.getTabName());
         soapModel.setPortletId(model.getPortletId());
@@ -98,6 +99,18 @@ public class CustomerViewTabSoap implements Serializable
     }
 
 
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
+    }
+
+
     public long getTabIndex()
     {
         return _tabIndex;
@@ -145,6 +158,7 @@ public class CustomerViewTabSoap implements Serializable
         _cmd = cmd;
     }
 
+    private long _companyId;
     private long _tabIndex;
     private String _tabName;
     private String _portletId;

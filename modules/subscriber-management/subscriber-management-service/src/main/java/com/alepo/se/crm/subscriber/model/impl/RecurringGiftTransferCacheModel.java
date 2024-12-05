@@ -64,8 +64,10 @@ public class RecurringGiftTransferCacheModel implements CacheModel<RecurringGift
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(27);
-        sb.append("{recurringGiftTransferIndex=");
+        StringBundler sb = new StringBundler(29);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", recurringGiftTransferIndex=");
         sb.append(recurringGiftTransferIndex);
         sb.append(", gifterSubscriptionIdentifier=");
         sb.append(gifterSubscriptionIdentifier);
@@ -100,6 +102,7 @@ public class RecurringGiftTransferCacheModel implements CacheModel<RecurringGift
     public RecurringGiftTransfer toEntityModel()
     {
         RecurringGiftTransferImpl recurringGiftTransferImpl = new RecurringGiftTransferImpl();
+        recurringGiftTransferImpl.setCompanyId(companyId);
         recurringGiftTransferImpl.setRecurringGiftTransferIndex(recurringGiftTransferIndex);
         if (gifterSubscriptionIdentifier == null)
         {
@@ -177,6 +180,7 @@ public class RecurringGiftTransferCacheModel implements CacheModel<RecurringGift
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         recurringGiftTransferIndex = objectInput.readLong();
         gifterSubscriptionIdentifier = objectInput.readUTF();
         gifterSubscriberIndex = objectInput.readLong();
@@ -196,6 +200,7 @@ public class RecurringGiftTransferCacheModel implements CacheModel<RecurringGift
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(recurringGiftTransferIndex);
         if (gifterSubscriptionIdentifier == null)
         {
@@ -260,6 +265,7 @@ public class RecurringGiftTransferCacheModel implements CacheModel<RecurringGift
         }
     }
 
+    public long companyId;
     public long recurringGiftTransferIndex;
     public String gifterSubscriptionIdentifier;
     public long gifterSubscriberIndex;

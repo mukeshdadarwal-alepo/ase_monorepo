@@ -33,6 +33,7 @@ import com.liferay.portal.kernel.dao.orm.SessionFactory;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 import com.liferay.portal.kernel.service.persistence.impl.BasePersistenceImpl;
 import com.liferay.portal.kernel.util.HashMapDictionary;
@@ -99,21 +100,22 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
 
     /**
      * Returns all the switch product config eop detailses where planChangeRequestIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param planChangeRequestIndex the plan change request index
+     * @param companyId the company ID
      * @return the matching switch product config eop detailses
      */
     @Override
-    public List<SwitchProductConfigEOPDetails> findByPlanChangeRequest(long planChangeRequestIndex)
+    public List<SwitchProductConfigEOPDetails> findByPlanChangeRequest(long planChangeRequestIndex, long companyId)
     {
-        return findByPlanChangeRequest(planChangeRequestIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findByPlanChangeRequest(planChangeRequestIndex, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
      * Returns a range of all the switch product config eop detailses where
-     * planChangeRequestIndex = &#63;.
+     * planChangeRequestIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -128,21 +130,22 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
      * </p>
      *
      * @param planChangeRequestIndex the plan change request index
+     * @param companyId the company ID
      * @param start the lower bound of the range of switch product config eop detailses
      * @param end the upper bound of the range of switch product config eop detailses (not
      *            inclusive)
      * @return the range of matching switch product config eop detailses
      */
     @Override
-    public List<SwitchProductConfigEOPDetails> findByPlanChangeRequest(long planChangeRequestIndex, int start, int end)
+    public List<SwitchProductConfigEOPDetails> findByPlanChangeRequest(long planChangeRequestIndex, long companyId, int start, int end)
     {
-        return findByPlanChangeRequest(planChangeRequestIndex, start, end, null);
+        return findByPlanChangeRequest(planChangeRequestIndex, companyId, start, end, null);
     }
 
 
     /**
      * Returns an ordered range of all the switch product config eop detailses where
-     * planChangeRequestIndex = &#63;.
+     * planChangeRequestIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -157,6 +160,7 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
      * </p>
      *
      * @param planChangeRequestIndex the plan change request index
+     * @param companyId the company ID
      * @param start the lower bound of the range of switch product config eop detailses
      * @param end the upper bound of the range of switch product config eop detailses (not
      *            inclusive)
@@ -165,16 +169,16 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
      * @return the ordered range of matching switch product config eop detailses
      */
     @Override
-    public List<SwitchProductConfigEOPDetails> findByPlanChangeRequest(long planChangeRequestIndex, int start, int end,
+    public List<SwitchProductConfigEOPDetails> findByPlanChangeRequest(long planChangeRequestIndex, long companyId, int start, int end,
             OrderByComparator<SwitchProductConfigEOPDetails> orderByComparator)
     {
-        return findByPlanChangeRequest(planChangeRequestIndex, start, end, orderByComparator, true);
+        return findByPlanChangeRequest(planChangeRequestIndex, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
      * Returns an ordered range of all the switch product config eop detailses where
-     * planChangeRequestIndex = &#63;.
+     * planChangeRequestIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -189,6 +193,7 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
      * </p>
      *
      * @param planChangeRequestIndex the plan change request index
+     * @param companyId the company ID
      * @param start the lower bound of the range of switch product config eop detailses
      * @param end the upper bound of the range of switch product config eop detailses (not
      *            inclusive)
@@ -198,7 +203,7 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
      * @return the ordered range of matching switch product config eop detailses
      */
     @Override
-    public List<SwitchProductConfigEOPDetails> findByPlanChangeRequest(long planChangeRequestIndex, int start, int end,
+    public List<SwitchProductConfigEOPDetails> findByPlanChangeRequest(long planChangeRequestIndex, long companyId, int start, int end,
             OrderByComparator<SwitchProductConfigEOPDetails> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
@@ -208,13 +213,13 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
             if (useFinderCache)
             {
                 finderPath = _finderPathWithoutPaginationFindByPlanChangeRequest;
-                finderArgs = new Object[]{planChangeRequestIndex};
+                finderArgs = new Object[]{planChangeRequestIndex, companyId};
             }
         }
         else if (useFinderCache)
         {
             finderPath = _finderPathWithPaginationFindByPlanChangeRequest;
-            finderArgs = new Object[]{planChangeRequestIndex, start, end, orderByComparator};
+            finderArgs = new Object[]{planChangeRequestIndex, companyId, start, end, orderByComparator};
         }
         List<SwitchProductConfigEOPDetails> list = null;
         if (useFinderCache)
@@ -224,7 +229,8 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
             {
                 for (SwitchProductConfigEOPDetails switchProductConfigEOPDetails : list)
                 {
-                    if (planChangeRequestIndex != switchProductConfigEOPDetails.getPlanChangeRequestIndex())
+                    if ((planChangeRequestIndex != switchProductConfigEOPDetails.getPlanChangeRequestIndex())
+                            || (companyId != switchProductConfigEOPDetails.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -237,14 +243,15 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(3);
+                sb = new StringBundler(4);
             }
             sb.append(_SQL_SELECT_SWITCHPRODUCTCONFIGEOPDETAILS_WHERE);
             sb.append(_FINDER_COLUMN_PLANCHANGEREQUEST_PLANCHANGEREQUESTINDEX_2);
+            sb.append(_FINDER_COLUMN_PLANCHANGEREQUEST_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -261,6 +268,7 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(planChangeRequestIndex);
+                queryPos.add(companyId);
                 list = (List<SwitchProductConfigEOPDetails>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -283,9 +291,10 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
 
     /**
      * Returns the first switch product config eop details in the ordered set where
-     * planChangeRequestIndex = &#63;.
+     * planChangeRequestIndex = &#63; and companyId = &#63;.
      *
      * @param planChangeRequestIndex the plan change request index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching switch product config eop details
@@ -293,18 +302,21 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
      *             config eop details could not be found
      */
     @Override
-    public SwitchProductConfigEOPDetails findByPlanChangeRequest_First(long planChangeRequestIndex,
+    public SwitchProductConfigEOPDetails findByPlanChangeRequest_First(long planChangeRequestIndex, long companyId,
             OrderByComparator<SwitchProductConfigEOPDetails> orderByComparator) throws NoSuchSwitchProductConfigEOPDetailsException
     {
-        SwitchProductConfigEOPDetails switchProductConfigEOPDetails = fetchByPlanChangeRequest_First(planChangeRequestIndex, orderByComparator);
+        SwitchProductConfigEOPDetails switchProductConfigEOPDetails = fetchByPlanChangeRequest_First(planChangeRequestIndex, companyId,
+                orderByComparator);
         if (switchProductConfigEOPDetails != null)
         {
             return switchProductConfigEOPDetails;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("planChangeRequestIndex=");
         sb.append(planChangeRequestIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchSwitchProductConfigEOPDetailsException(sb.toString());
     }
@@ -312,19 +324,20 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
 
     /**
      * Returns the first switch product config eop details in the ordered set where
-     * planChangeRequestIndex = &#63;.
+     * planChangeRequestIndex = &#63; and companyId = &#63;.
      *
      * @param planChangeRequestIndex the plan change request index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching switch product config eop details, or <code>null</code>
      *         if a matching switch product config eop details could not be found
      */
     @Override
-    public SwitchProductConfigEOPDetails fetchByPlanChangeRequest_First(long planChangeRequestIndex,
+    public SwitchProductConfigEOPDetails fetchByPlanChangeRequest_First(long planChangeRequestIndex, long companyId,
             OrderByComparator<SwitchProductConfigEOPDetails> orderByComparator)
     {
-        List<SwitchProductConfigEOPDetails> list = findByPlanChangeRequest(planChangeRequestIndex, 0, 1, orderByComparator);
+        List<SwitchProductConfigEOPDetails> list = findByPlanChangeRequest(planChangeRequestIndex, companyId, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -335,9 +348,10 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
 
     /**
      * Returns the last switch product config eop details in the ordered set where
-     * planChangeRequestIndex = &#63;.
+     * planChangeRequestIndex = &#63; and companyId = &#63;.
      *
      * @param planChangeRequestIndex the plan change request index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching switch product config eop details
@@ -345,18 +359,21 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
      *             config eop details could not be found
      */
     @Override
-    public SwitchProductConfigEOPDetails findByPlanChangeRequest_Last(long planChangeRequestIndex,
+    public SwitchProductConfigEOPDetails findByPlanChangeRequest_Last(long planChangeRequestIndex, long companyId,
             OrderByComparator<SwitchProductConfigEOPDetails> orderByComparator) throws NoSuchSwitchProductConfigEOPDetailsException
     {
-        SwitchProductConfigEOPDetails switchProductConfigEOPDetails = fetchByPlanChangeRequest_Last(planChangeRequestIndex, orderByComparator);
+        SwitchProductConfigEOPDetails switchProductConfigEOPDetails = fetchByPlanChangeRequest_Last(planChangeRequestIndex, companyId,
+                orderByComparator);
         if (switchProductConfigEOPDetails != null)
         {
             return switchProductConfigEOPDetails;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("planChangeRequestIndex=");
         sb.append(planChangeRequestIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchSwitchProductConfigEOPDetailsException(sb.toString());
     }
@@ -364,24 +381,25 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
 
     /**
      * Returns the last switch product config eop details in the ordered set where
-     * planChangeRequestIndex = &#63;.
+     * planChangeRequestIndex = &#63; and companyId = &#63;.
      *
      * @param planChangeRequestIndex the plan change request index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching switch product config eop details, or <code>null</code>
      *         if a matching switch product config eop details could not be found
      */
     @Override
-    public SwitchProductConfigEOPDetails fetchByPlanChangeRequest_Last(long planChangeRequestIndex,
+    public SwitchProductConfigEOPDetails fetchByPlanChangeRequest_Last(long planChangeRequestIndex, long companyId,
             OrderByComparator<SwitchProductConfigEOPDetails> orderByComparator)
     {
-        int count = countByPlanChangeRequest(planChangeRequestIndex);
+        int count = countByPlanChangeRequest(planChangeRequestIndex, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<SwitchProductConfigEOPDetails> list = findByPlanChangeRequest(planChangeRequestIndex, count - 1, count, orderByComparator);
+        List<SwitchProductConfigEOPDetails> list = findByPlanChangeRequest(planChangeRequestIndex, companyId, count - 1, count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -392,11 +410,13 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
 
     /**
      * Returns the switch product config eop detailses before and after the current switch
-     * product config eop details in the ordered set where planChangeRequestIndex = &#63;.
+     * product config eop details in the ordered set where planChangeRequestIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param planChangeDetailsIndex the primary key of the current switch product config
      *            eop details
      * @param planChangeRequestIndex the plan change request index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next switch product config eop details
@@ -405,7 +425,7 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
      */
     @Override
     public SwitchProductConfigEOPDetails[] findByPlanChangeRequest_PrevAndNext(long planChangeDetailsIndex, long planChangeRequestIndex,
-            OrderByComparator<SwitchProductConfigEOPDetails> orderByComparator) throws NoSuchSwitchProductConfigEOPDetailsException
+            long companyId, OrderByComparator<SwitchProductConfigEOPDetails> orderByComparator) throws NoSuchSwitchProductConfigEOPDetailsException
     {
         SwitchProductConfigEOPDetails switchProductConfigEOPDetails = findByPrimaryKey(planChangeDetailsIndex);
         Session session = null;
@@ -413,9 +433,11 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
         {
             session = openSession();
             SwitchProductConfigEOPDetails[] array = new SwitchProductConfigEOPDetailsImpl[3];
-            array[0] = getByPlanChangeRequest_PrevAndNext(session, switchProductConfigEOPDetails, planChangeRequestIndex, orderByComparator, true);
+            array[0] = getByPlanChangeRequest_PrevAndNext(session, switchProductConfigEOPDetails, planChangeRequestIndex, companyId,
+                    orderByComparator, true);
             array[1] = switchProductConfigEOPDetails;
-            array[2] = getByPlanChangeRequest_PrevAndNext(session, switchProductConfigEOPDetails, planChangeRequestIndex, orderByComparator, false);
+            array[2] = getByPlanChangeRequest_PrevAndNext(session, switchProductConfigEOPDetails, planChangeRequestIndex, companyId,
+                    orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -430,21 +452,22 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
 
 
     protected SwitchProductConfigEOPDetails getByPlanChangeRequest_PrevAndNext(Session session,
-            SwitchProductConfigEOPDetails switchProductConfigEOPDetails, long planChangeRequestIndex,
+            SwitchProductConfigEOPDetails switchProductConfigEOPDetails, long planChangeRequestIndex, long companyId,
             OrderByComparator<SwitchProductConfigEOPDetails> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(3);
+            sb = new StringBundler(4);
         }
         sb.append(_SQL_SELECT_SWITCHPRODUCTCONFIGEOPDETAILS_WHERE);
         sb.append(_FINDER_COLUMN_PLANCHANGEREQUEST_PLANCHANGEREQUESTINDEX_2);
+        sb.append(_FINDER_COLUMN_PLANCHANGEREQUEST_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -519,6 +542,7 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
         query.setMaxResults(2);
         QueryPos queryPos = QueryPos.getInstance(query);
         queryPos.add(planChangeRequestIndex);
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(switchProductConfigEOPDetails))
@@ -540,15 +564,16 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
 
     /**
      * Removes all the switch product config eop detailses where planChangeRequestIndex =
-     * &#63; from the database.
+     * &#63; and companyId = &#63; from the database.
      *
      * @param planChangeRequestIndex the plan change request index
+     * @param companyId the company ID
      */
     @Override
-    public void removeByPlanChangeRequest(long planChangeRequestIndex)
+    public void removeByPlanChangeRequest(long planChangeRequestIndex, long companyId)
     {
-        for (SwitchProductConfigEOPDetails switchProductConfigEOPDetails : findByPlanChangeRequest(planChangeRequestIndex, QueryUtil.ALL_POS,
-                QueryUtil.ALL_POS, null))
+        for (SwitchProductConfigEOPDetails switchProductConfigEOPDetails : findByPlanChangeRequest(planChangeRequestIndex, companyId,
+                QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(switchProductConfigEOPDetails);
         }
@@ -557,22 +582,24 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
 
     /**
      * Returns the number of switch product config eop detailses where
-     * planChangeRequestIndex = &#63;.
+     * planChangeRequestIndex = &#63; and companyId = &#63;.
      *
      * @param planChangeRequestIndex the plan change request index
+     * @param companyId the company ID
      * @return the number of matching switch product config eop detailses
      */
     @Override
-    public int countByPlanChangeRequest(long planChangeRequestIndex)
+    public int countByPlanChangeRequest(long planChangeRequestIndex, long companyId)
     {
         FinderPath finderPath = _finderPathCountByPlanChangeRequest;
-        Object[] finderArgs = new Object[]{planChangeRequestIndex};
+        Object[] finderArgs = new Object[]{planChangeRequestIndex, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(2);
+            StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_SWITCHPRODUCTCONFIGEOPDETAILS_WHERE);
             sb.append(_FINDER_COLUMN_PLANCHANGEREQUEST_PLANCHANGEREQUESTINDEX_2);
+            sb.append(_FINDER_COLUMN_PLANCHANGEREQUEST_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -581,6 +608,7 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(planChangeRequestIndex);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -596,36 +624,40 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_PLANCHANGEREQUEST_PLANCHANGEREQUESTINDEX_2 = "switchProductConfigEOPDetails.planChangeRequestIndex = ?";
+    private static final String _FINDER_COLUMN_PLANCHANGEREQUEST_PLANCHANGEREQUESTINDEX_2 = "switchProductConfigEOPDetails.planChangeRequestIndex = ? AND ";
+    private static final String _FINDER_COLUMN_PLANCHANGEREQUEST_COMPANYID_2 = "switchProductConfigEOPDetails.companyId = ?";
     private FinderPath _finderPathFetchByPlanChangeRequestIndexAndServiceTransactionIndex;
     private FinderPath _finderPathCountByPlanChangeRequestIndexAndServiceTransactionIndex;
 
 
     /**
      * Returns the switch product config eop details where planChangeRequestIndex = &#63;
-     * and serviceTransactionIndex = &#63; or throws a
+     * and serviceTransactionIndex = &#63; and companyId = &#63; or throws a
      * <code>NoSuchSwitchProductConfigEOPDetailsException</code> if it could not be found.
      *
      * @param planChangeRequestIndex the plan change request index
      * @param serviceTransactionIndex the service transaction index
+     * @param companyId the company ID
      * @return the matching switch product config eop details
      * @throws NoSuchSwitchProductConfigEOPDetailsException if a matching switch product
      *             config eop details could not be found
      */
     @Override
     public SwitchProductConfigEOPDetails findByPlanChangeRequestIndexAndServiceTransactionIndex(long planChangeRequestIndex,
-            long serviceTransactionIndex) throws NoSuchSwitchProductConfigEOPDetailsException
+            long serviceTransactionIndex, long companyId) throws NoSuchSwitchProductConfigEOPDetailsException
     {
         SwitchProductConfigEOPDetails switchProductConfigEOPDetails = fetchByPlanChangeRequestIndexAndServiceTransactionIndex(planChangeRequestIndex,
-                serviceTransactionIndex);
+                serviceTransactionIndex, companyId);
         if (switchProductConfigEOPDetails == null)
         {
-            StringBundler sb = new StringBundler(6);
+            StringBundler sb = new StringBundler(8);
             sb.append(_NO_SUCH_ENTITY_WITH_KEY);
             sb.append("planChangeRequestIndex=");
             sb.append(planChangeRequestIndex);
             sb.append(", serviceTransactionIndex=");
             sb.append(serviceTransactionIndex);
+            sb.append(", companyId=");
+            sb.append(companyId);
             sb.append("}");
             if (_log.isDebugEnabled())
             {
@@ -639,41 +671,43 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
 
     /**
      * Returns the switch product config eop details where planChangeRequestIndex = &#63;
-     * and serviceTransactionIndex = &#63; or returns <code>null</code> if it could not be
-     * found. Uses the finder cache.
+     * and serviceTransactionIndex = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param planChangeRequestIndex the plan change request index
      * @param serviceTransactionIndex the service transaction index
+     * @param companyId the company ID
      * @return the matching switch product config eop details, or <code>null</code> if a
      *         matching switch product config eop details could not be found
      */
     @Override
     public SwitchProductConfigEOPDetails fetchByPlanChangeRequestIndexAndServiceTransactionIndex(long planChangeRequestIndex,
-            long serviceTransactionIndex)
+            long serviceTransactionIndex, long companyId)
     {
-        return fetchByPlanChangeRequestIndexAndServiceTransactionIndex(planChangeRequestIndex, serviceTransactionIndex, true);
+        return fetchByPlanChangeRequestIndexAndServiceTransactionIndex(planChangeRequestIndex, serviceTransactionIndex, companyId, true);
     }
 
 
     /**
      * Returns the switch product config eop details where planChangeRequestIndex = &#63;
-     * and serviceTransactionIndex = &#63; or returns <code>null</code> if it could not be
-     * found, optionally using the finder cache.
+     * and serviceTransactionIndex = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found, optionally using the finder cache.
      *
      * @param planChangeRequestIndex the plan change request index
      * @param serviceTransactionIndex the service transaction index
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching switch product config eop details, or <code>null</code> if a
      *         matching switch product config eop details could not be found
      */
     @Override
     public SwitchProductConfigEOPDetails fetchByPlanChangeRequestIndexAndServiceTransactionIndex(long planChangeRequestIndex,
-            long serviceTransactionIndex, boolean useFinderCache)
+            long serviceTransactionIndex, long companyId, boolean useFinderCache)
     {
         Object[] finderArgs = null;
         if (useFinderCache)
         {
-            finderArgs = new Object[]{planChangeRequestIndex, serviceTransactionIndex};
+            finderArgs = new Object[]{planChangeRequestIndex, serviceTransactionIndex, companyId};
         }
         Object result = null;
         if (useFinderCache)
@@ -684,17 +718,19 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
         {
             SwitchProductConfigEOPDetails switchProductConfigEOPDetails = (SwitchProductConfigEOPDetails) result;
             if ((planChangeRequestIndex != switchProductConfigEOPDetails.getPlanChangeRequestIndex())
-                    || (serviceTransactionIndex != switchProductConfigEOPDetails.getServiceTransactionIndex()))
+                    || (serviceTransactionIndex != switchProductConfigEOPDetails.getServiceTransactionIndex())
+                    || (companyId != switchProductConfigEOPDetails.getCompanyId()))
             {
                 result = null;
             }
         }
         if (result == null)
         {
-            StringBundler sb = new StringBundler(4);
+            StringBundler sb = new StringBundler(5);
             sb.append(_SQL_SELECT_SWITCHPRODUCTCONFIGEOPDETAILS_WHERE);
             sb.append(_FINDER_COLUMN_PLANCHANGEREQUESTINDEXANDSERVICETRANSACTIONINDEX_PLANCHANGEREQUESTINDEX_2);
             sb.append(_FINDER_COLUMN_PLANCHANGEREQUESTINDEXANDSERVICETRANSACTIONINDEX_SERVICETRANSACTIONINDEX_2);
+            sb.append(_FINDER_COLUMN_PLANCHANGEREQUESTINDEXANDSERVICETRANSACTIONINDEX_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -704,6 +740,7 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(planChangeRequestIndex);
                 queryPos.add(serviceTransactionIndex);
+                queryPos.add(companyId);
                 List<SwitchProductConfigEOPDetails> list = query.list();
                 if (list.isEmpty())
                 {
@@ -721,10 +758,10 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
                         {
                             if (!useFinderCache)
                             {
-                                finderArgs = new Object[]{planChangeRequestIndex, serviceTransactionIndex};
+                                finderArgs = new Object[]{planChangeRequestIndex, serviceTransactionIndex, companyId};
                             }
                             _log.warn(
-                                    "SwitchProductConfigEOPDetailsPersistenceImpl.fetchByPlanChangeRequestIndexAndServiceTransactionIndex(long, long, boolean) with parameters ("
+                                    "SwitchProductConfigEOPDetailsPersistenceImpl.fetchByPlanChangeRequestIndexAndServiceTransactionIndex(long, long, long, boolean) with parameters ("
                                             + StringUtil.merge(finderArgs)
                                             + ") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
                         }
@@ -756,42 +793,46 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
 
     /**
      * Removes the switch product config eop details where planChangeRequestIndex = &#63;
-     * and serviceTransactionIndex = &#63; from the database.
+     * and serviceTransactionIndex = &#63; and companyId = &#63; from the database.
      *
      * @param planChangeRequestIndex the plan change request index
      * @param serviceTransactionIndex the service transaction index
+     * @param companyId the company ID
      * @return the switch product config eop details that was removed
      */
     @Override
     public SwitchProductConfigEOPDetails removeByPlanChangeRequestIndexAndServiceTransactionIndex(long planChangeRequestIndex,
-            long serviceTransactionIndex) throws NoSuchSwitchProductConfigEOPDetailsException
+            long serviceTransactionIndex, long companyId) throws NoSuchSwitchProductConfigEOPDetailsException
     {
         SwitchProductConfigEOPDetails switchProductConfigEOPDetails = findByPlanChangeRequestIndexAndServiceTransactionIndex(planChangeRequestIndex,
-                serviceTransactionIndex);
+                serviceTransactionIndex, companyId);
         return remove(switchProductConfigEOPDetails);
     }
 
 
     /**
      * Returns the number of switch product config eop detailses where
-     * planChangeRequestIndex = &#63; and serviceTransactionIndex = &#63;.
+     * planChangeRequestIndex = &#63; and serviceTransactionIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param planChangeRequestIndex the plan change request index
      * @param serviceTransactionIndex the service transaction index
+     * @param companyId the company ID
      * @return the number of matching switch product config eop detailses
      */
     @Override
-    public int countByPlanChangeRequestIndexAndServiceTransactionIndex(long planChangeRequestIndex, long serviceTransactionIndex)
+    public int countByPlanChangeRequestIndexAndServiceTransactionIndex(long planChangeRequestIndex, long serviceTransactionIndex, long companyId)
     {
         FinderPath finderPath = _finderPathCountByPlanChangeRequestIndexAndServiceTransactionIndex;
-        Object[] finderArgs = new Object[]{planChangeRequestIndex, serviceTransactionIndex};
+        Object[] finderArgs = new Object[]{planChangeRequestIndex, serviceTransactionIndex, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(3);
+            StringBundler sb = new StringBundler(4);
             sb.append(_SQL_COUNT_SWITCHPRODUCTCONFIGEOPDETAILS_WHERE);
             sb.append(_FINDER_COLUMN_PLANCHANGEREQUESTINDEXANDSERVICETRANSACTIONINDEX_PLANCHANGEREQUESTINDEX_2);
             sb.append(_FINDER_COLUMN_PLANCHANGEREQUESTINDEXANDSERVICETRANSACTIONINDEX_SERVICETRANSACTIONINDEX_2);
+            sb.append(_FINDER_COLUMN_PLANCHANGEREQUESTINDEXANDSERVICETRANSACTIONINDEX_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -801,6 +842,7 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(planChangeRequestIndex);
                 queryPos.add(serviceTransactionIndex);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -817,32 +859,36 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
     }
 
     private static final String _FINDER_COLUMN_PLANCHANGEREQUESTINDEXANDSERVICETRANSACTIONINDEX_PLANCHANGEREQUESTINDEX_2 = "switchProductConfigEOPDetails.planChangeRequestIndex = ? AND ";
-    private static final String _FINDER_COLUMN_PLANCHANGEREQUESTINDEXANDSERVICETRANSACTIONINDEX_SERVICETRANSACTIONINDEX_2 = "switchProductConfigEOPDetails.serviceTransactionIndex = ?";
+    private static final String _FINDER_COLUMN_PLANCHANGEREQUESTINDEXANDSERVICETRANSACTIONINDEX_SERVICETRANSACTIONINDEX_2 = "switchProductConfigEOPDetails.serviceTransactionIndex = ? AND ";
+    private static final String _FINDER_COLUMN_PLANCHANGEREQUESTINDEXANDSERVICETRANSACTIONINDEX_COMPANYID_2 = "switchProductConfigEOPDetails.companyId = ?";
     private FinderPath _finderPathFetchByServiceTransactionIndex;
     private FinderPath _finderPathCountByServiceTransactionIndex;
 
 
     /**
      * Returns the switch product config eop details where serviceTransactionIndex = &#63;
-     * or throws a <code>NoSuchSwitchProductConfigEOPDetailsException</code> if it could
-     * not be found.
+     * and companyId = &#63; or throws a
+     * <code>NoSuchSwitchProductConfigEOPDetailsException</code> if it could not be found.
      *
      * @param serviceTransactionIndex the service transaction index
+     * @param companyId the company ID
      * @return the matching switch product config eop details
      * @throws NoSuchSwitchProductConfigEOPDetailsException if a matching switch product
      *             config eop details could not be found
      */
     @Override
-    public SwitchProductConfigEOPDetails findByServiceTransactionIndex(long serviceTransactionIndex)
+    public SwitchProductConfigEOPDetails findByServiceTransactionIndex(long serviceTransactionIndex, long companyId)
             throws NoSuchSwitchProductConfigEOPDetailsException
     {
-        SwitchProductConfigEOPDetails switchProductConfigEOPDetails = fetchByServiceTransactionIndex(serviceTransactionIndex);
+        SwitchProductConfigEOPDetails switchProductConfigEOPDetails = fetchByServiceTransactionIndex(serviceTransactionIndex, companyId);
         if (switchProductConfigEOPDetails == null)
         {
-            StringBundler sb = new StringBundler(4);
+            StringBundler sb = new StringBundler(6);
             sb.append(_NO_SUCH_ENTITY_WITH_KEY);
             sb.append("serviceTransactionIndex=");
             sb.append(serviceTransactionIndex);
+            sb.append(", companyId=");
+            sb.append(companyId);
             sb.append("}");
             if (_log.isDebugEnabled())
             {
@@ -856,36 +902,39 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
 
     /**
      * Returns the switch product config eop details where serviceTransactionIndex = &#63;
-     * or returns <code>null</code> if it could not be found. Uses the finder cache.
+     * and companyId = &#63; or returns <code>null</code> if it could not be found. Uses
+     * the finder cache.
      *
      * @param serviceTransactionIndex the service transaction index
+     * @param companyId the company ID
      * @return the matching switch product config eop details, or <code>null</code> if a
      *         matching switch product config eop details could not be found
      */
     @Override
-    public SwitchProductConfigEOPDetails fetchByServiceTransactionIndex(long serviceTransactionIndex)
+    public SwitchProductConfigEOPDetails fetchByServiceTransactionIndex(long serviceTransactionIndex, long companyId)
     {
-        return fetchByServiceTransactionIndex(serviceTransactionIndex, true);
+        return fetchByServiceTransactionIndex(serviceTransactionIndex, companyId, true);
     }
 
 
     /**
      * Returns the switch product config eop details where serviceTransactionIndex = &#63;
-     * or returns <code>null</code> if it could not be found, optionally using the finder
-     * cache.
+     * and companyId = &#63; or returns <code>null</code> if it could not be found,
+     * optionally using the finder cache.
      *
      * @param serviceTransactionIndex the service transaction index
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching switch product config eop details, or <code>null</code> if a
      *         matching switch product config eop details could not be found
      */
     @Override
-    public SwitchProductConfigEOPDetails fetchByServiceTransactionIndex(long serviceTransactionIndex, boolean useFinderCache)
+    public SwitchProductConfigEOPDetails fetchByServiceTransactionIndex(long serviceTransactionIndex, long companyId, boolean useFinderCache)
     {
         Object[] finderArgs = null;
         if (useFinderCache)
         {
-            finderArgs = new Object[]{serviceTransactionIndex};
+            finderArgs = new Object[]{serviceTransactionIndex, companyId};
         }
         Object result = null;
         if (useFinderCache)
@@ -895,16 +944,18 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
         if (result instanceof SwitchProductConfigEOPDetails)
         {
             SwitchProductConfigEOPDetails switchProductConfigEOPDetails = (SwitchProductConfigEOPDetails) result;
-            if (serviceTransactionIndex != switchProductConfigEOPDetails.getServiceTransactionIndex())
+            if ((serviceTransactionIndex != switchProductConfigEOPDetails.getServiceTransactionIndex())
+                    || (companyId != switchProductConfigEOPDetails.getCompanyId()))
             {
                 result = null;
             }
         }
         if (result == null)
         {
-            StringBundler sb = new StringBundler(3);
+            StringBundler sb = new StringBundler(4);
             sb.append(_SQL_SELECT_SWITCHPRODUCTCONFIGEOPDETAILS_WHERE);
             sb.append(_FINDER_COLUMN_SERVICETRANSACTIONINDEX_SERVICETRANSACTIONINDEX_2);
+            sb.append(_FINDER_COLUMN_SERVICETRANSACTIONINDEX_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -913,6 +964,7 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(serviceTransactionIndex);
+                queryPos.add(companyId);
                 List<SwitchProductConfigEOPDetails> list = query.list();
                 if (list.isEmpty())
                 {
@@ -930,11 +982,12 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
                         {
                             if (!useFinderCache)
                             {
-                                finderArgs = new Object[]{serviceTransactionIndex};
+                                finderArgs = new Object[]{serviceTransactionIndex, companyId};
                             }
-                            _log.warn("SwitchProductConfigEOPDetailsPersistenceImpl.fetchByServiceTransactionIndex(long, boolean) with parameters ("
-                                    + StringUtil.merge(finderArgs)
-                                    + ") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
+                            _log.warn(
+                                    "SwitchProductConfigEOPDetailsPersistenceImpl.fetchByServiceTransactionIndex(long, long, boolean) with parameters ("
+                                            + StringUtil.merge(finderArgs)
+                                            + ") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
                         }
                     }
                     SwitchProductConfigEOPDetails switchProductConfigEOPDetails = list.get(0);
@@ -964,38 +1017,41 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
 
     /**
      * Removes the switch product config eop details where serviceTransactionIndex = &#63;
-     * from the database.
+     * and companyId = &#63; from the database.
      *
      * @param serviceTransactionIndex the service transaction index
+     * @param companyId the company ID
      * @return the switch product config eop details that was removed
      */
     @Override
-    public SwitchProductConfigEOPDetails removeByServiceTransactionIndex(long serviceTransactionIndex)
+    public SwitchProductConfigEOPDetails removeByServiceTransactionIndex(long serviceTransactionIndex, long companyId)
             throws NoSuchSwitchProductConfigEOPDetailsException
     {
-        SwitchProductConfigEOPDetails switchProductConfigEOPDetails = findByServiceTransactionIndex(serviceTransactionIndex);
+        SwitchProductConfigEOPDetails switchProductConfigEOPDetails = findByServiceTransactionIndex(serviceTransactionIndex, companyId);
         return remove(switchProductConfigEOPDetails);
     }
 
 
     /**
      * Returns the number of switch product config eop detailses where
-     * serviceTransactionIndex = &#63;.
+     * serviceTransactionIndex = &#63; and companyId = &#63;.
      *
      * @param serviceTransactionIndex the service transaction index
+     * @param companyId the company ID
      * @return the number of matching switch product config eop detailses
      */
     @Override
-    public int countByServiceTransactionIndex(long serviceTransactionIndex)
+    public int countByServiceTransactionIndex(long serviceTransactionIndex, long companyId)
     {
         FinderPath finderPath = _finderPathCountByServiceTransactionIndex;
-        Object[] finderArgs = new Object[]{serviceTransactionIndex};
+        Object[] finderArgs = new Object[]{serviceTransactionIndex, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(2);
+            StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_SWITCHPRODUCTCONFIGEOPDETAILS_WHERE);
             sb.append(_FINDER_COLUMN_SERVICETRANSACTIONINDEX_SERVICETRANSACTIONINDEX_2);
+            sb.append(_FINDER_COLUMN_SERVICETRANSACTIONINDEX_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -1004,6 +1060,7 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(serviceTransactionIndex);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -1019,28 +1076,31 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_SERVICETRANSACTIONINDEX_SERVICETRANSACTIONINDEX_2 = "switchProductConfigEOPDetails.serviceTransactionIndex = ?";
+    private static final String _FINDER_COLUMN_SERVICETRANSACTIONINDEX_SERVICETRANSACTIONINDEX_2 = "switchProductConfigEOPDetails.serviceTransactionIndex = ? AND ";
+    private static final String _FINDER_COLUMN_SERVICETRANSACTIONINDEX_COMPANYID_2 = "switchProductConfigEOPDetails.companyId = ?";
     private FinderPath _finderPathWithPaginationFindByUserIndex;
     private FinderPath _finderPathWithoutPaginationFindByUserIndex;
     private FinderPath _finderPathCountByUserIndex;
 
 
     /**
-     * Returns all the switch product config eop detailses where userIndex = &#63;.
+     * Returns all the switch product config eop detailses where userIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param userIndex the user index
+     * @param companyId the company ID
      * @return the matching switch product config eop detailses
      */
     @Override
-    public List<SwitchProductConfigEOPDetails> findByUserIndex(long userIndex)
+    public List<SwitchProductConfigEOPDetails> findByUserIndex(long userIndex, long companyId)
     {
-        return findByUserIndex(userIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findByUserIndex(userIndex, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
      * Returns a range of all the switch product config eop detailses where userIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1055,21 +1115,22 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
      * </p>
      *
      * @param userIndex the user index
+     * @param companyId the company ID
      * @param start the lower bound of the range of switch product config eop detailses
      * @param end the upper bound of the range of switch product config eop detailses (not
      *            inclusive)
      * @return the range of matching switch product config eop detailses
      */
     @Override
-    public List<SwitchProductConfigEOPDetails> findByUserIndex(long userIndex, int start, int end)
+    public List<SwitchProductConfigEOPDetails> findByUserIndex(long userIndex, long companyId, int start, int end)
     {
-        return findByUserIndex(userIndex, start, end, null);
+        return findByUserIndex(userIndex, companyId, start, end, null);
     }
 
 
     /**
      * Returns an ordered range of all the switch product config eop detailses where
-     * userIndex = &#63;.
+     * userIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1084,6 +1145,7 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
      * </p>
      *
      * @param userIndex the user index
+     * @param companyId the company ID
      * @param start the lower bound of the range of switch product config eop detailses
      * @param end the upper bound of the range of switch product config eop detailses (not
      *            inclusive)
@@ -1092,16 +1154,16 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
      * @return the ordered range of matching switch product config eop detailses
      */
     @Override
-    public List<SwitchProductConfigEOPDetails> findByUserIndex(long userIndex, int start, int end,
+    public List<SwitchProductConfigEOPDetails> findByUserIndex(long userIndex, long companyId, int start, int end,
             OrderByComparator<SwitchProductConfigEOPDetails> orderByComparator)
     {
-        return findByUserIndex(userIndex, start, end, orderByComparator, true);
+        return findByUserIndex(userIndex, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
      * Returns an ordered range of all the switch product config eop detailses where
-     * userIndex = &#63;.
+     * userIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1116,6 +1178,7 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
      * </p>
      *
      * @param userIndex the user index
+     * @param companyId the company ID
      * @param start the lower bound of the range of switch product config eop detailses
      * @param end the upper bound of the range of switch product config eop detailses (not
      *            inclusive)
@@ -1125,7 +1188,7 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
      * @return the ordered range of matching switch product config eop detailses
      */
     @Override
-    public List<SwitchProductConfigEOPDetails> findByUserIndex(long userIndex, int start, int end,
+    public List<SwitchProductConfigEOPDetails> findByUserIndex(long userIndex, long companyId, int start, int end,
             OrderByComparator<SwitchProductConfigEOPDetails> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
@@ -1135,13 +1198,13 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
             if (useFinderCache)
             {
                 finderPath = _finderPathWithoutPaginationFindByUserIndex;
-                finderArgs = new Object[]{userIndex};
+                finderArgs = new Object[]{userIndex, companyId};
             }
         }
         else if (useFinderCache)
         {
             finderPath = _finderPathWithPaginationFindByUserIndex;
-            finderArgs = new Object[]{userIndex, start, end, orderByComparator};
+            finderArgs = new Object[]{userIndex, companyId, start, end, orderByComparator};
         }
         List<SwitchProductConfigEOPDetails> list = null;
         if (useFinderCache)
@@ -1151,7 +1214,7 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
             {
                 for (SwitchProductConfigEOPDetails switchProductConfigEOPDetails : list)
                 {
-                    if (userIndex != switchProductConfigEOPDetails.getUserIndex())
+                    if ((userIndex != switchProductConfigEOPDetails.getUserIndex()) || (companyId != switchProductConfigEOPDetails.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -1164,14 +1227,15 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(3);
+                sb = new StringBundler(4);
             }
             sb.append(_SQL_SELECT_SWITCHPRODUCTCONFIGEOPDETAILS_WHERE);
             sb.append(_FINDER_COLUMN_USERINDEX_USERINDEX_2);
+            sb.append(_FINDER_COLUMN_USERINDEX_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -1188,6 +1252,7 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(userIndex);
+                queryPos.add(companyId);
                 list = (List<SwitchProductConfigEOPDetails>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -1210,9 +1275,10 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
 
     /**
      * Returns the first switch product config eop details in the ordered set where
-     * userIndex = &#63;.
+     * userIndex = &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching switch product config eop details
@@ -1220,18 +1286,20 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
      *             config eop details could not be found
      */
     @Override
-    public SwitchProductConfigEOPDetails findByUserIndex_First(long userIndex, OrderByComparator<SwitchProductConfigEOPDetails> orderByComparator)
-            throws NoSuchSwitchProductConfigEOPDetailsException
+    public SwitchProductConfigEOPDetails findByUserIndex_First(long userIndex, long companyId,
+            OrderByComparator<SwitchProductConfigEOPDetails> orderByComparator) throws NoSuchSwitchProductConfigEOPDetailsException
     {
-        SwitchProductConfigEOPDetails switchProductConfigEOPDetails = fetchByUserIndex_First(userIndex, orderByComparator);
+        SwitchProductConfigEOPDetails switchProductConfigEOPDetails = fetchByUserIndex_First(userIndex, companyId, orderByComparator);
         if (switchProductConfigEOPDetails != null)
         {
             return switchProductConfigEOPDetails;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("userIndex=");
         sb.append(userIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchSwitchProductConfigEOPDetailsException(sb.toString());
     }
@@ -1239,18 +1307,20 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
 
     /**
      * Returns the first switch product config eop details in the ordered set where
-     * userIndex = &#63;.
+     * userIndex = &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching switch product config eop details, or <code>null</code>
      *         if a matching switch product config eop details could not be found
      */
     @Override
-    public SwitchProductConfigEOPDetails fetchByUserIndex_First(long userIndex, OrderByComparator<SwitchProductConfigEOPDetails> orderByComparator)
+    public SwitchProductConfigEOPDetails fetchByUserIndex_First(long userIndex, long companyId,
+            OrderByComparator<SwitchProductConfigEOPDetails> orderByComparator)
     {
-        List<SwitchProductConfigEOPDetails> list = findByUserIndex(userIndex, 0, 1, orderByComparator);
+        List<SwitchProductConfigEOPDetails> list = findByUserIndex(userIndex, companyId, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -1261,9 +1331,10 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
 
     /**
      * Returns the last switch product config eop details in the ordered set where
-     * userIndex = &#63;.
+     * userIndex = &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching switch product config eop details
@@ -1271,18 +1342,20 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
      *             config eop details could not be found
      */
     @Override
-    public SwitchProductConfigEOPDetails findByUserIndex_Last(long userIndex, OrderByComparator<SwitchProductConfigEOPDetails> orderByComparator)
-            throws NoSuchSwitchProductConfigEOPDetailsException
+    public SwitchProductConfigEOPDetails findByUserIndex_Last(long userIndex, long companyId,
+            OrderByComparator<SwitchProductConfigEOPDetails> orderByComparator) throws NoSuchSwitchProductConfigEOPDetailsException
     {
-        SwitchProductConfigEOPDetails switchProductConfigEOPDetails = fetchByUserIndex_Last(userIndex, orderByComparator);
+        SwitchProductConfigEOPDetails switchProductConfigEOPDetails = fetchByUserIndex_Last(userIndex, companyId, orderByComparator);
         if (switchProductConfigEOPDetails != null)
         {
             return switchProductConfigEOPDetails;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("userIndex=");
         sb.append(userIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchSwitchProductConfigEOPDetailsException(sb.toString());
     }
@@ -1290,23 +1363,25 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
 
     /**
      * Returns the last switch product config eop details in the ordered set where
-     * userIndex = &#63;.
+     * userIndex = &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching switch product config eop details, or <code>null</code>
      *         if a matching switch product config eop details could not be found
      */
     @Override
-    public SwitchProductConfigEOPDetails fetchByUserIndex_Last(long userIndex, OrderByComparator<SwitchProductConfigEOPDetails> orderByComparator)
+    public SwitchProductConfigEOPDetails fetchByUserIndex_Last(long userIndex, long companyId,
+            OrderByComparator<SwitchProductConfigEOPDetails> orderByComparator)
     {
-        int count = countByUserIndex(userIndex);
+        int count = countByUserIndex(userIndex, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<SwitchProductConfigEOPDetails> list = findByUserIndex(userIndex, count - 1, count, orderByComparator);
+        List<SwitchProductConfigEOPDetails> list = findByUserIndex(userIndex, companyId, count - 1, count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -1317,11 +1392,13 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
 
     /**
      * Returns the switch product config eop detailses before and after the current switch
-     * product config eop details in the ordered set where userIndex = &#63;.
+     * product config eop details in the ordered set where userIndex = &#63; and companyId
+     * = &#63;.
      *
      * @param planChangeDetailsIndex the primary key of the current switch product config
      *            eop details
      * @param userIndex the user index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next switch product config eop details
@@ -1329,7 +1406,7 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
      *             details with the primary key could not be found
      */
     @Override
-    public SwitchProductConfigEOPDetails[] findByUserIndex_PrevAndNext(long planChangeDetailsIndex, long userIndex,
+    public SwitchProductConfigEOPDetails[] findByUserIndex_PrevAndNext(long planChangeDetailsIndex, long userIndex, long companyId,
             OrderByComparator<SwitchProductConfigEOPDetails> orderByComparator) throws NoSuchSwitchProductConfigEOPDetailsException
     {
         SwitchProductConfigEOPDetails switchProductConfigEOPDetails = findByPrimaryKey(planChangeDetailsIndex);
@@ -1338,9 +1415,9 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
         {
             session = openSession();
             SwitchProductConfigEOPDetails[] array = new SwitchProductConfigEOPDetailsImpl[3];
-            array[0] = getByUserIndex_PrevAndNext(session, switchProductConfigEOPDetails, userIndex, orderByComparator, true);
+            array[0] = getByUserIndex_PrevAndNext(session, switchProductConfigEOPDetails, userIndex, companyId, orderByComparator, true);
             array[1] = switchProductConfigEOPDetails;
-            array[2] = getByUserIndex_PrevAndNext(session, switchProductConfigEOPDetails, userIndex, orderByComparator, false);
+            array[2] = getByUserIndex_PrevAndNext(session, switchProductConfigEOPDetails, userIndex, companyId, orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -1355,20 +1432,21 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
 
 
     protected SwitchProductConfigEOPDetails getByUserIndex_PrevAndNext(Session session, SwitchProductConfigEOPDetails switchProductConfigEOPDetails,
-            long userIndex, OrderByComparator<SwitchProductConfigEOPDetails> orderByComparator, boolean previous)
+            long userIndex, long companyId, OrderByComparator<SwitchProductConfigEOPDetails> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(3);
+            sb = new StringBundler(4);
         }
         sb.append(_SQL_SELECT_SWITCHPRODUCTCONFIGEOPDETAILS_WHERE);
         sb.append(_FINDER_COLUMN_USERINDEX_USERINDEX_2);
+        sb.append(_FINDER_COLUMN_USERINDEX_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -1443,6 +1521,7 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
         query.setMaxResults(2);
         QueryPos queryPos = QueryPos.getInstance(query);
         queryPos.add(userIndex);
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(switchProductConfigEOPDetails))
@@ -1463,15 +1542,17 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
 
 
     /**
-     * Removes all the switch product config eop detailses where userIndex = &#63; from
-     * the database.
+     * Removes all the switch product config eop detailses where userIndex = &#63; and
+     * companyId = &#63; from the database.
      *
      * @param userIndex the user index
+     * @param companyId the company ID
      */
     @Override
-    public void removeByUserIndex(long userIndex)
+    public void removeByUserIndex(long userIndex, long companyId)
     {
-        for (SwitchProductConfigEOPDetails switchProductConfigEOPDetails : findByUserIndex(userIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        for (SwitchProductConfigEOPDetails switchProductConfigEOPDetails : findByUserIndex(userIndex, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS,
+                null))
         {
             remove(switchProductConfigEOPDetails);
         }
@@ -1479,22 +1560,25 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
 
 
     /**
-     * Returns the number of switch product config eop detailses where userIndex = &#63;.
+     * Returns the number of switch product config eop detailses where userIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param userIndex the user index
+     * @param companyId the company ID
      * @return the number of matching switch product config eop detailses
      */
     @Override
-    public int countByUserIndex(long userIndex)
+    public int countByUserIndex(long userIndex, long companyId)
     {
         FinderPath finderPath = _finderPathCountByUserIndex;
-        Object[] finderArgs = new Object[]{userIndex};
+        Object[] finderArgs = new Object[]{userIndex, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(2);
+            StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_SWITCHPRODUCTCONFIGEOPDETAILS_WHERE);
             sb.append(_FINDER_COLUMN_USERINDEX_USERINDEX_2);
+            sb.append(_FINDER_COLUMN_USERINDEX_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -1503,6 +1587,7 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(userIndex);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -1518,7 +1603,8 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_USERINDEX_USERINDEX_2 = "switchProductConfigEOPDetails.userIndex = ?";
+    private static final String _FINDER_COLUMN_USERINDEX_USERINDEX_2 = "switchProductConfigEOPDetails.userIndex = ? AND ";
+    private static final String _FINDER_COLUMN_USERINDEX_COMPANYID_2 = "switchProductConfigEOPDetails.companyId = ?";
     private FinderPath _finderPathWithPaginationFindByUserIndexAndCommandState;
     private FinderPath _finderPathWithoutPaginationFindByUserIndexAndCommandState;
     private FinderPath _finderPathCountByUserIndexAndCommandState;
@@ -1526,22 +1612,23 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
 
     /**
      * Returns all the switch product config eop detailses where userIndex = &#63; and
-     * commandState = &#63;.
+     * commandState = &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param commandState the command state
+     * @param companyId the company ID
      * @return the matching switch product config eop detailses
      */
     @Override
-    public List<SwitchProductConfigEOPDetails> findByUserIndexAndCommandState(long userIndex, int commandState)
+    public List<SwitchProductConfigEOPDetails> findByUserIndexAndCommandState(long userIndex, int commandState, long companyId)
     {
-        return findByUserIndexAndCommandState(userIndex, commandState, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findByUserIndexAndCommandState(userIndex, commandState, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
      * Returns a range of all the switch product config eop detailses where userIndex =
-     * &#63; and commandState = &#63;.
+     * &#63; and commandState = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1557,21 +1644,22 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
      *
      * @param userIndex the user index
      * @param commandState the command state
+     * @param companyId the company ID
      * @param start the lower bound of the range of switch product config eop detailses
      * @param end the upper bound of the range of switch product config eop detailses (not
      *            inclusive)
      * @return the range of matching switch product config eop detailses
      */
     @Override
-    public List<SwitchProductConfigEOPDetails> findByUserIndexAndCommandState(long userIndex, int commandState, int start, int end)
+    public List<SwitchProductConfigEOPDetails> findByUserIndexAndCommandState(long userIndex, int commandState, long companyId, int start, int end)
     {
-        return findByUserIndexAndCommandState(userIndex, commandState, start, end, null);
+        return findByUserIndexAndCommandState(userIndex, commandState, companyId, start, end, null);
     }
 
 
     /**
      * Returns an ordered range of all the switch product config eop detailses where
-     * userIndex = &#63; and commandState = &#63;.
+     * userIndex = &#63; and commandState = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1587,6 +1675,7 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
      *
      * @param userIndex the user index
      * @param commandState the command state
+     * @param companyId the company ID
      * @param start the lower bound of the range of switch product config eop detailses
      * @param end the upper bound of the range of switch product config eop detailses (not
      *            inclusive)
@@ -1595,16 +1684,16 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
      * @return the ordered range of matching switch product config eop detailses
      */
     @Override
-    public List<SwitchProductConfigEOPDetails> findByUserIndexAndCommandState(long userIndex, int commandState, int start, int end,
+    public List<SwitchProductConfigEOPDetails> findByUserIndexAndCommandState(long userIndex, int commandState, long companyId, int start, int end,
             OrderByComparator<SwitchProductConfigEOPDetails> orderByComparator)
     {
-        return findByUserIndexAndCommandState(userIndex, commandState, start, end, orderByComparator, true);
+        return findByUserIndexAndCommandState(userIndex, commandState, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
      * Returns an ordered range of all the switch product config eop detailses where
-     * userIndex = &#63; and commandState = &#63;.
+     * userIndex = &#63; and commandState = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1620,6 +1709,7 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
      *
      * @param userIndex the user index
      * @param commandState the command state
+     * @param companyId the company ID
      * @param start the lower bound of the range of switch product config eop detailses
      * @param end the upper bound of the range of switch product config eop detailses (not
      *            inclusive)
@@ -1629,7 +1719,7 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
      * @return the ordered range of matching switch product config eop detailses
      */
     @Override
-    public List<SwitchProductConfigEOPDetails> findByUserIndexAndCommandState(long userIndex, int commandState, int start, int end,
+    public List<SwitchProductConfigEOPDetails> findByUserIndexAndCommandState(long userIndex, int commandState, long companyId, int start, int end,
             OrderByComparator<SwitchProductConfigEOPDetails> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
@@ -1639,13 +1729,13 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
             if (useFinderCache)
             {
                 finderPath = _finderPathWithoutPaginationFindByUserIndexAndCommandState;
-                finderArgs = new Object[]{userIndex, commandState};
+                finderArgs = new Object[]{userIndex, commandState, companyId};
             }
         }
         else if (useFinderCache)
         {
             finderPath = _finderPathWithPaginationFindByUserIndexAndCommandState;
-            finderArgs = new Object[]{userIndex, commandState, start, end, orderByComparator};
+            finderArgs = new Object[]{userIndex, commandState, companyId, start, end, orderByComparator};
         }
         List<SwitchProductConfigEOPDetails> list = null;
         if (useFinderCache)
@@ -1656,7 +1746,8 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
                 for (SwitchProductConfigEOPDetails switchProductConfigEOPDetails : list)
                 {
                     if ((userIndex != switchProductConfigEOPDetails.getUserIndex())
-                            || (commandState != switchProductConfigEOPDetails.getCommandState()))
+                            || (commandState != switchProductConfigEOPDetails.getCommandState())
+                            || (companyId != switchProductConfigEOPDetails.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -1669,15 +1760,16 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(5 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(4);
+                sb = new StringBundler(5);
             }
             sb.append(_SQL_SELECT_SWITCHPRODUCTCONFIGEOPDETAILS_WHERE);
             sb.append(_FINDER_COLUMN_USERINDEXANDCOMMANDSTATE_USERINDEX_2);
             sb.append(_FINDER_COLUMN_USERINDEXANDCOMMANDSTATE_COMMANDSTATE_2);
+            sb.append(_FINDER_COLUMN_USERINDEXANDCOMMANDSTATE_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -1695,6 +1787,7 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(userIndex);
                 queryPos.add(commandState);
+                queryPos.add(companyId);
                 list = (List<SwitchProductConfigEOPDetails>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -1717,10 +1810,11 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
 
     /**
      * Returns the first switch product config eop details in the ordered set where
-     * userIndex = &#63; and commandState = &#63;.
+     * userIndex = &#63; and commandState = &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param commandState the command state
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching switch product config eop details
@@ -1728,21 +1822,23 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
      *             config eop details could not be found
      */
     @Override
-    public SwitchProductConfigEOPDetails findByUserIndexAndCommandState_First(long userIndex, int commandState,
+    public SwitchProductConfigEOPDetails findByUserIndexAndCommandState_First(long userIndex, int commandState, long companyId,
             OrderByComparator<SwitchProductConfigEOPDetails> orderByComparator) throws NoSuchSwitchProductConfigEOPDetailsException
     {
-        SwitchProductConfigEOPDetails switchProductConfigEOPDetails = fetchByUserIndexAndCommandState_First(userIndex, commandState,
+        SwitchProductConfigEOPDetails switchProductConfigEOPDetails = fetchByUserIndexAndCommandState_First(userIndex, commandState, companyId,
                 orderByComparator);
         if (switchProductConfigEOPDetails != null)
         {
             return switchProductConfigEOPDetails;
         }
-        StringBundler sb = new StringBundler(6);
+        StringBundler sb = new StringBundler(8);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("userIndex=");
         sb.append(userIndex);
         sb.append(", commandState=");
         sb.append(commandState);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchSwitchProductConfigEOPDetailsException(sb.toString());
     }
@@ -1750,20 +1846,21 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
 
     /**
      * Returns the first switch product config eop details in the ordered set where
-     * userIndex = &#63; and commandState = &#63;.
+     * userIndex = &#63; and commandState = &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param commandState the command state
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching switch product config eop details, or <code>null</code>
      *         if a matching switch product config eop details could not be found
      */
     @Override
-    public SwitchProductConfigEOPDetails fetchByUserIndexAndCommandState_First(long userIndex, int commandState,
+    public SwitchProductConfigEOPDetails fetchByUserIndexAndCommandState_First(long userIndex, int commandState, long companyId,
             OrderByComparator<SwitchProductConfigEOPDetails> orderByComparator)
     {
-        List<SwitchProductConfigEOPDetails> list = findByUserIndexAndCommandState(userIndex, commandState, 0, 1, orderByComparator);
+        List<SwitchProductConfigEOPDetails> list = findByUserIndexAndCommandState(userIndex, commandState, companyId, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -1774,10 +1871,11 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
 
     /**
      * Returns the last switch product config eop details in the ordered set where
-     * userIndex = &#63; and commandState = &#63;.
+     * userIndex = &#63; and commandState = &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param commandState the command state
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching switch product config eop details
@@ -1785,21 +1883,23 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
      *             config eop details could not be found
      */
     @Override
-    public SwitchProductConfigEOPDetails findByUserIndexAndCommandState_Last(long userIndex, int commandState,
+    public SwitchProductConfigEOPDetails findByUserIndexAndCommandState_Last(long userIndex, int commandState, long companyId,
             OrderByComparator<SwitchProductConfigEOPDetails> orderByComparator) throws NoSuchSwitchProductConfigEOPDetailsException
     {
-        SwitchProductConfigEOPDetails switchProductConfigEOPDetails = fetchByUserIndexAndCommandState_Last(userIndex, commandState,
+        SwitchProductConfigEOPDetails switchProductConfigEOPDetails = fetchByUserIndexAndCommandState_Last(userIndex, commandState, companyId,
                 orderByComparator);
         if (switchProductConfigEOPDetails != null)
         {
             return switchProductConfigEOPDetails;
         }
-        StringBundler sb = new StringBundler(6);
+        StringBundler sb = new StringBundler(8);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("userIndex=");
         sb.append(userIndex);
         sb.append(", commandState=");
         sb.append(commandState);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchSwitchProductConfigEOPDetailsException(sb.toString());
     }
@@ -1807,25 +1907,27 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
 
     /**
      * Returns the last switch product config eop details in the ordered set where
-     * userIndex = &#63; and commandState = &#63;.
+     * userIndex = &#63; and commandState = &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param commandState the command state
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching switch product config eop details, or <code>null</code>
      *         if a matching switch product config eop details could not be found
      */
     @Override
-    public SwitchProductConfigEOPDetails fetchByUserIndexAndCommandState_Last(long userIndex, int commandState,
+    public SwitchProductConfigEOPDetails fetchByUserIndexAndCommandState_Last(long userIndex, int commandState, long companyId,
             OrderByComparator<SwitchProductConfigEOPDetails> orderByComparator)
     {
-        int count = countByUserIndexAndCommandState(userIndex, commandState);
+        int count = countByUserIndexAndCommandState(userIndex, commandState, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<SwitchProductConfigEOPDetails> list = findByUserIndexAndCommandState(userIndex, commandState, count - 1, count, orderByComparator);
+        List<SwitchProductConfigEOPDetails> list = findByUserIndexAndCommandState(userIndex, commandState, companyId, count - 1, count,
+                orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -1837,12 +1939,13 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
     /**
      * Returns the switch product config eop detailses before and after the current switch
      * product config eop details in the ordered set where userIndex = &#63; and
-     * commandState = &#63;.
+     * commandState = &#63; and companyId = &#63;.
      *
      * @param planChangeDetailsIndex the primary key of the current switch product config
      *            eop details
      * @param userIndex the user index
      * @param commandState the command state
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next switch product config eop details
@@ -1851,7 +1954,7 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
      */
     @Override
     public SwitchProductConfigEOPDetails[] findByUserIndexAndCommandState_PrevAndNext(long planChangeDetailsIndex, long userIndex, int commandState,
-            OrderByComparator<SwitchProductConfigEOPDetails> orderByComparator) throws NoSuchSwitchProductConfigEOPDetailsException
+            long companyId, OrderByComparator<SwitchProductConfigEOPDetails> orderByComparator) throws NoSuchSwitchProductConfigEOPDetailsException
     {
         SwitchProductConfigEOPDetails switchProductConfigEOPDetails = findByPrimaryKey(planChangeDetailsIndex);
         Session session = null;
@@ -1859,11 +1962,11 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
         {
             session = openSession();
             SwitchProductConfigEOPDetails[] array = new SwitchProductConfigEOPDetailsImpl[3];
-            array[0] = getByUserIndexAndCommandState_PrevAndNext(session, switchProductConfigEOPDetails, userIndex, commandState, orderByComparator,
-                    true);
+            array[0] = getByUserIndexAndCommandState_PrevAndNext(session, switchProductConfigEOPDetails, userIndex, commandState, companyId,
+                    orderByComparator, true);
             array[1] = switchProductConfigEOPDetails;
-            array[2] = getByUserIndexAndCommandState_PrevAndNext(session, switchProductConfigEOPDetails, userIndex, commandState, orderByComparator,
-                    false);
+            array[2] = getByUserIndexAndCommandState_PrevAndNext(session, switchProductConfigEOPDetails, userIndex, commandState, companyId,
+                    orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -1878,22 +1981,23 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
 
 
     protected SwitchProductConfigEOPDetails getByUserIndexAndCommandState_PrevAndNext(Session session,
-            SwitchProductConfigEOPDetails switchProductConfigEOPDetails, long userIndex, int commandState,
+            SwitchProductConfigEOPDetails switchProductConfigEOPDetails, long userIndex, int commandState, long companyId,
             OrderByComparator<SwitchProductConfigEOPDetails> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    6 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(4);
+            sb = new StringBundler(5);
         }
         sb.append(_SQL_SELECT_SWITCHPRODUCTCONFIGEOPDETAILS_WHERE);
         sb.append(_FINDER_COLUMN_USERINDEXANDCOMMANDSTATE_USERINDEX_2);
         sb.append(_FINDER_COLUMN_USERINDEXANDCOMMANDSTATE_COMMANDSTATE_2);
+        sb.append(_FINDER_COLUMN_USERINDEXANDCOMMANDSTATE_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -1969,6 +2073,7 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
         QueryPos queryPos = QueryPos.getInstance(query);
         queryPos.add(userIndex);
         queryPos.add(commandState);
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(switchProductConfigEOPDetails))
@@ -1990,16 +2095,17 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
 
     /**
      * Removes all the switch product config eop detailses where userIndex = &#63; and
-     * commandState = &#63; from the database.
+     * commandState = &#63; and companyId = &#63; from the database.
      *
      * @param userIndex the user index
      * @param commandState the command state
+     * @param companyId the company ID
      */
     @Override
-    public void removeByUserIndexAndCommandState(long userIndex, int commandState)
+    public void removeByUserIndexAndCommandState(long userIndex, int commandState, long companyId)
     {
-        for (SwitchProductConfigEOPDetails switchProductConfigEOPDetails : findByUserIndexAndCommandState(userIndex, commandState, QueryUtil.ALL_POS,
-                QueryUtil.ALL_POS, null))
+        for (SwitchProductConfigEOPDetails switchProductConfigEOPDetails : findByUserIndexAndCommandState(userIndex, commandState, companyId,
+                QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(switchProductConfigEOPDetails);
         }
@@ -2008,24 +2114,26 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
 
     /**
      * Returns the number of switch product config eop detailses where userIndex = &#63;
-     * and commandState = &#63;.
+     * and commandState = &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param commandState the command state
+     * @param companyId the company ID
      * @return the number of matching switch product config eop detailses
      */
     @Override
-    public int countByUserIndexAndCommandState(long userIndex, int commandState)
+    public int countByUserIndexAndCommandState(long userIndex, int commandState, long companyId)
     {
         FinderPath finderPath = _finderPathCountByUserIndexAndCommandState;
-        Object[] finderArgs = new Object[]{userIndex, commandState};
+        Object[] finderArgs = new Object[]{userIndex, commandState, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(3);
+            StringBundler sb = new StringBundler(4);
             sb.append(_SQL_COUNT_SWITCHPRODUCTCONFIGEOPDETAILS_WHERE);
             sb.append(_FINDER_COLUMN_USERINDEXANDCOMMANDSTATE_USERINDEX_2);
             sb.append(_FINDER_COLUMN_USERINDEXANDCOMMANDSTATE_COMMANDSTATE_2);
+            sb.append(_FINDER_COLUMN_USERINDEXANDCOMMANDSTATE_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -2035,6 +2143,7 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(userIndex);
                 queryPos.add(commandState);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -2051,7 +2160,8 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
     }
 
     private static final String _FINDER_COLUMN_USERINDEXANDCOMMANDSTATE_USERINDEX_2 = "switchProductConfigEOPDetails.userIndex = ? AND ";
-    private static final String _FINDER_COLUMN_USERINDEXANDCOMMANDSTATE_COMMANDSTATE_2 = "switchProductConfigEOPDetails.commandState = ?";
+    private static final String _FINDER_COLUMN_USERINDEXANDCOMMANDSTATE_COMMANDSTATE_2 = "switchProductConfigEOPDetails.commandState = ? AND ";
+    private static final String _FINDER_COLUMN_USERINDEXANDCOMMANDSTATE_COMPANYID_2 = "switchProductConfigEOPDetails.companyId = ?";
     private FinderPath _finderPathWithPaginationFindByUserIndexAndServiceTransactionIndex;
     private FinderPath _finderPathWithoutPaginationFindByUserIndexAndServiceTransactionIndex;
     private FinderPath _finderPathCountByUserIndexAndServiceTransactionIndex;
@@ -2059,22 +2169,23 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
 
     /**
      * Returns all the switch product config eop detailses where userIndex = &#63; and
-     * serviceTransactionIndex = &#63;.
+     * serviceTransactionIndex = &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param serviceTransactionIndex the service transaction index
+     * @param companyId the company ID
      * @return the matching switch product config eop detailses
      */
     @Override
-    public List<SwitchProductConfigEOPDetails> findByUserIndexAndServiceTransactionIndex(long userIndex, long serviceTransactionIndex)
+    public List<SwitchProductConfigEOPDetails> findByUserIndexAndServiceTransactionIndex(long userIndex, long serviceTransactionIndex, long companyId)
     {
-        return findByUserIndexAndServiceTransactionIndex(userIndex, serviceTransactionIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findByUserIndexAndServiceTransactionIndex(userIndex, serviceTransactionIndex, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
      * Returns a range of all the switch product config eop detailses where userIndex =
-     * &#63; and serviceTransactionIndex = &#63;.
+     * &#63; and serviceTransactionIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -2090,22 +2201,23 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
      *
      * @param userIndex the user index
      * @param serviceTransactionIndex the service transaction index
+     * @param companyId the company ID
      * @param start the lower bound of the range of switch product config eop detailses
      * @param end the upper bound of the range of switch product config eop detailses (not
      *            inclusive)
      * @return the range of matching switch product config eop detailses
      */
     @Override
-    public List<SwitchProductConfigEOPDetails> findByUserIndexAndServiceTransactionIndex(long userIndex, long serviceTransactionIndex, int start,
-            int end)
+    public List<SwitchProductConfigEOPDetails> findByUserIndexAndServiceTransactionIndex(long userIndex, long serviceTransactionIndex, long companyId,
+            int start, int end)
     {
-        return findByUserIndexAndServiceTransactionIndex(userIndex, serviceTransactionIndex, start, end, null);
+        return findByUserIndexAndServiceTransactionIndex(userIndex, serviceTransactionIndex, companyId, start, end, null);
     }
 
 
     /**
      * Returns an ordered range of all the switch product config eop detailses where
-     * userIndex = &#63; and serviceTransactionIndex = &#63;.
+     * userIndex = &#63; and serviceTransactionIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -2121,6 +2233,7 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
      *
      * @param userIndex the user index
      * @param serviceTransactionIndex the service transaction index
+     * @param companyId the company ID
      * @param start the lower bound of the range of switch product config eop detailses
      * @param end the upper bound of the range of switch product config eop detailses (not
      *            inclusive)
@@ -2129,16 +2242,16 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
      * @return the ordered range of matching switch product config eop detailses
      */
     @Override
-    public List<SwitchProductConfigEOPDetails> findByUserIndexAndServiceTransactionIndex(long userIndex, long serviceTransactionIndex, int start,
-            int end, OrderByComparator<SwitchProductConfigEOPDetails> orderByComparator)
+    public List<SwitchProductConfigEOPDetails> findByUserIndexAndServiceTransactionIndex(long userIndex, long serviceTransactionIndex, long companyId,
+            int start, int end, OrderByComparator<SwitchProductConfigEOPDetails> orderByComparator)
     {
-        return findByUserIndexAndServiceTransactionIndex(userIndex, serviceTransactionIndex, start, end, orderByComparator, true);
+        return findByUserIndexAndServiceTransactionIndex(userIndex, serviceTransactionIndex, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
      * Returns an ordered range of all the switch product config eop detailses where
-     * userIndex = &#63; and serviceTransactionIndex = &#63;.
+     * userIndex = &#63; and serviceTransactionIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -2154,6 +2267,7 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
      *
      * @param userIndex the user index
      * @param serviceTransactionIndex the service transaction index
+     * @param companyId the company ID
      * @param start the lower bound of the range of switch product config eop detailses
      * @param end the upper bound of the range of switch product config eop detailses (not
      *            inclusive)
@@ -2163,8 +2277,8 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
      * @return the ordered range of matching switch product config eop detailses
      */
     @Override
-    public List<SwitchProductConfigEOPDetails> findByUserIndexAndServiceTransactionIndex(long userIndex, long serviceTransactionIndex, int start,
-            int end, OrderByComparator<SwitchProductConfigEOPDetails> orderByComparator, boolean useFinderCache)
+    public List<SwitchProductConfigEOPDetails> findByUserIndexAndServiceTransactionIndex(long userIndex, long serviceTransactionIndex, long companyId,
+            int start, int end, OrderByComparator<SwitchProductConfigEOPDetails> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
         Object[] finderArgs = null;
@@ -2173,13 +2287,13 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
             if (useFinderCache)
             {
                 finderPath = _finderPathWithoutPaginationFindByUserIndexAndServiceTransactionIndex;
-                finderArgs = new Object[]{userIndex, serviceTransactionIndex};
+                finderArgs = new Object[]{userIndex, serviceTransactionIndex, companyId};
             }
         }
         else if (useFinderCache)
         {
             finderPath = _finderPathWithPaginationFindByUserIndexAndServiceTransactionIndex;
-            finderArgs = new Object[]{userIndex, serviceTransactionIndex, start, end, orderByComparator};
+            finderArgs = new Object[]{userIndex, serviceTransactionIndex, companyId, start, end, orderByComparator};
         }
         List<SwitchProductConfigEOPDetails> list = null;
         if (useFinderCache)
@@ -2190,7 +2304,8 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
                 for (SwitchProductConfigEOPDetails switchProductConfigEOPDetails : list)
                 {
                     if ((userIndex != switchProductConfigEOPDetails.getUserIndex())
-                            || (serviceTransactionIndex != switchProductConfigEOPDetails.getServiceTransactionIndex()))
+                            || (serviceTransactionIndex != switchProductConfigEOPDetails.getServiceTransactionIndex())
+                            || (companyId != switchProductConfigEOPDetails.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -2203,15 +2318,16 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(5 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(4);
+                sb = new StringBundler(5);
             }
             sb.append(_SQL_SELECT_SWITCHPRODUCTCONFIGEOPDETAILS_WHERE);
             sb.append(_FINDER_COLUMN_USERINDEXANDSERVICETRANSACTIONINDEX_USERINDEX_2);
             sb.append(_FINDER_COLUMN_USERINDEXANDSERVICETRANSACTIONINDEX_SERVICETRANSACTIONINDEX_2);
+            sb.append(_FINDER_COLUMN_USERINDEXANDSERVICETRANSACTIONINDEX_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -2229,6 +2345,7 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(userIndex);
                 queryPos.add(serviceTransactionIndex);
+                queryPos.add(companyId);
                 list = (List<SwitchProductConfigEOPDetails>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -2251,10 +2368,11 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
 
     /**
      * Returns the first switch product config eop details in the ordered set where
-     * userIndex = &#63; and serviceTransactionIndex = &#63;.
+     * userIndex = &#63; and serviceTransactionIndex = &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param serviceTransactionIndex the service transaction index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching switch product config eop details
@@ -2262,21 +2380,23 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
      *             config eop details could not be found
      */
     @Override
-    public SwitchProductConfigEOPDetails findByUserIndexAndServiceTransactionIndex_First(long userIndex, long serviceTransactionIndex,
+    public SwitchProductConfigEOPDetails findByUserIndexAndServiceTransactionIndex_First(long userIndex, long serviceTransactionIndex, long companyId,
             OrderByComparator<SwitchProductConfigEOPDetails> orderByComparator) throws NoSuchSwitchProductConfigEOPDetailsException
     {
         SwitchProductConfigEOPDetails switchProductConfigEOPDetails = fetchByUserIndexAndServiceTransactionIndex_First(userIndex,
-                serviceTransactionIndex, orderByComparator);
+                serviceTransactionIndex, companyId, orderByComparator);
         if (switchProductConfigEOPDetails != null)
         {
             return switchProductConfigEOPDetails;
         }
-        StringBundler sb = new StringBundler(6);
+        StringBundler sb = new StringBundler(8);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("userIndex=");
         sb.append(userIndex);
         sb.append(", serviceTransactionIndex=");
         sb.append(serviceTransactionIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchSwitchProductConfigEOPDetailsException(sb.toString());
     }
@@ -2284,10 +2404,11 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
 
     /**
      * Returns the first switch product config eop details in the ordered set where
-     * userIndex = &#63; and serviceTransactionIndex = &#63;.
+     * userIndex = &#63; and serviceTransactionIndex = &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param serviceTransactionIndex the service transaction index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching switch product config eop details, or <code>null</code>
@@ -2295,9 +2416,9 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
      */
     @Override
     public SwitchProductConfigEOPDetails fetchByUserIndexAndServiceTransactionIndex_First(long userIndex, long serviceTransactionIndex,
-            OrderByComparator<SwitchProductConfigEOPDetails> orderByComparator)
+            long companyId, OrderByComparator<SwitchProductConfigEOPDetails> orderByComparator)
     {
-        List<SwitchProductConfigEOPDetails> list = findByUserIndexAndServiceTransactionIndex(userIndex, serviceTransactionIndex, 0, 1,
+        List<SwitchProductConfigEOPDetails> list = findByUserIndexAndServiceTransactionIndex(userIndex, serviceTransactionIndex, companyId, 0, 1,
                 orderByComparator);
         if (!list.isEmpty())
         {
@@ -2309,10 +2430,11 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
 
     /**
      * Returns the last switch product config eop details in the ordered set where
-     * userIndex = &#63; and serviceTransactionIndex = &#63;.
+     * userIndex = &#63; and serviceTransactionIndex = &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param serviceTransactionIndex the service transaction index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching switch product config eop details
@@ -2320,21 +2442,23 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
      *             config eop details could not be found
      */
     @Override
-    public SwitchProductConfigEOPDetails findByUserIndexAndServiceTransactionIndex_Last(long userIndex, long serviceTransactionIndex,
+    public SwitchProductConfigEOPDetails findByUserIndexAndServiceTransactionIndex_Last(long userIndex, long serviceTransactionIndex, long companyId,
             OrderByComparator<SwitchProductConfigEOPDetails> orderByComparator) throws NoSuchSwitchProductConfigEOPDetailsException
     {
         SwitchProductConfigEOPDetails switchProductConfigEOPDetails = fetchByUserIndexAndServiceTransactionIndex_Last(userIndex,
-                serviceTransactionIndex, orderByComparator);
+                serviceTransactionIndex, companyId, orderByComparator);
         if (switchProductConfigEOPDetails != null)
         {
             return switchProductConfigEOPDetails;
         }
-        StringBundler sb = new StringBundler(6);
+        StringBundler sb = new StringBundler(8);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("userIndex=");
         sb.append(userIndex);
         sb.append(", serviceTransactionIndex=");
         sb.append(serviceTransactionIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchSwitchProductConfigEOPDetailsException(sb.toString());
     }
@@ -2342,26 +2466,27 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
 
     /**
      * Returns the last switch product config eop details in the ordered set where
-     * userIndex = &#63; and serviceTransactionIndex = &#63;.
+     * userIndex = &#63; and serviceTransactionIndex = &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param serviceTransactionIndex the service transaction index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching switch product config eop details, or <code>null</code>
      *         if a matching switch product config eop details could not be found
      */
     @Override
-    public SwitchProductConfigEOPDetails fetchByUserIndexAndServiceTransactionIndex_Last(long userIndex, long serviceTransactionIndex,
+    public SwitchProductConfigEOPDetails fetchByUserIndexAndServiceTransactionIndex_Last(long userIndex, long serviceTransactionIndex, long companyId,
             OrderByComparator<SwitchProductConfigEOPDetails> orderByComparator)
     {
-        int count = countByUserIndexAndServiceTransactionIndex(userIndex, serviceTransactionIndex);
+        int count = countByUserIndexAndServiceTransactionIndex(userIndex, serviceTransactionIndex, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<SwitchProductConfigEOPDetails> list = findByUserIndexAndServiceTransactionIndex(userIndex, serviceTransactionIndex, count - 1, count,
-                orderByComparator);
+        List<SwitchProductConfigEOPDetails> list = findByUserIndexAndServiceTransactionIndex(userIndex, serviceTransactionIndex, companyId, count - 1,
+                count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -2373,12 +2498,13 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
     /**
      * Returns the switch product config eop detailses before and after the current switch
      * product config eop details in the ordered set where userIndex = &#63; and
-     * serviceTransactionIndex = &#63;.
+     * serviceTransactionIndex = &#63; and companyId = &#63;.
      *
      * @param planChangeDetailsIndex the primary key of the current switch product config
      *            eop details
      * @param userIndex the user index
      * @param serviceTransactionIndex the service transaction index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next switch product config eop details
@@ -2387,7 +2513,7 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
      */
     @Override
     public SwitchProductConfigEOPDetails[] findByUserIndexAndServiceTransactionIndex_PrevAndNext(long planChangeDetailsIndex, long userIndex,
-            long serviceTransactionIndex, OrderByComparator<SwitchProductConfigEOPDetails> orderByComparator)
+            long serviceTransactionIndex, long companyId, OrderByComparator<SwitchProductConfigEOPDetails> orderByComparator)
             throws NoSuchSwitchProductConfigEOPDetailsException
     {
         SwitchProductConfigEOPDetails switchProductConfigEOPDetails = findByPrimaryKey(planChangeDetailsIndex);
@@ -2397,10 +2523,10 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
             session = openSession();
             SwitchProductConfigEOPDetails[] array = new SwitchProductConfigEOPDetailsImpl[3];
             array[0] = getByUserIndexAndServiceTransactionIndex_PrevAndNext(session, switchProductConfigEOPDetails, userIndex,
-                    serviceTransactionIndex, orderByComparator, true);
+                    serviceTransactionIndex, companyId, orderByComparator, true);
             array[1] = switchProductConfigEOPDetails;
             array[2] = getByUserIndexAndServiceTransactionIndex_PrevAndNext(session, switchProductConfigEOPDetails, userIndex,
-                    serviceTransactionIndex, orderByComparator, false);
+                    serviceTransactionIndex, companyId, orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -2415,22 +2541,23 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
 
 
     protected SwitchProductConfigEOPDetails getByUserIndexAndServiceTransactionIndex_PrevAndNext(Session session,
-            SwitchProductConfigEOPDetails switchProductConfigEOPDetails, long userIndex, long serviceTransactionIndex,
+            SwitchProductConfigEOPDetails switchProductConfigEOPDetails, long userIndex, long serviceTransactionIndex, long companyId,
             OrderByComparator<SwitchProductConfigEOPDetails> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    6 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(4);
+            sb = new StringBundler(5);
         }
         sb.append(_SQL_SELECT_SWITCHPRODUCTCONFIGEOPDETAILS_WHERE);
         sb.append(_FINDER_COLUMN_USERINDEXANDSERVICETRANSACTIONINDEX_USERINDEX_2);
         sb.append(_FINDER_COLUMN_USERINDEXANDSERVICETRANSACTIONINDEX_SERVICETRANSACTIONINDEX_2);
+        sb.append(_FINDER_COLUMN_USERINDEXANDSERVICETRANSACTIONINDEX_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -2506,6 +2633,7 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
         QueryPos queryPos = QueryPos.getInstance(query);
         queryPos.add(userIndex);
         queryPos.add(serviceTransactionIndex);
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(switchProductConfigEOPDetails))
@@ -2527,16 +2655,17 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
 
     /**
      * Removes all the switch product config eop detailses where userIndex = &#63; and
-     * serviceTransactionIndex = &#63; from the database.
+     * serviceTransactionIndex = &#63; and companyId = &#63; from the database.
      *
      * @param userIndex the user index
      * @param serviceTransactionIndex the service transaction index
+     * @param companyId the company ID
      */
     @Override
-    public void removeByUserIndexAndServiceTransactionIndex(long userIndex, long serviceTransactionIndex)
+    public void removeByUserIndexAndServiceTransactionIndex(long userIndex, long serviceTransactionIndex, long companyId)
     {
         for (SwitchProductConfigEOPDetails switchProductConfigEOPDetails : findByUserIndexAndServiceTransactionIndex(userIndex,
-                serviceTransactionIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+                serviceTransactionIndex, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(switchProductConfigEOPDetails);
         }
@@ -2545,24 +2674,26 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
 
     /**
      * Returns the number of switch product config eop detailses where userIndex = &#63;
-     * and serviceTransactionIndex = &#63;.
+     * and serviceTransactionIndex = &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param serviceTransactionIndex the service transaction index
+     * @param companyId the company ID
      * @return the number of matching switch product config eop detailses
      */
     @Override
-    public int countByUserIndexAndServiceTransactionIndex(long userIndex, long serviceTransactionIndex)
+    public int countByUserIndexAndServiceTransactionIndex(long userIndex, long serviceTransactionIndex, long companyId)
     {
         FinderPath finderPath = _finderPathCountByUserIndexAndServiceTransactionIndex;
-        Object[] finderArgs = new Object[]{userIndex, serviceTransactionIndex};
+        Object[] finderArgs = new Object[]{userIndex, serviceTransactionIndex, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(3);
+            StringBundler sb = new StringBundler(4);
             sb.append(_SQL_COUNT_SWITCHPRODUCTCONFIGEOPDETAILS_WHERE);
             sb.append(_FINDER_COLUMN_USERINDEXANDSERVICETRANSACTIONINDEX_USERINDEX_2);
             sb.append(_FINDER_COLUMN_USERINDEXANDSERVICETRANSACTIONINDEX_SERVICETRANSACTIONINDEX_2);
+            sb.append(_FINDER_COLUMN_USERINDEXANDSERVICETRANSACTIONINDEX_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -2572,6 +2703,7 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(userIndex);
                 queryPos.add(serviceTransactionIndex);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -2588,29 +2720,31 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
     }
 
     private static final String _FINDER_COLUMN_USERINDEXANDSERVICETRANSACTIONINDEX_USERINDEX_2 = "switchProductConfigEOPDetails.userIndex = ? AND ";
-    private static final String _FINDER_COLUMN_USERINDEXANDSERVICETRANSACTIONINDEX_SERVICETRANSACTIONINDEX_2 = "switchProductConfigEOPDetails.serviceTransactionIndex = ?";
+    private static final String _FINDER_COLUMN_USERINDEXANDSERVICETRANSACTIONINDEX_SERVICETRANSACTIONINDEX_2 = "switchProductConfigEOPDetails.serviceTransactionIndex = ? AND ";
+    private static final String _FINDER_COLUMN_USERINDEXANDSERVICETRANSACTIONINDEX_COMPANYID_2 = "switchProductConfigEOPDetails.companyId = ?";
     private FinderPath _finderPathWithPaginationFindBySubscriptionIdentifierIndexAndState;
     private FinderPath _finderPathWithPaginationCountBySubscriptionIdentifierIndexAndState;
 
 
     /**
      * Returns all the switch product config eop detailses where
-     * subscriptionIdentifierIndex = &#63; and state &ne; &#63;.
+     * subscriptionIdentifierIndex = &#63; and state &ne; &#63; and companyId = &#63;.
      *
      * @param subscriptionIdentifierIndex the subscription identifier index
      * @param state the state
+     * @param companyId the company ID
      * @return the matching switch product config eop detailses
      */
     @Override
-    public List<SwitchProductConfigEOPDetails> findBySubscriptionIdentifierIndexAndState(long subscriptionIdentifierIndex, int state)
+    public List<SwitchProductConfigEOPDetails> findBySubscriptionIdentifierIndexAndState(long subscriptionIdentifierIndex, int state, long companyId)
     {
-        return findBySubscriptionIdentifierIndexAndState(subscriptionIdentifierIndex, state, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findBySubscriptionIdentifierIndexAndState(subscriptionIdentifierIndex, state, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
      * Returns a range of all the switch product config eop detailses where
-     * subscriptionIdentifierIndex = &#63; and state &ne; &#63;.
+     * subscriptionIdentifierIndex = &#63; and state &ne; &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -2626,22 +2760,23 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
      *
      * @param subscriptionIdentifierIndex the subscription identifier index
      * @param state the state
+     * @param companyId the company ID
      * @param start the lower bound of the range of switch product config eop detailses
      * @param end the upper bound of the range of switch product config eop detailses (not
      *            inclusive)
      * @return the range of matching switch product config eop detailses
      */
     @Override
-    public List<SwitchProductConfigEOPDetails> findBySubscriptionIdentifierIndexAndState(long subscriptionIdentifierIndex, int state, int start,
-            int end)
+    public List<SwitchProductConfigEOPDetails> findBySubscriptionIdentifierIndexAndState(long subscriptionIdentifierIndex, int state, long companyId,
+            int start, int end)
     {
-        return findBySubscriptionIdentifierIndexAndState(subscriptionIdentifierIndex, state, start, end, null);
+        return findBySubscriptionIdentifierIndexAndState(subscriptionIdentifierIndex, state, companyId, start, end, null);
     }
 
 
     /**
      * Returns an ordered range of all the switch product config eop detailses where
-     * subscriptionIdentifierIndex = &#63; and state &ne; &#63;.
+     * subscriptionIdentifierIndex = &#63; and state &ne; &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -2657,6 +2792,7 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
      *
      * @param subscriptionIdentifierIndex the subscription identifier index
      * @param state the state
+     * @param companyId the company ID
      * @param start the lower bound of the range of switch product config eop detailses
      * @param end the upper bound of the range of switch product config eop detailses (not
      *            inclusive)
@@ -2665,16 +2801,16 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
      * @return the ordered range of matching switch product config eop detailses
      */
     @Override
-    public List<SwitchProductConfigEOPDetails> findBySubscriptionIdentifierIndexAndState(long subscriptionIdentifierIndex, int state, int start,
-            int end, OrderByComparator<SwitchProductConfigEOPDetails> orderByComparator)
+    public List<SwitchProductConfigEOPDetails> findBySubscriptionIdentifierIndexAndState(long subscriptionIdentifierIndex, int state, long companyId,
+            int start, int end, OrderByComparator<SwitchProductConfigEOPDetails> orderByComparator)
     {
-        return findBySubscriptionIdentifierIndexAndState(subscriptionIdentifierIndex, state, start, end, orderByComparator, true);
+        return findBySubscriptionIdentifierIndexAndState(subscriptionIdentifierIndex, state, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
      * Returns an ordered range of all the switch product config eop detailses where
-     * subscriptionIdentifierIndex = &#63; and state &ne; &#63;.
+     * subscriptionIdentifierIndex = &#63; and state &ne; &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -2690,6 +2826,7 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
      *
      * @param subscriptionIdentifierIndex the subscription identifier index
      * @param state the state
+     * @param companyId the company ID
      * @param start the lower bound of the range of switch product config eop detailses
      * @param end the upper bound of the range of switch product config eop detailses (not
      *            inclusive)
@@ -2699,13 +2836,13 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
      * @return the ordered range of matching switch product config eop detailses
      */
     @Override
-    public List<SwitchProductConfigEOPDetails> findBySubscriptionIdentifierIndexAndState(long subscriptionIdentifierIndex, int state, int start,
-            int end, OrderByComparator<SwitchProductConfigEOPDetails> orderByComparator, boolean useFinderCache)
+    public List<SwitchProductConfigEOPDetails> findBySubscriptionIdentifierIndexAndState(long subscriptionIdentifierIndex, int state, long companyId,
+            int start, int end, OrderByComparator<SwitchProductConfigEOPDetails> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
         Object[] finderArgs = null;
         finderPath = _finderPathWithPaginationFindBySubscriptionIdentifierIndexAndState;
-        finderArgs = new Object[]{subscriptionIdentifierIndex, state, start, end, orderByComparator};
+        finderArgs = new Object[]{subscriptionIdentifierIndex, state, companyId, start, end, orderByComparator};
         List<SwitchProductConfigEOPDetails> list = null;
         if (useFinderCache)
         {
@@ -2715,7 +2852,7 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
                 for (SwitchProductConfigEOPDetails switchProductConfigEOPDetails : list)
                 {
                     if ((subscriptionIdentifierIndex != switchProductConfigEOPDetails.getSubscriptionIdentifierIndex())
-                            || (state == switchProductConfigEOPDetails.getState()))
+                            || (state == switchProductConfigEOPDetails.getState()) || (companyId != switchProductConfigEOPDetails.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -2728,15 +2865,16 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(5 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(4);
+                sb = new StringBundler(5);
             }
             sb.append(_SQL_SELECT_SWITCHPRODUCTCONFIGEOPDETAILS_WHERE);
             sb.append(_FINDER_COLUMN_SUBSCRIPTIONIDENTIFIERINDEXANDSTATE_SUBSCRIPTIONIDENTIFIERINDEX_2);
             sb.append(_FINDER_COLUMN_SUBSCRIPTIONIDENTIFIERINDEXANDSTATE_STATE_2);
+            sb.append(_FINDER_COLUMN_SUBSCRIPTIONIDENTIFIERINDEXANDSTATE_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -2754,6 +2892,7 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(subscriptionIdentifierIndex);
                 queryPos.add(state);
+                queryPos.add(companyId);
                 list = (List<SwitchProductConfigEOPDetails>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -2776,10 +2915,11 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
 
     /**
      * Returns the first switch product config eop details in the ordered set where
-     * subscriptionIdentifierIndex = &#63; and state &ne; &#63;.
+     * subscriptionIdentifierIndex = &#63; and state &ne; &#63; and companyId = &#63;.
      *
      * @param subscriptionIdentifierIndex the subscription identifier index
      * @param state the state
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching switch product config eop details
@@ -2787,21 +2927,23 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
      *             config eop details could not be found
      */
     @Override
-    public SwitchProductConfigEOPDetails findBySubscriptionIdentifierIndexAndState_First(long subscriptionIdentifierIndex, int state,
+    public SwitchProductConfigEOPDetails findBySubscriptionIdentifierIndexAndState_First(long subscriptionIdentifierIndex, int state, long companyId,
             OrderByComparator<SwitchProductConfigEOPDetails> orderByComparator) throws NoSuchSwitchProductConfigEOPDetailsException
     {
         SwitchProductConfigEOPDetails switchProductConfigEOPDetails = fetchBySubscriptionIdentifierIndexAndState_First(subscriptionIdentifierIndex,
-                state, orderByComparator);
+                state, companyId, orderByComparator);
         if (switchProductConfigEOPDetails != null)
         {
             return switchProductConfigEOPDetails;
         }
-        StringBundler sb = new StringBundler(6);
+        StringBundler sb = new StringBundler(8);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("subscriptionIdentifierIndex=");
         sb.append(subscriptionIdentifierIndex);
         sb.append(", state!=");
         sb.append(state);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchSwitchProductConfigEOPDetailsException(sb.toString());
     }
@@ -2809,20 +2951,21 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
 
     /**
      * Returns the first switch product config eop details in the ordered set where
-     * subscriptionIdentifierIndex = &#63; and state &ne; &#63;.
+     * subscriptionIdentifierIndex = &#63; and state &ne; &#63; and companyId = &#63;.
      *
      * @param subscriptionIdentifierIndex the subscription identifier index
      * @param state the state
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching switch product config eop details, or <code>null</code>
      *         if a matching switch product config eop details could not be found
      */
     @Override
-    public SwitchProductConfigEOPDetails fetchBySubscriptionIdentifierIndexAndState_First(long subscriptionIdentifierIndex, int state,
+    public SwitchProductConfigEOPDetails fetchBySubscriptionIdentifierIndexAndState_First(long subscriptionIdentifierIndex, int state, long companyId,
             OrderByComparator<SwitchProductConfigEOPDetails> orderByComparator)
     {
-        List<SwitchProductConfigEOPDetails> list = findBySubscriptionIdentifierIndexAndState(subscriptionIdentifierIndex, state, 0, 1,
+        List<SwitchProductConfigEOPDetails> list = findBySubscriptionIdentifierIndexAndState(subscriptionIdentifierIndex, state, companyId, 0, 1,
                 orderByComparator);
         if (!list.isEmpty())
         {
@@ -2834,10 +2977,11 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
 
     /**
      * Returns the last switch product config eop details in the ordered set where
-     * subscriptionIdentifierIndex = &#63; and state &ne; &#63;.
+     * subscriptionIdentifierIndex = &#63; and state &ne; &#63; and companyId = &#63;.
      *
      * @param subscriptionIdentifierIndex the subscription identifier index
      * @param state the state
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching switch product config eop details
@@ -2845,21 +2989,23 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
      *             config eop details could not be found
      */
     @Override
-    public SwitchProductConfigEOPDetails findBySubscriptionIdentifierIndexAndState_Last(long subscriptionIdentifierIndex, int state,
+    public SwitchProductConfigEOPDetails findBySubscriptionIdentifierIndexAndState_Last(long subscriptionIdentifierIndex, int state, long companyId,
             OrderByComparator<SwitchProductConfigEOPDetails> orderByComparator) throws NoSuchSwitchProductConfigEOPDetailsException
     {
         SwitchProductConfigEOPDetails switchProductConfigEOPDetails = fetchBySubscriptionIdentifierIndexAndState_Last(subscriptionIdentifierIndex,
-                state, orderByComparator);
+                state, companyId, orderByComparator);
         if (switchProductConfigEOPDetails != null)
         {
             return switchProductConfigEOPDetails;
         }
-        StringBundler sb = new StringBundler(6);
+        StringBundler sb = new StringBundler(8);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("subscriptionIdentifierIndex=");
         sb.append(subscriptionIdentifierIndex);
         sb.append(", state!=");
         sb.append(state);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchSwitchProductConfigEOPDetailsException(sb.toString());
     }
@@ -2867,26 +3013,27 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
 
     /**
      * Returns the last switch product config eop details in the ordered set where
-     * subscriptionIdentifierIndex = &#63; and state &ne; &#63;.
+     * subscriptionIdentifierIndex = &#63; and state &ne; &#63; and companyId = &#63;.
      *
      * @param subscriptionIdentifierIndex the subscription identifier index
      * @param state the state
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching switch product config eop details, or <code>null</code>
      *         if a matching switch product config eop details could not be found
      */
     @Override
-    public SwitchProductConfigEOPDetails fetchBySubscriptionIdentifierIndexAndState_Last(long subscriptionIdentifierIndex, int state,
+    public SwitchProductConfigEOPDetails fetchBySubscriptionIdentifierIndexAndState_Last(long subscriptionIdentifierIndex, int state, long companyId,
             OrderByComparator<SwitchProductConfigEOPDetails> orderByComparator)
     {
-        int count = countBySubscriptionIdentifierIndexAndState(subscriptionIdentifierIndex, state);
+        int count = countBySubscriptionIdentifierIndexAndState(subscriptionIdentifierIndex, state, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<SwitchProductConfigEOPDetails> list = findBySubscriptionIdentifierIndexAndState(subscriptionIdentifierIndex, state, count - 1, count,
-                orderByComparator);
+        List<SwitchProductConfigEOPDetails> list = findBySubscriptionIdentifierIndexAndState(subscriptionIdentifierIndex, state, companyId, count - 1,
+                count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -2898,12 +3045,13 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
     /**
      * Returns the switch product config eop detailses before and after the current switch
      * product config eop details in the ordered set where subscriptionIdentifierIndex =
-     * &#63; and state &ne; &#63;.
+     * &#63; and state &ne; &#63; and companyId = &#63;.
      *
      * @param planChangeDetailsIndex the primary key of the current switch product config
      *            eop details
      * @param subscriptionIdentifierIndex the subscription identifier index
      * @param state the state
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next switch product config eop details
@@ -2912,7 +3060,7 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
      */
     @Override
     public SwitchProductConfigEOPDetails[] findBySubscriptionIdentifierIndexAndState_PrevAndNext(long planChangeDetailsIndex,
-            long subscriptionIdentifierIndex, int state, OrderByComparator<SwitchProductConfigEOPDetails> orderByComparator)
+            long subscriptionIdentifierIndex, int state, long companyId, OrderByComparator<SwitchProductConfigEOPDetails> orderByComparator)
             throws NoSuchSwitchProductConfigEOPDetailsException
     {
         SwitchProductConfigEOPDetails switchProductConfigEOPDetails = findByPrimaryKey(planChangeDetailsIndex);
@@ -2922,10 +3070,10 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
             session = openSession();
             SwitchProductConfigEOPDetails[] array = new SwitchProductConfigEOPDetailsImpl[3];
             array[0] = getBySubscriptionIdentifierIndexAndState_PrevAndNext(session, switchProductConfigEOPDetails, subscriptionIdentifierIndex,
-                    state, orderByComparator, true);
+                    state, companyId, orderByComparator, true);
             array[1] = switchProductConfigEOPDetails;
             array[2] = getBySubscriptionIdentifierIndexAndState_PrevAndNext(session, switchProductConfigEOPDetails, subscriptionIdentifierIndex,
-                    state, orderByComparator, false);
+                    state, companyId, orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -2940,22 +3088,23 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
 
 
     protected SwitchProductConfigEOPDetails getBySubscriptionIdentifierIndexAndState_PrevAndNext(Session session,
-            SwitchProductConfigEOPDetails switchProductConfigEOPDetails, long subscriptionIdentifierIndex, int state,
+            SwitchProductConfigEOPDetails switchProductConfigEOPDetails, long subscriptionIdentifierIndex, int state, long companyId,
             OrderByComparator<SwitchProductConfigEOPDetails> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    6 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(4);
+            sb = new StringBundler(5);
         }
         sb.append(_SQL_SELECT_SWITCHPRODUCTCONFIGEOPDETAILS_WHERE);
         sb.append(_FINDER_COLUMN_SUBSCRIPTIONIDENTIFIERINDEXANDSTATE_SUBSCRIPTIONIDENTIFIERINDEX_2);
         sb.append(_FINDER_COLUMN_SUBSCRIPTIONIDENTIFIERINDEXANDSTATE_STATE_2);
+        sb.append(_FINDER_COLUMN_SUBSCRIPTIONIDENTIFIERINDEXANDSTATE_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -3031,6 +3180,7 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
         QueryPos queryPos = QueryPos.getInstance(query);
         queryPos.add(subscriptionIdentifierIndex);
         queryPos.add(state);
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(switchProductConfigEOPDetails))
@@ -3052,16 +3202,18 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
 
     /**
      * Removes all the switch product config eop detailses where
-     * subscriptionIdentifierIndex = &#63; and state &ne; &#63; from the database.
+     * subscriptionIdentifierIndex = &#63; and state &ne; &#63; and companyId = &#63; from
+     * the database.
      *
      * @param subscriptionIdentifierIndex the subscription identifier index
      * @param state the state
+     * @param companyId the company ID
      */
     @Override
-    public void removeBySubscriptionIdentifierIndexAndState(long subscriptionIdentifierIndex, int state)
+    public void removeBySubscriptionIdentifierIndexAndState(long subscriptionIdentifierIndex, int state, long companyId)
     {
         for (SwitchProductConfigEOPDetails switchProductConfigEOPDetails : findBySubscriptionIdentifierIndexAndState(subscriptionIdentifierIndex,
-                state, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+                state, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(switchProductConfigEOPDetails);
         }
@@ -3070,24 +3222,26 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
 
     /**
      * Returns the number of switch product config eop detailses where
-     * subscriptionIdentifierIndex = &#63; and state &ne; &#63;.
+     * subscriptionIdentifierIndex = &#63; and state &ne; &#63; and companyId = &#63;.
      *
      * @param subscriptionIdentifierIndex the subscription identifier index
      * @param state the state
+     * @param companyId the company ID
      * @return the number of matching switch product config eop detailses
      */
     @Override
-    public int countBySubscriptionIdentifierIndexAndState(long subscriptionIdentifierIndex, int state)
+    public int countBySubscriptionIdentifierIndexAndState(long subscriptionIdentifierIndex, int state, long companyId)
     {
         FinderPath finderPath = _finderPathWithPaginationCountBySubscriptionIdentifierIndexAndState;
-        Object[] finderArgs = new Object[]{subscriptionIdentifierIndex, state};
+        Object[] finderArgs = new Object[]{subscriptionIdentifierIndex, state, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(3);
+            StringBundler sb = new StringBundler(4);
             sb.append(_SQL_COUNT_SWITCHPRODUCTCONFIGEOPDETAILS_WHERE);
             sb.append(_FINDER_COLUMN_SUBSCRIPTIONIDENTIFIERINDEXANDSTATE_SUBSCRIPTIONIDENTIFIERINDEX_2);
             sb.append(_FINDER_COLUMN_SUBSCRIPTIONIDENTIFIERINDEXANDSTATE_STATE_2);
+            sb.append(_FINDER_COLUMN_SUBSCRIPTIONIDENTIFIERINDEXANDSTATE_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -3097,6 +3251,7 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(subscriptionIdentifierIndex);
                 queryPos.add(state);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -3113,7 +3268,507 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
     }
 
     private static final String _FINDER_COLUMN_SUBSCRIPTIONIDENTIFIERINDEXANDSTATE_SUBSCRIPTIONIDENTIFIERINDEX_2 = "switchProductConfigEOPDetails.subscriptionIdentifierIndex = ? AND ";
-    private static final String _FINDER_COLUMN_SUBSCRIPTIONIDENTIFIERINDEXANDSTATE_STATE_2 = "switchProductConfigEOPDetails.state != ?";
+    private static final String _FINDER_COLUMN_SUBSCRIPTIONIDENTIFIERINDEXANDSTATE_STATE_2 = "switchProductConfigEOPDetails.state != ? AND ";
+    private static final String _FINDER_COLUMN_SUBSCRIPTIONIDENTIFIERINDEXANDSTATE_COMPANYID_2 = "switchProductConfigEOPDetails.companyId = ?";
+    private FinderPath _finderPathWithPaginationFindByCompanyId;
+    private FinderPath _finderPathWithoutPaginationFindByCompanyId;
+    private FinderPath _finderPathCountByCompanyId;
+
+
+    /**
+     * Returns all the switch product config eop detailses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching switch product config eop detailses
+     */
+    @Override
+    public List<SwitchProductConfigEOPDetails> findByCompanyId(long companyId)
+    {
+        return findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+    }
+
+
+    /**
+     * Returns a range of all the switch product config eop detailses where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>SwitchProductConfigEOPDetailsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of switch product config eop detailses
+     * @param end the upper bound of the range of switch product config eop detailses (not
+     *            inclusive)
+     * @return the range of matching switch product config eop detailses
+     */
+    @Override
+    public List<SwitchProductConfigEOPDetails> findByCompanyId(long companyId, int start, int end)
+    {
+        return findByCompanyId(companyId, start, end, null);
+    }
+
+
+    /**
+     * Returns an ordered range of all the switch product config eop detailses where
+     * companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>SwitchProductConfigEOPDetailsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of switch product config eop detailses
+     * @param end the upper bound of the range of switch product config eop detailses (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching switch product config eop detailses
+     */
+    @Override
+    public List<SwitchProductConfigEOPDetails> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<SwitchProductConfigEOPDetails> orderByComparator)
+    {
+        return findByCompanyId(companyId, start, end, orderByComparator, true);
+    }
+
+
+    /**
+     * Returns an ordered range of all the switch product config eop detailses where
+     * companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>SwitchProductConfigEOPDetailsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of switch product config eop detailses
+     * @param end the upper bound of the range of switch product config eop detailses (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching switch product config eop detailses
+     */
+    @Override
+    public List<SwitchProductConfigEOPDetails> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<SwitchProductConfigEOPDetails> orderByComparator, boolean useFinderCache)
+    {
+        FinderPath finderPath = null;
+        Object[] finderArgs = null;
+        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
+        {
+            if (useFinderCache)
+            {
+                finderPath = _finderPathWithoutPaginationFindByCompanyId;
+                finderArgs = new Object[]{companyId};
+            }
+        }
+        else if (useFinderCache)
+        {
+            finderPath = _finderPathWithPaginationFindByCompanyId;
+            finderArgs = new Object[]{companyId, start, end, orderByComparator};
+        }
+        List<SwitchProductConfigEOPDetails> list = null;
+        if (useFinderCache)
+        {
+            list = (List<SwitchProductConfigEOPDetails>) dummyFinderCache.getResult(finderPath, finderArgs);
+            if ((list != null) && !list.isEmpty())
+            {
+                for (SwitchProductConfigEOPDetails switchProductConfigEOPDetails : list)
+                {
+                    if (companyId != switchProductConfigEOPDetails.getCompanyId())
+                    {
+                        list = null;
+                        break;
+                    }
+                }
+            }
+        }
+        if (list == null)
+        {
+            StringBundler sb = null;
+            if (orderByComparator != null)
+            {
+                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+            }
+            else
+            {
+                sb = new StringBundler(3);
+            }
+            sb.append(_SQL_SELECT_SWITCHPRODUCTCONFIGEOPDETAILS_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            if (orderByComparator != null)
+            {
+                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+            }
+            else
+            {
+                sb.append(SwitchProductConfigEOPDetailsModelImpl.ORDER_BY_JPQL);
+            }
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                list = (List<SwitchProductConfigEOPDetails>) QueryUtil.list(query, getDialect(), start, end);
+                cacheResult(list);
+                if (useFinderCache)
+                {
+                    dummyFinderCache.putResult(finderPath, finderArgs, list);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return list;
+    }
+
+
+    /**
+     * Returns the first switch product config eop details in the ordered set where
+     * companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching switch product config eop details
+     * @throws NoSuchSwitchProductConfigEOPDetailsException if a matching switch product
+     *             config eop details could not be found
+     */
+    @Override
+    public SwitchProductConfigEOPDetails findByCompanyId_First(long companyId, OrderByComparator<SwitchProductConfigEOPDetails> orderByComparator)
+            throws NoSuchSwitchProductConfigEOPDetailsException
+    {
+        SwitchProductConfigEOPDetails switchProductConfigEOPDetails = fetchByCompanyId_First(companyId, orderByComparator);
+        if (switchProductConfigEOPDetails != null)
+        {
+            return switchProductConfigEOPDetails;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchSwitchProductConfigEOPDetailsException(sb.toString());
+    }
+
+
+    /**
+     * Returns the first switch product config eop details in the ordered set where
+     * companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching switch product config eop details, or <code>null</code>
+     *         if a matching switch product config eop details could not be found
+     */
+    @Override
+    public SwitchProductConfigEOPDetails fetchByCompanyId_First(long companyId, OrderByComparator<SwitchProductConfigEOPDetails> orderByComparator)
+    {
+        List<SwitchProductConfigEOPDetails> list = findByCompanyId(companyId, 0, 1, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the last switch product config eop details in the ordered set where
+     * companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching switch product config eop details
+     * @throws NoSuchSwitchProductConfigEOPDetailsException if a matching switch product
+     *             config eop details could not be found
+     */
+    @Override
+    public SwitchProductConfigEOPDetails findByCompanyId_Last(long companyId, OrderByComparator<SwitchProductConfigEOPDetails> orderByComparator)
+            throws NoSuchSwitchProductConfigEOPDetailsException
+    {
+        SwitchProductConfigEOPDetails switchProductConfigEOPDetails = fetchByCompanyId_Last(companyId, orderByComparator);
+        if (switchProductConfigEOPDetails != null)
+        {
+            return switchProductConfigEOPDetails;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchSwitchProductConfigEOPDetailsException(sb.toString());
+    }
+
+
+    /**
+     * Returns the last switch product config eop details in the ordered set where
+     * companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching switch product config eop details, or <code>null</code>
+     *         if a matching switch product config eop details could not be found
+     */
+    @Override
+    public SwitchProductConfigEOPDetails fetchByCompanyId_Last(long companyId, OrderByComparator<SwitchProductConfigEOPDetails> orderByComparator)
+    {
+        int count = countByCompanyId(companyId);
+        if (count == 0)
+        {
+            return null;
+        }
+        List<SwitchProductConfigEOPDetails> list = findByCompanyId(companyId, count - 1, count, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the switch product config eop detailses before and after the current switch
+     * product config eop details in the ordered set where companyId = &#63;.
+     *
+     * @param planChangeDetailsIndex the primary key of the current switch product config
+     *            eop details
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next switch product config eop details
+     * @throws NoSuchSwitchProductConfigEOPDetailsException if a switch product config eop
+     *             details with the primary key could not be found
+     */
+    @Override
+    public SwitchProductConfigEOPDetails[] findByCompanyId_PrevAndNext(long planChangeDetailsIndex, long companyId,
+            OrderByComparator<SwitchProductConfigEOPDetails> orderByComparator) throws NoSuchSwitchProductConfigEOPDetailsException
+    {
+        SwitchProductConfigEOPDetails switchProductConfigEOPDetails = findByPrimaryKey(planChangeDetailsIndex);
+        Session session = null;
+        try
+        {
+            session = openSession();
+            SwitchProductConfigEOPDetails[] array = new SwitchProductConfigEOPDetailsImpl[3];
+            array[0] = getByCompanyId_PrevAndNext(session, switchProductConfigEOPDetails, companyId, orderByComparator, true);
+            array[1] = switchProductConfigEOPDetails;
+            array[2] = getByCompanyId_PrevAndNext(session, switchProductConfigEOPDetails, companyId, orderByComparator, false);
+            return array;
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+    }
+
+
+    protected SwitchProductConfigEOPDetails getByCompanyId_PrevAndNext(Session session, SwitchProductConfigEOPDetails switchProductConfigEOPDetails,
+            long companyId, OrderByComparator<SwitchProductConfigEOPDetails> orderByComparator, boolean previous)
+    {
+        StringBundler sb = null;
+        if (orderByComparator != null)
+        {
+            sb = new StringBundler(
+                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+        }
+        else
+        {
+            sb = new StringBundler(3);
+        }
+        sb.append(_SQL_SELECT_SWITCHPRODUCTCONFIGEOPDETAILS_WHERE);
+        sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+        if (orderByComparator != null)
+        {
+            String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
+            if (orderByConditionFields.length > 0)
+            {
+                sb.append(WHERE_AND);
+            }
+            for (int i = 0; i < orderByConditionFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByConditionFields[i]);
+                if ((i + 1) < orderByConditionFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN);
+                    }
+                }
+            }
+            sb.append(ORDER_BY_CLAUSE);
+            String[] orderByFields = orderByComparator.getOrderByFields();
+            for (int i = 0; i < orderByFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByFields[i]);
+                if ((i + 1) < orderByFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC);
+                    }
+                }
+            }
+        }
+        else
+        {
+            sb.append(SwitchProductConfigEOPDetailsModelImpl.ORDER_BY_JPQL);
+        }
+        String sql = sb.toString();
+        Query query = session.createQuery(sql);
+        query.setFirstResult(0);
+        query.setMaxResults(2);
+        QueryPos queryPos = QueryPos.getInstance(query);
+        queryPos.add(companyId);
+        if (orderByComparator != null)
+        {
+            for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(switchProductConfigEOPDetails))
+            {
+                queryPos.add(orderByConditionValue);
+            }
+        }
+        List<SwitchProductConfigEOPDetails> list = query.list();
+        if (list.size() == 2)
+        {
+            return list.get(1);
+        }
+        else
+        {
+            return null;
+        }
+    }
+
+
+    /**
+     * Removes all the switch product config eop detailses where companyId = &#63; from
+     * the database.
+     *
+     * @param companyId the company ID
+     */
+    @Override
+    public void removeByCompanyId(long companyId)
+    {
+        for (SwitchProductConfigEOPDetails switchProductConfigEOPDetails : findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        {
+            remove(switchProductConfigEOPDetails);
+        }
+    }
+
+
+    /**
+     * Returns the number of switch product config eop detailses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching switch product config eop detailses
+     */
+    @Override
+    public int countByCompanyId(long companyId)
+    {
+        FinderPath finderPath = _finderPathCountByCompanyId;
+        Object[] finderArgs = new Object[]{companyId};
+        Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
+        if (count == null)
+        {
+            StringBundler sb = new StringBundler(2);
+            sb.append(_SQL_COUNT_SWITCHPRODUCTCONFIGEOPDETAILS_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                count = (Long) query.uniqueResult();
+                dummyFinderCache.putResult(finderPath, finderArgs, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+    private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "switchProductConfigEOPDetails.companyId = ?";
 
 
     public SwitchProductConfigEOPDetailsPersistenceImpl()
@@ -3198,11 +3853,14 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
     {
         dummyEntityCache.putResult(SwitchProductConfigEOPDetailsImpl.class, switchProductConfigEOPDetails.getPrimaryKey(),
                 switchProductConfigEOPDetails);
-        dummyFinderCache.putResult(_finderPathFetchByPlanChangeRequestIndexAndServiceTransactionIndex,
-                new Object[]{switchProductConfigEOPDetails.getPlanChangeRequestIndex(), switchProductConfigEOPDetails.getServiceTransactionIndex()},
-                switchProductConfigEOPDetails);
+        dummyFinderCache
+                .putResult(_finderPathFetchByPlanChangeRequestIndexAndServiceTransactionIndex,
+                        new Object[]{switchProductConfigEOPDetails.getPlanChangeRequestIndex(),
+                                switchProductConfigEOPDetails.getServiceTransactionIndex(), switchProductConfigEOPDetails.getCompanyId()},
+                        switchProductConfigEOPDetails);
         dummyFinderCache.putResult(_finderPathFetchByServiceTransactionIndex,
-                new Object[]{switchProductConfigEOPDetails.getServiceTransactionIndex()}, switchProductConfigEOPDetails);
+                new Object[]{switchProductConfigEOPDetails.getServiceTransactionIndex(), switchProductConfigEOPDetails.getCompanyId()},
+                switchProductConfigEOPDetails);
     }
 
 
@@ -3280,10 +3938,11 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
     protected void cacheUniqueFindersCache(SwitchProductConfigEOPDetailsModelImpl switchProductConfigEOPDetailsModelImpl)
     {
         Object[] args = new Object[]{switchProductConfigEOPDetailsModelImpl.getPlanChangeRequestIndex(),
-                switchProductConfigEOPDetailsModelImpl.getServiceTransactionIndex()};
+                switchProductConfigEOPDetailsModelImpl.getServiceTransactionIndex(), switchProductConfigEOPDetailsModelImpl.getCompanyId()};
         dummyFinderCache.putResult(_finderPathCountByPlanChangeRequestIndexAndServiceTransactionIndex, args, Long.valueOf(1));
         dummyFinderCache.putResult(_finderPathFetchByPlanChangeRequestIndexAndServiceTransactionIndex, args, switchProductConfigEOPDetailsModelImpl);
-        args = new Object[]{switchProductConfigEOPDetailsModelImpl.getServiceTransactionIndex()};
+        args = new Object[]{switchProductConfigEOPDetailsModelImpl.getServiceTransactionIndex(),
+                switchProductConfigEOPDetailsModelImpl.getCompanyId()};
         dummyFinderCache.putResult(_finderPathCountByServiceTransactionIndex, args, Long.valueOf(1));
         dummyFinderCache.putResult(_finderPathFetchByServiceTransactionIndex, args, switchProductConfigEOPDetailsModelImpl);
     }
@@ -3303,6 +3962,7 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
         SwitchProductConfigEOPDetails switchProductConfigEOPDetails = new SwitchProductConfigEOPDetailsImpl();
         switchProductConfigEOPDetails.setNew(true);
         switchProductConfigEOPDetails.setPrimaryKey(planChangeDetailsIndex);
+        switchProductConfigEOPDetails.setCompanyId(CompanyThreadLocal.getCompanyId());
         return switchProductConfigEOPDetails;
     }
 
@@ -3757,56 +4417,68 @@ public class SwitchProductConfigEOPDetailsPersistenceImpl extends BasePersistenc
         _finderPathWithoutPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0], new String[0],
                 true);
         _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
-        _finderPathWithPaginationFindByPlanChangeRequest = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByPlanChangeRequest",
-                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"PlanChangeRequestIndex"}, true);
-        _finderPathWithoutPaginationFindByPlanChangeRequest = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByPlanChangeRequest",
-                new String[]{Long.class.getName()}, new String[]{"PlanChangeRequestIndex"}, true);
-        _finderPathCountByPlanChangeRequest = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByPlanChangeRequest",
-                new String[]{Long.class.getName()}, new String[]{"PlanChangeRequestIndex"}, false);
-        _finderPathFetchByPlanChangeRequestIndexAndServiceTransactionIndex = new FinderPath(FINDER_CLASS_NAME_ENTITY,
-                "fetchByPlanChangeRequestIndexAndServiceTransactionIndex", new String[]{Long.class.getName(), Long.class.getName()},
-                new String[]{"PlanChangeRequestIndex", "ServiceTransactionIndex"}, true);
-        _finderPathCountByPlanChangeRequestIndexAndServiceTransactionIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
-                "countByPlanChangeRequestIndexAndServiceTransactionIndex", new String[]{Long.class.getName(), Long.class.getName()},
-                new String[]{"PlanChangeRequestIndex", "ServiceTransactionIndex"}, false);
-        _finderPathFetchByServiceTransactionIndex = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchByServiceTransactionIndex",
-                new String[]{Long.class.getName()}, new String[]{"ServiceTransactionIndex"}, true);
-        _finderPathCountByServiceTransactionIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByServiceTransactionIndex",
-                new String[]{Long.class.getName()}, new String[]{"ServiceTransactionIndex"}, false);
-        _finderPathWithPaginationFindByUserIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByUserIndex",
-                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"UserIndex"}, true);
-        _finderPathWithoutPaginationFindByUserIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByUserIndex",
-                new String[]{Long.class.getName()}, new String[]{"UserIndex"}, true);
-        _finderPathCountByUserIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByUserIndex",
-                new String[]{Long.class.getName()}, new String[]{"UserIndex"}, false);
-        _finderPathWithPaginationFindByUserIndexAndCommandState = new FinderPath(
-                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByUserIndexAndCommandState", new String[]{Long.class.getName(), Integer.class.getName(),
+        _finderPathWithPaginationFindByPlanChangeRequest = new FinderPath(
+                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByPlanChangeRequest", new String[]{Long.class.getName(), Long.class.getName(),
                         Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"UserIndex", "CommandState"}, true);
+                new String[]{"PlanChangeRequestIndex", "companyId"}, true);
+        _finderPathWithoutPaginationFindByPlanChangeRequest = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByPlanChangeRequest",
+                new String[]{Long.class.getName(), Long.class.getName()}, new String[]{"PlanChangeRequestIndex", "companyId"}, true);
+        _finderPathCountByPlanChangeRequest = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByPlanChangeRequest",
+                new String[]{Long.class.getName(), Long.class.getName()}, new String[]{"PlanChangeRequestIndex", "companyId"}, false);
+        _finderPathFetchByPlanChangeRequestIndexAndServiceTransactionIndex = new FinderPath(FINDER_CLASS_NAME_ENTITY,
+                "fetchByPlanChangeRequestIndexAndServiceTransactionIndex",
+                new String[]{Long.class.getName(), Long.class.getName(), Long.class.getName()},
+                new String[]{"PlanChangeRequestIndex", "ServiceTransactionIndex", "companyId"}, true);
+        _finderPathCountByPlanChangeRequestIndexAndServiceTransactionIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
+                "countByPlanChangeRequestIndexAndServiceTransactionIndex",
+                new String[]{Long.class.getName(), Long.class.getName(), Long.class.getName()},
+                new String[]{"PlanChangeRequestIndex", "ServiceTransactionIndex", "companyId"}, false);
+        _finderPathFetchByServiceTransactionIndex = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchByServiceTransactionIndex",
+                new String[]{Long.class.getName(), Long.class.getName()}, new String[]{"ServiceTransactionIndex", "companyId"}, true);
+        _finderPathCountByServiceTransactionIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByServiceTransactionIndex",
+                new String[]{Long.class.getName(), Long.class.getName()}, new String[]{"ServiceTransactionIndex", "companyId"}, false);
+        _finderPathWithPaginationFindByUserIndex = new FinderPath(
+                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByUserIndex", new String[]{Long.class.getName(), Long.class.getName(),
+                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"UserIndex", "companyId"}, true);
+        _finderPathWithoutPaginationFindByUserIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByUserIndex",
+                new String[]{Long.class.getName(), Long.class.getName()}, new String[]{"UserIndex", "companyId"}, true);
+        _finderPathCountByUserIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByUserIndex",
+                new String[]{Long.class.getName(), Long.class.getName()}, new String[]{"UserIndex", "companyId"}, false);
+        _finderPathWithPaginationFindByUserIndexAndCommandState = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION,
+                "findByUserIndexAndCommandState", new String[]{Long.class.getName(), Integer.class.getName(), Long.class.getName(),
+                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"UserIndex", "CommandState", "companyId"}, true);
         _finderPathWithoutPaginationFindByUserIndexAndCommandState = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
-                "findByUserIndexAndCommandState", new String[]{Long.class.getName(), Integer.class.getName()},
-                new String[]{"UserIndex", "CommandState"}, true);
+                "findByUserIndexAndCommandState", new String[]{Long.class.getName(), Integer.class.getName(), Long.class.getName()},
+                new String[]{"UserIndex", "CommandState", "companyId"}, true);
         _finderPathCountByUserIndexAndCommandState = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByUserIndexAndCommandState",
-                new String[]{Long.class.getName(), Integer.class.getName()}, new String[]{"UserIndex", "CommandState"}, false);
-        _finderPathWithPaginationFindByUserIndexAndServiceTransactionIndex = new FinderPath(
-                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByUserIndexAndServiceTransactionIndex", new String[]{Long.class.getName(),
-                        Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"UserIndex", "ServiceTransactionIndex"}, true);
+                new String[]{Long.class.getName(), Integer.class.getName(), Long.class.getName()},
+                new String[]{"UserIndex", "CommandState", "companyId"}, false);
+        _finderPathWithPaginationFindByUserIndexAndServiceTransactionIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION,
+                "findByUserIndexAndServiceTransactionIndex", new String[]{Long.class.getName(), Long.class.getName(), Long.class.getName(),
+                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"UserIndex", "ServiceTransactionIndex", "companyId"}, true);
         _finderPathWithoutPaginationFindByUserIndexAndServiceTransactionIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
-                "findByUserIndexAndServiceTransactionIndex", new String[]{Long.class.getName(), Long.class.getName()},
-                new String[]{"UserIndex", "ServiceTransactionIndex"}, true);
+                "findByUserIndexAndServiceTransactionIndex", new String[]{Long.class.getName(), Long.class.getName(), Long.class.getName()},
+                new String[]{"UserIndex", "ServiceTransactionIndex", "companyId"}, true);
         _finderPathCountByUserIndexAndServiceTransactionIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
-                "countByUserIndexAndServiceTransactionIndex", new String[]{Long.class.getName(), Long.class.getName()},
-                new String[]{"UserIndex", "ServiceTransactionIndex"}, false);
-        _finderPathWithPaginationFindBySubscriptionIdentifierIndexAndState = new FinderPath(
-                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findBySubscriptionIdentifierIndexAndState", new String[]{Long.class.getName(),
-                        Integer.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"SubscriptionIdentifierIndex", "State"}, true);
+                "countByUserIndexAndServiceTransactionIndex", new String[]{Long.class.getName(), Long.class.getName(), Long.class.getName()},
+                new String[]{"UserIndex", "ServiceTransactionIndex", "companyId"}, false);
+        _finderPathWithPaginationFindBySubscriptionIdentifierIndexAndState = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION,
+                "findBySubscriptionIdentifierIndexAndState", new String[]{Long.class.getName(), Integer.class.getName(), Long.class.getName(),
+                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"SubscriptionIdentifierIndex", "State", "companyId"}, true);
         _finderPathWithPaginationCountBySubscriptionIdentifierIndexAndState = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION,
-                "countBySubscriptionIdentifierIndexAndState", new String[]{Long.class.getName(), Integer.class.getName()},
-                new String[]{"SubscriptionIdentifierIndex", "State"}, false);
+                "countBySubscriptionIdentifierIndexAndState", new String[]{Long.class.getName(), Integer.class.getName(), Long.class.getName()},
+                new String[]{"SubscriptionIdentifierIndex", "State", "companyId"}, false);
+        _finderPathWithPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"companyId"}, true);
+        _finderPathWithoutPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, true);
+        _finderPathCountByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, false);
     }
 
 

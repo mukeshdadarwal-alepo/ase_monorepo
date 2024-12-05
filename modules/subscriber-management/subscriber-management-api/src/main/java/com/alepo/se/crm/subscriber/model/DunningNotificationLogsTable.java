@@ -30,6 +30,7 @@ public class DunningNotificationLogsTable extends BaseTable<DunningNotificationL
 {
 
     public static final DunningNotificationLogsTable INSTANCE = new DunningNotificationLogsTable();
+    public final Column<DunningNotificationLogsTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<DunningNotificationLogsTable, Long> notificationLogIndex = createColumn("notificationLogIndex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<DunningNotificationLogsTable, Integer> userIndex = createColumn("userIndex", Integer.class, Types.INTEGER,

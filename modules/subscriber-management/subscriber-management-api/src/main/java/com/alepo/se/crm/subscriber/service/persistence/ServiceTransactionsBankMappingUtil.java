@@ -140,20 +140,21 @@ public class ServiceTransactionsBankMappingUtil
 
     /**
      * Returns all the service transactions bank mappings where serviceTransactionIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param serviceTransactionIndex the service transaction index
+     * @param companyId the company ID
      * @return the matching service transactions bank mappings
      */
-    public static List<ServiceTransactionsBankMapping> findByServiceTransactionIndex(Long serviceTransactionIndex)
+    public static List<ServiceTransactionsBankMapping> findByServiceTransactionIndex(Long serviceTransactionIndex, long companyId)
     {
-        return getPersistence().findByServiceTransactionIndex(serviceTransactionIndex);
+        return getPersistence().findByServiceTransactionIndex(serviceTransactionIndex, companyId);
     }
 
 
     /**
      * Returns a range of all the service transactions bank mappings where
-     * serviceTransactionIndex = &#63;.
+     * serviceTransactionIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -168,20 +169,21 @@ public class ServiceTransactionsBankMappingUtil
      * </p>
      *
      * @param serviceTransactionIndex the service transaction index
+     * @param companyId the company ID
      * @param start the lower bound of the range of service transactions bank mappings
      * @param end the upper bound of the range of service transactions bank mappings (not
      *            inclusive)
      * @return the range of matching service transactions bank mappings
      */
-    public static List<ServiceTransactionsBankMapping> findByServiceTransactionIndex(Long serviceTransactionIndex, int start, int end)
+    public static List<ServiceTransactionsBankMapping> findByServiceTransactionIndex(Long serviceTransactionIndex, long companyId, int start, int end)
     {
-        return getPersistence().findByServiceTransactionIndex(serviceTransactionIndex, start, end);
+        return getPersistence().findByServiceTransactionIndex(serviceTransactionIndex, companyId, start, end);
     }
 
 
     /**
      * Returns an ordered range of all the service transactions bank mappings where
-     * serviceTransactionIndex = &#63;.
+     * serviceTransactionIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -196,6 +198,7 @@ public class ServiceTransactionsBankMappingUtil
      * </p>
      *
      * @param serviceTransactionIndex the service transaction index
+     * @param companyId the company ID
      * @param start the lower bound of the range of service transactions bank mappings
      * @param end the upper bound of the range of service transactions bank mappings (not
      *            inclusive)
@@ -203,16 +206,16 @@ public class ServiceTransactionsBankMappingUtil
      *            <code>null</code>)
      * @return the ordered range of matching service transactions bank mappings
      */
-    public static List<ServiceTransactionsBankMapping> findByServiceTransactionIndex(Long serviceTransactionIndex, int start, int end,
+    public static List<ServiceTransactionsBankMapping> findByServiceTransactionIndex(Long serviceTransactionIndex, long companyId, int start, int end,
             OrderByComparator<ServiceTransactionsBankMapping> orderByComparator)
     {
-        return getPersistence().findByServiceTransactionIndex(serviceTransactionIndex, start, end, orderByComparator);
+        return getPersistence().findByServiceTransactionIndex(serviceTransactionIndex, companyId, start, end, orderByComparator);
     }
 
 
     /**
      * Returns an ordered range of all the service transactions bank mappings where
-     * serviceTransactionIndex = &#63;.
+     * serviceTransactionIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -227,6 +230,7 @@ public class ServiceTransactionsBankMappingUtil
      * </p>
      *
      * @param serviceTransactionIndex the service transaction index
+     * @param companyId the company ID
      * @param start the lower bound of the range of service transactions bank mappings
      * @param end the upper bound of the range of service transactions bank mappings (not
      *            inclusive)
@@ -235,92 +239,98 @@ public class ServiceTransactionsBankMappingUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching service transactions bank mappings
      */
-    public static List<ServiceTransactionsBankMapping> findByServiceTransactionIndex(Long serviceTransactionIndex, int start, int end,
+    public static List<ServiceTransactionsBankMapping> findByServiceTransactionIndex(Long serviceTransactionIndex, long companyId, int start, int end,
             OrderByComparator<ServiceTransactionsBankMapping> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findByServiceTransactionIndex(serviceTransactionIndex, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findByServiceTransactionIndex(serviceTransactionIndex, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
      * Returns the first service transactions bank mapping in the ordered set where
-     * serviceTransactionIndex = &#63;.
+     * serviceTransactionIndex = &#63; and companyId = &#63;.
      *
      * @param serviceTransactionIndex the service transaction index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching service transactions bank mapping
      * @throws NoSuchServiceTransactionsBankMappingException if a matching service
      *             transactions bank mapping could not be found
      */
-    public static ServiceTransactionsBankMapping findByServiceTransactionIndex_First(Long serviceTransactionIndex,
+    public static ServiceTransactionsBankMapping findByServiceTransactionIndex_First(Long serviceTransactionIndex, long companyId,
             OrderByComparator<ServiceTransactionsBankMapping> orderByComparator)
             throws com.alepo.se.crm.subscriber.exception.NoSuchServiceTransactionsBankMappingException
     {
-        return getPersistence().findByServiceTransactionIndex_First(serviceTransactionIndex, orderByComparator);
+        return getPersistence().findByServiceTransactionIndex_First(serviceTransactionIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the first service transactions bank mapping in the ordered set where
-     * serviceTransactionIndex = &#63;.
+     * serviceTransactionIndex = &#63; and companyId = &#63;.
      *
      * @param serviceTransactionIndex the service transaction index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching service transactions bank mapping, or <code>null</code>
      *         if a matching service transactions bank mapping could not be found
      */
-    public static ServiceTransactionsBankMapping fetchByServiceTransactionIndex_First(Long serviceTransactionIndex,
+    public static ServiceTransactionsBankMapping fetchByServiceTransactionIndex_First(Long serviceTransactionIndex, long companyId,
             OrderByComparator<ServiceTransactionsBankMapping> orderByComparator)
     {
-        return getPersistence().fetchByServiceTransactionIndex_First(serviceTransactionIndex, orderByComparator);
+        return getPersistence().fetchByServiceTransactionIndex_First(serviceTransactionIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last service transactions bank mapping in the ordered set where
-     * serviceTransactionIndex = &#63;.
+     * serviceTransactionIndex = &#63; and companyId = &#63;.
      *
      * @param serviceTransactionIndex the service transaction index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching service transactions bank mapping
      * @throws NoSuchServiceTransactionsBankMappingException if a matching service
      *             transactions bank mapping could not be found
      */
-    public static ServiceTransactionsBankMapping findByServiceTransactionIndex_Last(Long serviceTransactionIndex,
+    public static ServiceTransactionsBankMapping findByServiceTransactionIndex_Last(Long serviceTransactionIndex, long companyId,
             OrderByComparator<ServiceTransactionsBankMapping> orderByComparator)
             throws com.alepo.se.crm.subscriber.exception.NoSuchServiceTransactionsBankMappingException
     {
-        return getPersistence().findByServiceTransactionIndex_Last(serviceTransactionIndex, orderByComparator);
+        return getPersistence().findByServiceTransactionIndex_Last(serviceTransactionIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last service transactions bank mapping in the ordered set where
-     * serviceTransactionIndex = &#63;.
+     * serviceTransactionIndex = &#63; and companyId = &#63;.
      *
      * @param serviceTransactionIndex the service transaction index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching service transactions bank mapping, or <code>null</code>
      *         if a matching service transactions bank mapping could not be found
      */
-    public static ServiceTransactionsBankMapping fetchByServiceTransactionIndex_Last(Long serviceTransactionIndex,
+    public static ServiceTransactionsBankMapping fetchByServiceTransactionIndex_Last(Long serviceTransactionIndex, long companyId,
             OrderByComparator<ServiceTransactionsBankMapping> orderByComparator)
     {
-        return getPersistence().fetchByServiceTransactionIndex_Last(serviceTransactionIndex, orderByComparator);
+        return getPersistence().fetchByServiceTransactionIndex_Last(serviceTransactionIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the service transactions bank mappings before and after the current service
-     * transactions bank mapping in the ordered set where serviceTransactionIndex = &#63;.
+     * transactions bank mapping in the ordered set where serviceTransactionIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param serviceTransactionBankIndex the primary key of the current service
      *            transactions bank mapping
      * @param serviceTransactionIndex the service transaction index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next service transactions bank mapping
@@ -328,191 +338,426 @@ public class ServiceTransactionsBankMappingUtil
      *             bank mapping with the primary key could not be found
      */
     public static ServiceTransactionsBankMapping[] findByServiceTransactionIndex_PrevAndNext(long serviceTransactionBankIndex,
-            Long serviceTransactionIndex, OrderByComparator<ServiceTransactionsBankMapping> orderByComparator)
+            Long serviceTransactionIndex, long companyId, OrderByComparator<ServiceTransactionsBankMapping> orderByComparator)
             throws com.alepo.se.crm.subscriber.exception.NoSuchServiceTransactionsBankMappingException
     {
-        return getPersistence().findByServiceTransactionIndex_PrevAndNext(serviceTransactionBankIndex, serviceTransactionIndex, orderByComparator);
+        return getPersistence().findByServiceTransactionIndex_PrevAndNext(serviceTransactionBankIndex, serviceTransactionIndex, companyId,
+                orderByComparator);
     }
 
 
     /**
      * Removes all the service transactions bank mappings where serviceTransactionIndex =
-     * &#63; from the database.
+     * &#63; and companyId = &#63; from the database.
      *
      * @param serviceTransactionIndex the service transaction index
+     * @param companyId the company ID
      */
-    public static void removeByServiceTransactionIndex(Long serviceTransactionIndex)
+    public static void removeByServiceTransactionIndex(Long serviceTransactionIndex, long companyId)
     {
-        getPersistence().removeByServiceTransactionIndex(serviceTransactionIndex);
+        getPersistence().removeByServiceTransactionIndex(serviceTransactionIndex, companyId);
     }
 
 
     /**
      * Returns the number of service transactions bank mappings where
-     * serviceTransactionIndex = &#63;.
+     * serviceTransactionIndex = &#63; and companyId = &#63;.
      *
      * @param serviceTransactionIndex the service transaction index
+     * @param companyId the company ID
      * @return the number of matching service transactions bank mappings
      */
-    public static int countByServiceTransactionIndex(Long serviceTransactionIndex)
+    public static int countByServiceTransactionIndex(Long serviceTransactionIndex, long companyId)
     {
-        return getPersistence().countByServiceTransactionIndex(serviceTransactionIndex);
-    }
-
-
-    /**
-     * Returns the service transactions bank mapping where bankInstanceIndex = &#63; or
-     * throws a <code>NoSuchServiceTransactionsBankMappingException</code> if it could not
-     * be found.
-     *
-     * @param bankInstanceIndex the bank instance index
-     * @return the matching service transactions bank mapping
-     * @throws NoSuchServiceTransactionsBankMappingException if a matching service
-     *             transactions bank mapping could not be found
-     */
-    public static ServiceTransactionsBankMapping findByBankInstanceIndex(Long bankInstanceIndex)
-            throws com.alepo.se.crm.subscriber.exception.NoSuchServiceTransactionsBankMappingException
-    {
-        return getPersistence().findByBankInstanceIndex(bankInstanceIndex);
-    }
-
-
-    /**
-     * Returns the service transactions bank mapping where bankInstanceIndex = &#63; or
-     * returns <code>null</code> if it could not be found. Uses the finder cache.
-     *
-     * @param bankInstanceIndex the bank instance index
-     * @return the matching service transactions bank mapping, or <code>null</code> if a
-     *         matching service transactions bank mapping could not be found
-     */
-    public static ServiceTransactionsBankMapping fetchByBankInstanceIndex(Long bankInstanceIndex)
-    {
-        return getPersistence().fetchByBankInstanceIndex(bankInstanceIndex);
-    }
-
-
-    /**
-     * Returns the service transactions bank mapping where bankInstanceIndex = &#63; or
-     * returns <code>null</code> if it could not be found, optionally using the finder
-     * cache.
-     *
-     * @param bankInstanceIndex the bank instance index
-     * @param useFinderCache whether to use the finder cache
-     * @return the matching service transactions bank mapping, or <code>null</code> if a
-     *         matching service transactions bank mapping could not be found
-     */
-    public static ServiceTransactionsBankMapping fetchByBankInstanceIndex(Long bankInstanceIndex, boolean useFinderCache)
-    {
-        return getPersistence().fetchByBankInstanceIndex(bankInstanceIndex, useFinderCache);
-    }
-
-
-    /**
-     * Removes the service transactions bank mapping where bankInstanceIndex = &#63; from
-     * the database.
-     *
-     * @param bankInstanceIndex the bank instance index
-     * @return the service transactions bank mapping that was removed
-     */
-    public static ServiceTransactionsBankMapping removeByBankInstanceIndex(Long bankInstanceIndex)
-            throws com.alepo.se.crm.subscriber.exception.NoSuchServiceTransactionsBankMappingException
-    {
-        return getPersistence().removeByBankInstanceIndex(bankInstanceIndex);
-    }
-
-
-    /**
-     * Returns the number of service transactions bank mappings where bankInstanceIndex =
-     * &#63;.
-     *
-     * @param bankInstanceIndex the bank instance index
-     * @return the number of matching service transactions bank mappings
-     */
-    public static int countByBankInstanceIndex(Long bankInstanceIndex)
-    {
-        return getPersistence().countByBankInstanceIndex(bankInstanceIndex);
+        return getPersistence().countByServiceTransactionIndex(serviceTransactionIndex, companyId);
     }
 
 
     /**
      * Returns the service transactions bank mapping where bankInstanceIndex = &#63; and
-     * serviceTransactionIndex = &#63; or throws a
+     * companyId = &#63; or throws a
      * <code>NoSuchServiceTransactionsBankMappingException</code> if it could not be
      * found.
      *
      * @param bankInstanceIndex the bank instance index
-     * @param serviceTransactionIndex the service transaction index
+     * @param companyId the company ID
      * @return the matching service transactions bank mapping
      * @throws NoSuchServiceTransactionsBankMappingException if a matching service
      *             transactions bank mapping could not be found
      */
-    public static ServiceTransactionsBankMapping findByBankAndServiceIndex(Long bankInstanceIndex, Long serviceTransactionIndex)
+    public static ServiceTransactionsBankMapping findByBankInstanceIndex(Long bankInstanceIndex, long companyId)
             throws com.alepo.se.crm.subscriber.exception.NoSuchServiceTransactionsBankMappingException
     {
-        return getPersistence().findByBankAndServiceIndex(bankInstanceIndex, serviceTransactionIndex);
+        return getPersistence().findByBankInstanceIndex(bankInstanceIndex, companyId);
     }
 
 
     /**
      * Returns the service transactions bank mapping where bankInstanceIndex = &#63; and
-     * serviceTransactionIndex = &#63; or returns <code>null</code> if it could not be
-     * found. Uses the finder cache.
+     * companyId = &#63; or returns <code>null</code> if it could not be found. Uses the
+     * finder cache.
      *
      * @param bankInstanceIndex the bank instance index
-     * @param serviceTransactionIndex the service transaction index
+     * @param companyId the company ID
      * @return the matching service transactions bank mapping, or <code>null</code> if a
      *         matching service transactions bank mapping could not be found
      */
-    public static ServiceTransactionsBankMapping fetchByBankAndServiceIndex(Long bankInstanceIndex, Long serviceTransactionIndex)
+    public static ServiceTransactionsBankMapping fetchByBankInstanceIndex(Long bankInstanceIndex, long companyId)
     {
-        return getPersistence().fetchByBankAndServiceIndex(bankInstanceIndex, serviceTransactionIndex);
+        return getPersistence().fetchByBankInstanceIndex(bankInstanceIndex, companyId);
     }
 
 
     /**
      * Returns the service transactions bank mapping where bankInstanceIndex = &#63; and
-     * serviceTransactionIndex = &#63; or returns <code>null</code> if it could not be
-     * found, optionally using the finder cache.
+     * companyId = &#63; or returns <code>null</code> if it could not be found, optionally
+     * using the finder cache.
      *
      * @param bankInstanceIndex the bank instance index
-     * @param serviceTransactionIndex the service transaction index
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching service transactions bank mapping, or <code>null</code> if a
      *         matching service transactions bank mapping could not be found
      */
-    public static ServiceTransactionsBankMapping fetchByBankAndServiceIndex(Long bankInstanceIndex, Long serviceTransactionIndex,
-            boolean useFinderCache)
+    public static ServiceTransactionsBankMapping fetchByBankInstanceIndex(Long bankInstanceIndex, long companyId, boolean useFinderCache)
     {
-        return getPersistence().fetchByBankAndServiceIndex(bankInstanceIndex, serviceTransactionIndex, useFinderCache);
+        return getPersistence().fetchByBankInstanceIndex(bankInstanceIndex, companyId, useFinderCache);
     }
 
 
     /**
      * Removes the service transactions bank mapping where bankInstanceIndex = &#63; and
-     * serviceTransactionIndex = &#63; from the database.
+     * companyId = &#63; from the database.
      *
      * @param bankInstanceIndex the bank instance index
-     * @param serviceTransactionIndex the service transaction index
+     * @param companyId the company ID
      * @return the service transactions bank mapping that was removed
      */
-    public static ServiceTransactionsBankMapping removeByBankAndServiceIndex(Long bankInstanceIndex, Long serviceTransactionIndex)
+    public static ServiceTransactionsBankMapping removeByBankInstanceIndex(Long bankInstanceIndex, long companyId)
             throws com.alepo.se.crm.subscriber.exception.NoSuchServiceTransactionsBankMappingException
     {
-        return getPersistence().removeByBankAndServiceIndex(bankInstanceIndex, serviceTransactionIndex);
+        return getPersistence().removeByBankInstanceIndex(bankInstanceIndex, companyId);
     }
 
 
     /**
      * Returns the number of service transactions bank mappings where bankInstanceIndex =
-     * &#63; and serviceTransactionIndex = &#63;.
+     * &#63; and companyId = &#63;.
+     *
+     * @param bankInstanceIndex the bank instance index
+     * @param companyId the company ID
+     * @return the number of matching service transactions bank mappings
+     */
+    public static int countByBankInstanceIndex(Long bankInstanceIndex, long companyId)
+    {
+        return getPersistence().countByBankInstanceIndex(bankInstanceIndex, companyId);
+    }
+
+
+    /**
+     * Returns the service transactions bank mapping where bankInstanceIndex = &#63; and
+     * serviceTransactionIndex = &#63; and companyId = &#63; or throws a
+     * <code>NoSuchServiceTransactionsBankMappingException</code> if it could not be
+     * found.
      *
      * @param bankInstanceIndex the bank instance index
      * @param serviceTransactionIndex the service transaction index
+     * @param companyId the company ID
+     * @return the matching service transactions bank mapping
+     * @throws NoSuchServiceTransactionsBankMappingException if a matching service
+     *             transactions bank mapping could not be found
+     */
+    public static ServiceTransactionsBankMapping findByBankAndServiceIndex(Long bankInstanceIndex, Long serviceTransactionIndex, long companyId)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchServiceTransactionsBankMappingException
+    {
+        return getPersistence().findByBankAndServiceIndex(bankInstanceIndex, serviceTransactionIndex, companyId);
+    }
+
+
+    /**
+     * Returns the service transactions bank mapping where bankInstanceIndex = &#63; and
+     * serviceTransactionIndex = &#63; and companyId = &#63; or returns <code>null</code>
+     * if it could not be found. Uses the finder cache.
+     *
+     * @param bankInstanceIndex the bank instance index
+     * @param serviceTransactionIndex the service transaction index
+     * @param companyId the company ID
+     * @return the matching service transactions bank mapping, or <code>null</code> if a
+     *         matching service transactions bank mapping could not be found
+     */
+    public static ServiceTransactionsBankMapping fetchByBankAndServiceIndex(Long bankInstanceIndex, Long serviceTransactionIndex, long companyId)
+    {
+        return getPersistence().fetchByBankAndServiceIndex(bankInstanceIndex, serviceTransactionIndex, companyId);
+    }
+
+
+    /**
+     * Returns the service transactions bank mapping where bankInstanceIndex = &#63; and
+     * serviceTransactionIndex = &#63; and companyId = &#63; or returns <code>null</code>
+     * if it could not be found, optionally using the finder cache.
+     *
+     * @param bankInstanceIndex the bank instance index
+     * @param serviceTransactionIndex the service transaction index
+     * @param companyId the company ID
+     * @param useFinderCache whether to use the finder cache
+     * @return the matching service transactions bank mapping, or <code>null</code> if a
+     *         matching service transactions bank mapping could not be found
+     */
+    public static ServiceTransactionsBankMapping fetchByBankAndServiceIndex(Long bankInstanceIndex, Long serviceTransactionIndex, long companyId,
+            boolean useFinderCache)
+    {
+        return getPersistence().fetchByBankAndServiceIndex(bankInstanceIndex, serviceTransactionIndex, companyId, useFinderCache);
+    }
+
+
+    /**
+     * Removes the service transactions bank mapping where bankInstanceIndex = &#63; and
+     * serviceTransactionIndex = &#63; and companyId = &#63; from the database.
+     *
+     * @param bankInstanceIndex the bank instance index
+     * @param serviceTransactionIndex the service transaction index
+     * @param companyId the company ID
+     * @return the service transactions bank mapping that was removed
+     */
+    public static ServiceTransactionsBankMapping removeByBankAndServiceIndex(Long bankInstanceIndex, Long serviceTransactionIndex, long companyId)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchServiceTransactionsBankMappingException
+    {
+        return getPersistence().removeByBankAndServiceIndex(bankInstanceIndex, serviceTransactionIndex, companyId);
+    }
+
+
+    /**
+     * Returns the number of service transactions bank mappings where bankInstanceIndex =
+     * &#63; and serviceTransactionIndex = &#63; and companyId = &#63;.
+     *
+     * @param bankInstanceIndex the bank instance index
+     * @param serviceTransactionIndex the service transaction index
+     * @param companyId the company ID
      * @return the number of matching service transactions bank mappings
      */
-    public static int countByBankAndServiceIndex(Long bankInstanceIndex, Long serviceTransactionIndex)
+    public static int countByBankAndServiceIndex(Long bankInstanceIndex, Long serviceTransactionIndex, long companyId)
     {
-        return getPersistence().countByBankAndServiceIndex(bankInstanceIndex, serviceTransactionIndex);
+        return getPersistence().countByBankAndServiceIndex(bankInstanceIndex, serviceTransactionIndex, companyId);
+    }
+
+
+    /**
+     * Returns all the service transactions bank mappings where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching service transactions bank mappings
+     */
+    public static List<ServiceTransactionsBankMapping> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the service transactions bank mappings where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>ServiceTransactionsBankMappingModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of service transactions bank mappings
+     * @param end the upper bound of the range of service transactions bank mappings (not
+     *            inclusive)
+     * @return the range of matching service transactions bank mappings
+     */
+    public static List<ServiceTransactionsBankMapping> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the service transactions bank mappings where
+     * companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>ServiceTransactionsBankMappingModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of service transactions bank mappings
+     * @param end the upper bound of the range of service transactions bank mappings (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching service transactions bank mappings
+     */
+    public static List<ServiceTransactionsBankMapping> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<ServiceTransactionsBankMapping> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the service transactions bank mappings where
+     * companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>ServiceTransactionsBankMappingModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of service transactions bank mappings
+     * @param end the upper bound of the range of service transactions bank mappings (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching service transactions bank mappings
+     */
+    public static List<ServiceTransactionsBankMapping> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<ServiceTransactionsBankMapping> orderByComparator, boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first service transactions bank mapping in the ordered set where
+     * companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching service transactions bank mapping
+     * @throws NoSuchServiceTransactionsBankMappingException if a matching service
+     *             transactions bank mapping could not be found
+     */
+    public static ServiceTransactionsBankMapping findByCompanyId_First(long companyId,
+            OrderByComparator<ServiceTransactionsBankMapping> orderByComparator)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchServiceTransactionsBankMappingException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first service transactions bank mapping in the ordered set where
+     * companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching service transactions bank mapping, or <code>null</code>
+     *         if a matching service transactions bank mapping could not be found
+     */
+    public static ServiceTransactionsBankMapping fetchByCompanyId_First(long companyId,
+            OrderByComparator<ServiceTransactionsBankMapping> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last service transactions bank mapping in the ordered set where
+     * companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching service transactions bank mapping
+     * @throws NoSuchServiceTransactionsBankMappingException if a matching service
+     *             transactions bank mapping could not be found
+     */
+    public static ServiceTransactionsBankMapping findByCompanyId_Last(long companyId,
+            OrderByComparator<ServiceTransactionsBankMapping> orderByComparator)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchServiceTransactionsBankMappingException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last service transactions bank mapping in the ordered set where
+     * companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching service transactions bank mapping, or <code>null</code>
+     *         if a matching service transactions bank mapping could not be found
+     */
+    public static ServiceTransactionsBankMapping fetchByCompanyId_Last(long companyId,
+            OrderByComparator<ServiceTransactionsBankMapping> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the service transactions bank mappings before and after the current service
+     * transactions bank mapping in the ordered set where companyId = &#63;.
+     *
+     * @param serviceTransactionBankIndex the primary key of the current service
+     *            transactions bank mapping
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next service transactions bank mapping
+     * @throws NoSuchServiceTransactionsBankMappingException if a service transactions
+     *             bank mapping with the primary key could not be found
+     */
+    public static ServiceTransactionsBankMapping[] findByCompanyId_PrevAndNext(long serviceTransactionBankIndex, long companyId,
+            OrderByComparator<ServiceTransactionsBankMapping> orderByComparator)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchServiceTransactionsBankMappingException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(serviceTransactionBankIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the service transactions bank mappings where companyId = &#63; from the
+     * database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of service transactions bank mappings where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching service transactions bank mappings
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
     }
 
 
