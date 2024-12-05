@@ -11,7 +11,6 @@
  */
 package com.alepo.se.crm.inventory.service;
 
-import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.inventory.exception.NoSuchSalesOrderException;
 import com.alepo.se.crm.inventory.model.SalesOrder;
 
@@ -49,7 +48,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
 public interface SalesOrderLocalService extends BaseLocalService, PersistedModelLocalService
 {
 

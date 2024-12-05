@@ -41,6 +41,7 @@ public class SalesReturnWrapper extends BaseModelWrapper<SalesReturn> implements
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("returnIndex", getReturnIndex());
         attributes.put("dispatchOrderIndex", getDispatchOrderIndex());
         attributes.put("refundTotal", getRefundTotal());
@@ -54,6 +55,11 @@ public class SalesReturnWrapper extends BaseModelWrapper<SalesReturn> implements
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long returnIndex = (Long) attributes.get("returnIndex");
         if (returnIndex != null)
         {
@@ -84,6 +90,18 @@ public class SalesReturnWrapper extends BaseModelWrapper<SalesReturn> implements
         {
             setDownloadFilePath(downloadFilePath);
         }
+    }
+
+
+    /**
+     * Returns the company ID of this sales return.
+     *
+     * @return the company ID of this sales return
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -175,6 +193,18 @@ public class SalesReturnWrapper extends BaseModelWrapper<SalesReturn> implements
     public void persist()
     {
         model.persist();
+    }
+
+
+    /**
+     * Sets the company ID of this sales return.
+     *
+     * @param companyId the company ID of this sales return
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

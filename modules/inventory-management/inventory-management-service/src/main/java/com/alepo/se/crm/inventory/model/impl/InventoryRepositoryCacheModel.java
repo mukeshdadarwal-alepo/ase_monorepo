@@ -64,8 +64,10 @@ public class InventoryRepositoryCacheModel implements CacheModel<InventoryReposi
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(97);
-        sb.append("{inventoryRepositoryIndex=");
+        StringBundler sb = new StringBundler(99);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", inventoryRepositoryIndex=");
         sb.append(inventoryRepositoryIndex);
         sb.append(", inventoryItem=");
         sb.append(inventoryItem);
@@ -170,6 +172,7 @@ public class InventoryRepositoryCacheModel implements CacheModel<InventoryReposi
     public InventoryRepository toEntityModel()
     {
         InventoryRepositoryImpl inventoryRepositoryImpl = new InventoryRepositoryImpl();
+        inventoryRepositoryImpl.setCompanyId(companyId);
         inventoryRepositoryImpl.setInventoryRepositoryIndex(inventoryRepositoryIndex);
         if (inventoryItem == null)
         {
@@ -485,6 +488,7 @@ public class InventoryRepositoryCacheModel implements CacheModel<InventoryReposi
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         inventoryRepositoryIndex = objectInput.readLong();
         inventoryItem = objectInput.readUTF();
         userIndex = objectInput.readLong();
@@ -539,6 +543,7 @@ public class InventoryRepositoryCacheModel implements CacheModel<InventoryReposi
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(inventoryRepositoryIndex);
         if (inventoryItem == null)
         {
@@ -827,6 +832,7 @@ public class InventoryRepositoryCacheModel implements CacheModel<InventoryReposi
         objectOutput.writeInt(esimStatus);
     }
 
+    public long companyId;
     public long inventoryRepositoryIndex;
     public String inventoryItem;
     public long userIndex;

@@ -72,14 +72,15 @@ public class DispatchOrderDetailModelImpl extends BaseModelImpl<DispatchOrderDet
      * interface instead.
      */
     public static final String TABLE_NAME = "DispatchOrderDetail";
-    public static final Object[][] TABLE_COLUMNS = {{"DispatchOrderDetailIndex", Types.BIGINT}, {"DispatchOrderIndex", Types.BIGINT},
-            {"InventoryTypeIndex", Types.BIGINT}, {"DeviceType", Types.VARCHAR}, {"Quantity", Types.BIGINT}, {"Cost", Types.DOUBLE},
-            {"SerialNumber", Types.VARCHAR}, {"TaxPercent", Types.DOUBLE}, {"TaxTotal", Types.DOUBLE}, {"DiscountPercent", Types.DOUBLE},
-            {"DiscountTotal", Types.DOUBLE}, {"ItemTotal", Types.DOUBLE}, {"isReturned", Types.BOOLEAN}, {"DiscountFlat", Types.DOUBLE},
-            {"taxExclusiveAmount", Types.DOUBLE}, {"taxTypeIndex", Types.BIGINT}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"DispatchOrderDetailIndex", Types.BIGINT},
+            {"DispatchOrderIndex", Types.BIGINT}, {"InventoryTypeIndex", Types.BIGINT}, {"DeviceType", Types.VARCHAR}, {"Quantity", Types.BIGINT},
+            {"Cost", Types.DOUBLE}, {"SerialNumber", Types.VARCHAR}, {"TaxPercent", Types.DOUBLE}, {"TaxTotal", Types.DOUBLE},
+            {"DiscountPercent", Types.DOUBLE}, {"DiscountTotal", Types.DOUBLE}, {"ItemTotal", Types.DOUBLE}, {"isReturned", Types.BOOLEAN},
+            {"DiscountFlat", Types.DOUBLE}, {"taxExclusiveAmount", Types.DOUBLE}, {"taxTypeIndex", Types.BIGINT}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("DispatchOrderDetailIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("DispatchOrderIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("InventoryTypeIndex", Types.BIGINT);
@@ -97,7 +98,7 @@ public class DispatchOrderDetailModelImpl extends BaseModelImpl<DispatchOrderDet
         TABLE_COLUMNS_MAP.put("taxExclusiveAmount", Types.DOUBLE);
         TABLE_COLUMNS_MAP.put("taxTypeIndex", Types.BIGINT);
     }
-    public static final String TABLE_SQL_CREATE = "create table DispatchOrderDetail (DispatchOrderDetailIndex LONG not null primary key,DispatchOrderIndex LONG,InventoryTypeIndex LONG,DeviceType VARCHAR(75) null,Quantity LONG,Cost DOUBLE,SerialNumber VARCHAR(75) null,TaxPercent DOUBLE,TaxTotal DOUBLE,DiscountPercent DOUBLE,DiscountTotal DOUBLE,ItemTotal DOUBLE,isReturned BOOLEAN,DiscountFlat DOUBLE,taxExclusiveAmount DOUBLE,taxTypeIndex LONG)";
+    public static final String TABLE_SQL_CREATE = "create table DispatchOrderDetail (companyId LONG,DispatchOrderDetailIndex LONG not null primary key,DispatchOrderIndex LONG,InventoryTypeIndex LONG,DeviceType VARCHAR(75) null,Quantity LONG,Cost DOUBLE,SerialNumber VARCHAR(75) null,TaxPercent DOUBLE,TaxTotal DOUBLE,DiscountPercent DOUBLE,DiscountTotal DOUBLE,ItemTotal DOUBLE,isReturned BOOLEAN,DiscountFlat DOUBLE,taxExclusiveAmount DOUBLE,taxTypeIndex LONG)";
     public static final String TABLE_SQL_DROP = "drop table DispatchOrderDetail";
     public static final String ORDER_BY_JPQL = " ORDER BY dispatchOrderDetail.dispatchOrderDetailIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY DispatchOrderDetail.DispatchOrderDetailIndex ASC";
@@ -108,12 +109,17 @@ public class DispatchOrderDetailModelImpl extends BaseModelImpl<DispatchOrderDet
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long DISPATCHORDERINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long DISPATCHORDERDETAILINDEX_COLUMN_BITMASK = 2L;
+    public static final long DISPATCHORDERINDEX_COLUMN_BITMASK = 2L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long DISPATCHORDERDETAILINDEX_COLUMN_BITMASK = 4L;
 
 
     /**
@@ -149,6 +155,7 @@ public class DispatchOrderDetailModelImpl extends BaseModelImpl<DispatchOrderDet
             return null;
         }
         DispatchOrderDetail model = new DispatchOrderDetailImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setDispatchOrderDetailIndex(soapModel.getDispatchOrderDetailIndex());
         model.setDispatchOrderIndex(soapModel.getDispatchOrderIndex());
         model.setInventoryTypeIndex(soapModel.getInventoryTypeIndex());
@@ -311,6 +318,8 @@ public class DispatchOrderDetailModelImpl extends BaseModelImpl<DispatchOrderDet
     {
         Map<String, Function<DispatchOrderDetail, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<DispatchOrderDetail, Object>>();
         Map<String, BiConsumer<DispatchOrderDetail, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<DispatchOrderDetail, ?>>();
+        attributeGetterFunctions.put("companyId", DispatchOrderDetail::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<DispatchOrderDetail, Long>) DispatchOrderDetail::setCompanyId);
         attributeGetterFunctions.put("dispatchOrderDetailIndex", DispatchOrderDetail::getDispatchOrderDetailIndex);
         attributeSetterBiConsumers.put("dispatchOrderDetailIndex",
                 (BiConsumer<DispatchOrderDetail, Long>) DispatchOrderDetail::setDispatchOrderDetailIndex);
@@ -346,6 +355,36 @@ public class DispatchOrderDetailModelImpl extends BaseModelImpl<DispatchOrderDet
         attributeSetterBiConsumers.put("taxTypeIndex", (BiConsumer<DispatchOrderDetail, Long>) DispatchOrderDetail::setTaxTypeIndex);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -710,7 +749,7 @@ public class DispatchOrderDetailModelImpl extends BaseModelImpl<DispatchOrderDet
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, DispatchOrderDetail.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), DispatchOrderDetail.class.getName(), getPrimaryKey());
     }
 
 
@@ -738,6 +777,7 @@ public class DispatchOrderDetailModelImpl extends BaseModelImpl<DispatchOrderDet
     public Object clone()
     {
         DispatchOrderDetailImpl dispatchOrderDetailImpl = new DispatchOrderDetailImpl();
+        dispatchOrderDetailImpl.setCompanyId(getCompanyId());
         dispatchOrderDetailImpl.setDispatchOrderDetailIndex(getDispatchOrderDetailIndex());
         dispatchOrderDetailImpl.setDispatchOrderIndex(getDispatchOrderIndex());
         dispatchOrderDetailImpl.setInventoryTypeIndex(getInventoryTypeIndex());
@@ -843,6 +883,7 @@ public class DispatchOrderDetailModelImpl extends BaseModelImpl<DispatchOrderDet
     public CacheModel<DispatchOrderDetail> toCacheModel()
     {
         DispatchOrderDetailCacheModel dispatchOrderDetailCacheModel = new DispatchOrderDetailCacheModel();
+        dispatchOrderDetailCacheModel.companyId = getCompanyId();
         dispatchOrderDetailCacheModel.dispatchOrderDetailIndex = getDispatchOrderDetailIndex();
         dispatchOrderDetailCacheModel.dispatchOrderIndex = getDispatchOrderIndex();
         dispatchOrderDetailCacheModel.inventoryTypeIndex = getInventoryTypeIndex();
@@ -925,6 +966,7 @@ public class DispatchOrderDetailModelImpl extends BaseModelImpl<DispatchOrderDet
         private static final Function<InvocationHandler, DispatchOrderDetail> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _dispatchOrderDetailIndex;
     private long _dispatchOrderIndex;
     private long _inventoryTypeIndex;
@@ -972,6 +1014,7 @@ public class DispatchOrderDetailModelImpl extends BaseModelImpl<DispatchOrderDet
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("DispatchOrderDetailIndex", _dispatchOrderDetailIndex);
         _columnOriginalValues.put("DispatchOrderIndex", _dispatchOrderIndex);
         _columnOriginalValues.put("InventoryTypeIndex", _inventoryTypeIndex);
@@ -1021,22 +1064,23 @@ public class DispatchOrderDetailModelImpl extends BaseModelImpl<DispatchOrderDet
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("DispatchOrderDetailIndex", 1L);
-        columnBitmasks.put("DispatchOrderIndex", 2L);
-        columnBitmasks.put("InventoryTypeIndex", 4L);
-        columnBitmasks.put("DeviceType", 8L);
-        columnBitmasks.put("Quantity", 16L);
-        columnBitmasks.put("Cost", 32L);
-        columnBitmasks.put("SerialNumber", 64L);
-        columnBitmasks.put("TaxPercent", 128L);
-        columnBitmasks.put("TaxTotal", 256L);
-        columnBitmasks.put("DiscountPercent", 512L);
-        columnBitmasks.put("DiscountTotal", 1024L);
-        columnBitmasks.put("ItemTotal", 2048L);
-        columnBitmasks.put("isReturned", 4096L);
-        columnBitmasks.put("DiscountFlat", 8192L);
-        columnBitmasks.put("taxExclusiveAmount", 16384L);
-        columnBitmasks.put("taxTypeIndex", 32768L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("DispatchOrderDetailIndex", 2L);
+        columnBitmasks.put("DispatchOrderIndex", 4L);
+        columnBitmasks.put("InventoryTypeIndex", 8L);
+        columnBitmasks.put("DeviceType", 16L);
+        columnBitmasks.put("Quantity", 32L);
+        columnBitmasks.put("Cost", 64L);
+        columnBitmasks.put("SerialNumber", 128L);
+        columnBitmasks.put("TaxPercent", 256L);
+        columnBitmasks.put("TaxTotal", 512L);
+        columnBitmasks.put("DiscountPercent", 1024L);
+        columnBitmasks.put("DiscountTotal", 2048L);
+        columnBitmasks.put("ItemTotal", 4096L);
+        columnBitmasks.put("isReturned", 8192L);
+        columnBitmasks.put("DiscountFlat", 16384L);
+        columnBitmasks.put("taxExclusiveAmount", 32768L);
+        columnBitmasks.put("taxTypeIndex", 65536L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

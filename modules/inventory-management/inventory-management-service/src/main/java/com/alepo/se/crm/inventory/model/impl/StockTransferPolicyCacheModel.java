@@ -62,8 +62,10 @@ public class StockTransferPolicyCacheModel implements CacheModel<StockTransferPo
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(17);
-        sb.append("{policyIndex=");
+        StringBundler sb = new StringBundler(19);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", policyIndex=");
         sb.append(policyIndex);
         sb.append(", affiliateIndex=");
         sb.append(affiliateIndex);
@@ -88,6 +90,7 @@ public class StockTransferPolicyCacheModel implements CacheModel<StockTransferPo
     public StockTransferPolicy toEntityModel()
     {
         StockTransferPolicyImpl stockTransferPolicyImpl = new StockTransferPolicyImpl();
+        stockTransferPolicyImpl.setCompanyId(companyId);
         stockTransferPolicyImpl.setPolicyIndex(policyIndex);
         stockTransferPolicyImpl.setAffiliateIndex(affiliateIndex);
         if (description == null)
@@ -125,6 +128,7 @@ public class StockTransferPolicyCacheModel implements CacheModel<StockTransferPo
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         policyIndex = objectInput.readLong();
         affiliateIndex = objectInput.readLong();
         description = objectInput.readUTF();
@@ -139,6 +143,7 @@ public class StockTransferPolicyCacheModel implements CacheModel<StockTransferPo
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(policyIndex);
         objectOutput.writeLong(affiliateIndex);
         if (description == null)
@@ -170,6 +175,7 @@ public class StockTransferPolicyCacheModel implements CacheModel<StockTransferPo
         objectOutput.writeBoolean(allowTransfersUpwardsInHierarchy);
     }
 
+    public long companyId;
     public long policyIndex;
     public long affiliateIndex;
     public String description;

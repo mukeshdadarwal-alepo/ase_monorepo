@@ -13,6 +13,7 @@ package com.alepo.se.crm.inventory.model;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import java.util.Date;
 
@@ -37,7 +38,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface InventoryRepositoryHistoryModel extends BaseModel<InventoryRepositoryHistory>
+public interface InventoryRepositoryHistoryModel extends BaseModel<InventoryRepositoryHistory>, ShardedModel
 {
 
     /*
@@ -61,6 +62,24 @@ public interface InventoryRepositoryHistoryModel extends BaseModel<InventoryRepo
      * @param primaryKey the primary key of this inventory repository history
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this inventory repository history.
+     *
+     * @return the company ID of this inventory repository history
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this inventory repository history.
+     *
+     * @param companyId the company ID of this inventory repository history
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

@@ -43,17 +43,19 @@ public interface InventoryDepletionThresholdPersistence extends BasePersistence<
      * this interface.
      */
     /**
-     * Returns all the inventory depletion thresholds where affiliateIndex = &#63;.
+     * Returns all the inventory depletion thresholds where affiliateIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @return the matching inventory depletion thresholds
      */
-    public java.util.List<InventoryDepletionThreshold> findByInventoryDepletionThresholds(long affiliateIndex);
+    public java.util.List<InventoryDepletionThreshold> findByInventoryDepletionThresholds(long affiliateIndex, long companyId);
 
 
     /**
      * Returns a range of all the inventory depletion thresholds where affiliateIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -68,17 +70,18 @@ public interface InventoryDepletionThresholdPersistence extends BasePersistence<
      * </p>
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory depletion thresholds
      * @param end the upper bound of the range of inventory depletion thresholds (not
      *            inclusive)
      * @return the range of matching inventory depletion thresholds
      */
-    public java.util.List<InventoryDepletionThreshold> findByInventoryDepletionThresholds(long affiliateIndex, int start, int end);
+    public java.util.List<InventoryDepletionThreshold> findByInventoryDepletionThresholds(long affiliateIndex, long companyId, int start, int end);
 
 
     /**
      * Returns an ordered range of all the inventory depletion thresholds where
-     * affiliateIndex = &#63;.
+     * affiliateIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -93,6 +96,7 @@ public interface InventoryDepletionThresholdPersistence extends BasePersistence<
      * </p>
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory depletion thresholds
      * @param end the upper bound of the range of inventory depletion thresholds (not
      *            inclusive)
@@ -100,13 +104,13 @@ public interface InventoryDepletionThresholdPersistence extends BasePersistence<
      *            <code>null</code>)
      * @return the ordered range of matching inventory depletion thresholds
      */
-    public java.util.List<InventoryDepletionThreshold> findByInventoryDepletionThresholds(long affiliateIndex, int start, int end,
+    public java.util.List<InventoryDepletionThreshold> findByInventoryDepletionThresholds(long affiliateIndex, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<InventoryDepletionThreshold> orderByComparator);
 
 
     /**
      * Returns an ordered range of all the inventory depletion thresholds where
-     * affiliateIndex = &#63;.
+     * affiliateIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -121,6 +125,7 @@ public interface InventoryDepletionThresholdPersistence extends BasePersistence<
      * </p>
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory depletion thresholds
      * @param end the upper bound of the range of inventory depletion thresholds (not
      *            inclusive)
@@ -129,168 +134,368 @@ public interface InventoryDepletionThresholdPersistence extends BasePersistence<
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching inventory depletion thresholds
      */
-    public java.util.List<InventoryDepletionThreshold> findByInventoryDepletionThresholds(long affiliateIndex, int start, int end,
+    public java.util.List<InventoryDepletionThreshold> findByInventoryDepletionThresholds(long affiliateIndex, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<InventoryDepletionThreshold> orderByComparator, boolean useFinderCache);
 
 
     /**
      * Returns the first inventory depletion threshold in the ordered set where
-     * affiliateIndex = &#63;.
+     * affiliateIndex = &#63; and companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching inventory depletion threshold
      * @throws NoSuchInventoryDepletionThresholdException if a matching inventory
      *             depletion threshold could not be found
      */
-    public InventoryDepletionThreshold findByInventoryDepletionThresholds_First(long affiliateIndex,
+    public InventoryDepletionThreshold findByInventoryDepletionThresholds_First(long affiliateIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<InventoryDepletionThreshold> orderByComparator)
             throws NoSuchInventoryDepletionThresholdException;
 
 
     /**
      * Returns the first inventory depletion threshold in the ordered set where
-     * affiliateIndex = &#63;.
+     * affiliateIndex = &#63; and companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching inventory depletion threshold, or <code>null</code> if a
      *         matching inventory depletion threshold could not be found
      */
-    public InventoryDepletionThreshold fetchByInventoryDepletionThresholds_First(long affiliateIndex,
+    public InventoryDepletionThreshold fetchByInventoryDepletionThresholds_First(long affiliateIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<InventoryDepletionThreshold> orderByComparator);
 
 
     /**
      * Returns the last inventory depletion threshold in the ordered set where
-     * affiliateIndex = &#63;.
+     * affiliateIndex = &#63; and companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching inventory depletion threshold
      * @throws NoSuchInventoryDepletionThresholdException if a matching inventory
      *             depletion threshold could not be found
      */
-    public InventoryDepletionThreshold findByInventoryDepletionThresholds_Last(long affiliateIndex,
+    public InventoryDepletionThreshold findByInventoryDepletionThresholds_Last(long affiliateIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<InventoryDepletionThreshold> orderByComparator)
             throws NoSuchInventoryDepletionThresholdException;
 
 
     /**
      * Returns the last inventory depletion threshold in the ordered set where
-     * affiliateIndex = &#63;.
+     * affiliateIndex = &#63; and companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching inventory depletion threshold, or <code>null</code> if a
      *         matching inventory depletion threshold could not be found
      */
-    public InventoryDepletionThreshold fetchByInventoryDepletionThresholds_Last(long affiliateIndex,
+    public InventoryDepletionThreshold fetchByInventoryDepletionThresholds_Last(long affiliateIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<InventoryDepletionThreshold> orderByComparator);
 
 
     /**
      * Returns the inventory depletion thresholds before and after the current inventory
-     * depletion threshold in the ordered set where affiliateIndex = &#63;.
+     * depletion threshold in the ordered set where affiliateIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param thresholdIndex the primary key of the current inventory depletion threshold
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next inventory depletion threshold
      * @throws NoSuchInventoryDepletionThresholdException if a inventory depletion
      *             threshold with the primary key could not be found
      */
-    public InventoryDepletionThreshold[] findByInventoryDepletionThresholds_PrevAndNext(long thresholdIndex, long affiliateIndex,
+    public InventoryDepletionThreshold[] findByInventoryDepletionThresholds_PrevAndNext(long thresholdIndex, long affiliateIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<InventoryDepletionThreshold> orderByComparator)
             throws NoSuchInventoryDepletionThresholdException;
 
 
     /**
-     * Removes all the inventory depletion thresholds where affiliateIndex = &#63; from
-     * the database.
+     * Removes all the inventory depletion thresholds where affiliateIndex = &#63; and
+     * companyId = &#63; from the database.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      */
-    public void removeByInventoryDepletionThresholds(long affiliateIndex);
+    public void removeByInventoryDepletionThresholds(long affiliateIndex, long companyId);
 
 
     /**
-     * Returns the number of inventory depletion thresholds where affiliateIndex = &#63;.
+     * Returns the number of inventory depletion thresholds where affiliateIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @return the number of matching inventory depletion thresholds
      */
-    public int countByInventoryDepletionThresholds(long affiliateIndex);
+    public int countByInventoryDepletionThresholds(long affiliateIndex, long companyId);
 
 
     /**
      * Returns the inventory depletion threshold where affiliateIndex = &#63; and
-     * inventoryTypeIndex = &#63; or throws a
+     * inventoryTypeIndex = &#63; and companyId = &#63; or throws a
      * <code>NoSuchInventoryDepletionThresholdException</code> if it could not be found.
      *
      * @param affiliateIndex the affiliate index
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @return the matching inventory depletion threshold
      * @throws NoSuchInventoryDepletionThresholdException if a matching inventory
      *             depletion threshold could not be found
      */
-    public InventoryDepletionThreshold findByInventoryDepletionThreshold(long affiliateIndex, long inventoryTypeIndex)
+    public InventoryDepletionThreshold findByInventoryDepletionThreshold(long affiliateIndex, long inventoryTypeIndex, long companyId)
             throws NoSuchInventoryDepletionThresholdException;
 
 
     /**
      * Returns the inventory depletion threshold where affiliateIndex = &#63; and
-     * inventoryTypeIndex = &#63; or returns <code>null</code> if it could not be found.
-     * Uses the finder cache.
+     * inventoryTypeIndex = &#63; and companyId = &#63; or returns <code>null</code> if it
+     * could not be found. Uses the finder cache.
      *
      * @param affiliateIndex the affiliate index
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @return the matching inventory depletion threshold, or <code>null</code> if a
      *         matching inventory depletion threshold could not be found
      */
-    public InventoryDepletionThreshold fetchByInventoryDepletionThreshold(long affiliateIndex, long inventoryTypeIndex);
+    public InventoryDepletionThreshold fetchByInventoryDepletionThreshold(long affiliateIndex, long inventoryTypeIndex, long companyId);
 
 
     /**
      * Returns the inventory depletion threshold where affiliateIndex = &#63; and
-     * inventoryTypeIndex = &#63; or returns <code>null</code> if it could not be found,
-     * optionally using the finder cache.
+     * inventoryTypeIndex = &#63; and companyId = &#63; or returns <code>null</code> if it
+     * could not be found, optionally using the finder cache.
      *
      * @param affiliateIndex the affiliate index
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching inventory depletion threshold, or <code>null</code> if a
      *         matching inventory depletion threshold could not be found
      */
-    public InventoryDepletionThreshold fetchByInventoryDepletionThreshold(long affiliateIndex, long inventoryTypeIndex, boolean useFinderCache);
+    public InventoryDepletionThreshold fetchByInventoryDepletionThreshold(long affiliateIndex, long inventoryTypeIndex, long companyId,
+            boolean useFinderCache);
 
 
     /**
      * Removes the inventory depletion threshold where affiliateIndex = &#63; and
-     * inventoryTypeIndex = &#63; from the database.
+     * inventoryTypeIndex = &#63; and companyId = &#63; from the database.
      *
      * @param affiliateIndex the affiliate index
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @return the inventory depletion threshold that was removed
      */
-    public InventoryDepletionThreshold removeByInventoryDepletionThreshold(long affiliateIndex, long inventoryTypeIndex)
+    public InventoryDepletionThreshold removeByInventoryDepletionThreshold(long affiliateIndex, long inventoryTypeIndex, long companyId)
             throws NoSuchInventoryDepletionThresholdException;
 
 
     /**
      * Returns the number of inventory depletion thresholds where affiliateIndex = &#63;
-     * and inventoryTypeIndex = &#63;.
+     * and inventoryTypeIndex = &#63; and companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @return the number of matching inventory depletion thresholds
      */
-    public int countByInventoryDepletionThreshold(long affiliateIndex, long inventoryTypeIndex);
+    public int countByInventoryDepletionThreshold(long affiliateIndex, long inventoryTypeIndex, long companyId);
+
+
+    /**
+     * Returns all the inventory depletion thresholds where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching inventory depletion thresholds
+     */
+    public java.util.List<InventoryDepletionThreshold> findByCompanyId(long companyId);
+
+
+    /**
+     * Returns a range of all the inventory depletion thresholds where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>InventoryDepletionThresholdModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of inventory depletion thresholds
+     * @param end the upper bound of the range of inventory depletion thresholds (not
+     *            inclusive)
+     * @return the range of matching inventory depletion thresholds
+     */
+    public java.util.List<InventoryDepletionThreshold> findByCompanyId(long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the inventory depletion thresholds where companyId
+     * = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>InventoryDepletionThresholdModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of inventory depletion thresholds
+     * @param end the upper bound of the range of inventory depletion thresholds (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching inventory depletion thresholds
+     */
+    public java.util.List<InventoryDepletionThreshold> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<InventoryDepletionThreshold> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the inventory depletion thresholds where companyId
+     * = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>InventoryDepletionThresholdModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of inventory depletion thresholds
+     * @param end the upper bound of the range of inventory depletion thresholds (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching inventory depletion thresholds
+     */
+    public java.util.List<InventoryDepletionThreshold> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<InventoryDepletionThreshold> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first inventory depletion threshold in the ordered set where companyId
+     * = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching inventory depletion threshold
+     * @throws NoSuchInventoryDepletionThresholdException if a matching inventory
+     *             depletion threshold could not be found
+     */
+    public InventoryDepletionThreshold findByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<InventoryDepletionThreshold> orderByComparator)
+            throws NoSuchInventoryDepletionThresholdException;
+
+
+    /**
+     * Returns the first inventory depletion threshold in the ordered set where companyId
+     * = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching inventory depletion threshold, or <code>null</code> if a
+     *         matching inventory depletion threshold could not be found
+     */
+    public InventoryDepletionThreshold fetchByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<InventoryDepletionThreshold> orderByComparator);
+
+
+    /**
+     * Returns the last inventory depletion threshold in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching inventory depletion threshold
+     * @throws NoSuchInventoryDepletionThresholdException if a matching inventory
+     *             depletion threshold could not be found
+     */
+    public InventoryDepletionThreshold findByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<InventoryDepletionThreshold> orderByComparator)
+            throws NoSuchInventoryDepletionThresholdException;
+
+
+    /**
+     * Returns the last inventory depletion threshold in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching inventory depletion threshold, or <code>null</code> if a
+     *         matching inventory depletion threshold could not be found
+     */
+    public InventoryDepletionThreshold fetchByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<InventoryDepletionThreshold> orderByComparator);
+
+
+    /**
+     * Returns the inventory depletion thresholds before and after the current inventory
+     * depletion threshold in the ordered set where companyId = &#63;.
+     *
+     * @param thresholdIndex the primary key of the current inventory depletion threshold
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next inventory depletion threshold
+     * @throws NoSuchInventoryDepletionThresholdException if a inventory depletion
+     *             threshold with the primary key could not be found
+     */
+    public InventoryDepletionThreshold[] findByCompanyId_PrevAndNext(long thresholdIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<InventoryDepletionThreshold> orderByComparator)
+            throws NoSuchInventoryDepletionThresholdException;
+
+
+    /**
+     * Removes all the inventory depletion thresholds where companyId = &#63; from the
+     * database.
+     *
+     * @param companyId the company ID
+     */
+    public void removeByCompanyId(long companyId);
+
+
+    /**
+     * Returns the number of inventory depletion thresholds where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching inventory depletion thresholds
+     */
+    public int countByCompanyId(long companyId);
 
 
     /**

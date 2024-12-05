@@ -72,17 +72,18 @@ public class InventoryDepletionThresholdModelImpl extends BaseModelImpl<Inventor
      * <code>InventoryDepletionThreshold</code> interface instead.
      */
     public static final String TABLE_NAME = "InventoryDepletionThreshold";
-    public static final Object[][] TABLE_COLUMNS = {{"thresholdIndex", Types.BIGINT}, {"InventoryTypeIndex", Types.BIGINT},
-            {"affiliateIndex", Types.BIGINT}, {"depletionAlertThreshold", Types.BIGINT}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"thresholdIndex", Types.BIGINT},
+            {"InventoryTypeIndex", Types.BIGINT}, {"affiliateIndex", Types.BIGINT}, {"depletionAlertThreshold", Types.BIGINT}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("thresholdIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("InventoryTypeIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("affiliateIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("depletionAlertThreshold", Types.BIGINT);
     }
-    public static final String TABLE_SQL_CREATE = "create table InventoryDepletionThreshold (thresholdIndex LONG not null primary key,InventoryTypeIndex LONG,affiliateIndex LONG,depletionAlertThreshold LONG)";
+    public static final String TABLE_SQL_CREATE = "create table InventoryDepletionThreshold (companyId LONG,thresholdIndex LONG not null primary key,InventoryTypeIndex LONG,affiliateIndex LONG,depletionAlertThreshold LONG)";
     public static final String TABLE_SQL_DROP = "drop table InventoryDepletionThreshold";
     public static final String ORDER_BY_JPQL = " ORDER BY inventoryDepletionThreshold.thresholdIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY InventoryDepletionThreshold.thresholdIndex ASC";
@@ -98,12 +99,17 @@ public class InventoryDepletionThresholdModelImpl extends BaseModelImpl<Inventor
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long INVENTORYTYPEINDEX_COLUMN_BITMASK = 2L;
+    public static final long COMPANYID_COLUMN_BITMASK = 2L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long THRESHOLDINDEX_COLUMN_BITMASK = 4L;
+    public static final long INVENTORYTYPEINDEX_COLUMN_BITMASK = 4L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long THRESHOLDINDEX_COLUMN_BITMASK = 8L;
 
 
     /**
@@ -139,6 +145,7 @@ public class InventoryDepletionThresholdModelImpl extends BaseModelImpl<Inventor
             return null;
         }
         InventoryDepletionThreshold model = new InventoryDepletionThresholdImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setThresholdIndex(soapModel.getThresholdIndex());
         model.setInventoryTypeIndex(soapModel.getInventoryTypeIndex());
         model.setAffiliateIndex(soapModel.getAffiliateIndex());
@@ -291,6 +298,8 @@ public class InventoryDepletionThresholdModelImpl extends BaseModelImpl<Inventor
     {
         Map<String, Function<InventoryDepletionThreshold, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<InventoryDepletionThreshold, Object>>();
         Map<String, BiConsumer<InventoryDepletionThreshold, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<InventoryDepletionThreshold, ?>>();
+        attributeGetterFunctions.put("companyId", InventoryDepletionThreshold::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<InventoryDepletionThreshold, Long>) InventoryDepletionThreshold::setCompanyId);
         attributeGetterFunctions.put("thresholdIndex", InventoryDepletionThreshold::getThresholdIndex);
         attributeSetterBiConsumers.put("thresholdIndex",
                 (BiConsumer<InventoryDepletionThreshold, Long>) InventoryDepletionThreshold::setThresholdIndex);
@@ -305,6 +314,36 @@ public class InventoryDepletionThresholdModelImpl extends BaseModelImpl<Inventor
                 (BiConsumer<InventoryDepletionThreshold, Long>) InventoryDepletionThreshold::setDepletionAlertThreshold);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -430,7 +469,7 @@ public class InventoryDepletionThresholdModelImpl extends BaseModelImpl<Inventor
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, InventoryDepletionThreshold.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), InventoryDepletionThreshold.class.getName(), getPrimaryKey());
     }
 
 
@@ -458,6 +497,7 @@ public class InventoryDepletionThresholdModelImpl extends BaseModelImpl<Inventor
     public Object clone()
     {
         InventoryDepletionThresholdImpl inventoryDepletionThresholdImpl = new InventoryDepletionThresholdImpl();
+        inventoryDepletionThresholdImpl.setCompanyId(getCompanyId());
         inventoryDepletionThresholdImpl.setThresholdIndex(getThresholdIndex());
         inventoryDepletionThresholdImpl.setInventoryTypeIndex(getInventoryTypeIndex());
         inventoryDepletionThresholdImpl.setAffiliateIndex(getAffiliateIndex());
@@ -551,6 +591,7 @@ public class InventoryDepletionThresholdModelImpl extends BaseModelImpl<Inventor
     public CacheModel<InventoryDepletionThreshold> toCacheModel()
     {
         InventoryDepletionThresholdCacheModel inventoryDepletionThresholdCacheModel = new InventoryDepletionThresholdCacheModel();
+        inventoryDepletionThresholdCacheModel.companyId = getCompanyId();
         inventoryDepletionThresholdCacheModel.thresholdIndex = getThresholdIndex();
         inventoryDepletionThresholdCacheModel.inventoryTypeIndex = getInventoryTypeIndex();
         inventoryDepletionThresholdCacheModel.affiliateIndex = getAffiliateIndex();
@@ -611,6 +652,7 @@ public class InventoryDepletionThresholdModelImpl extends BaseModelImpl<Inventor
         private static final Function<InvocationHandler, InventoryDepletionThreshold> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _thresholdIndex;
     private long _inventoryTypeIndex;
     private long _affiliateIndex;
@@ -646,6 +688,7 @@ public class InventoryDepletionThresholdModelImpl extends BaseModelImpl<Inventor
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("thresholdIndex", _thresholdIndex);
         _columnOriginalValues.put("InventoryTypeIndex", _inventoryTypeIndex);
         _columnOriginalValues.put("affiliateIndex", _affiliateIndex);
@@ -671,10 +714,11 @@ public class InventoryDepletionThresholdModelImpl extends BaseModelImpl<Inventor
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("thresholdIndex", 1L);
-        columnBitmasks.put("InventoryTypeIndex", 2L);
-        columnBitmasks.put("affiliateIndex", 4L);
-        columnBitmasks.put("depletionAlertThreshold", 8L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("thresholdIndex", 2L);
+        columnBitmasks.put("InventoryTypeIndex", 4L);
+        columnBitmasks.put("affiliateIndex", 8L);
+        columnBitmasks.put("depletionAlertThreshold", 16L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

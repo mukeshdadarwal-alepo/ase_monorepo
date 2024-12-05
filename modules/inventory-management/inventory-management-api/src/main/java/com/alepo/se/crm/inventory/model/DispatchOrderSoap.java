@@ -33,6 +33,7 @@ public class DispatchOrderSoap implements Serializable
     public static DispatchOrderSoap toSoapModel(DispatchOrder model)
     {
         DispatchOrderSoap soapModel = new DispatchOrderSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setDispatchOrderIndex(model.getDispatchOrderIndex());
         soapModel.setDispatchDate(model.getDispatchDate());
         soapModel.setSalesOrderIndex(model.getSalesOrderIndex());
@@ -111,6 +112,18 @@ public class DispatchOrderSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setDispatchOrderIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -341,6 +354,7 @@ public class DispatchOrderSoap implements Serializable
         _paymentMethodsDetails = paymentMethodsDetails;
     }
 
+    private long _companyId;
     private long _dispatchOrderIndex;
     private Date _DispatchDate;
     private long _salesOrderIndex;

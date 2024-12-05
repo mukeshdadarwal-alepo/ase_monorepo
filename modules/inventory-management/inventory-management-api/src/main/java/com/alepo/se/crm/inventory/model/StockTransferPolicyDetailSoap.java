@@ -34,6 +34,7 @@ public class StockTransferPolicyDetailSoap implements Serializable
     public static StockTransferPolicyDetailSoap toSoapModel(StockTransferPolicyDetail model)
     {
         StockTransferPolicyDetailSoap soapModel = new StockTransferPolicyDetailSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setPolicyDetailIndex(model.getPolicyDetailIndex());
         soapModel.setPolicyIndex(model.getPolicyIndex());
         soapModel.setTaxTypeIndex(model.getTaxTypeIndex());
@@ -101,6 +102,18 @@ public class StockTransferPolicyDetailSoap implements Serializable
     {
         setPolicyDetailIndex(pk.policyDetailIndex);
         setInventoryTypeIndex(pk.inventoryTypeIndex);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -187,6 +200,7 @@ public class StockTransferPolicyDetailSoap implements Serializable
         _cost = cost;
     }
 
+    private long _companyId;
     private long _policyDetailIndex;
     private long _policyIndex;
     private long _taxTypeIndex;

@@ -73,13 +73,15 @@ public class AirtimeReversalsModelImpl extends BaseModelImpl<AirtimeReversals> i
      * instead.
      */
     public static final String TABLE_NAME = "airtimereversals";
-    public static final Object[][] TABLE_COLUMNS = {{"AIRTIMEREVERSALINDEX", Types.BIGINT}, {"SALESORDERINDEX", Types.BIGINT},
-            {"DISPATCHORDERDETAILINDEX", Types.BIGINT}, {"AFFILIATEINDEX", Types.BIGINT}, {"SYSTEMUSERINDEX", Types.BIGINT},
-            {"SERIALNUMBER", Types.VARCHAR}, {"TRANSACTIONDATE", Types.TIMESTAMP}, {"COMMENTS", Types.VARCHAR}, {"DebitedFrom", Types.BIGINT},
-            {"CreditedTo", Types.BIGINT}, {"glCode", Types.INTEGER}, {"remark", Types.VARCHAR}, {"rewardPoints", Types.VARCHAR}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"AIRTIMEREVERSALINDEX", Types.BIGINT},
+            {"SALESORDERINDEX", Types.BIGINT}, {"DISPATCHORDERDETAILINDEX", Types.BIGINT}, {"AFFILIATEINDEX", Types.BIGINT},
+            {"SYSTEMUSERINDEX", Types.BIGINT}, {"SERIALNUMBER", Types.VARCHAR}, {"TRANSACTIONDATE", Types.TIMESTAMP}, {"COMMENTS", Types.VARCHAR},
+            {"DebitedFrom", Types.BIGINT}, {"CreditedTo", Types.BIGINT}, {"glCode", Types.INTEGER}, {"remark", Types.VARCHAR},
+            {"rewardPoints", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("AIRTIMEREVERSALINDEX", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("SALESORDERINDEX", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("DISPATCHORDERDETAILINDEX", Types.BIGINT);
@@ -94,7 +96,7 @@ public class AirtimeReversalsModelImpl extends BaseModelImpl<AirtimeReversals> i
         TABLE_COLUMNS_MAP.put("remark", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("rewardPoints", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table airtimereversals (AIRTIMEREVERSALINDEX LONG not null primary key,SALESORDERINDEX LONG,DISPATCHORDERDETAILINDEX LONG,AFFILIATEINDEX LONG,SYSTEMUSERINDEX LONG,SERIALNUMBER VARCHAR(75) null,TRANSACTIONDATE DATE null,COMMENTS VARCHAR(75) null,DebitedFrom LONG,CreditedTo LONG,glCode INTEGER,remark VARCHAR(75) null,rewardPoints VARCHAR(75) null)";
+    public static final String TABLE_SQL_CREATE = "create table airtimereversals (companyId LONG,AIRTIMEREVERSALINDEX LONG not null primary key,SALESORDERINDEX LONG,DISPATCHORDERDETAILINDEX LONG,AFFILIATEINDEX LONG,SYSTEMUSERINDEX LONG,SERIALNUMBER VARCHAR(75) null,TRANSACTIONDATE DATE null,COMMENTS VARCHAR(75) null,DebitedFrom LONG,CreditedTo LONG,glCode INTEGER,remark VARCHAR(75) null,rewardPoints VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table airtimereversals";
     public static final String ORDER_BY_JPQL = " ORDER BY airtimeReversals.airtimeReversalIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY airtimereversals.AIRTIMEREVERSALINDEX ASC";
@@ -110,12 +112,17 @@ public class AirtimeReversalsModelImpl extends BaseModelImpl<AirtimeReversals> i
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long DISPATCHORDERDETAILINDEX_COLUMN_BITMASK = 2L;
+    public static final long COMPANYID_COLUMN_BITMASK = 2L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long AIRTIMEREVERSALINDEX_COLUMN_BITMASK = 4L;
+    public static final long DISPATCHORDERDETAILINDEX_COLUMN_BITMASK = 4L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long AIRTIMEREVERSALINDEX_COLUMN_BITMASK = 8L;
 
 
     /**
@@ -151,6 +158,7 @@ public class AirtimeReversalsModelImpl extends BaseModelImpl<AirtimeReversals> i
             return null;
         }
         AirtimeReversals model = new AirtimeReversalsImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setAirtimeReversalIndex(soapModel.getAirtimeReversalIndex());
         model.setSalesOrderIndex(soapModel.getSalesOrderIndex());
         model.setDispatchOrderDetailIndex(soapModel.getDispatchOrderDetailIndex());
@@ -310,6 +318,8 @@ public class AirtimeReversalsModelImpl extends BaseModelImpl<AirtimeReversals> i
     {
         Map<String, Function<AirtimeReversals, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<AirtimeReversals, Object>>();
         Map<String, BiConsumer<AirtimeReversals, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<AirtimeReversals, ?>>();
+        attributeGetterFunctions.put("companyId", AirtimeReversals::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<AirtimeReversals, Long>) AirtimeReversals::setCompanyId);
         attributeGetterFunctions.put("airtimeReversalIndex", AirtimeReversals::getAirtimeReversalIndex);
         attributeSetterBiConsumers.put("airtimeReversalIndex", (BiConsumer<AirtimeReversals, Long>) AirtimeReversals::setAirtimeReversalIndex);
         attributeGetterFunctions.put("salesOrderIndex", AirtimeReversals::getSalesOrderIndex);
@@ -339,6 +349,36 @@ public class AirtimeReversalsModelImpl extends BaseModelImpl<AirtimeReversals> i
         attributeSetterBiConsumers.put("rewardPoints", (BiConsumer<AirtimeReversals, String>) AirtimeReversals::setRewardPoints);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -663,7 +703,7 @@ public class AirtimeReversalsModelImpl extends BaseModelImpl<AirtimeReversals> i
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, AirtimeReversals.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), AirtimeReversals.class.getName(), getPrimaryKey());
     }
 
 
@@ -691,6 +731,7 @@ public class AirtimeReversalsModelImpl extends BaseModelImpl<AirtimeReversals> i
     public Object clone()
     {
         AirtimeReversalsImpl airtimeReversalsImpl = new AirtimeReversalsImpl();
+        airtimeReversalsImpl.setCompanyId(getCompanyId());
         airtimeReversalsImpl.setAirtimeReversalIndex(getAirtimeReversalIndex());
         airtimeReversalsImpl.setSalesOrderIndex(getSalesOrderIndex());
         airtimeReversalsImpl.setDispatchOrderDetailIndex(getDispatchOrderDetailIndex());
@@ -793,6 +834,7 @@ public class AirtimeReversalsModelImpl extends BaseModelImpl<AirtimeReversals> i
     public CacheModel<AirtimeReversals> toCacheModel()
     {
         AirtimeReversalsCacheModel airtimeReversalsCacheModel = new AirtimeReversalsCacheModel();
+        airtimeReversalsCacheModel.companyId = getCompanyId();
         airtimeReversalsCacheModel.airtimeReversalIndex = getAirtimeReversalIndex();
         airtimeReversalsCacheModel.salesOrderIndex = getSalesOrderIndex();
         airtimeReversalsCacheModel.dispatchOrderDetailIndex = getDispatchOrderDetailIndex();
@@ -890,6 +932,7 @@ public class AirtimeReversalsModelImpl extends BaseModelImpl<AirtimeReversals> i
         private static final Function<InvocationHandler, AirtimeReversals> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _airtimeReversalIndex;
     private long _salesOrderIndex;
     private long _dispatchOrderDetailIndex;
@@ -934,6 +977,7 @@ public class AirtimeReversalsModelImpl extends BaseModelImpl<AirtimeReversals> i
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("AIRTIMEREVERSALINDEX", _airtimeReversalIndex);
         _columnOriginalValues.put("SALESORDERINDEX", _salesOrderIndex);
         _columnOriginalValues.put("DISPATCHORDERDETAILINDEX", _dispatchOrderDetailIndex);
@@ -977,19 +1021,20 @@ public class AirtimeReversalsModelImpl extends BaseModelImpl<AirtimeReversals> i
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("AIRTIMEREVERSALINDEX", 1L);
-        columnBitmasks.put("SALESORDERINDEX", 2L);
-        columnBitmasks.put("DISPATCHORDERDETAILINDEX", 4L);
-        columnBitmasks.put("AFFILIATEINDEX", 8L);
-        columnBitmasks.put("SYSTEMUSERINDEX", 16L);
-        columnBitmasks.put("SERIALNUMBER", 32L);
-        columnBitmasks.put("TRANSACTIONDATE", 64L);
-        columnBitmasks.put("COMMENTS", 128L);
-        columnBitmasks.put("DebitedFrom", 256L);
-        columnBitmasks.put("CreditedTo", 512L);
-        columnBitmasks.put("glCode", 1024L);
-        columnBitmasks.put("remark", 2048L);
-        columnBitmasks.put("rewardPoints", 4096L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("AIRTIMEREVERSALINDEX", 2L);
+        columnBitmasks.put("SALESORDERINDEX", 4L);
+        columnBitmasks.put("DISPATCHORDERDETAILINDEX", 8L);
+        columnBitmasks.put("AFFILIATEINDEX", 16L);
+        columnBitmasks.put("SYSTEMUSERINDEX", 32L);
+        columnBitmasks.put("SERIALNUMBER", 64L);
+        columnBitmasks.put("TRANSACTIONDATE", 128L);
+        columnBitmasks.put("COMMENTS", 256L);
+        columnBitmasks.put("DebitedFrom", 512L);
+        columnBitmasks.put("CreditedTo", 1024L);
+        columnBitmasks.put("glCode", 2048L);
+        columnBitmasks.put("remark", 4096L);
+        columnBitmasks.put("rewardPoints", 8192L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

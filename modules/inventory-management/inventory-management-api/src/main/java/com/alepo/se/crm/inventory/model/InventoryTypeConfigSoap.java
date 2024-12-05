@@ -32,6 +32,7 @@ public class InventoryTypeConfigSoap implements Serializable
     public static InventoryTypeConfigSoap toSoapModel(InventoryTypeConfig model)
     {
         InventoryTypeConfigSoap soapModel = new InventoryTypeConfigSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setConfigIndex(model.getConfigIndex());
         soapModel.setInventorySalesConfigName(model.getInventorySalesConfigName());
         soapModel.setDescription(model.getDescription());
@@ -98,6 +99,18 @@ public class InventoryTypeConfigSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setConfigIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -184,6 +197,7 @@ public class InventoryTypeConfigSoap implements Serializable
         _stateTaxPolicyIndex = stateTaxPolicyIndex;
     }
 
+    private long _companyId;
     private long _configIndex;
     private String _inventorySalesConfigName;
     private String _description;

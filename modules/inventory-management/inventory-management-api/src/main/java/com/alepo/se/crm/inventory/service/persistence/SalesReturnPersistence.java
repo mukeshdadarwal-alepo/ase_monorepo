@@ -42,6 +42,171 @@ public interface SalesReturnPersistence extends BasePersistence<SalesReturn>
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
     /**
+     * Returns all the sales returns where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching sales returns
+     */
+    public java.util.List<SalesReturn> findByCompanyId(long companyId);
+
+
+    /**
+     * Returns a range of all the sales returns where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SalesReturnModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of sales returns
+     * @param end the upper bound of the range of sales returns (not inclusive)
+     * @return the range of matching sales returns
+     */
+    public java.util.List<SalesReturn> findByCompanyId(long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the sales returns where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SalesReturnModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of sales returns
+     * @param end the upper bound of the range of sales returns (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching sales returns
+     */
+    public java.util.List<SalesReturn> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<SalesReturn> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the sales returns where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SalesReturnModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of sales returns
+     * @param end the upper bound of the range of sales returns (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching sales returns
+     */
+    public java.util.List<SalesReturn> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<SalesReturn> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first sales return in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching sales return
+     * @throws NoSuchSalesReturnException if a matching sales return could not be found
+     */
+    public SalesReturn findByCompanyId_First(long companyId, com.liferay.portal.kernel.util.OrderByComparator<SalesReturn> orderByComparator)
+            throws NoSuchSalesReturnException;
+
+
+    /**
+     * Returns the first sales return in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching sales return, or <code>null</code> if a matching sales
+     *         return could not be found
+     */
+    public SalesReturn fetchByCompanyId_First(long companyId, com.liferay.portal.kernel.util.OrderByComparator<SalesReturn> orderByComparator);
+
+
+    /**
+     * Returns the last sales return in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching sales return
+     * @throws NoSuchSalesReturnException if a matching sales return could not be found
+     */
+    public SalesReturn findByCompanyId_Last(long companyId, com.liferay.portal.kernel.util.OrderByComparator<SalesReturn> orderByComparator)
+            throws NoSuchSalesReturnException;
+
+
+    /**
+     * Returns the last sales return in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching sales return, or <code>null</code> if a matching sales
+     *         return could not be found
+     */
+    public SalesReturn fetchByCompanyId_Last(long companyId, com.liferay.portal.kernel.util.OrderByComparator<SalesReturn> orderByComparator);
+
+
+    /**
+     * Returns the sales returns before and after the current sales return in the ordered
+     * set where companyId = &#63;.
+     *
+     * @param returnIndex the primary key of the current sales return
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next sales return
+     * @throws NoSuchSalesReturnException if a sales return with the primary key could not
+     *             be found
+     */
+    public SalesReturn[] findByCompanyId_PrevAndNext(long returnIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<SalesReturn> orderByComparator) throws NoSuchSalesReturnException;
+
+
+    /**
+     * Removes all the sales returns where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public void removeByCompanyId(long companyId);
+
+
+    /**
+     * Returns the number of sales returns where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching sales returns
+     */
+    public int countByCompanyId(long companyId);
+
+
+    /**
      * Caches the sales return in the entity cache if it is enabled.
      *
      * @param salesReturn the sales return

@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -70,11 +71,12 @@ public class SalesReturnModelImpl extends BaseModelImpl<SalesReturn> implements 
      * return model instance should use the <code>SalesReturn</code> interface instead.
      */
     public static final String TABLE_NAME = "SalesReturn";
-    public static final Object[][] TABLE_COLUMNS = {{"returnIndex", Types.BIGINT}, {"DispatchOrderIndex", Types.BIGINT},
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"returnIndex", Types.BIGINT}, {"DispatchOrderIndex", Types.BIGINT},
             {"RefundTotal", Types.DOUBLE}, {"DateOfReturn", Types.TIMESTAMP}, {"PerformedBy", Types.BIGINT}, {"downloadFilePath", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("returnIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("DispatchOrderIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("RefundTotal", Types.DOUBLE);
@@ -82,7 +84,7 @@ public class SalesReturnModelImpl extends BaseModelImpl<SalesReturn> implements 
         TABLE_COLUMNS_MAP.put("PerformedBy", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("downloadFilePath", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table SalesReturn (returnIndex LONG not null primary key,DispatchOrderIndex LONG,RefundTotal DOUBLE,DateOfReturn DATE null,PerformedBy LONG,downloadFilePath VARCHAR(75) null)";
+    public static final String TABLE_SQL_CREATE = "create table SalesReturn (companyId LONG,returnIndex LONG not null primary key,DispatchOrderIndex LONG,RefundTotal DOUBLE,DateOfReturn DATE null,PerformedBy LONG,downloadFilePath VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table SalesReturn";
     public static final String ORDER_BY_JPQL = " ORDER BY salesReturn.returnIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY SalesReturn.returnIndex ASC";
@@ -93,7 +95,12 @@ public class SalesReturnModelImpl extends BaseModelImpl<SalesReturn> implements 
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long RETURNINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long RETURNINDEX_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -129,6 +136,7 @@ public class SalesReturnModelImpl extends BaseModelImpl<SalesReturn> implements 
             return null;
         }
         SalesReturn model = new SalesReturnImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setReturnIndex(soapModel.getReturnIndex());
         model.setDispatchOrderIndex(soapModel.getDispatchOrderIndex());
         model.setRefundTotal(soapModel.getRefundTotal());
@@ -281,6 +289,8 @@ public class SalesReturnModelImpl extends BaseModelImpl<SalesReturn> implements 
     {
         Map<String, Function<SalesReturn, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<SalesReturn, Object>>();
         Map<String, BiConsumer<SalesReturn, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<SalesReturn, ?>>();
+        attributeGetterFunctions.put("companyId", SalesReturn::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<SalesReturn, Long>) SalesReturn::setCompanyId);
         attributeGetterFunctions.put("returnIndex", SalesReturn::getReturnIndex);
         attributeSetterBiConsumers.put("returnIndex", (BiConsumer<SalesReturn, Long>) SalesReturn::setReturnIndex);
         attributeGetterFunctions.put("dispatchOrderIndex", SalesReturn::getDispatchOrderIndex);
@@ -295,6 +305,36 @@ public class SalesReturnModelImpl extends BaseModelImpl<SalesReturn> implements 
         attributeSetterBiConsumers.put("downloadFilePath", (BiConsumer<SalesReturn, String>) SalesReturn::setDownloadFilePath);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -443,7 +483,7 @@ public class SalesReturnModelImpl extends BaseModelImpl<SalesReturn> implements 
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, SalesReturn.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), SalesReturn.class.getName(), getPrimaryKey());
     }
 
 
@@ -471,6 +511,7 @@ public class SalesReturnModelImpl extends BaseModelImpl<SalesReturn> implements 
     public Object clone()
     {
         SalesReturnImpl salesReturnImpl = new SalesReturnImpl();
+        salesReturnImpl.setCompanyId(getCompanyId());
         salesReturnImpl.setReturnIndex(getReturnIndex());
         salesReturnImpl.setDispatchOrderIndex(getDispatchOrderIndex());
         salesReturnImpl.setRefundTotal(getRefundTotal());
@@ -566,6 +607,7 @@ public class SalesReturnModelImpl extends BaseModelImpl<SalesReturn> implements 
     public CacheModel<SalesReturn> toCacheModel()
     {
         SalesReturnCacheModel salesReturnCacheModel = new SalesReturnCacheModel();
+        salesReturnCacheModel.companyId = getCompanyId();
         salesReturnCacheModel.returnIndex = getReturnIndex();
         salesReturnCacheModel.dispatchOrderIndex = getDispatchOrderIndex();
         salesReturnCacheModel.refundTotal = getRefundTotal();
@@ -641,6 +683,7 @@ public class SalesReturnModelImpl extends BaseModelImpl<SalesReturn> implements 
         private static final Function<InvocationHandler, SalesReturn> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _returnIndex;
     private long _dispatchOrderIndex;
     private double _refundTotal;
@@ -678,6 +721,7 @@ public class SalesReturnModelImpl extends BaseModelImpl<SalesReturn> implements 
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("returnIndex", _returnIndex);
         _columnOriginalValues.put("DispatchOrderIndex", _dispatchOrderIndex);
         _columnOriginalValues.put("RefundTotal", _refundTotal);
@@ -708,12 +752,13 @@ public class SalesReturnModelImpl extends BaseModelImpl<SalesReturn> implements 
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("returnIndex", 1L);
-        columnBitmasks.put("DispatchOrderIndex", 2L);
-        columnBitmasks.put("RefundTotal", 4L);
-        columnBitmasks.put("DateOfReturn", 8L);
-        columnBitmasks.put("PerformedBy", 16L);
-        columnBitmasks.put("downloadFilePath", 32L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("returnIndex", 2L);
+        columnBitmasks.put("DispatchOrderIndex", 4L);
+        columnBitmasks.put("RefundTotal", 8L);
+        columnBitmasks.put("DateOfReturn", 16L);
+        columnBitmasks.put("PerformedBy", 32L);
+        columnBitmasks.put("downloadFilePath", 64L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

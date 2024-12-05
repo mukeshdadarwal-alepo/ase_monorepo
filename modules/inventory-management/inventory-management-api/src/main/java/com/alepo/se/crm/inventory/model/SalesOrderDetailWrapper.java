@@ -40,6 +40,7 @@ public class SalesOrderDetailWrapper extends BaseModelWrapper<SalesOrderDetail> 
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("salesOrderDetailIndex", getSalesOrderDetailIndex());
         attributes.put("salesOrderIndex", getSalesOrderIndex());
         attributes.put("inventoryTypeIndex", getInventoryTypeIndex());
@@ -59,6 +60,11 @@ public class SalesOrderDetailWrapper extends BaseModelWrapper<SalesOrderDetail> 
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long salesOrderDetailIndex = (Long) attributes.get("salesOrderDetailIndex");
         if (salesOrderDetailIndex != null)
         {
@@ -119,6 +125,18 @@ public class SalesOrderDetailWrapper extends BaseModelWrapper<SalesOrderDetail> 
         {
             setTaxTypeIndex(taxTypeIndex);
         }
+    }
+
+
+    /**
+     * Returns the company ID of this sales order detail.
+     *
+     * @return the company ID of this sales order detail
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -296,6 +314,18 @@ public class SalesOrderDetailWrapper extends BaseModelWrapper<SalesOrderDetail> 
     public void persist()
     {
         model.persist();
+    }
+
+
+    /**
+     * Sets the company ID of this sales order detail.
+     *
+     * @param companyId the company ID of this sales order detail
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

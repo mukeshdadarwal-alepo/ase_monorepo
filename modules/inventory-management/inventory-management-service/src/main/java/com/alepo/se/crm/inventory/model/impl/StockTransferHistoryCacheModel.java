@@ -64,8 +64,10 @@ public class StockTransferHistoryCacheModel implements CacheModel<StockTransferH
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(11);
-        sb.append("{id=");
+        StringBundler sb = new StringBundler(13);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", id=");
         sb.append(id);
         sb.append(", stockTransferId=");
         sb.append(stockTransferId);
@@ -84,6 +86,7 @@ public class StockTransferHistoryCacheModel implements CacheModel<StockTransferH
     public StockTransferHistory toEntityModel()
     {
         StockTransferHistoryImpl stockTransferHistoryImpl = new StockTransferHistoryImpl();
+        stockTransferHistoryImpl.setCompanyId(companyId);
         stockTransferHistoryImpl.setId(id);
         stockTransferHistoryImpl.setStockTransferId(stockTransferId);
         stockTransferHistoryImpl.setStatus(status);
@@ -111,6 +114,7 @@ public class StockTransferHistoryCacheModel implements CacheModel<StockTransferH
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         id = objectInput.readLong();
         stockTransferId = objectInput.readLong();
         status = objectInput.readInt();
@@ -122,6 +126,7 @@ public class StockTransferHistoryCacheModel implements CacheModel<StockTransferH
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(id);
         objectOutput.writeLong(stockTransferId);
         objectOutput.writeInt(status);
@@ -136,6 +141,7 @@ public class StockTransferHistoryCacheModel implements CacheModel<StockTransferH
         }
     }
 
+    public long companyId;
     public long id;
     public long stockTransferId;
     public int status;

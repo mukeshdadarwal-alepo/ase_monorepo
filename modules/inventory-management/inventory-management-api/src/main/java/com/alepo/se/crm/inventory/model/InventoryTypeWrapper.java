@@ -40,6 +40,7 @@ public class InventoryTypeWrapper extends BaseModelWrapper<InventoryType> implem
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("inventoryTypeIndex", getInventoryTypeIndex());
         attributes.put("inventoryTypeName", getInventoryTypeName());
         attributes.put("description", getDescription());
@@ -89,6 +90,11 @@ public class InventoryTypeWrapper extends BaseModelWrapper<InventoryType> implem
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long inventoryTypeIndex = (Long) attributes.get("inventoryTypeIndex");
         if (inventoryTypeIndex != null)
         {
@@ -311,6 +317,18 @@ public class InventoryTypeWrapper extends BaseModelWrapper<InventoryType> implem
     public Integer getCategory()
     {
         return model.getCategory();
+    }
+
+
+    /**
+     * Returns the company ID of this inventory type.
+     *
+     * @return the company ID of this inventory type
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -860,6 +878,18 @@ public class InventoryTypeWrapper extends BaseModelWrapper<InventoryType> implem
     public void setCategory(Integer category)
     {
         model.setCategory(category);
+    }
+
+
+    /**
+     * Sets the company ID of this inventory type.
+     *
+     * @param companyId the company ID of this inventory type
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

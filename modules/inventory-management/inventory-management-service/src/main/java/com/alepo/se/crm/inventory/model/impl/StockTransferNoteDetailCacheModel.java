@@ -62,8 +62,10 @@ public class StockTransferNoteDetailCacheModel implements CacheModel<StockTransf
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(29);
-        sb.append("{stockTransferNoteDetailIndex=");
+        StringBundler sb = new StringBundler(31);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", stockTransferNoteDetailIndex=");
         sb.append(stockTransferNoteDetailIndex);
         sb.append(", noteIndex=");
         sb.append(noteIndex);
@@ -100,6 +102,7 @@ public class StockTransferNoteDetailCacheModel implements CacheModel<StockTransf
     public StockTransferNoteDetail toEntityModel()
     {
         StockTransferNoteDetailImpl stockTransferNoteDetailImpl = new StockTransferNoteDetailImpl();
+        stockTransferNoteDetailImpl.setCompanyId(companyId);
         stockTransferNoteDetailImpl.setStockTransferNoteDetailIndex(stockTransferNoteDetailIndex);
         stockTransferNoteDetailImpl.setNoteIndex(noteIndex);
         stockTransferNoteDetailImpl.setInventoryTypeIndex(inventoryTypeIndex);
@@ -122,6 +125,7 @@ public class StockTransferNoteDetailCacheModel implements CacheModel<StockTransf
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         stockTransferNoteDetailIndex = objectInput.readLong();
         noteIndex = objectInput.readLong();
         inventoryTypeIndex = objectInput.readLong();
@@ -142,6 +146,7 @@ public class StockTransferNoteDetailCacheModel implements CacheModel<StockTransf
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(stockTransferNoteDetailIndex);
         objectOutput.writeLong(noteIndex);
         objectOutput.writeLong(inventoryTypeIndex);
@@ -158,6 +163,7 @@ public class StockTransferNoteDetailCacheModel implements CacheModel<StockTransf
         objectOutput.writeLong(taxTypeIndex);
     }
 
+    public long companyId;
     public long stockTransferNoteDetailIndex;
     public long noteIndex;
     public long inventoryTypeIndex;

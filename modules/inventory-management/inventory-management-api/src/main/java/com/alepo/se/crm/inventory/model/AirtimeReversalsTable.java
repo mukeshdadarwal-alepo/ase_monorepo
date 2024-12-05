@@ -30,6 +30,7 @@ public class AirtimeReversalsTable extends BaseTable<AirtimeReversalsTable>
 {
 
     public static final AirtimeReversalsTable INSTANCE = new AirtimeReversalsTable();
+    public final Column<AirtimeReversalsTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<AirtimeReversalsTable, Long> airtimeReversalIndex = createColumn("AIRTIMEREVERSALINDEX", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<AirtimeReversalsTable, Long> salesOrderIndex = createColumn("SALESORDERINDEX", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);

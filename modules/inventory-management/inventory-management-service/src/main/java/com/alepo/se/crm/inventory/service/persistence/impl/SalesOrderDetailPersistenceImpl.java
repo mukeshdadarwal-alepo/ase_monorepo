@@ -33,6 +33,7 @@ import com.liferay.portal.kernel.dao.orm.SessionFactory;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 import com.liferay.portal.kernel.service.persistence.impl.BasePersistenceImpl;
 import com.liferay.portal.kernel.util.HashMapDictionary;
@@ -96,20 +97,23 @@ public class SalesOrderDetailPersistenceImpl extends BasePersistenceImpl<SalesOr
 
 
     /**
-     * Returns all the sales order details where salesOrderIndex = &#63;.
+     * Returns all the sales order details where salesOrderIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param salesOrderIndex the sales order index
+     * @param companyId the company ID
      * @return the matching sales order details
      */
     @Override
-    public List<SalesOrderDetail> findBySalesOrderIndex(long salesOrderIndex)
+    public List<SalesOrderDetail> findBySalesOrderIndex(long salesOrderIndex, long companyId)
     {
-        return findBySalesOrderIndex(salesOrderIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findBySalesOrderIndex(salesOrderIndex, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
-     * Returns a range of all the sales order details where salesOrderIndex = &#63;.
+     * Returns a range of all the sales order details where salesOrderIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -123,20 +127,21 @@ public class SalesOrderDetailPersistenceImpl extends BasePersistenceImpl<SalesOr
      * </p>
      *
      * @param salesOrderIndex the sales order index
+     * @param companyId the company ID
      * @param start the lower bound of the range of sales order details
      * @param end the upper bound of the range of sales order details (not inclusive)
      * @return the range of matching sales order details
      */
     @Override
-    public List<SalesOrderDetail> findBySalesOrderIndex(long salesOrderIndex, int start, int end)
+    public List<SalesOrderDetail> findBySalesOrderIndex(long salesOrderIndex, long companyId, int start, int end)
     {
-        return findBySalesOrderIndex(salesOrderIndex, start, end, null);
+        return findBySalesOrderIndex(salesOrderIndex, companyId, start, end, null);
     }
 
 
     /**
      * Returns an ordered range of all the sales order details where salesOrderIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -150,6 +155,7 @@ public class SalesOrderDetailPersistenceImpl extends BasePersistenceImpl<SalesOr
      * </p>
      *
      * @param salesOrderIndex the sales order index
+     * @param companyId the company ID
      * @param start the lower bound of the range of sales order details
      * @param end the upper bound of the range of sales order details (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -157,16 +163,16 @@ public class SalesOrderDetailPersistenceImpl extends BasePersistenceImpl<SalesOr
      * @return the ordered range of matching sales order details
      */
     @Override
-    public List<SalesOrderDetail> findBySalesOrderIndex(long salesOrderIndex, int start, int end,
+    public List<SalesOrderDetail> findBySalesOrderIndex(long salesOrderIndex, long companyId, int start, int end,
             OrderByComparator<SalesOrderDetail> orderByComparator)
     {
-        return findBySalesOrderIndex(salesOrderIndex, start, end, orderByComparator, true);
+        return findBySalesOrderIndex(salesOrderIndex, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
      * Returns an ordered range of all the sales order details where salesOrderIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -180,6 +186,7 @@ public class SalesOrderDetailPersistenceImpl extends BasePersistenceImpl<SalesOr
      * </p>
      *
      * @param salesOrderIndex the sales order index
+     * @param companyId the company ID
      * @param start the lower bound of the range of sales order details
      * @param end the upper bound of the range of sales order details (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -188,7 +195,7 @@ public class SalesOrderDetailPersistenceImpl extends BasePersistenceImpl<SalesOr
      * @return the ordered range of matching sales order details
      */
     @Override
-    public List<SalesOrderDetail> findBySalesOrderIndex(long salesOrderIndex, int start, int end,
+    public List<SalesOrderDetail> findBySalesOrderIndex(long salesOrderIndex, long companyId, int start, int end,
             OrderByComparator<SalesOrderDetail> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
@@ -198,13 +205,13 @@ public class SalesOrderDetailPersistenceImpl extends BasePersistenceImpl<SalesOr
             if (useFinderCache)
             {
                 finderPath = _finderPathWithoutPaginationFindBySalesOrderIndex;
-                finderArgs = new Object[]{salesOrderIndex};
+                finderArgs = new Object[]{salesOrderIndex, companyId};
             }
         }
         else if (useFinderCache)
         {
             finderPath = _finderPathWithPaginationFindBySalesOrderIndex;
-            finderArgs = new Object[]{salesOrderIndex, start, end, orderByComparator};
+            finderArgs = new Object[]{salesOrderIndex, companyId, start, end, orderByComparator};
         }
         List<SalesOrderDetail> list = null;
         if (useFinderCache)
@@ -214,7 +221,7 @@ public class SalesOrderDetailPersistenceImpl extends BasePersistenceImpl<SalesOr
             {
                 for (SalesOrderDetail salesOrderDetail : list)
                 {
-                    if (salesOrderIndex != salesOrderDetail.getSalesOrderIndex())
+                    if ((salesOrderIndex != salesOrderDetail.getSalesOrderIndex()) || (companyId != salesOrderDetail.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -227,14 +234,15 @@ public class SalesOrderDetailPersistenceImpl extends BasePersistenceImpl<SalesOr
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(3);
+                sb = new StringBundler(4);
             }
             sb.append(_SQL_SELECT_SALESORDERDETAIL_WHERE);
             sb.append(_FINDER_COLUMN_SALESORDERINDEX_SALESORDERINDEX_2);
+            sb.append(_FINDER_COLUMN_SALESORDERINDEX_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -251,6 +259,7 @@ public class SalesOrderDetailPersistenceImpl extends BasePersistenceImpl<SalesOr
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(salesOrderIndex);
+                queryPos.add(companyId);
                 list = (List<SalesOrderDetail>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -273,9 +282,10 @@ public class SalesOrderDetailPersistenceImpl extends BasePersistenceImpl<SalesOr
 
     /**
      * Returns the first sales order detail in the ordered set where salesOrderIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param salesOrderIndex the sales order index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching sales order detail
@@ -283,18 +293,20 @@ public class SalesOrderDetailPersistenceImpl extends BasePersistenceImpl<SalesOr
      *             be found
      */
     @Override
-    public SalesOrderDetail findBySalesOrderIndex_First(long salesOrderIndex, OrderByComparator<SalesOrderDetail> orderByComparator)
+    public SalesOrderDetail findBySalesOrderIndex_First(long salesOrderIndex, long companyId, OrderByComparator<SalesOrderDetail> orderByComparator)
             throws NoSuchSalesOrderDetailException
     {
-        SalesOrderDetail salesOrderDetail = fetchBySalesOrderIndex_First(salesOrderIndex, orderByComparator);
+        SalesOrderDetail salesOrderDetail = fetchBySalesOrderIndex_First(salesOrderIndex, companyId, orderByComparator);
         if (salesOrderDetail != null)
         {
             return salesOrderDetail;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("salesOrderIndex=");
         sb.append(salesOrderIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchSalesOrderDetailException(sb.toString());
     }
@@ -302,18 +314,19 @@ public class SalesOrderDetailPersistenceImpl extends BasePersistenceImpl<SalesOr
 
     /**
      * Returns the first sales order detail in the ordered set where salesOrderIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param salesOrderIndex the sales order index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching sales order detail, or <code>null</code> if a matching
      *         sales order detail could not be found
      */
     @Override
-    public SalesOrderDetail fetchBySalesOrderIndex_First(long salesOrderIndex, OrderByComparator<SalesOrderDetail> orderByComparator)
+    public SalesOrderDetail fetchBySalesOrderIndex_First(long salesOrderIndex, long companyId, OrderByComparator<SalesOrderDetail> orderByComparator)
     {
-        List<SalesOrderDetail> list = findBySalesOrderIndex(salesOrderIndex, 0, 1, orderByComparator);
+        List<SalesOrderDetail> list = findBySalesOrderIndex(salesOrderIndex, companyId, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -324,9 +337,10 @@ public class SalesOrderDetailPersistenceImpl extends BasePersistenceImpl<SalesOr
 
     /**
      * Returns the last sales order detail in the ordered set where salesOrderIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param salesOrderIndex the sales order index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching sales order detail
@@ -334,18 +348,20 @@ public class SalesOrderDetailPersistenceImpl extends BasePersistenceImpl<SalesOr
      *             be found
      */
     @Override
-    public SalesOrderDetail findBySalesOrderIndex_Last(long salesOrderIndex, OrderByComparator<SalesOrderDetail> orderByComparator)
+    public SalesOrderDetail findBySalesOrderIndex_Last(long salesOrderIndex, long companyId, OrderByComparator<SalesOrderDetail> orderByComparator)
             throws NoSuchSalesOrderDetailException
     {
-        SalesOrderDetail salesOrderDetail = fetchBySalesOrderIndex_Last(salesOrderIndex, orderByComparator);
+        SalesOrderDetail salesOrderDetail = fetchBySalesOrderIndex_Last(salesOrderIndex, companyId, orderByComparator);
         if (salesOrderDetail != null)
         {
             return salesOrderDetail;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("salesOrderIndex=");
         sb.append(salesOrderIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchSalesOrderDetailException(sb.toString());
     }
@@ -353,23 +369,24 @@ public class SalesOrderDetailPersistenceImpl extends BasePersistenceImpl<SalesOr
 
     /**
      * Returns the last sales order detail in the ordered set where salesOrderIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param salesOrderIndex the sales order index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching sales order detail, or <code>null</code> if a matching
      *         sales order detail could not be found
      */
     @Override
-    public SalesOrderDetail fetchBySalesOrderIndex_Last(long salesOrderIndex, OrderByComparator<SalesOrderDetail> orderByComparator)
+    public SalesOrderDetail fetchBySalesOrderIndex_Last(long salesOrderIndex, long companyId, OrderByComparator<SalesOrderDetail> orderByComparator)
     {
-        int count = countBySalesOrderIndex(salesOrderIndex);
+        int count = countBySalesOrderIndex(salesOrderIndex, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<SalesOrderDetail> list = findBySalesOrderIndex(salesOrderIndex, count - 1, count, orderByComparator);
+        List<SalesOrderDetail> list = findBySalesOrderIndex(salesOrderIndex, companyId, count - 1, count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -380,10 +397,11 @@ public class SalesOrderDetailPersistenceImpl extends BasePersistenceImpl<SalesOr
 
     /**
      * Returns the sales order details before and after the current sales order detail in
-     * the ordered set where salesOrderIndex = &#63;.
+     * the ordered set where salesOrderIndex = &#63; and companyId = &#63;.
      *
      * @param salesOrderDetailIndex the primary key of the current sales order detail
      * @param salesOrderIndex the sales order index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next sales order detail
@@ -391,7 +409,7 @@ public class SalesOrderDetailPersistenceImpl extends BasePersistenceImpl<SalesOr
      *             key could not be found
      */
     @Override
-    public SalesOrderDetail[] findBySalesOrderIndex_PrevAndNext(long salesOrderDetailIndex, long salesOrderIndex,
+    public SalesOrderDetail[] findBySalesOrderIndex_PrevAndNext(long salesOrderDetailIndex, long salesOrderIndex, long companyId,
             OrderByComparator<SalesOrderDetail> orderByComparator) throws NoSuchSalesOrderDetailException
     {
         SalesOrderDetail salesOrderDetail = findByPrimaryKey(salesOrderDetailIndex);
@@ -400,9 +418,9 @@ public class SalesOrderDetailPersistenceImpl extends BasePersistenceImpl<SalesOr
         {
             session = openSession();
             SalesOrderDetail[] array = new SalesOrderDetailImpl[3];
-            array[0] = getBySalesOrderIndex_PrevAndNext(session, salesOrderDetail, salesOrderIndex, orderByComparator, true);
+            array[0] = getBySalesOrderIndex_PrevAndNext(session, salesOrderDetail, salesOrderIndex, companyId, orderByComparator, true);
             array[1] = salesOrderDetail;
-            array[2] = getBySalesOrderIndex_PrevAndNext(session, salesOrderDetail, salesOrderIndex, orderByComparator, false);
+            array[2] = getBySalesOrderIndex_PrevAndNext(session, salesOrderDetail, salesOrderIndex, companyId, orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -417,20 +435,21 @@ public class SalesOrderDetailPersistenceImpl extends BasePersistenceImpl<SalesOr
 
 
     protected SalesOrderDetail getBySalesOrderIndex_PrevAndNext(Session session, SalesOrderDetail salesOrderDetail, long salesOrderIndex,
-            OrderByComparator<SalesOrderDetail> orderByComparator, boolean previous)
+            long companyId, OrderByComparator<SalesOrderDetail> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(3);
+            sb = new StringBundler(4);
         }
         sb.append(_SQL_SELECT_SALESORDERDETAIL_WHERE);
         sb.append(_FINDER_COLUMN_SALESORDERINDEX_SALESORDERINDEX_2);
+        sb.append(_FINDER_COLUMN_SALESORDERINDEX_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -505,6 +524,7 @@ public class SalesOrderDetailPersistenceImpl extends BasePersistenceImpl<SalesOr
         query.setMaxResults(2);
         QueryPos queryPos = QueryPos.getInstance(query);
         queryPos.add(salesOrderIndex);
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(salesOrderDetail))
@@ -525,15 +545,16 @@ public class SalesOrderDetailPersistenceImpl extends BasePersistenceImpl<SalesOr
 
 
     /**
-     * Removes all the sales order details where salesOrderIndex = &#63; from the
-     * database.
+     * Removes all the sales order details where salesOrderIndex = &#63; and companyId =
+     * &#63; from the database.
      *
      * @param salesOrderIndex the sales order index
+     * @param companyId the company ID
      */
     @Override
-    public void removeBySalesOrderIndex(long salesOrderIndex)
+    public void removeBySalesOrderIndex(long salesOrderIndex, long companyId)
     {
-        for (SalesOrderDetail salesOrderDetail : findBySalesOrderIndex(salesOrderIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        for (SalesOrderDetail salesOrderDetail : findBySalesOrderIndex(salesOrderIndex, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(salesOrderDetail);
         }
@@ -541,22 +562,25 @@ public class SalesOrderDetailPersistenceImpl extends BasePersistenceImpl<SalesOr
 
 
     /**
-     * Returns the number of sales order details where salesOrderIndex = &#63;.
+     * Returns the number of sales order details where salesOrderIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param salesOrderIndex the sales order index
+     * @param companyId the company ID
      * @return the number of matching sales order details
      */
     @Override
-    public int countBySalesOrderIndex(long salesOrderIndex)
+    public int countBySalesOrderIndex(long salesOrderIndex, long companyId)
     {
         FinderPath finderPath = _finderPathCountBySalesOrderIndex;
-        Object[] finderArgs = new Object[]{salesOrderIndex};
+        Object[] finderArgs = new Object[]{salesOrderIndex, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(2);
+            StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_SALESORDERDETAIL_WHERE);
             sb.append(_FINDER_COLUMN_SALESORDERINDEX_SALESORDERINDEX_2);
+            sb.append(_FINDER_COLUMN_SALESORDERINDEX_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -565,6 +589,7 @@ public class SalesOrderDetailPersistenceImpl extends BasePersistenceImpl<SalesOr
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(salesOrderIndex);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -580,34 +605,39 @@ public class SalesOrderDetailPersistenceImpl extends BasePersistenceImpl<SalesOr
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_SALESORDERINDEX_SALESORDERINDEX_2 = "salesOrderDetail.salesOrderIndex = ?";
+    private static final String _FINDER_COLUMN_SALESORDERINDEX_SALESORDERINDEX_2 = "salesOrderDetail.salesOrderIndex = ? AND ";
+    private static final String _FINDER_COLUMN_SALESORDERINDEX_COMPANYID_2 = "salesOrderDetail.companyId = ?";
     private FinderPath _finderPathFetchBySalesOrderIndexAndSerialNumber;
     private FinderPath _finderPathCountBySalesOrderIndexAndSerialNumber;
 
 
     /**
      * Returns the sales order detail where salesOrderIndex = &#63; and serialNumber =
-     * &#63; or throws a <code>NoSuchSalesOrderDetailException</code> if it could not be
-     * found.
+     * &#63; and companyId = &#63; or throws a
+     * <code>NoSuchSalesOrderDetailException</code> if it could not be found.
      *
      * @param salesOrderIndex the sales order index
      * @param serialNumber the serial number
+     * @param companyId the company ID
      * @return the matching sales order detail
      * @throws NoSuchSalesOrderDetailException if a matching sales order detail could not
      *             be found
      */
     @Override
-    public SalesOrderDetail findBySalesOrderIndexAndSerialNumber(long salesOrderIndex, String serialNumber) throws NoSuchSalesOrderDetailException
+    public SalesOrderDetail findBySalesOrderIndexAndSerialNumber(long salesOrderIndex, String serialNumber, long companyId)
+            throws NoSuchSalesOrderDetailException
     {
-        SalesOrderDetail salesOrderDetail = fetchBySalesOrderIndexAndSerialNumber(salesOrderIndex, serialNumber);
+        SalesOrderDetail salesOrderDetail = fetchBySalesOrderIndexAndSerialNumber(salesOrderIndex, serialNumber, companyId);
         if (salesOrderDetail == null)
         {
-            StringBundler sb = new StringBundler(6);
+            StringBundler sb = new StringBundler(8);
             sb.append(_NO_SUCH_ENTITY_WITH_KEY);
             sb.append("salesOrderIndex=");
             sb.append(salesOrderIndex);
             sb.append(", serialNumber=");
             sb.append(serialNumber);
+            sb.append(", companyId=");
+            sb.append(companyId);
             sb.append("}");
             if (_log.isDebugEnabled())
             {
@@ -621,39 +651,42 @@ public class SalesOrderDetailPersistenceImpl extends BasePersistenceImpl<SalesOr
 
     /**
      * Returns the sales order detail where salesOrderIndex = &#63; and serialNumber =
-     * &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
+     * &#63; and companyId = &#63; or returns <code>null</code> if it could not be found.
+     * Uses the finder cache.
      *
      * @param salesOrderIndex the sales order index
      * @param serialNumber the serial number
+     * @param companyId the company ID
      * @return the matching sales order detail, or <code>null</code> if a matching sales
      *         order detail could not be found
      */
     @Override
-    public SalesOrderDetail fetchBySalesOrderIndexAndSerialNumber(long salesOrderIndex, String serialNumber)
+    public SalesOrderDetail fetchBySalesOrderIndexAndSerialNumber(long salesOrderIndex, String serialNumber, long companyId)
     {
-        return fetchBySalesOrderIndexAndSerialNumber(salesOrderIndex, serialNumber, true);
+        return fetchBySalesOrderIndexAndSerialNumber(salesOrderIndex, serialNumber, companyId, true);
     }
 
 
     /**
      * Returns the sales order detail where salesOrderIndex = &#63; and serialNumber =
-     * &#63; or returns <code>null</code> if it could not be found, optionally using the
-     * finder cache.
+     * &#63; and companyId = &#63; or returns <code>null</code> if it could not be found,
+     * optionally using the finder cache.
      *
      * @param salesOrderIndex the sales order index
      * @param serialNumber the serial number
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching sales order detail, or <code>null</code> if a matching sales
      *         order detail could not be found
      */
     @Override
-    public SalesOrderDetail fetchBySalesOrderIndexAndSerialNumber(long salesOrderIndex, String serialNumber, boolean useFinderCache)
+    public SalesOrderDetail fetchBySalesOrderIndexAndSerialNumber(long salesOrderIndex, String serialNumber, long companyId, boolean useFinderCache)
     {
         serialNumber = Objects.toString(serialNumber, "");
         Object[] finderArgs = null;
         if (useFinderCache)
         {
-            finderArgs = new Object[]{salesOrderIndex, serialNumber};
+            finderArgs = new Object[]{salesOrderIndex, serialNumber, companyId};
         }
         Object result = null;
         if (useFinderCache)
@@ -663,14 +696,15 @@ public class SalesOrderDetailPersistenceImpl extends BasePersistenceImpl<SalesOr
         if (result instanceof SalesOrderDetail)
         {
             SalesOrderDetail salesOrderDetail = (SalesOrderDetail) result;
-            if ((salesOrderIndex != salesOrderDetail.getSalesOrderIndex()) || !Objects.equals(serialNumber, salesOrderDetail.getSerialNumber()))
+            if ((salesOrderIndex != salesOrderDetail.getSalesOrderIndex()) || !Objects.equals(serialNumber, salesOrderDetail.getSerialNumber())
+                    || (companyId != salesOrderDetail.getCompanyId()))
             {
                 result = null;
             }
         }
         if (result == null)
         {
-            StringBundler sb = new StringBundler(4);
+            StringBundler sb = new StringBundler(5);
             sb.append(_SQL_SELECT_SALESORDERDETAIL_WHERE);
             sb.append(_FINDER_COLUMN_SALESORDERINDEXANDSERIALNUMBER_SALESORDERINDEX_2);
             boolean bindSerialNumber = false;
@@ -683,6 +717,7 @@ public class SalesOrderDetailPersistenceImpl extends BasePersistenceImpl<SalesOr
                 bindSerialNumber = true;
                 sb.append(_FINDER_COLUMN_SALESORDERINDEXANDSERIALNUMBER_SERIALNUMBER_2);
             }
+            sb.append(_FINDER_COLUMN_SALESORDERINDEXANDSERIALNUMBER_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -695,6 +730,7 @@ public class SalesOrderDetailPersistenceImpl extends BasePersistenceImpl<SalesOr
                 {
                     queryPos.add(serialNumber);
                 }
+                queryPos.add(companyId);
                 List<SalesOrderDetail> list = query.list();
                 if (list.isEmpty())
                 {
@@ -712,11 +748,12 @@ public class SalesOrderDetailPersistenceImpl extends BasePersistenceImpl<SalesOr
                         {
                             if (!useFinderCache)
                             {
-                                finderArgs = new Object[]{salesOrderIndex, serialNumber};
+                                finderArgs = new Object[]{salesOrderIndex, serialNumber, companyId};
                             }
-                            _log.warn("SalesOrderDetailPersistenceImpl.fetchBySalesOrderIndexAndSerialNumber(long, String, boolean) with parameters ("
-                                    + StringUtil.merge(finderArgs)
-                                    + ") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
+                            _log.warn(
+                                    "SalesOrderDetailPersistenceImpl.fetchBySalesOrderIndexAndSerialNumber(long, String, long, boolean) with parameters ("
+                                            + StringUtil.merge(finderArgs)
+                                            + ") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
                         }
                     }
                     SalesOrderDetail salesOrderDetail = list.get(0);
@@ -746,38 +783,41 @@ public class SalesOrderDetailPersistenceImpl extends BasePersistenceImpl<SalesOr
 
     /**
      * Removes the sales order detail where salesOrderIndex = &#63; and serialNumber =
-     * &#63; from the database.
+     * &#63; and companyId = &#63; from the database.
      *
      * @param salesOrderIndex the sales order index
      * @param serialNumber the serial number
+     * @param companyId the company ID
      * @return the sales order detail that was removed
      */
     @Override
-    public SalesOrderDetail removeBySalesOrderIndexAndSerialNumber(long salesOrderIndex, String serialNumber) throws NoSuchSalesOrderDetailException
+    public SalesOrderDetail removeBySalesOrderIndexAndSerialNumber(long salesOrderIndex, String serialNumber, long companyId)
+            throws NoSuchSalesOrderDetailException
     {
-        SalesOrderDetail salesOrderDetail = findBySalesOrderIndexAndSerialNumber(salesOrderIndex, serialNumber);
+        SalesOrderDetail salesOrderDetail = findBySalesOrderIndexAndSerialNumber(salesOrderIndex, serialNumber, companyId);
         return remove(salesOrderDetail);
     }
 
 
     /**
      * Returns the number of sales order details where salesOrderIndex = &#63; and
-     * serialNumber = &#63;.
+     * serialNumber = &#63; and companyId = &#63;.
      *
      * @param salesOrderIndex the sales order index
      * @param serialNumber the serial number
+     * @param companyId the company ID
      * @return the number of matching sales order details
      */
     @Override
-    public int countBySalesOrderIndexAndSerialNumber(long salesOrderIndex, String serialNumber)
+    public int countBySalesOrderIndexAndSerialNumber(long salesOrderIndex, String serialNumber, long companyId)
     {
         serialNumber = Objects.toString(serialNumber, "");
         FinderPath finderPath = _finderPathCountBySalesOrderIndexAndSerialNumber;
-        Object[] finderArgs = new Object[]{salesOrderIndex, serialNumber};
+        Object[] finderArgs = new Object[]{salesOrderIndex, serialNumber, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(3);
+            StringBundler sb = new StringBundler(4);
             sb.append(_SQL_COUNT_SALESORDERDETAIL_WHERE);
             sb.append(_FINDER_COLUMN_SALESORDERINDEXANDSERIALNUMBER_SALESORDERINDEX_2);
             boolean bindSerialNumber = false;
@@ -790,6 +830,7 @@ public class SalesOrderDetailPersistenceImpl extends BasePersistenceImpl<SalesOr
                 bindSerialNumber = true;
                 sb.append(_FINDER_COLUMN_SALESORDERINDEXANDSERIALNUMBER_SERIALNUMBER_2);
             }
+            sb.append(_FINDER_COLUMN_SALESORDERINDEXANDSERIALNUMBER_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -802,6 +843,7 @@ public class SalesOrderDetailPersistenceImpl extends BasePersistenceImpl<SalesOr
                 {
                     queryPos.add(serialNumber);
                 }
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -818,8 +860,492 @@ public class SalesOrderDetailPersistenceImpl extends BasePersistenceImpl<SalesOr
     }
 
     private static final String _FINDER_COLUMN_SALESORDERINDEXANDSERIALNUMBER_SALESORDERINDEX_2 = "salesOrderDetail.salesOrderIndex = ? AND ";
-    private static final String _FINDER_COLUMN_SALESORDERINDEXANDSERIALNUMBER_SERIALNUMBER_2 = "salesOrderDetail.serialNumber = ?";
-    private static final String _FINDER_COLUMN_SALESORDERINDEXANDSERIALNUMBER_SERIALNUMBER_3 = "(salesOrderDetail.serialNumber IS NULL OR salesOrderDetail.serialNumber = '')";
+    private static final String _FINDER_COLUMN_SALESORDERINDEXANDSERIALNUMBER_SERIALNUMBER_2 = "salesOrderDetail.serialNumber = ? AND ";
+    private static final String _FINDER_COLUMN_SALESORDERINDEXANDSERIALNUMBER_SERIALNUMBER_3 = "(salesOrderDetail.serialNumber IS NULL OR salesOrderDetail.serialNumber = '') AND ";
+    private static final String _FINDER_COLUMN_SALESORDERINDEXANDSERIALNUMBER_COMPANYID_2 = "salesOrderDetail.companyId = ?";
+    private FinderPath _finderPathWithPaginationFindByCompanyId;
+    private FinderPath _finderPathWithoutPaginationFindByCompanyId;
+    private FinderPath _finderPathCountByCompanyId;
+
+
+    /**
+     * Returns all the sales order details where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching sales order details
+     */
+    @Override
+    public List<SalesOrderDetail> findByCompanyId(long companyId)
+    {
+        return findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+    }
+
+
+    /**
+     * Returns a range of all the sales order details where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SalesOrderDetailModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of sales order details
+     * @param end the upper bound of the range of sales order details (not inclusive)
+     * @return the range of matching sales order details
+     */
+    @Override
+    public List<SalesOrderDetail> findByCompanyId(long companyId, int start, int end)
+    {
+        return findByCompanyId(companyId, start, end, null);
+    }
+
+
+    /**
+     * Returns an ordered range of all the sales order details where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SalesOrderDetailModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of sales order details
+     * @param end the upper bound of the range of sales order details (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching sales order details
+     */
+    @Override
+    public List<SalesOrderDetail> findByCompanyId(long companyId, int start, int end, OrderByComparator<SalesOrderDetail> orderByComparator)
+    {
+        return findByCompanyId(companyId, start, end, orderByComparator, true);
+    }
+
+
+    /**
+     * Returns an ordered range of all the sales order details where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SalesOrderDetailModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of sales order details
+     * @param end the upper bound of the range of sales order details (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching sales order details
+     */
+    @Override
+    public List<SalesOrderDetail> findByCompanyId(long companyId, int start, int end, OrderByComparator<SalesOrderDetail> orderByComparator,
+            boolean useFinderCache)
+    {
+        FinderPath finderPath = null;
+        Object[] finderArgs = null;
+        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
+        {
+            if (useFinderCache)
+            {
+                finderPath = _finderPathWithoutPaginationFindByCompanyId;
+                finderArgs = new Object[]{companyId};
+            }
+        }
+        else if (useFinderCache)
+        {
+            finderPath = _finderPathWithPaginationFindByCompanyId;
+            finderArgs = new Object[]{companyId, start, end, orderByComparator};
+        }
+        List<SalesOrderDetail> list = null;
+        if (useFinderCache)
+        {
+            list = (List<SalesOrderDetail>) dummyFinderCache.getResult(finderPath, finderArgs);
+            if ((list != null) && !list.isEmpty())
+            {
+                for (SalesOrderDetail salesOrderDetail : list)
+                {
+                    if (companyId != salesOrderDetail.getCompanyId())
+                    {
+                        list = null;
+                        break;
+                    }
+                }
+            }
+        }
+        if (list == null)
+        {
+            StringBundler sb = null;
+            if (orderByComparator != null)
+            {
+                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+            }
+            else
+            {
+                sb = new StringBundler(3);
+            }
+            sb.append(_SQL_SELECT_SALESORDERDETAIL_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            if (orderByComparator != null)
+            {
+                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+            }
+            else
+            {
+                sb.append(SalesOrderDetailModelImpl.ORDER_BY_JPQL);
+            }
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                list = (List<SalesOrderDetail>) QueryUtil.list(query, getDialect(), start, end);
+                cacheResult(list);
+                if (useFinderCache)
+                {
+                    dummyFinderCache.putResult(finderPath, finderArgs, list);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return list;
+    }
+
+
+    /**
+     * Returns the first sales order detail in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching sales order detail
+     * @throws NoSuchSalesOrderDetailException if a matching sales order detail could not
+     *             be found
+     */
+    @Override
+    public SalesOrderDetail findByCompanyId_First(long companyId, OrderByComparator<SalesOrderDetail> orderByComparator)
+            throws NoSuchSalesOrderDetailException
+    {
+        SalesOrderDetail salesOrderDetail = fetchByCompanyId_First(companyId, orderByComparator);
+        if (salesOrderDetail != null)
+        {
+            return salesOrderDetail;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchSalesOrderDetailException(sb.toString());
+    }
+
+
+    /**
+     * Returns the first sales order detail in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching sales order detail, or <code>null</code> if a matching
+     *         sales order detail could not be found
+     */
+    @Override
+    public SalesOrderDetail fetchByCompanyId_First(long companyId, OrderByComparator<SalesOrderDetail> orderByComparator)
+    {
+        List<SalesOrderDetail> list = findByCompanyId(companyId, 0, 1, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the last sales order detail in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching sales order detail
+     * @throws NoSuchSalesOrderDetailException if a matching sales order detail could not
+     *             be found
+     */
+    @Override
+    public SalesOrderDetail findByCompanyId_Last(long companyId, OrderByComparator<SalesOrderDetail> orderByComparator)
+            throws NoSuchSalesOrderDetailException
+    {
+        SalesOrderDetail salesOrderDetail = fetchByCompanyId_Last(companyId, orderByComparator);
+        if (salesOrderDetail != null)
+        {
+            return salesOrderDetail;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchSalesOrderDetailException(sb.toString());
+    }
+
+
+    /**
+     * Returns the last sales order detail in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching sales order detail, or <code>null</code> if a matching
+     *         sales order detail could not be found
+     */
+    @Override
+    public SalesOrderDetail fetchByCompanyId_Last(long companyId, OrderByComparator<SalesOrderDetail> orderByComparator)
+    {
+        int count = countByCompanyId(companyId);
+        if (count == 0)
+        {
+            return null;
+        }
+        List<SalesOrderDetail> list = findByCompanyId(companyId, count - 1, count, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the sales order details before and after the current sales order detail in
+     * the ordered set where companyId = &#63;.
+     *
+     * @param salesOrderDetailIndex the primary key of the current sales order detail
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next sales order detail
+     * @throws NoSuchSalesOrderDetailException if a sales order detail with the primary
+     *             key could not be found
+     */
+    @Override
+    public SalesOrderDetail[] findByCompanyId_PrevAndNext(long salesOrderDetailIndex, long companyId,
+            OrderByComparator<SalesOrderDetail> orderByComparator) throws NoSuchSalesOrderDetailException
+    {
+        SalesOrderDetail salesOrderDetail = findByPrimaryKey(salesOrderDetailIndex);
+        Session session = null;
+        try
+        {
+            session = openSession();
+            SalesOrderDetail[] array = new SalesOrderDetailImpl[3];
+            array[0] = getByCompanyId_PrevAndNext(session, salesOrderDetail, companyId, orderByComparator, true);
+            array[1] = salesOrderDetail;
+            array[2] = getByCompanyId_PrevAndNext(session, salesOrderDetail, companyId, orderByComparator, false);
+            return array;
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+    }
+
+
+    protected SalesOrderDetail getByCompanyId_PrevAndNext(Session session, SalesOrderDetail salesOrderDetail, long companyId,
+            OrderByComparator<SalesOrderDetail> orderByComparator, boolean previous)
+    {
+        StringBundler sb = null;
+        if (orderByComparator != null)
+        {
+            sb = new StringBundler(
+                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+        }
+        else
+        {
+            sb = new StringBundler(3);
+        }
+        sb.append(_SQL_SELECT_SALESORDERDETAIL_WHERE);
+        sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+        if (orderByComparator != null)
+        {
+            String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
+            if (orderByConditionFields.length > 0)
+            {
+                sb.append(WHERE_AND);
+            }
+            for (int i = 0; i < orderByConditionFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByConditionFields[i]);
+                if ((i + 1) < orderByConditionFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN);
+                    }
+                }
+            }
+            sb.append(ORDER_BY_CLAUSE);
+            String[] orderByFields = orderByComparator.getOrderByFields();
+            for (int i = 0; i < orderByFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByFields[i]);
+                if ((i + 1) < orderByFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC);
+                    }
+                }
+            }
+        }
+        else
+        {
+            sb.append(SalesOrderDetailModelImpl.ORDER_BY_JPQL);
+        }
+        String sql = sb.toString();
+        Query query = session.createQuery(sql);
+        query.setFirstResult(0);
+        query.setMaxResults(2);
+        QueryPos queryPos = QueryPos.getInstance(query);
+        queryPos.add(companyId);
+        if (orderByComparator != null)
+        {
+            for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(salesOrderDetail))
+            {
+                queryPos.add(orderByConditionValue);
+            }
+        }
+        List<SalesOrderDetail> list = query.list();
+        if (list.size() == 2)
+        {
+            return list.get(1);
+        }
+        else
+        {
+            return null;
+        }
+    }
+
+
+    /**
+     * Removes all the sales order details where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    @Override
+    public void removeByCompanyId(long companyId)
+    {
+        for (SalesOrderDetail salesOrderDetail : findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        {
+            remove(salesOrderDetail);
+        }
+    }
+
+
+    /**
+     * Returns the number of sales order details where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching sales order details
+     */
+    @Override
+    public int countByCompanyId(long companyId)
+    {
+        FinderPath finderPath = _finderPathCountByCompanyId;
+        Object[] finderArgs = new Object[]{companyId};
+        Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
+        if (count == null)
+        {
+            StringBundler sb = new StringBundler(2);
+            sb.append(_SQL_COUNT_SALESORDERDETAIL_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                count = (Long) query.uniqueResult();
+                dummyFinderCache.putResult(finderPath, finderArgs, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+    private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "salesOrderDetail.companyId = ?";
 
 
     public SalesOrderDetailPersistenceImpl()
@@ -849,7 +1375,8 @@ public class SalesOrderDetailPersistenceImpl extends BasePersistenceImpl<SalesOr
     {
         dummyEntityCache.putResult(SalesOrderDetailImpl.class, salesOrderDetail.getPrimaryKey(), salesOrderDetail);
         dummyFinderCache.putResult(_finderPathFetchBySalesOrderIndexAndSerialNumber,
-                new Object[]{salesOrderDetail.getSalesOrderIndex(), salesOrderDetail.getSerialNumber()}, salesOrderDetail);
+                new Object[]{salesOrderDetail.getSalesOrderIndex(), salesOrderDetail.getSerialNumber(), salesOrderDetail.getCompanyId()},
+                salesOrderDetail);
     }
 
 
@@ -925,7 +1452,8 @@ public class SalesOrderDetailPersistenceImpl extends BasePersistenceImpl<SalesOr
 
     protected void cacheUniqueFindersCache(SalesOrderDetailModelImpl salesOrderDetailModelImpl)
     {
-        Object[] args = new Object[]{salesOrderDetailModelImpl.getSalesOrderIndex(), salesOrderDetailModelImpl.getSerialNumber()};
+        Object[] args = new Object[]{salesOrderDetailModelImpl.getSalesOrderIndex(), salesOrderDetailModelImpl.getSerialNumber(),
+                salesOrderDetailModelImpl.getCompanyId()};
         dummyFinderCache.putResult(_finderPathCountBySalesOrderIndexAndSerialNumber, args, Long.valueOf(1));
         dummyFinderCache.putResult(_finderPathFetchBySalesOrderIndexAndSerialNumber, args, salesOrderDetailModelImpl);
     }
@@ -944,6 +1472,7 @@ public class SalesOrderDetailPersistenceImpl extends BasePersistenceImpl<SalesOr
         SalesOrderDetail salesOrderDetail = new SalesOrderDetailImpl();
         salesOrderDetail.setNew(true);
         salesOrderDetail.setPrimaryKey(salesOrderDetailIndex);
+        salesOrderDetail.setCompanyId(CompanyThreadLocal.getCompanyId());
         return salesOrderDetail;
     }
 
@@ -1385,18 +1914,27 @@ public class SalesOrderDetailPersistenceImpl extends BasePersistenceImpl<SalesOr
         _finderPathWithoutPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0], new String[0],
                 true);
         _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
-        _finderPathWithPaginationFindBySalesOrderIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findBySalesOrderIndex",
-                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"SalesOrderIndex"}, true);
+        _finderPathWithPaginationFindBySalesOrderIndex = new FinderPath(
+                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findBySalesOrderIndex", new String[]{Long.class.getName(), Long.class.getName(),
+                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"SalesOrderIndex", "companyId"}, true);
         _finderPathWithoutPaginationFindBySalesOrderIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findBySalesOrderIndex",
-                new String[]{Long.class.getName()}, new String[]{"SalesOrderIndex"}, true);
+                new String[]{Long.class.getName(), Long.class.getName()}, new String[]{"SalesOrderIndex", "companyId"}, true);
         _finderPathCountBySalesOrderIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countBySalesOrderIndex",
-                new String[]{Long.class.getName()}, new String[]{"SalesOrderIndex"}, false);
+                new String[]{Long.class.getName(), Long.class.getName()}, new String[]{"SalesOrderIndex", "companyId"}, false);
         _finderPathFetchBySalesOrderIndexAndSerialNumber = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchBySalesOrderIndexAndSerialNumber",
-                new String[]{Long.class.getName(), String.class.getName()}, new String[]{"SalesOrderIndex", "SerialNumber"}, true);
+                new String[]{Long.class.getName(), String.class.getName(), Long.class.getName()},
+                new String[]{"SalesOrderIndex", "SerialNumber", "companyId"}, true);
         _finderPathCountBySalesOrderIndexAndSerialNumber = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
-                "countBySalesOrderIndexAndSerialNumber", new String[]{Long.class.getName(), String.class.getName()},
-                new String[]{"SalesOrderIndex", "SerialNumber"}, false);
+                "countBySalesOrderIndexAndSerialNumber", new String[]{Long.class.getName(), String.class.getName(), Long.class.getName()},
+                new String[]{"SalesOrderIndex", "SerialNumber", "companyId"}, false);
+        _finderPathWithPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"companyId"}, true);
+        _finderPathWithoutPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, true);
+        _finderPathCountByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, false);
     }
 
 

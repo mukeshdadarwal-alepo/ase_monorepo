@@ -138,72 +138,281 @@ public class AirtimeTransactionUtil
 
 
     /**
-     * Returns the airtime transaction where afiliateIndex = &#63; or throws a
-     * <code>NoSuchAirtimeTransactionException</code> if it could not be found.
+     * Returns the airtime transaction where afiliateIndex = &#63; and companyId = &#63;
+     * or throws a <code>NoSuchAirtimeTransactionException</code> if it could not be
+     * found.
      *
      * @param afiliateIndex the afiliate index
+     * @param companyId the company ID
      * @return the matching airtime transaction
      * @throws NoSuchAirtimeTransactionException if a matching airtime transaction could
      *             not be found
      */
-    public static AirtimeTransaction findByafiliateIndex(long afiliateIndex)
+    public static AirtimeTransaction findByafiliateIndex(long afiliateIndex, long companyId)
             throws com.alepo.se.crm.inventory.exception.NoSuchAirtimeTransactionException
     {
-        return getPersistence().findByafiliateIndex(afiliateIndex);
+        return getPersistence().findByafiliateIndex(afiliateIndex, companyId);
     }
 
 
     /**
-     * Returns the airtime transaction where afiliateIndex = &#63; or returns
-     * <code>null</code> if it could not be found. Uses the finder cache.
+     * Returns the airtime transaction where afiliateIndex = &#63; and companyId = &#63;
+     * or returns <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param afiliateIndex the afiliate index
+     * @param companyId the company ID
      * @return the matching airtime transaction, or <code>null</code> if a matching
      *         airtime transaction could not be found
      */
-    public static AirtimeTransaction fetchByafiliateIndex(long afiliateIndex)
+    public static AirtimeTransaction fetchByafiliateIndex(long afiliateIndex, long companyId)
     {
-        return getPersistence().fetchByafiliateIndex(afiliateIndex);
+        return getPersistence().fetchByafiliateIndex(afiliateIndex, companyId);
     }
 
 
     /**
-     * Returns the airtime transaction where afiliateIndex = &#63; or returns
-     * <code>null</code> if it could not be found, optionally using the finder cache.
+     * Returns the airtime transaction where afiliateIndex = &#63; and companyId = &#63;
+     * or returns <code>null</code> if it could not be found, optionally using the finder
+     * cache.
      *
      * @param afiliateIndex the afiliate index
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching airtime transaction, or <code>null</code> if a matching
      *         airtime transaction could not be found
      */
-    public static AirtimeTransaction fetchByafiliateIndex(long afiliateIndex, boolean useFinderCache)
+    public static AirtimeTransaction fetchByafiliateIndex(long afiliateIndex, long companyId, boolean useFinderCache)
     {
-        return getPersistence().fetchByafiliateIndex(afiliateIndex, useFinderCache);
+        return getPersistence().fetchByafiliateIndex(afiliateIndex, companyId, useFinderCache);
     }
 
 
     /**
-     * Removes the airtime transaction where afiliateIndex = &#63; from the database.
+     * Removes the airtime transaction where afiliateIndex = &#63; and companyId = &#63;
+     * from the database.
      *
      * @param afiliateIndex the afiliate index
+     * @param companyId the company ID
      * @return the airtime transaction that was removed
      */
-    public static AirtimeTransaction removeByafiliateIndex(long afiliateIndex)
+    public static AirtimeTransaction removeByafiliateIndex(long afiliateIndex, long companyId)
             throws com.alepo.se.crm.inventory.exception.NoSuchAirtimeTransactionException
     {
-        return getPersistence().removeByafiliateIndex(afiliateIndex);
+        return getPersistence().removeByafiliateIndex(afiliateIndex, companyId);
     }
 
 
     /**
-     * Returns the number of airtime transactions where afiliateIndex = &#63;.
+     * Returns the number of airtime transactions where afiliateIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param afiliateIndex the afiliate index
+     * @param companyId the company ID
      * @return the number of matching airtime transactions
      */
-    public static int countByafiliateIndex(long afiliateIndex)
+    public static int countByafiliateIndex(long afiliateIndex, long companyId)
     {
-        return getPersistence().countByafiliateIndex(afiliateIndex);
+        return getPersistence().countByafiliateIndex(afiliateIndex, companyId);
+    }
+
+
+    /**
+     * Returns all the airtime transactions where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching airtime transactions
+     */
+    public static List<AirtimeTransaction> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the airtime transactions where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>AirtimeTransactionModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of airtime transactions
+     * @param end the upper bound of the range of airtime transactions (not inclusive)
+     * @return the range of matching airtime transactions
+     */
+    public static List<AirtimeTransaction> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the airtime transactions where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>AirtimeTransactionModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of airtime transactions
+     * @param end the upper bound of the range of airtime transactions (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching airtime transactions
+     */
+    public static List<AirtimeTransaction> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<AirtimeTransaction> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the airtime transactions where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>AirtimeTransactionModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of airtime transactions
+     * @param end the upper bound of the range of airtime transactions (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching airtime transactions
+     */
+    public static List<AirtimeTransaction> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<AirtimeTransaction> orderByComparator, boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first airtime transaction in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching airtime transaction
+     * @throws NoSuchAirtimeTransactionException if a matching airtime transaction could
+     *             not be found
+     */
+    public static AirtimeTransaction findByCompanyId_First(long companyId, OrderByComparator<AirtimeTransaction> orderByComparator)
+            throws com.alepo.se.crm.inventory.exception.NoSuchAirtimeTransactionException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first airtime transaction in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching airtime transaction, or <code>null</code> if a matching
+     *         airtime transaction could not be found
+     */
+    public static AirtimeTransaction fetchByCompanyId_First(long companyId, OrderByComparator<AirtimeTransaction> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last airtime transaction in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching airtime transaction
+     * @throws NoSuchAirtimeTransactionException if a matching airtime transaction could
+     *             not be found
+     */
+    public static AirtimeTransaction findByCompanyId_Last(long companyId, OrderByComparator<AirtimeTransaction> orderByComparator)
+            throws com.alepo.se.crm.inventory.exception.NoSuchAirtimeTransactionException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last airtime transaction in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching airtime transaction, or <code>null</code> if a matching
+     *         airtime transaction could not be found
+     */
+    public static AirtimeTransaction fetchByCompanyId_Last(long companyId, OrderByComparator<AirtimeTransaction> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the airtime transactions before and after the current airtime transaction
+     * in the ordered set where companyId = &#63;.
+     *
+     * @param airtimeTransactionIndex the primary key of the current airtime transaction
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next airtime transaction
+     * @throws NoSuchAirtimeTransactionException if a airtime transaction with the primary
+     *             key could not be found
+     */
+    public static AirtimeTransaction[] findByCompanyId_PrevAndNext(long airtimeTransactionIndex, long companyId,
+            OrderByComparator<AirtimeTransaction> orderByComparator) throws com.alepo.se.crm.inventory.exception.NoSuchAirtimeTransactionException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(airtimeTransactionIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the airtime transactions where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of airtime transactions where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching airtime transactions
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
     }
 
 
