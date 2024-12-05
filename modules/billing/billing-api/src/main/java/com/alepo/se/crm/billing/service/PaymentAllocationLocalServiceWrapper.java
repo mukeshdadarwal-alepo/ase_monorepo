@@ -419,12 +419,14 @@ public class PaymentAllocationLocalServiceWrapper implements PaymentAllocationLo
     {
         return _paymentAllocationLocalService;
     }
-    
+
+
     @Override
     public List<PaymentAllocation> getAllocatedPaymentsDetails(long paymentNumber)
     {
         return _paymentAllocationLocalService.getAllocatedPaymentsDetails(paymentNumber);
     }
+
 
     @Override
     public void setWrappedService(PaymentAllocationLocalService paymentAllocationLocalService)

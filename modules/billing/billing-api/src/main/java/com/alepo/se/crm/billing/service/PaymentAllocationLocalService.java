@@ -348,9 +348,7 @@ public interface PaymentAllocationLocalService extends BaseLocalService, Persist
     @Indexable(type = IndexableType.REINDEX)
     public PaymentAllocation updatePaymentAllocation(PaymentAllocation paymentAllocation);
 
+
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     List<PaymentAllocation> getAllocatedPaymentsDetails(long paymentNumber);
-    
-    
-    
 }

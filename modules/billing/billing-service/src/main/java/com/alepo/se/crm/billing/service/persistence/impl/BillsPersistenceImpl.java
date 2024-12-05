@@ -92,6 +92,7 @@ public class BillsPersistenceImpl extends BasePersistenceImpl<Bills> implements 
     private FinderPath _finderPathFetchByBills;
     private FinderPath _finderPathCountByBills;
 
+
     /**
      * Returns the bills where billIndex = &#63; and userIndex = &#63; or throws a
      * <code>NoSuchBillsException</code> if it could not be found.
@@ -297,6 +298,7 @@ public class BillsPersistenceImpl extends BasePersistenceImpl<Bills> implements 
     private FinderPath _finderPathWithPaginationFindByBillsBySubscriberIndex;
     private FinderPath _finderPathWithoutPaginationFindByBillsBySubscriberIndex;
     private FinderPath _finderPathCountByBillsBySubscriberIndex;
+
 
     /**
      * Returns all the billses where userIndex = &#63;.
@@ -773,6 +775,7 @@ public class BillsPersistenceImpl extends BasePersistenceImpl<Bills> implements 
     private static final String _FINDER_COLUMN_BILLSBYSUBSCRIBERINDEX_USERINDEX_2 = "bills.userIndex = ?";
     private FinderPath _finderPathWithPaginationFindByUnPaidAmount;
     private FinderPath _finderPathWithPaginationCountByUnPaidAmount;
+
 
     /**
      * Returns all the billses where userIndex = &#63; and unpaidAmount &gt; &#63; and
@@ -1293,6 +1296,7 @@ public class BillsPersistenceImpl extends BasePersistenceImpl<Bills> implements 
     private static final String _FINDER_COLUMN_UNPAIDAMOUNT_USERINDEX_2 = "bills.userIndex = ? AND ";
     private static final String _FINDER_COLUMN_UNPAIDAMOUNT_UNPAIDAMOUNT_2 = "bills.unpaidAmount > ? AND ";
     private static final String _FINDER_COLUMN_UNPAIDAMOUNT_STATUS_2 = "bills.status = ?";
+
 
     public BillsPersistenceImpl()
     {

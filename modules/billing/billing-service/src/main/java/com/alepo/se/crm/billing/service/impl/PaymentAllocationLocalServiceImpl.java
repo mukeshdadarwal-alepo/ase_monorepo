@@ -1,4 +1,3 @@
-
 package com.alepo.se.crm.billing.service.impl;
 
 import com.alepo.se.administrator.conf.ConfUtil;
@@ -29,37 +28,39 @@ import java.util.Map;
 import org.osgi.service.component.annotations.Component;
 
 
-
 /**
-* Implements the local service for payment allocation.
-* This class provides functionality to manage the allocation of payments and is an extension of the base implementation.
-*
-* @AIGeneratedComment.
-*
-* @author jitendra.jaware
-*/
+ * Implements the local service for payment allocation. This class provides functionality
+ * to manage the allocation of payments and is an extension of the base implementation.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
 @Component(property = "model.class.name=com.alepo.se.crm.billing.model.PaymentAllocation", service = AopService.class)
 public class PaymentAllocationLocalServiceImpl extends PaymentAllocationLocalServiceBaseImpl
 {
 
     private static Log logger = LogFactoryUtil.getLog(PaymentAllocationLocalServiceImpl.class);
-/**
-* The decimal format for currency values, initialized based on a predefined format from constantsMap.
-*
-* @AIGeneratedComment.
-*/
+    /**
+     * The decimal format for currency values, initialized based on a predefined format
+     * from constantsMap.
+     *
+     * @AIGeneratedComment.
+     */
     protected Map<String, String> constantsMap = ConfUtil.getInstance().getKeyValues("[Constants]", "rbs.conf");
     protected DecimalFormat decimalFormat = new DecimalFormat(constantsMap.get("currencyFormat"));
 
-/**
-* Retrieves the total amount of advance payment made by the subscriber identified by the subscriber index.
-*
-* @param subscriberIndex The unique index of the subscriber for whom the advance payment is to be retrieved.
-* @return The total amount of advance payment for the specified subscriber.
-*
-* @AIGeneratedComment.
-*/
 
+    /**
+     * Retrieves the total amount of advance payment made by the subscriber identified by
+     * the subscriber index.
+     *
+     * @param subscriberIndex The unique index of the subscriber for whom the advance
+     *            payment is to be retrieved.
+     * @return The total amount of advance payment for the specified subscriber.
+     *
+     * @AIGeneratedComment.
+     */
     public double getAdvancePayment(Long subscriberIndex)
     {
         List<Object> allocatedPaymentObjects = getAllocatedPayments(subscriberIndex);
@@ -74,15 +75,16 @@ public class PaymentAllocationLocalServiceImpl extends PaymentAllocationLocalSer
             return 0;
     }
 
-/**
-* Calculates the total sum of allocated amounts from a list of payment objects.
-*
-* @param allocatedPaymentObjects The list of payment objects to calculate the sum for.
-* @return The total sum of allocated amounts from the given list of payment objects.
-*
-* @AIGeneratedComment.
-*/
 
+    /**
+     * Calculates the total sum of allocated amounts from a list of payment objects.
+     *
+     * @param allocatedPaymentObjects The list of payment objects to calculate the sum
+     *            for.
+     * @return The total sum of allocated amounts from the given list of payment objects.
+     *
+     * @AIGeneratedComment.
+     */
     private double getSumOfAllocatedAmount(List<Object> allocatedPaymentObjects)
     {
         logger.debug("Sum Of available advance amount : " + allocatedPaymentObjects.get(0));
@@ -95,17 +97,18 @@ public class PaymentAllocationLocalServiceImpl extends PaymentAllocationLocalSer
             return 0;
     }
 
-/**
-* Retrieves a list of payments that have been allocated to a subscriber. This method
-* is used to track the payments and their allocation status for a particular subscriber
-* based on their unique index.
-*
-* @param subscriberIndex The index of the subscriber for whom to retrieve allocated payments.
-* @return A list of allocated payment objects.
-*
-* @AIGeneratedComment.
-*/
 
+    /**
+     * Retrieves a list of payments that have been allocated to a subscriber. This method
+     * is used to track the payments and their allocation status for a particular
+     * subscriber based on their unique index.
+     *
+     * @param subscriberIndex The index of the subscriber for whom to retrieve allocated
+     *            payments.
+     * @return A list of allocated payment objects.
+     *
+     * @AIGeneratedComment.
+     */
     private List<Object> getAllocatedPayments(long subscriberIndex)
     {
         List<Object> objectList = null;
@@ -127,20 +130,19 @@ public class PaymentAllocationLocalServiceImpl extends PaymentAllocationLocalSer
     }
 
 
-/**
-* Allocates a specified amount to an aging payment. This method is used to manage
-* the allocation of funds to bills that are past due, which is part of the accounts
-* receivable aging process.
-*
-* @param payment The payment to which the allocation is being made.
-* @param bill The bill that is receiving the payment allocation.
-* @param amountToAllocate The amount of money to allocate to the bill.
-* @return The PaymentAllocation instance representing the allocation.
-* @throws SystemException If an error occurs during the allocation process.
-*
-* @AIGeneratedComment.
-*/
-    
+    /**
+     * Allocates a specified amount to an aging payment. This method is used to manage the
+     * allocation of funds to bills that are past due, which is part of the accounts
+     * receivable aging process.
+     *
+     * @param payment The payment to which the allocation is being made.
+     * @param bill The bill that is receiving the payment allocation.
+     * @param amountToAllocate The amount of money to allocate to the bill.
+     * @return The PaymentAllocation instance representing the allocation.
+     * @throws SystemException If an error occurs during the allocation process.
+     *
+     * @AIGeneratedComment.
+     */
     public PaymentAllocation addAgingPaymentAllocation(Payments payment, Bills bill, double amountToAllocate) throws SystemException
     {
         long pKeyST = CounterLocalServiceUtil.increment(PaymentAllocation.class.getName());
@@ -155,19 +157,20 @@ public class PaymentAllocationLocalServiceImpl extends PaymentAllocationLocalSer
         return PaymentAllocationLocalServiceUtil.addPaymentAllocation(paymentAllocation);
     }
 
-/**
-* Processes payment allocations based on the number of rentals, using the provided
-* payment data and a JSON object. This method ensures that each rental is
-* associated with a corresponding payment allocation.
-*
-* @param payment The payment for which allocations are to be added.
-* @param noOfRentals The number of rentals to consider for payment allocation.
-* @param json The JSON object containing additional data required for allocation.
-* @return A list of PaymentAllocation instances created for the given number of rentals.
-*
-* @AIGeneratedComment.
-*/
 
+    /**
+     * Processes payment allocations based on the number of rentals, using the provided
+     * payment data and a JSON object. This method ensures that each rental is associated
+     * with a corresponding payment allocation.
+     *
+     * @param payment The payment for which allocations are to be added.
+     * @param noOfRentals The number of rentals to consider for payment allocation.
+     * @param json The JSON object containing additional data required for allocation.
+     * @return A list of PaymentAllocation instances created for the given number of
+     *         rentals.
+     *
+     * @AIGeneratedComment.
+     */
     public List<PaymentAllocation> addPaymentAllocationByNoOfRentals(Payments payment, int noOfRentals, JSONObject json)
             throws SystemException, NumberFormatException, PortalException
     {
@@ -234,40 +237,40 @@ public class PaymentAllocationLocalServiceImpl extends PaymentAllocationLocalSer
         return listOfPayments;
     }
 
-/**
-* Retrieves the actual amount from a string representation, typically involving
-* parsing the string to extract the numeric value. This method is used to handle
-* string inputs that represent monetary values.
-*
-* @param string The string that contains the amount to be parsed.
-* @return The actual amount as a double.
-*
-* @AIGeneratedComment.
-*/
 
+    /**
+     * Retrieves the actual amount from a string representation, typically involving
+     * parsing the string to extract the numeric value. This method is used to handle
+     * string inputs that represent monetary values.
+     *
+     * @param string The string that contains the amount to be parsed.
+     * @return The actual amount as a double.
+     *
+     * @AIGeneratedComment.
+     */
     private double getActualAmount(String string)
     {
         return Double.parseDouble(string.split(StringPool.SPACE)[1]);
     }
 
 
-/**
-* Creates an advance payment allocation for a user, including details such as invoice
-* amount, discount, and tax. This method is used when a payment is made in advance and
-* needs to be allocated with applicable discounts and taxes.
-*
-* @param userIndex The index of the user for whom the payment allocation is created.
-* @param paymentNumber The payment number associated with the advance payment.
-* @param discountPolicyIndex The index of the discount policy applied to the payment.
-* @param advanceInvoiceAmount The amount of the advance invoice.
-* @param advanceDiscountAmount The discount amount applied to the advance payment.
-* @param advanceTaxAmount The tax amount applied to the advance payment.
-* @return The newly created PaymentAllocation instance.
-* @throws SystemException If an error occurs during the creation of the payment allocation.
-*
-* @AIGeneratedComment.
-*/
-    
+    /**
+     * Creates an advance payment allocation for a user, including details such as invoice
+     * amount, discount, and tax. This method is used when a payment is made in advance
+     * and needs to be allocated with applicable discounts and taxes.
+     *
+     * @param userIndex The index of the user for whom the payment allocation is created.
+     * @param paymentNumber The payment number associated with the advance payment.
+     * @param discountPolicyIndex The index of the discount policy applied to the payment.
+     * @param advanceInvoiceAmount The amount of the advance invoice.
+     * @param advanceDiscountAmount The discount amount applied to the advance payment.
+     * @param advanceTaxAmount The tax amount applied to the advance payment.
+     * @return The newly created PaymentAllocation instance.
+     * @throws SystemException If an error occurs during the creation of the payment
+     *             allocation.
+     *
+     * @AIGeneratedComment.
+     */
     private PaymentAllocation addAdvancePaymentAllocation(long userIndex, long paymentNumber, long discountPolicyIndex, double advanceInvoiceAmount,
             double advanceDiscountAmount, double advanceTaxAmount) throws SystemException
     {
@@ -285,18 +288,18 @@ public class PaymentAllocationLocalServiceImpl extends PaymentAllocationLocalSer
         return PaymentAllocationLocalServiceUtil.addPaymentAllocation(paymentAllocation);
     }
 
-/**
-* Calculates the total payable amount for prorated rentals using the number of rentals
-* and data from a JSON object. This method is used to adjust the rental charges
-* when the rental period does not align with the full billing cycle.
-*
-* @param noOfRentals The number of rental instances to be prorated.
-* @param json The JSON object with necessary data for the calculation.
-* @return The total prorated rental payable amount.
-*
-* @AIGeneratedComment.
-*/
 
+    /**
+     * Calculates the total payable amount for prorated rentals using the number of
+     * rentals and data from a JSON object. This method is used to adjust the rental
+     * charges when the rental period does not align with the full billing cycle.
+     *
+     * @param noOfRentals The number of rental instances to be prorated.
+     * @param json The JSON object with necessary data for the calculation.
+     * @return The total prorated rental payable amount.
+     *
+     * @AIGeneratedComment.
+     */
     private double getProrateRentalPayableAmount(int noOfRentals, JSONObject json)
     {
         double proratePayableAmount = 0;
@@ -309,18 +312,18 @@ public class PaymentAllocationLocalServiceImpl extends PaymentAllocationLocalSer
         return proratePayableAmount;
     }
 
-/**
-* Determines the total payable amount for non-prorated rentals based on the number of
-* rentals and the information provided in a JSON object. This method is typically used
-* when calculating the full rental charges that are not subject to proration.
-*
-* @param noOfRentals The number of rental instances to consider for the calculation.
-* @param json The JSON object containing relevant data for the calculation.
-* @return The total non-prorated rental payable amount.
-*
-* @AIGeneratedComment.
-*/
 
+    /**
+     * Determines the total payable amount for non-prorated rentals based on the number of
+     * rentals and the information provided in a JSON object. This method is typically
+     * used when calculating the full rental charges that are not subject to proration.
+     *
+     * @param noOfRentals The number of rental instances to consider for the calculation.
+     * @param json The JSON object containing relevant data for the calculation.
+     * @return The total non-prorated rental payable amount.
+     *
+     * @AIGeneratedComment.
+     */
     private double getNonProrateRentalPayableAmount(int noOfRentals, JSONObject json)
     {
         double monthlyPayableAmountAmount = 0d;
@@ -333,19 +336,19 @@ public class PaymentAllocationLocalServiceImpl extends PaymentAllocationLocalSer
         return monthlyPayableAmountAmount;
     }
 
-/**
-* Computes the prorated rental amount based on the number of rentals, extracting the
-* necessary data from a JSON object using a specified key. This method is used when
-* rentals are not for a full billing cycle and need to be adjusted accordingly.
-*
-* @param noOfRentals The number of rental instances to calculate for.
-* @param json The JSON object that contains rental data.
-* @param key The key used to retrieve the specific value from the JSON object.
-* @return The prorated rental amount.
-*
-* @AIGeneratedComment.
-*/
 
+    /**
+     * Computes the prorated rental amount based on the number of rentals, extracting the
+     * necessary data from a JSON object using a specified key. This method is used when
+     * rentals are not for a full billing cycle and need to be adjusted accordingly.
+     *
+     * @param noOfRentals The number of rental instances to calculate for.
+     * @param json The JSON object that contains rental data.
+     * @param key The key used to retrieve the specific value from the JSON object.
+     * @return The prorated rental amount.
+     *
+     * @AIGeneratedComment.
+     */
     private double getProrateRentalAmount(int noOfRentals, JSONObject json, String key)
     {
         double proratePayableAmount = 0;
@@ -358,19 +361,19 @@ public class PaymentAllocationLocalServiceImpl extends PaymentAllocationLocalSer
         return proratePayableAmount;
     }
 
-/**
-* Calculates the non-prorated rental amount based on the number of rentals and the data
-* provided in the JSON object. It uses a specific key to extract the relevant value from
-* the JSON object.
-*
-* @param noOfRentals The number of rental instances to consider.
-* @param json The JSON object containing rental data.
-* @param key The key to identify the value within the JSON object.
-* @return The calculated non-prorated rental amount.
-*
-* @AIGeneratedComment.
-*/
 
+    /**
+     * Calculates the non-prorated rental amount based on the number of rentals and the
+     * data provided in the JSON object. It uses a specific key to extract the relevant
+     * value from the JSON object.
+     *
+     * @param noOfRentals The number of rental instances to consider.
+     * @param json The JSON object containing rental data.
+     * @param key The key to identify the value within the JSON object.
+     * @return The calculated non-prorated rental amount.
+     *
+     * @AIGeneratedComment.
+     */
     private double getNonProrateRentalAmount(int noOfRentals, JSONObject json, String key)
     {
         double monthlyPayableAmountAmount = 0d;
@@ -384,20 +387,20 @@ public class PaymentAllocationLocalServiceImpl extends PaymentAllocationLocalSer
     }
 
 
-/**
-* Adds a debited payment allocation for a user. This method creates a PaymentAllocation
-* instance and associates it with the user's payment, specifying the amount allocated
-* and the index of the debit payment.
-*
-* @param userIndex The index of the user.
-* @param paymentNumber The payment number to which the allocation should be added.
-* @param allocatedAmount The amount that is being allocated to the payment.
-* @param debitPaymentIndex The index of the debit payment associated with the allocation.
-* @return The newly created PaymentAllocation instance.
-*
-* @AIGeneratedComment.
-*/
-    
+    /**
+     * Adds a debited payment allocation for a user. This method creates a
+     * PaymentAllocation instance and associates it with the user's payment, specifying
+     * the amount allocated and the index of the debit payment.
+     *
+     * @param userIndex The index of the user.
+     * @param paymentNumber The payment number to which the allocation should be added.
+     * @param allocatedAmount The amount that is being allocated to the payment.
+     * @param debitPaymentIndex The index of the debit payment associated with the
+     *            allocation.
+     * @return The newly created PaymentAllocation instance.
+     *
+     * @AIGeneratedComment.
+     */
     public PaymentAllocation addForDebitedPaymentAllocation(long userIndex, long paymentNumber, double allocatedAmount, long debitPaymentIndex)
             throws SystemException
     {
@@ -413,8 +416,10 @@ public class PaymentAllocationLocalServiceImpl extends PaymentAllocationLocalSer
         logger.trace("paymentAllocation" + paymentAllocation);
         return PaymentAllocationLocalServiceUtil.addPaymentAllocation(paymentAllocation);
     }
-    
-    public List<PaymentAllocation> getAllocatedPaymentsDetails(long paymentNumber) {
+
+
+    public List<PaymentAllocation> getAllocatedPaymentsDetails(long paymentNumber)
+    {
         return this.paymentAllocationPersistence.findByAllocatedPaymentDetails(paymentNumber);
     }
 }
