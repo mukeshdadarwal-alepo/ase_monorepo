@@ -42,16 +42,19 @@ public interface TicketHierarchyPersistence extends BasePersistence<TicketHierar
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
     /**
-     * Returns all the ticket hierarchies where parentTicketIndex = &#63;.
+     * Returns all the ticket hierarchies where parentTicketIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param parentTicketIndex the parent ticket index
+     * @param companyId the company ID
      * @return the matching ticket hierarchies
      */
-    public java.util.List<TicketHierarchy> findByParentTicketIndex(long parentTicketIndex);
+    public java.util.List<TicketHierarchy> findByParentTicketIndex(long parentTicketIndex, long companyId);
 
 
     /**
-     * Returns a range of all the ticket hierarchies where parentTicketIndex = &#63;.
+     * Returns a range of all the ticket hierarchies where parentTicketIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -65,16 +68,17 @@ public interface TicketHierarchyPersistence extends BasePersistence<TicketHierar
      * </p>
      *
      * @param parentTicketIndex the parent ticket index
+     * @param companyId the company ID
      * @param start the lower bound of the range of ticket hierarchies
      * @param end the upper bound of the range of ticket hierarchies (not inclusive)
      * @return the range of matching ticket hierarchies
      */
-    public java.util.List<TicketHierarchy> findByParentTicketIndex(long parentTicketIndex, int start, int end);
+    public java.util.List<TicketHierarchy> findByParentTicketIndex(long parentTicketIndex, long companyId, int start, int end);
 
 
     /**
      * Returns an ordered range of all the ticket hierarchies where parentTicketIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -88,19 +92,20 @@ public interface TicketHierarchyPersistence extends BasePersistence<TicketHierar
      * </p>
      *
      * @param parentTicketIndex the parent ticket index
+     * @param companyId the company ID
      * @param start the lower bound of the range of ticket hierarchies
      * @param end the upper bound of the range of ticket hierarchies (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching ticket hierarchies
      */
-    public java.util.List<TicketHierarchy> findByParentTicketIndex(long parentTicketIndex, int start, int end,
+    public java.util.List<TicketHierarchy> findByParentTicketIndex(long parentTicketIndex, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<TicketHierarchy> orderByComparator);
 
 
     /**
      * Returns an ordered range of all the ticket hierarchies where parentTicketIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -114,6 +119,7 @@ public interface TicketHierarchyPersistence extends BasePersistence<TicketHierar
      * </p>
      *
      * @param parentTicketIndex the parent ticket index
+     * @param companyId the company ID
      * @param start the lower bound of the range of ticket hierarchies
      * @param end the upper bound of the range of ticket hierarchies (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -121,113 +127,124 @@ public interface TicketHierarchyPersistence extends BasePersistence<TicketHierar
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching ticket hierarchies
      */
-    public java.util.List<TicketHierarchy> findByParentTicketIndex(long parentTicketIndex, int start, int end,
+    public java.util.List<TicketHierarchy> findByParentTicketIndex(long parentTicketIndex, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<TicketHierarchy> orderByComparator, boolean useFinderCache);
 
 
     /**
      * Returns the first ticket hierarchy in the ordered set where parentTicketIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param parentTicketIndex the parent ticket index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching ticket hierarchy
      * @throws NoSuchTicketHierarchyException if a matching ticket hierarchy could not be
      *             found
      */
-    public TicketHierarchy findByParentTicketIndex_First(long parentTicketIndex,
+    public TicketHierarchy findByParentTicketIndex_First(long parentTicketIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<TicketHierarchy> orderByComparator) throws NoSuchTicketHierarchyException;
 
 
     /**
      * Returns the first ticket hierarchy in the ordered set where parentTicketIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param parentTicketIndex the parent ticket index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching ticket hierarchy, or <code>null</code> if a matching
      *         ticket hierarchy could not be found
      */
-    public TicketHierarchy fetchByParentTicketIndex_First(long parentTicketIndex,
+    public TicketHierarchy fetchByParentTicketIndex_First(long parentTicketIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<TicketHierarchy> orderByComparator);
 
 
     /**
      * Returns the last ticket hierarchy in the ordered set where parentTicketIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param parentTicketIndex the parent ticket index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching ticket hierarchy
      * @throws NoSuchTicketHierarchyException if a matching ticket hierarchy could not be
      *             found
      */
-    public TicketHierarchy findByParentTicketIndex_Last(long parentTicketIndex,
+    public TicketHierarchy findByParentTicketIndex_Last(long parentTicketIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<TicketHierarchy> orderByComparator) throws NoSuchTicketHierarchyException;
 
 
     /**
      * Returns the last ticket hierarchy in the ordered set where parentTicketIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param parentTicketIndex the parent ticket index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching ticket hierarchy, or <code>null</code> if a matching
      *         ticket hierarchy could not be found
      */
-    public TicketHierarchy fetchByParentTicketIndex_Last(long parentTicketIndex,
+    public TicketHierarchy fetchByParentTicketIndex_Last(long parentTicketIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<TicketHierarchy> orderByComparator);
 
 
     /**
      * Returns the ticket hierarchies before and after the current ticket hierarchy in the
-     * ordered set where parentTicketIndex = &#63;.
+     * ordered set where parentTicketIndex = &#63; and companyId = &#63;.
      *
      * @param ticketIndex the primary key of the current ticket hierarchy
      * @param parentTicketIndex the parent ticket index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next ticket hierarchy
      * @throws NoSuchTicketHierarchyException if a ticket hierarchy with the primary key
      *             could not be found
      */
-    public TicketHierarchy[] findByParentTicketIndex_PrevAndNext(long ticketIndex, long parentTicketIndex,
+    public TicketHierarchy[] findByParentTicketIndex_PrevAndNext(long ticketIndex, long parentTicketIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<TicketHierarchy> orderByComparator) throws NoSuchTicketHierarchyException;
 
 
     /**
-     * Removes all the ticket hierarchies where parentTicketIndex = &#63; from the
-     * database.
+     * Removes all the ticket hierarchies where parentTicketIndex = &#63; and companyId =
+     * &#63; from the database.
      *
      * @param parentTicketIndex the parent ticket index
+     * @param companyId the company ID
      */
-    public void removeByParentTicketIndex(long parentTicketIndex);
+    public void removeByParentTicketIndex(long parentTicketIndex, long companyId);
 
 
     /**
-     * Returns the number of ticket hierarchies where parentTicketIndex = &#63;.
+     * Returns the number of ticket hierarchies where parentTicketIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param parentTicketIndex the parent ticket index
+     * @param companyId the company ID
      * @return the number of matching ticket hierarchies
      */
-    public int countByParentTicketIndex(long parentTicketIndex);
+    public int countByParentTicketIndex(long parentTicketIndex, long companyId);
 
 
     /**
-     * Returns all the ticket hierarchies where rootTicketIndex = &#63;.
+     * Returns all the ticket hierarchies where rootTicketIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param rootTicketIndex the root ticket index
+     * @param companyId the company ID
      * @return the matching ticket hierarchies
      */
-    public java.util.List<TicketHierarchy> findByRootTicketIndex(long rootTicketIndex);
+    public java.util.List<TicketHierarchy> findByRootTicketIndex(long rootTicketIndex, long companyId);
 
 
     /**
-     * Returns a range of all the ticket hierarchies where rootTicketIndex = &#63;.
+     * Returns a range of all the ticket hierarchies where rootTicketIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -241,16 +258,17 @@ public interface TicketHierarchyPersistence extends BasePersistence<TicketHierar
      * </p>
      *
      * @param rootTicketIndex the root ticket index
+     * @param companyId the company ID
      * @param start the lower bound of the range of ticket hierarchies
      * @param end the upper bound of the range of ticket hierarchies (not inclusive)
      * @return the range of matching ticket hierarchies
      */
-    public java.util.List<TicketHierarchy> findByRootTicketIndex(long rootTicketIndex, int start, int end);
+    public java.util.List<TicketHierarchy> findByRootTicketIndex(long rootTicketIndex, long companyId, int start, int end);
 
 
     /**
      * Returns an ordered range of all the ticket hierarchies where rootTicketIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -264,19 +282,20 @@ public interface TicketHierarchyPersistence extends BasePersistence<TicketHierar
      * </p>
      *
      * @param rootTicketIndex the root ticket index
+     * @param companyId the company ID
      * @param start the lower bound of the range of ticket hierarchies
      * @param end the upper bound of the range of ticket hierarchies (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching ticket hierarchies
      */
-    public java.util.List<TicketHierarchy> findByRootTicketIndex(long rootTicketIndex, int start, int end,
+    public java.util.List<TicketHierarchy> findByRootTicketIndex(long rootTicketIndex, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<TicketHierarchy> orderByComparator);
 
 
     /**
      * Returns an ordered range of all the ticket hierarchies where rootTicketIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -290,6 +309,7 @@ public interface TicketHierarchyPersistence extends BasePersistence<TicketHierar
      * </p>
      *
      * @param rootTicketIndex the root ticket index
+     * @param companyId the company ID
      * @param start the lower bound of the range of ticket hierarchies
      * @param end the upper bound of the range of ticket hierarchies (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -297,97 +317,276 @@ public interface TicketHierarchyPersistence extends BasePersistence<TicketHierar
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching ticket hierarchies
      */
-    public java.util.List<TicketHierarchy> findByRootTicketIndex(long rootTicketIndex, int start, int end,
+    public java.util.List<TicketHierarchy> findByRootTicketIndex(long rootTicketIndex, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<TicketHierarchy> orderByComparator, boolean useFinderCache);
 
 
     /**
-     * Returns the first ticket hierarchy in the ordered set where rootTicketIndex =
-     * &#63;.
+     * Returns the first ticket hierarchy in the ordered set where rootTicketIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param rootTicketIndex the root ticket index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching ticket hierarchy
      * @throws NoSuchTicketHierarchyException if a matching ticket hierarchy could not be
      *             found
      */
-    public TicketHierarchy findByRootTicketIndex_First(long rootTicketIndex,
+    public TicketHierarchy findByRootTicketIndex_First(long rootTicketIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<TicketHierarchy> orderByComparator) throws NoSuchTicketHierarchyException;
 
 
     /**
-     * Returns the first ticket hierarchy in the ordered set where rootTicketIndex =
-     * &#63;.
+     * Returns the first ticket hierarchy in the ordered set where rootTicketIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param rootTicketIndex the root ticket index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching ticket hierarchy, or <code>null</code> if a matching
      *         ticket hierarchy could not be found
      */
-    public TicketHierarchy fetchByRootTicketIndex_First(long rootTicketIndex,
+    public TicketHierarchy fetchByRootTicketIndex_First(long rootTicketIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<TicketHierarchy> orderByComparator);
 
 
     /**
-     * Returns the last ticket hierarchy in the ordered set where rootTicketIndex = &#63;.
+     * Returns the last ticket hierarchy in the ordered set where rootTicketIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param rootTicketIndex the root ticket index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching ticket hierarchy
      * @throws NoSuchTicketHierarchyException if a matching ticket hierarchy could not be
      *             found
      */
-    public TicketHierarchy findByRootTicketIndex_Last(long rootTicketIndex,
+    public TicketHierarchy findByRootTicketIndex_Last(long rootTicketIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<TicketHierarchy> orderByComparator) throws NoSuchTicketHierarchyException;
 
 
     /**
-     * Returns the last ticket hierarchy in the ordered set where rootTicketIndex = &#63;.
+     * Returns the last ticket hierarchy in the ordered set where rootTicketIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param rootTicketIndex the root ticket index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching ticket hierarchy, or <code>null</code> if a matching
      *         ticket hierarchy could not be found
      */
-    public TicketHierarchy fetchByRootTicketIndex_Last(long rootTicketIndex,
+    public TicketHierarchy fetchByRootTicketIndex_Last(long rootTicketIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<TicketHierarchy> orderByComparator);
 
 
     /**
      * Returns the ticket hierarchies before and after the current ticket hierarchy in the
-     * ordered set where rootTicketIndex = &#63;.
+     * ordered set where rootTicketIndex = &#63; and companyId = &#63;.
      *
      * @param ticketIndex the primary key of the current ticket hierarchy
      * @param rootTicketIndex the root ticket index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next ticket hierarchy
      * @throws NoSuchTicketHierarchyException if a ticket hierarchy with the primary key
      *             could not be found
      */
-    public TicketHierarchy[] findByRootTicketIndex_PrevAndNext(long ticketIndex, long rootTicketIndex,
+    public TicketHierarchy[] findByRootTicketIndex_PrevAndNext(long ticketIndex, long rootTicketIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<TicketHierarchy> orderByComparator) throws NoSuchTicketHierarchyException;
 
 
     /**
-     * Removes all the ticket hierarchies where rootTicketIndex = &#63; from the database.
+     * Removes all the ticket hierarchies where rootTicketIndex = &#63; and companyId =
+     * &#63; from the database.
      *
      * @param rootTicketIndex the root ticket index
+     * @param companyId the company ID
      */
-    public void removeByRootTicketIndex(long rootTicketIndex);
+    public void removeByRootTicketIndex(long rootTicketIndex, long companyId);
 
 
     /**
-     * Returns the number of ticket hierarchies where rootTicketIndex = &#63;.
+     * Returns the number of ticket hierarchies where rootTicketIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param rootTicketIndex the root ticket index
+     * @param companyId the company ID
      * @return the number of matching ticket hierarchies
      */
-    public int countByRootTicketIndex(long rootTicketIndex);
+    public int countByRootTicketIndex(long rootTicketIndex, long companyId);
+
+
+    /**
+     * Returns all the ticket hierarchies where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching ticket hierarchies
+     */
+    public java.util.List<TicketHierarchy> findByCompanyId(long companyId);
+
+
+    /**
+     * Returns a range of all the ticket hierarchies where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>TicketHierarchyModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of ticket hierarchies
+     * @param end the upper bound of the range of ticket hierarchies (not inclusive)
+     * @return the range of matching ticket hierarchies
+     */
+    public java.util.List<TicketHierarchy> findByCompanyId(long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the ticket hierarchies where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>TicketHierarchyModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of ticket hierarchies
+     * @param end the upper bound of the range of ticket hierarchies (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching ticket hierarchies
+     */
+    public java.util.List<TicketHierarchy> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<TicketHierarchy> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the ticket hierarchies where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>TicketHierarchyModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of ticket hierarchies
+     * @param end the upper bound of the range of ticket hierarchies (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching ticket hierarchies
+     */
+    public java.util.List<TicketHierarchy> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<TicketHierarchy> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first ticket hierarchy in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching ticket hierarchy
+     * @throws NoSuchTicketHierarchyException if a matching ticket hierarchy could not be
+     *             found
+     */
+    public TicketHierarchy findByCompanyId_First(long companyId, com.liferay.portal.kernel.util.OrderByComparator<TicketHierarchy> orderByComparator)
+            throws NoSuchTicketHierarchyException;
+
+
+    /**
+     * Returns the first ticket hierarchy in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching ticket hierarchy, or <code>null</code> if a matching
+     *         ticket hierarchy could not be found
+     */
+    public TicketHierarchy fetchByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<TicketHierarchy> orderByComparator);
+
+
+    /**
+     * Returns the last ticket hierarchy in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching ticket hierarchy
+     * @throws NoSuchTicketHierarchyException if a matching ticket hierarchy could not be
+     *             found
+     */
+    public TicketHierarchy findByCompanyId_Last(long companyId, com.liferay.portal.kernel.util.OrderByComparator<TicketHierarchy> orderByComparator)
+            throws NoSuchTicketHierarchyException;
+
+
+    /**
+     * Returns the last ticket hierarchy in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching ticket hierarchy, or <code>null</code> if a matching
+     *         ticket hierarchy could not be found
+     */
+    public TicketHierarchy fetchByCompanyId_Last(long companyId, com.liferay.portal.kernel.util.OrderByComparator<TicketHierarchy> orderByComparator);
+
+
+    /**
+     * Returns the ticket hierarchies before and after the current ticket hierarchy in the
+     * ordered set where companyId = &#63;.
+     *
+     * @param ticketIndex the primary key of the current ticket hierarchy
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next ticket hierarchy
+     * @throws NoSuchTicketHierarchyException if a ticket hierarchy with the primary key
+     *             could not be found
+     */
+    public TicketHierarchy[] findByCompanyId_PrevAndNext(long ticketIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<TicketHierarchy> orderByComparator) throws NoSuchTicketHierarchyException;
+
+
+    /**
+     * Removes all the ticket hierarchies where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public void removeByCompanyId(long companyId);
+
+
+    /**
+     * Returns the number of ticket hierarchies where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching ticket hierarchies
+     */
+    public int countByCompanyId(long companyId);
 
 
     /**

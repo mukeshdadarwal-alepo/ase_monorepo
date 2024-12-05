@@ -44,6 +44,7 @@ public class TroubleTicketsHistoryWrapper extends BaseModelWrapper<TroubleTicket
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("troubleTicketIndex", getTroubleTicketIndex());
         attributes.put("troubleTicketType", getTroubleTicketType());
         attributes.put("historyDate", getHistoryDate());
@@ -101,6 +102,11 @@ public class TroubleTicketsHistoryWrapper extends BaseModelWrapper<TroubleTicket
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long troubleTicketIndex = (Long) attributes.get("troubleTicketIndex");
         if (troubleTicketIndex != null)
         {
@@ -387,6 +393,18 @@ public class TroubleTicketsHistoryWrapper extends BaseModelWrapper<TroubleTicket
     public long getAssignedAffiliateIndex()
     {
         return model.getAssignedAffiliateIndex();
+    }
+
+
+    /**
+     * Returns the company ID of this trouble tickets history.
+     *
+     * @return the company ID of this trouble tickets history
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -1007,6 +1025,18 @@ public class TroubleTicketsHistoryWrapper extends BaseModelWrapper<TroubleTicket
     public void setAssignedAffiliateIndex(long assignedAffiliateIndex)
     {
         model.setAssignedAffiliateIndex(assignedAffiliateIndex);
+    }
+
+
+    /**
+     * Sets the company ID of this trouble tickets history.
+     *
+     * @param companyId the company ID of this trouble tickets history
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

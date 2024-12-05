@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -70,11 +71,13 @@ public class EntityLocksModelImpl extends BaseModelImpl<EntityLocks> implements 
      * locks model instance should use the <code>EntityLocks</code> interface instead.
      */
     public static final String TABLE_NAME = "entitylocks";
-    public static final Object[][] TABLE_COLUMNS = {{"lockIndex", Types.BIGINT}, {"entity", Types.VARCHAR}, {"lockID", Types.BIGINT},
-            {"lockTime", Types.TIMESTAMP}, {"lockedBy", Types.VARCHAR}, {"lockMode", Types.VARCHAR}, {"unlockTime", Types.TIMESTAMP}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"lockIndex", Types.BIGINT}, {"entity", Types.VARCHAR},
+            {"lockID", Types.BIGINT}, {"lockTime", Types.TIMESTAMP}, {"lockedBy", Types.VARCHAR}, {"lockMode", Types.VARCHAR},
+            {"unlockTime", Types.TIMESTAMP}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("lockIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("entity", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("lockID", Types.BIGINT);
@@ -83,7 +86,7 @@ public class EntityLocksModelImpl extends BaseModelImpl<EntityLocks> implements 
         TABLE_COLUMNS_MAP.put("lockMode", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("unlockTime", Types.TIMESTAMP);
     }
-    public static final String TABLE_SQL_CREATE = "create table entitylocks (lockIndex LONG not null primary key,entity VARCHAR(75) null,lockID LONG,lockTime DATE null,lockedBy VARCHAR(75) null,lockMode VARCHAR(75) null,unlockTime DATE null)";
+    public static final String TABLE_SQL_CREATE = "create table entitylocks (companyId LONG,lockIndex LONG not null primary key,entity VARCHAR(75) null,lockID LONG,lockTime DATE null,lockedBy VARCHAR(75) null,lockMode VARCHAR(75) null,unlockTime DATE null)";
     public static final String TABLE_SQL_DROP = "drop table entitylocks";
     public static final String ORDER_BY_JPQL = " ORDER BY entityLocks.lockIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY entitylocks.lockIndex ASC";
@@ -94,7 +97,12 @@ public class EntityLocksModelImpl extends BaseModelImpl<EntityLocks> implements 
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long LOCKINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long LOCKINDEX_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -130,6 +138,7 @@ public class EntityLocksModelImpl extends BaseModelImpl<EntityLocks> implements 
             return null;
         }
         EntityLocks model = new EntityLocksImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setLockIndex(soapModel.getLockIndex());
         model.setEntity(soapModel.getEntity());
         model.setLockID(soapModel.getLockID());
@@ -283,6 +292,8 @@ public class EntityLocksModelImpl extends BaseModelImpl<EntityLocks> implements 
     {
         Map<String, Function<EntityLocks, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<EntityLocks, Object>>();
         Map<String, BiConsumer<EntityLocks, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<EntityLocks, ?>>();
+        attributeGetterFunctions.put("companyId", EntityLocks::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<EntityLocks, Long>) EntityLocks::setCompanyId);
         attributeGetterFunctions.put("lockIndex", EntityLocks::getLockIndex);
         attributeSetterBiConsumers.put("lockIndex", (BiConsumer<EntityLocks, Long>) EntityLocks::setLockIndex);
         attributeGetterFunctions.put("entity", EntityLocks::getEntity);
@@ -299,6 +310,36 @@ public class EntityLocksModelImpl extends BaseModelImpl<EntityLocks> implements 
         attributeSetterBiConsumers.put("unlockTime", (BiConsumer<EntityLocks, Date>) EntityLocks::setUnlockTime);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -480,7 +521,7 @@ public class EntityLocksModelImpl extends BaseModelImpl<EntityLocks> implements 
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, EntityLocks.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), EntityLocks.class.getName(), getPrimaryKey());
     }
 
 
@@ -508,6 +549,7 @@ public class EntityLocksModelImpl extends BaseModelImpl<EntityLocks> implements 
     public Object clone()
     {
         EntityLocksImpl entityLocksImpl = new EntityLocksImpl();
+        entityLocksImpl.setCompanyId(getCompanyId());
         entityLocksImpl.setLockIndex(getLockIndex());
         entityLocksImpl.setEntity(getEntity());
         entityLocksImpl.setLockID(getLockID());
@@ -604,6 +646,7 @@ public class EntityLocksModelImpl extends BaseModelImpl<EntityLocks> implements 
     public CacheModel<EntityLocks> toCacheModel()
     {
         EntityLocksCacheModel entityLocksCacheModel = new EntityLocksCacheModel();
+        entityLocksCacheModel.companyId = getCompanyId();
         entityLocksCacheModel.lockIndex = getLockIndex();
         entityLocksCacheModel.entity = getEntity();
         String entity = entityLocksCacheModel.entity;
@@ -698,6 +741,7 @@ public class EntityLocksModelImpl extends BaseModelImpl<EntityLocks> implements 
         private static final Function<InvocationHandler, EntityLocks> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _lockIndex;
     private String _entity;
     private long _lockID;
@@ -735,6 +779,7 @@ public class EntityLocksModelImpl extends BaseModelImpl<EntityLocks> implements 
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("lockIndex", _lockIndex);
         _columnOriginalValues.put("entity", _entity);
         _columnOriginalValues.put("lockID", _lockID);
@@ -756,13 +801,14 @@ public class EntityLocksModelImpl extends BaseModelImpl<EntityLocks> implements 
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("lockIndex", 1L);
-        columnBitmasks.put("entity", 2L);
-        columnBitmasks.put("lockID", 4L);
-        columnBitmasks.put("lockTime", 8L);
-        columnBitmasks.put("lockedBy", 16L);
-        columnBitmasks.put("lockMode", 32L);
-        columnBitmasks.put("unlockTime", 64L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("lockIndex", 2L);
+        columnBitmasks.put("entity", 4L);
+        columnBitmasks.put("lockID", 8L);
+        columnBitmasks.put("lockTime", 16L);
+        columnBitmasks.put("lockedBy", 32L);
+        columnBitmasks.put("lockMode", 64L);
+        columnBitmasks.put("unlockTime", 128L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

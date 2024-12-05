@@ -1,21 +1,37 @@
-create index IX_B485501B on TTSubcategoryDept (ttCategoryIndex);
-create index IX_2FF8FED1 on TTSubcategoryDept (ttSubcategoryIndex);
+create index IX_7E7A97F on TTSubcategoryDept (companyId);
+create index IX_E73F252D on TTSubcategoryDept (ttCategoryIndex, companyId);
+create index IX_C9E48B7 on TTSubcategoryDept (ttSubcategoryIndex, companyId);
 
-create index IX_BFAE4F31 on escalationJob (TroubleTicketIndex);
+create index IX_A5E24A1D on entitylocks (companyId);
 
-create index IX_8FF9604C on ticketAttachments (ticketIndex);
+create index IX_7014FC57 on escalationJob (TroubleTicketIndex, companyId);
+create index IX_EFAF8CBA on escalationJob (companyId);
 
-create index IX_6716423D on tickethierarchy (parentTicketIndex);
-create index IX_C04B94C5 on tickethierarchy (rootTicketIndex);
+create index IX_F241E61E on ticketAttachments (companyId);
+create index IX_AEA1BC5C on ticketAttachments (ticketIndex, companyId);
 
-create index IX_6F382BB2 on troubleTicketEscalationRule (CategoryIndex, SubCategoryIndex);
+create index IX_382ECE99 on tickethierarchy (companyId);
+create index IX_EE9AE9CB on tickethierarchy (parentTicketIndex, companyId);
+create index IX_2F9E3243 on tickethierarchy (rootTicketIndex, companyId);
 
-create index IX_787B8233 on troubleTicketcategory (ttApplicableFor[$COLUMN_LENGTH:75$]);
+create index IX_6B8DF536 on troubleTicketEscalationRule (CategoryIndex, SubCategoryIndex, companyId);
+create index IX_773EFF2E on troubleTicketEscalationRule (companyId);
 
-create index IX_D848356C on troubleTicketsubcategory (ttSubcategoryName[$COLUMN_LENGTH:75$], ttCategoryIndex);
+create index IX_9873C461 on troubleTicketcategory (companyId);
+create index IX_987D3415 on troubleTicketcategory (ttApplicableFor[$COLUMN_LENGTH:75$], companyId);
 
-create index IX_84342C17 on ttappliedescalationrule (TroubleTicketIndex);
+create index IX_E1FCB907 on troubleTicketsubcategory (companyId);
+create index IX_8E60733C on troubleTicketsubcategory (ttSubcategoryName[$COLUMN_LENGTH:75$], ttCategoryIndex, companyId);
 
-create index IX_173B0BEE on ttreplydept (ttStandardReplyIndex);
+create index IX_86F64D92 on troubletickets (companyId);
 
+create index IX_E3DA819E on troubleticketshistory (companyId);
+
+create index IX_AA2833B1 on ttappliedescalationrule (TroubleTicketIndex, companyId);
+create index IX_25807514 on ttappliedescalationrule (companyId);
+
+create index IX_C1EC2F53 on ttreplydept (companyId);
+create index IX_4CA1D77A on ttreplydept (ttStandardReplyIndex, companyId);
+
+create index IX_9AB039F5 on ttstandardreply (companyId);
 create unique index IX_C54DA755 on ttstandardreply (title[$COLUMN_LENGTH:75$]);

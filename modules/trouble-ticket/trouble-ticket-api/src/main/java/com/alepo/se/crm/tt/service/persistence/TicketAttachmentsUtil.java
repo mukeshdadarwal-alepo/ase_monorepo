@@ -138,19 +138,22 @@ public class TicketAttachmentsUtil
 
 
     /**
-     * Returns all the ticket attachmentses where ticketIndex = &#63;.
+     * Returns all the ticket attachmentses where ticketIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param ticketIndex the ticket index
+     * @param companyId the company ID
      * @return the matching ticket attachmentses
      */
-    public static List<TicketAttachments> findByTicketAttachmentsByTicketIndex(long ticketIndex)
+    public static List<TicketAttachments> findByTicketAttachmentsByTicketIndex(long ticketIndex, long companyId)
     {
-        return getPersistence().findByTicketAttachmentsByTicketIndex(ticketIndex);
+        return getPersistence().findByTicketAttachmentsByTicketIndex(ticketIndex, companyId);
     }
 
 
     /**
-     * Returns a range of all the ticket attachmentses where ticketIndex = &#63;.
+     * Returns a range of all the ticket attachmentses where ticketIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -164,18 +167,20 @@ public class TicketAttachmentsUtil
      * </p>
      *
      * @param ticketIndex the ticket index
+     * @param companyId the company ID
      * @param start the lower bound of the range of ticket attachmentses
      * @param end the upper bound of the range of ticket attachmentses (not inclusive)
      * @return the range of matching ticket attachmentses
      */
-    public static List<TicketAttachments> findByTicketAttachmentsByTicketIndex(long ticketIndex, int start, int end)
+    public static List<TicketAttachments> findByTicketAttachmentsByTicketIndex(long ticketIndex, long companyId, int start, int end)
     {
-        return getPersistence().findByTicketAttachmentsByTicketIndex(ticketIndex, start, end);
+        return getPersistence().findByTicketAttachmentsByTicketIndex(ticketIndex, companyId, start, end);
     }
 
 
     /**
-     * Returns an ordered range of all the ticket attachmentses where ticketIndex = &#63;.
+     * Returns an ordered range of all the ticket attachmentses where ticketIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -189,21 +194,23 @@ public class TicketAttachmentsUtil
      * </p>
      *
      * @param ticketIndex the ticket index
+     * @param companyId the company ID
      * @param start the lower bound of the range of ticket attachmentses
      * @param end the upper bound of the range of ticket attachmentses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching ticket attachmentses
      */
-    public static List<TicketAttachments> findByTicketAttachmentsByTicketIndex(long ticketIndex, int start, int end,
+    public static List<TicketAttachments> findByTicketAttachmentsByTicketIndex(long ticketIndex, long companyId, int start, int end,
             OrderByComparator<TicketAttachments> orderByComparator)
     {
-        return getPersistence().findByTicketAttachmentsByTicketIndex(ticketIndex, start, end, orderByComparator);
+        return getPersistence().findByTicketAttachmentsByTicketIndex(ticketIndex, companyId, start, end, orderByComparator);
     }
 
 
     /**
-     * Returns an ordered range of all the ticket attachmentses where ticketIndex = &#63;.
+     * Returns an ordered range of all the ticket attachmentses where ticketIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -217,6 +224,7 @@ public class TicketAttachmentsUtil
      * </p>
      *
      * @param ticketIndex the ticket index
+     * @param companyId the company ID
      * @param start the lower bound of the range of ticket attachmentses
      * @param end the upper bound of the range of ticket attachmentses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -224,118 +232,330 @@ public class TicketAttachmentsUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching ticket attachmentses
      */
-    public static List<TicketAttachments> findByTicketAttachmentsByTicketIndex(long ticketIndex, int start, int end,
+    public static List<TicketAttachments> findByTicketAttachmentsByTicketIndex(long ticketIndex, long companyId, int start, int end,
             OrderByComparator<TicketAttachments> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findByTicketAttachmentsByTicketIndex(ticketIndex, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findByTicketAttachmentsByTicketIndex(ticketIndex, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
-     * Returns the first ticket attachments in the ordered set where ticketIndex = &#63;.
+     * Returns the first ticket attachments in the ordered set where ticketIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param ticketIndex the ticket index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching ticket attachments
      * @throws NoSuchTicketAttachmentsException if a matching ticket attachments could not
      *             be found
      */
-    public static TicketAttachments findByTicketAttachmentsByTicketIndex_First(long ticketIndex,
+    public static TicketAttachments findByTicketAttachmentsByTicketIndex_First(long ticketIndex, long companyId,
             OrderByComparator<TicketAttachments> orderByComparator) throws com.alepo.se.crm.tt.exception.NoSuchTicketAttachmentsException
     {
-        return getPersistence().findByTicketAttachmentsByTicketIndex_First(ticketIndex, orderByComparator);
+        return getPersistence().findByTicketAttachmentsByTicketIndex_First(ticketIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the first ticket attachments in the ordered set where ticketIndex = &#63;.
+     * Returns the first ticket attachments in the ordered set where ticketIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param ticketIndex the ticket index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching ticket attachments, or <code>null</code> if a matching
      *         ticket attachments could not be found
      */
-    public static TicketAttachments fetchByTicketAttachmentsByTicketIndex_First(long ticketIndex,
+    public static TicketAttachments fetchByTicketAttachmentsByTicketIndex_First(long ticketIndex, long companyId,
             OrderByComparator<TicketAttachments> orderByComparator)
     {
-        return getPersistence().fetchByTicketAttachmentsByTicketIndex_First(ticketIndex, orderByComparator);
+        return getPersistence().fetchByTicketAttachmentsByTicketIndex_First(ticketIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last ticket attachments in the ordered set where ticketIndex = &#63;.
+     * Returns the last ticket attachments in the ordered set where ticketIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param ticketIndex the ticket index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching ticket attachments
      * @throws NoSuchTicketAttachmentsException if a matching ticket attachments could not
      *             be found
      */
-    public static TicketAttachments findByTicketAttachmentsByTicketIndex_Last(long ticketIndex,
+    public static TicketAttachments findByTicketAttachmentsByTicketIndex_Last(long ticketIndex, long companyId,
             OrderByComparator<TicketAttachments> orderByComparator) throws com.alepo.se.crm.tt.exception.NoSuchTicketAttachmentsException
     {
-        return getPersistence().findByTicketAttachmentsByTicketIndex_Last(ticketIndex, orderByComparator);
+        return getPersistence().findByTicketAttachmentsByTicketIndex_Last(ticketIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last ticket attachments in the ordered set where ticketIndex = &#63;.
+     * Returns the last ticket attachments in the ordered set where ticketIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param ticketIndex the ticket index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching ticket attachments, or <code>null</code> if a matching
      *         ticket attachments could not be found
      */
-    public static TicketAttachments fetchByTicketAttachmentsByTicketIndex_Last(long ticketIndex,
+    public static TicketAttachments fetchByTicketAttachmentsByTicketIndex_Last(long ticketIndex, long companyId,
             OrderByComparator<TicketAttachments> orderByComparator)
     {
-        return getPersistence().fetchByTicketAttachmentsByTicketIndex_Last(ticketIndex, orderByComparator);
+        return getPersistence().fetchByTicketAttachmentsByTicketIndex_Last(ticketIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the ticket attachmentses before and after the current ticket attachments in
-     * the ordered set where ticketIndex = &#63;.
+     * the ordered set where ticketIndex = &#63; and companyId = &#63;.
      *
      * @param attachmentIndex the primary key of the current ticket attachments
      * @param ticketIndex the ticket index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next ticket attachments
      * @throws NoSuchTicketAttachmentsException if a ticket attachments with the primary
      *             key could not be found
      */
-    public static TicketAttachments[] findByTicketAttachmentsByTicketIndex_PrevAndNext(long attachmentIndex, long ticketIndex,
+    public static TicketAttachments[] findByTicketAttachmentsByTicketIndex_PrevAndNext(long attachmentIndex, long ticketIndex, long companyId,
             OrderByComparator<TicketAttachments> orderByComparator) throws com.alepo.se.crm.tt.exception.NoSuchTicketAttachmentsException
     {
-        return getPersistence().findByTicketAttachmentsByTicketIndex_PrevAndNext(attachmentIndex, ticketIndex, orderByComparator);
+        return getPersistence().findByTicketAttachmentsByTicketIndex_PrevAndNext(attachmentIndex, ticketIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Removes all the ticket attachmentses where ticketIndex = &#63; from the database.
+     * Removes all the ticket attachmentses where ticketIndex = &#63; and companyId =
+     * &#63; from the database.
      *
      * @param ticketIndex the ticket index
+     * @param companyId the company ID
      */
-    public static void removeByTicketAttachmentsByTicketIndex(long ticketIndex)
+    public static void removeByTicketAttachmentsByTicketIndex(long ticketIndex, long companyId)
     {
-        getPersistence().removeByTicketAttachmentsByTicketIndex(ticketIndex);
+        getPersistence().removeByTicketAttachmentsByTicketIndex(ticketIndex, companyId);
     }
 
 
     /**
-     * Returns the number of ticket attachmentses where ticketIndex = &#63;.
+     * Returns the number of ticket attachmentses where ticketIndex = &#63; and companyId
+     * = &#63;.
      *
      * @param ticketIndex the ticket index
+     * @param companyId the company ID
      * @return the number of matching ticket attachmentses
      */
-    public static int countByTicketAttachmentsByTicketIndex(long ticketIndex)
+    public static int countByTicketAttachmentsByTicketIndex(long ticketIndex, long companyId)
     {
-        return getPersistence().countByTicketAttachmentsByTicketIndex(ticketIndex);
+        return getPersistence().countByTicketAttachmentsByTicketIndex(ticketIndex, companyId);
+    }
+
+
+    /**
+     * Returns all the ticket attachmentses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching ticket attachmentses
+     */
+    public static List<TicketAttachments> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the ticket attachmentses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>TicketAttachmentsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of ticket attachmentses
+     * @param end the upper bound of the range of ticket attachmentses (not inclusive)
+     * @return the range of matching ticket attachmentses
+     */
+    public static List<TicketAttachments> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the ticket attachmentses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>TicketAttachmentsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of ticket attachmentses
+     * @param end the upper bound of the range of ticket attachmentses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching ticket attachmentses
+     */
+    public static List<TicketAttachments> findByCompanyId(long companyId, int start, int end, OrderByComparator<TicketAttachments> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the ticket attachmentses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>TicketAttachmentsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of ticket attachmentses
+     * @param end the upper bound of the range of ticket attachmentses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching ticket attachmentses
+     */
+    public static List<TicketAttachments> findByCompanyId(long companyId, int start, int end, OrderByComparator<TicketAttachments> orderByComparator,
+            boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first ticket attachments in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching ticket attachments
+     * @throws NoSuchTicketAttachmentsException if a matching ticket attachments could not
+     *             be found
+     */
+    public static TicketAttachments findByCompanyId_First(long companyId, OrderByComparator<TicketAttachments> orderByComparator)
+            throws com.alepo.se.crm.tt.exception.NoSuchTicketAttachmentsException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first ticket attachments in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching ticket attachments, or <code>null</code> if a matching
+     *         ticket attachments could not be found
+     */
+    public static TicketAttachments fetchByCompanyId_First(long companyId, OrderByComparator<TicketAttachments> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last ticket attachments in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching ticket attachments
+     * @throws NoSuchTicketAttachmentsException if a matching ticket attachments could not
+     *             be found
+     */
+    public static TicketAttachments findByCompanyId_Last(long companyId, OrderByComparator<TicketAttachments> orderByComparator)
+            throws com.alepo.se.crm.tt.exception.NoSuchTicketAttachmentsException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last ticket attachments in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching ticket attachments, or <code>null</code> if a matching
+     *         ticket attachments could not be found
+     */
+    public static TicketAttachments fetchByCompanyId_Last(long companyId, OrderByComparator<TicketAttachments> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the ticket attachmentses before and after the current ticket attachments in
+     * the ordered set where companyId = &#63;.
+     *
+     * @param attachmentIndex the primary key of the current ticket attachments
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next ticket attachments
+     * @throws NoSuchTicketAttachmentsException if a ticket attachments with the primary
+     *             key could not be found
+     */
+    public static TicketAttachments[] findByCompanyId_PrevAndNext(long attachmentIndex, long companyId,
+            OrderByComparator<TicketAttachments> orderByComparator) throws com.alepo.se.crm.tt.exception.NoSuchTicketAttachmentsException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(attachmentIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the ticket attachmentses where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of ticket attachmentses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching ticket attachmentses
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
     }
 
 

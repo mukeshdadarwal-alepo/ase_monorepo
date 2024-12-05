@@ -73,16 +73,17 @@ public class TroubleTicketEscalationRuleModelImpl extends BaseModelImpl<TroubleT
      * <code>TroubleTicketEscalationRule</code> interface instead.
      */
     public static final String TABLE_NAME = "troubleTicketEscalationRule";
-    public static final Object[][] TABLE_COLUMNS = {{"TroubleTicketEscalationRuleIndex", Types.BIGINT}, {"CategoryIndex", Types.BIGINT},
-            {"SubCategoryIndex", Types.BIGINT}, {"EscalationTime", Types.INTEGER}, {"AutoAssignTo", Types.VARCHAR}, {"CreateDate", Types.TIMESTAMP},
-            {"Active", Types.BOOLEAN}, {"UserRoleNames", Types.VARCHAR}, {"CustomField1", Types.VARCHAR}, {"CustomField2", Types.VARCHAR},
-            {"CustomField3", Types.VARCHAR}, {"CustomField4", Types.VARCHAR}, {"CustomField5", Types.VARCHAR}, {"CustomNumField1", Types.DOUBLE},
-            {"CustomNumField2", Types.DOUBLE}, {"CustomNumField3", Types.DOUBLE}, {"CustomNumField4", Types.DOUBLE},
-            {"CustomNumField5", Types.DOUBLE}, {"customDate1", Types.TIMESTAMP}, {"customDate2", Types.TIMESTAMP}, {"customDate3", Types.TIMESTAMP},
-            {"customDate4", Types.TIMESTAMP}, {"customDate5", Types.TIMESTAMP}, {"AssignedTo", Types.BOOLEAN}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"TroubleTicketEscalationRuleIndex", Types.BIGINT},
+            {"CategoryIndex", Types.BIGINT}, {"SubCategoryIndex", Types.BIGINT}, {"EscalationTime", Types.INTEGER}, {"AutoAssignTo", Types.VARCHAR},
+            {"CreateDate", Types.TIMESTAMP}, {"Active", Types.BOOLEAN}, {"UserRoleNames", Types.VARCHAR}, {"CustomField1", Types.VARCHAR},
+            {"CustomField2", Types.VARCHAR}, {"CustomField3", Types.VARCHAR}, {"CustomField4", Types.VARCHAR}, {"CustomField5", Types.VARCHAR},
+            {"CustomNumField1", Types.DOUBLE}, {"CustomNumField2", Types.DOUBLE}, {"CustomNumField3", Types.DOUBLE},
+            {"CustomNumField4", Types.DOUBLE}, {"CustomNumField5", Types.DOUBLE}, {"customDate1", Types.TIMESTAMP}, {"customDate2", Types.TIMESTAMP},
+            {"customDate3", Types.TIMESTAMP}, {"customDate4", Types.TIMESTAMP}, {"customDate5", Types.TIMESTAMP}, {"AssignedTo", Types.BOOLEAN}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("TroubleTicketEscalationRuleIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("CategoryIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("SubCategoryIndex", Types.BIGINT);
@@ -108,7 +109,7 @@ public class TroubleTicketEscalationRuleModelImpl extends BaseModelImpl<TroubleT
         TABLE_COLUMNS_MAP.put("customDate5", Types.TIMESTAMP);
         TABLE_COLUMNS_MAP.put("AssignedTo", Types.BOOLEAN);
     }
-    public static final String TABLE_SQL_CREATE = "create table troubleTicketEscalationRule (TroubleTicketEscalationRuleIndex LONG not null primary key,CategoryIndex LONG,SubCategoryIndex LONG,EscalationTime INTEGER,AutoAssignTo VARCHAR(75) null,CreateDate DATE null,Active BOOLEAN,UserRoleNames VARCHAR(75) null,CustomField1 VARCHAR(75) null,CustomField2 VARCHAR(75) null,CustomField3 VARCHAR(75) null,CustomField4 VARCHAR(75) null,CustomField5 VARCHAR(75) null,CustomNumField1 DOUBLE,CustomNumField2 DOUBLE,CustomNumField3 DOUBLE,CustomNumField4 DOUBLE,CustomNumField5 DOUBLE,customDate1 DATE null,customDate2 DATE null,customDate3 DATE null,customDate4 DATE null,customDate5 DATE null,AssignedTo BOOLEAN)";
+    public static final String TABLE_SQL_CREATE = "create table troubleTicketEscalationRule (companyId LONG,TroubleTicketEscalationRuleIndex LONG not null primary key,CategoryIndex LONG,SubCategoryIndex LONG,EscalationTime INTEGER,AutoAssignTo VARCHAR(75) null,CreateDate DATE null,Active BOOLEAN,UserRoleNames VARCHAR(75) null,CustomField1 VARCHAR(75) null,CustomField2 VARCHAR(75) null,CustomField3 VARCHAR(75) null,CustomField4 VARCHAR(75) null,CustomField5 VARCHAR(75) null,CustomNumField1 DOUBLE,CustomNumField2 DOUBLE,CustomNumField3 DOUBLE,CustomNumField4 DOUBLE,CustomNumField5 DOUBLE,customDate1 DATE null,customDate2 DATE null,customDate3 DATE null,customDate4 DATE null,customDate5 DATE null,AssignedTo BOOLEAN)";
     public static final String TABLE_SQL_DROP = "drop table troubleTicketEscalationRule";
     public static final String ORDER_BY_JPQL = " ORDER BY troubleTicketEscalationRule.escalationTime ASC";
     public static final String ORDER_BY_SQL = " ORDER BY troubleTicketEscalationRule.EscalationTime ASC";
@@ -124,12 +125,17 @@ public class TroubleTicketEscalationRuleModelImpl extends BaseModelImpl<TroubleT
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long SUBCATEGORYINDEX_COLUMN_BITMASK = 2L;
+    public static final long COMPANYID_COLUMN_BITMASK = 2L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long ESCALATIONTIME_COLUMN_BITMASK = 4L;
+    public static final long SUBCATEGORYINDEX_COLUMN_BITMASK = 4L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long ESCALATIONTIME_COLUMN_BITMASK = 8L;
 
 
     /**
@@ -165,6 +171,7 @@ public class TroubleTicketEscalationRuleModelImpl extends BaseModelImpl<TroubleT
             return null;
         }
         TroubleTicketEscalationRule model = new TroubleTicketEscalationRuleImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setTroubleTicketEscalationRuleIndex(soapModel.getTroubleTicketEscalationRuleIndex());
         model.setCategoryIndex(soapModel.getCategoryIndex());
         model.setSubCategoryIndex(soapModel.getSubCategoryIndex());
@@ -337,6 +344,8 @@ public class TroubleTicketEscalationRuleModelImpl extends BaseModelImpl<TroubleT
     {
         Map<String, Function<TroubleTicketEscalationRule, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<TroubleTicketEscalationRule, Object>>();
         Map<String, BiConsumer<TroubleTicketEscalationRule, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<TroubleTicketEscalationRule, ?>>();
+        attributeGetterFunctions.put("companyId", TroubleTicketEscalationRule::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<TroubleTicketEscalationRule, Long>) TroubleTicketEscalationRule::setCompanyId);
         attributeGetterFunctions.put("troubleTicketEscalationRuleIndex", TroubleTicketEscalationRule::getTroubleTicketEscalationRuleIndex);
         attributeSetterBiConsumers.put("troubleTicketEscalationRuleIndex",
                 (BiConsumer<TroubleTicketEscalationRule, Long>) TroubleTicketEscalationRule::setTroubleTicketEscalationRuleIndex);
@@ -403,6 +412,36 @@ public class TroubleTicketEscalationRuleModelImpl extends BaseModelImpl<TroubleT
         attributeSetterBiConsumers.put("assignedTo", (BiConsumer<TroubleTicketEscalationRule, Boolean>) TroubleTicketEscalationRule::setAssignedTo);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -973,7 +1012,7 @@ public class TroubleTicketEscalationRuleModelImpl extends BaseModelImpl<TroubleT
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, TroubleTicketEscalationRule.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), TroubleTicketEscalationRule.class.getName(), getPrimaryKey());
     }
 
 
@@ -1001,6 +1040,7 @@ public class TroubleTicketEscalationRuleModelImpl extends BaseModelImpl<TroubleT
     public Object clone()
     {
         TroubleTicketEscalationRuleImpl troubleTicketEscalationRuleImpl = new TroubleTicketEscalationRuleImpl();
+        troubleTicketEscalationRuleImpl.setCompanyId(getCompanyId());
         troubleTicketEscalationRuleImpl.setTroubleTicketEscalationRuleIndex(getTroubleTicketEscalationRuleIndex());
         troubleTicketEscalationRuleImpl.setCategoryIndex(getCategoryIndex());
         troubleTicketEscalationRuleImpl.setSubCategoryIndex(getSubCategoryIndex());
@@ -1119,6 +1159,7 @@ public class TroubleTicketEscalationRuleModelImpl extends BaseModelImpl<TroubleT
     public CacheModel<TroubleTicketEscalationRule> toCacheModel()
     {
         TroubleTicketEscalationRuleCacheModel troubleTicketEscalationRuleCacheModel = new TroubleTicketEscalationRuleCacheModel();
+        troubleTicketEscalationRuleCacheModel.companyId = getCompanyId();
         troubleTicketEscalationRuleCacheModel.troubleTicketEscalationRuleIndex = getTroubleTicketEscalationRuleIndex();
         troubleTicketEscalationRuleCacheModel.categoryIndex = getCategoryIndex();
         troubleTicketEscalationRuleCacheModel.subCategoryIndex = getSubCategoryIndex();
@@ -1282,6 +1323,7 @@ public class TroubleTicketEscalationRuleModelImpl extends BaseModelImpl<TroubleT
         private static final Function<InvocationHandler, TroubleTicketEscalationRule> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _troubleTicketEscalationRuleIndex;
     private long _categoryIndex;
     private long _subCategoryIndex;
@@ -1337,6 +1379,7 @@ public class TroubleTicketEscalationRuleModelImpl extends BaseModelImpl<TroubleT
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("TroubleTicketEscalationRuleIndex", _troubleTicketEscalationRuleIndex);
         _columnOriginalValues.put("CategoryIndex", _categoryIndex);
         _columnOriginalValues.put("SubCategoryIndex", _subCategoryIndex);
@@ -1400,30 +1443,31 @@ public class TroubleTicketEscalationRuleModelImpl extends BaseModelImpl<TroubleT
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("TroubleTicketEscalationRuleIndex", 1L);
-        columnBitmasks.put("CategoryIndex", 2L);
-        columnBitmasks.put("SubCategoryIndex", 4L);
-        columnBitmasks.put("EscalationTime", 8L);
-        columnBitmasks.put("AutoAssignTo", 16L);
-        columnBitmasks.put("CreateDate", 32L);
-        columnBitmasks.put("Active", 64L);
-        columnBitmasks.put("UserRoleNames", 128L);
-        columnBitmasks.put("CustomField1", 256L);
-        columnBitmasks.put("CustomField2", 512L);
-        columnBitmasks.put("CustomField3", 1024L);
-        columnBitmasks.put("CustomField4", 2048L);
-        columnBitmasks.put("CustomField5", 4096L);
-        columnBitmasks.put("CustomNumField1", 8192L);
-        columnBitmasks.put("CustomNumField2", 16384L);
-        columnBitmasks.put("CustomNumField3", 32768L);
-        columnBitmasks.put("CustomNumField4", 65536L);
-        columnBitmasks.put("CustomNumField5", 131072L);
-        columnBitmasks.put("customDate1", 262144L);
-        columnBitmasks.put("customDate2", 524288L);
-        columnBitmasks.put("customDate3", 1048576L);
-        columnBitmasks.put("customDate4", 2097152L);
-        columnBitmasks.put("customDate5", 4194304L);
-        columnBitmasks.put("AssignedTo", 8388608L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("TroubleTicketEscalationRuleIndex", 2L);
+        columnBitmasks.put("CategoryIndex", 4L);
+        columnBitmasks.put("SubCategoryIndex", 8L);
+        columnBitmasks.put("EscalationTime", 16L);
+        columnBitmasks.put("AutoAssignTo", 32L);
+        columnBitmasks.put("CreateDate", 64L);
+        columnBitmasks.put("Active", 128L);
+        columnBitmasks.put("UserRoleNames", 256L);
+        columnBitmasks.put("CustomField1", 512L);
+        columnBitmasks.put("CustomField2", 1024L);
+        columnBitmasks.put("CustomField3", 2048L);
+        columnBitmasks.put("CustomField4", 4096L);
+        columnBitmasks.put("CustomField5", 8192L);
+        columnBitmasks.put("CustomNumField1", 16384L);
+        columnBitmasks.put("CustomNumField2", 32768L);
+        columnBitmasks.put("CustomNumField3", 65536L);
+        columnBitmasks.put("CustomNumField4", 131072L);
+        columnBitmasks.put("CustomNumField5", 262144L);
+        columnBitmasks.put("customDate1", 524288L);
+        columnBitmasks.put("customDate2", 1048576L);
+        columnBitmasks.put("customDate3", 2097152L);
+        columnBitmasks.put("customDate4", 4194304L);
+        columnBitmasks.put("customDate5", 8388608L);
+        columnBitmasks.put("AssignedTo", 16777216L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

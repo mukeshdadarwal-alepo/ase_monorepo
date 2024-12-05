@@ -12,6 +12,7 @@
 package com.alepo.se.crm.tt.model;
 
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import org.osgi.annotation.versioning.ProviderType;
 
@@ -34,7 +35,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface AppliedEscalationRuleModel extends BaseModel<AppliedEscalationRule>
+public interface AppliedEscalationRuleModel extends BaseModel<AppliedEscalationRule>, ShardedModel
 {
 
     /*
@@ -58,6 +59,24 @@ public interface AppliedEscalationRuleModel extends BaseModel<AppliedEscalationR
      * @param primaryKey the primary key of this applied escalation rule
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this applied escalation rule.
+     *
+     * @return the company ID of this applied escalation rule
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this applied escalation rule.
+     *
+     * @param companyId the company ID of this applied escalation rule
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

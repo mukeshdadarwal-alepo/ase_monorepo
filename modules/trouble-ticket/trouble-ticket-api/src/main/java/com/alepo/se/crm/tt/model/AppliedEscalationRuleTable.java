@@ -28,6 +28,7 @@ public class AppliedEscalationRuleTable extends BaseTable<AppliedEscalationRuleT
 {
 
     public static final AppliedEscalationRuleTable INSTANCE = new AppliedEscalationRuleTable();
+    public final Column<AppliedEscalationRuleTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<AppliedEscalationRuleTable, Long> appliedEscalationRuleIndex = createColumn("AppliedEscalationRuleIndex", Long.class,
             Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<AppliedEscalationRuleTable, Long> troubleTicketIndex = createColumn("TroubleTicketIndex", Long.class, Types.BIGINT,

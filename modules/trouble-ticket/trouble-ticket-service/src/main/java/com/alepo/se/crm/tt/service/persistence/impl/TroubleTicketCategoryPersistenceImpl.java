@@ -33,6 +33,7 @@ import com.liferay.portal.kernel.dao.orm.SessionFactory;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 import com.liferay.portal.kernel.service.persistence.impl.BasePersistenceImpl;
 import com.liferay.portal.kernel.util.HashMapDictionary;
@@ -93,20 +94,23 @@ public class TroubleTicketCategoryPersistenceImpl extends BasePersistenceImpl<Tr
 
 
     /**
-     * Returns all the trouble ticket categories where ttApplicableFor = &#63;.
+     * Returns all the trouble ticket categories where ttApplicableFor = &#63; and
+     * companyId = &#63;.
      *
      * @param ttApplicableFor the tt applicable for
+     * @param companyId the company ID
      * @return the matching trouble ticket categories
      */
     @Override
-    public List<TroubleTicketCategory> findByTroubleTicketApplicableFor(String ttApplicableFor)
+    public List<TroubleTicketCategory> findByTroubleTicketApplicableFor(String ttApplicableFor, long companyId)
     {
-        return findByTroubleTicketApplicableFor(ttApplicableFor, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findByTroubleTicketApplicableFor(ttApplicableFor, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
-     * Returns a range of all the trouble ticket categories where ttApplicableFor = &#63;.
+     * Returns a range of all the trouble ticket categories where ttApplicableFor = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -121,21 +125,22 @@ public class TroubleTicketCategoryPersistenceImpl extends BasePersistenceImpl<Tr
      * </p>
      *
      * @param ttApplicableFor the tt applicable for
+     * @param companyId the company ID
      * @param start the lower bound of the range of trouble ticket categories
      * @param end the upper bound of the range of trouble ticket categories (not
      *            inclusive)
      * @return the range of matching trouble ticket categories
      */
     @Override
-    public List<TroubleTicketCategory> findByTroubleTicketApplicableFor(String ttApplicableFor, int start, int end)
+    public List<TroubleTicketCategory> findByTroubleTicketApplicableFor(String ttApplicableFor, long companyId, int start, int end)
     {
-        return findByTroubleTicketApplicableFor(ttApplicableFor, start, end, null);
+        return findByTroubleTicketApplicableFor(ttApplicableFor, companyId, start, end, null);
     }
 
 
     /**
      * Returns an ordered range of all the trouble ticket categories where ttApplicableFor
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -150,6 +155,7 @@ public class TroubleTicketCategoryPersistenceImpl extends BasePersistenceImpl<Tr
      * </p>
      *
      * @param ttApplicableFor the tt applicable for
+     * @param companyId the company ID
      * @param start the lower bound of the range of trouble ticket categories
      * @param end the upper bound of the range of trouble ticket categories (not
      *            inclusive)
@@ -158,16 +164,16 @@ public class TroubleTicketCategoryPersistenceImpl extends BasePersistenceImpl<Tr
      * @return the ordered range of matching trouble ticket categories
      */
     @Override
-    public List<TroubleTicketCategory> findByTroubleTicketApplicableFor(String ttApplicableFor, int start, int end,
+    public List<TroubleTicketCategory> findByTroubleTicketApplicableFor(String ttApplicableFor, long companyId, int start, int end,
             OrderByComparator<TroubleTicketCategory> orderByComparator)
     {
-        return findByTroubleTicketApplicableFor(ttApplicableFor, start, end, orderByComparator, true);
+        return findByTroubleTicketApplicableFor(ttApplicableFor, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
      * Returns an ordered range of all the trouble ticket categories where ttApplicableFor
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -182,6 +188,7 @@ public class TroubleTicketCategoryPersistenceImpl extends BasePersistenceImpl<Tr
      * </p>
      *
      * @param ttApplicableFor the tt applicable for
+     * @param companyId the company ID
      * @param start the lower bound of the range of trouble ticket categories
      * @param end the upper bound of the range of trouble ticket categories (not
      *            inclusive)
@@ -191,7 +198,7 @@ public class TroubleTicketCategoryPersistenceImpl extends BasePersistenceImpl<Tr
      * @return the ordered range of matching trouble ticket categories
      */
     @Override
-    public List<TroubleTicketCategory> findByTroubleTicketApplicableFor(String ttApplicableFor, int start, int end,
+    public List<TroubleTicketCategory> findByTroubleTicketApplicableFor(String ttApplicableFor, long companyId, int start, int end,
             OrderByComparator<TroubleTicketCategory> orderByComparator, boolean useFinderCache)
     {
         ttApplicableFor = Objects.toString(ttApplicableFor, "");
@@ -202,13 +209,13 @@ public class TroubleTicketCategoryPersistenceImpl extends BasePersistenceImpl<Tr
             if (useFinderCache)
             {
                 finderPath = _finderPathWithoutPaginationFindByTroubleTicketApplicableFor;
-                finderArgs = new Object[]{ttApplicableFor};
+                finderArgs = new Object[]{ttApplicableFor, companyId};
             }
         }
         else if (useFinderCache)
         {
             finderPath = _finderPathWithPaginationFindByTroubleTicketApplicableFor;
-            finderArgs = new Object[]{ttApplicableFor, start, end, orderByComparator};
+            finderArgs = new Object[]{ttApplicableFor, companyId, start, end, orderByComparator};
         }
         List<TroubleTicketCategory> list = null;
         if (useFinderCache)
@@ -218,7 +225,7 @@ public class TroubleTicketCategoryPersistenceImpl extends BasePersistenceImpl<Tr
             {
                 for (TroubleTicketCategory troubleTicketCategory : list)
                 {
-                    if (!ttApplicableFor.equals(troubleTicketCategory.getTtApplicableFor()))
+                    if (!ttApplicableFor.equals(troubleTicketCategory.getTtApplicableFor()) || (companyId != troubleTicketCategory.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -231,11 +238,11 @@ public class TroubleTicketCategoryPersistenceImpl extends BasePersistenceImpl<Tr
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(3);
+                sb = new StringBundler(4);
             }
             sb.append(_SQL_SELECT_TROUBLETICKETCATEGORY_WHERE);
             boolean bindTtApplicableFor = false;
@@ -248,6 +255,7 @@ public class TroubleTicketCategoryPersistenceImpl extends BasePersistenceImpl<Tr
                 bindTtApplicableFor = true;
                 sb.append(_FINDER_COLUMN_TROUBLETICKETAPPLICABLEFOR_TTAPPLICABLEFOR_2);
             }
+            sb.append(_FINDER_COLUMN_TROUBLETICKETAPPLICABLEFOR_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -267,6 +275,7 @@ public class TroubleTicketCategoryPersistenceImpl extends BasePersistenceImpl<Tr
                 {
                     queryPos.add(ttApplicableFor);
                 }
+                queryPos.add(companyId);
                 list = (List<TroubleTicketCategory>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -289,9 +298,10 @@ public class TroubleTicketCategoryPersistenceImpl extends BasePersistenceImpl<Tr
 
     /**
      * Returns the first trouble ticket category in the ordered set where ttApplicableFor
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * @param ttApplicableFor the tt applicable for
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching trouble ticket category
@@ -299,18 +309,20 @@ public class TroubleTicketCategoryPersistenceImpl extends BasePersistenceImpl<Tr
      *             could not be found
      */
     @Override
-    public TroubleTicketCategory findByTroubleTicketApplicableFor_First(String ttApplicableFor,
+    public TroubleTicketCategory findByTroubleTicketApplicableFor_First(String ttApplicableFor, long companyId,
             OrderByComparator<TroubleTicketCategory> orderByComparator) throws NoSuchTroubleTicketCategoryException
     {
-        TroubleTicketCategory troubleTicketCategory = fetchByTroubleTicketApplicableFor_First(ttApplicableFor, orderByComparator);
+        TroubleTicketCategory troubleTicketCategory = fetchByTroubleTicketApplicableFor_First(ttApplicableFor, companyId, orderByComparator);
         if (troubleTicketCategory != null)
         {
             return troubleTicketCategory;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("ttApplicableFor=");
         sb.append(ttApplicableFor);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchTroubleTicketCategoryException(sb.toString());
     }
@@ -318,19 +330,20 @@ public class TroubleTicketCategoryPersistenceImpl extends BasePersistenceImpl<Tr
 
     /**
      * Returns the first trouble ticket category in the ordered set where ttApplicableFor
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * @param ttApplicableFor the tt applicable for
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching trouble ticket category, or <code>null</code> if a
      *         matching trouble ticket category could not be found
      */
     @Override
-    public TroubleTicketCategory fetchByTroubleTicketApplicableFor_First(String ttApplicableFor,
+    public TroubleTicketCategory fetchByTroubleTicketApplicableFor_First(String ttApplicableFor, long companyId,
             OrderByComparator<TroubleTicketCategory> orderByComparator)
     {
-        List<TroubleTicketCategory> list = findByTroubleTicketApplicableFor(ttApplicableFor, 0, 1, orderByComparator);
+        List<TroubleTicketCategory> list = findByTroubleTicketApplicableFor(ttApplicableFor, companyId, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -341,9 +354,10 @@ public class TroubleTicketCategoryPersistenceImpl extends BasePersistenceImpl<Tr
 
     /**
      * Returns the last trouble ticket category in the ordered set where ttApplicableFor =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param ttApplicableFor the tt applicable for
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching trouble ticket category
@@ -351,18 +365,20 @@ public class TroubleTicketCategoryPersistenceImpl extends BasePersistenceImpl<Tr
      *             could not be found
      */
     @Override
-    public TroubleTicketCategory findByTroubleTicketApplicableFor_Last(String ttApplicableFor,
+    public TroubleTicketCategory findByTroubleTicketApplicableFor_Last(String ttApplicableFor, long companyId,
             OrderByComparator<TroubleTicketCategory> orderByComparator) throws NoSuchTroubleTicketCategoryException
     {
-        TroubleTicketCategory troubleTicketCategory = fetchByTroubleTicketApplicableFor_Last(ttApplicableFor, orderByComparator);
+        TroubleTicketCategory troubleTicketCategory = fetchByTroubleTicketApplicableFor_Last(ttApplicableFor, companyId, orderByComparator);
         if (troubleTicketCategory != null)
         {
             return troubleTicketCategory;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("ttApplicableFor=");
         sb.append(ttApplicableFor);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchTroubleTicketCategoryException(sb.toString());
     }
@@ -370,24 +386,25 @@ public class TroubleTicketCategoryPersistenceImpl extends BasePersistenceImpl<Tr
 
     /**
      * Returns the last trouble ticket category in the ordered set where ttApplicableFor =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param ttApplicableFor the tt applicable for
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching trouble ticket category, or <code>null</code> if a
      *         matching trouble ticket category could not be found
      */
     @Override
-    public TroubleTicketCategory fetchByTroubleTicketApplicableFor_Last(String ttApplicableFor,
+    public TroubleTicketCategory fetchByTroubleTicketApplicableFor_Last(String ttApplicableFor, long companyId,
             OrderByComparator<TroubleTicketCategory> orderByComparator)
     {
-        int count = countByTroubleTicketApplicableFor(ttApplicableFor);
+        int count = countByTroubleTicketApplicableFor(ttApplicableFor, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<TroubleTicketCategory> list = findByTroubleTicketApplicableFor(ttApplicableFor, count - 1, count, orderByComparator);
+        List<TroubleTicketCategory> list = findByTroubleTicketApplicableFor(ttApplicableFor, companyId, count - 1, count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -398,10 +415,11 @@ public class TroubleTicketCategoryPersistenceImpl extends BasePersistenceImpl<Tr
 
     /**
      * Returns the trouble ticket categories before and after the current trouble ticket
-     * category in the ordered set where ttApplicableFor = &#63;.
+     * category in the ordered set where ttApplicableFor = &#63; and companyId = &#63;.
      *
      * @param ttCategoryIndex the primary key of the current trouble ticket category
      * @param ttApplicableFor the tt applicable for
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next trouble ticket category
@@ -409,7 +427,7 @@ public class TroubleTicketCategoryPersistenceImpl extends BasePersistenceImpl<Tr
      *             primary key could not be found
      */
     @Override
-    public TroubleTicketCategory[] findByTroubleTicketApplicableFor_PrevAndNext(long ttCategoryIndex, String ttApplicableFor,
+    public TroubleTicketCategory[] findByTroubleTicketApplicableFor_PrevAndNext(long ttCategoryIndex, String ttApplicableFor, long companyId,
             OrderByComparator<TroubleTicketCategory> orderByComparator) throws NoSuchTroubleTicketCategoryException
     {
         ttApplicableFor = Objects.toString(ttApplicableFor, "");
@@ -419,9 +437,11 @@ public class TroubleTicketCategoryPersistenceImpl extends BasePersistenceImpl<Tr
         {
             session = openSession();
             TroubleTicketCategory[] array = new TroubleTicketCategoryImpl[3];
-            array[0] = getByTroubleTicketApplicableFor_PrevAndNext(session, troubleTicketCategory, ttApplicableFor, orderByComparator, true);
+            array[0] = getByTroubleTicketApplicableFor_PrevAndNext(session, troubleTicketCategory, ttApplicableFor, companyId, orderByComparator,
+                    true);
             array[1] = troubleTicketCategory;
-            array[2] = getByTroubleTicketApplicableFor_PrevAndNext(session, troubleTicketCategory, ttApplicableFor, orderByComparator, false);
+            array[2] = getByTroubleTicketApplicableFor_PrevAndNext(session, troubleTicketCategory, ttApplicableFor, companyId, orderByComparator,
+                    false);
             return array;
         }
         catch (Exception exception)
@@ -436,17 +456,17 @@ public class TroubleTicketCategoryPersistenceImpl extends BasePersistenceImpl<Tr
 
 
     protected TroubleTicketCategory getByTroubleTicketApplicableFor_PrevAndNext(Session session, TroubleTicketCategory troubleTicketCategory,
-            String ttApplicableFor, OrderByComparator<TroubleTicketCategory> orderByComparator, boolean previous)
+            String ttApplicableFor, long companyId, OrderByComparator<TroubleTicketCategory> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(3);
+            sb = new StringBundler(4);
         }
         sb.append(_SQL_SELECT_TROUBLETICKETCATEGORY_WHERE);
         boolean bindTtApplicableFor = false;
@@ -459,6 +479,7 @@ public class TroubleTicketCategoryPersistenceImpl extends BasePersistenceImpl<Tr
             bindTtApplicableFor = true;
             sb.append(_FINDER_COLUMN_TROUBLETICKETAPPLICABLEFOR_TTAPPLICABLEFOR_2);
         }
+        sb.append(_FINDER_COLUMN_TROUBLETICKETAPPLICABLEFOR_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -536,6 +557,7 @@ public class TroubleTicketCategoryPersistenceImpl extends BasePersistenceImpl<Tr
         {
             queryPos.add(ttApplicableFor);
         }
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(troubleTicketCategory))
@@ -556,16 +578,17 @@ public class TroubleTicketCategoryPersistenceImpl extends BasePersistenceImpl<Tr
 
 
     /**
-     * Removes all the trouble ticket categories where ttApplicableFor = &#63; from the
-     * database.
+     * Removes all the trouble ticket categories where ttApplicableFor = &#63; and
+     * companyId = &#63; from the database.
      *
      * @param ttApplicableFor the tt applicable for
+     * @param companyId the company ID
      */
     @Override
-    public void removeByTroubleTicketApplicableFor(String ttApplicableFor)
+    public void removeByTroubleTicketApplicableFor(String ttApplicableFor, long companyId)
     {
-        for (TroubleTicketCategory troubleTicketCategory : findByTroubleTicketApplicableFor(ttApplicableFor, QueryUtil.ALL_POS, QueryUtil.ALL_POS,
-                null))
+        for (TroubleTicketCategory troubleTicketCategory : findByTroubleTicketApplicableFor(ttApplicableFor, companyId, QueryUtil.ALL_POS,
+                QueryUtil.ALL_POS, null))
         {
             remove(troubleTicketCategory);
         }
@@ -573,21 +596,23 @@ public class TroubleTicketCategoryPersistenceImpl extends BasePersistenceImpl<Tr
 
 
     /**
-     * Returns the number of trouble ticket categories where ttApplicableFor = &#63;.
+     * Returns the number of trouble ticket categories where ttApplicableFor = &#63; and
+     * companyId = &#63;.
      *
      * @param ttApplicableFor the tt applicable for
+     * @param companyId the company ID
      * @return the number of matching trouble ticket categories
      */
     @Override
-    public int countByTroubleTicketApplicableFor(String ttApplicableFor)
+    public int countByTroubleTicketApplicableFor(String ttApplicableFor, long companyId)
     {
         ttApplicableFor = Objects.toString(ttApplicableFor, "");
         FinderPath finderPath = _finderPathCountByTroubleTicketApplicableFor;
-        Object[] finderArgs = new Object[]{ttApplicableFor};
+        Object[] finderArgs = new Object[]{ttApplicableFor, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(2);
+            StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_TROUBLETICKETCATEGORY_WHERE);
             boolean bindTtApplicableFor = false;
             if (ttApplicableFor.isEmpty())
@@ -599,6 +624,7 @@ public class TroubleTicketCategoryPersistenceImpl extends BasePersistenceImpl<Tr
                 bindTtApplicableFor = true;
                 sb.append(_FINDER_COLUMN_TROUBLETICKETAPPLICABLEFOR_TTAPPLICABLEFOR_2);
             }
+            sb.append(_FINDER_COLUMN_TROUBLETICKETAPPLICABLEFOR_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -610,6 +636,7 @@ public class TroubleTicketCategoryPersistenceImpl extends BasePersistenceImpl<Tr
                 {
                     queryPos.add(ttApplicableFor);
                 }
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -625,8 +652,505 @@ public class TroubleTicketCategoryPersistenceImpl extends BasePersistenceImpl<Tr
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_TROUBLETICKETAPPLICABLEFOR_TTAPPLICABLEFOR_2 = "troubleTicketCategory.ttApplicableFor = ?";
-    private static final String _FINDER_COLUMN_TROUBLETICKETAPPLICABLEFOR_TTAPPLICABLEFOR_3 = "(troubleTicketCategory.ttApplicableFor IS NULL OR troubleTicketCategory.ttApplicableFor = '')";
+    private static final String _FINDER_COLUMN_TROUBLETICKETAPPLICABLEFOR_TTAPPLICABLEFOR_2 = "troubleTicketCategory.ttApplicableFor = ? AND ";
+    private static final String _FINDER_COLUMN_TROUBLETICKETAPPLICABLEFOR_TTAPPLICABLEFOR_3 = "(troubleTicketCategory.ttApplicableFor IS NULL OR troubleTicketCategory.ttApplicableFor = '') AND ";
+    private static final String _FINDER_COLUMN_TROUBLETICKETAPPLICABLEFOR_COMPANYID_2 = "troubleTicketCategory.companyId = ?";
+    private FinderPath _finderPathWithPaginationFindByCompanyId;
+    private FinderPath _finderPathWithoutPaginationFindByCompanyId;
+    private FinderPath _finderPathCountByCompanyId;
+
+
+    /**
+     * Returns all the trouble ticket categories where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching trouble ticket categories
+     */
+    @Override
+    public List<TroubleTicketCategory> findByCompanyId(long companyId)
+    {
+        return findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+    }
+
+
+    /**
+     * Returns a range of all the trouble ticket categories where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>TroubleTicketCategoryModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of trouble ticket categories
+     * @param end the upper bound of the range of trouble ticket categories (not
+     *            inclusive)
+     * @return the range of matching trouble ticket categories
+     */
+    @Override
+    public List<TroubleTicketCategory> findByCompanyId(long companyId, int start, int end)
+    {
+        return findByCompanyId(companyId, start, end, null);
+    }
+
+
+    /**
+     * Returns an ordered range of all the trouble ticket categories where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>TroubleTicketCategoryModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of trouble ticket categories
+     * @param end the upper bound of the range of trouble ticket categories (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching trouble ticket categories
+     */
+    @Override
+    public List<TroubleTicketCategory> findByCompanyId(long companyId, int start, int end, OrderByComparator<TroubleTicketCategory> orderByComparator)
+    {
+        return findByCompanyId(companyId, start, end, orderByComparator, true);
+    }
+
+
+    /**
+     * Returns an ordered range of all the trouble ticket categories where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>TroubleTicketCategoryModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of trouble ticket categories
+     * @param end the upper bound of the range of trouble ticket categories (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching trouble ticket categories
+     */
+    @Override
+    public List<TroubleTicketCategory> findByCompanyId(long companyId, int start, int end, OrderByComparator<TroubleTicketCategory> orderByComparator,
+            boolean useFinderCache)
+    {
+        FinderPath finderPath = null;
+        Object[] finderArgs = null;
+        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
+        {
+            if (useFinderCache)
+            {
+                finderPath = _finderPathWithoutPaginationFindByCompanyId;
+                finderArgs = new Object[]{companyId};
+            }
+        }
+        else if (useFinderCache)
+        {
+            finderPath = _finderPathWithPaginationFindByCompanyId;
+            finderArgs = new Object[]{companyId, start, end, orderByComparator};
+        }
+        List<TroubleTicketCategory> list = null;
+        if (useFinderCache)
+        {
+            list = (List<TroubleTicketCategory>) dummyFinderCache.getResult(finderPath, finderArgs);
+            if ((list != null) && !list.isEmpty())
+            {
+                for (TroubleTicketCategory troubleTicketCategory : list)
+                {
+                    if (companyId != troubleTicketCategory.getCompanyId())
+                    {
+                        list = null;
+                        break;
+                    }
+                }
+            }
+        }
+        if (list == null)
+        {
+            StringBundler sb = null;
+            if (orderByComparator != null)
+            {
+                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+            }
+            else
+            {
+                sb = new StringBundler(3);
+            }
+            sb.append(_SQL_SELECT_TROUBLETICKETCATEGORY_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            if (orderByComparator != null)
+            {
+                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+            }
+            else
+            {
+                sb.append(TroubleTicketCategoryModelImpl.ORDER_BY_JPQL);
+            }
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                list = (List<TroubleTicketCategory>) QueryUtil.list(query, getDialect(), start, end);
+                cacheResult(list);
+                if (useFinderCache)
+                {
+                    dummyFinderCache.putResult(finderPath, finderArgs, list);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return list;
+    }
+
+
+    /**
+     * Returns the first trouble ticket category in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching trouble ticket category
+     * @throws NoSuchTroubleTicketCategoryException if a matching trouble ticket category
+     *             could not be found
+     */
+    @Override
+    public TroubleTicketCategory findByCompanyId_First(long companyId, OrderByComparator<TroubleTicketCategory> orderByComparator)
+            throws NoSuchTroubleTicketCategoryException
+    {
+        TroubleTicketCategory troubleTicketCategory = fetchByCompanyId_First(companyId, orderByComparator);
+        if (troubleTicketCategory != null)
+        {
+            return troubleTicketCategory;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchTroubleTicketCategoryException(sb.toString());
+    }
+
+
+    /**
+     * Returns the first trouble ticket category in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching trouble ticket category, or <code>null</code> if a
+     *         matching trouble ticket category could not be found
+     */
+    @Override
+    public TroubleTicketCategory fetchByCompanyId_First(long companyId, OrderByComparator<TroubleTicketCategory> orderByComparator)
+    {
+        List<TroubleTicketCategory> list = findByCompanyId(companyId, 0, 1, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the last trouble ticket category in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching trouble ticket category
+     * @throws NoSuchTroubleTicketCategoryException if a matching trouble ticket category
+     *             could not be found
+     */
+    @Override
+    public TroubleTicketCategory findByCompanyId_Last(long companyId, OrderByComparator<TroubleTicketCategory> orderByComparator)
+            throws NoSuchTroubleTicketCategoryException
+    {
+        TroubleTicketCategory troubleTicketCategory = fetchByCompanyId_Last(companyId, orderByComparator);
+        if (troubleTicketCategory != null)
+        {
+            return troubleTicketCategory;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchTroubleTicketCategoryException(sb.toString());
+    }
+
+
+    /**
+     * Returns the last trouble ticket category in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching trouble ticket category, or <code>null</code> if a
+     *         matching trouble ticket category could not be found
+     */
+    @Override
+    public TroubleTicketCategory fetchByCompanyId_Last(long companyId, OrderByComparator<TroubleTicketCategory> orderByComparator)
+    {
+        int count = countByCompanyId(companyId);
+        if (count == 0)
+        {
+            return null;
+        }
+        List<TroubleTicketCategory> list = findByCompanyId(companyId, count - 1, count, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the trouble ticket categories before and after the current trouble ticket
+     * category in the ordered set where companyId = &#63;.
+     *
+     * @param ttCategoryIndex the primary key of the current trouble ticket category
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next trouble ticket category
+     * @throws NoSuchTroubleTicketCategoryException if a trouble ticket category with the
+     *             primary key could not be found
+     */
+    @Override
+    public TroubleTicketCategory[] findByCompanyId_PrevAndNext(long ttCategoryIndex, long companyId,
+            OrderByComparator<TroubleTicketCategory> orderByComparator) throws NoSuchTroubleTicketCategoryException
+    {
+        TroubleTicketCategory troubleTicketCategory = findByPrimaryKey(ttCategoryIndex);
+        Session session = null;
+        try
+        {
+            session = openSession();
+            TroubleTicketCategory[] array = new TroubleTicketCategoryImpl[3];
+            array[0] = getByCompanyId_PrevAndNext(session, troubleTicketCategory, companyId, orderByComparator, true);
+            array[1] = troubleTicketCategory;
+            array[2] = getByCompanyId_PrevAndNext(session, troubleTicketCategory, companyId, orderByComparator, false);
+            return array;
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+    }
+
+
+    protected TroubleTicketCategory getByCompanyId_PrevAndNext(Session session, TroubleTicketCategory troubleTicketCategory, long companyId,
+            OrderByComparator<TroubleTicketCategory> orderByComparator, boolean previous)
+    {
+        StringBundler sb = null;
+        if (orderByComparator != null)
+        {
+            sb = new StringBundler(
+                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+        }
+        else
+        {
+            sb = new StringBundler(3);
+        }
+        sb.append(_SQL_SELECT_TROUBLETICKETCATEGORY_WHERE);
+        sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+        if (orderByComparator != null)
+        {
+            String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
+            if (orderByConditionFields.length > 0)
+            {
+                sb.append(WHERE_AND);
+            }
+            for (int i = 0; i < orderByConditionFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByConditionFields[i]);
+                if ((i + 1) < orderByConditionFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN);
+                    }
+                }
+            }
+            sb.append(ORDER_BY_CLAUSE);
+            String[] orderByFields = orderByComparator.getOrderByFields();
+            for (int i = 0; i < orderByFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByFields[i]);
+                if ((i + 1) < orderByFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC);
+                    }
+                }
+            }
+        }
+        else
+        {
+            sb.append(TroubleTicketCategoryModelImpl.ORDER_BY_JPQL);
+        }
+        String sql = sb.toString();
+        Query query = session.createQuery(sql);
+        query.setFirstResult(0);
+        query.setMaxResults(2);
+        QueryPos queryPos = QueryPos.getInstance(query);
+        queryPos.add(companyId);
+        if (orderByComparator != null)
+        {
+            for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(troubleTicketCategory))
+            {
+                queryPos.add(orderByConditionValue);
+            }
+        }
+        List<TroubleTicketCategory> list = query.list();
+        if (list.size() == 2)
+        {
+            return list.get(1);
+        }
+        else
+        {
+            return null;
+        }
+    }
+
+
+    /**
+     * Removes all the trouble ticket categories where companyId = &#63; from the
+     * database.
+     *
+     * @param companyId the company ID
+     */
+    @Override
+    public void removeByCompanyId(long companyId)
+    {
+        for (TroubleTicketCategory troubleTicketCategory : findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        {
+            remove(troubleTicketCategory);
+        }
+    }
+
+
+    /**
+     * Returns the number of trouble ticket categories where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching trouble ticket categories
+     */
+    @Override
+    public int countByCompanyId(long companyId)
+    {
+        FinderPath finderPath = _finderPathCountByCompanyId;
+        Object[] finderArgs = new Object[]{companyId};
+        Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
+        if (count == null)
+        {
+            StringBundler sb = new StringBundler(2);
+            sb.append(_SQL_COUNT_TROUBLETICKETCATEGORY_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                count = (Long) query.uniqueResult();
+                dummyFinderCache.putResult(finderPath, finderArgs, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+    private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "troubleTicketCategory.companyId = ?";
 
 
     public TroubleTicketCategoryPersistenceImpl()
@@ -733,6 +1257,7 @@ public class TroubleTicketCategoryPersistenceImpl extends BasePersistenceImpl<Tr
         TroubleTicketCategory troubleTicketCategory = new TroubleTicketCategoryImpl();
         troubleTicketCategory.setNew(true);
         troubleTicketCategory.setPrimaryKey(ttCategoryIndex);
+        troubleTicketCategory.setCompanyId(CompanyThreadLocal.getCompanyId());
         return troubleTicketCategory;
     }
 
@@ -1174,14 +1699,22 @@ public class TroubleTicketCategoryPersistenceImpl extends BasePersistenceImpl<Tr
         _finderPathWithoutPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0], new String[0],
                 true);
         _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
-        _finderPathWithPaginationFindByTroubleTicketApplicableFor = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION,
-                "findByTroubleTicketApplicableFor",
-                new String[]{String.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"ttApplicableFor"}, true);
+        _finderPathWithPaginationFindByTroubleTicketApplicableFor = new FinderPath(
+                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByTroubleTicketApplicableFor", new String[]{String.class.getName(), Long.class.getName(),
+                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"ttApplicableFor", "companyId"}, true);
         _finderPathWithoutPaginationFindByTroubleTicketApplicableFor = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
-                "findByTroubleTicketApplicableFor", new String[]{String.class.getName()}, new String[]{"ttApplicableFor"}, true);
+                "findByTroubleTicketApplicableFor", new String[]{String.class.getName(), Long.class.getName()},
+                new String[]{"ttApplicableFor", "companyId"}, true);
         _finderPathCountByTroubleTicketApplicableFor = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByTroubleTicketApplicableFor",
-                new String[]{String.class.getName()}, new String[]{"ttApplicableFor"}, false);
+                new String[]{String.class.getName(), Long.class.getName()}, new String[]{"ttApplicableFor", "companyId"}, false);
+        _finderPathWithPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"companyId"}, true);
+        _finderPathWithoutPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, true);
+        _finderPathCountByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, false);
     }
 
 

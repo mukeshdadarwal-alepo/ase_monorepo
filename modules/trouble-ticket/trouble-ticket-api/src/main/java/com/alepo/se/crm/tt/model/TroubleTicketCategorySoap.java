@@ -32,6 +32,7 @@ public class TroubleTicketCategorySoap implements Serializable
     public static TroubleTicketCategorySoap toSoapModel(TroubleTicketCategory model)
     {
         TroubleTicketCategorySoap soapModel = new TroubleTicketCategorySoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setTtCategoryIndex(model.getTtCategoryIndex());
         soapModel.setTtType(model.getTtType());
         soapModel.setTtCategoryName(model.getTtCategoryName());
@@ -99,6 +100,18 @@ public class TroubleTicketCategorySoap implements Serializable
     }
 
 
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
+    }
+
+
     public long getTtCategoryIndex()
     {
         return _ttCategoryIndex;
@@ -158,6 +171,7 @@ public class TroubleTicketCategorySoap implements Serializable
         _ttApplicableFor = ttApplicableFor;
     }
 
+    private long _companyId;
     private long _ttCategoryIndex;
     private String _ttType;
     private String _ttCategoryName;

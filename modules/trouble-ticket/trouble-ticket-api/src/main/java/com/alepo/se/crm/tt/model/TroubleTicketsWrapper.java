@@ -41,6 +41,7 @@ public class TroubleTicketsWrapper extends BaseModelWrapper<TroubleTickets> impl
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("troubleTicketIndex", getTroubleTicketIndex());
         attributes.put("troubleTicketType", getTroubleTicketType());
         attributes.put("problemDescription", getProblemDescription());
@@ -98,6 +99,11 @@ public class TroubleTicketsWrapper extends BaseModelWrapper<TroubleTickets> impl
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long troubleTicketIndex = (Long) attributes.get("troubleTicketIndex");
         if (troubleTicketIndex != null)
         {
@@ -397,6 +403,18 @@ public class TroubleTicketsWrapper extends BaseModelWrapper<TroubleTickets> impl
     public String getCategory()
     {
         return model.getCategory();
+    }
+
+
+    /**
+     * Returns the company ID of this trouble tickets.
+     *
+     * @return the company ID of this trouble tickets
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -1107,6 +1125,18 @@ public class TroubleTicketsWrapper extends BaseModelWrapper<TroubleTickets> impl
     public void setAssignedAffiliateIndex(long assignedAffiliateIndex)
     {
         model.setAssignedAffiliateIndex(assignedAffiliateIndex);
+    }
+
+
+    /**
+     * Sets the company ID of this trouble tickets.
+     *
+     * @param companyId the company ID of this trouble tickets
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

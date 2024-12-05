@@ -42,16 +42,19 @@ public interface TicketAttachmentsPersistence extends BasePersistence<TicketAtta
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
     /**
-     * Returns all the ticket attachmentses where ticketIndex = &#63;.
+     * Returns all the ticket attachmentses where ticketIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param ticketIndex the ticket index
+     * @param companyId the company ID
      * @return the matching ticket attachmentses
      */
-    public java.util.List<TicketAttachments> findByTicketAttachmentsByTicketIndex(long ticketIndex);
+    public java.util.List<TicketAttachments> findByTicketAttachmentsByTicketIndex(long ticketIndex, long companyId);
 
 
     /**
-     * Returns a range of all the ticket attachmentses where ticketIndex = &#63;.
+     * Returns a range of all the ticket attachmentses where ticketIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -65,15 +68,17 @@ public interface TicketAttachmentsPersistence extends BasePersistence<TicketAtta
      * </p>
      *
      * @param ticketIndex the ticket index
+     * @param companyId the company ID
      * @param start the lower bound of the range of ticket attachmentses
      * @param end the upper bound of the range of ticket attachmentses (not inclusive)
      * @return the range of matching ticket attachmentses
      */
-    public java.util.List<TicketAttachments> findByTicketAttachmentsByTicketIndex(long ticketIndex, int start, int end);
+    public java.util.List<TicketAttachments> findByTicketAttachmentsByTicketIndex(long ticketIndex, long companyId, int start, int end);
 
 
     /**
-     * Returns an ordered range of all the ticket attachmentses where ticketIndex = &#63;.
+     * Returns an ordered range of all the ticket attachmentses where ticketIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -87,18 +92,20 @@ public interface TicketAttachmentsPersistence extends BasePersistence<TicketAtta
      * </p>
      *
      * @param ticketIndex the ticket index
+     * @param companyId the company ID
      * @param start the lower bound of the range of ticket attachmentses
      * @param end the upper bound of the range of ticket attachmentses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching ticket attachmentses
      */
-    public java.util.List<TicketAttachments> findByTicketAttachmentsByTicketIndex(long ticketIndex, int start, int end,
+    public java.util.List<TicketAttachments> findByTicketAttachmentsByTicketIndex(long ticketIndex, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<TicketAttachments> orderByComparator);
 
 
     /**
-     * Returns an ordered range of all the ticket attachmentses where ticketIndex = &#63;.
+     * Returns an ordered range of all the ticket attachmentses where ticketIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -112,6 +119,7 @@ public interface TicketAttachmentsPersistence extends BasePersistence<TicketAtta
      * </p>
      *
      * @param ticketIndex the ticket index
+     * @param companyId the company ID
      * @param start the lower bound of the range of ticket attachmentses
      * @param end the upper bound of the range of ticket attachmentses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -119,95 +127,277 @@ public interface TicketAttachmentsPersistence extends BasePersistence<TicketAtta
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching ticket attachmentses
      */
-    public java.util.List<TicketAttachments> findByTicketAttachmentsByTicketIndex(long ticketIndex, int start, int end,
+    public java.util.List<TicketAttachments> findByTicketAttachmentsByTicketIndex(long ticketIndex, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<TicketAttachments> orderByComparator, boolean useFinderCache);
 
 
     /**
-     * Returns the first ticket attachments in the ordered set where ticketIndex = &#63;.
+     * Returns the first ticket attachments in the ordered set where ticketIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param ticketIndex the ticket index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching ticket attachments
      * @throws NoSuchTicketAttachmentsException if a matching ticket attachments could not
      *             be found
      */
-    public TicketAttachments findByTicketAttachmentsByTicketIndex_First(long ticketIndex,
+    public TicketAttachments findByTicketAttachmentsByTicketIndex_First(long ticketIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<TicketAttachments> orderByComparator) throws NoSuchTicketAttachmentsException;
 
 
     /**
-     * Returns the first ticket attachments in the ordered set where ticketIndex = &#63;.
+     * Returns the first ticket attachments in the ordered set where ticketIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param ticketIndex the ticket index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching ticket attachments, or <code>null</code> if a matching
      *         ticket attachments could not be found
      */
-    public TicketAttachments fetchByTicketAttachmentsByTicketIndex_First(long ticketIndex,
+    public TicketAttachments fetchByTicketAttachmentsByTicketIndex_First(long ticketIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<TicketAttachments> orderByComparator);
 
 
     /**
-     * Returns the last ticket attachments in the ordered set where ticketIndex = &#63;.
+     * Returns the last ticket attachments in the ordered set where ticketIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param ticketIndex the ticket index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching ticket attachments
      * @throws NoSuchTicketAttachmentsException if a matching ticket attachments could not
      *             be found
      */
-    public TicketAttachments findByTicketAttachmentsByTicketIndex_Last(long ticketIndex,
+    public TicketAttachments findByTicketAttachmentsByTicketIndex_Last(long ticketIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<TicketAttachments> orderByComparator) throws NoSuchTicketAttachmentsException;
 
 
     /**
-     * Returns the last ticket attachments in the ordered set where ticketIndex = &#63;.
+     * Returns the last ticket attachments in the ordered set where ticketIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param ticketIndex the ticket index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching ticket attachments, or <code>null</code> if a matching
      *         ticket attachments could not be found
      */
-    public TicketAttachments fetchByTicketAttachmentsByTicketIndex_Last(long ticketIndex,
+    public TicketAttachments fetchByTicketAttachmentsByTicketIndex_Last(long ticketIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<TicketAttachments> orderByComparator);
 
 
     /**
      * Returns the ticket attachmentses before and after the current ticket attachments in
-     * the ordered set where ticketIndex = &#63;.
+     * the ordered set where ticketIndex = &#63; and companyId = &#63;.
      *
      * @param attachmentIndex the primary key of the current ticket attachments
      * @param ticketIndex the ticket index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next ticket attachments
      * @throws NoSuchTicketAttachmentsException if a ticket attachments with the primary
      *             key could not be found
      */
-    public TicketAttachments[] findByTicketAttachmentsByTicketIndex_PrevAndNext(long attachmentIndex, long ticketIndex,
+    public TicketAttachments[] findByTicketAttachmentsByTicketIndex_PrevAndNext(long attachmentIndex, long ticketIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<TicketAttachments> orderByComparator) throws NoSuchTicketAttachmentsException;
 
 
     /**
-     * Removes all the ticket attachmentses where ticketIndex = &#63; from the database.
+     * Removes all the ticket attachmentses where ticketIndex = &#63; and companyId =
+     * &#63; from the database.
      *
      * @param ticketIndex the ticket index
+     * @param companyId the company ID
      */
-    public void removeByTicketAttachmentsByTicketIndex(long ticketIndex);
+    public void removeByTicketAttachmentsByTicketIndex(long ticketIndex, long companyId);
 
 
     /**
-     * Returns the number of ticket attachmentses where ticketIndex = &#63;.
+     * Returns the number of ticket attachmentses where ticketIndex = &#63; and companyId
+     * = &#63;.
      *
      * @param ticketIndex the ticket index
+     * @param companyId the company ID
      * @return the number of matching ticket attachmentses
      */
-    public int countByTicketAttachmentsByTicketIndex(long ticketIndex);
+    public int countByTicketAttachmentsByTicketIndex(long ticketIndex, long companyId);
+
+
+    /**
+     * Returns all the ticket attachmentses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching ticket attachmentses
+     */
+    public java.util.List<TicketAttachments> findByCompanyId(long companyId);
+
+
+    /**
+     * Returns a range of all the ticket attachmentses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>TicketAttachmentsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of ticket attachmentses
+     * @param end the upper bound of the range of ticket attachmentses (not inclusive)
+     * @return the range of matching ticket attachmentses
+     */
+    public java.util.List<TicketAttachments> findByCompanyId(long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the ticket attachmentses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>TicketAttachmentsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of ticket attachmentses
+     * @param end the upper bound of the range of ticket attachmentses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching ticket attachmentses
+     */
+    public java.util.List<TicketAttachments> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<TicketAttachments> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the ticket attachmentses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>TicketAttachmentsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of ticket attachmentses
+     * @param end the upper bound of the range of ticket attachmentses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching ticket attachmentses
+     */
+    public java.util.List<TicketAttachments> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<TicketAttachments> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first ticket attachments in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching ticket attachments
+     * @throws NoSuchTicketAttachmentsException if a matching ticket attachments could not
+     *             be found
+     */
+    public TicketAttachments findByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<TicketAttachments> orderByComparator) throws NoSuchTicketAttachmentsException;
+
+
+    /**
+     * Returns the first ticket attachments in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching ticket attachments, or <code>null</code> if a matching
+     *         ticket attachments could not be found
+     */
+    public TicketAttachments fetchByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<TicketAttachments> orderByComparator);
+
+
+    /**
+     * Returns the last ticket attachments in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching ticket attachments
+     * @throws NoSuchTicketAttachmentsException if a matching ticket attachments could not
+     *             be found
+     */
+    public TicketAttachments findByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<TicketAttachments> orderByComparator) throws NoSuchTicketAttachmentsException;
+
+
+    /**
+     * Returns the last ticket attachments in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching ticket attachments, or <code>null</code> if a matching
+     *         ticket attachments could not be found
+     */
+    public TicketAttachments fetchByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<TicketAttachments> orderByComparator);
+
+
+    /**
+     * Returns the ticket attachmentses before and after the current ticket attachments in
+     * the ordered set where companyId = &#63;.
+     *
+     * @param attachmentIndex the primary key of the current ticket attachments
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next ticket attachments
+     * @throws NoSuchTicketAttachmentsException if a ticket attachments with the primary
+     *             key could not be found
+     */
+    public TicketAttachments[] findByCompanyId_PrevAndNext(long attachmentIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<TicketAttachments> orderByComparator) throws NoSuchTicketAttachmentsException;
+
+
+    /**
+     * Removes all the ticket attachmentses where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public void removeByCompanyId(long companyId);
+
+
+    /**
+     * Returns the number of ticket attachmentses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching ticket attachmentses
+     */
+    public int countByCompanyId(long companyId);
 
 
     /**

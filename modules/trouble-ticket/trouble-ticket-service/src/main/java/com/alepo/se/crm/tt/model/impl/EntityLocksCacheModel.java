@@ -64,8 +64,10 @@ public class EntityLocksCacheModel implements CacheModel<EntityLocks>, Externali
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(15);
-        sb.append("{lockIndex=");
+        StringBundler sb = new StringBundler(17);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", lockIndex=");
         sb.append(lockIndex);
         sb.append(", entity=");
         sb.append(entity);
@@ -88,6 +90,7 @@ public class EntityLocksCacheModel implements CacheModel<EntityLocks>, Externali
     public EntityLocks toEntityModel()
     {
         EntityLocksImpl entityLocksImpl = new EntityLocksImpl();
+        entityLocksImpl.setCompanyId(companyId);
         entityLocksImpl.setLockIndex(lockIndex);
         if (entity == null)
         {
@@ -138,6 +141,7 @@ public class EntityLocksCacheModel implements CacheModel<EntityLocks>, Externali
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         lockIndex = objectInput.readLong();
         entity = objectInput.readUTF();
         lockID = objectInput.readLong();
@@ -151,6 +155,7 @@ public class EntityLocksCacheModel implements CacheModel<EntityLocks>, Externali
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(lockIndex);
         if (entity == null)
         {
@@ -181,6 +186,7 @@ public class EntityLocksCacheModel implements CacheModel<EntityLocks>, Externali
         objectOutput.writeLong(unlockTime);
     }
 
+    public long companyId;
     public long lockIndex;
     public String entity;
     public long lockID;

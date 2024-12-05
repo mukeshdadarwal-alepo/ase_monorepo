@@ -11,7 +11,6 @@
  */
 package com.alepo.se.crm.tt.service;
 
-import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.tt.model.TroubleTickets;
 import com.alepo.se.crm.tt.model.TroubleTicketsHistory;
 
@@ -49,7 +48,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
 public interface TroubleTicketsLocalService extends BaseLocalService, PersistedModelLocalService
 {
 

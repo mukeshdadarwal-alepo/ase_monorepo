@@ -62,8 +62,10 @@ public class TTStandardReplyCacheModel implements CacheModel<TTStandardReply>, E
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(13);
-        sb.append("{ttStandardReplyIndex=");
+        StringBundler sb = new StringBundler(15);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", ttStandardReplyIndex=");
         sb.append(ttStandardReplyIndex);
         sb.append(", title=");
         sb.append(title);
@@ -84,6 +86,7 @@ public class TTStandardReplyCacheModel implements CacheModel<TTStandardReply>, E
     public TTStandardReply toEntityModel()
     {
         TTStandardReplyImpl ttStandardReplyImpl = new TTStandardReplyImpl();
+        ttStandardReplyImpl.setCompanyId(companyId);
         ttStandardReplyImpl.setTtStandardReplyIndex(ttStandardReplyIndex);
         if (title == null)
         {
@@ -112,6 +115,7 @@ public class TTStandardReplyCacheModel implements CacheModel<TTStandardReply>, E
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         ttStandardReplyIndex = objectInput.readLong();
         title = objectInput.readUTF();
         status = objectInput.readInt();
@@ -124,6 +128,7 @@ public class TTStandardReplyCacheModel implements CacheModel<TTStandardReply>, E
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(ttStandardReplyIndex);
         if (title == null)
         {
@@ -146,6 +151,7 @@ public class TTStandardReplyCacheModel implements CacheModel<TTStandardReply>, E
         objectOutput.writeInt(visibility);
     }
 
+    public long companyId;
     public long ttStandardReplyIndex;
     public String title;
     public int status;

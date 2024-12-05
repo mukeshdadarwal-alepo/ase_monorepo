@@ -33,6 +33,7 @@ import com.liferay.portal.kernel.dao.orm.SessionFactory;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 import com.liferay.portal.kernel.service.persistence.impl.BasePersistenceImpl;
 import com.liferay.portal.kernel.util.HashMapDictionary;
@@ -97,28 +98,32 @@ public class TroubleTicketSubcategoryPersistenceImpl extends BasePersistenceImpl
 
     /**
      * Returns the trouble ticket subcategory where ttSubcategoryName = &#63; and
-     * ttCategoryIndex = &#63; or throws a
+     * ttCategoryIndex = &#63; and companyId = &#63; or throws a
      * <code>NoSuchTroubleTicketSubcategoryException</code> if it could not be found.
      *
      * @param ttSubcategoryName the tt subcategory name
      * @param ttCategoryIndex the tt category index
+     * @param companyId the company ID
      * @return the matching trouble ticket subcategory
      * @throws NoSuchTroubleTicketSubcategoryException if a matching trouble ticket
      *             subcategory could not be found
      */
     @Override
-    public TroubleTicketSubcategory findByTroubleTicketSubcategoryNameAndCategoryIndex(String ttSubcategoryName, long ttCategoryIndex)
+    public TroubleTicketSubcategory findByTroubleTicketSubcategoryNameAndCategoryIndex(String ttSubcategoryName, long ttCategoryIndex, long companyId)
             throws NoSuchTroubleTicketSubcategoryException
     {
-        TroubleTicketSubcategory troubleTicketSubcategory = fetchByTroubleTicketSubcategoryNameAndCategoryIndex(ttSubcategoryName, ttCategoryIndex);
+        TroubleTicketSubcategory troubleTicketSubcategory = fetchByTroubleTicketSubcategoryNameAndCategoryIndex(ttSubcategoryName, ttCategoryIndex,
+                companyId);
         if (troubleTicketSubcategory == null)
         {
-            StringBundler sb = new StringBundler(6);
+            StringBundler sb = new StringBundler(8);
             sb.append(_NO_SUCH_ENTITY_WITH_KEY);
             sb.append("ttSubcategoryName=");
             sb.append(ttSubcategoryName);
             sb.append(", ttCategoryIndex=");
             sb.append(ttCategoryIndex);
+            sb.append(", companyId=");
+            sb.append(companyId);
             sb.append("}");
             if (_log.isDebugEnabled())
             {
@@ -132,41 +137,44 @@ public class TroubleTicketSubcategoryPersistenceImpl extends BasePersistenceImpl
 
     /**
      * Returns the trouble ticket subcategory where ttSubcategoryName = &#63; and
-     * ttCategoryIndex = &#63; or returns <code>null</code> if it could not be found. Uses
-     * the finder cache.
+     * ttCategoryIndex = &#63; and companyId = &#63; or returns <code>null</code> if it
+     * could not be found. Uses the finder cache.
      *
      * @param ttSubcategoryName the tt subcategory name
      * @param ttCategoryIndex the tt category index
+     * @param companyId the company ID
      * @return the matching trouble ticket subcategory, or <code>null</code> if a matching
      *         trouble ticket subcategory could not be found
      */
     @Override
-    public TroubleTicketSubcategory fetchByTroubleTicketSubcategoryNameAndCategoryIndex(String ttSubcategoryName, long ttCategoryIndex)
+    public TroubleTicketSubcategory fetchByTroubleTicketSubcategoryNameAndCategoryIndex(String ttSubcategoryName, long ttCategoryIndex,
+            long companyId)
     {
-        return fetchByTroubleTicketSubcategoryNameAndCategoryIndex(ttSubcategoryName, ttCategoryIndex, true);
+        return fetchByTroubleTicketSubcategoryNameAndCategoryIndex(ttSubcategoryName, ttCategoryIndex, companyId, true);
     }
 
 
     /**
      * Returns the trouble ticket subcategory where ttSubcategoryName = &#63; and
-     * ttCategoryIndex = &#63; or returns <code>null</code> if it could not be found,
-     * optionally using the finder cache.
+     * ttCategoryIndex = &#63; and companyId = &#63; or returns <code>null</code> if it
+     * could not be found, optionally using the finder cache.
      *
      * @param ttSubcategoryName the tt subcategory name
      * @param ttCategoryIndex the tt category index
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching trouble ticket subcategory, or <code>null</code> if a matching
      *         trouble ticket subcategory could not be found
      */
     @Override
     public TroubleTicketSubcategory fetchByTroubleTicketSubcategoryNameAndCategoryIndex(String ttSubcategoryName, long ttCategoryIndex,
-            boolean useFinderCache)
+            long companyId, boolean useFinderCache)
     {
         ttSubcategoryName = Objects.toString(ttSubcategoryName, "");
         Object[] finderArgs = null;
         if (useFinderCache)
         {
-            finderArgs = new Object[]{ttSubcategoryName, ttCategoryIndex};
+            finderArgs = new Object[]{ttSubcategoryName, ttCategoryIndex, companyId};
         }
         Object result = null;
         if (useFinderCache)
@@ -177,14 +185,14 @@ public class TroubleTicketSubcategoryPersistenceImpl extends BasePersistenceImpl
         {
             TroubleTicketSubcategory troubleTicketSubcategory = (TroubleTicketSubcategory) result;
             if (!Objects.equals(ttSubcategoryName, troubleTicketSubcategory.getTtSubcategoryName())
-                    || (ttCategoryIndex != troubleTicketSubcategory.getTtCategoryIndex()))
+                    || (ttCategoryIndex != troubleTicketSubcategory.getTtCategoryIndex()) || (companyId != troubleTicketSubcategory.getCompanyId()))
             {
                 result = null;
             }
         }
         if (result == null)
         {
-            StringBundler sb = new StringBundler(4);
+            StringBundler sb = new StringBundler(5);
             sb.append(_SQL_SELECT_TROUBLETICKETSUBCATEGORY_WHERE);
             boolean bindTtSubcategoryName = false;
             if (ttSubcategoryName.isEmpty())
@@ -197,6 +205,7 @@ public class TroubleTicketSubcategoryPersistenceImpl extends BasePersistenceImpl
                 sb.append(_FINDER_COLUMN_TROUBLETICKETSUBCATEGORYNAMEANDCATEGORYINDEX_TTSUBCATEGORYNAME_2);
             }
             sb.append(_FINDER_COLUMN_TROUBLETICKETSUBCATEGORYNAMEANDCATEGORYINDEX_TTCATEGORYINDEX_2);
+            sb.append(_FINDER_COLUMN_TROUBLETICKETSUBCATEGORYNAMEANDCATEGORYINDEX_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -209,6 +218,7 @@ public class TroubleTicketSubcategoryPersistenceImpl extends BasePersistenceImpl
                     queryPos.add(ttSubcategoryName);
                 }
                 queryPos.add(ttCategoryIndex);
+                queryPos.add(companyId);
                 List<TroubleTicketSubcategory> list = query.list();
                 if (list.isEmpty())
                 {
@@ -226,10 +236,10 @@ public class TroubleTicketSubcategoryPersistenceImpl extends BasePersistenceImpl
                         {
                             if (!useFinderCache)
                             {
-                                finderArgs = new Object[]{ttSubcategoryName, ttCategoryIndex};
+                                finderArgs = new Object[]{ttSubcategoryName, ttCategoryIndex, companyId};
                             }
                             _log.warn(
-                                    "TroubleTicketSubcategoryPersistenceImpl.fetchByTroubleTicketSubcategoryNameAndCategoryIndex(String, long, boolean) with parameters ("
+                                    "TroubleTicketSubcategoryPersistenceImpl.fetchByTroubleTicketSubcategoryNameAndCategoryIndex(String, long, long, boolean) with parameters ("
                                             + StringUtil.merge(finderArgs)
                                             + ") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
                         }
@@ -261,39 +271,42 @@ public class TroubleTicketSubcategoryPersistenceImpl extends BasePersistenceImpl
 
     /**
      * Removes the trouble ticket subcategory where ttSubcategoryName = &#63; and
-     * ttCategoryIndex = &#63; from the database.
+     * ttCategoryIndex = &#63; and companyId = &#63; from the database.
      *
      * @param ttSubcategoryName the tt subcategory name
      * @param ttCategoryIndex the tt category index
+     * @param companyId the company ID
      * @return the trouble ticket subcategory that was removed
      */
     @Override
-    public TroubleTicketSubcategory removeByTroubleTicketSubcategoryNameAndCategoryIndex(String ttSubcategoryName, long ttCategoryIndex)
-            throws NoSuchTroubleTicketSubcategoryException
+    public TroubleTicketSubcategory removeByTroubleTicketSubcategoryNameAndCategoryIndex(String ttSubcategoryName, long ttCategoryIndex,
+            long companyId) throws NoSuchTroubleTicketSubcategoryException
     {
-        TroubleTicketSubcategory troubleTicketSubcategory = findByTroubleTicketSubcategoryNameAndCategoryIndex(ttSubcategoryName, ttCategoryIndex);
+        TroubleTicketSubcategory troubleTicketSubcategory = findByTroubleTicketSubcategoryNameAndCategoryIndex(ttSubcategoryName, ttCategoryIndex,
+                companyId);
         return remove(troubleTicketSubcategory);
     }
 
 
     /**
      * Returns the number of trouble ticket subcategories where ttSubcategoryName = &#63;
-     * and ttCategoryIndex = &#63;.
+     * and ttCategoryIndex = &#63; and companyId = &#63;.
      *
      * @param ttSubcategoryName the tt subcategory name
      * @param ttCategoryIndex the tt category index
+     * @param companyId the company ID
      * @return the number of matching trouble ticket subcategories
      */
     @Override
-    public int countByTroubleTicketSubcategoryNameAndCategoryIndex(String ttSubcategoryName, long ttCategoryIndex)
+    public int countByTroubleTicketSubcategoryNameAndCategoryIndex(String ttSubcategoryName, long ttCategoryIndex, long companyId)
     {
         ttSubcategoryName = Objects.toString(ttSubcategoryName, "");
         FinderPath finderPath = _finderPathCountByTroubleTicketSubcategoryNameAndCategoryIndex;
-        Object[] finderArgs = new Object[]{ttSubcategoryName, ttCategoryIndex};
+        Object[] finderArgs = new Object[]{ttSubcategoryName, ttCategoryIndex, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(3);
+            StringBundler sb = new StringBundler(4);
             sb.append(_SQL_COUNT_TROUBLETICKETSUBCATEGORY_WHERE);
             boolean bindTtSubcategoryName = false;
             if (ttSubcategoryName.isEmpty())
@@ -306,6 +319,7 @@ public class TroubleTicketSubcategoryPersistenceImpl extends BasePersistenceImpl
                 sb.append(_FINDER_COLUMN_TROUBLETICKETSUBCATEGORYNAMEANDCATEGORYINDEX_TTSUBCATEGORYNAME_2);
             }
             sb.append(_FINDER_COLUMN_TROUBLETICKETSUBCATEGORYNAMEANDCATEGORYINDEX_TTCATEGORYINDEX_2);
+            sb.append(_FINDER_COLUMN_TROUBLETICKETSUBCATEGORYNAMEANDCATEGORYINDEX_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -318,6 +332,7 @@ public class TroubleTicketSubcategoryPersistenceImpl extends BasePersistenceImpl
                     queryPos.add(ttSubcategoryName);
                 }
                 queryPos.add(ttCategoryIndex);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -335,7 +350,505 @@ public class TroubleTicketSubcategoryPersistenceImpl extends BasePersistenceImpl
 
     private static final String _FINDER_COLUMN_TROUBLETICKETSUBCATEGORYNAMEANDCATEGORYINDEX_TTSUBCATEGORYNAME_2 = "troubleTicketSubcategory.ttSubcategoryName = ? AND ";
     private static final String _FINDER_COLUMN_TROUBLETICKETSUBCATEGORYNAMEANDCATEGORYINDEX_TTSUBCATEGORYNAME_3 = "(troubleTicketSubcategory.ttSubcategoryName IS NULL OR troubleTicketSubcategory.ttSubcategoryName = '') AND ";
-    private static final String _FINDER_COLUMN_TROUBLETICKETSUBCATEGORYNAMEANDCATEGORYINDEX_TTCATEGORYINDEX_2 = "troubleTicketSubcategory.ttCategoryIndex = ?";
+    private static final String _FINDER_COLUMN_TROUBLETICKETSUBCATEGORYNAMEANDCATEGORYINDEX_TTCATEGORYINDEX_2 = "troubleTicketSubcategory.ttCategoryIndex = ? AND ";
+    private static final String _FINDER_COLUMN_TROUBLETICKETSUBCATEGORYNAMEANDCATEGORYINDEX_COMPANYID_2 = "troubleTicketSubcategory.companyId = ?";
+    private FinderPath _finderPathWithPaginationFindByCompanyId;
+    private FinderPath _finderPathWithoutPaginationFindByCompanyId;
+    private FinderPath _finderPathCountByCompanyId;
+
+
+    /**
+     * Returns all the trouble ticket subcategories where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching trouble ticket subcategories
+     */
+    @Override
+    public List<TroubleTicketSubcategory> findByCompanyId(long companyId)
+    {
+        return findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+    }
+
+
+    /**
+     * Returns a range of all the trouble ticket subcategories where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>TroubleTicketSubcategoryModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of trouble ticket subcategories
+     * @param end the upper bound of the range of trouble ticket subcategories (not
+     *            inclusive)
+     * @return the range of matching trouble ticket subcategories
+     */
+    @Override
+    public List<TroubleTicketSubcategory> findByCompanyId(long companyId, int start, int end)
+    {
+        return findByCompanyId(companyId, start, end, null);
+    }
+
+
+    /**
+     * Returns an ordered range of all the trouble ticket subcategories where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>TroubleTicketSubcategoryModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of trouble ticket subcategories
+     * @param end the upper bound of the range of trouble ticket subcategories (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching trouble ticket subcategories
+     */
+    @Override
+    public List<TroubleTicketSubcategory> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<TroubleTicketSubcategory> orderByComparator)
+    {
+        return findByCompanyId(companyId, start, end, orderByComparator, true);
+    }
+
+
+    /**
+     * Returns an ordered range of all the trouble ticket subcategories where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>TroubleTicketSubcategoryModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of trouble ticket subcategories
+     * @param end the upper bound of the range of trouble ticket subcategories (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching trouble ticket subcategories
+     */
+    @Override
+    public List<TroubleTicketSubcategory> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<TroubleTicketSubcategory> orderByComparator, boolean useFinderCache)
+    {
+        FinderPath finderPath = null;
+        Object[] finderArgs = null;
+        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
+        {
+            if (useFinderCache)
+            {
+                finderPath = _finderPathWithoutPaginationFindByCompanyId;
+                finderArgs = new Object[]{companyId};
+            }
+        }
+        else if (useFinderCache)
+        {
+            finderPath = _finderPathWithPaginationFindByCompanyId;
+            finderArgs = new Object[]{companyId, start, end, orderByComparator};
+        }
+        List<TroubleTicketSubcategory> list = null;
+        if (useFinderCache)
+        {
+            list = (List<TroubleTicketSubcategory>) dummyFinderCache.getResult(finderPath, finderArgs);
+            if ((list != null) && !list.isEmpty())
+            {
+                for (TroubleTicketSubcategory troubleTicketSubcategory : list)
+                {
+                    if (companyId != troubleTicketSubcategory.getCompanyId())
+                    {
+                        list = null;
+                        break;
+                    }
+                }
+            }
+        }
+        if (list == null)
+        {
+            StringBundler sb = null;
+            if (orderByComparator != null)
+            {
+                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+            }
+            else
+            {
+                sb = new StringBundler(3);
+            }
+            sb.append(_SQL_SELECT_TROUBLETICKETSUBCATEGORY_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            if (orderByComparator != null)
+            {
+                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+            }
+            else
+            {
+                sb.append(TroubleTicketSubcategoryModelImpl.ORDER_BY_JPQL);
+            }
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                list = (List<TroubleTicketSubcategory>) QueryUtil.list(query, getDialect(), start, end);
+                cacheResult(list);
+                if (useFinderCache)
+                {
+                    dummyFinderCache.putResult(finderPath, finderArgs, list);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return list;
+    }
+
+
+    /**
+     * Returns the first trouble ticket subcategory in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching trouble ticket subcategory
+     * @throws NoSuchTroubleTicketSubcategoryException if a matching trouble ticket
+     *             subcategory could not be found
+     */
+    @Override
+    public TroubleTicketSubcategory findByCompanyId_First(long companyId, OrderByComparator<TroubleTicketSubcategory> orderByComparator)
+            throws NoSuchTroubleTicketSubcategoryException
+    {
+        TroubleTicketSubcategory troubleTicketSubcategory = fetchByCompanyId_First(companyId, orderByComparator);
+        if (troubleTicketSubcategory != null)
+        {
+            return troubleTicketSubcategory;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchTroubleTicketSubcategoryException(sb.toString());
+    }
+
+
+    /**
+     * Returns the first trouble ticket subcategory in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching trouble ticket subcategory, or <code>null</code> if a
+     *         matching trouble ticket subcategory could not be found
+     */
+    @Override
+    public TroubleTicketSubcategory fetchByCompanyId_First(long companyId, OrderByComparator<TroubleTicketSubcategory> orderByComparator)
+    {
+        List<TroubleTicketSubcategory> list = findByCompanyId(companyId, 0, 1, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the last trouble ticket subcategory in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching trouble ticket subcategory
+     * @throws NoSuchTroubleTicketSubcategoryException if a matching trouble ticket
+     *             subcategory could not be found
+     */
+    @Override
+    public TroubleTicketSubcategory findByCompanyId_Last(long companyId, OrderByComparator<TroubleTicketSubcategory> orderByComparator)
+            throws NoSuchTroubleTicketSubcategoryException
+    {
+        TroubleTicketSubcategory troubleTicketSubcategory = fetchByCompanyId_Last(companyId, orderByComparator);
+        if (troubleTicketSubcategory != null)
+        {
+            return troubleTicketSubcategory;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchTroubleTicketSubcategoryException(sb.toString());
+    }
+
+
+    /**
+     * Returns the last trouble ticket subcategory in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching trouble ticket subcategory, or <code>null</code> if a
+     *         matching trouble ticket subcategory could not be found
+     */
+    @Override
+    public TroubleTicketSubcategory fetchByCompanyId_Last(long companyId, OrderByComparator<TroubleTicketSubcategory> orderByComparator)
+    {
+        int count = countByCompanyId(companyId);
+        if (count == 0)
+        {
+            return null;
+        }
+        List<TroubleTicketSubcategory> list = findByCompanyId(companyId, count - 1, count, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the trouble ticket subcategories before and after the current trouble
+     * ticket subcategory in the ordered set where companyId = &#63;.
+     *
+     * @param ttSubcategoryIndex the primary key of the current trouble ticket subcategory
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next trouble ticket subcategory
+     * @throws NoSuchTroubleTicketSubcategoryException if a trouble ticket subcategory
+     *             with the primary key could not be found
+     */
+    @Override
+    public TroubleTicketSubcategory[] findByCompanyId_PrevAndNext(long ttSubcategoryIndex, long companyId,
+            OrderByComparator<TroubleTicketSubcategory> orderByComparator) throws NoSuchTroubleTicketSubcategoryException
+    {
+        TroubleTicketSubcategory troubleTicketSubcategory = findByPrimaryKey(ttSubcategoryIndex);
+        Session session = null;
+        try
+        {
+            session = openSession();
+            TroubleTicketSubcategory[] array = new TroubleTicketSubcategoryImpl[3];
+            array[0] = getByCompanyId_PrevAndNext(session, troubleTicketSubcategory, companyId, orderByComparator, true);
+            array[1] = troubleTicketSubcategory;
+            array[2] = getByCompanyId_PrevAndNext(session, troubleTicketSubcategory, companyId, orderByComparator, false);
+            return array;
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+    }
+
+
+    protected TroubleTicketSubcategory getByCompanyId_PrevAndNext(Session session, TroubleTicketSubcategory troubleTicketSubcategory, long companyId,
+            OrderByComparator<TroubleTicketSubcategory> orderByComparator, boolean previous)
+    {
+        StringBundler sb = null;
+        if (orderByComparator != null)
+        {
+            sb = new StringBundler(
+                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+        }
+        else
+        {
+            sb = new StringBundler(3);
+        }
+        sb.append(_SQL_SELECT_TROUBLETICKETSUBCATEGORY_WHERE);
+        sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+        if (orderByComparator != null)
+        {
+            String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
+            if (orderByConditionFields.length > 0)
+            {
+                sb.append(WHERE_AND);
+            }
+            for (int i = 0; i < orderByConditionFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByConditionFields[i]);
+                if ((i + 1) < orderByConditionFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN);
+                    }
+                }
+            }
+            sb.append(ORDER_BY_CLAUSE);
+            String[] orderByFields = orderByComparator.getOrderByFields();
+            for (int i = 0; i < orderByFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByFields[i]);
+                if ((i + 1) < orderByFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC);
+                    }
+                }
+            }
+        }
+        else
+        {
+            sb.append(TroubleTicketSubcategoryModelImpl.ORDER_BY_JPQL);
+        }
+        String sql = sb.toString();
+        Query query = session.createQuery(sql);
+        query.setFirstResult(0);
+        query.setMaxResults(2);
+        QueryPos queryPos = QueryPos.getInstance(query);
+        queryPos.add(companyId);
+        if (orderByComparator != null)
+        {
+            for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(troubleTicketSubcategory))
+            {
+                queryPos.add(orderByConditionValue);
+            }
+        }
+        List<TroubleTicketSubcategory> list = query.list();
+        if (list.size() == 2)
+        {
+            return list.get(1);
+        }
+        else
+        {
+            return null;
+        }
+    }
+
+
+    /**
+     * Removes all the trouble ticket subcategories where companyId = &#63; from the
+     * database.
+     *
+     * @param companyId the company ID
+     */
+    @Override
+    public void removeByCompanyId(long companyId)
+    {
+        for (TroubleTicketSubcategory troubleTicketSubcategory : findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        {
+            remove(troubleTicketSubcategory);
+        }
+    }
+
+
+    /**
+     * Returns the number of trouble ticket subcategories where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching trouble ticket subcategories
+     */
+    @Override
+    public int countByCompanyId(long companyId)
+    {
+        FinderPath finderPath = _finderPathCountByCompanyId;
+        Object[] finderArgs = new Object[]{companyId};
+        Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
+        if (count == null)
+        {
+            StringBundler sb = new StringBundler(2);
+            sb.append(_SQL_COUNT_TROUBLETICKETSUBCATEGORY_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                count = (Long) query.uniqueResult();
+                dummyFinderCache.putResult(finderPath, finderArgs, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+    private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "troubleTicketSubcategory.companyId = ?";
 
 
     public TroubleTicketSubcategoryPersistenceImpl()
@@ -357,7 +870,8 @@ public class TroubleTicketSubcategoryPersistenceImpl extends BasePersistenceImpl
     {
         dummyEntityCache.putResult(TroubleTicketSubcategoryImpl.class, troubleTicketSubcategory.getPrimaryKey(), troubleTicketSubcategory);
         dummyFinderCache.putResult(_finderPathFetchByTroubleTicketSubcategoryNameAndCategoryIndex,
-                new Object[]{troubleTicketSubcategory.getTtSubcategoryName(), troubleTicketSubcategory.getTtCategoryIndex()},
+                new Object[]{troubleTicketSubcategory.getTtSubcategoryName(), troubleTicketSubcategory.getTtCategoryIndex(),
+                        troubleTicketSubcategory.getCompanyId()},
                 troubleTicketSubcategory);
     }
 
@@ -434,8 +948,8 @@ public class TroubleTicketSubcategoryPersistenceImpl extends BasePersistenceImpl
 
     protected void cacheUniqueFindersCache(TroubleTicketSubcategoryModelImpl troubleTicketSubcategoryModelImpl)
     {
-        Object[] args = new Object[]{troubleTicketSubcategoryModelImpl.getTtSubcategoryName(),
-                troubleTicketSubcategoryModelImpl.getTtCategoryIndex()};
+        Object[] args = new Object[]{troubleTicketSubcategoryModelImpl.getTtSubcategoryName(), troubleTicketSubcategoryModelImpl.getTtCategoryIndex(),
+                troubleTicketSubcategoryModelImpl.getCompanyId()};
         dummyFinderCache.putResult(_finderPathCountByTroubleTicketSubcategoryNameAndCategoryIndex, args, Long.valueOf(1));
         dummyFinderCache.putResult(_finderPathFetchByTroubleTicketSubcategoryNameAndCategoryIndex, args, troubleTicketSubcategoryModelImpl);
     }
@@ -454,6 +968,7 @@ public class TroubleTicketSubcategoryPersistenceImpl extends BasePersistenceImpl
         TroubleTicketSubcategory troubleTicketSubcategory = new TroubleTicketSubcategoryImpl();
         troubleTicketSubcategory.setNew(true);
         troubleTicketSubcategory.setPrimaryKey(ttSubcategoryIndex);
+        troubleTicketSubcategory.setCompanyId(CompanyThreadLocal.getCompanyId());
         return troubleTicketSubcategory;
     }
 
@@ -899,11 +1414,20 @@ public class TroubleTicketSubcategoryPersistenceImpl extends BasePersistenceImpl
                 true);
         _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
         _finderPathFetchByTroubleTicketSubcategoryNameAndCategoryIndex = new FinderPath(FINDER_CLASS_NAME_ENTITY,
-                "fetchByTroubleTicketSubcategoryNameAndCategoryIndex", new String[]{String.class.getName(), Long.class.getName()},
-                new String[]{"ttSubcategoryName", "ttCategoryIndex"}, true);
+                "fetchByTroubleTicketSubcategoryNameAndCategoryIndex",
+                new String[]{String.class.getName(), Long.class.getName(), Long.class.getName()},
+                new String[]{"ttSubcategoryName", "ttCategoryIndex", "companyId"}, true);
         _finderPathCountByTroubleTicketSubcategoryNameAndCategoryIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
-                "countByTroubleTicketSubcategoryNameAndCategoryIndex", new String[]{String.class.getName(), Long.class.getName()},
-                new String[]{"ttSubcategoryName", "ttCategoryIndex"}, false);
+                "countByTroubleTicketSubcategoryNameAndCategoryIndex",
+                new String[]{String.class.getName(), Long.class.getName(), Long.class.getName()},
+                new String[]{"ttSubcategoryName", "ttCategoryIndex", "companyId"}, false);
+        _finderPathWithPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"companyId"}, true);
+        _finderPathWithoutPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, true);
+        _finderPathCountByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, false);
     }
 
 

@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -72,23 +73,25 @@ public class TroubleTicketsModelImpl extends BaseModelImpl<TroubleTickets> imple
      * instead.
      */
     public static final String TABLE_NAME = "troubletickets";
-    public static final Object[][] TABLE_COLUMNS = {{"TroubleTicketIndex", Types.BIGINT}, {"troubleTicketType", Types.VARCHAR},
-            {"ProblemDescription", Types.VARCHAR}, {"ResoultionDescription", Types.VARCHAR}, {"severity", Types.VARCHAR},
-            {"raisedFor", Types.VARCHAR}, {"Status", Types.INTEGER}, {"LastStatusUpdateTime", Types.TIMESTAMP}, {"LastModify", Types.TIMESTAMP},
-            {"CreateDate", Types.TIMESTAMP}, {"createdBy", Types.VARCHAR}, {"ttCategoryIndex", Types.BIGINT}, {"ticketOwner", Types.VARCHAR},
-            {"Priority", Types.INTEGER}, {"Synopsis", Types.VARCHAR}, {"userIndex", Types.BIGINT}, {"affiliateIndex", Types.BIGINT},
-            {"mobile", Types.BIGINT}, {"MasterTicketId", Types.INTEGER}, {"IsMbr", Types.BOOLEAN}, {"hierarchyType", Types.INTEGER},
-            {"ttSubCategoryIndex", Types.BIGINT}, {"assignedAffiliateIndex", Types.BIGINT}, {"userGroupIndex", Types.BIGINT},
-            {"internalComments", Types.VARCHAR}, {"externalComments", Types.VARCHAR}, {"lastUpdatedFromIP", Types.VARCHAR},
-            {"ticketDueDate", Types.TIMESTAMP}, {"ttCloseDate", Types.TIMESTAMP}, {"additionalDetails", Types.VARCHAR},
-            {"CustomField1", Types.VARCHAR}, {"CustomField2", Types.VARCHAR}, {"CustomField3", Types.VARCHAR}, {"CustomField4", Types.VARCHAR},
-            {"CustomField5", Types.VARCHAR}, {"CustomField6", Types.VARCHAR}, {"CustomField7", Types.VARCHAR}, {"CustomField8", Types.VARCHAR},
-            {"CustomField9", Types.VARCHAR}, {"CustomField10", Types.VARCHAR}, {"CustomField11", Types.VARCHAR}, {"CustomField12", Types.VARCHAR},
-            {"CustomField13", Types.VARCHAR}, {"CustomField14", Types.VARCHAR}, {"CustomField15", Types.VARCHAR}, {"CustomField16", Types.VARCHAR},
-            {"CustomField17", Types.VARCHAR}, {"CustomField18", Types.VARCHAR}, {"CustomField19", Types.VARCHAR}, {"CustomField20", Types.VARCHAR}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"TroubleTicketIndex", Types.BIGINT},
+            {"troubleTicketType", Types.VARCHAR}, {"ProblemDescription", Types.VARCHAR}, {"ResoultionDescription", Types.VARCHAR},
+            {"severity", Types.VARCHAR}, {"raisedFor", Types.VARCHAR}, {"Status", Types.INTEGER}, {"LastStatusUpdateTime", Types.TIMESTAMP},
+            {"LastModify", Types.TIMESTAMP}, {"CreateDate", Types.TIMESTAMP}, {"createdBy", Types.VARCHAR}, {"ttCategoryIndex", Types.BIGINT},
+            {"ticketOwner", Types.VARCHAR}, {"Priority", Types.INTEGER}, {"Synopsis", Types.VARCHAR}, {"userIndex", Types.BIGINT},
+            {"affiliateIndex", Types.BIGINT}, {"mobile", Types.BIGINT}, {"MasterTicketId", Types.INTEGER}, {"IsMbr", Types.BOOLEAN},
+            {"hierarchyType", Types.INTEGER}, {"ttSubCategoryIndex", Types.BIGINT}, {"assignedAffiliateIndex", Types.BIGINT},
+            {"userGroupIndex", Types.BIGINT}, {"internalComments", Types.VARCHAR}, {"externalComments", Types.VARCHAR},
+            {"lastUpdatedFromIP", Types.VARCHAR}, {"ticketDueDate", Types.TIMESTAMP}, {"ttCloseDate", Types.TIMESTAMP},
+            {"additionalDetails", Types.VARCHAR}, {"CustomField1", Types.VARCHAR}, {"CustomField2", Types.VARCHAR}, {"CustomField3", Types.VARCHAR},
+            {"CustomField4", Types.VARCHAR}, {"CustomField5", Types.VARCHAR}, {"CustomField6", Types.VARCHAR}, {"CustomField7", Types.VARCHAR},
+            {"CustomField8", Types.VARCHAR}, {"CustomField9", Types.VARCHAR}, {"CustomField10", Types.VARCHAR}, {"CustomField11", Types.VARCHAR},
+            {"CustomField12", Types.VARCHAR}, {"CustomField13", Types.VARCHAR}, {"CustomField14", Types.VARCHAR}, {"CustomField15", Types.VARCHAR},
+            {"CustomField16", Types.VARCHAR}, {"CustomField17", Types.VARCHAR}, {"CustomField18", Types.VARCHAR}, {"CustomField19", Types.VARCHAR},
+            {"CustomField20", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("TroubleTicketIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("troubleTicketType", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("ProblemDescription", Types.VARCHAR);
@@ -140,7 +143,7 @@ public class TroubleTicketsModelImpl extends BaseModelImpl<TroubleTickets> imple
         TABLE_COLUMNS_MAP.put("CustomField19", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("CustomField20", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table troubletickets (TroubleTicketIndex LONG not null primary key,troubleTicketType VARCHAR(75) null,ProblemDescription VARCHAR(75) null,ResoultionDescription VARCHAR(75) null,severity VARCHAR(75) null,raisedFor VARCHAR(75) null,Status INTEGER,LastStatusUpdateTime DATE null,LastModify DATE null,CreateDate DATE null,createdBy VARCHAR(75) null,ttCategoryIndex LONG,ticketOwner VARCHAR(75) null,Priority INTEGER,Synopsis VARCHAR(75) null,userIndex LONG,affiliateIndex LONG,mobile LONG,MasterTicketId INTEGER,IsMbr BOOLEAN,hierarchyType INTEGER,ttSubCategoryIndex LONG,assignedAffiliateIndex LONG,userGroupIndex LONG,internalComments VARCHAR(75) null,externalComments VARCHAR(75) null,lastUpdatedFromIP VARCHAR(75) null,ticketDueDate DATE null,ttCloseDate DATE null,additionalDetails VARCHAR(75) null,CustomField1 VARCHAR(75) null,CustomField2 VARCHAR(75) null,CustomField3 VARCHAR(75) null,CustomField4 VARCHAR(75) null,CustomField5 VARCHAR(75) null,CustomField6 VARCHAR(75) null,CustomField7 VARCHAR(75) null,CustomField8 VARCHAR(75) null,CustomField9 VARCHAR(75) null,CustomField10 VARCHAR(75) null,CustomField11 VARCHAR(75) null,CustomField12 VARCHAR(75) null,CustomField13 VARCHAR(75) null,CustomField14 VARCHAR(75) null,CustomField15 VARCHAR(75) null,CustomField16 VARCHAR(75) null,CustomField17 VARCHAR(75) null,CustomField18 VARCHAR(75) null,CustomField19 VARCHAR(75) null,CustomField20 VARCHAR(75) null)";
+    public static final String TABLE_SQL_CREATE = "create table troubletickets (companyId LONG,TroubleTicketIndex LONG not null primary key,troubleTicketType VARCHAR(75) null,ProblemDescription VARCHAR(75) null,ResoultionDescription VARCHAR(75) null,severity VARCHAR(75) null,raisedFor VARCHAR(75) null,Status INTEGER,LastStatusUpdateTime DATE null,LastModify DATE null,CreateDate DATE null,createdBy VARCHAR(75) null,ttCategoryIndex LONG,ticketOwner VARCHAR(75) null,Priority INTEGER,Synopsis VARCHAR(75) null,userIndex LONG,affiliateIndex LONG,mobile LONG,MasterTicketId INTEGER,IsMbr BOOLEAN,hierarchyType INTEGER,ttSubCategoryIndex LONG,assignedAffiliateIndex LONG,userGroupIndex LONG,internalComments VARCHAR(75) null,externalComments VARCHAR(75) null,lastUpdatedFromIP VARCHAR(75) null,ticketDueDate DATE null,ttCloseDate DATE null,additionalDetails VARCHAR(75) null,CustomField1 VARCHAR(75) null,CustomField2 VARCHAR(75) null,CustomField3 VARCHAR(75) null,CustomField4 VARCHAR(75) null,CustomField5 VARCHAR(75) null,CustomField6 VARCHAR(75) null,CustomField7 VARCHAR(75) null,CustomField8 VARCHAR(75) null,CustomField9 VARCHAR(75) null,CustomField10 VARCHAR(75) null,CustomField11 VARCHAR(75) null,CustomField12 VARCHAR(75) null,CustomField13 VARCHAR(75) null,CustomField14 VARCHAR(75) null,CustomField15 VARCHAR(75) null,CustomField16 VARCHAR(75) null,CustomField17 VARCHAR(75) null,CustomField18 VARCHAR(75) null,CustomField19 VARCHAR(75) null,CustomField20 VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table troubletickets";
     public static final String ORDER_BY_JPQL = " ORDER BY troubleTickets.troubleTicketIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY troubletickets.TroubleTicketIndex ASC";
@@ -151,7 +154,12 @@ public class TroubleTicketsModelImpl extends BaseModelImpl<TroubleTickets> imple
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long TROUBLETICKETINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long TROUBLETICKETINDEX_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -187,6 +195,7 @@ public class TroubleTicketsModelImpl extends BaseModelImpl<TroubleTickets> imple
             return null;
         }
         TroubleTickets model = new TroubleTicketsImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setTroubleTicketIndex(soapModel.getTroubleTicketIndex());
         model.setTroubleTicketType(soapModel.getTroubleTicketType());
         model.setProblemDescription(soapModel.getProblemDescription());
@@ -383,6 +392,8 @@ public class TroubleTicketsModelImpl extends BaseModelImpl<TroubleTickets> imple
     {
         Map<String, Function<TroubleTickets, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<TroubleTickets, Object>>();
         Map<String, BiConsumer<TroubleTickets, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<TroubleTickets, ?>>();
+        attributeGetterFunctions.put("companyId", TroubleTickets::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<TroubleTickets, Long>) TroubleTickets::setCompanyId);
         attributeGetterFunctions.put("troubleTicketIndex", TroubleTickets::getTroubleTicketIndex);
         attributeSetterBiConsumers.put("troubleTicketIndex", (BiConsumer<TroubleTickets, Long>) TroubleTickets::setTroubleTicketIndex);
         attributeGetterFunctions.put("troubleTicketType", TroubleTickets::getTroubleTicketType);
@@ -485,6 +496,36 @@ public class TroubleTicketsModelImpl extends BaseModelImpl<TroubleTickets> imple
         attributeSetterBiConsumers.put("customField20", (BiConsumer<TroubleTickets, String>) TroubleTickets::setCustomField20);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -1694,7 +1735,7 @@ public class TroubleTicketsModelImpl extends BaseModelImpl<TroubleTickets> imple
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, TroubleTickets.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), TroubleTickets.class.getName(), getPrimaryKey());
     }
 
 
@@ -1722,6 +1763,7 @@ public class TroubleTicketsModelImpl extends BaseModelImpl<TroubleTickets> imple
     public Object clone()
     {
         TroubleTicketsImpl troubleTicketsImpl = new TroubleTicketsImpl();
+        troubleTicketsImpl.setCompanyId(getCompanyId());
         troubleTicketsImpl.setTroubleTicketIndex(getTroubleTicketIndex());
         troubleTicketsImpl.setTroubleTicketType(getTroubleTicketType());
         troubleTicketsImpl.setProblemDescription(getProblemDescription());
@@ -1861,6 +1903,7 @@ public class TroubleTicketsModelImpl extends BaseModelImpl<TroubleTickets> imple
     public CacheModel<TroubleTickets> toCacheModel()
     {
         TroubleTicketsCacheModel troubleTicketsCacheModel = new TroubleTicketsCacheModel();
+        troubleTicketsCacheModel.companyId = getCompanyId();
         troubleTicketsCacheModel.troubleTicketIndex = getTroubleTicketIndex();
         troubleTicketsCacheModel.troubleTicketType = getTroubleTicketType();
         String troubleTicketType = troubleTicketsCacheModel.troubleTicketType;
@@ -2175,6 +2218,7 @@ public class TroubleTicketsModelImpl extends BaseModelImpl<TroubleTickets> imple
         private static final Function<InvocationHandler, TroubleTickets> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _troubleTicketIndex;
     private String _troubleTicketType;
     private String _problemDescription;
@@ -2256,6 +2300,7 @@ public class TroubleTicketsModelImpl extends BaseModelImpl<TroubleTickets> imple
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("TroubleTicketIndex", _troubleTicketIndex);
         _columnOriginalValues.put("troubleTicketType", _troubleTicketType);
         _columnOriginalValues.put("ProblemDescription", _problemDescription);
@@ -2358,56 +2403,57 @@ public class TroubleTicketsModelImpl extends BaseModelImpl<TroubleTickets> imple
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("TroubleTicketIndex", 1L);
-        columnBitmasks.put("troubleTicketType", 2L);
-        columnBitmasks.put("ProblemDescription", 4L);
-        columnBitmasks.put("ResoultionDescription", 8L);
-        columnBitmasks.put("severity", 16L);
-        columnBitmasks.put("raisedFor", 32L);
-        columnBitmasks.put("Status", 64L);
-        columnBitmasks.put("LastStatusUpdateTime", 128L);
-        columnBitmasks.put("LastModify", 256L);
-        columnBitmasks.put("CreateDate", 512L);
-        columnBitmasks.put("createdBy", 1024L);
-        columnBitmasks.put("ttCategoryIndex", 2048L);
-        columnBitmasks.put("ticketOwner", 4096L);
-        columnBitmasks.put("Priority", 8192L);
-        columnBitmasks.put("Synopsis", 16384L);
-        columnBitmasks.put("userIndex", 32768L);
-        columnBitmasks.put("affiliateIndex", 65536L);
-        columnBitmasks.put("mobile", 131072L);
-        columnBitmasks.put("MasterTicketId", 262144L);
-        columnBitmasks.put("IsMbr", 524288L);
-        columnBitmasks.put("hierarchyType", 1048576L);
-        columnBitmasks.put("ttSubCategoryIndex", 2097152L);
-        columnBitmasks.put("assignedAffiliateIndex", 4194304L);
-        columnBitmasks.put("userGroupIndex", 8388608L);
-        columnBitmasks.put("internalComments", 16777216L);
-        columnBitmasks.put("externalComments", 33554432L);
-        columnBitmasks.put("lastUpdatedFromIP", 67108864L);
-        columnBitmasks.put("ticketDueDate", 134217728L);
-        columnBitmasks.put("ttCloseDate", 268435456L);
-        columnBitmasks.put("additionalDetails", 536870912L);
-        columnBitmasks.put("CustomField1", 1073741824L);
-        columnBitmasks.put("CustomField2", 2147483648L);
-        columnBitmasks.put("CustomField3", 4294967296L);
-        columnBitmasks.put("CustomField4", 8589934592L);
-        columnBitmasks.put("CustomField5", 17179869184L);
-        columnBitmasks.put("CustomField6", 34359738368L);
-        columnBitmasks.put("CustomField7", 68719476736L);
-        columnBitmasks.put("CustomField8", 137438953472L);
-        columnBitmasks.put("CustomField9", 274877906944L);
-        columnBitmasks.put("CustomField10", 549755813888L);
-        columnBitmasks.put("CustomField11", 1099511627776L);
-        columnBitmasks.put("CustomField12", 2199023255552L);
-        columnBitmasks.put("CustomField13", 4398046511104L);
-        columnBitmasks.put("CustomField14", 8796093022208L);
-        columnBitmasks.put("CustomField15", 17592186044416L);
-        columnBitmasks.put("CustomField16", 35184372088832L);
-        columnBitmasks.put("CustomField17", 70368744177664L);
-        columnBitmasks.put("CustomField18", 140737488355328L);
-        columnBitmasks.put("CustomField19", 281474976710656L);
-        columnBitmasks.put("CustomField20", 562949953421312L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("TroubleTicketIndex", 2L);
+        columnBitmasks.put("troubleTicketType", 4L);
+        columnBitmasks.put("ProblemDescription", 8L);
+        columnBitmasks.put("ResoultionDescription", 16L);
+        columnBitmasks.put("severity", 32L);
+        columnBitmasks.put("raisedFor", 64L);
+        columnBitmasks.put("Status", 128L);
+        columnBitmasks.put("LastStatusUpdateTime", 256L);
+        columnBitmasks.put("LastModify", 512L);
+        columnBitmasks.put("CreateDate", 1024L);
+        columnBitmasks.put("createdBy", 2048L);
+        columnBitmasks.put("ttCategoryIndex", 4096L);
+        columnBitmasks.put("ticketOwner", 8192L);
+        columnBitmasks.put("Priority", 16384L);
+        columnBitmasks.put("Synopsis", 32768L);
+        columnBitmasks.put("userIndex", 65536L);
+        columnBitmasks.put("affiliateIndex", 131072L);
+        columnBitmasks.put("mobile", 262144L);
+        columnBitmasks.put("MasterTicketId", 524288L);
+        columnBitmasks.put("IsMbr", 1048576L);
+        columnBitmasks.put("hierarchyType", 2097152L);
+        columnBitmasks.put("ttSubCategoryIndex", 4194304L);
+        columnBitmasks.put("assignedAffiliateIndex", 8388608L);
+        columnBitmasks.put("userGroupIndex", 16777216L);
+        columnBitmasks.put("internalComments", 33554432L);
+        columnBitmasks.put("externalComments", 67108864L);
+        columnBitmasks.put("lastUpdatedFromIP", 134217728L);
+        columnBitmasks.put("ticketDueDate", 268435456L);
+        columnBitmasks.put("ttCloseDate", 536870912L);
+        columnBitmasks.put("additionalDetails", 1073741824L);
+        columnBitmasks.put("CustomField1", 2147483648L);
+        columnBitmasks.put("CustomField2", 4294967296L);
+        columnBitmasks.put("CustomField3", 8589934592L);
+        columnBitmasks.put("CustomField4", 17179869184L);
+        columnBitmasks.put("CustomField5", 34359738368L);
+        columnBitmasks.put("CustomField6", 68719476736L);
+        columnBitmasks.put("CustomField7", 137438953472L);
+        columnBitmasks.put("CustomField8", 274877906944L);
+        columnBitmasks.put("CustomField9", 549755813888L);
+        columnBitmasks.put("CustomField10", 1099511627776L);
+        columnBitmasks.put("CustomField11", 2199023255552L);
+        columnBitmasks.put("CustomField12", 4398046511104L);
+        columnBitmasks.put("CustomField13", 8796093022208L);
+        columnBitmasks.put("CustomField14", 17592186044416L);
+        columnBitmasks.put("CustomField15", 35184372088832L);
+        columnBitmasks.put("CustomField16", 70368744177664L);
+        columnBitmasks.put("CustomField17", 140737488355328L);
+        columnBitmasks.put("CustomField18", 281474976710656L);
+        columnBitmasks.put("CustomField19", 562949953421312L);
+        columnBitmasks.put("CustomField20", 1125899906842624L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

@@ -42,56 +42,231 @@ public interface EscalationJobPersistence extends BasePersistence<EscalationJob>
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
     /**
-     * Returns the escalation job where troubleTicketIndex = &#63; or throws a
-     * <code>NoSuchEscalationJobException</code> if it could not be found.
+     * Returns the escalation job where troubleTicketIndex = &#63; and companyId = &#63;
+     * or throws a <code>NoSuchEscalationJobException</code> if it could not be found.
      *
      * @param troubleTicketIndex the trouble ticket index
+     * @param companyId the company ID
      * @return the matching escalation job
      * @throws NoSuchEscalationJobException if a matching escalation job could not be
      *             found
      */
-    public EscalationJob findByEscalationJobByTroubleTicket(long troubleTicketIndex) throws NoSuchEscalationJobException;
+    public EscalationJob findByEscalationJobByTroubleTicket(long troubleTicketIndex, long companyId) throws NoSuchEscalationJobException;
 
 
     /**
-     * Returns the escalation job where troubleTicketIndex = &#63; or returns
-     * <code>null</code> if it could not be found. Uses the finder cache.
+     * Returns the escalation job where troubleTicketIndex = &#63; and companyId = &#63;
+     * or returns <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param troubleTicketIndex the trouble ticket index
+     * @param companyId the company ID
      * @return the matching escalation job, or <code>null</code> if a matching escalation
      *         job could not be found
      */
-    public EscalationJob fetchByEscalationJobByTroubleTicket(long troubleTicketIndex);
+    public EscalationJob fetchByEscalationJobByTroubleTicket(long troubleTicketIndex, long companyId);
 
 
     /**
-     * Returns the escalation job where troubleTicketIndex = &#63; or returns
-     * <code>null</code> if it could not be found, optionally using the finder cache.
+     * Returns the escalation job where troubleTicketIndex = &#63; and companyId = &#63;
+     * or returns <code>null</code> if it could not be found, optionally using the finder
+     * cache.
      *
      * @param troubleTicketIndex the trouble ticket index
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching escalation job, or <code>null</code> if a matching escalation
      *         job could not be found
      */
-    public EscalationJob fetchByEscalationJobByTroubleTicket(long troubleTicketIndex, boolean useFinderCache);
+    public EscalationJob fetchByEscalationJobByTroubleTicket(long troubleTicketIndex, long companyId, boolean useFinderCache);
 
 
     /**
-     * Removes the escalation job where troubleTicketIndex = &#63; from the database.
+     * Removes the escalation job where troubleTicketIndex = &#63; and companyId = &#63;
+     * from the database.
      *
      * @param troubleTicketIndex the trouble ticket index
+     * @param companyId the company ID
      * @return the escalation job that was removed
      */
-    public EscalationJob removeByEscalationJobByTroubleTicket(long troubleTicketIndex) throws NoSuchEscalationJobException;
+    public EscalationJob removeByEscalationJobByTroubleTicket(long troubleTicketIndex, long companyId) throws NoSuchEscalationJobException;
 
 
     /**
-     * Returns the number of escalation jobs where troubleTicketIndex = &#63;.
+     * Returns the number of escalation jobs where troubleTicketIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param troubleTicketIndex the trouble ticket index
+     * @param companyId the company ID
      * @return the number of matching escalation jobs
      */
-    public int countByEscalationJobByTroubleTicket(long troubleTicketIndex);
+    public int countByEscalationJobByTroubleTicket(long troubleTicketIndex, long companyId);
+
+
+    /**
+     * Returns all the escalation jobs where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching escalation jobs
+     */
+    public java.util.List<EscalationJob> findByCompanyId(long companyId);
+
+
+    /**
+     * Returns a range of all the escalation jobs where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>EscalationJobModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of escalation jobs
+     * @param end the upper bound of the range of escalation jobs (not inclusive)
+     * @return the range of matching escalation jobs
+     */
+    public java.util.List<EscalationJob> findByCompanyId(long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the escalation jobs where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>EscalationJobModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of escalation jobs
+     * @param end the upper bound of the range of escalation jobs (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching escalation jobs
+     */
+    public java.util.List<EscalationJob> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<EscalationJob> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the escalation jobs where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>EscalationJobModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of escalation jobs
+     * @param end the upper bound of the range of escalation jobs (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching escalation jobs
+     */
+    public java.util.List<EscalationJob> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<EscalationJob> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first escalation job in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching escalation job
+     * @throws NoSuchEscalationJobException if a matching escalation job could not be
+     *             found
+     */
+    public EscalationJob findByCompanyId_First(long companyId, com.liferay.portal.kernel.util.OrderByComparator<EscalationJob> orderByComparator)
+            throws NoSuchEscalationJobException;
+
+
+    /**
+     * Returns the first escalation job in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching escalation job, or <code>null</code> if a matching
+     *         escalation job could not be found
+     */
+    public EscalationJob fetchByCompanyId_First(long companyId, com.liferay.portal.kernel.util.OrderByComparator<EscalationJob> orderByComparator);
+
+
+    /**
+     * Returns the last escalation job in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching escalation job
+     * @throws NoSuchEscalationJobException if a matching escalation job could not be
+     *             found
+     */
+    public EscalationJob findByCompanyId_Last(long companyId, com.liferay.portal.kernel.util.OrderByComparator<EscalationJob> orderByComparator)
+            throws NoSuchEscalationJobException;
+
+
+    /**
+     * Returns the last escalation job in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching escalation job, or <code>null</code> if a matching
+     *         escalation job could not be found
+     */
+    public EscalationJob fetchByCompanyId_Last(long companyId, com.liferay.portal.kernel.util.OrderByComparator<EscalationJob> orderByComparator);
+
+
+    /**
+     * Returns the escalation jobs before and after the current escalation job in the
+     * ordered set where companyId = &#63;.
+     *
+     * @param escalationJobIndex the primary key of the current escalation job
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next escalation job
+     * @throws NoSuchEscalationJobException if a escalation job with the primary key could
+     *             not be found
+     */
+    public EscalationJob[] findByCompanyId_PrevAndNext(long escalationJobIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<EscalationJob> orderByComparator) throws NoSuchEscalationJobException;
+
+
+    /**
+     * Removes all the escalation jobs where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public void removeByCompanyId(long companyId);
+
+
+    /**
+     * Returns the number of escalation jobs where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching escalation jobs
+     */
+    public int countByCompanyId(long companyId);
 
 
     /**

@@ -33,6 +33,7 @@ import com.liferay.portal.kernel.dao.orm.SessionFactory;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 import com.liferay.portal.kernel.service.persistence.impl.BasePersistenceImpl;
 import com.liferay.portal.kernel.util.HashMapDictionary;
@@ -91,20 +92,23 @@ public class TTReplyDeptPersistenceImpl extends BasePersistenceImpl<TTReplyDept>
 
 
     /**
-     * Returns all the tt reply depts where ttStandardReplyIndex = &#63;.
+     * Returns all the tt reply depts where ttStandardReplyIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param ttStandardReplyIndex the tt standard reply index
+     * @param companyId the company ID
      * @return the matching tt reply depts
      */
     @Override
-    public List<TTReplyDept> findByttStandardReplyIndex(long ttStandardReplyIndex)
+    public List<TTReplyDept> findByttStandardReplyIndex(long ttStandardReplyIndex, long companyId)
     {
-        return findByttStandardReplyIndex(ttStandardReplyIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findByttStandardReplyIndex(ttStandardReplyIndex, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
-     * Returns a range of all the tt reply depts where ttStandardReplyIndex = &#63;.
+     * Returns a range of all the tt reply depts where ttStandardReplyIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -118,20 +122,21 @@ public class TTReplyDeptPersistenceImpl extends BasePersistenceImpl<TTReplyDept>
      * </p>
      *
      * @param ttStandardReplyIndex the tt standard reply index
+     * @param companyId the company ID
      * @param start the lower bound of the range of tt reply depts
      * @param end the upper bound of the range of tt reply depts (not inclusive)
      * @return the range of matching tt reply depts
      */
     @Override
-    public List<TTReplyDept> findByttStandardReplyIndex(long ttStandardReplyIndex, int start, int end)
+    public List<TTReplyDept> findByttStandardReplyIndex(long ttStandardReplyIndex, long companyId, int start, int end)
     {
-        return findByttStandardReplyIndex(ttStandardReplyIndex, start, end, null);
+        return findByttStandardReplyIndex(ttStandardReplyIndex, companyId, start, end, null);
     }
 
 
     /**
      * Returns an ordered range of all the tt reply depts where ttStandardReplyIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -145,6 +150,7 @@ public class TTReplyDeptPersistenceImpl extends BasePersistenceImpl<TTReplyDept>
      * </p>
      *
      * @param ttStandardReplyIndex the tt standard reply index
+     * @param companyId the company ID
      * @param start the lower bound of the range of tt reply depts
      * @param end the upper bound of the range of tt reply depts (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -152,16 +158,16 @@ public class TTReplyDeptPersistenceImpl extends BasePersistenceImpl<TTReplyDept>
      * @return the ordered range of matching tt reply depts
      */
     @Override
-    public List<TTReplyDept> findByttStandardReplyIndex(long ttStandardReplyIndex, int start, int end,
+    public List<TTReplyDept> findByttStandardReplyIndex(long ttStandardReplyIndex, long companyId, int start, int end,
             OrderByComparator<TTReplyDept> orderByComparator)
     {
-        return findByttStandardReplyIndex(ttStandardReplyIndex, start, end, orderByComparator, true);
+        return findByttStandardReplyIndex(ttStandardReplyIndex, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
      * Returns an ordered range of all the tt reply depts where ttStandardReplyIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -175,6 +181,7 @@ public class TTReplyDeptPersistenceImpl extends BasePersistenceImpl<TTReplyDept>
      * </p>
      *
      * @param ttStandardReplyIndex the tt standard reply index
+     * @param companyId the company ID
      * @param start the lower bound of the range of tt reply depts
      * @param end the upper bound of the range of tt reply depts (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -183,7 +190,7 @@ public class TTReplyDeptPersistenceImpl extends BasePersistenceImpl<TTReplyDept>
      * @return the ordered range of matching tt reply depts
      */
     @Override
-    public List<TTReplyDept> findByttStandardReplyIndex(long ttStandardReplyIndex, int start, int end,
+    public List<TTReplyDept> findByttStandardReplyIndex(long ttStandardReplyIndex, long companyId, int start, int end,
             OrderByComparator<TTReplyDept> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
@@ -193,13 +200,13 @@ public class TTReplyDeptPersistenceImpl extends BasePersistenceImpl<TTReplyDept>
             if (useFinderCache)
             {
                 finderPath = _finderPathWithoutPaginationFindByttStandardReplyIndex;
-                finderArgs = new Object[]{ttStandardReplyIndex};
+                finderArgs = new Object[]{ttStandardReplyIndex, companyId};
             }
         }
         else if (useFinderCache)
         {
             finderPath = _finderPathWithPaginationFindByttStandardReplyIndex;
-            finderArgs = new Object[]{ttStandardReplyIndex, start, end, orderByComparator};
+            finderArgs = new Object[]{ttStandardReplyIndex, companyId, start, end, orderByComparator};
         }
         List<TTReplyDept> list = null;
         if (useFinderCache)
@@ -209,7 +216,7 @@ public class TTReplyDeptPersistenceImpl extends BasePersistenceImpl<TTReplyDept>
             {
                 for (TTReplyDept ttReplyDept : list)
                 {
-                    if (ttStandardReplyIndex != ttReplyDept.getTtStandardReplyIndex())
+                    if ((ttStandardReplyIndex != ttReplyDept.getTtStandardReplyIndex()) || (companyId != ttReplyDept.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -222,14 +229,15 @@ public class TTReplyDeptPersistenceImpl extends BasePersistenceImpl<TTReplyDept>
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(3);
+                sb = new StringBundler(4);
             }
             sb.append(_SQL_SELECT_TTREPLYDEPT_WHERE);
             sb.append(_FINDER_COLUMN_TTSTANDARDREPLYINDEX_TTSTANDARDREPLYINDEX_2);
+            sb.append(_FINDER_COLUMN_TTSTANDARDREPLYINDEX_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -246,6 +254,7 @@ public class TTReplyDeptPersistenceImpl extends BasePersistenceImpl<TTReplyDept>
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(ttStandardReplyIndex);
+                queryPos.add(companyId);
                 list = (List<TTReplyDept>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -268,27 +277,30 @@ public class TTReplyDeptPersistenceImpl extends BasePersistenceImpl<TTReplyDept>
 
     /**
      * Returns the first tt reply dept in the ordered set where ttStandardReplyIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param ttStandardReplyIndex the tt standard reply index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching tt reply dept
      * @throws NoSuchTTReplyDeptException if a matching tt reply dept could not be found
      */
     @Override
-    public TTReplyDept findByttStandardReplyIndex_First(long ttStandardReplyIndex, OrderByComparator<TTReplyDept> orderByComparator)
+    public TTReplyDept findByttStandardReplyIndex_First(long ttStandardReplyIndex, long companyId, OrderByComparator<TTReplyDept> orderByComparator)
             throws NoSuchTTReplyDeptException
     {
-        TTReplyDept ttReplyDept = fetchByttStandardReplyIndex_First(ttStandardReplyIndex, orderByComparator);
+        TTReplyDept ttReplyDept = fetchByttStandardReplyIndex_First(ttStandardReplyIndex, companyId, orderByComparator);
         if (ttReplyDept != null)
         {
             return ttReplyDept;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("ttStandardReplyIndex=");
         sb.append(ttStandardReplyIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchTTReplyDeptException(sb.toString());
     }
@@ -296,18 +308,19 @@ public class TTReplyDeptPersistenceImpl extends BasePersistenceImpl<TTReplyDept>
 
     /**
      * Returns the first tt reply dept in the ordered set where ttStandardReplyIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param ttStandardReplyIndex the tt standard reply index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching tt reply dept, or <code>null</code> if a matching tt
      *         reply dept could not be found
      */
     @Override
-    public TTReplyDept fetchByttStandardReplyIndex_First(long ttStandardReplyIndex, OrderByComparator<TTReplyDept> orderByComparator)
+    public TTReplyDept fetchByttStandardReplyIndex_First(long ttStandardReplyIndex, long companyId, OrderByComparator<TTReplyDept> orderByComparator)
     {
-        List<TTReplyDept> list = findByttStandardReplyIndex(ttStandardReplyIndex, 0, 1, orderByComparator);
+        List<TTReplyDept> list = findByttStandardReplyIndex(ttStandardReplyIndex, companyId, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -318,27 +331,30 @@ public class TTReplyDeptPersistenceImpl extends BasePersistenceImpl<TTReplyDept>
 
     /**
      * Returns the last tt reply dept in the ordered set where ttStandardReplyIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param ttStandardReplyIndex the tt standard reply index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching tt reply dept
      * @throws NoSuchTTReplyDeptException if a matching tt reply dept could not be found
      */
     @Override
-    public TTReplyDept findByttStandardReplyIndex_Last(long ttStandardReplyIndex, OrderByComparator<TTReplyDept> orderByComparator)
+    public TTReplyDept findByttStandardReplyIndex_Last(long ttStandardReplyIndex, long companyId, OrderByComparator<TTReplyDept> orderByComparator)
             throws NoSuchTTReplyDeptException
     {
-        TTReplyDept ttReplyDept = fetchByttStandardReplyIndex_Last(ttStandardReplyIndex, orderByComparator);
+        TTReplyDept ttReplyDept = fetchByttStandardReplyIndex_Last(ttStandardReplyIndex, companyId, orderByComparator);
         if (ttReplyDept != null)
         {
             return ttReplyDept;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("ttStandardReplyIndex=");
         sb.append(ttStandardReplyIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchTTReplyDeptException(sb.toString());
     }
@@ -346,23 +362,24 @@ public class TTReplyDeptPersistenceImpl extends BasePersistenceImpl<TTReplyDept>
 
     /**
      * Returns the last tt reply dept in the ordered set where ttStandardReplyIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param ttStandardReplyIndex the tt standard reply index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching tt reply dept, or <code>null</code> if a matching tt
      *         reply dept could not be found
      */
     @Override
-    public TTReplyDept fetchByttStandardReplyIndex_Last(long ttStandardReplyIndex, OrderByComparator<TTReplyDept> orderByComparator)
+    public TTReplyDept fetchByttStandardReplyIndex_Last(long ttStandardReplyIndex, long companyId, OrderByComparator<TTReplyDept> orderByComparator)
     {
-        int count = countByttStandardReplyIndex(ttStandardReplyIndex);
+        int count = countByttStandardReplyIndex(ttStandardReplyIndex, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<TTReplyDept> list = findByttStandardReplyIndex(ttStandardReplyIndex, count - 1, count, orderByComparator);
+        List<TTReplyDept> list = findByttStandardReplyIndex(ttStandardReplyIndex, companyId, count - 1, count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -373,10 +390,11 @@ public class TTReplyDeptPersistenceImpl extends BasePersistenceImpl<TTReplyDept>
 
     /**
      * Returns the tt reply depts before and after the current tt reply dept in the
-     * ordered set where ttStandardReplyIndex = &#63;.
+     * ordered set where ttStandardReplyIndex = &#63; and companyId = &#63;.
      *
      * @param ttReplyDeptIndex the primary key of the current tt reply dept
      * @param ttStandardReplyIndex the tt standard reply index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next tt reply dept
@@ -384,7 +402,7 @@ public class TTReplyDeptPersistenceImpl extends BasePersistenceImpl<TTReplyDept>
      *             not be found
      */
     @Override
-    public TTReplyDept[] findByttStandardReplyIndex_PrevAndNext(long ttReplyDeptIndex, long ttStandardReplyIndex,
+    public TTReplyDept[] findByttStandardReplyIndex_PrevAndNext(long ttReplyDeptIndex, long ttStandardReplyIndex, long companyId,
             OrderByComparator<TTReplyDept> orderByComparator) throws NoSuchTTReplyDeptException
     {
         TTReplyDept ttReplyDept = findByPrimaryKey(ttReplyDeptIndex);
@@ -393,9 +411,9 @@ public class TTReplyDeptPersistenceImpl extends BasePersistenceImpl<TTReplyDept>
         {
             session = openSession();
             TTReplyDept[] array = new TTReplyDeptImpl[3];
-            array[0] = getByttStandardReplyIndex_PrevAndNext(session, ttReplyDept, ttStandardReplyIndex, orderByComparator, true);
+            array[0] = getByttStandardReplyIndex_PrevAndNext(session, ttReplyDept, ttStandardReplyIndex, companyId, orderByComparator, true);
             array[1] = ttReplyDept;
-            array[2] = getByttStandardReplyIndex_PrevAndNext(session, ttReplyDept, ttStandardReplyIndex, orderByComparator, false);
+            array[2] = getByttStandardReplyIndex_PrevAndNext(session, ttReplyDept, ttStandardReplyIndex, companyId, orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -409,21 +427,22 @@ public class TTReplyDeptPersistenceImpl extends BasePersistenceImpl<TTReplyDept>
     }
 
 
-    protected TTReplyDept getByttStandardReplyIndex_PrevAndNext(Session session, TTReplyDept ttReplyDept, long ttStandardReplyIndex,
+    protected TTReplyDept getByttStandardReplyIndex_PrevAndNext(Session session, TTReplyDept ttReplyDept, long ttStandardReplyIndex, long companyId,
             OrderByComparator<TTReplyDept> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(3);
+            sb = new StringBundler(4);
         }
         sb.append(_SQL_SELECT_TTREPLYDEPT_WHERE);
         sb.append(_FINDER_COLUMN_TTSTANDARDREPLYINDEX_TTSTANDARDREPLYINDEX_2);
+        sb.append(_FINDER_COLUMN_TTSTANDARDREPLYINDEX_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -498,6 +517,7 @@ public class TTReplyDeptPersistenceImpl extends BasePersistenceImpl<TTReplyDept>
         query.setMaxResults(2);
         QueryPos queryPos = QueryPos.getInstance(query);
         queryPos.add(ttStandardReplyIndex);
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(ttReplyDept))
@@ -518,15 +538,16 @@ public class TTReplyDeptPersistenceImpl extends BasePersistenceImpl<TTReplyDept>
 
 
     /**
-     * Removes all the tt reply depts where ttStandardReplyIndex = &#63; from the
-     * database.
+     * Removes all the tt reply depts where ttStandardReplyIndex = &#63; and companyId =
+     * &#63; from the database.
      *
      * @param ttStandardReplyIndex the tt standard reply index
+     * @param companyId the company ID
      */
     @Override
-    public void removeByttStandardReplyIndex(long ttStandardReplyIndex)
+    public void removeByttStandardReplyIndex(long ttStandardReplyIndex, long companyId)
     {
-        for (TTReplyDept ttReplyDept : findByttStandardReplyIndex(ttStandardReplyIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        for (TTReplyDept ttReplyDept : findByttStandardReplyIndex(ttStandardReplyIndex, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(ttReplyDept);
         }
@@ -534,22 +555,25 @@ public class TTReplyDeptPersistenceImpl extends BasePersistenceImpl<TTReplyDept>
 
 
     /**
-     * Returns the number of tt reply depts where ttStandardReplyIndex = &#63;.
+     * Returns the number of tt reply depts where ttStandardReplyIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param ttStandardReplyIndex the tt standard reply index
+     * @param companyId the company ID
      * @return the number of matching tt reply depts
      */
     @Override
-    public int countByttStandardReplyIndex(long ttStandardReplyIndex)
+    public int countByttStandardReplyIndex(long ttStandardReplyIndex, long companyId)
     {
         FinderPath finderPath = _finderPathCountByttStandardReplyIndex;
-        Object[] finderArgs = new Object[]{ttStandardReplyIndex};
+        Object[] finderArgs = new Object[]{ttStandardReplyIndex, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(2);
+            StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_TTREPLYDEPT_WHERE);
             sb.append(_FINDER_COLUMN_TTSTANDARDREPLYINDEX_TTSTANDARDREPLYINDEX_2);
+            sb.append(_FINDER_COLUMN_TTSTANDARDREPLYINDEX_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -558,6 +582,7 @@ public class TTReplyDeptPersistenceImpl extends BasePersistenceImpl<TTReplyDept>
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(ttStandardReplyIndex);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -573,7 +598,487 @@ public class TTReplyDeptPersistenceImpl extends BasePersistenceImpl<TTReplyDept>
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_TTSTANDARDREPLYINDEX_TTSTANDARDREPLYINDEX_2 = "ttReplyDept.ttStandardReplyIndex = ?";
+    private static final String _FINDER_COLUMN_TTSTANDARDREPLYINDEX_TTSTANDARDREPLYINDEX_2 = "ttReplyDept.ttStandardReplyIndex = ? AND ";
+    private static final String _FINDER_COLUMN_TTSTANDARDREPLYINDEX_COMPANYID_2 = "ttReplyDept.companyId = ?";
+    private FinderPath _finderPathWithPaginationFindByCompanyId;
+    private FinderPath _finderPathWithoutPaginationFindByCompanyId;
+    private FinderPath _finderPathCountByCompanyId;
+
+
+    /**
+     * Returns all the tt reply depts where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching tt reply depts
+     */
+    @Override
+    public List<TTReplyDept> findByCompanyId(long companyId)
+    {
+        return findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+    }
+
+
+    /**
+     * Returns a range of all the tt reply depts where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>TTReplyDeptModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of tt reply depts
+     * @param end the upper bound of the range of tt reply depts (not inclusive)
+     * @return the range of matching tt reply depts
+     */
+    @Override
+    public List<TTReplyDept> findByCompanyId(long companyId, int start, int end)
+    {
+        return findByCompanyId(companyId, start, end, null);
+    }
+
+
+    /**
+     * Returns an ordered range of all the tt reply depts where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>TTReplyDeptModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of tt reply depts
+     * @param end the upper bound of the range of tt reply depts (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching tt reply depts
+     */
+    @Override
+    public List<TTReplyDept> findByCompanyId(long companyId, int start, int end, OrderByComparator<TTReplyDept> orderByComparator)
+    {
+        return findByCompanyId(companyId, start, end, orderByComparator, true);
+    }
+
+
+    /**
+     * Returns an ordered range of all the tt reply depts where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>TTReplyDeptModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of tt reply depts
+     * @param end the upper bound of the range of tt reply depts (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching tt reply depts
+     */
+    @Override
+    public List<TTReplyDept> findByCompanyId(long companyId, int start, int end, OrderByComparator<TTReplyDept> orderByComparator,
+            boolean useFinderCache)
+    {
+        FinderPath finderPath = null;
+        Object[] finderArgs = null;
+        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
+        {
+            if (useFinderCache)
+            {
+                finderPath = _finderPathWithoutPaginationFindByCompanyId;
+                finderArgs = new Object[]{companyId};
+            }
+        }
+        else if (useFinderCache)
+        {
+            finderPath = _finderPathWithPaginationFindByCompanyId;
+            finderArgs = new Object[]{companyId, start, end, orderByComparator};
+        }
+        List<TTReplyDept> list = null;
+        if (useFinderCache)
+        {
+            list = (List<TTReplyDept>) dummyFinderCache.getResult(finderPath, finderArgs);
+            if ((list != null) && !list.isEmpty())
+            {
+                for (TTReplyDept ttReplyDept : list)
+                {
+                    if (companyId != ttReplyDept.getCompanyId())
+                    {
+                        list = null;
+                        break;
+                    }
+                }
+            }
+        }
+        if (list == null)
+        {
+            StringBundler sb = null;
+            if (orderByComparator != null)
+            {
+                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+            }
+            else
+            {
+                sb = new StringBundler(3);
+            }
+            sb.append(_SQL_SELECT_TTREPLYDEPT_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            if (orderByComparator != null)
+            {
+                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+            }
+            else
+            {
+                sb.append(TTReplyDeptModelImpl.ORDER_BY_JPQL);
+            }
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                list = (List<TTReplyDept>) QueryUtil.list(query, getDialect(), start, end);
+                cacheResult(list);
+                if (useFinderCache)
+                {
+                    dummyFinderCache.putResult(finderPath, finderArgs, list);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return list;
+    }
+
+
+    /**
+     * Returns the first tt reply dept in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching tt reply dept
+     * @throws NoSuchTTReplyDeptException if a matching tt reply dept could not be found
+     */
+    @Override
+    public TTReplyDept findByCompanyId_First(long companyId, OrderByComparator<TTReplyDept> orderByComparator) throws NoSuchTTReplyDeptException
+    {
+        TTReplyDept ttReplyDept = fetchByCompanyId_First(companyId, orderByComparator);
+        if (ttReplyDept != null)
+        {
+            return ttReplyDept;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchTTReplyDeptException(sb.toString());
+    }
+
+
+    /**
+     * Returns the first tt reply dept in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching tt reply dept, or <code>null</code> if a matching tt
+     *         reply dept could not be found
+     */
+    @Override
+    public TTReplyDept fetchByCompanyId_First(long companyId, OrderByComparator<TTReplyDept> orderByComparator)
+    {
+        List<TTReplyDept> list = findByCompanyId(companyId, 0, 1, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the last tt reply dept in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching tt reply dept
+     * @throws NoSuchTTReplyDeptException if a matching tt reply dept could not be found
+     */
+    @Override
+    public TTReplyDept findByCompanyId_Last(long companyId, OrderByComparator<TTReplyDept> orderByComparator) throws NoSuchTTReplyDeptException
+    {
+        TTReplyDept ttReplyDept = fetchByCompanyId_Last(companyId, orderByComparator);
+        if (ttReplyDept != null)
+        {
+            return ttReplyDept;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchTTReplyDeptException(sb.toString());
+    }
+
+
+    /**
+     * Returns the last tt reply dept in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching tt reply dept, or <code>null</code> if a matching tt
+     *         reply dept could not be found
+     */
+    @Override
+    public TTReplyDept fetchByCompanyId_Last(long companyId, OrderByComparator<TTReplyDept> orderByComparator)
+    {
+        int count = countByCompanyId(companyId);
+        if (count == 0)
+        {
+            return null;
+        }
+        List<TTReplyDept> list = findByCompanyId(companyId, count - 1, count, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the tt reply depts before and after the current tt reply dept in the
+     * ordered set where companyId = &#63;.
+     *
+     * @param ttReplyDeptIndex the primary key of the current tt reply dept
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next tt reply dept
+     * @throws NoSuchTTReplyDeptException if a tt reply dept with the primary key could
+     *             not be found
+     */
+    @Override
+    public TTReplyDept[] findByCompanyId_PrevAndNext(long ttReplyDeptIndex, long companyId, OrderByComparator<TTReplyDept> orderByComparator)
+            throws NoSuchTTReplyDeptException
+    {
+        TTReplyDept ttReplyDept = findByPrimaryKey(ttReplyDeptIndex);
+        Session session = null;
+        try
+        {
+            session = openSession();
+            TTReplyDept[] array = new TTReplyDeptImpl[3];
+            array[0] = getByCompanyId_PrevAndNext(session, ttReplyDept, companyId, orderByComparator, true);
+            array[1] = ttReplyDept;
+            array[2] = getByCompanyId_PrevAndNext(session, ttReplyDept, companyId, orderByComparator, false);
+            return array;
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+    }
+
+
+    protected TTReplyDept getByCompanyId_PrevAndNext(Session session, TTReplyDept ttReplyDept, long companyId,
+            OrderByComparator<TTReplyDept> orderByComparator, boolean previous)
+    {
+        StringBundler sb = null;
+        if (orderByComparator != null)
+        {
+            sb = new StringBundler(
+                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+        }
+        else
+        {
+            sb = new StringBundler(3);
+        }
+        sb.append(_SQL_SELECT_TTREPLYDEPT_WHERE);
+        sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+        if (orderByComparator != null)
+        {
+            String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
+            if (orderByConditionFields.length > 0)
+            {
+                sb.append(WHERE_AND);
+            }
+            for (int i = 0; i < orderByConditionFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByConditionFields[i]);
+                if ((i + 1) < orderByConditionFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN);
+                    }
+                }
+            }
+            sb.append(ORDER_BY_CLAUSE);
+            String[] orderByFields = orderByComparator.getOrderByFields();
+            for (int i = 0; i < orderByFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByFields[i]);
+                if ((i + 1) < orderByFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC);
+                    }
+                }
+            }
+        }
+        else
+        {
+            sb.append(TTReplyDeptModelImpl.ORDER_BY_JPQL);
+        }
+        String sql = sb.toString();
+        Query query = session.createQuery(sql);
+        query.setFirstResult(0);
+        query.setMaxResults(2);
+        QueryPos queryPos = QueryPos.getInstance(query);
+        queryPos.add(companyId);
+        if (orderByComparator != null)
+        {
+            for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(ttReplyDept))
+            {
+                queryPos.add(orderByConditionValue);
+            }
+        }
+        List<TTReplyDept> list = query.list();
+        if (list.size() == 2)
+        {
+            return list.get(1);
+        }
+        else
+        {
+            return null;
+        }
+    }
+
+
+    /**
+     * Removes all the tt reply depts where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    @Override
+    public void removeByCompanyId(long companyId)
+    {
+        for (TTReplyDept ttReplyDept : findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        {
+            remove(ttReplyDept);
+        }
+    }
+
+
+    /**
+     * Returns the number of tt reply depts where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching tt reply depts
+     */
+    @Override
+    public int countByCompanyId(long companyId)
+    {
+        FinderPath finderPath = _finderPathCountByCompanyId;
+        Object[] finderArgs = new Object[]{companyId};
+        Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
+        if (count == null)
+        {
+            StringBundler sb = new StringBundler(2);
+            sb.append(_SQL_COUNT_TTREPLYDEPT_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                count = (Long) query.uniqueResult();
+                dummyFinderCache.putResult(finderPath, finderArgs, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+    private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "ttReplyDept.companyId = ?";
 
 
     public TTReplyDeptPersistenceImpl()
@@ -680,6 +1185,7 @@ public class TTReplyDeptPersistenceImpl extends BasePersistenceImpl<TTReplyDept>
         TTReplyDept ttReplyDept = new TTReplyDeptImpl();
         ttReplyDept.setNew(true);
         ttReplyDept.setPrimaryKey(ttReplyDeptIndex);
+        ttReplyDept.setCompanyId(CompanyThreadLocal.getCompanyId());
         return ttReplyDept;
     }
 
@@ -1113,13 +1619,22 @@ public class TTReplyDeptPersistenceImpl extends BasePersistenceImpl<TTReplyDept>
         _finderPathWithoutPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0], new String[0],
                 true);
         _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
-        _finderPathWithPaginationFindByttStandardReplyIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByttStandardReplyIndex",
-                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"ttStandardReplyIndex"}, true);
+        _finderPathWithPaginationFindByttStandardReplyIndex = new FinderPath(
+                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByttStandardReplyIndex", new String[]{Long.class.getName(), Long.class.getName(),
+                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"ttStandardReplyIndex", "companyId"}, true);
         _finderPathWithoutPaginationFindByttStandardReplyIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
-                "findByttStandardReplyIndex", new String[]{Long.class.getName()}, new String[]{"ttStandardReplyIndex"}, true);
+                "findByttStandardReplyIndex", new String[]{Long.class.getName(), Long.class.getName()},
+                new String[]{"ttStandardReplyIndex", "companyId"}, true);
         _finderPathCountByttStandardReplyIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByttStandardReplyIndex",
-                new String[]{Long.class.getName()}, new String[]{"ttStandardReplyIndex"}, false);
+                new String[]{Long.class.getName(), Long.class.getName()}, new String[]{"ttStandardReplyIndex", "companyId"}, false);
+        _finderPathWithPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"companyId"}, true);
+        _finderPathWithoutPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, true);
+        _finderPathCountByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, false);
     }
 
 

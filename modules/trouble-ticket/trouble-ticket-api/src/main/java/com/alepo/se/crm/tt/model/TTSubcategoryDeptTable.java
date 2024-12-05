@@ -28,6 +28,7 @@ public class TTSubcategoryDeptTable extends BaseTable<TTSubcategoryDeptTable>
 {
 
     public static final TTSubcategoryDeptTable INSTANCE = new TTSubcategoryDeptTable();
+    public final Column<TTSubcategoryDeptTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<TTSubcategoryDeptTable, Long> ttSubcategoryDeptIndex = createColumn("ttSubcategoryDeptIndex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<TTSubcategoryDeptTable, Long> ttCategoryIndex = createColumn("ttCategoryIndex", Long.class, Types.BIGINT,

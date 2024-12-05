@@ -30,6 +30,7 @@ public class EscalationJobTable extends BaseTable<EscalationJobTable>
 {
 
     public static final EscalationJobTable INSTANCE = new EscalationJobTable();
+    public final Column<EscalationJobTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<EscalationJobTable, Long> escalationJobIndex = createColumn("EscalationJobIndex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<EscalationJobTable, Long> troubleTicketIndex = createColumn("TroubleTicketIndex", Long.class, Types.BIGINT,

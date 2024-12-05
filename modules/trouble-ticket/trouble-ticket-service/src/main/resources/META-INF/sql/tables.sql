@@ -1,4 +1,5 @@
 create table TTSubcategoryDept (
+	companyId LONG,
 	ttSubcategoryDeptIndex LONG not null primary key,
 	ttCategoryIndex LONG,
 	ttSubcategoryIndex LONG,
@@ -6,6 +7,7 @@ create table TTSubcategoryDept (
 );
 
 create table entitylocks (
+	companyId LONG,
 	lockIndex LONG not null primary key,
 	entity VARCHAR(75) null,
 	lockID LONG,
@@ -16,6 +18,7 @@ create table entitylocks (
 );
 
 create table escalationJob (
+	companyId LONG,
 	EscalationJobIndex LONG not null primary key,
 	TroubleTicketIndex LONG,
 	CreateDate DATE null,
@@ -26,6 +29,7 @@ create table escalationJob (
 );
 
 create table ticketAttachments (
+	companyId LONG,
 	attachmentIndex LONG not null primary key,
 	Description VARCHAR(75) null,
 	Contents VARCHAR(75) null,
@@ -38,6 +42,7 @@ create table ticketAttachments (
 );
 
 create table tickethierarchy (
+	companyId LONG,
 	ticketIndex LONG not null primary key,
 	parentTicketIndex LONG,
 	rootTicketIndex LONG,
@@ -47,6 +52,7 @@ create table tickethierarchy (
 );
 
 create table troubleTicketEscalationRule (
+	companyId LONG,
 	TroubleTicketEscalationRuleIndex LONG not null primary key,
 	CategoryIndex LONG,
 	SubCategoryIndex LONG,
@@ -74,6 +80,7 @@ create table troubleTicketEscalationRule (
 );
 
 create table troubleTicketcategory (
+	companyId LONG,
 	ttCategoryIndex LONG not null primary key,
 	ttType VARCHAR(75) null,
 	ttCategoryName VARCHAR(75) null,
@@ -82,6 +89,7 @@ create table troubleTicketcategory (
 );
 
 create table troubleTicketsubcategory (
+	companyId LONG,
 	ttSubcategoryIndex LONG not null primary key,
 	ttSubcategoryName VARCHAR(75) null,
 	ttSubcategoryDescription VARCHAR(75) null,
@@ -96,6 +104,7 @@ create table troubleTicketsubcategory (
 );
 
 create table troubletickets (
+	companyId LONG,
 	TroubleTicketIndex LONG not null primary key,
 	troubleTicketType VARCHAR(75) null,
 	ProblemDescription VARCHAR(75) null,
@@ -149,6 +158,7 @@ create table troubletickets (
 );
 
 create table troubleticketshistory (
+	companyId LONG,
 	TroubleTicketIndex LONG not null primary key,
 	troubleTicketType VARCHAR(75) null,
 	HistoryDate DATE null,
@@ -202,18 +212,21 @@ create table troubleticketshistory (
 );
 
 create table ttappliedescalationrule (
+	companyId LONG,
 	AppliedEscalationRuleIndex LONG not null primary key,
 	TroubleTicketIndex LONG,
 	EscalationRuleIndex LONG
 );
 
 create table ttreplydept (
+	companyId LONG,
 	ttReplyDeptIndex LONG not null primary key,
 	ttStandardReplyIndex LONG,
 	userGroupIndex LONG
 );
 
 create table ttstandardreply (
+	companyId LONG,
 	ttStandardReplyIndex LONG not null primary key,
 	title VARCHAR(75) null,
 	status INTEGER,

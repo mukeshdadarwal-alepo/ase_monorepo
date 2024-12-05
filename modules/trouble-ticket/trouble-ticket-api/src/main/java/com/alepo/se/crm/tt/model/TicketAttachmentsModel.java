@@ -13,6 +13,7 @@ package com.alepo.se.crm.tt.model;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import java.util.Date;
 
@@ -37,7 +38,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface TicketAttachmentsModel extends BaseModel<TicketAttachments>
+public interface TicketAttachmentsModel extends BaseModel<TicketAttachments>, ShardedModel
 {
 
     /*
@@ -61,6 +62,24 @@ public interface TicketAttachmentsModel extends BaseModel<TicketAttachments>
      * @param primaryKey the primary key of this ticket attachments
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this ticket attachments.
+     *
+     * @return the company ID of this ticket attachments
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this ticket attachments.
+     *
+     * @param companyId the company ID of this ticket attachments
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

@@ -42,16 +42,19 @@ public interface TTReplyDeptPersistence extends BasePersistence<TTReplyDept>
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
     /**
-     * Returns all the tt reply depts where ttStandardReplyIndex = &#63;.
+     * Returns all the tt reply depts where ttStandardReplyIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param ttStandardReplyIndex the tt standard reply index
+     * @param companyId the company ID
      * @return the matching tt reply depts
      */
-    public java.util.List<TTReplyDept> findByttStandardReplyIndex(long ttStandardReplyIndex);
+    public java.util.List<TTReplyDept> findByttStandardReplyIndex(long ttStandardReplyIndex, long companyId);
 
 
     /**
-     * Returns a range of all the tt reply depts where ttStandardReplyIndex = &#63;.
+     * Returns a range of all the tt reply depts where ttStandardReplyIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -65,16 +68,17 @@ public interface TTReplyDeptPersistence extends BasePersistence<TTReplyDept>
      * </p>
      *
      * @param ttStandardReplyIndex the tt standard reply index
+     * @param companyId the company ID
      * @param start the lower bound of the range of tt reply depts
      * @param end the upper bound of the range of tt reply depts (not inclusive)
      * @return the range of matching tt reply depts
      */
-    public java.util.List<TTReplyDept> findByttStandardReplyIndex(long ttStandardReplyIndex, int start, int end);
+    public java.util.List<TTReplyDept> findByttStandardReplyIndex(long ttStandardReplyIndex, long companyId, int start, int end);
 
 
     /**
      * Returns an ordered range of all the tt reply depts where ttStandardReplyIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -88,19 +92,20 @@ public interface TTReplyDeptPersistence extends BasePersistence<TTReplyDept>
      * </p>
      *
      * @param ttStandardReplyIndex the tt standard reply index
+     * @param companyId the company ID
      * @param start the lower bound of the range of tt reply depts
      * @param end the upper bound of the range of tt reply depts (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching tt reply depts
      */
-    public java.util.List<TTReplyDept> findByttStandardReplyIndex(long ttStandardReplyIndex, int start, int end,
+    public java.util.List<TTReplyDept> findByttStandardReplyIndex(long ttStandardReplyIndex, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<TTReplyDept> orderByComparator);
 
 
     /**
      * Returns an ordered range of all the tt reply depts where ttStandardReplyIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -114,6 +119,7 @@ public interface TTReplyDeptPersistence extends BasePersistence<TTReplyDept>
      * </p>
      *
      * @param ttStandardReplyIndex the tt standard reply index
+     * @param companyId the company ID
      * @param start the lower bound of the range of tt reply depts
      * @param end the upper bound of the range of tt reply depts (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -121,98 +127,271 @@ public interface TTReplyDeptPersistence extends BasePersistence<TTReplyDept>
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching tt reply depts
      */
-    public java.util.List<TTReplyDept> findByttStandardReplyIndex(long ttStandardReplyIndex, int start, int end,
+    public java.util.List<TTReplyDept> findByttStandardReplyIndex(long ttStandardReplyIndex, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<TTReplyDept> orderByComparator, boolean useFinderCache);
 
 
     /**
      * Returns the first tt reply dept in the ordered set where ttStandardReplyIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param ttStandardReplyIndex the tt standard reply index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching tt reply dept
      * @throws NoSuchTTReplyDeptException if a matching tt reply dept could not be found
      */
-    public TTReplyDept findByttStandardReplyIndex_First(long ttStandardReplyIndex,
+    public TTReplyDept findByttStandardReplyIndex_First(long ttStandardReplyIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<TTReplyDept> orderByComparator) throws NoSuchTTReplyDeptException;
 
 
     /**
      * Returns the first tt reply dept in the ordered set where ttStandardReplyIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param ttStandardReplyIndex the tt standard reply index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching tt reply dept, or <code>null</code> if a matching tt
      *         reply dept could not be found
      */
-    public TTReplyDept fetchByttStandardReplyIndex_First(long ttStandardReplyIndex,
+    public TTReplyDept fetchByttStandardReplyIndex_First(long ttStandardReplyIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<TTReplyDept> orderByComparator);
 
 
     /**
      * Returns the last tt reply dept in the ordered set where ttStandardReplyIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param ttStandardReplyIndex the tt standard reply index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching tt reply dept
      * @throws NoSuchTTReplyDeptException if a matching tt reply dept could not be found
      */
-    public TTReplyDept findByttStandardReplyIndex_Last(long ttStandardReplyIndex,
+    public TTReplyDept findByttStandardReplyIndex_Last(long ttStandardReplyIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<TTReplyDept> orderByComparator) throws NoSuchTTReplyDeptException;
 
 
     /**
      * Returns the last tt reply dept in the ordered set where ttStandardReplyIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param ttStandardReplyIndex the tt standard reply index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching tt reply dept, or <code>null</code> if a matching tt
      *         reply dept could not be found
      */
-    public TTReplyDept fetchByttStandardReplyIndex_Last(long ttStandardReplyIndex,
+    public TTReplyDept fetchByttStandardReplyIndex_Last(long ttStandardReplyIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<TTReplyDept> orderByComparator);
 
 
     /**
      * Returns the tt reply depts before and after the current tt reply dept in the
-     * ordered set where ttStandardReplyIndex = &#63;.
+     * ordered set where ttStandardReplyIndex = &#63; and companyId = &#63;.
      *
      * @param ttReplyDeptIndex the primary key of the current tt reply dept
      * @param ttStandardReplyIndex the tt standard reply index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next tt reply dept
      * @throws NoSuchTTReplyDeptException if a tt reply dept with the primary key could
      *             not be found
      */
-    public TTReplyDept[] findByttStandardReplyIndex_PrevAndNext(long ttReplyDeptIndex, long ttStandardReplyIndex,
+    public TTReplyDept[] findByttStandardReplyIndex_PrevAndNext(long ttReplyDeptIndex, long ttStandardReplyIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<TTReplyDept> orderByComparator) throws NoSuchTTReplyDeptException;
 
 
     /**
-     * Removes all the tt reply depts where ttStandardReplyIndex = &#63; from the
-     * database.
+     * Removes all the tt reply depts where ttStandardReplyIndex = &#63; and companyId =
+     * &#63; from the database.
      *
      * @param ttStandardReplyIndex the tt standard reply index
+     * @param companyId the company ID
      */
-    public void removeByttStandardReplyIndex(long ttStandardReplyIndex);
+    public void removeByttStandardReplyIndex(long ttStandardReplyIndex, long companyId);
 
 
     /**
-     * Returns the number of tt reply depts where ttStandardReplyIndex = &#63;.
+     * Returns the number of tt reply depts where ttStandardReplyIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param ttStandardReplyIndex the tt standard reply index
+     * @param companyId the company ID
      * @return the number of matching tt reply depts
      */
-    public int countByttStandardReplyIndex(long ttStandardReplyIndex);
+    public int countByttStandardReplyIndex(long ttStandardReplyIndex, long companyId);
+
+
+    /**
+     * Returns all the tt reply depts where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching tt reply depts
+     */
+    public java.util.List<TTReplyDept> findByCompanyId(long companyId);
+
+
+    /**
+     * Returns a range of all the tt reply depts where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>TTReplyDeptModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of tt reply depts
+     * @param end the upper bound of the range of tt reply depts (not inclusive)
+     * @return the range of matching tt reply depts
+     */
+    public java.util.List<TTReplyDept> findByCompanyId(long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the tt reply depts where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>TTReplyDeptModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of tt reply depts
+     * @param end the upper bound of the range of tt reply depts (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching tt reply depts
+     */
+    public java.util.List<TTReplyDept> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<TTReplyDept> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the tt reply depts where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>TTReplyDeptModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of tt reply depts
+     * @param end the upper bound of the range of tt reply depts (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching tt reply depts
+     */
+    public java.util.List<TTReplyDept> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<TTReplyDept> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first tt reply dept in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching tt reply dept
+     * @throws NoSuchTTReplyDeptException if a matching tt reply dept could not be found
+     */
+    public TTReplyDept findByCompanyId_First(long companyId, com.liferay.portal.kernel.util.OrderByComparator<TTReplyDept> orderByComparator)
+            throws NoSuchTTReplyDeptException;
+
+
+    /**
+     * Returns the first tt reply dept in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching tt reply dept, or <code>null</code> if a matching tt
+     *         reply dept could not be found
+     */
+    public TTReplyDept fetchByCompanyId_First(long companyId, com.liferay.portal.kernel.util.OrderByComparator<TTReplyDept> orderByComparator);
+
+
+    /**
+     * Returns the last tt reply dept in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching tt reply dept
+     * @throws NoSuchTTReplyDeptException if a matching tt reply dept could not be found
+     */
+    public TTReplyDept findByCompanyId_Last(long companyId, com.liferay.portal.kernel.util.OrderByComparator<TTReplyDept> orderByComparator)
+            throws NoSuchTTReplyDeptException;
+
+
+    /**
+     * Returns the last tt reply dept in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching tt reply dept, or <code>null</code> if a matching tt
+     *         reply dept could not be found
+     */
+    public TTReplyDept fetchByCompanyId_Last(long companyId, com.liferay.portal.kernel.util.OrderByComparator<TTReplyDept> orderByComparator);
+
+
+    /**
+     * Returns the tt reply depts before and after the current tt reply dept in the
+     * ordered set where companyId = &#63;.
+     *
+     * @param ttReplyDeptIndex the primary key of the current tt reply dept
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next tt reply dept
+     * @throws NoSuchTTReplyDeptException if a tt reply dept with the primary key could
+     *             not be found
+     */
+    public TTReplyDept[] findByCompanyId_PrevAndNext(long ttReplyDeptIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<TTReplyDept> orderByComparator) throws NoSuchTTReplyDeptException;
+
+
+    /**
+     * Removes all the tt reply depts where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public void removeByCompanyId(long companyId);
+
+
+    /**
+     * Returns the number of tt reply depts where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching tt reply depts
+     */
+    public int countByCompanyId(long companyId);
 
 
     /**

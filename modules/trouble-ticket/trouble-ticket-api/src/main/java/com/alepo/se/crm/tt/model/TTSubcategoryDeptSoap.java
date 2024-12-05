@@ -32,6 +32,7 @@ public class TTSubcategoryDeptSoap implements Serializable
     public static TTSubcategoryDeptSoap toSoapModel(TTSubcategoryDept model)
     {
         TTSubcategoryDeptSoap soapModel = new TTSubcategoryDeptSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setTtSubcategoryDeptIndex(model.getTtSubcategoryDeptIndex());
         soapModel.setTtCategoryIndex(model.getTtCategoryIndex());
         soapModel.setTtSubcategoryIndex(model.getTtSubcategoryIndex());
@@ -98,6 +99,18 @@ public class TTSubcategoryDeptSoap implements Serializable
     }
 
 
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
+    }
+
+
     public long getTtSubcategoryDeptIndex()
     {
         return _ttSubcategoryDeptIndex;
@@ -145,6 +158,7 @@ public class TTSubcategoryDeptSoap implements Serializable
         _ttUserGroupIndex = ttUserGroupIndex;
     }
 
+    private long _companyId;
     private long _ttSubcategoryDeptIndex;
     private long _ttCategoryIndex;
     private long _ttSubcategoryIndex;

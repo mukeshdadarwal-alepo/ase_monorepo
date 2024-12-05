@@ -30,6 +30,7 @@ public class TroubleTicketEscalationRuleTable extends BaseTable<TroubleTicketEsc
 {
 
     public static final TroubleTicketEscalationRuleTable INSTANCE = new TroubleTicketEscalationRuleTable();
+    public final Column<TroubleTicketEscalationRuleTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<TroubleTicketEscalationRuleTable, Long> troubleTicketEscalationRuleIndex = createColumn("TroubleTicketEscalationRuleIndex",
             Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<TroubleTicketEscalationRuleTable, Long> categoryIndex = createColumn("CategoryIndex", Long.class, Types.BIGINT,

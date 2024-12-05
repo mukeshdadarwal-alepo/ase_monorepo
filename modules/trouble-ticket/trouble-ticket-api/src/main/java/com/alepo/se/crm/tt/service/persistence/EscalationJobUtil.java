@@ -138,72 +138,279 @@ public class EscalationJobUtil
 
 
     /**
-     * Returns the escalation job where troubleTicketIndex = &#63; or throws a
-     * <code>NoSuchEscalationJobException</code> if it could not be found.
+     * Returns the escalation job where troubleTicketIndex = &#63; and companyId = &#63;
+     * or throws a <code>NoSuchEscalationJobException</code> if it could not be found.
      *
      * @param troubleTicketIndex the trouble ticket index
+     * @param companyId the company ID
      * @return the matching escalation job
      * @throws NoSuchEscalationJobException if a matching escalation job could not be
      *             found
      */
-    public static EscalationJob findByEscalationJobByTroubleTicket(long troubleTicketIndex)
+    public static EscalationJob findByEscalationJobByTroubleTicket(long troubleTicketIndex, long companyId)
             throws com.alepo.se.crm.tt.exception.NoSuchEscalationJobException
     {
-        return getPersistence().findByEscalationJobByTroubleTicket(troubleTicketIndex);
+        return getPersistence().findByEscalationJobByTroubleTicket(troubleTicketIndex, companyId);
     }
 
 
     /**
-     * Returns the escalation job where troubleTicketIndex = &#63; or returns
-     * <code>null</code> if it could not be found. Uses the finder cache.
+     * Returns the escalation job where troubleTicketIndex = &#63; and companyId = &#63;
+     * or returns <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param troubleTicketIndex the trouble ticket index
+     * @param companyId the company ID
      * @return the matching escalation job, or <code>null</code> if a matching escalation
      *         job could not be found
      */
-    public static EscalationJob fetchByEscalationJobByTroubleTicket(long troubleTicketIndex)
+    public static EscalationJob fetchByEscalationJobByTroubleTicket(long troubleTicketIndex, long companyId)
     {
-        return getPersistence().fetchByEscalationJobByTroubleTicket(troubleTicketIndex);
+        return getPersistence().fetchByEscalationJobByTroubleTicket(troubleTicketIndex, companyId);
     }
 
 
     /**
-     * Returns the escalation job where troubleTicketIndex = &#63; or returns
-     * <code>null</code> if it could not be found, optionally using the finder cache.
+     * Returns the escalation job where troubleTicketIndex = &#63; and companyId = &#63;
+     * or returns <code>null</code> if it could not be found, optionally using the finder
+     * cache.
      *
      * @param troubleTicketIndex the trouble ticket index
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching escalation job, or <code>null</code> if a matching escalation
      *         job could not be found
      */
-    public static EscalationJob fetchByEscalationJobByTroubleTicket(long troubleTicketIndex, boolean useFinderCache)
+    public static EscalationJob fetchByEscalationJobByTroubleTicket(long troubleTicketIndex, long companyId, boolean useFinderCache)
     {
-        return getPersistence().fetchByEscalationJobByTroubleTicket(troubleTicketIndex, useFinderCache);
+        return getPersistence().fetchByEscalationJobByTroubleTicket(troubleTicketIndex, companyId, useFinderCache);
     }
 
 
     /**
-     * Removes the escalation job where troubleTicketIndex = &#63; from the database.
+     * Removes the escalation job where troubleTicketIndex = &#63; and companyId = &#63;
+     * from the database.
      *
      * @param troubleTicketIndex the trouble ticket index
+     * @param companyId the company ID
      * @return the escalation job that was removed
      */
-    public static EscalationJob removeByEscalationJobByTroubleTicket(long troubleTicketIndex)
+    public static EscalationJob removeByEscalationJobByTroubleTicket(long troubleTicketIndex, long companyId)
             throws com.alepo.se.crm.tt.exception.NoSuchEscalationJobException
     {
-        return getPersistence().removeByEscalationJobByTroubleTicket(troubleTicketIndex);
+        return getPersistence().removeByEscalationJobByTroubleTicket(troubleTicketIndex, companyId);
     }
 
 
     /**
-     * Returns the number of escalation jobs where troubleTicketIndex = &#63;.
+     * Returns the number of escalation jobs where troubleTicketIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param troubleTicketIndex the trouble ticket index
+     * @param companyId the company ID
      * @return the number of matching escalation jobs
      */
-    public static int countByEscalationJobByTroubleTicket(long troubleTicketIndex)
+    public static int countByEscalationJobByTroubleTicket(long troubleTicketIndex, long companyId)
     {
-        return getPersistence().countByEscalationJobByTroubleTicket(troubleTicketIndex);
+        return getPersistence().countByEscalationJobByTroubleTicket(troubleTicketIndex, companyId);
+    }
+
+
+    /**
+     * Returns all the escalation jobs where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching escalation jobs
+     */
+    public static List<EscalationJob> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the escalation jobs where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>EscalationJobModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of escalation jobs
+     * @param end the upper bound of the range of escalation jobs (not inclusive)
+     * @return the range of matching escalation jobs
+     */
+    public static List<EscalationJob> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the escalation jobs where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>EscalationJobModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of escalation jobs
+     * @param end the upper bound of the range of escalation jobs (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching escalation jobs
+     */
+    public static List<EscalationJob> findByCompanyId(long companyId, int start, int end, OrderByComparator<EscalationJob> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the escalation jobs where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>EscalationJobModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of escalation jobs
+     * @param end the upper bound of the range of escalation jobs (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching escalation jobs
+     */
+    public static List<EscalationJob> findByCompanyId(long companyId, int start, int end, OrderByComparator<EscalationJob> orderByComparator,
+            boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first escalation job in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching escalation job
+     * @throws NoSuchEscalationJobException if a matching escalation job could not be
+     *             found
+     */
+    public static EscalationJob findByCompanyId_First(long companyId, OrderByComparator<EscalationJob> orderByComparator)
+            throws com.alepo.se.crm.tt.exception.NoSuchEscalationJobException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first escalation job in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching escalation job, or <code>null</code> if a matching
+     *         escalation job could not be found
+     */
+    public static EscalationJob fetchByCompanyId_First(long companyId, OrderByComparator<EscalationJob> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last escalation job in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching escalation job
+     * @throws NoSuchEscalationJobException if a matching escalation job could not be
+     *             found
+     */
+    public static EscalationJob findByCompanyId_Last(long companyId, OrderByComparator<EscalationJob> orderByComparator)
+            throws com.alepo.se.crm.tt.exception.NoSuchEscalationJobException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last escalation job in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching escalation job, or <code>null</code> if a matching
+     *         escalation job could not be found
+     */
+    public static EscalationJob fetchByCompanyId_Last(long companyId, OrderByComparator<EscalationJob> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the escalation jobs before and after the current escalation job in the
+     * ordered set where companyId = &#63;.
+     *
+     * @param escalationJobIndex the primary key of the current escalation job
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next escalation job
+     * @throws NoSuchEscalationJobException if a escalation job with the primary key could
+     *             not be found
+     */
+    public static EscalationJob[] findByCompanyId_PrevAndNext(long escalationJobIndex, long companyId,
+            OrderByComparator<EscalationJob> orderByComparator) throws com.alepo.se.crm.tt.exception.NoSuchEscalationJobException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(escalationJobIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the escalation jobs where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of escalation jobs where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching escalation jobs
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
     }
 
 

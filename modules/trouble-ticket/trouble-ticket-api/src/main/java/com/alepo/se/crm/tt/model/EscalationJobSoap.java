@@ -33,6 +33,7 @@ public class EscalationJobSoap implements Serializable
     public static EscalationJobSoap toSoapModel(EscalationJob model)
     {
         EscalationJobSoap soapModel = new EscalationJobSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setEscalationJobIndex(model.getEscalationJobIndex());
         soapModel.setTroubleTicketIndex(model.getTroubleTicketIndex());
         soapModel.setCreateDate(model.getCreateDate());
@@ -99,6 +100,18 @@ public class EscalationJobSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setEscalationJobIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -185,6 +198,7 @@ public class EscalationJobSoap implements Serializable
         _troubleTicketEscalationRuleIndex = troubleTicketEscalationRuleIndex;
     }
 
+    private long _companyId;
     private long _escalationJobIndex;
     private long _troubleTicketIndex;
     private Date _createDate;
