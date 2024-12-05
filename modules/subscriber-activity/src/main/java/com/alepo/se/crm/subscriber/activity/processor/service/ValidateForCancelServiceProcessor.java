@@ -68,7 +68,7 @@ public class ValidateForCancelServiceProcessor extends RequestProcessorAbstract
         catch (AlepoRollBackException e)
         {
             logger_.error(e);
-            response.setStatus(e);
+            response.setStatus(operation, e);
         }
         catch (NumberFormatException | AlepoCustomException | SystemException | PortalException e)
         {
