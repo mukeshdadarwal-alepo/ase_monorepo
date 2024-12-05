@@ -42,55 +42,227 @@ public interface CashRegisterPersistence extends BasePersistence<CashRegister>
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
     /**
-     * Returns the cash register where assignedTo = &#63; or throws a
-     * <code>NoSuchCashRegisterException</code> if it could not be found.
+     * Returns the cash register where assignedTo = &#63; and companyId = &#63; or throws
+     * a <code>NoSuchCashRegisterException</code> if it could not be found.
      *
      * @param assignedTo the assigned to
+     * @param companyId the company ID
      * @return the matching cash register
      * @throws NoSuchCashRegisterException if a matching cash register could not be found
      */
-    public CashRegister findByAssignedTo(String assignedTo) throws NoSuchCashRegisterException;
+    public CashRegister findByAssignedTo(String assignedTo, long companyId) throws NoSuchCashRegisterException;
 
 
     /**
-     * Returns the cash register where assignedTo = &#63; or returns <code>null</code> if
-     * it could not be found. Uses the finder cache.
+     * Returns the cash register where assignedTo = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param assignedTo the assigned to
+     * @param companyId the company ID
      * @return the matching cash register, or <code>null</code> if a matching cash
      *         register could not be found
      */
-    public CashRegister fetchByAssignedTo(String assignedTo);
+    public CashRegister fetchByAssignedTo(String assignedTo, long companyId);
 
 
     /**
-     * Returns the cash register where assignedTo = &#63; or returns <code>null</code> if
-     * it could not be found, optionally using the finder cache.
+     * Returns the cash register where assignedTo = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found, optionally using the finder cache.
      *
      * @param assignedTo the assigned to
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching cash register, or <code>null</code> if a matching cash
      *         register could not be found
      */
-    public CashRegister fetchByAssignedTo(String assignedTo, boolean useFinderCache);
+    public CashRegister fetchByAssignedTo(String assignedTo, long companyId, boolean useFinderCache);
 
 
     /**
-     * Removes the cash register where assignedTo = &#63; from the database.
+     * Removes the cash register where assignedTo = &#63; and companyId = &#63; from the
+     * database.
      *
      * @param assignedTo the assigned to
+     * @param companyId the company ID
      * @return the cash register that was removed
      */
-    public CashRegister removeByAssignedTo(String assignedTo) throws NoSuchCashRegisterException;
+    public CashRegister removeByAssignedTo(String assignedTo, long companyId) throws NoSuchCashRegisterException;
 
 
     /**
-     * Returns the number of cash registers where assignedTo = &#63;.
+     * Returns the number of cash registers where assignedTo = &#63; and companyId =
+     * &#63;.
      *
      * @param assignedTo the assigned to
+     * @param companyId the company ID
      * @return the number of matching cash registers
      */
-    public int countByAssignedTo(String assignedTo);
+    public int countByAssignedTo(String assignedTo, long companyId);
+
+
+    /**
+     * Returns all the cash registers where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching cash registers
+     */
+    public java.util.List<CashRegister> findByCompanyId(long companyId);
+
+
+    /**
+     * Returns a range of all the cash registers where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>CashRegisterModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of cash registers
+     * @param end the upper bound of the range of cash registers (not inclusive)
+     * @return the range of matching cash registers
+     */
+    public java.util.List<CashRegister> findByCompanyId(long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the cash registers where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>CashRegisterModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of cash registers
+     * @param end the upper bound of the range of cash registers (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching cash registers
+     */
+    public java.util.List<CashRegister> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<CashRegister> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the cash registers where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>CashRegisterModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of cash registers
+     * @param end the upper bound of the range of cash registers (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching cash registers
+     */
+    public java.util.List<CashRegister> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<CashRegister> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first cash register in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching cash register
+     * @throws NoSuchCashRegisterException if a matching cash register could not be found
+     */
+    public CashRegister findByCompanyId_First(long companyId, com.liferay.portal.kernel.util.OrderByComparator<CashRegister> orderByComparator)
+            throws NoSuchCashRegisterException;
+
+
+    /**
+     * Returns the first cash register in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching cash register, or <code>null</code> if a matching cash
+     *         register could not be found
+     */
+    public CashRegister fetchByCompanyId_First(long companyId, com.liferay.portal.kernel.util.OrderByComparator<CashRegister> orderByComparator);
+
+
+    /**
+     * Returns the last cash register in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching cash register
+     * @throws NoSuchCashRegisterException if a matching cash register could not be found
+     */
+    public CashRegister findByCompanyId_Last(long companyId, com.liferay.portal.kernel.util.OrderByComparator<CashRegister> orderByComparator)
+            throws NoSuchCashRegisterException;
+
+
+    /**
+     * Returns the last cash register in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching cash register, or <code>null</code> if a matching cash
+     *         register could not be found
+     */
+    public CashRegister fetchByCompanyId_Last(long companyId, com.liferay.portal.kernel.util.OrderByComparator<CashRegister> orderByComparator);
+
+
+    /**
+     * Returns the cash registers before and after the current cash register in the
+     * ordered set where companyId = &#63;.
+     *
+     * @param cashRegisterIndex the primary key of the current cash register
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next cash register
+     * @throws NoSuchCashRegisterException if a cash register with the primary key could
+     *             not be found
+     */
+    public CashRegister[] findByCompanyId_PrevAndNext(long cashRegisterIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<CashRegister> orderByComparator) throws NoSuchCashRegisterException;
+
+
+    /**
+     * Removes all the cash registers where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public void removeByCompanyId(long companyId);
+
+
+    /**
+     * Returns the number of cash registers where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching cash registers
+     */
+    public int countByCompanyId(long companyId);
 
 
     /**

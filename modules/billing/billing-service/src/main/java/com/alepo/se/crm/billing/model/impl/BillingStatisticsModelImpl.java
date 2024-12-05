@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -72,13 +73,14 @@ public class BillingStatisticsModelImpl extends BaseModelImpl<BillingStatistics>
      * instead.
      */
     public static final String TABLE_NAME = "billingstatistics";
-    public static final Object[][] TABLE_COLUMNS = {{"billingstatisticsindex", Types.BIGINT}, {"actiondate", Types.TIMESTAMP},
-            {"starttime", Types.TIMESTAMP}, {"endtime", Types.TIMESTAMP}, {"status", Types.VARCHAR}, {"totalnoofuserspicked", Types.BIGINT},
-            {"totalnoofusersprocessed", Types.BIGINT}, {"noofusersbilledsuccessfully", Types.BIGINT}, {"noofusersfailed", Types.BIGINT},
-            {"noofinvoices", Types.BIGINT}, {"duration", Types.BIGINT}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"billingstatisticsindex", Types.BIGINT},
+            {"actiondate", Types.TIMESTAMP}, {"starttime", Types.TIMESTAMP}, {"endtime", Types.TIMESTAMP}, {"status", Types.VARCHAR},
+            {"totalnoofuserspicked", Types.BIGINT}, {"totalnoofusersprocessed", Types.BIGINT}, {"noofusersbilledsuccessfully", Types.BIGINT},
+            {"noofusersfailed", Types.BIGINT}, {"noofinvoices", Types.BIGINT}, {"duration", Types.BIGINT}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("billingstatisticsindex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("actiondate", Types.TIMESTAMP);
         TABLE_COLUMNS_MAP.put("starttime", Types.TIMESTAMP);
@@ -91,7 +93,7 @@ public class BillingStatisticsModelImpl extends BaseModelImpl<BillingStatistics>
         TABLE_COLUMNS_MAP.put("noofinvoices", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("duration", Types.BIGINT);
     }
-    public static final String TABLE_SQL_CREATE = "create table billingstatistics (billingstatisticsindex LONG not null primary key,actiondate DATE null,starttime DATE null,endtime DATE null,status VARCHAR(75) null,totalnoofuserspicked LONG,totalnoofusersprocessed LONG,noofusersbilledsuccessfully LONG,noofusersfailed LONG,noofinvoices LONG,duration LONG)";
+    public static final String TABLE_SQL_CREATE = "create table billingstatistics (companyId LONG,billingstatisticsindex LONG not null primary key,actiondate DATE null,starttime DATE null,endtime DATE null,status VARCHAR(75) null,totalnoofuserspicked LONG,totalnoofusersprocessed LONG,noofusersbilledsuccessfully LONG,noofusersfailed LONG,noofinvoices LONG,duration LONG)";
     public static final String TABLE_SQL_DROP = "drop table billingstatistics";
     public static final String ORDER_BY_JPQL = " ORDER BY billingStatistics.billingStatisticsIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY billingstatistics.billingstatisticsindex ASC";
@@ -102,12 +104,17 @@ public class BillingStatisticsModelImpl extends BaseModelImpl<BillingStatistics>
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long STATUS_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long BILLINGSTATISTICSINDEX_COLUMN_BITMASK = 2L;
+    public static final long STATUS_COLUMN_BITMASK = 2L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long BILLINGSTATISTICSINDEX_COLUMN_BITMASK = 4L;
 
 
     /**
@@ -143,6 +150,7 @@ public class BillingStatisticsModelImpl extends BaseModelImpl<BillingStatistics>
             return null;
         }
         BillingStatistics model = new BillingStatisticsImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setBillingStatisticsIndex(soapModel.getBillingStatisticsIndex());
         model.setActionDate(soapModel.getActionDate());
         model.setStartTime(soapModel.getStartTime());
@@ -300,6 +308,8 @@ public class BillingStatisticsModelImpl extends BaseModelImpl<BillingStatistics>
     {
         Map<String, Function<BillingStatistics, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<BillingStatistics, Object>>();
         Map<String, BiConsumer<BillingStatistics, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<BillingStatistics, ?>>();
+        attributeGetterFunctions.put("companyId", BillingStatistics::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<BillingStatistics, Long>) BillingStatistics::setCompanyId);
         attributeGetterFunctions.put("billingStatisticsIndex", BillingStatistics::getBillingStatisticsIndex);
         attributeSetterBiConsumers.put("billingStatisticsIndex", (BiConsumer<BillingStatistics, Long>) BillingStatistics::setBillingStatisticsIndex);
         attributeGetterFunctions.put("actionDate", BillingStatistics::getActionDate);
@@ -326,6 +336,36 @@ public class BillingStatisticsModelImpl extends BaseModelImpl<BillingStatistics>
         attributeSetterBiConsumers.put("duration", (BiConsumer<BillingStatistics, Long>) BillingStatistics::setDuration);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -580,7 +620,7 @@ public class BillingStatisticsModelImpl extends BaseModelImpl<BillingStatistics>
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, BillingStatistics.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), BillingStatistics.class.getName(), getPrimaryKey());
     }
 
 
@@ -608,6 +648,7 @@ public class BillingStatisticsModelImpl extends BaseModelImpl<BillingStatistics>
     public Object clone()
     {
         BillingStatisticsImpl billingStatisticsImpl = new BillingStatisticsImpl();
+        billingStatisticsImpl.setCompanyId(getCompanyId());
         billingStatisticsImpl.setBillingStatisticsIndex(getBillingStatisticsIndex());
         billingStatisticsImpl.setActionDate(getActionDate());
         billingStatisticsImpl.setStartTime(getStartTime());
@@ -708,6 +749,7 @@ public class BillingStatisticsModelImpl extends BaseModelImpl<BillingStatistics>
     public CacheModel<BillingStatistics> toCacheModel()
     {
         BillingStatisticsCacheModel billingStatisticsCacheModel = new BillingStatisticsCacheModel();
+        billingStatisticsCacheModel.companyId = getCompanyId();
         billingStatisticsCacheModel.billingStatisticsIndex = getBillingStatisticsIndex();
         Date actionDate = getActionDate();
         if (actionDate != null)
@@ -804,6 +846,7 @@ public class BillingStatisticsModelImpl extends BaseModelImpl<BillingStatistics>
         private static final Function<InvocationHandler, BillingStatistics> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _billingStatisticsIndex;
     private Date _actionDate;
     private Date _startTime;
@@ -846,6 +889,7 @@ public class BillingStatisticsModelImpl extends BaseModelImpl<BillingStatistics>
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("billingstatisticsindex", _billingStatisticsIndex);
         _columnOriginalValues.put("actiondate", _actionDate);
         _columnOriginalValues.put("starttime", _startTime);
@@ -886,17 +930,18 @@ public class BillingStatisticsModelImpl extends BaseModelImpl<BillingStatistics>
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("billingstatisticsindex", 1L);
-        columnBitmasks.put("actiondate", 2L);
-        columnBitmasks.put("starttime", 4L);
-        columnBitmasks.put("endtime", 8L);
-        columnBitmasks.put("status", 16L);
-        columnBitmasks.put("totalnoofuserspicked", 32L);
-        columnBitmasks.put("totalnoofusersprocessed", 64L);
-        columnBitmasks.put("noofusersbilledsuccessfully", 128L);
-        columnBitmasks.put("noofusersfailed", 256L);
-        columnBitmasks.put("noofinvoices", 512L);
-        columnBitmasks.put("duration", 1024L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("billingstatisticsindex", 2L);
+        columnBitmasks.put("actiondate", 4L);
+        columnBitmasks.put("starttime", 8L);
+        columnBitmasks.put("endtime", 16L);
+        columnBitmasks.put("status", 32L);
+        columnBitmasks.put("totalnoofuserspicked", 64L);
+        columnBitmasks.put("totalnoofusersprocessed", 128L);
+        columnBitmasks.put("noofusersbilledsuccessfully", 256L);
+        columnBitmasks.put("noofusersfailed", 512L);
+        columnBitmasks.put("noofinvoices", 1024L);
+        columnBitmasks.put("duration", 2048L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

@@ -41,6 +41,7 @@ public class UserAccumulateDaysWrapper extends BaseModelWrapper<UserAccumulateDa
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("accumulateDaysIndex", getAccumulateDaysIndex());
         attributes.put("userIndex", getUserIndex());
         attributes.put("adjustedOnDate", getAdjustedOnDate());
@@ -62,6 +63,11 @@ public class UserAccumulateDaysWrapper extends BaseModelWrapper<UserAccumulateDa
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long accumulateDaysIndex = (Long) attributes.get("accumulateDaysIndex");
         if (accumulateDaysIndex != null)
         {
@@ -204,6 +210,18 @@ public class UserAccumulateDaysWrapper extends BaseModelWrapper<UserAccumulateDa
     public String getComments()
     {
         return model.getComments();
+    }
+
+
+    /**
+     * Returns the company ID of this user accumulate days.
+     *
+     * @return the company ID of this user accumulate days
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -391,6 +409,18 @@ public class UserAccumulateDaysWrapper extends BaseModelWrapper<UserAccumulateDa
     public void setComments(String comments)
     {
         model.setComments(comments);
+    }
+
+
+    /**
+     * Sets the company ID of this user accumulate days.
+     *
+     * @param companyId the company ID of this user accumulate days
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

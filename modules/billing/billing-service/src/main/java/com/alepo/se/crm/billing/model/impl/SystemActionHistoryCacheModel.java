@@ -64,8 +64,10 @@ public class SystemActionHistoryCacheModel implements CacheModel<SystemActionHis
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(13);
-        sb.append("{actionType=");
+        StringBundler sb = new StringBundler(15);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", actionType=");
         sb.append(actionType);
         sb.append(", actionDate=");
         sb.append(actionDate);
@@ -86,6 +88,7 @@ public class SystemActionHistoryCacheModel implements CacheModel<SystemActionHis
     public SystemActionHistory toEntityModel()
     {
         SystemActionHistoryImpl systemActionHistoryImpl = new SystemActionHistoryImpl();
+        systemActionHistoryImpl.setCompanyId(companyId);
         systemActionHistoryImpl.setActionType(actionType);
         if (actionDate == Long.MIN_VALUE)
         {
@@ -128,6 +131,7 @@ public class SystemActionHistoryCacheModel implements CacheModel<SystemActionHis
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         actionType = objectInput.readInt();
         actionDate = objectInput.readLong();
         startTime = objectInput.readLong();
@@ -140,6 +144,7 @@ public class SystemActionHistoryCacheModel implements CacheModel<SystemActionHis
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeInt(actionType);
         objectOutput.writeLong(actionDate);
         objectOutput.writeLong(startTime);
@@ -155,6 +160,7 @@ public class SystemActionHistoryCacheModel implements CacheModel<SystemActionHis
         objectOutput.writeInt(maxBillingErrorAllowed);
     }
 
+    public long companyId;
     public int actionType;
     public long actionDate;
     public long startTime;

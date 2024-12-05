@@ -41,6 +41,7 @@ public class CashRegisterWrapper extends BaseModelWrapper<CashRegister> implemen
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("cashRegisterIndex", getCashRegisterIndex());
         attributes.put("cashRegisterId", getCashRegisterId());
         attributes.put("description", getDescription());
@@ -58,6 +59,11 @@ public class CashRegisterWrapper extends BaseModelWrapper<CashRegister> implemen
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long cashRegisterIndex = (Long) attributes.get("cashRegisterIndex");
         if (cashRegisterIndex != null)
         {
@@ -168,6 +174,18 @@ public class CashRegisterWrapper extends BaseModelWrapper<CashRegister> implemen
     public Date getClockInOutTime()
     {
         return model.getClockInOutTime();
+    }
+
+
+    /**
+     * Returns the company ID of this cash register.
+     *
+     * @return the company ID of this cash register
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -307,6 +325,18 @@ public class CashRegisterWrapper extends BaseModelWrapper<CashRegister> implemen
     public void setClockInOutTime(Date clockInOutTime)
     {
         model.setClockInOutTime(clockInOutTime);
+    }
+
+
+    /**
+     * Sets the company ID of this cash register.
+     *
+     * @param companyId the company ID of this cash register
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

@@ -30,6 +30,7 @@ public class BillsTable extends BaseTable<BillsTable>
 {
 
     public static final BillsTable INSTANCE = new BillsTable();
+    public final Column<BillsTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<BillsTable, Long> billIndex = createColumn("BillIndex", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<BillsTable, Integer> billType = createColumn("BillType", Integer.class, Types.INTEGER, Column.FLAG_DEFAULT);
     public final Column<BillsTable, Long> userIndex = createColumn("UserIndex", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);

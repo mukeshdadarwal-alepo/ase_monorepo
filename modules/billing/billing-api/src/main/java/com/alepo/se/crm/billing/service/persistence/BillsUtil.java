@@ -137,91 +137,100 @@ public class BillsUtil
 
 
     /**
-     * Returns the bills where billIndex = &#63; and userIndex = &#63; or throws a
-     * <code>NoSuchBillsException</code> if it could not be found.
+     * Returns the bills where billIndex = &#63; and userIndex = &#63; and companyId =
+     * &#63; or throws a <code>NoSuchBillsException</code> if it could not be found.
      *
      * @param billIndex the bill index
      * @param userIndex the user index
+     * @param companyId the company ID
      * @return the matching bills
      * @throws NoSuchBillsException if a matching bills could not be found
      */
-    public static Bills findByBills(long billIndex, long userIndex) throws com.alepo.se.crm.billing.exception.NoSuchBillsException
+    public static Bills findByBills(long billIndex, long userIndex, long companyId) throws com.alepo.se.crm.billing.exception.NoSuchBillsException
     {
-        return getPersistence().findByBills(billIndex, userIndex);
+        return getPersistence().findByBills(billIndex, userIndex, companyId);
     }
 
 
     /**
-     * Returns the bills where billIndex = &#63; and userIndex = &#63; or returns
-     * <code>null</code> if it could not be found. Uses the finder cache.
+     * Returns the bills where billIndex = &#63; and userIndex = &#63; and companyId =
+     * &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param billIndex the bill index
      * @param userIndex the user index
+     * @param companyId the company ID
      * @return the matching bills, or <code>null</code> if a matching bills could not be
      *         found
      */
-    public static Bills fetchByBills(long billIndex, long userIndex)
+    public static Bills fetchByBills(long billIndex, long userIndex, long companyId)
     {
-        return getPersistence().fetchByBills(billIndex, userIndex);
+        return getPersistence().fetchByBills(billIndex, userIndex, companyId);
     }
 
 
     /**
-     * Returns the bills where billIndex = &#63; and userIndex = &#63; or returns
-     * <code>null</code> if it could not be found, optionally using the finder cache.
+     * Returns the bills where billIndex = &#63; and userIndex = &#63; and companyId =
+     * &#63; or returns <code>null</code> if it could not be found, optionally using the
+     * finder cache.
      *
      * @param billIndex the bill index
      * @param userIndex the user index
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching bills, or <code>null</code> if a matching bills could not be
      *         found
      */
-    public static Bills fetchByBills(long billIndex, long userIndex, boolean useFinderCache)
+    public static Bills fetchByBills(long billIndex, long userIndex, long companyId, boolean useFinderCache)
     {
-        return getPersistence().fetchByBills(billIndex, userIndex, useFinderCache);
+        return getPersistence().fetchByBills(billIndex, userIndex, companyId, useFinderCache);
     }
 
 
     /**
-     * Removes the bills where billIndex = &#63; and userIndex = &#63; from the database.
+     * Removes the bills where billIndex = &#63; and userIndex = &#63; and companyId =
+     * &#63; from the database.
      *
      * @param billIndex the bill index
      * @param userIndex the user index
+     * @param companyId the company ID
      * @return the bills that was removed
      */
-    public static Bills removeByBills(long billIndex, long userIndex) throws com.alepo.se.crm.billing.exception.NoSuchBillsException
+    public static Bills removeByBills(long billIndex, long userIndex, long companyId) throws com.alepo.se.crm.billing.exception.NoSuchBillsException
     {
-        return getPersistence().removeByBills(billIndex, userIndex);
+        return getPersistence().removeByBills(billIndex, userIndex, companyId);
     }
 
 
     /**
-     * Returns the number of billses where billIndex = &#63; and userIndex = &#63;.
+     * Returns the number of billses where billIndex = &#63; and userIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param billIndex the bill index
      * @param userIndex the user index
+     * @param companyId the company ID
      * @return the number of matching billses
      */
-    public static int countByBills(long billIndex, long userIndex)
+    public static int countByBills(long billIndex, long userIndex, long companyId)
     {
-        return getPersistence().countByBills(billIndex, userIndex);
+        return getPersistence().countByBills(billIndex, userIndex, companyId);
     }
 
 
     /**
-     * Returns all the billses where userIndex = &#63;.
+     * Returns all the billses where userIndex = &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
+     * @param companyId the company ID
      * @return the matching billses
      */
-    public static List<Bills> findByBillsBySubscriberIndex(long userIndex)
+    public static List<Bills> findByBillsBySubscriberIndex(long userIndex, long companyId)
     {
-        return getPersistence().findByBillsBySubscriberIndex(userIndex);
+        return getPersistence().findByBillsBySubscriberIndex(userIndex, companyId);
     }
 
 
     /**
-     * Returns a range of all the billses where userIndex = &#63;.
+     * Returns a range of all the billses where userIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -235,18 +244,20 @@ public class BillsUtil
      * </p>
      *
      * @param userIndex the user index
+     * @param companyId the company ID
      * @param start the lower bound of the range of billses
      * @param end the upper bound of the range of billses (not inclusive)
      * @return the range of matching billses
      */
-    public static List<Bills> findByBillsBySubscriberIndex(long userIndex, int start, int end)
+    public static List<Bills> findByBillsBySubscriberIndex(long userIndex, long companyId, int start, int end)
     {
-        return getPersistence().findByBillsBySubscriberIndex(userIndex, start, end);
+        return getPersistence().findByBillsBySubscriberIndex(userIndex, companyId, start, end);
     }
 
 
     /**
-     * Returns an ordered range of all the billses where userIndex = &#63;.
+     * Returns an ordered range of all the billses where userIndex = &#63; and companyId =
+     * &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -260,20 +271,23 @@ public class BillsUtil
      * </p>
      *
      * @param userIndex the user index
+     * @param companyId the company ID
      * @param start the lower bound of the range of billses
      * @param end the upper bound of the range of billses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching billses
      */
-    public static List<Bills> findByBillsBySubscriberIndex(long userIndex, int start, int end, OrderByComparator<Bills> orderByComparator)
+    public static List<Bills> findByBillsBySubscriberIndex(long userIndex, long companyId, int start, int end,
+            OrderByComparator<Bills> orderByComparator)
     {
-        return getPersistence().findByBillsBySubscriberIndex(userIndex, start, end, orderByComparator);
+        return getPersistence().findByBillsBySubscriberIndex(userIndex, companyId, start, end, orderByComparator);
     }
 
 
     /**
-     * Returns an ordered range of all the billses where userIndex = &#63;.
+     * Returns an ordered range of all the billses where userIndex = &#63; and companyId =
+     * &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -287,6 +301,7 @@ public class BillsUtil
      * </p>
      *
      * @param userIndex the user index
+     * @param companyId the company ID
      * @param start the lower bound of the range of billses
      * @param end the upper bound of the range of billses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -294,134 +309,147 @@ public class BillsUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching billses
      */
-    public static List<Bills> findByBillsBySubscriberIndex(long userIndex, int start, int end, OrderByComparator<Bills> orderByComparator,
-            boolean useFinderCache)
+    public static List<Bills> findByBillsBySubscriberIndex(long userIndex, long companyId, int start, int end,
+            OrderByComparator<Bills> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findByBillsBySubscriberIndex(userIndex, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findByBillsBySubscriberIndex(userIndex, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
-     * Returns the first bills in the ordered set where userIndex = &#63;.
+     * Returns the first bills in the ordered set where userIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param userIndex the user index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching bills
      * @throws NoSuchBillsException if a matching bills could not be found
      */
-    public static Bills findByBillsBySubscriberIndex_First(long userIndex, OrderByComparator<Bills> orderByComparator)
+    public static Bills findByBillsBySubscriberIndex_First(long userIndex, long companyId, OrderByComparator<Bills> orderByComparator)
             throws com.alepo.se.crm.billing.exception.NoSuchBillsException
     {
-        return getPersistence().findByBillsBySubscriberIndex_First(userIndex, orderByComparator);
+        return getPersistence().findByBillsBySubscriberIndex_First(userIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the first bills in the ordered set where userIndex = &#63;.
+     * Returns the first bills in the ordered set where userIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param userIndex the user index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching bills, or <code>null</code> if a matching bills could
      *         not be found
      */
-    public static Bills fetchByBillsBySubscriberIndex_First(long userIndex, OrderByComparator<Bills> orderByComparator)
+    public static Bills fetchByBillsBySubscriberIndex_First(long userIndex, long companyId, OrderByComparator<Bills> orderByComparator)
     {
-        return getPersistence().fetchByBillsBySubscriberIndex_First(userIndex, orderByComparator);
+        return getPersistence().fetchByBillsBySubscriberIndex_First(userIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last bills in the ordered set where userIndex = &#63;.
+     * Returns the last bills in the ordered set where userIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param userIndex the user index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching bills
      * @throws NoSuchBillsException if a matching bills could not be found
      */
-    public static Bills findByBillsBySubscriberIndex_Last(long userIndex, OrderByComparator<Bills> orderByComparator)
+    public static Bills findByBillsBySubscriberIndex_Last(long userIndex, long companyId, OrderByComparator<Bills> orderByComparator)
             throws com.alepo.se.crm.billing.exception.NoSuchBillsException
     {
-        return getPersistence().findByBillsBySubscriberIndex_Last(userIndex, orderByComparator);
+        return getPersistence().findByBillsBySubscriberIndex_Last(userIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last bills in the ordered set where userIndex = &#63;.
+     * Returns the last bills in the ordered set where userIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param userIndex the user index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching bills, or <code>null</code> if a matching bills could not
      *         be found
      */
-    public static Bills fetchByBillsBySubscriberIndex_Last(long userIndex, OrderByComparator<Bills> orderByComparator)
+    public static Bills fetchByBillsBySubscriberIndex_Last(long userIndex, long companyId, OrderByComparator<Bills> orderByComparator)
     {
-        return getPersistence().fetchByBillsBySubscriberIndex_Last(userIndex, orderByComparator);
+        return getPersistence().fetchByBillsBySubscriberIndex_Last(userIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the billses before and after the current bills in the ordered set where
-     * userIndex = &#63;.
+     * userIndex = &#63; and companyId = &#63;.
      *
      * @param billIndex the primary key of the current bills
      * @param userIndex the user index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next bills
      * @throws NoSuchBillsException if a bills with the primary key could not be found
      */
-    public static Bills[] findByBillsBySubscriberIndex_PrevAndNext(long billIndex, long userIndex, OrderByComparator<Bills> orderByComparator)
-            throws com.alepo.se.crm.billing.exception.NoSuchBillsException
+    public static Bills[] findByBillsBySubscriberIndex_PrevAndNext(long billIndex, long userIndex, long companyId,
+            OrderByComparator<Bills> orderByComparator) throws com.alepo.se.crm.billing.exception.NoSuchBillsException
     {
-        return getPersistence().findByBillsBySubscriberIndex_PrevAndNext(billIndex, userIndex, orderByComparator);
+        return getPersistence().findByBillsBySubscriberIndex_PrevAndNext(billIndex, userIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Removes all the billses where userIndex = &#63; from the database.
+     * Removes all the billses where userIndex = &#63; and companyId = &#63; from the
+     * database.
      *
      * @param userIndex the user index
+     * @param companyId the company ID
      */
-    public static void removeByBillsBySubscriberIndex(long userIndex)
+    public static void removeByBillsBySubscriberIndex(long userIndex, long companyId)
     {
-        getPersistence().removeByBillsBySubscriberIndex(userIndex);
+        getPersistence().removeByBillsBySubscriberIndex(userIndex, companyId);
     }
 
 
     /**
-     * Returns the number of billses where userIndex = &#63;.
+     * Returns the number of billses where userIndex = &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
+     * @param companyId the company ID
      * @return the number of matching billses
      */
-    public static int countByBillsBySubscriberIndex(long userIndex)
+    public static int countByBillsBySubscriberIndex(long userIndex, long companyId)
     {
-        return getPersistence().countByBillsBySubscriberIndex(userIndex);
+        return getPersistence().countByBillsBySubscriberIndex(userIndex, companyId);
     }
 
 
     /**
      * Returns all the billses where userIndex = &#63; and unpaidAmount &gt; &#63; and
-     * status = &#63;.
+     * status = &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param unpaidAmount the unpaid amount
      * @param status the status
+     * @param companyId the company ID
      * @return the matching billses
      */
-    public static List<Bills> findByUnPaidAmount(long userIndex, double unpaidAmount, int status)
+    public static List<Bills> findByUnPaidAmount(long userIndex, double unpaidAmount, int status, long companyId)
     {
-        return getPersistence().findByUnPaidAmount(userIndex, unpaidAmount, status);
+        return getPersistence().findByUnPaidAmount(userIndex, unpaidAmount, status, companyId);
     }
 
 
     /**
      * Returns a range of all the billses where userIndex = &#63; and unpaidAmount &gt;
-     * &#63; and status = &#63;.
+     * &#63; and status = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -437,19 +465,20 @@ public class BillsUtil
      * @param userIndex the user index
      * @param unpaidAmount the unpaid amount
      * @param status the status
+     * @param companyId the company ID
      * @param start the lower bound of the range of billses
      * @param end the upper bound of the range of billses (not inclusive)
      * @return the range of matching billses
      */
-    public static List<Bills> findByUnPaidAmount(long userIndex, double unpaidAmount, int status, int start, int end)
+    public static List<Bills> findByUnPaidAmount(long userIndex, double unpaidAmount, int status, long companyId, int start, int end)
     {
-        return getPersistence().findByUnPaidAmount(userIndex, unpaidAmount, status, start, end);
+        return getPersistence().findByUnPaidAmount(userIndex, unpaidAmount, status, companyId, start, end);
     }
 
 
     /**
      * Returns an ordered range of all the billses where userIndex = &#63; and
-     * unpaidAmount &gt; &#63; and status = &#63;.
+     * unpaidAmount &gt; &#63; and status = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -465,22 +494,23 @@ public class BillsUtil
      * @param userIndex the user index
      * @param unpaidAmount the unpaid amount
      * @param status the status
+     * @param companyId the company ID
      * @param start the lower bound of the range of billses
      * @param end the upper bound of the range of billses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching billses
      */
-    public static List<Bills> findByUnPaidAmount(long userIndex, double unpaidAmount, int status, int start, int end,
+    public static List<Bills> findByUnPaidAmount(long userIndex, double unpaidAmount, int status, long companyId, int start, int end,
             OrderByComparator<Bills> orderByComparator)
     {
-        return getPersistence().findByUnPaidAmount(userIndex, unpaidAmount, status, start, end, orderByComparator);
+        return getPersistence().findByUnPaidAmount(userIndex, unpaidAmount, status, companyId, start, end, orderByComparator);
     }
 
 
     /**
      * Returns an ordered range of all the billses where userIndex = &#63; and
-     * unpaidAmount &gt; &#63; and status = &#63;.
+     * unpaidAmount &gt; &#63; and status = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -496,6 +526,7 @@ public class BillsUtil
      * @param userIndex the user index
      * @param unpaidAmount the unpaid amount
      * @param status the status
+     * @param companyId the company ID
      * @param start the lower bound of the range of billses
      * @param end the upper bound of the range of billses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -503,133 +534,338 @@ public class BillsUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching billses
      */
-    public static List<Bills> findByUnPaidAmount(long userIndex, double unpaidAmount, int status, int start, int end,
+    public static List<Bills> findByUnPaidAmount(long userIndex, double unpaidAmount, int status, long companyId, int start, int end,
             OrderByComparator<Bills> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findByUnPaidAmount(userIndex, unpaidAmount, status, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findByUnPaidAmount(userIndex, unpaidAmount, status, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
      * Returns the first bills in the ordered set where userIndex = &#63; and unpaidAmount
-     * &gt; &#63; and status = &#63;.
+     * &gt; &#63; and status = &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param unpaidAmount the unpaid amount
      * @param status the status
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching bills
      * @throws NoSuchBillsException if a matching bills could not be found
      */
-    public static Bills findByUnPaidAmount_First(long userIndex, double unpaidAmount, int status, OrderByComparator<Bills> orderByComparator)
-            throws com.alepo.se.crm.billing.exception.NoSuchBillsException
+    public static Bills findByUnPaidAmount_First(long userIndex, double unpaidAmount, int status, long companyId,
+            OrderByComparator<Bills> orderByComparator) throws com.alepo.se.crm.billing.exception.NoSuchBillsException
     {
-        return getPersistence().findByUnPaidAmount_First(userIndex, unpaidAmount, status, orderByComparator);
+        return getPersistence().findByUnPaidAmount_First(userIndex, unpaidAmount, status, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the first bills in the ordered set where userIndex = &#63; and unpaidAmount
-     * &gt; &#63; and status = &#63;.
+     * &gt; &#63; and status = &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param unpaidAmount the unpaid amount
      * @param status the status
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching bills, or <code>null</code> if a matching bills could
      *         not be found
      */
-    public static Bills fetchByUnPaidAmount_First(long userIndex, double unpaidAmount, int status, OrderByComparator<Bills> orderByComparator)
+    public static Bills fetchByUnPaidAmount_First(long userIndex, double unpaidAmount, int status, long companyId,
+            OrderByComparator<Bills> orderByComparator)
     {
-        return getPersistence().fetchByUnPaidAmount_First(userIndex, unpaidAmount, status, orderByComparator);
+        return getPersistence().fetchByUnPaidAmount_First(userIndex, unpaidAmount, status, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last bills in the ordered set where userIndex = &#63; and unpaidAmount
-     * &gt; &#63; and status = &#63;.
+     * &gt; &#63; and status = &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param unpaidAmount the unpaid amount
      * @param status the status
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching bills
      * @throws NoSuchBillsException if a matching bills could not be found
      */
-    public static Bills findByUnPaidAmount_Last(long userIndex, double unpaidAmount, int status, OrderByComparator<Bills> orderByComparator)
-            throws com.alepo.se.crm.billing.exception.NoSuchBillsException
+    public static Bills findByUnPaidAmount_Last(long userIndex, double unpaidAmount, int status, long companyId,
+            OrderByComparator<Bills> orderByComparator) throws com.alepo.se.crm.billing.exception.NoSuchBillsException
     {
-        return getPersistence().findByUnPaidAmount_Last(userIndex, unpaidAmount, status, orderByComparator);
+        return getPersistence().findByUnPaidAmount_Last(userIndex, unpaidAmount, status, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last bills in the ordered set where userIndex = &#63; and unpaidAmount
-     * &gt; &#63; and status = &#63;.
+     * &gt; &#63; and status = &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param unpaidAmount the unpaid amount
      * @param status the status
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching bills, or <code>null</code> if a matching bills could not
      *         be found
      */
-    public static Bills fetchByUnPaidAmount_Last(long userIndex, double unpaidAmount, int status, OrderByComparator<Bills> orderByComparator)
+    public static Bills fetchByUnPaidAmount_Last(long userIndex, double unpaidAmount, int status, long companyId,
+            OrderByComparator<Bills> orderByComparator)
     {
-        return getPersistence().fetchByUnPaidAmount_Last(userIndex, unpaidAmount, status, orderByComparator);
+        return getPersistence().fetchByUnPaidAmount_Last(userIndex, unpaidAmount, status, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the billses before and after the current bills in the ordered set where
-     * userIndex = &#63; and unpaidAmount &gt; &#63; and status = &#63;.
+     * userIndex = &#63; and unpaidAmount &gt; &#63; and status = &#63; and companyId =
+     * &#63;.
      *
      * @param billIndex the primary key of the current bills
      * @param userIndex the user index
      * @param unpaidAmount the unpaid amount
      * @param status the status
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next bills
      * @throws NoSuchBillsException if a bills with the primary key could not be found
      */
-    public static Bills[] findByUnPaidAmount_PrevAndNext(long billIndex, long userIndex, double unpaidAmount, int status,
+    public static Bills[] findByUnPaidAmount_PrevAndNext(long billIndex, long userIndex, double unpaidAmount, int status, long companyId,
             OrderByComparator<Bills> orderByComparator) throws com.alepo.se.crm.billing.exception.NoSuchBillsException
     {
-        return getPersistence().findByUnPaidAmount_PrevAndNext(billIndex, userIndex, unpaidAmount, status, orderByComparator);
+        return getPersistence().findByUnPaidAmount_PrevAndNext(billIndex, userIndex, unpaidAmount, status, companyId, orderByComparator);
     }
 
 
     /**
      * Removes all the billses where userIndex = &#63; and unpaidAmount &gt; &#63; and
-     * status = &#63; from the database.
+     * status = &#63; and companyId = &#63; from the database.
      *
      * @param userIndex the user index
      * @param unpaidAmount the unpaid amount
      * @param status the status
+     * @param companyId the company ID
      */
-    public static void removeByUnPaidAmount(long userIndex, double unpaidAmount, int status)
+    public static void removeByUnPaidAmount(long userIndex, double unpaidAmount, int status, long companyId)
     {
-        getPersistence().removeByUnPaidAmount(userIndex, unpaidAmount, status);
+        getPersistence().removeByUnPaidAmount(userIndex, unpaidAmount, status, companyId);
     }
 
 
     /**
      * Returns the number of billses where userIndex = &#63; and unpaidAmount &gt; &#63;
-     * and status = &#63;.
+     * and status = &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param unpaidAmount the unpaid amount
      * @param status the status
+     * @param companyId the company ID
      * @return the number of matching billses
      */
-    public static int countByUnPaidAmount(long userIndex, double unpaidAmount, int status)
+    public static int countByUnPaidAmount(long userIndex, double unpaidAmount, int status, long companyId)
     {
-        return getPersistence().countByUnPaidAmount(userIndex, unpaidAmount, status);
+        return getPersistence().countByUnPaidAmount(userIndex, unpaidAmount, status, companyId);
+    }
+
+
+    /**
+     * Returns all the billses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching billses
+     */
+    public static List<Bills> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the billses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>BillsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of billses
+     * @param end the upper bound of the range of billses (not inclusive)
+     * @return the range of matching billses
+     */
+    public static List<Bills> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the billses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>BillsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of billses
+     * @param end the upper bound of the range of billses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching billses
+     */
+    public static List<Bills> findByCompanyId(long companyId, int start, int end, OrderByComparator<Bills> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the billses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>BillsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of billses
+     * @param end the upper bound of the range of billses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching billses
+     */
+    public static List<Bills> findByCompanyId(long companyId, int start, int end, OrderByComparator<Bills> orderByComparator, boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first bills in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching bills
+     * @throws NoSuchBillsException if a matching bills could not be found
+     */
+    public static Bills findByCompanyId_First(long companyId, OrderByComparator<Bills> orderByComparator)
+            throws com.alepo.se.crm.billing.exception.NoSuchBillsException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first bills in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching bills, or <code>null</code> if a matching bills could
+     *         not be found
+     */
+    public static Bills fetchByCompanyId_First(long companyId, OrderByComparator<Bills> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last bills in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching bills
+     * @throws NoSuchBillsException if a matching bills could not be found
+     */
+    public static Bills findByCompanyId_Last(long companyId, OrderByComparator<Bills> orderByComparator)
+            throws com.alepo.se.crm.billing.exception.NoSuchBillsException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last bills in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching bills, or <code>null</code> if a matching bills could not
+     *         be found
+     */
+    public static Bills fetchByCompanyId_Last(long companyId, OrderByComparator<Bills> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the billses before and after the current bills in the ordered set where
+     * companyId = &#63;.
+     *
+     * @param billIndex the primary key of the current bills
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next bills
+     * @throws NoSuchBillsException if a bills with the primary key could not be found
+     */
+    public static Bills[] findByCompanyId_PrevAndNext(long billIndex, long companyId, OrderByComparator<Bills> orderByComparator)
+            throws com.alepo.se.crm.billing.exception.NoSuchBillsException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(billIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the billses where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of billses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching billses
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
     }
 
 

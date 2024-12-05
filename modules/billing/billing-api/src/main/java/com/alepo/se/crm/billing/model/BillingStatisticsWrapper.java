@@ -41,6 +41,7 @@ public class BillingStatisticsWrapper extends BaseModelWrapper<BillingStatistics
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("billingStatisticsIndex", getBillingStatisticsIndex());
         attributes.put("actionDate", getActionDate());
         attributes.put("startTime", getStartTime());
@@ -59,6 +60,11 @@ public class BillingStatisticsWrapper extends BaseModelWrapper<BillingStatistics
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long billingStatisticsIndex = (Long) attributes.get("billingStatisticsIndex");
         if (billingStatisticsIndex != null)
         {
@@ -138,6 +144,18 @@ public class BillingStatisticsWrapper extends BaseModelWrapper<BillingStatistics
     public long getBillingStatisticsIndex()
     {
         return model.getBillingStatisticsIndex();
+    }
+
+
+    /**
+     * Returns the company ID of this billing statistics.
+     *
+     * @return the company ID of this billing statistics
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -290,6 +308,18 @@ public class BillingStatisticsWrapper extends BaseModelWrapper<BillingStatistics
     public void setBillingStatisticsIndex(long billingStatisticsIndex)
     {
         model.setBillingStatisticsIndex(billingStatisticsIndex);
+    }
+
+
+    /**
+     * Sets the company ID of this billing statistics.
+     *
+     * @param companyId the company ID of this billing statistics
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

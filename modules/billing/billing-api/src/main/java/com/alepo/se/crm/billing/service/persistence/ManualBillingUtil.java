@@ -138,6 +138,205 @@ public class ManualBillingUtil
 
 
     /**
+     * Returns all the manual billings where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching manual billings
+     */
+    public static List<ManualBilling> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the manual billings where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ManualBillingModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of manual billings
+     * @param end the upper bound of the range of manual billings (not inclusive)
+     * @return the range of matching manual billings
+     */
+    public static List<ManualBilling> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the manual billings where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ManualBillingModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of manual billings
+     * @param end the upper bound of the range of manual billings (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching manual billings
+     */
+    public static List<ManualBilling> findByCompanyId(long companyId, int start, int end, OrderByComparator<ManualBilling> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the manual billings where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ManualBillingModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of manual billings
+     * @param end the upper bound of the range of manual billings (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching manual billings
+     */
+    public static List<ManualBilling> findByCompanyId(long companyId, int start, int end, OrderByComparator<ManualBilling> orderByComparator,
+            boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first manual billing in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching manual billing
+     * @throws NoSuchManualBillingException if a matching manual billing could not be
+     *             found
+     */
+    public static ManualBilling findByCompanyId_First(long companyId, OrderByComparator<ManualBilling> orderByComparator)
+            throws com.alepo.se.crm.billing.exception.NoSuchManualBillingException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first manual billing in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching manual billing, or <code>null</code> if a matching
+     *         manual billing could not be found
+     */
+    public static ManualBilling fetchByCompanyId_First(long companyId, OrderByComparator<ManualBilling> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last manual billing in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching manual billing
+     * @throws NoSuchManualBillingException if a matching manual billing could not be
+     *             found
+     */
+    public static ManualBilling findByCompanyId_Last(long companyId, OrderByComparator<ManualBilling> orderByComparator)
+            throws com.alepo.se.crm.billing.exception.NoSuchManualBillingException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last manual billing in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching manual billing, or <code>null</code> if a matching manual
+     *         billing could not be found
+     */
+    public static ManualBilling fetchByCompanyId_Last(long companyId, OrderByComparator<ManualBilling> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the manual billings before and after the current manual billing in the
+     * ordered set where companyId = &#63;.
+     *
+     * @param manualBillingIndex the primary key of the current manual billing
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next manual billing
+     * @throws NoSuchManualBillingException if a manual billing with the primary key could
+     *             not be found
+     */
+    public static ManualBilling[] findByCompanyId_PrevAndNext(long manualBillingIndex, long companyId,
+            OrderByComparator<ManualBilling> orderByComparator) throws com.alepo.se.crm.billing.exception.NoSuchManualBillingException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(manualBillingIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the manual billings where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of manual billings where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching manual billings
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
+    }
+
+
+    /**
      * Caches the manual billing in the entity cache if it is enabled.
      *
      * @param manualBilling the manual billing

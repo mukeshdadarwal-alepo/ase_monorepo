@@ -64,8 +64,10 @@ public class CashRegisterCacheModel implements CacheModel<CashRegister>, Externa
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(21);
-        sb.append("{cashRegisterIndex=");
+        StringBundler sb = new StringBundler(23);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", cashRegisterIndex=");
         sb.append(cashRegisterIndex);
         sb.append(", cashRegisterId=");
         sb.append(cashRegisterId);
@@ -94,6 +96,7 @@ public class CashRegisterCacheModel implements CacheModel<CashRegister>, Externa
     public CashRegister toEntityModel()
     {
         CashRegisterImpl cashRegisterImpl = new CashRegisterImpl();
+        cashRegisterImpl.setCompanyId(companyId);
         cashRegisterImpl.setCashRegisterIndex(cashRegisterIndex);
         if (cashRegisterId == null)
         {
@@ -154,6 +157,7 @@ public class CashRegisterCacheModel implements CacheModel<CashRegister>, Externa
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         cashRegisterIndex = objectInput.readLong();
         cashRegisterId = objectInput.readUTF();
         description = objectInput.readUTF();
@@ -170,6 +174,7 @@ public class CashRegisterCacheModel implements CacheModel<CashRegister>, Externa
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(cashRegisterIndex);
         if (cashRegisterId == null)
         {
@@ -210,6 +215,7 @@ public class CashRegisterCacheModel implements CacheModel<CashRegister>, Externa
         objectOutput.writeInt(status);
     }
 
+    public long companyId;
     public long cashRegisterIndex;
     public String cashRegisterId;
     public String description;

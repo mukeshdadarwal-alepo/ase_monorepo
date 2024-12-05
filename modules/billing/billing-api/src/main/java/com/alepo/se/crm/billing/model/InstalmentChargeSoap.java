@@ -33,6 +33,7 @@ public class InstalmentChargeSoap implements Serializable
     public static InstalmentChargeSoap toSoapModel(InstalmentCharge model)
     {
         InstalmentChargeSoap soapModel = new InstalmentChargeSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setInstalmentChargeIndex(model.getInstalmentChargeIndex());
         soapModel.setServiceOptionIndex(model.getServiceOptionIndex());
         soapModel.setServiceIndex(model.getServiceIndex());
@@ -104,6 +105,18 @@ public class InstalmentChargeSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setInstalmentChargeIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -250,6 +263,7 @@ public class InstalmentChargeSoap implements Serializable
         _billIndex = billIndex;
     }
 
+    private long _companyId;
     private long _instalmentChargeIndex;
     private Long _serviceOptionIndex;
     private Long _serviceIndex;

@@ -30,6 +30,7 @@ public class UserAccumulateDaysTable extends BaseTable<UserAccumulateDaysTable>
 {
 
     public static final UserAccumulateDaysTable INSTANCE = new UserAccumulateDaysTable();
+    public final Column<UserAccumulateDaysTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<UserAccumulateDaysTable, Long> accumulateDaysIndex = createColumn("AccumulateDaysIndex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<UserAccumulateDaysTable, Long> userIndex = createColumn("UserIndex", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);

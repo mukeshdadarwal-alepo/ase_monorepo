@@ -30,6 +30,7 @@ public class CashRegisterLedgerTable extends BaseTable<CashRegisterLedgerTable>
 {
 
     public static final CashRegisterLedgerTable INSTANCE = new CashRegisterLedgerTable();
+    public final Column<CashRegisterLedgerTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<CashRegisterLedgerTable, Long> ledgerIndex = createColumn("ledgerIndex", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<CashRegisterLedgerTable, Long> cashRegisterIndex = createColumn("cashRegisterIndex", Long.class, Types.BIGINT,
             Column.FLAG_DEFAULT);

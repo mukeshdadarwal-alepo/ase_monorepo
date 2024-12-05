@@ -41,6 +41,7 @@ public class BillsWrapper extends BaseModelWrapper<Bills> implements Bills, Mode
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("billIndex", getBillIndex());
         attributes.put("billType", getBillType());
         attributes.put("userIndex", getUserIndex());
@@ -90,6 +91,11 @@ public class BillsWrapper extends BaseModelWrapper<Bills> implements Bills, Mode
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long billIndex = (Long) attributes.get("billIndex");
         if (billIndex != null)
         {
@@ -384,6 +390,18 @@ public class BillsWrapper extends BaseModelWrapper<Bills> implements Bills, Mode
     public boolean getCharged()
     {
         return model.getCharged();
+    }
+
+
+    /**
+     * Returns the company ID of this bills.
+     *
+     * @return the company ID of this bills
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -1008,6 +1026,18 @@ public class BillsWrapper extends BaseModelWrapper<Bills> implements Bills, Mode
     public void setCharged(boolean charged)
     {
         model.setCharged(charged);
+    }
+
+
+    /**
+     * Sets the company ID of this bills.
+     *
+     * @param companyId the company ID of this bills
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

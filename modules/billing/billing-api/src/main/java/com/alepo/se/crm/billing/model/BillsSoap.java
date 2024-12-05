@@ -33,6 +33,7 @@ public class BillsSoap implements Serializable
     public static BillsSoap toSoapModel(Bills model)
     {
         BillsSoap soapModel = new BillsSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setBillIndex(model.getBillIndex());
         soapModel.setBillType(model.getBillType());
         soapModel.setUserIndex(model.getUserIndex());
@@ -134,6 +135,18 @@ public class BillsSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setBillIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -676,6 +689,7 @@ public class BillsSoap implements Serializable
         _billTestTargetIndex = billTestTargetIndex;
     }
 
+    private long _companyId;
     private long _billIndex;
     private int _billType;
     private long _userIndex;

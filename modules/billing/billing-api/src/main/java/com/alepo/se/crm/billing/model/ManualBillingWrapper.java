@@ -41,6 +41,7 @@ public class ManualBillingWrapper extends BaseModelWrapper<ManualBilling> implem
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("manualBillingIndex", getManualBillingIndex());
         attributes.put("createDate", getCreateDate());
         attributes.put("type", getType());
@@ -60,6 +61,11 @@ public class ManualBillingWrapper extends BaseModelWrapper<ManualBilling> implem
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long manualBillingIndex = (Long) attributes.get("manualBillingIndex");
         if (manualBillingIndex != null)
         {
@@ -156,6 +162,18 @@ public class ManualBillingWrapper extends BaseModelWrapper<ManualBilling> implem
     public int getChargePolicyIndex()
     {
         return model.getChargePolicyIndex();
+    }
+
+
+    /**
+     * Returns the company ID of this manual billing.
+     *
+     * @return the company ID of this manual billing
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -319,6 +337,18 @@ public class ManualBillingWrapper extends BaseModelWrapper<ManualBilling> implem
     public void setChargePolicyIndex(int chargePolicyIndex)
     {
         model.setChargePolicyIndex(chargePolicyIndex);
+    }
+
+
+    /**
+     * Sets the company ID of this manual billing.
+     *
+     * @param companyId the company ID of this manual billing
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

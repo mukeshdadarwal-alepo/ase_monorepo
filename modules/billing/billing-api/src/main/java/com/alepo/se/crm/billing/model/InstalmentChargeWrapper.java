@@ -41,6 +41,7 @@ public class InstalmentChargeWrapper extends BaseModelWrapper<InstalmentCharge> 
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("instalmentChargeIndex", getInstalmentChargeIndex());
         attributes.put("serviceOptionIndex", getServiceOptionIndex());
         attributes.put("serviceIndex", getServiceIndex());
@@ -60,6 +61,11 @@ public class InstalmentChargeWrapper extends BaseModelWrapper<InstalmentCharge> 
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long instalmentChargeIndex = (Long) attributes.get("instalmentChargeIndex");
         if (instalmentChargeIndex != null)
         {
@@ -192,6 +198,18 @@ public class InstalmentChargeWrapper extends BaseModelWrapper<InstalmentCharge> 
     public int getChargeType()
     {
         return model.getChargeType();
+    }
+
+
+    /**
+     * Returns the company ID of this instalment charge.
+     *
+     * @return the company ID of this instalment charge
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -355,6 +373,18 @@ public class InstalmentChargeWrapper extends BaseModelWrapper<InstalmentCharge> 
     public void setChargeType(int chargeType)
     {
         model.setChargeType(chargeType);
+    }
+
+
+    /**
+     * Sets the company ID of this instalment charge.
+     *
+     * @param companyId the company ID of this instalment charge
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

@@ -43,16 +43,19 @@ public interface ProvisioningTransactionPersistence extends BasePersistence<Prov
      * interface.
      */
     /**
-     * Returns all the provisioning transactions where billIndex = &#63;.
+     * Returns all the provisioning transactions where billIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param billIndex the bill index
+     * @param companyId the company ID
      * @return the matching provisioning transactions
      */
-    public java.util.List<ProvisioningTransaction> findByBillIndex(long billIndex);
+    public java.util.List<ProvisioningTransaction> findByBillIndex(long billIndex, long companyId);
 
 
     /**
-     * Returns a range of all the provisioning transactions where billIndex = &#63;.
+     * Returns a range of all the provisioning transactions where billIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -67,17 +70,18 @@ public interface ProvisioningTransactionPersistence extends BasePersistence<Prov
      * </p>
      *
      * @param billIndex the bill index
+     * @param companyId the company ID
      * @param start the lower bound of the range of provisioning transactions
      * @param end the upper bound of the range of provisioning transactions (not
      *            inclusive)
      * @return the range of matching provisioning transactions
      */
-    public java.util.List<ProvisioningTransaction> findByBillIndex(long billIndex, int start, int end);
+    public java.util.List<ProvisioningTransaction> findByBillIndex(long billIndex, long companyId, int start, int end);
 
 
     /**
      * Returns an ordered range of all the provisioning transactions where billIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -92,6 +96,7 @@ public interface ProvisioningTransactionPersistence extends BasePersistence<Prov
      * </p>
      *
      * @param billIndex the bill index
+     * @param companyId the company ID
      * @param start the lower bound of the range of provisioning transactions
      * @param end the upper bound of the range of provisioning transactions (not
      *            inclusive)
@@ -99,13 +104,13 @@ public interface ProvisioningTransactionPersistence extends BasePersistence<Prov
      *            <code>null</code>)
      * @return the ordered range of matching provisioning transactions
      */
-    public java.util.List<ProvisioningTransaction> findByBillIndex(long billIndex, int start, int end,
+    public java.util.List<ProvisioningTransaction> findByBillIndex(long billIndex, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<ProvisioningTransaction> orderByComparator);
 
 
     /**
      * Returns an ordered range of all the provisioning transactions where billIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -120,6 +125,7 @@ public interface ProvisioningTransactionPersistence extends BasePersistence<Prov
      * </p>
      *
      * @param billIndex the bill index
+     * @param companyId the company ID
      * @param start the lower bound of the range of provisioning transactions
      * @param end the upper bound of the range of provisioning transactions (not
      *            inclusive)
@@ -128,104 +134,298 @@ public interface ProvisioningTransactionPersistence extends BasePersistence<Prov
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching provisioning transactions
      */
-    public java.util.List<ProvisioningTransaction> findByBillIndex(long billIndex, int start, int end,
+    public java.util.List<ProvisioningTransaction> findByBillIndex(long billIndex, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<ProvisioningTransaction> orderByComparator, boolean useFinderCache);
 
 
     /**
      * Returns the first provisioning transaction in the ordered set where billIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param billIndex the bill index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching provisioning transaction
      * @throws NoSuchProvisioningTransactionException if a matching provisioning
      *             transaction could not be found
      */
-    public ProvisioningTransaction findByBillIndex_First(long billIndex,
+    public ProvisioningTransaction findByBillIndex_First(long billIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<ProvisioningTransaction> orderByComparator)
             throws NoSuchProvisioningTransactionException;
 
 
     /**
      * Returns the first provisioning transaction in the ordered set where billIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param billIndex the bill index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching provisioning transaction, or <code>null</code> if a
      *         matching provisioning transaction could not be found
      */
-    public ProvisioningTransaction fetchByBillIndex_First(long billIndex,
+    public ProvisioningTransaction fetchByBillIndex_First(long billIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<ProvisioningTransaction> orderByComparator);
 
 
     /**
      * Returns the last provisioning transaction in the ordered set where billIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param billIndex the bill index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching provisioning transaction
      * @throws NoSuchProvisioningTransactionException if a matching provisioning
      *             transaction could not be found
      */
-    public ProvisioningTransaction findByBillIndex_Last(long billIndex,
+    public ProvisioningTransaction findByBillIndex_Last(long billIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<ProvisioningTransaction> orderByComparator)
             throws NoSuchProvisioningTransactionException;
 
 
     /**
      * Returns the last provisioning transaction in the ordered set where billIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param billIndex the bill index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching provisioning transaction, or <code>null</code> if a
      *         matching provisioning transaction could not be found
      */
-    public ProvisioningTransaction fetchByBillIndex_Last(long billIndex,
+    public ProvisioningTransaction fetchByBillIndex_Last(long billIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<ProvisioningTransaction> orderByComparator);
 
 
     /**
      * Returns the provisioning transactions before and after the current provisioning
-     * transaction in the ordered set where billIndex = &#63;.
+     * transaction in the ordered set where billIndex = &#63; and companyId = &#63;.
      *
      * @param provisioningTransactionIndex the primary key of the current provisioning
      *            transaction
      * @param billIndex the bill index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next provisioning transaction
      * @throws NoSuchProvisioningTransactionException if a provisioning transaction with
      *             the primary key could not be found
      */
-    public ProvisioningTransaction[] findByBillIndex_PrevAndNext(long provisioningTransactionIndex, long billIndex,
+    public ProvisioningTransaction[] findByBillIndex_PrevAndNext(long provisioningTransactionIndex, long billIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<ProvisioningTransaction> orderByComparator)
             throws NoSuchProvisioningTransactionException;
 
 
     /**
-     * Removes all the provisioning transactions where billIndex = &#63; from the
-     * database.
+     * Removes all the provisioning transactions where billIndex = &#63; and companyId =
+     * &#63; from the database.
      *
      * @param billIndex the bill index
+     * @param companyId the company ID
      */
-    public void removeByBillIndex(long billIndex);
+    public void removeByBillIndex(long billIndex, long companyId);
 
 
     /**
-     * Returns the number of provisioning transactions where billIndex = &#63;.
+     * Returns the number of provisioning transactions where billIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param billIndex the bill index
+     * @param companyId the company ID
      * @return the number of matching provisioning transactions
      */
-    public int countByBillIndex(long billIndex);
+    public int countByBillIndex(long billIndex, long companyId);
+
+
+    /**
+     * Returns all the provisioning transactions where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching provisioning transactions
+     */
+    public java.util.List<ProvisioningTransaction> findByCompanyId(long companyId);
+
+
+    /**
+     * Returns a range of all the provisioning transactions where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>ProvisioningTransactionModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of provisioning transactions
+     * @param end the upper bound of the range of provisioning transactions (not
+     *            inclusive)
+     * @return the range of matching provisioning transactions
+     */
+    public java.util.List<ProvisioningTransaction> findByCompanyId(long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the provisioning transactions where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>ProvisioningTransactionModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of provisioning transactions
+     * @param end the upper bound of the range of provisioning transactions (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching provisioning transactions
+     */
+    public java.util.List<ProvisioningTransaction> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<ProvisioningTransaction> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the provisioning transactions where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>ProvisioningTransactionModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of provisioning transactions
+     * @param end the upper bound of the range of provisioning transactions (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching provisioning transactions
+     */
+    public java.util.List<ProvisioningTransaction> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<ProvisioningTransaction> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first provisioning transaction in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching provisioning transaction
+     * @throws NoSuchProvisioningTransactionException if a matching provisioning
+     *             transaction could not be found
+     */
+    public ProvisioningTransaction findByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<ProvisioningTransaction> orderByComparator)
+            throws NoSuchProvisioningTransactionException;
+
+
+    /**
+     * Returns the first provisioning transaction in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching provisioning transaction, or <code>null</code> if a
+     *         matching provisioning transaction could not be found
+     */
+    public ProvisioningTransaction fetchByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<ProvisioningTransaction> orderByComparator);
+
+
+    /**
+     * Returns the last provisioning transaction in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching provisioning transaction
+     * @throws NoSuchProvisioningTransactionException if a matching provisioning
+     *             transaction could not be found
+     */
+    public ProvisioningTransaction findByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<ProvisioningTransaction> orderByComparator)
+            throws NoSuchProvisioningTransactionException;
+
+
+    /**
+     * Returns the last provisioning transaction in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching provisioning transaction, or <code>null</code> if a
+     *         matching provisioning transaction could not be found
+     */
+    public ProvisioningTransaction fetchByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<ProvisioningTransaction> orderByComparator);
+
+
+    /**
+     * Returns the provisioning transactions before and after the current provisioning
+     * transaction in the ordered set where companyId = &#63;.
+     *
+     * @param provisioningTransactionIndex the primary key of the current provisioning
+     *            transaction
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next provisioning transaction
+     * @throws NoSuchProvisioningTransactionException if a provisioning transaction with
+     *             the primary key could not be found
+     */
+    public ProvisioningTransaction[] findByCompanyId_PrevAndNext(long provisioningTransactionIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<ProvisioningTransaction> orderByComparator)
+            throws NoSuchProvisioningTransactionException;
+
+
+    /**
+     * Removes all the provisioning transactions where companyId = &#63; from the
+     * database.
+     *
+     * @param companyId the company ID
+     */
+    public void removeByCompanyId(long companyId);
+
+
+    /**
+     * Returns the number of provisioning transactions where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching provisioning transactions
+     */
+    public int countByCompanyId(long companyId);
 
 
     /**

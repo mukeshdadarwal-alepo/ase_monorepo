@@ -71,7 +71,7 @@ public class PaymentsModelImpl extends BaseModelImpl<Payments> implements Paymen
      * model instance should use the <code>Payments</code> interface instead.
      */
     public static final String TABLE_NAME = "payments";
-    public static final Object[][] TABLE_COLUMNS = {{"PaymentNumber", Types.BIGINT}, {"PaymentMethod", Types.INTEGER},
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"PaymentNumber", Types.BIGINT}, {"PaymentMethod", Types.INTEGER},
             {"CreateDate", Types.TIMESTAMP}, {"UserIndex", Types.BIGINT}, {"Amount", Types.DOUBLE}, {"Remark", Types.VARCHAR},
             {"Exported1", Types.INTEGER}, {"PrepayCardId", Types.VARCHAR}, {"PaymentId", Types.VARCHAR}, {"PaymentReceiver", Types.VARCHAR},
             {"PaymentCurrency", Types.VARCHAR}, {"PaymentAmount", Types.FLOAT}, {"PaymentCurrencyRate", Types.FLOAT}, {"PaymentInfo1", Types.VARCHAR},
@@ -82,6 +82,7 @@ public class PaymentsModelImpl extends BaseModelImpl<Payments> implements Paymen
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("PaymentNumber", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("PaymentMethod", Types.INTEGER);
         TABLE_COLUMNS_MAP.put("CreateDate", Types.TIMESTAMP);
@@ -111,7 +112,7 @@ public class PaymentsModelImpl extends BaseModelImpl<Payments> implements Paymen
         TABLE_COLUMNS_MAP.put("UnAllocatedAmount", Types.DOUBLE);
         TABLE_COLUMNS_MAP.put("ReversalPaymentNumber", Types.BIGINT);
     }
-    public static final String TABLE_SQL_CREATE = "create table payments (PaymentNumber LONG not null primary key,PaymentMethod INTEGER,CreateDate DATE null,UserIndex LONG,Amount DOUBLE,Remark VARCHAR(75) null,Exported1 INTEGER,PrepayCardId VARCHAR(75) null,PaymentId VARCHAR(75) null,PaymentReceiver VARCHAR(75) null,PaymentCurrency VARCHAR(75) null,PaymentAmount DOUBLE,PaymentCurrencyRate DOUBLE,PaymentInfo1 VARCHAR(75) null,PaymentInfo2 VARCHAR(75) null,PaymentInfo3 VARCHAR(75) null,PaymentInfo4 VARCHAR(75) null,PaymentInfo5 VARCHAR(75) null,PaymentInfo6 VARCHAR(75) null,PaymentInfo7 VARCHAR(75) null,PaymentInfo8 VARCHAR(75) null,PaymentInfo9 VARCHAR(75) null,PaymentInfo10 VARCHAR(75) null,customDate1 DATE null,customDate2 DATE null,Transactionfee DOUBLE,UnAllocatedAmount DOUBLE,ReversalPaymentNumber LONG)";
+    public static final String TABLE_SQL_CREATE = "create table payments (companyId LONG,PaymentNumber LONG not null primary key,PaymentMethod INTEGER,CreateDate DATE null,UserIndex LONG,Amount DOUBLE,Remark VARCHAR(75) null,Exported1 INTEGER,PrepayCardId VARCHAR(75) null,PaymentId VARCHAR(75) null,PaymentReceiver VARCHAR(75) null,PaymentCurrency VARCHAR(75) null,PaymentAmount DOUBLE,PaymentCurrencyRate DOUBLE,PaymentInfo1 VARCHAR(75) null,PaymentInfo2 VARCHAR(75) null,PaymentInfo3 VARCHAR(75) null,PaymentInfo4 VARCHAR(75) null,PaymentInfo5 VARCHAR(75) null,PaymentInfo6 VARCHAR(75) null,PaymentInfo7 VARCHAR(75) null,PaymentInfo8 VARCHAR(75) null,PaymentInfo9 VARCHAR(75) null,PaymentInfo10 VARCHAR(75) null,customDate1 DATE null,customDate2 DATE null,Transactionfee DOUBLE,UnAllocatedAmount DOUBLE,ReversalPaymentNumber LONG)";
     public static final String TABLE_SQL_DROP = "drop table payments";
     public static final String ORDER_BY_JPQL = " ORDER BY payments.paymentNumber ASC";
     public static final String ORDER_BY_SQL = " ORDER BY payments.PaymentNumber ASC";
@@ -122,22 +123,27 @@ public class PaymentsModelImpl extends BaseModelImpl<Payments> implements Paymen
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long REVERSALPAYMENTNUMBER_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long UNALLOCATEDAMOUNT_COLUMN_BITMASK = 2L;
+    public static final long REVERSALPAYMENTNUMBER_COLUMN_BITMASK = 2L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long USERINDEX_COLUMN_BITMASK = 4L;
+    public static final long UNALLOCATEDAMOUNT_COLUMN_BITMASK = 4L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long PAYMENTNUMBER_COLUMN_BITMASK = 8L;
+    public static final long USERINDEX_COLUMN_BITMASK = 8L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long PAYMENTNUMBER_COLUMN_BITMASK = 16L;
 
 
     /**
@@ -173,6 +179,7 @@ public class PaymentsModelImpl extends BaseModelImpl<Payments> implements Paymen
             return null;
         }
         Payments model = new PaymentsImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setPaymentNumber(soapModel.getPaymentNumber());
         model.setPaymentMethod(soapModel.getPaymentMethod());
         model.setCreateDate(soapModel.getCreateDate());
@@ -347,6 +354,8 @@ public class PaymentsModelImpl extends BaseModelImpl<Payments> implements Paymen
     {
         Map<String, Function<Payments, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<Payments, Object>>();
         Map<String, BiConsumer<Payments, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<Payments, ?>>();
+        attributeGetterFunctions.put("companyId", Payments::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<Payments, Long>) Payments::setCompanyId);
         attributeGetterFunctions.put("paymentNumber", Payments::getPaymentNumber);
         attributeSetterBiConsumers.put("paymentNumber", (BiConsumer<Payments, Long>) Payments::setPaymentNumber);
         attributeGetterFunctions.put("paymentMethod", Payments::getPaymentMethod);
@@ -405,6 +414,36 @@ public class PaymentsModelImpl extends BaseModelImpl<Payments> implements Paymen
         attributeSetterBiConsumers.put("reversalPaymentNumber", (BiConsumer<Payments, Long>) Payments::setReversalPaymentNumber);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -1102,7 +1141,7 @@ public class PaymentsModelImpl extends BaseModelImpl<Payments> implements Paymen
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, Payments.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), Payments.class.getName(), getPrimaryKey());
     }
 
 
@@ -1130,6 +1169,7 @@ public class PaymentsModelImpl extends BaseModelImpl<Payments> implements Paymen
     public Object clone()
     {
         PaymentsImpl paymentsImpl = new PaymentsImpl();
+        paymentsImpl.setCompanyId(getCompanyId());
         paymentsImpl.setPaymentNumber(getPaymentNumber());
         paymentsImpl.setPaymentMethod(getPaymentMethod());
         paymentsImpl.setCreateDate(getCreateDate());
@@ -1247,6 +1287,7 @@ public class PaymentsModelImpl extends BaseModelImpl<Payments> implements Paymen
     public CacheModel<Payments> toCacheModel()
     {
         PaymentsCacheModel paymentsCacheModel = new PaymentsCacheModel();
+        paymentsCacheModel.companyId = getCompanyId();
         paymentsCacheModel.paymentNumber = getPaymentNumber();
         paymentsCacheModel.paymentMethod = getPaymentMethod();
         Date createDate = getCreateDate();
@@ -1430,6 +1471,7 @@ public class PaymentsModelImpl extends BaseModelImpl<Payments> implements Paymen
         private static final Function<InvocationHandler, Payments> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _paymentNumber;
     private int _paymentMethod;
     private Date _createDate;
@@ -1489,6 +1531,7 @@ public class PaymentsModelImpl extends BaseModelImpl<Payments> implements Paymen
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("PaymentNumber", _paymentNumber);
         _columnOriginalValues.put("PaymentMethod", _paymentMethod);
         _columnOriginalValues.put("CreateDate", _createDate);
@@ -1563,34 +1606,35 @@ public class PaymentsModelImpl extends BaseModelImpl<Payments> implements Paymen
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("PaymentNumber", 1L);
-        columnBitmasks.put("PaymentMethod", 2L);
-        columnBitmasks.put("CreateDate", 4L);
-        columnBitmasks.put("UserIndex", 8L);
-        columnBitmasks.put("Amount", 16L);
-        columnBitmasks.put("Remark", 32L);
-        columnBitmasks.put("Exported1", 64L);
-        columnBitmasks.put("PrepayCardId", 128L);
-        columnBitmasks.put("PaymentId", 256L);
-        columnBitmasks.put("PaymentReceiver", 512L);
-        columnBitmasks.put("PaymentCurrency", 1024L);
-        columnBitmasks.put("PaymentAmount", 2048L);
-        columnBitmasks.put("PaymentCurrencyRate", 4096L);
-        columnBitmasks.put("PaymentInfo1", 8192L);
-        columnBitmasks.put("PaymentInfo2", 16384L);
-        columnBitmasks.put("PaymentInfo3", 32768L);
-        columnBitmasks.put("PaymentInfo4", 65536L);
-        columnBitmasks.put("PaymentInfo5", 131072L);
-        columnBitmasks.put("PaymentInfo6", 262144L);
-        columnBitmasks.put("PaymentInfo7", 524288L);
-        columnBitmasks.put("PaymentInfo8", 1048576L);
-        columnBitmasks.put("PaymentInfo9", 2097152L);
-        columnBitmasks.put("PaymentInfo10", 4194304L);
-        columnBitmasks.put("customDate1", 8388608L);
-        columnBitmasks.put("customDate2", 16777216L);
-        columnBitmasks.put("Transactionfee", 33554432L);
-        columnBitmasks.put("UnAllocatedAmount", 67108864L);
-        columnBitmasks.put("ReversalPaymentNumber", 134217728L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("PaymentNumber", 2L);
+        columnBitmasks.put("PaymentMethod", 4L);
+        columnBitmasks.put("CreateDate", 8L);
+        columnBitmasks.put("UserIndex", 16L);
+        columnBitmasks.put("Amount", 32L);
+        columnBitmasks.put("Remark", 64L);
+        columnBitmasks.put("Exported1", 128L);
+        columnBitmasks.put("PrepayCardId", 256L);
+        columnBitmasks.put("PaymentId", 512L);
+        columnBitmasks.put("PaymentReceiver", 1024L);
+        columnBitmasks.put("PaymentCurrency", 2048L);
+        columnBitmasks.put("PaymentAmount", 4096L);
+        columnBitmasks.put("PaymentCurrencyRate", 8192L);
+        columnBitmasks.put("PaymentInfo1", 16384L);
+        columnBitmasks.put("PaymentInfo2", 32768L);
+        columnBitmasks.put("PaymentInfo3", 65536L);
+        columnBitmasks.put("PaymentInfo4", 131072L);
+        columnBitmasks.put("PaymentInfo5", 262144L);
+        columnBitmasks.put("PaymentInfo6", 524288L);
+        columnBitmasks.put("PaymentInfo7", 1048576L);
+        columnBitmasks.put("PaymentInfo8", 2097152L);
+        columnBitmasks.put("PaymentInfo9", 4194304L);
+        columnBitmasks.put("PaymentInfo10", 8388608L);
+        columnBitmasks.put("customDate1", 16777216L);
+        columnBitmasks.put("customDate2", 33554432L);
+        columnBitmasks.put("Transactionfee", 67108864L);
+        columnBitmasks.put("UnAllocatedAmount", 134217728L);
+        columnBitmasks.put("ReversalPaymentNumber", 268435456L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

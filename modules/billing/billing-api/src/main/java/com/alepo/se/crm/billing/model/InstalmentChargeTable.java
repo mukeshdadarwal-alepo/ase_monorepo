@@ -30,6 +30,7 @@ public class InstalmentChargeTable extends BaseTable<InstalmentChargeTable>
 {
 
     public static final InstalmentChargeTable INSTANCE = new InstalmentChargeTable();
+    public final Column<InstalmentChargeTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<InstalmentChargeTable, Long> instalmentChargeIndex = createColumn("InstalmentChargeIndex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<InstalmentChargeTable, Long> serviceOptionIndex = createColumn("ServiceOptionIndex", Long.class, Types.BIGINT,

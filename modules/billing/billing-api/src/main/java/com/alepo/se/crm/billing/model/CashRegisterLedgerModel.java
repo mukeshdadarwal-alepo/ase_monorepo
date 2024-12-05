@@ -13,6 +13,7 @@ package com.alepo.se.crm.billing.model;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import java.util.Date;
 
@@ -37,7 +38,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface CashRegisterLedgerModel extends BaseModel<CashRegisterLedger>
+public interface CashRegisterLedgerModel extends BaseModel<CashRegisterLedger>, ShardedModel
 {
 
     /*
@@ -61,6 +62,24 @@ public interface CashRegisterLedgerModel extends BaseModel<CashRegisterLedger>
      * @param primaryKey the primary key of this cash register ledger
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this cash register ledger.
+     *
+     * @return the company ID of this cash register ledger
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this cash register ledger.
+     *
+     * @param companyId the company ID of this cash register ledger
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

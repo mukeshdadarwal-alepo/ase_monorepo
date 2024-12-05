@@ -40,6 +40,7 @@ public class BillsSectionsWrapper extends BaseModelWrapper<BillsSections> implem
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("billSectionIndex", getBillSectionIndex());
         attributes.put("billIndex", getBillIndex());
         attributes.put("type", getType());
@@ -66,6 +67,11 @@ public class BillsSectionsWrapper extends BaseModelWrapper<BillsSections> implem
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long billSectionIndex = (Long) attributes.get("billSectionIndex");
         if (billSectionIndex != null)
         {
@@ -197,6 +203,18 @@ public class BillsSectionsWrapper extends BaseModelWrapper<BillsSections> implem
     public float getCharge()
     {
         return model.getCharge();
+    }
+
+
+    /**
+     * Returns the company ID of this bills sections.
+     *
+     * @return the company ID of this bills sections
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -444,6 +462,18 @@ public class BillsSectionsWrapper extends BaseModelWrapper<BillsSections> implem
     public void setCharge(float charge)
     {
         model.setCharge(charge);
+    }
+
+
+    /**
+     * Sets the company ID of this bills sections.
+     *
+     * @param companyId the company ID of this bills sections
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 
