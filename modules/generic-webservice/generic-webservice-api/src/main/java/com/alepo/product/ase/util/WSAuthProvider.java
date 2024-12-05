@@ -102,7 +102,7 @@ public class WSAuthProvider
         {
             Subsystem subsystemObj = getSubSystem(subSystemId.toLowerCase());
             Integer iteration = subsystemObj.getIteration();
-            long companyId = PortalUtil.getDefaultCompanyId();
+            long companyId = CompanyThreadLocal.getCompanyId();
             user = UserLocalServiceUtil.getUserByScreenName(companyId, subSystemId);
             if (subsystemObj.authenticate(subSystemPassword, salt, iteration))
             {
