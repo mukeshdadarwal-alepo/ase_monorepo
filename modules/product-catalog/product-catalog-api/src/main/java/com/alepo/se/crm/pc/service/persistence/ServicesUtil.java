@@ -137,163 +137,178 @@ public class ServicesUtil
 
 
     /**
-     * Returns the services where serviceName = &#63; or throws a
+     * Returns the services where serviceName = &#63; and companyId = &#63; or throws a
      * <code>NoSuchServicesException</code> if it could not be found.
      *
      * @param serviceName the service name
+     * @param companyId the company ID
      * @return the matching services
      * @throws NoSuchServicesException if a matching services could not be found
      */
-    public static Services findByServiceName(String serviceName) throws com.alepo.se.crm.pc.exception.NoSuchServicesException
+    public static Services findByServiceName(String serviceName, long companyId) throws com.alepo.se.crm.pc.exception.NoSuchServicesException
     {
-        return getPersistence().findByServiceName(serviceName);
+        return getPersistence().findByServiceName(serviceName, companyId);
     }
 
 
     /**
-     * Returns the services where serviceName = &#63; or returns <code>null</code> if it
-     * could not be found. Uses the finder cache.
+     * Returns the services where serviceName = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param serviceName the service name
+     * @param companyId the company ID
      * @return the matching services, or <code>null</code> if a matching services could
      *         not be found
      */
-    public static Services fetchByServiceName(String serviceName)
+    public static Services fetchByServiceName(String serviceName, long companyId)
     {
-        return getPersistence().fetchByServiceName(serviceName);
+        return getPersistence().fetchByServiceName(serviceName, companyId);
     }
 
 
     /**
-     * Returns the services where serviceName = &#63; or returns <code>null</code> if it
-     * could not be found, optionally using the finder cache.
+     * Returns the services where serviceName = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found, optionally using the finder cache.
      *
      * @param serviceName the service name
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching services, or <code>null</code> if a matching services could
      *         not be found
      */
-    public static Services fetchByServiceName(String serviceName, boolean useFinderCache)
+    public static Services fetchByServiceName(String serviceName, long companyId, boolean useFinderCache)
     {
-        return getPersistence().fetchByServiceName(serviceName, useFinderCache);
+        return getPersistence().fetchByServiceName(serviceName, companyId, useFinderCache);
     }
 
 
     /**
-     * Removes the services where serviceName = &#63; from the database.
+     * Removes the services where serviceName = &#63; and companyId = &#63; from the
+     * database.
      *
      * @param serviceName the service name
+     * @param companyId the company ID
      * @return the services that was removed
      */
-    public static Services removeByServiceName(String serviceName) throws com.alepo.se.crm.pc.exception.NoSuchServicesException
+    public static Services removeByServiceName(String serviceName, long companyId) throws com.alepo.se.crm.pc.exception.NoSuchServicesException
     {
-        return getPersistence().removeByServiceName(serviceName);
+        return getPersistence().removeByServiceName(serviceName, companyId);
     }
 
 
     /**
-     * Returns the number of serviceses where serviceName = &#63;.
+     * Returns the number of serviceses where serviceName = &#63; and companyId = &#63;.
      *
      * @param serviceName the service name
+     * @param companyId the company ID
      * @return the number of matching serviceses
      */
-    public static int countByServiceName(String serviceName)
+    public static int countByServiceName(String serviceName, long companyId)
     {
-        return getPersistence().countByServiceName(serviceName);
+        return getPersistence().countByServiceName(serviceName, companyId);
     }
 
 
     /**
-     * Returns the services where subscriptionType = &#63; and serviceIndex = &#63; or
-     * throws a <code>NoSuchServicesException</code> if it could not be found.
+     * Returns the services where subscriptionType = &#63; and serviceIndex = &#63; and
+     * companyId = &#63; or throws a <code>NoSuchServicesException</code> if it could not
+     * be found.
      *
      * @param subscriptionType the subscription type
      * @param serviceIndex the service index
+     * @param companyId the company ID
      * @return the matching services
      * @throws NoSuchServicesException if a matching services could not be found
      */
-    public static Services findBySubscriptionTypeAndServiceIndex(String subscriptionType, long serviceIndex)
+    public static Services findBySubscriptionTypeAndServiceIndex(String subscriptionType, long serviceIndex, long companyId)
             throws com.alepo.se.crm.pc.exception.NoSuchServicesException
     {
-        return getPersistence().findBySubscriptionTypeAndServiceIndex(subscriptionType, serviceIndex);
+        return getPersistence().findBySubscriptionTypeAndServiceIndex(subscriptionType, serviceIndex, companyId);
     }
 
 
     /**
-     * Returns the services where subscriptionType = &#63; and serviceIndex = &#63; or
-     * returns <code>null</code> if it could not be found. Uses the finder cache.
+     * Returns the services where subscriptionType = &#63; and serviceIndex = &#63; and
+     * companyId = &#63; or returns <code>null</code> if it could not be found. Uses the
+     * finder cache.
      *
      * @param subscriptionType the subscription type
      * @param serviceIndex the service index
+     * @param companyId the company ID
      * @return the matching services, or <code>null</code> if a matching services could
      *         not be found
      */
-    public static Services fetchBySubscriptionTypeAndServiceIndex(String subscriptionType, long serviceIndex)
+    public static Services fetchBySubscriptionTypeAndServiceIndex(String subscriptionType, long serviceIndex, long companyId)
     {
-        return getPersistence().fetchBySubscriptionTypeAndServiceIndex(subscriptionType, serviceIndex);
+        return getPersistence().fetchBySubscriptionTypeAndServiceIndex(subscriptionType, serviceIndex, companyId);
     }
 
 
     /**
-     * Returns the services where subscriptionType = &#63; and serviceIndex = &#63; or
-     * returns <code>null</code> if it could not be found, optionally using the finder
-     * cache.
+     * Returns the services where subscriptionType = &#63; and serviceIndex = &#63; and
+     * companyId = &#63; or returns <code>null</code> if it could not be found, optionally
+     * using the finder cache.
      *
      * @param subscriptionType the subscription type
      * @param serviceIndex the service index
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching services, or <code>null</code> if a matching services could
      *         not be found
      */
-    public static Services fetchBySubscriptionTypeAndServiceIndex(String subscriptionType, long serviceIndex, boolean useFinderCache)
+    public static Services fetchBySubscriptionTypeAndServiceIndex(String subscriptionType, long serviceIndex, long companyId, boolean useFinderCache)
     {
-        return getPersistence().fetchBySubscriptionTypeAndServiceIndex(subscriptionType, serviceIndex, useFinderCache);
+        return getPersistence().fetchBySubscriptionTypeAndServiceIndex(subscriptionType, serviceIndex, companyId, useFinderCache);
     }
 
 
     /**
-     * Removes the services where subscriptionType = &#63; and serviceIndex = &#63; from
-     * the database.
+     * Removes the services where subscriptionType = &#63; and serviceIndex = &#63; and
+     * companyId = &#63; from the database.
      *
      * @param subscriptionType the subscription type
      * @param serviceIndex the service index
+     * @param companyId the company ID
      * @return the services that was removed
      */
-    public static Services removeBySubscriptionTypeAndServiceIndex(String subscriptionType, long serviceIndex)
+    public static Services removeBySubscriptionTypeAndServiceIndex(String subscriptionType, long serviceIndex, long companyId)
             throws com.alepo.se.crm.pc.exception.NoSuchServicesException
     {
-        return getPersistence().removeBySubscriptionTypeAndServiceIndex(subscriptionType, serviceIndex);
+        return getPersistence().removeBySubscriptionTypeAndServiceIndex(subscriptionType, serviceIndex, companyId);
     }
 
 
     /**
      * Returns the number of serviceses where subscriptionType = &#63; and serviceIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param subscriptionType the subscription type
      * @param serviceIndex the service index
+     * @param companyId the company ID
      * @return the number of matching serviceses
      */
-    public static int countBySubscriptionTypeAndServiceIndex(String subscriptionType, long serviceIndex)
+    public static int countBySubscriptionTypeAndServiceIndex(String subscriptionType, long serviceIndex, long companyId)
     {
-        return getPersistence().countBySubscriptionTypeAndServiceIndex(subscriptionType, serviceIndex);
+        return getPersistence().countBySubscriptionTypeAndServiceIndex(subscriptionType, serviceIndex, companyId);
     }
 
 
     /**
-     * Returns all the serviceses where subscriptionType = &#63;.
+     * Returns all the serviceses where subscriptionType = &#63; and companyId = &#63;.
      *
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @return the matching serviceses
      */
-    public static List<Services> findBySubscriptionType(String subscriptionType)
+    public static List<Services> findBySubscriptionType(String subscriptionType, long companyId)
     {
-        return getPersistence().findBySubscriptionType(subscriptionType);
+        return getPersistence().findBySubscriptionType(subscriptionType, companyId);
     }
 
 
     /**
-     * Returns a range of all the serviceses where subscriptionType = &#63;.
+     * Returns a range of all the serviceses where subscriptionType = &#63; and companyId
+     * = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -307,18 +322,20 @@ public class ServicesUtil
      * </p>
      *
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @param start the lower bound of the range of serviceses
      * @param end the upper bound of the range of serviceses (not inclusive)
      * @return the range of matching serviceses
      */
-    public static List<Services> findBySubscriptionType(String subscriptionType, int start, int end)
+    public static List<Services> findBySubscriptionType(String subscriptionType, long companyId, int start, int end)
     {
-        return getPersistence().findBySubscriptionType(subscriptionType, start, end);
+        return getPersistence().findBySubscriptionType(subscriptionType, companyId, start, end);
     }
 
 
     /**
-     * Returns an ordered range of all the serviceses where subscriptionType = &#63;.
+     * Returns an ordered range of all the serviceses where subscriptionType = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -332,20 +349,23 @@ public class ServicesUtil
      * </p>
      *
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @param start the lower bound of the range of serviceses
      * @param end the upper bound of the range of serviceses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching serviceses
      */
-    public static List<Services> findBySubscriptionType(String subscriptionType, int start, int end, OrderByComparator<Services> orderByComparator)
+    public static List<Services> findBySubscriptionType(String subscriptionType, long companyId, int start, int end,
+            OrderByComparator<Services> orderByComparator)
     {
-        return getPersistence().findBySubscriptionType(subscriptionType, start, end, orderByComparator);
+        return getPersistence().findBySubscriptionType(subscriptionType, companyId, start, end, orderByComparator);
     }
 
 
     /**
-     * Returns an ordered range of all the serviceses where subscriptionType = &#63;.
+     * Returns an ordered range of all the serviceses where subscriptionType = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -359,6 +379,7 @@ public class ServicesUtil
      * </p>
      *
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @param start the lower bound of the range of serviceses
      * @param end the upper bound of the range of serviceses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -366,114 +387,324 @@ public class ServicesUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching serviceses
      */
-    public static List<Services> findBySubscriptionType(String subscriptionType, int start, int end, OrderByComparator<Services> orderByComparator,
-            boolean useFinderCache)
+    public static List<Services> findBySubscriptionType(String subscriptionType, long companyId, int start, int end,
+            OrderByComparator<Services> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findBySubscriptionType(subscriptionType, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findBySubscriptionType(subscriptionType, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
-     * Returns the first services in the ordered set where subscriptionType = &#63;.
+     * Returns the first services in the ordered set where subscriptionType = &#63; and
+     * companyId = &#63;.
      *
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching services
      * @throws NoSuchServicesException if a matching services could not be found
      */
-    public static Services findBySubscriptionType_First(String subscriptionType, OrderByComparator<Services> orderByComparator)
+    public static Services findBySubscriptionType_First(String subscriptionType, long companyId, OrderByComparator<Services> orderByComparator)
             throws com.alepo.se.crm.pc.exception.NoSuchServicesException
     {
-        return getPersistence().findBySubscriptionType_First(subscriptionType, orderByComparator);
+        return getPersistence().findBySubscriptionType_First(subscriptionType, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the first services in the ordered set where subscriptionType = &#63;.
+     * Returns the first services in the ordered set where subscriptionType = &#63; and
+     * companyId = &#63;.
      *
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching services, or <code>null</code> if a matching services
      *         could not be found
      */
-    public static Services fetchBySubscriptionType_First(String subscriptionType, OrderByComparator<Services> orderByComparator)
+    public static Services fetchBySubscriptionType_First(String subscriptionType, long companyId, OrderByComparator<Services> orderByComparator)
     {
-        return getPersistence().fetchBySubscriptionType_First(subscriptionType, orderByComparator);
+        return getPersistence().fetchBySubscriptionType_First(subscriptionType, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last services in the ordered set where subscriptionType = &#63;.
+     * Returns the last services in the ordered set where subscriptionType = &#63; and
+     * companyId = &#63;.
      *
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching services
      * @throws NoSuchServicesException if a matching services could not be found
      */
-    public static Services findBySubscriptionType_Last(String subscriptionType, OrderByComparator<Services> orderByComparator)
+    public static Services findBySubscriptionType_Last(String subscriptionType, long companyId, OrderByComparator<Services> orderByComparator)
             throws com.alepo.se.crm.pc.exception.NoSuchServicesException
     {
-        return getPersistence().findBySubscriptionType_Last(subscriptionType, orderByComparator);
+        return getPersistence().findBySubscriptionType_Last(subscriptionType, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last services in the ordered set where subscriptionType = &#63;.
+     * Returns the last services in the ordered set where subscriptionType = &#63; and
+     * companyId = &#63;.
      *
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching services, or <code>null</code> if a matching services
      *         could not be found
      */
-    public static Services fetchBySubscriptionType_Last(String subscriptionType, OrderByComparator<Services> orderByComparator)
+    public static Services fetchBySubscriptionType_Last(String subscriptionType, long companyId, OrderByComparator<Services> orderByComparator)
     {
-        return getPersistence().fetchBySubscriptionType_Last(subscriptionType, orderByComparator);
+        return getPersistence().fetchBySubscriptionType_Last(subscriptionType, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the serviceses before and after the current services in the ordered set
-     * where subscriptionType = &#63;.
+     * where subscriptionType = &#63; and companyId = &#63;.
      *
      * @param serviceIndex the primary key of the current services
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next services
      * @throws NoSuchServicesException if a services with the primary key could not be
      *             found
      */
-    public static Services[] findBySubscriptionType_PrevAndNext(long serviceIndex, String subscriptionType,
+    public static Services[] findBySubscriptionType_PrevAndNext(long serviceIndex, String subscriptionType, long companyId,
             OrderByComparator<Services> orderByComparator) throws com.alepo.se.crm.pc.exception.NoSuchServicesException
     {
-        return getPersistence().findBySubscriptionType_PrevAndNext(serviceIndex, subscriptionType, orderByComparator);
+        return getPersistence().findBySubscriptionType_PrevAndNext(serviceIndex, subscriptionType, companyId, orderByComparator);
     }
 
 
     /**
-     * Removes all the serviceses where subscriptionType = &#63; from the database.
+     * Removes all the serviceses where subscriptionType = &#63; and companyId = &#63;
+     * from the database.
      *
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      */
-    public static void removeBySubscriptionType(String subscriptionType)
+    public static void removeBySubscriptionType(String subscriptionType, long companyId)
     {
-        getPersistence().removeBySubscriptionType(subscriptionType);
+        getPersistence().removeBySubscriptionType(subscriptionType, companyId);
     }
 
 
     /**
-     * Returns the number of serviceses where subscriptionType = &#63;.
+     * Returns the number of serviceses where subscriptionType = &#63; and companyId =
+     * &#63;.
      *
      * @param subscriptionType the subscription type
+     * @param companyId the company ID
      * @return the number of matching serviceses
      */
-    public static int countBySubscriptionType(String subscriptionType)
+    public static int countBySubscriptionType(String subscriptionType, long companyId)
     {
-        return getPersistence().countBySubscriptionType(subscriptionType);
+        return getPersistence().countBySubscriptionType(subscriptionType, companyId);
+    }
+
+
+    /**
+     * Returns all the serviceses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching serviceses
+     */
+    public static List<Services> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the serviceses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ServicesModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of serviceses
+     * @param end the upper bound of the range of serviceses (not inclusive)
+     * @return the range of matching serviceses
+     */
+    public static List<Services> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the serviceses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ServicesModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of serviceses
+     * @param end the upper bound of the range of serviceses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching serviceses
+     */
+    public static List<Services> findByCompanyId(long companyId, int start, int end, OrderByComparator<Services> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the serviceses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ServicesModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of serviceses
+     * @param end the upper bound of the range of serviceses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching serviceses
+     */
+    public static List<Services> findByCompanyId(long companyId, int start, int end, OrderByComparator<Services> orderByComparator,
+            boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first services in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching services
+     * @throws NoSuchServicesException if a matching services could not be found
+     */
+    public static Services findByCompanyId_First(long companyId, OrderByComparator<Services> orderByComparator)
+            throws com.alepo.se.crm.pc.exception.NoSuchServicesException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first services in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching services, or <code>null</code> if a matching services
+     *         could not be found
+     */
+    public static Services fetchByCompanyId_First(long companyId, OrderByComparator<Services> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last services in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching services
+     * @throws NoSuchServicesException if a matching services could not be found
+     */
+    public static Services findByCompanyId_Last(long companyId, OrderByComparator<Services> orderByComparator)
+            throws com.alepo.se.crm.pc.exception.NoSuchServicesException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last services in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching services, or <code>null</code> if a matching services
+     *         could not be found
+     */
+    public static Services fetchByCompanyId_Last(long companyId, OrderByComparator<Services> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the serviceses before and after the current services in the ordered set
+     * where companyId = &#63;.
+     *
+     * @param serviceIndex the primary key of the current services
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next services
+     * @throws NoSuchServicesException if a services with the primary key could not be
+     *             found
+     */
+    public static Services[] findByCompanyId_PrevAndNext(long serviceIndex, long companyId, OrderByComparator<Services> orderByComparator)
+            throws com.alepo.se.crm.pc.exception.NoSuchServicesException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(serviceIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the serviceses where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of serviceses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching serviceses
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
     }
 
 

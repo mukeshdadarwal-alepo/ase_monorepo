@@ -28,6 +28,7 @@ public class FeesTypeTable extends BaseTable<FeesTypeTable>
 {
 
     public static final FeesTypeTable INSTANCE = new FeesTypeTable();
+    public final Column<FeesTypeTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<FeesTypeTable, Long> feeTypeIndex = createColumn("FeeTypeIndex", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<FeesTypeTable, String> name = createColumn("Name", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
     public final Column<FeesTypeTable, String> description = createColumn("Description", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);

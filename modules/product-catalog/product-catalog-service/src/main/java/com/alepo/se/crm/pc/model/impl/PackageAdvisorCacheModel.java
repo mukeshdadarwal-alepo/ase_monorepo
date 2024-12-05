@@ -62,8 +62,10 @@ public class PackageAdvisorCacheModel implements CacheModel<PackageAdvisor>, Ext
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(19);
-        sb.append("{packageAdvisorID=");
+        StringBundler sb = new StringBundler(21);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", packageAdvisorID=");
         sb.append(packageAdvisorID);
         sb.append(", planID=");
         sb.append(planID);
@@ -90,6 +92,7 @@ public class PackageAdvisorCacheModel implements CacheModel<PackageAdvisor>, Ext
     public PackageAdvisor toEntityModel()
     {
         PackageAdvisorImpl packageAdvisorImpl = new PackageAdvisorImpl();
+        packageAdvisorImpl.setCompanyId(companyId);
         packageAdvisorImpl.setPackageAdvisorID(packageAdvisorID);
         packageAdvisorImpl.setPlanID(planID);
         packageAdvisorImpl.setMinUsageIndicator(minUsageIndicator);
@@ -128,6 +131,7 @@ public class PackageAdvisorCacheModel implements CacheModel<PackageAdvisor>, Ext
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         packageAdvisorID = objectInput.readLong();
         planID = objectInput.readInt();
         minUsageIndicator = objectInput.readDouble();
@@ -143,6 +147,7 @@ public class PackageAdvisorCacheModel implements CacheModel<PackageAdvisor>, Ext
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(packageAdvisorID);
         objectOutput.writeInt(planID);
         objectOutput.writeDouble(minUsageIndicator);
@@ -175,6 +180,7 @@ public class PackageAdvisorCacheModel implements CacheModel<PackageAdvisor>, Ext
         }
     }
 
+    public long companyId;
     public long packageAdvisorID;
     public int planID;
     public double minUsageIndicator;

@@ -71,16 +71,17 @@ public class AffiliatePlanModelImpl extends BaseModelImpl<AffiliatePlan> impleme
      * plan model instance should use the <code>AffiliatePlan</code> interface instead.
      */
     public static final String TABLE_NAME = "AffiliatePlans";
-    public static final Object[][] TABLE_COLUMNS = {{"affiliatePlanIndex", Types.BIGINT}, {"affiliateIndex", Types.BIGINT},
-            {"planIndex", Types.BIGINT}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"affiliatePlanIndex", Types.BIGINT},
+            {"affiliateIndex", Types.BIGINT}, {"planIndex", Types.BIGINT}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("affiliatePlanIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("affiliateIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("planIndex", Types.BIGINT);
     }
-    public static final String TABLE_SQL_CREATE = "create table AffiliatePlans (affiliatePlanIndex LONG not null primary key,affiliateIndex LONG,planIndex LONG)";
+    public static final String TABLE_SQL_CREATE = "create table AffiliatePlans (companyId LONG,affiliatePlanIndex LONG not null primary key,affiliateIndex LONG,planIndex LONG)";
     public static final String TABLE_SQL_DROP = "drop table AffiliatePlans";
     public static final String ORDER_BY_JPQL = " ORDER BY affiliatePlan.affiliatePlanIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY AffiliatePlans.affiliatePlanIndex ASC";
@@ -91,12 +92,17 @@ public class AffiliatePlanModelImpl extends BaseModelImpl<AffiliatePlan> impleme
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long PLANINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long AFFILIATEPLANINDEX_COLUMN_BITMASK = 2L;
+    public static final long PLANINDEX_COLUMN_BITMASK = 2L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long AFFILIATEPLANINDEX_COLUMN_BITMASK = 4L;
 
 
     /**
@@ -132,6 +138,7 @@ public class AffiliatePlanModelImpl extends BaseModelImpl<AffiliatePlan> impleme
             return null;
         }
         AffiliatePlan model = new AffiliatePlanImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setAffiliatePlanIndex(soapModel.getAffiliatePlanIndex());
         model.setAffiliateIndex(soapModel.getAffiliateIndex());
         model.setPlanIndex(soapModel.getPlanIndex());
@@ -281,6 +288,8 @@ public class AffiliatePlanModelImpl extends BaseModelImpl<AffiliatePlan> impleme
     {
         Map<String, Function<AffiliatePlan, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<AffiliatePlan, Object>>();
         Map<String, BiConsumer<AffiliatePlan, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<AffiliatePlan, ?>>();
+        attributeGetterFunctions.put("companyId", AffiliatePlan::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<AffiliatePlan, Long>) AffiliatePlan::setCompanyId);
         attributeGetterFunctions.put("affiliatePlanIndex", AffiliatePlan::getAffiliatePlanIndex);
         attributeSetterBiConsumers.put("affiliatePlanIndex", (BiConsumer<AffiliatePlan, Long>) AffiliatePlan::setAffiliatePlanIndex);
         attributeGetterFunctions.put("affiliateIndex", AffiliatePlan::getAffiliateIndex);
@@ -289,6 +298,36 @@ public class AffiliatePlanModelImpl extends BaseModelImpl<AffiliatePlan> impleme
         attributeSetterBiConsumers.put("planIndex", (BiConsumer<AffiliatePlan, Long>) AffiliatePlan::setPlanIndex);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -384,7 +423,7 @@ public class AffiliatePlanModelImpl extends BaseModelImpl<AffiliatePlan> impleme
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, AffiliatePlan.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), AffiliatePlan.class.getName(), getPrimaryKey());
     }
 
 
@@ -412,6 +451,7 @@ public class AffiliatePlanModelImpl extends BaseModelImpl<AffiliatePlan> impleme
     public Object clone()
     {
         AffiliatePlanImpl affiliatePlanImpl = new AffiliatePlanImpl();
+        affiliatePlanImpl.setCompanyId(getCompanyId());
         affiliatePlanImpl.setAffiliatePlanIndex(getAffiliatePlanIndex());
         affiliatePlanImpl.setAffiliateIndex(getAffiliateIndex());
         affiliatePlanImpl.setPlanIndex(getPlanIndex());
@@ -504,6 +544,7 @@ public class AffiliatePlanModelImpl extends BaseModelImpl<AffiliatePlan> impleme
     public CacheModel<AffiliatePlan> toCacheModel()
     {
         AffiliatePlanCacheModel affiliatePlanCacheModel = new AffiliatePlanCacheModel();
+        affiliatePlanCacheModel.companyId = getCompanyId();
         affiliatePlanCacheModel.affiliatePlanIndex = getAffiliatePlanIndex();
         affiliatePlanCacheModel.affiliateIndex = getAffiliateIndex();
         affiliatePlanCacheModel.planIndex = getPlanIndex();
@@ -563,6 +604,7 @@ public class AffiliatePlanModelImpl extends BaseModelImpl<AffiliatePlan> impleme
         private static final Function<InvocationHandler, AffiliatePlan> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _affiliatePlanIndex;
     private long _affiliateIndex;
     private long _planIndex;
@@ -596,6 +638,7 @@ public class AffiliatePlanModelImpl extends BaseModelImpl<AffiliatePlan> impleme
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("affiliatePlanIndex", _affiliatePlanIndex);
         _columnOriginalValues.put("affiliateIndex", _affiliateIndex);
         _columnOriginalValues.put("planIndex", _planIndex);
@@ -613,9 +656,10 @@ public class AffiliatePlanModelImpl extends BaseModelImpl<AffiliatePlan> impleme
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("affiliatePlanIndex", 1L);
-        columnBitmasks.put("affiliateIndex", 2L);
-        columnBitmasks.put("planIndex", 4L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("affiliatePlanIndex", 2L);
+        columnBitmasks.put("affiliateIndex", 4L);
+        columnBitmasks.put("planIndex", 8L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

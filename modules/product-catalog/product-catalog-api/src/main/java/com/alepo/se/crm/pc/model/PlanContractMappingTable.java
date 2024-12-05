@@ -28,6 +28,7 @@ public class PlanContractMappingTable extends BaseTable<PlanContractMappingTable
 {
 
     public static final PlanContractMappingTable INSTANCE = new PlanContractMappingTable();
+    public final Column<PlanContractMappingTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<PlanContractMappingTable, Long> planContractMappingIndex = createColumn("PlanContractMappingIndex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<PlanContractMappingTable, Long> planIndex = createColumn("PlanIndex", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);

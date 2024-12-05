@@ -32,6 +32,7 @@ public class AccountsSwitchFeesSoap implements Serializable
     public static AccountsSwitchFeesSoap toSoapModel(AccountsSwitchFees model)
     {
         AccountsSwitchFeesSoap soapModel = new AccountsSwitchFeesSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setAccountsSwitchFeesIndex(model.getAccountsSwitchFeesIndex());
         soapModel.setOrigAccountIndex(model.getOrigAccountIndex());
         soapModel.setDestAccountIndex(model.getDestAccountIndex());
@@ -115,6 +116,18 @@ public class AccountsSwitchFeesSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setAccountsSwitchFeesIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -453,6 +466,7 @@ public class AccountsSwitchFeesSoap implements Serializable
         _customNumField5 = customNumField5;
     }
 
+    private long _companyId;
     private long _accountsSwitchFeesIndex;
     private int _origAccountIndex;
     private int _destAccountIndex;

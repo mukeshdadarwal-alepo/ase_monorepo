@@ -32,6 +32,7 @@ public class TaxTypesSoap implements Serializable
     public static TaxTypesSoap toSoapModel(TaxTypes model)
     {
         TaxTypesSoap soapModel = new TaxTypesSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setTaxTypeIndex(model.getTaxTypeIndex());
         soapModel.setName(model.getName());
         soapModel.setState(model.getState());
@@ -107,6 +108,18 @@ public class TaxTypesSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setTaxTypeIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -325,6 +338,7 @@ public class TaxTypesSoap implements Serializable
         _inclusive = inclusive;
     }
 
+    private long _companyId;
     private long _taxTypeIndex;
     private String _name;
     private String _state;

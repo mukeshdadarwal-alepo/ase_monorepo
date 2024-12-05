@@ -28,6 +28,7 @@ public class LocationPlanMappingTable extends BaseTable<LocationPlanMappingTable
 {
 
     public static final LocationPlanMappingTable INSTANCE = new LocationPlanMappingTable();
+    public final Column<LocationPlanMappingTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<LocationPlanMappingTable, Long> locationPlanMappingIndex = createColumn("locationPlanMappingIndex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<LocationPlanMappingTable, Long> locationIndex = createColumn("locationIndex", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);

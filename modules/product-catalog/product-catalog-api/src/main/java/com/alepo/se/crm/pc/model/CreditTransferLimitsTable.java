@@ -30,6 +30,7 @@ public class CreditTransferLimitsTable extends BaseTable<CreditTransferLimitsTab
 {
 
     public static final CreditTransferLimitsTable INSTANCE = new CreditTransferLimitsTable();
+    public final Column<CreditTransferLimitsTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<CreditTransferLimitsTable, Long> creditTransferLimitIndex = createColumn("CREDITTRANSFERLIMITINDEX", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<CreditTransferLimitsTable, Long> creditTransferPolicyIndex = createColumn("CREDITTRANSFERPOLICYINDEX", Long.class,

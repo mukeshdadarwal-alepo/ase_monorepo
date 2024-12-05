@@ -63,8 +63,10 @@ public class TagsAndTokensCacheModel implements CacheModel<TagsAndTokens>, Exter
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(9);
-        sb.append("{entity=");
+        StringBundler sb = new StringBundler(11);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", entity=");
         sb.append(entity);
         sb.append(", entityIndex=");
         sb.append(entityIndex);
@@ -81,6 +83,7 @@ public class TagsAndTokensCacheModel implements CacheModel<TagsAndTokens>, Exter
     public TagsAndTokens toEntityModel()
     {
         TagsAndTokensImpl tagsAndTokensImpl = new TagsAndTokensImpl();
+        tagsAndTokensImpl.setCompanyId(companyId);
         if (entity == null)
         {
             tagsAndTokensImpl.setEntity("");
@@ -107,6 +110,7 @@ public class TagsAndTokensCacheModel implements CacheModel<TagsAndTokens>, Exter
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         entity = objectInput.readUTF();
         entityIndex = objectInput.readLong();
         type = objectInput.readInt();
@@ -118,6 +122,7 @@ public class TagsAndTokensCacheModel implements CacheModel<TagsAndTokens>, Exter
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         if (entity == null)
         {
             objectOutput.writeUTF("");
@@ -138,6 +143,7 @@ public class TagsAndTokensCacheModel implements CacheModel<TagsAndTokens>, Exter
         }
     }
 
+    public long companyId;
     public String entity;
     public long entityIndex;
     public int type;

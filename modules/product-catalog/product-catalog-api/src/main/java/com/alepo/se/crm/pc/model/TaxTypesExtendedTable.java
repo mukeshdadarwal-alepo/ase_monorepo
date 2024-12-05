@@ -28,6 +28,7 @@ public class TaxTypesExtendedTable extends BaseTable<TaxTypesExtendedTable>
 {
 
     public static final TaxTypesExtendedTable INSTANCE = new TaxTypesExtendedTable();
+    public final Column<TaxTypesExtendedTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<TaxTypesExtendedTable, Long> taxTypeExtendedIndex = createColumn("TAXTYPEEXTENDEDINDEX", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<TaxTypesExtendedTable, Long> taxTypeIndex = createColumn("TAXTYPEINDEX", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);

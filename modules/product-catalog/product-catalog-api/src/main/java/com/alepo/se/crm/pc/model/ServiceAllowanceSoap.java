@@ -32,6 +32,7 @@ public class ServiceAllowanceSoap implements Serializable
     public static ServiceAllowanceSoap toSoapModel(ServiceAllowance model)
     {
         ServiceAllowanceSoap soapModel = new ServiceAllowanceSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setServiceAllowanceIndex(model.getServiceAllowanceIndex());
         soapModel.setServiceOptionIndex(model.getServiceOptionIndex());
         soapModel.setBankTypeIndex(model.getBankTypeIndex());
@@ -100,6 +101,18 @@ public class ServiceAllowanceSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setServiceAllowanceIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -216,6 +229,7 @@ public class ServiceAllowanceSoap implements Serializable
         _rolloverpoliciesindex = rolloverpoliciesindex;
     }
 
+    private long _companyId;
     private long _ServiceAllowanceIndex;
     private long _serviceOptionIndex;
     private long _bankTypeIndex;

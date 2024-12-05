@@ -62,8 +62,10 @@ public class FreezeAccountPolicyCacheModel implements CacheModel<FreezeAccountPo
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(23);
-        sb.append("{freezeAccountPolicyIndex=");
+        StringBundler sb = new StringBundler(25);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", freezeAccountPolicyIndex=");
         sb.append(freezeAccountPolicyIndex);
         sb.append(", freezeAccountPolicyName=");
         sb.append(freezeAccountPolicyName);
@@ -94,6 +96,7 @@ public class FreezeAccountPolicyCacheModel implements CacheModel<FreezeAccountPo
     public FreezeAccountPolicy toEntityModel()
     {
         FreezeAccountPolicyImpl freezeAccountPolicyImpl = new FreezeAccountPolicyImpl();
+        freezeAccountPolicyImpl.setCompanyId(companyId);
         freezeAccountPolicyImpl.setFreezeAccountPolicyIndex(freezeAccountPolicyIndex);
         if (freezeAccountPolicyName == null)
         {
@@ -127,6 +130,7 @@ public class FreezeAccountPolicyCacheModel implements CacheModel<FreezeAccountPo
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         freezeAccountPolicyIndex = objectInput.readLong();
         freezeAccountPolicyName = objectInput.readUTF();
         description = objectInput.readUTF();
@@ -144,6 +148,7 @@ public class FreezeAccountPolicyCacheModel implements CacheModel<FreezeAccountPo
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(freezeAccountPolicyIndex);
         if (freezeAccountPolicyName == null)
         {
@@ -171,6 +176,7 @@ public class FreezeAccountPolicyCacheModel implements CacheModel<FreezeAccountPo
         objectOutput.writeInt(glCodePerBillingCycle);
     }
 
+    public long companyId;
     public long freezeAccountPolicyIndex;
     public String freezeAccountPolicyName;
     public String description;

@@ -33,6 +33,7 @@ import com.liferay.portal.kernel.dao.orm.SessionFactory;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 import com.liferay.portal.kernel.service.persistence.impl.BasePersistenceImpl;
 import com.liferay.portal.kernel.util.HashMapDictionary;
@@ -92,20 +93,23 @@ public class LocationPlanMappingPersistenceImpl extends BasePersistenceImpl<Loca
 
 
     /**
-     * Returns all the location plan mappings where planIndex = &#63;.
+     * Returns all the location plan mappings where planIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param planIndex the plan index
+     * @param companyId the company ID
      * @return the matching location plan mappings
      */
     @Override
-    public List<LocationPlanMapping> findByPlanLocations(long planIndex)
+    public List<LocationPlanMapping> findByPlanLocations(long planIndex, long companyId)
     {
-        return findByPlanLocations(planIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findByPlanLocations(planIndex, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
-     * Returns a range of all the location plan mappings where planIndex = &#63;.
+     * Returns a range of all the location plan mappings where planIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -119,19 +123,21 @@ public class LocationPlanMappingPersistenceImpl extends BasePersistenceImpl<Loca
      * </p>
      *
      * @param planIndex the plan index
+     * @param companyId the company ID
      * @param start the lower bound of the range of location plan mappings
      * @param end the upper bound of the range of location plan mappings (not inclusive)
      * @return the range of matching location plan mappings
      */
     @Override
-    public List<LocationPlanMapping> findByPlanLocations(long planIndex, int start, int end)
+    public List<LocationPlanMapping> findByPlanLocations(long planIndex, long companyId, int start, int end)
     {
-        return findByPlanLocations(planIndex, start, end, null);
+        return findByPlanLocations(planIndex, companyId, start, end, null);
     }
 
 
     /**
-     * Returns an ordered range of all the location plan mappings where planIndex = &#63;.
+     * Returns an ordered range of all the location plan mappings where planIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -145,6 +151,7 @@ public class LocationPlanMappingPersistenceImpl extends BasePersistenceImpl<Loca
      * </p>
      *
      * @param planIndex the plan index
+     * @param companyId the company ID
      * @param start the lower bound of the range of location plan mappings
      * @param end the upper bound of the range of location plan mappings (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -152,14 +159,16 @@ public class LocationPlanMappingPersistenceImpl extends BasePersistenceImpl<Loca
      * @return the ordered range of matching location plan mappings
      */
     @Override
-    public List<LocationPlanMapping> findByPlanLocations(long planIndex, int start, int end, OrderByComparator<LocationPlanMapping> orderByComparator)
+    public List<LocationPlanMapping> findByPlanLocations(long planIndex, long companyId, int start, int end,
+            OrderByComparator<LocationPlanMapping> orderByComparator)
     {
-        return findByPlanLocations(planIndex, start, end, orderByComparator, true);
+        return findByPlanLocations(planIndex, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
-     * Returns an ordered range of all the location plan mappings where planIndex = &#63;.
+     * Returns an ordered range of all the location plan mappings where planIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -173,6 +182,7 @@ public class LocationPlanMappingPersistenceImpl extends BasePersistenceImpl<Loca
      * </p>
      *
      * @param planIndex the plan index
+     * @param companyId the company ID
      * @param start the lower bound of the range of location plan mappings
      * @param end the upper bound of the range of location plan mappings (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -181,8 +191,8 @@ public class LocationPlanMappingPersistenceImpl extends BasePersistenceImpl<Loca
      * @return the ordered range of matching location plan mappings
      */
     @Override
-    public List<LocationPlanMapping> findByPlanLocations(long planIndex, int start, int end, OrderByComparator<LocationPlanMapping> orderByComparator,
-            boolean useFinderCache)
+    public List<LocationPlanMapping> findByPlanLocations(long planIndex, long companyId, int start, int end,
+            OrderByComparator<LocationPlanMapping> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
         Object[] finderArgs = null;
@@ -191,13 +201,13 @@ public class LocationPlanMappingPersistenceImpl extends BasePersistenceImpl<Loca
             if (useFinderCache)
             {
                 finderPath = _finderPathWithoutPaginationFindByPlanLocations;
-                finderArgs = new Object[]{planIndex};
+                finderArgs = new Object[]{planIndex, companyId};
             }
         }
         else if (useFinderCache)
         {
             finderPath = _finderPathWithPaginationFindByPlanLocations;
-            finderArgs = new Object[]{planIndex, start, end, orderByComparator};
+            finderArgs = new Object[]{planIndex, companyId, start, end, orderByComparator};
         }
         List<LocationPlanMapping> list = null;
         if (useFinderCache)
@@ -207,7 +217,7 @@ public class LocationPlanMappingPersistenceImpl extends BasePersistenceImpl<Loca
             {
                 for (LocationPlanMapping locationPlanMapping : list)
                 {
-                    if (planIndex != locationPlanMapping.getPlanIndex())
+                    if ((planIndex != locationPlanMapping.getPlanIndex()) || (companyId != locationPlanMapping.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -220,14 +230,15 @@ public class LocationPlanMappingPersistenceImpl extends BasePersistenceImpl<Loca
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(3);
+                sb = new StringBundler(4);
             }
             sb.append(_SQL_SELECT_LOCATIONPLANMAPPING_WHERE);
             sb.append(_FINDER_COLUMN_PLANLOCATIONS_PLANINDEX_2);
+            sb.append(_FINDER_COLUMN_PLANLOCATIONS_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -244,6 +255,7 @@ public class LocationPlanMappingPersistenceImpl extends BasePersistenceImpl<Loca
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(planIndex);
+                queryPos.add(companyId);
                 list = (List<LocationPlanMapping>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -265,9 +277,11 @@ public class LocationPlanMappingPersistenceImpl extends BasePersistenceImpl<Loca
 
 
     /**
-     * Returns the first location plan mapping in the ordered set where planIndex = &#63;.
+     * Returns the first location plan mapping in the ordered set where planIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param planIndex the plan index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching location plan mapping
@@ -275,36 +289,40 @@ public class LocationPlanMappingPersistenceImpl extends BasePersistenceImpl<Loca
      *             could not be found
      */
     @Override
-    public LocationPlanMapping findByPlanLocations_First(long planIndex, OrderByComparator<LocationPlanMapping> orderByComparator)
+    public LocationPlanMapping findByPlanLocations_First(long planIndex, long companyId, OrderByComparator<LocationPlanMapping> orderByComparator)
             throws NoSuchLocationPlanMappingException
     {
-        LocationPlanMapping locationPlanMapping = fetchByPlanLocations_First(planIndex, orderByComparator);
+        LocationPlanMapping locationPlanMapping = fetchByPlanLocations_First(planIndex, companyId, orderByComparator);
         if (locationPlanMapping != null)
         {
             return locationPlanMapping;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("planIndex=");
         sb.append(planIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchLocationPlanMappingException(sb.toString());
     }
 
 
     /**
-     * Returns the first location plan mapping in the ordered set where planIndex = &#63;.
+     * Returns the first location plan mapping in the ordered set where planIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param planIndex the plan index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching location plan mapping, or <code>null</code> if a
      *         matching location plan mapping could not be found
      */
     @Override
-    public LocationPlanMapping fetchByPlanLocations_First(long planIndex, OrderByComparator<LocationPlanMapping> orderByComparator)
+    public LocationPlanMapping fetchByPlanLocations_First(long planIndex, long companyId, OrderByComparator<LocationPlanMapping> orderByComparator)
     {
-        List<LocationPlanMapping> list = findByPlanLocations(planIndex, 0, 1, orderByComparator);
+        List<LocationPlanMapping> list = findByPlanLocations(planIndex, companyId, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -314,9 +332,11 @@ public class LocationPlanMappingPersistenceImpl extends BasePersistenceImpl<Loca
 
 
     /**
-     * Returns the last location plan mapping in the ordered set where planIndex = &#63;.
+     * Returns the last location plan mapping in the ordered set where planIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param planIndex the plan index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching location plan mapping
@@ -324,41 +344,45 @@ public class LocationPlanMappingPersistenceImpl extends BasePersistenceImpl<Loca
      *             could not be found
      */
     @Override
-    public LocationPlanMapping findByPlanLocations_Last(long planIndex, OrderByComparator<LocationPlanMapping> orderByComparator)
+    public LocationPlanMapping findByPlanLocations_Last(long planIndex, long companyId, OrderByComparator<LocationPlanMapping> orderByComparator)
             throws NoSuchLocationPlanMappingException
     {
-        LocationPlanMapping locationPlanMapping = fetchByPlanLocations_Last(planIndex, orderByComparator);
+        LocationPlanMapping locationPlanMapping = fetchByPlanLocations_Last(planIndex, companyId, orderByComparator);
         if (locationPlanMapping != null)
         {
             return locationPlanMapping;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("planIndex=");
         sb.append(planIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchLocationPlanMappingException(sb.toString());
     }
 
 
     /**
-     * Returns the last location plan mapping in the ordered set where planIndex = &#63;.
+     * Returns the last location plan mapping in the ordered set where planIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param planIndex the plan index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching location plan mapping, or <code>null</code> if a matching
      *         location plan mapping could not be found
      */
     @Override
-    public LocationPlanMapping fetchByPlanLocations_Last(long planIndex, OrderByComparator<LocationPlanMapping> orderByComparator)
+    public LocationPlanMapping fetchByPlanLocations_Last(long planIndex, long companyId, OrderByComparator<LocationPlanMapping> orderByComparator)
     {
-        int count = countByPlanLocations(planIndex);
+        int count = countByPlanLocations(planIndex, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<LocationPlanMapping> list = findByPlanLocations(planIndex, count - 1, count, orderByComparator);
+        List<LocationPlanMapping> list = findByPlanLocations(planIndex, companyId, count - 1, count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -369,11 +393,12 @@ public class LocationPlanMappingPersistenceImpl extends BasePersistenceImpl<Loca
 
     /**
      * Returns the location plan mappings before and after the current location plan
-     * mapping in the ordered set where planIndex = &#63;.
+     * mapping in the ordered set where planIndex = &#63; and companyId = &#63;.
      *
      * @param locationPlanMappingIndex the primary key of the current location plan
      *            mapping
      * @param planIndex the plan index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next location plan mapping
@@ -381,7 +406,7 @@ public class LocationPlanMappingPersistenceImpl extends BasePersistenceImpl<Loca
      *             primary key could not be found
      */
     @Override
-    public LocationPlanMapping[] findByPlanLocations_PrevAndNext(long locationPlanMappingIndex, long planIndex,
+    public LocationPlanMapping[] findByPlanLocations_PrevAndNext(long locationPlanMappingIndex, long planIndex, long companyId,
             OrderByComparator<LocationPlanMapping> orderByComparator) throws NoSuchLocationPlanMappingException
     {
         LocationPlanMapping locationPlanMapping = findByPrimaryKey(locationPlanMappingIndex);
@@ -390,9 +415,9 @@ public class LocationPlanMappingPersistenceImpl extends BasePersistenceImpl<Loca
         {
             session = openSession();
             LocationPlanMapping[] array = new LocationPlanMappingImpl[3];
-            array[0] = getByPlanLocations_PrevAndNext(session, locationPlanMapping, planIndex, orderByComparator, true);
+            array[0] = getByPlanLocations_PrevAndNext(session, locationPlanMapping, planIndex, companyId, orderByComparator, true);
             array[1] = locationPlanMapping;
-            array[2] = getByPlanLocations_PrevAndNext(session, locationPlanMapping, planIndex, orderByComparator, false);
+            array[2] = getByPlanLocations_PrevAndNext(session, locationPlanMapping, planIndex, companyId, orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -407,20 +432,21 @@ public class LocationPlanMappingPersistenceImpl extends BasePersistenceImpl<Loca
 
 
     protected LocationPlanMapping getByPlanLocations_PrevAndNext(Session session, LocationPlanMapping locationPlanMapping, long planIndex,
-            OrderByComparator<LocationPlanMapping> orderByComparator, boolean previous)
+            long companyId, OrderByComparator<LocationPlanMapping> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(3);
+            sb = new StringBundler(4);
         }
         sb.append(_SQL_SELECT_LOCATIONPLANMAPPING_WHERE);
         sb.append(_FINDER_COLUMN_PLANLOCATIONS_PLANINDEX_2);
+        sb.append(_FINDER_COLUMN_PLANLOCATIONS_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -495,6 +521,7 @@ public class LocationPlanMappingPersistenceImpl extends BasePersistenceImpl<Loca
         query.setMaxResults(2);
         QueryPos queryPos = QueryPos.getInstance(query);
         queryPos.add(planIndex);
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(locationPlanMapping))
@@ -515,14 +542,16 @@ public class LocationPlanMappingPersistenceImpl extends BasePersistenceImpl<Loca
 
 
     /**
-     * Removes all the location plan mappings where planIndex = &#63; from the database.
+     * Removes all the location plan mappings where planIndex = &#63; and companyId =
+     * &#63; from the database.
      *
      * @param planIndex the plan index
+     * @param companyId the company ID
      */
     @Override
-    public void removeByPlanLocations(long planIndex)
+    public void removeByPlanLocations(long planIndex, long companyId)
     {
-        for (LocationPlanMapping locationPlanMapping : findByPlanLocations(planIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        for (LocationPlanMapping locationPlanMapping : findByPlanLocations(planIndex, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(locationPlanMapping);
         }
@@ -530,22 +559,25 @@ public class LocationPlanMappingPersistenceImpl extends BasePersistenceImpl<Loca
 
 
     /**
-     * Returns the number of location plan mappings where planIndex = &#63;.
+     * Returns the number of location plan mappings where planIndex = &#63; and companyId
+     * = &#63;.
      *
      * @param planIndex the plan index
+     * @param companyId the company ID
      * @return the number of matching location plan mappings
      */
     @Override
-    public int countByPlanLocations(long planIndex)
+    public int countByPlanLocations(long planIndex, long companyId)
     {
         FinderPath finderPath = _finderPathCountByPlanLocations;
-        Object[] finderArgs = new Object[]{planIndex};
+        Object[] finderArgs = new Object[]{planIndex, companyId};
         Long count = (Long) finderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(2);
+            StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_LOCATIONPLANMAPPING_WHERE);
             sb.append(_FINDER_COLUMN_PLANLOCATIONS_PLANINDEX_2);
+            sb.append(_FINDER_COLUMN_PLANLOCATIONS_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -554,6 +586,7 @@ public class LocationPlanMappingPersistenceImpl extends BasePersistenceImpl<Loca
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(planIndex);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 finderCache.putResult(finderPath, finderArgs, count);
             }
@@ -569,7 +602,492 @@ public class LocationPlanMappingPersistenceImpl extends BasePersistenceImpl<Loca
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_PLANLOCATIONS_PLANINDEX_2 = "locationPlanMapping.planIndex = ?";
+    private static final String _FINDER_COLUMN_PLANLOCATIONS_PLANINDEX_2 = "locationPlanMapping.planIndex = ? AND ";
+    private static final String _FINDER_COLUMN_PLANLOCATIONS_COMPANYID_2 = "locationPlanMapping.companyId = ?";
+    private FinderPath _finderPathWithPaginationFindByCompanyId;
+    private FinderPath _finderPathWithoutPaginationFindByCompanyId;
+    private FinderPath _finderPathCountByCompanyId;
+
+
+    /**
+     * Returns all the location plan mappings where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching location plan mappings
+     */
+    @Override
+    public List<LocationPlanMapping> findByCompanyId(long companyId)
+    {
+        return findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+    }
+
+
+    /**
+     * Returns a range of all the location plan mappings where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>LocationPlanMappingModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of location plan mappings
+     * @param end the upper bound of the range of location plan mappings (not inclusive)
+     * @return the range of matching location plan mappings
+     */
+    @Override
+    public List<LocationPlanMapping> findByCompanyId(long companyId, int start, int end)
+    {
+        return findByCompanyId(companyId, start, end, null);
+    }
+
+
+    /**
+     * Returns an ordered range of all the location plan mappings where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>LocationPlanMappingModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of location plan mappings
+     * @param end the upper bound of the range of location plan mappings (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching location plan mappings
+     */
+    @Override
+    public List<LocationPlanMapping> findByCompanyId(long companyId, int start, int end, OrderByComparator<LocationPlanMapping> orderByComparator)
+    {
+        return findByCompanyId(companyId, start, end, orderByComparator, true);
+    }
+
+
+    /**
+     * Returns an ordered range of all the location plan mappings where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>LocationPlanMappingModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of location plan mappings
+     * @param end the upper bound of the range of location plan mappings (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching location plan mappings
+     */
+    @Override
+    public List<LocationPlanMapping> findByCompanyId(long companyId, int start, int end, OrderByComparator<LocationPlanMapping> orderByComparator,
+            boolean useFinderCache)
+    {
+        FinderPath finderPath = null;
+        Object[] finderArgs = null;
+        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
+        {
+            if (useFinderCache)
+            {
+                finderPath = _finderPathWithoutPaginationFindByCompanyId;
+                finderArgs = new Object[]{companyId};
+            }
+        }
+        else if (useFinderCache)
+        {
+            finderPath = _finderPathWithPaginationFindByCompanyId;
+            finderArgs = new Object[]{companyId, start, end, orderByComparator};
+        }
+        List<LocationPlanMapping> list = null;
+        if (useFinderCache)
+        {
+            list = (List<LocationPlanMapping>) finderCache.getResult(finderPath, finderArgs);
+            if ((list != null) && !list.isEmpty())
+            {
+                for (LocationPlanMapping locationPlanMapping : list)
+                {
+                    if (companyId != locationPlanMapping.getCompanyId())
+                    {
+                        list = null;
+                        break;
+                    }
+                }
+            }
+        }
+        if (list == null)
+        {
+            StringBundler sb = null;
+            if (orderByComparator != null)
+            {
+                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+            }
+            else
+            {
+                sb = new StringBundler(3);
+            }
+            sb.append(_SQL_SELECT_LOCATIONPLANMAPPING_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            if (orderByComparator != null)
+            {
+                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+            }
+            else
+            {
+                sb.append(LocationPlanMappingModelImpl.ORDER_BY_JPQL);
+            }
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                list = (List<LocationPlanMapping>) QueryUtil.list(query, getDialect(), start, end);
+                cacheResult(list);
+                if (useFinderCache)
+                {
+                    finderCache.putResult(finderPath, finderArgs, list);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return list;
+    }
+
+
+    /**
+     * Returns the first location plan mapping in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching location plan mapping
+     * @throws NoSuchLocationPlanMappingException if a matching location plan mapping
+     *             could not be found
+     */
+    @Override
+    public LocationPlanMapping findByCompanyId_First(long companyId, OrderByComparator<LocationPlanMapping> orderByComparator)
+            throws NoSuchLocationPlanMappingException
+    {
+        LocationPlanMapping locationPlanMapping = fetchByCompanyId_First(companyId, orderByComparator);
+        if (locationPlanMapping != null)
+        {
+            return locationPlanMapping;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchLocationPlanMappingException(sb.toString());
+    }
+
+
+    /**
+     * Returns the first location plan mapping in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching location plan mapping, or <code>null</code> if a
+     *         matching location plan mapping could not be found
+     */
+    @Override
+    public LocationPlanMapping fetchByCompanyId_First(long companyId, OrderByComparator<LocationPlanMapping> orderByComparator)
+    {
+        List<LocationPlanMapping> list = findByCompanyId(companyId, 0, 1, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the last location plan mapping in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching location plan mapping
+     * @throws NoSuchLocationPlanMappingException if a matching location plan mapping
+     *             could not be found
+     */
+    @Override
+    public LocationPlanMapping findByCompanyId_Last(long companyId, OrderByComparator<LocationPlanMapping> orderByComparator)
+            throws NoSuchLocationPlanMappingException
+    {
+        LocationPlanMapping locationPlanMapping = fetchByCompanyId_Last(companyId, orderByComparator);
+        if (locationPlanMapping != null)
+        {
+            return locationPlanMapping;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchLocationPlanMappingException(sb.toString());
+    }
+
+
+    /**
+     * Returns the last location plan mapping in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching location plan mapping, or <code>null</code> if a matching
+     *         location plan mapping could not be found
+     */
+    @Override
+    public LocationPlanMapping fetchByCompanyId_Last(long companyId, OrderByComparator<LocationPlanMapping> orderByComparator)
+    {
+        int count = countByCompanyId(companyId);
+        if (count == 0)
+        {
+            return null;
+        }
+        List<LocationPlanMapping> list = findByCompanyId(companyId, count - 1, count, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the location plan mappings before and after the current location plan
+     * mapping in the ordered set where companyId = &#63;.
+     *
+     * @param locationPlanMappingIndex the primary key of the current location plan
+     *            mapping
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next location plan mapping
+     * @throws NoSuchLocationPlanMappingException if a location plan mapping with the
+     *             primary key could not be found
+     */
+    @Override
+    public LocationPlanMapping[] findByCompanyId_PrevAndNext(long locationPlanMappingIndex, long companyId,
+            OrderByComparator<LocationPlanMapping> orderByComparator) throws NoSuchLocationPlanMappingException
+    {
+        LocationPlanMapping locationPlanMapping = findByPrimaryKey(locationPlanMappingIndex);
+        Session session = null;
+        try
+        {
+            session = openSession();
+            LocationPlanMapping[] array = new LocationPlanMappingImpl[3];
+            array[0] = getByCompanyId_PrevAndNext(session, locationPlanMapping, companyId, orderByComparator, true);
+            array[1] = locationPlanMapping;
+            array[2] = getByCompanyId_PrevAndNext(session, locationPlanMapping, companyId, orderByComparator, false);
+            return array;
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+    }
+
+
+    protected LocationPlanMapping getByCompanyId_PrevAndNext(Session session, LocationPlanMapping locationPlanMapping, long companyId,
+            OrderByComparator<LocationPlanMapping> orderByComparator, boolean previous)
+    {
+        StringBundler sb = null;
+        if (orderByComparator != null)
+        {
+            sb = new StringBundler(
+                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+        }
+        else
+        {
+            sb = new StringBundler(3);
+        }
+        sb.append(_SQL_SELECT_LOCATIONPLANMAPPING_WHERE);
+        sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+        if (orderByComparator != null)
+        {
+            String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
+            if (orderByConditionFields.length > 0)
+            {
+                sb.append(WHERE_AND);
+            }
+            for (int i = 0; i < orderByConditionFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByConditionFields[i]);
+                if ((i + 1) < orderByConditionFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN);
+                    }
+                }
+            }
+            sb.append(ORDER_BY_CLAUSE);
+            String[] orderByFields = orderByComparator.getOrderByFields();
+            for (int i = 0; i < orderByFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByFields[i]);
+                if ((i + 1) < orderByFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC);
+                    }
+                }
+            }
+        }
+        else
+        {
+            sb.append(LocationPlanMappingModelImpl.ORDER_BY_JPQL);
+        }
+        String sql = sb.toString();
+        Query query = session.createQuery(sql);
+        query.setFirstResult(0);
+        query.setMaxResults(2);
+        QueryPos queryPos = QueryPos.getInstance(query);
+        queryPos.add(companyId);
+        if (orderByComparator != null)
+        {
+            for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(locationPlanMapping))
+            {
+                queryPos.add(orderByConditionValue);
+            }
+        }
+        List<LocationPlanMapping> list = query.list();
+        if (list.size() == 2)
+        {
+            return list.get(1);
+        }
+        else
+        {
+            return null;
+        }
+    }
+
+
+    /**
+     * Removes all the location plan mappings where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    @Override
+    public void removeByCompanyId(long companyId)
+    {
+        for (LocationPlanMapping locationPlanMapping : findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        {
+            remove(locationPlanMapping);
+        }
+    }
+
+
+    /**
+     * Returns the number of location plan mappings where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching location plan mappings
+     */
+    @Override
+    public int countByCompanyId(long companyId)
+    {
+        FinderPath finderPath = _finderPathCountByCompanyId;
+        Object[] finderArgs = new Object[]{companyId};
+        Long count = (Long) finderCache.getResult(finderPath, finderArgs);
+        if (count == null)
+        {
+            StringBundler sb = new StringBundler(2);
+            sb.append(_SQL_COUNT_LOCATIONPLANMAPPING_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                count = (Long) query.uniqueResult();
+                finderCache.putResult(finderPath, finderArgs, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+    private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "locationPlanMapping.companyId = ?";
 
 
     public LocationPlanMappingPersistenceImpl()
@@ -676,6 +1194,7 @@ public class LocationPlanMappingPersistenceImpl extends BasePersistenceImpl<Loca
         LocationPlanMapping locationPlanMapping = new LocationPlanMappingImpl();
         locationPlanMapping.setNew(true);
         locationPlanMapping.setPrimaryKey(locationPlanMappingIndex);
+        locationPlanMapping.setCompanyId(CompanyThreadLocal.getCompanyId());
         return locationPlanMapping;
     }
 
@@ -1110,13 +1629,21 @@ public class LocationPlanMappingPersistenceImpl extends BasePersistenceImpl<Loca
         _finderPathWithoutPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0], new String[0],
                 true);
         _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
-        _finderPathWithPaginationFindByPlanLocations = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByPlanLocations",
-                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"planIndex"}, true);
+        _finderPathWithPaginationFindByPlanLocations = new FinderPath(
+                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByPlanLocations", new String[]{Long.class.getName(), Long.class.getName(),
+                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"planIndex", "companyId"}, true);
         _finderPathWithoutPaginationFindByPlanLocations = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByPlanLocations",
-                new String[]{Long.class.getName()}, new String[]{"planIndex"}, true);
+                new String[]{Long.class.getName(), Long.class.getName()}, new String[]{"planIndex", "companyId"}, true);
         _finderPathCountByPlanLocations = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByPlanLocations",
-                new String[]{Long.class.getName()}, new String[]{"planIndex"}, false);
+                new String[]{Long.class.getName(), Long.class.getName()}, new String[]{"planIndex", "companyId"}, false);
+        _finderPathWithPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"companyId"}, true);
+        _finderPathWithoutPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, true);
+        _finderPathCountByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, false);
     }
 
 

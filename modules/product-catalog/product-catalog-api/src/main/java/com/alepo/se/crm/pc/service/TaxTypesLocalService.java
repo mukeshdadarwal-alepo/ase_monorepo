@@ -269,6 +269,15 @@ public interface TaxTypesLocalService extends BaseLocalService, PersistedModelLo
     public TaxTypes getTaxTypes(long taxTypeIndex) throws PortalException;
 
 
+    /**
+     * Retrieves a TaxTypes object based on the given name.
+     *
+     * @param name The name of the tax type to retrieve.
+     * @return The TaxTypes object associated with the specified name, or null if not
+     *         found.
+     * @throws SystemException if there is an issue with the underlying system or database
+     *             access. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public TaxTypes getTaxTypes(String name) throws SystemException;
 

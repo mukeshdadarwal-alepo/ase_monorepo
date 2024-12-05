@@ -40,6 +40,7 @@ public class ServiceParametersWrapper extends BaseModelWrapper<ServiceParameters
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("serviceParameterIndex", getServiceParameterIndex());
         attributes.put("serviceIndex", getServiceIndex());
         attributes.put("serviceOptionIndex", getServiceOptionIndex());
@@ -68,6 +69,11 @@ public class ServiceParametersWrapper extends BaseModelWrapper<ServiceParameters
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long serviceParameterIndex = (Long) attributes.get("serviceParameterIndex");
         if (serviceParameterIndex != null)
         {
@@ -200,6 +206,23 @@ public class ServiceParametersWrapper extends BaseModelWrapper<ServiceParameters
     }
 
 
+    /**
+     * Returns the company ID of this service parameters.
+     *
+     * @return the company ID of this service parameters
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
+    }
+
+
+    /**
+     * Retrieves the default value of a service parameter.
+     *
+     * @return The default value of the service parameter. @AIGeneratedComment.
+     */
     @Override
     public String getDefaultValue()
     {
@@ -447,6 +470,12 @@ public class ServiceParametersWrapper extends BaseModelWrapper<ServiceParameters
     }
 
 
+    /**
+     * Checks if the current service parameters are set as identifiers for an addon.
+     *
+     * @return True if the current service parameters are identifiers for an addon, false
+     *         otherwise. @AIGeneratedComment.
+     */
     @Override
     public boolean isIdentifierForAddon()
     {
@@ -454,6 +483,14 @@ public class ServiceParametersWrapper extends BaseModelWrapper<ServiceParameters
     }
 
 
+    /**
+     * Determines if the service option at the specified index is an identifier for an
+     * addon.
+     *
+     * @param serviceOptionIndex The index of the service option to check.
+     * @return True if the service option at the given index is an identifier for an
+     *         addon, false otherwise. @AIGeneratedComment.
+     */
     @Override
     public boolean isIdentifierForAddon(int serviceOptionIndex)
     {
@@ -505,6 +542,24 @@ public class ServiceParametersWrapper extends BaseModelWrapper<ServiceParameters
     }
 
 
+    /**
+     * Sets the company ID of this service parameters.
+     *
+     * @param companyId the company ID of this service parameters
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
+    }
+
+
+    /**
+     * Sets the default value for a service parameter.
+     *
+     * @param value_ The default value to set for the service
+     *            parameter. @AIGeneratedComment.
+     */
     @Override
     public void setDefaultValue(String value_)
     {

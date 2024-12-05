@@ -64,8 +64,10 @@ public class CreditTransferLimitsCacheModel implements CacheModel<CreditTransfer
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(45);
-        sb.append("{creditTransferLimitIndex=");
+        StringBundler sb = new StringBundler(47);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", creditTransferLimitIndex=");
         sb.append(creditTransferLimitIndex);
         sb.append(", creditTransferPolicyIndex=");
         sb.append(creditTransferPolicyIndex);
@@ -118,6 +120,7 @@ public class CreditTransferLimitsCacheModel implements CacheModel<CreditTransfer
     public CreditTransferLimits toEntityModel()
     {
         CreditTransferLimitsImpl creditTransferLimitsImpl = new CreditTransferLimitsImpl();
+        creditTransferLimitsImpl.setCompanyId(companyId);
         creditTransferLimitsImpl.setCreditTransferLimitIndex(creditTransferLimitIndex);
         creditTransferLimitsImpl.setCreditTransferPolicyIndex(creditTransferPolicyIndex);
         creditTransferLimitsImpl.setBankTypeIndex(bankTypeIndex);
@@ -225,6 +228,7 @@ public class CreditTransferLimitsCacheModel implements CacheModel<CreditTransfer
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         creditTransferLimitIndex = objectInput.readLong();
         creditTransferPolicyIndex = objectInput.readLong();
         bankTypeIndex = objectInput.readLong();
@@ -253,6 +257,7 @@ public class CreditTransferLimitsCacheModel implements CacheModel<CreditTransfer
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(creditTransferLimitIndex);
         objectOutput.writeLong(creditTransferPolicyIndex);
         objectOutput.writeLong(bankTypeIndex);
@@ -319,6 +324,7 @@ public class CreditTransferLimitsCacheModel implements CacheModel<CreditTransfer
         objectOutput.writeLong(customDate5);
     }
 
+    public long companyId;
     public long creditTransferLimitIndex;
     public long creditTransferPolicyIndex;
     public long bankTypeIndex;

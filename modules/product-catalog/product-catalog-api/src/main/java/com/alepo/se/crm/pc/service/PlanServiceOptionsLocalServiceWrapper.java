@@ -54,7 +54,18 @@ public class PlanServiceOptionsLocalServiceWrapper implements PlanServiceOptions
 
 
     /**
-     * clone existing PlanServiceOption from existing ServiceOption to new ServiceOption
+     * Clones the plan service option from an old service option index to a new service
+     * option index. This method is used to duplicate the configuration of a plan service
+     * option for a different service option.
+     *
+     * @param oldServiceOptionIndex The index of the existing service option to clone
+     *            from.
+     * @param newServiceOptionIndex The index where the new cloned service option will be
+     *            created.
+     * @throws SystemException If there is a system-level error during the clone
+     *             operation.
+     * @throws AlepoRollBackException If there is an error that requires rolling back the
+     *             transaction. @AIGeneratedComment.
      */
     @Override
     public void clonePlanServiceOption(long oldServiceOptionIndex, long newServiceOptionIndex)
@@ -89,6 +100,18 @@ public class PlanServiceOptionsLocalServiceWrapper implements PlanServiceOptions
     }
 
 
+    /**
+     * Creates an association between a plan and a service option. This method facilitates
+     * the linking of a specific service option to a plan, which is a common operation
+     * during plan setup and modification.
+     *
+     * @param planIndex The index of the plan to which the service option will be
+     *            associated.
+     * @param serviceOption The ServiceOptions object representing the service option to
+     *            be associated.
+     * @return The created PlanServiceOptions object representing the new
+     *         association. @AIGeneratedComment.
+     */
     @Override
     public com.alepo.se.crm.pc.model.PlanServiceOptions createServiceOptionAssociationWithPlan(long planIndex,
             com.alepo.se.crm.pc.model.ServiceOptions serviceOption)
@@ -329,10 +352,16 @@ public class PlanServiceOptionsLocalServiceWrapper implements PlanServiceOptions
 
 
     /**
-     * Returns the plan service option entity based on plan index, service index and
-     * service option index.
+     * Retrieves a specific plan service option using plan index, service index, and
+     * service option index. This method allows for precise retrieval of a plan service
+     * option, which is useful when editing or viewing detailed information about a plan's
+     * service option.
      *
-     * @throws NoSuchPlanServiceOptionsException
+     * @param planIndex The index of the plan to which the service option is associated.
+     * @param serviceIndex The index of the service within the plan.
+     * @param serviceOptionIndex The index of the service option to be retrieved.
+     * @return The PlanServiceOptions object if found, otherwise
+     *         null. @AIGeneratedComment.
      */
     @Override
     public com.alepo.se.crm.pc.model.PlanServiceOptions getPlanServiceOptions(long planIndex, long serviceIndex, long serviceOptionIndex)
@@ -343,9 +372,14 @@ public class PlanServiceOptionsLocalServiceWrapper implements PlanServiceOptions
 
 
     /**
-     * Returns the plan service option entity based on service option index.
+     * Retrieves a list of plan service options for a specific service option index. This
+     * method is primarily used to obtain all plans that include a particular service
+     * option, which can be useful in plan management and reporting.
      *
-     * @throws NoSuchPlanServiceOptionsException
+     * @param serviceOptionIndex The index of the service option for which plans are to be
+     *            retrieved.
+     * @return A list of PlanServiceOptions that include the specified service option
+     *         index. @AIGeneratedComment.
      */
     @Override
     public java.util.List<com.alepo.se.crm.pc.model.PlanServiceOptions> getPlanServiceOptionsByServiceOption(long serviceOptionIndex)
@@ -394,9 +428,17 @@ public class PlanServiceOptionsLocalServiceWrapper implements PlanServiceOptions
 
 
     /**
-     * Returns the plan service option entity based on plan index
+     * Retrieves a list of plan service options associated with a given plan index. This
+     * method is used to fetch all service options linked to a specific plan, which could
+     * be used for displaying or editing plan details.
      *
-     * @throws NoSuchPlanServiceOptionsException
+     * @param planIndex The index of the plan for which service options are to be
+     *            retrieved.
+     * @return A list of PlanServiceOptions associated with the specified plan index.
+     * @throws SystemException If there is a system-level error during the retrieval
+     *             process.
+     * @throws NoSuchPlanServiceOptionsException If no service options are found for the
+     *             given plan index. @AIGeneratedComment.
      */
     @Override
     public java.util.List<com.alepo.se.crm.pc.model.PlanServiceOptions> getPlanServiceOptionsListByPlan(long planIndex)
@@ -406,6 +448,17 @@ public class PlanServiceOptionsLocalServiceWrapper implements PlanServiceOptions
     }
 
 
+    /**
+     * Checks if a service is associated with any plan service options. This method is
+     * used to determine whether a particular service is currently in use within any plan,
+     * which is useful for validation before service modifications or deletions.
+     *
+     * @param serviceIndex The index of the service to check for associations.
+     * @return True if the service is associated with any plan service options, false
+     *         otherwise.
+     * @throws SystemException If there is a system-level error during the
+     *             check. @AIGeneratedComment.
+     */
     @Override
     public boolean isServiceAssociated(long serviceIndex) throws com.liferay.portal.kernel.exception.SystemException
     {

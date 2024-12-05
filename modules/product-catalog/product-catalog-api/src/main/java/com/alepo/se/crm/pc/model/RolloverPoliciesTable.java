@@ -28,6 +28,7 @@ public class RolloverPoliciesTable extends BaseTable<RolloverPoliciesTable>
 {
 
     public static final RolloverPoliciesTable INSTANCE = new RolloverPoliciesTable();
+    public final Column<RolloverPoliciesTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<RolloverPoliciesTable, Long> rolloverPolicyIndex = createColumn("rolloverpolicyindex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<RolloverPoliciesTable, String> rolloverPolicyName = createColumn("rolloverpolicyname", String.class, Types.VARCHAR,

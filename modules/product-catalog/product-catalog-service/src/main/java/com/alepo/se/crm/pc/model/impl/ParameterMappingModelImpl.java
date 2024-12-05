@@ -72,17 +72,18 @@ public class ParameterMappingModelImpl extends BaseModelImpl<ParameterMapping> i
      * instead.
      */
     public static final String TABLE_NAME = "ParameterMapping";
-    public static final Object[][] TABLE_COLUMNS = {{"parameterMappingIndex", Types.BIGINT}, {"provisioningTargetIndex", Types.BIGINT},
-            {"serviceParameterIndex", Types.BIGINT}, {"targetParameterIndex", Types.BIGINT}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"parameterMappingIndex", Types.BIGINT},
+            {"provisioningTargetIndex", Types.BIGINT}, {"serviceParameterIndex", Types.BIGINT}, {"targetParameterIndex", Types.BIGINT}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("parameterMappingIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("provisioningTargetIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("serviceParameterIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("targetParameterIndex", Types.BIGINT);
     }
-    public static final String TABLE_SQL_CREATE = "create table ParameterMapping (parameterMappingIndex LONG not null primary key,provisioningTargetIndex LONG,serviceParameterIndex LONG,targetParameterIndex LONG)";
+    public static final String TABLE_SQL_CREATE = "create table ParameterMapping (companyId LONG,parameterMappingIndex LONG not null primary key,provisioningTargetIndex LONG,serviceParameterIndex LONG,targetParameterIndex LONG)";
     public static final String TABLE_SQL_DROP = "drop table ParameterMapping";
     public static final String ORDER_BY_JPQL = " ORDER BY parameterMapping.parameterMappingIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY ParameterMapping.parameterMappingIndex ASC";
@@ -93,17 +94,22 @@ public class ParameterMappingModelImpl extends BaseModelImpl<ParameterMapping> i
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long PROVISIONINGTARGETINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long SERVICEPARAMETERINDEX_COLUMN_BITMASK = 2L;
+    public static final long PROVISIONINGTARGETINDEX_COLUMN_BITMASK = 2L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long PARAMETERMAPPINGINDEX_COLUMN_BITMASK = 4L;
+    public static final long SERVICEPARAMETERINDEX_COLUMN_BITMASK = 4L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long PARAMETERMAPPINGINDEX_COLUMN_BITMASK = 8L;
 
 
     /**
@@ -139,6 +145,7 @@ public class ParameterMappingModelImpl extends BaseModelImpl<ParameterMapping> i
             return null;
         }
         ParameterMapping model = new ParameterMappingImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setParameterMappingIndex(soapModel.getParameterMappingIndex());
         model.setProvisioningTargetIndex(soapModel.getProvisioningTargetIndex());
         model.setServiceParameterIndex(soapModel.getServiceParameterIndex());
@@ -289,6 +296,8 @@ public class ParameterMappingModelImpl extends BaseModelImpl<ParameterMapping> i
     {
         Map<String, Function<ParameterMapping, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<ParameterMapping, Object>>();
         Map<String, BiConsumer<ParameterMapping, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<ParameterMapping, ?>>();
+        attributeGetterFunctions.put("companyId", ParameterMapping::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<ParameterMapping, Long>) ParameterMapping::setCompanyId);
         attributeGetterFunctions.put("parameterMappingIndex", ParameterMapping::getParameterMappingIndex);
         attributeSetterBiConsumers.put("parameterMappingIndex", (BiConsumer<ParameterMapping, Long>) ParameterMapping::setParameterMappingIndex);
         attributeGetterFunctions.put("provisioningTargetIndex", ParameterMapping::getProvisioningTargetIndex);
@@ -299,6 +308,36 @@ public class ParameterMappingModelImpl extends BaseModelImpl<ParameterMapping> i
         attributeSetterBiConsumers.put("targetParameterIndex", (BiConsumer<ParameterMapping, Long>) ParameterMapping::setTargetParameterIndex);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -424,7 +463,7 @@ public class ParameterMappingModelImpl extends BaseModelImpl<ParameterMapping> i
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, ParameterMapping.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), ParameterMapping.class.getName(), getPrimaryKey());
     }
 
 
@@ -452,6 +491,7 @@ public class ParameterMappingModelImpl extends BaseModelImpl<ParameterMapping> i
     public Object clone()
     {
         ParameterMappingImpl parameterMappingImpl = new ParameterMappingImpl();
+        parameterMappingImpl.setCompanyId(getCompanyId());
         parameterMappingImpl.setParameterMappingIndex(getParameterMappingIndex());
         parameterMappingImpl.setProvisioningTargetIndex(getProvisioningTargetIndex());
         parameterMappingImpl.setServiceParameterIndex(getServiceParameterIndex());
@@ -545,6 +585,7 @@ public class ParameterMappingModelImpl extends BaseModelImpl<ParameterMapping> i
     public CacheModel<ParameterMapping> toCacheModel()
     {
         ParameterMappingCacheModel parameterMappingCacheModel = new ParameterMappingCacheModel();
+        parameterMappingCacheModel.companyId = getCompanyId();
         parameterMappingCacheModel.parameterMappingIndex = getParameterMappingIndex();
         parameterMappingCacheModel.provisioningTargetIndex = getProvisioningTargetIndex();
         parameterMappingCacheModel.serviceParameterIndex = getServiceParameterIndex();
@@ -605,6 +646,7 @@ public class ParameterMappingModelImpl extends BaseModelImpl<ParameterMapping> i
         private static final Function<InvocationHandler, ParameterMapping> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _parameterMappingIndex;
     private long _provisioningTargetIndex;
     private long _serviceParameterIndex;
@@ -639,6 +681,7 @@ public class ParameterMappingModelImpl extends BaseModelImpl<ParameterMapping> i
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("parameterMappingIndex", _parameterMappingIndex);
         _columnOriginalValues.put("provisioningTargetIndex", _provisioningTargetIndex);
         _columnOriginalValues.put("serviceParameterIndex", _serviceParameterIndex);
@@ -657,10 +700,11 @@ public class ParameterMappingModelImpl extends BaseModelImpl<ParameterMapping> i
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("parameterMappingIndex", 1L);
-        columnBitmasks.put("provisioningTargetIndex", 2L);
-        columnBitmasks.put("serviceParameterIndex", 4L);
-        columnBitmasks.put("targetParameterIndex", 8L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("parameterMappingIndex", 2L);
+        columnBitmasks.put("provisioningTargetIndex", 4L);
+        columnBitmasks.put("serviceParameterIndex", 8L);
+        columnBitmasks.put("targetParameterIndex", 16L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

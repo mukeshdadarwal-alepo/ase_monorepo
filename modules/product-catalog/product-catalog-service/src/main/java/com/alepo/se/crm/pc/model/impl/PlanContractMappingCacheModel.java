@@ -62,8 +62,10 @@ public class PlanContractMappingCacheModel implements CacheModel<PlanContractMap
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(7);
-        sb.append("{planContractMappingIndex=");
+        StringBundler sb = new StringBundler(9);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", planContractMappingIndex=");
         sb.append(planContractMappingIndex);
         sb.append(", planIndex=");
         sb.append(planIndex);
@@ -78,6 +80,7 @@ public class PlanContractMappingCacheModel implements CacheModel<PlanContractMap
     public PlanContractMapping toEntityModel()
     {
         PlanContractMappingImpl planContractMappingImpl = new PlanContractMappingImpl();
+        planContractMappingImpl.setCompanyId(companyId);
         planContractMappingImpl.setPlanContractMappingIndex(planContractMappingIndex);
         planContractMappingImpl.setPlanIndex(planIndex);
         planContractMappingImpl.setContractIndex(contractIndex);
@@ -89,6 +92,7 @@ public class PlanContractMappingCacheModel implements CacheModel<PlanContractMap
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         planContractMappingIndex = objectInput.readLong();
         planIndex = objectInput.readLong();
         contractIndex = objectInput.readLong();
@@ -98,11 +102,13 @@ public class PlanContractMappingCacheModel implements CacheModel<PlanContractMap
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(planContractMappingIndex);
         objectOutput.writeLong(planIndex);
         objectOutput.writeLong(contractIndex);
     }
 
+    public long companyId;
     public long planContractMappingIndex;
     public long planIndex;
     public long contractIndex;

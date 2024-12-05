@@ -32,6 +32,7 @@ public class ProductLocationSoap implements Serializable
     public static ProductLocationSoap toSoapModel(ProductLocation model)
     {
         ProductLocationSoap soapModel = new ProductLocationSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setProductlocationindex(model.getProductlocationindex());
         soapModel.setPlanIndex(model.getPlanIndex());
         soapModel.setLocationIndex(model.getLocationIndex());
@@ -99,6 +100,18 @@ public class ProductLocationSoap implements Serializable
     }
 
 
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
+    }
+
+
     public long getProductlocationindex()
     {
         return _productlocationindex;
@@ -158,6 +171,7 @@ public class ProductLocationSoap implements Serializable
         _ppCardTemplateIndex = ppCardTemplateIndex;
     }
 
+    private long _companyId;
     private long _productlocationindex;
     private Long _planIndex;
     private int _locationIndex;

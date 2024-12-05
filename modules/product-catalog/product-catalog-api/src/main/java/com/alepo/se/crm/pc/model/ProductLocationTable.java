@@ -28,6 +28,7 @@ public class ProductLocationTable extends BaseTable<ProductLocationTable>
 {
 
     public static final ProductLocationTable INSTANCE = new ProductLocationTable();
+    public final Column<ProductLocationTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<ProductLocationTable, Long> productlocationindex = createColumn("productlocationindex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<ProductLocationTable, Long> planIndex = createColumn("PlanIndex", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);

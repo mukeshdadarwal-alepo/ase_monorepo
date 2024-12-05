@@ -33,6 +33,7 @@ import com.liferay.portal.kernel.dao.orm.SessionFactory;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 import com.liferay.portal.kernel.service.persistence.impl.BasePersistenceImpl;
 import com.liferay.portal.kernel.util.HashMapDictionary;
@@ -95,23 +96,26 @@ public class ContractPersistenceImpl extends BasePersistenceImpl<Contract> imple
 
 
     /**
-     * Returns the contract where name = &#63; or throws a
+     * Returns the contract where name = &#63; and companyId = &#63; or throws a
      * <code>NoSuchContractException</code> if it could not be found.
      *
      * @param name the name
+     * @param companyId the company ID
      * @return the matching contract
      * @throws NoSuchContractException if a matching contract could not be found
      */
     @Override
-    public Contract findByName(String name) throws NoSuchContractException
+    public Contract findByName(String name, long companyId) throws NoSuchContractException
     {
-        Contract contract = fetchByName(name);
+        Contract contract = fetchByName(name, companyId);
         if (contract == null)
         {
-            StringBundler sb = new StringBundler(4);
+            StringBundler sb = new StringBundler(6);
             sb.append(_NO_SUCH_ENTITY_WITH_KEY);
             sb.append("name=");
             sb.append(name);
+            sb.append(", companyId=");
+            sb.append(companyId);
             sb.append("}");
             if (_log.isDebugEnabled())
             {
@@ -124,37 +128,39 @@ public class ContractPersistenceImpl extends BasePersistenceImpl<Contract> imple
 
 
     /**
-     * Returns the contract where name = &#63; or returns <code>null</code> if it could
-     * not be found. Uses the finder cache.
+     * Returns the contract where name = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param name the name
+     * @param companyId the company ID
      * @return the matching contract, or <code>null</code> if a matching contract could
      *         not be found
      */
     @Override
-    public Contract fetchByName(String name)
+    public Contract fetchByName(String name, long companyId)
     {
-        return fetchByName(name, true);
+        return fetchByName(name, companyId, true);
     }
 
 
     /**
-     * Returns the contract where name = &#63; or returns <code>null</code> if it could
-     * not be found, optionally using the finder cache.
+     * Returns the contract where name = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found, optionally using the finder cache.
      *
      * @param name the name
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching contract, or <code>null</code> if a matching contract could
      *         not be found
      */
     @Override
-    public Contract fetchByName(String name, boolean useFinderCache)
+    public Contract fetchByName(String name, long companyId, boolean useFinderCache)
     {
         name = Objects.toString(name, "");
         Object[] finderArgs = null;
         if (useFinderCache)
         {
-            finderArgs = new Object[]{name};
+            finderArgs = new Object[]{name, companyId};
         }
         Object result = null;
         if (useFinderCache)
@@ -164,14 +170,14 @@ public class ContractPersistenceImpl extends BasePersistenceImpl<Contract> imple
         if (result instanceof Contract)
         {
             Contract contract = (Contract) result;
-            if (!Objects.equals(name, contract.getName()))
+            if (!Objects.equals(name, contract.getName()) || (companyId != contract.getCompanyId()))
             {
                 result = null;
             }
         }
         if (result == null)
         {
-            StringBundler sb = new StringBundler(3);
+            StringBundler sb = new StringBundler(4);
             sb.append(_SQL_SELECT_CONTRACT_WHERE);
             boolean bindName = false;
             if (name.isEmpty())
@@ -183,6 +189,7 @@ public class ContractPersistenceImpl extends BasePersistenceImpl<Contract> imple
                 bindName = true;
                 sb.append(_FINDER_COLUMN_NAME_NAME_2);
             }
+            sb.append(_FINDER_COLUMN_NAME_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -194,6 +201,7 @@ public class ContractPersistenceImpl extends BasePersistenceImpl<Contract> imple
                 {
                     queryPos.add(name);
                 }
+                queryPos.add(companyId);
                 List<Contract> list = query.list();
                 if (list.isEmpty())
                 {
@@ -211,9 +219,9 @@ public class ContractPersistenceImpl extends BasePersistenceImpl<Contract> imple
                         {
                             if (!useFinderCache)
                             {
-                                finderArgs = new Object[]{name};
+                                finderArgs = new Object[]{name, companyId};
                             }
-                            _log.warn("ContractPersistenceImpl.fetchByName(String, boolean) with parameters (" + StringUtil.merge(finderArgs)
+                            _log.warn("ContractPersistenceImpl.fetchByName(String, long, boolean) with parameters (" + StringUtil.merge(finderArgs)
                                     + ") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
                         }
                     }
@@ -243,35 +251,37 @@ public class ContractPersistenceImpl extends BasePersistenceImpl<Contract> imple
 
 
     /**
-     * Removes the contract where name = &#63; from the database.
+     * Removes the contract where name = &#63; and companyId = &#63; from the database.
      *
      * @param name the name
+     * @param companyId the company ID
      * @return the contract that was removed
      */
     @Override
-    public Contract removeByName(String name) throws NoSuchContractException
+    public Contract removeByName(String name, long companyId) throws NoSuchContractException
     {
-        Contract contract = findByName(name);
+        Contract contract = findByName(name, companyId);
         return remove(contract);
     }
 
 
     /**
-     * Returns the number of contracts where name = &#63;.
+     * Returns the number of contracts where name = &#63; and companyId = &#63;.
      *
      * @param name the name
+     * @param companyId the company ID
      * @return the number of matching contracts
      */
     @Override
-    public int countByName(String name)
+    public int countByName(String name, long companyId)
     {
         name = Objects.toString(name, "");
         FinderPath finderPath = _finderPathCountByName;
-        Object[] finderArgs = new Object[]{name};
+        Object[] finderArgs = new Object[]{name, companyId};
         Long count = (Long) finderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(2);
+            StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_CONTRACT_WHERE);
             boolean bindName = false;
             if (name.isEmpty())
@@ -283,6 +293,7 @@ public class ContractPersistenceImpl extends BasePersistenceImpl<Contract> imple
                 bindName = true;
                 sb.append(_FINDER_COLUMN_NAME_NAME_2);
             }
+            sb.append(_FINDER_COLUMN_NAME_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -294,6 +305,7 @@ public class ContractPersistenceImpl extends BasePersistenceImpl<Contract> imple
                 {
                     queryPos.add(name);
                 }
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 finderCache.putResult(finderPath, finderArgs, count);
             }
@@ -309,8 +321,487 @@ public class ContractPersistenceImpl extends BasePersistenceImpl<Contract> imple
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_NAME_NAME_2 = "contract.name = ?";
-    private static final String _FINDER_COLUMN_NAME_NAME_3 = "(contract.name IS NULL OR contract.name = '')";
+    private static final String _FINDER_COLUMN_NAME_NAME_2 = "contract.name = ? AND ";
+    private static final String _FINDER_COLUMN_NAME_NAME_3 = "(contract.name IS NULL OR contract.name = '') AND ";
+    private static final String _FINDER_COLUMN_NAME_COMPANYID_2 = "contract.companyId = ?";
+    private FinderPath _finderPathWithPaginationFindByCompanyId;
+    private FinderPath _finderPathWithoutPaginationFindByCompanyId;
+    private FinderPath _finderPathCountByCompanyId;
+
+
+    /**
+     * Returns all the contracts where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching contracts
+     */
+    @Override
+    public List<Contract> findByCompanyId(long companyId)
+    {
+        return findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+    }
+
+
+    /**
+     * Returns a range of all the contracts where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ContractModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of contracts
+     * @param end the upper bound of the range of contracts (not inclusive)
+     * @return the range of matching contracts
+     */
+    @Override
+    public List<Contract> findByCompanyId(long companyId, int start, int end)
+    {
+        return findByCompanyId(companyId, start, end, null);
+    }
+
+
+    /**
+     * Returns an ordered range of all the contracts where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ContractModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of contracts
+     * @param end the upper bound of the range of contracts (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching contracts
+     */
+    @Override
+    public List<Contract> findByCompanyId(long companyId, int start, int end, OrderByComparator<Contract> orderByComparator)
+    {
+        return findByCompanyId(companyId, start, end, orderByComparator, true);
+    }
+
+
+    /**
+     * Returns an ordered range of all the contracts where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ContractModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of contracts
+     * @param end the upper bound of the range of contracts (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching contracts
+     */
+    @Override
+    public List<Contract> findByCompanyId(long companyId, int start, int end, OrderByComparator<Contract> orderByComparator, boolean useFinderCache)
+    {
+        FinderPath finderPath = null;
+        Object[] finderArgs = null;
+        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
+        {
+            if (useFinderCache)
+            {
+                finderPath = _finderPathWithoutPaginationFindByCompanyId;
+                finderArgs = new Object[]{companyId};
+            }
+        }
+        else if (useFinderCache)
+        {
+            finderPath = _finderPathWithPaginationFindByCompanyId;
+            finderArgs = new Object[]{companyId, start, end, orderByComparator};
+        }
+        List<Contract> list = null;
+        if (useFinderCache)
+        {
+            list = (List<Contract>) finderCache.getResult(finderPath, finderArgs);
+            if ((list != null) && !list.isEmpty())
+            {
+                for (Contract contract : list)
+                {
+                    if (companyId != contract.getCompanyId())
+                    {
+                        list = null;
+                        break;
+                    }
+                }
+            }
+        }
+        if (list == null)
+        {
+            StringBundler sb = null;
+            if (orderByComparator != null)
+            {
+                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+            }
+            else
+            {
+                sb = new StringBundler(3);
+            }
+            sb.append(_SQL_SELECT_CONTRACT_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            if (orderByComparator != null)
+            {
+                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+            }
+            else
+            {
+                sb.append(ContractModelImpl.ORDER_BY_JPQL);
+            }
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                list = (List<Contract>) QueryUtil.list(query, getDialect(), start, end);
+                cacheResult(list);
+                if (useFinderCache)
+                {
+                    finderCache.putResult(finderPath, finderArgs, list);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return list;
+    }
+
+
+    /**
+     * Returns the first contract in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching contract
+     * @throws NoSuchContractException if a matching contract could not be found
+     */
+    @Override
+    public Contract findByCompanyId_First(long companyId, OrderByComparator<Contract> orderByComparator) throws NoSuchContractException
+    {
+        Contract contract = fetchByCompanyId_First(companyId, orderByComparator);
+        if (contract != null)
+        {
+            return contract;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchContractException(sb.toString());
+    }
+
+
+    /**
+     * Returns the first contract in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching contract, or <code>null</code> if a matching contract
+     *         could not be found
+     */
+    @Override
+    public Contract fetchByCompanyId_First(long companyId, OrderByComparator<Contract> orderByComparator)
+    {
+        List<Contract> list = findByCompanyId(companyId, 0, 1, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the last contract in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching contract
+     * @throws NoSuchContractException if a matching contract could not be found
+     */
+    @Override
+    public Contract findByCompanyId_Last(long companyId, OrderByComparator<Contract> orderByComparator) throws NoSuchContractException
+    {
+        Contract contract = fetchByCompanyId_Last(companyId, orderByComparator);
+        if (contract != null)
+        {
+            return contract;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchContractException(sb.toString());
+    }
+
+
+    /**
+     * Returns the last contract in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching contract, or <code>null</code> if a matching contract
+     *         could not be found
+     */
+    @Override
+    public Contract fetchByCompanyId_Last(long companyId, OrderByComparator<Contract> orderByComparator)
+    {
+        int count = countByCompanyId(companyId);
+        if (count == 0)
+        {
+            return null;
+        }
+        List<Contract> list = findByCompanyId(companyId, count - 1, count, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the contracts before and after the current contract in the ordered set
+     * where companyId = &#63;.
+     *
+     * @param contractIndex the primary key of the current contract
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next contract
+     * @throws NoSuchContractException if a contract with the primary key could not be
+     *             found
+     */
+    @Override
+    public Contract[] findByCompanyId_PrevAndNext(long contractIndex, long companyId, OrderByComparator<Contract> orderByComparator)
+            throws NoSuchContractException
+    {
+        Contract contract = findByPrimaryKey(contractIndex);
+        Session session = null;
+        try
+        {
+            session = openSession();
+            Contract[] array = new ContractImpl[3];
+            array[0] = getByCompanyId_PrevAndNext(session, contract, companyId, orderByComparator, true);
+            array[1] = contract;
+            array[2] = getByCompanyId_PrevAndNext(session, contract, companyId, orderByComparator, false);
+            return array;
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+    }
+
+
+    protected Contract getByCompanyId_PrevAndNext(Session session, Contract contract, long companyId, OrderByComparator<Contract> orderByComparator,
+            boolean previous)
+    {
+        StringBundler sb = null;
+        if (orderByComparator != null)
+        {
+            sb = new StringBundler(
+                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+        }
+        else
+        {
+            sb = new StringBundler(3);
+        }
+        sb.append(_SQL_SELECT_CONTRACT_WHERE);
+        sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+        if (orderByComparator != null)
+        {
+            String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
+            if (orderByConditionFields.length > 0)
+            {
+                sb.append(WHERE_AND);
+            }
+            for (int i = 0; i < orderByConditionFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByConditionFields[i]);
+                if ((i + 1) < orderByConditionFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN);
+                    }
+                }
+            }
+            sb.append(ORDER_BY_CLAUSE);
+            String[] orderByFields = orderByComparator.getOrderByFields();
+            for (int i = 0; i < orderByFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByFields[i]);
+                if ((i + 1) < orderByFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC);
+                    }
+                }
+            }
+        }
+        else
+        {
+            sb.append(ContractModelImpl.ORDER_BY_JPQL);
+        }
+        String sql = sb.toString();
+        Query query = session.createQuery(sql);
+        query.setFirstResult(0);
+        query.setMaxResults(2);
+        QueryPos queryPos = QueryPos.getInstance(query);
+        queryPos.add(companyId);
+        if (orderByComparator != null)
+        {
+            for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(contract))
+            {
+                queryPos.add(orderByConditionValue);
+            }
+        }
+        List<Contract> list = query.list();
+        if (list.size() == 2)
+        {
+            return list.get(1);
+        }
+        else
+        {
+            return null;
+        }
+    }
+
+
+    /**
+     * Removes all the contracts where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    @Override
+    public void removeByCompanyId(long companyId)
+    {
+        for (Contract contract : findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        {
+            remove(contract);
+        }
+    }
+
+
+    /**
+     * Returns the number of contracts where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching contracts
+     */
+    @Override
+    public int countByCompanyId(long companyId)
+    {
+        FinderPath finderPath = _finderPathCountByCompanyId;
+        Object[] finderArgs = new Object[]{companyId};
+        Long count = (Long) finderCache.getResult(finderPath, finderArgs);
+        if (count == null)
+        {
+            StringBundler sb = new StringBundler(2);
+            sb.append(_SQL_COUNT_CONTRACT_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                count = (Long) query.uniqueResult();
+                finderCache.putResult(finderPath, finderArgs, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+    private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "contract.companyId = ?";
 
 
     public ContractPersistenceImpl()
@@ -359,7 +850,7 @@ public class ContractPersistenceImpl extends BasePersistenceImpl<Contract> imple
     public void cacheResult(Contract contract)
     {
         entityCache.putResult(ContractImpl.class, contract.getPrimaryKey(), contract);
-        finderCache.putResult(_finderPathFetchByName, new Object[]{contract.getName()}, contract);
+        finderCache.putResult(_finderPathFetchByName, new Object[]{contract.getName(), contract.getCompanyId()}, contract);
     }
 
 
@@ -435,7 +926,7 @@ public class ContractPersistenceImpl extends BasePersistenceImpl<Contract> imple
 
     protected void cacheUniqueFindersCache(ContractModelImpl contractModelImpl)
     {
-        Object[] args = new Object[]{contractModelImpl.getName()};
+        Object[] args = new Object[]{contractModelImpl.getName(), contractModelImpl.getCompanyId()};
         finderCache.putResult(_finderPathCountByName, args, Long.valueOf(1));
         finderCache.putResult(_finderPathFetchByName, args, contractModelImpl);
     }
@@ -454,6 +945,7 @@ public class ContractPersistenceImpl extends BasePersistenceImpl<Contract> imple
         Contract contract = new ContractImpl();
         contract.setNew(true);
         contract.setPrimaryKey(contractIndex);
+        contract.setCompanyId(CompanyThreadLocal.getCompanyId());
         return contract;
     }
 
@@ -895,10 +1387,17 @@ public class ContractPersistenceImpl extends BasePersistenceImpl<Contract> imple
         _finderPathWithoutPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0], new String[0],
                 true);
         _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
-        _finderPathFetchByName = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchByName", new String[]{String.class.getName()}, new String[]{"Name"},
-                true);
-        _finderPathCountByName = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByName", new String[]{String.class.getName()},
-                new String[]{"Name"}, false);
+        _finderPathFetchByName = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchByName", new String[]{String.class.getName(), Long.class.getName()},
+                new String[]{"Name", "companyId"}, true);
+        _finderPathCountByName = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByName",
+                new String[]{String.class.getName(), Long.class.getName()}, new String[]{"Name", "companyId"}, false);
+        _finderPathWithPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"companyId"}, true);
+        _finderPathWithoutPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, true);
+        _finderPathCountByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, false);
     }
 
 

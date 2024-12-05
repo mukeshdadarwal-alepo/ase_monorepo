@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -71,12 +72,13 @@ public class PromotionalPolicyModelImpl extends BaseModelImpl<PromotionalPolicy>
      * interface instead.
      */
     public static final String TABLE_NAME = "promotionalpolicy";
-    public static final Object[][] TABLE_COLUMNS = {{"PromotionalPolicyIndex", Types.BIGINT}, {"Name", Types.VARCHAR},
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"PromotionalPolicyIndex", Types.BIGINT}, {"Name", Types.VARCHAR},
             {"PromotionalRule", Types.VARCHAR}, {"Action", Types.INTEGER}, {"ActionData", Types.INTEGER}, {"Description", Types.VARCHAR},
             {"PromotionalGLCode", Types.INTEGER}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("PromotionalPolicyIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("Name", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("PromotionalRule", Types.VARCHAR);
@@ -85,7 +87,7 @@ public class PromotionalPolicyModelImpl extends BaseModelImpl<PromotionalPolicy>
         TABLE_COLUMNS_MAP.put("Description", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("PromotionalGLCode", Types.INTEGER);
     }
-    public static final String TABLE_SQL_CREATE = "create table promotionalpolicy (PromotionalPolicyIndex LONG not null primary key,Name VARCHAR(75) null,PromotionalRule VARCHAR(75) null,Action INTEGER,ActionData INTEGER,Description VARCHAR(75) null,PromotionalGLCode INTEGER)";
+    public static final String TABLE_SQL_CREATE = "create table promotionalpolicy (companyId LONG,PromotionalPolicyIndex LONG not null primary key,Name VARCHAR(75) null,PromotionalRule VARCHAR(75) null,Action INTEGER,ActionData INTEGER,Description VARCHAR(75) null,PromotionalGLCode INTEGER)";
     public static final String TABLE_SQL_DROP = "drop table promotionalpolicy";
     public static final String ORDER_BY_JPQL = " ORDER BY promotionalPolicy.promotionalPolicyIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY promotionalpolicy.PromotionalPolicyIndex ASC";
@@ -96,7 +98,12 @@ public class PromotionalPolicyModelImpl extends BaseModelImpl<PromotionalPolicy>
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long PROMOTIONALPOLICYINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long PROMOTIONALPOLICYINDEX_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -132,6 +139,7 @@ public class PromotionalPolicyModelImpl extends BaseModelImpl<PromotionalPolicy>
             return null;
         }
         PromotionalPolicy model = new PromotionalPolicyImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setPromotionalPolicyIndex(soapModel.getPromotionalPolicyIndex());
         model.setName(soapModel.getName());
         model.setPromotionalRule(soapModel.getPromotionalRule());
@@ -285,6 +293,8 @@ public class PromotionalPolicyModelImpl extends BaseModelImpl<PromotionalPolicy>
     {
         Map<String, Function<PromotionalPolicy, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<PromotionalPolicy, Object>>();
         Map<String, BiConsumer<PromotionalPolicy, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<PromotionalPolicy, ?>>();
+        attributeGetterFunctions.put("companyId", PromotionalPolicy::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<PromotionalPolicy, Long>) PromotionalPolicy::setCompanyId);
         attributeGetterFunctions.put("promotionalPolicyIndex", PromotionalPolicy::getPromotionalPolicyIndex);
         attributeSetterBiConsumers.put("promotionalPolicyIndex", (BiConsumer<PromotionalPolicy, Long>) PromotionalPolicy::setPromotionalPolicyIndex);
         attributeGetterFunctions.put("name", PromotionalPolicy::getName);
@@ -301,6 +311,36 @@ public class PromotionalPolicyModelImpl extends BaseModelImpl<PromotionalPolicy>
         attributeSetterBiConsumers.put("promotionalGlCode", (BiConsumer<PromotionalPolicy, Integer>) PromotionalPolicy::setPromotionalGlCode);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -482,7 +522,7 @@ public class PromotionalPolicyModelImpl extends BaseModelImpl<PromotionalPolicy>
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, PromotionalPolicy.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), PromotionalPolicy.class.getName(), getPrimaryKey());
     }
 
 
@@ -510,6 +550,7 @@ public class PromotionalPolicyModelImpl extends BaseModelImpl<PromotionalPolicy>
     public Object clone()
     {
         PromotionalPolicyImpl promotionalPolicyImpl = new PromotionalPolicyImpl();
+        promotionalPolicyImpl.setCompanyId(getCompanyId());
         promotionalPolicyImpl.setPromotionalPolicyIndex(getPromotionalPolicyIndex());
         promotionalPolicyImpl.setName(getName());
         promotionalPolicyImpl.setPromotionalRule(getPromotionalRule());
@@ -606,6 +647,7 @@ public class PromotionalPolicyModelImpl extends BaseModelImpl<PromotionalPolicy>
     public CacheModel<PromotionalPolicy> toCacheModel()
     {
         PromotionalPolicyCacheModel promotionalPolicyCacheModel = new PromotionalPolicyCacheModel();
+        promotionalPolicyCacheModel.companyId = getCompanyId();
         promotionalPolicyCacheModel.promotionalPolicyIndex = getPromotionalPolicyIndex();
         promotionalPolicyCacheModel.name = getName();
         String name = promotionalPolicyCacheModel.name;
@@ -684,6 +726,7 @@ public class PromotionalPolicyModelImpl extends BaseModelImpl<PromotionalPolicy>
         private static final Function<InvocationHandler, PromotionalPolicy> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _promotionalPolicyIndex;
     private String _name;
     private String _promotionalRule;
@@ -722,6 +765,7 @@ public class PromotionalPolicyModelImpl extends BaseModelImpl<PromotionalPolicy>
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("PromotionalPolicyIndex", _promotionalPolicyIndex);
         _columnOriginalValues.put("Name", _name);
         _columnOriginalValues.put("PromotionalRule", _promotionalRule);
@@ -756,13 +800,14 @@ public class PromotionalPolicyModelImpl extends BaseModelImpl<PromotionalPolicy>
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("PromotionalPolicyIndex", 1L);
-        columnBitmasks.put("Name", 2L);
-        columnBitmasks.put("PromotionalRule", 4L);
-        columnBitmasks.put("Action", 8L);
-        columnBitmasks.put("ActionData", 16L);
-        columnBitmasks.put("Description", 32L);
-        columnBitmasks.put("PromotionalGLCode", 64L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("PromotionalPolicyIndex", 2L);
+        columnBitmasks.put("Name", 4L);
+        columnBitmasks.put("PromotionalRule", 8L);
+        columnBitmasks.put("Action", 16L);
+        columnBitmasks.put("ActionData", 32L);
+        columnBitmasks.put("Description", 64L);
+        columnBitmasks.put("PromotionalGLCode", 128L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

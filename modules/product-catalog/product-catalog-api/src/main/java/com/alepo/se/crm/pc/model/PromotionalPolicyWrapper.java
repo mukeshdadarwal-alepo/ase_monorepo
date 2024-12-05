@@ -40,6 +40,7 @@ public class PromotionalPolicyWrapper extends BaseModelWrapper<PromotionalPolicy
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("promotionalPolicyIndex", getPromotionalPolicyIndex());
         attributes.put("name", getName());
         attributes.put("promotionalRule", getPromotionalRule());
@@ -54,6 +55,11 @@ public class PromotionalPolicyWrapper extends BaseModelWrapper<PromotionalPolicy
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long promotionalPolicyIndex = (Long) attributes.get("promotionalPolicyIndex");
         if (promotionalPolicyIndex != null)
         {
@@ -113,6 +119,18 @@ public class PromotionalPolicyWrapper extends BaseModelWrapper<PromotionalPolicy
     public int getActionData()
     {
         return model.getActionData();
+    }
+
+
+    /**
+     * Returns the company ID of this promotional policy.
+     *
+     * @return the company ID of this promotional policy
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -216,6 +234,18 @@ public class PromotionalPolicyWrapper extends BaseModelWrapper<PromotionalPolicy
     public void setActionData(int actionData)
     {
         model.setActionData(actionData);
+    }
+
+
+    /**
+     * Sets the company ID of this promotional policy.
+     *
+     * @param companyId the company ID of this promotional policy
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

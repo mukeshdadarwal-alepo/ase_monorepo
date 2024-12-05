@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -71,13 +72,14 @@ public class RolloverPoliciesModelImpl extends BaseModelImpl<RolloverPolicies> i
      * instead.
      */
     public static final String TABLE_NAME = "rolloverpolicies";
-    public static final Object[][] TABLE_COLUMNS = {{"rolloverpolicyindex", Types.BIGINT}, {"rolloverpolicyname", Types.VARCHAR},
-            {"description", Types.VARCHAR}, {"bankcategory", Types.BIGINT}, {"rolloveramounttype", Types.INTEGER}, {"rolloveramount", Types.BIGINT},
-            {"carryforwardrolloveramountinto", Types.INTEGER}, {"rolloverbank", Types.BIGINT}, {"maxbanklimit", Types.BIGINT},
-            {"validfor", Types.BIGINT}, {"carryforwardacrosscycles", Types.BOOLEAN}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"rolloverpolicyindex", Types.BIGINT},
+            {"rolloverpolicyname", Types.VARCHAR}, {"description", Types.VARCHAR}, {"bankcategory", Types.BIGINT},
+            {"rolloveramounttype", Types.INTEGER}, {"rolloveramount", Types.BIGINT}, {"carryforwardrolloveramountinto", Types.INTEGER},
+            {"rolloverbank", Types.BIGINT}, {"maxbanklimit", Types.BIGINT}, {"validfor", Types.BIGINT}, {"carryforwardacrosscycles", Types.BOOLEAN}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("rolloverpolicyindex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("rolloverpolicyname", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("description", Types.VARCHAR);
@@ -90,7 +92,7 @@ public class RolloverPoliciesModelImpl extends BaseModelImpl<RolloverPolicies> i
         TABLE_COLUMNS_MAP.put("validfor", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("carryforwardacrosscycles", Types.BOOLEAN);
     }
-    public static final String TABLE_SQL_CREATE = "create table rolloverpolicies (rolloverpolicyindex LONG not null primary key,rolloverpolicyname VARCHAR(75) null,description VARCHAR(75) null,bankcategory LONG,rolloveramounttype INTEGER,rolloveramount LONG,carryforwardrolloveramountinto INTEGER,rolloverbank LONG,maxbanklimit LONG,validfor LONG,carryforwardacrosscycles BOOLEAN)";
+    public static final String TABLE_SQL_CREATE = "create table rolloverpolicies (companyId LONG,rolloverpolicyindex LONG not null primary key,rolloverpolicyname VARCHAR(75) null,description VARCHAR(75) null,bankcategory LONG,rolloveramounttype INTEGER,rolloveramount LONG,carryforwardrolloveramountinto INTEGER,rolloverbank LONG,maxbanklimit LONG,validfor LONG,carryforwardacrosscycles BOOLEAN)";
     public static final String TABLE_SQL_DROP = "drop table rolloverpolicies";
     public static final String ORDER_BY_JPQL = " ORDER BY rolloverPolicies.rolloverPolicyIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY rolloverpolicies.rolloverpolicyindex ASC";
@@ -101,12 +103,17 @@ public class RolloverPoliciesModelImpl extends BaseModelImpl<RolloverPolicies> i
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long ROLLOVERPOLICYNAME_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long ROLLOVERPOLICYINDEX_COLUMN_BITMASK = 2L;
+    public static final long ROLLOVERPOLICYNAME_COLUMN_BITMASK = 2L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long ROLLOVERPOLICYINDEX_COLUMN_BITMASK = 4L;
 
 
     /**
@@ -142,6 +149,7 @@ public class RolloverPoliciesModelImpl extends BaseModelImpl<RolloverPolicies> i
             return null;
         }
         RolloverPolicies model = new RolloverPoliciesImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setRolloverPolicyIndex(soapModel.getRolloverPolicyIndex());
         model.setRolloverPolicyName(soapModel.getRolloverPolicyName());
         model.setDescription(soapModel.getDescription());
@@ -299,6 +307,8 @@ public class RolloverPoliciesModelImpl extends BaseModelImpl<RolloverPolicies> i
     {
         Map<String, Function<RolloverPolicies, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<RolloverPolicies, Object>>();
         Map<String, BiConsumer<RolloverPolicies, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<RolloverPolicies, ?>>();
+        attributeGetterFunctions.put("companyId", RolloverPolicies::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<RolloverPolicies, Long>) RolloverPolicies::setCompanyId);
         attributeGetterFunctions.put("rolloverPolicyIndex", RolloverPolicies::getRolloverPolicyIndex);
         attributeSetterBiConsumers.put("rolloverPolicyIndex", (BiConsumer<RolloverPolicies, Long>) RolloverPolicies::setRolloverPolicyIndex);
         attributeGetterFunctions.put("rolloverPolicyName", RolloverPolicies::getRolloverPolicyName);
@@ -325,6 +335,36 @@ public class RolloverPoliciesModelImpl extends BaseModelImpl<RolloverPolicies> i
                 (BiConsumer<RolloverPolicies, Boolean>) RolloverPolicies::setCarryForwardAcrossCycles);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -594,7 +634,7 @@ public class RolloverPoliciesModelImpl extends BaseModelImpl<RolloverPolicies> i
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, RolloverPolicies.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), RolloverPolicies.class.getName(), getPrimaryKey());
     }
 
 
@@ -622,6 +662,7 @@ public class RolloverPoliciesModelImpl extends BaseModelImpl<RolloverPolicies> i
     public Object clone()
     {
         RolloverPoliciesImpl rolloverPoliciesImpl = new RolloverPoliciesImpl();
+        rolloverPoliciesImpl.setCompanyId(getCompanyId());
         rolloverPoliciesImpl.setRolloverPolicyIndex(getRolloverPolicyIndex());
         rolloverPoliciesImpl.setRolloverPolicyName(getRolloverPolicyName());
         rolloverPoliciesImpl.setDescription(getDescription());
@@ -722,6 +763,7 @@ public class RolloverPoliciesModelImpl extends BaseModelImpl<RolloverPolicies> i
     public CacheModel<RolloverPolicies> toCacheModel()
     {
         RolloverPoliciesCacheModel rolloverPoliciesCacheModel = new RolloverPoliciesCacheModel();
+        rolloverPoliciesCacheModel.companyId = getCompanyId();
         rolloverPoliciesCacheModel.rolloverPolicyIndex = getRolloverPolicyIndex();
         rolloverPoliciesCacheModel.rolloverPolicyName = getRolloverPolicyName();
         String rolloverPolicyName = rolloverPoliciesCacheModel.rolloverPolicyName;
@@ -799,6 +841,7 @@ public class RolloverPoliciesModelImpl extends BaseModelImpl<RolloverPolicies> i
         private static final Function<InvocationHandler, RolloverPolicies> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _rolloverPolicyIndex;
     private String _rolloverPolicyName;
     private String _description;
@@ -841,6 +884,7 @@ public class RolloverPoliciesModelImpl extends BaseModelImpl<RolloverPolicies> i
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("rolloverpolicyindex", _rolloverPolicyIndex);
         _columnOriginalValues.put("rolloverpolicyname", _rolloverPolicyName);
         _columnOriginalValues.put("description", _description);
@@ -882,17 +926,18 @@ public class RolloverPoliciesModelImpl extends BaseModelImpl<RolloverPolicies> i
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("rolloverpolicyindex", 1L);
-        columnBitmasks.put("rolloverpolicyname", 2L);
-        columnBitmasks.put("description", 4L);
-        columnBitmasks.put("bankcategory", 8L);
-        columnBitmasks.put("rolloveramounttype", 16L);
-        columnBitmasks.put("rolloveramount", 32L);
-        columnBitmasks.put("carryforwardrolloveramountinto", 64L);
-        columnBitmasks.put("rolloverbank", 128L);
-        columnBitmasks.put("maxbanklimit", 256L);
-        columnBitmasks.put("validfor", 512L);
-        columnBitmasks.put("carryforwardacrosscycles", 1024L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("rolloverpolicyindex", 2L);
+        columnBitmasks.put("rolloverpolicyname", 4L);
+        columnBitmasks.put("description", 8L);
+        columnBitmasks.put("bankcategory", 16L);
+        columnBitmasks.put("rolloveramounttype", 32L);
+        columnBitmasks.put("rolloveramount", 64L);
+        columnBitmasks.put("carryforwardrolloveramountinto", 128L);
+        columnBitmasks.put("rolloverbank", 256L);
+        columnBitmasks.put("maxbanklimit", 512L);
+        columnBitmasks.put("validfor", 1024L);
+        columnBitmasks.put("carryforwardacrosscycles", 2048L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

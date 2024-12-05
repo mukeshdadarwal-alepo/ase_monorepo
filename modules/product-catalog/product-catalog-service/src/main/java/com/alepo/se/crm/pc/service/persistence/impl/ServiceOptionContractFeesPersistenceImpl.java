@@ -33,6 +33,7 @@ import com.liferay.portal.kernel.dao.orm.SessionFactory;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 import com.liferay.portal.kernel.service.persistence.impl.BasePersistenceImpl;
 import com.liferay.portal.kernel.util.HashMapDictionary;
@@ -96,21 +97,23 @@ public class ServiceOptionContractFeesPersistenceImpl extends BasePersistenceImp
 
 
     /**
-     * Returns all the service option contract feeses where serviceOptionIndex = &#63;.
+     * Returns all the service option contract feeses where serviceOptionIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @return the matching service option contract feeses
      */
     @Override
-    public List<ServiceOptionContractFees> findByServiceOption(long serviceOptionIndex)
+    public List<ServiceOptionContractFees> findByServiceOption(long serviceOptionIndex, long companyId)
     {
-        return findByServiceOption(serviceOptionIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findByServiceOption(serviceOptionIndex, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
      * Returns a range of all the service option contract feeses where serviceOptionIndex
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -125,21 +128,22 @@ public class ServiceOptionContractFeesPersistenceImpl extends BasePersistenceImp
      * </p>
      *
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param start the lower bound of the range of service option contract feeses
      * @param end the upper bound of the range of service option contract feeses (not
      *            inclusive)
      * @return the range of matching service option contract feeses
      */
     @Override
-    public List<ServiceOptionContractFees> findByServiceOption(long serviceOptionIndex, int start, int end)
+    public List<ServiceOptionContractFees> findByServiceOption(long serviceOptionIndex, long companyId, int start, int end)
     {
-        return findByServiceOption(serviceOptionIndex, start, end, null);
+        return findByServiceOption(serviceOptionIndex, companyId, start, end, null);
     }
 
 
     /**
      * Returns an ordered range of all the service option contract feeses where
-     * serviceOptionIndex = &#63;.
+     * serviceOptionIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -154,6 +158,7 @@ public class ServiceOptionContractFeesPersistenceImpl extends BasePersistenceImp
      * </p>
      *
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param start the lower bound of the range of service option contract feeses
      * @param end the upper bound of the range of service option contract feeses (not
      *            inclusive)
@@ -162,16 +167,16 @@ public class ServiceOptionContractFeesPersistenceImpl extends BasePersistenceImp
      * @return the ordered range of matching service option contract feeses
      */
     @Override
-    public List<ServiceOptionContractFees> findByServiceOption(long serviceOptionIndex, int start, int end,
+    public List<ServiceOptionContractFees> findByServiceOption(long serviceOptionIndex, long companyId, int start, int end,
             OrderByComparator<ServiceOptionContractFees> orderByComparator)
     {
-        return findByServiceOption(serviceOptionIndex, start, end, orderByComparator, true);
+        return findByServiceOption(serviceOptionIndex, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
      * Returns an ordered range of all the service option contract feeses where
-     * serviceOptionIndex = &#63;.
+     * serviceOptionIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -186,6 +191,7 @@ public class ServiceOptionContractFeesPersistenceImpl extends BasePersistenceImp
      * </p>
      *
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param start the lower bound of the range of service option contract feeses
      * @param end the upper bound of the range of service option contract feeses (not
      *            inclusive)
@@ -195,7 +201,7 @@ public class ServiceOptionContractFeesPersistenceImpl extends BasePersistenceImp
      * @return the ordered range of matching service option contract feeses
      */
     @Override
-    public List<ServiceOptionContractFees> findByServiceOption(long serviceOptionIndex, int start, int end,
+    public List<ServiceOptionContractFees> findByServiceOption(long serviceOptionIndex, long companyId, int start, int end,
             OrderByComparator<ServiceOptionContractFees> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
@@ -205,13 +211,13 @@ public class ServiceOptionContractFeesPersistenceImpl extends BasePersistenceImp
             if (useFinderCache)
             {
                 finderPath = _finderPathWithoutPaginationFindByServiceOption;
-                finderArgs = new Object[]{serviceOptionIndex};
+                finderArgs = new Object[]{serviceOptionIndex, companyId};
             }
         }
         else if (useFinderCache)
         {
             finderPath = _finderPathWithPaginationFindByServiceOption;
-            finderArgs = new Object[]{serviceOptionIndex, start, end, orderByComparator};
+            finderArgs = new Object[]{serviceOptionIndex, companyId, start, end, orderByComparator};
         }
         List<ServiceOptionContractFees> list = null;
         if (useFinderCache)
@@ -221,7 +227,8 @@ public class ServiceOptionContractFeesPersistenceImpl extends BasePersistenceImp
             {
                 for (ServiceOptionContractFees serviceOptionContractFees : list)
                 {
-                    if (serviceOptionIndex != serviceOptionContractFees.getServiceOptionIndex())
+                    if ((serviceOptionIndex != serviceOptionContractFees.getServiceOptionIndex())
+                            || (companyId != serviceOptionContractFees.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -234,14 +241,15 @@ public class ServiceOptionContractFeesPersistenceImpl extends BasePersistenceImp
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(3);
+                sb = new StringBundler(4);
             }
             sb.append(_SQL_SELECT_SERVICEOPTIONCONTRACTFEES_WHERE);
             sb.append(_FINDER_COLUMN_SERVICEOPTION_SERVICEOPTIONINDEX_2);
+            sb.append(_FINDER_COLUMN_SERVICEOPTION_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -258,6 +266,7 @@ public class ServiceOptionContractFeesPersistenceImpl extends BasePersistenceImp
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(serviceOptionIndex);
+                queryPos.add(companyId);
                 list = (List<ServiceOptionContractFees>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -280,9 +289,10 @@ public class ServiceOptionContractFeesPersistenceImpl extends BasePersistenceImp
 
     /**
      * Returns the first service option contract fees in the ordered set where
-     * serviceOptionIndex = &#63;.
+     * serviceOptionIndex = &#63; and companyId = &#63;.
      *
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching service option contract fees
@@ -290,18 +300,20 @@ public class ServiceOptionContractFeesPersistenceImpl extends BasePersistenceImp
      *             contract fees could not be found
      */
     @Override
-    public ServiceOptionContractFees findByServiceOption_First(long serviceOptionIndex,
+    public ServiceOptionContractFees findByServiceOption_First(long serviceOptionIndex, long companyId,
             OrderByComparator<ServiceOptionContractFees> orderByComparator) throws NoSuchServiceOptionContractFeesException
     {
-        ServiceOptionContractFees serviceOptionContractFees = fetchByServiceOption_First(serviceOptionIndex, orderByComparator);
+        ServiceOptionContractFees serviceOptionContractFees = fetchByServiceOption_First(serviceOptionIndex, companyId, orderByComparator);
         if (serviceOptionContractFees != null)
         {
             return serviceOptionContractFees;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("serviceOptionIndex=");
         sb.append(serviceOptionIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchServiceOptionContractFeesException(sb.toString());
     }
@@ -309,19 +321,20 @@ public class ServiceOptionContractFeesPersistenceImpl extends BasePersistenceImp
 
     /**
      * Returns the first service option contract fees in the ordered set where
-     * serviceOptionIndex = &#63;.
+     * serviceOptionIndex = &#63; and companyId = &#63;.
      *
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching service option contract fees, or <code>null</code> if a
      *         matching service option contract fees could not be found
      */
     @Override
-    public ServiceOptionContractFees fetchByServiceOption_First(long serviceOptionIndex,
+    public ServiceOptionContractFees fetchByServiceOption_First(long serviceOptionIndex, long companyId,
             OrderByComparator<ServiceOptionContractFees> orderByComparator)
     {
-        List<ServiceOptionContractFees> list = findByServiceOption(serviceOptionIndex, 0, 1, orderByComparator);
+        List<ServiceOptionContractFees> list = findByServiceOption(serviceOptionIndex, companyId, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -332,9 +345,10 @@ public class ServiceOptionContractFeesPersistenceImpl extends BasePersistenceImp
 
     /**
      * Returns the last service option contract fees in the ordered set where
-     * serviceOptionIndex = &#63;.
+     * serviceOptionIndex = &#63; and companyId = &#63;.
      *
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching service option contract fees
@@ -342,18 +356,20 @@ public class ServiceOptionContractFeesPersistenceImpl extends BasePersistenceImp
      *             contract fees could not be found
      */
     @Override
-    public ServiceOptionContractFees findByServiceOption_Last(long serviceOptionIndex, OrderByComparator<ServiceOptionContractFees> orderByComparator)
-            throws NoSuchServiceOptionContractFeesException
+    public ServiceOptionContractFees findByServiceOption_Last(long serviceOptionIndex, long companyId,
+            OrderByComparator<ServiceOptionContractFees> orderByComparator) throws NoSuchServiceOptionContractFeesException
     {
-        ServiceOptionContractFees serviceOptionContractFees = fetchByServiceOption_Last(serviceOptionIndex, orderByComparator);
+        ServiceOptionContractFees serviceOptionContractFees = fetchByServiceOption_Last(serviceOptionIndex, companyId, orderByComparator);
         if (serviceOptionContractFees != null)
         {
             return serviceOptionContractFees;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("serviceOptionIndex=");
         sb.append(serviceOptionIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchServiceOptionContractFeesException(sb.toString());
     }
@@ -361,24 +377,25 @@ public class ServiceOptionContractFeesPersistenceImpl extends BasePersistenceImp
 
     /**
      * Returns the last service option contract fees in the ordered set where
-     * serviceOptionIndex = &#63;.
+     * serviceOptionIndex = &#63; and companyId = &#63;.
      *
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching service option contract fees, or <code>null</code> if a
      *         matching service option contract fees could not be found
      */
     @Override
-    public ServiceOptionContractFees fetchByServiceOption_Last(long serviceOptionIndex,
+    public ServiceOptionContractFees fetchByServiceOption_Last(long serviceOptionIndex, long companyId,
             OrderByComparator<ServiceOptionContractFees> orderByComparator)
     {
-        int count = countByServiceOption(serviceOptionIndex);
+        int count = countByServiceOption(serviceOptionIndex, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<ServiceOptionContractFees> list = findByServiceOption(serviceOptionIndex, count - 1, count, orderByComparator);
+        List<ServiceOptionContractFees> list = findByServiceOption(serviceOptionIndex, companyId, count - 1, count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -389,11 +406,13 @@ public class ServiceOptionContractFeesPersistenceImpl extends BasePersistenceImp
 
     /**
      * Returns the service option contract feeses before and after the current service
-     * option contract fees in the ordered set where serviceOptionIndex = &#63;.
+     * option contract fees in the ordered set where serviceOptionIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param serviceOptionContractFeeIndex the primary key of the current service option
      *            contract fees
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next service option contract fees
@@ -401,7 +420,7 @@ public class ServiceOptionContractFeesPersistenceImpl extends BasePersistenceImp
      *             with the primary key could not be found
      */
     @Override
-    public ServiceOptionContractFees[] findByServiceOption_PrevAndNext(long serviceOptionContractFeeIndex, long serviceOptionIndex,
+    public ServiceOptionContractFees[] findByServiceOption_PrevAndNext(long serviceOptionContractFeeIndex, long serviceOptionIndex, long companyId,
             OrderByComparator<ServiceOptionContractFees> orderByComparator) throws NoSuchServiceOptionContractFeesException
     {
         ServiceOptionContractFees serviceOptionContractFees = findByPrimaryKey(serviceOptionContractFeeIndex);
@@ -410,9 +429,9 @@ public class ServiceOptionContractFeesPersistenceImpl extends BasePersistenceImp
         {
             session = openSession();
             ServiceOptionContractFees[] array = new ServiceOptionContractFeesImpl[3];
-            array[0] = getByServiceOption_PrevAndNext(session, serviceOptionContractFees, serviceOptionIndex, orderByComparator, true);
+            array[0] = getByServiceOption_PrevAndNext(session, serviceOptionContractFees, serviceOptionIndex, companyId, orderByComparator, true);
             array[1] = serviceOptionContractFees;
-            array[2] = getByServiceOption_PrevAndNext(session, serviceOptionContractFees, serviceOptionIndex, orderByComparator, false);
+            array[2] = getByServiceOption_PrevAndNext(session, serviceOptionContractFees, serviceOptionIndex, companyId, orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -427,20 +446,21 @@ public class ServiceOptionContractFeesPersistenceImpl extends BasePersistenceImp
 
 
     protected ServiceOptionContractFees getByServiceOption_PrevAndNext(Session session, ServiceOptionContractFees serviceOptionContractFees,
-            long serviceOptionIndex, OrderByComparator<ServiceOptionContractFees> orderByComparator, boolean previous)
+            long serviceOptionIndex, long companyId, OrderByComparator<ServiceOptionContractFees> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(3);
+            sb = new StringBundler(4);
         }
         sb.append(_SQL_SELECT_SERVICEOPTIONCONTRACTFEES_WHERE);
         sb.append(_FINDER_COLUMN_SERVICEOPTION_SERVICEOPTIONINDEX_2);
+        sb.append(_FINDER_COLUMN_SERVICEOPTION_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -515,6 +535,7 @@ public class ServiceOptionContractFeesPersistenceImpl extends BasePersistenceImp
         query.setMaxResults(2);
         QueryPos queryPos = QueryPos.getInstance(query);
         queryPos.add(serviceOptionIndex);
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(serviceOptionContractFees))
@@ -535,16 +556,17 @@ public class ServiceOptionContractFeesPersistenceImpl extends BasePersistenceImp
 
 
     /**
-     * Removes all the service option contract feeses where serviceOptionIndex = &#63;
-     * from the database.
+     * Removes all the service option contract feeses where serviceOptionIndex = &#63; and
+     * companyId = &#63; from the database.
      *
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      */
     @Override
-    public void removeByServiceOption(long serviceOptionIndex)
+    public void removeByServiceOption(long serviceOptionIndex, long companyId)
     {
-        for (ServiceOptionContractFees serviceOptionContractFees : findByServiceOption(serviceOptionIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS,
-                null))
+        for (ServiceOptionContractFees serviceOptionContractFees : findByServiceOption(serviceOptionIndex, companyId, QueryUtil.ALL_POS,
+                QueryUtil.ALL_POS, null))
         {
             remove(serviceOptionContractFees);
         }
@@ -553,22 +575,24 @@ public class ServiceOptionContractFeesPersistenceImpl extends BasePersistenceImp
 
     /**
      * Returns the number of service option contract feeses where serviceOptionIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param serviceOptionIndex the service option index
+     * @param companyId the company ID
      * @return the number of matching service option contract feeses
      */
     @Override
-    public int countByServiceOption(long serviceOptionIndex)
+    public int countByServiceOption(long serviceOptionIndex, long companyId)
     {
         FinderPath finderPath = _finderPathCountByServiceOption;
-        Object[] finderArgs = new Object[]{serviceOptionIndex};
+        Object[] finderArgs = new Object[]{serviceOptionIndex, companyId};
         Long count = (Long) finderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(2);
+            StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_SERVICEOPTIONCONTRACTFEES_WHERE);
             sb.append(_FINDER_COLUMN_SERVICEOPTION_SERVICEOPTIONINDEX_2);
+            sb.append(_FINDER_COLUMN_SERVICEOPTION_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -577,6 +601,7 @@ public class ServiceOptionContractFeesPersistenceImpl extends BasePersistenceImp
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(serviceOptionIndex);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 finderCache.putResult(finderPath, finderArgs, count);
             }
@@ -592,7 +617,8 @@ public class ServiceOptionContractFeesPersistenceImpl extends BasePersistenceImp
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_SERVICEOPTION_SERVICEOPTIONINDEX_2 = "serviceOptionContractFees.serviceOptionIndex = ?";
+    private static final String _FINDER_COLUMN_SERVICEOPTION_SERVICEOPTIONINDEX_2 = "serviceOptionContractFees.serviceOptionIndex = ? AND ";
+    private static final String _FINDER_COLUMN_SERVICEOPTION_COMPANYID_2 = "serviceOptionContractFees.companyId = ?";
     private FinderPath _finderPathWithPaginationFindByContractSpecificFee;
     private FinderPath _finderPathWithoutPaginationFindByContractSpecificFee;
     private FinderPath _finderPathCountByContractSpecificFee;
@@ -600,23 +626,24 @@ public class ServiceOptionContractFeesPersistenceImpl extends BasePersistenceImp
 
     /**
      * Returns all the service option contract feeses where serviceOptionIndex = &#63; and
-     * feeTypeIndex = &#63; and contractIndex = &#63;.
+     * feeTypeIndex = &#63; and contractIndex = &#63; and companyId = &#63;.
      *
      * @param serviceOptionIndex the service option index
      * @param feeTypeIndex the fee type index
      * @param contractIndex the contract index
+     * @param companyId the company ID
      * @return the matching service option contract feeses
      */
     @Override
-    public List<ServiceOptionContractFees> findByContractSpecificFee(long serviceOptionIndex, long feeTypeIndex, long contractIndex)
+    public List<ServiceOptionContractFees> findByContractSpecificFee(long serviceOptionIndex, long feeTypeIndex, long contractIndex, long companyId)
     {
-        return findByContractSpecificFee(serviceOptionIndex, feeTypeIndex, contractIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findByContractSpecificFee(serviceOptionIndex, feeTypeIndex, contractIndex, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
      * Returns a range of all the service option contract feeses where serviceOptionIndex
-     * = &#63; and feeTypeIndex = &#63; and contractIndex = &#63;.
+     * = &#63; and feeTypeIndex = &#63; and contractIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -633,22 +660,24 @@ public class ServiceOptionContractFeesPersistenceImpl extends BasePersistenceImp
      * @param serviceOptionIndex the service option index
      * @param feeTypeIndex the fee type index
      * @param contractIndex the contract index
+     * @param companyId the company ID
      * @param start the lower bound of the range of service option contract feeses
      * @param end the upper bound of the range of service option contract feeses (not
      *            inclusive)
      * @return the range of matching service option contract feeses
      */
     @Override
-    public List<ServiceOptionContractFees> findByContractSpecificFee(long serviceOptionIndex, long feeTypeIndex, long contractIndex, int start,
-            int end)
+    public List<ServiceOptionContractFees> findByContractSpecificFee(long serviceOptionIndex, long feeTypeIndex, long contractIndex, long companyId,
+            int start, int end)
     {
-        return findByContractSpecificFee(serviceOptionIndex, feeTypeIndex, contractIndex, start, end, null);
+        return findByContractSpecificFee(serviceOptionIndex, feeTypeIndex, contractIndex, companyId, start, end, null);
     }
 
 
     /**
      * Returns an ordered range of all the service option contract feeses where
-     * serviceOptionIndex = &#63; and feeTypeIndex = &#63; and contractIndex = &#63;.
+     * serviceOptionIndex = &#63; and feeTypeIndex = &#63; and contractIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -665,6 +694,7 @@ public class ServiceOptionContractFeesPersistenceImpl extends BasePersistenceImp
      * @param serviceOptionIndex the service option index
      * @param feeTypeIndex the fee type index
      * @param contractIndex the contract index
+     * @param companyId the company ID
      * @param start the lower bound of the range of service option contract feeses
      * @param end the upper bound of the range of service option contract feeses (not
      *            inclusive)
@@ -673,16 +703,17 @@ public class ServiceOptionContractFeesPersistenceImpl extends BasePersistenceImp
      * @return the ordered range of matching service option contract feeses
      */
     @Override
-    public List<ServiceOptionContractFees> findByContractSpecificFee(long serviceOptionIndex, long feeTypeIndex, long contractIndex, int start,
-            int end, OrderByComparator<ServiceOptionContractFees> orderByComparator)
+    public List<ServiceOptionContractFees> findByContractSpecificFee(long serviceOptionIndex, long feeTypeIndex, long contractIndex, long companyId,
+            int start, int end, OrderByComparator<ServiceOptionContractFees> orderByComparator)
     {
-        return findByContractSpecificFee(serviceOptionIndex, feeTypeIndex, contractIndex, start, end, orderByComparator, true);
+        return findByContractSpecificFee(serviceOptionIndex, feeTypeIndex, contractIndex, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
      * Returns an ordered range of all the service option contract feeses where
-     * serviceOptionIndex = &#63; and feeTypeIndex = &#63; and contractIndex = &#63;.
+     * serviceOptionIndex = &#63; and feeTypeIndex = &#63; and contractIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -699,6 +730,7 @@ public class ServiceOptionContractFeesPersistenceImpl extends BasePersistenceImp
      * @param serviceOptionIndex the service option index
      * @param feeTypeIndex the fee type index
      * @param contractIndex the contract index
+     * @param companyId the company ID
      * @param start the lower bound of the range of service option contract feeses
      * @param end the upper bound of the range of service option contract feeses (not
      *            inclusive)
@@ -708,8 +740,8 @@ public class ServiceOptionContractFeesPersistenceImpl extends BasePersistenceImp
      * @return the ordered range of matching service option contract feeses
      */
     @Override
-    public List<ServiceOptionContractFees> findByContractSpecificFee(long serviceOptionIndex, long feeTypeIndex, long contractIndex, int start,
-            int end, OrderByComparator<ServiceOptionContractFees> orderByComparator, boolean useFinderCache)
+    public List<ServiceOptionContractFees> findByContractSpecificFee(long serviceOptionIndex, long feeTypeIndex, long contractIndex, long companyId,
+            int start, int end, OrderByComparator<ServiceOptionContractFees> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
         Object[] finderArgs = null;
@@ -718,13 +750,13 @@ public class ServiceOptionContractFeesPersistenceImpl extends BasePersistenceImp
             if (useFinderCache)
             {
                 finderPath = _finderPathWithoutPaginationFindByContractSpecificFee;
-                finderArgs = new Object[]{serviceOptionIndex, feeTypeIndex, contractIndex};
+                finderArgs = new Object[]{serviceOptionIndex, feeTypeIndex, contractIndex, companyId};
             }
         }
         else if (useFinderCache)
         {
             finderPath = _finderPathWithPaginationFindByContractSpecificFee;
-            finderArgs = new Object[]{serviceOptionIndex, feeTypeIndex, contractIndex, start, end, orderByComparator};
+            finderArgs = new Object[]{serviceOptionIndex, feeTypeIndex, contractIndex, companyId, start, end, orderByComparator};
         }
         List<ServiceOptionContractFees> list = null;
         if (useFinderCache)
@@ -736,7 +768,8 @@ public class ServiceOptionContractFeesPersistenceImpl extends BasePersistenceImp
                 {
                     if ((serviceOptionIndex != serviceOptionContractFees.getServiceOptionIndex())
                             || (feeTypeIndex != serviceOptionContractFees.getFeeTypeIndex())
-                            || (contractIndex != serviceOptionContractFees.getContractIndex()))
+                            || (contractIndex != serviceOptionContractFees.getContractIndex())
+                            || (companyId != serviceOptionContractFees.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -749,16 +782,17 @@ public class ServiceOptionContractFeesPersistenceImpl extends BasePersistenceImp
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(5 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(6 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(5);
+                sb = new StringBundler(6);
             }
             sb.append(_SQL_SELECT_SERVICEOPTIONCONTRACTFEES_WHERE);
             sb.append(_FINDER_COLUMN_CONTRACTSPECIFICFEE_SERVICEOPTIONINDEX_2);
             sb.append(_FINDER_COLUMN_CONTRACTSPECIFICFEE_FEETYPEINDEX_2);
             sb.append(_FINDER_COLUMN_CONTRACTSPECIFICFEE_CONTRACTINDEX_2);
+            sb.append(_FINDER_COLUMN_CONTRACTSPECIFICFEE_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -777,6 +811,7 @@ public class ServiceOptionContractFeesPersistenceImpl extends BasePersistenceImp
                 queryPos.add(serviceOptionIndex);
                 queryPos.add(feeTypeIndex);
                 queryPos.add(contractIndex);
+                queryPos.add(companyId);
                 list = (List<ServiceOptionContractFees>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -799,11 +834,13 @@ public class ServiceOptionContractFeesPersistenceImpl extends BasePersistenceImp
 
     /**
      * Returns the first service option contract fees in the ordered set where
-     * serviceOptionIndex = &#63; and feeTypeIndex = &#63; and contractIndex = &#63;.
+     * serviceOptionIndex = &#63; and feeTypeIndex = &#63; and contractIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param serviceOptionIndex the service option index
      * @param feeTypeIndex the fee type index
      * @param contractIndex the contract index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching service option contract fees
@@ -811,16 +848,16 @@ public class ServiceOptionContractFeesPersistenceImpl extends BasePersistenceImp
      *             contract fees could not be found
      */
     @Override
-    public ServiceOptionContractFees findByContractSpecificFee_First(long serviceOptionIndex, long feeTypeIndex, long contractIndex,
+    public ServiceOptionContractFees findByContractSpecificFee_First(long serviceOptionIndex, long feeTypeIndex, long contractIndex, long companyId,
             OrderByComparator<ServiceOptionContractFees> orderByComparator) throws NoSuchServiceOptionContractFeesException
     {
         ServiceOptionContractFees serviceOptionContractFees = fetchByContractSpecificFee_First(serviceOptionIndex, feeTypeIndex, contractIndex,
-                orderByComparator);
+                companyId, orderByComparator);
         if (serviceOptionContractFees != null)
         {
             return serviceOptionContractFees;
         }
-        StringBundler sb = new StringBundler(8);
+        StringBundler sb = new StringBundler(10);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("serviceOptionIndex=");
         sb.append(serviceOptionIndex);
@@ -828,6 +865,8 @@ public class ServiceOptionContractFeesPersistenceImpl extends BasePersistenceImp
         sb.append(feeTypeIndex);
         sb.append(", contractIndex=");
         sb.append(contractIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchServiceOptionContractFeesException(sb.toString());
     }
@@ -835,21 +874,24 @@ public class ServiceOptionContractFeesPersistenceImpl extends BasePersistenceImp
 
     /**
      * Returns the first service option contract fees in the ordered set where
-     * serviceOptionIndex = &#63; and feeTypeIndex = &#63; and contractIndex = &#63;.
+     * serviceOptionIndex = &#63; and feeTypeIndex = &#63; and contractIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param serviceOptionIndex the service option index
      * @param feeTypeIndex the fee type index
      * @param contractIndex the contract index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching service option contract fees, or <code>null</code> if a
      *         matching service option contract fees could not be found
      */
     @Override
-    public ServiceOptionContractFees fetchByContractSpecificFee_First(long serviceOptionIndex, long feeTypeIndex, long contractIndex,
+    public ServiceOptionContractFees fetchByContractSpecificFee_First(long serviceOptionIndex, long feeTypeIndex, long contractIndex, long companyId,
             OrderByComparator<ServiceOptionContractFees> orderByComparator)
     {
-        List<ServiceOptionContractFees> list = findByContractSpecificFee(serviceOptionIndex, feeTypeIndex, contractIndex, 0, 1, orderByComparator);
+        List<ServiceOptionContractFees> list = findByContractSpecificFee(serviceOptionIndex, feeTypeIndex, contractIndex, companyId, 0, 1,
+                orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -860,11 +902,13 @@ public class ServiceOptionContractFeesPersistenceImpl extends BasePersistenceImp
 
     /**
      * Returns the last service option contract fees in the ordered set where
-     * serviceOptionIndex = &#63; and feeTypeIndex = &#63; and contractIndex = &#63;.
+     * serviceOptionIndex = &#63; and feeTypeIndex = &#63; and contractIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param serviceOptionIndex the service option index
      * @param feeTypeIndex the fee type index
      * @param contractIndex the contract index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching service option contract fees
@@ -872,16 +916,16 @@ public class ServiceOptionContractFeesPersistenceImpl extends BasePersistenceImp
      *             contract fees could not be found
      */
     @Override
-    public ServiceOptionContractFees findByContractSpecificFee_Last(long serviceOptionIndex, long feeTypeIndex, long contractIndex,
+    public ServiceOptionContractFees findByContractSpecificFee_Last(long serviceOptionIndex, long feeTypeIndex, long contractIndex, long companyId,
             OrderByComparator<ServiceOptionContractFees> orderByComparator) throws NoSuchServiceOptionContractFeesException
     {
         ServiceOptionContractFees serviceOptionContractFees = fetchByContractSpecificFee_Last(serviceOptionIndex, feeTypeIndex, contractIndex,
-                orderByComparator);
+                companyId, orderByComparator);
         if (serviceOptionContractFees != null)
         {
             return serviceOptionContractFees;
         }
-        StringBundler sb = new StringBundler(8);
+        StringBundler sb = new StringBundler(10);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("serviceOptionIndex=");
         sb.append(serviceOptionIndex);
@@ -889,6 +933,8 @@ public class ServiceOptionContractFeesPersistenceImpl extends BasePersistenceImp
         sb.append(feeTypeIndex);
         sb.append(", contractIndex=");
         sb.append(contractIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchServiceOptionContractFeesException(sb.toString());
     }
@@ -896,26 +942,28 @@ public class ServiceOptionContractFeesPersistenceImpl extends BasePersistenceImp
 
     /**
      * Returns the last service option contract fees in the ordered set where
-     * serviceOptionIndex = &#63; and feeTypeIndex = &#63; and contractIndex = &#63;.
+     * serviceOptionIndex = &#63; and feeTypeIndex = &#63; and contractIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param serviceOptionIndex the service option index
      * @param feeTypeIndex the fee type index
      * @param contractIndex the contract index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching service option contract fees, or <code>null</code> if a
      *         matching service option contract fees could not be found
      */
     @Override
-    public ServiceOptionContractFees fetchByContractSpecificFee_Last(long serviceOptionIndex, long feeTypeIndex, long contractIndex,
+    public ServiceOptionContractFees fetchByContractSpecificFee_Last(long serviceOptionIndex, long feeTypeIndex, long contractIndex, long companyId,
             OrderByComparator<ServiceOptionContractFees> orderByComparator)
     {
-        int count = countByContractSpecificFee(serviceOptionIndex, feeTypeIndex, contractIndex);
+        int count = countByContractSpecificFee(serviceOptionIndex, feeTypeIndex, contractIndex, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<ServiceOptionContractFees> list = findByContractSpecificFee(serviceOptionIndex, feeTypeIndex, contractIndex, count - 1, count,
+        List<ServiceOptionContractFees> list = findByContractSpecificFee(serviceOptionIndex, feeTypeIndex, contractIndex, companyId, count - 1, count,
                 orderByComparator);
         if (!list.isEmpty())
         {
@@ -928,13 +976,14 @@ public class ServiceOptionContractFeesPersistenceImpl extends BasePersistenceImp
     /**
      * Returns the service option contract feeses before and after the current service
      * option contract fees in the ordered set where serviceOptionIndex = &#63; and
-     * feeTypeIndex = &#63; and contractIndex = &#63;.
+     * feeTypeIndex = &#63; and contractIndex = &#63; and companyId = &#63;.
      *
      * @param serviceOptionContractFeeIndex the primary key of the current service option
      *            contract fees
      * @param serviceOptionIndex the service option index
      * @param feeTypeIndex the fee type index
      * @param contractIndex the contract index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next service option contract fees
@@ -943,7 +992,7 @@ public class ServiceOptionContractFeesPersistenceImpl extends BasePersistenceImp
      */
     @Override
     public ServiceOptionContractFees[] findByContractSpecificFee_PrevAndNext(long serviceOptionContractFeeIndex, long serviceOptionIndex,
-            long feeTypeIndex, long contractIndex, OrderByComparator<ServiceOptionContractFees> orderByComparator)
+            long feeTypeIndex, long contractIndex, long companyId, OrderByComparator<ServiceOptionContractFees> orderByComparator)
             throws NoSuchServiceOptionContractFeesException
     {
         ServiceOptionContractFees serviceOptionContractFees = findByPrimaryKey(serviceOptionContractFeeIndex);
@@ -953,10 +1002,10 @@ public class ServiceOptionContractFeesPersistenceImpl extends BasePersistenceImp
             session = openSession();
             ServiceOptionContractFees[] array = new ServiceOptionContractFeesImpl[3];
             array[0] = getByContractSpecificFee_PrevAndNext(session, serviceOptionContractFees, serviceOptionIndex, feeTypeIndex, contractIndex,
-                    orderByComparator, true);
+                    companyId, orderByComparator, true);
             array[1] = serviceOptionContractFees;
             array[2] = getByContractSpecificFee_PrevAndNext(session, serviceOptionContractFees, serviceOptionIndex, feeTypeIndex, contractIndex,
-                    orderByComparator, false);
+                    companyId, orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -971,23 +1020,24 @@ public class ServiceOptionContractFeesPersistenceImpl extends BasePersistenceImp
 
 
     protected ServiceOptionContractFees getByContractSpecificFee_PrevAndNext(Session session, ServiceOptionContractFees serviceOptionContractFees,
-            long serviceOptionIndex, long feeTypeIndex, long contractIndex, OrderByComparator<ServiceOptionContractFees> orderByComparator,
-            boolean previous)
+            long serviceOptionIndex, long feeTypeIndex, long contractIndex, long companyId,
+            OrderByComparator<ServiceOptionContractFees> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    6 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    7 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(5);
+            sb = new StringBundler(6);
         }
         sb.append(_SQL_SELECT_SERVICEOPTIONCONTRACTFEES_WHERE);
         sb.append(_FINDER_COLUMN_CONTRACTSPECIFICFEE_SERVICEOPTIONINDEX_2);
         sb.append(_FINDER_COLUMN_CONTRACTSPECIFICFEE_FEETYPEINDEX_2);
         sb.append(_FINDER_COLUMN_CONTRACTSPECIFICFEE_CONTRACTINDEX_2);
+        sb.append(_FINDER_COLUMN_CONTRACTSPECIFICFEE_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -1064,6 +1114,7 @@ public class ServiceOptionContractFeesPersistenceImpl extends BasePersistenceImp
         queryPos.add(serviceOptionIndex);
         queryPos.add(feeTypeIndex);
         queryPos.add(contractIndex);
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(serviceOptionContractFees))
@@ -1085,17 +1136,19 @@ public class ServiceOptionContractFeesPersistenceImpl extends BasePersistenceImp
 
     /**
      * Removes all the service option contract feeses where serviceOptionIndex = &#63; and
-     * feeTypeIndex = &#63; and contractIndex = &#63; from the database.
+     * feeTypeIndex = &#63; and contractIndex = &#63; and companyId = &#63; from the
+     * database.
      *
      * @param serviceOptionIndex the service option index
      * @param feeTypeIndex the fee type index
      * @param contractIndex the contract index
+     * @param companyId the company ID
      */
     @Override
-    public void removeByContractSpecificFee(long serviceOptionIndex, long feeTypeIndex, long contractIndex)
+    public void removeByContractSpecificFee(long serviceOptionIndex, long feeTypeIndex, long contractIndex, long companyId)
     {
         for (ServiceOptionContractFees serviceOptionContractFees : findByContractSpecificFee(serviceOptionIndex, feeTypeIndex, contractIndex,
-                QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+                companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(serviceOptionContractFees);
         }
@@ -1104,26 +1157,28 @@ public class ServiceOptionContractFeesPersistenceImpl extends BasePersistenceImp
 
     /**
      * Returns the number of service option contract feeses where serviceOptionIndex =
-     * &#63; and feeTypeIndex = &#63; and contractIndex = &#63;.
+     * &#63; and feeTypeIndex = &#63; and contractIndex = &#63; and companyId = &#63;.
      *
      * @param serviceOptionIndex the service option index
      * @param feeTypeIndex the fee type index
      * @param contractIndex the contract index
+     * @param companyId the company ID
      * @return the number of matching service option contract feeses
      */
     @Override
-    public int countByContractSpecificFee(long serviceOptionIndex, long feeTypeIndex, long contractIndex)
+    public int countByContractSpecificFee(long serviceOptionIndex, long feeTypeIndex, long contractIndex, long companyId)
     {
         FinderPath finderPath = _finderPathCountByContractSpecificFee;
-        Object[] finderArgs = new Object[]{serviceOptionIndex, feeTypeIndex, contractIndex};
+        Object[] finderArgs = new Object[]{serviceOptionIndex, feeTypeIndex, contractIndex, companyId};
         Long count = (Long) finderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(4);
+            StringBundler sb = new StringBundler(5);
             sb.append(_SQL_COUNT_SERVICEOPTIONCONTRACTFEES_WHERE);
             sb.append(_FINDER_COLUMN_CONTRACTSPECIFICFEE_SERVICEOPTIONINDEX_2);
             sb.append(_FINDER_COLUMN_CONTRACTSPECIFICFEE_FEETYPEINDEX_2);
             sb.append(_FINDER_COLUMN_CONTRACTSPECIFICFEE_CONTRACTINDEX_2);
+            sb.append(_FINDER_COLUMN_CONTRACTSPECIFICFEE_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -1134,6 +1189,7 @@ public class ServiceOptionContractFeesPersistenceImpl extends BasePersistenceImp
                 queryPos.add(serviceOptionIndex);
                 queryPos.add(feeTypeIndex);
                 queryPos.add(contractIndex);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 finderCache.putResult(finderPath, finderArgs, count);
             }
@@ -1151,7 +1207,506 @@ public class ServiceOptionContractFeesPersistenceImpl extends BasePersistenceImp
 
     private static final String _FINDER_COLUMN_CONTRACTSPECIFICFEE_SERVICEOPTIONINDEX_2 = "serviceOptionContractFees.serviceOptionIndex = ? AND ";
     private static final String _FINDER_COLUMN_CONTRACTSPECIFICFEE_FEETYPEINDEX_2 = "serviceOptionContractFees.feeTypeIndex = ? AND ";
-    private static final String _FINDER_COLUMN_CONTRACTSPECIFICFEE_CONTRACTINDEX_2 = "serviceOptionContractFees.contractIndex = ?";
+    private static final String _FINDER_COLUMN_CONTRACTSPECIFICFEE_CONTRACTINDEX_2 = "serviceOptionContractFees.contractIndex = ? AND ";
+    private static final String _FINDER_COLUMN_CONTRACTSPECIFICFEE_COMPANYID_2 = "serviceOptionContractFees.companyId = ?";
+    private FinderPath _finderPathWithPaginationFindByCompanyId;
+    private FinderPath _finderPathWithoutPaginationFindByCompanyId;
+    private FinderPath _finderPathCountByCompanyId;
+
+
+    /**
+     * Returns all the service option contract feeses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching service option contract feeses
+     */
+    @Override
+    public List<ServiceOptionContractFees> findByCompanyId(long companyId)
+    {
+        return findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+    }
+
+
+    /**
+     * Returns a range of all the service option contract feeses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>ServiceOptionContractFeesModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of service option contract feeses
+     * @param end the upper bound of the range of service option contract feeses (not
+     *            inclusive)
+     * @return the range of matching service option contract feeses
+     */
+    @Override
+    public List<ServiceOptionContractFees> findByCompanyId(long companyId, int start, int end)
+    {
+        return findByCompanyId(companyId, start, end, null);
+    }
+
+
+    /**
+     * Returns an ordered range of all the service option contract feeses where companyId
+     * = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>ServiceOptionContractFeesModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of service option contract feeses
+     * @param end the upper bound of the range of service option contract feeses (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching service option contract feeses
+     */
+    @Override
+    public List<ServiceOptionContractFees> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<ServiceOptionContractFees> orderByComparator)
+    {
+        return findByCompanyId(companyId, start, end, orderByComparator, true);
+    }
+
+
+    /**
+     * Returns an ordered range of all the service option contract feeses where companyId
+     * = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>ServiceOptionContractFeesModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of service option contract feeses
+     * @param end the upper bound of the range of service option contract feeses (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching service option contract feeses
+     */
+    @Override
+    public List<ServiceOptionContractFees> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<ServiceOptionContractFees> orderByComparator, boolean useFinderCache)
+    {
+        FinderPath finderPath = null;
+        Object[] finderArgs = null;
+        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
+        {
+            if (useFinderCache)
+            {
+                finderPath = _finderPathWithoutPaginationFindByCompanyId;
+                finderArgs = new Object[]{companyId};
+            }
+        }
+        else if (useFinderCache)
+        {
+            finderPath = _finderPathWithPaginationFindByCompanyId;
+            finderArgs = new Object[]{companyId, start, end, orderByComparator};
+        }
+        List<ServiceOptionContractFees> list = null;
+        if (useFinderCache)
+        {
+            list = (List<ServiceOptionContractFees>) finderCache.getResult(finderPath, finderArgs);
+            if ((list != null) && !list.isEmpty())
+            {
+                for (ServiceOptionContractFees serviceOptionContractFees : list)
+                {
+                    if (companyId != serviceOptionContractFees.getCompanyId())
+                    {
+                        list = null;
+                        break;
+                    }
+                }
+            }
+        }
+        if (list == null)
+        {
+            StringBundler sb = null;
+            if (orderByComparator != null)
+            {
+                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+            }
+            else
+            {
+                sb = new StringBundler(3);
+            }
+            sb.append(_SQL_SELECT_SERVICEOPTIONCONTRACTFEES_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            if (orderByComparator != null)
+            {
+                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+            }
+            else
+            {
+                sb.append(ServiceOptionContractFeesModelImpl.ORDER_BY_JPQL);
+            }
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                list = (List<ServiceOptionContractFees>) QueryUtil.list(query, getDialect(), start, end);
+                cacheResult(list);
+                if (useFinderCache)
+                {
+                    finderCache.putResult(finderPath, finderArgs, list);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return list;
+    }
+
+
+    /**
+     * Returns the first service option contract fees in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching service option contract fees
+     * @throws NoSuchServiceOptionContractFeesException if a matching service option
+     *             contract fees could not be found
+     */
+    @Override
+    public ServiceOptionContractFees findByCompanyId_First(long companyId, OrderByComparator<ServiceOptionContractFees> orderByComparator)
+            throws NoSuchServiceOptionContractFeesException
+    {
+        ServiceOptionContractFees serviceOptionContractFees = fetchByCompanyId_First(companyId, orderByComparator);
+        if (serviceOptionContractFees != null)
+        {
+            return serviceOptionContractFees;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchServiceOptionContractFeesException(sb.toString());
+    }
+
+
+    /**
+     * Returns the first service option contract fees in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching service option contract fees, or <code>null</code> if a
+     *         matching service option contract fees could not be found
+     */
+    @Override
+    public ServiceOptionContractFees fetchByCompanyId_First(long companyId, OrderByComparator<ServiceOptionContractFees> orderByComparator)
+    {
+        List<ServiceOptionContractFees> list = findByCompanyId(companyId, 0, 1, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the last service option contract fees in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching service option contract fees
+     * @throws NoSuchServiceOptionContractFeesException if a matching service option
+     *             contract fees could not be found
+     */
+    @Override
+    public ServiceOptionContractFees findByCompanyId_Last(long companyId, OrderByComparator<ServiceOptionContractFees> orderByComparator)
+            throws NoSuchServiceOptionContractFeesException
+    {
+        ServiceOptionContractFees serviceOptionContractFees = fetchByCompanyId_Last(companyId, orderByComparator);
+        if (serviceOptionContractFees != null)
+        {
+            return serviceOptionContractFees;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchServiceOptionContractFeesException(sb.toString());
+    }
+
+
+    /**
+     * Returns the last service option contract fees in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching service option contract fees, or <code>null</code> if a
+     *         matching service option contract fees could not be found
+     */
+    @Override
+    public ServiceOptionContractFees fetchByCompanyId_Last(long companyId, OrderByComparator<ServiceOptionContractFees> orderByComparator)
+    {
+        int count = countByCompanyId(companyId);
+        if (count == 0)
+        {
+            return null;
+        }
+        List<ServiceOptionContractFees> list = findByCompanyId(companyId, count - 1, count, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the service option contract feeses before and after the current service
+     * option contract fees in the ordered set where companyId = &#63;.
+     *
+     * @param serviceOptionContractFeeIndex the primary key of the current service option
+     *            contract fees
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next service option contract fees
+     * @throws NoSuchServiceOptionContractFeesException if a service option contract fees
+     *             with the primary key could not be found
+     */
+    @Override
+    public ServiceOptionContractFees[] findByCompanyId_PrevAndNext(long serviceOptionContractFeeIndex, long companyId,
+            OrderByComparator<ServiceOptionContractFees> orderByComparator) throws NoSuchServiceOptionContractFeesException
+    {
+        ServiceOptionContractFees serviceOptionContractFees = findByPrimaryKey(serviceOptionContractFeeIndex);
+        Session session = null;
+        try
+        {
+            session = openSession();
+            ServiceOptionContractFees[] array = new ServiceOptionContractFeesImpl[3];
+            array[0] = getByCompanyId_PrevAndNext(session, serviceOptionContractFees, companyId, orderByComparator, true);
+            array[1] = serviceOptionContractFees;
+            array[2] = getByCompanyId_PrevAndNext(session, serviceOptionContractFees, companyId, orderByComparator, false);
+            return array;
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+    }
+
+
+    protected ServiceOptionContractFees getByCompanyId_PrevAndNext(Session session, ServiceOptionContractFees serviceOptionContractFees,
+            long companyId, OrderByComparator<ServiceOptionContractFees> orderByComparator, boolean previous)
+    {
+        StringBundler sb = null;
+        if (orderByComparator != null)
+        {
+            sb = new StringBundler(
+                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+        }
+        else
+        {
+            sb = new StringBundler(3);
+        }
+        sb.append(_SQL_SELECT_SERVICEOPTIONCONTRACTFEES_WHERE);
+        sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+        if (orderByComparator != null)
+        {
+            String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
+            if (orderByConditionFields.length > 0)
+            {
+                sb.append(WHERE_AND);
+            }
+            for (int i = 0; i < orderByConditionFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByConditionFields[i]);
+                if ((i + 1) < orderByConditionFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN);
+                    }
+                }
+            }
+            sb.append(ORDER_BY_CLAUSE);
+            String[] orderByFields = orderByComparator.getOrderByFields();
+            for (int i = 0; i < orderByFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByFields[i]);
+                if ((i + 1) < orderByFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC);
+                    }
+                }
+            }
+        }
+        else
+        {
+            sb.append(ServiceOptionContractFeesModelImpl.ORDER_BY_JPQL);
+        }
+        String sql = sb.toString();
+        Query query = session.createQuery(sql);
+        query.setFirstResult(0);
+        query.setMaxResults(2);
+        QueryPos queryPos = QueryPos.getInstance(query);
+        queryPos.add(companyId);
+        if (orderByComparator != null)
+        {
+            for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(serviceOptionContractFees))
+            {
+                queryPos.add(orderByConditionValue);
+            }
+        }
+        List<ServiceOptionContractFees> list = query.list();
+        if (list.size() == 2)
+        {
+            return list.get(1);
+        }
+        else
+        {
+            return null;
+        }
+    }
+
+
+    /**
+     * Removes all the service option contract feeses where companyId = &#63; from the
+     * database.
+     *
+     * @param companyId the company ID
+     */
+    @Override
+    public void removeByCompanyId(long companyId)
+    {
+        for (ServiceOptionContractFees serviceOptionContractFees : findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        {
+            remove(serviceOptionContractFees);
+        }
+    }
+
+
+    /**
+     * Returns the number of service option contract feeses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching service option contract feeses
+     */
+    @Override
+    public int countByCompanyId(long companyId)
+    {
+        FinderPath finderPath = _finderPathCountByCompanyId;
+        Object[] finderArgs = new Object[]{companyId};
+        Long count = (Long) finderCache.getResult(finderPath, finderArgs);
+        if (count == null)
+        {
+            StringBundler sb = new StringBundler(2);
+            sb.append(_SQL_COUNT_SERVICEOPTIONCONTRACTFEES_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                count = (Long) query.uniqueResult();
+                finderCache.putResult(finderPath, finderArgs, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+    private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "serviceOptionContractFees.companyId = ?";
 
 
     public ServiceOptionContractFeesPersistenceImpl()
@@ -1266,6 +1821,7 @@ public class ServiceOptionContractFeesPersistenceImpl extends BasePersistenceImp
         ServiceOptionContractFees serviceOptionContractFees = new ServiceOptionContractFeesImpl();
         serviceOptionContractFees.setNew(true);
         serviceOptionContractFees.setPrimaryKey(serviceOptionContractFeeIndex);
+        serviceOptionContractFees.setCompanyId(CompanyThreadLocal.getCompanyId());
         return serviceOptionContractFees;
     }
 
@@ -1719,23 +2275,31 @@ public class ServiceOptionContractFeesPersistenceImpl extends BasePersistenceImp
         _finderPathWithoutPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0], new String[0],
                 true);
         _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
-        _finderPathWithPaginationFindByServiceOption = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByServiceOption",
-                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"ServiceOptionIndex"}, true);
+        _finderPathWithPaginationFindByServiceOption = new FinderPath(
+                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByServiceOption", new String[]{Long.class.getName(), Long.class.getName(),
+                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"ServiceOptionIndex", "companyId"}, true);
         _finderPathWithoutPaginationFindByServiceOption = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByServiceOption",
-                new String[]{Long.class.getName()}, new String[]{"ServiceOptionIndex"}, true);
+                new String[]{Long.class.getName(), Long.class.getName()}, new String[]{"ServiceOptionIndex", "companyId"}, true);
         _finderPathCountByServiceOption = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByServiceOption",
-                new String[]{Long.class.getName()}, new String[]{"ServiceOptionIndex"}, false);
-        _finderPathWithPaginationFindByContractSpecificFee = new FinderPath(
-                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByContractSpecificFee", new String[]{Long.class.getName(), Long.class.getName(),
-                        Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"ServiceOptionIndex", "FeeTypeIndex", "ContractIndex"}, true);
+                new String[]{Long.class.getName(), Long.class.getName()}, new String[]{"ServiceOptionIndex", "companyId"}, false);
+        _finderPathWithPaginationFindByContractSpecificFee = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByContractSpecificFee",
+                new String[]{Long.class.getName(), Long.class.getName(), Long.class.getName(), Long.class.getName(), Integer.class.getName(),
+                        Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"ServiceOptionIndex", "FeeTypeIndex", "ContractIndex", "companyId"}, true);
         _finderPathWithoutPaginationFindByContractSpecificFee = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByContractSpecificFee",
-                new String[]{Long.class.getName(), Long.class.getName(), Long.class.getName()},
-                new String[]{"ServiceOptionIndex", "FeeTypeIndex", "ContractIndex"}, true);
+                new String[]{Long.class.getName(), Long.class.getName(), Long.class.getName(), Long.class.getName()},
+                new String[]{"ServiceOptionIndex", "FeeTypeIndex", "ContractIndex", "companyId"}, true);
         _finderPathCountByContractSpecificFee = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByContractSpecificFee",
-                new String[]{Long.class.getName(), Long.class.getName(), Long.class.getName()},
-                new String[]{"ServiceOptionIndex", "FeeTypeIndex", "ContractIndex"}, false);
+                new String[]{Long.class.getName(), Long.class.getName(), Long.class.getName(), Long.class.getName()},
+                new String[]{"ServiceOptionIndex", "FeeTypeIndex", "ContractIndex", "companyId"}, false);
+        _finderPathWithPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"companyId"}, true);
+        _finderPathWithoutPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, true);
+        _finderPathCountByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, false);
     }
 
 

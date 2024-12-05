@@ -33,6 +33,7 @@ import com.liferay.portal.kernel.dao.orm.SessionFactory;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 import com.liferay.portal.kernel.service.persistence.impl.BasePersistenceImpl;
 import com.liferay.portal.kernel.util.HashMapDictionary;
@@ -92,23 +93,25 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
 
     /**
      * Returns all the parameter mappings where provisioningTargetIndex = &#63; and
-     * serviceParameterIndex = &#63;.
+     * serviceParameterIndex = &#63; and companyId = &#63;.
      *
      * @param provisioningTargetIndex the provisioning target index
      * @param serviceParameterIndex the service parameter index
+     * @param companyId the company ID
      * @return the matching parameter mappings
      */
     @Override
-    public List<ParameterMapping> findByProvisioningTargetAndServiceParameter(long provisioningTargetIndex, long serviceParameterIndex)
+    public List<ParameterMapping> findByProvisioningTargetAndServiceParameter(long provisioningTargetIndex, long serviceParameterIndex,
+            long companyId)
     {
-        return findByProvisioningTargetAndServiceParameter(provisioningTargetIndex, serviceParameterIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS,
-                null);
+        return findByProvisioningTargetAndServiceParameter(provisioningTargetIndex, serviceParameterIndex, companyId, QueryUtil.ALL_POS,
+                QueryUtil.ALL_POS, null);
     }
 
 
     /**
      * Returns a range of all the parameter mappings where provisioningTargetIndex = &#63;
-     * and serviceParameterIndex = &#63;.
+     * and serviceParameterIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -123,21 +126,23 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
      *
      * @param provisioningTargetIndex the provisioning target index
      * @param serviceParameterIndex the service parameter index
+     * @param companyId the company ID
      * @param start the lower bound of the range of parameter mappings
      * @param end the upper bound of the range of parameter mappings (not inclusive)
      * @return the range of matching parameter mappings
      */
     @Override
-    public List<ParameterMapping> findByProvisioningTargetAndServiceParameter(long provisioningTargetIndex, long serviceParameterIndex, int start,
-            int end)
+    public List<ParameterMapping> findByProvisioningTargetAndServiceParameter(long provisioningTargetIndex, long serviceParameterIndex,
+            long companyId, int start, int end)
     {
-        return findByProvisioningTargetAndServiceParameter(provisioningTargetIndex, serviceParameterIndex, start, end, null);
+        return findByProvisioningTargetAndServiceParameter(provisioningTargetIndex, serviceParameterIndex, companyId, start, end, null);
     }
 
 
     /**
      * Returns an ordered range of all the parameter mappings where
-     * provisioningTargetIndex = &#63; and serviceParameterIndex = &#63;.
+     * provisioningTargetIndex = &#63; and serviceParameterIndex = &#63; and companyId =
+     * &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -152,6 +157,7 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
      *
      * @param provisioningTargetIndex the provisioning target index
      * @param serviceParameterIndex the service parameter index
+     * @param companyId the company ID
      * @param start the lower bound of the range of parameter mappings
      * @param end the upper bound of the range of parameter mappings (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -159,16 +165,18 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
      * @return the ordered range of matching parameter mappings
      */
     @Override
-    public List<ParameterMapping> findByProvisioningTargetAndServiceParameter(long provisioningTargetIndex, long serviceParameterIndex, int start,
-            int end, OrderByComparator<ParameterMapping> orderByComparator)
+    public List<ParameterMapping> findByProvisioningTargetAndServiceParameter(long provisioningTargetIndex, long serviceParameterIndex,
+            long companyId, int start, int end, OrderByComparator<ParameterMapping> orderByComparator)
     {
-        return findByProvisioningTargetAndServiceParameter(provisioningTargetIndex, serviceParameterIndex, start, end, orderByComparator, true);
+        return findByProvisioningTargetAndServiceParameter(provisioningTargetIndex, serviceParameterIndex, companyId, start, end, orderByComparator,
+                true);
     }
 
 
     /**
      * Returns an ordered range of all the parameter mappings where
-     * provisioningTargetIndex = &#63; and serviceParameterIndex = &#63;.
+     * provisioningTargetIndex = &#63; and serviceParameterIndex = &#63; and companyId =
+     * &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -183,6 +191,7 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
      *
      * @param provisioningTargetIndex the provisioning target index
      * @param serviceParameterIndex the service parameter index
+     * @param companyId the company ID
      * @param start the lower bound of the range of parameter mappings
      * @param end the upper bound of the range of parameter mappings (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -191,8 +200,8 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
      * @return the ordered range of matching parameter mappings
      */
     @Override
-    public List<ParameterMapping> findByProvisioningTargetAndServiceParameter(long provisioningTargetIndex, long serviceParameterIndex, int start,
-            int end, OrderByComparator<ParameterMapping> orderByComparator, boolean useFinderCache)
+    public List<ParameterMapping> findByProvisioningTargetAndServiceParameter(long provisioningTargetIndex, long serviceParameterIndex,
+            long companyId, int start, int end, OrderByComparator<ParameterMapping> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
         Object[] finderArgs = null;
@@ -201,13 +210,13 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
             if (useFinderCache)
             {
                 finderPath = _finderPathWithoutPaginationFindByProvisioningTargetAndServiceParameter;
-                finderArgs = new Object[]{provisioningTargetIndex, serviceParameterIndex};
+                finderArgs = new Object[]{provisioningTargetIndex, serviceParameterIndex, companyId};
             }
         }
         else if (useFinderCache)
         {
             finderPath = _finderPathWithPaginationFindByProvisioningTargetAndServiceParameter;
-            finderArgs = new Object[]{provisioningTargetIndex, serviceParameterIndex, start, end, orderByComparator};
+            finderArgs = new Object[]{provisioningTargetIndex, serviceParameterIndex, companyId, start, end, orderByComparator};
         }
         List<ParameterMapping> list = null;
         if (useFinderCache)
@@ -218,7 +227,8 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
                 for (ParameterMapping parameterMapping : list)
                 {
                     if ((provisioningTargetIndex != parameterMapping.getProvisioningTargetIndex())
-                            || (serviceParameterIndex != parameterMapping.getServiceParameterIndex()))
+                            || (serviceParameterIndex != parameterMapping.getServiceParameterIndex())
+                            || (companyId != parameterMapping.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -231,15 +241,16 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(5 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(4);
+                sb = new StringBundler(5);
             }
             sb.append(_SQL_SELECT_PARAMETERMAPPING_WHERE);
             sb.append(_FINDER_COLUMN_PROVISIONINGTARGETANDSERVICEPARAMETER_PROVISIONINGTARGETINDEX_2);
             sb.append(_FINDER_COLUMN_PROVISIONINGTARGETANDSERVICEPARAMETER_SERVICEPARAMETERINDEX_2);
+            sb.append(_FINDER_COLUMN_PROVISIONINGTARGETANDSERVICEPARAMETER_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -257,6 +268,7 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(provisioningTargetIndex);
                 queryPos.add(serviceParameterIndex);
+                queryPos.add(companyId);
                 list = (List<ParameterMapping>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -279,10 +291,12 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
 
     /**
      * Returns the first parameter mapping in the ordered set where
-     * provisioningTargetIndex = &#63; and serviceParameterIndex = &#63;.
+     * provisioningTargetIndex = &#63; and serviceParameterIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param provisioningTargetIndex the provisioning target index
      * @param serviceParameterIndex the service parameter index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching parameter mapping
@@ -291,20 +305,22 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
      */
     @Override
     public ParameterMapping findByProvisioningTargetAndServiceParameter_First(long provisioningTargetIndex, long serviceParameterIndex,
-            OrderByComparator<ParameterMapping> orderByComparator) throws NoSuchParameterMappingException
+            long companyId, OrderByComparator<ParameterMapping> orderByComparator) throws NoSuchParameterMappingException
     {
         ParameterMapping parameterMapping = fetchByProvisioningTargetAndServiceParameter_First(provisioningTargetIndex, serviceParameterIndex,
-                orderByComparator);
+                companyId, orderByComparator);
         if (parameterMapping != null)
         {
             return parameterMapping;
         }
-        StringBundler sb = new StringBundler(6);
+        StringBundler sb = new StringBundler(8);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("provisioningTargetIndex=");
         sb.append(provisioningTargetIndex);
         sb.append(", serviceParameterIndex=");
         sb.append(serviceParameterIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchParameterMappingException(sb.toString());
     }
@@ -312,10 +328,12 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
 
     /**
      * Returns the first parameter mapping in the ordered set where
-     * provisioningTargetIndex = &#63; and serviceParameterIndex = &#63;.
+     * provisioningTargetIndex = &#63; and serviceParameterIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param provisioningTargetIndex the provisioning target index
      * @param serviceParameterIndex the service parameter index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching parameter mapping, or <code>null</code> if a matching
@@ -323,9 +341,9 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
      */
     @Override
     public ParameterMapping fetchByProvisioningTargetAndServiceParameter_First(long provisioningTargetIndex, long serviceParameterIndex,
-            OrderByComparator<ParameterMapping> orderByComparator)
+            long companyId, OrderByComparator<ParameterMapping> orderByComparator)
     {
-        List<ParameterMapping> list = findByProvisioningTargetAndServiceParameter(provisioningTargetIndex, serviceParameterIndex, 0, 1,
+        List<ParameterMapping> list = findByProvisioningTargetAndServiceParameter(provisioningTargetIndex, serviceParameterIndex, companyId, 0, 1,
                 orderByComparator);
         if (!list.isEmpty())
         {
@@ -337,10 +355,11 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
 
     /**
      * Returns the last parameter mapping in the ordered set where provisioningTargetIndex
-     * = &#63; and serviceParameterIndex = &#63;.
+     * = &#63; and serviceParameterIndex = &#63; and companyId = &#63;.
      *
      * @param provisioningTargetIndex the provisioning target index
      * @param serviceParameterIndex the service parameter index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching parameter mapping
@@ -348,21 +367,23 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
      *             be found
      */
     @Override
-    public ParameterMapping findByProvisioningTargetAndServiceParameter_Last(long provisioningTargetIndex, long serviceParameterIndex,
+    public ParameterMapping findByProvisioningTargetAndServiceParameter_Last(long provisioningTargetIndex, long serviceParameterIndex, long companyId,
             OrderByComparator<ParameterMapping> orderByComparator) throws NoSuchParameterMappingException
     {
         ParameterMapping parameterMapping = fetchByProvisioningTargetAndServiceParameter_Last(provisioningTargetIndex, serviceParameterIndex,
-                orderByComparator);
+                companyId, orderByComparator);
         if (parameterMapping != null)
         {
             return parameterMapping;
         }
-        StringBundler sb = new StringBundler(6);
+        StringBundler sb = new StringBundler(8);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("provisioningTargetIndex=");
         sb.append(provisioningTargetIndex);
         sb.append(", serviceParameterIndex=");
         sb.append(serviceParameterIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchParameterMappingException(sb.toString());
     }
@@ -370,10 +391,11 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
 
     /**
      * Returns the last parameter mapping in the ordered set where provisioningTargetIndex
-     * = &#63; and serviceParameterIndex = &#63;.
+     * = &#63; and serviceParameterIndex = &#63; and companyId = &#63;.
      *
      * @param provisioningTargetIndex the provisioning target index
      * @param serviceParameterIndex the service parameter index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching parameter mapping, or <code>null</code> if a matching
@@ -381,15 +403,15 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
      */
     @Override
     public ParameterMapping fetchByProvisioningTargetAndServiceParameter_Last(long provisioningTargetIndex, long serviceParameterIndex,
-            OrderByComparator<ParameterMapping> orderByComparator)
+            long companyId, OrderByComparator<ParameterMapping> orderByComparator)
     {
-        int count = countByProvisioningTargetAndServiceParameter(provisioningTargetIndex, serviceParameterIndex);
+        int count = countByProvisioningTargetAndServiceParameter(provisioningTargetIndex, serviceParameterIndex, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<ParameterMapping> list = findByProvisioningTargetAndServiceParameter(provisioningTargetIndex, serviceParameterIndex, count - 1, count,
-                orderByComparator);
+        List<ParameterMapping> list = findByProvisioningTargetAndServiceParameter(provisioningTargetIndex, serviceParameterIndex, companyId,
+                count - 1, count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -401,11 +423,12 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
     /**
      * Returns the parameter mappings before and after the current parameter mapping in
      * the ordered set where provisioningTargetIndex = &#63; and serviceParameterIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param parameterMappingIndex the primary key of the current parameter mapping
      * @param provisioningTargetIndex the provisioning target index
      * @param serviceParameterIndex the service parameter index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next parameter mapping
@@ -414,7 +437,7 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
      */
     @Override
     public ParameterMapping[] findByProvisioningTargetAndServiceParameter_PrevAndNext(long parameterMappingIndex, long provisioningTargetIndex,
-            long serviceParameterIndex, OrderByComparator<ParameterMapping> orderByComparator) throws NoSuchParameterMappingException
+            long serviceParameterIndex, long companyId, OrderByComparator<ParameterMapping> orderByComparator) throws NoSuchParameterMappingException
     {
         ParameterMapping parameterMapping = findByPrimaryKey(parameterMappingIndex);
         Session session = null;
@@ -423,10 +446,10 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
             session = openSession();
             ParameterMapping[] array = new ParameterMappingImpl[3];
             array[0] = getByProvisioningTargetAndServiceParameter_PrevAndNext(session, parameterMapping, provisioningTargetIndex,
-                    serviceParameterIndex, orderByComparator, true);
+                    serviceParameterIndex, companyId, orderByComparator, true);
             array[1] = parameterMapping;
             array[2] = getByProvisioningTargetAndServiceParameter_PrevAndNext(session, parameterMapping, provisioningTargetIndex,
-                    serviceParameterIndex, orderByComparator, false);
+                    serviceParameterIndex, companyId, orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -441,21 +464,23 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
 
 
     protected ParameterMapping getByProvisioningTargetAndServiceParameter_PrevAndNext(Session session, ParameterMapping parameterMapping,
-            long provisioningTargetIndex, long serviceParameterIndex, OrderByComparator<ParameterMapping> orderByComparator, boolean previous)
+            long provisioningTargetIndex, long serviceParameterIndex, long companyId, OrderByComparator<ParameterMapping> orderByComparator,
+            boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    6 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(4);
+            sb = new StringBundler(5);
         }
         sb.append(_SQL_SELECT_PARAMETERMAPPING_WHERE);
         sb.append(_FINDER_COLUMN_PROVISIONINGTARGETANDSERVICEPARAMETER_PROVISIONINGTARGETINDEX_2);
         sb.append(_FINDER_COLUMN_PROVISIONINGTARGETANDSERVICEPARAMETER_SERVICEPARAMETERINDEX_2);
+        sb.append(_FINDER_COLUMN_PROVISIONINGTARGETANDSERVICEPARAMETER_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -531,6 +556,7 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
         QueryPos queryPos = QueryPos.getInstance(query);
         queryPos.add(provisioningTargetIndex);
         queryPos.add(serviceParameterIndex);
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(parameterMapping))
@@ -552,16 +578,17 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
 
     /**
      * Removes all the parameter mappings where provisioningTargetIndex = &#63; and
-     * serviceParameterIndex = &#63; from the database.
+     * serviceParameterIndex = &#63; and companyId = &#63; from the database.
      *
      * @param provisioningTargetIndex the provisioning target index
      * @param serviceParameterIndex the service parameter index
+     * @param companyId the company ID
      */
     @Override
-    public void removeByProvisioningTargetAndServiceParameter(long provisioningTargetIndex, long serviceParameterIndex)
+    public void removeByProvisioningTargetAndServiceParameter(long provisioningTargetIndex, long serviceParameterIndex, long companyId)
     {
         for (ParameterMapping parameterMapping : findByProvisioningTargetAndServiceParameter(provisioningTargetIndex, serviceParameterIndex,
-                QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+                companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(parameterMapping);
         }
@@ -570,24 +597,26 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
 
     /**
      * Returns the number of parameter mappings where provisioningTargetIndex = &#63; and
-     * serviceParameterIndex = &#63;.
+     * serviceParameterIndex = &#63; and companyId = &#63;.
      *
      * @param provisioningTargetIndex the provisioning target index
      * @param serviceParameterIndex the service parameter index
+     * @param companyId the company ID
      * @return the number of matching parameter mappings
      */
     @Override
-    public int countByProvisioningTargetAndServiceParameter(long provisioningTargetIndex, long serviceParameterIndex)
+    public int countByProvisioningTargetAndServiceParameter(long provisioningTargetIndex, long serviceParameterIndex, long companyId)
     {
         FinderPath finderPath = _finderPathCountByProvisioningTargetAndServiceParameter;
-        Object[] finderArgs = new Object[]{provisioningTargetIndex, serviceParameterIndex};
+        Object[] finderArgs = new Object[]{provisioningTargetIndex, serviceParameterIndex, companyId};
         Long count = (Long) finderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(3);
+            StringBundler sb = new StringBundler(4);
             sb.append(_SQL_COUNT_PARAMETERMAPPING_WHERE);
             sb.append(_FINDER_COLUMN_PROVISIONINGTARGETANDSERVICEPARAMETER_PROVISIONINGTARGETINDEX_2);
             sb.append(_FINDER_COLUMN_PROVISIONINGTARGETANDSERVICEPARAMETER_SERVICEPARAMETERINDEX_2);
+            sb.append(_FINDER_COLUMN_PROVISIONINGTARGETANDSERVICEPARAMETER_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -597,6 +626,7 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(provisioningTargetIndex);
                 queryPos.add(serviceParameterIndex);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 finderCache.putResult(finderPath, finderArgs, count);
             }
@@ -613,27 +643,31 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
     }
 
     private static final String _FINDER_COLUMN_PROVISIONINGTARGETANDSERVICEPARAMETER_PROVISIONINGTARGETINDEX_2 = "parameterMapping.provisioningTargetIndex = ? AND ";
-    private static final String _FINDER_COLUMN_PROVISIONINGTARGETANDSERVICEPARAMETER_SERVICEPARAMETERINDEX_2 = "parameterMapping.serviceParameterIndex = ?";
+    private static final String _FINDER_COLUMN_PROVISIONINGTARGETANDSERVICEPARAMETER_SERVICEPARAMETERINDEX_2 = "parameterMapping.serviceParameterIndex = ? AND ";
+    private static final String _FINDER_COLUMN_PROVISIONINGTARGETANDSERVICEPARAMETER_COMPANYID_2 = "parameterMapping.companyId = ?";
     private FinderPath _finderPathWithPaginationFindByServiceParameter;
     private FinderPath _finderPathWithoutPaginationFindByServiceParameter;
     private FinderPath _finderPathCountByServiceParameter;
 
 
     /**
-     * Returns all the parameter mappings where serviceParameterIndex = &#63;.
+     * Returns all the parameter mappings where serviceParameterIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param serviceParameterIndex the service parameter index
+     * @param companyId the company ID
      * @return the matching parameter mappings
      */
     @Override
-    public List<ParameterMapping> findByServiceParameter(long serviceParameterIndex)
+    public List<ParameterMapping> findByServiceParameter(long serviceParameterIndex, long companyId)
     {
-        return findByServiceParameter(serviceParameterIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findByServiceParameter(serviceParameterIndex, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
-     * Returns a range of all the parameter mappings where serviceParameterIndex = &#63;.
+     * Returns a range of all the parameter mappings where serviceParameterIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -647,20 +681,21 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
      * </p>
      *
      * @param serviceParameterIndex the service parameter index
+     * @param companyId the company ID
      * @param start the lower bound of the range of parameter mappings
      * @param end the upper bound of the range of parameter mappings (not inclusive)
      * @return the range of matching parameter mappings
      */
     @Override
-    public List<ParameterMapping> findByServiceParameter(long serviceParameterIndex, int start, int end)
+    public List<ParameterMapping> findByServiceParameter(long serviceParameterIndex, long companyId, int start, int end)
     {
-        return findByServiceParameter(serviceParameterIndex, start, end, null);
+        return findByServiceParameter(serviceParameterIndex, companyId, start, end, null);
     }
 
 
     /**
      * Returns an ordered range of all the parameter mappings where serviceParameterIndex
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -674,6 +709,7 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
      * </p>
      *
      * @param serviceParameterIndex the service parameter index
+     * @param companyId the company ID
      * @param start the lower bound of the range of parameter mappings
      * @param end the upper bound of the range of parameter mappings (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -681,16 +717,16 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
      * @return the ordered range of matching parameter mappings
      */
     @Override
-    public List<ParameterMapping> findByServiceParameter(long serviceParameterIndex, int start, int end,
+    public List<ParameterMapping> findByServiceParameter(long serviceParameterIndex, long companyId, int start, int end,
             OrderByComparator<ParameterMapping> orderByComparator)
     {
-        return findByServiceParameter(serviceParameterIndex, start, end, orderByComparator, true);
+        return findByServiceParameter(serviceParameterIndex, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
      * Returns an ordered range of all the parameter mappings where serviceParameterIndex
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -704,6 +740,7 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
      * </p>
      *
      * @param serviceParameterIndex the service parameter index
+     * @param companyId the company ID
      * @param start the lower bound of the range of parameter mappings
      * @param end the upper bound of the range of parameter mappings (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -712,7 +749,7 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
      * @return the ordered range of matching parameter mappings
      */
     @Override
-    public List<ParameterMapping> findByServiceParameter(long serviceParameterIndex, int start, int end,
+    public List<ParameterMapping> findByServiceParameter(long serviceParameterIndex, long companyId, int start, int end,
             OrderByComparator<ParameterMapping> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
@@ -722,13 +759,13 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
             if (useFinderCache)
             {
                 finderPath = _finderPathWithoutPaginationFindByServiceParameter;
-                finderArgs = new Object[]{serviceParameterIndex};
+                finderArgs = new Object[]{serviceParameterIndex, companyId};
             }
         }
         else if (useFinderCache)
         {
             finderPath = _finderPathWithPaginationFindByServiceParameter;
-            finderArgs = new Object[]{serviceParameterIndex, start, end, orderByComparator};
+            finderArgs = new Object[]{serviceParameterIndex, companyId, start, end, orderByComparator};
         }
         List<ParameterMapping> list = null;
         if (useFinderCache)
@@ -738,7 +775,7 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
             {
                 for (ParameterMapping parameterMapping : list)
                 {
-                    if (serviceParameterIndex != parameterMapping.getServiceParameterIndex())
+                    if ((serviceParameterIndex != parameterMapping.getServiceParameterIndex()) || (companyId != parameterMapping.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -751,14 +788,15 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(3);
+                sb = new StringBundler(4);
             }
             sb.append(_SQL_SELECT_PARAMETERMAPPING_WHERE);
             sb.append(_FINDER_COLUMN_SERVICEPARAMETER_SERVICEPARAMETERINDEX_2);
+            sb.append(_FINDER_COLUMN_SERVICEPARAMETER_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -775,6 +813,7 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(serviceParameterIndex);
+                queryPos.add(companyId);
                 list = (List<ParameterMapping>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -797,9 +836,10 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
 
     /**
      * Returns the first parameter mapping in the ordered set where serviceParameterIndex
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * @param serviceParameterIndex the service parameter index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching parameter mapping
@@ -807,18 +847,20 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
      *             be found
      */
     @Override
-    public ParameterMapping findByServiceParameter_First(long serviceParameterIndex, OrderByComparator<ParameterMapping> orderByComparator)
-            throws NoSuchParameterMappingException
+    public ParameterMapping findByServiceParameter_First(long serviceParameterIndex, long companyId,
+            OrderByComparator<ParameterMapping> orderByComparator) throws NoSuchParameterMappingException
     {
-        ParameterMapping parameterMapping = fetchByServiceParameter_First(serviceParameterIndex, orderByComparator);
+        ParameterMapping parameterMapping = fetchByServiceParameter_First(serviceParameterIndex, companyId, orderByComparator);
         if (parameterMapping != null)
         {
             return parameterMapping;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("serviceParameterIndex=");
         sb.append(serviceParameterIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchParameterMappingException(sb.toString());
     }
@@ -826,18 +868,20 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
 
     /**
      * Returns the first parameter mapping in the ordered set where serviceParameterIndex
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * @param serviceParameterIndex the service parameter index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching parameter mapping, or <code>null</code> if a matching
      *         parameter mapping could not be found
      */
     @Override
-    public ParameterMapping fetchByServiceParameter_First(long serviceParameterIndex, OrderByComparator<ParameterMapping> orderByComparator)
+    public ParameterMapping fetchByServiceParameter_First(long serviceParameterIndex, long companyId,
+            OrderByComparator<ParameterMapping> orderByComparator)
     {
-        List<ParameterMapping> list = findByServiceParameter(serviceParameterIndex, 0, 1, orderByComparator);
+        List<ParameterMapping> list = findByServiceParameter(serviceParameterIndex, companyId, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -848,9 +892,10 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
 
     /**
      * Returns the last parameter mapping in the ordered set where serviceParameterIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param serviceParameterIndex the service parameter index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching parameter mapping
@@ -858,18 +903,20 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
      *             be found
      */
     @Override
-    public ParameterMapping findByServiceParameter_Last(long serviceParameterIndex, OrderByComparator<ParameterMapping> orderByComparator)
-            throws NoSuchParameterMappingException
+    public ParameterMapping findByServiceParameter_Last(long serviceParameterIndex, long companyId,
+            OrderByComparator<ParameterMapping> orderByComparator) throws NoSuchParameterMappingException
     {
-        ParameterMapping parameterMapping = fetchByServiceParameter_Last(serviceParameterIndex, orderByComparator);
+        ParameterMapping parameterMapping = fetchByServiceParameter_Last(serviceParameterIndex, companyId, orderByComparator);
         if (parameterMapping != null)
         {
             return parameterMapping;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("serviceParameterIndex=");
         sb.append(serviceParameterIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchParameterMappingException(sb.toString());
     }
@@ -877,23 +924,25 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
 
     /**
      * Returns the last parameter mapping in the ordered set where serviceParameterIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param serviceParameterIndex the service parameter index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching parameter mapping, or <code>null</code> if a matching
      *         parameter mapping could not be found
      */
     @Override
-    public ParameterMapping fetchByServiceParameter_Last(long serviceParameterIndex, OrderByComparator<ParameterMapping> orderByComparator)
+    public ParameterMapping fetchByServiceParameter_Last(long serviceParameterIndex, long companyId,
+            OrderByComparator<ParameterMapping> orderByComparator)
     {
-        int count = countByServiceParameter(serviceParameterIndex);
+        int count = countByServiceParameter(serviceParameterIndex, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<ParameterMapping> list = findByServiceParameter(serviceParameterIndex, count - 1, count, orderByComparator);
+        List<ParameterMapping> list = findByServiceParameter(serviceParameterIndex, companyId, count - 1, count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -904,10 +953,11 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
 
     /**
      * Returns the parameter mappings before and after the current parameter mapping in
-     * the ordered set where serviceParameterIndex = &#63;.
+     * the ordered set where serviceParameterIndex = &#63; and companyId = &#63;.
      *
      * @param parameterMappingIndex the primary key of the current parameter mapping
      * @param serviceParameterIndex the service parameter index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next parameter mapping
@@ -915,7 +965,7 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
      *             could not be found
      */
     @Override
-    public ParameterMapping[] findByServiceParameter_PrevAndNext(long parameterMappingIndex, long serviceParameterIndex,
+    public ParameterMapping[] findByServiceParameter_PrevAndNext(long parameterMappingIndex, long serviceParameterIndex, long companyId,
             OrderByComparator<ParameterMapping> orderByComparator) throws NoSuchParameterMappingException
     {
         ParameterMapping parameterMapping = findByPrimaryKey(parameterMappingIndex);
@@ -924,9 +974,9 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
         {
             session = openSession();
             ParameterMapping[] array = new ParameterMappingImpl[3];
-            array[0] = getByServiceParameter_PrevAndNext(session, parameterMapping, serviceParameterIndex, orderByComparator, true);
+            array[0] = getByServiceParameter_PrevAndNext(session, parameterMapping, serviceParameterIndex, companyId, orderByComparator, true);
             array[1] = parameterMapping;
-            array[2] = getByServiceParameter_PrevAndNext(session, parameterMapping, serviceParameterIndex, orderByComparator, false);
+            array[2] = getByServiceParameter_PrevAndNext(session, parameterMapping, serviceParameterIndex, companyId, orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -941,20 +991,21 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
 
 
     protected ParameterMapping getByServiceParameter_PrevAndNext(Session session, ParameterMapping parameterMapping, long serviceParameterIndex,
-            OrderByComparator<ParameterMapping> orderByComparator, boolean previous)
+            long companyId, OrderByComparator<ParameterMapping> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(3);
+            sb = new StringBundler(4);
         }
         sb.append(_SQL_SELECT_PARAMETERMAPPING_WHERE);
         sb.append(_FINDER_COLUMN_SERVICEPARAMETER_SERVICEPARAMETERINDEX_2);
+        sb.append(_FINDER_COLUMN_SERVICEPARAMETER_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -1029,6 +1080,7 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
         query.setMaxResults(2);
         QueryPos queryPos = QueryPos.getInstance(query);
         queryPos.add(serviceParameterIndex);
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(parameterMapping))
@@ -1049,15 +1101,16 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
 
 
     /**
-     * Removes all the parameter mappings where serviceParameterIndex = &#63; from the
-     * database.
+     * Removes all the parameter mappings where serviceParameterIndex = &#63; and
+     * companyId = &#63; from the database.
      *
      * @param serviceParameterIndex the service parameter index
+     * @param companyId the company ID
      */
     @Override
-    public void removeByServiceParameter(long serviceParameterIndex)
+    public void removeByServiceParameter(long serviceParameterIndex, long companyId)
     {
-        for (ParameterMapping parameterMapping : findByServiceParameter(serviceParameterIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        for (ParameterMapping parameterMapping : findByServiceParameter(serviceParameterIndex, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(parameterMapping);
         }
@@ -1065,22 +1118,25 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
 
 
     /**
-     * Returns the number of parameter mappings where serviceParameterIndex = &#63;.
+     * Returns the number of parameter mappings where serviceParameterIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param serviceParameterIndex the service parameter index
+     * @param companyId the company ID
      * @return the number of matching parameter mappings
      */
     @Override
-    public int countByServiceParameter(long serviceParameterIndex)
+    public int countByServiceParameter(long serviceParameterIndex, long companyId)
     {
         FinderPath finderPath = _finderPathCountByServiceParameter;
-        Object[] finderArgs = new Object[]{serviceParameterIndex};
+        Object[] finderArgs = new Object[]{serviceParameterIndex, companyId};
         Long count = (Long) finderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(2);
+            StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_PARAMETERMAPPING_WHERE);
             sb.append(_FINDER_COLUMN_SERVICEPARAMETER_SERVICEPARAMETERINDEX_2);
+            sb.append(_FINDER_COLUMN_SERVICEPARAMETER_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -1089,6 +1145,7 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(serviceParameterIndex);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 finderCache.putResult(finderPath, finderArgs, count);
             }
@@ -1104,28 +1161,31 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_SERVICEPARAMETER_SERVICEPARAMETERINDEX_2 = "parameterMapping.serviceParameterIndex = ?";
+    private static final String _FINDER_COLUMN_SERVICEPARAMETER_SERVICEPARAMETERINDEX_2 = "parameterMapping.serviceParameterIndex = ? AND ";
+    private static final String _FINDER_COLUMN_SERVICEPARAMETER_COMPANYID_2 = "parameterMapping.companyId = ?";
     private FinderPath _finderPathWithPaginationFindByProvisioningTargetIndex;
     private FinderPath _finderPathWithoutPaginationFindByProvisioningTargetIndex;
     private FinderPath _finderPathCountByProvisioningTargetIndex;
 
 
     /**
-     * Returns all the parameter mappings where provisioningTargetIndex = &#63;.
+     * Returns all the parameter mappings where provisioningTargetIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param provisioningTargetIndex the provisioning target index
+     * @param companyId the company ID
      * @return the matching parameter mappings
      */
     @Override
-    public List<ParameterMapping> findByProvisioningTargetIndex(long provisioningTargetIndex)
+    public List<ParameterMapping> findByProvisioningTargetIndex(long provisioningTargetIndex, long companyId)
     {
-        return findByProvisioningTargetIndex(provisioningTargetIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findByProvisioningTargetIndex(provisioningTargetIndex, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
-     * Returns a range of all the parameter mappings where provisioningTargetIndex =
-     * &#63;.
+     * Returns a range of all the parameter mappings where provisioningTargetIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1139,20 +1199,21 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
      * </p>
      *
      * @param provisioningTargetIndex the provisioning target index
+     * @param companyId the company ID
      * @param start the lower bound of the range of parameter mappings
      * @param end the upper bound of the range of parameter mappings (not inclusive)
      * @return the range of matching parameter mappings
      */
     @Override
-    public List<ParameterMapping> findByProvisioningTargetIndex(long provisioningTargetIndex, int start, int end)
+    public List<ParameterMapping> findByProvisioningTargetIndex(long provisioningTargetIndex, long companyId, int start, int end)
     {
-        return findByProvisioningTargetIndex(provisioningTargetIndex, start, end, null);
+        return findByProvisioningTargetIndex(provisioningTargetIndex, companyId, start, end, null);
     }
 
 
     /**
      * Returns an ordered range of all the parameter mappings where
-     * provisioningTargetIndex = &#63;.
+     * provisioningTargetIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1166,6 +1227,7 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
      * </p>
      *
      * @param provisioningTargetIndex the provisioning target index
+     * @param companyId the company ID
      * @param start the lower bound of the range of parameter mappings
      * @param end the upper bound of the range of parameter mappings (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -1173,16 +1235,16 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
      * @return the ordered range of matching parameter mappings
      */
     @Override
-    public List<ParameterMapping> findByProvisioningTargetIndex(long provisioningTargetIndex, int start, int end,
+    public List<ParameterMapping> findByProvisioningTargetIndex(long provisioningTargetIndex, long companyId, int start, int end,
             OrderByComparator<ParameterMapping> orderByComparator)
     {
-        return findByProvisioningTargetIndex(provisioningTargetIndex, start, end, orderByComparator, true);
+        return findByProvisioningTargetIndex(provisioningTargetIndex, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
      * Returns an ordered range of all the parameter mappings where
-     * provisioningTargetIndex = &#63;.
+     * provisioningTargetIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1196,6 +1258,7 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
      * </p>
      *
      * @param provisioningTargetIndex the provisioning target index
+     * @param companyId the company ID
      * @param start the lower bound of the range of parameter mappings
      * @param end the upper bound of the range of parameter mappings (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -1204,7 +1267,7 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
      * @return the ordered range of matching parameter mappings
      */
     @Override
-    public List<ParameterMapping> findByProvisioningTargetIndex(long provisioningTargetIndex, int start, int end,
+    public List<ParameterMapping> findByProvisioningTargetIndex(long provisioningTargetIndex, long companyId, int start, int end,
             OrderByComparator<ParameterMapping> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
@@ -1214,13 +1277,13 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
             if (useFinderCache)
             {
                 finderPath = _finderPathWithoutPaginationFindByProvisioningTargetIndex;
-                finderArgs = new Object[]{provisioningTargetIndex};
+                finderArgs = new Object[]{provisioningTargetIndex, companyId};
             }
         }
         else if (useFinderCache)
         {
             finderPath = _finderPathWithPaginationFindByProvisioningTargetIndex;
-            finderArgs = new Object[]{provisioningTargetIndex, start, end, orderByComparator};
+            finderArgs = new Object[]{provisioningTargetIndex, companyId, start, end, orderByComparator};
         }
         List<ParameterMapping> list = null;
         if (useFinderCache)
@@ -1230,7 +1293,7 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
             {
                 for (ParameterMapping parameterMapping : list)
                 {
-                    if (provisioningTargetIndex != parameterMapping.getProvisioningTargetIndex())
+                    if ((provisioningTargetIndex != parameterMapping.getProvisioningTargetIndex()) || (companyId != parameterMapping.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -1243,14 +1306,15 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(3);
+                sb = new StringBundler(4);
             }
             sb.append(_SQL_SELECT_PARAMETERMAPPING_WHERE);
             sb.append(_FINDER_COLUMN_PROVISIONINGTARGETINDEX_PROVISIONINGTARGETINDEX_2);
+            sb.append(_FINDER_COLUMN_PROVISIONINGTARGETINDEX_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -1267,6 +1331,7 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(provisioningTargetIndex);
+                queryPos.add(companyId);
                 list = (List<ParameterMapping>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -1289,9 +1354,10 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
 
     /**
      * Returns the first parameter mapping in the ordered set where
-     * provisioningTargetIndex = &#63;.
+     * provisioningTargetIndex = &#63; and companyId = &#63;.
      *
      * @param provisioningTargetIndex the provisioning target index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching parameter mapping
@@ -1299,18 +1365,20 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
      *             be found
      */
     @Override
-    public ParameterMapping findByProvisioningTargetIndex_First(long provisioningTargetIndex, OrderByComparator<ParameterMapping> orderByComparator)
-            throws NoSuchParameterMappingException
+    public ParameterMapping findByProvisioningTargetIndex_First(long provisioningTargetIndex, long companyId,
+            OrderByComparator<ParameterMapping> orderByComparator) throws NoSuchParameterMappingException
     {
-        ParameterMapping parameterMapping = fetchByProvisioningTargetIndex_First(provisioningTargetIndex, orderByComparator);
+        ParameterMapping parameterMapping = fetchByProvisioningTargetIndex_First(provisioningTargetIndex, companyId, orderByComparator);
         if (parameterMapping != null)
         {
             return parameterMapping;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("provisioningTargetIndex=");
         sb.append(provisioningTargetIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchParameterMappingException(sb.toString());
     }
@@ -1318,18 +1386,20 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
 
     /**
      * Returns the first parameter mapping in the ordered set where
-     * provisioningTargetIndex = &#63;.
+     * provisioningTargetIndex = &#63; and companyId = &#63;.
      *
      * @param provisioningTargetIndex the provisioning target index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching parameter mapping, or <code>null</code> if a matching
      *         parameter mapping could not be found
      */
     @Override
-    public ParameterMapping fetchByProvisioningTargetIndex_First(long provisioningTargetIndex, OrderByComparator<ParameterMapping> orderByComparator)
+    public ParameterMapping fetchByProvisioningTargetIndex_First(long provisioningTargetIndex, long companyId,
+            OrderByComparator<ParameterMapping> orderByComparator)
     {
-        List<ParameterMapping> list = findByProvisioningTargetIndex(provisioningTargetIndex, 0, 1, orderByComparator);
+        List<ParameterMapping> list = findByProvisioningTargetIndex(provisioningTargetIndex, companyId, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -1340,9 +1410,10 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
 
     /**
      * Returns the last parameter mapping in the ordered set where provisioningTargetIndex
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * @param provisioningTargetIndex the provisioning target index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching parameter mapping
@@ -1350,18 +1421,20 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
      *             be found
      */
     @Override
-    public ParameterMapping findByProvisioningTargetIndex_Last(long provisioningTargetIndex, OrderByComparator<ParameterMapping> orderByComparator)
-            throws NoSuchParameterMappingException
+    public ParameterMapping findByProvisioningTargetIndex_Last(long provisioningTargetIndex, long companyId,
+            OrderByComparator<ParameterMapping> orderByComparator) throws NoSuchParameterMappingException
     {
-        ParameterMapping parameterMapping = fetchByProvisioningTargetIndex_Last(provisioningTargetIndex, orderByComparator);
+        ParameterMapping parameterMapping = fetchByProvisioningTargetIndex_Last(provisioningTargetIndex, companyId, orderByComparator);
         if (parameterMapping != null)
         {
             return parameterMapping;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("provisioningTargetIndex=");
         sb.append(provisioningTargetIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchParameterMappingException(sb.toString());
     }
@@ -1369,23 +1442,25 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
 
     /**
      * Returns the last parameter mapping in the ordered set where provisioningTargetIndex
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * @param provisioningTargetIndex the provisioning target index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching parameter mapping, or <code>null</code> if a matching
      *         parameter mapping could not be found
      */
     @Override
-    public ParameterMapping fetchByProvisioningTargetIndex_Last(long provisioningTargetIndex, OrderByComparator<ParameterMapping> orderByComparator)
+    public ParameterMapping fetchByProvisioningTargetIndex_Last(long provisioningTargetIndex, long companyId,
+            OrderByComparator<ParameterMapping> orderByComparator)
     {
-        int count = countByProvisioningTargetIndex(provisioningTargetIndex);
+        int count = countByProvisioningTargetIndex(provisioningTargetIndex, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<ParameterMapping> list = findByProvisioningTargetIndex(provisioningTargetIndex, count - 1, count, orderByComparator);
+        List<ParameterMapping> list = findByProvisioningTargetIndex(provisioningTargetIndex, companyId, count - 1, count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -1396,10 +1471,11 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
 
     /**
      * Returns the parameter mappings before and after the current parameter mapping in
-     * the ordered set where provisioningTargetIndex = &#63;.
+     * the ordered set where provisioningTargetIndex = &#63; and companyId = &#63;.
      *
      * @param parameterMappingIndex the primary key of the current parameter mapping
      * @param provisioningTargetIndex the provisioning target index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next parameter mapping
@@ -1407,7 +1483,7 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
      *             could not be found
      */
     @Override
-    public ParameterMapping[] findByProvisioningTargetIndex_PrevAndNext(long parameterMappingIndex, long provisioningTargetIndex,
+    public ParameterMapping[] findByProvisioningTargetIndex_PrevAndNext(long parameterMappingIndex, long provisioningTargetIndex, long companyId,
             OrderByComparator<ParameterMapping> orderByComparator) throws NoSuchParameterMappingException
     {
         ParameterMapping parameterMapping = findByPrimaryKey(parameterMappingIndex);
@@ -1416,9 +1492,11 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
         {
             session = openSession();
             ParameterMapping[] array = new ParameterMappingImpl[3];
-            array[0] = getByProvisioningTargetIndex_PrevAndNext(session, parameterMapping, provisioningTargetIndex, orderByComparator, true);
+            array[0] = getByProvisioningTargetIndex_PrevAndNext(session, parameterMapping, provisioningTargetIndex, companyId, orderByComparator,
+                    true);
             array[1] = parameterMapping;
-            array[2] = getByProvisioningTargetIndex_PrevAndNext(session, parameterMapping, provisioningTargetIndex, orderByComparator, false);
+            array[2] = getByProvisioningTargetIndex_PrevAndNext(session, parameterMapping, provisioningTargetIndex, companyId, orderByComparator,
+                    false);
             return array;
         }
         catch (Exception exception)
@@ -1433,20 +1511,21 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
 
 
     protected ParameterMapping getByProvisioningTargetIndex_PrevAndNext(Session session, ParameterMapping parameterMapping,
-            long provisioningTargetIndex, OrderByComparator<ParameterMapping> orderByComparator, boolean previous)
+            long provisioningTargetIndex, long companyId, OrderByComparator<ParameterMapping> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(3);
+            sb = new StringBundler(4);
         }
         sb.append(_SQL_SELECT_PARAMETERMAPPING_WHERE);
         sb.append(_FINDER_COLUMN_PROVISIONINGTARGETINDEX_PROVISIONINGTARGETINDEX_2);
+        sb.append(_FINDER_COLUMN_PROVISIONINGTARGETINDEX_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -1521,6 +1600,7 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
         query.setMaxResults(2);
         QueryPos queryPos = QueryPos.getInstance(query);
         queryPos.add(provisioningTargetIndex);
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(parameterMapping))
@@ -1541,15 +1621,17 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
 
 
     /**
-     * Removes all the parameter mappings where provisioningTargetIndex = &#63; from the
-     * database.
+     * Removes all the parameter mappings where provisioningTargetIndex = &#63; and
+     * companyId = &#63; from the database.
      *
      * @param provisioningTargetIndex the provisioning target index
+     * @param companyId the company ID
      */
     @Override
-    public void removeByProvisioningTargetIndex(long provisioningTargetIndex)
+    public void removeByProvisioningTargetIndex(long provisioningTargetIndex, long companyId)
     {
-        for (ParameterMapping parameterMapping : findByProvisioningTargetIndex(provisioningTargetIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        for (ParameterMapping parameterMapping : findByProvisioningTargetIndex(provisioningTargetIndex, companyId, QueryUtil.ALL_POS,
+                QueryUtil.ALL_POS, null))
         {
             remove(parameterMapping);
         }
@@ -1557,22 +1639,25 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
 
 
     /**
-     * Returns the number of parameter mappings where provisioningTargetIndex = &#63;.
+     * Returns the number of parameter mappings where provisioningTargetIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param provisioningTargetIndex the provisioning target index
+     * @param companyId the company ID
      * @return the number of matching parameter mappings
      */
     @Override
-    public int countByProvisioningTargetIndex(long provisioningTargetIndex)
+    public int countByProvisioningTargetIndex(long provisioningTargetIndex, long companyId)
     {
         FinderPath finderPath = _finderPathCountByProvisioningTargetIndex;
-        Object[] finderArgs = new Object[]{provisioningTargetIndex};
+        Object[] finderArgs = new Object[]{provisioningTargetIndex, companyId};
         Long count = (Long) finderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(2);
+            StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_PARAMETERMAPPING_WHERE);
             sb.append(_FINDER_COLUMN_PROVISIONINGTARGETINDEX_PROVISIONINGTARGETINDEX_2);
+            sb.append(_FINDER_COLUMN_PROVISIONINGTARGETINDEX_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -1581,6 +1666,7 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(provisioningTargetIndex);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 finderCache.putResult(finderPath, finderArgs, count);
             }
@@ -1596,7 +1682,491 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_PROVISIONINGTARGETINDEX_PROVISIONINGTARGETINDEX_2 = "parameterMapping.provisioningTargetIndex = ?";
+    private static final String _FINDER_COLUMN_PROVISIONINGTARGETINDEX_PROVISIONINGTARGETINDEX_2 = "parameterMapping.provisioningTargetIndex = ? AND ";
+    private static final String _FINDER_COLUMN_PROVISIONINGTARGETINDEX_COMPANYID_2 = "parameterMapping.companyId = ?";
+    private FinderPath _finderPathWithPaginationFindByCompanyId;
+    private FinderPath _finderPathWithoutPaginationFindByCompanyId;
+    private FinderPath _finderPathCountByCompanyId;
+
+
+    /**
+     * Returns all the parameter mappings where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching parameter mappings
+     */
+    @Override
+    public List<ParameterMapping> findByCompanyId(long companyId)
+    {
+        return findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+    }
+
+
+    /**
+     * Returns a range of all the parameter mappings where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ParameterMappingModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of parameter mappings
+     * @param end the upper bound of the range of parameter mappings (not inclusive)
+     * @return the range of matching parameter mappings
+     */
+    @Override
+    public List<ParameterMapping> findByCompanyId(long companyId, int start, int end)
+    {
+        return findByCompanyId(companyId, start, end, null);
+    }
+
+
+    /**
+     * Returns an ordered range of all the parameter mappings where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ParameterMappingModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of parameter mappings
+     * @param end the upper bound of the range of parameter mappings (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching parameter mappings
+     */
+    @Override
+    public List<ParameterMapping> findByCompanyId(long companyId, int start, int end, OrderByComparator<ParameterMapping> orderByComparator)
+    {
+        return findByCompanyId(companyId, start, end, orderByComparator, true);
+    }
+
+
+    /**
+     * Returns an ordered range of all the parameter mappings where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ParameterMappingModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of parameter mappings
+     * @param end the upper bound of the range of parameter mappings (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching parameter mappings
+     */
+    @Override
+    public List<ParameterMapping> findByCompanyId(long companyId, int start, int end, OrderByComparator<ParameterMapping> orderByComparator,
+            boolean useFinderCache)
+    {
+        FinderPath finderPath = null;
+        Object[] finderArgs = null;
+        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
+        {
+            if (useFinderCache)
+            {
+                finderPath = _finderPathWithoutPaginationFindByCompanyId;
+                finderArgs = new Object[]{companyId};
+            }
+        }
+        else if (useFinderCache)
+        {
+            finderPath = _finderPathWithPaginationFindByCompanyId;
+            finderArgs = new Object[]{companyId, start, end, orderByComparator};
+        }
+        List<ParameterMapping> list = null;
+        if (useFinderCache)
+        {
+            list = (List<ParameterMapping>) finderCache.getResult(finderPath, finderArgs);
+            if ((list != null) && !list.isEmpty())
+            {
+                for (ParameterMapping parameterMapping : list)
+                {
+                    if (companyId != parameterMapping.getCompanyId())
+                    {
+                        list = null;
+                        break;
+                    }
+                }
+            }
+        }
+        if (list == null)
+        {
+            StringBundler sb = null;
+            if (orderByComparator != null)
+            {
+                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+            }
+            else
+            {
+                sb = new StringBundler(3);
+            }
+            sb.append(_SQL_SELECT_PARAMETERMAPPING_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            if (orderByComparator != null)
+            {
+                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+            }
+            else
+            {
+                sb.append(ParameterMappingModelImpl.ORDER_BY_JPQL);
+            }
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                list = (List<ParameterMapping>) QueryUtil.list(query, getDialect(), start, end);
+                cacheResult(list);
+                if (useFinderCache)
+                {
+                    finderCache.putResult(finderPath, finderArgs, list);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return list;
+    }
+
+
+    /**
+     * Returns the first parameter mapping in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching parameter mapping
+     * @throws NoSuchParameterMappingException if a matching parameter mapping could not
+     *             be found
+     */
+    @Override
+    public ParameterMapping findByCompanyId_First(long companyId, OrderByComparator<ParameterMapping> orderByComparator)
+            throws NoSuchParameterMappingException
+    {
+        ParameterMapping parameterMapping = fetchByCompanyId_First(companyId, orderByComparator);
+        if (parameterMapping != null)
+        {
+            return parameterMapping;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchParameterMappingException(sb.toString());
+    }
+
+
+    /**
+     * Returns the first parameter mapping in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching parameter mapping, or <code>null</code> if a matching
+     *         parameter mapping could not be found
+     */
+    @Override
+    public ParameterMapping fetchByCompanyId_First(long companyId, OrderByComparator<ParameterMapping> orderByComparator)
+    {
+        List<ParameterMapping> list = findByCompanyId(companyId, 0, 1, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the last parameter mapping in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching parameter mapping
+     * @throws NoSuchParameterMappingException if a matching parameter mapping could not
+     *             be found
+     */
+    @Override
+    public ParameterMapping findByCompanyId_Last(long companyId, OrderByComparator<ParameterMapping> orderByComparator)
+            throws NoSuchParameterMappingException
+    {
+        ParameterMapping parameterMapping = fetchByCompanyId_Last(companyId, orderByComparator);
+        if (parameterMapping != null)
+        {
+            return parameterMapping;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchParameterMappingException(sb.toString());
+    }
+
+
+    /**
+     * Returns the last parameter mapping in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching parameter mapping, or <code>null</code> if a matching
+     *         parameter mapping could not be found
+     */
+    @Override
+    public ParameterMapping fetchByCompanyId_Last(long companyId, OrderByComparator<ParameterMapping> orderByComparator)
+    {
+        int count = countByCompanyId(companyId);
+        if (count == 0)
+        {
+            return null;
+        }
+        List<ParameterMapping> list = findByCompanyId(companyId, count - 1, count, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the parameter mappings before and after the current parameter mapping in
+     * the ordered set where companyId = &#63;.
+     *
+     * @param parameterMappingIndex the primary key of the current parameter mapping
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next parameter mapping
+     * @throws NoSuchParameterMappingException if a parameter mapping with the primary key
+     *             could not be found
+     */
+    @Override
+    public ParameterMapping[] findByCompanyId_PrevAndNext(long parameterMappingIndex, long companyId,
+            OrderByComparator<ParameterMapping> orderByComparator) throws NoSuchParameterMappingException
+    {
+        ParameterMapping parameterMapping = findByPrimaryKey(parameterMappingIndex);
+        Session session = null;
+        try
+        {
+            session = openSession();
+            ParameterMapping[] array = new ParameterMappingImpl[3];
+            array[0] = getByCompanyId_PrevAndNext(session, parameterMapping, companyId, orderByComparator, true);
+            array[1] = parameterMapping;
+            array[2] = getByCompanyId_PrevAndNext(session, parameterMapping, companyId, orderByComparator, false);
+            return array;
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+    }
+
+
+    protected ParameterMapping getByCompanyId_PrevAndNext(Session session, ParameterMapping parameterMapping, long companyId,
+            OrderByComparator<ParameterMapping> orderByComparator, boolean previous)
+    {
+        StringBundler sb = null;
+        if (orderByComparator != null)
+        {
+            sb = new StringBundler(
+                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+        }
+        else
+        {
+            sb = new StringBundler(3);
+        }
+        sb.append(_SQL_SELECT_PARAMETERMAPPING_WHERE);
+        sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+        if (orderByComparator != null)
+        {
+            String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
+            if (orderByConditionFields.length > 0)
+            {
+                sb.append(WHERE_AND);
+            }
+            for (int i = 0; i < orderByConditionFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByConditionFields[i]);
+                if ((i + 1) < orderByConditionFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN);
+                    }
+                }
+            }
+            sb.append(ORDER_BY_CLAUSE);
+            String[] orderByFields = orderByComparator.getOrderByFields();
+            for (int i = 0; i < orderByFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByFields[i]);
+                if ((i + 1) < orderByFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC);
+                    }
+                }
+            }
+        }
+        else
+        {
+            sb.append(ParameterMappingModelImpl.ORDER_BY_JPQL);
+        }
+        String sql = sb.toString();
+        Query query = session.createQuery(sql);
+        query.setFirstResult(0);
+        query.setMaxResults(2);
+        QueryPos queryPos = QueryPos.getInstance(query);
+        queryPos.add(companyId);
+        if (orderByComparator != null)
+        {
+            for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(parameterMapping))
+            {
+                queryPos.add(orderByConditionValue);
+            }
+        }
+        List<ParameterMapping> list = query.list();
+        if (list.size() == 2)
+        {
+            return list.get(1);
+        }
+        else
+        {
+            return null;
+        }
+    }
+
+
+    /**
+     * Removes all the parameter mappings where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    @Override
+    public void removeByCompanyId(long companyId)
+    {
+        for (ParameterMapping parameterMapping : findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        {
+            remove(parameterMapping);
+        }
+    }
+
+
+    /**
+     * Returns the number of parameter mappings where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching parameter mappings
+     */
+    @Override
+    public int countByCompanyId(long companyId)
+    {
+        FinderPath finderPath = _finderPathCountByCompanyId;
+        Object[] finderArgs = new Object[]{companyId};
+        Long count = (Long) finderCache.getResult(finderPath, finderArgs);
+        if (count == null)
+        {
+            StringBundler sb = new StringBundler(2);
+            sb.append(_SQL_COUNT_PARAMETERMAPPING_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                count = (Long) query.uniqueResult();
+                finderCache.putResult(finderPath, finderArgs, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+    private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "parameterMapping.companyId = ?";
 
 
     public ParameterMappingPersistenceImpl()
@@ -1703,6 +2273,7 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
         ParameterMapping parameterMapping = new ParameterMappingImpl();
         parameterMapping.setNew(true);
         parameterMapping.setPrimaryKey(parameterMappingIndex);
+        parameterMapping.setCompanyId(CompanyThreadLocal.getCompanyId());
         return parameterMapping;
     }
 
@@ -2137,30 +2708,39 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
                 true);
         _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
         _finderPathWithPaginationFindByProvisioningTargetAndServiceParameter = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION,
-                "findByProvisioningTargetAndServiceParameter", new String[]{Long.class.getName(), Long.class.getName(), Integer.class.getName(),
-                        Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"provisioningTargetIndex", "serviceParameterIndex"}, true);
+                "findByProvisioningTargetAndServiceParameter", new String[]{Long.class.getName(), Long.class.getName(), Long.class.getName(),
+                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"provisioningTargetIndex", "serviceParameterIndex", "companyId"}, true);
         _finderPathWithoutPaginationFindByProvisioningTargetAndServiceParameter = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
-                "findByProvisioningTargetAndServiceParameter", new String[]{Long.class.getName(), Long.class.getName()},
-                new String[]{"provisioningTargetIndex", "serviceParameterIndex"}, true);
+                "findByProvisioningTargetAndServiceParameter", new String[]{Long.class.getName(), Long.class.getName(), Long.class.getName()},
+                new String[]{"provisioningTargetIndex", "serviceParameterIndex", "companyId"}, true);
         _finderPathCountByProvisioningTargetAndServiceParameter = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
-                "countByProvisioningTargetAndServiceParameter", new String[]{Long.class.getName(), Long.class.getName()},
-                new String[]{"provisioningTargetIndex", "serviceParameterIndex"}, false);
-        _finderPathWithPaginationFindByServiceParameter = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByServiceParameter",
-                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"serviceParameterIndex"}, true);
+                "countByProvisioningTargetAndServiceParameter", new String[]{Long.class.getName(), Long.class.getName(), Long.class.getName()},
+                new String[]{"provisioningTargetIndex", "serviceParameterIndex", "companyId"}, false);
+        _finderPathWithPaginationFindByServiceParameter = new FinderPath(
+                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByServiceParameter", new String[]{Long.class.getName(), Long.class.getName(),
+                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"serviceParameterIndex", "companyId"}, true);
         _finderPathWithoutPaginationFindByServiceParameter = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByServiceParameter",
-                new String[]{Long.class.getName()}, new String[]{"serviceParameterIndex"}, true);
+                new String[]{Long.class.getName(), Long.class.getName()}, new String[]{"serviceParameterIndex", "companyId"}, true);
         _finderPathCountByServiceParameter = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByServiceParameter",
-                new String[]{Long.class.getName()}, new String[]{"serviceParameterIndex"}, false);
-        _finderPathWithPaginationFindByProvisioningTargetIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION,
-                "findByProvisioningTargetIndex",
-                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"provisioningTargetIndex"}, true);
+                new String[]{Long.class.getName(), Long.class.getName()}, new String[]{"serviceParameterIndex", "companyId"}, false);
+        _finderPathWithPaginationFindByProvisioningTargetIndex = new FinderPath(
+                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByProvisioningTargetIndex", new String[]{Long.class.getName(), Long.class.getName(),
+                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"provisioningTargetIndex", "companyId"}, true);
         _finderPathWithoutPaginationFindByProvisioningTargetIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
-                "findByProvisioningTargetIndex", new String[]{Long.class.getName()}, new String[]{"provisioningTargetIndex"}, true);
+                "findByProvisioningTargetIndex", new String[]{Long.class.getName(), Long.class.getName()},
+                new String[]{"provisioningTargetIndex", "companyId"}, true);
         _finderPathCountByProvisioningTargetIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByProvisioningTargetIndex",
-                new String[]{Long.class.getName()}, new String[]{"provisioningTargetIndex"}, false);
+                new String[]{Long.class.getName(), Long.class.getName()}, new String[]{"provisioningTargetIndex", "companyId"}, false);
+        _finderPathWithPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"companyId"}, true);
+        _finderPathWithoutPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, true);
+        _finderPathCountByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, false);
     }
 
 

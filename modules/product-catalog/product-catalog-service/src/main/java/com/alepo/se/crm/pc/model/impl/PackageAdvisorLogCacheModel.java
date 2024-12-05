@@ -64,8 +64,10 @@ public class PackageAdvisorLogCacheModel implements CacheModel<PackageAdvisorLog
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(17);
-        sb.append("{packageAdvisorLogIndex=");
+        StringBundler sb = new StringBundler(19);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", packageAdvisorLogIndex=");
         sb.append(packageAdvisorLogIndex);
         sb.append(", sessionID=");
         sb.append(sessionID);
@@ -90,6 +92,7 @@ public class PackageAdvisorLogCacheModel implements CacheModel<PackageAdvisorLog
     public PackageAdvisorLog toEntityModel()
     {
         PackageAdvisorLogImpl packageAdvisorLogImpl = new PackageAdvisorLogImpl();
+        packageAdvisorLogImpl.setCompanyId(companyId);
         packageAdvisorLogImpl.setPackageAdvisorLogIndex(packageAdvisorLogIndex);
         if (sessionID == null)
         {
@@ -141,6 +144,7 @@ public class PackageAdvisorLogCacheModel implements CacheModel<PackageAdvisorLog
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         packageAdvisorLogIndex = objectInput.readLong();
         sessionID = objectInput.readUTF();
         userID = objectInput.readInt();
@@ -155,6 +159,7 @@ public class PackageAdvisorLogCacheModel implements CacheModel<PackageAdvisorLog
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(packageAdvisorLogIndex);
         if (sessionID == null)
         {
@@ -193,6 +198,7 @@ public class PackageAdvisorLogCacheModel implements CacheModel<PackageAdvisorLog
         }
     }
 
+    public long companyId;
     public long packageAdvisorLogIndex;
     public String sessionID;
     public int userID;

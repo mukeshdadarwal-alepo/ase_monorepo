@@ -32,6 +32,7 @@ public class PlanContractMappingSoap implements Serializable
     public static PlanContractMappingSoap toSoapModel(PlanContractMapping model)
     {
         PlanContractMappingSoap soapModel = new PlanContractMappingSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setPlanContractMappingIndex(model.getPlanContractMappingIndex());
         soapModel.setPlanIndex(model.getPlanIndex());
         soapModel.setContractIndex(model.getContractIndex());
@@ -97,6 +98,18 @@ public class PlanContractMappingSoap implements Serializable
     }
 
 
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
+    }
+
+
     public long getPlanContractMappingIndex()
     {
         return _planContractMappingIndex;
@@ -132,6 +145,7 @@ public class PlanContractMappingSoap implements Serializable
         _contractIndex = contractIndex;
     }
 
+    private long _companyId;
     private long _planContractMappingIndex;
     private long _planIndex;
     private long _contractIndex;

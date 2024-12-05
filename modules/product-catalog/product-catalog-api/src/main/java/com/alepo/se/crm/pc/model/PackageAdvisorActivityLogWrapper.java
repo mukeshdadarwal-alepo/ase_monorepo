@@ -43,6 +43,7 @@ public class PackageAdvisorActivityLogWrapper extends BaseModelWrapper<PackageAd
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("packageAdvisorActivityLogID", getPackageAdvisorActivityLogID());
         attributes.put("packageAdvisorLogIndex", getPackageAdvisorLogIndex());
         attributes.put("activityName", getActivityName());
@@ -55,6 +56,11 @@ public class PackageAdvisorActivityLogWrapper extends BaseModelWrapper<PackageAd
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long packageAdvisorActivityLogID = (Long) attributes.get("packageAdvisorActivityLogID");
         if (packageAdvisorActivityLogID != null)
         {
@@ -116,6 +122,18 @@ public class PackageAdvisorActivityLogWrapper extends BaseModelWrapper<PackageAd
     public int getActivityUsageValue()
     {
         return model.getActivityUsageValue();
+    }
+
+
+    /**
+     * Returns the company ID of this package advisor activity log.
+     *
+     * @return the company ID of this package advisor activity log
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -197,6 +215,18 @@ public class PackageAdvisorActivityLogWrapper extends BaseModelWrapper<PackageAd
     public void setActivityUsageValue(int ActivityUsageValue)
     {
         model.setActivityUsageValue(ActivityUsageValue);
+    }
+
+
+    /**
+     * Sets the company ID of this package advisor activity log.
+     *
+     * @param companyId the company ID of this package advisor activity log
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

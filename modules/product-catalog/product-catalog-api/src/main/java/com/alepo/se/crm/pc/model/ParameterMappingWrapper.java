@@ -40,6 +40,7 @@ public class ParameterMappingWrapper extends BaseModelWrapper<ParameterMapping> 
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("parameterMappingIndex", getParameterMappingIndex());
         attributes.put("provisioningTargetIndex", getProvisioningTargetIndex());
         attributes.put("serviceParameterIndex", getServiceParameterIndex());
@@ -51,6 +52,11 @@ public class ParameterMappingWrapper extends BaseModelWrapper<ParameterMapping> 
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long parameterMappingIndex = (Long) attributes.get("parameterMappingIndex");
         if (parameterMappingIndex != null)
         {
@@ -71,6 +77,18 @@ public class ParameterMappingWrapper extends BaseModelWrapper<ParameterMapping> 
         {
             setTargetParameterIndex(targetParameterIndex);
         }
+    }
+
+
+    /**
+     * Returns the company ID of this parameter mapping.
+     *
+     * @return the company ID of this parameter mapping
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -138,6 +156,18 @@ public class ParameterMappingWrapper extends BaseModelWrapper<ParameterMapping> 
     public void persist()
     {
         model.persist();
+    }
+
+
+    /**
+     * Sets the company ID of this parameter mapping.
+     *
+     * @param companyId the company ID of this parameter mapping
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

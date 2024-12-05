@@ -43,56 +43,247 @@ public interface PaymentPromotionPolicyPersistence extends BasePersistence<Payme
      * interface.
      */
     /**
-     * Returns the payment promotion policy where paymentMethod = &#63; or throws a
-     * <code>NoSuchPaymentPromotionPolicyException</code> if it could not be found.
+     * Returns the payment promotion policy where paymentMethod = &#63; and companyId =
+     * &#63; or throws a <code>NoSuchPaymentPromotionPolicyException</code> if it could
+     * not be found.
      *
      * @param paymentMethod the payment method
+     * @param companyId the company ID
      * @return the matching payment promotion policy
      * @throws NoSuchPaymentPromotionPolicyException if a matching payment promotion
      *             policy could not be found
      */
-    public PaymentPromotionPolicy findByPaymentMethod(long paymentMethod) throws NoSuchPaymentPromotionPolicyException;
+    public PaymentPromotionPolicy findByPaymentMethod(long paymentMethod, long companyId) throws NoSuchPaymentPromotionPolicyException;
 
 
     /**
-     * Returns the payment promotion policy where paymentMethod = &#63; or returns
-     * <code>null</code> if it could not be found. Uses the finder cache.
+     * Returns the payment promotion policy where paymentMethod = &#63; and companyId =
+     * &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param paymentMethod the payment method
+     * @param companyId the company ID
      * @return the matching payment promotion policy, or <code>null</code> if a matching
      *         payment promotion policy could not be found
      */
-    public PaymentPromotionPolicy fetchByPaymentMethod(long paymentMethod);
+    public PaymentPromotionPolicy fetchByPaymentMethod(long paymentMethod, long companyId);
 
 
     /**
-     * Returns the payment promotion policy where paymentMethod = &#63; or returns
-     * <code>null</code> if it could not be found, optionally using the finder cache.
+     * Returns the payment promotion policy where paymentMethod = &#63; and companyId =
+     * &#63; or returns <code>null</code> if it could not be found, optionally using the
+     * finder cache.
      *
      * @param paymentMethod the payment method
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching payment promotion policy, or <code>null</code> if a matching
      *         payment promotion policy could not be found
      */
-    public PaymentPromotionPolicy fetchByPaymentMethod(long paymentMethod, boolean useFinderCache);
+    public PaymentPromotionPolicy fetchByPaymentMethod(long paymentMethod, long companyId, boolean useFinderCache);
 
 
     /**
-     * Removes the payment promotion policy where paymentMethod = &#63; from the database.
+     * Removes the payment promotion policy where paymentMethod = &#63; and companyId =
+     * &#63; from the database.
      *
      * @param paymentMethod the payment method
+     * @param companyId the company ID
      * @return the payment promotion policy that was removed
      */
-    public PaymentPromotionPolicy removeByPaymentMethod(long paymentMethod) throws NoSuchPaymentPromotionPolicyException;
+    public PaymentPromotionPolicy removeByPaymentMethod(long paymentMethod, long companyId) throws NoSuchPaymentPromotionPolicyException;
 
 
     /**
-     * Returns the number of payment promotion policies where paymentMethod = &#63;.
+     * Returns the number of payment promotion policies where paymentMethod = &#63; and
+     * companyId = &#63;.
      *
      * @param paymentMethod the payment method
+     * @param companyId the company ID
      * @return the number of matching payment promotion policies
      */
-    public int countByPaymentMethod(long paymentMethod);
+    public int countByPaymentMethod(long paymentMethod, long companyId);
+
+
+    /**
+     * Returns all the payment promotion policies where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching payment promotion policies
+     */
+    public java.util.List<PaymentPromotionPolicy> findByCompanyId(long companyId);
+
+
+    /**
+     * Returns a range of all the payment promotion policies where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>PaymentPromotionPolicyModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of payment promotion policies
+     * @param end the upper bound of the range of payment promotion policies (not
+     *            inclusive)
+     * @return the range of matching payment promotion policies
+     */
+    public java.util.List<PaymentPromotionPolicy> findByCompanyId(long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the payment promotion policies where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>PaymentPromotionPolicyModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of payment promotion policies
+     * @param end the upper bound of the range of payment promotion policies (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching payment promotion policies
+     */
+    public java.util.List<PaymentPromotionPolicy> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<PaymentPromotionPolicy> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the payment promotion policies where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>PaymentPromotionPolicyModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of payment promotion policies
+     * @param end the upper bound of the range of payment promotion policies (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching payment promotion policies
+     */
+    public java.util.List<PaymentPromotionPolicy> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<PaymentPromotionPolicy> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first payment promotion policy in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching payment promotion policy
+     * @throws NoSuchPaymentPromotionPolicyException if a matching payment promotion
+     *             policy could not be found
+     */
+    public PaymentPromotionPolicy findByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<PaymentPromotionPolicy> orderByComparator) throws NoSuchPaymentPromotionPolicyException;
+
+
+    /**
+     * Returns the first payment promotion policy in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching payment promotion policy, or <code>null</code> if a
+     *         matching payment promotion policy could not be found
+     */
+    public PaymentPromotionPolicy fetchByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<PaymentPromotionPolicy> orderByComparator);
+
+
+    /**
+     * Returns the last payment promotion policy in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching payment promotion policy
+     * @throws NoSuchPaymentPromotionPolicyException if a matching payment promotion
+     *             policy could not be found
+     */
+    public PaymentPromotionPolicy findByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<PaymentPromotionPolicy> orderByComparator) throws NoSuchPaymentPromotionPolicyException;
+
+
+    /**
+     * Returns the last payment promotion policy in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching payment promotion policy, or <code>null</code> if a
+     *         matching payment promotion policy could not be found
+     */
+    public PaymentPromotionPolicy fetchByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<PaymentPromotionPolicy> orderByComparator);
+
+
+    /**
+     * Returns the payment promotion policies before and after the current payment
+     * promotion policy in the ordered set where companyId = &#63;.
+     *
+     * @param promotionIndex the primary key of the current payment promotion policy
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next payment promotion policy
+     * @throws NoSuchPaymentPromotionPolicyException if a payment promotion policy with
+     *             the primary key could not be found
+     */
+    public PaymentPromotionPolicy[] findByCompanyId_PrevAndNext(long promotionIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<PaymentPromotionPolicy> orderByComparator) throws NoSuchPaymentPromotionPolicyException;
+
+
+    /**
+     * Removes all the payment promotion policies where companyId = &#63; from the
+     * database.
+     *
+     * @param companyId the company ID
+     */
+    public void removeByCompanyId(long companyId);
+
+
+    /**
+     * Returns the number of payment promotion policies where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching payment promotion policies
+     */
+    public int countByCompanyId(long companyId);
 
 
     /**

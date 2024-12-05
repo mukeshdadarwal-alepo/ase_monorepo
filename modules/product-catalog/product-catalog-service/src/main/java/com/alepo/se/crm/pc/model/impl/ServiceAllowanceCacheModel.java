@@ -62,8 +62,10 @@ public class ServiceAllowanceCacheModel implements CacheModel<ServiceAllowance>,
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(19);
-        sb.append("{ServiceAllowanceIndex=");
+        StringBundler sb = new StringBundler(21);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", ServiceAllowanceIndex=");
         sb.append(ServiceAllowanceIndex);
         sb.append(", serviceOptionIndex=");
         sb.append(serviceOptionIndex);
@@ -90,6 +92,7 @@ public class ServiceAllowanceCacheModel implements CacheModel<ServiceAllowance>,
     public ServiceAllowance toEntityModel()
     {
         ServiceAllowanceImpl serviceAllowanceImpl = new ServiceAllowanceImpl();
+        serviceAllowanceImpl.setCompanyId(companyId);
         serviceAllowanceImpl.setServiceAllowanceIndex(ServiceAllowanceIndex);
         serviceAllowanceImpl.setServiceOptionIndex(serviceOptionIndex);
         serviceAllowanceImpl.setBankTypeIndex(bankTypeIndex);
@@ -114,6 +117,7 @@ public class ServiceAllowanceCacheModel implements CacheModel<ServiceAllowance>,
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         ServiceAllowanceIndex = objectInput.readLong();
         serviceOptionIndex = objectInput.readLong();
         bankTypeIndex = objectInput.readLong();
@@ -129,6 +133,7 @@ public class ServiceAllowanceCacheModel implements CacheModel<ServiceAllowance>,
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(ServiceAllowanceIndex);
         objectOutput.writeLong(serviceOptionIndex);
         objectOutput.writeLong(bankTypeIndex);
@@ -147,6 +152,7 @@ public class ServiceAllowanceCacheModel implements CacheModel<ServiceAllowance>,
         objectOutput.writeLong(rolloverpoliciesindex);
     }
 
+    public long companyId;
     public long ServiceAllowanceIndex;
     public long serviceOptionIndex;
     public long bankTypeIndex;

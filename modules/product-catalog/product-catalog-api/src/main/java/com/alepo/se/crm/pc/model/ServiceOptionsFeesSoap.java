@@ -32,6 +32,7 @@ public class ServiceOptionsFeesSoap implements Serializable
     public static ServiceOptionsFeesSoap toSoapModel(ServiceOptionsFees model)
     {
         ServiceOptionsFeesSoap soapModel = new ServiceOptionsFeesSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setServiceOptionFeeIndex(model.getServiceOptionFeeIndex());
         soapModel.setServiceOptionIndex(model.getServiceOptionIndex());
         soapModel.setFeeTypeIndex(model.getFeeTypeIndex());
@@ -99,6 +100,18 @@ public class ServiceOptionsFeesSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setServiceOptionFeeIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -203,6 +216,7 @@ public class ServiceOptionsFeesSoap implements Serializable
         _feeCategory = feeCategory;
     }
 
+    private long _companyId;
     private long _serviceOptionFeeIndex;
     private Long _serviceOptionIndex;
     private long _feeTypeIndex;

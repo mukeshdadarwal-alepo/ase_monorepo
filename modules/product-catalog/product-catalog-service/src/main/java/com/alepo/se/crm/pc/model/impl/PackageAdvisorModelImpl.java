@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -71,13 +72,14 @@ public class PackageAdvisorModelImpl extends BaseModelImpl<PackageAdvisor> imple
      * instead.
      */
     public static final String TABLE_NAME = "packageadvisor";
-    public static final Object[][] TABLE_COLUMNS = {{"PackageAdvisorID", Types.BIGINT}, {"PlanID", Types.INTEGER},
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"PackageAdvisorID", Types.BIGINT}, {"PlanID", Types.INTEGER},
             {"MinUsageIndicator", Types.DOUBLE}, {"MaxUsageIndicator", Types.DOUBLE}, {"UsageIndicatorUnit", Types.VARCHAR},
             {"MinBandwidthIndicator", Types.INTEGER}, {"MaxBandwidthIndicator", Types.INTEGER}, {"BandwidthUnit", Types.VARCHAR},
             {"SuitablePlanPeriod", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("PackageAdvisorID", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("PlanID", Types.INTEGER);
         TABLE_COLUMNS_MAP.put("MinUsageIndicator", Types.DOUBLE);
@@ -88,7 +90,7 @@ public class PackageAdvisorModelImpl extends BaseModelImpl<PackageAdvisor> imple
         TABLE_COLUMNS_MAP.put("BandwidthUnit", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("SuitablePlanPeriod", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table packageadvisor (PackageAdvisorID LONG not null primary key,PlanID INTEGER,MinUsageIndicator DOUBLE,MaxUsageIndicator DOUBLE,UsageIndicatorUnit VARCHAR(75) null,MinBandwidthIndicator INTEGER,MaxBandwidthIndicator INTEGER,BandwidthUnit VARCHAR(75) null,SuitablePlanPeriod VARCHAR(75) null)";
+    public static final String TABLE_SQL_CREATE = "create table packageadvisor (companyId LONG,PackageAdvisorID LONG not null primary key,PlanID INTEGER,MinUsageIndicator DOUBLE,MaxUsageIndicator DOUBLE,UsageIndicatorUnit VARCHAR(75) null,MinBandwidthIndicator INTEGER,MaxBandwidthIndicator INTEGER,BandwidthUnit VARCHAR(75) null,SuitablePlanPeriod VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table packageadvisor";
     public static final String ORDER_BY_JPQL = " ORDER BY packageAdvisor.packageAdvisorID ASC";
     public static final String ORDER_BY_SQL = " ORDER BY packageadvisor.PackageAdvisorID ASC";
@@ -99,7 +101,12 @@ public class PackageAdvisorModelImpl extends BaseModelImpl<PackageAdvisor> imple
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long PACKAGEADVISORID_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long PACKAGEADVISORID_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -135,6 +142,7 @@ public class PackageAdvisorModelImpl extends BaseModelImpl<PackageAdvisor> imple
             return null;
         }
         PackageAdvisor model = new PackageAdvisorImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setPackageAdvisorID(soapModel.getPackageAdvisorID());
         model.setPlanID(soapModel.getPlanID());
         model.setMinUsageIndicator(soapModel.getMinUsageIndicator());
@@ -290,6 +298,8 @@ public class PackageAdvisorModelImpl extends BaseModelImpl<PackageAdvisor> imple
     {
         Map<String, Function<PackageAdvisor, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<PackageAdvisor, Object>>();
         Map<String, BiConsumer<PackageAdvisor, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<PackageAdvisor, ?>>();
+        attributeGetterFunctions.put("companyId", PackageAdvisor::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<PackageAdvisor, Long>) PackageAdvisor::setCompanyId);
         attributeGetterFunctions.put("packageAdvisorID", PackageAdvisor::getPackageAdvisorID);
         attributeSetterBiConsumers.put("packageAdvisorID", (BiConsumer<PackageAdvisor, Long>) PackageAdvisor::setPackageAdvisorID);
         attributeGetterFunctions.put("planID", PackageAdvisor::getPlanID);
@@ -310,6 +320,36 @@ public class PackageAdvisorModelImpl extends BaseModelImpl<PackageAdvisor> imple
         attributeSetterBiConsumers.put("SuitablePlanPeriod", (BiConsumer<PackageAdvisor, String>) PackageAdvisor::setSuitablePlanPeriod);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -529,7 +569,7 @@ public class PackageAdvisorModelImpl extends BaseModelImpl<PackageAdvisor> imple
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, PackageAdvisor.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), PackageAdvisor.class.getName(), getPrimaryKey());
     }
 
 
@@ -557,6 +597,7 @@ public class PackageAdvisorModelImpl extends BaseModelImpl<PackageAdvisor> imple
     public Object clone()
     {
         PackageAdvisorImpl packageAdvisorImpl = new PackageAdvisorImpl();
+        packageAdvisorImpl.setCompanyId(getCompanyId());
         packageAdvisorImpl.setPackageAdvisorID(getPackageAdvisorID());
         packageAdvisorImpl.setPlanID(getPlanID());
         packageAdvisorImpl.setMinUsageIndicator(getMinUsageIndicator());
@@ -655,6 +696,7 @@ public class PackageAdvisorModelImpl extends BaseModelImpl<PackageAdvisor> imple
     public CacheModel<PackageAdvisor> toCacheModel()
     {
         PackageAdvisorCacheModel packageAdvisorCacheModel = new PackageAdvisorCacheModel();
+        packageAdvisorCacheModel.companyId = getCompanyId();
         packageAdvisorCacheModel.packageAdvisorID = getPackageAdvisorID();
         packageAdvisorCacheModel.planID = getPlanID();
         packageAdvisorCacheModel.minUsageIndicator = getMinUsageIndicator();
@@ -735,6 +777,7 @@ public class PackageAdvisorModelImpl extends BaseModelImpl<PackageAdvisor> imple
         private static final Function<InvocationHandler, PackageAdvisor> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _packageAdvisorID;
     private int _planID;
     private double _minUsageIndicator;
@@ -775,6 +818,7 @@ public class PackageAdvisorModelImpl extends BaseModelImpl<PackageAdvisor> imple
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("PackageAdvisorID", _packageAdvisorID);
         _columnOriginalValues.put("PlanID", _planID);
         _columnOriginalValues.put("MinUsageIndicator", _minUsageIndicator);
@@ -812,15 +856,16 @@ public class PackageAdvisorModelImpl extends BaseModelImpl<PackageAdvisor> imple
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("PackageAdvisorID", 1L);
-        columnBitmasks.put("PlanID", 2L);
-        columnBitmasks.put("MinUsageIndicator", 4L);
-        columnBitmasks.put("MaxUsageIndicator", 8L);
-        columnBitmasks.put("UsageIndicatorUnit", 16L);
-        columnBitmasks.put("MinBandwidthIndicator", 32L);
-        columnBitmasks.put("MaxBandwidthIndicator", 64L);
-        columnBitmasks.put("BandwidthUnit", 128L);
-        columnBitmasks.put("SuitablePlanPeriod", 256L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("PackageAdvisorID", 2L);
+        columnBitmasks.put("PlanID", 4L);
+        columnBitmasks.put("MinUsageIndicator", 8L);
+        columnBitmasks.put("MaxUsageIndicator", 16L);
+        columnBitmasks.put("UsageIndicatorUnit", 32L);
+        columnBitmasks.put("MinBandwidthIndicator", 64L);
+        columnBitmasks.put("MaxBandwidthIndicator", 128L);
+        columnBitmasks.put("BandwidthUnit", 256L);
+        columnBitmasks.put("SuitablePlanPeriod", 512L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

@@ -13,6 +13,7 @@ package com.alepo.se.crm.pc.model;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import java.util.Date;
 
@@ -37,7 +38,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface DiscountPoliciesModel extends BaseModel<DiscountPolicies>
+public interface DiscountPoliciesModel extends BaseModel<DiscountPolicies>, ShardedModel
 {
 
     /*
@@ -61,6 +62,24 @@ public interface DiscountPoliciesModel extends BaseModel<DiscountPolicies>
      * @param primaryKey the primary key of this discount policies
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this discount policies.
+     *
+     * @return the company ID of this discount policies
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this discount policies.
+     *
+     * @param companyId the company ID of this discount policies
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

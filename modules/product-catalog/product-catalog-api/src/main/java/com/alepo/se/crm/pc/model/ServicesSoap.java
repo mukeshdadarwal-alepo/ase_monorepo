@@ -32,6 +32,7 @@ public class ServicesSoap implements Serializable
     public static ServicesSoap toSoapModel(Services model)
     {
         ServicesSoap soapModel = new ServicesSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setServiceIndex(model.getServiceIndex());
         soapModel.setServiceName(model.getServiceName());
         soapModel.setDescription(model.getDescription());
@@ -100,6 +101,18 @@ public class ServicesSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setServiceIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -210,6 +223,7 @@ public class ServicesSoap implements Serializable
         _serviceDisplayName = serviceDisplayName;
     }
 
+    private long _companyId;
     private long _serviceIndex;
     private String _serviceName;
     private String _description;

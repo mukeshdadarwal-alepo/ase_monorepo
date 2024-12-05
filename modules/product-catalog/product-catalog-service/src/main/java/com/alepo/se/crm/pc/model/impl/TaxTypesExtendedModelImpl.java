@@ -72,17 +72,19 @@ public class TaxTypesExtendedModelImpl extends BaseModelImpl<TaxTypesExtended> i
      * instead.
      */
     public static final String TABLE_NAME = "taxtypesextended";
-    public static final Object[][] TABLE_COLUMNS = {{"TAXTYPEEXTENDEDINDEX", Types.BIGINT}, {"TAXTYPEINDEX", Types.BIGINT},
-            {"TAX4DESC", Types.VARCHAR}, {"TAX4RATE", Types.FLOAT}, {"TAX4APPLYSTATE", Types.BOOLEAN}, {"TAX4GLCODE", Types.INTEGER},
-            {"TAX5DESC", Types.VARCHAR}, {"TAX5RATE", Types.FLOAT}, {"TAX5APPLYSTATE", Types.BOOLEAN}, {"TAX5GLCODE", Types.INTEGER},
-            {"TAX6DESC", Types.VARCHAR}, {"TAX6RATE", Types.FLOAT}, {"TAX6APPLYSTATE", Types.BOOLEAN}, {"TAX6GLCODE", Types.INTEGER},
-            {"TAX7DESC", Types.VARCHAR}, {"TAX7RATE", Types.FLOAT}, {"TAX7APPLYSTATE", Types.BOOLEAN}, {"TAX7GLCODE", Types.INTEGER},
-            {"TAX8DESC", Types.VARCHAR}, {"TAX8RATE", Types.FLOAT}, {"TAX8APPLYSTATE", Types.BOOLEAN}, {"TAX8GLCODE", Types.INTEGER},
-            {"TAX9DESC", Types.VARCHAR}, {"TAX9RATE", Types.FLOAT}, {"TAX9APPLYSTATE", Types.BOOLEAN}, {"TAX9GLCODE", Types.INTEGER},
-            {"TAX10DESC", Types.VARCHAR}, {"TAX10RATE", Types.FLOAT}, {"TAX10APPLYSTATE", Types.BOOLEAN}, {"TAX10GLCODE", Types.INTEGER}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"TAXTYPEEXTENDEDINDEX", Types.BIGINT},
+            {"TAXTYPEINDEX", Types.BIGINT}, {"TAX4DESC", Types.VARCHAR}, {"TAX4RATE", Types.FLOAT}, {"TAX4APPLYSTATE", Types.BOOLEAN},
+            {"TAX4GLCODE", Types.INTEGER}, {"TAX5DESC", Types.VARCHAR}, {"TAX5RATE", Types.FLOAT}, {"TAX5APPLYSTATE", Types.BOOLEAN},
+            {"TAX5GLCODE", Types.INTEGER}, {"TAX6DESC", Types.VARCHAR}, {"TAX6RATE", Types.FLOAT}, {"TAX6APPLYSTATE", Types.BOOLEAN},
+            {"TAX6GLCODE", Types.INTEGER}, {"TAX7DESC", Types.VARCHAR}, {"TAX7RATE", Types.FLOAT}, {"TAX7APPLYSTATE", Types.BOOLEAN},
+            {"TAX7GLCODE", Types.INTEGER}, {"TAX8DESC", Types.VARCHAR}, {"TAX8RATE", Types.FLOAT}, {"TAX8APPLYSTATE", Types.BOOLEAN},
+            {"TAX8GLCODE", Types.INTEGER}, {"TAX9DESC", Types.VARCHAR}, {"TAX9RATE", Types.FLOAT}, {"TAX9APPLYSTATE", Types.BOOLEAN},
+            {"TAX9GLCODE", Types.INTEGER}, {"TAX10DESC", Types.VARCHAR}, {"TAX10RATE", Types.FLOAT}, {"TAX10APPLYSTATE", Types.BOOLEAN},
+            {"TAX10GLCODE", Types.INTEGER}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("TAXTYPEEXTENDEDINDEX", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("TAXTYPEINDEX", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("TAX4DESC", Types.VARCHAR);
@@ -114,7 +116,7 @@ public class TaxTypesExtendedModelImpl extends BaseModelImpl<TaxTypesExtended> i
         TABLE_COLUMNS_MAP.put("TAX10APPLYSTATE", Types.BOOLEAN);
         TABLE_COLUMNS_MAP.put("TAX10GLCODE", Types.INTEGER);
     }
-    public static final String TABLE_SQL_CREATE = "create table taxtypesextended (TAXTYPEEXTENDEDINDEX LONG not null primary key,TAXTYPEINDEX LONG,TAX4DESC VARCHAR(75) null,TAX4RATE DOUBLE,TAX4APPLYSTATE BOOLEAN,TAX4GLCODE INTEGER,TAX5DESC VARCHAR(75) null,TAX5RATE DOUBLE,TAX5APPLYSTATE BOOLEAN,TAX5GLCODE INTEGER,TAX6DESC VARCHAR(75) null,TAX6RATE DOUBLE,TAX6APPLYSTATE BOOLEAN,TAX6GLCODE INTEGER,TAX7DESC VARCHAR(75) null,TAX7RATE DOUBLE,TAX7APPLYSTATE BOOLEAN,TAX7GLCODE INTEGER,TAX8DESC VARCHAR(75) null,TAX8RATE DOUBLE,TAX8APPLYSTATE BOOLEAN,TAX8GLCODE INTEGER,TAX9DESC VARCHAR(75) null,TAX9RATE DOUBLE,TAX9APPLYSTATE BOOLEAN,TAX9GLCODE INTEGER,TAX10DESC VARCHAR(75) null,TAX10RATE DOUBLE,TAX10APPLYSTATE BOOLEAN,TAX10GLCODE INTEGER)";
+    public static final String TABLE_SQL_CREATE = "create table taxtypesextended (companyId LONG,TAXTYPEEXTENDEDINDEX LONG not null primary key,TAXTYPEINDEX LONG,TAX4DESC VARCHAR(75) null,TAX4RATE DOUBLE,TAX4APPLYSTATE BOOLEAN,TAX4GLCODE INTEGER,TAX5DESC VARCHAR(75) null,TAX5RATE DOUBLE,TAX5APPLYSTATE BOOLEAN,TAX5GLCODE INTEGER,TAX6DESC VARCHAR(75) null,TAX6RATE DOUBLE,TAX6APPLYSTATE BOOLEAN,TAX6GLCODE INTEGER,TAX7DESC VARCHAR(75) null,TAX7RATE DOUBLE,TAX7APPLYSTATE BOOLEAN,TAX7GLCODE INTEGER,TAX8DESC VARCHAR(75) null,TAX8RATE DOUBLE,TAX8APPLYSTATE BOOLEAN,TAX8GLCODE INTEGER,TAX9DESC VARCHAR(75) null,TAX9RATE DOUBLE,TAX9APPLYSTATE BOOLEAN,TAX9GLCODE INTEGER,TAX10DESC VARCHAR(75) null,TAX10RATE DOUBLE,TAX10APPLYSTATE BOOLEAN,TAX10GLCODE INTEGER)";
     public static final String TABLE_SQL_DROP = "drop table taxtypesextended";
     public static final String ORDER_BY_JPQL = " ORDER BY taxTypesExtended.taxTypeExtendedIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY taxtypesextended.TAXTYPEEXTENDEDINDEX ASC";
@@ -125,12 +127,17 @@ public class TaxTypesExtendedModelImpl extends BaseModelImpl<TaxTypesExtended> i
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long TAXTYPEINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long TAXTYPEEXTENDEDINDEX_COLUMN_BITMASK = 2L;
+    public static final long TAXTYPEINDEX_COLUMN_BITMASK = 2L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long TAXTYPEEXTENDEDINDEX_COLUMN_BITMASK = 4L;
 
 
     /**
@@ -166,6 +173,7 @@ public class TaxTypesExtendedModelImpl extends BaseModelImpl<TaxTypesExtended> i
             return null;
         }
         TaxTypesExtended model = new TaxTypesExtendedImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setTaxTypeExtendedIndex(soapModel.getTaxTypeExtendedIndex());
         model.setTaxTypeIndex(soapModel.getTaxTypeIndex());
         model.setTaxFourDesc(soapModel.getTaxFourDesc());
@@ -342,6 +350,8 @@ public class TaxTypesExtendedModelImpl extends BaseModelImpl<TaxTypesExtended> i
     {
         Map<String, Function<TaxTypesExtended, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<TaxTypesExtended, Object>>();
         Map<String, BiConsumer<TaxTypesExtended, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<TaxTypesExtended, ?>>();
+        attributeGetterFunctions.put("companyId", TaxTypesExtended::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<TaxTypesExtended, Long>) TaxTypesExtended::setCompanyId);
         attributeGetterFunctions.put("taxTypeExtendedIndex", TaxTypesExtended::getTaxTypeExtendedIndex);
         attributeSetterBiConsumers.put("taxTypeExtendedIndex", (BiConsumer<TaxTypesExtended, Long>) TaxTypesExtended::setTaxTypeExtendedIndex);
         attributeGetterFunctions.put("taxTypeIndex", TaxTypesExtended::getTaxTypeIndex);
@@ -404,6 +414,36 @@ public class TaxTypesExtendedModelImpl extends BaseModelImpl<TaxTypesExtended> i
         attributeSetterBiConsumers.put("taxTenGlCode", (BiConsumer<TaxTypesExtended, Integer>) TaxTypesExtended::setTaxTenGlCode);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -1117,7 +1157,7 @@ public class TaxTypesExtendedModelImpl extends BaseModelImpl<TaxTypesExtended> i
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, TaxTypesExtended.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), TaxTypesExtended.class.getName(), getPrimaryKey());
     }
 
 
@@ -1145,6 +1185,7 @@ public class TaxTypesExtendedModelImpl extends BaseModelImpl<TaxTypesExtended> i
     public Object clone()
     {
         TaxTypesExtendedImpl taxTypesExtendedImpl = new TaxTypesExtendedImpl();
+        taxTypesExtendedImpl.setCompanyId(getCompanyId());
         taxTypesExtendedImpl.setTaxTypeExtendedIndex(getTaxTypeExtendedIndex());
         taxTypesExtendedImpl.setTaxTypeIndex(getTaxTypeIndex());
         taxTypesExtendedImpl.setTaxFourDesc(getTaxFourDesc());
@@ -1264,6 +1305,7 @@ public class TaxTypesExtendedModelImpl extends BaseModelImpl<TaxTypesExtended> i
     public CacheModel<TaxTypesExtended> toCacheModel()
     {
         TaxTypesExtendedCacheModel taxTypesExtendedCacheModel = new TaxTypesExtendedCacheModel();
+        taxTypesExtendedCacheModel.companyId = getCompanyId();
         taxTypesExtendedCacheModel.taxTypeExtendedIndex = getTaxTypeExtendedIndex();
         taxTypesExtendedCacheModel.taxTypeIndex = getTaxTypeIndex();
         taxTypesExtendedCacheModel.taxFourDesc = getTaxFourDesc();
@@ -1385,6 +1427,7 @@ public class TaxTypesExtendedModelImpl extends BaseModelImpl<TaxTypesExtended> i
         private static final Function<InvocationHandler, TaxTypesExtended> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _taxTypeExtendedIndex;
     private long _taxTypeIndex;
     private String _taxFourDesc;
@@ -1446,6 +1489,7 @@ public class TaxTypesExtendedModelImpl extends BaseModelImpl<TaxTypesExtended> i
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("TAXTYPEEXTENDEDINDEX", _taxTypeExtendedIndex);
         _columnOriginalValues.put("TAXTYPEINDEX", _taxTypeIndex);
         _columnOriginalValues.put("TAX4DESC", _taxFourDesc);
@@ -1526,36 +1570,37 @@ public class TaxTypesExtendedModelImpl extends BaseModelImpl<TaxTypesExtended> i
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("TAXTYPEEXTENDEDINDEX", 1L);
-        columnBitmasks.put("TAXTYPEINDEX", 2L);
-        columnBitmasks.put("TAX4DESC", 4L);
-        columnBitmasks.put("TAX4RATE", 8L);
-        columnBitmasks.put("TAX4APPLYSTATE", 16L);
-        columnBitmasks.put("TAX4GLCODE", 32L);
-        columnBitmasks.put("TAX5DESC", 64L);
-        columnBitmasks.put("TAX5RATE", 128L);
-        columnBitmasks.put("TAX5APPLYSTATE", 256L);
-        columnBitmasks.put("TAX5GLCODE", 512L);
-        columnBitmasks.put("TAX6DESC", 1024L);
-        columnBitmasks.put("TAX6RATE", 2048L);
-        columnBitmasks.put("TAX6APPLYSTATE", 4096L);
-        columnBitmasks.put("TAX6GLCODE", 8192L);
-        columnBitmasks.put("TAX7DESC", 16384L);
-        columnBitmasks.put("TAX7RATE", 32768L);
-        columnBitmasks.put("TAX7APPLYSTATE", 65536L);
-        columnBitmasks.put("TAX7GLCODE", 131072L);
-        columnBitmasks.put("TAX8DESC", 262144L);
-        columnBitmasks.put("TAX8RATE", 524288L);
-        columnBitmasks.put("TAX8APPLYSTATE", 1048576L);
-        columnBitmasks.put("TAX8GLCODE", 2097152L);
-        columnBitmasks.put("TAX9DESC", 4194304L);
-        columnBitmasks.put("TAX9RATE", 8388608L);
-        columnBitmasks.put("TAX9APPLYSTATE", 16777216L);
-        columnBitmasks.put("TAX9GLCODE", 33554432L);
-        columnBitmasks.put("TAX10DESC", 67108864L);
-        columnBitmasks.put("TAX10RATE", 134217728L);
-        columnBitmasks.put("TAX10APPLYSTATE", 268435456L);
-        columnBitmasks.put("TAX10GLCODE", 536870912L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("TAXTYPEEXTENDEDINDEX", 2L);
+        columnBitmasks.put("TAXTYPEINDEX", 4L);
+        columnBitmasks.put("TAX4DESC", 8L);
+        columnBitmasks.put("TAX4RATE", 16L);
+        columnBitmasks.put("TAX4APPLYSTATE", 32L);
+        columnBitmasks.put("TAX4GLCODE", 64L);
+        columnBitmasks.put("TAX5DESC", 128L);
+        columnBitmasks.put("TAX5RATE", 256L);
+        columnBitmasks.put("TAX5APPLYSTATE", 512L);
+        columnBitmasks.put("TAX5GLCODE", 1024L);
+        columnBitmasks.put("TAX6DESC", 2048L);
+        columnBitmasks.put("TAX6RATE", 4096L);
+        columnBitmasks.put("TAX6APPLYSTATE", 8192L);
+        columnBitmasks.put("TAX6GLCODE", 16384L);
+        columnBitmasks.put("TAX7DESC", 32768L);
+        columnBitmasks.put("TAX7RATE", 65536L);
+        columnBitmasks.put("TAX7APPLYSTATE", 131072L);
+        columnBitmasks.put("TAX7GLCODE", 262144L);
+        columnBitmasks.put("TAX8DESC", 524288L);
+        columnBitmasks.put("TAX8RATE", 1048576L);
+        columnBitmasks.put("TAX8APPLYSTATE", 2097152L);
+        columnBitmasks.put("TAX8GLCODE", 4194304L);
+        columnBitmasks.put("TAX9DESC", 8388608L);
+        columnBitmasks.put("TAX9RATE", 16777216L);
+        columnBitmasks.put("TAX9APPLYSTATE", 33554432L);
+        columnBitmasks.put("TAX9GLCODE", 67108864L);
+        columnBitmasks.put("TAX10DESC", 134217728L);
+        columnBitmasks.put("TAX10RATE", 268435456L);
+        columnBitmasks.put("TAX10APPLYSTATE", 536870912L);
+        columnBitmasks.put("TAX10GLCODE", 1073741824L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

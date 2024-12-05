@@ -72,9 +72,9 @@ public class ServiceParametersModelImpl extends BaseModelImpl<ServiceParameters>
      * instead.
      */
     public static final String TABLE_NAME = "ServiceParameters";
-    public static final Object[][] TABLE_COLUMNS = {{"serviceParameterIndex", Types.BIGINT}, {"serviceIndex", Types.INTEGER},
-            {"serviceOptionIndex", Types.INTEGER}, {"eventType", Types.INTEGER}, {"parameterName", Types.VARCHAR}, {"accessMode", Types.VARCHAR},
-            {"defaultValue", Types.VARCHAR}, {"inventoryTypeIndex", Types.INTEGER}, {"actionLink", Types.VARCHAR},
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"serviceParameterIndex", Types.BIGINT},
+            {"serviceIndex", Types.INTEGER}, {"serviceOptionIndex", Types.INTEGER}, {"eventType", Types.INTEGER}, {"parameterName", Types.VARCHAR},
+            {"accessMode", Types.VARCHAR}, {"defaultValue", Types.VARCHAR}, {"inventoryTypeIndex", Types.INTEGER}, {"actionLink", Types.VARCHAR},
             {"subscriptionColumn", Types.VARCHAR}, {"serviceTransactionColumn", Types.VARCHAR}, {"valueInputControl", Types.INTEGER},
             {"mapstoUsersColumn", Types.VARCHAR}, {"displayOrder", Types.INTEGER}, {"displayType", Types.INTEGER}, {"validation", Types.VARCHAR},
             {"externalProcessor", Types.VARCHAR}, {"storeValueIn", Types.VARCHAR}, {"regex", Types.VARCHAR}, {"isServiceIdentifier", Types.BOOLEAN},
@@ -82,6 +82,7 @@ public class ServiceParametersModelImpl extends BaseModelImpl<ServiceParameters>
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("serviceParameterIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("serviceIndex", Types.INTEGER);
         TABLE_COLUMNS_MAP.put("serviceOptionIndex", Types.INTEGER);
@@ -104,7 +105,7 @@ public class ServiceParametersModelImpl extends BaseModelImpl<ServiceParameters>
         TABLE_COLUMNS_MAP.put("isServiceIdentifier", Types.BOOLEAN);
         TABLE_COLUMNS_MAP.put("packageName", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table ServiceParameters (serviceParameterIndex LONG not null primary key,serviceIndex INTEGER,serviceOptionIndex INTEGER,eventType INTEGER,parameterName VARCHAR(75) null,accessMode VARCHAR(75) null,defaultValue VARCHAR(75) null,inventoryTypeIndex INTEGER,actionLink VARCHAR(75) null,subscriptionColumn VARCHAR(75) null,serviceTransactionColumn VARCHAR(75) null,valueInputControl INTEGER,mapstoUsersColumn VARCHAR(75) null,displayOrder INTEGER,displayType INTEGER,validation VARCHAR(75) null,externalProcessor VARCHAR(75) null,storeValueIn VARCHAR(75) null,regex VARCHAR(75) null,isServiceIdentifier BOOLEAN,packageName VARCHAR(75) null)";
+    public static final String TABLE_SQL_CREATE = "create table ServiceParameters (companyId LONG,serviceParameterIndex LONG not null primary key,serviceIndex INTEGER,serviceOptionIndex INTEGER,eventType INTEGER,parameterName VARCHAR(75) null,accessMode VARCHAR(75) null,defaultValue VARCHAR(75) null,inventoryTypeIndex INTEGER,actionLink VARCHAR(75) null,subscriptionColumn VARCHAR(75) null,serviceTransactionColumn VARCHAR(75) null,valueInputControl INTEGER,mapstoUsersColumn VARCHAR(75) null,displayOrder INTEGER,displayType INTEGER,validation VARCHAR(75) null,externalProcessor VARCHAR(75) null,storeValueIn VARCHAR(75) null,regex VARCHAR(75) null,isServiceIdentifier BOOLEAN,packageName VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table ServiceParameters";
     public static final String ORDER_BY_JPQL = " ORDER BY serviceParameters.displayOrder ASC";
     public static final String ORDER_BY_SQL = " ORDER BY ServiceParameters.displayOrder ASC";
@@ -115,37 +116,42 @@ public class ServiceParametersModelImpl extends BaseModelImpl<ServiceParameters>
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long INVENTORYTYPEINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long PARAMETERNAME_COLUMN_BITMASK = 2L;
+    public static final long INVENTORYTYPEINDEX_COLUMN_BITMASK = 2L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long SERVICEIDENTIFIER_COLUMN_BITMASK = 4L;
+    public static final long PARAMETERNAME_COLUMN_BITMASK = 4L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long SERVICEINDEX_COLUMN_BITMASK = 8L;
+    public static final long SERVICEIDENTIFIER_COLUMN_BITMASK = 8L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long SERVICEOPTIONINDEX_COLUMN_BITMASK = 16L;
+    public static final long SERVICEINDEX_COLUMN_BITMASK = 16L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long SERVICETRANSACTIONCOLUMN_COLUMN_BITMASK = 32L;
+    public static final long SERVICEOPTIONINDEX_COLUMN_BITMASK = 32L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long DISPLAYORDER_COLUMN_BITMASK = 64L;
+    public static final long SERVICETRANSACTIONCOLUMN_COLUMN_BITMASK = 64L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long DISPLAYORDER_COLUMN_BITMASK = 128L;
 
 
     /**
@@ -181,6 +187,7 @@ public class ServiceParametersModelImpl extends BaseModelImpl<ServiceParameters>
             return null;
         }
         ServiceParameters model = new ServiceParametersImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setServiceParameterIndex(soapModel.getServiceParameterIndex());
         model.setServiceIndex(soapModel.getServiceIndex());
         model.setServiceOptionIndex(soapModel.getServiceOptionIndex());
@@ -348,6 +355,8 @@ public class ServiceParametersModelImpl extends BaseModelImpl<ServiceParameters>
     {
         Map<String, Function<ServiceParameters, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<ServiceParameters, Object>>();
         Map<String, BiConsumer<ServiceParameters, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<ServiceParameters, ?>>();
+        attributeGetterFunctions.put("companyId", ServiceParameters::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<ServiceParameters, Long>) ServiceParameters::setCompanyId);
         attributeGetterFunctions.put("serviceParameterIndex", ServiceParameters::getServiceParameterIndex);
         attributeSetterBiConsumers.put("serviceParameterIndex", (BiConsumer<ServiceParameters, Long>) ServiceParameters::setServiceParameterIndex);
         attributeGetterFunctions.put("serviceIndex", ServiceParameters::getServiceIndex);
@@ -393,6 +402,36 @@ public class ServiceParametersModelImpl extends BaseModelImpl<ServiceParameters>
         attributeSetterBiConsumers.put("packageName", (BiConsumer<ServiceParameters, String>) ServiceParameters::setPackageName);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -977,7 +1016,7 @@ public class ServiceParametersModelImpl extends BaseModelImpl<ServiceParameters>
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, ServiceParameters.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), ServiceParameters.class.getName(), getPrimaryKey());
     }
 
 
@@ -1005,6 +1044,7 @@ public class ServiceParametersModelImpl extends BaseModelImpl<ServiceParameters>
     public Object clone()
     {
         ServiceParametersImpl serviceParametersImpl = new ServiceParametersImpl();
+        serviceParametersImpl.setCompanyId(getCompanyId());
         serviceParametersImpl.setServiceParameterIndex(getServiceParameterIndex());
         serviceParametersImpl.setServiceIndex(getServiceIndex());
         serviceParametersImpl.setServiceOptionIndex(getServiceOptionIndex());
@@ -1120,6 +1160,7 @@ public class ServiceParametersModelImpl extends BaseModelImpl<ServiceParameters>
     public CacheModel<ServiceParameters> toCacheModel()
     {
         ServiceParametersCacheModel serviceParametersCacheModel = new ServiceParametersCacheModel();
+        serviceParametersCacheModel.companyId = getCompanyId();
         serviceParametersCacheModel.serviceParameterIndex = getServiceParameterIndex();
         serviceParametersCacheModel.serviceIndex = getServiceIndex();
         serviceParametersCacheModel.serviceOptionIndex = getServiceOptionIndex();
@@ -1257,6 +1298,7 @@ public class ServiceParametersModelImpl extends BaseModelImpl<ServiceParameters>
         private static final Function<InvocationHandler, ServiceParameters> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _serviceParameterIndex;
     private int _serviceIndex;
     private int _serviceOptionIndex;
@@ -1309,6 +1351,7 @@ public class ServiceParametersModelImpl extends BaseModelImpl<ServiceParameters>
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("serviceParameterIndex", _serviceParameterIndex);
         _columnOriginalValues.put("serviceIndex", _serviceIndex);
         _columnOriginalValues.put("serviceOptionIndex", _serviceOptionIndex);
@@ -1352,27 +1395,28 @@ public class ServiceParametersModelImpl extends BaseModelImpl<ServiceParameters>
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("serviceParameterIndex", 1L);
-        columnBitmasks.put("serviceIndex", 2L);
-        columnBitmasks.put("serviceOptionIndex", 4L);
-        columnBitmasks.put("eventType", 8L);
-        columnBitmasks.put("parameterName", 16L);
-        columnBitmasks.put("accessMode", 32L);
-        columnBitmasks.put("defaultValue", 64L);
-        columnBitmasks.put("inventoryTypeIndex", 128L);
-        columnBitmasks.put("actionLink", 256L);
-        columnBitmasks.put("subscriptionColumn", 512L);
-        columnBitmasks.put("serviceTransactionColumn", 1024L);
-        columnBitmasks.put("valueInputControl", 2048L);
-        columnBitmasks.put("mapstoUsersColumn", 4096L);
-        columnBitmasks.put("displayOrder", 8192L);
-        columnBitmasks.put("displayType", 16384L);
-        columnBitmasks.put("validation", 32768L);
-        columnBitmasks.put("externalProcessor", 65536L);
-        columnBitmasks.put("storeValueIn", 131072L);
-        columnBitmasks.put("regex", 262144L);
-        columnBitmasks.put("isServiceIdentifier", 524288L);
-        columnBitmasks.put("packageName", 1048576L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("serviceParameterIndex", 2L);
+        columnBitmasks.put("serviceIndex", 4L);
+        columnBitmasks.put("serviceOptionIndex", 8L);
+        columnBitmasks.put("eventType", 16L);
+        columnBitmasks.put("parameterName", 32L);
+        columnBitmasks.put("accessMode", 64L);
+        columnBitmasks.put("defaultValue", 128L);
+        columnBitmasks.put("inventoryTypeIndex", 256L);
+        columnBitmasks.put("actionLink", 512L);
+        columnBitmasks.put("subscriptionColumn", 1024L);
+        columnBitmasks.put("serviceTransactionColumn", 2048L);
+        columnBitmasks.put("valueInputControl", 4096L);
+        columnBitmasks.put("mapstoUsersColumn", 8192L);
+        columnBitmasks.put("displayOrder", 16384L);
+        columnBitmasks.put("displayType", 32768L);
+        columnBitmasks.put("validation", 65536L);
+        columnBitmasks.put("externalProcessor", 131072L);
+        columnBitmasks.put("storeValueIn", 262144L);
+        columnBitmasks.put("regex", 524288L);
+        columnBitmasks.put("isServiceIdentifier", 1048576L);
+        columnBitmasks.put("packageName", 2097152L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

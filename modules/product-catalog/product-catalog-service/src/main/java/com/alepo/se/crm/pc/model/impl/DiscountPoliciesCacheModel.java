@@ -64,8 +64,10 @@ public class DiscountPoliciesCacheModel implements CacheModel<DiscountPolicies>,
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(41);
-        sb.append("{discountPolicyIndex=");
+        StringBundler sb = new StringBundler(43);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", discountPolicyIndex=");
         sb.append(discountPolicyIndex);
         sb.append(", discountPolicyName=");
         sb.append(discountPolicyName);
@@ -114,6 +116,7 @@ public class DiscountPoliciesCacheModel implements CacheModel<DiscountPolicies>,
     public DiscountPolicies toEntityModel()
     {
         DiscountPoliciesImpl discountPoliciesImpl = new DiscountPoliciesImpl();
+        discountPoliciesImpl.setCompanyId(companyId);
         discountPoliciesImpl.setDiscountPolicyIndex(discountPolicyIndex);
         if (discountPolicyName == null)
         {
@@ -191,6 +194,7 @@ public class DiscountPoliciesCacheModel implements CacheModel<DiscountPolicies>,
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         discountPolicyIndex = objectInput.readLong();
         discountPolicyName = objectInput.readUTF();
         active = objectInput.readBoolean();
@@ -217,6 +221,7 @@ public class DiscountPoliciesCacheModel implements CacheModel<DiscountPolicies>,
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(discountPolicyIndex);
         if (discountPolicyName == null)
         {
@@ -274,6 +279,7 @@ public class DiscountPoliciesCacheModel implements CacheModel<DiscountPolicies>,
         objectOutput.writeLong(endDate);
     }
 
+    public long companyId;
     public long discountPolicyIndex;
     public String discountPolicyName;
     public boolean active;

@@ -335,6 +335,15 @@ public class PaymentPromotionPolicyLocalServiceWrapper
     }
 
 
+    /**
+     * Retrieves the payment promotion policy associated with a specific payment method.
+     *
+     * @param paymentMethod The payment method for which the promotion policy is to be
+     *            retrieved.
+     * @return The PaymentPromotionPolicy object corresponding to the specified payment
+     *         method. If no policy is found, this method may return null or throw an
+     *         exception, depending on the implementation. @AIGeneratedComment.
+     */
     @Override
     public com.alepo.se.crm.pc.model.PaymentPromotionPolicy getPaymentPromotionPolicyByPaymentMethod(int paymentMethod)
             throws com.alepo.se.crm.pc.exception.NoSuchPaymentPromotionPolicyException, com.liferay.portal.kernel.exception.SystemException
@@ -354,6 +363,17 @@ public class PaymentPromotionPolicyLocalServiceWrapper
     }
 
 
+    /**
+     * Determines if a payment promotion policy is available for the specified payment
+     * method.
+     *
+     * @param paymentMethod The payment method to check for a promotion policy.
+     * @return True if a promotion policy exists for the given payment method, false
+     *         otherwise.
+     * @throws NoSuchPaymentPromotionPolicyException if the payment promotion policy does
+     *             not exist.
+     * @throws SystemException if a system error occurs. @AIGeneratedComment.
+     */
     @Override
     public boolean isPaymentPromotionPolicyAvailable(int paymentMethod)
             throws com.alepo.se.crm.pc.exception.NoSuchPaymentPromotionPolicyException, com.liferay.portal.kernel.exception.SystemException

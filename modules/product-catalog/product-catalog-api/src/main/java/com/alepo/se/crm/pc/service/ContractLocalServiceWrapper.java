@@ -247,11 +247,12 @@ public class ContractLocalServiceWrapper implements ContractLocalService, Servic
 
 
     /**
-     * Returns the contract object based on contract name.
+     * Finds a single contract by its name.
      *
-     * @param name
-     * @return
-     * @throws SystemException
+     * @param name The name of the contract to find.
+     * @return The Contract object with the specified name, or null if no match is found.
+     * @throws SystemException if there is an error during the search
+     *             operation. @AIGeneratedComment.
      */
     @Override
     public com.alepo.se.crm.pc.model.Contract findByName(String name) throws com.liferay.portal.kernel.exception.SystemException
@@ -307,6 +308,14 @@ public class ContractLocalServiceWrapper implements ContractLocalService, Servic
     }
 
 
+    /**
+     * Retrieves a list of contracts that match the given name.
+     *
+     * @param name The name of the contracts to retrieve.
+     * @return A list of Contract objects that have the specified name.
+     * @throws SystemException if there is an error accessing the data
+     *             source. @AIGeneratedComment.
+     */
     @Override
     public java.util.List<com.alepo.se.crm.pc.model.Contract> getContractsByName(String name)
             throws com.liferay.portal.kernel.exception.SystemException
@@ -316,12 +325,14 @@ public class ContractLocalServiceWrapper implements ContractLocalService, Servic
 
 
     /**
-     * This method return the contract list which is associated with service option. But
-     * Service option must be associated with any plan otherwise this method return null.
+     * Retrieves a list of contracts associated with a specific service option plan index.
      *
-     * @param serviceOptionIndex
-     * @return list
-     * @throws SystemException
+     * @param serviceOptionIndex The index of the service option plan used to filter
+     *            contracts.
+     * @return A list of Contract objects associated with the given service option plan
+     *         index.
+     * @throws SystemException if there is an error accessing the data
+     *             source. @AIGeneratedComment.
      */
     @Override
     public java.util.List<com.alepo.se.crm.pc.model.Contract> getContractsByServiceOptionPlan(long serviceOptionIndex)

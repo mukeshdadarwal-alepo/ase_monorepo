@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -71,12 +72,13 @@ public class UsageActivityRangeModelImpl extends BaseModelImpl<UsageActivityRang
      * interface instead.
      */
     public static final String TABLE_NAME = "usageactivityrange";
-    public static final Object[][] TABLE_COLUMNS = {{"ActivityRangeID", Types.BIGINT}, {"ActivityID", Types.INTEGER},
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"ActivityRangeID", Types.BIGINT}, {"ActivityID", Types.INTEGER},
             {"ActivityRangePeriod", Types.VARCHAR}, {"LowUsageValue", Types.INTEGER}, {"NormalUsageValue", Types.INTEGER},
             {"HeavyUsageValue", Types.INTEGER}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("ActivityRangeID", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("ActivityID", Types.INTEGER);
         TABLE_COLUMNS_MAP.put("ActivityRangePeriod", Types.VARCHAR);
@@ -84,7 +86,7 @@ public class UsageActivityRangeModelImpl extends BaseModelImpl<UsageActivityRang
         TABLE_COLUMNS_MAP.put("NormalUsageValue", Types.INTEGER);
         TABLE_COLUMNS_MAP.put("HeavyUsageValue", Types.INTEGER);
     }
-    public static final String TABLE_SQL_CREATE = "create table usageactivityrange (ActivityRangeID LONG not null primary key,ActivityID INTEGER,ActivityRangePeriod VARCHAR(75) null,LowUsageValue INTEGER,NormalUsageValue INTEGER,HeavyUsageValue INTEGER)";
+    public static final String TABLE_SQL_CREATE = "create table usageactivityrange (companyId LONG,ActivityRangeID LONG not null primary key,ActivityID INTEGER,ActivityRangePeriod VARCHAR(75) null,LowUsageValue INTEGER,NormalUsageValue INTEGER,HeavyUsageValue INTEGER)";
     public static final String TABLE_SQL_DROP = "drop table usageactivityrange";
     public static final String ORDER_BY_JPQL = " ORDER BY usageActivityRange.activityRangeID ASC";
     public static final String ORDER_BY_SQL = " ORDER BY usageactivityrange.ActivityRangeID ASC";
@@ -95,7 +97,12 @@ public class UsageActivityRangeModelImpl extends BaseModelImpl<UsageActivityRang
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long ACTIVITYRANGEID_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long ACTIVITYRANGEID_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -131,6 +138,7 @@ public class UsageActivityRangeModelImpl extends BaseModelImpl<UsageActivityRang
             return null;
         }
         UsageActivityRange model = new UsageActivityRangeImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setActivityRangeID(soapModel.getActivityRangeID());
         model.setActivityID(soapModel.getActivityID());
         model.setActivityRangePeriod(soapModel.getActivityRangePeriod());
@@ -283,6 +291,8 @@ public class UsageActivityRangeModelImpl extends BaseModelImpl<UsageActivityRang
     {
         Map<String, Function<UsageActivityRange, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<UsageActivityRange, Object>>();
         Map<String, BiConsumer<UsageActivityRange, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<UsageActivityRange, ?>>();
+        attributeGetterFunctions.put("companyId", UsageActivityRange::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<UsageActivityRange, Long>) UsageActivityRange::setCompanyId);
         attributeGetterFunctions.put("activityRangeID", UsageActivityRange::getActivityRangeID);
         attributeSetterBiConsumers.put("activityRangeID", (BiConsumer<UsageActivityRange, Long>) UsageActivityRange::setActivityRangeID);
         attributeGetterFunctions.put("activityID", UsageActivityRange::getActivityID);
@@ -297,6 +307,36 @@ public class UsageActivityRangeModelImpl extends BaseModelImpl<UsageActivityRang
         attributeSetterBiConsumers.put("heavyUsageValue", (BiConsumer<UsageActivityRange, Integer>) UsageActivityRange::setHeavyUsageValue);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -445,7 +485,7 @@ public class UsageActivityRangeModelImpl extends BaseModelImpl<UsageActivityRang
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, UsageActivityRange.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), UsageActivityRange.class.getName(), getPrimaryKey());
     }
 
 
@@ -473,6 +513,7 @@ public class UsageActivityRangeModelImpl extends BaseModelImpl<UsageActivityRang
     public Object clone()
     {
         UsageActivityRangeImpl usageActivityRangeImpl = new UsageActivityRangeImpl();
+        usageActivityRangeImpl.setCompanyId(getCompanyId());
         usageActivityRangeImpl.setActivityRangeID(getActivityRangeID());
         usageActivityRangeImpl.setActivityID(getActivityID());
         usageActivityRangeImpl.setActivityRangePeriod(getActivityRangePeriod());
@@ -568,6 +609,7 @@ public class UsageActivityRangeModelImpl extends BaseModelImpl<UsageActivityRang
     public CacheModel<UsageActivityRange> toCacheModel()
     {
         UsageActivityRangeCacheModel usageActivityRangeCacheModel = new UsageActivityRangeCacheModel();
+        usageActivityRangeCacheModel.companyId = getCompanyId();
         usageActivityRangeCacheModel.activityRangeID = getActivityRangeID();
         usageActivityRangeCacheModel.activityID = getActivityID();
         usageActivityRangeCacheModel.activityRangePeriod = getActivityRangePeriod();
@@ -635,6 +677,7 @@ public class UsageActivityRangeModelImpl extends BaseModelImpl<UsageActivityRang
         private static final Function<InvocationHandler, UsageActivityRange> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _activityRangeID;
     private int _activityID;
     private String _activityRangePeriod;
@@ -672,6 +715,7 @@ public class UsageActivityRangeModelImpl extends BaseModelImpl<UsageActivityRang
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("ActivityRangeID", _activityRangeID);
         _columnOriginalValues.put("ActivityID", _activityID);
         _columnOriginalValues.put("ActivityRangePeriod", _activityRangePeriod);
@@ -704,12 +748,13 @@ public class UsageActivityRangeModelImpl extends BaseModelImpl<UsageActivityRang
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("ActivityRangeID", 1L);
-        columnBitmasks.put("ActivityID", 2L);
-        columnBitmasks.put("ActivityRangePeriod", 4L);
-        columnBitmasks.put("LowUsageValue", 8L);
-        columnBitmasks.put("NormalUsageValue", 16L);
-        columnBitmasks.put("HeavyUsageValue", 32L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("ActivityRangeID", 2L);
+        columnBitmasks.put("ActivityID", 4L);
+        columnBitmasks.put("ActivityRangePeriod", 8L);
+        columnBitmasks.put("LowUsageValue", 16L);
+        columnBitmasks.put("NormalUsageValue", 32L);
+        columnBitmasks.put("HeavyUsageValue", 64L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

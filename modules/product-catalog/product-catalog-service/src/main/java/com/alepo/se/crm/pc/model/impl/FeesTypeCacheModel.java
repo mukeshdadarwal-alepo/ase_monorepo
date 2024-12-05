@@ -62,8 +62,10 @@ public class FeesTypeCacheModel implements CacheModel<FeesType>, Externalizable
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(11);
-        sb.append("{feeTypeIndex=");
+        StringBundler sb = new StringBundler(13);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", feeTypeIndex=");
         sb.append(feeTypeIndex);
         sb.append(", name=");
         sb.append(name);
@@ -82,6 +84,7 @@ public class FeesTypeCacheModel implements CacheModel<FeesType>, Externalizable
     public FeesType toEntityModel()
     {
         FeesTypeImpl feesTypeImpl = new FeesTypeImpl();
+        feesTypeImpl.setCompanyId(companyId);
         feesTypeImpl.setFeeTypeIndex(feeTypeIndex);
         if (name == null)
         {
@@ -109,6 +112,7 @@ public class FeesTypeCacheModel implements CacheModel<FeesType>, Externalizable
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         feeTypeIndex = objectInput.readLong();
         name = objectInput.readUTF();
         description = objectInput.readUTF();
@@ -120,6 +124,7 @@ public class FeesTypeCacheModel implements CacheModel<FeesType>, Externalizable
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(feeTypeIndex);
         if (name == null)
         {
@@ -141,6 +146,7 @@ public class FeesTypeCacheModel implements CacheModel<FeesType>, Externalizable
         objectOutput.writeInt(feeCategory);
     }
 
+    public long companyId;
     public long feeTypeIndex;
     public String name;
     public String description;

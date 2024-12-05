@@ -44,6 +44,7 @@ public class CreditTransferPolicyWrapper extends BaseModelWrapper<CreditTransfer
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("creditTransferPolicyIndex", getCreditTransferPolicyIndex());
         attributes.put("policyName", getPolicyName());
         attributes.put("allowedPlanIndex", getAllowedPlanIndex());
@@ -64,6 +65,11 @@ public class CreditTransferPolicyWrapper extends BaseModelWrapper<CreditTransfer
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long creditTransferPolicyIndex = (Long) attributes.get("creditTransferPolicyIndex");
         if (creditTransferPolicyIndex != null)
         {
@@ -177,6 +183,18 @@ public class CreditTransferPolicyWrapper extends BaseModelWrapper<CreditTransfer
     public Integer getChargeAmountType()
     {
         return model.getChargeAmountType();
+    }
+
+
+    /**
+     * Returns the company ID of this credit transfer policy.
+     *
+     * @return the company ID of this credit transfer policy
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -352,6 +370,18 @@ public class CreditTransferPolicyWrapper extends BaseModelWrapper<CreditTransfer
     public void setChargeAmountType(Integer chargeAmountType)
     {
         model.setChargeAmountType(chargeAmountType);
+    }
+
+
+    /**
+     * Sets the company ID of this credit transfer policy.
+     *
+     * @param companyId the company ID of this credit transfer policy
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

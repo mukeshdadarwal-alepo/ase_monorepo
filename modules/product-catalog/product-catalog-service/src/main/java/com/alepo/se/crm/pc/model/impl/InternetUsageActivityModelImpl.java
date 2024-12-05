@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -71,12 +72,14 @@ public class InternetUsageActivityModelImpl extends BaseModelImpl<InternetUsageA
      * interface instead.
      */
     public static final String TABLE_NAME = "internetusageactivity";
-    public static final Object[][] TABLE_COLUMNS = {{"ActivityID", Types.BIGINT}, {"ActivityGroup", Types.VARCHAR}, {"ActivityName", Types.VARCHAR},
-            {"ActivityUnitName", Types.VARCHAR}, {"ActivityDescription", Types.VARCHAR}, {"UsageCalcFactor", Types.INTEGER},
-            {"CalcFactorDataUnit", Types.VARCHAR}, {"UsageCalcFactorInBytes", Types.BIGINT}, {"isActive", Types.BOOLEAN}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"ActivityID", Types.BIGINT}, {"ActivityGroup", Types.VARCHAR},
+            {"ActivityName", Types.VARCHAR}, {"ActivityUnitName", Types.VARCHAR}, {"ActivityDescription", Types.VARCHAR},
+            {"UsageCalcFactor", Types.INTEGER}, {"CalcFactorDataUnit", Types.VARCHAR}, {"UsageCalcFactorInBytes", Types.BIGINT},
+            {"isActive", Types.BOOLEAN}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("ActivityID", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("ActivityGroup", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("ActivityName", Types.VARCHAR);
@@ -87,7 +90,7 @@ public class InternetUsageActivityModelImpl extends BaseModelImpl<InternetUsageA
         TABLE_COLUMNS_MAP.put("UsageCalcFactorInBytes", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("isActive", Types.BOOLEAN);
     }
-    public static final String TABLE_SQL_CREATE = "create table internetusageactivity (ActivityID LONG not null primary key,ActivityGroup VARCHAR(75) null,ActivityName VARCHAR(75) null,ActivityUnitName VARCHAR(75) null,ActivityDescription VARCHAR(75) null,UsageCalcFactor INTEGER,CalcFactorDataUnit VARCHAR(75) null,UsageCalcFactorInBytes LONG,isActive BOOLEAN)";
+    public static final String TABLE_SQL_CREATE = "create table internetusageactivity (companyId LONG,ActivityID LONG not null primary key,ActivityGroup VARCHAR(75) null,ActivityName VARCHAR(75) null,ActivityUnitName VARCHAR(75) null,ActivityDescription VARCHAR(75) null,UsageCalcFactor INTEGER,CalcFactorDataUnit VARCHAR(75) null,UsageCalcFactorInBytes LONG,isActive BOOLEAN)";
     public static final String TABLE_SQL_DROP = "drop table internetusageactivity";
     public static final String ORDER_BY_JPQL = " ORDER BY internetUsageActivity.activityID ASC";
     public static final String ORDER_BY_SQL = " ORDER BY internetusageactivity.ActivityID ASC";
@@ -98,7 +101,12 @@ public class InternetUsageActivityModelImpl extends BaseModelImpl<InternetUsageA
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long ACTIVITYID_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long ACTIVITYID_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -134,6 +142,7 @@ public class InternetUsageActivityModelImpl extends BaseModelImpl<InternetUsageA
             return null;
         }
         InternetUsageActivity model = new InternetUsageActivityImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setActivityID(soapModel.getActivityID());
         model.setActivityGroupID(soapModel.getActivityGroupID());
         model.setActivityName(soapModel.getActivityName());
@@ -289,6 +298,8 @@ public class InternetUsageActivityModelImpl extends BaseModelImpl<InternetUsageA
     {
         Map<String, Function<InternetUsageActivity, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<InternetUsageActivity, Object>>();
         Map<String, BiConsumer<InternetUsageActivity, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<InternetUsageActivity, ?>>();
+        attributeGetterFunctions.put("companyId", InternetUsageActivity::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<InternetUsageActivity, Long>) InternetUsageActivity::setCompanyId);
         attributeGetterFunctions.put("activityID", InternetUsageActivity::getActivityID);
         attributeSetterBiConsumers.put("activityID", (BiConsumer<InternetUsageActivity, Long>) InternetUsageActivity::setActivityID);
         attributeGetterFunctions.put("activityGroupID", InternetUsageActivity::getActivityGroupID);
@@ -312,6 +323,36 @@ public class InternetUsageActivityModelImpl extends BaseModelImpl<InternetUsageA
         attributeSetterBiConsumers.put("isActive", (BiConsumer<InternetUsageActivity, Boolean>) InternetUsageActivity::setIsActive);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -553,7 +594,7 @@ public class InternetUsageActivityModelImpl extends BaseModelImpl<InternetUsageA
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, InternetUsageActivity.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), InternetUsageActivity.class.getName(), getPrimaryKey());
     }
 
 
@@ -581,6 +622,7 @@ public class InternetUsageActivityModelImpl extends BaseModelImpl<InternetUsageA
     public Object clone()
     {
         InternetUsageActivityImpl internetUsageActivityImpl = new InternetUsageActivityImpl();
+        internetUsageActivityImpl.setCompanyId(getCompanyId());
         internetUsageActivityImpl.setActivityID(getActivityID());
         internetUsageActivityImpl.setActivityGroupID(getActivityGroupID());
         internetUsageActivityImpl.setActivityName(getActivityName());
@@ -679,6 +721,7 @@ public class InternetUsageActivityModelImpl extends BaseModelImpl<InternetUsageA
     public CacheModel<InternetUsageActivity> toCacheModel()
     {
         InternetUsageActivityCacheModel internetUsageActivityCacheModel = new InternetUsageActivityCacheModel();
+        internetUsageActivityCacheModel.companyId = getCompanyId();
         internetUsageActivityCacheModel.activityID = getActivityID();
         internetUsageActivityCacheModel.activityGroupID = getActivityGroupID();
         String activityGroupID = internetUsageActivityCacheModel.activityGroupID;
@@ -769,6 +812,7 @@ public class InternetUsageActivityModelImpl extends BaseModelImpl<InternetUsageA
         private static final Function<InvocationHandler, InternetUsageActivity> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _activityID;
     private String _activityGroupID;
     private String _activityName;
@@ -809,6 +853,7 @@ public class InternetUsageActivityModelImpl extends BaseModelImpl<InternetUsageA
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("ActivityID", _activityID);
         _columnOriginalValues.put("ActivityGroup", _activityGroupID);
         _columnOriginalValues.put("ActivityName", _activityName);
@@ -846,15 +891,16 @@ public class InternetUsageActivityModelImpl extends BaseModelImpl<InternetUsageA
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("ActivityID", 1L);
-        columnBitmasks.put("ActivityGroup", 2L);
-        columnBitmasks.put("ActivityName", 4L);
-        columnBitmasks.put("ActivityUnitName", 8L);
-        columnBitmasks.put("ActivityDescription", 16L);
-        columnBitmasks.put("UsageCalcFactor", 32L);
-        columnBitmasks.put("CalcFactorDataUnit", 64L);
-        columnBitmasks.put("UsageCalcFactorInBytes", 128L);
-        columnBitmasks.put("isActive", 256L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("ActivityID", 2L);
+        columnBitmasks.put("ActivityGroup", 4L);
+        columnBitmasks.put("ActivityName", 8L);
+        columnBitmasks.put("ActivityUnitName", 16L);
+        columnBitmasks.put("ActivityDescription", 32L);
+        columnBitmasks.put("UsageCalcFactor", 64L);
+        columnBitmasks.put("CalcFactorDataUnit", 128L);
+        columnBitmasks.put("UsageCalcFactorInBytes", 256L);
+        columnBitmasks.put("isActive", 512L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

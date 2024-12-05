@@ -41,6 +41,7 @@ public class PackageAdvisorLogWrapper extends BaseModelWrapper<PackageAdvisorLog
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("packageAdvisorLogIndex", getPackageAdvisorLogIndex());
         attributes.put("sessionID", getSessionID());
         attributes.put("userID", getUserID());
@@ -56,6 +57,11 @@ public class PackageAdvisorLogWrapper extends BaseModelWrapper<PackageAdvisorLog
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long packageAdvisorLogIndex = (Long) attributes.get("packageAdvisorLogIndex");
         if (packageAdvisorLogIndex != null)
         {
@@ -96,6 +102,18 @@ public class PackageAdvisorLogWrapper extends BaseModelWrapper<PackageAdvisorLog
         {
             setSuggestedPlanList(suggestedPlanList);
         }
+    }
+
+
+    /**
+     * Returns the company ID of this package advisor log.
+     *
+     * @return the company ID of this package advisor log
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -211,6 +229,18 @@ public class PackageAdvisorLogWrapper extends BaseModelWrapper<PackageAdvisorLog
     public void persist()
     {
         model.persist();
+    }
+
+
+    /**
+     * Sets the company ID of this package advisor log.
+     *
+     * @param companyId the company ID of this package advisor log
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

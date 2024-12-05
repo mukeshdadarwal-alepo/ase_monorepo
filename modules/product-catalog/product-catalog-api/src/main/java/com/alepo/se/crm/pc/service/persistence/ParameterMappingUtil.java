@@ -139,21 +139,23 @@ public class ParameterMappingUtil
 
     /**
      * Returns all the parameter mappings where provisioningTargetIndex = &#63; and
-     * serviceParameterIndex = &#63;.
+     * serviceParameterIndex = &#63; and companyId = &#63;.
      *
      * @param provisioningTargetIndex the provisioning target index
      * @param serviceParameterIndex the service parameter index
+     * @param companyId the company ID
      * @return the matching parameter mappings
      */
-    public static List<ParameterMapping> findByProvisioningTargetAndServiceParameter(long provisioningTargetIndex, long serviceParameterIndex)
+    public static List<ParameterMapping> findByProvisioningTargetAndServiceParameter(long provisioningTargetIndex, long serviceParameterIndex,
+            long companyId)
     {
-        return getPersistence().findByProvisioningTargetAndServiceParameter(provisioningTargetIndex, serviceParameterIndex);
+        return getPersistence().findByProvisioningTargetAndServiceParameter(provisioningTargetIndex, serviceParameterIndex, companyId);
     }
 
 
     /**
      * Returns a range of all the parameter mappings where provisioningTargetIndex = &#63;
-     * and serviceParameterIndex = &#63;.
+     * and serviceParameterIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -168,20 +170,22 @@ public class ParameterMappingUtil
      *
      * @param provisioningTargetIndex the provisioning target index
      * @param serviceParameterIndex the service parameter index
+     * @param companyId the company ID
      * @param start the lower bound of the range of parameter mappings
      * @param end the upper bound of the range of parameter mappings (not inclusive)
      * @return the range of matching parameter mappings
      */
     public static List<ParameterMapping> findByProvisioningTargetAndServiceParameter(long provisioningTargetIndex, long serviceParameterIndex,
-            int start, int end)
+            long companyId, int start, int end)
     {
-        return getPersistence().findByProvisioningTargetAndServiceParameter(provisioningTargetIndex, serviceParameterIndex, start, end);
+        return getPersistence().findByProvisioningTargetAndServiceParameter(provisioningTargetIndex, serviceParameterIndex, companyId, start, end);
     }
 
 
     /**
      * Returns an ordered range of all the parameter mappings where
-     * provisioningTargetIndex = &#63; and serviceParameterIndex = &#63;.
+     * provisioningTargetIndex = &#63; and serviceParameterIndex = &#63; and companyId =
+     * &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -196,6 +200,7 @@ public class ParameterMappingUtil
      *
      * @param provisioningTargetIndex the provisioning target index
      * @param serviceParameterIndex the service parameter index
+     * @param companyId the company ID
      * @param start the lower bound of the range of parameter mappings
      * @param end the upper bound of the range of parameter mappings (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -203,16 +208,17 @@ public class ParameterMappingUtil
      * @return the ordered range of matching parameter mappings
      */
     public static List<ParameterMapping> findByProvisioningTargetAndServiceParameter(long provisioningTargetIndex, long serviceParameterIndex,
-            int start, int end, OrderByComparator<ParameterMapping> orderByComparator)
+            long companyId, int start, int end, OrderByComparator<ParameterMapping> orderByComparator)
     {
-        return getPersistence().findByProvisioningTargetAndServiceParameter(provisioningTargetIndex, serviceParameterIndex, start, end,
+        return getPersistence().findByProvisioningTargetAndServiceParameter(provisioningTargetIndex, serviceParameterIndex, companyId, start, end,
                 orderByComparator);
     }
 
 
     /**
      * Returns an ordered range of all the parameter mappings where
-     * provisioningTargetIndex = &#63; and serviceParameterIndex = &#63;.
+     * provisioningTargetIndex = &#63; and serviceParameterIndex = &#63; and companyId =
+     * &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -227,6 +233,7 @@ public class ParameterMappingUtil
      *
      * @param provisioningTargetIndex the provisioning target index
      * @param serviceParameterIndex the service parameter index
+     * @param companyId the company ID
      * @param start the lower bound of the range of parameter mappings
      * @param end the upper bound of the range of parameter mappings (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -235,19 +242,21 @@ public class ParameterMappingUtil
      * @return the ordered range of matching parameter mappings
      */
     public static List<ParameterMapping> findByProvisioningTargetAndServiceParameter(long provisioningTargetIndex, long serviceParameterIndex,
-            int start, int end, OrderByComparator<ParameterMapping> orderByComparator, boolean useFinderCache)
+            long companyId, int start, int end, OrderByComparator<ParameterMapping> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findByProvisioningTargetAndServiceParameter(provisioningTargetIndex, serviceParameterIndex, start, end,
+        return getPersistence().findByProvisioningTargetAndServiceParameter(provisioningTargetIndex, serviceParameterIndex, companyId, start, end,
                 orderByComparator, useFinderCache);
     }
 
 
     /**
      * Returns the first parameter mapping in the ordered set where
-     * provisioningTargetIndex = &#63; and serviceParameterIndex = &#63;.
+     * provisioningTargetIndex = &#63; and serviceParameterIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param provisioningTargetIndex the provisioning target index
      * @param serviceParameterIndex the service parameter index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching parameter mapping
@@ -255,36 +264,42 @@ public class ParameterMappingUtil
      *             be found
      */
     public static ParameterMapping findByProvisioningTargetAndServiceParameter_First(long provisioningTargetIndex, long serviceParameterIndex,
-            OrderByComparator<ParameterMapping> orderByComparator) throws com.alepo.se.crm.pc.exception.NoSuchParameterMappingException
+            long companyId, OrderByComparator<ParameterMapping> orderByComparator)
+            throws com.alepo.se.crm.pc.exception.NoSuchParameterMappingException
     {
-        return getPersistence().findByProvisioningTargetAndServiceParameter_First(provisioningTargetIndex, serviceParameterIndex, orderByComparator);
+        return getPersistence().findByProvisioningTargetAndServiceParameter_First(provisioningTargetIndex, serviceParameterIndex, companyId,
+                orderByComparator);
     }
 
 
     /**
      * Returns the first parameter mapping in the ordered set where
-     * provisioningTargetIndex = &#63; and serviceParameterIndex = &#63;.
+     * provisioningTargetIndex = &#63; and serviceParameterIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param provisioningTargetIndex the provisioning target index
      * @param serviceParameterIndex the service parameter index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching parameter mapping, or <code>null</code> if a matching
      *         parameter mapping could not be found
      */
     public static ParameterMapping fetchByProvisioningTargetAndServiceParameter_First(long provisioningTargetIndex, long serviceParameterIndex,
-            OrderByComparator<ParameterMapping> orderByComparator)
+            long companyId, OrderByComparator<ParameterMapping> orderByComparator)
     {
-        return getPersistence().fetchByProvisioningTargetAndServiceParameter_First(provisioningTargetIndex, serviceParameterIndex, orderByComparator);
+        return getPersistence().fetchByProvisioningTargetAndServiceParameter_First(provisioningTargetIndex, serviceParameterIndex, companyId,
+                orderByComparator);
     }
 
 
     /**
      * Returns the last parameter mapping in the ordered set where provisioningTargetIndex
-     * = &#63; and serviceParameterIndex = &#63;.
+     * = &#63; and serviceParameterIndex = &#63; and companyId = &#63;.
      *
      * @param provisioningTargetIndex the provisioning target index
      * @param serviceParameterIndex the service parameter index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching parameter mapping
@@ -292,38 +307,43 @@ public class ParameterMappingUtil
      *             be found
      */
     public static ParameterMapping findByProvisioningTargetAndServiceParameter_Last(long provisioningTargetIndex, long serviceParameterIndex,
-            OrderByComparator<ParameterMapping> orderByComparator) throws com.alepo.se.crm.pc.exception.NoSuchParameterMappingException
+            long companyId, OrderByComparator<ParameterMapping> orderByComparator)
+            throws com.alepo.se.crm.pc.exception.NoSuchParameterMappingException
     {
-        return getPersistence().findByProvisioningTargetAndServiceParameter_Last(provisioningTargetIndex, serviceParameterIndex, orderByComparator);
+        return getPersistence().findByProvisioningTargetAndServiceParameter_Last(provisioningTargetIndex, serviceParameterIndex, companyId,
+                orderByComparator);
     }
 
 
     /**
      * Returns the last parameter mapping in the ordered set where provisioningTargetIndex
-     * = &#63; and serviceParameterIndex = &#63;.
+     * = &#63; and serviceParameterIndex = &#63; and companyId = &#63;.
      *
      * @param provisioningTargetIndex the provisioning target index
      * @param serviceParameterIndex the service parameter index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching parameter mapping, or <code>null</code> if a matching
      *         parameter mapping could not be found
      */
     public static ParameterMapping fetchByProvisioningTargetAndServiceParameter_Last(long provisioningTargetIndex, long serviceParameterIndex,
-            OrderByComparator<ParameterMapping> orderByComparator)
+            long companyId, OrderByComparator<ParameterMapping> orderByComparator)
     {
-        return getPersistence().fetchByProvisioningTargetAndServiceParameter_Last(provisioningTargetIndex, serviceParameterIndex, orderByComparator);
+        return getPersistence().fetchByProvisioningTargetAndServiceParameter_Last(provisioningTargetIndex, serviceParameterIndex, companyId,
+                orderByComparator);
     }
 
 
     /**
      * Returns the parameter mappings before and after the current parameter mapping in
      * the ordered set where provisioningTargetIndex = &#63; and serviceParameterIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param parameterMappingIndex the primary key of the current parameter mapping
      * @param provisioningTargetIndex the provisioning target index
      * @param serviceParameterIndex the service parameter index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next parameter mapping
@@ -331,55 +351,60 @@ public class ParameterMappingUtil
      *             could not be found
      */
     public static ParameterMapping[] findByProvisioningTargetAndServiceParameter_PrevAndNext(long parameterMappingIndex, long provisioningTargetIndex,
-            long serviceParameterIndex, OrderByComparator<ParameterMapping> orderByComparator)
+            long serviceParameterIndex, long companyId, OrderByComparator<ParameterMapping> orderByComparator)
             throws com.alepo.se.crm.pc.exception.NoSuchParameterMappingException
     {
         return getPersistence().findByProvisioningTargetAndServiceParameter_PrevAndNext(parameterMappingIndex, provisioningTargetIndex,
-                serviceParameterIndex, orderByComparator);
+                serviceParameterIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Removes all the parameter mappings where provisioningTargetIndex = &#63; and
-     * serviceParameterIndex = &#63; from the database.
+     * serviceParameterIndex = &#63; and companyId = &#63; from the database.
      *
      * @param provisioningTargetIndex the provisioning target index
      * @param serviceParameterIndex the service parameter index
+     * @param companyId the company ID
      */
-    public static void removeByProvisioningTargetAndServiceParameter(long provisioningTargetIndex, long serviceParameterIndex)
+    public static void removeByProvisioningTargetAndServiceParameter(long provisioningTargetIndex, long serviceParameterIndex, long companyId)
     {
-        getPersistence().removeByProvisioningTargetAndServiceParameter(provisioningTargetIndex, serviceParameterIndex);
+        getPersistence().removeByProvisioningTargetAndServiceParameter(provisioningTargetIndex, serviceParameterIndex, companyId);
     }
 
 
     /**
      * Returns the number of parameter mappings where provisioningTargetIndex = &#63; and
-     * serviceParameterIndex = &#63;.
+     * serviceParameterIndex = &#63; and companyId = &#63;.
      *
      * @param provisioningTargetIndex the provisioning target index
      * @param serviceParameterIndex the service parameter index
+     * @param companyId the company ID
      * @return the number of matching parameter mappings
      */
-    public static int countByProvisioningTargetAndServiceParameter(long provisioningTargetIndex, long serviceParameterIndex)
+    public static int countByProvisioningTargetAndServiceParameter(long provisioningTargetIndex, long serviceParameterIndex, long companyId)
     {
-        return getPersistence().countByProvisioningTargetAndServiceParameter(provisioningTargetIndex, serviceParameterIndex);
+        return getPersistence().countByProvisioningTargetAndServiceParameter(provisioningTargetIndex, serviceParameterIndex, companyId);
     }
 
 
     /**
-     * Returns all the parameter mappings where serviceParameterIndex = &#63;.
+     * Returns all the parameter mappings where serviceParameterIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param serviceParameterIndex the service parameter index
+     * @param companyId the company ID
      * @return the matching parameter mappings
      */
-    public static List<ParameterMapping> findByServiceParameter(long serviceParameterIndex)
+    public static List<ParameterMapping> findByServiceParameter(long serviceParameterIndex, long companyId)
     {
-        return getPersistence().findByServiceParameter(serviceParameterIndex);
+        return getPersistence().findByServiceParameter(serviceParameterIndex, companyId);
     }
 
 
     /**
-     * Returns a range of all the parameter mappings where serviceParameterIndex = &#63;.
+     * Returns a range of all the parameter mappings where serviceParameterIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -393,19 +418,20 @@ public class ParameterMappingUtil
      * </p>
      *
      * @param serviceParameterIndex the service parameter index
+     * @param companyId the company ID
      * @param start the lower bound of the range of parameter mappings
      * @param end the upper bound of the range of parameter mappings (not inclusive)
      * @return the range of matching parameter mappings
      */
-    public static List<ParameterMapping> findByServiceParameter(long serviceParameterIndex, int start, int end)
+    public static List<ParameterMapping> findByServiceParameter(long serviceParameterIndex, long companyId, int start, int end)
     {
-        return getPersistence().findByServiceParameter(serviceParameterIndex, start, end);
+        return getPersistence().findByServiceParameter(serviceParameterIndex, companyId, start, end);
     }
 
 
     /**
      * Returns an ordered range of all the parameter mappings where serviceParameterIndex
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -419,22 +445,23 @@ public class ParameterMappingUtil
      * </p>
      *
      * @param serviceParameterIndex the service parameter index
+     * @param companyId the company ID
      * @param start the lower bound of the range of parameter mappings
      * @param end the upper bound of the range of parameter mappings (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching parameter mappings
      */
-    public static List<ParameterMapping> findByServiceParameter(long serviceParameterIndex, int start, int end,
+    public static List<ParameterMapping> findByServiceParameter(long serviceParameterIndex, long companyId, int start, int end,
             OrderByComparator<ParameterMapping> orderByComparator)
     {
-        return getPersistence().findByServiceParameter(serviceParameterIndex, start, end, orderByComparator);
+        return getPersistence().findByServiceParameter(serviceParameterIndex, companyId, start, end, orderByComparator);
     }
 
 
     /**
      * Returns an ordered range of all the parameter mappings where serviceParameterIndex
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -448,6 +475,7 @@ public class ParameterMappingUtil
      * </p>
      *
      * @param serviceParameterIndex the service parameter index
+     * @param companyId the company ID
      * @param start the lower bound of the range of parameter mappings
      * @param end the upper bound of the range of parameter mappings (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -455,139 +483,151 @@ public class ParameterMappingUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching parameter mappings
      */
-    public static List<ParameterMapping> findByServiceParameter(long serviceParameterIndex, int start, int end,
+    public static List<ParameterMapping> findByServiceParameter(long serviceParameterIndex, long companyId, int start, int end,
             OrderByComparator<ParameterMapping> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findByServiceParameter(serviceParameterIndex, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findByServiceParameter(serviceParameterIndex, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
      * Returns the first parameter mapping in the ordered set where serviceParameterIndex
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * @param serviceParameterIndex the service parameter index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching parameter mapping
      * @throws NoSuchParameterMappingException if a matching parameter mapping could not
      *             be found
      */
-    public static ParameterMapping findByServiceParameter_First(long serviceParameterIndex, OrderByComparator<ParameterMapping> orderByComparator)
-            throws com.alepo.se.crm.pc.exception.NoSuchParameterMappingException
+    public static ParameterMapping findByServiceParameter_First(long serviceParameterIndex, long companyId,
+            OrderByComparator<ParameterMapping> orderByComparator) throws com.alepo.se.crm.pc.exception.NoSuchParameterMappingException
     {
-        return getPersistence().findByServiceParameter_First(serviceParameterIndex, orderByComparator);
+        return getPersistence().findByServiceParameter_First(serviceParameterIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the first parameter mapping in the ordered set where serviceParameterIndex
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * @param serviceParameterIndex the service parameter index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching parameter mapping, or <code>null</code> if a matching
      *         parameter mapping could not be found
      */
-    public static ParameterMapping fetchByServiceParameter_First(long serviceParameterIndex, OrderByComparator<ParameterMapping> orderByComparator)
+    public static ParameterMapping fetchByServiceParameter_First(long serviceParameterIndex, long companyId,
+            OrderByComparator<ParameterMapping> orderByComparator)
     {
-        return getPersistence().fetchByServiceParameter_First(serviceParameterIndex, orderByComparator);
+        return getPersistence().fetchByServiceParameter_First(serviceParameterIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last parameter mapping in the ordered set where serviceParameterIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param serviceParameterIndex the service parameter index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching parameter mapping
      * @throws NoSuchParameterMappingException if a matching parameter mapping could not
      *             be found
      */
-    public static ParameterMapping findByServiceParameter_Last(long serviceParameterIndex, OrderByComparator<ParameterMapping> orderByComparator)
-            throws com.alepo.se.crm.pc.exception.NoSuchParameterMappingException
+    public static ParameterMapping findByServiceParameter_Last(long serviceParameterIndex, long companyId,
+            OrderByComparator<ParameterMapping> orderByComparator) throws com.alepo.se.crm.pc.exception.NoSuchParameterMappingException
     {
-        return getPersistence().findByServiceParameter_Last(serviceParameterIndex, orderByComparator);
+        return getPersistence().findByServiceParameter_Last(serviceParameterIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last parameter mapping in the ordered set where serviceParameterIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param serviceParameterIndex the service parameter index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching parameter mapping, or <code>null</code> if a matching
      *         parameter mapping could not be found
      */
-    public static ParameterMapping fetchByServiceParameter_Last(long serviceParameterIndex, OrderByComparator<ParameterMapping> orderByComparator)
+    public static ParameterMapping fetchByServiceParameter_Last(long serviceParameterIndex, long companyId,
+            OrderByComparator<ParameterMapping> orderByComparator)
     {
-        return getPersistence().fetchByServiceParameter_Last(serviceParameterIndex, orderByComparator);
+        return getPersistence().fetchByServiceParameter_Last(serviceParameterIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the parameter mappings before and after the current parameter mapping in
-     * the ordered set where serviceParameterIndex = &#63;.
+     * the ordered set where serviceParameterIndex = &#63; and companyId = &#63;.
      *
      * @param parameterMappingIndex the primary key of the current parameter mapping
      * @param serviceParameterIndex the service parameter index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next parameter mapping
      * @throws NoSuchParameterMappingException if a parameter mapping with the primary key
      *             could not be found
      */
-    public static ParameterMapping[] findByServiceParameter_PrevAndNext(long parameterMappingIndex, long serviceParameterIndex,
+    public static ParameterMapping[] findByServiceParameter_PrevAndNext(long parameterMappingIndex, long serviceParameterIndex, long companyId,
             OrderByComparator<ParameterMapping> orderByComparator) throws com.alepo.se.crm.pc.exception.NoSuchParameterMappingException
     {
-        return getPersistence().findByServiceParameter_PrevAndNext(parameterMappingIndex, serviceParameterIndex, orderByComparator);
+        return getPersistence().findByServiceParameter_PrevAndNext(parameterMappingIndex, serviceParameterIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Removes all the parameter mappings where serviceParameterIndex = &#63; from the
-     * database.
+     * Removes all the parameter mappings where serviceParameterIndex = &#63; and
+     * companyId = &#63; from the database.
      *
      * @param serviceParameterIndex the service parameter index
+     * @param companyId the company ID
      */
-    public static void removeByServiceParameter(long serviceParameterIndex)
+    public static void removeByServiceParameter(long serviceParameterIndex, long companyId)
     {
-        getPersistence().removeByServiceParameter(serviceParameterIndex);
+        getPersistence().removeByServiceParameter(serviceParameterIndex, companyId);
     }
 
 
     /**
-     * Returns the number of parameter mappings where serviceParameterIndex = &#63;.
+     * Returns the number of parameter mappings where serviceParameterIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param serviceParameterIndex the service parameter index
+     * @param companyId the company ID
      * @return the number of matching parameter mappings
      */
-    public static int countByServiceParameter(long serviceParameterIndex)
+    public static int countByServiceParameter(long serviceParameterIndex, long companyId)
     {
-        return getPersistence().countByServiceParameter(serviceParameterIndex);
+        return getPersistence().countByServiceParameter(serviceParameterIndex, companyId);
     }
 
 
     /**
-     * Returns all the parameter mappings where provisioningTargetIndex = &#63;.
+     * Returns all the parameter mappings where provisioningTargetIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param provisioningTargetIndex the provisioning target index
+     * @param companyId the company ID
      * @return the matching parameter mappings
      */
-    public static List<ParameterMapping> findByProvisioningTargetIndex(long provisioningTargetIndex)
+    public static List<ParameterMapping> findByProvisioningTargetIndex(long provisioningTargetIndex, long companyId)
     {
-        return getPersistence().findByProvisioningTargetIndex(provisioningTargetIndex);
+        return getPersistence().findByProvisioningTargetIndex(provisioningTargetIndex, companyId);
     }
 
 
     /**
-     * Returns a range of all the parameter mappings where provisioningTargetIndex =
-     * &#63;.
+     * Returns a range of all the parameter mappings where provisioningTargetIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -601,19 +641,20 @@ public class ParameterMappingUtil
      * </p>
      *
      * @param provisioningTargetIndex the provisioning target index
+     * @param companyId the company ID
      * @param start the lower bound of the range of parameter mappings
      * @param end the upper bound of the range of parameter mappings (not inclusive)
      * @return the range of matching parameter mappings
      */
-    public static List<ParameterMapping> findByProvisioningTargetIndex(long provisioningTargetIndex, int start, int end)
+    public static List<ParameterMapping> findByProvisioningTargetIndex(long provisioningTargetIndex, long companyId, int start, int end)
     {
-        return getPersistence().findByProvisioningTargetIndex(provisioningTargetIndex, start, end);
+        return getPersistence().findByProvisioningTargetIndex(provisioningTargetIndex, companyId, start, end);
     }
 
 
     /**
      * Returns an ordered range of all the parameter mappings where
-     * provisioningTargetIndex = &#63;.
+     * provisioningTargetIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -627,22 +668,23 @@ public class ParameterMappingUtil
      * </p>
      *
      * @param provisioningTargetIndex the provisioning target index
+     * @param companyId the company ID
      * @param start the lower bound of the range of parameter mappings
      * @param end the upper bound of the range of parameter mappings (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching parameter mappings
      */
-    public static List<ParameterMapping> findByProvisioningTargetIndex(long provisioningTargetIndex, int start, int end,
+    public static List<ParameterMapping> findByProvisioningTargetIndex(long provisioningTargetIndex, long companyId, int start, int end,
             OrderByComparator<ParameterMapping> orderByComparator)
     {
-        return getPersistence().findByProvisioningTargetIndex(provisioningTargetIndex, start, end, orderByComparator);
+        return getPersistence().findByProvisioningTargetIndex(provisioningTargetIndex, companyId, start, end, orderByComparator);
     }
 
 
     /**
      * Returns an ordered range of all the parameter mappings where
-     * provisioningTargetIndex = &#63;.
+     * provisioningTargetIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -656,6 +698,7 @@ public class ParameterMappingUtil
      * </p>
      *
      * @param provisioningTargetIndex the provisioning target index
+     * @param companyId the company ID
      * @param start the lower bound of the range of parameter mappings
      * @param end the upper bound of the range of parameter mappings (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -663,89 +706,94 @@ public class ParameterMappingUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching parameter mappings
      */
-    public static List<ParameterMapping> findByProvisioningTargetIndex(long provisioningTargetIndex, int start, int end,
+    public static List<ParameterMapping> findByProvisioningTargetIndex(long provisioningTargetIndex, long companyId, int start, int end,
             OrderByComparator<ParameterMapping> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findByProvisioningTargetIndex(provisioningTargetIndex, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findByProvisioningTargetIndex(provisioningTargetIndex, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
      * Returns the first parameter mapping in the ordered set where
-     * provisioningTargetIndex = &#63;.
+     * provisioningTargetIndex = &#63; and companyId = &#63;.
      *
      * @param provisioningTargetIndex the provisioning target index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching parameter mapping
      * @throws NoSuchParameterMappingException if a matching parameter mapping could not
      *             be found
      */
-    public static ParameterMapping findByProvisioningTargetIndex_First(long provisioningTargetIndex,
+    public static ParameterMapping findByProvisioningTargetIndex_First(long provisioningTargetIndex, long companyId,
             OrderByComparator<ParameterMapping> orderByComparator) throws com.alepo.se.crm.pc.exception.NoSuchParameterMappingException
     {
-        return getPersistence().findByProvisioningTargetIndex_First(provisioningTargetIndex, orderByComparator);
+        return getPersistence().findByProvisioningTargetIndex_First(provisioningTargetIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the first parameter mapping in the ordered set where
-     * provisioningTargetIndex = &#63;.
+     * provisioningTargetIndex = &#63; and companyId = &#63;.
      *
      * @param provisioningTargetIndex the provisioning target index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching parameter mapping, or <code>null</code> if a matching
      *         parameter mapping could not be found
      */
-    public static ParameterMapping fetchByProvisioningTargetIndex_First(long provisioningTargetIndex,
+    public static ParameterMapping fetchByProvisioningTargetIndex_First(long provisioningTargetIndex, long companyId,
             OrderByComparator<ParameterMapping> orderByComparator)
     {
-        return getPersistence().fetchByProvisioningTargetIndex_First(provisioningTargetIndex, orderByComparator);
+        return getPersistence().fetchByProvisioningTargetIndex_First(provisioningTargetIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last parameter mapping in the ordered set where provisioningTargetIndex
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * @param provisioningTargetIndex the provisioning target index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching parameter mapping
      * @throws NoSuchParameterMappingException if a matching parameter mapping could not
      *             be found
      */
-    public static ParameterMapping findByProvisioningTargetIndex_Last(long provisioningTargetIndex,
+    public static ParameterMapping findByProvisioningTargetIndex_Last(long provisioningTargetIndex, long companyId,
             OrderByComparator<ParameterMapping> orderByComparator) throws com.alepo.se.crm.pc.exception.NoSuchParameterMappingException
     {
-        return getPersistence().findByProvisioningTargetIndex_Last(provisioningTargetIndex, orderByComparator);
+        return getPersistence().findByProvisioningTargetIndex_Last(provisioningTargetIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last parameter mapping in the ordered set where provisioningTargetIndex
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * @param provisioningTargetIndex the provisioning target index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching parameter mapping, or <code>null</code> if a matching
      *         parameter mapping could not be found
      */
-    public static ParameterMapping fetchByProvisioningTargetIndex_Last(long provisioningTargetIndex,
+    public static ParameterMapping fetchByProvisioningTargetIndex_Last(long provisioningTargetIndex, long companyId,
             OrderByComparator<ParameterMapping> orderByComparator)
     {
-        return getPersistence().fetchByProvisioningTargetIndex_Last(provisioningTargetIndex, orderByComparator);
+        return getPersistence().fetchByProvisioningTargetIndex_Last(provisioningTargetIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the parameter mappings before and after the current parameter mapping in
-     * the ordered set where provisioningTargetIndex = &#63;.
+     * the ordered set where provisioningTargetIndex = &#63; and companyId = &#63;.
      *
      * @param parameterMappingIndex the primary key of the current parameter mapping
      * @param provisioningTargetIndex the provisioning target index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next parameter mapping
@@ -753,33 +801,237 @@ public class ParameterMappingUtil
      *             could not be found
      */
     public static ParameterMapping[] findByProvisioningTargetIndex_PrevAndNext(long parameterMappingIndex, long provisioningTargetIndex,
-            OrderByComparator<ParameterMapping> orderByComparator) throws com.alepo.se.crm.pc.exception.NoSuchParameterMappingException
+            long companyId, OrderByComparator<ParameterMapping> orderByComparator)
+            throws com.alepo.se.crm.pc.exception.NoSuchParameterMappingException
     {
-        return getPersistence().findByProvisioningTargetIndex_PrevAndNext(parameterMappingIndex, provisioningTargetIndex, orderByComparator);
+        return getPersistence().findByProvisioningTargetIndex_PrevAndNext(parameterMappingIndex, provisioningTargetIndex, companyId,
+                orderByComparator);
     }
 
 
     /**
-     * Removes all the parameter mappings where provisioningTargetIndex = &#63; from the
-     * database.
+     * Removes all the parameter mappings where provisioningTargetIndex = &#63; and
+     * companyId = &#63; from the database.
      *
      * @param provisioningTargetIndex the provisioning target index
+     * @param companyId the company ID
      */
-    public static void removeByProvisioningTargetIndex(long provisioningTargetIndex)
+    public static void removeByProvisioningTargetIndex(long provisioningTargetIndex, long companyId)
     {
-        getPersistence().removeByProvisioningTargetIndex(provisioningTargetIndex);
+        getPersistence().removeByProvisioningTargetIndex(provisioningTargetIndex, companyId);
     }
 
 
     /**
-     * Returns the number of parameter mappings where provisioningTargetIndex = &#63;.
+     * Returns the number of parameter mappings where provisioningTargetIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param provisioningTargetIndex the provisioning target index
+     * @param companyId the company ID
      * @return the number of matching parameter mappings
      */
-    public static int countByProvisioningTargetIndex(long provisioningTargetIndex)
+    public static int countByProvisioningTargetIndex(long provisioningTargetIndex, long companyId)
     {
-        return getPersistence().countByProvisioningTargetIndex(provisioningTargetIndex);
+        return getPersistence().countByProvisioningTargetIndex(provisioningTargetIndex, companyId);
+    }
+
+
+    /**
+     * Returns all the parameter mappings where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching parameter mappings
+     */
+    public static List<ParameterMapping> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the parameter mappings where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ParameterMappingModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of parameter mappings
+     * @param end the upper bound of the range of parameter mappings (not inclusive)
+     * @return the range of matching parameter mappings
+     */
+    public static List<ParameterMapping> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the parameter mappings where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ParameterMappingModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of parameter mappings
+     * @param end the upper bound of the range of parameter mappings (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching parameter mappings
+     */
+    public static List<ParameterMapping> findByCompanyId(long companyId, int start, int end, OrderByComparator<ParameterMapping> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the parameter mappings where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ParameterMappingModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of parameter mappings
+     * @param end the upper bound of the range of parameter mappings (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching parameter mappings
+     */
+    public static List<ParameterMapping> findByCompanyId(long companyId, int start, int end, OrderByComparator<ParameterMapping> orderByComparator,
+            boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first parameter mapping in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching parameter mapping
+     * @throws NoSuchParameterMappingException if a matching parameter mapping could not
+     *             be found
+     */
+    public static ParameterMapping findByCompanyId_First(long companyId, OrderByComparator<ParameterMapping> orderByComparator)
+            throws com.alepo.se.crm.pc.exception.NoSuchParameterMappingException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first parameter mapping in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching parameter mapping, or <code>null</code> if a matching
+     *         parameter mapping could not be found
+     */
+    public static ParameterMapping fetchByCompanyId_First(long companyId, OrderByComparator<ParameterMapping> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last parameter mapping in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching parameter mapping
+     * @throws NoSuchParameterMappingException if a matching parameter mapping could not
+     *             be found
+     */
+    public static ParameterMapping findByCompanyId_Last(long companyId, OrderByComparator<ParameterMapping> orderByComparator)
+            throws com.alepo.se.crm.pc.exception.NoSuchParameterMappingException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last parameter mapping in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching parameter mapping, or <code>null</code> if a matching
+     *         parameter mapping could not be found
+     */
+    public static ParameterMapping fetchByCompanyId_Last(long companyId, OrderByComparator<ParameterMapping> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the parameter mappings before and after the current parameter mapping in
+     * the ordered set where companyId = &#63;.
+     *
+     * @param parameterMappingIndex the primary key of the current parameter mapping
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next parameter mapping
+     * @throws NoSuchParameterMappingException if a parameter mapping with the primary key
+     *             could not be found
+     */
+    public static ParameterMapping[] findByCompanyId_PrevAndNext(long parameterMappingIndex, long companyId,
+            OrderByComparator<ParameterMapping> orderByComparator) throws com.alepo.se.crm.pc.exception.NoSuchParameterMappingException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(parameterMappingIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the parameter mappings where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of parameter mappings where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching parameter mappings
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
     }
 
 

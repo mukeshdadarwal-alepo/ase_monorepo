@@ -40,6 +40,7 @@ public class TagsAndTokensWrapper extends BaseModelWrapper<TagsAndTokens> implem
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("entity", getEntity());
         attributes.put("entityIndex", getEntityIndex());
         attributes.put("type", getType());
@@ -51,6 +52,11 @@ public class TagsAndTokensWrapper extends BaseModelWrapper<TagsAndTokens> implem
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         String entity = (String) attributes.get("entity");
         if (entity != null)
         {
@@ -71,6 +77,18 @@ public class TagsAndTokensWrapper extends BaseModelWrapper<TagsAndTokens> implem
         {
             setTagToken(tagToken);
         }
+    }
+
+
+    /**
+     * Returns the company ID of this tags and tokens.
+     *
+     * @return the company ID of this tags and tokens
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -138,6 +156,18 @@ public class TagsAndTokensWrapper extends BaseModelWrapper<TagsAndTokens> implem
     public void persist()
     {
         model.persist();
+    }
+
+
+    /**
+     * Sets the company ID of this tags and tokens.
+     *
+     * @param companyId the company ID of this tags and tokens
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

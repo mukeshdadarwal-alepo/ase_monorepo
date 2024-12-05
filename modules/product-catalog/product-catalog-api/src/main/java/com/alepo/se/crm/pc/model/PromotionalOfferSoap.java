@@ -33,6 +33,7 @@ public class PromotionalOfferSoap implements Serializable
     public static PromotionalOfferSoap toSoapModel(PromotionalOffer model)
     {
         PromotionalOfferSoap soapModel = new PromotionalOfferSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setPromotionalOfferIndex(model.getPromotionalOfferIndex());
         soapModel.setPromotionalOfferName(model.getPromotionalOfferName());
         soapModel.setOfferDescription(model.getOfferDescription());
@@ -102,6 +103,18 @@ public class PromotionalOfferSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setPromotionalOfferIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -224,6 +237,7 @@ public class PromotionalOfferSoap implements Serializable
         _promotionType = promotionType;
     }
 
+    private long _companyId;
     private long _promotionalOfferIndex;
     private String _promotionalOfferName;
     private String _offerDescription;

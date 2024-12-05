@@ -12,6 +12,7 @@
 package com.alepo.se.crm.pc.model;
 
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import org.osgi.annotation.versioning.ProviderType;
 
@@ -34,7 +35,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface ServiceOptionContractFeesModel extends BaseModel<ServiceOptionContractFees>
+public interface ServiceOptionContractFeesModel extends BaseModel<ServiceOptionContractFees>, ShardedModel
 {
 
     /*
@@ -58,6 +59,24 @@ public interface ServiceOptionContractFeesModel extends BaseModel<ServiceOptionC
      * @param primaryKey the primary key of this service option contract fees
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this service option contract fees.
+     *
+     * @return the company ID of this service option contract fees
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this service option contract fees.
+     *
+     * @param companyId the company ID of this service option contract fees
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

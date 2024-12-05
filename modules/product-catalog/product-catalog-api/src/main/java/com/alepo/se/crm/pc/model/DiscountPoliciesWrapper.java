@@ -41,6 +41,7 @@ public class DiscountPoliciesWrapper extends BaseModelWrapper<DiscountPolicies> 
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("discountPolicyIndex", getDiscountPolicyIndex());
         attributes.put("discountPolicyName", getDiscountPolicyName());
         attributes.put("active", isActive());
@@ -68,6 +69,11 @@ public class DiscountPoliciesWrapper extends BaseModelWrapper<DiscountPolicies> 
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long discountPolicyIndex = (Long) attributes.get("discountPolicyIndex");
         if (discountPolicyIndex != null)
         {
@@ -192,6 +198,18 @@ public class DiscountPoliciesWrapper extends BaseModelWrapper<DiscountPolicies> 
     public double getCap()
     {
         return model.getCap();
+    }
+
+
+    /**
+     * Returns the company ID of this discount policies.
+     *
+     * @return the company ID of this discount policies
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -490,6 +508,18 @@ public class DiscountPoliciesWrapper extends BaseModelWrapper<DiscountPolicies> 
     public void setCap(double cap)
     {
         model.setCap(cap);
+    }
+
+
+    /**
+     * Sets the company ID of this discount policies.
+     *
+     * @param companyId the company ID of this discount policies
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

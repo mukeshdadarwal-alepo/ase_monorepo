@@ -33,6 +33,7 @@ public class PlanSoap implements Serializable
     public static PlanSoap toSoapModel(Plan model)
     {
         PlanSoap soapModel = new PlanSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setPlanIndex(model.getPlanIndex());
         soapModel.setPlanName(model.getPlanName());
         soapModel.setDescription(model.getDescription());
@@ -106,6 +107,18 @@ public class PlanSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setPlanIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -288,6 +301,7 @@ public class PlanSoap implements Serializable
         _availableOnDays = availableOnDays;
     }
 
+    private long _companyId;
     private long _planIndex;
     private String _planName;
     private String _description;

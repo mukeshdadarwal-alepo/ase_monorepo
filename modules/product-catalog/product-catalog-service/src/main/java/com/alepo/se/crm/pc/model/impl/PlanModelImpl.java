@@ -70,13 +70,14 @@ public class PlanModelImpl extends BaseModelImpl<Plan> implements PlanModel
      * instance should use the <code>Plan</code> interface instead.
      */
     public static final String TABLE_NAME = "plans";
-    public static final Object[][] TABLE_COLUMNS = {{"planIndex", Types.BIGINT}, {"planName", Types.VARCHAR}, {"description", Types.VARCHAR},
-            {"billingPolicyIndex", Types.BIGINT}, {"active", Types.BOOLEAN}, {"autoApprove", Types.BOOLEAN}, {"customInfo1", Types.VARCHAR},
-            {"customInfo2", Types.VARCHAR}, {"customInfo3", Types.VARCHAR}, {"customInfo4", Types.VARCHAR}, {"allowedRoles", Types.VARCHAR},
-            {"startDate", Types.TIMESTAMP}, {"endDate", Types.TIMESTAMP}, {"availableOnDays", Types.INTEGER}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"planIndex", Types.BIGINT}, {"planName", Types.VARCHAR},
+            {"description", Types.VARCHAR}, {"billingPolicyIndex", Types.BIGINT}, {"active", Types.BOOLEAN}, {"autoApprove", Types.BOOLEAN},
+            {"customInfo1", Types.VARCHAR}, {"customInfo2", Types.VARCHAR}, {"customInfo3", Types.VARCHAR}, {"customInfo4", Types.VARCHAR},
+            {"allowedRoles", Types.VARCHAR}, {"startDate", Types.TIMESTAMP}, {"endDate", Types.TIMESTAMP}, {"availableOnDays", Types.INTEGER}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("planIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("planName", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("description", Types.VARCHAR);
@@ -92,7 +93,7 @@ public class PlanModelImpl extends BaseModelImpl<Plan> implements PlanModel
         TABLE_COLUMNS_MAP.put("endDate", Types.TIMESTAMP);
         TABLE_COLUMNS_MAP.put("availableOnDays", Types.INTEGER);
     }
-    public static final String TABLE_SQL_CREATE = "create table plans (planIndex LONG not null primary key,planName VARCHAR(75) null,description VARCHAR(75) null,billingPolicyIndex LONG,active BOOLEAN,autoApprove BOOLEAN,customInfo1 VARCHAR(75) null,customInfo2 VARCHAR(75) null,customInfo3 VARCHAR(75) null,customInfo4 VARCHAR(75) null,allowedRoles VARCHAR(75) null,startDate DATE null,endDate DATE null,availableOnDays INTEGER)";
+    public static final String TABLE_SQL_CREATE = "create table plans (companyId LONG,planIndex LONG not null primary key,planName VARCHAR(75) null,description VARCHAR(75) null,billingPolicyIndex LONG,active BOOLEAN,autoApprove BOOLEAN,customInfo1 VARCHAR(75) null,customInfo2 VARCHAR(75) null,customInfo3 VARCHAR(75) null,customInfo4 VARCHAR(75) null,allowedRoles VARCHAR(75) null,startDate DATE null,endDate DATE null,availableOnDays INTEGER)";
     public static final String TABLE_SQL_DROP = "drop table plans";
     public static final String ORDER_BY_JPQL = " ORDER BY plan.planIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY plans.planIndex ASC";
@@ -108,12 +109,17 @@ public class PlanModelImpl extends BaseModelImpl<Plan> implements PlanModel
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long PLANNAME_COLUMN_BITMASK = 2L;
+    public static final long COMPANYID_COLUMN_BITMASK = 2L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long PLANINDEX_COLUMN_BITMASK = 4L;
+    public static final long PLANNAME_COLUMN_BITMASK = 4L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long PLANINDEX_COLUMN_BITMASK = 8L;
 
 
     /**
@@ -149,6 +155,7 @@ public class PlanModelImpl extends BaseModelImpl<Plan> implements PlanModel
             return null;
         }
         Plan model = new PlanImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setPlanIndex(soapModel.getPlanIndex());
         model.setPlanName(soapModel.getPlanName());
         model.setDescription(soapModel.getDescription());
@@ -309,6 +316,8 @@ public class PlanModelImpl extends BaseModelImpl<Plan> implements PlanModel
     {
         Map<String, Function<Plan, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<Plan, Object>>();
         Map<String, BiConsumer<Plan, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<Plan, ?>>();
+        attributeGetterFunctions.put("companyId", Plan::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<Plan, Long>) Plan::setCompanyId);
         attributeGetterFunctions.put("planIndex", Plan::getPlanIndex);
         attributeSetterBiConsumers.put("planIndex", (BiConsumer<Plan, Long>) Plan::setPlanIndex);
         attributeGetterFunctions.put("planName", Plan::getPlanName);
@@ -339,6 +348,36 @@ public class PlanModelImpl extends BaseModelImpl<Plan> implements PlanModel
         attributeSetterBiConsumers.put("availableOnDays", (BiConsumer<Plan, Integer>) Plan::setAvailableOnDays);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -719,7 +758,7 @@ public class PlanModelImpl extends BaseModelImpl<Plan> implements PlanModel
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, Plan.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), Plan.class.getName(), getPrimaryKey());
     }
 
 
@@ -747,6 +786,7 @@ public class PlanModelImpl extends BaseModelImpl<Plan> implements PlanModel
     public Object clone()
     {
         PlanImpl planImpl = new PlanImpl();
+        planImpl.setCompanyId(getCompanyId());
         planImpl.setPlanIndex(getPlanIndex());
         planImpl.setPlanName(getPlanName());
         planImpl.setDescription(getDescription());
@@ -850,6 +890,7 @@ public class PlanModelImpl extends BaseModelImpl<Plan> implements PlanModel
     public CacheModel<Plan> toCacheModel()
     {
         PlanCacheModel planCacheModel = new PlanCacheModel();
+        planCacheModel.companyId = getCompanyId();
         planCacheModel.planIndex = getPlanIndex();
         planCacheModel.planName = getPlanName();
         String planName = planCacheModel.planName;
@@ -971,6 +1012,7 @@ public class PlanModelImpl extends BaseModelImpl<Plan> implements PlanModel
         private static final Function<InvocationHandler, Plan> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _planIndex;
     private String _planName;
     private String _description;
@@ -1015,6 +1057,7 @@ public class PlanModelImpl extends BaseModelImpl<Plan> implements PlanModel
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("planIndex", _planIndex);
         _columnOriginalValues.put("planName", _planName);
         _columnOriginalValues.put("description", _description);
@@ -1043,20 +1086,21 @@ public class PlanModelImpl extends BaseModelImpl<Plan> implements PlanModel
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("planIndex", 1L);
-        columnBitmasks.put("planName", 2L);
-        columnBitmasks.put("description", 4L);
-        columnBitmasks.put("billingPolicyIndex", 8L);
-        columnBitmasks.put("active", 16L);
-        columnBitmasks.put("autoApprove", 32L);
-        columnBitmasks.put("customInfo1", 64L);
-        columnBitmasks.put("customInfo2", 128L);
-        columnBitmasks.put("customInfo3", 256L);
-        columnBitmasks.put("customInfo4", 512L);
-        columnBitmasks.put("allowedRoles", 1024L);
-        columnBitmasks.put("startDate", 2048L);
-        columnBitmasks.put("endDate", 4096L);
-        columnBitmasks.put("availableOnDays", 8192L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("planIndex", 2L);
+        columnBitmasks.put("planName", 4L);
+        columnBitmasks.put("description", 8L);
+        columnBitmasks.put("billingPolicyIndex", 16L);
+        columnBitmasks.put("active", 32L);
+        columnBitmasks.put("autoApprove", 64L);
+        columnBitmasks.put("customInfo1", 128L);
+        columnBitmasks.put("customInfo2", 256L);
+        columnBitmasks.put("customInfo3", 512L);
+        columnBitmasks.put("customInfo4", 1024L);
+        columnBitmasks.put("allowedRoles", 2048L);
+        columnBitmasks.put("startDate", 4096L);
+        columnBitmasks.put("endDate", 8192L);
+        columnBitmasks.put("availableOnDays", 16384L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

@@ -32,6 +32,7 @@ public class PlanServiceOptionsSoap implements Serializable
     public static PlanServiceOptionsSoap toSoapModel(PlanServiceOptions model)
     {
         PlanServiceOptionsSoap soapModel = new PlanServiceOptionsSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setPlanServiceOptionIndex(model.getPlanServiceOptionIndex());
         soapModel.setServiceIndex(model.getServiceIndex());
         soapModel.setServiceOptionIndex(model.getServiceOptionIndex());
@@ -98,6 +99,18 @@ public class PlanServiceOptionsSoap implements Serializable
     }
 
 
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
+    }
+
+
     public long getPlanServiceOptionIndex()
     {
         return _planServiceOptionIndex;
@@ -145,6 +158,7 @@ public class PlanServiceOptionsSoap implements Serializable
         _planIndex = planIndex;
     }
 
+    private long _companyId;
     private long _planServiceOptionIndex;
     private long _serviceIndex;
     private long _serviceOptionIndex;

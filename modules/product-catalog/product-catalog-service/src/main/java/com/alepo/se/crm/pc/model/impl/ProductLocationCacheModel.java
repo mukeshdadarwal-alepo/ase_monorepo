@@ -62,8 +62,10 @@ public class ProductLocationCacheModel implements CacheModel<ProductLocation>, E
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(11);
-        sb.append("{productlocationindex=");
+        StringBundler sb = new StringBundler(13);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", productlocationindex=");
         sb.append(productlocationindex);
         sb.append(", planIndex=");
         sb.append(planIndex);
@@ -82,6 +84,7 @@ public class ProductLocationCacheModel implements CacheModel<ProductLocation>, E
     public ProductLocation toEntityModel()
     {
         ProductLocationImpl productLocationImpl = new ProductLocationImpl();
+        productLocationImpl.setCompanyId(companyId);
         productLocationImpl.setProductlocationindex(productlocationindex);
         productLocationImpl.setPlanIndex(planIndex);
         productLocationImpl.setLocationIndex(locationIndex);
@@ -95,6 +98,7 @@ public class ProductLocationCacheModel implements CacheModel<ProductLocation>, E
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         productlocationindex = objectInput.readLong();
         planIndex = objectInput.readLong();
         locationIndex = objectInput.readInt();
@@ -106,6 +110,7 @@ public class ProductLocationCacheModel implements CacheModel<ProductLocation>, E
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(productlocationindex);
         objectOutput.writeLong(planIndex);
         objectOutput.writeInt(locationIndex);
@@ -113,6 +118,7 @@ public class ProductLocationCacheModel implements CacheModel<ProductLocation>, E
         objectOutput.writeLong(ppCardTemplateIndex);
     }
 
+    public long companyId;
     public long productlocationindex;
     public long planIndex;
     public int locationIndex;

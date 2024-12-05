@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -69,14 +70,15 @@ public class TaxTypesModelImpl extends BaseModelImpl<TaxTypes> implements TaxTyp
      * model instance should use the <code>TaxTypes</code> interface instead.
      */
     public static final String TABLE_NAME = "taxtypes";
-    public static final Object[][] TABLE_COLUMNS = {{"TaxTypeIndex", Types.BIGINT}, {"Name", Types.VARCHAR}, {"State", Types.VARCHAR},
-            {"Tax1Desc", Types.VARCHAR}, {"Tax1Rate", Types.FLOAT}, {"Tax1ApplyState", Types.BOOLEAN}, {"Tax2Desc", Types.VARCHAR},
-            {"Tax2Rate", Types.FLOAT}, {"Tax2ApplyState", Types.BOOLEAN}, {"Tax3Desc", Types.VARCHAR}, {"Tax3Rate", Types.FLOAT},
-            {"Tax3ApplyState", Types.BOOLEAN}, {"Tax1GLCode", Types.INTEGER}, {"Tax2GLCode", Types.INTEGER}, {"Tax3GLCode", Types.INTEGER},
-            {"inclusive", Types.BOOLEAN}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"TaxTypeIndex", Types.BIGINT}, {"Name", Types.VARCHAR},
+            {"State", Types.VARCHAR}, {"Tax1Desc", Types.VARCHAR}, {"Tax1Rate", Types.FLOAT}, {"Tax1ApplyState", Types.BOOLEAN},
+            {"Tax2Desc", Types.VARCHAR}, {"Tax2Rate", Types.FLOAT}, {"Tax2ApplyState", Types.BOOLEAN}, {"Tax3Desc", Types.VARCHAR},
+            {"Tax3Rate", Types.FLOAT}, {"Tax3ApplyState", Types.BOOLEAN}, {"Tax1GLCode", Types.INTEGER}, {"Tax2GLCode", Types.INTEGER},
+            {"Tax3GLCode", Types.INTEGER}, {"inclusive", Types.BOOLEAN}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("TaxTypeIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("Name", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("State", Types.VARCHAR);
@@ -94,7 +96,7 @@ public class TaxTypesModelImpl extends BaseModelImpl<TaxTypes> implements TaxTyp
         TABLE_COLUMNS_MAP.put("Tax3GLCode", Types.INTEGER);
         TABLE_COLUMNS_MAP.put("inclusive", Types.BOOLEAN);
     }
-    public static final String TABLE_SQL_CREATE = "create table taxtypes (TaxTypeIndex LONG not null primary key,Name VARCHAR(75) null,State VARCHAR(75) null,Tax1Desc VARCHAR(75) null,Tax1Rate DOUBLE,Tax1ApplyState BOOLEAN,Tax2Desc VARCHAR(75) null,Tax2Rate DOUBLE,Tax2ApplyState BOOLEAN,Tax3Desc VARCHAR(75) null,Tax3Rate DOUBLE,Tax3ApplyState BOOLEAN,Tax1GLCode INTEGER,Tax2GLCode INTEGER,Tax3GLCode INTEGER,inclusive BOOLEAN)";
+    public static final String TABLE_SQL_CREATE = "create table taxtypes (companyId LONG,TaxTypeIndex LONG not null primary key,Name VARCHAR(75) null,State VARCHAR(75) null,Tax1Desc VARCHAR(75) null,Tax1Rate DOUBLE,Tax1ApplyState BOOLEAN,Tax2Desc VARCHAR(75) null,Tax2Rate DOUBLE,Tax2ApplyState BOOLEAN,Tax3Desc VARCHAR(75) null,Tax3Rate DOUBLE,Tax3ApplyState BOOLEAN,Tax1GLCode INTEGER,Tax2GLCode INTEGER,Tax3GLCode INTEGER,inclusive BOOLEAN)";
     public static final String TABLE_SQL_DROP = "drop table taxtypes";
     public static final String ORDER_BY_JPQL = " ORDER BY taxTypes.taxTypeIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY taxtypes.TaxTypeIndex ASC";
@@ -105,12 +107,17 @@ public class TaxTypesModelImpl extends BaseModelImpl<TaxTypes> implements TaxTyp
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long NAME_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long TAXTYPEINDEX_COLUMN_BITMASK = 2L;
+    public static final long NAME_COLUMN_BITMASK = 2L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long TAXTYPEINDEX_COLUMN_BITMASK = 4L;
 
 
     /**
@@ -146,6 +153,7 @@ public class TaxTypesModelImpl extends BaseModelImpl<TaxTypes> implements TaxTyp
             return null;
         }
         TaxTypes model = new TaxTypesImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setTaxTypeIndex(soapModel.getTaxTypeIndex());
         model.setName(soapModel.getName());
         model.setState(soapModel.getState());
@@ -308,6 +316,8 @@ public class TaxTypesModelImpl extends BaseModelImpl<TaxTypes> implements TaxTyp
     {
         Map<String, Function<TaxTypes, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<TaxTypes, Object>>();
         Map<String, BiConsumer<TaxTypes, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<TaxTypes, ?>>();
+        attributeGetterFunctions.put("companyId", TaxTypes::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<TaxTypes, Long>) TaxTypes::setCompanyId);
         attributeGetterFunctions.put("taxTypeIndex", TaxTypes::getTaxTypeIndex);
         attributeSetterBiConsumers.put("taxTypeIndex", (BiConsumer<TaxTypes, Long>) TaxTypes::setTaxTypeIndex);
         attributeGetterFunctions.put("name", TaxTypes::getName);
@@ -342,6 +352,36 @@ public class TaxTypesModelImpl extends BaseModelImpl<TaxTypes> implements TaxTyp
         attributeSetterBiConsumers.put("inclusive", (BiConsumer<TaxTypes, Boolean>) TaxTypes::setInclusive);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -751,7 +791,7 @@ public class TaxTypesModelImpl extends BaseModelImpl<TaxTypes> implements TaxTyp
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, TaxTypes.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), TaxTypes.class.getName(), getPrimaryKey());
     }
 
 
@@ -779,6 +819,7 @@ public class TaxTypesModelImpl extends BaseModelImpl<TaxTypes> implements TaxTyp
     public Object clone()
     {
         TaxTypesImpl taxTypesImpl = new TaxTypesImpl();
+        taxTypesImpl.setCompanyId(getCompanyId());
         taxTypesImpl.setTaxTypeIndex(getTaxTypeIndex());
         taxTypesImpl.setName(getName());
         taxTypesImpl.setState(getState());
@@ -884,6 +925,7 @@ public class TaxTypesModelImpl extends BaseModelImpl<TaxTypes> implements TaxTyp
     public CacheModel<TaxTypes> toCacheModel()
     {
         TaxTypesCacheModel taxTypesCacheModel = new TaxTypesCacheModel();
+        taxTypesCacheModel.companyId = getCompanyId();
         taxTypesCacheModel.taxTypeIndex = getTaxTypeIndex();
         taxTypesCacheModel.name = getName();
         String name = taxTypesCacheModel.name;
@@ -981,6 +1023,7 @@ public class TaxTypesModelImpl extends BaseModelImpl<TaxTypes> implements TaxTyp
         private static final Function<InvocationHandler, TaxTypes> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _taxTypeIndex;
     private String _name;
     private String _state;
@@ -1028,6 +1071,7 @@ public class TaxTypesModelImpl extends BaseModelImpl<TaxTypes> implements TaxTyp
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("TaxTypeIndex", _taxTypeIndex);
         _columnOriginalValues.put("Name", _name);
         _columnOriginalValues.put("State", _state);
@@ -1079,22 +1123,23 @@ public class TaxTypesModelImpl extends BaseModelImpl<TaxTypes> implements TaxTyp
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("TaxTypeIndex", 1L);
-        columnBitmasks.put("Name", 2L);
-        columnBitmasks.put("State", 4L);
-        columnBitmasks.put("Tax1Desc", 8L);
-        columnBitmasks.put("Tax1Rate", 16L);
-        columnBitmasks.put("Tax1ApplyState", 32L);
-        columnBitmasks.put("Tax2Desc", 64L);
-        columnBitmasks.put("Tax2Rate", 128L);
-        columnBitmasks.put("Tax2ApplyState", 256L);
-        columnBitmasks.put("Tax3Desc", 512L);
-        columnBitmasks.put("Tax3Rate", 1024L);
-        columnBitmasks.put("Tax3ApplyState", 2048L);
-        columnBitmasks.put("Tax1GLCode", 4096L);
-        columnBitmasks.put("Tax2GLCode", 8192L);
-        columnBitmasks.put("Tax3GLCode", 16384L);
-        columnBitmasks.put("inclusive", 32768L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("TaxTypeIndex", 2L);
+        columnBitmasks.put("Name", 4L);
+        columnBitmasks.put("State", 8L);
+        columnBitmasks.put("Tax1Desc", 16L);
+        columnBitmasks.put("Tax1Rate", 32L);
+        columnBitmasks.put("Tax1ApplyState", 64L);
+        columnBitmasks.put("Tax2Desc", 128L);
+        columnBitmasks.put("Tax2Rate", 256L);
+        columnBitmasks.put("Tax2ApplyState", 512L);
+        columnBitmasks.put("Tax3Desc", 1024L);
+        columnBitmasks.put("Tax3Rate", 2048L);
+        columnBitmasks.put("Tax3ApplyState", 4096L);
+        columnBitmasks.put("Tax1GLCode", 8192L);
+        columnBitmasks.put("Tax2GLCode", 16384L);
+        columnBitmasks.put("Tax3GLCode", 32768L);
+        columnBitmasks.put("inclusive", 65536L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

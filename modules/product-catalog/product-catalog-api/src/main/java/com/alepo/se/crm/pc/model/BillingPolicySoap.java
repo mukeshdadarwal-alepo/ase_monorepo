@@ -33,6 +33,7 @@ public class BillingPolicySoap implements Serializable
     public static BillingPolicySoap toSoapModel(BillingPolicy model)
     {
         BillingPolicySoap soapModel = new BillingPolicySoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setBillingPolicyIndex(model.getBillingPolicyIndex());
         soapModel.setBillingPolicyName(model.getBillingPolicyName());
         soapModel.setDescription(model.getDescription());
@@ -137,6 +138,18 @@ public class BillingPolicySoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setBillingPolicyIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -721,6 +734,7 @@ public class BillingPolicySoap implements Serializable
         _refundRecurringFee = refundRecurringFee;
     }
 
+    private long _companyId;
     private long _billingPolicyIndex;
     private String _billingPolicyName;
     private String _description;

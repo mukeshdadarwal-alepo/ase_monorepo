@@ -43,6 +43,188 @@ public interface InternetUsageActivityPersistence extends BasePersistence<Intern
      * interface.
      */
     /**
+     * Returns all the internet usage activities where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching internet usage activities
+     */
+    public java.util.List<InternetUsageActivity> findByCompanyId(long companyId);
+
+
+    /**
+     * Returns a range of all the internet usage activities where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>InternetUsageActivityModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of internet usage activities
+     * @param end the upper bound of the range of internet usage activities (not
+     *            inclusive)
+     * @return the range of matching internet usage activities
+     */
+    public java.util.List<InternetUsageActivity> findByCompanyId(long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the internet usage activities where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>InternetUsageActivityModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of internet usage activities
+     * @param end the upper bound of the range of internet usage activities (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching internet usage activities
+     */
+    public java.util.List<InternetUsageActivity> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<InternetUsageActivity> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the internet usage activities where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>InternetUsageActivityModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of internet usage activities
+     * @param end the upper bound of the range of internet usage activities (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching internet usage activities
+     */
+    public java.util.List<InternetUsageActivity> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<InternetUsageActivity> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first internet usage activity in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching internet usage activity
+     * @throws NoSuchInternetUsageActivityException if a matching internet usage activity
+     *             could not be found
+     */
+    public InternetUsageActivity findByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<InternetUsageActivity> orderByComparator) throws NoSuchInternetUsageActivityException;
+
+
+    /**
+     * Returns the first internet usage activity in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching internet usage activity, or <code>null</code> if a
+     *         matching internet usage activity could not be found
+     */
+    public InternetUsageActivity fetchByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<InternetUsageActivity> orderByComparator);
+
+
+    /**
+     * Returns the last internet usage activity in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching internet usage activity
+     * @throws NoSuchInternetUsageActivityException if a matching internet usage activity
+     *             could not be found
+     */
+    public InternetUsageActivity findByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<InternetUsageActivity> orderByComparator) throws NoSuchInternetUsageActivityException;
+
+
+    /**
+     * Returns the last internet usage activity in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching internet usage activity, or <code>null</code> if a
+     *         matching internet usage activity could not be found
+     */
+    public InternetUsageActivity fetchByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<InternetUsageActivity> orderByComparator);
+
+
+    /**
+     * Returns the internet usage activities before and after the current internet usage
+     * activity in the ordered set where companyId = &#63;.
+     *
+     * @param activityID the primary key of the current internet usage activity
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next internet usage activity
+     * @throws NoSuchInternetUsageActivityException if a internet usage activity with the
+     *             primary key could not be found
+     */
+    public InternetUsageActivity[] findByCompanyId_PrevAndNext(long activityID, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<InternetUsageActivity> orderByComparator) throws NoSuchInternetUsageActivityException;
+
+
+    /**
+     * Removes all the internet usage activities where companyId = &#63; from the
+     * database.
+     *
+     * @param companyId the company ID
+     */
+    public void removeByCompanyId(long companyId);
+
+
+    /**
+     * Returns the number of internet usage activities where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching internet usage activities
+     */
+    public int countByCompanyId(long companyId);
+
+
+    /**
      * Caches the internet usage activity in the entity cache if it is enabled.
      *
      * @param internetUsageActivity the internet usage activity

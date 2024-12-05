@@ -32,6 +32,7 @@ public class InternetUsageActivitySoap implements Serializable
     public static InternetUsageActivitySoap toSoapModel(InternetUsageActivity model)
     {
         InternetUsageActivitySoap soapModel = new InternetUsageActivitySoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setActivityID(model.getActivityID());
         soapModel.setActivityGroupID(model.getActivityGroupID());
         soapModel.setActivityName(model.getActivityName());
@@ -100,6 +101,18 @@ public class InternetUsageActivitySoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setActivityID(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -216,6 +229,7 @@ public class InternetUsageActivitySoap implements Serializable
         _isActive = isActive;
     }
 
+    private long _companyId;
     private long _activityID;
     private String _activityGroupID;
     private String _activityName;

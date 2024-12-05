@@ -62,8 +62,10 @@ public class TaxTypesCacheModel implements CacheModel<TaxTypes>, Externalizable
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(33);
-        sb.append("{taxTypeIndex=");
+        StringBundler sb = new StringBundler(35);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", taxTypeIndex=");
         sb.append(taxTypeIndex);
         sb.append(", name=");
         sb.append(name);
@@ -104,6 +106,7 @@ public class TaxTypesCacheModel implements CacheModel<TaxTypes>, Externalizable
     public TaxTypes toEntityModel()
     {
         TaxTypesImpl taxTypesImpl = new TaxTypesImpl();
+        taxTypesImpl.setCompanyId(companyId);
         taxTypesImpl.setTaxTypeIndex(taxTypeIndex);
         if (name == null)
         {
@@ -163,6 +166,7 @@ public class TaxTypesCacheModel implements CacheModel<TaxTypes>, Externalizable
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         taxTypeIndex = objectInput.readLong();
         name = objectInput.readUTF();
         state = objectInput.readUTF();
@@ -185,6 +189,7 @@ public class TaxTypesCacheModel implements CacheModel<TaxTypes>, Externalizable
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(taxTypeIndex);
         if (name == null)
         {
@@ -238,6 +243,7 @@ public class TaxTypesCacheModel implements CacheModel<TaxTypes>, Externalizable
         objectOutput.writeBoolean(inclusive);
     }
 
+    public long companyId;
     public long taxTypeIndex;
     public String name;
     public String state;

@@ -40,6 +40,7 @@ public class AffiliatePlanWrapper extends BaseModelWrapper<AffiliatePlan> implem
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("affiliatePlanIndex", getAffiliatePlanIndex());
         attributes.put("affiliateIndex", getAffiliateIndex());
         attributes.put("planIndex", getPlanIndex());
@@ -50,6 +51,11 @@ public class AffiliatePlanWrapper extends BaseModelWrapper<AffiliatePlan> implem
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long affiliatePlanIndex = (Long) attributes.get("affiliatePlanIndex");
         if (affiliatePlanIndex != null)
         {
@@ -89,6 +95,18 @@ public class AffiliatePlanWrapper extends BaseModelWrapper<AffiliatePlan> implem
     public long getAffiliatePlanIndex()
     {
         return model.getAffiliatePlanIndex();
+    }
+
+
+    /**
+     * Returns the company ID of this affiliate plan.
+     *
+     * @return the company ID of this affiliate plan
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -144,6 +162,18 @@ public class AffiliatePlanWrapper extends BaseModelWrapper<AffiliatePlan> implem
     public void setAffiliatePlanIndex(long affiliatePlanIndex)
     {
         model.setAffiliatePlanIndex(affiliatePlanIndex);
+    }
+
+
+    /**
+     * Sets the company ID of this affiliate plan.
+     *
+     * @param companyId the company ID of this affiliate plan
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

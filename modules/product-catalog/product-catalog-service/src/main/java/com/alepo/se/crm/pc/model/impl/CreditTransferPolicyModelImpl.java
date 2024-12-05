@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -72,14 +73,15 @@ public class CreditTransferPolicyModelImpl extends BaseModelImpl<CreditTransferP
      * interface instead.
      */
     public static final String TABLE_NAME = "creditTransferPolicy";
-    public static final Object[][] TABLE_COLUMNS = {{"CreditTransferPolicyIndex", Types.BIGINT}, {"PolicyName", Types.VARCHAR},
-            {"AllowedPlanIndex", Types.VARCHAR}, {"DestPlanIndex", Types.VARCHAR}, {"AllowedTransfer", Types.VARCHAR},
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"CreditTransferPolicyIndex", Types.BIGINT},
+            {"PolicyName", Types.VARCHAR}, {"AllowedPlanIndex", Types.VARCHAR}, {"DestPlanIndex", Types.VARCHAR}, {"AllowedTransfer", Types.VARCHAR},
             {"DataCommissionUnit", Types.VARCHAR}, {"chargeAmount", Types.DOUBLE}, {"dataCommission", Types.DOUBLE},
             {"ChargeAmountType", Types.INTEGER}, {"DataCommissionType", Types.INTEGER}, {"startDate", Types.TIMESTAMP}, {"endDate", Types.TIMESTAMP},
             {"Description", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("CreditTransferPolicyIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("PolicyName", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("AllowedPlanIndex", Types.VARCHAR);
@@ -94,7 +96,7 @@ public class CreditTransferPolicyModelImpl extends BaseModelImpl<CreditTransferP
         TABLE_COLUMNS_MAP.put("endDate", Types.TIMESTAMP);
         TABLE_COLUMNS_MAP.put("Description", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table creditTransferPolicy (CreditTransferPolicyIndex LONG not null primary key,PolicyName VARCHAR(75) null,AllowedPlanIndex VARCHAR(75) null,DestPlanIndex VARCHAR(75) null,AllowedTransfer VARCHAR(75) null,DataCommissionUnit VARCHAR(75) null,chargeAmount DOUBLE,dataCommission DOUBLE,ChargeAmountType INTEGER,DataCommissionType INTEGER,startDate DATE null,endDate DATE null,Description VARCHAR(75) null)";
+    public static final String TABLE_SQL_CREATE = "create table creditTransferPolicy (companyId LONG,CreditTransferPolicyIndex LONG not null primary key,PolicyName VARCHAR(75) null,AllowedPlanIndex VARCHAR(75) null,DestPlanIndex VARCHAR(75) null,AllowedTransfer VARCHAR(75) null,DataCommissionUnit VARCHAR(75) null,chargeAmount DOUBLE,dataCommission DOUBLE,ChargeAmountType INTEGER,DataCommissionType INTEGER,startDate DATE null,endDate DATE null,Description VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table creditTransferPolicy";
     public static final String ORDER_BY_JPQL = " ORDER BY creditTransferPolicy.creditTransferPolicyIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY creditTransferPolicy.CreditTransferPolicyIndex ASC";
@@ -110,12 +112,17 @@ public class CreditTransferPolicyModelImpl extends BaseModelImpl<CreditTransferP
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long DESTPLANINDEX_COLUMN_BITMASK = 2L;
+    public static final long COMPANYID_COLUMN_BITMASK = 2L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long CREDITTRANSFERPOLICYINDEX_COLUMN_BITMASK = 4L;
+    public static final long DESTPLANINDEX_COLUMN_BITMASK = 4L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long CREDITTRANSFERPOLICYINDEX_COLUMN_BITMASK = 8L;
 
 
     /**
@@ -151,6 +158,7 @@ public class CreditTransferPolicyModelImpl extends BaseModelImpl<CreditTransferP
             return null;
         }
         CreditTransferPolicy model = new CreditTransferPolicyImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setCreditTransferPolicyIndex(soapModel.getCreditTransferPolicyIndex());
         model.setPolicyName(soapModel.getPolicyName());
         model.setAllowedPlanIndex(soapModel.getAllowedPlanIndex());
@@ -310,6 +318,8 @@ public class CreditTransferPolicyModelImpl extends BaseModelImpl<CreditTransferP
     {
         Map<String, Function<CreditTransferPolicy, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<CreditTransferPolicy, Object>>();
         Map<String, BiConsumer<CreditTransferPolicy, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<CreditTransferPolicy, ?>>();
+        attributeGetterFunctions.put("companyId", CreditTransferPolicy::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<CreditTransferPolicy, Long>) CreditTransferPolicy::setCompanyId);
         attributeGetterFunctions.put("creditTransferPolicyIndex", CreditTransferPolicy::getCreditTransferPolicyIndex);
         attributeSetterBiConsumers.put("creditTransferPolicyIndex",
                 (BiConsumer<CreditTransferPolicy, Long>) CreditTransferPolicy::setCreditTransferPolicyIndex);
@@ -339,6 +349,36 @@ public class CreditTransferPolicyModelImpl extends BaseModelImpl<CreditTransferP
         attributeSetterBiConsumers.put("description", (BiConsumer<CreditTransferPolicy, String>) CreditTransferPolicy::setDescription);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -677,7 +717,7 @@ public class CreditTransferPolicyModelImpl extends BaseModelImpl<CreditTransferP
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, CreditTransferPolicy.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), CreditTransferPolicy.class.getName(), getPrimaryKey());
     }
 
 
@@ -705,6 +745,7 @@ public class CreditTransferPolicyModelImpl extends BaseModelImpl<CreditTransferP
     public Object clone()
     {
         CreditTransferPolicyImpl creditTransferPolicyImpl = new CreditTransferPolicyImpl();
+        creditTransferPolicyImpl.setCompanyId(getCompanyId());
         creditTransferPolicyImpl.setCreditTransferPolicyIndex(getCreditTransferPolicyIndex());
         creditTransferPolicyImpl.setPolicyName(getPolicyName());
         creditTransferPolicyImpl.setAllowedPlanIndex(getAllowedPlanIndex());
@@ -807,6 +848,7 @@ public class CreditTransferPolicyModelImpl extends BaseModelImpl<CreditTransferP
     public CacheModel<CreditTransferPolicy> toCacheModel()
     {
         CreditTransferPolicyCacheModel creditTransferPolicyCacheModel = new CreditTransferPolicyCacheModel();
+        creditTransferPolicyCacheModel.companyId = getCompanyId();
         creditTransferPolicyCacheModel.creditTransferPolicyIndex = getCreditTransferPolicyIndex();
         creditTransferPolicyCacheModel.policyName = getPolicyName();
         String policyName = creditTransferPolicyCacheModel.policyName;
@@ -930,6 +972,7 @@ public class CreditTransferPolicyModelImpl extends BaseModelImpl<CreditTransferP
         private static final Function<InvocationHandler, CreditTransferPolicy> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _creditTransferPolicyIndex;
     private String _policyName;
     private String _allowedPlanIndex;
@@ -974,6 +1017,7 @@ public class CreditTransferPolicyModelImpl extends BaseModelImpl<CreditTransferP
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("CreditTransferPolicyIndex", _creditTransferPolicyIndex);
         _columnOriginalValues.put("PolicyName", _policyName);
         _columnOriginalValues.put("AllowedPlanIndex", _allowedPlanIndex);
@@ -1016,19 +1060,20 @@ public class CreditTransferPolicyModelImpl extends BaseModelImpl<CreditTransferP
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("CreditTransferPolicyIndex", 1L);
-        columnBitmasks.put("PolicyName", 2L);
-        columnBitmasks.put("AllowedPlanIndex", 4L);
-        columnBitmasks.put("DestPlanIndex", 8L);
-        columnBitmasks.put("AllowedTransfer", 16L);
-        columnBitmasks.put("DataCommissionUnit", 32L);
-        columnBitmasks.put("chargeAmount", 64L);
-        columnBitmasks.put("dataCommission", 128L);
-        columnBitmasks.put("ChargeAmountType", 256L);
-        columnBitmasks.put("DataCommissionType", 512L);
-        columnBitmasks.put("startDate", 1024L);
-        columnBitmasks.put("endDate", 2048L);
-        columnBitmasks.put("Description", 4096L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("CreditTransferPolicyIndex", 2L);
+        columnBitmasks.put("PolicyName", 4L);
+        columnBitmasks.put("AllowedPlanIndex", 8L);
+        columnBitmasks.put("DestPlanIndex", 16L);
+        columnBitmasks.put("AllowedTransfer", 32L);
+        columnBitmasks.put("DataCommissionUnit", 64L);
+        columnBitmasks.put("chargeAmount", 128L);
+        columnBitmasks.put("dataCommission", 256L);
+        columnBitmasks.put("ChargeAmountType", 512L);
+        columnBitmasks.put("DataCommissionType", 1024L);
+        columnBitmasks.put("startDate", 2048L);
+        columnBitmasks.put("endDate", 4096L);
+        columnBitmasks.put("Description", 8192L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

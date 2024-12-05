@@ -32,6 +32,7 @@ public class RewardPointPoliciesSoap implements Serializable
     public static RewardPointPoliciesSoap toSoapModel(RewardPointPolicies model)
     {
         RewardPointPoliciesSoap soapModel = new RewardPointPoliciesSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setRewardPointPolicyIndex(model.getRewardPointPolicyIndex());
         soapModel.setPlanIndex(model.getPlanIndex());
         soapModel.setRewardPoints(model.getRewardPoints());
@@ -98,6 +99,18 @@ public class RewardPointPoliciesSoap implements Serializable
     }
 
 
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
+    }
+
+
     public long getRewardPointPolicyIndex()
     {
         return _rewardPointPolicyIndex;
@@ -145,6 +158,7 @@ public class RewardPointPoliciesSoap implements Serializable
         _amount = amount;
     }
 
+    private long _companyId;
     private long _rewardPointPolicyIndex;
     private long _planIndex;
     private int _rewardPoints;

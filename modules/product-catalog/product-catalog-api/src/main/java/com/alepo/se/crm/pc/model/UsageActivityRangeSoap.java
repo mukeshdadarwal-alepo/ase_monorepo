@@ -32,6 +32,7 @@ public class UsageActivityRangeSoap implements Serializable
     public static UsageActivityRangeSoap toSoapModel(UsageActivityRange model)
     {
         UsageActivityRangeSoap soapModel = new UsageActivityRangeSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setActivityRangeID(model.getActivityRangeID());
         soapModel.setActivityID(model.getActivityID());
         soapModel.setActivityRangePeriod(model.getActivityRangePeriod());
@@ -97,6 +98,18 @@ public class UsageActivityRangeSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setActivityRangeID(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -171,6 +184,7 @@ public class UsageActivityRangeSoap implements Serializable
         _heavyUsageValue = heavyUsageValue;
     }
 
+    private long _companyId;
     private long _activityRangeID;
     private int _activityID;
     private String _activityRangePeriod;

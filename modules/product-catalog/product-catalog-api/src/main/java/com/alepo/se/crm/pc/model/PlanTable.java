@@ -30,6 +30,7 @@ public class PlanTable extends BaseTable<PlanTable>
 {
 
     public static final PlanTable INSTANCE = new PlanTable();
+    public final Column<PlanTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<PlanTable, Long> planIndex = createColumn("planIndex", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<PlanTable, String> planName = createColumn("planName", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
     public final Column<PlanTable, String> description = createColumn("description", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);

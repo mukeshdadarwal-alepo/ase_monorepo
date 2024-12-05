@@ -32,6 +32,7 @@ public class ServiceParametersSoap implements Serializable
     public static ServiceParametersSoap toSoapModel(ServiceParameters model)
     {
         ServiceParametersSoap soapModel = new ServiceParametersSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setServiceParameterIndex(model.getServiceParameterIndex());
         soapModel.setServiceIndex(model.getServiceIndex());
         soapModel.setServiceOptionIndex(model.getServiceOptionIndex());
@@ -112,6 +113,18 @@ public class ServiceParametersSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setServiceParameterIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -372,6 +385,7 @@ public class ServiceParametersSoap implements Serializable
         _packageName = packageName;
     }
 
+    private long _companyId;
     private long _serviceParameterIndex;
     private int _serviceIndex;
     private int _serviceOptionIndex;

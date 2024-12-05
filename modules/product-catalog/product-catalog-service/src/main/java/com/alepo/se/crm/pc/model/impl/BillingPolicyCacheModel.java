@@ -64,8 +64,10 @@ public class BillingPolicyCacheModel implements CacheModel<BillingPolicy>, Exter
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(91);
-        sb.append("{billingPolicyIndex=");
+        StringBundler sb = new StringBundler(93);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", billingPolicyIndex=");
         sb.append(billingPolicyIndex);
         sb.append(", billingPolicyName=");
         sb.append(billingPolicyName);
@@ -164,6 +166,7 @@ public class BillingPolicyCacheModel implements CacheModel<BillingPolicy>, Exter
     public BillingPolicy toEntityModel()
     {
         BillingPolicyImpl billingPolicyImpl = new BillingPolicyImpl();
+        billingPolicyImpl.setCompanyId(companyId);
         billingPolicyImpl.setBillingPolicyIndex(billingPolicyIndex);
         if (billingPolicyName == null)
         {
@@ -308,6 +311,7 @@ public class BillingPolicyCacheModel implements CacheModel<BillingPolicy>, Exter
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         billingPolicyIndex = objectInput.readLong();
         billingPolicyName = objectInput.readUTF();
         description = objectInput.readUTF();
@@ -359,6 +363,7 @@ public class BillingPolicyCacheModel implements CacheModel<BillingPolicy>, Exter
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(billingPolicyIndex);
         if (billingPolicyName == null)
         {
@@ -469,6 +474,7 @@ public class BillingPolicyCacheModel implements CacheModel<BillingPolicy>, Exter
         objectOutput.writeInt(refundRecurringFee);
     }
 
+    public long companyId;
     public long billingPolicyIndex;
     public String billingPolicyName;
     public String description;

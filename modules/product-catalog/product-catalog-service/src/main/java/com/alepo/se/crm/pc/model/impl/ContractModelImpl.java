@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -70,10 +71,10 @@ public class ContractModelImpl extends BaseModelImpl<Contract> implements Contra
      * model instance should use the <code>Contract</code> interface instead.
      */
     public static final String TABLE_NAME = "contract";
-    public static final Object[][] TABLE_COLUMNS = {{"ContractIndex", Types.BIGINT}, {"Name", Types.VARCHAR}, {"Description", Types.VARCHAR},
-            {"Tenure", Types.INTEGER}, {"AvailableFrom", Types.TIMESTAMP}, {"WithdrawOn", Types.TIMESTAMP}, {"CustomField1", Types.VARCHAR},
-            {"CustomField2", Types.VARCHAR}, {"CustomField3", Types.VARCHAR}, {"CustomField4", Types.VARCHAR}, {"CustomField5", Types.VARCHAR},
-            {"CustomNumField1", Types.DOUBLE}, {"CustomNumField2", Types.DOUBLE}, {"CustomNumField3", Types.DOUBLE},
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"ContractIndex", Types.BIGINT}, {"Name", Types.VARCHAR},
+            {"Description", Types.VARCHAR}, {"Tenure", Types.INTEGER}, {"AvailableFrom", Types.TIMESTAMP}, {"WithdrawOn", Types.TIMESTAMP},
+            {"CustomField1", Types.VARCHAR}, {"CustomField2", Types.VARCHAR}, {"CustomField3", Types.VARCHAR}, {"CustomField4", Types.VARCHAR},
+            {"CustomField5", Types.VARCHAR}, {"CustomNumField1", Types.DOUBLE}, {"CustomNumField2", Types.DOUBLE}, {"CustomNumField3", Types.DOUBLE},
             {"CustomNumField4", Types.DOUBLE}, {"CustomNumField5", Types.DOUBLE}, {"CustomNumField6", Types.BIGINT},
             {"CustomNumField7", Types.BIGINT}, {"CustomNumField8", Types.BIGINT}, {"CustomNumField9", Types.BIGINT},
             {"CustomNumField10", Types.BIGINT}, {"CustomDate1", Types.TIMESTAMP}, {"CustomDate2", Types.TIMESTAMP}, {"CustomDate3", Types.TIMESTAMP},
@@ -81,6 +82,7 @@ public class ContractModelImpl extends BaseModelImpl<Contract> implements Contra
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("ContractIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("Name", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("Description", Types.VARCHAR);
@@ -108,7 +110,7 @@ public class ContractModelImpl extends BaseModelImpl<Contract> implements Contra
         TABLE_COLUMNS_MAP.put("CustomDate4", Types.TIMESTAMP);
         TABLE_COLUMNS_MAP.put("CustomDate5", Types.TIMESTAMP);
     }
-    public static final String TABLE_SQL_CREATE = "create table contract (ContractIndex LONG not null primary key,Name VARCHAR(75) null,Description VARCHAR(75) null,Tenure INTEGER,AvailableFrom DATE null,WithdrawOn DATE null,CustomField1 VARCHAR(75) null,CustomField2 VARCHAR(75) null,CustomField3 VARCHAR(75) null,CustomField4 VARCHAR(75) null,CustomField5 VARCHAR(75) null,CustomNumField1 DOUBLE,CustomNumField2 DOUBLE,CustomNumField3 DOUBLE,CustomNumField4 DOUBLE,CustomNumField5 DOUBLE,CustomNumField6 LONG,CustomNumField7 LONG,CustomNumField8 LONG,CustomNumField9 LONG,CustomNumField10 LONG,CustomDate1 DATE null,CustomDate2 DATE null,CustomDate3 DATE null,CustomDate4 DATE null,CustomDate5 DATE null)";
+    public static final String TABLE_SQL_CREATE = "create table contract (companyId LONG,ContractIndex LONG not null primary key,Name VARCHAR(75) null,Description VARCHAR(75) null,Tenure INTEGER,AvailableFrom DATE null,WithdrawOn DATE null,CustomField1 VARCHAR(75) null,CustomField2 VARCHAR(75) null,CustomField3 VARCHAR(75) null,CustomField4 VARCHAR(75) null,CustomField5 VARCHAR(75) null,CustomNumField1 DOUBLE,CustomNumField2 DOUBLE,CustomNumField3 DOUBLE,CustomNumField4 DOUBLE,CustomNumField5 DOUBLE,CustomNumField6 LONG,CustomNumField7 LONG,CustomNumField8 LONG,CustomNumField9 LONG,CustomNumField10 LONG,CustomDate1 DATE null,CustomDate2 DATE null,CustomDate3 DATE null,CustomDate4 DATE null,CustomDate5 DATE null)";
     public static final String TABLE_SQL_DROP = "drop table contract";
     public static final String ORDER_BY_JPQL = " ORDER BY contract.contractIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY contract.ContractIndex ASC";
@@ -119,12 +121,17 @@ public class ContractModelImpl extends BaseModelImpl<Contract> implements Contra
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long NAME_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long CONTRACTINDEX_COLUMN_BITMASK = 2L;
+    public static final long NAME_COLUMN_BITMASK = 2L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long CONTRACTINDEX_COLUMN_BITMASK = 4L;
 
 
     /**
@@ -160,6 +167,7 @@ public class ContractModelImpl extends BaseModelImpl<Contract> implements Contra
             return null;
         }
         Contract model = new ContractImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setContractIndex(soapModel.getContractIndex());
         model.setName(soapModel.getName());
         model.setDescription(soapModel.getDescription());
@@ -332,6 +340,8 @@ public class ContractModelImpl extends BaseModelImpl<Contract> implements Contra
     {
         Map<String, Function<Contract, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<Contract, Object>>();
         Map<String, BiConsumer<Contract, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<Contract, ?>>();
+        attributeGetterFunctions.put("companyId", Contract::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<Contract, Long>) Contract::setCompanyId);
         attributeGetterFunctions.put("contractIndex", Contract::getContractIndex);
         attributeSetterBiConsumers.put("contractIndex", (BiConsumer<Contract, Long>) Contract::setContractIndex);
         attributeGetterFunctions.put("name", Contract::getName);
@@ -386,6 +396,36 @@ public class ContractModelImpl extends BaseModelImpl<Contract> implements Contra
         attributeSetterBiConsumers.put("customDate5", (BiConsumer<Contract, Date>) Contract::setCustomDate5);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -967,7 +1007,7 @@ public class ContractModelImpl extends BaseModelImpl<Contract> implements Contra
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, Contract.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), Contract.class.getName(), getPrimaryKey());
     }
 
 
@@ -995,6 +1035,7 @@ public class ContractModelImpl extends BaseModelImpl<Contract> implements Contra
     public Object clone()
     {
         ContractImpl contractImpl = new ContractImpl();
+        contractImpl.setCompanyId(getCompanyId());
         contractImpl.setContractIndex(getContractIndex());
         contractImpl.setName(getName());
         contractImpl.setDescription(getDescription());
@@ -1110,6 +1151,7 @@ public class ContractModelImpl extends BaseModelImpl<Contract> implements Contra
     public CacheModel<Contract> toCacheModel()
     {
         ContractCacheModel contractCacheModel = new ContractCacheModel();
+        contractCacheModel.companyId = getCompanyId();
         contractCacheModel.contractIndex = getContractIndex();
         contractCacheModel.name = getName();
         String name = contractCacheModel.name;
@@ -1283,6 +1325,7 @@ public class ContractModelImpl extends BaseModelImpl<Contract> implements Contra
         private static final Function<InvocationHandler, Contract> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _contractIndex;
     private String _name;
     private String _description;
@@ -1340,6 +1383,7 @@ public class ContractModelImpl extends BaseModelImpl<Contract> implements Contra
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("ContractIndex", _contractIndex);
         _columnOriginalValues.put("Name", _name);
         _columnOriginalValues.put("Description", _description);
@@ -1412,32 +1456,33 @@ public class ContractModelImpl extends BaseModelImpl<Contract> implements Contra
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("ContractIndex", 1L);
-        columnBitmasks.put("Name", 2L);
-        columnBitmasks.put("Description", 4L);
-        columnBitmasks.put("Tenure", 8L);
-        columnBitmasks.put("AvailableFrom", 16L);
-        columnBitmasks.put("WithdrawOn", 32L);
-        columnBitmasks.put("CustomField1", 64L);
-        columnBitmasks.put("CustomField2", 128L);
-        columnBitmasks.put("CustomField3", 256L);
-        columnBitmasks.put("CustomField4", 512L);
-        columnBitmasks.put("CustomField5", 1024L);
-        columnBitmasks.put("CustomNumField1", 2048L);
-        columnBitmasks.put("CustomNumField2", 4096L);
-        columnBitmasks.put("CustomNumField3", 8192L);
-        columnBitmasks.put("CustomNumField4", 16384L);
-        columnBitmasks.put("CustomNumField5", 32768L);
-        columnBitmasks.put("CustomNumField6", 65536L);
-        columnBitmasks.put("CustomNumField7", 131072L);
-        columnBitmasks.put("CustomNumField8", 262144L);
-        columnBitmasks.put("CustomNumField9", 524288L);
-        columnBitmasks.put("CustomNumField10", 1048576L);
-        columnBitmasks.put("CustomDate1", 2097152L);
-        columnBitmasks.put("CustomDate2", 4194304L);
-        columnBitmasks.put("CustomDate3", 8388608L);
-        columnBitmasks.put("CustomDate4", 16777216L);
-        columnBitmasks.put("CustomDate5", 33554432L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("ContractIndex", 2L);
+        columnBitmasks.put("Name", 4L);
+        columnBitmasks.put("Description", 8L);
+        columnBitmasks.put("Tenure", 16L);
+        columnBitmasks.put("AvailableFrom", 32L);
+        columnBitmasks.put("WithdrawOn", 64L);
+        columnBitmasks.put("CustomField1", 128L);
+        columnBitmasks.put("CustomField2", 256L);
+        columnBitmasks.put("CustomField3", 512L);
+        columnBitmasks.put("CustomField4", 1024L);
+        columnBitmasks.put("CustomField5", 2048L);
+        columnBitmasks.put("CustomNumField1", 4096L);
+        columnBitmasks.put("CustomNumField2", 8192L);
+        columnBitmasks.put("CustomNumField3", 16384L);
+        columnBitmasks.put("CustomNumField4", 32768L);
+        columnBitmasks.put("CustomNumField5", 65536L);
+        columnBitmasks.put("CustomNumField6", 131072L);
+        columnBitmasks.put("CustomNumField7", 262144L);
+        columnBitmasks.put("CustomNumField8", 524288L);
+        columnBitmasks.put("CustomNumField9", 1048576L);
+        columnBitmasks.put("CustomNumField10", 2097152L);
+        columnBitmasks.put("CustomDate1", 4194304L);
+        columnBitmasks.put("CustomDate2", 8388608L);
+        columnBitmasks.put("CustomDate3", 16777216L);
+        columnBitmasks.put("CustomDate4", 33554432L);
+        columnBitmasks.put("CustomDate5", 67108864L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

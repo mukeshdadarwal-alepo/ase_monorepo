@@ -28,6 +28,7 @@ public class ParameterMappingTable extends BaseTable<ParameterMappingTable>
 {
 
     public static final ParameterMappingTable INSTANCE = new ParameterMappingTable();
+    public final Column<ParameterMappingTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<ParameterMappingTable, Long> parameterMappingIndex = createColumn("parameterMappingIndex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<ParameterMappingTable, Long> provisioningTargetIndex = createColumn("provisioningTargetIndex", Long.class, Types.BIGINT,

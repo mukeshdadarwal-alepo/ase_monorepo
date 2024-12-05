@@ -33,6 +33,7 @@ public class DiscountPoliciesSoap implements Serializable
     public static DiscountPoliciesSoap toSoapModel(DiscountPolicies model)
     {
         DiscountPoliciesSoap soapModel = new DiscountPoliciesSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setDiscountPolicyIndex(model.getDiscountPolicyIndex());
         soapModel.setDiscountPolicyName(model.getDiscountPolicyName());
         soapModel.setActive(model.isActive());
@@ -112,6 +113,18 @@ public class DiscountPoliciesSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setDiscountPolicyIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -372,6 +385,7 @@ public class DiscountPoliciesSoap implements Serializable
         _endDate = endDate;
     }
 
+    private long _companyId;
     private long _discountPolicyIndex;
     private String _discountPolicyName;
     private boolean _active;

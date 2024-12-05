@@ -72,17 +72,18 @@ public class RewardPointPoliciesModelImpl extends BaseModelImpl<RewardPointPolic
      * interface instead.
      */
     public static final String TABLE_NAME = "rewardPointPolicies";
-    public static final Object[][] TABLE_COLUMNS = {{"RewardPointPolicyIndex", Types.BIGINT}, {"PlanIndex", Types.BIGINT},
-            {"RewardPoints", Types.INTEGER}, {"Amount", Types.FLOAT}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"RewardPointPolicyIndex", Types.BIGINT},
+            {"PlanIndex", Types.BIGINT}, {"RewardPoints", Types.INTEGER}, {"Amount", Types.FLOAT}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("RewardPointPolicyIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("PlanIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("RewardPoints", Types.INTEGER);
         TABLE_COLUMNS_MAP.put("Amount", Types.FLOAT);
     }
-    public static final String TABLE_SQL_CREATE = "create table rewardPointPolicies (RewardPointPolicyIndex LONG not null primary key,PlanIndex LONG,RewardPoints INTEGER,Amount DOUBLE)";
+    public static final String TABLE_SQL_CREATE = "create table rewardPointPolicies (companyId LONG,RewardPointPolicyIndex LONG not null primary key,PlanIndex LONG,RewardPoints INTEGER,Amount DOUBLE)";
     public static final String TABLE_SQL_DROP = "drop table rewardPointPolicies";
     public static final String ORDER_BY_JPQL = " ORDER BY rewardPointPolicies.rewardPointPolicyIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY rewardPointPolicies.RewardPointPolicyIndex ASC";
@@ -93,12 +94,17 @@ public class RewardPointPoliciesModelImpl extends BaseModelImpl<RewardPointPolic
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long PLANINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long REWARDPOINTPOLICYINDEX_COLUMN_BITMASK = 2L;
+    public static final long PLANINDEX_COLUMN_BITMASK = 2L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long REWARDPOINTPOLICYINDEX_COLUMN_BITMASK = 4L;
 
 
     /**
@@ -134,6 +140,7 @@ public class RewardPointPoliciesModelImpl extends BaseModelImpl<RewardPointPolic
             return null;
         }
         RewardPointPolicies model = new RewardPointPoliciesImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setRewardPointPolicyIndex(soapModel.getRewardPointPolicyIndex());
         model.setPlanIndex(soapModel.getPlanIndex());
         model.setRewardPoints(soapModel.getRewardPoints());
@@ -284,6 +291,8 @@ public class RewardPointPoliciesModelImpl extends BaseModelImpl<RewardPointPolic
     {
         Map<String, Function<RewardPointPolicies, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<RewardPointPolicies, Object>>();
         Map<String, BiConsumer<RewardPointPolicies, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<RewardPointPolicies, ?>>();
+        attributeGetterFunctions.put("companyId", RewardPointPolicies::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<RewardPointPolicies, Long>) RewardPointPolicies::setCompanyId);
         attributeGetterFunctions.put("rewardPointPolicyIndex", RewardPointPolicies::getRewardPointPolicyIndex);
         attributeSetterBiConsumers.put("rewardPointPolicyIndex",
                 (BiConsumer<RewardPointPolicies, Long>) RewardPointPolicies::setRewardPointPolicyIndex);
@@ -295,6 +304,36 @@ public class RewardPointPoliciesModelImpl extends BaseModelImpl<RewardPointPolic
         attributeSetterBiConsumers.put("amount", (BiConsumer<RewardPointPolicies, Float>) RewardPointPolicies::setAmount);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -409,7 +448,7 @@ public class RewardPointPoliciesModelImpl extends BaseModelImpl<RewardPointPolic
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, RewardPointPolicies.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), RewardPointPolicies.class.getName(), getPrimaryKey());
     }
 
 
@@ -437,6 +476,7 @@ public class RewardPointPoliciesModelImpl extends BaseModelImpl<RewardPointPolic
     public Object clone()
     {
         RewardPointPoliciesImpl rewardPointPoliciesImpl = new RewardPointPoliciesImpl();
+        rewardPointPoliciesImpl.setCompanyId(getCompanyId());
         rewardPointPoliciesImpl.setRewardPointPolicyIndex(getRewardPointPolicyIndex());
         rewardPointPoliciesImpl.setPlanIndex(getPlanIndex());
         rewardPointPoliciesImpl.setRewardPoints(getRewardPoints());
@@ -530,6 +570,7 @@ public class RewardPointPoliciesModelImpl extends BaseModelImpl<RewardPointPolic
     public CacheModel<RewardPointPolicies> toCacheModel()
     {
         RewardPointPoliciesCacheModel rewardPointPoliciesCacheModel = new RewardPointPoliciesCacheModel();
+        rewardPointPoliciesCacheModel.companyId = getCompanyId();
         rewardPointPoliciesCacheModel.rewardPointPolicyIndex = getRewardPointPolicyIndex();
         rewardPointPoliciesCacheModel.planIndex = getPlanIndex();
         rewardPointPoliciesCacheModel.rewardPoints = getRewardPoints();
@@ -590,6 +631,7 @@ public class RewardPointPoliciesModelImpl extends BaseModelImpl<RewardPointPolic
         private static final Function<InvocationHandler, RewardPointPolicies> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _rewardPointPolicyIndex;
     private long _planIndex;
     private int _rewardPoints;
@@ -625,6 +667,7 @@ public class RewardPointPoliciesModelImpl extends BaseModelImpl<RewardPointPolic
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("RewardPointPolicyIndex", _rewardPointPolicyIndex);
         _columnOriginalValues.put("PlanIndex", _planIndex);
         _columnOriginalValues.put("RewardPoints", _rewardPoints);
@@ -653,10 +696,11 @@ public class RewardPointPoliciesModelImpl extends BaseModelImpl<RewardPointPolic
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("RewardPointPolicyIndex", 1L);
-        columnBitmasks.put("PlanIndex", 2L);
-        columnBitmasks.put("RewardPoints", 4L);
-        columnBitmasks.put("Amount", 8L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("RewardPointPolicyIndex", 2L);
+        columnBitmasks.put("PlanIndex", 4L);
+        columnBitmasks.put("RewardPoints", 8L);
+        columnBitmasks.put("Amount", 16L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;
