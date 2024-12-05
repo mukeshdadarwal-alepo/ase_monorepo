@@ -43,6 +43,7 @@ public class ProvisioningTargetsWrapper extends BaseModelWrapper<ProvisioningTar
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("provisioningTargetIndex", getProvisioningTargetIndex());
         attributes.put("provisioningTargetName", getProvisioningTargetName());
         attributes.put("provisioningTargetLabel", getProvisioningTargetLabel());
@@ -63,6 +64,11 @@ public class ProvisioningTargetsWrapper extends BaseModelWrapper<ProvisioningTar
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long provisioningTargetIndex = (Long) attributes.get("provisioningTargetIndex");
         if (provisioningTargetIndex != null)
         {
@@ -164,6 +170,18 @@ public class ProvisioningTargetsWrapper extends BaseModelWrapper<ProvisioningTar
     public boolean getBasicAuth()
     {
         return model.getBasicAuth();
+    }
+
+
+    /**
+     * Returns the company ID of this provisioning targets.
+     *
+     * @return the company ID of this provisioning targets
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -287,6 +305,14 @@ public class ProvisioningTargetsWrapper extends BaseModelWrapper<ProvisioningTar
     }
 
 
+    /**
+     * Retrieves the password used for authenticating with the web service endpoint. This
+     * method is typically used when establishing a secure connection with the web
+     * service.
+     *
+     * @return The password as a String used for the web service endpoint
+     *         authentication. @AIGeneratedComment.
+     */
     @Override
     public String getWebServiceEndPointPassword()
     {
@@ -385,6 +411,18 @@ public class ProvisioningTargetsWrapper extends BaseModelWrapper<ProvisioningTar
     public void setBasicAuth(boolean basicAuth)
     {
         model.setBasicAuth(basicAuth);
+    }
+
+
+    /**
+     * Sets the company ID of this provisioning targets.
+     *
+     * @param companyId the company ID of this provisioning targets
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 
@@ -513,6 +551,13 @@ public class ProvisioningTargetsWrapper extends BaseModelWrapper<ProvisioningTar
     }
 
 
+    /**
+     * Sets the password for the web service endpoint authentication. This password is
+     * stored securely and used during communication with the web service.
+     *
+     * @param password_ The password String to set for the web service
+     *            endpoint. @AIGeneratedComment.
+     */
     @Override
     public void setWebServiceEndPointPassword(String password_)
     {
@@ -533,6 +578,14 @@ public class ProvisioningTargetsWrapper extends BaseModelWrapper<ProvisioningTar
     }
 
 
+    /**
+     * Overrides the standard toString method to provide a string representation of the
+     * ProvisioningTargetsImpl object. This may include important state information useful
+     * for logging or debugging purposes.
+     *
+     * @return A string representation of the ProvisioningTargetsImpl
+     *         instance. @AIGeneratedComment.
+     */
     @Override
     public String toString()
     {

@@ -63,8 +63,10 @@ public class CorrelationIdsCacheModel implements CacheModel<CorrelationIds>, Ext
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(7);
-        sb.append("{serviceTransactionIndex=");
+        StringBundler sb = new StringBundler(9);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", serviceTransactionIndex=");
         sb.append(serviceTransactionIndex);
         sb.append(", externalSystemName=");
         sb.append(externalSystemName);
@@ -79,6 +81,7 @@ public class CorrelationIdsCacheModel implements CacheModel<CorrelationIds>, Ext
     public CorrelationIds toEntityModel()
     {
         CorrelationIdsImpl correlationIdsImpl = new CorrelationIdsImpl();
+        correlationIdsImpl.setCompanyId(companyId);
         correlationIdsImpl.setServiceTransactionIndex(serviceTransactionIndex);
         if (externalSystemName == null)
         {
@@ -104,6 +107,7 @@ public class CorrelationIdsCacheModel implements CacheModel<CorrelationIds>, Ext
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         serviceTransactionIndex = objectInput.readLong();
         externalSystemName = objectInput.readUTF();
         externalSystemId = objectInput.readUTF();
@@ -114,6 +118,7 @@ public class CorrelationIdsCacheModel implements CacheModel<CorrelationIds>, Ext
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(serviceTransactionIndex);
         if (externalSystemName == null)
         {
@@ -133,6 +138,7 @@ public class CorrelationIdsCacheModel implements CacheModel<CorrelationIds>, Ext
         }
     }
 
+    public long companyId;
     public long serviceTransactionIndex;
     public String externalSystemName;
     public String externalSystemId;

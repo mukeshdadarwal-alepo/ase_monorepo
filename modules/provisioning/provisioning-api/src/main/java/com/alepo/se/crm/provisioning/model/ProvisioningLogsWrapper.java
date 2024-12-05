@@ -41,6 +41,7 @@ public class ProvisioningLogsWrapper extends BaseModelWrapper<ProvisioningLogs> 
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("provisioningLogIndex", getProvisioningLogIndex());
         attributes.put("provisioningLogIdentifier", getProvisioningLogIdentifier());
         attributes.put("userIndex", getUserIndex());
@@ -63,6 +64,11 @@ public class ProvisioningLogsWrapper extends BaseModelWrapper<ProvisioningLogs> 
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long provisioningLogIndex = (Long) attributes.get("provisioningLogIndex");
         if (provisioningLogIndex != null)
         {
@@ -162,6 +168,18 @@ public class ProvisioningLogsWrapper extends BaseModelWrapper<ProvisioningLogs> 
     public String getCommandName()
     {
         return model.getCommandName();
+    }
+
+
+    /**
+     * Returns the company ID of this provisioning logs.
+     *
+     * @return the company ID of this provisioning logs
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -361,6 +379,18 @@ public class ProvisioningLogsWrapper extends BaseModelWrapper<ProvisioningLogs> 
     public void setCommandName(String commandName)
     {
         model.setCommandName(commandName);
+    }
+
+
+    /**
+     * Sets the company ID of this provisioning logs.
+     *
+     * @param companyId the company ID of this provisioning logs
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

@@ -64,8 +64,10 @@ public class ExternalTransactionLogCacheModel implements CacheModel<ExternalTran
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(19);
-        sb.append("{transactionLogIndex=");
+        StringBundler sb = new StringBundler(21);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", transactionLogIndex=");
         sb.append(transactionLogIndex);
         sb.append(", transactionTime=");
         sb.append(transactionTime);
@@ -92,6 +94,7 @@ public class ExternalTransactionLogCacheModel implements CacheModel<ExternalTran
     public ExternalTransactionLog toEntityModel()
     {
         ExternalTransactionLogImpl externalTransactionLogImpl = new ExternalTransactionLogImpl();
+        externalTransactionLogImpl.setCompanyId(companyId);
         externalTransactionLogImpl.setTransactionLogIndex(transactionLogIndex);
         if (transactionTime == Long.MIN_VALUE)
         {
@@ -130,6 +133,7 @@ public class ExternalTransactionLogCacheModel implements CacheModel<ExternalTran
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         transactionLogIndex = objectInput.readInt();
         transactionTime = objectInput.readLong();
         userId = objectInput.readUTF();
@@ -145,6 +149,7 @@ public class ExternalTransactionLogCacheModel implements CacheModel<ExternalTran
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeInt(transactionLogIndex);
         objectOutput.writeLong(transactionTime);
         if (userId == null)
@@ -170,6 +175,7 @@ public class ExternalTransactionLogCacheModel implements CacheModel<ExternalTran
         objectOutput.writeInt(requestType);
     }
 
+    public long companyId;
     public int transactionLogIndex;
     public long transactionTime;
     public String userId;

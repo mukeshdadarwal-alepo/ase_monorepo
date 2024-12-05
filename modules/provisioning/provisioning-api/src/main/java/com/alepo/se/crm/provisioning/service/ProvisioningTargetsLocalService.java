@@ -12,7 +12,6 @@
 package com.alepo.se.crm.provisioning.service;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
-import com.alepo.se.crm.provisioning.exception.*;
 import com.alepo.se.crm.provisioning.exception.NoSuchProvisioningTargetsException;
 import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
 
@@ -52,7 +51,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
 public interface ProvisioningTargetsLocalService extends BaseLocalService, PersistedModelLocalService
 {
 
@@ -86,6 +85,13 @@ public interface ProvisioningTargetsLocalService extends BaseLocalService, Persi
     public ProvisioningTargets addProvisioningTargets(ProvisioningTargets provisioningTargets) throws SystemException;
 
 
+    /**
+     * Clears the cache holding ProvisioningTargets. This method should be called when
+     * there is a need to refresh the cache, typically after updates to the provisioning
+     * targets data to ensure that subsequent retrievals reflect the most recent state.
+     *
+     * @AIGeneratedComment.
+     */
     public void clearCache();
 
 
@@ -248,16 +254,52 @@ public interface ProvisioningTargetsLocalService extends BaseLocalService, Persi
     public ActionableDynamicQuery getActionableDynamicQuery();
 
 
+    /**
+     * Retrieves a list of active provisioning targets. These are targets that are
+     * currently operational and in use. The method checks the cache first and then the
+     * persistent storage if necessary.
+     *
+     * @return A list of active ProvisioningTargets.
+     * @throws SystemException If a system-level error occurs during retrieval.
+     * @throws NoSuchMethodException If the method to retrieve active provisioning targets
+     *             is not found.
+     * @throws ClassNotFoundException If the ProvisioningTargets class definition is not
+     *             found. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public List<ProvisioningTargets> getActiveProvisioningTargets() throws ClassNotFoundException, IllegalAccessException, IllegalArgumentException,
             InvocationTargetException, NoSuchMethodException, SystemException;
 
 
+    /**
+     * Retrieves a list of asynchronous provisioning targets. These targets can be
+     * processed without immediate response to the requester. The method checks the cache
+     * first and then the persistent storage if necessary.
+     *
+     * @return A list of asynchronous ProvisioningTargets.
+     * @throws SystemException If a system-level error occurs during retrieval.
+     * @throws NoSuchMethodException If the method to retrieve asynchronous provisioning
+     *             targets is not found.
+     * @throws ClassNotFoundException If the ProvisioningTargets class definition is not
+     *             found. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public List<ProvisioningTargets> getAsyncProvisioningTargets() throws ClassNotFoundException, IllegalAccessException, IllegalArgumentException,
             InvocationTargetException, NoSuchMethodException, SystemException;
 
 
+    /**
+     * Retrieves a list of inactive provisioning targets. These are targets that are not
+     * currently in use or operational. The method checks the cache first and then the
+     * persistent storage if necessary.
+     *
+     * @return A list of inactive ProvisioningTargets.
+     * @throws SystemException If a system-level error occurs during retrieval.
+     * @throws NoSuchMethodException If the method to retrieve inactive provisioning
+     *             targets is not found.
+     * @throws ClassNotFoundException If the ProvisioningTargets class definition is not
+     *             found. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public List<ProvisioningTargets> getInActiveProvisioningTargets() throws ClassNotFoundException, IllegalAccessException, IllegalArgumentException,
             InvocationTargetException, NoSuchMethodException, SystemException;
@@ -295,6 +337,16 @@ public interface ProvisioningTargetsLocalService extends BaseLocalService, Persi
     public ProvisioningTargets getProvisioningTargets(long provisioningTargetIndex) throws PortalException;
 
 
+    /**
+     * Retrieves a provisioning target by its name. This method looks up the target in the
+     * cache first and, if not found, attempts to retrieve it from persistent storage.
+     *
+     * @param provisioningTargetsName The name of the provisioning target to retrieve.
+     * @return The ProvisioningTargets object associated with the given name.
+     * @throws SystemException If a system-level error occurs during retrieval.
+     * @throws NoSuchProvisioningTargetsException If the provisioning target does not
+     *             exist. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public ProvisioningTargets getProvisioningTargets(String provisioningTargetsName) throws NoSuchProvisioningTargetsException, SystemException;
 
@@ -331,6 +383,18 @@ public interface ProvisioningTargetsLocalService extends BaseLocalService, Persi
     public int getProvisioningTargetsesCount();
 
 
+    /**
+     * Retrieves a list of synchronous provisioning targets. These are provisioning
+     * targets that require immediate processing. The method checks the cache first and
+     * then the persistent storage if necessary.
+     *
+     * @return A list of synchronous ProvisioningTargets.
+     * @throws SystemException If a system-level error occurs during retrieval.
+     * @throws NoSuchMethodException If the method to retrieve synchronous provisioning
+     *             targets is not found.
+     * @throws ClassNotFoundException If the ProvisioningTargets class definition is not
+     *             found. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public List<ProvisioningTargets> getSyncProvisioningTargets() throws ClassNotFoundException, IllegalAccessException, IllegalArgumentException,
             InvocationTargetException, NoSuchMethodException, SystemException;

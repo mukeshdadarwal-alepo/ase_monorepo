@@ -32,6 +32,7 @@ public class ProvisioningTargetParametersSoap implements Serializable
     public static ProvisioningTargetParametersSoap toSoapModel(ProvisioningTargetParameters model)
     {
         ProvisioningTargetParametersSoap soapModel = new ProvisioningTargetParametersSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setTargetParameterIndex(model.getTargetParameterIndex());
         soapModel.setTargetParameterName(model.getTargetParameterName());
         soapModel.setProvisioningTargetIndex(model.getProvisioningTargetIndex());
@@ -98,6 +99,18 @@ public class ProvisioningTargetParametersSoap implements Serializable
     }
 
 
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
+    }
+
+
     public long getTargetParameterIndex()
     {
         return _targetParameterIndex;
@@ -145,6 +158,7 @@ public class ProvisioningTargetParametersSoap implements Serializable
         _parameterDescription = parameterDescription;
     }
 
+    private long _companyId;
     private long _targetParameterIndex;
     private String _targetParameterName;
     private long _provisioningTargetIndex;

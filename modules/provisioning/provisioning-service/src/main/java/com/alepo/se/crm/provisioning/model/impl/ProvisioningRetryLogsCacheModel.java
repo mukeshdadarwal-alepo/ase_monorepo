@@ -64,8 +64,10 @@ public class ProvisioningRetryLogsCacheModel implements CacheModel<ProvisioningR
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(15);
-        sb.append("{provisioningRetryLogIndex=");
+        StringBundler sb = new StringBundler(17);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", provisioningRetryLogIndex=");
         sb.append(provisioningRetryLogIndex);
         sb.append(", provisioningLogIndex=");
         sb.append(provisioningLogIndex);
@@ -88,6 +90,7 @@ public class ProvisioningRetryLogsCacheModel implements CacheModel<ProvisioningR
     public ProvisioningRetryLogs toEntityModel()
     {
         ProvisioningRetryLogsImpl provisioningRetryLogsImpl = new ProvisioningRetryLogsImpl();
+        provisioningRetryLogsImpl.setCompanyId(companyId);
         provisioningRetryLogsImpl.setProvisioningRetryLogIndex(provisioningRetryLogIndex);
         provisioningRetryLogsImpl.setProvisioningLogIndex(provisioningLogIndex);
         if (command == null)
@@ -131,6 +134,7 @@ public class ProvisioningRetryLogsCacheModel implements CacheModel<ProvisioningR
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         provisioningRetryLogIndex = objectInput.readLong();
         provisioningLogIndex = objectInput.readLong();
         command = objectInput.readUTF();
@@ -144,6 +148,7 @@ public class ProvisioningRetryLogsCacheModel implements CacheModel<ProvisioningR
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(provisioningRetryLogIndex);
         objectOutput.writeLong(provisioningLogIndex);
         if (command == null)
@@ -174,6 +179,7 @@ public class ProvisioningRetryLogsCacheModel implements CacheModel<ProvisioningR
         }
     }
 
+    public long companyId;
     public long provisioningRetryLogIndex;
     public long provisioningLogIndex;
     public String command;

@@ -13,6 +13,7 @@ package com.alepo.se.crm.provisioning.model;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import org.osgi.annotation.versioning.ProviderType;
 
@@ -35,7 +36,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface ProvisioningTargetParametersModel extends BaseModel<ProvisioningTargetParameters>
+public interface ProvisioningTargetParametersModel extends BaseModel<ProvisioningTargetParameters>, ShardedModel
 {
 
     /*
@@ -59,6 +60,24 @@ public interface ProvisioningTargetParametersModel extends BaseModel<Provisionin
      * @param primaryKey the primary key of this provisioning target parameters
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this provisioning target parameters.
+     *
+     * @return the company ID of this provisioning target parameters
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this provisioning target parameters.
+     *
+     * @param companyId the company ID of this provisioning target parameters
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

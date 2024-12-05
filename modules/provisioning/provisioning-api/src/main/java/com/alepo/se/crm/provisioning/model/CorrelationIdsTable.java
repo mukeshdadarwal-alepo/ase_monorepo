@@ -28,6 +28,7 @@ public class CorrelationIdsTable extends BaseTable<CorrelationIdsTable>
 {
 
     public static final CorrelationIdsTable INSTANCE = new CorrelationIdsTable();
+    public final Column<CorrelationIdsTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<CorrelationIdsTable, Long> serviceTransactionIndex = createColumn("servicetransactionindex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<CorrelationIdsTable, String> externalSystemName = createColumn("externalsystemname", String.class, Types.VARCHAR,

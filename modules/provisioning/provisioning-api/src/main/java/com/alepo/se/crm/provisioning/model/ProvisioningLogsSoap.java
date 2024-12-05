@@ -33,6 +33,7 @@ public class ProvisioningLogsSoap implements Serializable
     public static ProvisioningLogsSoap toSoapModel(ProvisioningLogs model)
     {
         ProvisioningLogsSoap soapModel = new ProvisioningLogsSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setProvisioningLogIndex(model.getProvisioningLogIndex());
         soapModel.setProvisioningLogIdentifier(model.getProvisioningLogIdentifier());
         soapModel.setUserIndex(model.getUserIndex());
@@ -107,6 +108,18 @@ public class ProvisioningLogsSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setProvisioningLogIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -289,6 +302,7 @@ public class ProvisioningLogsSoap implements Serializable
         _jobName = jobName;
     }
 
+    private long _companyId;
     private long _provisioningLogIndex;
     private String _provisioningLogIdentifier;
     private long _userIndex;

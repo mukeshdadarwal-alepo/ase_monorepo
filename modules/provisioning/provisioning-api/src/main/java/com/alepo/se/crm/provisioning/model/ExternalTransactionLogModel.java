@@ -13,6 +13,7 @@ package com.alepo.se.crm.provisioning.model;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import java.util.Date;
 
@@ -37,7 +38,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface ExternalTransactionLogModel extends BaseModel<ExternalTransactionLog>
+public interface ExternalTransactionLogModel extends BaseModel<ExternalTransactionLog>, ShardedModel
 {
 
     /*
@@ -61,6 +62,24 @@ public interface ExternalTransactionLogModel extends BaseModel<ExternalTransacti
      * @param primaryKey the primary key of this external transaction log
      */
     public void setPrimaryKey(int primaryKey);
+
+
+    /**
+     * Returns the company ID of this external transaction log.
+     *
+     * @return the company ID of this external transaction log
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this external transaction log.
+     *
+     * @param companyId the company ID of this external transaction log
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

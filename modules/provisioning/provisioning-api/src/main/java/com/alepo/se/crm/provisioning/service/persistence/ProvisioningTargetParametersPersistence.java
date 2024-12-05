@@ -44,17 +44,18 @@ public interface ProvisioningTargetParametersPersistence extends BasePersistence
      */
     /**
      * Returns all the provisioning target parameterses where provisioningTargetIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param provisioningTargetIndex the provisioning target index
+     * @param companyId the company ID
      * @return the matching provisioning target parameterses
      */
-    public java.util.List<ProvisioningTargetParameters> findByProvisioningTargetIndex(long provisioningTargetIndex);
+    public java.util.List<ProvisioningTargetParameters> findByProvisioningTargetIndex(long provisioningTargetIndex, long companyId);
 
 
     /**
      * Returns a range of all the provisioning target parameterses where
-     * provisioningTargetIndex = &#63;.
+     * provisioningTargetIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -69,17 +70,19 @@ public interface ProvisioningTargetParametersPersistence extends BasePersistence
      * </p>
      *
      * @param provisioningTargetIndex the provisioning target index
+     * @param companyId the company ID
      * @param start the lower bound of the range of provisioning target parameterses
      * @param end the upper bound of the range of provisioning target parameterses (not
      *            inclusive)
      * @return the range of matching provisioning target parameterses
      */
-    public java.util.List<ProvisioningTargetParameters> findByProvisioningTargetIndex(long provisioningTargetIndex, int start, int end);
+    public java.util.List<ProvisioningTargetParameters> findByProvisioningTargetIndex(long provisioningTargetIndex, long companyId, int start,
+            int end);
 
 
     /**
      * Returns an ordered range of all the provisioning target parameterses where
-     * provisioningTargetIndex = &#63;.
+     * provisioningTargetIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -94,6 +97,7 @@ public interface ProvisioningTargetParametersPersistence extends BasePersistence
      * </p>
      *
      * @param provisioningTargetIndex the provisioning target index
+     * @param companyId the company ID
      * @param start the lower bound of the range of provisioning target parameterses
      * @param end the upper bound of the range of provisioning target parameterses (not
      *            inclusive)
@@ -101,13 +105,13 @@ public interface ProvisioningTargetParametersPersistence extends BasePersistence
      *            <code>null</code>)
      * @return the ordered range of matching provisioning target parameterses
      */
-    public java.util.List<ProvisioningTargetParameters> findByProvisioningTargetIndex(long provisioningTargetIndex, int start, int end,
-            com.liferay.portal.kernel.util.OrderByComparator<ProvisioningTargetParameters> orderByComparator);
+    public java.util.List<ProvisioningTargetParameters> findByProvisioningTargetIndex(long provisioningTargetIndex, long companyId, int start,
+            int end, com.liferay.portal.kernel.util.OrderByComparator<ProvisioningTargetParameters> orderByComparator);
 
 
     /**
      * Returns an ordered range of all the provisioning target parameterses where
-     * provisioningTargetIndex = &#63;.
+     * provisioningTargetIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -122,6 +126,7 @@ public interface ProvisioningTargetParametersPersistence extends BasePersistence
      * </p>
      *
      * @param provisioningTargetIndex the provisioning target index
+     * @param companyId the company ID
      * @param start the lower bound of the range of provisioning target parameterses
      * @param end the upper bound of the range of provisioning target parameterses (not
      *            inclusive)
@@ -130,78 +135,83 @@ public interface ProvisioningTargetParametersPersistence extends BasePersistence
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching provisioning target parameterses
      */
-    public java.util.List<ProvisioningTargetParameters> findByProvisioningTargetIndex(long provisioningTargetIndex, int start, int end,
-            com.liferay.portal.kernel.util.OrderByComparator<ProvisioningTargetParameters> orderByComparator, boolean useFinderCache);
+    public java.util.List<ProvisioningTargetParameters> findByProvisioningTargetIndex(long provisioningTargetIndex, long companyId, int start,
+            int end, com.liferay.portal.kernel.util.OrderByComparator<ProvisioningTargetParameters> orderByComparator, boolean useFinderCache);
 
 
     /**
      * Returns the first provisioning target parameters in the ordered set where
-     * provisioningTargetIndex = &#63;.
+     * provisioningTargetIndex = &#63; and companyId = &#63;.
      *
      * @param provisioningTargetIndex the provisioning target index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching provisioning target parameters
      * @throws NoSuchProvisioningTargetParametersException if a matching provisioning
      *             target parameters could not be found
      */
-    public ProvisioningTargetParameters findByProvisioningTargetIndex_First(long provisioningTargetIndex,
+    public ProvisioningTargetParameters findByProvisioningTargetIndex_First(long provisioningTargetIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<ProvisioningTargetParameters> orderByComparator)
             throws NoSuchProvisioningTargetParametersException;
 
 
     /**
      * Returns the first provisioning target parameters in the ordered set where
-     * provisioningTargetIndex = &#63;.
+     * provisioningTargetIndex = &#63; and companyId = &#63;.
      *
      * @param provisioningTargetIndex the provisioning target index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching provisioning target parameters, or <code>null</code> if
      *         a matching provisioning target parameters could not be found
      */
-    public ProvisioningTargetParameters fetchByProvisioningTargetIndex_First(long provisioningTargetIndex,
+    public ProvisioningTargetParameters fetchByProvisioningTargetIndex_First(long provisioningTargetIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<ProvisioningTargetParameters> orderByComparator);
 
 
     /**
      * Returns the last provisioning target parameters in the ordered set where
-     * provisioningTargetIndex = &#63;.
+     * provisioningTargetIndex = &#63; and companyId = &#63;.
      *
      * @param provisioningTargetIndex the provisioning target index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching provisioning target parameters
      * @throws NoSuchProvisioningTargetParametersException if a matching provisioning
      *             target parameters could not be found
      */
-    public ProvisioningTargetParameters findByProvisioningTargetIndex_Last(long provisioningTargetIndex,
+    public ProvisioningTargetParameters findByProvisioningTargetIndex_Last(long provisioningTargetIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<ProvisioningTargetParameters> orderByComparator)
             throws NoSuchProvisioningTargetParametersException;
 
 
     /**
      * Returns the last provisioning target parameters in the ordered set where
-     * provisioningTargetIndex = &#63;.
+     * provisioningTargetIndex = &#63; and companyId = &#63;.
      *
      * @param provisioningTargetIndex the provisioning target index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching provisioning target parameters, or <code>null</code> if a
      *         matching provisioning target parameters could not be found
      */
-    public ProvisioningTargetParameters fetchByProvisioningTargetIndex_Last(long provisioningTargetIndex,
+    public ProvisioningTargetParameters fetchByProvisioningTargetIndex_Last(long provisioningTargetIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<ProvisioningTargetParameters> orderByComparator);
 
 
     /**
      * Returns the provisioning target parameterses before and after the current
      * provisioning target parameters in the ordered set where provisioningTargetIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param targetParameterIndex the primary key of the current provisioning target
      *            parameters
      * @param provisioningTargetIndex the provisioning target index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next provisioning target parameters
@@ -209,27 +219,216 @@ public interface ProvisioningTargetParametersPersistence extends BasePersistence
      *             parameters with the primary key could not be found
      */
     public ProvisioningTargetParameters[] findByProvisioningTargetIndex_PrevAndNext(long targetParameterIndex, long provisioningTargetIndex,
-            com.liferay.portal.kernel.util.OrderByComparator<ProvisioningTargetParameters> orderByComparator)
+            long companyId, com.liferay.portal.kernel.util.OrderByComparator<ProvisioningTargetParameters> orderByComparator)
             throws NoSuchProvisioningTargetParametersException;
 
 
     /**
      * Removes all the provisioning target parameterses where provisioningTargetIndex =
-     * &#63; from the database.
+     * &#63; and companyId = &#63; from the database.
      *
      * @param provisioningTargetIndex the provisioning target index
+     * @param companyId the company ID
      */
-    public void removeByProvisioningTargetIndex(long provisioningTargetIndex);
+    public void removeByProvisioningTargetIndex(long provisioningTargetIndex, long companyId);
 
 
     /**
      * Returns the number of provisioning target parameterses where
-     * provisioningTargetIndex = &#63;.
+     * provisioningTargetIndex = &#63; and companyId = &#63;.
      *
      * @param provisioningTargetIndex the provisioning target index
+     * @param companyId the company ID
      * @return the number of matching provisioning target parameterses
      */
-    public int countByProvisioningTargetIndex(long provisioningTargetIndex);
+    public int countByProvisioningTargetIndex(long provisioningTargetIndex, long companyId);
+
+
+    /**
+     * Returns all the provisioning target parameterses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching provisioning target parameterses
+     */
+    public java.util.List<ProvisioningTargetParameters> findByCompanyId(long companyId);
+
+
+    /**
+     * Returns a range of all the provisioning target parameterses where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>ProvisioningTargetParametersModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of provisioning target parameterses
+     * @param end the upper bound of the range of provisioning target parameterses (not
+     *            inclusive)
+     * @return the range of matching provisioning target parameterses
+     */
+    public java.util.List<ProvisioningTargetParameters> findByCompanyId(long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the provisioning target parameterses where
+     * companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>ProvisioningTargetParametersModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of provisioning target parameterses
+     * @param end the upper bound of the range of provisioning target parameterses (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching provisioning target parameterses
+     */
+    public java.util.List<ProvisioningTargetParameters> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<ProvisioningTargetParameters> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the provisioning target parameterses where
+     * companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>ProvisioningTargetParametersModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of provisioning target parameterses
+     * @param end the upper bound of the range of provisioning target parameterses (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching provisioning target parameterses
+     */
+    public java.util.List<ProvisioningTargetParameters> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<ProvisioningTargetParameters> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first provisioning target parameters in the ordered set where companyId
+     * = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching provisioning target parameters
+     * @throws NoSuchProvisioningTargetParametersException if a matching provisioning
+     *             target parameters could not be found
+     */
+    public ProvisioningTargetParameters findByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<ProvisioningTargetParameters> orderByComparator)
+            throws NoSuchProvisioningTargetParametersException;
+
+
+    /**
+     * Returns the first provisioning target parameters in the ordered set where companyId
+     * = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching provisioning target parameters, or <code>null</code> if
+     *         a matching provisioning target parameters could not be found
+     */
+    public ProvisioningTargetParameters fetchByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<ProvisioningTargetParameters> orderByComparator);
+
+
+    /**
+     * Returns the last provisioning target parameters in the ordered set where companyId
+     * = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching provisioning target parameters
+     * @throws NoSuchProvisioningTargetParametersException if a matching provisioning
+     *             target parameters could not be found
+     */
+    public ProvisioningTargetParameters findByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<ProvisioningTargetParameters> orderByComparator)
+            throws NoSuchProvisioningTargetParametersException;
+
+
+    /**
+     * Returns the last provisioning target parameters in the ordered set where companyId
+     * = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching provisioning target parameters, or <code>null</code> if a
+     *         matching provisioning target parameters could not be found
+     */
+    public ProvisioningTargetParameters fetchByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<ProvisioningTargetParameters> orderByComparator);
+
+
+    /**
+     * Returns the provisioning target parameterses before and after the current
+     * provisioning target parameters in the ordered set where companyId = &#63;.
+     *
+     * @param targetParameterIndex the primary key of the current provisioning target
+     *            parameters
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next provisioning target parameters
+     * @throws NoSuchProvisioningTargetParametersException if a provisioning target
+     *             parameters with the primary key could not be found
+     */
+    public ProvisioningTargetParameters[] findByCompanyId_PrevAndNext(long targetParameterIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<ProvisioningTargetParameters> orderByComparator)
+            throws NoSuchProvisioningTargetParametersException;
+
+
+    /**
+     * Removes all the provisioning target parameterses where companyId = &#63; from the
+     * database.
+     *
+     * @param companyId the company ID
+     */
+    public void removeByCompanyId(long companyId);
+
+
+    /**
+     * Returns the number of provisioning target parameterses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching provisioning target parameterses
+     */
+    public int countByCompanyId(long companyId);
 
 
     /**

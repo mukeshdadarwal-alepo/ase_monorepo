@@ -33,6 +33,7 @@ public class ExternalTransactionLogSoap implements Serializable
     public static ExternalTransactionLogSoap toSoapModel(ExternalTransactionLog model)
     {
         ExternalTransactionLogSoap soapModel = new ExternalTransactionLogSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setTransactionLogIndex(model.getTransactionLogIndex());
         soapModel.setTransactionTime(model.getTransactionTime());
         soapModel.setUserId(model.getUserId());
@@ -101,6 +102,18 @@ public class ExternalTransactionLogSoap implements Serializable
     public void setPrimaryKey(int pk)
     {
         setTransactionLogIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -211,6 +224,7 @@ public class ExternalTransactionLogSoap implements Serializable
         _requestType = requestType;
     }
 
+    private long _companyId;
     private int _transactionLogIndex;
     private Date _transactionTime;
     private String _userId;

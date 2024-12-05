@@ -62,8 +62,10 @@ public class ProvisioningTargetParametersCacheModel implements CacheModel<Provis
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(9);
-        sb.append("{targetParameterIndex=");
+        StringBundler sb = new StringBundler(11);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", targetParameterIndex=");
         sb.append(targetParameterIndex);
         sb.append(", targetParameterName=");
         sb.append(targetParameterName);
@@ -80,6 +82,7 @@ public class ProvisioningTargetParametersCacheModel implements CacheModel<Provis
     public ProvisioningTargetParameters toEntityModel()
     {
         ProvisioningTargetParametersImpl provisioningTargetParametersImpl = new ProvisioningTargetParametersImpl();
+        provisioningTargetParametersImpl.setCompanyId(companyId);
         provisioningTargetParametersImpl.setTargetParameterIndex(targetParameterIndex);
         if (targetParameterName == null)
         {
@@ -106,6 +109,7 @@ public class ProvisioningTargetParametersCacheModel implements CacheModel<Provis
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         targetParameterIndex = objectInput.readLong();
         targetParameterName = objectInput.readUTF();
         provisioningTargetIndex = objectInput.readLong();
@@ -116,6 +120,7 @@ public class ProvisioningTargetParametersCacheModel implements CacheModel<Provis
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(targetParameterIndex);
         if (targetParameterName == null)
         {
@@ -136,6 +141,7 @@ public class ProvisioningTargetParametersCacheModel implements CacheModel<Provis
         }
     }
 
+    public long companyId;
     public long targetParameterIndex;
     public String targetParameterName;
     public long provisioningTargetIndex;

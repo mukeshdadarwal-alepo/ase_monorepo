@@ -44,6 +44,7 @@ public class ProvisioningRetryLogsWrapper extends BaseModelWrapper<ProvisioningR
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("provisioningRetryLogIndex", getProvisioningRetryLogIndex());
         attributes.put("provisioningLogIndex", getProvisioningLogIndex());
         attributes.put("command", getCommand());
@@ -58,6 +59,11 @@ public class ProvisioningRetryLogsWrapper extends BaseModelWrapper<ProvisioningR
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long provisioningRetryLogIndex = (Long) attributes.get("provisioningRetryLogIndex");
         if (provisioningRetryLogIndex != null)
         {
@@ -105,6 +111,18 @@ public class ProvisioningRetryLogsWrapper extends BaseModelWrapper<ProvisioningR
     public String getCommand()
     {
         return model.getCommand();
+    }
+
+
+    /**
+     * Returns the company ID of this provisioning retry logs.
+     *
+     * @return the company ID of this provisioning retry logs
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -208,6 +226,18 @@ public class ProvisioningRetryLogsWrapper extends BaseModelWrapper<ProvisioningR
     public void setCommand(String command)
     {
         model.setCommand(command);
+    }
+
+
+    /**
+     * Sets the company ID of this provisioning retry logs.
+     *
+     * @param companyId the company ID of this provisioning retry logs
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

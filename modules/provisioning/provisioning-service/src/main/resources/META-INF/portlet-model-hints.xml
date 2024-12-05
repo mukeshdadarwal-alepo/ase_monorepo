@@ -2,11 +2,13 @@
 
 <model-hints>
 	<model name="com.alepo.se.crm.provisioning.model.CorrelationIds">
+		<field name="companyId" type="long" />
 		<field name="serviceTransactionIndex" type="long" />
 		<field name="externalSystemName" type="String" />
 		<field name="externalSystemId" type="String" />
 	</model>
 	<model name="com.alepo.se.crm.provisioning.model.ExternalTransactionLog">
+		<field name="companyId" type="long" />
 		<field name="transactionLogIndex" type="int" />
 		<field name="transactionTime" type="Date" />
 		<field name="userId" type="String" />
@@ -18,6 +20,7 @@
 		<field name="requestType" type="int" />
 	</model>
 	<model name="com.alepo.se.crm.provisioning.model.ProvisioningLogs">
+		<field name="companyId" type="long" />
 		<field name="provisioningLogIndex" type="long" />
 		<field name="provisioningLogIdentifier" type="String" />
 		<field name="userIndex" type="long" />
@@ -35,6 +38,7 @@
 		<field name="jobName" type="String" />
 	</model>
 	<model name="com.alepo.se.crm.provisioning.model.ProvisioningRetryLogs">
+		<field name="companyId" type="long" />
 		<field name="provisioningRetryLogIndex" type="long" />
 		<field name="provisioningLogIndex" type="long" />
 		<field name="command" type="String" />
@@ -44,12 +48,14 @@
 		<field name="errorCode" type="String" />
 	</model>
 	<model name="com.alepo.se.crm.provisioning.model.ProvisioningTargetParameters">
+		<field name="companyId" type="long" />
 		<field name="targetParameterIndex" type="long" />
 		<field name="targetParameterName" type="String" />
 		<field name="provisioningTargetIndex" type="long" />
 		<field name="parameterDescription" type="String" />
 	</model>
 	<model name="com.alepo.se.crm.provisioning.model.ProvisioningTargets">
+		<field name="companyId" type="long" />
 		<field name="provisioningTargetIndex" type="long" />
 		<field name="provisioningTargetName" type="String" />
 		<field name="provisioningTargetLabel" type="String" />

@@ -140,261 +140,286 @@ public class ProvisioningLogsUtil
 
     /**
      * Returns the provisioning logs where provisioningTransactionId = &#63; and userIndex
-     * = &#63; or throws a <code>NoSuchProvisioningLogsException</code> if it could not be
-     * found.
+     * = &#63; and companyId = &#63; or throws a
+     * <code>NoSuchProvisioningLogsException</code> if it could not be found.
      *
      * @param provisioningTransactionId the provisioning transaction ID
      * @param userIndex the user index
+     * @param companyId the company ID
      * @return the matching provisioning logs
      * @throws NoSuchProvisioningLogsException if a matching provisioning logs could not
      *             be found
      */
-    public static ProvisioningLogs findByProvisioningTransactionIdAndUserIndex(String provisioningTransactionId, long userIndex)
+    public static ProvisioningLogs findByProvisioningTransactionIdAndUserIndex(String provisioningTransactionId, long userIndex, long companyId)
             throws com.alepo.se.crm.provisioning.exception.NoSuchProvisioningLogsException
     {
-        return getPersistence().findByProvisioningTransactionIdAndUserIndex(provisioningTransactionId, userIndex);
+        return getPersistence().findByProvisioningTransactionIdAndUserIndex(provisioningTransactionId, userIndex, companyId);
     }
 
 
     /**
      * Returns the provisioning logs where provisioningTransactionId = &#63; and userIndex
-     * = &#63; or returns <code>null</code> if it could not be found. Uses the finder
-     * cache.
+     * = &#63; and companyId = &#63; or returns <code>null</code> if it could not be
+     * found. Uses the finder cache.
      *
      * @param provisioningTransactionId the provisioning transaction ID
      * @param userIndex the user index
+     * @param companyId the company ID
      * @return the matching provisioning logs, or <code>null</code> if a matching
      *         provisioning logs could not be found
      */
-    public static ProvisioningLogs fetchByProvisioningTransactionIdAndUserIndex(String provisioningTransactionId, long userIndex)
+    public static ProvisioningLogs fetchByProvisioningTransactionIdAndUserIndex(String provisioningTransactionId, long userIndex, long companyId)
     {
-        return getPersistence().fetchByProvisioningTransactionIdAndUserIndex(provisioningTransactionId, userIndex);
+        return getPersistence().fetchByProvisioningTransactionIdAndUserIndex(provisioningTransactionId, userIndex, companyId);
     }
 
 
     /**
      * Returns the provisioning logs where provisioningTransactionId = &#63; and userIndex
-     * = &#63; or returns <code>null</code> if it could not be found, optionally using the
-     * finder cache.
+     * = &#63; and companyId = &#63; or returns <code>null</code> if it could not be
+     * found, optionally using the finder cache.
      *
      * @param provisioningTransactionId the provisioning transaction ID
      * @param userIndex the user index
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching provisioning logs, or <code>null</code> if a matching
      *         provisioning logs could not be found
      */
-    public static ProvisioningLogs fetchByProvisioningTransactionIdAndUserIndex(String provisioningTransactionId, long userIndex,
+    public static ProvisioningLogs fetchByProvisioningTransactionIdAndUserIndex(String provisioningTransactionId, long userIndex, long companyId,
             boolean useFinderCache)
     {
-        return getPersistence().fetchByProvisioningTransactionIdAndUserIndex(provisioningTransactionId, userIndex, useFinderCache);
+        return getPersistence().fetchByProvisioningTransactionIdAndUserIndex(provisioningTransactionId, userIndex, companyId, useFinderCache);
     }
 
 
     /**
      * Removes the provisioning logs where provisioningTransactionId = &#63; and userIndex
-     * = &#63; from the database.
+     * = &#63; and companyId = &#63; from the database.
      *
      * @param provisioningTransactionId the provisioning transaction ID
      * @param userIndex the user index
+     * @param companyId the company ID
      * @return the provisioning logs that was removed
      */
-    public static ProvisioningLogs removeByProvisioningTransactionIdAndUserIndex(String provisioningTransactionId, long userIndex)
+    public static ProvisioningLogs removeByProvisioningTransactionIdAndUserIndex(String provisioningTransactionId, long userIndex, long companyId)
             throws com.alepo.se.crm.provisioning.exception.NoSuchProvisioningLogsException
     {
-        return getPersistence().removeByProvisioningTransactionIdAndUserIndex(provisioningTransactionId, userIndex);
+        return getPersistence().removeByProvisioningTransactionIdAndUserIndex(provisioningTransactionId, userIndex, companyId);
     }
 
 
     /**
      * Returns the number of provisioning logses where provisioningTransactionId = &#63;
-     * and userIndex = &#63;.
+     * and userIndex = &#63; and companyId = &#63;.
      *
      * @param provisioningTransactionId the provisioning transaction ID
      * @param userIndex the user index
+     * @param companyId the company ID
      * @return the number of matching provisioning logses
      */
-    public static int countByProvisioningTransactionIdAndUserIndex(String provisioningTransactionId, long userIndex)
+    public static int countByProvisioningTransactionIdAndUserIndex(String provisioningTransactionId, long userIndex, long companyId)
     {
-        return getPersistence().countByProvisioningTransactionIdAndUserIndex(provisioningTransactionId, userIndex);
+        return getPersistence().countByProvisioningTransactionIdAndUserIndex(provisioningTransactionId, userIndex, companyId);
     }
 
 
     /**
      * Returns the provisioning logs where provisioningTransactionId = &#63; and userIndex
-     * = &#63; and dateOfProvisioning = &#63; or throws a
+     * = &#63; and dateOfProvisioning = &#63; and companyId = &#63; or throws a
      * <code>NoSuchProvisioningLogsException</code> if it could not be found.
      *
      * @param provisioningTransactionId the provisioning transaction ID
      * @param userIndex the user index
      * @param dateOfProvisioning the date of provisioning
+     * @param companyId the company ID
      * @return the matching provisioning logs
      * @throws NoSuchProvisioningLogsException if a matching provisioning logs could not
      *             be found
      */
     public static ProvisioningLogs findByProvisioningTransactionIdAndUserIndexAndDate(String provisioningTransactionId, long userIndex,
-            Date dateOfProvisioning) throws com.alepo.se.crm.provisioning.exception.NoSuchProvisioningLogsException
+            Date dateOfProvisioning, long companyId) throws com.alepo.se.crm.provisioning.exception.NoSuchProvisioningLogsException
     {
-        return getPersistence().findByProvisioningTransactionIdAndUserIndexAndDate(provisioningTransactionId, userIndex, dateOfProvisioning);
+        return getPersistence().findByProvisioningTransactionIdAndUserIndexAndDate(provisioningTransactionId, userIndex, dateOfProvisioning,
+                companyId);
     }
 
 
     /**
      * Returns the provisioning logs where provisioningTransactionId = &#63; and userIndex
-     * = &#63; and dateOfProvisioning = &#63; or returns <code>null</code> if it could not
-     * be found. Uses the finder cache.
+     * = &#63; and dateOfProvisioning = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param provisioningTransactionId the provisioning transaction ID
      * @param userIndex the user index
      * @param dateOfProvisioning the date of provisioning
+     * @param companyId the company ID
      * @return the matching provisioning logs, or <code>null</code> if a matching
      *         provisioning logs could not be found
      */
     public static ProvisioningLogs fetchByProvisioningTransactionIdAndUserIndexAndDate(String provisioningTransactionId, long userIndex,
-            Date dateOfProvisioning)
+            Date dateOfProvisioning, long companyId)
     {
-        return getPersistence().fetchByProvisioningTransactionIdAndUserIndexAndDate(provisioningTransactionId, userIndex, dateOfProvisioning);
+        return getPersistence().fetchByProvisioningTransactionIdAndUserIndexAndDate(provisioningTransactionId, userIndex, dateOfProvisioning,
+                companyId);
     }
 
 
     /**
      * Returns the provisioning logs where provisioningTransactionId = &#63; and userIndex
-     * = &#63; and dateOfProvisioning = &#63; or returns <code>null</code> if it could not
-     * be found, optionally using the finder cache.
+     * = &#63; and dateOfProvisioning = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found, optionally using the finder cache.
      *
      * @param provisioningTransactionId the provisioning transaction ID
      * @param userIndex the user index
      * @param dateOfProvisioning the date of provisioning
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching provisioning logs, or <code>null</code> if a matching
      *         provisioning logs could not be found
      */
     public static ProvisioningLogs fetchByProvisioningTransactionIdAndUserIndexAndDate(String provisioningTransactionId, long userIndex,
-            Date dateOfProvisioning, boolean useFinderCache)
+            Date dateOfProvisioning, long companyId, boolean useFinderCache)
     {
         return getPersistence().fetchByProvisioningTransactionIdAndUserIndexAndDate(provisioningTransactionId, userIndex, dateOfProvisioning,
-                useFinderCache);
+                companyId, useFinderCache);
     }
 
 
     /**
      * Removes the provisioning logs where provisioningTransactionId = &#63; and userIndex
-     * = &#63; and dateOfProvisioning = &#63; from the database.
+     * = &#63; and dateOfProvisioning = &#63; and companyId = &#63; from the database.
      *
      * @param provisioningTransactionId the provisioning transaction ID
      * @param userIndex the user index
      * @param dateOfProvisioning the date of provisioning
+     * @param companyId the company ID
      * @return the provisioning logs that was removed
      */
     public static ProvisioningLogs removeByProvisioningTransactionIdAndUserIndexAndDate(String provisioningTransactionId, long userIndex,
-            Date dateOfProvisioning) throws com.alepo.se.crm.provisioning.exception.NoSuchProvisioningLogsException
+            Date dateOfProvisioning, long companyId) throws com.alepo.se.crm.provisioning.exception.NoSuchProvisioningLogsException
     {
-        return getPersistence().removeByProvisioningTransactionIdAndUserIndexAndDate(provisioningTransactionId, userIndex, dateOfProvisioning);
+        return getPersistence().removeByProvisioningTransactionIdAndUserIndexAndDate(provisioningTransactionId, userIndex, dateOfProvisioning,
+                companyId);
     }
 
 
     /**
      * Returns the number of provisioning logses where provisioningTransactionId = &#63;
-     * and userIndex = &#63; and dateOfProvisioning = &#63;.
+     * and userIndex = &#63; and dateOfProvisioning = &#63; and companyId = &#63;.
      *
      * @param provisioningTransactionId the provisioning transaction ID
      * @param userIndex the user index
      * @param dateOfProvisioning the date of provisioning
+     * @param companyId the company ID
      * @return the number of matching provisioning logses
      */
-    public static int countByProvisioningTransactionIdAndUserIndexAndDate(String provisioningTransactionId, long userIndex, Date dateOfProvisioning)
+    public static int countByProvisioningTransactionIdAndUserIndexAndDate(String provisioningTransactionId, long userIndex, Date dateOfProvisioning,
+            long companyId)
     {
-        return getPersistence().countByProvisioningTransactionIdAndUserIndexAndDate(provisioningTransactionId, userIndex, dateOfProvisioning);
+        return getPersistence().countByProvisioningTransactionIdAndUserIndexAndDate(provisioningTransactionId, userIndex, dateOfProvisioning,
+                companyId);
     }
 
 
     /**
-     * Returns the provisioning logs where provisioningTransactionId = &#63; or throws a
-     * <code>NoSuchProvisioningLogsException</code> if it could not be found.
+     * Returns the provisioning logs where provisioningTransactionId = &#63; and companyId
+     * = &#63; or throws a <code>NoSuchProvisioningLogsException</code> if it could not be
+     * found.
      *
      * @param provisioningTransactionId the provisioning transaction ID
+     * @param companyId the company ID
      * @return the matching provisioning logs
      * @throws NoSuchProvisioningLogsException if a matching provisioning logs could not
      *             be found
      */
-    public static ProvisioningLogs findByProvisioningTransactionId(String provisioningTransactionId)
+    public static ProvisioningLogs findByProvisioningTransactionId(String provisioningTransactionId, long companyId)
             throws com.alepo.se.crm.provisioning.exception.NoSuchProvisioningLogsException
     {
-        return getPersistence().findByProvisioningTransactionId(provisioningTransactionId);
+        return getPersistence().findByProvisioningTransactionId(provisioningTransactionId, companyId);
     }
 
 
     /**
-     * Returns the provisioning logs where provisioningTransactionId = &#63; or returns
-     * <code>null</code> if it could not be found. Uses the finder cache.
+     * Returns the provisioning logs where provisioningTransactionId = &#63; and companyId
+     * = &#63; or returns <code>null</code> if it could not be found. Uses the finder
+     * cache.
      *
      * @param provisioningTransactionId the provisioning transaction ID
+     * @param companyId the company ID
      * @return the matching provisioning logs, or <code>null</code> if a matching
      *         provisioning logs could not be found
      */
-    public static ProvisioningLogs fetchByProvisioningTransactionId(String provisioningTransactionId)
+    public static ProvisioningLogs fetchByProvisioningTransactionId(String provisioningTransactionId, long companyId)
     {
-        return getPersistence().fetchByProvisioningTransactionId(provisioningTransactionId);
+        return getPersistence().fetchByProvisioningTransactionId(provisioningTransactionId, companyId);
     }
 
 
     /**
-     * Returns the provisioning logs where provisioningTransactionId = &#63; or returns
-     * <code>null</code> if it could not be found, optionally using the finder cache.
+     * Returns the provisioning logs where provisioningTransactionId = &#63; and companyId
+     * = &#63; or returns <code>null</code> if it could not be found, optionally using the
+     * finder cache.
      *
      * @param provisioningTransactionId the provisioning transaction ID
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching provisioning logs, or <code>null</code> if a matching
      *         provisioning logs could not be found
      */
-    public static ProvisioningLogs fetchByProvisioningTransactionId(String provisioningTransactionId, boolean useFinderCache)
+    public static ProvisioningLogs fetchByProvisioningTransactionId(String provisioningTransactionId, long companyId, boolean useFinderCache)
     {
-        return getPersistence().fetchByProvisioningTransactionId(provisioningTransactionId, useFinderCache);
+        return getPersistence().fetchByProvisioningTransactionId(provisioningTransactionId, companyId, useFinderCache);
     }
 
 
     /**
-     * Removes the provisioning logs where provisioningTransactionId = &#63; from the
-     * database.
+     * Removes the provisioning logs where provisioningTransactionId = &#63; and companyId
+     * = &#63; from the database.
      *
      * @param provisioningTransactionId the provisioning transaction ID
+     * @param companyId the company ID
      * @return the provisioning logs that was removed
      */
-    public static ProvisioningLogs removeByProvisioningTransactionId(String provisioningTransactionId)
+    public static ProvisioningLogs removeByProvisioningTransactionId(String provisioningTransactionId, long companyId)
             throws com.alepo.se.crm.provisioning.exception.NoSuchProvisioningLogsException
     {
-        return getPersistence().removeByProvisioningTransactionId(provisioningTransactionId);
+        return getPersistence().removeByProvisioningTransactionId(provisioningTransactionId, companyId);
     }
 
 
     /**
-     * Returns the number of provisioning logses where provisioningTransactionId = &#63;.
+     * Returns the number of provisioning logses where provisioningTransactionId = &#63;
+     * and companyId = &#63;.
      *
      * @param provisioningTransactionId the provisioning transaction ID
+     * @param companyId the company ID
      * @return the number of matching provisioning logses
      */
-    public static int countByProvisioningTransactionId(String provisioningTransactionId)
+    public static int countByProvisioningTransactionId(String provisioningTransactionId, long companyId)
     {
-        return getPersistence().countByProvisioningTransactionId(provisioningTransactionId);
+        return getPersistence().countByProvisioningTransactionId(provisioningTransactionId, companyId);
     }
 
 
     /**
      * Returns all the provisioning logses where userIndex = &#63; and
-     * serviceTransactionIndex = &#63;.
+     * serviceTransactionIndex = &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param serviceTransactionIndex the service transaction index
+     * @param companyId the company ID
      * @return the matching provisioning logses
      */
-    public static List<ProvisioningLogs> findByUserIndexAndTransactionIndex(long userIndex, long serviceTransactionIndex)
+    public static List<ProvisioningLogs> findByUserIndexAndTransactionIndex(long userIndex, long serviceTransactionIndex, long companyId)
     {
-        return getPersistence().findByUserIndexAndTransactionIndex(userIndex, serviceTransactionIndex);
+        return getPersistence().findByUserIndexAndTransactionIndex(userIndex, serviceTransactionIndex, companyId);
     }
 
 
     /**
      * Returns a range of all the provisioning logses where userIndex = &#63; and
-     * serviceTransactionIndex = &#63;.
+     * serviceTransactionIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -409,19 +434,21 @@ public class ProvisioningLogsUtil
      *
      * @param userIndex the user index
      * @param serviceTransactionIndex the service transaction index
+     * @param companyId the company ID
      * @param start the lower bound of the range of provisioning logses
      * @param end the upper bound of the range of provisioning logses (not inclusive)
      * @return the range of matching provisioning logses
      */
-    public static List<ProvisioningLogs> findByUserIndexAndTransactionIndex(long userIndex, long serviceTransactionIndex, int start, int end)
+    public static List<ProvisioningLogs> findByUserIndexAndTransactionIndex(long userIndex, long serviceTransactionIndex, long companyId, int start,
+            int end)
     {
-        return getPersistence().findByUserIndexAndTransactionIndex(userIndex, serviceTransactionIndex, start, end);
+        return getPersistence().findByUserIndexAndTransactionIndex(userIndex, serviceTransactionIndex, companyId, start, end);
     }
 
 
     /**
      * Returns an ordered range of all the provisioning logses where userIndex = &#63; and
-     * serviceTransactionIndex = &#63;.
+     * serviceTransactionIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -436,22 +463,23 @@ public class ProvisioningLogsUtil
      *
      * @param userIndex the user index
      * @param serviceTransactionIndex the service transaction index
+     * @param companyId the company ID
      * @param start the lower bound of the range of provisioning logses
      * @param end the upper bound of the range of provisioning logses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching provisioning logses
      */
-    public static List<ProvisioningLogs> findByUserIndexAndTransactionIndex(long userIndex, long serviceTransactionIndex, int start, int end,
-            OrderByComparator<ProvisioningLogs> orderByComparator)
+    public static List<ProvisioningLogs> findByUserIndexAndTransactionIndex(long userIndex, long serviceTransactionIndex, long companyId, int start,
+            int end, OrderByComparator<ProvisioningLogs> orderByComparator)
     {
-        return getPersistence().findByUserIndexAndTransactionIndex(userIndex, serviceTransactionIndex, start, end, orderByComparator);
+        return getPersistence().findByUserIndexAndTransactionIndex(userIndex, serviceTransactionIndex, companyId, start, end, orderByComparator);
     }
 
 
     /**
      * Returns an ordered range of all the provisioning logses where userIndex = &#63; and
-     * serviceTransactionIndex = &#63;.
+     * serviceTransactionIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -466,6 +494,7 @@ public class ProvisioningLogsUtil
      *
      * @param userIndex the user index
      * @param serviceTransactionIndex the service transaction index
+     * @param companyId the company ID
      * @param start the lower bound of the range of provisioning logses
      * @param end the upper bound of the range of provisioning logses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -473,94 +502,101 @@ public class ProvisioningLogsUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching provisioning logses
      */
-    public static List<ProvisioningLogs> findByUserIndexAndTransactionIndex(long userIndex, long serviceTransactionIndex, int start, int end,
-            OrderByComparator<ProvisioningLogs> orderByComparator, boolean useFinderCache)
+    public static List<ProvisioningLogs> findByUserIndexAndTransactionIndex(long userIndex, long serviceTransactionIndex, long companyId, int start,
+            int end, OrderByComparator<ProvisioningLogs> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findByUserIndexAndTransactionIndex(userIndex, serviceTransactionIndex, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findByUserIndexAndTransactionIndex(userIndex, serviceTransactionIndex, companyId, start, end, orderByComparator,
+                useFinderCache);
     }
 
 
     /**
      * Returns the first provisioning logs in the ordered set where userIndex = &#63; and
-     * serviceTransactionIndex = &#63;.
+     * serviceTransactionIndex = &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param serviceTransactionIndex the service transaction index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching provisioning logs
      * @throws NoSuchProvisioningLogsException if a matching provisioning logs could not
      *             be found
      */
-    public static ProvisioningLogs findByUserIndexAndTransactionIndex_First(long userIndex, long serviceTransactionIndex,
+    public static ProvisioningLogs findByUserIndexAndTransactionIndex_First(long userIndex, long serviceTransactionIndex, long companyId,
             OrderByComparator<ProvisioningLogs> orderByComparator) throws com.alepo.se.crm.provisioning.exception.NoSuchProvisioningLogsException
     {
-        return getPersistence().findByUserIndexAndTransactionIndex_First(userIndex, serviceTransactionIndex, orderByComparator);
+        return getPersistence().findByUserIndexAndTransactionIndex_First(userIndex, serviceTransactionIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the first provisioning logs in the ordered set where userIndex = &#63; and
-     * serviceTransactionIndex = &#63;.
+     * serviceTransactionIndex = &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param serviceTransactionIndex the service transaction index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching provisioning logs, or <code>null</code> if a matching
      *         provisioning logs could not be found
      */
-    public static ProvisioningLogs fetchByUserIndexAndTransactionIndex_First(long userIndex, long serviceTransactionIndex,
+    public static ProvisioningLogs fetchByUserIndexAndTransactionIndex_First(long userIndex, long serviceTransactionIndex, long companyId,
             OrderByComparator<ProvisioningLogs> orderByComparator)
     {
-        return getPersistence().fetchByUserIndexAndTransactionIndex_First(userIndex, serviceTransactionIndex, orderByComparator);
+        return getPersistence().fetchByUserIndexAndTransactionIndex_First(userIndex, serviceTransactionIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last provisioning logs in the ordered set where userIndex = &#63; and
-     * serviceTransactionIndex = &#63;.
+     * serviceTransactionIndex = &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param serviceTransactionIndex the service transaction index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching provisioning logs
      * @throws NoSuchProvisioningLogsException if a matching provisioning logs could not
      *             be found
      */
-    public static ProvisioningLogs findByUserIndexAndTransactionIndex_Last(long userIndex, long serviceTransactionIndex,
+    public static ProvisioningLogs findByUserIndexAndTransactionIndex_Last(long userIndex, long serviceTransactionIndex, long companyId,
             OrderByComparator<ProvisioningLogs> orderByComparator) throws com.alepo.se.crm.provisioning.exception.NoSuchProvisioningLogsException
     {
-        return getPersistence().findByUserIndexAndTransactionIndex_Last(userIndex, serviceTransactionIndex, orderByComparator);
+        return getPersistence().findByUserIndexAndTransactionIndex_Last(userIndex, serviceTransactionIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last provisioning logs in the ordered set where userIndex = &#63; and
-     * serviceTransactionIndex = &#63;.
+     * serviceTransactionIndex = &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param serviceTransactionIndex the service transaction index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching provisioning logs, or <code>null</code> if a matching
      *         provisioning logs could not be found
      */
-    public static ProvisioningLogs fetchByUserIndexAndTransactionIndex_Last(long userIndex, long serviceTransactionIndex,
+    public static ProvisioningLogs fetchByUserIndexAndTransactionIndex_Last(long userIndex, long serviceTransactionIndex, long companyId,
             OrderByComparator<ProvisioningLogs> orderByComparator)
     {
-        return getPersistence().fetchByUserIndexAndTransactionIndex_Last(userIndex, serviceTransactionIndex, orderByComparator);
+        return getPersistence().fetchByUserIndexAndTransactionIndex_Last(userIndex, serviceTransactionIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the provisioning logses before and after the current provisioning logs in
-     * the ordered set where userIndex = &#63; and serviceTransactionIndex = &#63;.
+     * the ordered set where userIndex = &#63; and serviceTransactionIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param provisioningLogIndex the primary key of the current provisioning logs
      * @param userIndex the user index
      * @param serviceTransactionIndex the service transaction index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next provisioning logs
@@ -568,118 +604,325 @@ public class ProvisioningLogsUtil
      *             could not be found
      */
     public static ProvisioningLogs[] findByUserIndexAndTransactionIndex_PrevAndNext(long provisioningLogIndex, long userIndex,
-            long serviceTransactionIndex, OrderByComparator<ProvisioningLogs> orderByComparator)
+            long serviceTransactionIndex, long companyId, OrderByComparator<ProvisioningLogs> orderByComparator)
             throws com.alepo.se.crm.provisioning.exception.NoSuchProvisioningLogsException
     {
-        return getPersistence().findByUserIndexAndTransactionIndex_PrevAndNext(provisioningLogIndex, userIndex, serviceTransactionIndex,
+        return getPersistence().findByUserIndexAndTransactionIndex_PrevAndNext(provisioningLogIndex, userIndex, serviceTransactionIndex, companyId,
                 orderByComparator);
     }
 
 
     /**
      * Removes all the provisioning logses where userIndex = &#63; and
-     * serviceTransactionIndex = &#63; from the database.
+     * serviceTransactionIndex = &#63; and companyId = &#63; from the database.
      *
      * @param userIndex the user index
      * @param serviceTransactionIndex the service transaction index
+     * @param companyId the company ID
      */
-    public static void removeByUserIndexAndTransactionIndex(long userIndex, long serviceTransactionIndex)
+    public static void removeByUserIndexAndTransactionIndex(long userIndex, long serviceTransactionIndex, long companyId)
     {
-        getPersistence().removeByUserIndexAndTransactionIndex(userIndex, serviceTransactionIndex);
+        getPersistence().removeByUserIndexAndTransactionIndex(userIndex, serviceTransactionIndex, companyId);
     }
 
 
     /**
      * Returns the number of provisioning logses where userIndex = &#63; and
-     * serviceTransactionIndex = &#63;.
+     * serviceTransactionIndex = &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param serviceTransactionIndex the service transaction index
+     * @param companyId the company ID
      * @return the number of matching provisioning logses
      */
-    public static int countByUserIndexAndTransactionIndex(long userIndex, long serviceTransactionIndex)
+    public static int countByUserIndexAndTransactionIndex(long userIndex, long serviceTransactionIndex, long companyId)
     {
-        return getPersistence().countByUserIndexAndTransactionIndex(userIndex, serviceTransactionIndex);
+        return getPersistence().countByUserIndexAndTransactionIndex(userIndex, serviceTransactionIndex, companyId);
     }
 
 
     /**
      * Returns the provisioning logs where provisioningLogIndex = &#63; and
-     * dateOfProvisioning = &#63; or throws a <code>NoSuchProvisioningLogsException</code>
-     * if it could not be found.
+     * dateOfProvisioning = &#63; and companyId = &#63; or throws a
+     * <code>NoSuchProvisioningLogsException</code> if it could not be found.
      *
      * @param provisioningLogIndex the provisioning log index
      * @param dateOfProvisioning the date of provisioning
+     * @param companyId the company ID
      * @return the matching provisioning logs
      * @throws NoSuchProvisioningLogsException if a matching provisioning logs could not
      *             be found
      */
-    public static ProvisioningLogs findByProvisioningIndexAndDate(long provisioningLogIndex, Date dateOfProvisioning)
+    public static ProvisioningLogs findByProvisioningIndexAndDate(long provisioningLogIndex, Date dateOfProvisioning, long companyId)
             throws com.alepo.se.crm.provisioning.exception.NoSuchProvisioningLogsException
     {
-        return getPersistence().findByProvisioningIndexAndDate(provisioningLogIndex, dateOfProvisioning);
+        return getPersistence().findByProvisioningIndexAndDate(provisioningLogIndex, dateOfProvisioning, companyId);
     }
 
 
     /**
      * Returns the provisioning logs where provisioningLogIndex = &#63; and
-     * dateOfProvisioning = &#63; or returns <code>null</code> if it could not be found.
-     * Uses the finder cache.
+     * dateOfProvisioning = &#63; and companyId = &#63; or returns <code>null</code> if it
+     * could not be found. Uses the finder cache.
      *
      * @param provisioningLogIndex the provisioning log index
      * @param dateOfProvisioning the date of provisioning
+     * @param companyId the company ID
      * @return the matching provisioning logs, or <code>null</code> if a matching
      *         provisioning logs could not be found
      */
-    public static ProvisioningLogs fetchByProvisioningIndexAndDate(long provisioningLogIndex, Date dateOfProvisioning)
+    public static ProvisioningLogs fetchByProvisioningIndexAndDate(long provisioningLogIndex, Date dateOfProvisioning, long companyId)
     {
-        return getPersistence().fetchByProvisioningIndexAndDate(provisioningLogIndex, dateOfProvisioning);
+        return getPersistence().fetchByProvisioningIndexAndDate(provisioningLogIndex, dateOfProvisioning, companyId);
     }
 
 
     /**
      * Returns the provisioning logs where provisioningLogIndex = &#63; and
-     * dateOfProvisioning = &#63; or returns <code>null</code> if it could not be found,
-     * optionally using the finder cache.
+     * dateOfProvisioning = &#63; and companyId = &#63; or returns <code>null</code> if it
+     * could not be found, optionally using the finder cache.
      *
      * @param provisioningLogIndex the provisioning log index
      * @param dateOfProvisioning the date of provisioning
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching provisioning logs, or <code>null</code> if a matching
      *         provisioning logs could not be found
      */
-    public static ProvisioningLogs fetchByProvisioningIndexAndDate(long provisioningLogIndex, Date dateOfProvisioning, boolean useFinderCache)
+    public static ProvisioningLogs fetchByProvisioningIndexAndDate(long provisioningLogIndex, Date dateOfProvisioning, long companyId,
+            boolean useFinderCache)
     {
-        return getPersistence().fetchByProvisioningIndexAndDate(provisioningLogIndex, dateOfProvisioning, useFinderCache);
+        return getPersistence().fetchByProvisioningIndexAndDate(provisioningLogIndex, dateOfProvisioning, companyId, useFinderCache);
     }
 
 
     /**
      * Removes the provisioning logs where provisioningLogIndex = &#63; and
-     * dateOfProvisioning = &#63; from the database.
+     * dateOfProvisioning = &#63; and companyId = &#63; from the database.
      *
      * @param provisioningLogIndex the provisioning log index
      * @param dateOfProvisioning the date of provisioning
+     * @param companyId the company ID
      * @return the provisioning logs that was removed
      */
-    public static ProvisioningLogs removeByProvisioningIndexAndDate(long provisioningLogIndex, Date dateOfProvisioning)
+    public static ProvisioningLogs removeByProvisioningIndexAndDate(long provisioningLogIndex, Date dateOfProvisioning, long companyId)
             throws com.alepo.se.crm.provisioning.exception.NoSuchProvisioningLogsException
     {
-        return getPersistence().removeByProvisioningIndexAndDate(provisioningLogIndex, dateOfProvisioning);
+        return getPersistence().removeByProvisioningIndexAndDate(provisioningLogIndex, dateOfProvisioning, companyId);
     }
 
 
     /**
      * Returns the number of provisioning logses where provisioningLogIndex = &#63; and
-     * dateOfProvisioning = &#63;.
+     * dateOfProvisioning = &#63; and companyId = &#63;.
      *
      * @param provisioningLogIndex the provisioning log index
      * @param dateOfProvisioning the date of provisioning
+     * @param companyId the company ID
      * @return the number of matching provisioning logses
      */
-    public static int countByProvisioningIndexAndDate(long provisioningLogIndex, Date dateOfProvisioning)
+    public static int countByProvisioningIndexAndDate(long provisioningLogIndex, Date dateOfProvisioning, long companyId)
     {
-        return getPersistence().countByProvisioningIndexAndDate(provisioningLogIndex, dateOfProvisioning);
+        return getPersistence().countByProvisioningIndexAndDate(provisioningLogIndex, dateOfProvisioning, companyId);
+    }
+
+
+    /**
+     * Returns all the provisioning logses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching provisioning logses
+     */
+    public static List<ProvisioningLogs> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the provisioning logses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ProvisioningLogsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of provisioning logses
+     * @param end the upper bound of the range of provisioning logses (not inclusive)
+     * @return the range of matching provisioning logses
+     */
+    public static List<ProvisioningLogs> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the provisioning logses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ProvisioningLogsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of provisioning logses
+     * @param end the upper bound of the range of provisioning logses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching provisioning logses
+     */
+    public static List<ProvisioningLogs> findByCompanyId(long companyId, int start, int end, OrderByComparator<ProvisioningLogs> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the provisioning logses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ProvisioningLogsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of provisioning logses
+     * @param end the upper bound of the range of provisioning logses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching provisioning logses
+     */
+    public static List<ProvisioningLogs> findByCompanyId(long companyId, int start, int end, OrderByComparator<ProvisioningLogs> orderByComparator,
+            boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first provisioning logs in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching provisioning logs
+     * @throws NoSuchProvisioningLogsException if a matching provisioning logs could not
+     *             be found
+     */
+    public static ProvisioningLogs findByCompanyId_First(long companyId, OrderByComparator<ProvisioningLogs> orderByComparator)
+            throws com.alepo.se.crm.provisioning.exception.NoSuchProvisioningLogsException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first provisioning logs in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching provisioning logs, or <code>null</code> if a matching
+     *         provisioning logs could not be found
+     */
+    public static ProvisioningLogs fetchByCompanyId_First(long companyId, OrderByComparator<ProvisioningLogs> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last provisioning logs in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching provisioning logs
+     * @throws NoSuchProvisioningLogsException if a matching provisioning logs could not
+     *             be found
+     */
+    public static ProvisioningLogs findByCompanyId_Last(long companyId, OrderByComparator<ProvisioningLogs> orderByComparator)
+            throws com.alepo.se.crm.provisioning.exception.NoSuchProvisioningLogsException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last provisioning logs in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching provisioning logs, or <code>null</code> if a matching
+     *         provisioning logs could not be found
+     */
+    public static ProvisioningLogs fetchByCompanyId_Last(long companyId, OrderByComparator<ProvisioningLogs> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the provisioning logses before and after the current provisioning logs in
+     * the ordered set where companyId = &#63;.
+     *
+     * @param provisioningLogIndex the primary key of the current provisioning logs
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next provisioning logs
+     * @throws NoSuchProvisioningLogsException if a provisioning logs with the primary key
+     *             could not be found
+     */
+    public static ProvisioningLogs[] findByCompanyId_PrevAndNext(long provisioningLogIndex, long companyId,
+            OrderByComparator<ProvisioningLogs> orderByComparator) throws com.alepo.se.crm.provisioning.exception.NoSuchProvisioningLogsException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(provisioningLogIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the provisioning logses where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of provisioning logses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching provisioning logses
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
     }
 
 

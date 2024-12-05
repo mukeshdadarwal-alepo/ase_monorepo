@@ -30,6 +30,7 @@ public class ProvisioningRetryLogsTable extends BaseTable<ProvisioningRetryLogsT
 {
 
     public static final ProvisioningRetryLogsTable INSTANCE = new ProvisioningRetryLogsTable();
+    public final Column<ProvisioningRetryLogsTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<ProvisioningRetryLogsTable, Long> provisioningRetryLogIndex = createColumn("provisioningRetryLogIndex", Long.class,
             Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<ProvisioningRetryLogsTable, Long> provisioningLogIndex = createColumn("provisioningLogIndex", Long.class, Types.BIGINT,

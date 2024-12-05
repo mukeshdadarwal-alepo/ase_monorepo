@@ -34,6 +34,7 @@ public class CorrelationIdsSoap implements Serializable
     public static CorrelationIdsSoap toSoapModel(CorrelationIds model)
     {
         CorrelationIdsSoap soapModel = new CorrelationIdsSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setServiceTransactionIndex(model.getServiceTransactionIndex());
         soapModel.setExternalSystemName(model.getExternalSystemName());
         soapModel.setExternalSystemId(model.getExternalSystemId());
@@ -100,6 +101,18 @@ public class CorrelationIdsSoap implements Serializable
     }
 
 
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
+    }
+
+
     public long getServiceTransactionIndex()
     {
         return _serviceTransactionIndex;
@@ -135,6 +148,7 @@ public class CorrelationIdsSoap implements Serializable
         _externalSystemId = externalSystemId;
     }
 
+    private long _companyId;
     private long _serviceTransactionIndex;
     private String _externalSystemName;
     private String _externalSystemId;

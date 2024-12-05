@@ -33,6 +33,7 @@ public class ProvisioningRetryLogsSoap implements Serializable
     public static ProvisioningRetryLogsSoap toSoapModel(ProvisioningRetryLogs model)
     {
         ProvisioningRetryLogsSoap soapModel = new ProvisioningRetryLogsSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setProvisioningRetryLogIndex(model.getProvisioningRetryLogIndex());
         soapModel.setProvisioningLogIndex(model.getProvisioningLogIndex());
         soapModel.setCommand(model.getCommand());
@@ -99,6 +100,18 @@ public class ProvisioningRetryLogsSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setProvisioningRetryLogIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -185,6 +198,7 @@ public class ProvisioningRetryLogsSoap implements Serializable
         _errorCode = errorCode;
     }
 
+    private long _companyId;
     private long _provisioningRetryLogIndex;
     private long _provisioningLogIndex;
     private String _command;

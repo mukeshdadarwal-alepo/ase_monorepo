@@ -21,6 +21,7 @@ import com.liferay.portal.kernel.json.JSON;
 import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -69,12 +70,13 @@ public class ExternalTransactionLogModelImpl extends BaseModelImpl<ExternalTrans
      * interface instead.
      */
     public static final String TABLE_NAME = "externaltransactionlog";
-    public static final Object[][] TABLE_COLUMNS = {{"TransactionLogIndex", Types.INTEGER}, {"TransactionTime", Types.TIMESTAMP},
-            {"UserId", Types.VARCHAR}, {"TransactionType", Types.INTEGER}, {"TransactionData", Types.VARCHAR}, {"ExternalSystem", Types.INTEGER},
-            {"TransactionResult", Types.INTEGER}, {"ResponseCode", Types.INTEGER}, {"RequestType", Types.INTEGER}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"TransactionLogIndex", Types.INTEGER},
+            {"TransactionTime", Types.TIMESTAMP}, {"UserId", Types.VARCHAR}, {"TransactionType", Types.INTEGER}, {"TransactionData", Types.VARCHAR},
+            {"ExternalSystem", Types.INTEGER}, {"TransactionResult", Types.INTEGER}, {"ResponseCode", Types.INTEGER}, {"RequestType", Types.INTEGER}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("TransactionLogIndex", Types.INTEGER);
         TABLE_COLUMNS_MAP.put("TransactionTime", Types.TIMESTAMP);
         TABLE_COLUMNS_MAP.put("UserId", Types.VARCHAR);
@@ -85,7 +87,7 @@ public class ExternalTransactionLogModelImpl extends BaseModelImpl<ExternalTrans
         TABLE_COLUMNS_MAP.put("ResponseCode", Types.INTEGER);
         TABLE_COLUMNS_MAP.put("RequestType", Types.INTEGER);
     }
-    public static final String TABLE_SQL_CREATE = "create table externaltransactionlog (TransactionLogIndex INTEGER not null primary key,TransactionTime DATE null,UserId VARCHAR(75) null,TransactionType INTEGER,TransactionData VARCHAR(75) null,ExternalSystem INTEGER,TransactionResult INTEGER,ResponseCode INTEGER,RequestType INTEGER)";
+    public static final String TABLE_SQL_CREATE = "create table externaltransactionlog (companyId LONG,TransactionLogIndex INTEGER not null primary key,TransactionTime DATE null,UserId VARCHAR(75) null,TransactionType INTEGER,TransactionData VARCHAR(75) null,ExternalSystem INTEGER,TransactionResult INTEGER,ResponseCode INTEGER,RequestType INTEGER)";
     public static final String TABLE_SQL_DROP = "drop table externaltransactionlog";
     public static final String ORDER_BY_JPQL = " ORDER BY externalTransactionLog.transactionLogIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY externaltransactionlog.TransactionLogIndex ASC";
@@ -96,7 +98,12 @@ public class ExternalTransactionLogModelImpl extends BaseModelImpl<ExternalTrans
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long TRANSACTIONLOGINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long TRANSACTIONLOGINDEX_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -132,6 +139,7 @@ public class ExternalTransactionLogModelImpl extends BaseModelImpl<ExternalTrans
             return null;
         }
         ExternalTransactionLog model = new ExternalTransactionLogImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setTransactionLogIndex(soapModel.getTransactionLogIndex());
         model.setTransactionTime(soapModel.getTransactionTime());
         model.setUserId(soapModel.getUserId());
@@ -289,6 +297,8 @@ public class ExternalTransactionLogModelImpl extends BaseModelImpl<ExternalTrans
     {
         Map<String, Function<ExternalTransactionLog, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<ExternalTransactionLog, Object>>();
         Map<String, BiConsumer<ExternalTransactionLog, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<ExternalTransactionLog, ?>>();
+        attributeGetterFunctions.put("companyId", ExternalTransactionLog::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<ExternalTransactionLog, Long>) ExternalTransactionLog::setCompanyId);
         attributeGetterFunctions.put("transactionLogIndex", ExternalTransactionLog::getTransactionLogIndex);
         attributeSetterBiConsumers.put("transactionLogIndex",
                 (BiConsumer<ExternalTransactionLog, Integer>) ExternalTransactionLog::setTransactionLogIndex);
@@ -311,6 +321,36 @@ public class ExternalTransactionLogModelImpl extends BaseModelImpl<ExternalTrans
         attributeSetterBiConsumers.put("requestType", (BiConsumer<ExternalTransactionLog, Integer>) ExternalTransactionLog::setRequestType);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -536,6 +576,7 @@ public class ExternalTransactionLogModelImpl extends BaseModelImpl<ExternalTrans
     public Object clone()
     {
         ExternalTransactionLogImpl externalTransactionLogImpl = new ExternalTransactionLogImpl();
+        externalTransactionLogImpl.setCompanyId(getCompanyId());
         externalTransactionLogImpl.setTransactionLogIndex(getTransactionLogIndex());
         externalTransactionLogImpl.setTransactionTime(getTransactionTime());
         externalTransactionLogImpl.setUserId(getUserId());
@@ -634,6 +675,7 @@ public class ExternalTransactionLogModelImpl extends BaseModelImpl<ExternalTrans
     public CacheModel<ExternalTransactionLog> toCacheModel()
     {
         ExternalTransactionLogCacheModel externalTransactionLogCacheModel = new ExternalTransactionLogCacheModel();
+        externalTransactionLogCacheModel.companyId = getCompanyId();
         externalTransactionLogCacheModel.transactionLogIndex = getTransactionLogIndex();
         Date transactionTime = getTransactionTime();
         if (transactionTime != null)
@@ -717,6 +759,7 @@ public class ExternalTransactionLogModelImpl extends BaseModelImpl<ExternalTrans
         private static final Function<InvocationHandler, ExternalTransactionLog> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private int _transactionLogIndex;
     private Date _transactionTime;
     private String _userId;
@@ -757,6 +800,7 @@ public class ExternalTransactionLogModelImpl extends BaseModelImpl<ExternalTrans
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("TransactionLogIndex", _transactionLogIndex);
         _columnOriginalValues.put("TransactionTime", _transactionTime);
         _columnOriginalValues.put("UserId", _userId);
@@ -795,15 +839,16 @@ public class ExternalTransactionLogModelImpl extends BaseModelImpl<ExternalTrans
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("TransactionLogIndex", 1L);
-        columnBitmasks.put("TransactionTime", 2L);
-        columnBitmasks.put("UserId", 4L);
-        columnBitmasks.put("TransactionType", 8L);
-        columnBitmasks.put("TransactionData", 16L);
-        columnBitmasks.put("ExternalSystem", 32L);
-        columnBitmasks.put("TransactionResult", 64L);
-        columnBitmasks.put("ResponseCode", 128L);
-        columnBitmasks.put("RequestType", 256L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("TransactionLogIndex", 2L);
+        columnBitmasks.put("TransactionTime", 4L);
+        columnBitmasks.put("UserId", 8L);
+        columnBitmasks.put("TransactionType", 16L);
+        columnBitmasks.put("TransactionData", 32L);
+        columnBitmasks.put("ExternalSystem", 64L);
+        columnBitmasks.put("TransactionResult", 128L);
+        columnBitmasks.put("ResponseCode", 256L);
+        columnBitmasks.put("RequestType", 512L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

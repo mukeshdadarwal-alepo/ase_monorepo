@@ -13,6 +13,7 @@ package com.alepo.se.crm.provisioning.model;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import java.util.Date;
 
@@ -37,7 +38,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface ProvisioningRetryLogsModel extends BaseModel<ProvisioningRetryLogs>
+public interface ProvisioningRetryLogsModel extends BaseModel<ProvisioningRetryLogs>, ShardedModel
 {
 
     /*
@@ -61,6 +62,24 @@ public interface ProvisioningRetryLogsModel extends BaseModel<ProvisioningRetryL
      * @param primaryKey the primary key of this provisioning retry logs
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this provisioning retry logs.
+     *
+     * @return the company ID of this provisioning retry logs
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this provisioning retry logs.
+     *
+     * @param companyId the company ID of this provisioning retry logs
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

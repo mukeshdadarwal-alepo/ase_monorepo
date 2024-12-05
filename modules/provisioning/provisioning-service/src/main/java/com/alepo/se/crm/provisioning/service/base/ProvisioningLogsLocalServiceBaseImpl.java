@@ -11,7 +11,6 @@
  */
 package com.alepo.se.crm.provisioning.service.base;
 
-import com.alepo.se.crm.provisioning.exception.*;
 import com.alepo.se.crm.provisioning.model.ProvisioningLogs;
 import com.alepo.se.crm.provisioning.service.ProvisioningLogsLocalService;
 import com.alepo.se.crm.provisioning.service.ProvisioningLogsLocalServiceUtil;

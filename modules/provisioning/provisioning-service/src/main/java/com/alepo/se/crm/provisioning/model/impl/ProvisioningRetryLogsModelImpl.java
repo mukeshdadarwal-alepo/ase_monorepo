@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -72,12 +73,13 @@ public class ProvisioningRetryLogsModelImpl extends BaseModelImpl<ProvisioningRe
      * <code>ProvisioningRetryLogs</code> interface instead.
      */
     public static final String TABLE_NAME = "ProvisioningRetryLogs";
-    public static final Object[][] TABLE_COLUMNS = {{"provisioningRetryLogIndex", Types.BIGINT}, {"provisioningLogIndex", Types.BIGINT},
-            {"command", Types.VARCHAR}, {"dateOfProvisioning", Types.TIMESTAMP}, {"retriedByUser", Types.BIGINT}, {"ErrorMessage", Types.VARCHAR},
-            {"ErrorCode", Types.VARCHAR}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"provisioningRetryLogIndex", Types.BIGINT},
+            {"provisioningLogIndex", Types.BIGINT}, {"command", Types.VARCHAR}, {"dateOfProvisioning", Types.TIMESTAMP},
+            {"retriedByUser", Types.BIGINT}, {"ErrorMessage", Types.VARCHAR}, {"ErrorCode", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("provisioningRetryLogIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("provisioningLogIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("command", Types.VARCHAR);
@@ -86,7 +88,7 @@ public class ProvisioningRetryLogsModelImpl extends BaseModelImpl<ProvisioningRe
         TABLE_COLUMNS_MAP.put("ErrorMessage", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("ErrorCode", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table ProvisioningRetryLogs (provisioningRetryLogIndex LONG not null primary key,provisioningLogIndex LONG,command VARCHAR(75) null,dateOfProvisioning DATE null,retriedByUser LONG,ErrorMessage VARCHAR(75) null,ErrorCode VARCHAR(75) null)";
+    public static final String TABLE_SQL_CREATE = "create table ProvisioningRetryLogs (companyId LONG,provisioningRetryLogIndex LONG not null primary key,provisioningLogIndex LONG,command VARCHAR(75) null,dateOfProvisioning DATE null,retriedByUser LONG,ErrorMessage VARCHAR(75) null,ErrorCode VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table ProvisioningRetryLogs";
     public static final String ORDER_BY_JPQL = " ORDER BY provisioningRetryLogs.provisioningRetryLogIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY ProvisioningRetryLogs.provisioningRetryLogIndex ASC";
@@ -97,7 +99,12 @@ public class ProvisioningRetryLogsModelImpl extends BaseModelImpl<ProvisioningRe
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long PROVISIONINGRETRYLOGINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long PROVISIONINGRETRYLOGINDEX_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -133,6 +140,7 @@ public class ProvisioningRetryLogsModelImpl extends BaseModelImpl<ProvisioningRe
             return null;
         }
         ProvisioningRetryLogs model = new ProvisioningRetryLogsImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setProvisioningRetryLogIndex(soapModel.getProvisioningRetryLogIndex());
         model.setProvisioningLogIndex(soapModel.getProvisioningLogIndex());
         model.setCommand(soapModel.getCommand());
@@ -286,6 +294,8 @@ public class ProvisioningRetryLogsModelImpl extends BaseModelImpl<ProvisioningRe
     {
         Map<String, Function<ProvisioningRetryLogs, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<ProvisioningRetryLogs, Object>>();
         Map<String, BiConsumer<ProvisioningRetryLogs, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<ProvisioningRetryLogs, ?>>();
+        attributeGetterFunctions.put("companyId", ProvisioningRetryLogs::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<ProvisioningRetryLogs, Long>) ProvisioningRetryLogs::setCompanyId);
         attributeGetterFunctions.put("provisioningRetryLogIndex", ProvisioningRetryLogs::getProvisioningRetryLogIndex);
         attributeSetterBiConsumers.put("provisioningRetryLogIndex",
                 (BiConsumer<ProvisioningRetryLogs, Long>) ProvisioningRetryLogs::setProvisioningRetryLogIndex);
@@ -304,6 +314,36 @@ public class ProvisioningRetryLogsModelImpl extends BaseModelImpl<ProvisioningRe
         attributeSetterBiConsumers.put("errorCode", (BiConsumer<ProvisioningRetryLogs, String>) ProvisioningRetryLogs::setErrorCode);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -485,7 +525,7 @@ public class ProvisioningRetryLogsModelImpl extends BaseModelImpl<ProvisioningRe
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, ProvisioningRetryLogs.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), ProvisioningRetryLogs.class.getName(), getPrimaryKey());
     }
 
 
@@ -513,6 +553,7 @@ public class ProvisioningRetryLogsModelImpl extends BaseModelImpl<ProvisioningRe
     public Object clone()
     {
         ProvisioningRetryLogsImpl provisioningRetryLogsImpl = new ProvisioningRetryLogsImpl();
+        provisioningRetryLogsImpl.setCompanyId(getCompanyId());
         provisioningRetryLogsImpl.setProvisioningRetryLogIndex(getProvisioningRetryLogIndex());
         provisioningRetryLogsImpl.setProvisioningLogIndex(getProvisioningLogIndex());
         provisioningRetryLogsImpl.setCommand(getCommand());
@@ -609,6 +650,7 @@ public class ProvisioningRetryLogsModelImpl extends BaseModelImpl<ProvisioningRe
     public CacheModel<ProvisioningRetryLogs> toCacheModel()
     {
         ProvisioningRetryLogsCacheModel provisioningRetryLogsCacheModel = new ProvisioningRetryLogsCacheModel();
+        provisioningRetryLogsCacheModel.companyId = getCompanyId();
         provisioningRetryLogsCacheModel.provisioningRetryLogIndex = getProvisioningRetryLogIndex();
         provisioningRetryLogsCacheModel.provisioningLogIndex = getProvisioningLogIndex();
         provisioningRetryLogsCacheModel.command = getCommand();
@@ -695,6 +737,7 @@ public class ProvisioningRetryLogsModelImpl extends BaseModelImpl<ProvisioningRe
         private static final Function<InvocationHandler, ProvisioningRetryLogs> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _provisioningRetryLogIndex;
     private long _provisioningLogIndex;
     private String _command;
@@ -733,6 +776,7 @@ public class ProvisioningRetryLogsModelImpl extends BaseModelImpl<ProvisioningRe
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("provisioningRetryLogIndex", _provisioningRetryLogIndex);
         _columnOriginalValues.put("provisioningLogIndex", _provisioningLogIndex);
         _columnOriginalValues.put("command", _command);
@@ -762,13 +806,14 @@ public class ProvisioningRetryLogsModelImpl extends BaseModelImpl<ProvisioningRe
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("provisioningRetryLogIndex", 1L);
-        columnBitmasks.put("provisioningLogIndex", 2L);
-        columnBitmasks.put("command", 4L);
-        columnBitmasks.put("dateOfProvisioning", 8L);
-        columnBitmasks.put("retriedByUser", 16L);
-        columnBitmasks.put("ErrorMessage", 32L);
-        columnBitmasks.put("ErrorCode", 64L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("provisioningRetryLogIndex", 2L);
+        columnBitmasks.put("provisioningLogIndex", 4L);
+        columnBitmasks.put("command", 8L);
+        columnBitmasks.put("dateOfProvisioning", 16L);
+        columnBitmasks.put("retriedByUser", 32L);
+        columnBitmasks.put("ErrorMessage", 64L);
+        columnBitmasks.put("ErrorCode", 128L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

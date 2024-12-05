@@ -40,6 +40,7 @@ public class CorrelationIdsWrapper extends BaseModelWrapper<CorrelationIds> impl
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("serviceTransactionIndex", getServiceTransactionIndex());
         attributes.put("externalSystemName", getExternalSystemName());
         attributes.put("externalSystemId", getExternalSystemId());
@@ -50,6 +51,11 @@ public class CorrelationIdsWrapper extends BaseModelWrapper<CorrelationIds> impl
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long serviceTransactionIndex = (Long) attributes.get("serviceTransactionIndex");
         if (serviceTransactionIndex != null)
         {
@@ -65,6 +71,18 @@ public class CorrelationIdsWrapper extends BaseModelWrapper<CorrelationIds> impl
         {
             setExternalSystemId(externalSystemId);
         }
+    }
+
+
+    /**
+     * Returns the company ID of this correlation IDs.
+     *
+     * @return the company ID of this correlation IDs
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -120,6 +138,18 @@ public class CorrelationIdsWrapper extends BaseModelWrapper<CorrelationIds> impl
     public void persist()
     {
         model.persist();
+    }
+
+
+    /**
+     * Sets the company ID of this correlation IDs.
+     *
+     * @param companyId the company ID of this correlation IDs
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

@@ -64,8 +64,10 @@ public class ProvisioningLogsCacheModel implements CacheModel<ProvisioningLogs>,
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(31);
-        sb.append("{provisioningLogIndex=");
+        StringBundler sb = new StringBundler(33);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", provisioningLogIndex=");
         sb.append(provisioningLogIndex);
         sb.append(", provisioningLogIdentifier=");
         sb.append(provisioningLogIdentifier);
@@ -104,6 +106,7 @@ public class ProvisioningLogsCacheModel implements CacheModel<ProvisioningLogs>,
     public ProvisioningLogs toEntityModel()
     {
         ProvisioningLogsImpl provisioningLogsImpl = new ProvisioningLogsImpl();
+        provisioningLogsImpl.setCompanyId(companyId);
         provisioningLogsImpl.setProvisioningLogIndex(provisioningLogIndex);
         if (provisioningLogIdentifier == null)
         {
@@ -190,6 +193,7 @@ public class ProvisioningLogsCacheModel implements CacheModel<ProvisioningLogs>,
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         provisioningLogIndex = objectInput.readLong();
         provisioningLogIdentifier = objectInput.readUTF();
         userIndex = objectInput.readLong();
@@ -211,6 +215,7 @@ public class ProvisioningLogsCacheModel implements CacheModel<ProvisioningLogs>,
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(provisioningLogIndex);
         if (provisioningLogIdentifier == null)
         {
@@ -277,6 +282,7 @@ public class ProvisioningLogsCacheModel implements CacheModel<ProvisioningLogs>,
         }
     }
 
+    public long companyId;
     public long provisioningLogIndex;
     public String provisioningLogIdentifier;
     public long userIndex;

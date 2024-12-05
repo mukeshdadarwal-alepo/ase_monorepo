@@ -1,4 +1,5 @@
 create table ProvisioningLogs (
+	companyId LONG,
 	provisioningLogIndex LONG not null primary key,
 	provisioningLogIdentifier VARCHAR(75) null,
 	userIndex LONG,
@@ -17,6 +18,7 @@ create table ProvisioningLogs (
 );
 
 create table ProvisioningRetryLogs (
+	companyId LONG,
 	provisioningRetryLogIndex LONG not null primary key,
 	provisioningLogIndex LONG,
 	command VARCHAR(75) null,
@@ -27,6 +29,7 @@ create table ProvisioningRetryLogs (
 );
 
 create table ProvisioningTargetParameters (
+	companyId LONG,
 	targetParameterIndex LONG not null primary key,
 	targetParameterName VARCHAR(75) null,
 	provisioningTargetIndex LONG,
@@ -34,6 +37,7 @@ create table ProvisioningTargetParameters (
 );
 
 create table ProvisioningTargets (
+	companyId LONG,
 	provisioningTargetIndex LONG not null primary key,
 	provisioningTargetName VARCHAR(75) null,
 	provisioningTargetLabel VARCHAR(75) null,
@@ -50,6 +54,7 @@ create table ProvisioningTargets (
 );
 
 create table correlationids (
+	companyId LONG,
 	servicetransactionindex LONG not null,
 	externalsystemname VARCHAR(75) not null,
 	externalsystemid VARCHAR(75) null,
@@ -57,6 +62,7 @@ create table correlationids (
 );
 
 create table externaltransactionlog (
+	companyId LONG,
 	TransactionLogIndex INTEGER not null primary key,
 	TransactionTime DATE null,
 	UserId VARCHAR(75) null,

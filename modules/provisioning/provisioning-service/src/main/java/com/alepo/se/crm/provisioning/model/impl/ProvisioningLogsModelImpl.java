@@ -73,14 +73,16 @@ public class ProvisioningLogsModelImpl extends BaseModelImpl<ProvisioningLogs> i
      * interface instead.
      */
     public static final String TABLE_NAME = "ProvisioningLogs";
-    public static final Object[][] TABLE_COLUMNS = {{"provisioningLogIndex", Types.BIGINT}, {"provisioningLogIdentifier", Types.VARCHAR},
-            {"userIndex", Types.BIGINT}, {"command", Types.VARCHAR}, {"errorCode", Types.INTEGER}, {"errorMessage", Types.VARCHAR},
-            {"retryCount", Types.INTEGER}, {"dateOfProvisioning", Types.TIMESTAMP}, {"lastProvisionedDate", Types.TIMESTAMP},
-            {"commandName", Types.VARCHAR}, {"provisioningTargetIndex", Types.BIGINT}, {"ServiceTransactionIndex", Types.BIGINT},
-            {"provisioningTransactionId", Types.VARCHAR}, {"operationName", Types.VARCHAR}, {"jobName", Types.VARCHAR}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"provisioningLogIndex", Types.BIGINT},
+            {"provisioningLogIdentifier", Types.VARCHAR}, {"userIndex", Types.BIGINT}, {"command", Types.VARCHAR}, {"errorCode", Types.INTEGER},
+            {"errorMessage", Types.VARCHAR}, {"retryCount", Types.INTEGER}, {"dateOfProvisioning", Types.TIMESTAMP},
+            {"lastProvisionedDate", Types.TIMESTAMP}, {"commandName", Types.VARCHAR}, {"provisioningTargetIndex", Types.BIGINT},
+            {"ServiceTransactionIndex", Types.BIGINT}, {"provisioningTransactionId", Types.VARCHAR}, {"operationName", Types.VARCHAR},
+            {"jobName", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("provisioningLogIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("provisioningLogIdentifier", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("userIndex", Types.BIGINT);
@@ -97,7 +99,7 @@ public class ProvisioningLogsModelImpl extends BaseModelImpl<ProvisioningLogs> i
         TABLE_COLUMNS_MAP.put("operationName", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("jobName", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table ProvisioningLogs (provisioningLogIndex LONG not null primary key,provisioningLogIdentifier VARCHAR(75) null,userIndex LONG,command VARCHAR(75) null,errorCode INTEGER,errorMessage VARCHAR(75) null,retryCount INTEGER,dateOfProvisioning DATE null,lastProvisionedDate DATE null,commandName VARCHAR(75) null,provisioningTargetIndex LONG,ServiceTransactionIndex LONG,provisioningTransactionId VARCHAR(75) null,operationName VARCHAR(75) null,jobName VARCHAR(75) null)";
+    public static final String TABLE_SQL_CREATE = "create table ProvisioningLogs (companyId LONG,provisioningLogIndex LONG not null primary key,provisioningLogIdentifier VARCHAR(75) null,userIndex LONG,command VARCHAR(75) null,errorCode INTEGER,errorMessage VARCHAR(75) null,retryCount INTEGER,dateOfProvisioning DATE null,lastProvisionedDate DATE null,commandName VARCHAR(75) null,provisioningTargetIndex LONG,ServiceTransactionIndex LONG,provisioningTransactionId VARCHAR(75) null,operationName VARCHAR(75) null,jobName VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table ProvisioningLogs";
     public static final String ORDER_BY_JPQL = " ORDER BY provisioningLogs.provisioningLogIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY ProvisioningLogs.provisioningLogIndex ASC";
@@ -108,27 +110,32 @@ public class ProvisioningLogsModelImpl extends BaseModelImpl<ProvisioningLogs> i
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long DATEOFPROVISIONING_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long PROVISIONINGLOGINDEX_COLUMN_BITMASK = 2L;
+    public static final long DATEOFPROVISIONING_COLUMN_BITMASK = 2L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long PROVISIONINGTRANSACTIONID_COLUMN_BITMASK = 4L;
+    public static final long PROVISIONINGLOGINDEX_COLUMN_BITMASK = 4L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long SERVICETRANSACTIONINDEX_COLUMN_BITMASK = 8L;
+    public static final long PROVISIONINGTRANSACTIONID_COLUMN_BITMASK = 8L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long USERINDEX_COLUMN_BITMASK = 16L;
+    public static final long SERVICETRANSACTIONINDEX_COLUMN_BITMASK = 16L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long USERINDEX_COLUMN_BITMASK = 32L;
 
 
     /**
@@ -164,6 +171,7 @@ public class ProvisioningLogsModelImpl extends BaseModelImpl<ProvisioningLogs> i
             return null;
         }
         ProvisioningLogs model = new ProvisioningLogsImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setProvisioningLogIndex(soapModel.getProvisioningLogIndex());
         model.setProvisioningLogIdentifier(soapModel.getProvisioningLogIdentifier());
         model.setUserIndex(soapModel.getUserIndex());
@@ -325,6 +333,8 @@ public class ProvisioningLogsModelImpl extends BaseModelImpl<ProvisioningLogs> i
     {
         Map<String, Function<ProvisioningLogs, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<ProvisioningLogs, Object>>();
         Map<String, BiConsumer<ProvisioningLogs, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<ProvisioningLogs, ?>>();
+        attributeGetterFunctions.put("companyId", ProvisioningLogs::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<ProvisioningLogs, Long>) ProvisioningLogs::setCompanyId);
         attributeGetterFunctions.put("provisioningLogIndex", ProvisioningLogs::getProvisioningLogIndex);
         attributeSetterBiConsumers.put("provisioningLogIndex", (BiConsumer<ProvisioningLogs, Long>) ProvisioningLogs::setProvisioningLogIndex);
         attributeGetterFunctions.put("provisioningLogIdentifier", ProvisioningLogs::getProvisioningLogIdentifier);
@@ -359,6 +369,36 @@ public class ProvisioningLogsModelImpl extends BaseModelImpl<ProvisioningLogs> i
         attributeSetterBiConsumers.put("jobName", (BiConsumer<ProvisioningLogs, String>) ProvisioningLogs::setJobName);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -775,7 +815,7 @@ public class ProvisioningLogsModelImpl extends BaseModelImpl<ProvisioningLogs> i
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, ProvisioningLogs.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), ProvisioningLogs.class.getName(), getPrimaryKey());
     }
 
 
@@ -803,6 +843,7 @@ public class ProvisioningLogsModelImpl extends BaseModelImpl<ProvisioningLogs> i
     public Object clone()
     {
         ProvisioningLogsImpl provisioningLogsImpl = new ProvisioningLogsImpl();
+        provisioningLogsImpl.setCompanyId(getCompanyId());
         provisioningLogsImpl.setProvisioningLogIndex(getProvisioningLogIndex());
         provisioningLogsImpl.setProvisioningLogIdentifier(getProvisioningLogIdentifier());
         provisioningLogsImpl.setUserIndex(getUserIndex());
@@ -907,6 +948,7 @@ public class ProvisioningLogsModelImpl extends BaseModelImpl<ProvisioningLogs> i
     public CacheModel<ProvisioningLogs> toCacheModel()
     {
         ProvisioningLogsCacheModel provisioningLogsCacheModel = new ProvisioningLogsCacheModel();
+        provisioningLogsCacheModel.companyId = getCompanyId();
         provisioningLogsCacheModel.provisioningLogIndex = getProvisioningLogIndex();
         provisioningLogsCacheModel.provisioningLogIdentifier = getProvisioningLogIdentifier();
         String provisioningLogIdentifier = provisioningLogsCacheModel.provisioningLogIdentifier;
@@ -1029,6 +1071,7 @@ public class ProvisioningLogsModelImpl extends BaseModelImpl<ProvisioningLogs> i
         private static final Function<InvocationHandler, ProvisioningLogs> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _provisioningLogIndex;
     private String _provisioningLogIdentifier;
     private long _userIndex;
@@ -1075,6 +1118,7 @@ public class ProvisioningLogsModelImpl extends BaseModelImpl<ProvisioningLogs> i
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("provisioningLogIndex", _provisioningLogIndex);
         _columnOriginalValues.put("provisioningLogIdentifier", _provisioningLogIdentifier);
         _columnOriginalValues.put("userIndex", _userIndex);
@@ -1111,21 +1155,22 @@ public class ProvisioningLogsModelImpl extends BaseModelImpl<ProvisioningLogs> i
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("provisioningLogIndex", 1L);
-        columnBitmasks.put("provisioningLogIdentifier", 2L);
-        columnBitmasks.put("userIndex", 4L);
-        columnBitmasks.put("command", 8L);
-        columnBitmasks.put("errorCode", 16L);
-        columnBitmasks.put("errorMessage", 32L);
-        columnBitmasks.put("retryCount", 64L);
-        columnBitmasks.put("dateOfProvisioning", 128L);
-        columnBitmasks.put("lastProvisionedDate", 256L);
-        columnBitmasks.put("commandName", 512L);
-        columnBitmasks.put("provisioningTargetIndex", 1024L);
-        columnBitmasks.put("ServiceTransactionIndex", 2048L);
-        columnBitmasks.put("provisioningTransactionId", 4096L);
-        columnBitmasks.put("operationName", 8192L);
-        columnBitmasks.put("jobName", 16384L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("provisioningLogIndex", 2L);
+        columnBitmasks.put("provisioningLogIdentifier", 4L);
+        columnBitmasks.put("userIndex", 8L);
+        columnBitmasks.put("command", 16L);
+        columnBitmasks.put("errorCode", 32L);
+        columnBitmasks.put("errorMessage", 64L);
+        columnBitmasks.put("retryCount", 128L);
+        columnBitmasks.put("dateOfProvisioning", 256L);
+        columnBitmasks.put("lastProvisionedDate", 512L);
+        columnBitmasks.put("commandName", 1024L);
+        columnBitmasks.put("provisioningTargetIndex", 2048L);
+        columnBitmasks.put("ServiceTransactionIndex", 4096L);
+        columnBitmasks.put("provisioningTransactionId", 8192L);
+        columnBitmasks.put("operationName", 16384L);
+        columnBitmasks.put("jobName", 32768L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

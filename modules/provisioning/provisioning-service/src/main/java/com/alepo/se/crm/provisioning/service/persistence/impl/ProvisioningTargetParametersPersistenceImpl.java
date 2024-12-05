@@ -33,6 +33,7 @@ import com.liferay.portal.kernel.dao.orm.SessionFactory;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 import com.liferay.portal.kernel.service.persistence.impl.BasePersistenceImpl;
 import com.liferay.portal.kernel.util.HashMapDictionary;
@@ -97,21 +98,22 @@ public class ProvisioningTargetParametersPersistenceImpl extends BasePersistence
 
     /**
      * Returns all the provisioning target parameterses where provisioningTargetIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param provisioningTargetIndex the provisioning target index
+     * @param companyId the company ID
      * @return the matching provisioning target parameterses
      */
     @Override
-    public List<ProvisioningTargetParameters> findByProvisioningTargetIndex(long provisioningTargetIndex)
+    public List<ProvisioningTargetParameters> findByProvisioningTargetIndex(long provisioningTargetIndex, long companyId)
     {
-        return findByProvisioningTargetIndex(provisioningTargetIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findByProvisioningTargetIndex(provisioningTargetIndex, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
      * Returns a range of all the provisioning target parameterses where
-     * provisioningTargetIndex = &#63;.
+     * provisioningTargetIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -126,21 +128,22 @@ public class ProvisioningTargetParametersPersistenceImpl extends BasePersistence
      * </p>
      *
      * @param provisioningTargetIndex the provisioning target index
+     * @param companyId the company ID
      * @param start the lower bound of the range of provisioning target parameterses
      * @param end the upper bound of the range of provisioning target parameterses (not
      *            inclusive)
      * @return the range of matching provisioning target parameterses
      */
     @Override
-    public List<ProvisioningTargetParameters> findByProvisioningTargetIndex(long provisioningTargetIndex, int start, int end)
+    public List<ProvisioningTargetParameters> findByProvisioningTargetIndex(long provisioningTargetIndex, long companyId, int start, int end)
     {
-        return findByProvisioningTargetIndex(provisioningTargetIndex, start, end, null);
+        return findByProvisioningTargetIndex(provisioningTargetIndex, companyId, start, end, null);
     }
 
 
     /**
      * Returns an ordered range of all the provisioning target parameterses where
-     * provisioningTargetIndex = &#63;.
+     * provisioningTargetIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -155,6 +158,7 @@ public class ProvisioningTargetParametersPersistenceImpl extends BasePersistence
      * </p>
      *
      * @param provisioningTargetIndex the provisioning target index
+     * @param companyId the company ID
      * @param start the lower bound of the range of provisioning target parameterses
      * @param end the upper bound of the range of provisioning target parameterses (not
      *            inclusive)
@@ -163,16 +167,16 @@ public class ProvisioningTargetParametersPersistenceImpl extends BasePersistence
      * @return the ordered range of matching provisioning target parameterses
      */
     @Override
-    public List<ProvisioningTargetParameters> findByProvisioningTargetIndex(long provisioningTargetIndex, int start, int end,
+    public List<ProvisioningTargetParameters> findByProvisioningTargetIndex(long provisioningTargetIndex, long companyId, int start, int end,
             OrderByComparator<ProvisioningTargetParameters> orderByComparator)
     {
-        return findByProvisioningTargetIndex(provisioningTargetIndex, start, end, orderByComparator, true);
+        return findByProvisioningTargetIndex(provisioningTargetIndex, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
      * Returns an ordered range of all the provisioning target parameterses where
-     * provisioningTargetIndex = &#63;.
+     * provisioningTargetIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -187,6 +191,7 @@ public class ProvisioningTargetParametersPersistenceImpl extends BasePersistence
      * </p>
      *
      * @param provisioningTargetIndex the provisioning target index
+     * @param companyId the company ID
      * @param start the lower bound of the range of provisioning target parameterses
      * @param end the upper bound of the range of provisioning target parameterses (not
      *            inclusive)
@@ -196,7 +201,7 @@ public class ProvisioningTargetParametersPersistenceImpl extends BasePersistence
      * @return the ordered range of matching provisioning target parameterses
      */
     @Override
-    public List<ProvisioningTargetParameters> findByProvisioningTargetIndex(long provisioningTargetIndex, int start, int end,
+    public List<ProvisioningTargetParameters> findByProvisioningTargetIndex(long provisioningTargetIndex, long companyId, int start, int end,
             OrderByComparator<ProvisioningTargetParameters> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
@@ -206,13 +211,13 @@ public class ProvisioningTargetParametersPersistenceImpl extends BasePersistence
             if (useFinderCache)
             {
                 finderPath = _finderPathWithoutPaginationFindByProvisioningTargetIndex;
-                finderArgs = new Object[]{provisioningTargetIndex};
+                finderArgs = new Object[]{provisioningTargetIndex, companyId};
             }
         }
         else if (useFinderCache)
         {
             finderPath = _finderPathWithPaginationFindByProvisioningTargetIndex;
-            finderArgs = new Object[]{provisioningTargetIndex, start, end, orderByComparator};
+            finderArgs = new Object[]{provisioningTargetIndex, companyId, start, end, orderByComparator};
         }
         List<ProvisioningTargetParameters> list = null;
         if (useFinderCache)
@@ -222,7 +227,8 @@ public class ProvisioningTargetParametersPersistenceImpl extends BasePersistence
             {
                 for (ProvisioningTargetParameters provisioningTargetParameters : list)
                 {
-                    if (provisioningTargetIndex != provisioningTargetParameters.getProvisioningTargetIndex())
+                    if ((provisioningTargetIndex != provisioningTargetParameters.getProvisioningTargetIndex())
+                            || (companyId != provisioningTargetParameters.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -235,14 +241,15 @@ public class ProvisioningTargetParametersPersistenceImpl extends BasePersistence
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(3);
+                sb = new StringBundler(4);
             }
             sb.append(_SQL_SELECT_PROVISIONINGTARGETPARAMETERS_WHERE);
             sb.append(_FINDER_COLUMN_PROVISIONINGTARGETINDEX_PROVISIONINGTARGETINDEX_2);
+            sb.append(_FINDER_COLUMN_PROVISIONINGTARGETINDEX_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -259,6 +266,7 @@ public class ProvisioningTargetParametersPersistenceImpl extends BasePersistence
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(provisioningTargetIndex);
+                queryPos.add(companyId);
                 list = (List<ProvisioningTargetParameters>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -281,9 +289,10 @@ public class ProvisioningTargetParametersPersistenceImpl extends BasePersistence
 
     /**
      * Returns the first provisioning target parameters in the ordered set where
-     * provisioningTargetIndex = &#63;.
+     * provisioningTargetIndex = &#63; and companyId = &#63;.
      *
      * @param provisioningTargetIndex the provisioning target index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching provisioning target parameters
@@ -291,18 +300,21 @@ public class ProvisioningTargetParametersPersistenceImpl extends BasePersistence
      *             target parameters could not be found
      */
     @Override
-    public ProvisioningTargetParameters findByProvisioningTargetIndex_First(long provisioningTargetIndex,
+    public ProvisioningTargetParameters findByProvisioningTargetIndex_First(long provisioningTargetIndex, long companyId,
             OrderByComparator<ProvisioningTargetParameters> orderByComparator) throws NoSuchProvisioningTargetParametersException
     {
-        ProvisioningTargetParameters provisioningTargetParameters = fetchByProvisioningTargetIndex_First(provisioningTargetIndex, orderByComparator);
+        ProvisioningTargetParameters provisioningTargetParameters = fetchByProvisioningTargetIndex_First(provisioningTargetIndex, companyId,
+                orderByComparator);
         if (provisioningTargetParameters != null)
         {
             return provisioningTargetParameters;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("provisioningTargetIndex=");
         sb.append(provisioningTargetIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchProvisioningTargetParametersException(sb.toString());
     }
@@ -310,19 +322,20 @@ public class ProvisioningTargetParametersPersistenceImpl extends BasePersistence
 
     /**
      * Returns the first provisioning target parameters in the ordered set where
-     * provisioningTargetIndex = &#63;.
+     * provisioningTargetIndex = &#63; and companyId = &#63;.
      *
      * @param provisioningTargetIndex the provisioning target index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching provisioning target parameters, or <code>null</code> if
      *         a matching provisioning target parameters could not be found
      */
     @Override
-    public ProvisioningTargetParameters fetchByProvisioningTargetIndex_First(long provisioningTargetIndex,
+    public ProvisioningTargetParameters fetchByProvisioningTargetIndex_First(long provisioningTargetIndex, long companyId,
             OrderByComparator<ProvisioningTargetParameters> orderByComparator)
     {
-        List<ProvisioningTargetParameters> list = findByProvisioningTargetIndex(provisioningTargetIndex, 0, 1, orderByComparator);
+        List<ProvisioningTargetParameters> list = findByProvisioningTargetIndex(provisioningTargetIndex, companyId, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -333,9 +346,10 @@ public class ProvisioningTargetParametersPersistenceImpl extends BasePersistence
 
     /**
      * Returns the last provisioning target parameters in the ordered set where
-     * provisioningTargetIndex = &#63;.
+     * provisioningTargetIndex = &#63; and companyId = &#63;.
      *
      * @param provisioningTargetIndex the provisioning target index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching provisioning target parameters
@@ -343,18 +357,21 @@ public class ProvisioningTargetParametersPersistenceImpl extends BasePersistence
      *             target parameters could not be found
      */
     @Override
-    public ProvisioningTargetParameters findByProvisioningTargetIndex_Last(long provisioningTargetIndex,
+    public ProvisioningTargetParameters findByProvisioningTargetIndex_Last(long provisioningTargetIndex, long companyId,
             OrderByComparator<ProvisioningTargetParameters> orderByComparator) throws NoSuchProvisioningTargetParametersException
     {
-        ProvisioningTargetParameters provisioningTargetParameters = fetchByProvisioningTargetIndex_Last(provisioningTargetIndex, orderByComparator);
+        ProvisioningTargetParameters provisioningTargetParameters = fetchByProvisioningTargetIndex_Last(provisioningTargetIndex, companyId,
+                orderByComparator);
         if (provisioningTargetParameters != null)
         {
             return provisioningTargetParameters;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("provisioningTargetIndex=");
         sb.append(provisioningTargetIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchProvisioningTargetParametersException(sb.toString());
     }
@@ -362,24 +379,26 @@ public class ProvisioningTargetParametersPersistenceImpl extends BasePersistence
 
     /**
      * Returns the last provisioning target parameters in the ordered set where
-     * provisioningTargetIndex = &#63;.
+     * provisioningTargetIndex = &#63; and companyId = &#63;.
      *
      * @param provisioningTargetIndex the provisioning target index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching provisioning target parameters, or <code>null</code> if a
      *         matching provisioning target parameters could not be found
      */
     @Override
-    public ProvisioningTargetParameters fetchByProvisioningTargetIndex_Last(long provisioningTargetIndex,
+    public ProvisioningTargetParameters fetchByProvisioningTargetIndex_Last(long provisioningTargetIndex, long companyId,
             OrderByComparator<ProvisioningTargetParameters> orderByComparator)
     {
-        int count = countByProvisioningTargetIndex(provisioningTargetIndex);
+        int count = countByProvisioningTargetIndex(provisioningTargetIndex, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<ProvisioningTargetParameters> list = findByProvisioningTargetIndex(provisioningTargetIndex, count - 1, count, orderByComparator);
+        List<ProvisioningTargetParameters> list = findByProvisioningTargetIndex(provisioningTargetIndex, companyId, count - 1, count,
+                orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -391,11 +410,12 @@ public class ProvisioningTargetParametersPersistenceImpl extends BasePersistence
     /**
      * Returns the provisioning target parameterses before and after the current
      * provisioning target parameters in the ordered set where provisioningTargetIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param targetParameterIndex the primary key of the current provisioning target
      *            parameters
      * @param provisioningTargetIndex the provisioning target index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next provisioning target parameters
@@ -404,7 +424,7 @@ public class ProvisioningTargetParametersPersistenceImpl extends BasePersistence
      */
     @Override
     public ProvisioningTargetParameters[] findByProvisioningTargetIndex_PrevAndNext(long targetParameterIndex, long provisioningTargetIndex,
-            OrderByComparator<ProvisioningTargetParameters> orderByComparator) throws NoSuchProvisioningTargetParametersException
+            long companyId, OrderByComparator<ProvisioningTargetParameters> orderByComparator) throws NoSuchProvisioningTargetParametersException
     {
         ProvisioningTargetParameters provisioningTargetParameters = findByPrimaryKey(targetParameterIndex);
         Session session = null;
@@ -412,11 +432,11 @@ public class ProvisioningTargetParametersPersistenceImpl extends BasePersistence
         {
             session = openSession();
             ProvisioningTargetParameters[] array = new ProvisioningTargetParametersImpl[3];
-            array[0] = getByProvisioningTargetIndex_PrevAndNext(session, provisioningTargetParameters, provisioningTargetIndex, orderByComparator,
-                    true);
+            array[0] = getByProvisioningTargetIndex_PrevAndNext(session, provisioningTargetParameters, provisioningTargetIndex, companyId,
+                    orderByComparator, true);
             array[1] = provisioningTargetParameters;
-            array[2] = getByProvisioningTargetIndex_PrevAndNext(session, provisioningTargetParameters, provisioningTargetIndex, orderByComparator,
-                    false);
+            array[2] = getByProvisioningTargetIndex_PrevAndNext(session, provisioningTargetParameters, provisioningTargetIndex, companyId,
+                    orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -431,21 +451,22 @@ public class ProvisioningTargetParametersPersistenceImpl extends BasePersistence
 
 
     protected ProvisioningTargetParameters getByProvisioningTargetIndex_PrevAndNext(Session session,
-            ProvisioningTargetParameters provisioningTargetParameters, long provisioningTargetIndex,
+            ProvisioningTargetParameters provisioningTargetParameters, long provisioningTargetIndex, long companyId,
             OrderByComparator<ProvisioningTargetParameters> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(3);
+            sb = new StringBundler(4);
         }
         sb.append(_SQL_SELECT_PROVISIONINGTARGETPARAMETERS_WHERE);
         sb.append(_FINDER_COLUMN_PROVISIONINGTARGETINDEX_PROVISIONINGTARGETINDEX_2);
+        sb.append(_FINDER_COLUMN_PROVISIONINGTARGETINDEX_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -520,6 +541,7 @@ public class ProvisioningTargetParametersPersistenceImpl extends BasePersistence
         query.setMaxResults(2);
         QueryPos queryPos = QueryPos.getInstance(query);
         queryPos.add(provisioningTargetIndex);
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(provisioningTargetParameters))
@@ -541,15 +563,16 @@ public class ProvisioningTargetParametersPersistenceImpl extends BasePersistence
 
     /**
      * Removes all the provisioning target parameterses where provisioningTargetIndex =
-     * &#63; from the database.
+     * &#63; and companyId = &#63; from the database.
      *
      * @param provisioningTargetIndex the provisioning target index
+     * @param companyId the company ID
      */
     @Override
-    public void removeByProvisioningTargetIndex(long provisioningTargetIndex)
+    public void removeByProvisioningTargetIndex(long provisioningTargetIndex, long companyId)
     {
-        for (ProvisioningTargetParameters provisioningTargetParameters : findByProvisioningTargetIndex(provisioningTargetIndex, QueryUtil.ALL_POS,
-                QueryUtil.ALL_POS, null))
+        for (ProvisioningTargetParameters provisioningTargetParameters : findByProvisioningTargetIndex(provisioningTargetIndex, companyId,
+                QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(provisioningTargetParameters);
         }
@@ -558,22 +581,24 @@ public class ProvisioningTargetParametersPersistenceImpl extends BasePersistence
 
     /**
      * Returns the number of provisioning target parameterses where
-     * provisioningTargetIndex = &#63;.
+     * provisioningTargetIndex = &#63; and companyId = &#63;.
      *
      * @param provisioningTargetIndex the provisioning target index
+     * @param companyId the company ID
      * @return the number of matching provisioning target parameterses
      */
     @Override
-    public int countByProvisioningTargetIndex(long provisioningTargetIndex)
+    public int countByProvisioningTargetIndex(long provisioningTargetIndex, long companyId)
     {
         FinderPath finderPath = _finderPathCountByProvisioningTargetIndex;
-        Object[] finderArgs = new Object[]{provisioningTargetIndex};
+        Object[] finderArgs = new Object[]{provisioningTargetIndex, companyId};
         Long count = (Long) finderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(2);
+            StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_PROVISIONINGTARGETPARAMETERS_WHERE);
             sb.append(_FINDER_COLUMN_PROVISIONINGTARGETINDEX_PROVISIONINGTARGETINDEX_2);
+            sb.append(_FINDER_COLUMN_PROVISIONINGTARGETINDEX_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -582,6 +607,7 @@ public class ProvisioningTargetParametersPersistenceImpl extends BasePersistence
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(provisioningTargetIndex);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 finderCache.putResult(finderPath, finderArgs, count);
             }
@@ -597,7 +623,507 @@ public class ProvisioningTargetParametersPersistenceImpl extends BasePersistence
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_PROVISIONINGTARGETINDEX_PROVISIONINGTARGETINDEX_2 = "provisioningTargetParameters.provisioningTargetIndex = ?";
+    private static final String _FINDER_COLUMN_PROVISIONINGTARGETINDEX_PROVISIONINGTARGETINDEX_2 = "provisioningTargetParameters.provisioningTargetIndex = ? AND ";
+    private static final String _FINDER_COLUMN_PROVISIONINGTARGETINDEX_COMPANYID_2 = "provisioningTargetParameters.companyId = ?";
+    private FinderPath _finderPathWithPaginationFindByCompanyId;
+    private FinderPath _finderPathWithoutPaginationFindByCompanyId;
+    private FinderPath _finderPathCountByCompanyId;
+
+
+    /**
+     * Returns all the provisioning target parameterses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching provisioning target parameterses
+     */
+    @Override
+    public List<ProvisioningTargetParameters> findByCompanyId(long companyId)
+    {
+        return findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+    }
+
+
+    /**
+     * Returns a range of all the provisioning target parameterses where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>ProvisioningTargetParametersModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of provisioning target parameterses
+     * @param end the upper bound of the range of provisioning target parameterses (not
+     *            inclusive)
+     * @return the range of matching provisioning target parameterses
+     */
+    @Override
+    public List<ProvisioningTargetParameters> findByCompanyId(long companyId, int start, int end)
+    {
+        return findByCompanyId(companyId, start, end, null);
+    }
+
+
+    /**
+     * Returns an ordered range of all the provisioning target parameterses where
+     * companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>ProvisioningTargetParametersModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of provisioning target parameterses
+     * @param end the upper bound of the range of provisioning target parameterses (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching provisioning target parameterses
+     */
+    @Override
+    public List<ProvisioningTargetParameters> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<ProvisioningTargetParameters> orderByComparator)
+    {
+        return findByCompanyId(companyId, start, end, orderByComparator, true);
+    }
+
+
+    /**
+     * Returns an ordered range of all the provisioning target parameterses where
+     * companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>ProvisioningTargetParametersModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of provisioning target parameterses
+     * @param end the upper bound of the range of provisioning target parameterses (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching provisioning target parameterses
+     */
+    @Override
+    public List<ProvisioningTargetParameters> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<ProvisioningTargetParameters> orderByComparator, boolean useFinderCache)
+    {
+        FinderPath finderPath = null;
+        Object[] finderArgs = null;
+        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
+        {
+            if (useFinderCache)
+            {
+                finderPath = _finderPathWithoutPaginationFindByCompanyId;
+                finderArgs = new Object[]{companyId};
+            }
+        }
+        else if (useFinderCache)
+        {
+            finderPath = _finderPathWithPaginationFindByCompanyId;
+            finderArgs = new Object[]{companyId, start, end, orderByComparator};
+        }
+        List<ProvisioningTargetParameters> list = null;
+        if (useFinderCache)
+        {
+            list = (List<ProvisioningTargetParameters>) finderCache.getResult(finderPath, finderArgs);
+            if ((list != null) && !list.isEmpty())
+            {
+                for (ProvisioningTargetParameters provisioningTargetParameters : list)
+                {
+                    if (companyId != provisioningTargetParameters.getCompanyId())
+                    {
+                        list = null;
+                        break;
+                    }
+                }
+            }
+        }
+        if (list == null)
+        {
+            StringBundler sb = null;
+            if (orderByComparator != null)
+            {
+                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+            }
+            else
+            {
+                sb = new StringBundler(3);
+            }
+            sb.append(_SQL_SELECT_PROVISIONINGTARGETPARAMETERS_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            if (orderByComparator != null)
+            {
+                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+            }
+            else
+            {
+                sb.append(ProvisioningTargetParametersModelImpl.ORDER_BY_JPQL);
+            }
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                list = (List<ProvisioningTargetParameters>) QueryUtil.list(query, getDialect(), start, end);
+                cacheResult(list);
+                if (useFinderCache)
+                {
+                    finderCache.putResult(finderPath, finderArgs, list);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return list;
+    }
+
+
+    /**
+     * Returns the first provisioning target parameters in the ordered set where companyId
+     * = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching provisioning target parameters
+     * @throws NoSuchProvisioningTargetParametersException if a matching provisioning
+     *             target parameters could not be found
+     */
+    @Override
+    public ProvisioningTargetParameters findByCompanyId_First(long companyId, OrderByComparator<ProvisioningTargetParameters> orderByComparator)
+            throws NoSuchProvisioningTargetParametersException
+    {
+        ProvisioningTargetParameters provisioningTargetParameters = fetchByCompanyId_First(companyId, orderByComparator);
+        if (provisioningTargetParameters != null)
+        {
+            return provisioningTargetParameters;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchProvisioningTargetParametersException(sb.toString());
+    }
+
+
+    /**
+     * Returns the first provisioning target parameters in the ordered set where companyId
+     * = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching provisioning target parameters, or <code>null</code> if
+     *         a matching provisioning target parameters could not be found
+     */
+    @Override
+    public ProvisioningTargetParameters fetchByCompanyId_First(long companyId, OrderByComparator<ProvisioningTargetParameters> orderByComparator)
+    {
+        List<ProvisioningTargetParameters> list = findByCompanyId(companyId, 0, 1, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the last provisioning target parameters in the ordered set where companyId
+     * = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching provisioning target parameters
+     * @throws NoSuchProvisioningTargetParametersException if a matching provisioning
+     *             target parameters could not be found
+     */
+    @Override
+    public ProvisioningTargetParameters findByCompanyId_Last(long companyId, OrderByComparator<ProvisioningTargetParameters> orderByComparator)
+            throws NoSuchProvisioningTargetParametersException
+    {
+        ProvisioningTargetParameters provisioningTargetParameters = fetchByCompanyId_Last(companyId, orderByComparator);
+        if (provisioningTargetParameters != null)
+        {
+            return provisioningTargetParameters;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchProvisioningTargetParametersException(sb.toString());
+    }
+
+
+    /**
+     * Returns the last provisioning target parameters in the ordered set where companyId
+     * = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching provisioning target parameters, or <code>null</code> if a
+     *         matching provisioning target parameters could not be found
+     */
+    @Override
+    public ProvisioningTargetParameters fetchByCompanyId_Last(long companyId, OrderByComparator<ProvisioningTargetParameters> orderByComparator)
+    {
+        int count = countByCompanyId(companyId);
+        if (count == 0)
+        {
+            return null;
+        }
+        List<ProvisioningTargetParameters> list = findByCompanyId(companyId, count - 1, count, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the provisioning target parameterses before and after the current
+     * provisioning target parameters in the ordered set where companyId = &#63;.
+     *
+     * @param targetParameterIndex the primary key of the current provisioning target
+     *            parameters
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next provisioning target parameters
+     * @throws NoSuchProvisioningTargetParametersException if a provisioning target
+     *             parameters with the primary key could not be found
+     */
+    @Override
+    public ProvisioningTargetParameters[] findByCompanyId_PrevAndNext(long targetParameterIndex, long companyId,
+            OrderByComparator<ProvisioningTargetParameters> orderByComparator) throws NoSuchProvisioningTargetParametersException
+    {
+        ProvisioningTargetParameters provisioningTargetParameters = findByPrimaryKey(targetParameterIndex);
+        Session session = null;
+        try
+        {
+            session = openSession();
+            ProvisioningTargetParameters[] array = new ProvisioningTargetParametersImpl[3];
+            array[0] = getByCompanyId_PrevAndNext(session, provisioningTargetParameters, companyId, orderByComparator, true);
+            array[1] = provisioningTargetParameters;
+            array[2] = getByCompanyId_PrevAndNext(session, provisioningTargetParameters, companyId, orderByComparator, false);
+            return array;
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+    }
+
+
+    protected ProvisioningTargetParameters getByCompanyId_PrevAndNext(Session session, ProvisioningTargetParameters provisioningTargetParameters,
+            long companyId, OrderByComparator<ProvisioningTargetParameters> orderByComparator, boolean previous)
+    {
+        StringBundler sb = null;
+        if (orderByComparator != null)
+        {
+            sb = new StringBundler(
+                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+        }
+        else
+        {
+            sb = new StringBundler(3);
+        }
+        sb.append(_SQL_SELECT_PROVISIONINGTARGETPARAMETERS_WHERE);
+        sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+        if (orderByComparator != null)
+        {
+            String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
+            if (orderByConditionFields.length > 0)
+            {
+                sb.append(WHERE_AND);
+            }
+            for (int i = 0; i < orderByConditionFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByConditionFields[i]);
+                if ((i + 1) < orderByConditionFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN);
+                    }
+                }
+            }
+            sb.append(ORDER_BY_CLAUSE);
+            String[] orderByFields = orderByComparator.getOrderByFields();
+            for (int i = 0; i < orderByFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByFields[i]);
+                if ((i + 1) < orderByFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC);
+                    }
+                }
+            }
+        }
+        else
+        {
+            sb.append(ProvisioningTargetParametersModelImpl.ORDER_BY_JPQL);
+        }
+        String sql = sb.toString();
+        Query query = session.createQuery(sql);
+        query.setFirstResult(0);
+        query.setMaxResults(2);
+        QueryPos queryPos = QueryPos.getInstance(query);
+        queryPos.add(companyId);
+        if (orderByComparator != null)
+        {
+            for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(provisioningTargetParameters))
+            {
+                queryPos.add(orderByConditionValue);
+            }
+        }
+        List<ProvisioningTargetParameters> list = query.list();
+        if (list.size() == 2)
+        {
+            return list.get(1);
+        }
+        else
+        {
+            return null;
+        }
+    }
+
+
+    /**
+     * Removes all the provisioning target parameterses where companyId = &#63; from the
+     * database.
+     *
+     * @param companyId the company ID
+     */
+    @Override
+    public void removeByCompanyId(long companyId)
+    {
+        for (ProvisioningTargetParameters provisioningTargetParameters : findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        {
+            remove(provisioningTargetParameters);
+        }
+    }
+
+
+    /**
+     * Returns the number of provisioning target parameterses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching provisioning target parameterses
+     */
+    @Override
+    public int countByCompanyId(long companyId)
+    {
+        FinderPath finderPath = _finderPathCountByCompanyId;
+        Object[] finderArgs = new Object[]{companyId};
+        Long count = (Long) finderCache.getResult(finderPath, finderArgs);
+        if (count == null)
+        {
+            StringBundler sb = new StringBundler(2);
+            sb.append(_SQL_COUNT_PROVISIONINGTARGETPARAMETERS_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                count = (Long) query.uniqueResult();
+                finderCache.putResult(finderPath, finderArgs, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+    private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "provisioningTargetParameters.companyId = ?";
 
 
     public ProvisioningTargetParametersPersistenceImpl()
@@ -708,6 +1234,7 @@ public class ProvisioningTargetParametersPersistenceImpl extends BasePersistence
         ProvisioningTargetParameters provisioningTargetParameters = new ProvisioningTargetParametersImpl();
         provisioningTargetParameters.setNew(true);
         provisioningTargetParameters.setPrimaryKey(targetParameterIndex);
+        provisioningTargetParameters.setCompanyId(CompanyThreadLocal.getCompanyId());
         return provisioningTargetParameters;
     }
 
@@ -1158,14 +1685,22 @@ public class ProvisioningTargetParametersPersistenceImpl extends BasePersistence
         _finderPathWithoutPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0], new String[0],
                 true);
         _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
-        _finderPathWithPaginationFindByProvisioningTargetIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION,
-                "findByProvisioningTargetIndex",
-                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"provisioningTargetIndex"}, true);
+        _finderPathWithPaginationFindByProvisioningTargetIndex = new FinderPath(
+                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByProvisioningTargetIndex", new String[]{Long.class.getName(), Long.class.getName(),
+                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"provisioningTargetIndex", "companyId"}, true);
         _finderPathWithoutPaginationFindByProvisioningTargetIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
-                "findByProvisioningTargetIndex", new String[]{Long.class.getName()}, new String[]{"provisioningTargetIndex"}, true);
+                "findByProvisioningTargetIndex", new String[]{Long.class.getName(), Long.class.getName()},
+                new String[]{"provisioningTargetIndex", "companyId"}, true);
         _finderPathCountByProvisioningTargetIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByProvisioningTargetIndex",
-                new String[]{Long.class.getName()}, new String[]{"provisioningTargetIndex"}, false);
+                new String[]{Long.class.getName(), Long.class.getName()}, new String[]{"provisioningTargetIndex", "companyId"}, false);
+        _finderPathWithPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"companyId"}, true);
+        _finderPathWithoutPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, true);
+        _finderPathCountByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, false);
     }
 
 

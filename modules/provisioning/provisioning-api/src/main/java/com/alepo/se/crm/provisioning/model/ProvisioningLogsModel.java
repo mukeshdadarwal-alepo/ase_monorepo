@@ -13,6 +13,7 @@ package com.alepo.se.crm.provisioning.model;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import java.util.Date;
 
@@ -37,7 +38,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface ProvisioningLogsModel extends BaseModel<ProvisioningLogs>
+public interface ProvisioningLogsModel extends BaseModel<ProvisioningLogs>, ShardedModel
 {
 
     /*
@@ -61,6 +62,24 @@ public interface ProvisioningLogsModel extends BaseModel<ProvisioningLogs>
      * @param primaryKey the primary key of this provisioning logs
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this provisioning logs.
+     *
+     * @return the company ID of this provisioning logs
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this provisioning logs.
+     *
+     * @param companyId the company ID of this provisioning logs
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

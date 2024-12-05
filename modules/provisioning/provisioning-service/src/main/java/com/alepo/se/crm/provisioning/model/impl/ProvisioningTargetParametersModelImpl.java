@@ -72,17 +72,18 @@ public class ProvisioningTargetParametersModelImpl extends BaseModelImpl<Provisi
      * <code>ProvisioningTargetParameters</code> interface instead.
      */
     public static final String TABLE_NAME = "ProvisioningTargetParameters";
-    public static final Object[][] TABLE_COLUMNS = {{"targetParameterIndex", Types.BIGINT}, {"targetParameterName", Types.VARCHAR},
-            {"provisioningTargetIndex", Types.BIGINT}, {"description", Types.VARCHAR}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"targetParameterIndex", Types.BIGINT},
+            {"targetParameterName", Types.VARCHAR}, {"provisioningTargetIndex", Types.BIGINT}, {"description", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("targetParameterIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("targetParameterName", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("provisioningTargetIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("description", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table ProvisioningTargetParameters (targetParameterIndex LONG not null primary key,targetParameterName VARCHAR(75) null,provisioningTargetIndex LONG,description VARCHAR(75) null)";
+    public static final String TABLE_SQL_CREATE = "create table ProvisioningTargetParameters (companyId LONG,targetParameterIndex LONG not null primary key,targetParameterName VARCHAR(75) null,provisioningTargetIndex LONG,description VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table ProvisioningTargetParameters";
     public static final String ORDER_BY_JPQL = " ORDER BY provisioningTargetParameters.targetParameterIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY ProvisioningTargetParameters.targetParameterIndex ASC";
@@ -93,12 +94,17 @@ public class ProvisioningTargetParametersModelImpl extends BaseModelImpl<Provisi
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long PROVISIONINGTARGETINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long TARGETPARAMETERINDEX_COLUMN_BITMASK = 2L;
+    public static final long PROVISIONINGTARGETINDEX_COLUMN_BITMASK = 2L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long TARGETPARAMETERINDEX_COLUMN_BITMASK = 4L;
 
 
     /**
@@ -134,6 +140,7 @@ public class ProvisioningTargetParametersModelImpl extends BaseModelImpl<Provisi
             return null;
         }
         ProvisioningTargetParameters model = new ProvisioningTargetParametersImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setTargetParameterIndex(soapModel.getTargetParameterIndex());
         model.setTargetParameterName(soapModel.getTargetParameterName());
         model.setProvisioningTargetIndex(soapModel.getProvisioningTargetIndex());
@@ -286,6 +293,8 @@ public class ProvisioningTargetParametersModelImpl extends BaseModelImpl<Provisi
     {
         Map<String, Function<ProvisioningTargetParameters, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<ProvisioningTargetParameters, Object>>();
         Map<String, BiConsumer<ProvisioningTargetParameters, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<ProvisioningTargetParameters, ?>>();
+        attributeGetterFunctions.put("companyId", ProvisioningTargetParameters::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<ProvisioningTargetParameters, Long>) ProvisioningTargetParameters::setCompanyId);
         attributeGetterFunctions.put("targetParameterIndex", ProvisioningTargetParameters::getTargetParameterIndex);
         attributeSetterBiConsumers.put("targetParameterIndex",
                 (BiConsumer<ProvisioningTargetParameters, Long>) ProvisioningTargetParameters::setTargetParameterIndex);
@@ -300,6 +309,36 @@ public class ProvisioningTargetParametersModelImpl extends BaseModelImpl<Provisi
                 (BiConsumer<ProvisioningTargetParameters, String>) ProvisioningTargetParameters::setParameterDescription);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -428,7 +467,7 @@ public class ProvisioningTargetParametersModelImpl extends BaseModelImpl<Provisi
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, ProvisioningTargetParameters.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), ProvisioningTargetParameters.class.getName(), getPrimaryKey());
     }
 
 
@@ -456,6 +495,7 @@ public class ProvisioningTargetParametersModelImpl extends BaseModelImpl<Provisi
     public Object clone()
     {
         ProvisioningTargetParametersImpl provisioningTargetParametersImpl = new ProvisioningTargetParametersImpl();
+        provisioningTargetParametersImpl.setCompanyId(getCompanyId());
         provisioningTargetParametersImpl.setTargetParameterIndex(getTargetParameterIndex());
         provisioningTargetParametersImpl.setTargetParameterName(getTargetParameterName());
         provisioningTargetParametersImpl.setProvisioningTargetIndex(getProvisioningTargetIndex());
@@ -549,6 +589,7 @@ public class ProvisioningTargetParametersModelImpl extends BaseModelImpl<Provisi
     public CacheModel<ProvisioningTargetParameters> toCacheModel()
     {
         ProvisioningTargetParametersCacheModel provisioningTargetParametersCacheModel = new ProvisioningTargetParametersCacheModel();
+        provisioningTargetParametersCacheModel.companyId = getCompanyId();
         provisioningTargetParametersCacheModel.targetParameterIndex = getTargetParameterIndex();
         provisioningTargetParametersCacheModel.targetParameterName = getTargetParameterName();
         String targetParameterName = provisioningTargetParametersCacheModel.targetParameterName;
@@ -619,6 +660,7 @@ public class ProvisioningTargetParametersModelImpl extends BaseModelImpl<Provisi
         private static final Function<InvocationHandler, ProvisioningTargetParameters> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _targetParameterIndex;
     private String _targetParameterName;
     private long _provisioningTargetIndex;
@@ -654,6 +696,7 @@ public class ProvisioningTargetParametersModelImpl extends BaseModelImpl<Provisi
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("targetParameterIndex", _targetParameterIndex);
         _columnOriginalValues.put("targetParameterName", _targetParameterName);
         _columnOriginalValues.put("provisioningTargetIndex", _provisioningTargetIndex);
@@ -679,10 +722,11 @@ public class ProvisioningTargetParametersModelImpl extends BaseModelImpl<Provisi
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("targetParameterIndex", 1L);
-        columnBitmasks.put("targetParameterName", 2L);
-        columnBitmasks.put("provisioningTargetIndex", 4L);
-        columnBitmasks.put("description", 8L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("targetParameterIndex", 2L);
+        columnBitmasks.put("targetParameterName", 4L);
+        columnBitmasks.put("provisioningTargetIndex", 8L);
+        columnBitmasks.put("description", 16L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

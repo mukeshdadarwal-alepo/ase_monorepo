@@ -30,6 +30,7 @@ public class ProvisioningLogsTable extends BaseTable<ProvisioningLogsTable>
 {
 
     public static final ProvisioningLogsTable INSTANCE = new ProvisioningLogsTable();
+    public final Column<ProvisioningLogsTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<ProvisioningLogsTable, Long> provisioningLogIndex = createColumn("provisioningLogIndex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<ProvisioningLogsTable, String> provisioningLogIdentifier = createColumn("provisioningLogIdentifier", String.class,

@@ -30,6 +30,7 @@ public class ExternalTransactionLogTable extends BaseTable<ExternalTransactionLo
 {
 
     public static final ExternalTransactionLogTable INSTANCE = new ExternalTransactionLogTable();
+    public final Column<ExternalTransactionLogTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<ExternalTransactionLogTable, Integer> transactionLogIndex = createColumn("TransactionLogIndex", Integer.class, Types.INTEGER,
             Column.FLAG_PRIMARY);
     public final Column<ExternalTransactionLogTable, Date> transactionTime = createColumn("TransactionTime", Date.class, Types.TIMESTAMP,

@@ -12,7 +12,6 @@
 package com.alepo.se.crm.provisioning.service;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
-import com.alepo.se.crm.provisioning.exception.*;
 import com.alepo.se.crm.provisioning.model.ProvisioningTargetParameters;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
@@ -50,7 +49,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
 public interface ProvisioningTargetParametersLocalService extends BaseLocalService, PersistedModelLocalService
 {
 
@@ -243,10 +242,33 @@ public interface ProvisioningTargetParametersLocalService extends BaseLocalServi
     public ProvisioningTargetParameters fetchProvisioningTargetParameters(long targetParameterIndex);
 
 
+    /**
+     * Finds a specific ProvisioningTargetParameters entry based on a provisioning target
+     * index and service parameter index. This method is useful when you need to retrieve
+     * the parameter settings for a particular combination of provisioning target and
+     * service parameter.
+     *
+     * @param provisioningTargetIndex The index of the provisioning target.
+     * @param serviceParameterIndex The index of the service parameter.
+     * @return The corresponding ProvisioningTargetParameters object, or null if no
+     *         matching parameters are found. @AIGeneratedComment.
+     */
     public ProvisioningTargetParameters findByProvisioningTargetAndServiceParameter(long provisioningTargetIndex, long serviceParameterIndex)
             throws PortalException, SystemException;
 
 
+    /**
+     * Retrieves a list of ProvisioningTargetParameters based on a provisioning target
+     * index. This method is used to gather all parameters related to a specific
+     * provisioning target, which is essential for service configuration.
+     *
+     * @param provisioningTargetIndex The index of the provisioning target for which to
+     *            retrieve parameters.
+     * @return A list of ProvisioningTargetParameters related to the given index, which
+     *         may be empty if no parameters are found.
+     * @throws SystemException If there is a system-level error during the retrieval
+     *             process. @AIGeneratedComment.
+     */
     public List<ProvisioningTargetParameters> findByProvisioningTargetIndex(long provisioningTargetIndex) throws SystemException;
 
 
@@ -255,12 +277,14 @@ public interface ProvisioningTargetParametersLocalService extends BaseLocalServi
 
 
     /**
-     * Returns the target parameters based on the provisioning target index.
+     * Fetches a list of all ProvisioningTargetParameters associated with a given
+     * provisioning target index. This method is useful for retrieving all parameter
+     * configurations for a specific provisioning target.
      *
-     * @param provisioningTargetIndex the provisioning target index
-     * @return the all parameters by provisioning target
-     * @throws SystemException the system exception
-     * @throws AlepoRollBackException the alepo roll back exception
+     * @param provisioningTargetIndex The index of the provisioning target to retrieve
+     *            parameters for.
+     * @return A list of ProvisioningTargetParameters, which may be empty if no parameters
+     *         are associated with the given index. @AIGeneratedComment.
      */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public List<ProvisioningTargetParameters> getAllParametersByProvisioningTarget(Long provisioningTargetIndex)
@@ -271,6 +295,13 @@ public interface ProvisioningTargetParametersLocalService extends BaseLocalServi
     public IndexableActionableDynamicQuery getIndexableActionableDynamicQuery();
 
 
+    /**
+     * Retrieves the maximum index value among all target parameters. This method is
+     * typically used to generate a new unique index when adding a new target parameter.
+     *
+     * @return The highest index number found among target parameters or null if no
+     *         parameters are defined. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public Long getMaxTargetParameterIndex();
 
@@ -283,6 +314,16 @@ public interface ProvisioningTargetParametersLocalService extends BaseLocalServi
     public String getOSGiServiceIdentifier();
 
 
+    /**
+     * Retrieves the parameter mapping as a JSONObject for a specific provisioning target
+     * and service parameter. This method is used to obtain the configuration details
+     * necessary to map service options to provisioning targets.
+     *
+     * @param provisioningTargetName The name of the provisioning target.
+     * @param serviceOptionIndex The index of the service option.
+     * @return A JSONObject containing the mapping information, or null if no mapping
+     *         exists. @AIGeneratedComment.
+     */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public JSONObject getParameterMappingByProvisioningTargetAndServiceParameter(String provisioningTargetName, long serviceOptionIndex);
 

@@ -32,6 +32,7 @@ public class ProvisioningTargetsSoap implements Serializable
     public static ProvisioningTargetsSoap toSoapModel(ProvisioningTargets model)
     {
         ProvisioningTargetsSoap soapModel = new ProvisioningTargetsSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setProvisioningTargetIndex(model.getProvisioningTargetIndex());
         soapModel.setProvisioningTargetName(model.getProvisioningTargetName());
         soapModel.setProvisioningTargetLabel(model.getProvisioningTargetLabel());
@@ -104,6 +105,18 @@ public class ProvisioningTargetsSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setProvisioningTargetIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -280,6 +293,7 @@ public class ProvisioningTargetsSoap implements Serializable
         _dateFormat = dateFormat;
     }
 
+    private long _companyId;
     private long _provisioningTargetIndex;
     private String _provisioningTargetName;
     private String _provisioningTargetLabel;

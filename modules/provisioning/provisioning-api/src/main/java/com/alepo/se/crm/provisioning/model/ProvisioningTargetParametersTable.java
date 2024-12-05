@@ -28,6 +28,7 @@ public class ProvisioningTargetParametersTable extends BaseTable<ProvisioningTar
 {
 
     public static final ProvisioningTargetParametersTable INSTANCE = new ProvisioningTargetParametersTable();
+    public final Column<ProvisioningTargetParametersTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<ProvisioningTargetParametersTable, Long> targetParameterIndex = createColumn("targetParameterIndex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<ProvisioningTargetParametersTable, String> targetParameterName = createColumn("targetParameterName", String.class,

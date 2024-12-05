@@ -72,14 +72,15 @@ public class ProvisioningTargetsModelImpl extends BaseModelImpl<ProvisioningTarg
      * interface instead.
      */
     public static final String TABLE_NAME = "ProvisioningTargets";
-    public static final Object[][] TABLE_COLUMNS = {{"provisioningTargetIndex", Types.BIGINT}, {"provisioningTargetName", Types.VARCHAR},
-            {"provisioningTargetLabel", Types.VARCHAR}, {"description", Types.VARCHAR}, {"executionOrder", Types.INTEGER},
-            {"webServiceEndPoint", Types.VARCHAR}, {"webServiceEndPointUser", Types.VARCHAR}, {"webServiceEndPointPassword", Types.VARCHAR},
-            {"passwordEncryptionMethod", Types.INTEGER}, {"BasicAuth", Types.BOOLEAN}, {"async", Types.BOOLEAN}, {"active", Types.BOOLEAN},
-            {"dateFormat", Types.VARCHAR}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"provisioningTargetIndex", Types.BIGINT},
+            {"provisioningTargetName", Types.VARCHAR}, {"provisioningTargetLabel", Types.VARCHAR}, {"description", Types.VARCHAR},
+            {"executionOrder", Types.INTEGER}, {"webServiceEndPoint", Types.VARCHAR}, {"webServiceEndPointUser", Types.VARCHAR},
+            {"webServiceEndPointPassword", Types.VARCHAR}, {"passwordEncryptionMethod", Types.INTEGER}, {"BasicAuth", Types.BOOLEAN},
+            {"async", Types.BOOLEAN}, {"active", Types.BOOLEAN}, {"dateFormat", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("provisioningTargetIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("provisioningTargetName", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("provisioningTargetLabel", Types.VARCHAR);
@@ -94,7 +95,7 @@ public class ProvisioningTargetsModelImpl extends BaseModelImpl<ProvisioningTarg
         TABLE_COLUMNS_MAP.put("active", Types.BOOLEAN);
         TABLE_COLUMNS_MAP.put("dateFormat", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table ProvisioningTargets (provisioningTargetIndex LONG not null primary key,provisioningTargetName VARCHAR(75) null,provisioningTargetLabel VARCHAR(75) null,description VARCHAR(75) null,executionOrder INTEGER,webServiceEndPoint VARCHAR(75) null,webServiceEndPointUser VARCHAR(75) null,webServiceEndPointPassword VARCHAR(75) null,passwordEncryptionMethod INTEGER,BasicAuth BOOLEAN,async BOOLEAN,active BOOLEAN,dateFormat VARCHAR(75) null)";
+    public static final String TABLE_SQL_CREATE = "create table ProvisioningTargets (companyId LONG,provisioningTargetIndex LONG not null primary key,provisioningTargetName VARCHAR(75) null,provisioningTargetLabel VARCHAR(75) null,description VARCHAR(75) null,executionOrder INTEGER,webServiceEndPoint VARCHAR(75) null,webServiceEndPointUser VARCHAR(75) null,webServiceEndPointPassword VARCHAR(75) null,passwordEncryptionMethod INTEGER,BasicAuth BOOLEAN,async BOOLEAN,active BOOLEAN,dateFormat VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table ProvisioningTargets";
     public static final String ORDER_BY_JPQL = " ORDER BY provisioningTargets.executionOrder ASC";
     public static final String ORDER_BY_SQL = " ORDER BY ProvisioningTargets.executionOrder ASC";
@@ -115,12 +116,17 @@ public class ProvisioningTargetsModelImpl extends BaseModelImpl<ProvisioningTarg
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long PROVISIONINGTARGETNAME_COLUMN_BITMASK = 4L;
+    public static final long COMPANYID_COLUMN_BITMASK = 4L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long EXECUTIONORDER_COLUMN_BITMASK = 8L;
+    public static final long PROVISIONINGTARGETNAME_COLUMN_BITMASK = 8L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long EXECUTIONORDER_COLUMN_BITMASK = 16L;
 
 
     /**
@@ -156,6 +162,7 @@ public class ProvisioningTargetsModelImpl extends BaseModelImpl<ProvisioningTarg
             return null;
         }
         ProvisioningTargets model = new ProvisioningTargetsImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setProvisioningTargetIndex(soapModel.getProvisioningTargetIndex());
         model.setProvisioningTargetName(soapModel.getProvisioningTargetName());
         model.setProvisioningTargetLabel(soapModel.getProvisioningTargetLabel());
@@ -315,6 +322,8 @@ public class ProvisioningTargetsModelImpl extends BaseModelImpl<ProvisioningTarg
     {
         Map<String, Function<ProvisioningTargets, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<ProvisioningTargets, Object>>();
         Map<String, BiConsumer<ProvisioningTargets, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<ProvisioningTargets, ?>>();
+        attributeGetterFunctions.put("companyId", ProvisioningTargets::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<ProvisioningTargets, Long>) ProvisioningTargets::setCompanyId);
         attributeGetterFunctions.put("provisioningTargetIndex", ProvisioningTargets::getProvisioningTargetIndex);
         attributeSetterBiConsumers.put("provisioningTargetIndex",
                 (BiConsumer<ProvisioningTargets, Long>) ProvisioningTargets::setProvisioningTargetIndex);
@@ -349,6 +358,36 @@ public class ProvisioningTargetsModelImpl extends BaseModelImpl<ProvisioningTarg
         attributeSetterBiConsumers.put("dateFormat", (BiConsumer<ProvisioningTargets, String>) ProvisioningTargets::setDateFormat);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -729,7 +768,7 @@ public class ProvisioningTargetsModelImpl extends BaseModelImpl<ProvisioningTarg
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, ProvisioningTargets.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), ProvisioningTargets.class.getName(), getPrimaryKey());
     }
 
 
@@ -757,6 +796,7 @@ public class ProvisioningTargetsModelImpl extends BaseModelImpl<ProvisioningTarg
     public Object clone()
     {
         ProvisioningTargetsImpl provisioningTargetsImpl = new ProvisioningTargetsImpl();
+        provisioningTargetsImpl.setCompanyId(getCompanyId());
         provisioningTargetsImpl.setProvisioningTargetIndex(getProvisioningTargetIndex());
         provisioningTargetsImpl.setProvisioningTargetName(getProvisioningTargetName());
         provisioningTargetsImpl.setProvisioningTargetLabel(getProvisioningTargetLabel());
@@ -864,6 +904,7 @@ public class ProvisioningTargetsModelImpl extends BaseModelImpl<ProvisioningTarg
     public CacheModel<ProvisioningTargets> toCacheModel()
     {
         ProvisioningTargetsCacheModel provisioningTargetsCacheModel = new ProvisioningTargetsCacheModel();
+        provisioningTargetsCacheModel.companyId = getCompanyId();
         provisioningTargetsCacheModel.provisioningTargetIndex = getProvisioningTargetIndex();
         provisioningTargetsCacheModel.provisioningTargetName = getProvisioningTargetName();
         String provisioningTargetName = provisioningTargetsCacheModel.provisioningTargetName;
@@ -968,6 +1009,7 @@ public class ProvisioningTargetsModelImpl extends BaseModelImpl<ProvisioningTarg
         private static final Function<InvocationHandler, ProvisioningTargets> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _provisioningTargetIndex;
     private String _provisioningTargetName;
     private String _provisioningTargetLabel;
@@ -1012,6 +1054,7 @@ public class ProvisioningTargetsModelImpl extends BaseModelImpl<ProvisioningTarg
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("provisioningTargetIndex", _provisioningTargetIndex);
         _columnOriginalValues.put("provisioningTargetName", _provisioningTargetName);
         _columnOriginalValues.put("provisioningTargetLabel", _provisioningTargetLabel);
@@ -1048,19 +1091,20 @@ public class ProvisioningTargetsModelImpl extends BaseModelImpl<ProvisioningTarg
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("provisioningTargetIndex", 1L);
-        columnBitmasks.put("provisioningTargetName", 2L);
-        columnBitmasks.put("provisioningTargetLabel", 4L);
-        columnBitmasks.put("description", 8L);
-        columnBitmasks.put("executionOrder", 16L);
-        columnBitmasks.put("webServiceEndPoint", 32L);
-        columnBitmasks.put("webServiceEndPointUser", 64L);
-        columnBitmasks.put("webServiceEndPointPassword", 128L);
-        columnBitmasks.put("passwordEncryptionMethod", 256L);
-        columnBitmasks.put("BasicAuth", 512L);
-        columnBitmasks.put("async", 1024L);
-        columnBitmasks.put("active", 2048L);
-        columnBitmasks.put("dateFormat", 4096L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("provisioningTargetIndex", 2L);
+        columnBitmasks.put("provisioningTargetName", 4L);
+        columnBitmasks.put("provisioningTargetLabel", 8L);
+        columnBitmasks.put("description", 16L);
+        columnBitmasks.put("executionOrder", 32L);
+        columnBitmasks.put("webServiceEndPoint", 64L);
+        columnBitmasks.put("webServiceEndPointUser", 128L);
+        columnBitmasks.put("webServiceEndPointPassword", 256L);
+        columnBitmasks.put("passwordEncryptionMethod", 512L);
+        columnBitmasks.put("BasicAuth", 1024L);
+        columnBitmasks.put("async", 2048L);
+        columnBitmasks.put("active", 4096L);
+        columnBitmasks.put("dateFormat", 8192L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

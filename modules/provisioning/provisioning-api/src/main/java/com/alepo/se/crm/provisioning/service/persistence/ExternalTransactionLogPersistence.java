@@ -43,6 +43,188 @@ public interface ExternalTransactionLogPersistence extends BasePersistence<Exter
      * interface.
      */
     /**
+     * Returns all the external transaction logs where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching external transaction logs
+     */
+    public java.util.List<ExternalTransactionLog> findByCompanyId(long companyId);
+
+
+    /**
+     * Returns a range of all the external transaction logs where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>ExternalTransactionLogModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of external transaction logs
+     * @param end the upper bound of the range of external transaction logs (not
+     *            inclusive)
+     * @return the range of matching external transaction logs
+     */
+    public java.util.List<ExternalTransactionLog> findByCompanyId(long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the external transaction logs where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>ExternalTransactionLogModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of external transaction logs
+     * @param end the upper bound of the range of external transaction logs (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching external transaction logs
+     */
+    public java.util.List<ExternalTransactionLog> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<ExternalTransactionLog> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the external transaction logs where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>ExternalTransactionLogModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of external transaction logs
+     * @param end the upper bound of the range of external transaction logs (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching external transaction logs
+     */
+    public java.util.List<ExternalTransactionLog> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<ExternalTransactionLog> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first external transaction log in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching external transaction log
+     * @throws NoSuchExternalTransactionLogException if a matching external transaction
+     *             log could not be found
+     */
+    public ExternalTransactionLog findByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<ExternalTransactionLog> orderByComparator) throws NoSuchExternalTransactionLogException;
+
+
+    /**
+     * Returns the first external transaction log in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching external transaction log, or <code>null</code> if a
+     *         matching external transaction log could not be found
+     */
+    public ExternalTransactionLog fetchByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<ExternalTransactionLog> orderByComparator);
+
+
+    /**
+     * Returns the last external transaction log in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching external transaction log
+     * @throws NoSuchExternalTransactionLogException if a matching external transaction
+     *             log could not be found
+     */
+    public ExternalTransactionLog findByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<ExternalTransactionLog> orderByComparator) throws NoSuchExternalTransactionLogException;
+
+
+    /**
+     * Returns the last external transaction log in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching external transaction log, or <code>null</code> if a
+     *         matching external transaction log could not be found
+     */
+    public ExternalTransactionLog fetchByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<ExternalTransactionLog> orderByComparator);
+
+
+    /**
+     * Returns the external transaction logs before and after the current external
+     * transaction log in the ordered set where companyId = &#63;.
+     *
+     * @param transactionLogIndex the primary key of the current external transaction log
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next external transaction log
+     * @throws NoSuchExternalTransactionLogException if a external transaction log with
+     *             the primary key could not be found
+     */
+    public ExternalTransactionLog[] findByCompanyId_PrevAndNext(int transactionLogIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<ExternalTransactionLog> orderByComparator) throws NoSuchExternalTransactionLogException;
+
+
+    /**
+     * Removes all the external transaction logs where companyId = &#63; from the
+     * database.
+     *
+     * @param companyId the company ID
+     */
+    public void removeByCompanyId(long companyId);
+
+
+    /**
+     * Returns the number of external transaction logs where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching external transaction logs
+     */
+    public int countByCompanyId(long companyId);
+
+
+    /**
      * Caches the external transaction log in the entity cache if it is enabled.
      *
      * @param externalTransactionLog the external transaction log

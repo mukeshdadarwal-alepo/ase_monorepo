@@ -22,6 +22,7 @@ import com.liferay.portal.kernel.json.JSON;
 import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -69,16 +70,17 @@ public class CorrelationIdsModelImpl extends BaseModelImpl<CorrelationIds> imple
      * instead.
      */
     public static final String TABLE_NAME = "correlationids";
-    public static final Object[][] TABLE_COLUMNS = {{"servicetransactionindex", Types.BIGINT}, {"externalsystemname", Types.VARCHAR},
-            {"externalsystemid", Types.VARCHAR}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"servicetransactionindex", Types.BIGINT},
+            {"externalsystemname", Types.VARCHAR}, {"externalsystemid", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("servicetransactionindex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("externalsystemname", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("externalsystemid", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table correlationids (servicetransactionindex LONG not null,externalsystemname VARCHAR(75) not null,externalsystemid VARCHAR(75) null,primary key (servicetransactionindex, externalsystemname))";
+    public static final String TABLE_SQL_CREATE = "create table correlationids (companyId LONG,servicetransactionindex LONG not null,externalsystemname VARCHAR(75) not null,externalsystemid VARCHAR(75) null,primary key (servicetransactionindex, externalsystemname))";
     public static final String TABLE_SQL_DROP = "drop table correlationids";
     public static final String ORDER_BY_JPQL = " ORDER BY correlationIds.id.serviceTransactionIndex ASC, correlationIds.id.externalSystemName ASC";
     public static final String ORDER_BY_SQL = " ORDER BY correlationids.servicetransactionindex ASC, correlationids.externalsystemname ASC";
@@ -89,12 +91,17 @@ public class CorrelationIdsModelImpl extends BaseModelImpl<CorrelationIds> imple
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long SERVICETRANSACTIONINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long EXTERNALSYSTEMNAME_COLUMN_BITMASK = 2L;
+    public static final long SERVICETRANSACTIONINDEX_COLUMN_BITMASK = 2L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long EXTERNALSYSTEMNAME_COLUMN_BITMASK = 4L;
 
 
     /**
@@ -130,6 +137,7 @@ public class CorrelationIdsModelImpl extends BaseModelImpl<CorrelationIds> imple
             return null;
         }
         CorrelationIds model = new CorrelationIdsImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setServiceTransactionIndex(soapModel.getServiceTransactionIndex());
         model.setExternalSystemName(soapModel.getExternalSystemName());
         model.setExternalSystemId(soapModel.getExternalSystemId());
@@ -280,6 +288,8 @@ public class CorrelationIdsModelImpl extends BaseModelImpl<CorrelationIds> imple
     {
         Map<String, Function<CorrelationIds, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<CorrelationIds, Object>>();
         Map<String, BiConsumer<CorrelationIds, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<CorrelationIds, ?>>();
+        attributeGetterFunctions.put("companyId", CorrelationIds::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<CorrelationIds, Long>) CorrelationIds::setCompanyId);
         attributeGetterFunctions.put("serviceTransactionIndex", CorrelationIds::getServiceTransactionIndex);
         attributeSetterBiConsumers.put("serviceTransactionIndex", (BiConsumer<CorrelationIds, Long>) CorrelationIds::setServiceTransactionIndex);
         attributeGetterFunctions.put("externalSystemName", CorrelationIds::getExternalSystemName);
@@ -288,6 +298,36 @@ public class CorrelationIdsModelImpl extends BaseModelImpl<CorrelationIds> imple
         attributeSetterBiConsumers.put("externalSystemId", (BiConsumer<CorrelationIds, String>) CorrelationIds::setExternalSystemId);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -399,6 +439,7 @@ public class CorrelationIdsModelImpl extends BaseModelImpl<CorrelationIds> imple
     public Object clone()
     {
         CorrelationIdsImpl correlationIdsImpl = new CorrelationIdsImpl();
+        correlationIdsImpl.setCompanyId(getCompanyId());
         correlationIdsImpl.setServiceTransactionIndex(getServiceTransactionIndex());
         correlationIdsImpl.setExternalSystemName(getExternalSystemName());
         correlationIdsImpl.setExternalSystemId(getExternalSystemId());
@@ -481,6 +522,7 @@ public class CorrelationIdsModelImpl extends BaseModelImpl<CorrelationIds> imple
     {
         CorrelationIdsCacheModel correlationIdsCacheModel = new CorrelationIdsCacheModel();
         correlationIdsCacheModel.correlationIdsPK = getPrimaryKey();
+        correlationIdsCacheModel.companyId = getCompanyId();
         correlationIdsCacheModel.serviceTransactionIndex = getServiceTransactionIndex();
         correlationIdsCacheModel.externalSystemName = getExternalSystemName();
         String externalSystemName = correlationIdsCacheModel.externalSystemName;
@@ -550,6 +592,7 @@ public class CorrelationIdsModelImpl extends BaseModelImpl<CorrelationIds> imple
         private static final Function<InvocationHandler, CorrelationIds> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _serviceTransactionIndex;
     private String _externalSystemName;
     private String _externalSystemId;
@@ -584,6 +627,7 @@ public class CorrelationIdsModelImpl extends BaseModelImpl<CorrelationIds> imple
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("servicetransactionindex", _serviceTransactionIndex);
         _columnOriginalValues.put("externalsystemname", _externalSystemName);
         _columnOriginalValues.put("externalsystemid", _externalSystemId);
@@ -610,9 +654,10 @@ public class CorrelationIdsModelImpl extends BaseModelImpl<CorrelationIds> imple
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("servicetransactionindex", 1L);
-        columnBitmasks.put("externalsystemname", 2L);
-        columnBitmasks.put("externalsystemid", 4L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("servicetransactionindex", 2L);
+        columnBitmasks.put("externalsystemname", 4L);
+        columnBitmasks.put("externalsystemid", 8L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;
