@@ -22,6 +22,7 @@
 	<!-- LoginHistory -->
 	<entity name="ActionLog" table="actionlog" local-service="true"
 		cache-enabled="false" remote-service="false">
+		<column name="companyId" type="long"/>
 		<column name="actionLogIndex" type="long" primary="true"
 			db-name="ActionLogIndex" />
 		<column name="actionTime" type="Date" db-name="ActionTime" />
@@ -44,6 +45,7 @@
 	<!-- OperationsEvent -->
 	<entity name="OperationsEvent" table="operationsevent"
 		local-service="true" cache-enabled="true" remote-service="false">
+		<column name="companyId" type="long"/>
 		<column name="operationsEventIndex" type="long" primary="true"
 			db-name="OperationsEventIndex" />
 		<column name="commandName" type="String" db-name="CommandName" />
@@ -71,6 +73,7 @@
 	<!-- OperationLimits -->
 	<entity name="OperationLimits" table="operationlimits"
 		local-service="true" cache-enabled="true" remote-service="false">
+		<column name="companyId" type="long"/>
 		<column name="operationLimitIndex" type="long" primary="true"
 			db-name="OperationLimitIndex" />
 		<column name="operationsEventIndex" type="long"
@@ -90,6 +93,7 @@
 	<!-- OperationsHistory -->
 	<entity name="OperationsHistory" table="operationshistory"
 		local-service="true" cache-enabled="false" remote-service="false">
+		<column name="companyId" type="long"/>
 		<column name="eventLogIndex" type="long" primary="true"
 			db-name="EventLogIndex" />
 		<column name="userIndex" type="long" db-name="UserIndex" />
@@ -121,6 +125,7 @@
 	<entity name="OperationsErrorHistory"
 		table="operationsErrorhistory" local-service="true"
 		cache-enabled="false" remote-service="false">
+		<column name="companyId" type="long"/>
 		<column name="eventLogIndex" type="long" primary="true"
 			db-name="EventLogIndex" />
 		<column name="userId" type="String" db-name="userId" />
@@ -148,6 +153,7 @@
 	<!-- SystemConfigurations -->
 	<entity name="SystemConfigurations" table="systemconfigurations"
 		local-service="true" cache-enabled="true" remote-service="false">
+		<column name="companyId" type="long"/>
 		<column name="subSystemIndex" type="long" primary="true"
 			db-name="SubSystemIndex"></column>
 		<column name="configGroup" type="String" primary="true"
@@ -185,6 +191,7 @@
 	<!-- SqlQuery -->
 	<entity name="SqlQuery" table="sqlquery" local-service="true"
 		cache-enabled="true">
+		<column name="companyId" type="long"/>
 		<column name="sqlid" type="long" primary="true" />
 		<column name="queryid" type="String" />
 		<column name="sqlquery" type="String" />
@@ -205,6 +212,7 @@
 	<!-- PipelineOperations -->
 	<entity name="PipelineOperations" table="pipelineoperations"
 		local-service="true" cache-enabled="true">
+		<column name="companyId" type="long"/>
 		<column name="operationIndex" type="long" primary="true" />
 		<column name="operationName" type="String" />
 		<column name="operationDescription" type="String" />
@@ -221,6 +229,7 @@
 	<!-- PipelineProcessors -->
 	<entity name="PipelineProcessors" table="pipelineprocessors"
 		local-service="true" cache-enabled="true">
+		<column name="companyId" type="long"/>
 		<column name="processorIndex" type="long" primary="true" />
 		<column name="operationIndex" type="long" />
 		<column name="processorType" type="String" />
@@ -237,6 +246,7 @@
 	<!-- PipelineBeanShells -->
 	<entity name="PipelineBeanShells" table="pipelinebeanshells"
 		local-service="true" cache-enabled="true">
+		<column name="companyId" type="long"/>
 		<column name="processorIndex" type="long" primary="true" />
 		<column name="beanShellScript" type="String" />
 		<!-- Add finder for companyId -->
@@ -248,6 +258,7 @@
 	<!-- CustomFieldsEntity -->
 	<entity name="CustomFieldsEntity" table="customFieldsEntity"
 		local-service="true" cache-enabled="true" remote-service="false">
+		<column name="companyId" type="long"/>
 		<column name="entityName" type="String" primary="true"
 			db-name="entityName" />
 		<column name="fieldName" type="String" primary="true"
@@ -278,6 +289,7 @@
 	<entity name="DataTableViewPreferences"
 		table="DataTableViewPreferences" local-service="true"
 		cache-enabled="true">
+		<column name="companyId" type="long"/>
 		<column name="plId" type="long" primary="true" db-name="plId" />
 		<column name="userId" type="long" primary="true"
 			db-name="userid" />
@@ -295,6 +307,7 @@
 	</entity>
 	<entity name="ServerNode" table="servernodes"
 		local-service="true" cache-enabled="true">
+		<column name="companyId" type="long"/>
 		<column name="serverIp" type="long" db-name="ip" primary="true" />
 		<column name="serverName" type="String" db-name="servername" />
 		<column name="port" type="int" db-name="port" />
@@ -309,6 +322,7 @@
 	<entity name="LogedInTableauClientIp"
 		table="logedInTableauClientIp" local-service="true"
 		cache-enabled="false">
+		<column name="companyId" type="long"/>
 		<column name="clientIp" type="String" db-name="ClientIp"
 			primary="true" />
 		<column name="tableauTicket" type="String"
@@ -327,6 +341,7 @@
 	<!-- SubSystems entiry added from EMS  -->
 	<entity name="SubSystems" table="subsystems"
 		local-service="true" cache-enabled="true" remote-service="false">
+		<column name="companyId" type="long"/>
 		<column name="subSystemIndex" type="long" primary="true"
 			db-name="SubSystemIndex"></column>
 		<column name="subSystemId" type="String" db-name="SubSystemId"></column>

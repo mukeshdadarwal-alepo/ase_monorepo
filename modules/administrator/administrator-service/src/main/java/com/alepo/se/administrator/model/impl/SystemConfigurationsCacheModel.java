@@ -63,8 +63,10 @@ public class SystemConfigurationsCacheModel implements CacheModel<SystemConfigur
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(21);
-        sb.append("{subSystemIndex=");
+        StringBundler sb = new StringBundler(23);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", subSystemIndex=");
         sb.append(subSystemIndex);
         sb.append(", configGroup=");
         sb.append(configGroup);
@@ -93,6 +95,7 @@ public class SystemConfigurationsCacheModel implements CacheModel<SystemConfigur
     public SystemConfigurations toEntityModel()
     {
         SystemConfigurationsImpl systemConfigurationsImpl = new SystemConfigurationsImpl();
+        systemConfigurationsImpl.setCompanyId(companyId);
         systemConfigurationsImpl.setSubSystemIndex(subSystemIndex);
         if (configGroup == null)
         {
@@ -160,6 +163,7 @@ public class SystemConfigurationsCacheModel implements CacheModel<SystemConfigur
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         subSystemIndex = objectInput.readLong();
         configGroup = objectInput.readUTF();
         configKey = objectInput.readUTF();
@@ -177,6 +181,7 @@ public class SystemConfigurationsCacheModel implements CacheModel<SystemConfigur
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(subSystemIndex);
         if (configGroup == null)
         {
@@ -238,6 +243,7 @@ public class SystemConfigurationsCacheModel implements CacheModel<SystemConfigur
         }
     }
 
+    public long companyId;
     public long subSystemIndex;
     public String configGroup;
     public String configKey;

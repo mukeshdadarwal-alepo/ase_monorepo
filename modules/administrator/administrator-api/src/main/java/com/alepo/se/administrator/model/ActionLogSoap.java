@@ -32,6 +32,7 @@ public class ActionLogSoap implements Serializable
     public static ActionLogSoap toSoapModel(ActionLog model)
     {
         ActionLogSoap soapModel = new ActionLogSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setActionLogIndex(model.getActionLogIndex());
         soapModel.setActionTime(model.getActionTime());
         soapModel.setUserId(model.getUserId());
@@ -102,6 +103,18 @@ public class ActionLogSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setActionLogIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -236,6 +249,7 @@ public class ActionLogSoap implements Serializable
         _sourceIp = sourceIp;
     }
 
+    private long _companyId;
     private long _actionLogIndex;
     private Date _actionTime;
     private String _userId;

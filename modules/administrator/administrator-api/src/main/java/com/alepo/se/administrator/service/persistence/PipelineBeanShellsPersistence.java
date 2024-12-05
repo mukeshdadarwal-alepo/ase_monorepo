@@ -42,6 +42,175 @@ public interface PipelineBeanShellsPersistence extends BasePersistence<PipelineB
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
     /**
+     * Returns all the pipeline bean shellses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching pipeline bean shellses
+     */
+    public java.util.List<PipelineBeanShells> findByCompanyId(long companyId);
+
+
+    /**
+     * Returns a range of all the pipeline bean shellses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>PipelineBeanShellsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of pipeline bean shellses
+     * @param end the upper bound of the range of pipeline bean shellses (not inclusive)
+     * @return the range of matching pipeline bean shellses
+     */
+    public java.util.List<PipelineBeanShells> findByCompanyId(long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the pipeline bean shellses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>PipelineBeanShellsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of pipeline bean shellses
+     * @param end the upper bound of the range of pipeline bean shellses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching pipeline bean shellses
+     */
+    public java.util.List<PipelineBeanShells> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<PipelineBeanShells> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the pipeline bean shellses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>PipelineBeanShellsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of pipeline bean shellses
+     * @param end the upper bound of the range of pipeline bean shellses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching pipeline bean shellses
+     */
+    public java.util.List<PipelineBeanShells> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<PipelineBeanShells> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first pipeline bean shells in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching pipeline bean shells
+     * @throws NoSuchPipelineBeanShellsException if a matching pipeline bean shells could
+     *             not be found
+     */
+    public PipelineBeanShells findByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<PipelineBeanShells> orderByComparator) throws NoSuchPipelineBeanShellsException;
+
+
+    /**
+     * Returns the first pipeline bean shells in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching pipeline bean shells, or <code>null</code> if a matching
+     *         pipeline bean shells could not be found
+     */
+    public PipelineBeanShells fetchByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<PipelineBeanShells> orderByComparator);
+
+
+    /**
+     * Returns the last pipeline bean shells in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching pipeline bean shells
+     * @throws NoSuchPipelineBeanShellsException if a matching pipeline bean shells could
+     *             not be found
+     */
+    public PipelineBeanShells findByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<PipelineBeanShells> orderByComparator) throws NoSuchPipelineBeanShellsException;
+
+
+    /**
+     * Returns the last pipeline bean shells in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching pipeline bean shells, or <code>null</code> if a matching
+     *         pipeline bean shells could not be found
+     */
+    public PipelineBeanShells fetchByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<PipelineBeanShells> orderByComparator);
+
+
+    /**
+     * Returns the pipeline bean shellses before and after the current pipeline bean
+     * shells in the ordered set where companyId = &#63;.
+     *
+     * @param processorIndex the primary key of the current pipeline bean shells
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next pipeline bean shells
+     * @throws NoSuchPipelineBeanShellsException if a pipeline bean shells with the
+     *             primary key could not be found
+     */
+    public PipelineBeanShells[] findByCompanyId_PrevAndNext(long processorIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<PipelineBeanShells> orderByComparator) throws NoSuchPipelineBeanShellsException;
+
+
+    /**
+     * Removes all the pipeline bean shellses where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public void removeByCompanyId(long companyId);
+
+
+    /**
+     * Returns the number of pipeline bean shellses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching pipeline bean shellses
+     */
+    public int countByCompanyId(long companyId);
+
+
+    /**
      * Caches the pipeline bean shells in the entity cache if it is enabled.
      *
      * @param pipelineBeanShells the pipeline bean shells

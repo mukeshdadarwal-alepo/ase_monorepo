@@ -28,6 +28,7 @@ public class LogedInTableauClientIpTable extends BaseTable<LogedInTableauClientI
 {
 
     public static final LogedInTableauClientIpTable INSTANCE = new LogedInTableauClientIpTable();
+    public final Column<LogedInTableauClientIpTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<LogedInTableauClientIpTable, String> clientIp = createColumn("ClientIp", String.class, Types.VARCHAR, Column.FLAG_PRIMARY);
     public final Column<LogedInTableauClientIpTable, String> tableauTicket = createColumn("TableauTicket", String.class, Types.VARCHAR,
             Column.FLAG_DEFAULT);

@@ -44,16 +44,19 @@ public interface CustomFieldsEntityPersistence extends BasePersistence<CustomFie
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
     /**
-     * Returns all the custom fields entities where entityName = &#63;.
+     * Returns all the custom fields entities where entityName = &#63; and companyId =
+     * &#63;.
      *
      * @param entityName the entity name
+     * @param companyId the company ID
      * @return the matching custom fields entities
      */
-    public java.util.List<CustomFieldsEntity> findByEntityName(String entityName);
+    public java.util.List<CustomFieldsEntity> findByEntityName(String entityName, long companyId);
 
 
     /**
-     * Returns a range of all the custom fields entities where entityName = &#63;.
+     * Returns a range of all the custom fields entities where entityName = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -67,16 +70,17 @@ public interface CustomFieldsEntityPersistence extends BasePersistence<CustomFie
      * </p>
      *
      * @param entityName the entity name
+     * @param companyId the company ID
      * @param start the lower bound of the range of custom fields entities
      * @param end the upper bound of the range of custom fields entities (not inclusive)
      * @return the range of matching custom fields entities
      */
-    public java.util.List<CustomFieldsEntity> findByEntityName(String entityName, int start, int end);
+    public java.util.List<CustomFieldsEntity> findByEntityName(String entityName, long companyId, int start, int end);
 
 
     /**
-     * Returns an ordered range of all the custom fields entities where entityName =
-     * &#63;.
+     * Returns an ordered range of all the custom fields entities where entityName = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -90,19 +94,20 @@ public interface CustomFieldsEntityPersistence extends BasePersistence<CustomFie
      * </p>
      *
      * @param entityName the entity name
+     * @param companyId the company ID
      * @param start the lower bound of the range of custom fields entities
      * @param end the upper bound of the range of custom fields entities (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching custom fields entities
      */
-    public java.util.List<CustomFieldsEntity> findByEntityName(String entityName, int start, int end,
+    public java.util.List<CustomFieldsEntity> findByEntityName(String entityName, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<CustomFieldsEntity> orderByComparator);
 
 
     /**
-     * Returns an ordered range of all the custom fields entities where entityName =
-     * &#63;.
+     * Returns an ordered range of all the custom fields entities where entityName = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -116,6 +121,7 @@ public interface CustomFieldsEntityPersistence extends BasePersistence<CustomFie
      * </p>
      *
      * @param entityName the entity name
+     * @param companyId the company ID
      * @param start the lower bound of the range of custom fields entities
      * @param end the upper bound of the range of custom fields entities (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -123,95 +129,277 @@ public interface CustomFieldsEntityPersistence extends BasePersistence<CustomFie
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching custom fields entities
      */
-    public java.util.List<CustomFieldsEntity> findByEntityName(String entityName, int start, int end,
+    public java.util.List<CustomFieldsEntity> findByEntityName(String entityName, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<CustomFieldsEntity> orderByComparator, boolean useFinderCache);
 
 
     /**
-     * Returns the first custom fields entity in the ordered set where entityName = &#63;.
+     * Returns the first custom fields entity in the ordered set where entityName = &#63;
+     * and companyId = &#63;.
      *
      * @param entityName the entity name
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching custom fields entity
      * @throws NoSuchCustomFieldsEntityException if a matching custom fields entity could
      *             not be found
      */
-    public CustomFieldsEntity findByEntityName_First(String entityName,
+    public CustomFieldsEntity findByEntityName_First(String entityName, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<CustomFieldsEntity> orderByComparator) throws NoSuchCustomFieldsEntityException;
 
 
     /**
-     * Returns the first custom fields entity in the ordered set where entityName = &#63;.
+     * Returns the first custom fields entity in the ordered set where entityName = &#63;
+     * and companyId = &#63;.
      *
      * @param entityName the entity name
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching custom fields entity, or <code>null</code> if a matching
      *         custom fields entity could not be found
      */
-    public CustomFieldsEntity fetchByEntityName_First(String entityName,
+    public CustomFieldsEntity fetchByEntityName_First(String entityName, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<CustomFieldsEntity> orderByComparator);
 
 
     /**
-     * Returns the last custom fields entity in the ordered set where entityName = &#63;.
+     * Returns the last custom fields entity in the ordered set where entityName = &#63;
+     * and companyId = &#63;.
      *
      * @param entityName the entity name
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching custom fields entity
      * @throws NoSuchCustomFieldsEntityException if a matching custom fields entity could
      *             not be found
      */
-    public CustomFieldsEntity findByEntityName_Last(String entityName,
+    public CustomFieldsEntity findByEntityName_Last(String entityName, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<CustomFieldsEntity> orderByComparator) throws NoSuchCustomFieldsEntityException;
 
 
     /**
-     * Returns the last custom fields entity in the ordered set where entityName = &#63;.
+     * Returns the last custom fields entity in the ordered set where entityName = &#63;
+     * and companyId = &#63;.
      *
      * @param entityName the entity name
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching custom fields entity, or <code>null</code> if a matching
      *         custom fields entity could not be found
      */
-    public CustomFieldsEntity fetchByEntityName_Last(String entityName,
+    public CustomFieldsEntity fetchByEntityName_Last(String entityName, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<CustomFieldsEntity> orderByComparator);
 
 
     /**
      * Returns the custom fields entities before and after the current custom fields
-     * entity in the ordered set where entityName = &#63;.
+     * entity in the ordered set where entityName = &#63; and companyId = &#63;.
      *
      * @param customFieldsEntityPK the primary key of the current custom fields entity
      * @param entityName the entity name
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next custom fields entity
      * @throws NoSuchCustomFieldsEntityException if a custom fields entity with the
      *             primary key could not be found
      */
-    public CustomFieldsEntity[] findByEntityName_PrevAndNext(CustomFieldsEntityPK customFieldsEntityPK, String entityName,
+    public CustomFieldsEntity[] findByEntityName_PrevAndNext(CustomFieldsEntityPK customFieldsEntityPK, String entityName, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<CustomFieldsEntity> orderByComparator) throws NoSuchCustomFieldsEntityException;
 
 
     /**
-     * Removes all the custom fields entities where entityName = &#63; from the database.
+     * Removes all the custom fields entities where entityName = &#63; and companyId =
+     * &#63; from the database.
      *
      * @param entityName the entity name
+     * @param companyId the company ID
      */
-    public void removeByEntityName(String entityName);
+    public void removeByEntityName(String entityName, long companyId);
 
 
     /**
-     * Returns the number of custom fields entities where entityName = &#63;.
+     * Returns the number of custom fields entities where entityName = &#63; and companyId
+     * = &#63;.
      *
      * @param entityName the entity name
+     * @param companyId the company ID
      * @return the number of matching custom fields entities
      */
-    public int countByEntityName(String entityName);
+    public int countByEntityName(String entityName, long companyId);
+
+
+    /**
+     * Returns all the custom fields entities where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching custom fields entities
+     */
+    public java.util.List<CustomFieldsEntity> findByCompanyId(long companyId);
+
+
+    /**
+     * Returns a range of all the custom fields entities where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>CustomFieldsEntityModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of custom fields entities
+     * @param end the upper bound of the range of custom fields entities (not inclusive)
+     * @return the range of matching custom fields entities
+     */
+    public java.util.List<CustomFieldsEntity> findByCompanyId(long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the custom fields entities where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>CustomFieldsEntityModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of custom fields entities
+     * @param end the upper bound of the range of custom fields entities (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching custom fields entities
+     */
+    public java.util.List<CustomFieldsEntity> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<CustomFieldsEntity> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the custom fields entities where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>CustomFieldsEntityModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of custom fields entities
+     * @param end the upper bound of the range of custom fields entities (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching custom fields entities
+     */
+    public java.util.List<CustomFieldsEntity> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<CustomFieldsEntity> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first custom fields entity in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching custom fields entity
+     * @throws NoSuchCustomFieldsEntityException if a matching custom fields entity could
+     *             not be found
+     */
+    public CustomFieldsEntity findByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<CustomFieldsEntity> orderByComparator) throws NoSuchCustomFieldsEntityException;
+
+
+    /**
+     * Returns the first custom fields entity in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching custom fields entity, or <code>null</code> if a matching
+     *         custom fields entity could not be found
+     */
+    public CustomFieldsEntity fetchByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<CustomFieldsEntity> orderByComparator);
+
+
+    /**
+     * Returns the last custom fields entity in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching custom fields entity
+     * @throws NoSuchCustomFieldsEntityException if a matching custom fields entity could
+     *             not be found
+     */
+    public CustomFieldsEntity findByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<CustomFieldsEntity> orderByComparator) throws NoSuchCustomFieldsEntityException;
+
+
+    /**
+     * Returns the last custom fields entity in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching custom fields entity, or <code>null</code> if a matching
+     *         custom fields entity could not be found
+     */
+    public CustomFieldsEntity fetchByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<CustomFieldsEntity> orderByComparator);
+
+
+    /**
+     * Returns the custom fields entities before and after the current custom fields
+     * entity in the ordered set where companyId = &#63;.
+     *
+     * @param customFieldsEntityPK the primary key of the current custom fields entity
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next custom fields entity
+     * @throws NoSuchCustomFieldsEntityException if a custom fields entity with the
+     *             primary key could not be found
+     */
+    public CustomFieldsEntity[] findByCompanyId_PrevAndNext(CustomFieldsEntityPK customFieldsEntityPK, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<CustomFieldsEntity> orderByComparator) throws NoSuchCustomFieldsEntityException;
+
+
+    /**
+     * Removes all the custom fields entities where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public void removeByCompanyId(long companyId);
+
+
+    /**
+     * Returns the number of custom fields entities where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching custom fields entities
+     */
+    public int countByCompanyId(long companyId);
 
 
     /**

@@ -28,6 +28,7 @@ public class OperationsEventTable extends BaseTable<OperationsEventTable>
 {
 
     public static final OperationsEventTable INSTANCE = new OperationsEventTable();
+    public final Column<OperationsEventTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<OperationsEventTable, Long> operationsEventIndex = createColumn("OperationsEventIndex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<OperationsEventTable, String> commandName = createColumn("CommandName", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);

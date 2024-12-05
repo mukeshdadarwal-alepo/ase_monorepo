@@ -13,6 +13,7 @@ package com.alepo.se.administrator.model;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import java.util.Date;
 
@@ -37,7 +38,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface OperationsHistoryModel extends BaseModel<OperationsHistory>
+public interface OperationsHistoryModel extends BaseModel<OperationsHistory>, ShardedModel
 {
 
     /*
@@ -61,6 +62,24 @@ public interface OperationsHistoryModel extends BaseModel<OperationsHistory>
      * @param primaryKey the primary key of this operations history
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this operations history.
+     *
+     * @return the company ID of this operations history
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this operations history.
+     *
+     * @param companyId the company ID of this operations history
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

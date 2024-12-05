@@ -33,6 +33,7 @@ public class SystemConfigurationsSoap implements Serializable
     public static SystemConfigurationsSoap toSoapModel(SystemConfigurations model)
     {
         SystemConfigurationsSoap soapModel = new SystemConfigurationsSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setSubSystemIndex(model.getSubSystemIndex());
         soapModel.setConfigGroup(model.getConfigGroup());
         soapModel.setConfigKey(model.getConfigKey());
@@ -104,6 +105,18 @@ public class SystemConfigurationsSoap implements Serializable
         setSubSystemIndex(pk.subSystemIndex);
         setConfigGroup(pk.configGroup);
         setConfigKey(pk.configKey);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -232,6 +245,7 @@ public class SystemConfigurationsSoap implements Serializable
         _tags = tags;
     }
 
+    private long _companyId;
     private long _subSystemIndex;
     private String _configGroup;
     private String _configKey;

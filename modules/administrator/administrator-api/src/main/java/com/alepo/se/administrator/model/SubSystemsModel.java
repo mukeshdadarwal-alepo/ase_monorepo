@@ -13,6 +13,7 @@ package com.alepo.se.administrator.model;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import org.osgi.annotation.versioning.ProviderType;
 
@@ -35,7 +36,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface SubSystemsModel extends BaseModel<SubSystems>
+public interface SubSystemsModel extends BaseModel<SubSystems>, ShardedModel
 {
 
     /*
@@ -58,6 +59,24 @@ public interface SubSystemsModel extends BaseModel<SubSystems>
      * @param primaryKey the primary key of this sub systems
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this sub systems.
+     *
+     * @return the company ID of this sub systems
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this sub systems.
+     *
+     * @param companyId the company ID of this sub systems
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

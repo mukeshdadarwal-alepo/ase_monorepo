@@ -62,9 +62,12 @@ public class TransactionHandlerCacheModel implements CacheModel<TransactionHandl
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(3);
-        sb.append("{queryId=");
+        StringBundler sb = new StringBundler(5);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", queryId=");
         sb.append(queryId);
+        sb.append("}");
         return sb.toString();
     }
 
@@ -73,6 +76,7 @@ public class TransactionHandlerCacheModel implements CacheModel<TransactionHandl
     public TransactionHandler toEntityModel()
     {
         TransactionHandlerImpl transactionHandlerImpl = new TransactionHandlerImpl();
+        transactionHandlerImpl.setCompanyId(companyId);
         transactionHandlerImpl.setQueryId(queryId);
         transactionHandlerImpl.resetOriginalValues();
         return transactionHandlerImpl;
@@ -82,6 +86,7 @@ public class TransactionHandlerCacheModel implements CacheModel<TransactionHandl
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         queryId = objectInput.readLong();
     }
 
@@ -89,8 +94,10 @@ public class TransactionHandlerCacheModel implements CacheModel<TransactionHandl
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(queryId);
     }
 
+    public long companyId;
     public long queryId;
 }

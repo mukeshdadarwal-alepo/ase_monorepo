@@ -66,13 +66,14 @@ public class TransactionHandlerModelImpl extends BaseModelImpl<TransactionHandle
      * interface instead.
      */
     public static final String TABLE_NAME = "TransactionHandler";
-    public static final Object[][] TABLE_COLUMNS = {{"queryId", Types.BIGINT}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"queryId", Types.BIGINT}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("queryId", Types.BIGINT);
     }
-    public static final String TABLE_SQL_CREATE = "create table TransactionHandler (queryId LONG not null primary key)";
+    public static final String TABLE_SQL_CREATE = "create table TransactionHandler (companyId LONG,queryId LONG not null primary key)";
     public static final String TABLE_SQL_DROP = "drop table TransactionHandler";
     public static final String ORDER_BY_JPQL = " ORDER BY transactionHandler.queryId ASC";
     public static final String ORDER_BY_SQL = " ORDER BY TransactionHandler.queryId ASC";
@@ -223,10 +224,30 @@ public class TransactionHandlerModelImpl extends BaseModelImpl<TransactionHandle
     {
         Map<String, Function<TransactionHandler, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<TransactionHandler, Object>>();
         Map<String, BiConsumer<TransactionHandler, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<TransactionHandler, ?>>();
+        attributeGetterFunctions.put("companyId", TransactionHandler::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<TransactionHandler, Long>) TransactionHandler::setCompanyId);
         attributeGetterFunctions.put("queryId", TransactionHandler::getQueryId);
         attributeSetterBiConsumers.put("queryId", (BiConsumer<TransactionHandler, Long>) TransactionHandler::setQueryId);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
     }
 
 
@@ -272,7 +293,7 @@ public class TransactionHandlerModelImpl extends BaseModelImpl<TransactionHandle
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, TransactionHandler.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), TransactionHandler.class.getName(), getPrimaryKey());
     }
 
 
@@ -300,6 +321,7 @@ public class TransactionHandlerModelImpl extends BaseModelImpl<TransactionHandle
     public Object clone()
     {
         TransactionHandlerImpl transactionHandlerImpl = new TransactionHandlerImpl();
+        transactionHandlerImpl.setCompanyId(getCompanyId());
         transactionHandlerImpl.setQueryId(getQueryId());
         transactionHandlerImpl.resetOriginalValues();
         return transactionHandlerImpl;
@@ -390,6 +412,7 @@ public class TransactionHandlerModelImpl extends BaseModelImpl<TransactionHandle
     public CacheModel<TransactionHandler> toCacheModel()
     {
         TransactionHandlerCacheModel transactionHandlerCacheModel = new TransactionHandlerCacheModel();
+        transactionHandlerCacheModel.companyId = getCompanyId();
         transactionHandlerCacheModel.queryId = getQueryId();
         return transactionHandlerCacheModel;
     }
@@ -447,6 +470,7 @@ public class TransactionHandlerModelImpl extends BaseModelImpl<TransactionHandle
         private static final Function<InvocationHandler, TransactionHandler> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _queryId;
 
 
@@ -478,6 +502,7 @@ public class TransactionHandlerModelImpl extends BaseModelImpl<TransactionHandle
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("queryId", _queryId);
     }
 
@@ -493,7 +518,8 @@ public class TransactionHandlerModelImpl extends BaseModelImpl<TransactionHandle
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("queryId", 1L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("queryId", 2L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

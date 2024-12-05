@@ -13,6 +13,7 @@ package com.alepo.se.administrator.model;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import org.osgi.annotation.versioning.ProviderType;
 
@@ -35,7 +36,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface OperationsEventModel extends BaseModel<OperationsEvent>
+public interface OperationsEventModel extends BaseModel<OperationsEvent>, ShardedModel
 {
 
     /*
@@ -59,6 +60,24 @@ public interface OperationsEventModel extends BaseModel<OperationsEvent>
      * @param primaryKey the primary key of this operations event
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this operations event.
+     *
+     * @return the company ID of this operations event
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this operations event.
+     *
+     * @param companyId the company ID of this operations event
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

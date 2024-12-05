@@ -28,6 +28,7 @@ public class LanguageResourcesTable extends BaseTable<LanguageResourcesTable>
 {
 
     public static final LanguageResourcesTable INSTANCE = new LanguageResourcesTable();
+    public final Column<LanguageResourcesTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<LanguageResourcesTable, String> languageKey = createColumn("languageKey", String.class, Types.VARCHAR, Column.FLAG_PRIMARY);
     public final Column<LanguageResourcesTable, String> content = createColumn("content", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
     public final Column<LanguageResourcesTable, String> locale = createColumn("locale", String.class, Types.VARCHAR, Column.FLAG_PRIMARY);

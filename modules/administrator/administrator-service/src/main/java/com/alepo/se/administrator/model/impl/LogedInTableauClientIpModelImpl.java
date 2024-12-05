@@ -21,6 +21,7 @@ import com.liferay.portal.kernel.json.JSON;
 import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -68,15 +69,17 @@ public class LogedInTableauClientIpModelImpl extends BaseModelImpl<LogedInTablea
      * interface instead.
      */
     public static final String TABLE_NAME = "logedInTableauClientIp";
-    public static final Object[][] TABLE_COLUMNS = {{"ClientIp", Types.VARCHAR}, {"TableauTicket", Types.VARCHAR}, {"AccessCount", Types.INTEGER}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"ClientIp", Types.VARCHAR}, {"TableauTicket", Types.VARCHAR},
+            {"AccessCount", Types.INTEGER}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("ClientIp", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("TableauTicket", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("AccessCount", Types.INTEGER);
     }
-    public static final String TABLE_SQL_CREATE = "create table logedInTableauClientIp (ClientIp VARCHAR(75) not null primary key,TableauTicket VARCHAR(75) null,AccessCount INTEGER)";
+    public static final String TABLE_SQL_CREATE = "create table logedInTableauClientIp (companyId LONG,ClientIp VARCHAR(75) not null primary key,TableauTicket VARCHAR(75) null,AccessCount INTEGER)";
     public static final String TABLE_SQL_DROP = "drop table logedInTableauClientIp";
     public static final String ORDER_BY_JPQL = " ORDER BY logedInTableauClientIp.clientIp ASC";
     public static final String ORDER_BY_SQL = " ORDER BY logedInTableauClientIp.ClientIp ASC";
@@ -88,6 +91,11 @@ public class LogedInTableauClientIpModelImpl extends BaseModelImpl<LogedInTablea
      */
     @Deprecated
     public static final long CLIENTIP_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long COMPANYID_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -123,6 +131,7 @@ public class LogedInTableauClientIpModelImpl extends BaseModelImpl<LogedInTablea
             return null;
         }
         LogedInTableauClientIp model = new LogedInTableauClientIpImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setClientIp(soapModel.getClientIp());
         model.setTableauTicket(soapModel.getTableauTicket());
         model.setAccessCount(soapModel.getAccessCount());
@@ -274,6 +283,8 @@ public class LogedInTableauClientIpModelImpl extends BaseModelImpl<LogedInTablea
     {
         Map<String, Function<LogedInTableauClientIp, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<LogedInTableauClientIp, Object>>();
         Map<String, BiConsumer<LogedInTableauClientIp, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<LogedInTableauClientIp, ?>>();
+        attributeGetterFunctions.put("companyId", LogedInTableauClientIp::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<LogedInTableauClientIp, Long>) LogedInTableauClientIp::setCompanyId);
         attributeGetterFunctions.put("clientIp", LogedInTableauClientIp::getClientIp);
         attributeSetterBiConsumers.put("clientIp", (BiConsumer<LogedInTableauClientIp, String>) LogedInTableauClientIp::setClientIp);
         attributeGetterFunctions.put("tableauTicket", LogedInTableauClientIp::getTableauTicket);
@@ -282,6 +293,36 @@ public class LogedInTableauClientIpModelImpl extends BaseModelImpl<LogedInTablea
         attributeSetterBiConsumers.put("accessCount", (BiConsumer<LogedInTableauClientIp, Integer>) LogedInTableauClientIp::setAccessCount);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -404,6 +445,7 @@ public class LogedInTableauClientIpModelImpl extends BaseModelImpl<LogedInTablea
     public Object clone()
     {
         LogedInTableauClientIpImpl logedInTableauClientIpImpl = new LogedInTableauClientIpImpl();
+        logedInTableauClientIpImpl.setCompanyId(getCompanyId());
         logedInTableauClientIpImpl.setClientIp(getClientIp());
         logedInTableauClientIpImpl.setTableauTicket(getTableauTicket());
         logedInTableauClientIpImpl.setAccessCount(getAccessCount());
@@ -485,6 +527,7 @@ public class LogedInTableauClientIpModelImpl extends BaseModelImpl<LogedInTablea
     public CacheModel<LogedInTableauClientIp> toCacheModel()
     {
         LogedInTableauClientIpCacheModel logedInTableauClientIpCacheModel = new LogedInTableauClientIpCacheModel();
+        logedInTableauClientIpCacheModel.companyId = getCompanyId();
         logedInTableauClientIpCacheModel.clientIp = getClientIp();
         String clientIp = logedInTableauClientIpCacheModel.clientIp;
         if ((clientIp != null) && (clientIp.length() == 0))
@@ -554,6 +597,7 @@ public class LogedInTableauClientIpModelImpl extends BaseModelImpl<LogedInTablea
         private static final Function<InvocationHandler, LogedInTableauClientIp> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private String _clientIp;
     private String _tableauTicket;
     private int _accessCount;
@@ -588,6 +632,7 @@ public class LogedInTableauClientIpModelImpl extends BaseModelImpl<LogedInTablea
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("ClientIp", _clientIp);
         _columnOriginalValues.put("TableauTicket", _tableauTicket);
         _columnOriginalValues.put("AccessCount", _accessCount);
@@ -614,9 +659,10 @@ public class LogedInTableauClientIpModelImpl extends BaseModelImpl<LogedInTablea
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("ClientIp", 1L);
-        columnBitmasks.put("TableauTicket", 2L);
-        columnBitmasks.put("AccessCount", 4L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("ClientIp", 2L);
+        columnBitmasks.put("TableauTicket", 4L);
+        columnBitmasks.put("AccessCount", 8L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

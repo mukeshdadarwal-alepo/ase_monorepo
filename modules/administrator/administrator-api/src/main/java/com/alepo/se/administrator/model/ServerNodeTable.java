@@ -28,6 +28,7 @@ public class ServerNodeTable extends BaseTable<ServerNodeTable>
 {
 
     public static final ServerNodeTable INSTANCE = new ServerNodeTable();
+    public final Column<ServerNodeTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<ServerNodeTable, Long> serverIp = createColumn("ip", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<ServerNodeTable, String> serverName = createColumn("servername", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
     public final Column<ServerNodeTable, Integer> port = createColumn("port", Integer.class, Types.INTEGER, Column.FLAG_DEFAULT);

@@ -32,6 +32,7 @@ public class OperationsErrorHistorySoap implements Serializable
     public static OperationsErrorHistorySoap toSoapModel(OperationsErrorHistory model)
     {
         OperationsErrorHistorySoap soapModel = new OperationsErrorHistorySoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setEventLogIndex(model.getEventLogIndex());
         soapModel.setUserId(model.getUserId());
         soapModel.setOperationsEventIndex(model.getOperationsEventIndex());
@@ -103,6 +104,18 @@ public class OperationsErrorHistorySoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setEventLogIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -249,6 +262,7 @@ public class OperationsErrorHistorySoap implements Serializable
         _instanceId = instanceId;
     }
 
+    private long _companyId;
     private long _eventLogIndex;
     private String _userId;
     private long _operationsEventIndex;

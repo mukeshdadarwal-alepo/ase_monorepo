@@ -1,4 +1,5 @@
 create table DataTableViewPreferences (
+	companyId LONG,
 	plId LONG not null,
 	userid LONG not null,
 	tableId VARCHAR(75) not null,
@@ -9,14 +10,17 @@ create table DataTableViewPreferences (
 );
 
 create table QustomQuery (
+	companyId LONG,
 	queryId LONG not null primary key
 );
 
 create table TransactionHandler (
+	companyId LONG,
 	queryId LONG not null primary key
 );
 
 create table actionlog (
+	companyId LONG,
 	ActionLogIndex LONG not null primary key,
 	ActionTime DATE null,
 	userId VARCHAR(75) null,
@@ -31,6 +35,7 @@ create table actionlog (
 );
 
 create table customFieldsEntity (
+	companyId LONG,
 	entityName VARCHAR(75) not null,
 	fieldName VARCHAR(75) not null,
 	fieldlabel VARCHAR(75) null,
@@ -48,6 +53,7 @@ create table customFieldsEntity (
 );
 
 create table languageresources (
+	companyId LONG,
 	languageKey VARCHAR(75) not null,
 	content VARCHAR(75) null,
 	locale VARCHAR(75) not null,
@@ -55,12 +61,14 @@ create table languageresources (
 );
 
 create table logedInTableauClientIp (
+	companyId LONG,
 	ClientIp VARCHAR(75) not null primary key,
 	TableauTicket VARCHAR(75) null,
 	AccessCount INTEGER
 );
 
 create table operationlimits (
+	companyId LONG,
 	OperationLimitIndex LONG not null primary key,
 	OperationsEventIndex LONG,
 	ApplyLimitFor INTEGER,
@@ -71,6 +79,7 @@ create table operationlimits (
 );
 
 create table operationsErrorhistory (
+	companyId LONG,
 	EventLogIndex LONG not null primary key,
 	userId VARCHAR(75) null,
 	OperationsEventIndex LONG,
@@ -86,6 +95,7 @@ create table operationsErrorhistory (
 );
 
 create table operationsevent (
+	companyId LONG,
 	OperationsEventIndex LONG not null primary key,
 	CommandName VARCHAR(75) null,
 	DisplayEventName VARCHAR(75) null,
@@ -100,6 +110,7 @@ create table operationsevent (
 );
 
 create table operationshistory (
+	companyId LONG,
 	EventLogIndex LONG not null primary key,
 	UserIndex LONG,
 	OperationsEventIndex LONG,
@@ -115,17 +126,20 @@ create table operationshistory (
 );
 
 create table pipelinebeanshells (
+	companyId LONG,
 	processorIndex LONG not null primary key,
 	beanShellScript VARCHAR(75) null
 );
 
 create table pipelineoperations (
+	companyId LONG,
 	operationIndex LONG not null primary key,
 	operationName VARCHAR(75) null,
 	operationDescription VARCHAR(75) null
 );
 
 create table pipelineprocessors (
+	companyId LONG,
 	processorIndex LONG not null primary key,
 	operationIndex LONG,
 	processorType VARCHAR(75) null,
@@ -136,6 +150,7 @@ create table pipelineprocessors (
 );
 
 create table servernodes (
+	companyId LONG,
 	ip LONG not null primary key,
 	servername VARCHAR(75) null,
 	port INTEGER,
@@ -143,6 +158,7 @@ create table servernodes (
 );
 
 create table sqlquery (
+	companyId LONG,
 	sqlid LONG not null primary key,
 	queryid VARCHAR(75) null,
 	sqlquery VARCHAR(75) null,
@@ -152,12 +168,14 @@ create table sqlquery (
 );
 
 create table subsystems (
+	companyId LONG,
 	SubSystemIndex LONG not null primary key,
 	SubSystemId VARCHAR(75) null,
 	SubSystemType VARCHAR(75) null
 );
 
 create table systemconfigurations (
+	companyId LONG,
 	SubSystemIndex LONG not null,
 	ConfigGroup VARCHAR(75) not null,
 	ConfigKey VARCHAR(75) not null,

@@ -30,6 +30,7 @@ public class OperationsErrorHistoryTable extends BaseTable<OperationsErrorHistor
 {
 
     public static final OperationsErrorHistoryTable INSTANCE = new OperationsErrorHistoryTable();
+    public final Column<OperationsErrorHistoryTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<OperationsErrorHistoryTable, Long> eventLogIndex = createColumn("EventLogIndex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<OperationsErrorHistoryTable, String> userId = createColumn("userId", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);

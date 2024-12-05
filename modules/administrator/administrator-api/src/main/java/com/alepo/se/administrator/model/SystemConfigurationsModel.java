@@ -15,6 +15,7 @@ import com.alepo.se.administrator.service.persistence.SystemConfigurationsPK;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import org.osgi.annotation.versioning.ProviderType;
 
@@ -37,7 +38,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface SystemConfigurationsModel extends BaseModel<SystemConfigurations>
+public interface SystemConfigurationsModel extends BaseModel<SystemConfigurations>, ShardedModel
 {
 
     /*
@@ -61,6 +62,24 @@ public interface SystemConfigurationsModel extends BaseModel<SystemConfiguration
      * @param primaryKey the primary key of this system configurations
      */
     public void setPrimaryKey(SystemConfigurationsPK primaryKey);
+
+
+    /**
+     * Returns the company ID of this system configurations.
+     *
+     * @return the company ID of this system configurations
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this system configurations.
+     *
+     * @param companyId the company ID of this system configurations
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**
