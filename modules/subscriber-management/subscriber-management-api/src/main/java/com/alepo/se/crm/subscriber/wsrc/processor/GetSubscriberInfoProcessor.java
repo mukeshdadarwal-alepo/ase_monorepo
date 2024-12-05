@@ -348,7 +348,7 @@ public class GetSubscriberInfoProcessor extends RequestProcessorAbstract
      * @param response The response object to store the result
      */
     @SuppressWarnings("unchecked")
-    public void checkEsimAssociation(Subscriber subscriber, DelegateResponse response)
+    private void checkEsimAssociation(Subscriber subscriber, DelegateResponse response)
     {
         try
         {
