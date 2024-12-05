@@ -12,7 +12,6 @@
 package com.alepo.se.crm.pc.service;
 
 import com.alepo.se.crm.pc.model.ServiceParameters;
-
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.exception.PortalException;
@@ -21,7 +20,6 @@ import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
-
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -328,13 +326,32 @@ public class ServiceParametersLocalServiceUtil
 
 
     /**
-     * Returns the merged list of service parameters for service & service option name.
-     * The service level service parameter will get overridden with service option level
-     * service parameter.
+     * Retrieves a map of all service parameters associated with a given service option.
+     * This method throws a SystemException if it encounters issues during the retrieval
+     * process.
      *
-     * @param serviceOption the service option
-     * @return HashMap<String, ServiceParameters>
-     * @throws SystemException the system exception
+     * @param serviceIndex the service index
+     * @param serviceIndex the service option index
+     * @return A map of parameter names to ServiceParameters objects.
+     * @throws SystemException If retrieval of parameters fails due to a system
+     *             error. @AIGeneratedComment.
+     */
+    public static Map<String, ServiceParameters> getAllServiceParameter(int serviceIndex, long serviceOptionIndex) throws SystemException
+    {
+        return getService().getAllServiceParameter(serviceIndex, serviceOptionIndex);
+    }
+
+
+    /**
+     * Retrieves a map of all service parameters associated with a given service option.
+     * This method throws a SystemException if it encounters issues during the retrieval
+     * process.
+     *
+     * @param serviceOption The ServiceOptions object for which parameters are to be
+     *            retrieved.
+     * @return A map of parameter names to ServiceParameters objects.
+     * @throws SystemException If retrieval of parameters fails due to a system
+     *             error. @AIGeneratedComment.
      */
     public static Map<String, ServiceParameters> getAllServiceParameter(com.alepo.se.crm.pc.model.ServiceOptions serviceOption) throws SystemException
     {

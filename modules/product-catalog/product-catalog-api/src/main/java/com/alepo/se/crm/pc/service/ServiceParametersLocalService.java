@@ -297,8 +297,22 @@ public interface ServiceParametersLocalService extends BaseLocalService, Persist
 
 
     /**
-     * Returns the merged list of service parameters for service & service option name.
-     * The service level service parameter will get overridden with service option level
+     * Returns the map of service parameters for service & service option name. The
+     * service level service parameter will get overridden with service option level
+     * service parameter.
+     *
+     * @param serviceIndex the service index
+     * @param serviceOptionIndex the service option index
+     * @return HashMap<String, ServiceParameters>
+     * @throws SystemException the system exception
+     */
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public Map<String, ServiceParameters> getAllServiceParameter(int serviceIndex, long serviceOptionIndex) throws SystemException;
+
+
+    /**
+     * Returns the map of service parameters for service & service option name. The
+     * service level service parameter will get overridden with service option level
      * service parameter.
      *
      * @param serviceOption the service option
