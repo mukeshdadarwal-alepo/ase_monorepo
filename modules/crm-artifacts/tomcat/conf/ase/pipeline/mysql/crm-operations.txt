@@ -835,6 +835,7 @@ JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"
 [finalizeSubscriber][This Operation is used to Finalize Subscriber]
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.ValidateSubscriberStateProcessor@|@FINALIZED
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.esim.EsimProfileStatusCheckProcessor@|@
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.billing.BillingExecuteProcessor@|@finalizeSubscriber
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FinalizeSubscriberProcessor@|@
 
