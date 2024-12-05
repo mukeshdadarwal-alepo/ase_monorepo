@@ -3,7 +3,6 @@ package com.alepo.se.crm.subscriber.activity.processor.esim;
 import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.utils.RestHttpClient;
-import com.alepo.se.crm.inventory.constants.InventoryErrorKeys;
 import com.alepo.se.crm.inventory.enums.InventoryState;
 import com.alepo.se.crm.inventory.model.InventoryRepository;
 import com.alepo.se.crm.inventory.service.InventoryRepositoryLocalServiceUtil;
@@ -17,7 +16,7 @@ import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.SystemException;
-import com.liferay.portal.kernel.json.JSON;
+import com.liferay.portal.kernel.json.JSONException;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
@@ -25,6 +24,7 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.servlet.HttpHeaders;
 import com.liferay.portal.kernel.servlet.HttpMethods;
 import com.liferay.portal.kernel.util.GetterUtil;
+
 import java.io.IOException;
 import java.net.HttpURLConnection;
 import java.time.LocalDateTime;
@@ -36,6 +36,7 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 
+import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
 
 
@@ -56,11 +57,9 @@ public class EsimActivationProcessor extends RequestProcessorAbstract
 {
 
     private static Log logger = LogFactoryUtil.getLog(EsimActivationProcessor.class);
-    static Map<String, String> esimConfig = ConfUtil.getConfiguration("admin", "", "esim");
-    ProvisioningTargets provisioningTarget = null;
-    static String smdpServerURL = StringPool.BLANK;
-    JSONObject jsonObject = JSONFactoryUtil.createJSONObject();
-    static String esimAPIKeys = esimConfig.get("esimAPIKeys");
+    private static Map<String, String> esimConfig = ConfUtil.getConfiguration("admin", "", "esim");
+    private static ProvisioningTargets provisioningTarget;
+    private JSONObject jsonObject = JSONFactoryUtil.createJSONObject();
 
 
     /**
@@ -94,36 +93,34 @@ public class EsimActivationProcessor extends RequestProcessorAbstract
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
         DelegateResponse response = getNewResponseObject();
-        String configParameters = getConfigurationParamName();
+        String smdpAPI = getConfigurationParamName();
         try
-        {            
-            boolean isEsimLoggingEnable = GetterUtil.getBoolean(ConfUtil.getInstance().getKeyFromValue("admin", "esim", "enableEsimApisLogging"),
-                    false);
+        {
+            boolean isEsimLoggingEnable = GetterUtil.getBoolean(ConfUtil.getInstance().getKeyFromValue("esim", "enableEsimApisLogging", ""), false);
             String apiURL = StringPool.BLANK;
             provisioningTarget = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets(StringPoolExt.SMDP_SERVER);
-            smdpServerURL = provisioningTarget.getWebServiceEndPoint();
-            if (configParameters.equalsIgnoreCase("downloadorder"))
+            if (smdpAPI.equalsIgnoreCase("downloadorder"))
             {
                 apiURL = getApiUrl("downloadOrderApiURL");
             }
-            else if (configParameters.equalsIgnoreCase("confirmorder"))
+            else if (smdpAPI.equalsIgnoreCase("confirmorder"))
             {
                 apiURL = getApiUrl("confirmOrderApiURL");
                 jsonObject.put("releaseFlag", false);
             }
-            else if (configParameters.equalsIgnoreCase("releaseprofile"))
+            else if (smdpAPI.equalsIgnoreCase("releaseprofile"))
             {
                 apiURL = getApiUrl("releaseProfileApiURL");
             }
-            else if (configParameters.equalsIgnoreCase("getprofileinfo"))
+            else if (smdpAPI.equalsIgnoreCase("getprofileinfo"))
             {
                 apiURL = getApiUrl("profileInfoApiURL");
             }
-            else if (configParameters.equalsIgnoreCase("cancelorder"))
+            else if (smdpAPI.equalsIgnoreCase("cancelorder"))
             {
                 apiURL = getApiUrl("cancelOrderApiURL");
             }
-            else if (configParameters.equalsIgnoreCase("handledownloadprogressinfo"))
+            else if (smdpAPI.equalsIgnoreCase("handledownloadprogressinfo"))
             {
                 apiURL = getApiUrl("handleDownloadProgressInfoApiURL");
                 LocalDateTime localDateTime = LocalDateTime.ofInstant(new Date().toInstant(), ZoneId.systemDefault());
@@ -134,10 +131,9 @@ public class EsimActivationProcessor extends RequestProcessorAbstract
                 // UTC with the key "timestamp"
                 jsonObject.put("timestamp", formattedTimestamp);
             }
-            else if (configParameters.equalsIgnoreCase("esimStateChange"))
+            else if (smdpAPI.equalsIgnoreCase("esimStateChange"))
             {
                 return updateInventory(ctx);
-
             }
             else
             {
@@ -148,11 +144,15 @@ public class EsimActivationProcessor extends RequestProcessorAbstract
             ctx.setValue("RequestBody", jsonObject);
             logger.info("Request Body sent to SMDP : " + jsonObject);
             if (isEsimLoggingEnable)
-                EsimActivityLogProcessor.initiateEsimActivityLog(ctx, jsonObject.toJSONString(), configParameters);
+            {
+                EsimActivityLogProcessor.initiateEsimActivityLog(ctx, jsonObject.toJSONString(), smdpAPI);
+            }
             JSONObject apiResponse = RestHttpClient.invokeRestAPI(apiURL, jsonObject.toJSONString(), HttpMethods.POST, getAPIHeaders());
             response = extractAPIResponse(apiResponse, response, ctx);
             if (isEsimLoggingEnable)
+            {
                 EsimActivityLogProcessor.updateEsimApiResponse(ctx, apiResponse);
+            }
         }
         catch (NoSuchProvisioningTargetsException | SystemException | IOException e)
         {
@@ -174,7 +174,7 @@ public class EsimActivationProcessor extends RequestProcessorAbstract
      */
     private String getApiUrl(String apiPath)
     {
-        return smdpServerURL + esimConfig.get(apiPath);
+        return provisioningTarget.getWebServiceEndPoint() + esimConfig.get(apiPath);
     }
 
 
@@ -190,7 +190,7 @@ public class EsimActivationProcessor extends RequestProcessorAbstract
      */
     private JSONObject createJSONObjects(DelegateContext ctx)
     {
-        for (String key : esimAPIKeys.split(","))
+        for (String key : esimConfig.get("esimAPIKeys").split(","))
         {
             if (ctx.containsKey(key))
                 jsonObject.put(key, ctx.getStringValue(key));
@@ -221,7 +221,7 @@ public class EsimActivationProcessor extends RequestProcessorAbstract
         }
         else
         {
-            response.setStatusKey(apiResponse.get("responseCode").toString(), String.valueOf(apiResponse.get("responseMessage")));
+            response.setStatusKey(ctx.getOperationCode(), String.valueOf(apiResponse.get("responseMessage")));
             response.setValue("ResponseBody", apiResponse.get("responseMessage"));
         }
         return response;
@@ -253,46 +253,56 @@ public class EsimActivationProcessor extends RequestProcessorAbstract
         return headers;
     }
 
+
     /**
-     * Updates the inventory status based on the notification status received from the API.
+     * Updates the inventory status based on the notification status received from the
+     * API.
      *
      * @param ctx The delegate context containing the API request data
      * @return
      * @throws SystemException If there's an error during inventory update
      */
-    private DelegateResponse updateInventory(DelegateContext ctx) throws SystemException {
+    private DelegateResponse updateInventory(DelegateContext ctx) throws SystemException
+    {
         DelegateResponse response = getNewResponseObject();
-        try {
+        try
+        {
             // Extract the notification status from the request
             String notificationJsonStr = ctx.getStringValue("notificationPointStatus");
             JSONObject notificationJson = JSONFactoryUtil.createJSONObject(notificationJsonStr);
-
             // Extract status from the notification JSON
             String notificationPointStatus = notificationJson.getString("status");
-            logger_.info("notificationPointStatus: "+notificationPointStatus);
-            if (notificationPointStatus != null) {
+            logger_.info("notificationPointStatus: " + notificationPointStatus);
+            if (StringUtils.isNotEmpty(notificationPointStatus))
+            {
                 String eid = ctx.getStringValue("eid");
                 String iccid = ctx.getStringValue("iccid");
                 InventoryRepository inventory = InventoryRepositoryLocalServiceUtil.getInventoryRepository(iccid);
-                if (inventory != null) {
+                if (inventory != null)
+                {
                     InventoryState inventoryState = InventoryState.valueOf(notificationPointStatus.toUpperCase());
                     inventory.setEsimStatus(inventoryState.getIntValue());
                     InventoryRepositoryLocalServiceUtil.updateInventoryRepository(inventory);
-                    logger.info("Successfully updated inventory status for EID: " + eid +
-                            " / ICCID: " + iccid + " to status: " + notificationPointStatus);
+                    logger.info("Successfully updated inventory status for EID: " + eid + " / ICCID: " + iccid + " to status: "
+                            + notificationPointStatus);
                     response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_SUCCESS);
-
-                } else {
+                }
+                else
+                {
                     logger.error("No inventory found for EID: " + eid + " / ICCID: " + iccid);
                     response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_INVENTORY_NOT_FOUND);
                 }
-            } else {
+            }
+            else
+            {
                 logger.error("No notificationPointStatus found in the request");
                 response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_INVENTORY_NOT_FOUND);
             }
-        } catch (Exception e) {
-            logger.error("Error updating inventory: " + e.getMessage());
-            throw new SystemException("Failed to update inventory", e);
+        }
+        catch (JSONException e)
+        {
+            logger.error("Error while updating esim profile status: " + e.getMessage());
+            response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_INVENTORY_NOT_FOUND);
         }
         return response;
     }

@@ -6,7 +6,7 @@ import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.administrator.utils.DateUtil;
-import com.alepo.se.crm.inventory.exception.NoSuchInventoryRepositoryException;
+import com.alepo.se.crm.inventory.enums.InventoryState;
 import com.alepo.se.crm.inventory.model.InventoryRepository;
 import com.alepo.se.crm.inventory.service.InventoryRepositoryLocalServiceUtil;
 import com.alepo.se.crm.pc.constants.FeeCategoryConstants;
@@ -937,10 +937,6 @@ public final class ServiceFacade
         for (ServicesTransactions servicesTransactions : servicesTransactionsList)
         {
             boolean isEsimService = servicesTransactions.isEsimService();
-            if (isEsimService)
-            {
-                validateEsimServiceCancellation(ctx, servicesTransactions);
-            }
             ServicesTransactionsLocalServiceUtil.cancelServiceTransaction(servicesTransactions, servicesTransactions.fetchSubscriber(),
                     servicesTransactions.fetchServiceOption(), ctx.getDateStamp());
             SubscriberLocalServiceUtil.removeSubscriberTokens(users, servicesTransactions.fetchServiceOption());
@@ -1324,7 +1320,7 @@ public final class ServiceFacade
 
     private void handleEsimPostCancellation(DelegateContext ctx, String subscriberId, ServicesTransactions serviceTransaction)
     {
-        boolean forceCancellationOfEsimService = (boolean) ctx.getValue("forceCancellationOfEsimService");
+        boolean forceCancellationOfEsimService = Boolean.parseBoolean((String) ctx.getValue("forceCancellationOfEsimService"));
         boolean isPurchaseOperation = Boolean.parseBoolean((String) ctx.getValue("isPurchaseRequest"));
         if (forceCancellationOfEsimService)
         {
@@ -1332,26 +1328,27 @@ public final class ServiceFacade
         }
         else if (isPurchaseOperation)
         {
-            try
-            {
-                EsimAcitivityUtil.processESimCancelOrder(subscriberId, (String) ctx.getValue("ICCID"));
-            }
-            catch (NoSuchInventoryRepositoryException e)
-            {
-                // TODO : Handle Exception
-            }
+            EsimAcitivityUtil.processESimCancelOrder(subscriberId, (String) ctx.getValue("ICCID"));
         }
     }
 
 
-    private void validateEsimServiceCancellation(DelegateContext ctx, ServicesTransactions servicesTransactions)
+    public void validateEsimServiceCancellation(DelegateContext ctx, ServicesTransactions servicesTransactions)
     {
-        String iccidValue = servicesTransactions.getICCID();
+        String iccidValue = servicesTransactions.getServiceParameterValue(StringPoolExt.ICCID);
         ctx.setValue("ICCID", iccidValue);
-        boolean isAllowEsimServiceCancellation = servicesTransactions
-                .isAllowEsimServiceCancellation(Boolean.parseBoolean((String) ctx.getValue("forceCancellationOfEsimService")), iccidValue);
-        ctx.setValue("forceCancellationOfEsimService", isAllowEsimServiceCancellation);
-        if (!isAllowEsimServiceCancellation)
+        boolean isAllowCancel = true;
+        boolean forceCancel = Boolean.parseBoolean((String) ctx.getValue("forceCancellationOfEsimService"));
+        if (!forceCancel)
+        {
+            InventoryRepository inventoryRepository = InventoryRepositoryLocalServiceUtil.getInventoryRepository(iccidValue);
+            int esimStatus = inventoryRepository.getEsimStatus();
+            if (esimStatus == InventoryState.INSTALLED.getIntValue() || esimStatus == InventoryState.DOWNLOADED.getIntValue())
+            {
+                isAllowCancel = false;
+            }
+        }
+        if (!isAllowCancel)
         {
             throw new AlepoRollBackException(SubscriberManagementErrorKeys.KEY_ESIM_SERVICE_CANCEL_NOT_ALLOWED);
         }

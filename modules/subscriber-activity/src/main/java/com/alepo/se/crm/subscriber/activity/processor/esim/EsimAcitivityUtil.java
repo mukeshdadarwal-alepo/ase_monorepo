@@ -52,11 +52,15 @@ public class EsimAcitivityUtil
                 throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_ICCID_NOT_FOUND_OR_IS_EMPTY);
             }
             ctx.setValue("ICCID", iccidValue);
-            processLocalInventory(iccidValue, ctx);
+            processLocalInventory(eidValue, iccidValue, ctx);
         }
         else
         {
-            processExternalInventory(ctx);
+            // TODO: Check what should be the profileType value, profileType is required
+            // in downloadOrder SMDP API call if ICCID is not passed (in case of external
+            // inventory flow)
+            // ctx.setValue("profileType", "myProfileType");
+            processExternalInventory(eidValue, ctx);
         }
     }
 
@@ -117,13 +121,15 @@ public class EsimAcitivityUtil
     }
 
 
-    private static void processLocalInventory(String iccidValue, DelegateContext ctx)
+    private static void processLocalInventory(String eidValue, String iccidValue, DelegateContext ctx)
     {
+        InventoryRepository inventory = validateAndRetrieveInventory(eidValue, iccidValue);
         DelegateResponse downloadOrderResponse = DelegateHandler.getInstance().process(ctx, PipelineOperationsConstants.ESIMDOWNLOADORDER);
         logOperationsHistory(ctx);
         if (downloadOrderResponse.getStatusCode() == 0 || downloadOrderResponse.getStatusCode() == 200)
         {
-            updateInventory(iccidValue);
+            inventory.setEsimStatus(InventoryState.LINKED.getIntValue());
+            InventoryRepositoryLocalServiceUtil.updateInventoryRepository(inventory);
         }
         else
         {
@@ -133,7 +139,7 @@ public class EsimAcitivityUtil
     }
 
 
-    private static void processExternalInventory(DelegateContext ctx)
+    private static void processExternalInventory(String eidValue, DelegateContext ctx)
     {
         DelegateResponse downloadOrderResponse = DelegateHandler.getInstance().process(ctx, PipelineOperationsConstants.ESIMDOWNLOADORDER);
         logOperationsHistory(ctx);
@@ -145,11 +151,13 @@ public class EsimAcitivityUtil
                 JsonElement jsonElement = new JsonParser().parse(responseBody);
                 JsonObject jsonObject = jsonElement.getAsJsonObject();
                 JsonObject responseBodyObj = jsonObject.getAsJsonObject("ResponseBody").getAsJsonObject("body");
-                String iccid = responseBodyObj.get("iccid").getAsString();
-                logger.debug("ICCID received in SMDP return:" + iccid);
-                updateInventory(iccid);
+                String iccidValue = responseBodyObj.get("iccid").getAsString();
+                logger.debug("ICCID received in SMDP response: " + iccidValue);
+                InventoryRepository inventory = validateAndRetrieveInventory(eidValue, iccidValue);
+                inventory.setEsimStatus(InventoryState.LINKED.getIntValue());
+                InventoryRepositoryLocalServiceUtil.updateInventoryRepository(inventory);
                 Map<String, Object> contextMap = ctx.getKeyparamMap();
-                updateIccidInContext(contextMap, iccid);
+                updateIccidInContext(contextMap, iccidValue);
             }
             catch (AlepoRollBackException e)
             {
@@ -160,6 +168,25 @@ public class EsimAcitivityUtil
         else
         {
             throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_ERROR_DURING_INVENTORY_ALLOCATION);
+        }
+    }
+
+
+    private static InventoryRepository validateAndRetrieveInventory(String eidValue, String iccidValue)
+    {
+        try
+        {
+            InventoryRepository inventory = InventoryRepositoryLocalServiceUtil.getInventoryRepository(iccidValue);
+            if (inventory.getEsimStatus() != 0)
+            {
+                throw new NoSuchInventoryRepositoryException("ESIM Profile status for ICCID " + iccidValue + " is not in Available State");
+            }
+            return inventory;
+        }
+        catch (SystemException | NoSuchInventoryRepositoryException e)
+        {
+            processESimCancelOrder(eidValue, iccidValue);
+            throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_INVENTORY_NOT_FOUND, iccidValue);
         }
     }
 
@@ -178,14 +205,6 @@ public class EsimAcitivityUtil
         {
             logger.error("Failed to log operations history for " + PipelineOperationsConstants.ESIMDOWNLOADORDER + e.getMessage());
         }
-    }
-
-
-    private static void updateInventory(String iccidValue)
-    {
-        InventoryRepository inventory = InventoryRepositoryLocalServiceUtil.getInventoryRepository(iccidValue);
-        inventory.setEsimStatus(InventoryState.LINKED.getIntValue());
-        InventoryRepositoryLocalServiceUtil.updateInventoryRepository(inventory);
     }
 
 
@@ -236,27 +255,25 @@ public class EsimAcitivityUtil
     }
 
 
-    public static DelegateResponse processESimCancelOrder(String subscriberId, String iccid) throws NoSuchInventoryRepositoryException
+    public static DelegateResponse processESimCancelOrder(String eid, String iccid)
     {
-        logger.info("Processing eSimCancelOrder operation with ICCID: " + iccid);
-        InventoryRepository inventory = InventoryRepositoryLocalServiceUtil.getInventoryRepository(iccid);
         DelegateResponse cancelOrderResponse = new DelegateResponse();
-        if (inventory != null)
+        try
         {
+            logger.info("Processing eSimCancelOrder operation with ICCID: " + iccid);
+            DelegateContext cancelOrderContext = new DelegateContext();
+            cancelOrderContext.setValue("eid", eid);
+            cancelOrderContext.setValue("iccid", iccid);
+            cancelOrderContext.setValue("finalProfileStatusIndicator", "AVAILABLE");
+            cancelOrderResponse = DelegateHandler.getInstance().process(cancelOrderContext, PipelineOperationsConstants.ESIMCANCELORDER);
+            InventoryRepository inventory = InventoryRepositoryLocalServiceUtil.getInventoryRepository(iccid);
             inventory.setEsimStatus(InventoryState.AVAILABLE.getIntValue());
             InventoryRepositoryLocalServiceUtil.updateInventoryRepository(inventory);
-            logger.info("Inventory status is updated to Available");
-            DelegateContext cancelOrderContext = new DelegateContext();
-            cancelOrderContext.setOperationCode("eSimCancelOrder");
-            cancelOrderContext.setValue("subscriberId", subscriberId);
-            cancelOrderContext.setValue("finalProfileStatusIndicator", "AVAILABLE");
-            cancelOrderContext.setValue("iccid", iccid);
-            cancelOrderResponse = DelegateHandler.getInstance().process(cancelOrderContext);
+            logger.info("ICCID Esim Profile status is updated to Available");
         }
-        else
+        catch (SystemException e)
         {
-            logger.error("Inventory could not be found");
-            throw new NoSuchInventoryRepositoryException();
+            cancelOrderResponse.setStatusKey(PipelineOperationsConstants.ESIMCANCELORDER, SubscriberActivityErrorKeys.KEY_INVENTORY_NOT_FOUND, iccid);
         }
         return cancelOrderResponse;
     }
