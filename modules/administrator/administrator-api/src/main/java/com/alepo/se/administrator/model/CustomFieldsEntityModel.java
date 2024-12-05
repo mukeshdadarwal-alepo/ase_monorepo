@@ -15,6 +15,7 @@ import com.alepo.se.administrator.service.persistence.CustomFieldsEntityPK;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import org.osgi.annotation.versioning.ProviderType;
 
@@ -37,7 +38,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface CustomFieldsEntityModel extends BaseModel<CustomFieldsEntity>
+public interface CustomFieldsEntityModel extends BaseModel<CustomFieldsEntity>, ShardedModel
 {
 
     /*
@@ -61,6 +62,24 @@ public interface CustomFieldsEntityModel extends BaseModel<CustomFieldsEntity>
      * @param primaryKey the primary key of this custom fields entity
      */
     public void setPrimaryKey(CustomFieldsEntityPK primaryKey);
+
+
+    /**
+     * Returns the company ID of this custom fields entity.
+     *
+     * @return the company ID of this custom fields entity
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this custom fields entity.
+     *
+     * @param companyId the company ID of this custom fields entity
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

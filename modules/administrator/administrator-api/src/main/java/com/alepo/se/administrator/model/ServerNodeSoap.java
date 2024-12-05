@@ -32,6 +32,7 @@ public class ServerNodeSoap implements Serializable
     public static ServerNodeSoap toSoapModel(ServerNode model)
     {
         ServerNodeSoap soapModel = new ServerNodeSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setServerIp(model.getServerIp());
         soapModel.setServerName(model.getServerName());
         soapModel.setPort(model.getPort());
@@ -98,6 +99,18 @@ public class ServerNodeSoap implements Serializable
     }
 
 
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
+    }
+
+
     public long getServerIp()
     {
         return _serverIp;
@@ -145,6 +158,7 @@ public class ServerNodeSoap implements Serializable
         _secret = secret;
     }
 
+    private long _companyId;
     private long _serverIp;
     private String _serverName;
     private int _port;

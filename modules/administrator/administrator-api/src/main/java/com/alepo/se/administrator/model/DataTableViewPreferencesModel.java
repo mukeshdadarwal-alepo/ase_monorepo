@@ -15,6 +15,7 @@ import com.alepo.se.administrator.service.persistence.DataTableViewPreferencesPK
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import org.osgi.annotation.versioning.ProviderType;
 
@@ -37,7 +38,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface DataTableViewPreferencesModel extends BaseModel<DataTableViewPreferences>
+public interface DataTableViewPreferencesModel extends BaseModel<DataTableViewPreferences>, ShardedModel
 {
 
     /*
@@ -61,6 +62,24 @@ public interface DataTableViewPreferencesModel extends BaseModel<DataTableViewPr
      * @param primaryKey the primary key of this data table view preferences
      */
     public void setPrimaryKey(DataTableViewPreferencesPK primaryKey);
+
+
+    /**
+     * Returns the company ID of this data table view preferences.
+     *
+     * @return the company ID of this data table view preferences
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this data table view preferences.
+     *
+     * @param companyId the company ID of this data table view preferences
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

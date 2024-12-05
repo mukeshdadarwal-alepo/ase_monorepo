@@ -43,6 +43,7 @@ public class LogedInTableauClientIpWrapper extends BaseModelWrapper<LogedInTable
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("clientIp", getClientIp());
         attributes.put("tableauTicket", getTableauTicket());
         attributes.put("accessCount", getAccessCount());
@@ -53,6 +54,11 @@ public class LogedInTableauClientIpWrapper extends BaseModelWrapper<LogedInTable
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         String clientIp = (String) attributes.get("clientIp");
         if (clientIp != null)
         {
@@ -92,6 +98,18 @@ public class LogedInTableauClientIpWrapper extends BaseModelWrapper<LogedInTable
     public String getClientIp()
     {
         return model.getClientIp();
+    }
+
+
+    /**
+     * Returns the company ID of this loged in tableau client ip.
+     *
+     * @return the company ID of this loged in tableau client ip
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -147,6 +165,18 @@ public class LogedInTableauClientIpWrapper extends BaseModelWrapper<LogedInTable
     public void setClientIp(String clientIp)
     {
         model.setClientIp(clientIp);
+    }
+
+
+    /**
+     * Sets the company ID of this loged in tableau client ip.
+     *
+     * @param companyId the company ID of this loged in tableau client ip
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

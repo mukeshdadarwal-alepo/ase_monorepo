@@ -138,6 +138,203 @@ public class ServerNodeUtil
 
 
     /**
+     * Returns all the server nodes where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching server nodes
+     */
+    public static List<ServerNode> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the server nodes where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ServerNodeModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of server nodes
+     * @param end the upper bound of the range of server nodes (not inclusive)
+     * @return the range of matching server nodes
+     */
+    public static List<ServerNode> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the server nodes where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ServerNodeModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of server nodes
+     * @param end the upper bound of the range of server nodes (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching server nodes
+     */
+    public static List<ServerNode> findByCompanyId(long companyId, int start, int end, OrderByComparator<ServerNode> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the server nodes where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ServerNodeModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of server nodes
+     * @param end the upper bound of the range of server nodes (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching server nodes
+     */
+    public static List<ServerNode> findByCompanyId(long companyId, int start, int end, OrderByComparator<ServerNode> orderByComparator,
+            boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first server node in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching server node
+     * @throws NoSuchServerNodeException if a matching server node could not be found
+     */
+    public static ServerNode findByCompanyId_First(long companyId, OrderByComparator<ServerNode> orderByComparator)
+            throws com.alepo.se.administrator.exception.NoSuchServerNodeException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first server node in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching server node, or <code>null</code> if a matching server
+     *         node could not be found
+     */
+    public static ServerNode fetchByCompanyId_First(long companyId, OrderByComparator<ServerNode> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last server node in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching server node
+     * @throws NoSuchServerNodeException if a matching server node could not be found
+     */
+    public static ServerNode findByCompanyId_Last(long companyId, OrderByComparator<ServerNode> orderByComparator)
+            throws com.alepo.se.administrator.exception.NoSuchServerNodeException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last server node in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching server node, or <code>null</code> if a matching server
+     *         node could not be found
+     */
+    public static ServerNode fetchByCompanyId_Last(long companyId, OrderByComparator<ServerNode> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the server nodes before and after the current server node in the ordered
+     * set where companyId = &#63;.
+     *
+     * @param serverIp the primary key of the current server node
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next server node
+     * @throws NoSuchServerNodeException if a server node with the primary key could not
+     *             be found
+     */
+    public static ServerNode[] findByCompanyId_PrevAndNext(long serverIp, long companyId, OrderByComparator<ServerNode> orderByComparator)
+            throws com.alepo.se.administrator.exception.NoSuchServerNodeException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(serverIp, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the server nodes where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of server nodes where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching server nodes
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
+    }
+
+
+    /**
      * Caches the server node in the entity cache if it is enabled.
      *
      * @param serverNode the server node

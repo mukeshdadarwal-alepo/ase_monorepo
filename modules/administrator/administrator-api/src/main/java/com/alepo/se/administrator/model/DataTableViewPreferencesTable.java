@@ -28,6 +28,7 @@ public class DataTableViewPreferencesTable extends BaseTable<DataTableViewPrefer
 {
 
     public static final DataTableViewPreferencesTable INSTANCE = new DataTableViewPreferencesTable();
+    public final Column<DataTableViewPreferencesTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<DataTableViewPreferencesTable, Long> plId = createColumn("plId", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<DataTableViewPreferencesTable, Long> userId = createColumn("userid", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<DataTableViewPreferencesTable, String> tableId = createColumn("tableId", String.class, Types.VARCHAR, Column.FLAG_PRIMARY);

@@ -40,6 +40,7 @@ public class SubSystemsWrapper extends BaseModelWrapper<SubSystems> implements M
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("subSystemIndex", getSubSystemIndex());
         attributes.put("subSystemId", getSubSystemId());
         attributes.put("subSystemType", getSubSystemType());
@@ -50,6 +51,11 @@ public class SubSystemsWrapper extends BaseModelWrapper<SubSystems> implements M
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long subSystemIndex = (Long) attributes.get("subSystemIndex");
         if (subSystemIndex != null)
         {
@@ -65,6 +71,18 @@ public class SubSystemsWrapper extends BaseModelWrapper<SubSystems> implements M
         {
             setSubSystemType(subSystemType);
         }
+    }
+
+
+    /**
+     * Returns the company ID of this sub systems.
+     *
+     * @return the company ID of this sub systems
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -120,6 +138,18 @@ public class SubSystemsWrapper extends BaseModelWrapper<SubSystems> implements M
     public void persist()
     {
         model.persist();
+    }
+
+
+    /**
+     * Sets the company ID of this sub systems.
+     *
+     * @param companyId the company ID of this sub systems
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

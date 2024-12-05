@@ -28,6 +28,7 @@ public class PipelineProcessorsTable extends BaseTable<PipelineProcessorsTable>
 {
 
     public static final PipelineProcessorsTable INSTANCE = new PipelineProcessorsTable();
+    public final Column<PipelineProcessorsTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<PipelineProcessorsTable, Long> processorIndex = createColumn("processorIndex", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<PipelineProcessorsTable, Long> operationIndex = createColumn("operationIndex", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<PipelineProcessorsTable, String> processorType = createColumn("processorType", String.class, Types.VARCHAR,

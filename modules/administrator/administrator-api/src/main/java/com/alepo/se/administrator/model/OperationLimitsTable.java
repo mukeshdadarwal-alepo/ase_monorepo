@@ -28,6 +28,7 @@ public class OperationLimitsTable extends BaseTable<OperationLimitsTable>
 {
 
     public static final OperationLimitsTable INSTANCE = new OperationLimitsTable();
+    public final Column<OperationLimitsTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<OperationLimitsTable, Long> operationLimitIndex = createColumn("OperationLimitIndex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<OperationLimitsTable, Long> operationsEventIndex = createColumn("OperationsEventIndex", Long.class, Types.BIGINT,

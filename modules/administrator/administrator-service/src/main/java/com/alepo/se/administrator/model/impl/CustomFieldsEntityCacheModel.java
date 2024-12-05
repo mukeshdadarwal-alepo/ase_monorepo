@@ -63,8 +63,10 @@ public class CustomFieldsEntityCacheModel implements CacheModel<CustomFieldsEnti
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(27);
-        sb.append("{entityName=");
+        StringBundler sb = new StringBundler(29);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", entityName=");
         sb.append(entityName);
         sb.append(", fieldName=");
         sb.append(fieldName);
@@ -99,6 +101,7 @@ public class CustomFieldsEntityCacheModel implements CacheModel<CustomFieldsEnti
     public CustomFieldsEntity toEntityModel()
     {
         CustomFieldsEntityImpl customFieldsEntityImpl = new CustomFieldsEntityImpl();
+        customFieldsEntityImpl.setCompanyId(companyId);
         if (entityName == null)
         {
             customFieldsEntityImpl.setEntityName("");
@@ -169,6 +172,7 @@ public class CustomFieldsEntityCacheModel implements CacheModel<CustomFieldsEnti
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         entityName = objectInput.readUTF();
         fieldName = objectInput.readUTF();
         fieldlabel = objectInput.readUTF();
@@ -189,6 +193,7 @@ public class CustomFieldsEntityCacheModel implements CacheModel<CustomFieldsEnti
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         if (entityName == null)
         {
             objectOutput.writeUTF("");
@@ -253,6 +258,7 @@ public class CustomFieldsEntityCacheModel implements CacheModel<CustomFieldsEnti
         objectOutput.writeInt(orderNumber);
     }
 
+    public long companyId;
     public String entityName;
     public String fieldName;
     public String fieldlabel;

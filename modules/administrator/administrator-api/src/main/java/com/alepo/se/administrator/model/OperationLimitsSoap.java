@@ -31,6 +31,7 @@ public class OperationLimitsSoap implements Serializable
     public static OperationLimitsSoap toSoapModel(OperationLimits model)
     {
         OperationLimitsSoap soapModel = new OperationLimitsSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setOperationLimitIndex(model.getOperationLimitIndex());
         soapModel.setOperationsEventIndex(model.getOperationsEventIndex());
         soapModel.setApplyLimitFor(model.getApplyLimitFor());
@@ -97,6 +98,18 @@ public class OperationLimitsSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setOperationLimitIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -183,6 +196,7 @@ public class OperationLimitsSoap implements Serializable
         _description = description;
     }
 
+    private long _companyId;
     private long _operationLimitIndex;
     private long _operationsEventIndex;
     private int _applyLimitFor;

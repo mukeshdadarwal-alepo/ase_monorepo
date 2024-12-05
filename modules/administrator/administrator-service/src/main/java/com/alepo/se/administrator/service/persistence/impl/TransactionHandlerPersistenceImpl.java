@@ -32,6 +32,7 @@ import com.liferay.portal.kernel.dao.orm.SessionFactory;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 import com.liferay.portal.kernel.service.persistence.impl.BasePersistenceImpl;
 import com.liferay.portal.kernel.util.HashMapDictionary;
@@ -187,6 +188,7 @@ public class TransactionHandlerPersistenceImpl extends BasePersistenceImpl<Trans
         TransactionHandler transactionHandler = new TransactionHandlerImpl();
         transactionHandler.setNew(true);
         transactionHandler.setPrimaryKey(queryId);
+        transactionHandler.setCompanyId(CompanyThreadLocal.getCompanyId());
         return transactionHandler;
     }
 

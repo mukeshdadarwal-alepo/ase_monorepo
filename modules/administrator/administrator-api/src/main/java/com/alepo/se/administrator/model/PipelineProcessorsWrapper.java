@@ -40,6 +40,7 @@ public class PipelineProcessorsWrapper extends BaseModelWrapper<PipelineProcesso
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("processorIndex", getProcessorIndex());
         attributes.put("operationIndex", getOperationIndex());
         attributes.put("processorType", getProcessorType());
@@ -54,6 +55,11 @@ public class PipelineProcessorsWrapper extends BaseModelWrapper<PipelineProcesso
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long processorIndex = (Long) attributes.get("processorIndex");
         if (processorIndex != null)
         {
@@ -89,6 +95,18 @@ public class PipelineProcessorsWrapper extends BaseModelWrapper<PipelineProcesso
         {
             setReturnExecution(returnExecution);
         }
+    }
+
+
+    /**
+     * Returns the company ID of this pipeline processors.
+     *
+     * @return the company ID of this pipeline processors
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -205,6 +223,18 @@ public class PipelineProcessorsWrapper extends BaseModelWrapper<PipelineProcesso
     public void persist()
     {
         model.persist();
+    }
+
+
+    /**
+     * Sets the company ID of this pipeline processors.
+     *
+     * @param companyId the company ID of this pipeline processors
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

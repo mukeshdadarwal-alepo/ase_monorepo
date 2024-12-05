@@ -41,6 +41,7 @@ public class ActionLogWrapper extends BaseModelWrapper<ActionLog> implements Act
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("actionLogIndex", getActionLogIndex());
         attributes.put("actionTime", getActionTime());
         attributes.put("userId", getUserId());
@@ -59,6 +60,11 @@ public class ActionLogWrapper extends BaseModelWrapper<ActionLog> implements Act
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long actionLogIndex = (Long) attributes.get("actionLogIndex");
         if (actionLogIndex != null)
         {
@@ -162,6 +168,18 @@ public class ActionLogWrapper extends BaseModelWrapper<ActionLog> implements Act
     public String getComments()
     {
         return model.getComments();
+    }
+
+
+    /**
+     * Returns the company ID of this action log.
+     *
+     * @return the company ID of this action log
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -313,6 +331,18 @@ public class ActionLogWrapper extends BaseModelWrapper<ActionLog> implements Act
     public void setComments(String comments)
     {
         model.setComments(comments);
+    }
+
+
+    /**
+     * Sets the company ID of this action log.
+     *
+     * @param companyId the company ID of this action log
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

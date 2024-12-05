@@ -42,6 +42,171 @@ public interface ServerNodePersistence extends BasePersistence<ServerNode>
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
     /**
+     * Returns all the server nodes where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching server nodes
+     */
+    public java.util.List<ServerNode> findByCompanyId(long companyId);
+
+
+    /**
+     * Returns a range of all the server nodes where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ServerNodeModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of server nodes
+     * @param end the upper bound of the range of server nodes (not inclusive)
+     * @return the range of matching server nodes
+     */
+    public java.util.List<ServerNode> findByCompanyId(long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the server nodes where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ServerNodeModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of server nodes
+     * @param end the upper bound of the range of server nodes (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching server nodes
+     */
+    public java.util.List<ServerNode> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<ServerNode> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the server nodes where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ServerNodeModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of server nodes
+     * @param end the upper bound of the range of server nodes (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching server nodes
+     */
+    public java.util.List<ServerNode> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<ServerNode> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first server node in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching server node
+     * @throws NoSuchServerNodeException if a matching server node could not be found
+     */
+    public ServerNode findByCompanyId_First(long companyId, com.liferay.portal.kernel.util.OrderByComparator<ServerNode> orderByComparator)
+            throws NoSuchServerNodeException;
+
+
+    /**
+     * Returns the first server node in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching server node, or <code>null</code> if a matching server
+     *         node could not be found
+     */
+    public ServerNode fetchByCompanyId_First(long companyId, com.liferay.portal.kernel.util.OrderByComparator<ServerNode> orderByComparator);
+
+
+    /**
+     * Returns the last server node in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching server node
+     * @throws NoSuchServerNodeException if a matching server node could not be found
+     */
+    public ServerNode findByCompanyId_Last(long companyId, com.liferay.portal.kernel.util.OrderByComparator<ServerNode> orderByComparator)
+            throws NoSuchServerNodeException;
+
+
+    /**
+     * Returns the last server node in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching server node, or <code>null</code> if a matching server
+     *         node could not be found
+     */
+    public ServerNode fetchByCompanyId_Last(long companyId, com.liferay.portal.kernel.util.OrderByComparator<ServerNode> orderByComparator);
+
+
+    /**
+     * Returns the server nodes before and after the current server node in the ordered
+     * set where companyId = &#63;.
+     *
+     * @param serverIp the primary key of the current server node
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next server node
+     * @throws NoSuchServerNodeException if a server node with the primary key could not
+     *             be found
+     */
+    public ServerNode[] findByCompanyId_PrevAndNext(long serverIp, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<ServerNode> orderByComparator) throws NoSuchServerNodeException;
+
+
+    /**
+     * Removes all the server nodes where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public void removeByCompanyId(long companyId);
+
+
+    /**
+     * Returns the number of server nodes where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching server nodes
+     */
+    public int countByCompanyId(long companyId);
+
+
+    /**
      * Caches the server node in the entity cache if it is enabled.
      *
      * @param serverNode the server node

@@ -33,6 +33,7 @@ import com.liferay.portal.kernel.dao.orm.SessionFactory;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 import com.liferay.portal.kernel.service.persistence.impl.BasePersistenceImpl;
 import com.liferay.portal.kernel.util.HashMapDictionary;
@@ -93,20 +94,23 @@ public class OperationLimitsPersistenceImpl extends BasePersistenceImpl<Operatio
 
 
     /**
-     * Returns all the operation limitses where operationsEventIndex = &#63;.
+     * Returns all the operation limitses where operationsEventIndex = &#63; and companyId
+     * = &#63;.
      *
      * @param operationsEventIndex the operations event index
+     * @param companyId the company ID
      * @return the matching operation limitses
      */
     @Override
-    public List<OperationLimits> findByOperationsEvent(long operationsEventIndex)
+    public List<OperationLimits> findByOperationsEvent(long operationsEventIndex, long companyId)
     {
-        return findByOperationsEvent(operationsEventIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findByOperationsEvent(operationsEventIndex, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
-     * Returns a range of all the operation limitses where operationsEventIndex = &#63;.
+     * Returns a range of all the operation limitses where operationsEventIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -120,20 +124,21 @@ public class OperationLimitsPersistenceImpl extends BasePersistenceImpl<Operatio
      * </p>
      *
      * @param operationsEventIndex the operations event index
+     * @param companyId the company ID
      * @param start the lower bound of the range of operation limitses
      * @param end the upper bound of the range of operation limitses (not inclusive)
      * @return the range of matching operation limitses
      */
     @Override
-    public List<OperationLimits> findByOperationsEvent(long operationsEventIndex, int start, int end)
+    public List<OperationLimits> findByOperationsEvent(long operationsEventIndex, long companyId, int start, int end)
     {
-        return findByOperationsEvent(operationsEventIndex, start, end, null);
+        return findByOperationsEvent(operationsEventIndex, companyId, start, end, null);
     }
 
 
     /**
      * Returns an ordered range of all the operation limitses where operationsEventIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -147,6 +152,7 @@ public class OperationLimitsPersistenceImpl extends BasePersistenceImpl<Operatio
      * </p>
      *
      * @param operationsEventIndex the operations event index
+     * @param companyId the company ID
      * @param start the lower bound of the range of operation limitses
      * @param end the upper bound of the range of operation limitses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -154,16 +160,16 @@ public class OperationLimitsPersistenceImpl extends BasePersistenceImpl<Operatio
      * @return the ordered range of matching operation limitses
      */
     @Override
-    public List<OperationLimits> findByOperationsEvent(long operationsEventIndex, int start, int end,
+    public List<OperationLimits> findByOperationsEvent(long operationsEventIndex, long companyId, int start, int end,
             OrderByComparator<OperationLimits> orderByComparator)
     {
-        return findByOperationsEvent(operationsEventIndex, start, end, orderByComparator, true);
+        return findByOperationsEvent(operationsEventIndex, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
      * Returns an ordered range of all the operation limitses where operationsEventIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -177,6 +183,7 @@ public class OperationLimitsPersistenceImpl extends BasePersistenceImpl<Operatio
      * </p>
      *
      * @param operationsEventIndex the operations event index
+     * @param companyId the company ID
      * @param start the lower bound of the range of operation limitses
      * @param end the upper bound of the range of operation limitses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -185,7 +192,7 @@ public class OperationLimitsPersistenceImpl extends BasePersistenceImpl<Operatio
      * @return the ordered range of matching operation limitses
      */
     @Override
-    public List<OperationLimits> findByOperationsEvent(long operationsEventIndex, int start, int end,
+    public List<OperationLimits> findByOperationsEvent(long operationsEventIndex, long companyId, int start, int end,
             OrderByComparator<OperationLimits> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
@@ -195,13 +202,13 @@ public class OperationLimitsPersistenceImpl extends BasePersistenceImpl<Operatio
             if (useFinderCache)
             {
                 finderPath = _finderPathWithoutPaginationFindByOperationsEvent;
-                finderArgs = new Object[]{operationsEventIndex};
+                finderArgs = new Object[]{operationsEventIndex, companyId};
             }
         }
         else if (useFinderCache)
         {
             finderPath = _finderPathWithPaginationFindByOperationsEvent;
-            finderArgs = new Object[]{operationsEventIndex, start, end, orderByComparator};
+            finderArgs = new Object[]{operationsEventIndex, companyId, start, end, orderByComparator};
         }
         List<OperationLimits> list = null;
         if (useFinderCache)
@@ -211,7 +218,7 @@ public class OperationLimitsPersistenceImpl extends BasePersistenceImpl<Operatio
             {
                 for (OperationLimits operationLimits : list)
                 {
-                    if (operationsEventIndex != operationLimits.getOperationsEventIndex())
+                    if ((operationsEventIndex != operationLimits.getOperationsEventIndex()) || (companyId != operationLimits.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -224,14 +231,15 @@ public class OperationLimitsPersistenceImpl extends BasePersistenceImpl<Operatio
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(3);
+                sb = new StringBundler(4);
             }
             sb.append(_SQL_SELECT_OPERATIONLIMITS_WHERE);
             sb.append(_FINDER_COLUMN_OPERATIONSEVENT_OPERATIONSEVENTINDEX_2);
+            sb.append(_FINDER_COLUMN_OPERATIONSEVENT_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -248,6 +256,7 @@ public class OperationLimitsPersistenceImpl extends BasePersistenceImpl<Operatio
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(operationsEventIndex);
+                queryPos.add(companyId);
                 list = (List<OperationLimits>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -270,9 +279,10 @@ public class OperationLimitsPersistenceImpl extends BasePersistenceImpl<Operatio
 
     /**
      * Returns the first operation limits in the ordered set where operationsEventIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param operationsEventIndex the operations event index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching operation limits
@@ -280,18 +290,20 @@ public class OperationLimitsPersistenceImpl extends BasePersistenceImpl<Operatio
      *             found
      */
     @Override
-    public OperationLimits findByOperationsEvent_First(long operationsEventIndex, OrderByComparator<OperationLimits> orderByComparator)
-            throws NoSuchOperationLimitsException
+    public OperationLimits findByOperationsEvent_First(long operationsEventIndex, long companyId,
+            OrderByComparator<OperationLimits> orderByComparator) throws NoSuchOperationLimitsException
     {
-        OperationLimits operationLimits = fetchByOperationsEvent_First(operationsEventIndex, orderByComparator);
+        OperationLimits operationLimits = fetchByOperationsEvent_First(operationsEventIndex, companyId, orderByComparator);
         if (operationLimits != null)
         {
             return operationLimits;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("operationsEventIndex=");
         sb.append(operationsEventIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchOperationLimitsException(sb.toString());
     }
@@ -299,18 +311,20 @@ public class OperationLimitsPersistenceImpl extends BasePersistenceImpl<Operatio
 
     /**
      * Returns the first operation limits in the ordered set where operationsEventIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param operationsEventIndex the operations event index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching operation limits, or <code>null</code> if a matching
      *         operation limits could not be found
      */
     @Override
-    public OperationLimits fetchByOperationsEvent_First(long operationsEventIndex, OrderByComparator<OperationLimits> orderByComparator)
+    public OperationLimits fetchByOperationsEvent_First(long operationsEventIndex, long companyId,
+            OrderByComparator<OperationLimits> orderByComparator)
     {
-        List<OperationLimits> list = findByOperationsEvent(operationsEventIndex, 0, 1, orderByComparator);
+        List<OperationLimits> list = findByOperationsEvent(operationsEventIndex, companyId, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -321,9 +335,10 @@ public class OperationLimitsPersistenceImpl extends BasePersistenceImpl<Operatio
 
     /**
      * Returns the last operation limits in the ordered set where operationsEventIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param operationsEventIndex the operations event index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching operation limits
@@ -331,18 +346,20 @@ public class OperationLimitsPersistenceImpl extends BasePersistenceImpl<Operatio
      *             found
      */
     @Override
-    public OperationLimits findByOperationsEvent_Last(long operationsEventIndex, OrderByComparator<OperationLimits> orderByComparator)
+    public OperationLimits findByOperationsEvent_Last(long operationsEventIndex, long companyId, OrderByComparator<OperationLimits> orderByComparator)
             throws NoSuchOperationLimitsException
     {
-        OperationLimits operationLimits = fetchByOperationsEvent_Last(operationsEventIndex, orderByComparator);
+        OperationLimits operationLimits = fetchByOperationsEvent_Last(operationsEventIndex, companyId, orderByComparator);
         if (operationLimits != null)
         {
             return operationLimits;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("operationsEventIndex=");
         sb.append(operationsEventIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchOperationLimitsException(sb.toString());
     }
@@ -350,23 +367,25 @@ public class OperationLimitsPersistenceImpl extends BasePersistenceImpl<Operatio
 
     /**
      * Returns the last operation limits in the ordered set where operationsEventIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param operationsEventIndex the operations event index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching operation limits, or <code>null</code> if a matching
      *         operation limits could not be found
      */
     @Override
-    public OperationLimits fetchByOperationsEvent_Last(long operationsEventIndex, OrderByComparator<OperationLimits> orderByComparator)
+    public OperationLimits fetchByOperationsEvent_Last(long operationsEventIndex, long companyId,
+            OrderByComparator<OperationLimits> orderByComparator)
     {
-        int count = countByOperationsEvent(operationsEventIndex);
+        int count = countByOperationsEvent(operationsEventIndex, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<OperationLimits> list = findByOperationsEvent(operationsEventIndex, count - 1, count, orderByComparator);
+        List<OperationLimits> list = findByOperationsEvent(operationsEventIndex, companyId, count - 1, count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -377,10 +396,11 @@ public class OperationLimitsPersistenceImpl extends BasePersistenceImpl<Operatio
 
     /**
      * Returns the operation limitses before and after the current operation limits in the
-     * ordered set where operationsEventIndex = &#63;.
+     * ordered set where operationsEventIndex = &#63; and companyId = &#63;.
      *
      * @param operationLimitIndex the primary key of the current operation limits
      * @param operationsEventIndex the operations event index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next operation limits
@@ -388,7 +408,7 @@ public class OperationLimitsPersistenceImpl extends BasePersistenceImpl<Operatio
      *             could not be found
      */
     @Override
-    public OperationLimits[] findByOperationsEvent_PrevAndNext(long operationLimitIndex, long operationsEventIndex,
+    public OperationLimits[] findByOperationsEvent_PrevAndNext(long operationLimitIndex, long operationsEventIndex, long companyId,
             OrderByComparator<OperationLimits> orderByComparator) throws NoSuchOperationLimitsException
     {
         OperationLimits operationLimits = findByPrimaryKey(operationLimitIndex);
@@ -397,9 +417,9 @@ public class OperationLimitsPersistenceImpl extends BasePersistenceImpl<Operatio
         {
             session = openSession();
             OperationLimits[] array = new OperationLimitsImpl[3];
-            array[0] = getByOperationsEvent_PrevAndNext(session, operationLimits, operationsEventIndex, orderByComparator, true);
+            array[0] = getByOperationsEvent_PrevAndNext(session, operationLimits, operationsEventIndex, companyId, orderByComparator, true);
             array[1] = operationLimits;
-            array[2] = getByOperationsEvent_PrevAndNext(session, operationLimits, operationsEventIndex, orderByComparator, false);
+            array[2] = getByOperationsEvent_PrevAndNext(session, operationLimits, operationsEventIndex, companyId, orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -414,20 +434,21 @@ public class OperationLimitsPersistenceImpl extends BasePersistenceImpl<Operatio
 
 
     protected OperationLimits getByOperationsEvent_PrevAndNext(Session session, OperationLimits operationLimits, long operationsEventIndex,
-            OrderByComparator<OperationLimits> orderByComparator, boolean previous)
+            long companyId, OrderByComparator<OperationLimits> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(3);
+            sb = new StringBundler(4);
         }
         sb.append(_SQL_SELECT_OPERATIONLIMITS_WHERE);
         sb.append(_FINDER_COLUMN_OPERATIONSEVENT_OPERATIONSEVENTINDEX_2);
+        sb.append(_FINDER_COLUMN_OPERATIONSEVENT_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -502,6 +523,7 @@ public class OperationLimitsPersistenceImpl extends BasePersistenceImpl<Operatio
         query.setMaxResults(2);
         QueryPos queryPos = QueryPos.getInstance(query);
         queryPos.add(operationsEventIndex);
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(operationLimits))
@@ -522,15 +544,16 @@ public class OperationLimitsPersistenceImpl extends BasePersistenceImpl<Operatio
 
 
     /**
-     * Removes all the operation limitses where operationsEventIndex = &#63; from the
-     * database.
+     * Removes all the operation limitses where operationsEventIndex = &#63; and companyId
+     * = &#63; from the database.
      *
      * @param operationsEventIndex the operations event index
+     * @param companyId the company ID
      */
     @Override
-    public void removeByOperationsEvent(long operationsEventIndex)
+    public void removeByOperationsEvent(long operationsEventIndex, long companyId)
     {
-        for (OperationLimits operationLimits : findByOperationsEvent(operationsEventIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        for (OperationLimits operationLimits : findByOperationsEvent(operationsEventIndex, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(operationLimits);
         }
@@ -538,22 +561,25 @@ public class OperationLimitsPersistenceImpl extends BasePersistenceImpl<Operatio
 
 
     /**
-     * Returns the number of operation limitses where operationsEventIndex = &#63;.
+     * Returns the number of operation limitses where operationsEventIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param operationsEventIndex the operations event index
+     * @param companyId the company ID
      * @return the number of matching operation limitses
      */
     @Override
-    public int countByOperationsEvent(long operationsEventIndex)
+    public int countByOperationsEvent(long operationsEventIndex, long companyId)
     {
         FinderPath finderPath = _finderPathCountByOperationsEvent;
-        Object[] finderArgs = new Object[]{operationsEventIndex};
+        Object[] finderArgs = new Object[]{operationsEventIndex, companyId};
         Long count = (Long) finderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(2);
+            StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_OPERATIONLIMITS_WHERE);
             sb.append(_FINDER_COLUMN_OPERATIONSEVENT_OPERATIONSEVENTINDEX_2);
+            sb.append(_FINDER_COLUMN_OPERATIONSEVENT_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -562,6 +588,7 @@ public class OperationLimitsPersistenceImpl extends BasePersistenceImpl<Operatio
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(operationsEventIndex);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 finderCache.putResult(finderPath, finderArgs, count);
             }
@@ -577,7 +604,8 @@ public class OperationLimitsPersistenceImpl extends BasePersistenceImpl<Operatio
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_OPERATIONSEVENT_OPERATIONSEVENTINDEX_2 = "operationLimits.operationsEventIndex = ?";
+    private static final String _FINDER_COLUMN_OPERATIONSEVENT_OPERATIONSEVENTINDEX_2 = "operationLimits.operationsEventIndex = ? AND ";
+    private static final String _FINDER_COLUMN_OPERATIONSEVENT_COMPANYID_2 = "operationLimits.companyId = ?";
 
 
     public OperationLimitsPersistenceImpl()
@@ -693,6 +721,7 @@ public class OperationLimitsPersistenceImpl extends BasePersistenceImpl<Operatio
         OperationLimits operationLimits = new OperationLimitsImpl();
         operationLimits.setNew(true);
         operationLimits.setPrimaryKey(operationLimitIndex);
+        operationLimits.setCompanyId(CompanyThreadLocal.getCompanyId());
         return operationLimits;
     }
 
@@ -1133,13 +1162,14 @@ public class OperationLimitsPersistenceImpl extends BasePersistenceImpl<Operatio
         _finderPathWithoutPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0], new String[0],
                 true);
         _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
-        _finderPathWithPaginationFindByOperationsEvent = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByOperationsEvent",
-                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"OperationsEventIndex"}, true);
+        _finderPathWithPaginationFindByOperationsEvent = new FinderPath(
+                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByOperationsEvent", new String[]{Long.class.getName(), Long.class.getName(),
+                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"OperationsEventIndex", "companyId"}, true);
         _finderPathWithoutPaginationFindByOperationsEvent = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByOperationsEvent",
-                new String[]{Long.class.getName()}, new String[]{"OperationsEventIndex"}, true);
+                new String[]{Long.class.getName(), Long.class.getName()}, new String[]{"OperationsEventIndex", "companyId"}, true);
         _finderPathCountByOperationsEvent = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByOperationsEvent",
-                new String[]{Long.class.getName()}, new String[]{"OperationsEventIndex"}, false);
+                new String[]{Long.class.getName(), Long.class.getName()}, new String[]{"OperationsEventIndex", "companyId"}, false);
     }
 
 

@@ -33,6 +33,7 @@ public class LanguageResourcesSoap implements Serializable
     public static LanguageResourcesSoap toSoapModel(LanguageResources model)
     {
         LanguageResourcesSoap soapModel = new LanguageResourcesSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setLanguageKey(model.getLanguageKey());
         soapModel.setContent(model.getContent());
         soapModel.setLocale(model.getLocale());
@@ -99,6 +100,18 @@ public class LanguageResourcesSoap implements Serializable
     }
 
 
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
+    }
+
+
     public String getLanguageKey()
     {
         return _languageKey;
@@ -134,6 +147,7 @@ public class LanguageResourcesSoap implements Serializable
         _locale = locale;
     }
 
+    private long _companyId;
     private String _languageKey;
     private String _content;
     private String _locale;

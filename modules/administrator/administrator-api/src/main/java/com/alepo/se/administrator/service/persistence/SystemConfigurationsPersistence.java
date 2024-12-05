@@ -45,18 +45,19 @@ public interface SystemConfigurationsPersistence extends BasePersistence<SystemC
      */
     /**
      * Returns all the system configurationses where configGroup = &#63; and
-     * subSystemIndex = &#63;.
+     * subSystemIndex = &#63; and companyId = &#63;.
      *
      * @param configGroup the config group
      * @param subSystemIndex the sub system index
+     * @param companyId the company ID
      * @return the matching system configurationses
      */
-    public java.util.List<SystemConfigurations> findByConfigGroupAndSubSystemIndex(String configGroup, long subSystemIndex);
+    public java.util.List<SystemConfigurations> findByConfigGroupAndSubSystemIndex(String configGroup, long subSystemIndex, long companyId);
 
 
     /**
      * Returns a range of all the system configurationses where configGroup = &#63; and
-     * subSystemIndex = &#63;.
+     * subSystemIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -71,16 +72,18 @@ public interface SystemConfigurationsPersistence extends BasePersistence<SystemC
      *
      * @param configGroup the config group
      * @param subSystemIndex the sub system index
+     * @param companyId the company ID
      * @param start the lower bound of the range of system configurationses
      * @param end the upper bound of the range of system configurationses (not inclusive)
      * @return the range of matching system configurationses
      */
-    public java.util.List<SystemConfigurations> findByConfigGroupAndSubSystemIndex(String configGroup, long subSystemIndex, int start, int end);
+    public java.util.List<SystemConfigurations> findByConfigGroupAndSubSystemIndex(String configGroup, long subSystemIndex, long companyId, int start,
+            int end);
 
 
     /**
      * Returns an ordered range of all the system configurationses where configGroup =
-     * &#63; and subSystemIndex = &#63;.
+     * &#63; and subSystemIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -95,19 +98,20 @@ public interface SystemConfigurationsPersistence extends BasePersistence<SystemC
      *
      * @param configGroup the config group
      * @param subSystemIndex the sub system index
+     * @param companyId the company ID
      * @param start the lower bound of the range of system configurationses
      * @param end the upper bound of the range of system configurationses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching system configurationses
      */
-    public java.util.List<SystemConfigurations> findByConfigGroupAndSubSystemIndex(String configGroup, long subSystemIndex, int start, int end,
-            com.liferay.portal.kernel.util.OrderByComparator<SystemConfigurations> orderByComparator);
+    public java.util.List<SystemConfigurations> findByConfigGroupAndSubSystemIndex(String configGroup, long subSystemIndex, long companyId, int start,
+            int end, com.liferay.portal.kernel.util.OrderByComparator<SystemConfigurations> orderByComparator);
 
 
     /**
      * Returns an ordered range of all the system configurationses where configGroup =
-     * &#63; and subSystemIndex = &#63;.
+     * &#63; and subSystemIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -122,6 +126,7 @@ public interface SystemConfigurationsPersistence extends BasePersistence<SystemC
      *
      * @param configGroup the config group
      * @param subSystemIndex the sub system index
+     * @param companyId the company ID
      * @param start the lower bound of the range of system configurationses
      * @param end the upper bound of the range of system configurationses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -129,80 +134,85 @@ public interface SystemConfigurationsPersistence extends BasePersistence<SystemC
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching system configurationses
      */
-    public java.util.List<SystemConfigurations> findByConfigGroupAndSubSystemIndex(String configGroup, long subSystemIndex, int start, int end,
-            com.liferay.portal.kernel.util.OrderByComparator<SystemConfigurations> orderByComparator, boolean useFinderCache);
+    public java.util.List<SystemConfigurations> findByConfigGroupAndSubSystemIndex(String configGroup, long subSystemIndex, long companyId, int start,
+            int end, com.liferay.portal.kernel.util.OrderByComparator<SystemConfigurations> orderByComparator, boolean useFinderCache);
 
 
     /**
      * Returns the first system configurations in the ordered set where configGroup =
-     * &#63; and subSystemIndex = &#63;.
+     * &#63; and subSystemIndex = &#63; and companyId = &#63;.
      *
      * @param configGroup the config group
      * @param subSystemIndex the sub system index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching system configurations
      * @throws NoSuchSystemConfigurationsException if a matching system configurations
      *             could not be found
      */
-    public SystemConfigurations findByConfigGroupAndSubSystemIndex_First(String configGroup, long subSystemIndex,
+    public SystemConfigurations findByConfigGroupAndSubSystemIndex_First(String configGroup, long subSystemIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<SystemConfigurations> orderByComparator) throws NoSuchSystemConfigurationsException;
 
 
     /**
      * Returns the first system configurations in the ordered set where configGroup =
-     * &#63; and subSystemIndex = &#63;.
+     * &#63; and subSystemIndex = &#63; and companyId = &#63;.
      *
      * @param configGroup the config group
      * @param subSystemIndex the sub system index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching system configurations, or <code>null</code> if a
      *         matching system configurations could not be found
      */
-    public SystemConfigurations fetchByConfigGroupAndSubSystemIndex_First(String configGroup, long subSystemIndex,
+    public SystemConfigurations fetchByConfigGroupAndSubSystemIndex_First(String configGroup, long subSystemIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<SystemConfigurations> orderByComparator);
 
 
     /**
      * Returns the last system configurations in the ordered set where configGroup = &#63;
-     * and subSystemIndex = &#63;.
+     * and subSystemIndex = &#63; and companyId = &#63;.
      *
      * @param configGroup the config group
      * @param subSystemIndex the sub system index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching system configurations
      * @throws NoSuchSystemConfigurationsException if a matching system configurations
      *             could not be found
      */
-    public SystemConfigurations findByConfigGroupAndSubSystemIndex_Last(String configGroup, long subSystemIndex,
+    public SystemConfigurations findByConfigGroupAndSubSystemIndex_Last(String configGroup, long subSystemIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<SystemConfigurations> orderByComparator) throws NoSuchSystemConfigurationsException;
 
 
     /**
      * Returns the last system configurations in the ordered set where configGroup = &#63;
-     * and subSystemIndex = &#63;.
+     * and subSystemIndex = &#63; and companyId = &#63;.
      *
      * @param configGroup the config group
      * @param subSystemIndex the sub system index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching system configurations, or <code>null</code> if a matching
      *         system configurations could not be found
      */
-    public SystemConfigurations fetchByConfigGroupAndSubSystemIndex_Last(String configGroup, long subSystemIndex,
+    public SystemConfigurations fetchByConfigGroupAndSubSystemIndex_Last(String configGroup, long subSystemIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<SystemConfigurations> orderByComparator);
 
 
     /**
      * Returns the system configurationses before and after the current system
      * configurations in the ordered set where configGroup = &#63; and subSystemIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param systemConfigurationsPK the primary key of the current system configurations
      * @param configGroup the config group
      * @param subSystemIndex the sub system index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next system configurations
@@ -210,29 +220,202 @@ public interface SystemConfigurationsPersistence extends BasePersistence<SystemC
      *             primary key could not be found
      */
     public SystemConfigurations[] findByConfigGroupAndSubSystemIndex_PrevAndNext(SystemConfigurationsPK systemConfigurationsPK, String configGroup,
-            long subSystemIndex, com.liferay.portal.kernel.util.OrderByComparator<SystemConfigurations> orderByComparator)
+            long subSystemIndex, long companyId, com.liferay.portal.kernel.util.OrderByComparator<SystemConfigurations> orderByComparator)
             throws NoSuchSystemConfigurationsException;
 
 
     /**
      * Removes all the system configurationses where configGroup = &#63; and
-     * subSystemIndex = &#63; from the database.
+     * subSystemIndex = &#63; and companyId = &#63; from the database.
      *
      * @param configGroup the config group
      * @param subSystemIndex the sub system index
+     * @param companyId the company ID
      */
-    public void removeByConfigGroupAndSubSystemIndex(String configGroup, long subSystemIndex);
+    public void removeByConfigGroupAndSubSystemIndex(String configGroup, long subSystemIndex, long companyId);
 
 
     /**
      * Returns the number of system configurationses where configGroup = &#63; and
-     * subSystemIndex = &#63;.
+     * subSystemIndex = &#63; and companyId = &#63;.
      *
      * @param configGroup the config group
      * @param subSystemIndex the sub system index
+     * @param companyId the company ID
      * @return the number of matching system configurationses
      */
-    public int countByConfigGroupAndSubSystemIndex(String configGroup, long subSystemIndex);
+    public int countByConfigGroupAndSubSystemIndex(String configGroup, long subSystemIndex, long companyId);
+
+
+    /**
+     * Returns all the system configurationses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching system configurationses
+     */
+    public java.util.List<SystemConfigurations> findByCompanyId(long companyId);
+
+
+    /**
+     * Returns a range of all the system configurationses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SystemConfigurationsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of system configurationses
+     * @param end the upper bound of the range of system configurationses (not inclusive)
+     * @return the range of matching system configurationses
+     */
+    public java.util.List<SystemConfigurations> findByCompanyId(long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the system configurationses where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SystemConfigurationsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of system configurationses
+     * @param end the upper bound of the range of system configurationses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching system configurationses
+     */
+    public java.util.List<SystemConfigurations> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<SystemConfigurations> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the system configurationses where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SystemConfigurationsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of system configurationses
+     * @param end the upper bound of the range of system configurationses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching system configurationses
+     */
+    public java.util.List<SystemConfigurations> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<SystemConfigurations> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first system configurations in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching system configurations
+     * @throws NoSuchSystemConfigurationsException if a matching system configurations
+     *             could not be found
+     */
+    public SystemConfigurations findByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<SystemConfigurations> orderByComparator) throws NoSuchSystemConfigurationsException;
+
+
+    /**
+     * Returns the first system configurations in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching system configurations, or <code>null</code> if a
+     *         matching system configurations could not be found
+     */
+    public SystemConfigurations fetchByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<SystemConfigurations> orderByComparator);
+
+
+    /**
+     * Returns the last system configurations in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching system configurations
+     * @throws NoSuchSystemConfigurationsException if a matching system configurations
+     *             could not be found
+     */
+    public SystemConfigurations findByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<SystemConfigurations> orderByComparator) throws NoSuchSystemConfigurationsException;
+
+
+    /**
+     * Returns the last system configurations in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching system configurations, or <code>null</code> if a matching
+     *         system configurations could not be found
+     */
+    public SystemConfigurations fetchByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<SystemConfigurations> orderByComparator);
+
+
+    /**
+     * Returns the system configurationses before and after the current system
+     * configurations in the ordered set where companyId = &#63;.
+     *
+     * @param systemConfigurationsPK the primary key of the current system configurations
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next system configurations
+     * @throws NoSuchSystemConfigurationsException if a system configurations with the
+     *             primary key could not be found
+     */
+    public SystemConfigurations[] findByCompanyId_PrevAndNext(SystemConfigurationsPK systemConfigurationsPK, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<SystemConfigurations> orderByComparator) throws NoSuchSystemConfigurationsException;
+
+
+    /**
+     * Removes all the system configurationses where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public void removeByCompanyId(long companyId);
+
+
+    /**
+     * Returns the number of system configurationses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching system configurationses
+     */
+    public int countByCompanyId(long companyId);
 
 
     /**

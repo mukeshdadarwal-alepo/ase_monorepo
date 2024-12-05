@@ -28,6 +28,7 @@ public class TransactionHandlerTable extends BaseTable<TransactionHandlerTable>
 {
 
     public static final TransactionHandlerTable INSTANCE = new TransactionHandlerTable();
+    public final Column<TransactionHandlerTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<TransactionHandlerTable, Long> queryId = createColumn("queryId", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
 
 

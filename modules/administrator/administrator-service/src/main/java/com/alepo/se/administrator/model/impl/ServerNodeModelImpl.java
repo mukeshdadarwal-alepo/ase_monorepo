@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -69,17 +70,18 @@ public class ServerNodeModelImpl extends BaseModelImpl<ServerNode> implements Se
      * node model instance should use the <code>ServerNode</code> interface instead.
      */
     public static final String TABLE_NAME = "servernodes";
-    public static final Object[][] TABLE_COLUMNS = {{"ip", Types.BIGINT}, {"servername", Types.VARCHAR}, {"port", Types.INTEGER},
-            {"secret", Types.VARCHAR}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"ip", Types.BIGINT}, {"servername", Types.VARCHAR},
+            {"port", Types.INTEGER}, {"secret", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("ip", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("servername", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("port", Types.INTEGER);
         TABLE_COLUMNS_MAP.put("secret", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table servernodes (ip LONG not null primary key,servername VARCHAR(75) null,port INTEGER,secret VARCHAR(75) null)";
+    public static final String TABLE_SQL_CREATE = "create table servernodes (companyId LONG,ip LONG not null primary key,servername VARCHAR(75) null,port INTEGER,secret VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table servernodes";
     public static final String ORDER_BY_JPQL = " ORDER BY serverNode.serverIp ASC";
     public static final String ORDER_BY_SQL = " ORDER BY servernodes.ip ASC";
@@ -90,7 +92,12 @@ public class ServerNodeModelImpl extends BaseModelImpl<ServerNode> implements Se
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long SERVERIP_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long SERVERIP_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -126,6 +133,7 @@ public class ServerNodeModelImpl extends BaseModelImpl<ServerNode> implements Se
             return null;
         }
         ServerNode model = new ServerNodeImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setServerIp(soapModel.getServerIp());
         model.setServerName(soapModel.getServerName());
         model.setPort(soapModel.getPort());
@@ -276,6 +284,8 @@ public class ServerNodeModelImpl extends BaseModelImpl<ServerNode> implements Se
     {
         Map<String, Function<ServerNode, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<ServerNode, Object>>();
         Map<String, BiConsumer<ServerNode, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<ServerNode, ?>>();
+        attributeGetterFunctions.put("companyId", ServerNode::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<ServerNode, Long>) ServerNode::setCompanyId);
         attributeGetterFunctions.put("serverIp", ServerNode::getServerIp);
         attributeSetterBiConsumers.put("serverIp", (BiConsumer<ServerNode, Long>) ServerNode::setServerIp);
         attributeGetterFunctions.put("serverName", ServerNode::getServerName);
@@ -286,6 +296,36 @@ public class ServerNodeModelImpl extends BaseModelImpl<ServerNode> implements Se
         attributeSetterBiConsumers.put("secret", (BiConsumer<ServerNode, String>) ServerNode::setSecret);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -403,7 +443,7 @@ public class ServerNodeModelImpl extends BaseModelImpl<ServerNode> implements Se
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, ServerNode.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), ServerNode.class.getName(), getPrimaryKey());
     }
 
 
@@ -431,6 +471,7 @@ public class ServerNodeModelImpl extends BaseModelImpl<ServerNode> implements Se
     public Object clone()
     {
         ServerNodeImpl serverNodeImpl = new ServerNodeImpl();
+        serverNodeImpl.setCompanyId(getCompanyId());
         serverNodeImpl.setServerIp(getServerIp());
         serverNodeImpl.setServerName(getServerName());
         serverNodeImpl.setPort(getPort());
@@ -524,6 +565,7 @@ public class ServerNodeModelImpl extends BaseModelImpl<ServerNode> implements Se
     public CacheModel<ServerNode> toCacheModel()
     {
         ServerNodeCacheModel serverNodeCacheModel = new ServerNodeCacheModel();
+        serverNodeCacheModel.companyId = getCompanyId();
         serverNodeCacheModel.serverIp = getServerIp();
         serverNodeCacheModel.serverName = getServerName();
         String serverName = serverNodeCacheModel.serverName;
@@ -594,6 +636,7 @@ public class ServerNodeModelImpl extends BaseModelImpl<ServerNode> implements Se
         private static final Function<InvocationHandler, ServerNode> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _serverIp;
     private String _serverName;
     private int _port;
@@ -629,6 +672,7 @@ public class ServerNodeModelImpl extends BaseModelImpl<ServerNode> implements Se
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("ip", _serverIp);
         _columnOriginalValues.put("servername", _serverName);
         _columnOriginalValues.put("port", _port);
@@ -655,10 +699,11 @@ public class ServerNodeModelImpl extends BaseModelImpl<ServerNode> implements Se
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("ip", 1L);
-        columnBitmasks.put("servername", 2L);
-        columnBitmasks.put("port", 4L);
-        columnBitmasks.put("secret", 8L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("ip", 2L);
+        columnBitmasks.put("servername", 4L);
+        columnBitmasks.put("port", 8L);
+        columnBitmasks.put("secret", 16L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

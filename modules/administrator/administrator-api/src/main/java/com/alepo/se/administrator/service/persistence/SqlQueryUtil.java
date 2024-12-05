@@ -137,19 +137,21 @@ public class SqlQueryUtil
 
 
     /**
-     * Returns all the sql queries where databasetype = &#63;.
+     * Returns all the sql queries where databasetype = &#63; and companyId = &#63;.
      *
      * @param databasetype the databasetype
+     * @param companyId the company ID
      * @return the matching sql queries
      */
-    public static List<SqlQuery> findByDatabaseType(String databasetype)
+    public static List<SqlQuery> findByDatabaseType(String databasetype, long companyId)
     {
-        return getPersistence().findByDatabaseType(databasetype);
+        return getPersistence().findByDatabaseType(databasetype, companyId);
     }
 
 
     /**
-     * Returns a range of all the sql queries where databasetype = &#63;.
+     * Returns a range of all the sql queries where databasetype = &#63; and companyId =
+     * &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -163,18 +165,20 @@ public class SqlQueryUtil
      * </p>
      *
      * @param databasetype the databasetype
+     * @param companyId the company ID
      * @param start the lower bound of the range of sql queries
      * @param end the upper bound of the range of sql queries (not inclusive)
      * @return the range of matching sql queries
      */
-    public static List<SqlQuery> findByDatabaseType(String databasetype, int start, int end)
+    public static List<SqlQuery> findByDatabaseType(String databasetype, long companyId, int start, int end)
     {
-        return getPersistence().findByDatabaseType(databasetype, start, end);
+        return getPersistence().findByDatabaseType(databasetype, companyId, start, end);
     }
 
 
     /**
-     * Returns an ordered range of all the sql queries where databasetype = &#63;.
+     * Returns an ordered range of all the sql queries where databasetype = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -188,20 +192,23 @@ public class SqlQueryUtil
      * </p>
      *
      * @param databasetype the databasetype
+     * @param companyId the company ID
      * @param start the lower bound of the range of sql queries
      * @param end the upper bound of the range of sql queries (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching sql queries
      */
-    public static List<SqlQuery> findByDatabaseType(String databasetype, int start, int end, OrderByComparator<SqlQuery> orderByComparator)
+    public static List<SqlQuery> findByDatabaseType(String databasetype, long companyId, int start, int end,
+            OrderByComparator<SqlQuery> orderByComparator)
     {
-        return getPersistence().findByDatabaseType(databasetype, start, end, orderByComparator);
+        return getPersistence().findByDatabaseType(databasetype, companyId, start, end, orderByComparator);
     }
 
 
     /**
-     * Returns an ordered range of all the sql queries where databasetype = &#63;.
+     * Returns an ordered range of all the sql queries where databasetype = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -215,6 +222,7 @@ public class SqlQueryUtil
      * </p>
      *
      * @param databasetype the databasetype
+     * @param companyId the company ID
      * @param start the lower bound of the range of sql queries
      * @param end the upper bound of the range of sql queries (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -222,114 +230,323 @@ public class SqlQueryUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching sql queries
      */
-    public static List<SqlQuery> findByDatabaseType(String databasetype, int start, int end, OrderByComparator<SqlQuery> orderByComparator,
-            boolean useFinderCache)
+    public static List<SqlQuery> findByDatabaseType(String databasetype, long companyId, int start, int end,
+            OrderByComparator<SqlQuery> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findByDatabaseType(databasetype, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findByDatabaseType(databasetype, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
-     * Returns the first sql query in the ordered set where databasetype = &#63;.
+     * Returns the first sql query in the ordered set where databasetype = &#63; and
+     * companyId = &#63;.
      *
      * @param databasetype the databasetype
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching sql query
      * @throws NoSuchSqlQueryException if a matching sql query could not be found
      */
-    public static SqlQuery findByDatabaseType_First(String databasetype, OrderByComparator<SqlQuery> orderByComparator)
+    public static SqlQuery findByDatabaseType_First(String databasetype, long companyId, OrderByComparator<SqlQuery> orderByComparator)
             throws com.alepo.se.administrator.exception.NoSuchSqlQueryException
     {
-        return getPersistence().findByDatabaseType_First(databasetype, orderByComparator);
+        return getPersistence().findByDatabaseType_First(databasetype, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the first sql query in the ordered set where databasetype = &#63;.
+     * Returns the first sql query in the ordered set where databasetype = &#63; and
+     * companyId = &#63;.
      *
      * @param databasetype the databasetype
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching sql query, or <code>null</code> if a matching sql query
      *         could not be found
      */
-    public static SqlQuery fetchByDatabaseType_First(String databasetype, OrderByComparator<SqlQuery> orderByComparator)
+    public static SqlQuery fetchByDatabaseType_First(String databasetype, long companyId, OrderByComparator<SqlQuery> orderByComparator)
     {
-        return getPersistence().fetchByDatabaseType_First(databasetype, orderByComparator);
+        return getPersistence().fetchByDatabaseType_First(databasetype, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last sql query in the ordered set where databasetype = &#63;.
+     * Returns the last sql query in the ordered set where databasetype = &#63; and
+     * companyId = &#63;.
      *
      * @param databasetype the databasetype
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching sql query
      * @throws NoSuchSqlQueryException if a matching sql query could not be found
      */
-    public static SqlQuery findByDatabaseType_Last(String databasetype, OrderByComparator<SqlQuery> orderByComparator)
+    public static SqlQuery findByDatabaseType_Last(String databasetype, long companyId, OrderByComparator<SqlQuery> orderByComparator)
             throws com.alepo.se.administrator.exception.NoSuchSqlQueryException
     {
-        return getPersistence().findByDatabaseType_Last(databasetype, orderByComparator);
+        return getPersistence().findByDatabaseType_Last(databasetype, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last sql query in the ordered set where databasetype = &#63;.
+     * Returns the last sql query in the ordered set where databasetype = &#63; and
+     * companyId = &#63;.
      *
      * @param databasetype the databasetype
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching sql query, or <code>null</code> if a matching sql query
      *         could not be found
      */
-    public static SqlQuery fetchByDatabaseType_Last(String databasetype, OrderByComparator<SqlQuery> orderByComparator)
+    public static SqlQuery fetchByDatabaseType_Last(String databasetype, long companyId, OrderByComparator<SqlQuery> orderByComparator)
     {
-        return getPersistence().fetchByDatabaseType_Last(databasetype, orderByComparator);
+        return getPersistence().fetchByDatabaseType_Last(databasetype, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the sql queries before and after the current sql query in the ordered set
-     * where databasetype = &#63;.
+     * where databasetype = &#63; and companyId = &#63;.
      *
      * @param sqlid the primary key of the current sql query
      * @param databasetype the databasetype
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next sql query
      * @throws NoSuchSqlQueryException if a sql query with the primary key could not be
      *             found
      */
-    public static SqlQuery[] findByDatabaseType_PrevAndNext(long sqlid, String databasetype, OrderByComparator<SqlQuery> orderByComparator)
-            throws com.alepo.se.administrator.exception.NoSuchSqlQueryException
+    public static SqlQuery[] findByDatabaseType_PrevAndNext(long sqlid, String databasetype, long companyId,
+            OrderByComparator<SqlQuery> orderByComparator) throws com.alepo.se.administrator.exception.NoSuchSqlQueryException
     {
-        return getPersistence().findByDatabaseType_PrevAndNext(sqlid, databasetype, orderByComparator);
+        return getPersistence().findByDatabaseType_PrevAndNext(sqlid, databasetype, companyId, orderByComparator);
     }
 
 
     /**
-     * Removes all the sql queries where databasetype = &#63; from the database.
+     * Removes all the sql queries where databasetype = &#63; and companyId = &#63; from
+     * the database.
      *
      * @param databasetype the databasetype
+     * @param companyId the company ID
      */
-    public static void removeByDatabaseType(String databasetype)
+    public static void removeByDatabaseType(String databasetype, long companyId)
     {
-        getPersistence().removeByDatabaseType(databasetype);
+        getPersistence().removeByDatabaseType(databasetype, companyId);
     }
 
 
     /**
-     * Returns the number of sql queries where databasetype = &#63;.
+     * Returns the number of sql queries where databasetype = &#63; and companyId = &#63;.
      *
      * @param databasetype the databasetype
+     * @param companyId the company ID
      * @return the number of matching sql queries
      */
-    public static int countByDatabaseType(String databasetype)
+    public static int countByDatabaseType(String databasetype, long companyId)
     {
-        return getPersistence().countByDatabaseType(databasetype);
+        return getPersistence().countByDatabaseType(databasetype, companyId);
+    }
+
+
+    /**
+     * Returns all the sql queries where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching sql queries
+     */
+    public static List<SqlQuery> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the sql queries where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SqlQueryModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of sql queries
+     * @param end the upper bound of the range of sql queries (not inclusive)
+     * @return the range of matching sql queries
+     */
+    public static List<SqlQuery> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the sql queries where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SqlQueryModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of sql queries
+     * @param end the upper bound of the range of sql queries (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching sql queries
+     */
+    public static List<SqlQuery> findByCompanyId(long companyId, int start, int end, OrderByComparator<SqlQuery> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the sql queries where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SqlQueryModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of sql queries
+     * @param end the upper bound of the range of sql queries (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching sql queries
+     */
+    public static List<SqlQuery> findByCompanyId(long companyId, int start, int end, OrderByComparator<SqlQuery> orderByComparator,
+            boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first sql query in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching sql query
+     * @throws NoSuchSqlQueryException if a matching sql query could not be found
+     */
+    public static SqlQuery findByCompanyId_First(long companyId, OrderByComparator<SqlQuery> orderByComparator)
+            throws com.alepo.se.administrator.exception.NoSuchSqlQueryException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first sql query in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching sql query, or <code>null</code> if a matching sql query
+     *         could not be found
+     */
+    public static SqlQuery fetchByCompanyId_First(long companyId, OrderByComparator<SqlQuery> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last sql query in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching sql query
+     * @throws NoSuchSqlQueryException if a matching sql query could not be found
+     */
+    public static SqlQuery findByCompanyId_Last(long companyId, OrderByComparator<SqlQuery> orderByComparator)
+            throws com.alepo.se.administrator.exception.NoSuchSqlQueryException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last sql query in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching sql query, or <code>null</code> if a matching sql query
+     *         could not be found
+     */
+    public static SqlQuery fetchByCompanyId_Last(long companyId, OrderByComparator<SqlQuery> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the sql queries before and after the current sql query in the ordered set
+     * where companyId = &#63;.
+     *
+     * @param sqlid the primary key of the current sql query
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next sql query
+     * @throws NoSuchSqlQueryException if a sql query with the primary key could not be
+     *             found
+     */
+    public static SqlQuery[] findByCompanyId_PrevAndNext(long sqlid, long companyId, OrderByComparator<SqlQuery> orderByComparator)
+            throws com.alepo.se.administrator.exception.NoSuchSqlQueryException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(sqlid, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the sql queries where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of sql queries where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching sql queries
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
     }
 
 

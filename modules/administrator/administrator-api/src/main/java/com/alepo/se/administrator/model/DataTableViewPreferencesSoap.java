@@ -34,6 +34,7 @@ public class DataTableViewPreferencesSoap implements Serializable
     public static DataTableViewPreferencesSoap toSoapModel(DataTableViewPreferences model)
     {
         DataTableViewPreferencesSoap soapModel = new DataTableViewPreferencesSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setPlId(model.getPlId());
         soapModel.setUserId(model.getUserId());
         soapModel.setTableId(model.getTableId());
@@ -101,6 +102,18 @@ public class DataTableViewPreferencesSoap implements Serializable
         setPlId(pk.plId);
         setUserId(pk.userId);
         setTableId(pk.tableId);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -175,6 +188,7 @@ public class DataTableViewPreferencesSoap implements Serializable
         _columnOrder = columnOrder;
     }
 
+    private long _companyId;
     private long _plId;
     private long _userId;
     private String _tableId;

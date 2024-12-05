@@ -28,6 +28,7 @@ public class SubSystemsTable extends BaseTable<SubSystemsTable>
 {
 
     public static final SubSystemsTable INSTANCE = new SubSystemsTable();
+    public final Column<SubSystemsTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<SubSystemsTable, Long> subSystemIndex = createColumn("SubSystemIndex", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<SubSystemsTable, String> subSystemId = createColumn("SubSystemId", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
     public final Column<SubSystemsTable, String> subSystemType = createColumn("SubSystemType", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);

@@ -12,6 +12,7 @@
 package com.alepo.se.administrator.model;
 
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import org.osgi.annotation.versioning.ProviderType;
 
@@ -34,7 +35,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface TransactionHandlerModel extends BaseModel<TransactionHandler>
+public interface TransactionHandlerModel extends BaseModel<TransactionHandler>, ShardedModel
 {
 
     /*
@@ -58,6 +59,24 @@ public interface TransactionHandlerModel extends BaseModel<TransactionHandler>
      * @param primaryKey the primary key of this transaction handler
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this transaction handler.
+     *
+     * @return the company ID of this transaction handler
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this transaction handler.
+     *
+     * @param companyId the company ID of this transaction handler
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

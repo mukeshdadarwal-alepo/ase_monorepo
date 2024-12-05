@@ -30,6 +30,7 @@ public class ActionLogTable extends BaseTable<ActionLogTable>
 {
 
     public static final ActionLogTable INSTANCE = new ActionLogTable();
+    public final Column<ActionLogTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<ActionLogTable, Long> actionLogIndex = createColumn("ActionLogIndex", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<ActionLogTable, Date> actionTime = createColumn("ActionTime", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);
     public final Column<ActionLogTable, String> userId = createColumn("userId", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);

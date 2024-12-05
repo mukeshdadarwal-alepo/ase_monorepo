@@ -40,6 +40,7 @@ public class PipelineOperationsWrapper extends BaseModelWrapper<PipelineOperatio
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("operationIndex", getOperationIndex());
         attributes.put("operationName", getOperationName());
         attributes.put("operationDescription", getOperationDescription());
@@ -50,6 +51,11 @@ public class PipelineOperationsWrapper extends BaseModelWrapper<PipelineOperatio
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long operationIndex = (Long) attributes.get("operationIndex");
         if (operationIndex != null)
         {
@@ -65,6 +71,18 @@ public class PipelineOperationsWrapper extends BaseModelWrapper<PipelineOperatio
         {
             setOperationDescription(operationDescription);
         }
+    }
+
+
+    /**
+     * Returns the company ID of this pipeline operations.
+     *
+     * @return the company ID of this pipeline operations
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -120,6 +138,18 @@ public class PipelineOperationsWrapper extends BaseModelWrapper<PipelineOperatio
     public void persist()
     {
         model.persist();
+    }
+
+
+    /**
+     * Sets the company ID of this pipeline operations.
+     *
+     * @param companyId the company ID of this pipeline operations
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

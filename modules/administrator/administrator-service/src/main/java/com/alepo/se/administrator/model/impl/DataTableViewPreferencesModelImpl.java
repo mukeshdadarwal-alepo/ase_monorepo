@@ -25,6 +25,7 @@ import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -72,11 +73,12 @@ public class DataTableViewPreferencesModelImpl extends BaseModelImpl<DataTableVi
      * <code>DataTableViewPreferences</code> interface instead.
      */
     public static final String TABLE_NAME = "DataTableViewPreferences";
-    public static final Object[][] TABLE_COLUMNS = {{"plId", Types.BIGINT}, {"userid", Types.BIGINT}, {"tableId", Types.VARCHAR},
-            {"hiddenColumns", Types.VARCHAR}, {"searchColumns", Types.VARCHAR}, {"columnOrder", Types.VARCHAR}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"plId", Types.BIGINT}, {"userid", Types.BIGINT},
+            {"tableId", Types.VARCHAR}, {"hiddenColumns", Types.VARCHAR}, {"searchColumns", Types.VARCHAR}, {"columnOrder", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("plId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("userid", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("tableId", Types.VARCHAR);
@@ -84,7 +86,7 @@ public class DataTableViewPreferencesModelImpl extends BaseModelImpl<DataTableVi
         TABLE_COLUMNS_MAP.put("searchColumns", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("columnOrder", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table DataTableViewPreferences (plId LONG not null,userid LONG not null,tableId VARCHAR(75) not null,hiddenColumns VARCHAR(75) null,searchColumns VARCHAR(75) null,columnOrder VARCHAR(75) null,primary key (plId, userid, tableId))";
+    public static final String TABLE_SQL_CREATE = "create table DataTableViewPreferences (companyId LONG,plId LONG not null,userid LONG not null,tableId VARCHAR(75) not null,hiddenColumns VARCHAR(75) null,searchColumns VARCHAR(75) null,columnOrder VARCHAR(75) null,primary key (plId, userid, tableId))";
     public static final String TABLE_SQL_DROP = "drop table DataTableViewPreferences";
     public static final String ORDER_BY_JPQL = " ORDER BY dataTableViewPreferences.id.plId ASC, dataTableViewPreferences.id.userId ASC, dataTableViewPreferences.id.tableId ASC";
     public static final String ORDER_BY_SQL = " ORDER BY DataTableViewPreferences.plId ASC, DataTableViewPreferences.userid ASC, DataTableViewPreferences.tableId ASC";
@@ -95,17 +97,22 @@ public class DataTableViewPreferencesModelImpl extends BaseModelImpl<DataTableVi
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long PLID_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long USERID_COLUMN_BITMASK = 2L;
+    public static final long PLID_COLUMN_BITMASK = 2L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long TABLEID_COLUMN_BITMASK = 4L;
+    public static final long USERID_COLUMN_BITMASK = 4L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long TABLEID_COLUMN_BITMASK = 8L;
 
 
     /**
@@ -141,6 +148,7 @@ public class DataTableViewPreferencesModelImpl extends BaseModelImpl<DataTableVi
             return null;
         }
         DataTableViewPreferences model = new DataTableViewPreferencesImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setPlId(soapModel.getPlId());
         model.setUserId(soapModel.getUserId());
         model.setTableId(soapModel.getTableId());
@@ -297,6 +305,8 @@ public class DataTableViewPreferencesModelImpl extends BaseModelImpl<DataTableVi
     {
         Map<String, Function<DataTableViewPreferences, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<DataTableViewPreferences, Object>>();
         Map<String, BiConsumer<DataTableViewPreferences, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<DataTableViewPreferences, ?>>();
+        attributeGetterFunctions.put("companyId", DataTableViewPreferences::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<DataTableViewPreferences, Long>) DataTableViewPreferences::setCompanyId);
         attributeGetterFunctions.put("plId", DataTableViewPreferences::getPlId);
         attributeSetterBiConsumers.put("plId", (BiConsumer<DataTableViewPreferences, Long>) DataTableViewPreferences::setPlId);
         attributeGetterFunctions.put("userId", DataTableViewPreferences::getUserId);
@@ -311,6 +321,36 @@ public class DataTableViewPreferencesModelImpl extends BaseModelImpl<DataTableVi
         attributeSetterBiConsumers.put("columnOrder", (BiConsumer<DataTableViewPreferences, String>) DataTableViewPreferences::setColumnOrder);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -514,6 +554,7 @@ public class DataTableViewPreferencesModelImpl extends BaseModelImpl<DataTableVi
     public Object clone()
     {
         DataTableViewPreferencesImpl dataTableViewPreferencesImpl = new DataTableViewPreferencesImpl();
+        dataTableViewPreferencesImpl.setCompanyId(getCompanyId());
         dataTableViewPreferencesImpl.setPlId(getPlId());
         dataTableViewPreferencesImpl.setUserId(getUserId());
         dataTableViewPreferencesImpl.setTableId(getTableId());
@@ -599,6 +640,7 @@ public class DataTableViewPreferencesModelImpl extends BaseModelImpl<DataTableVi
     {
         DataTableViewPreferencesCacheModel dataTableViewPreferencesCacheModel = new DataTableViewPreferencesCacheModel();
         dataTableViewPreferencesCacheModel.dataTableViewPreferencesPK = getPrimaryKey();
+        dataTableViewPreferencesCacheModel.companyId = getCompanyId();
         dataTableViewPreferencesCacheModel.plId = getPlId();
         dataTableViewPreferencesCacheModel.userId = getUserId();
         dataTableViewPreferencesCacheModel.tableId = getTableId();
@@ -681,6 +723,7 @@ public class DataTableViewPreferencesModelImpl extends BaseModelImpl<DataTableVi
         private static final Function<InvocationHandler, DataTableViewPreferences> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _plId;
     private long _userId;
     private String _tableId;
@@ -718,6 +761,7 @@ public class DataTableViewPreferencesModelImpl extends BaseModelImpl<DataTableVi
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("plId", _plId);
         _columnOriginalValues.put("userid", _userId);
         _columnOriginalValues.put("tableId", _tableId);
@@ -745,12 +789,13 @@ public class DataTableViewPreferencesModelImpl extends BaseModelImpl<DataTableVi
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("plId", 1L);
-        columnBitmasks.put("userid", 2L);
-        columnBitmasks.put("tableId", 4L);
-        columnBitmasks.put("hiddenColumns", 8L);
-        columnBitmasks.put("searchColumns", 16L);
-        columnBitmasks.put("columnOrder", 32L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("plId", 2L);
+        columnBitmasks.put("userid", 4L);
+        columnBitmasks.put("tableId", 8L);
+        columnBitmasks.put("hiddenColumns", 16L);
+        columnBitmasks.put("searchColumns", 32L);
+        columnBitmasks.put("columnOrder", 64L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

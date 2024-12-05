@@ -28,6 +28,7 @@ public class PipelineOperationsTable extends BaseTable<PipelineOperationsTable>
 {
 
     public static final PipelineOperationsTable INSTANCE = new PipelineOperationsTable();
+    public final Column<PipelineOperationsTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<PipelineOperationsTable, Long> operationIndex = createColumn("operationIndex", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<PipelineOperationsTable, String> operationName = createColumn("operationName", String.class, Types.VARCHAR,
             Column.FLAG_DEFAULT);

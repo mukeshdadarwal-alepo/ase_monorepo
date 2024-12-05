@@ -32,6 +32,7 @@ public class SqlQuerySoap implements Serializable
     public static SqlQuerySoap toSoapModel(SqlQuery model)
     {
         SqlQuerySoap soapModel = new SqlQuerySoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setSqlid(model.getSqlid());
         soapModel.setQueryid(model.getQueryid());
         soapModel.setSqlquery(model.getSqlquery());
@@ -97,6 +98,18 @@ public class SqlQuerySoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setSqlid(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -177,6 +190,7 @@ public class SqlQuerySoap implements Serializable
         _exportEnabled = exportEnabled;
     }
 
+    private long _companyId;
     private long _sqlid;
     private String _queryid;
     private String _sqlquery;
