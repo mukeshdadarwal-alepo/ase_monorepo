@@ -7,6 +7,8 @@ import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.service.ServiceContext;
 import com.liferay.portal.kernel.service.ServiceContextThreadLocal;
+import com.liferay.portal.kernel.util.GetterUtil;
+import com.liferay.portal.kernel.util.PortalUtil;
 
 import java.util.List;
 import java.util.Optional;
@@ -47,7 +49,8 @@ public interface AuthFilter
         String version = Optional.ofNullable(requestContext.getHeaders().get(API_HEADER_VERSION)).filter(header -> !header.isEmpty())
                 .map(header -> header.get(0)).orElse(DEFAULT_VERSION);
         ServiceContext serviceContext = ServiceContextThreadLocal.getServiceContext();
-        serviceContext.setAttribute(API_HEADER_VERSION, "CRM" + StringPool.DASH + version);
+        String instance = GetterUtil.get(PortalUtil.getPortalProperties().getProperty("alepo.application.name"), "CRM");
+        serviceContext.setAttribute(API_HEADER_VERSION, instance + StringPool.DASH + version);
     }
 
 
