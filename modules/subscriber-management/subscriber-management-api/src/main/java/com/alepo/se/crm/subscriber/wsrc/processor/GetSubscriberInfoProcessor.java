@@ -354,18 +354,24 @@ public class GetSubscriberInfoProcessor extends RequestProcessorAbstract
         {
             InventoryType iccidType = InventoryTypeLocalServiceUtil.getInventoryType("ICCID");
             List<InventoryRepository> inventories = (List<InventoryRepository>) response.getKeyparamMap().get("userInventories");
+            boolean hasMatchingInventory = false;
             for (InventoryRepository inventory : inventories)
             {
                 if (inventory.getInventoryTypeIndex() == iccidType.getInventoryTypeIndex())
                 {
+                    hasMatchingInventory = true;
                     response.setValue("hasEsim", StringPool.TRUE);
                     response.setValue("esimProfileStatus", InventoryState.getInventoryStateName(inventory.getEsimStatus()));
                 }
             }
+            if (!hasMatchingInventory)
+            {
+                response.setValue("hasEsim", StringPool.FALSE);
+            }
         }
         catch (SystemException | NoSuchInventoryTypeException e)
         {
-            logger.error("No eSIM association found for subscriber: " + subscriber.getSubscriberId());
+            logger.error("Error checking eSIM association for subscriber: " + subscriber.getSubscriberId());
             response.setValue("hasEsim", StringPool.FALSE);
         }
     }
