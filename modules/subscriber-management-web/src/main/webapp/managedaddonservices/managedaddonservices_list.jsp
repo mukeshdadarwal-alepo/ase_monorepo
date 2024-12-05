@@ -375,10 +375,10 @@
 						InventoryType inventoryType = InventoryTypeLocalServiceUtil.getInventoryType("ICCID");
    						int inventoryTypeIndex = (int) inventoryType.getInventoryTypeIndex();
 						InventoryRepository inventory = InventoryRepositoryLocalServiceUtil.getInventoryRepositoryBySubscriberAndInventory(Long.parseLong(userIndex),inventoryTypeIndex);
-						String esim= InventoryState.getInventoryStateName(inventory.getEsimStatus()).getFormattedName();
+						String esimProfileStatus= InventoryState.getInventoryStateName(inventory.getEsimStatus()).getFormattedName();
 						%>
 						rowOut += '<tr>';
-						rowOut += '<td width="15%" ><div class="pt-1"><label><liferay-ui:message key="ESIM_INVENTORY_REPOSITORY_STATUS_FROM" /></label></div></td><td ><%=esim%></td>';
+						rowOut += '<td width="15%" ><div class="pt-1"><label><liferay-ui:message key="ESIM_INVENTORY_REPOSITORY_STATUS_FROM" /></label></div></td><td ><%=esimProfileStatus%></td>';
 						rowOut += '</tr>';
 					<%}catch(Exception e){
 
