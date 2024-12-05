@@ -28,6 +28,7 @@ public class UserGroupExtendedTable extends BaseTable<UserGroupExtendedTable>
 {
 
     public static final UserGroupExtendedTable INSTANCE = new UserGroupExtendedTable();
+    public final Column<UserGroupExtendedTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<UserGroupExtendedTable, Long> userGroupId = createColumn("UserGroupId", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<UserGroupExtendedTable, String> email = createColumn("Email", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 

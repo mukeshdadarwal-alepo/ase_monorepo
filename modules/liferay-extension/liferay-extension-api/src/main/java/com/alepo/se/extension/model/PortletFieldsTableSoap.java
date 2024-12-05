@@ -31,6 +31,7 @@ public class PortletFieldsTableSoap implements Serializable
     public static PortletFieldsTableSoap toSoapModel(PortletFieldsTable model)
     {
         PortletFieldsTableSoap soapModel = new PortletFieldsTableSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setId(model.getId());
         soapModel.setPortletName(model.getPortletName());
         soapModel.setControllName(model.getControllName());
@@ -97,6 +98,18 @@ public class PortletFieldsTableSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setId(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -195,6 +208,7 @@ public class PortletFieldsTableSoap implements Serializable
         _systemMandatory = systemMandatory;
     }
 
+    private long _companyId;
     private long _id;
     private String _portletName;
     private String _controllName;

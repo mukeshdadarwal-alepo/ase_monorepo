@@ -12,6 +12,7 @@
 package com.alepo.se.extension.model;
 
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import org.osgi.annotation.versioning.ProviderType;
 
@@ -34,7 +35,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface UserGroupOwnerModel extends BaseModel<UserGroupOwner>
+public interface UserGroupOwnerModel extends BaseModel<UserGroupOwner>, ShardedModel
 {
 
     /*
@@ -57,6 +58,24 @@ public interface UserGroupOwnerModel extends BaseModel<UserGroupOwner>
      * @param primaryKey the primary key of this user group owner
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this user group owner.
+     *
+     * @return the company ID of this user group owner
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this user group owner.
+     *
+     * @param companyId the company ID of this user group owner
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

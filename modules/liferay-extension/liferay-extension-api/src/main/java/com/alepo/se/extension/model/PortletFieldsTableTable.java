@@ -28,6 +28,7 @@ public class PortletFieldsTableTable extends BaseTable<PortletFieldsTableTable>
 {
 
     public static final PortletFieldsTableTable INSTANCE = new PortletFieldsTableTable();
+    public final Column<PortletFieldsTableTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<PortletFieldsTableTable, Long> id = createColumn("id", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<PortletFieldsTableTable, String> portletName = createColumn("PortletName", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
     public final Column<PortletFieldsTableTable, String> controllName = createColumn("ControllName", String.class, Types.VARCHAR,

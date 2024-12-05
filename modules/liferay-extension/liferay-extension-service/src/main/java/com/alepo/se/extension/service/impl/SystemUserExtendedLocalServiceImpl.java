@@ -19,6 +19,7 @@ import com.liferay.portal.kernel.model.EmailAddress;
 import com.liferay.portal.kernel.model.Phone;
 import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.model.Website;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.AddressLocalServiceUtil;
 import com.liferay.portal.kernel.service.CompanyLocalServiceUtil;
 import com.liferay.portal.kernel.service.EmailAddressLocalServiceUtil;
@@ -762,7 +763,7 @@ public class SystemUserExtendedLocalServiceImpl extends SystemUserExtendedLocalS
      */
     public SystemUserExtended getSystemUserExtendedByDeviceToken(String deviceToken) throws NoSuchSystemUserExtendedException, SystemException
     {
-        return systemUserExtendedPersistence.findByDeviceToken(deviceToken);
+        return systemUserExtendedPersistence.findByDeviceToken(deviceToken, CompanyThreadLocal.getCompanyId());
     }
 
 
@@ -782,7 +783,7 @@ public class SystemUserExtendedLocalServiceImpl extends SystemUserExtendedLocalS
      */
     public SystemUserExtended getSystemUserExtendedByMobileNumber(long mobileNumber) throws NoSuchSystemUserExtendedException, SystemException
     {
-        return systemUserExtendedPersistence.findByMobileNumber(mobileNumber);
+        return systemUserExtendedPersistence.findByMobileNumber(mobileNumber, CompanyThreadLocal.getCompanyId());
     }
 
 

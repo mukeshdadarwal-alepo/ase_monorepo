@@ -1,4 +1,5 @@
 create table SystemUserExtended (
+	companyId LONG,
 	userId LONG not null primary key,
 	otpEnabled BOOLEAN,
 	otpMethod VARCHAR(75) null,
@@ -34,17 +35,20 @@ create table SystemUserExtended (
 );
 
 create table UserGroupExtended (
+	companyId LONG,
 	UserGroupId LONG not null primary key,
 	Email VARCHAR(75) null
 );
 
 create table UserGroupOwner (
+	companyId LONG,
 	UserGroupOwnerIndex LONG not null primary key,
 	UserGroupId LONG,
 	UserId LONG
 );
 
 create table announcement (
+	companyId LONG,
 	AnnouncementId LONG not null primary key,
 	CreateDate DATE null,
 	ModifyDate DATE null,
@@ -59,6 +63,7 @@ create table announcement (
 );
 
 create table logintracker (
+	companyId LONG,
 	LoginTrackerIndex LONG not null primary key,
 	EventDate DATE null,
 	UserId VARCHAR(75) null,
@@ -68,6 +73,7 @@ create table logintracker (
 );
 
 create table portletfieldspermission (
+	companyId LONG,
 	id LONG not null primary key,
 	PortletFieldId LONG,
 	RoleName VARCHAR(75) null,
@@ -76,6 +82,7 @@ create table portletfieldspermission (
 );
 
 create table portletfieldstable (
+	companyId LONG,
 	id LONG not null primary key,
 	PortletName VARCHAR(75) null,
 	ControllName VARCHAR(75) null,
@@ -86,6 +93,7 @@ create table portletfieldstable (
 );
 
 create table rolemapping (
+	companyId LONG,
 	mappingIndex LONG not null primary key,
 	parentRole VARCHAR(75) null,
 	childRole VARCHAR(75) null,

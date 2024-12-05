@@ -62,8 +62,10 @@ public class RoleMappingCacheModel implements CacheModel<RoleMapping>, Externali
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(19);
-        sb.append("{mappingIndex=");
+        StringBundler sb = new StringBundler(21);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", mappingIndex=");
         sb.append(mappingIndex);
         sb.append(", parentRole=");
         sb.append(parentRole);
@@ -90,6 +92,7 @@ public class RoleMappingCacheModel implements CacheModel<RoleMapping>, Externali
     public RoleMapping toEntityModel()
     {
         RoleMappingImpl roleMappingImpl = new RoleMappingImpl();
+        roleMappingImpl.setCompanyId(companyId);
         roleMappingImpl.setMappingIndex(mappingIndex);
         if (parentRole == null)
         {
@@ -142,6 +145,7 @@ public class RoleMappingCacheModel implements CacheModel<RoleMapping>, Externali
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         mappingIndex = objectInput.readLong();
         parentRole = objectInput.readUTF();
         childRole = objectInput.readUTF();
@@ -157,6 +161,7 @@ public class RoleMappingCacheModel implements CacheModel<RoleMapping>, Externali
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(mappingIndex);
         if (parentRole == null)
         {
@@ -203,6 +208,7 @@ public class RoleMappingCacheModel implements CacheModel<RoleMapping>, Externali
         }
     }
 
+    public long companyId;
     public long mappingIndex;
     public String parentRole;
     public String childRole;

@@ -22,6 +22,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -66,14 +67,15 @@ public class UserGroupExtendedModelImpl extends BaseModelImpl<UserGroupExtended>
      * instead.
      */
     public static final String TABLE_NAME = "UserGroupExtended";
-    public static final Object[][] TABLE_COLUMNS = {{"UserGroupId", Types.BIGINT}, {"Email", Types.VARCHAR}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"UserGroupId", Types.BIGINT}, {"Email", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("UserGroupId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("Email", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table UserGroupExtended (UserGroupId LONG not null primary key,Email VARCHAR(75) null)";
+    public static final String TABLE_SQL_CREATE = "create table UserGroupExtended (companyId LONG,UserGroupId LONG not null primary key,Email VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table UserGroupExtended";
     public static final String ORDER_BY_JPQL = " ORDER BY userGroupExtended.userGroupId ASC";
     public static final String ORDER_BY_SQL = " ORDER BY UserGroupExtended.UserGroupId ASC";
@@ -84,7 +86,12 @@ public class UserGroupExtendedModelImpl extends BaseModelImpl<UserGroupExtended>
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long USERGROUPID_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long USERGROUPID_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -224,12 +231,43 @@ public class UserGroupExtendedModelImpl extends BaseModelImpl<UserGroupExtended>
     {
         Map<String, Function<UserGroupExtended, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<UserGroupExtended, Object>>();
         Map<String, BiConsumer<UserGroupExtended, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<UserGroupExtended, ?>>();
+        attributeGetterFunctions.put("companyId", UserGroupExtended::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<UserGroupExtended, Long>) UserGroupExtended::setCompanyId);
         attributeGetterFunctions.put("userGroupId", UserGroupExtended::getUserGroupId);
         attributeSetterBiConsumers.put("userGroupId", (BiConsumer<UserGroupExtended, Long>) UserGroupExtended::setUserGroupId);
         attributeGetterFunctions.put("email", UserGroupExtended::getEmail);
         attributeSetterBiConsumers.put("email", (BiConsumer<UserGroupExtended, String>) UserGroupExtended::setEmail);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -300,7 +338,7 @@ public class UserGroupExtendedModelImpl extends BaseModelImpl<UserGroupExtended>
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, UserGroupExtended.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), UserGroupExtended.class.getName(), getPrimaryKey());
     }
 
 
@@ -328,6 +366,7 @@ public class UserGroupExtendedModelImpl extends BaseModelImpl<UserGroupExtended>
     public Object clone()
     {
         UserGroupExtendedImpl userGroupExtendedImpl = new UserGroupExtendedImpl();
+        userGroupExtendedImpl.setCompanyId(getCompanyId());
         userGroupExtendedImpl.setUserGroupId(getUserGroupId());
         userGroupExtendedImpl.setEmail(getEmail());
         userGroupExtendedImpl.resetOriginalValues();
@@ -419,6 +458,7 @@ public class UserGroupExtendedModelImpl extends BaseModelImpl<UserGroupExtended>
     public CacheModel<UserGroupExtended> toCacheModel()
     {
         UserGroupExtendedCacheModel userGroupExtendedCacheModel = new UserGroupExtendedCacheModel();
+        userGroupExtendedCacheModel.companyId = getCompanyId();
         userGroupExtendedCacheModel.userGroupId = getUserGroupId();
         userGroupExtendedCacheModel.email = getEmail();
         String email = userGroupExtendedCacheModel.email;
@@ -482,6 +522,7 @@ public class UserGroupExtendedModelImpl extends BaseModelImpl<UserGroupExtended>
         private static final Function<InvocationHandler, UserGroupExtended> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _userGroupId;
     private String _email;
 
@@ -515,6 +556,7 @@ public class UserGroupExtendedModelImpl extends BaseModelImpl<UserGroupExtended>
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("UserGroupId", _userGroupId);
         _columnOriginalValues.put("Email", _email);
     }
@@ -539,8 +581,9 @@ public class UserGroupExtendedModelImpl extends BaseModelImpl<UserGroupExtended>
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("UserGroupId", 1L);
-        columnBitmasks.put("Email", 2L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("UserGroupId", 2L);
+        columnBitmasks.put("Email", 4L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

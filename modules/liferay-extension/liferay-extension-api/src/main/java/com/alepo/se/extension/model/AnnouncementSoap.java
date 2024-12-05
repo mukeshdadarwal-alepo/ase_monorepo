@@ -33,6 +33,7 @@ public class AnnouncementSoap implements Serializable
     public static AnnouncementSoap toSoapModel(Announcement model)
     {
         AnnouncementSoap soapModel = new AnnouncementSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setAnnouncementId(model.getAnnouncementId());
         soapModel.setCreateDate(model.getCreateDate());
         soapModel.setModifyDate(model.getModifyDate());
@@ -103,6 +104,18 @@ public class AnnouncementSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setAnnouncementId(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -243,6 +256,7 @@ public class AnnouncementSoap implements Serializable
         _isDeleted = isDeleted;
     }
 
+    private long _companyId;
     private long _announcementId;
     private Date _createDate;
     private Date _modifyDate;

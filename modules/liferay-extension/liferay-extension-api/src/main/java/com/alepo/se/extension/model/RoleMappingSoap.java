@@ -31,6 +31,7 @@ public class RoleMappingSoap implements Serializable
     public static RoleMappingSoap toSoapModel(RoleMapping model)
     {
         RoleMappingSoap soapModel = new RoleMappingSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setMappingIndex(model.getMappingIndex());
         soapModel.setParentRole(model.getParentRole());
         soapModel.setChildRole(model.getChildRole());
@@ -99,6 +100,18 @@ public class RoleMappingSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setMappingIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -215,6 +228,7 @@ public class RoleMappingSoap implements Serializable
         _staticIps = staticIps;
     }
 
+    private long _companyId;
     private long _mappingIndex;
     private String _parentRole;
     private String _childRole;

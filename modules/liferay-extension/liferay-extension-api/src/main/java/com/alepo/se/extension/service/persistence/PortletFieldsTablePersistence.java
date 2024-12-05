@@ -42,16 +42,19 @@ public interface PortletFieldsTablePersistence extends BasePersistence<PortletFi
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
     /**
-     * Returns all the portlet fields tables where portletName = &#63;.
+     * Returns all the portlet fields tables where portletName = &#63; and companyId =
+     * &#63;.
      *
      * @param portletName the portlet name
+     * @param companyId the company ID
      * @return the matching portlet fields tables
      */
-    public java.util.List<PortletFieldsTable> findByPortletName(String portletName);
+    public java.util.List<PortletFieldsTable> findByPortletName(String portletName, long companyId);
 
 
     /**
-     * Returns a range of all the portlet fields tables where portletName = &#63;.
+     * Returns a range of all the portlet fields tables where portletName = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -65,16 +68,17 @@ public interface PortletFieldsTablePersistence extends BasePersistence<PortletFi
      * </p>
      *
      * @param portletName the portlet name
+     * @param companyId the company ID
      * @param start the lower bound of the range of portlet fields tables
      * @param end the upper bound of the range of portlet fields tables (not inclusive)
      * @return the range of matching portlet fields tables
      */
-    public java.util.List<PortletFieldsTable> findByPortletName(String portletName, int start, int end);
+    public java.util.List<PortletFieldsTable> findByPortletName(String portletName, long companyId, int start, int end);
 
 
     /**
-     * Returns an ordered range of all the portlet fields tables where portletName =
-     * &#63;.
+     * Returns an ordered range of all the portlet fields tables where portletName = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -88,19 +92,20 @@ public interface PortletFieldsTablePersistence extends BasePersistence<PortletFi
      * </p>
      *
      * @param portletName the portlet name
+     * @param companyId the company ID
      * @param start the lower bound of the range of portlet fields tables
      * @param end the upper bound of the range of portlet fields tables (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching portlet fields tables
      */
-    public java.util.List<PortletFieldsTable> findByPortletName(String portletName, int start, int end,
+    public java.util.List<PortletFieldsTable> findByPortletName(String portletName, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<PortletFieldsTable> orderByComparator);
 
 
     /**
-     * Returns an ordered range of all the portlet fields tables where portletName =
-     * &#63;.
+     * Returns an ordered range of all the portlet fields tables where portletName = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -114,6 +119,7 @@ public interface PortletFieldsTablePersistence extends BasePersistence<PortletFi
      * </p>
      *
      * @param portletName the portlet name
+     * @param companyId the company ID
      * @param start the lower bound of the range of portlet fields tables
      * @param end the upper bound of the range of portlet fields tables (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -121,97 +127,277 @@ public interface PortletFieldsTablePersistence extends BasePersistence<PortletFi
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching portlet fields tables
      */
-    public java.util.List<PortletFieldsTable> findByPortletName(String portletName, int start, int end,
+    public java.util.List<PortletFieldsTable> findByPortletName(String portletName, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<PortletFieldsTable> orderByComparator, boolean useFinderCache);
 
 
     /**
-     * Returns the first portlet fields table in the ordered set where portletName =
-     * &#63;.
+     * Returns the first portlet fields table in the ordered set where portletName = &#63;
+     * and companyId = &#63;.
      *
      * @param portletName the portlet name
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching portlet fields table
      * @throws NoSuchPortletFieldsTableException if a matching portlet fields table could
      *             not be found
      */
-    public PortletFieldsTable findByPortletName_First(String portletName,
+    public PortletFieldsTable findByPortletName_First(String portletName, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<PortletFieldsTable> orderByComparator) throws NoSuchPortletFieldsTableException;
 
 
     /**
-     * Returns the first portlet fields table in the ordered set where portletName =
-     * &#63;.
+     * Returns the first portlet fields table in the ordered set where portletName = &#63;
+     * and companyId = &#63;.
      *
      * @param portletName the portlet name
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching portlet fields table, or <code>null</code> if a matching
      *         portlet fields table could not be found
      */
-    public PortletFieldsTable fetchByPortletName_First(String portletName,
+    public PortletFieldsTable fetchByPortletName_First(String portletName, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<PortletFieldsTable> orderByComparator);
 
 
     /**
-     * Returns the last portlet fields table in the ordered set where portletName = &#63;.
+     * Returns the last portlet fields table in the ordered set where portletName = &#63;
+     * and companyId = &#63;.
      *
      * @param portletName the portlet name
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching portlet fields table
      * @throws NoSuchPortletFieldsTableException if a matching portlet fields table could
      *             not be found
      */
-    public PortletFieldsTable findByPortletName_Last(String portletName,
+    public PortletFieldsTable findByPortletName_Last(String portletName, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<PortletFieldsTable> orderByComparator) throws NoSuchPortletFieldsTableException;
 
 
     /**
-     * Returns the last portlet fields table in the ordered set where portletName = &#63;.
+     * Returns the last portlet fields table in the ordered set where portletName = &#63;
+     * and companyId = &#63;.
      *
      * @param portletName the portlet name
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching portlet fields table, or <code>null</code> if a matching
      *         portlet fields table could not be found
      */
-    public PortletFieldsTable fetchByPortletName_Last(String portletName,
+    public PortletFieldsTable fetchByPortletName_Last(String portletName, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<PortletFieldsTable> orderByComparator);
 
 
     /**
      * Returns the portlet fields tables before and after the current portlet fields table
-     * in the ordered set where portletName = &#63;.
+     * in the ordered set where portletName = &#63; and companyId = &#63;.
      *
      * @param id the primary key of the current portlet fields table
      * @param portletName the portlet name
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next portlet fields table
      * @throws NoSuchPortletFieldsTableException if a portlet fields table with the
      *             primary key could not be found
      */
-    public PortletFieldsTable[] findByPortletName_PrevAndNext(long id, String portletName,
+    public PortletFieldsTable[] findByPortletName_PrevAndNext(long id, String portletName, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<PortletFieldsTable> orderByComparator) throws NoSuchPortletFieldsTableException;
 
 
     /**
-     * Removes all the portlet fields tables where portletName = &#63; from the database.
+     * Removes all the portlet fields tables where portletName = &#63; and companyId =
+     * &#63; from the database.
      *
      * @param portletName the portlet name
+     * @param companyId the company ID
      */
-    public void removeByPortletName(String portletName);
+    public void removeByPortletName(String portletName, long companyId);
 
 
     /**
-     * Returns the number of portlet fields tables where portletName = &#63;.
+     * Returns the number of portlet fields tables where portletName = &#63; and companyId
+     * = &#63;.
      *
      * @param portletName the portlet name
+     * @param companyId the company ID
      * @return the number of matching portlet fields tables
      */
-    public int countByPortletName(String portletName);
+    public int countByPortletName(String portletName, long companyId);
+
+
+    /**
+     * Returns all the portlet fields tables where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching portlet fields tables
+     */
+    public java.util.List<PortletFieldsTable> findByCompanyId(long companyId);
+
+
+    /**
+     * Returns a range of all the portlet fields tables where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>PortletFieldsTableModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of portlet fields tables
+     * @param end the upper bound of the range of portlet fields tables (not inclusive)
+     * @return the range of matching portlet fields tables
+     */
+    public java.util.List<PortletFieldsTable> findByCompanyId(long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the portlet fields tables where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>PortletFieldsTableModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of portlet fields tables
+     * @param end the upper bound of the range of portlet fields tables (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching portlet fields tables
+     */
+    public java.util.List<PortletFieldsTable> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<PortletFieldsTable> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the portlet fields tables where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>PortletFieldsTableModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of portlet fields tables
+     * @param end the upper bound of the range of portlet fields tables (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching portlet fields tables
+     */
+    public java.util.List<PortletFieldsTable> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<PortletFieldsTable> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first portlet fields table in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching portlet fields table
+     * @throws NoSuchPortletFieldsTableException if a matching portlet fields table could
+     *             not be found
+     */
+    public PortletFieldsTable findByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<PortletFieldsTable> orderByComparator) throws NoSuchPortletFieldsTableException;
+
+
+    /**
+     * Returns the first portlet fields table in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching portlet fields table, or <code>null</code> if a matching
+     *         portlet fields table could not be found
+     */
+    public PortletFieldsTable fetchByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<PortletFieldsTable> orderByComparator);
+
+
+    /**
+     * Returns the last portlet fields table in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching portlet fields table
+     * @throws NoSuchPortletFieldsTableException if a matching portlet fields table could
+     *             not be found
+     */
+    public PortletFieldsTable findByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<PortletFieldsTable> orderByComparator) throws NoSuchPortletFieldsTableException;
+
+
+    /**
+     * Returns the last portlet fields table in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching portlet fields table, or <code>null</code> if a matching
+     *         portlet fields table could not be found
+     */
+    public PortletFieldsTable fetchByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<PortletFieldsTable> orderByComparator);
+
+
+    /**
+     * Returns the portlet fields tables before and after the current portlet fields table
+     * in the ordered set where companyId = &#63;.
+     *
+     * @param id the primary key of the current portlet fields table
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next portlet fields table
+     * @throws NoSuchPortletFieldsTableException if a portlet fields table with the
+     *             primary key could not be found
+     */
+    public PortletFieldsTable[] findByCompanyId_PrevAndNext(long id, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<PortletFieldsTable> orderByComparator) throws NoSuchPortletFieldsTableException;
+
+
+    /**
+     * Removes all the portlet fields tables where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public void removeByCompanyId(long companyId);
+
+
+    /**
+     * Returns the number of portlet fields tables where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching portlet fields tables
+     */
+    public int countByCompanyId(long companyId);
 
 
     /**

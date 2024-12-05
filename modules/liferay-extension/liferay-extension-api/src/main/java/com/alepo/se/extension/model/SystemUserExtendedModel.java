@@ -13,6 +13,7 @@ package com.alepo.se.extension.model;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import java.util.Date;
 
@@ -37,7 +38,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface SystemUserExtendedModel extends BaseModel<SystemUserExtended>
+public interface SystemUserExtendedModel extends BaseModel<SystemUserExtended>, ShardedModel
 {
 
     /*
@@ -61,6 +62,24 @@ public interface SystemUserExtendedModel extends BaseModel<SystemUserExtended>
      * @param primaryKey the primary key of this system user extended
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this system user extended.
+     *
+     * @return the company ID of this system user extended
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this system user extended.
+     *
+     * @param companyId the company ID of this system user extended
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

@@ -33,6 +33,7 @@ import com.liferay.portal.kernel.dao.orm.SessionFactory;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 import com.liferay.portal.kernel.service.persistence.impl.BasePersistenceImpl;
 import com.liferay.portal.kernel.util.HashMapDictionary;
@@ -94,20 +95,23 @@ public class PortletFieldsTablePersistenceImpl extends BasePersistenceImpl<Portl
 
 
     /**
-     * Returns all the portlet fields tables where portletName = &#63;.
+     * Returns all the portlet fields tables where portletName = &#63; and companyId =
+     * &#63;.
      *
      * @param portletName the portlet name
+     * @param companyId the company ID
      * @return the matching portlet fields tables
      */
     @Override
-    public List<PortletFieldsTable> findByPortletName(String portletName)
+    public List<PortletFieldsTable> findByPortletName(String portletName, long companyId)
     {
-        return findByPortletName(portletName, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findByPortletName(portletName, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
-     * Returns a range of all the portlet fields tables where portletName = &#63;.
+     * Returns a range of all the portlet fields tables where portletName = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -121,20 +125,21 @@ public class PortletFieldsTablePersistenceImpl extends BasePersistenceImpl<Portl
      * </p>
      *
      * @param portletName the portlet name
+     * @param companyId the company ID
      * @param start the lower bound of the range of portlet fields tables
      * @param end the upper bound of the range of portlet fields tables (not inclusive)
      * @return the range of matching portlet fields tables
      */
     @Override
-    public List<PortletFieldsTable> findByPortletName(String portletName, int start, int end)
+    public List<PortletFieldsTable> findByPortletName(String portletName, long companyId, int start, int end)
     {
-        return findByPortletName(portletName, start, end, null);
+        return findByPortletName(portletName, companyId, start, end, null);
     }
 
 
     /**
-     * Returns an ordered range of all the portlet fields tables where portletName =
-     * &#63;.
+     * Returns an ordered range of all the portlet fields tables where portletName = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -148,6 +153,7 @@ public class PortletFieldsTablePersistenceImpl extends BasePersistenceImpl<Portl
      * </p>
      *
      * @param portletName the portlet name
+     * @param companyId the company ID
      * @param start the lower bound of the range of portlet fields tables
      * @param end the upper bound of the range of portlet fields tables (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -155,15 +161,16 @@ public class PortletFieldsTablePersistenceImpl extends BasePersistenceImpl<Portl
      * @return the ordered range of matching portlet fields tables
      */
     @Override
-    public List<PortletFieldsTable> findByPortletName(String portletName, int start, int end, OrderByComparator<PortletFieldsTable> orderByComparator)
+    public List<PortletFieldsTable> findByPortletName(String portletName, long companyId, int start, int end,
+            OrderByComparator<PortletFieldsTable> orderByComparator)
     {
-        return findByPortletName(portletName, start, end, orderByComparator, true);
+        return findByPortletName(portletName, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
-     * Returns an ordered range of all the portlet fields tables where portletName =
-     * &#63;.
+     * Returns an ordered range of all the portlet fields tables where portletName = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -177,6 +184,7 @@ public class PortletFieldsTablePersistenceImpl extends BasePersistenceImpl<Portl
      * </p>
      *
      * @param portletName the portlet name
+     * @param companyId the company ID
      * @param start the lower bound of the range of portlet fields tables
      * @param end the upper bound of the range of portlet fields tables (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -185,8 +193,8 @@ public class PortletFieldsTablePersistenceImpl extends BasePersistenceImpl<Portl
      * @return the ordered range of matching portlet fields tables
      */
     @Override
-    public List<PortletFieldsTable> findByPortletName(String portletName, int start, int end, OrderByComparator<PortletFieldsTable> orderByComparator,
-            boolean useFinderCache)
+    public List<PortletFieldsTable> findByPortletName(String portletName, long companyId, int start, int end,
+            OrderByComparator<PortletFieldsTable> orderByComparator, boolean useFinderCache)
     {
         portletName = Objects.toString(portletName, "");
         FinderPath finderPath = null;
@@ -196,13 +204,13 @@ public class PortletFieldsTablePersistenceImpl extends BasePersistenceImpl<Portl
             if (useFinderCache)
             {
                 finderPath = _finderPathWithoutPaginationFindByPortletName;
-                finderArgs = new Object[]{portletName};
+                finderArgs = new Object[]{portletName, companyId};
             }
         }
         else if (useFinderCache)
         {
             finderPath = _finderPathWithPaginationFindByPortletName;
-            finderArgs = new Object[]{portletName, start, end, orderByComparator};
+            finderArgs = new Object[]{portletName, companyId, start, end, orderByComparator};
         }
         List<PortletFieldsTable> list = null;
         if (useFinderCache)
@@ -212,7 +220,7 @@ public class PortletFieldsTablePersistenceImpl extends BasePersistenceImpl<Portl
             {
                 for (PortletFieldsTable portletFieldsTable : list)
                 {
-                    if (!portletName.equals(portletFieldsTable.getPortletName()))
+                    if (!portletName.equals(portletFieldsTable.getPortletName()) || (companyId != portletFieldsTable.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -225,11 +233,11 @@ public class PortletFieldsTablePersistenceImpl extends BasePersistenceImpl<Portl
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(3);
+                sb = new StringBundler(4);
             }
             sb.append(_SQL_SELECT_PORTLETFIELDSTABLE_WHERE);
             boolean bindPortletName = false;
@@ -242,6 +250,7 @@ public class PortletFieldsTablePersistenceImpl extends BasePersistenceImpl<Portl
                 bindPortletName = true;
                 sb.append(_FINDER_COLUMN_PORTLETNAME_PORTLETNAME_2);
             }
+            sb.append(_FINDER_COLUMN_PORTLETNAME_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -261,6 +270,7 @@ public class PortletFieldsTablePersistenceImpl extends BasePersistenceImpl<Portl
                 {
                     queryPos.add(portletName);
                 }
+                queryPos.add(companyId);
                 list = (List<PortletFieldsTable>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -282,10 +292,11 @@ public class PortletFieldsTablePersistenceImpl extends BasePersistenceImpl<Portl
 
 
     /**
-     * Returns the first portlet fields table in the ordered set where portletName =
-     * &#63;.
+     * Returns the first portlet fields table in the ordered set where portletName = &#63;
+     * and companyId = &#63;.
      *
      * @param portletName the portlet name
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching portlet fields table
@@ -293,37 +304,40 @@ public class PortletFieldsTablePersistenceImpl extends BasePersistenceImpl<Portl
      *             not be found
      */
     @Override
-    public PortletFieldsTable findByPortletName_First(String portletName, OrderByComparator<PortletFieldsTable> orderByComparator)
+    public PortletFieldsTable findByPortletName_First(String portletName, long companyId, OrderByComparator<PortletFieldsTable> orderByComparator)
             throws NoSuchPortletFieldsTableException
     {
-        PortletFieldsTable portletFieldsTable = fetchByPortletName_First(portletName, orderByComparator);
+        PortletFieldsTable portletFieldsTable = fetchByPortletName_First(portletName, companyId, orderByComparator);
         if (portletFieldsTable != null)
         {
             return portletFieldsTable;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("portletName=");
         sb.append(portletName);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchPortletFieldsTableException(sb.toString());
     }
 
 
     /**
-     * Returns the first portlet fields table in the ordered set where portletName =
-     * &#63;.
+     * Returns the first portlet fields table in the ordered set where portletName = &#63;
+     * and companyId = &#63;.
      *
      * @param portletName the portlet name
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching portlet fields table, or <code>null</code> if a matching
      *         portlet fields table could not be found
      */
     @Override
-    public PortletFieldsTable fetchByPortletName_First(String portletName, OrderByComparator<PortletFieldsTable> orderByComparator)
+    public PortletFieldsTable fetchByPortletName_First(String portletName, long companyId, OrderByComparator<PortletFieldsTable> orderByComparator)
     {
-        List<PortletFieldsTable> list = findByPortletName(portletName, 0, 1, orderByComparator);
+        List<PortletFieldsTable> list = findByPortletName(portletName, companyId, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -333,9 +347,11 @@ public class PortletFieldsTablePersistenceImpl extends BasePersistenceImpl<Portl
 
 
     /**
-     * Returns the last portlet fields table in the ordered set where portletName = &#63;.
+     * Returns the last portlet fields table in the ordered set where portletName = &#63;
+     * and companyId = &#63;.
      *
      * @param portletName the portlet name
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching portlet fields table
@@ -343,41 +359,45 @@ public class PortletFieldsTablePersistenceImpl extends BasePersistenceImpl<Portl
      *             not be found
      */
     @Override
-    public PortletFieldsTable findByPortletName_Last(String portletName, OrderByComparator<PortletFieldsTable> orderByComparator)
+    public PortletFieldsTable findByPortletName_Last(String portletName, long companyId, OrderByComparator<PortletFieldsTable> orderByComparator)
             throws NoSuchPortletFieldsTableException
     {
-        PortletFieldsTable portletFieldsTable = fetchByPortletName_Last(portletName, orderByComparator);
+        PortletFieldsTable portletFieldsTable = fetchByPortletName_Last(portletName, companyId, orderByComparator);
         if (portletFieldsTable != null)
         {
             return portletFieldsTable;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("portletName=");
         sb.append(portletName);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchPortletFieldsTableException(sb.toString());
     }
 
 
     /**
-     * Returns the last portlet fields table in the ordered set where portletName = &#63;.
+     * Returns the last portlet fields table in the ordered set where portletName = &#63;
+     * and companyId = &#63;.
      *
      * @param portletName the portlet name
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching portlet fields table, or <code>null</code> if a matching
      *         portlet fields table could not be found
      */
     @Override
-    public PortletFieldsTable fetchByPortletName_Last(String portletName, OrderByComparator<PortletFieldsTable> orderByComparator)
+    public PortletFieldsTable fetchByPortletName_Last(String portletName, long companyId, OrderByComparator<PortletFieldsTable> orderByComparator)
     {
-        int count = countByPortletName(portletName);
+        int count = countByPortletName(portletName, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<PortletFieldsTable> list = findByPortletName(portletName, count - 1, count, orderByComparator);
+        List<PortletFieldsTable> list = findByPortletName(portletName, companyId, count - 1, count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -388,10 +408,11 @@ public class PortletFieldsTablePersistenceImpl extends BasePersistenceImpl<Portl
 
     /**
      * Returns the portlet fields tables before and after the current portlet fields table
-     * in the ordered set where portletName = &#63;.
+     * in the ordered set where portletName = &#63; and companyId = &#63;.
      *
      * @param id the primary key of the current portlet fields table
      * @param portletName the portlet name
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next portlet fields table
@@ -399,8 +420,8 @@ public class PortletFieldsTablePersistenceImpl extends BasePersistenceImpl<Portl
      *             primary key could not be found
      */
     @Override
-    public PortletFieldsTable[] findByPortletName_PrevAndNext(long id, String portletName, OrderByComparator<PortletFieldsTable> orderByComparator)
-            throws NoSuchPortletFieldsTableException
+    public PortletFieldsTable[] findByPortletName_PrevAndNext(long id, String portletName, long companyId,
+            OrderByComparator<PortletFieldsTable> orderByComparator) throws NoSuchPortletFieldsTableException
     {
         portletName = Objects.toString(portletName, "");
         PortletFieldsTable portletFieldsTable = findByPrimaryKey(id);
@@ -409,9 +430,9 @@ public class PortletFieldsTablePersistenceImpl extends BasePersistenceImpl<Portl
         {
             session = openSession();
             PortletFieldsTable[] array = new PortletFieldsTableImpl[3];
-            array[0] = getByPortletName_PrevAndNext(session, portletFieldsTable, portletName, orderByComparator, true);
+            array[0] = getByPortletName_PrevAndNext(session, portletFieldsTable, portletName, companyId, orderByComparator, true);
             array[1] = portletFieldsTable;
-            array[2] = getByPortletName_PrevAndNext(session, portletFieldsTable, portletName, orderByComparator, false);
+            array[2] = getByPortletName_PrevAndNext(session, portletFieldsTable, portletName, companyId, orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -426,17 +447,17 @@ public class PortletFieldsTablePersistenceImpl extends BasePersistenceImpl<Portl
 
 
     protected PortletFieldsTable getByPortletName_PrevAndNext(Session session, PortletFieldsTable portletFieldsTable, String portletName,
-            OrderByComparator<PortletFieldsTable> orderByComparator, boolean previous)
+            long companyId, OrderByComparator<PortletFieldsTable> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(3);
+            sb = new StringBundler(4);
         }
         sb.append(_SQL_SELECT_PORTLETFIELDSTABLE_WHERE);
         boolean bindPortletName = false;
@@ -449,6 +470,7 @@ public class PortletFieldsTablePersistenceImpl extends BasePersistenceImpl<Portl
             bindPortletName = true;
             sb.append(_FINDER_COLUMN_PORTLETNAME_PORTLETNAME_2);
         }
+        sb.append(_FINDER_COLUMN_PORTLETNAME_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -526,6 +548,7 @@ public class PortletFieldsTablePersistenceImpl extends BasePersistenceImpl<Portl
         {
             queryPos.add(portletName);
         }
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(portletFieldsTable))
@@ -546,14 +569,16 @@ public class PortletFieldsTablePersistenceImpl extends BasePersistenceImpl<Portl
 
 
     /**
-     * Removes all the portlet fields tables where portletName = &#63; from the database.
+     * Removes all the portlet fields tables where portletName = &#63; and companyId =
+     * &#63; from the database.
      *
      * @param portletName the portlet name
+     * @param companyId the company ID
      */
     @Override
-    public void removeByPortletName(String portletName)
+    public void removeByPortletName(String portletName, long companyId)
     {
-        for (PortletFieldsTable portletFieldsTable : findByPortletName(portletName, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        for (PortletFieldsTable portletFieldsTable : findByPortletName(portletName, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(portletFieldsTable);
         }
@@ -561,21 +586,23 @@ public class PortletFieldsTablePersistenceImpl extends BasePersistenceImpl<Portl
 
 
     /**
-     * Returns the number of portlet fields tables where portletName = &#63;.
+     * Returns the number of portlet fields tables where portletName = &#63; and companyId
+     * = &#63;.
      *
      * @param portletName the portlet name
+     * @param companyId the company ID
      * @return the number of matching portlet fields tables
      */
     @Override
-    public int countByPortletName(String portletName)
+    public int countByPortletName(String portletName, long companyId)
     {
         portletName = Objects.toString(portletName, "");
         FinderPath finderPath = _finderPathCountByPortletName;
-        Object[] finderArgs = new Object[]{portletName};
+        Object[] finderArgs = new Object[]{portletName, companyId};
         Long count = (Long) finderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(2);
+            StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_PORTLETFIELDSTABLE_WHERE);
             boolean bindPortletName = false;
             if (portletName.isEmpty())
@@ -587,6 +614,7 @@ public class PortletFieldsTablePersistenceImpl extends BasePersistenceImpl<Portl
                 bindPortletName = true;
                 sb.append(_FINDER_COLUMN_PORTLETNAME_PORTLETNAME_2);
             }
+            sb.append(_FINDER_COLUMN_PORTLETNAME_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -598,6 +626,7 @@ public class PortletFieldsTablePersistenceImpl extends BasePersistenceImpl<Portl
                 {
                     queryPos.add(portletName);
                 }
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 finderCache.putResult(finderPath, finderArgs, count);
             }
@@ -613,8 +642,492 @@ public class PortletFieldsTablePersistenceImpl extends BasePersistenceImpl<Portl
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_PORTLETNAME_PORTLETNAME_2 = "portletFieldsTable.portletName = ?";
-    private static final String _FINDER_COLUMN_PORTLETNAME_PORTLETNAME_3 = "(portletFieldsTable.portletName IS NULL OR portletFieldsTable.portletName = '')";
+    private static final String _FINDER_COLUMN_PORTLETNAME_PORTLETNAME_2 = "portletFieldsTable.portletName = ? AND ";
+    private static final String _FINDER_COLUMN_PORTLETNAME_PORTLETNAME_3 = "(portletFieldsTable.portletName IS NULL OR portletFieldsTable.portletName = '') AND ";
+    private static final String _FINDER_COLUMN_PORTLETNAME_COMPANYID_2 = "portletFieldsTable.companyId = ?";
+    private FinderPath _finderPathWithPaginationFindByCompanyId;
+    private FinderPath _finderPathWithoutPaginationFindByCompanyId;
+    private FinderPath _finderPathCountByCompanyId;
+
+
+    /**
+     * Returns all the portlet fields tables where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching portlet fields tables
+     */
+    @Override
+    public List<PortletFieldsTable> findByCompanyId(long companyId)
+    {
+        return findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+    }
+
+
+    /**
+     * Returns a range of all the portlet fields tables where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>PortletFieldsTableModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of portlet fields tables
+     * @param end the upper bound of the range of portlet fields tables (not inclusive)
+     * @return the range of matching portlet fields tables
+     */
+    @Override
+    public List<PortletFieldsTable> findByCompanyId(long companyId, int start, int end)
+    {
+        return findByCompanyId(companyId, start, end, null);
+    }
+
+
+    /**
+     * Returns an ordered range of all the portlet fields tables where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>PortletFieldsTableModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of portlet fields tables
+     * @param end the upper bound of the range of portlet fields tables (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching portlet fields tables
+     */
+    @Override
+    public List<PortletFieldsTable> findByCompanyId(long companyId, int start, int end, OrderByComparator<PortletFieldsTable> orderByComparator)
+    {
+        return findByCompanyId(companyId, start, end, orderByComparator, true);
+    }
+
+
+    /**
+     * Returns an ordered range of all the portlet fields tables where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>PortletFieldsTableModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of portlet fields tables
+     * @param end the upper bound of the range of portlet fields tables (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching portlet fields tables
+     */
+    @Override
+    public List<PortletFieldsTable> findByCompanyId(long companyId, int start, int end, OrderByComparator<PortletFieldsTable> orderByComparator,
+            boolean useFinderCache)
+    {
+        FinderPath finderPath = null;
+        Object[] finderArgs = null;
+        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
+        {
+            if (useFinderCache)
+            {
+                finderPath = _finderPathWithoutPaginationFindByCompanyId;
+                finderArgs = new Object[]{companyId};
+            }
+        }
+        else if (useFinderCache)
+        {
+            finderPath = _finderPathWithPaginationFindByCompanyId;
+            finderArgs = new Object[]{companyId, start, end, orderByComparator};
+        }
+        List<PortletFieldsTable> list = null;
+        if (useFinderCache)
+        {
+            list = (List<PortletFieldsTable>) finderCache.getResult(finderPath, finderArgs);
+            if ((list != null) && !list.isEmpty())
+            {
+                for (PortletFieldsTable portletFieldsTable : list)
+                {
+                    if (companyId != portletFieldsTable.getCompanyId())
+                    {
+                        list = null;
+                        break;
+                    }
+                }
+            }
+        }
+        if (list == null)
+        {
+            StringBundler sb = null;
+            if (orderByComparator != null)
+            {
+                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+            }
+            else
+            {
+                sb = new StringBundler(3);
+            }
+            sb.append(_SQL_SELECT_PORTLETFIELDSTABLE_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            if (orderByComparator != null)
+            {
+                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+            }
+            else
+            {
+                sb.append(PortletFieldsTableModelImpl.ORDER_BY_JPQL);
+            }
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                list = (List<PortletFieldsTable>) QueryUtil.list(query, getDialect(), start, end);
+                cacheResult(list);
+                if (useFinderCache)
+                {
+                    finderCache.putResult(finderPath, finderArgs, list);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return list;
+    }
+
+
+    /**
+     * Returns the first portlet fields table in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching portlet fields table
+     * @throws NoSuchPortletFieldsTableException if a matching portlet fields table could
+     *             not be found
+     */
+    @Override
+    public PortletFieldsTable findByCompanyId_First(long companyId, OrderByComparator<PortletFieldsTable> orderByComparator)
+            throws NoSuchPortletFieldsTableException
+    {
+        PortletFieldsTable portletFieldsTable = fetchByCompanyId_First(companyId, orderByComparator);
+        if (portletFieldsTable != null)
+        {
+            return portletFieldsTable;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchPortletFieldsTableException(sb.toString());
+    }
+
+
+    /**
+     * Returns the first portlet fields table in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching portlet fields table, or <code>null</code> if a matching
+     *         portlet fields table could not be found
+     */
+    @Override
+    public PortletFieldsTable fetchByCompanyId_First(long companyId, OrderByComparator<PortletFieldsTable> orderByComparator)
+    {
+        List<PortletFieldsTable> list = findByCompanyId(companyId, 0, 1, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the last portlet fields table in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching portlet fields table
+     * @throws NoSuchPortletFieldsTableException if a matching portlet fields table could
+     *             not be found
+     */
+    @Override
+    public PortletFieldsTable findByCompanyId_Last(long companyId, OrderByComparator<PortletFieldsTable> orderByComparator)
+            throws NoSuchPortletFieldsTableException
+    {
+        PortletFieldsTable portletFieldsTable = fetchByCompanyId_Last(companyId, orderByComparator);
+        if (portletFieldsTable != null)
+        {
+            return portletFieldsTable;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchPortletFieldsTableException(sb.toString());
+    }
+
+
+    /**
+     * Returns the last portlet fields table in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching portlet fields table, or <code>null</code> if a matching
+     *         portlet fields table could not be found
+     */
+    @Override
+    public PortletFieldsTable fetchByCompanyId_Last(long companyId, OrderByComparator<PortletFieldsTable> orderByComparator)
+    {
+        int count = countByCompanyId(companyId);
+        if (count == 0)
+        {
+            return null;
+        }
+        List<PortletFieldsTable> list = findByCompanyId(companyId, count - 1, count, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the portlet fields tables before and after the current portlet fields table
+     * in the ordered set where companyId = &#63;.
+     *
+     * @param id the primary key of the current portlet fields table
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next portlet fields table
+     * @throws NoSuchPortletFieldsTableException if a portlet fields table with the
+     *             primary key could not be found
+     */
+    @Override
+    public PortletFieldsTable[] findByCompanyId_PrevAndNext(long id, long companyId, OrderByComparator<PortletFieldsTable> orderByComparator)
+            throws NoSuchPortletFieldsTableException
+    {
+        PortletFieldsTable portletFieldsTable = findByPrimaryKey(id);
+        Session session = null;
+        try
+        {
+            session = openSession();
+            PortletFieldsTable[] array = new PortletFieldsTableImpl[3];
+            array[0] = getByCompanyId_PrevAndNext(session, portletFieldsTable, companyId, orderByComparator, true);
+            array[1] = portletFieldsTable;
+            array[2] = getByCompanyId_PrevAndNext(session, portletFieldsTable, companyId, orderByComparator, false);
+            return array;
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+    }
+
+
+    protected PortletFieldsTable getByCompanyId_PrevAndNext(Session session, PortletFieldsTable portletFieldsTable, long companyId,
+            OrderByComparator<PortletFieldsTable> orderByComparator, boolean previous)
+    {
+        StringBundler sb = null;
+        if (orderByComparator != null)
+        {
+            sb = new StringBundler(
+                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+        }
+        else
+        {
+            sb = new StringBundler(3);
+        }
+        sb.append(_SQL_SELECT_PORTLETFIELDSTABLE_WHERE);
+        sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+        if (orderByComparator != null)
+        {
+            String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
+            if (orderByConditionFields.length > 0)
+            {
+                sb.append(WHERE_AND);
+            }
+            for (int i = 0; i < orderByConditionFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByConditionFields[i]);
+                if ((i + 1) < orderByConditionFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN);
+                    }
+                }
+            }
+            sb.append(ORDER_BY_CLAUSE);
+            String[] orderByFields = orderByComparator.getOrderByFields();
+            for (int i = 0; i < orderByFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByFields[i]);
+                if ((i + 1) < orderByFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC);
+                    }
+                }
+            }
+        }
+        else
+        {
+            sb.append(PortletFieldsTableModelImpl.ORDER_BY_JPQL);
+        }
+        String sql = sb.toString();
+        Query query = session.createQuery(sql);
+        query.setFirstResult(0);
+        query.setMaxResults(2);
+        QueryPos queryPos = QueryPos.getInstance(query);
+        queryPos.add(companyId);
+        if (orderByComparator != null)
+        {
+            for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(portletFieldsTable))
+            {
+                queryPos.add(orderByConditionValue);
+            }
+        }
+        List<PortletFieldsTable> list = query.list();
+        if (list.size() == 2)
+        {
+            return list.get(1);
+        }
+        else
+        {
+            return null;
+        }
+    }
+
+
+    /**
+     * Removes all the portlet fields tables where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    @Override
+    public void removeByCompanyId(long companyId)
+    {
+        for (PortletFieldsTable portletFieldsTable : findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        {
+            remove(portletFieldsTable);
+        }
+    }
+
+
+    /**
+     * Returns the number of portlet fields tables where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching portlet fields tables
+     */
+    @Override
+    public int countByCompanyId(long companyId)
+    {
+        FinderPath finderPath = _finderPathCountByCompanyId;
+        Object[] finderArgs = new Object[]{companyId};
+        Long count = (Long) finderCache.getResult(finderPath, finderArgs);
+        if (count == null)
+        {
+            StringBundler sb = new StringBundler(2);
+            sb.append(_SQL_COUNT_PORTLETFIELDSTABLE_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                count = (Long) query.uniqueResult();
+                finderCache.putResult(finderPath, finderArgs, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+    private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "portletFieldsTable.companyId = ?";
 
 
     public PortletFieldsTablePersistenceImpl()
@@ -729,6 +1242,7 @@ public class PortletFieldsTablePersistenceImpl extends BasePersistenceImpl<Portl
         PortletFieldsTable portletFieldsTable = new PortletFieldsTableImpl();
         portletFieldsTable.setNew(true);
         portletFieldsTable.setPrimaryKey(id);
+        portletFieldsTable.setCompanyId(CompanyThreadLocal.getCompanyId());
         return portletFieldsTable;
     }
 
@@ -1169,13 +1683,21 @@ public class PortletFieldsTablePersistenceImpl extends BasePersistenceImpl<Portl
         _finderPathWithoutPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0], new String[0],
                 true);
         _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
-        _finderPathWithPaginationFindByPortletName = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByPortletName",
-                new String[]{String.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"PortletName"}, true);
+        _finderPathWithPaginationFindByPortletName = new FinderPath(
+                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByPortletName", new String[]{String.class.getName(), Long.class.getName(),
+                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"PortletName", "companyId"}, true);
         _finderPathWithoutPaginationFindByPortletName = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByPortletName",
-                new String[]{String.class.getName()}, new String[]{"PortletName"}, true);
+                new String[]{String.class.getName(), Long.class.getName()}, new String[]{"PortletName", "companyId"}, true);
         _finderPathCountByPortletName = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByPortletName",
-                new String[]{String.class.getName()}, new String[]{"PortletName"}, false);
+                new String[]{String.class.getName(), Long.class.getName()}, new String[]{"PortletName", "companyId"}, false);
+        _finderPathWithPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"companyId"}, true);
+        _finderPathWithoutPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, true);
+        _finderPathCountByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, false);
     }
 
 

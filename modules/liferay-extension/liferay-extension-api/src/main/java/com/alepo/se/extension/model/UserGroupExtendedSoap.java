@@ -31,6 +31,7 @@ public class UserGroupExtendedSoap implements Serializable
     public static UserGroupExtendedSoap toSoapModel(UserGroupExtended model)
     {
         UserGroupExtendedSoap soapModel = new UserGroupExtendedSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setUserGroupId(model.getUserGroupId());
         soapModel.setEmail(model.getEmail());
         return soapModel;
@@ -95,6 +96,18 @@ public class UserGroupExtendedSoap implements Serializable
     }
 
 
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
+    }
+
+
     public long getUserGroupId()
     {
         return _userGroupId;
@@ -118,6 +131,7 @@ public class UserGroupExtendedSoap implements Serializable
         _email = email;
     }
 
+    private long _companyId;
     private long _userGroupId;
     private String _email;
 }

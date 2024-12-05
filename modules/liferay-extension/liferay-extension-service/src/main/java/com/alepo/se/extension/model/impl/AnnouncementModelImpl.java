@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -72,13 +73,14 @@ public class AnnouncementModelImpl extends BaseModelImpl<Announcement> implement
      * instead.
      */
     public static final String TABLE_NAME = "announcement";
-    public static final Object[][] TABLE_COLUMNS = {{"AnnouncementId", Types.BIGINT}, {"CreateDate", Types.TIMESTAMP},
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"AnnouncementId", Types.BIGINT}, {"CreateDate", Types.TIMESTAMP},
             {"ModifyDate", Types.TIMESTAMP}, {"DisplayStartDate", Types.TIMESTAMP}, {"DisplayExpirationDate", Types.TIMESTAMP},
             {"LiferayRoleId", Types.VARCHAR}, {"CreatorId", Types.VARCHAR}, {"Content", Types.VARCHAR}, {"Category", Types.VARCHAR},
             {"Priority", Types.VARCHAR}, {"IsDeleted", Types.BOOLEAN}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("AnnouncementId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("CreateDate", Types.TIMESTAMP);
         TABLE_COLUMNS_MAP.put("ModifyDate", Types.TIMESTAMP);
@@ -91,7 +93,7 @@ public class AnnouncementModelImpl extends BaseModelImpl<Announcement> implement
         TABLE_COLUMNS_MAP.put("Priority", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("IsDeleted", Types.BOOLEAN);
     }
-    public static final String TABLE_SQL_CREATE = "create table announcement (AnnouncementId LONG not null primary key,CreateDate DATE null,ModifyDate DATE null,DisplayStartDate DATE null,DisplayExpirationDate DATE null,LiferayRoleId VARCHAR(75) null,CreatorId VARCHAR(75) null,Content VARCHAR(75) null,Category VARCHAR(75) null,Priority VARCHAR(75) null,IsDeleted BOOLEAN)";
+    public static final String TABLE_SQL_CREATE = "create table announcement (companyId LONG,AnnouncementId LONG not null primary key,CreateDate DATE null,ModifyDate DATE null,DisplayStartDate DATE null,DisplayExpirationDate DATE null,LiferayRoleId VARCHAR(75) null,CreatorId VARCHAR(75) null,Content VARCHAR(75) null,Category VARCHAR(75) null,Priority VARCHAR(75) null,IsDeleted BOOLEAN)";
     public static final String TABLE_SQL_DROP = "drop table announcement";
     public static final String ORDER_BY_JPQL = " ORDER BY announcement.announcementId ASC";
     public static final String ORDER_BY_SQL = " ORDER BY announcement.AnnouncementId ASC";
@@ -102,7 +104,12 @@ public class AnnouncementModelImpl extends BaseModelImpl<Announcement> implement
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long ANNOUNCEMENTID_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long ANNOUNCEMENTID_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -138,6 +145,7 @@ public class AnnouncementModelImpl extends BaseModelImpl<Announcement> implement
             return null;
         }
         Announcement model = new AnnouncementImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setAnnouncementId(soapModel.getAnnouncementId());
         model.setCreateDate(soapModel.getCreateDate());
         model.setModifyDate(soapModel.getModifyDate());
@@ -295,6 +303,8 @@ public class AnnouncementModelImpl extends BaseModelImpl<Announcement> implement
     {
         Map<String, Function<Announcement, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<Announcement, Object>>();
         Map<String, BiConsumer<Announcement, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<Announcement, ?>>();
+        attributeGetterFunctions.put("companyId", Announcement::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<Announcement, Long>) Announcement::setCompanyId);
         attributeGetterFunctions.put("announcementId", Announcement::getAnnouncementId);
         attributeSetterBiConsumers.put("announcementId", (BiConsumer<Announcement, Long>) Announcement::setAnnouncementId);
         attributeGetterFunctions.put("createDate", Announcement::getCreateDate);
@@ -319,6 +329,36 @@ public class AnnouncementModelImpl extends BaseModelImpl<Announcement> implement
         attributeSetterBiConsumers.put("isDeleted", (BiConsumer<Announcement, Boolean>) Announcement::setIsDeleted);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -598,7 +638,7 @@ public class AnnouncementModelImpl extends BaseModelImpl<Announcement> implement
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, Announcement.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), Announcement.class.getName(), getPrimaryKey());
     }
 
 
@@ -626,6 +666,7 @@ public class AnnouncementModelImpl extends BaseModelImpl<Announcement> implement
     public Object clone()
     {
         AnnouncementImpl announcementImpl = new AnnouncementImpl();
+        announcementImpl.setCompanyId(getCompanyId());
         announcementImpl.setAnnouncementId(getAnnouncementId());
         announcementImpl.setCreateDate(getCreateDate());
         announcementImpl.setModifyDate(getModifyDate());
@@ -726,6 +767,7 @@ public class AnnouncementModelImpl extends BaseModelImpl<Announcement> implement
     public CacheModel<Announcement> toCacheModel()
     {
         AnnouncementCacheModel announcementCacheModel = new AnnouncementCacheModel();
+        announcementCacheModel.companyId = getCompanyId();
         announcementCacheModel.announcementId = getAnnouncementId();
         Date createDate = getCreateDate();
         if (createDate != null)
@@ -850,6 +892,7 @@ public class AnnouncementModelImpl extends BaseModelImpl<Announcement> implement
         private static final Function<InvocationHandler, Announcement> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _announcementId;
     private Date _createDate;
     private Date _modifyDate;
@@ -892,6 +935,7 @@ public class AnnouncementModelImpl extends BaseModelImpl<Announcement> implement
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("AnnouncementId", _announcementId);
         _columnOriginalValues.put("CreateDate", _createDate);
         _columnOriginalValues.put("ModifyDate", _modifyDate);
@@ -934,17 +978,18 @@ public class AnnouncementModelImpl extends BaseModelImpl<Announcement> implement
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("AnnouncementId", 1L);
-        columnBitmasks.put("CreateDate", 2L);
-        columnBitmasks.put("ModifyDate", 4L);
-        columnBitmasks.put("DisplayStartDate", 8L);
-        columnBitmasks.put("DisplayExpirationDate", 16L);
-        columnBitmasks.put("LiferayRoleId", 32L);
-        columnBitmasks.put("CreatorId", 64L);
-        columnBitmasks.put("Content", 128L);
-        columnBitmasks.put("Category", 256L);
-        columnBitmasks.put("Priority", 512L);
-        columnBitmasks.put("IsDeleted", 1024L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("AnnouncementId", 2L);
+        columnBitmasks.put("CreateDate", 4L);
+        columnBitmasks.put("ModifyDate", 8L);
+        columnBitmasks.put("DisplayStartDate", 16L);
+        columnBitmasks.put("DisplayExpirationDate", 32L);
+        columnBitmasks.put("LiferayRoleId", 64L);
+        columnBitmasks.put("CreatorId", 128L);
+        columnBitmasks.put("Content", 256L);
+        columnBitmasks.put("Category", 512L);
+        columnBitmasks.put("Priority", 1024L);
+        columnBitmasks.put("IsDeleted", 2048L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

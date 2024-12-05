@@ -41,6 +41,7 @@ public class LoginTrackerWrapper extends BaseModelWrapper<LoginTracker> implemen
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("loginTrackerIndex", getLoginTrackerIndex());
         attributes.put("eventDate", getEventDate());
         attributes.put("userId", getUserId());
@@ -54,6 +55,11 @@ public class LoginTrackerWrapper extends BaseModelWrapper<LoginTracker> implemen
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long loginTrackerIndex = (Long) attributes.get("loginTrackerIndex");
         if (loginTrackerIndex != null)
         {
@@ -96,6 +102,18 @@ public class LoginTrackerWrapper extends BaseModelWrapper<LoginTracker> implemen
     public String getComments()
     {
         return model.getComments();
+    }
+
+
+    /**
+     * Returns the company ID of this login tracker.
+     *
+     * @return the company ID of this login tracker
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -187,6 +205,18 @@ public class LoginTrackerWrapper extends BaseModelWrapper<LoginTracker> implemen
     public void setComments(String comments)
     {
         model.setComments(comments);
+    }
+
+
+    /**
+     * Sets the company ID of this login tracker.
+     *
+     * @param companyId the company ID of this login tracker
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

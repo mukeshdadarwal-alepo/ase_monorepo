@@ -64,8 +64,10 @@ public class AnnouncementCacheModel implements CacheModel<Announcement>, Externa
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(23);
-        sb.append("{announcementId=");
+        StringBundler sb = new StringBundler(25);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", announcementId=");
         sb.append(announcementId);
         sb.append(", createDate=");
         sb.append(createDate);
@@ -96,6 +98,7 @@ public class AnnouncementCacheModel implements CacheModel<Announcement>, Externa
     public Announcement toEntityModel()
     {
         AnnouncementImpl announcementImpl = new AnnouncementImpl();
+        announcementImpl.setCompanyId(companyId);
         announcementImpl.setAnnouncementId(announcementId);
         if (createDate == Long.MIN_VALUE)
         {
@@ -178,6 +181,7 @@ public class AnnouncementCacheModel implements CacheModel<Announcement>, Externa
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         announcementId = objectInput.readLong();
         createDate = objectInput.readLong();
         modifyDate = objectInput.readLong();
@@ -195,6 +199,7 @@ public class AnnouncementCacheModel implements CacheModel<Announcement>, Externa
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(announcementId);
         objectOutput.writeLong(createDate);
         objectOutput.writeLong(modifyDate);
@@ -243,6 +248,7 @@ public class AnnouncementCacheModel implements CacheModel<Announcement>, Externa
         objectOutput.writeBoolean(isDeleted);
     }
 
+    public long companyId;
     public long announcementId;
     public long createDate;
     public long modifyDate;

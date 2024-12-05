@@ -40,6 +40,7 @@ public class PortletFieldsTableWrapper extends BaseModelWrapper<PortletFieldsTab
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("id", getId());
         attributes.put("portletName", getPortletName());
         attributes.put("controllName", getControllName());
@@ -54,6 +55,11 @@ public class PortletFieldsTableWrapper extends BaseModelWrapper<PortletFieldsTab
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long id = (Long) attributes.get("id");
         if (id != null)
         {
@@ -89,6 +95,18 @@ public class PortletFieldsTableWrapper extends BaseModelWrapper<PortletFieldsTab
         {
             setSystemMandatory(systemMandatory);
         }
+    }
+
+
+    /**
+     * Returns the company ID of this portlet fields table.
+     *
+     * @return the company ID of this portlet fields table
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -218,6 +236,18 @@ public class PortletFieldsTableWrapper extends BaseModelWrapper<PortletFieldsTab
     public void persist()
     {
         model.persist();
+    }
+
+
+    /**
+     * Sets the company ID of this portlet fields table.
+     *
+     * @param companyId the company ID of this portlet fields table
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

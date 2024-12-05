@@ -62,8 +62,10 @@ public class PortletFieldsTableCacheModel implements CacheModel<PortletFieldsTab
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(15);
-        sb.append("{id=");
+        StringBundler sb = new StringBundler(17);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", id=");
         sb.append(id);
         sb.append(", portletName=");
         sb.append(portletName);
@@ -86,6 +88,7 @@ public class PortletFieldsTableCacheModel implements CacheModel<PortletFieldsTab
     public PortletFieldsTable toEntityModel()
     {
         PortletFieldsTableImpl portletFieldsTableImpl = new PortletFieldsTableImpl();
+        portletFieldsTableImpl.setCompanyId(companyId);
         portletFieldsTableImpl.setId(id);
         if (portletName == null)
         {
@@ -129,6 +132,7 @@ public class PortletFieldsTableCacheModel implements CacheModel<PortletFieldsTab
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         id = objectInput.readLong();
         portletName = objectInput.readUTF();
         controllName = objectInput.readUTF();
@@ -142,6 +146,7 @@ public class PortletFieldsTableCacheModel implements CacheModel<PortletFieldsTab
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(id);
         if (portletName == null)
         {
@@ -179,6 +184,7 @@ public class PortletFieldsTableCacheModel implements CacheModel<PortletFieldsTab
         objectOutput.writeBoolean(systemMandatory);
     }
 
+    public long companyId;
     public long id;
     public String portletName;
     public String controllName;

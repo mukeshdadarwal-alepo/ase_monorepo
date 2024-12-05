@@ -13,6 +13,7 @@ package com.alepo.se.extension.model;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import org.osgi.annotation.versioning.ProviderType;
 
@@ -35,7 +36,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface PortletFieldsTableModel extends BaseModel<PortletFieldsTable>
+public interface PortletFieldsTableModel extends BaseModel<PortletFieldsTable>, ShardedModel
 {
 
     /*
@@ -59,6 +60,24 @@ public interface PortletFieldsTableModel extends BaseModel<PortletFieldsTable>
      * @param primaryKey the primary key of this portlet fields table
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this portlet fields table.
+     *
+     * @return the company ID of this portlet fields table
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this portlet fields table.
+     *
+     * @param companyId the company ID of this portlet fields table
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**
