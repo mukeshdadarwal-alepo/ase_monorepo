@@ -33,6 +33,7 @@ public class SubscriberHistorySoap implements Serializable
     public static SubscriberHistorySoap toSoapModel(SubscriberHistory model)
     {
         SubscriberHistorySoap soapModel = new SubscriberHistorySoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setHistoryDate(model.getHistoryDate());
         soapModel.setUserIndex(model.getUserIndex());
         soapModel.setUserId(model.getUserId());
@@ -167,6 +168,18 @@ public class SubscriberHistorySoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setUserIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -1105,6 +1118,7 @@ public class SubscriberHistorySoap implements Serializable
         _isAffiliate = isAffiliate;
     }
 
+    private long _companyId;
     private Date _historyDate;
     private long _userIndex;
     private String _userId;

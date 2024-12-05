@@ -64,8 +64,10 @@ public class SubscriberHistoryCacheModel implements CacheModel<SubscriberHistory
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(151);
-        sb.append("{historyDate=");
+        StringBundler sb = new StringBundler(153);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", historyDate=");
         sb.append(historyDate);
         sb.append(", userIndex=");
         sb.append(userIndex);
@@ -224,6 +226,7 @@ public class SubscriberHistoryCacheModel implements CacheModel<SubscriberHistory
     public SubscriberHistory toEntityModel()
     {
         SubscriberHistoryImpl subscriberHistoryImpl = new SubscriberHistoryImpl();
+        subscriberHistoryImpl.setCompanyId(companyId);
         if (historyDate == Long.MIN_VALUE)
         {
             subscriberHistoryImpl.setHistoryDate(null);
@@ -566,6 +569,7 @@ public class SubscriberHistoryCacheModel implements CacheModel<SubscriberHistory
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         historyDate = objectInput.readLong();
         userIndex = objectInput.readLong();
         userId = objectInput.readUTF();
@@ -647,6 +651,7 @@ public class SubscriberHistoryCacheModel implements CacheModel<SubscriberHistory
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(historyDate);
         objectOutput.writeLong(userIndex);
         if (userId == null)
@@ -878,6 +883,7 @@ public class SubscriberHistoryCacheModel implements CacheModel<SubscriberHistory
         objectOutput.writeBoolean(isAffiliate);
     }
 
+    public long companyId;
     public long historyDate;
     public long userIndex;
     public String userId;

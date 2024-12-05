@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -72,21 +73,21 @@ public class SubscriberHistoryModelImpl extends BaseModelImpl<SubscriberHistory>
      * instead.
      */
     public static final String TABLE_NAME = "usershistory";
-    public static final Object[][] TABLE_COLUMNS = {{"HistoryDate", Types.TIMESTAMP}, {"UserIndex", Types.BIGINT}, {"UserId", Types.VARCHAR},
-            {"Password", Types.VARCHAR}, {"StartDate", Types.TIMESTAMP}, {"ExpiryDate", Types.TIMESTAMP}, {"SuspendDate", Types.TIMESTAMP},
-            {"UserActive", Types.BOOLEAN}, {"ReferralDiscountProcessed", Types.INTEGER}, {"BillingPolicyIndex", Types.INTEGER},
-            {"UserPaymentBalance", Types.FLOAT}, {"Lockout", Types.BOOLEAN}, {"LockoutTime", Types.TIMESTAMP}, {"LockoutCount", Types.INTEGER},
-            {"GracePeriodExpiration", Types.TIMESTAMP}, {"GracePeriodDays", Types.INTEGER}, {"ReferralCount", Types.INTEGER},
-            {"ReferredByUserIndex", Types.INTEGER}, {"BillingCycle", Types.INTEGER}, {"PlanIndex", Types.INTEGER}, {"DepositPaid", Types.INTEGER},
-            {"OldPlanIndex", Types.INTEGER}, {"PasswordEncryptionMethod", Types.INTEGER}, {"Usertokens", Types.VARCHAR},
-            {"enableSelfCare", Types.BOOLEAN}, {"forceChangePassword", Types.BOOLEAN}, {"SuspensionEndDate", Types.TIMESTAMP},
-            {"HotLineStatus", Types.INTEGER}, {"BarringStatus", Types.INTEGER}, {"BalanceTriggerThresholdsDn", Types.VARCHAR},
-            {"CustomField1", Types.VARCHAR}, {"CustomField2", Types.VARCHAR}, {"CustomField3", Types.VARCHAR}, {"CustomField4", Types.VARCHAR},
-            {"CustomField5", Types.VARCHAR}, {"CustomNumField1", Types.INTEGER}, {"CustomNumField2", Types.INTEGER},
-            {"CustomNumField3", Types.INTEGER}, {"CustomNumField4", Types.INTEGER}, {"CustomNumField5", Types.INTEGER},
-            {"LastModify", Types.TIMESTAMP}, {"LastLoginTime", Types.TIMESTAMP}, {"FirstLogon", Types.TIMESTAMP}, {"CustomField6", Types.VARCHAR},
-            {"CustomField7", Types.VARCHAR}, {"CustomField8", Types.VARCHAR}, {"CustomField9", Types.VARCHAR}, {"CustomField10", Types.VARCHAR},
-            {"CustomDate1", Types.TIMESTAMP}, {"CustomDate2", Types.TIMESTAMP}, {"RatingTokens", Types.VARCHAR},
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"HistoryDate", Types.TIMESTAMP}, {"UserIndex", Types.BIGINT},
+            {"UserId", Types.VARCHAR}, {"Password", Types.VARCHAR}, {"StartDate", Types.TIMESTAMP}, {"ExpiryDate", Types.TIMESTAMP},
+            {"SuspendDate", Types.TIMESTAMP}, {"UserActive", Types.BOOLEAN}, {"ReferralDiscountProcessed", Types.INTEGER},
+            {"BillingPolicyIndex", Types.INTEGER}, {"UserPaymentBalance", Types.FLOAT}, {"Lockout", Types.BOOLEAN}, {"LockoutTime", Types.TIMESTAMP},
+            {"LockoutCount", Types.INTEGER}, {"GracePeriodExpiration", Types.TIMESTAMP}, {"GracePeriodDays", Types.INTEGER},
+            {"ReferralCount", Types.INTEGER}, {"ReferredByUserIndex", Types.INTEGER}, {"BillingCycle", Types.INTEGER}, {"PlanIndex", Types.INTEGER},
+            {"DepositPaid", Types.INTEGER}, {"OldPlanIndex", Types.INTEGER}, {"PasswordEncryptionMethod", Types.INTEGER},
+            {"Usertokens", Types.VARCHAR}, {"enableSelfCare", Types.BOOLEAN}, {"forceChangePassword", Types.BOOLEAN},
+            {"SuspensionEndDate", Types.TIMESTAMP}, {"HotLineStatus", Types.INTEGER}, {"BarringStatus", Types.INTEGER},
+            {"BalanceTriggerThresholdsDn", Types.VARCHAR}, {"CustomField1", Types.VARCHAR}, {"CustomField2", Types.VARCHAR},
+            {"CustomField3", Types.VARCHAR}, {"CustomField4", Types.VARCHAR}, {"CustomField5", Types.VARCHAR}, {"CustomNumField1", Types.INTEGER},
+            {"CustomNumField2", Types.INTEGER}, {"CustomNumField3", Types.INTEGER}, {"CustomNumField4", Types.INTEGER},
+            {"CustomNumField5", Types.INTEGER}, {"LastModify", Types.TIMESTAMP}, {"LastLoginTime", Types.TIMESTAMP}, {"FirstLogon", Types.TIMESTAMP},
+            {"CustomField6", Types.VARCHAR}, {"CustomField7", Types.VARCHAR}, {"CustomField8", Types.VARCHAR}, {"CustomField9", Types.VARCHAR},
+            {"CustomField10", Types.VARCHAR}, {"CustomDate1", Types.TIMESTAMP}, {"CustomDate2", Types.TIMESTAMP}, {"RatingTokens", Types.VARCHAR},
             {"DiscountPolicyIndex", Types.VARCHAR}, {"AccountStatus", Types.INTEGER}, {"AccountStatusDate", Types.TIMESTAMP},
             {"FirstActivationDate", Types.TIMESTAMP}, {"Location", Types.VARCHAR}, {"ProrateCoefficient", Types.DOUBLE},
             {"PaymentType", Types.INTEGER}, {"MaxDebt", Types.BIGINT}, {"LockOutReason", Types.VARCHAR}, {"ContractIndex", Types.BIGINT},
@@ -98,6 +99,7 @@ public class SubscriberHistoryModelImpl extends BaseModelImpl<SubscriberHistory>
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("HistoryDate", Types.TIMESTAMP);
         TABLE_COLUMNS_MAP.put("UserIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("UserId", Types.VARCHAR);
@@ -174,7 +176,7 @@ public class SubscriberHistoryModelImpl extends BaseModelImpl<SubscriberHistory>
         TABLE_COLUMNS_MAP.put("NextUpcomingTopupDate", Types.TIMESTAMP);
         TABLE_COLUMNS_MAP.put("isAffiliate", Types.BOOLEAN);
     }
-    public static final String TABLE_SQL_CREATE = "create table usershistory (HistoryDate DATE null,UserIndex LONG not null primary key,UserId VARCHAR(75) null,Password VARCHAR(75) null,StartDate DATE null,ExpiryDate DATE null,SuspendDate DATE null,UserActive BOOLEAN,ReferralDiscountProcessed INTEGER,BillingPolicyIndex INTEGER,UserPaymentBalance DOUBLE,Lockout BOOLEAN,LockoutTime DATE null,LockoutCount INTEGER,GracePeriodExpiration DATE null,GracePeriodDays INTEGER,ReferralCount INTEGER,ReferredByUserIndex INTEGER,BillingCycle INTEGER,PlanIndex INTEGER,DepositPaid INTEGER,OldPlanIndex INTEGER,PasswordEncryptionMethod INTEGER,Usertokens VARCHAR(75) null,enableSelfCare BOOLEAN,forceChangePassword BOOLEAN,SuspensionEndDate DATE null,HotLineStatus INTEGER,BarringStatus INTEGER,BalanceTriggerThresholdsDn VARCHAR(75) null,CustomField1 VARCHAR(75) null,CustomField2 VARCHAR(75) null,CustomField3 VARCHAR(75) null,CustomField4 VARCHAR(75) null,CustomField5 VARCHAR(75) null,CustomNumField1 INTEGER,CustomNumField2 INTEGER,CustomNumField3 INTEGER,CustomNumField4 INTEGER,CustomNumField5 INTEGER,LastModify DATE null,LastLoginTime DATE null,FirstLogon DATE null,CustomField6 VARCHAR(75) null,CustomField7 VARCHAR(75) null,CustomField8 VARCHAR(75) null,CustomField9 VARCHAR(75) null,CustomField10 VARCHAR(75) null,CustomDate1 DATE null,CustomDate2 DATE null,RatingTokens VARCHAR(75) null,DiscountPolicyIndex VARCHAR(75) null,AccountStatus INTEGER,AccountStatusDate DATE null,FirstActivationDate DATE null,Location VARCHAR(75) null,ProrateCoefficient DOUBLE,PaymentType INTEGER,MaxDebt LONG,LockOutReason VARCHAR(75) null,ContractIndex LONG,PurchaseContractDate DATE null,DunningActionStatus LONG,pin VARCHAR(75) null,deviceToken VARCHAR(75) null,PushNotificationToken VARCHAR(75) null,itemizedBill BOOLEAN,MauticId LONG,ReferralBonusNotification INTEGER,AutoTopAssociatedServiceOption VARCHAR(75) null,AutoTopup INTEGER,FrequencyPeriod INTEGER,Frequency INTEGER,NextUpcomingTopupDate DATE null,isAffiliate BOOLEAN)";
+    public static final String TABLE_SQL_CREATE = "create table usershistory (companyId LONG,HistoryDate DATE null,UserIndex LONG not null primary key,UserId VARCHAR(75) null,Password VARCHAR(75) null,StartDate DATE null,ExpiryDate DATE null,SuspendDate DATE null,UserActive BOOLEAN,ReferralDiscountProcessed INTEGER,BillingPolicyIndex INTEGER,UserPaymentBalance DOUBLE,Lockout BOOLEAN,LockoutTime DATE null,LockoutCount INTEGER,GracePeriodExpiration DATE null,GracePeriodDays INTEGER,ReferralCount INTEGER,ReferredByUserIndex INTEGER,BillingCycle INTEGER,PlanIndex INTEGER,DepositPaid INTEGER,OldPlanIndex INTEGER,PasswordEncryptionMethod INTEGER,Usertokens VARCHAR(75) null,enableSelfCare BOOLEAN,forceChangePassword BOOLEAN,SuspensionEndDate DATE null,HotLineStatus INTEGER,BarringStatus INTEGER,BalanceTriggerThresholdsDn VARCHAR(75) null,CustomField1 VARCHAR(75) null,CustomField2 VARCHAR(75) null,CustomField3 VARCHAR(75) null,CustomField4 VARCHAR(75) null,CustomField5 VARCHAR(75) null,CustomNumField1 INTEGER,CustomNumField2 INTEGER,CustomNumField3 INTEGER,CustomNumField4 INTEGER,CustomNumField5 INTEGER,LastModify DATE null,LastLoginTime DATE null,FirstLogon DATE null,CustomField6 VARCHAR(75) null,CustomField7 VARCHAR(75) null,CustomField8 VARCHAR(75) null,CustomField9 VARCHAR(75) null,CustomField10 VARCHAR(75) null,CustomDate1 DATE null,CustomDate2 DATE null,RatingTokens VARCHAR(75) null,DiscountPolicyIndex VARCHAR(75) null,AccountStatus INTEGER,AccountStatusDate DATE null,FirstActivationDate DATE null,Location VARCHAR(75) null,ProrateCoefficient DOUBLE,PaymentType INTEGER,MaxDebt LONG,LockOutReason VARCHAR(75) null,ContractIndex LONG,PurchaseContractDate DATE null,DunningActionStatus LONG,pin VARCHAR(75) null,deviceToken VARCHAR(75) null,PushNotificationToken VARCHAR(75) null,itemizedBill BOOLEAN,MauticId LONG,ReferralBonusNotification INTEGER,AutoTopAssociatedServiceOption VARCHAR(75) null,AutoTopup INTEGER,FrequencyPeriod INTEGER,Frequency INTEGER,NextUpcomingTopupDate DATE null,isAffiliate BOOLEAN)";
     public static final String TABLE_SQL_DROP = "drop table usershistory";
     public static final String ORDER_BY_JPQL = " ORDER BY subscriberHistory.userIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY usershistory.UserIndex ASC";
@@ -216,6 +218,7 @@ public class SubscriberHistoryModelImpl extends BaseModelImpl<SubscriberHistory>
             return null;
         }
         SubscriberHistory model = new SubscriberHistoryImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setHistoryDate(soapModel.getHistoryDate());
         model.setUserIndex(soapModel.getUserIndex());
         model.setUserId(soapModel.getUserId());
@@ -437,6 +440,8 @@ public class SubscriberHistoryModelImpl extends BaseModelImpl<SubscriberHistory>
     {
         Map<String, Function<SubscriberHistory, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<SubscriberHistory, Object>>();
         Map<String, BiConsumer<SubscriberHistory, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<SubscriberHistory, ?>>();
+        attributeGetterFunctions.put("companyId", SubscriberHistory::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<SubscriberHistory, Long>) SubscriberHistory::setCompanyId);
         attributeGetterFunctions.put("historyDate", SubscriberHistory::getHistoryDate);
         attributeSetterBiConsumers.put("historyDate", (BiConsumer<SubscriberHistory, Date>) SubscriberHistory::setHistoryDate);
         attributeGetterFunctions.put("userIndex", SubscriberHistory::getUserIndex);
@@ -594,6 +599,36 @@ public class SubscriberHistoryModelImpl extends BaseModelImpl<SubscriberHistory>
         attributeSetterBiConsumers.put("isAffiliate", (BiConsumer<SubscriberHistory, Boolean>) SubscriberHistory::setIsAffiliate);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -2220,7 +2255,7 @@ public class SubscriberHistoryModelImpl extends BaseModelImpl<SubscriberHistory>
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, SubscriberHistory.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), SubscriberHistory.class.getName(), getPrimaryKey());
     }
 
 
@@ -2248,6 +2283,7 @@ public class SubscriberHistoryModelImpl extends BaseModelImpl<SubscriberHistory>
     public Object clone()
     {
         SubscriberHistoryImpl subscriberHistoryImpl = new SubscriberHistoryImpl();
+        subscriberHistoryImpl.setCompanyId(getCompanyId());
         subscriberHistoryImpl.setHistoryDate(getHistoryDate());
         subscriberHistoryImpl.setUserIndex(getUserIndex());
         subscriberHistoryImpl.setUserId(getUserId());
@@ -2411,6 +2447,7 @@ public class SubscriberHistoryModelImpl extends BaseModelImpl<SubscriberHistory>
     public CacheModel<SubscriberHistory> toCacheModel()
     {
         SubscriberHistoryCacheModel subscriberHistoryCacheModel = new SubscriberHistoryCacheModel();
+        subscriberHistoryCacheModel.companyId = getCompanyId();
         Date historyDate = getHistoryDate();
         if (historyDate != null)
         {
@@ -2792,6 +2829,7 @@ public class SubscriberHistoryModelImpl extends BaseModelImpl<SubscriberHistory>
         private static final Function<InvocationHandler, SubscriberHistory> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private Date _historyDate;
     private long _userIndex;
     private String _userId;
@@ -2898,6 +2936,7 @@ public class SubscriberHistoryModelImpl extends BaseModelImpl<SubscriberHistory>
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("HistoryDate", _historyDate);
         _columnOriginalValues.put("UserIndex", _userIndex);
         _columnOriginalValues.put("UserId", _userId);

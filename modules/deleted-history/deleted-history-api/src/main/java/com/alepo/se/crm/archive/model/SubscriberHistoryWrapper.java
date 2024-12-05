@@ -41,6 +41,7 @@ public class SubscriberHistoryWrapper extends BaseModelWrapper<SubscriberHistory
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("historyDate", getHistoryDate());
         attributes.put("userIndex", getUserIndex());
         attributes.put("userId", getUserId());
@@ -123,6 +124,11 @@ public class SubscriberHistoryWrapper extends BaseModelWrapper<SubscriberHistory
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Date historyDate = (Date) attributes.get("historyDate");
         if (historyDate != null)
         {
@@ -594,6 +600,18 @@ public class SubscriberHistoryWrapper extends BaseModelWrapper<SubscriberHistory
     public int getBillingPolicyIndex()
     {
         return model.getBillingPolicyIndex();
+    }
+
+
+    /**
+     * Returns the company ID of this subscriber history.
+     *
+     * @return the company ID of this subscriber history
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -1593,6 +1611,18 @@ public class SubscriberHistoryWrapper extends BaseModelWrapper<SubscriberHistory
     public void setBillingPolicyIndex(int billingPolicyIndex)
     {
         model.setBillingPolicyIndex(billingPolicyIndex);
+    }
+
+
+    /**
+     * Sets the company ID of this subscriber history.
+     *
+     * @param companyId the company ID of this subscriber history
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

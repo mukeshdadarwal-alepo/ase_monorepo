@@ -30,6 +30,7 @@ public class BankInstancesHistoryTable extends BaseTable<BankInstancesHistoryTab
 {
 
     public static final BankInstancesHistoryTable INSTANCE = new BankInstancesHistoryTable();
+    public final Column<BankInstancesHistoryTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<BankInstancesHistoryTable, Long> bankInstanceIndex = createColumn("BankInstanceIndex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<BankInstancesHistoryTable, Long> subscriptionIndex = createColumn("SubscriptionIndex", Long.class, Types.BIGINT,
