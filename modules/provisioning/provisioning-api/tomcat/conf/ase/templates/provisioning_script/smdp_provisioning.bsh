@@ -16,11 +16,14 @@ ctx.getKeyparamMap().putAll(provisioningParam);
 
 def EID = provisioningParam.get("EID");
 def ICCID = provisioningParam.get("ICCID");
+def serviceState = provisioningParam.get("SERVICESTATE");
 
 boolean onAdd = false, onRemove = false, onUpdate = false;
+
 boolean isEsimService = Boolean.parseBoolean(provisioningParam.get("ESIM"));
-isEsimService = true;
 logger.info("Service is of type ESIM: " + isEsimService);
+
+boolean isSubscriberActive = provisioningParam.get("SUBSCRIBERSTATE").equals("ACTIVE");
 
 if(provisioningParam.get("PROVISIONING_HOOK").equalsIgnoreCase("Services.onAddCommand")) {
 	logger.info("eSIM provisioning command: Add");
@@ -28,7 +31,8 @@ if(provisioningParam.get("PROVISIONING_HOOK").equalsIgnoreCase("Services.onAddCo
 }
 else if(provisioningParam.get("PROVISIONING_HOOK").equalsIgnoreCase("Services.onUpdateCommand")) {
 	logger.info("eSIM provisioning command: Update");
-	onUpdate = true;
+	Set<String> validOperations = Set.of("approveSubscriber");
+	onUpdate = validOperations.contains(operationName) && serviceState.equalsIgnoreCase("0");
 }
 else if(provisioningParam.get("PROVISIONING_HOOK").equalsIgnoreCase("Services.onRemoveCommand")) {
 	logger.info("eSIM provisioning command: Remove");
@@ -44,11 +48,17 @@ if(!isEsimService)
 	response.setStatusCode(0);
 	response.setStatusMessage("Service is not eSIM type, Provisioning is skipped for " + operationName + " operation");
 }
+if(onAdd && !isSubscriberActive)
+{
+	logger.info("Subscriber in not in Active state, Provisioning is skipped for " + operationName + " operation");
+	response.setStatusCode(0);
+	response.setStatusMessage("Subscriber in not in Active state, Provisioning is skipped for " + operationName + " operation");
+}
 else { 
 	logger.info("EID in provisioning request: " + EID);
 	logger.info("ICCID in provisioning request: " + ICCID);
 		
-	if(onAdd)
+	if(onAdd || onUpdate)
 	{
 		ctx.setValue("iccid", ICCID);
 		ctx.setValue("eid", EID);
@@ -67,7 +77,6 @@ else {
 			{
 				inventory.setEsimStatus(InventoryState.CONFIRMED.getIntValue());
 				inventory = InventoryRepositoryLocalServiceUtil.updateInventoryRepository(inventory);
-				logger.info("Inventory after updating eSIM status as confirmed: "+inventory);
 			}
 			try
 			{
@@ -111,7 +120,6 @@ else {
                        }
 				    inventory.setEsimStatus(InventoryState.RELEASED.getIntValue());
                     InventoryRepositoryLocalServiceUtil.updateInventoryRepository(inventory);
-                    logger.info("Inventory after updating eSIM status as released: "+inventory);
 					DelegateContext qrContext = new DelegateContext();
 					qrContext.setOperationCode("addQrCode");
 					qrContext.setValue("serviceTransactionIndex",provisioningParam.get("serviceTransactionIndex"));
