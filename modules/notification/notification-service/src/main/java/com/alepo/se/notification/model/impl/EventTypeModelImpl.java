@@ -21,6 +21,7 @@ import com.liferay.portal.kernel.json.JSON;
 import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -66,18 +67,19 @@ public class EventTypeModelImpl extends BaseModelImpl<EventType> implements Even
      * model instance should use the <code>EventType</code> interface instead.
      */
     public static final String TABLE_NAME = "eventtype";
-    public static final Object[][] TABLE_COLUMNS = {{"eventtypeid", Types.INTEGER}, {"classname", Types.VARCHAR}, {"typename", Types.VARCHAR},
-            {"htmlcontents", Types.VARCHAR}, {"fieldconfig", Types.VARCHAR}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"eventtypeid", Types.INTEGER}, {"classname", Types.VARCHAR},
+            {"typename", Types.VARCHAR}, {"htmlcontents", Types.VARCHAR}, {"fieldconfig", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("eventtypeid", Types.INTEGER);
         TABLE_COLUMNS_MAP.put("classname", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("typename", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("htmlcontents", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("fieldconfig", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table eventtype (eventtypeid INTEGER not null primary key,classname VARCHAR(75) null,typename VARCHAR(75) null,htmlcontents VARCHAR(75) null,fieldconfig VARCHAR(75) null)";
+    public static final String TABLE_SQL_CREATE = "create table eventtype (companyId LONG,eventtypeid INTEGER not null primary key,classname VARCHAR(75) null,typename VARCHAR(75) null,htmlcontents VARCHAR(75) null,fieldconfig VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table eventtype";
     public static final String ORDER_BY_JPQL = " ORDER BY eventType.eventtypeid ASC";
     public static final String ORDER_BY_SQL = " ORDER BY eventtype.eventtypeid ASC";
@@ -88,7 +90,12 @@ public class EventTypeModelImpl extends BaseModelImpl<EventType> implements Even
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long EVENTTYPEID_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long EVENTTYPEID_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -124,6 +131,7 @@ public class EventTypeModelImpl extends BaseModelImpl<EventType> implements Even
             return null;
         }
         EventType model = new EventTypeImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setEventtypeid(soapModel.getEventtypeid());
         model.setClassname(soapModel.getClassname());
         model.setTypename(soapModel.getTypename());
@@ -275,6 +283,8 @@ public class EventTypeModelImpl extends BaseModelImpl<EventType> implements Even
     {
         Map<String, Function<EventType, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<EventType, Object>>();
         Map<String, BiConsumer<EventType, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<EventType, ?>>();
+        attributeGetterFunctions.put("companyId", EventType::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<EventType, Long>) EventType::setCompanyId);
         attributeGetterFunctions.put("eventtypeid", EventType::getEventtypeid);
         attributeSetterBiConsumers.put("eventtypeid", (BiConsumer<EventType, Integer>) EventType::setEventtypeid);
         attributeGetterFunctions.put("classname", EventType::getClassname);
@@ -287,6 +297,36 @@ public class EventTypeModelImpl extends BaseModelImpl<EventType> implements Even
         attributeSetterBiConsumers.put("fieldconfig", (BiConsumer<EventType, String>) EventType::setFieldconfig);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -450,6 +490,7 @@ public class EventTypeModelImpl extends BaseModelImpl<EventType> implements Even
     public Object clone()
     {
         EventTypeImpl eventTypeImpl = new EventTypeImpl();
+        eventTypeImpl.setCompanyId(getCompanyId());
         eventTypeImpl.setEventtypeid(getEventtypeid());
         eventTypeImpl.setClassname(getClassname());
         eventTypeImpl.setTypename(getTypename());
@@ -544,6 +585,7 @@ public class EventTypeModelImpl extends BaseModelImpl<EventType> implements Even
     public CacheModel<EventType> toCacheModel()
     {
         EventTypeCacheModel eventTypeCacheModel = new EventTypeCacheModel();
+        eventTypeCacheModel.companyId = getCompanyId();
         eventTypeCacheModel.eventtypeid = getEventtypeid();
         eventTypeCacheModel.classname = getClassname();
         String classname = eventTypeCacheModel.classname;
@@ -625,6 +667,7 @@ public class EventTypeModelImpl extends BaseModelImpl<EventType> implements Even
         private static final Function<InvocationHandler, EventType> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private int _eventtypeid;
     private String _classname;
     private String _typename;
@@ -660,6 +703,7 @@ public class EventTypeModelImpl extends BaseModelImpl<EventType> implements Even
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("eventtypeid", _eventtypeid);
         _columnOriginalValues.put("classname", _classname);
         _columnOriginalValues.put("typename", _typename);
@@ -679,11 +723,12 @@ public class EventTypeModelImpl extends BaseModelImpl<EventType> implements Even
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("eventtypeid", 1L);
-        columnBitmasks.put("classname", 2L);
-        columnBitmasks.put("typename", 4L);
-        columnBitmasks.put("htmlcontents", 8L);
-        columnBitmasks.put("fieldconfig", 16L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("eventtypeid", 2L);
+        columnBitmasks.put("classname", 4L);
+        columnBitmasks.put("typename", 8L);
+        columnBitmasks.put("htmlcontents", 16L);
+        columnBitmasks.put("fieldconfig", 32L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

@@ -62,8 +62,10 @@ public class EventCacheModel implements CacheModel<Event>, Externalizable
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(29);
-        sb.append("{eventname=");
+        StringBundler sb = new StringBundler(31);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", eventname=");
         sb.append(eventname);
         sb.append(", eventtype=");
         sb.append(eventtype);
@@ -100,6 +102,7 @@ public class EventCacheModel implements CacheModel<Event>, Externalizable
     public Event toEntityModel()
     {
         EventImpl eventImpl = new EventImpl();
+        eventImpl.setCompanyId(companyId);
         if (eventname == null)
         {
             eventImpl.setEventname("");
@@ -199,6 +202,7 @@ public class EventCacheModel implements CacheModel<Event>, Externalizable
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         eventname = objectInput.readUTF();
         eventtype = objectInput.readInt();
         subject = objectInput.readUTF();
@@ -219,6 +223,7 @@ public class EventCacheModel implements CacheModel<Event>, Externalizable
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         if (eventname == null)
         {
             objectOutput.writeUTF("");
@@ -312,6 +317,7 @@ public class EventCacheModel implements CacheModel<Event>, Externalizable
         objectOutput.writeInt(eventCategory);
     }
 
+    public long companyId;
     public String eventname;
     public int eventtype;
     public String subject;

@@ -28,6 +28,7 @@ public class EventTypeTable extends BaseTable<EventTypeTable>
 {
 
     public static final EventTypeTable INSTANCE = new EventTypeTable();
+    public final Column<EventTypeTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<EventTypeTable, Integer> eventtypeid = createColumn("eventtypeid", Integer.class, Types.INTEGER, Column.FLAG_PRIMARY);
     public final Column<EventTypeTable, String> classname = createColumn("classname", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
     public final Column<EventTypeTable, String> typename = createColumn("typename", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);

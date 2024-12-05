@@ -40,6 +40,7 @@ public class EventVariablesWrapper extends BaseModelWrapper<EventVariables> impl
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("variableName", getVariableName());
         attributes.put("executeScript", getExecuteScript());
         return attributes;
@@ -49,6 +50,11 @@ public class EventVariablesWrapper extends BaseModelWrapper<EventVariables> impl
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         String variableName = (String) attributes.get("variableName");
         if (variableName != null)
         {
@@ -59,6 +65,18 @@ public class EventVariablesWrapper extends BaseModelWrapper<EventVariables> impl
         {
             setExecuteScript(executeScript);
         }
+    }
+
+
+    /**
+     * Returns the company ID of this event variables.
+     *
+     * @return the company ID of this event variables
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -102,6 +120,18 @@ public class EventVariablesWrapper extends BaseModelWrapper<EventVariables> impl
     public void persist()
     {
         model.persist();
+    }
+
+
+    /**
+     * Sets the company ID of this event variables.
+     *
+     * @param companyId the company ID of this event variables
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

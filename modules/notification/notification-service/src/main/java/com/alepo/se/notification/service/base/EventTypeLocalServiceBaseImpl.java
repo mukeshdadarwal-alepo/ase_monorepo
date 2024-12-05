@@ -22,6 +22,7 @@ import com.alepo.se.notification.service.persistence.EventTypePersistence;
 import com.alepo.se.notification.service.persistence.EventVariablesPersistence;
 import com.alepo.se.notification.service.persistence.NotificationLogPersistence;
 import com.alepo.se.notification.service.persistence.NotificationObjPersistence;
+import com.alepo.se.notification.service.persistence.NotificationPersistence;
 import com.alepo.se.notification.service.persistence.SMPPConfigurationPersistence;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
@@ -522,6 +523,8 @@ public abstract class EventTypeLocalServiceBaseImpl extends BaseLocalServiceImpl
     protected EventTypePersistence eventTypePersistence;
     @Reference
     protected EventVariablesPersistence eventVariablesPersistence;
+    @Reference
+    protected NotificationPersistence notificationPersistence;
     @Reference
     protected NotificationLogPersistence notificationLogPersistence;
     @Reference

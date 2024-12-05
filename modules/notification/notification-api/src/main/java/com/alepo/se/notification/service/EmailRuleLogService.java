@@ -11,9 +11,6 @@
  */
 package com.alepo.se.notification.service;
 
-import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
-import com.alepo.se.notification.exception.*;
-
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.jsonwebservice.JSONWebService;
@@ -37,7 +34,7 @@ import org.osgi.annotation.versioning.ProviderType;
 @AccessControlled
 @JSONWebService
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
 public interface EmailRuleLogService extends BaseService
 {
 

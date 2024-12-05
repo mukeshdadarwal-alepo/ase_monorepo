@@ -40,6 +40,7 @@ public class EventTypeWrapper extends BaseModelWrapper<EventType> implements Eve
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("eventtypeid", getEventtypeid());
         attributes.put("classname", getClassname());
         attributes.put("typename", getTypename());
@@ -52,6 +53,11 @@ public class EventTypeWrapper extends BaseModelWrapper<EventType> implements Eve
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Integer eventtypeid = (Integer) attributes.get("eventtypeid");
         if (eventtypeid != null)
         {
@@ -89,6 +95,18 @@ public class EventTypeWrapper extends BaseModelWrapper<EventType> implements Eve
     public String getClassname()
     {
         return model.getClassname();
+    }
+
+
+    /**
+     * Returns the company ID of this event type.
+     *
+     * @return the company ID of this event type
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -168,6 +186,18 @@ public class EventTypeWrapper extends BaseModelWrapper<EventType> implements Eve
     public void setClassname(String classname)
     {
         model.setClassname(classname);
+    }
+
+
+    /**
+     * Sets the company ID of this event type.
+     *
+     * @param companyId the company ID of this event type
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

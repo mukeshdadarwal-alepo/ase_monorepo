@@ -137,6 +137,203 @@ public class EmailRuleUtil
 
 
     /**
+     * Returns all the email rules where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching email rules
+     */
+    public static List<EmailRule> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the email rules where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>EmailRuleModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of email rules
+     * @param end the upper bound of the range of email rules (not inclusive)
+     * @return the range of matching email rules
+     */
+    public static List<EmailRule> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the email rules where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>EmailRuleModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of email rules
+     * @param end the upper bound of the range of email rules (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching email rules
+     */
+    public static List<EmailRule> findByCompanyId(long companyId, int start, int end, OrderByComparator<EmailRule> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the email rules where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>EmailRuleModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of email rules
+     * @param end the upper bound of the range of email rules (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching email rules
+     */
+    public static List<EmailRule> findByCompanyId(long companyId, int start, int end, OrderByComparator<EmailRule> orderByComparator,
+            boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first email rule in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching email rule
+     * @throws NoSuchEmailRuleException if a matching email rule could not be found
+     */
+    public static EmailRule findByCompanyId_First(long companyId, OrderByComparator<EmailRule> orderByComparator)
+            throws com.alepo.se.notification.exception.NoSuchEmailRuleException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first email rule in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching email rule, or <code>null</code> if a matching email
+     *         rule could not be found
+     */
+    public static EmailRule fetchByCompanyId_First(long companyId, OrderByComparator<EmailRule> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last email rule in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching email rule
+     * @throws NoSuchEmailRuleException if a matching email rule could not be found
+     */
+    public static EmailRule findByCompanyId_Last(long companyId, OrderByComparator<EmailRule> orderByComparator)
+            throws com.alepo.se.notification.exception.NoSuchEmailRuleException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last email rule in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching email rule, or <code>null</code> if a matching email rule
+     *         could not be found
+     */
+    public static EmailRule fetchByCompanyId_Last(long companyId, OrderByComparator<EmailRule> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the email rules before and after the current email rule in the ordered set
+     * where companyId = &#63;.
+     *
+     * @param ruleIndex the primary key of the current email rule
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next email rule
+     * @throws NoSuchEmailRuleException if a email rule with the primary key could not be
+     *             found
+     */
+    public static EmailRule[] findByCompanyId_PrevAndNext(long ruleIndex, long companyId, OrderByComparator<EmailRule> orderByComparator)
+            throws com.alepo.se.notification.exception.NoSuchEmailRuleException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(ruleIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the email rules where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of email rules where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching email rules
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
+    }
+
+
+    /**
      * Caches the email rule in the entity cache if it is enabled.
      *
      * @param emailRule the email rule

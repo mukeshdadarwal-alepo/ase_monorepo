@@ -21,6 +21,7 @@ import com.liferay.portal.kernel.json.JSON;
 import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -65,13 +66,14 @@ public class EventModelImpl extends BaseModelImpl<Event> implements EventModel
      * model instance should use the <code>Event</code> interface instead.
      */
     public static final String TABLE_NAME = "event";
-    public static final Object[][] TABLE_COLUMNS = {{"eventname", Types.VARCHAR}, {"eventtype", Types.INTEGER}, {"subject", Types.VARCHAR},
-            {"contents", Types.VARCHAR}, {"sentfrom", Types.VARCHAR}, {"beforesc", Types.VARCHAR}, {"aftersc", Types.VARCHAR},
-            {"custom1", Types.VARCHAR}, {"custom2", Types.VARCHAR}, {"custom3", Types.VARCHAR}, {"custom4", Types.VARCHAR},
-            {"isUpdatableByCustomer", Types.BOOLEAN}, {"displayName", Types.VARCHAR}, {"eventCategory", Types.INTEGER}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"eventname", Types.VARCHAR}, {"eventtype", Types.INTEGER},
+            {"subject", Types.VARCHAR}, {"contents", Types.VARCHAR}, {"sentfrom", Types.VARCHAR}, {"beforesc", Types.VARCHAR},
+            {"aftersc", Types.VARCHAR}, {"custom1", Types.VARCHAR}, {"custom2", Types.VARCHAR}, {"custom3", Types.VARCHAR},
+            {"custom4", Types.VARCHAR}, {"isUpdatableByCustomer", Types.BOOLEAN}, {"displayName", Types.VARCHAR}, {"eventCategory", Types.INTEGER}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("eventname", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("eventtype", Types.INTEGER);
         TABLE_COLUMNS_MAP.put("subject", Types.VARCHAR);
@@ -87,7 +89,7 @@ public class EventModelImpl extends BaseModelImpl<Event> implements EventModel
         TABLE_COLUMNS_MAP.put("displayName", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("eventCategory", Types.INTEGER);
     }
-    public static final String TABLE_SQL_CREATE = "create table event (eventname VARCHAR(75) not null primary key,eventtype INTEGER,subject VARCHAR(75) null,contents VARCHAR(75) null,sentfrom VARCHAR(75) null,beforesc VARCHAR(75) null,aftersc VARCHAR(75) null,custom1 VARCHAR(75) null,custom2 VARCHAR(75) null,custom3 VARCHAR(75) null,custom4 VARCHAR(75) null,isUpdatableByCustomer BOOLEAN,displayName VARCHAR(75) null,eventCategory INTEGER)";
+    public static final String TABLE_SQL_CREATE = "create table event (companyId LONG,eventname VARCHAR(75) not null primary key,eventtype INTEGER,subject VARCHAR(75) null,contents VARCHAR(75) null,sentfrom VARCHAR(75) null,beforesc VARCHAR(75) null,aftersc VARCHAR(75) null,custom1 VARCHAR(75) null,custom2 VARCHAR(75) null,custom3 VARCHAR(75) null,custom4 VARCHAR(75) null,isUpdatableByCustomer BOOLEAN,displayName VARCHAR(75) null,eventCategory INTEGER)";
     public static final String TABLE_SQL_DROP = "drop table event";
     public static final String ORDER_BY_JPQL = " ORDER BY event.eventname ASC";
     public static final String ORDER_BY_SQL = " ORDER BY event.eventname ASC";
@@ -98,7 +100,12 @@ public class EventModelImpl extends BaseModelImpl<Event> implements EventModel
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long EVENTNAME_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long EVENTNAME_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -134,6 +141,7 @@ public class EventModelImpl extends BaseModelImpl<Event> implements EventModel
             return null;
         }
         Event model = new EventImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setEventname(soapModel.getEventname());
         model.setEventtype(soapModel.getEventtype());
         model.setSubject(soapModel.getSubject());
@@ -294,6 +302,8 @@ public class EventModelImpl extends BaseModelImpl<Event> implements EventModel
     {
         Map<String, Function<Event, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<Event, Object>>();
         Map<String, BiConsumer<Event, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<Event, ?>>();
+        attributeGetterFunctions.put("companyId", Event::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<Event, Long>) Event::setCompanyId);
         attributeGetterFunctions.put("eventname", Event::getEventname);
         attributeSetterBiConsumers.put("eventname", (BiConsumer<Event, String>) Event::setEventname);
         attributeGetterFunctions.put("eventtype", Event::getEventtype);
@@ -324,6 +334,36 @@ public class EventModelImpl extends BaseModelImpl<Event> implements EventModel
         attributeSetterBiConsumers.put("eventCategory", (BiConsumer<Event, Integer>) Event::setEventCategory);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -715,6 +755,7 @@ public class EventModelImpl extends BaseModelImpl<Event> implements EventModel
     public Object clone()
     {
         EventImpl eventImpl = new EventImpl();
+        eventImpl.setCompanyId(getCompanyId());
         eventImpl.setEventname(getEventname());
         eventImpl.setEventtype(getEventtype());
         eventImpl.setSubject(getSubject());
@@ -807,6 +848,7 @@ public class EventModelImpl extends BaseModelImpl<Event> implements EventModel
     public CacheModel<Event> toCacheModel()
     {
         EventCacheModel eventCacheModel = new EventCacheModel();
+        eventCacheModel.companyId = getCompanyId();
         eventCacheModel.eventname = getEventname();
         String eventname = eventCacheModel.eventname;
         if ((eventname != null) && (eventname.length() == 0))
@@ -932,6 +974,7 @@ public class EventModelImpl extends BaseModelImpl<Event> implements EventModel
         private static final Function<InvocationHandler, Event> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private String _eventname;
     private int _eventtype;
     private String _subject;
@@ -976,6 +1019,7 @@ public class EventModelImpl extends BaseModelImpl<Event> implements EventModel
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("eventname", _eventname);
         _columnOriginalValues.put("eventtype", _eventtype);
         _columnOriginalValues.put("subject", _subject);
@@ -1004,20 +1048,21 @@ public class EventModelImpl extends BaseModelImpl<Event> implements EventModel
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("eventname", 1L);
-        columnBitmasks.put("eventtype", 2L);
-        columnBitmasks.put("subject", 4L);
-        columnBitmasks.put("contents", 8L);
-        columnBitmasks.put("sentfrom", 16L);
-        columnBitmasks.put("beforesc", 32L);
-        columnBitmasks.put("aftersc", 64L);
-        columnBitmasks.put("custom1", 128L);
-        columnBitmasks.put("custom2", 256L);
-        columnBitmasks.put("custom3", 512L);
-        columnBitmasks.put("custom4", 1024L);
-        columnBitmasks.put("isUpdatableByCustomer", 2048L);
-        columnBitmasks.put("displayName", 4096L);
-        columnBitmasks.put("eventCategory", 8192L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("eventname", 2L);
+        columnBitmasks.put("eventtype", 4L);
+        columnBitmasks.put("subject", 8L);
+        columnBitmasks.put("contents", 16L);
+        columnBitmasks.put("sentfrom", 32L);
+        columnBitmasks.put("beforesc", 64L);
+        columnBitmasks.put("aftersc", 128L);
+        columnBitmasks.put("custom1", 256L);
+        columnBitmasks.put("custom2", 512L);
+        columnBitmasks.put("custom3", 1024L);
+        columnBitmasks.put("custom4", 2048L);
+        columnBitmasks.put("isUpdatableByCustomer", 4096L);
+        columnBitmasks.put("displayName", 8192L);
+        columnBitmasks.put("eventCategory", 16384L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

@@ -30,6 +30,7 @@ public class EmailRuleTable extends BaseTable<EmailRuleTable>
 {
 
     public static final EmailRuleTable INSTANCE = new EmailRuleTable();
+    public final Column<EmailRuleTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<EmailRuleTable, Long> ruleIndex = createColumn("ruleIndex", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<EmailRuleTable, String> ruleName = createColumn("ruleName", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
     public final Column<EmailRuleTable, String> run = createColumn("run", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);

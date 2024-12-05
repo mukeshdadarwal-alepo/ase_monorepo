@@ -40,6 +40,7 @@ public class EventWrapper extends BaseModelWrapper<Event> implements Event, Mode
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("eventname", getEventname());
         attributes.put("eventtype", getEventtype());
         attributes.put("subject", getSubject());
@@ -61,6 +62,11 @@ public class EventWrapper extends BaseModelWrapper<Event> implements Event, Mode
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         String eventname = (String) attributes.get("eventname");
         if (eventname != null)
         {
@@ -155,6 +161,18 @@ public class EventWrapper extends BaseModelWrapper<Event> implements Event, Mode
     public String getBeforesc()
     {
         return model.getBeforesc();
+    }
+
+
+    /**
+     * Returns the company ID of this event.
+     *
+     * @return the company ID of this event
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -355,6 +373,18 @@ public class EventWrapper extends BaseModelWrapper<Event> implements Event, Mode
     public void setBeforesc(String beforesc)
     {
         model.setBeforesc(beforesc);
+    }
+
+
+    /**
+     * Sets the company ID of this event.
+     *
+     * @param companyId the company ID of this event
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

@@ -30,6 +30,7 @@ public class EmailRuleLogTable extends BaseTable<EmailRuleLogTable>
 {
 
     public static final EmailRuleLogTable INSTANCE = new EmailRuleLogTable();
+    public final Column<EmailRuleLogTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<EmailRuleLogTable, Long> emailRuleLogIndex = createColumn("emailRuleLogIndex", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<EmailRuleLogTable, Date> executionTime = createColumn("executionTime", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);
     public final Column<EmailRuleLogTable, String> ruleName = createColumn("ruleName", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);

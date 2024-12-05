@@ -64,8 +64,10 @@ public class EmailRuleLogCacheModel implements CacheModel<EmailRuleLog>, Externa
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(7);
-        sb.append("{emailRuleLogIndex=");
+        StringBundler sb = new StringBundler(9);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", emailRuleLogIndex=");
         sb.append(emailRuleLogIndex);
         sb.append(", executionTime=");
         sb.append(executionTime);
@@ -80,6 +82,7 @@ public class EmailRuleLogCacheModel implements CacheModel<EmailRuleLog>, Externa
     public EmailRuleLog toEntityModel()
     {
         EmailRuleLogImpl emailRuleLogImpl = new EmailRuleLogImpl();
+        emailRuleLogImpl.setCompanyId(companyId);
         emailRuleLogImpl.setEmailRuleLogIndex(emailRuleLogIndex);
         if (executionTime == Long.MIN_VALUE)
         {
@@ -105,6 +108,7 @@ public class EmailRuleLogCacheModel implements CacheModel<EmailRuleLog>, Externa
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         emailRuleLogIndex = objectInput.readLong();
         executionTime = objectInput.readLong();
         ruleName = objectInput.readUTF();
@@ -114,6 +118,7 @@ public class EmailRuleLogCacheModel implements CacheModel<EmailRuleLog>, Externa
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(emailRuleLogIndex);
         objectOutput.writeLong(executionTime);
         if (ruleName == null)
@@ -126,6 +131,7 @@ public class EmailRuleLogCacheModel implements CacheModel<EmailRuleLog>, Externa
         }
     }
 
+    public long companyId;
     public long emailRuleLogIndex;
     public long executionTime;
     public String ruleName;

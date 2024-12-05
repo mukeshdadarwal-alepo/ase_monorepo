@@ -28,6 +28,7 @@ public class EmailRuleTransactionLogTable extends BaseTable<EmailRuleTransaction
 {
 
     public static final EmailRuleTransactionLogTable INSTANCE = new EmailRuleTransactionLogTable();
+    public final Column<EmailRuleTransactionLogTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<EmailRuleTransactionLogTable, Long> emailRuleTransactionLogIndex = createColumn("emailRuleTransactionLogIndex", Long.class,
             Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<EmailRuleTransactionLogTable, Long> emailRuleLogIndex = createColumn("emailRuleLogIndex", Long.class, Types.BIGINT,

@@ -32,6 +32,7 @@ public class EventTypeSoap implements Serializable
     public static EventTypeSoap toSoapModel(EventType model)
     {
         EventTypeSoap soapModel = new EventTypeSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setEventtypeid(model.getEventtypeid());
         soapModel.setClassname(model.getClassname());
         soapModel.setTypename(model.getTypename());
@@ -99,6 +100,18 @@ public class EventTypeSoap implements Serializable
     }
 
 
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
+    }
+
+
     public int getEventtypeid()
     {
         return _eventtypeid;
@@ -158,6 +171,7 @@ public class EventTypeSoap implements Serializable
         _fieldconfig = fieldconfig;
     }
 
+    private long _companyId;
     private int _eventtypeid;
     private String _classname;
     private String _typename;
