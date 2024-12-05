@@ -1,6 +1,9 @@
 package com.alepo.se.crm.subscriber.model.impl;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.crm.inventory.enums.InventoryState;
+import com.alepo.se.crm.inventory.model.InventoryRepository;
+import com.alepo.se.crm.inventory.service.InventoryRepositoryLocalServiceUtil;
 import com.alepo.se.crm.pc.constants.ServiceOptionType;
 import com.alepo.se.crm.pc.exception.NoSuchServiceOptionsException;
 import com.alepo.se.crm.pc.model.ServiceOptions;
@@ -9,12 +12,15 @@ import com.alepo.se.crm.pc.model.Services;
 import com.alepo.se.crm.pc.service.ServiceOptionsLocalServiceUtil;
 import com.alepo.se.crm.pc.service.ServiceParametersLocalServiceUtil;
 import com.alepo.se.crm.pc.service.ServicesLocalServiceUtil;
+import com.alepo.se.crm.subscriber.constants.SubscriberManagementErrorKeys;
 import com.alepo.se.crm.subscriber.enums.ServiceState;
 import com.alepo.se.crm.subscriber.model.ServicesTransactions;
 import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.model.SubscriptionIdentifier;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriptionIdentifierLocalServiceUtil;
+import com.alepo.se.utils.constants.StringPoolExt;
+import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
@@ -329,5 +335,28 @@ public class ServicesTransactionsImpl extends ServicesTransactionsBaseImpl
         {
             return "";
         }
+    }
+
+
+    public boolean isEsimService()
+    {
+        String eSIMParamValue = getServiceParameterValue(StringPoolExt.ESIM);
+        return Boolean.parseBoolean(eSIMParamValue);
+    }
+
+
+
+
+    public String getServiceParameterValue(String serviceParameterName)
+    {
+        Map<String, ServiceParameters> serviceParametersMap = ServiceParametersLocalServiceUtil.getAllServiceParameter(getServiceIndex(),
+                getServiceOptionIndex());
+        if (serviceParametersMap != null && serviceParametersMap.containsKey(serviceParameterName))
+        {
+            ServiceParameters serviceParameter = serviceParametersMap.get(serviceParameterName);
+            String serviceParameterValue = UIHelper.invokeMethod(this, serviceParameter.getServiceTransactionColumn());
+            return serviceParameterValue;
+        }
+        return StringPool.BLANK;
     }
 }
