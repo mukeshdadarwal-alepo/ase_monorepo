@@ -4,6 +4,7 @@ import com.alepo.se.crm.tt.model.TTStandardReply;
 import com.alepo.se.crm.tt.service.base.TTStandardReplyLocalServiceBaseImpl;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import org.osgi.service.component.annotations.Component;
 
@@ -36,6 +37,6 @@ public class TTStandardReplyLocalServiceImpl extends TTStandardReplyLocalService
      */
     public TTStandardReply getTTStandardReplyByTitle(String title) throws SystemException
     {
-        return ttStandardReplyPersistence.fetchByTitle(title);
+        return ttStandardReplyPersistence.fetchByTitle(title, CompanyThreadLocal.getCompanyId());
     }
 }

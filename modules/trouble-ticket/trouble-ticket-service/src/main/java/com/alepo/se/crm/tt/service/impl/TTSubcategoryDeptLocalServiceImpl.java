@@ -4,6 +4,7 @@ import com.alepo.se.crm.tt.model.TTSubcategoryDept;
 import com.alepo.se.crm.tt.service.base.TTSubcategoryDeptLocalServiceBaseImpl;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.List;
 
@@ -37,7 +38,7 @@ public class TTSubcategoryDeptLocalServiceImpl extends TTSubcategoryDeptLocalSer
      */
     public List<TTSubcategoryDept> getSubcategoryDept(long subcategoryIndex) throws SystemException
     {
-        return this.ttSubcategoryDeptPersistence.findBySubCategoryDepartment(subcategoryIndex);
+        return this.ttSubcategoryDeptPersistence.findBySubCategoryDepartment(subcategoryIndex, CompanyThreadLocal.getCompanyId());
     }
 
 
@@ -54,6 +55,6 @@ public class TTSubcategoryDeptLocalServiceImpl extends TTSubcategoryDeptLocalSer
      */
     public List<TTSubcategoryDept> findByCategoryDepartment(long categoryIndex) throws SystemException
     {
-        return this.ttSubcategoryDeptPersistence.findByCategoryDepartment(categoryIndex);
+        return this.ttSubcategoryDeptPersistence.findByCategoryDepartment(categoryIndex, CompanyThreadLocal.getCompanyId());
     }
 }

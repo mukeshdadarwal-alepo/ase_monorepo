@@ -5,6 +5,7 @@ import com.alepo.se.crm.tt.model.EscalationJob;
 import com.alepo.se.crm.tt.service.base.EscalationJobLocalServiceBaseImpl;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import org.osgi.service.component.annotations.Component;
 
@@ -37,6 +38,6 @@ public class EscalationJobLocalServiceImpl extends EscalationJobLocalServiceBase
      */
     public EscalationJob findByTrroubleTicket(long troubleTicketIndex) throws NoSuchEscalationJobException, SystemException
     {
-        return this.escalationJobPersistence.findByEscalationJobByTroubleTicket(troubleTicketIndex);
+        return this.escalationJobPersistence.findByEscalationJobByTroubleTicket(troubleTicketIndex, CompanyThreadLocal.getCompanyId());
     }
 }

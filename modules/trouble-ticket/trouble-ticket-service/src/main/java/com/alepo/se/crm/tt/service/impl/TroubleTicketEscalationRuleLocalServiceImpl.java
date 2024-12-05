@@ -13,6 +13,7 @@ import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.List;
 
@@ -50,7 +51,8 @@ public class TroubleTicketEscalationRuleLocalServiceImpl extends TroubleTicketEs
     public List<TroubleTicketEscalationRule> findByEscalationRuleByCategoryAndSubCategory(long categoryIndex, long subCategoryIndex)
             throws SystemException
     {
-        return this.troubleTicketEscalationRulePersistence.findByEscalationRuleByCategoryAndSubCategory(categoryIndex, subCategoryIndex);
+        return this.troubleTicketEscalationRulePersistence.findByEscalationRuleByCategoryAndSubCategory(categoryIndex, subCategoryIndex,
+                CompanyThreadLocal.getCompanyId());
     }
 
 

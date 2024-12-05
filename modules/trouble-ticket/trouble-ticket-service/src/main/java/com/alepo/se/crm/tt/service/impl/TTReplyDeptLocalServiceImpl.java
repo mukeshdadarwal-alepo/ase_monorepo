@@ -4,6 +4,7 @@ import com.alepo.se.crm.tt.model.TTReplyDept;
 import com.alepo.se.crm.tt.service.base.TTReplyDeptLocalServiceBaseImpl;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.List;
 
@@ -36,6 +37,6 @@ public class TTReplyDeptLocalServiceImpl extends TTReplyDeptLocalServiceBaseImpl
      */
     public List<TTReplyDept> getTTReplyDeptByStandardReplyIndex(long ttStandardReplyIndex) throws SystemException
     {
-        return ttReplyDeptPersistence.findByttStandardReplyIndex(ttStandardReplyIndex);
+        return ttReplyDeptPersistence.findByttStandardReplyIndex(ttStandardReplyIndex, CompanyThreadLocal.getCompanyId());
     }
 }
