@@ -44,6 +44,7 @@ public class AffiliateCommissionWrapper extends BaseModelWrapper<AffiliateCommis
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("affiliateCommissionIndex", getAffiliateCommissionIndex());
         attributes.put("affiliateUserIndex", getAffiliateUserIndex());
         attributes.put("billIndex", getBillIndex());
@@ -59,6 +60,11 @@ public class AffiliateCommissionWrapper extends BaseModelWrapper<AffiliateCommis
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long affiliateCommissionIndex = (Long) attributes.get("affiliateCommissionIndex");
         if (affiliateCommissionIndex != null)
         {
@@ -159,6 +165,18 @@ public class AffiliateCommissionWrapper extends BaseModelWrapper<AffiliateCommis
     public int getCommissionPer()
     {
         return model.getCommissionPer();
+    }
+
+
+    /**
+     * Returns the company ID of this affiliate commission.
+     *
+     * @return the company ID of this affiliate commission
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -275,6 +293,18 @@ public class AffiliateCommissionWrapper extends BaseModelWrapper<AffiliateCommis
     public void setCommissionPer(int commissionPer)
     {
         model.setCommissionPer(commissionPer);
+    }
+
+
+    /**
+     * Sets the company ID of this affiliate commission.
+     *
+     * @param companyId the company ID of this affiliate commission
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

@@ -42,6 +42,175 @@ public interface AffiliateCommissionPersistence extends BasePersistence<Affiliat
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
     /**
+     * Returns all the affiliate commissions where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching affiliate commissions
+     */
+    public java.util.List<AffiliateCommission> findByCompanyId(long companyId);
+
+
+    /**
+     * Returns a range of all the affiliate commissions where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>AffiliateCommissionModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of affiliate commissions
+     * @param end the upper bound of the range of affiliate commissions (not inclusive)
+     * @return the range of matching affiliate commissions
+     */
+    public java.util.List<AffiliateCommission> findByCompanyId(long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the affiliate commissions where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>AffiliateCommissionModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of affiliate commissions
+     * @param end the upper bound of the range of affiliate commissions (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching affiliate commissions
+     */
+    public java.util.List<AffiliateCommission> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<AffiliateCommission> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the affiliate commissions where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>AffiliateCommissionModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of affiliate commissions
+     * @param end the upper bound of the range of affiliate commissions (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching affiliate commissions
+     */
+    public java.util.List<AffiliateCommission> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<AffiliateCommission> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first affiliate commission in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching affiliate commission
+     * @throws NoSuchAffiliateCommissionException if a matching affiliate commission could
+     *             not be found
+     */
+    public AffiliateCommission findByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<AffiliateCommission> orderByComparator) throws NoSuchAffiliateCommissionException;
+
+
+    /**
+     * Returns the first affiliate commission in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching affiliate commission, or <code>null</code> if a matching
+     *         affiliate commission could not be found
+     */
+    public AffiliateCommission fetchByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<AffiliateCommission> orderByComparator);
+
+
+    /**
+     * Returns the last affiliate commission in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching affiliate commission
+     * @throws NoSuchAffiliateCommissionException if a matching affiliate commission could
+     *             not be found
+     */
+    public AffiliateCommission findByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<AffiliateCommission> orderByComparator) throws NoSuchAffiliateCommissionException;
+
+
+    /**
+     * Returns the last affiliate commission in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching affiliate commission, or <code>null</code> if a matching
+     *         affiliate commission could not be found
+     */
+    public AffiliateCommission fetchByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<AffiliateCommission> orderByComparator);
+
+
+    /**
+     * Returns the affiliate commissions before and after the current affiliate commission
+     * in the ordered set where companyId = &#63;.
+     *
+     * @param affiliateCommissionIndex the primary key of the current affiliate commission
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next affiliate commission
+     * @throws NoSuchAffiliateCommissionException if a affiliate commission with the
+     *             primary key could not be found
+     */
+    public AffiliateCommission[] findByCompanyId_PrevAndNext(long affiliateCommissionIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<AffiliateCommission> orderByComparator) throws NoSuchAffiliateCommissionException;
+
+
+    /**
+     * Removes all the affiliate commissions where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public void removeByCompanyId(long companyId);
+
+
+    /**
+     * Returns the number of affiliate commissions where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching affiliate commissions
+     */
+    public int countByCompanyId(long companyId);
+
+
+    /**
      * Caches the affiliate commission in the entity cache if it is enabled.
      *
      * @param affiliateCommission the affiliate commission

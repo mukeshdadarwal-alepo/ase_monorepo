@@ -73,13 +73,15 @@ public class AffiliateAllowancesModelImpl extends BaseModelImpl<AffiliateAllowan
      * instead.
      */
     public static final String TABLE_NAME = "affiliateAllowances";
-    public static final Object[][] TABLE_COLUMNS = {{"bankInstanceIndex", Types.BIGINT}, {"affiliateIndex", Types.BIGINT},
-            {"bankTypeIndex", Types.BIGINT}, {"balance", Types.DOUBLE}, {"startDate", Types.TIMESTAMP}, {"validityDate", Types.TIMESTAMP},
-            {"creditLimit", Types.DOUBLE}, {"isUnlimitedBank", Types.BOOLEAN}, {"customInfo1", Types.VARCHAR}, {"customInfo2", Types.VARCHAR},
-            {"customInfo3", Types.VARCHAR}, {"customInfo4", Types.VARCHAR}, {"customNumField1", Types.BIGINT}, {"customNumField2", Types.BIGINT}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"bankInstanceIndex", Types.BIGINT},
+            {"affiliateIndex", Types.BIGINT}, {"bankTypeIndex", Types.BIGINT}, {"balance", Types.DOUBLE}, {"startDate", Types.TIMESTAMP},
+            {"validityDate", Types.TIMESTAMP}, {"creditLimit", Types.DOUBLE}, {"isUnlimitedBank", Types.BOOLEAN}, {"customInfo1", Types.VARCHAR},
+            {"customInfo2", Types.VARCHAR}, {"customInfo3", Types.VARCHAR}, {"customInfo4", Types.VARCHAR}, {"customNumField1", Types.BIGINT},
+            {"customNumField2", Types.BIGINT}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("bankInstanceIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("affiliateIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("bankTypeIndex", Types.BIGINT);
@@ -95,7 +97,7 @@ public class AffiliateAllowancesModelImpl extends BaseModelImpl<AffiliateAllowan
         TABLE_COLUMNS_MAP.put("customNumField1", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("customNumField2", Types.BIGINT);
     }
-    public static final String TABLE_SQL_CREATE = "create table affiliateAllowances (bankInstanceIndex LONG not null primary key,affiliateIndex LONG,bankTypeIndex LONG,balance DOUBLE,startDate DATE null,validityDate DATE null,creditLimit DOUBLE,isUnlimitedBank BOOLEAN,customInfo1 VARCHAR(75) null,customInfo2 VARCHAR(75) null,customInfo3 VARCHAR(75) null,customInfo4 VARCHAR(75) null,customNumField1 LONG,customNumField2 LONG)";
+    public static final String TABLE_SQL_CREATE = "create table affiliateAllowances (companyId LONG,bankInstanceIndex LONG not null primary key,affiliateIndex LONG,bankTypeIndex LONG,balance DOUBLE,startDate DATE null,validityDate DATE null,creditLimit DOUBLE,isUnlimitedBank BOOLEAN,customInfo1 VARCHAR(75) null,customInfo2 VARCHAR(75) null,customInfo3 VARCHAR(75) null,customInfo4 VARCHAR(75) null,customNumField1 LONG,customNumField2 LONG)";
     public static final String TABLE_SQL_DROP = "drop table affiliateAllowances";
     public static final String ORDER_BY_JPQL = " ORDER BY affiliateAllowances.bankInstanceIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY affiliateAllowances.bankInstanceIndex ASC";
@@ -116,7 +118,12 @@ public class AffiliateAllowancesModelImpl extends BaseModelImpl<AffiliateAllowan
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long BANKINSTANCEINDEX_COLUMN_BITMASK = 4L;
+    public static final long COMPANYID_COLUMN_BITMASK = 4L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long BANKINSTANCEINDEX_COLUMN_BITMASK = 8L;
 
 
     /**
@@ -152,6 +159,7 @@ public class AffiliateAllowancesModelImpl extends BaseModelImpl<AffiliateAllowan
             return null;
         }
         AffiliateAllowances model = new AffiliateAllowancesImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setBankInstanceIndex(soapModel.getBankInstanceIndex());
         model.setAffiliateIndex(soapModel.getAffiliateIndex());
         model.setBankTypeIndex(soapModel.getBankTypeIndex());
@@ -312,6 +320,8 @@ public class AffiliateAllowancesModelImpl extends BaseModelImpl<AffiliateAllowan
     {
         Map<String, Function<AffiliateAllowances, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<AffiliateAllowances, Object>>();
         Map<String, BiConsumer<AffiliateAllowances, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<AffiliateAllowances, ?>>();
+        attributeGetterFunctions.put("companyId", AffiliateAllowances::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<AffiliateAllowances, Long>) AffiliateAllowances::setCompanyId);
         attributeGetterFunctions.put("bankInstanceIndex", AffiliateAllowances::getBankInstanceIndex);
         attributeSetterBiConsumers.put("bankInstanceIndex", (BiConsumer<AffiliateAllowances, Long>) AffiliateAllowances::setBankInstanceIndex);
         attributeGetterFunctions.put("affiliateIndex", AffiliateAllowances::getAffiliateIndex);
@@ -342,6 +352,36 @@ public class AffiliateAllowancesModelImpl extends BaseModelImpl<AffiliateAllowan
         attributeSetterBiConsumers.put("customNumField2", (BiConsumer<AffiliateAllowances, Long>) AffiliateAllowances::setCustomNumField2);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -693,7 +733,7 @@ public class AffiliateAllowancesModelImpl extends BaseModelImpl<AffiliateAllowan
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, AffiliateAllowances.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), AffiliateAllowances.class.getName(), getPrimaryKey());
     }
 
 
@@ -721,6 +761,7 @@ public class AffiliateAllowancesModelImpl extends BaseModelImpl<AffiliateAllowan
     public Object clone()
     {
         AffiliateAllowancesImpl affiliateAllowancesImpl = new AffiliateAllowancesImpl();
+        affiliateAllowancesImpl.setCompanyId(getCompanyId());
         affiliateAllowancesImpl.setBankInstanceIndex(getBankInstanceIndex());
         affiliateAllowancesImpl.setAffiliateIndex(getAffiliateIndex());
         affiliateAllowancesImpl.setBankTypeIndex(getBankTypeIndex());
@@ -824,6 +865,7 @@ public class AffiliateAllowancesModelImpl extends BaseModelImpl<AffiliateAllowan
     public CacheModel<AffiliateAllowances> toCacheModel()
     {
         AffiliateAllowancesCacheModel affiliateAllowancesCacheModel = new AffiliateAllowancesCacheModel();
+        affiliateAllowancesCacheModel.companyId = getCompanyId();
         affiliateAllowancesCacheModel.bankInstanceIndex = getBankInstanceIndex();
         Long affiliateIndex = getAffiliateIndex();
         if (affiliateIndex != null)
@@ -946,6 +988,7 @@ public class AffiliateAllowancesModelImpl extends BaseModelImpl<AffiliateAllowan
         private static final Function<InvocationHandler, AffiliateAllowances> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _bankInstanceIndex;
     private Long _affiliateIndex;
     private Long _bankTypeIndex;
@@ -990,6 +1033,7 @@ public class AffiliateAllowancesModelImpl extends BaseModelImpl<AffiliateAllowan
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("bankInstanceIndex", _bankInstanceIndex);
         _columnOriginalValues.put("affiliateIndex", _affiliateIndex);
         _columnOriginalValues.put("bankTypeIndex", _bankTypeIndex);
@@ -1018,20 +1062,21 @@ public class AffiliateAllowancesModelImpl extends BaseModelImpl<AffiliateAllowan
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("bankInstanceIndex", 1L);
-        columnBitmasks.put("affiliateIndex", 2L);
-        columnBitmasks.put("bankTypeIndex", 4L);
-        columnBitmasks.put("balance", 8L);
-        columnBitmasks.put("startDate", 16L);
-        columnBitmasks.put("validityDate", 32L);
-        columnBitmasks.put("creditLimit", 64L);
-        columnBitmasks.put("isUnlimitedBank", 128L);
-        columnBitmasks.put("customInfo1", 256L);
-        columnBitmasks.put("customInfo2", 512L);
-        columnBitmasks.put("customInfo3", 1024L);
-        columnBitmasks.put("customInfo4", 2048L);
-        columnBitmasks.put("customNumField1", 4096L);
-        columnBitmasks.put("customNumField2", 8192L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("bankInstanceIndex", 2L);
+        columnBitmasks.put("affiliateIndex", 4L);
+        columnBitmasks.put("bankTypeIndex", 8L);
+        columnBitmasks.put("balance", 16L);
+        columnBitmasks.put("startDate", 32L);
+        columnBitmasks.put("validityDate", 64L);
+        columnBitmasks.put("creditLimit", 128L);
+        columnBitmasks.put("isUnlimitedBank", 256L);
+        columnBitmasks.put("customInfo1", 512L);
+        columnBitmasks.put("customInfo2", 1024L);
+        columnBitmasks.put("customInfo3", 2048L);
+        columnBitmasks.put("customInfo4", 4096L);
+        columnBitmasks.put("customNumField1", 8192L);
+        columnBitmasks.put("customNumField2", 16384L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

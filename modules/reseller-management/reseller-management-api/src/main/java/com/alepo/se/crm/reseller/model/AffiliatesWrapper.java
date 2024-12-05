@@ -41,6 +41,7 @@ public class AffiliatesWrapper extends BaseModelWrapper<Affiliates> implements A
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("affiliateIndex", getAffiliateIndex());
         attributes.put("affiliateName", getAffiliateName());
         attributes.put("address", getAddress());
@@ -85,6 +86,11 @@ public class AffiliatesWrapper extends BaseModelWrapper<Affiliates> implements A
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long affiliateIndex = (Long) attributes.get("affiliateIndex");
         if (affiliateIndex != null)
         {
@@ -415,6 +421,18 @@ public class AffiliatesWrapper extends BaseModelWrapper<Affiliates> implements A
     public String getCity()
     {
         return model.getCity();
+    }
+
+
+    /**
+     * Returns the company ID of this affiliates.
+     *
+     * @return the company ID of this affiliates
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -880,6 +898,18 @@ public class AffiliatesWrapper extends BaseModelWrapper<Affiliates> implements A
     public void setCity(String city)
     {
         model.setCity(city);
+    }
+
+
+    /**
+     * Sets the company ID of this affiliates.
+     *
+     * @param companyId the company ID of this affiliates
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

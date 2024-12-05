@@ -64,8 +64,10 @@ public class AffiliateAllowancesCacheModel implements CacheModel<AffiliateAllowa
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(29);
-        sb.append("{bankInstanceIndex=");
+        StringBundler sb = new StringBundler(31);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", bankInstanceIndex=");
         sb.append(bankInstanceIndex);
         sb.append(", affiliateIndex=");
         sb.append(affiliateIndex);
@@ -102,6 +104,7 @@ public class AffiliateAllowancesCacheModel implements CacheModel<AffiliateAllowa
     public AffiliateAllowances toEntityModel()
     {
         AffiliateAllowancesImpl affiliateAllowancesImpl = new AffiliateAllowancesImpl();
+        affiliateAllowancesImpl.setCompanyId(companyId);
         affiliateAllowancesImpl.setBankInstanceIndex(bankInstanceIndex);
         affiliateAllowancesImpl.setAffiliateIndex(affiliateIndex);
         affiliateAllowancesImpl.setBankTypeIndex(bankTypeIndex);
@@ -166,6 +169,7 @@ public class AffiliateAllowancesCacheModel implements CacheModel<AffiliateAllowa
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         bankInstanceIndex = objectInput.readLong();
         affiliateIndex = objectInput.readLong();
         bankTypeIndex = objectInput.readLong();
@@ -186,6 +190,7 @@ public class AffiliateAllowancesCacheModel implements CacheModel<AffiliateAllowa
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(bankInstanceIndex);
         objectOutput.writeLong(affiliateIndex);
         objectOutput.writeLong(bankTypeIndex);
@@ -230,6 +235,7 @@ public class AffiliateAllowancesCacheModel implements CacheModel<AffiliateAllowa
         objectOutput.writeLong(customNumField2);
     }
 
+    public long companyId;
     public long bankInstanceIndex;
     public long affiliateIndex;
     public long bankTypeIndex;

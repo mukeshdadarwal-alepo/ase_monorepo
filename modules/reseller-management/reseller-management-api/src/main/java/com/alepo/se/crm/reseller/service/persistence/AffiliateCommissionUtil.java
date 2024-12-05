@@ -138,6 +138,206 @@ public class AffiliateCommissionUtil
 
 
     /**
+     * Returns all the affiliate commissions where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching affiliate commissions
+     */
+    public static List<AffiliateCommission> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the affiliate commissions where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>AffiliateCommissionModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of affiliate commissions
+     * @param end the upper bound of the range of affiliate commissions (not inclusive)
+     * @return the range of matching affiliate commissions
+     */
+    public static List<AffiliateCommission> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the affiliate commissions where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>AffiliateCommissionModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of affiliate commissions
+     * @param end the upper bound of the range of affiliate commissions (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching affiliate commissions
+     */
+    public static List<AffiliateCommission> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<AffiliateCommission> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the affiliate commissions where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>AffiliateCommissionModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of affiliate commissions
+     * @param end the upper bound of the range of affiliate commissions (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching affiliate commissions
+     */
+    public static List<AffiliateCommission> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<AffiliateCommission> orderByComparator, boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first affiliate commission in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching affiliate commission
+     * @throws NoSuchAffiliateCommissionException if a matching affiliate commission could
+     *             not be found
+     */
+    public static AffiliateCommission findByCompanyId_First(long companyId, OrderByComparator<AffiliateCommission> orderByComparator)
+            throws com.alepo.se.crm.reseller.exception.NoSuchAffiliateCommissionException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first affiliate commission in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching affiliate commission, or <code>null</code> if a matching
+     *         affiliate commission could not be found
+     */
+    public static AffiliateCommission fetchByCompanyId_First(long companyId, OrderByComparator<AffiliateCommission> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last affiliate commission in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching affiliate commission
+     * @throws NoSuchAffiliateCommissionException if a matching affiliate commission could
+     *             not be found
+     */
+    public static AffiliateCommission findByCompanyId_Last(long companyId, OrderByComparator<AffiliateCommission> orderByComparator)
+            throws com.alepo.se.crm.reseller.exception.NoSuchAffiliateCommissionException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last affiliate commission in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching affiliate commission, or <code>null</code> if a matching
+     *         affiliate commission could not be found
+     */
+    public static AffiliateCommission fetchByCompanyId_Last(long companyId, OrderByComparator<AffiliateCommission> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the affiliate commissions before and after the current affiliate commission
+     * in the ordered set where companyId = &#63;.
+     *
+     * @param affiliateCommissionIndex the primary key of the current affiliate commission
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next affiliate commission
+     * @throws NoSuchAffiliateCommissionException if a affiliate commission with the
+     *             primary key could not be found
+     */
+    public static AffiliateCommission[] findByCompanyId_PrevAndNext(long affiliateCommissionIndex, long companyId,
+            OrderByComparator<AffiliateCommission> orderByComparator) throws com.alepo.se.crm.reseller.exception.NoSuchAffiliateCommissionException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(affiliateCommissionIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the affiliate commissions where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of affiliate commissions where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching affiliate commissions
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
+    }
+
+
+    /**
      * Caches the affiliate commission in the entity cache if it is enabled.
      *
      * @param affiliateCommission the affiliate commission

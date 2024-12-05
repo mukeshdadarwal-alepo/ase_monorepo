@@ -13,6 +13,7 @@ package com.alepo.se.crm.reseller.model;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import org.osgi.annotation.versioning.ProviderType;
 
@@ -35,7 +36,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface AirTimeReversalPolicyModel extends BaseModel<AirTimeReversalPolicy>
+public interface AirTimeReversalPolicyModel extends BaseModel<AirTimeReversalPolicy>, ShardedModel
 {
 
     /*
@@ -59,6 +60,24 @@ public interface AirTimeReversalPolicyModel extends BaseModel<AirTimeReversalPol
      * @param primaryKey the primary key of this air time reversal policy
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this air time reversal policy.
+     *
+     * @return the company ID of this air time reversal policy
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this air time reversal policy.
+     *
+     * @param companyId the company ID of this air time reversal policy
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

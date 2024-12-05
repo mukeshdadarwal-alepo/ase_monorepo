@@ -44,6 +44,7 @@ public class AffiliateAllowancesWrapper extends BaseModelWrapper<AffiliateAllowa
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("bankInstanceIndex", getBankInstanceIndex());
         attributes.put("affiliateIndex", getAffiliateIndex());
         attributes.put("bankTypeIndex", getBankTypeIndex());
@@ -65,6 +66,11 @@ public class AffiliateAllowancesWrapper extends BaseModelWrapper<AffiliateAllowa
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long bankInstanceIndex = (Long) attributes.get("bankInstanceIndex");
         if (bankInstanceIndex != null)
         {
@@ -197,6 +203,18 @@ public class AffiliateAllowancesWrapper extends BaseModelWrapper<AffiliateAllowa
     public Long getBankTypeIndex()
     {
         return model.getBankTypeIndex();
+    }
+
+
+    /**
+     * Returns the company ID of this affiliate allowances.
+     *
+     * @return the company ID of this affiliate allowances
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -411,6 +429,18 @@ public class AffiliateAllowancesWrapper extends BaseModelWrapper<AffiliateAllowa
     public void setBankTypeIndex(Long bankTypeIndex)
     {
         model.setBankTypeIndex(bankTypeIndex);
+    }
+
+
+    /**
+     * Sets the company ID of this affiliate allowances.
+     *
+     * @param companyId the company ID of this affiliate allowances
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

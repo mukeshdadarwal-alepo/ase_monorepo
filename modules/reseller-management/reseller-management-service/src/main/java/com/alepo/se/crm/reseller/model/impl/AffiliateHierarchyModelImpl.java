@@ -72,12 +72,13 @@ public class AffiliateHierarchyModelImpl extends BaseModelImpl<AffiliateHierarch
      * instead.
      */
     public static final String TABLE_NAME = "affiliateHierarchy";
-    public static final Object[][] TABLE_COLUMNS = {{"affiliateIndex", Types.BIGINT}, {"affiliateName", Types.VARCHAR},
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"affiliateIndex", Types.BIGINT}, {"affiliateName", Types.VARCHAR},
             {"parentAffiliateIndex", Types.BIGINT}, {"rootParent", Types.BIGINT}, {"isRoot", Types.BOOLEAN}, {"noOfChildAllowed", Types.INTEGER},
             {"level", Types.INTEGER}, {"childHierarchyData", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("affiliateIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("affiliateName", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("parentAffiliateIndex", Types.BIGINT);
@@ -87,7 +88,7 @@ public class AffiliateHierarchyModelImpl extends BaseModelImpl<AffiliateHierarch
         TABLE_COLUMNS_MAP.put("level", Types.INTEGER);
         TABLE_COLUMNS_MAP.put("childHierarchyData", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table affiliateHierarchy (affiliateIndex LONG not null primary key,affiliateName VARCHAR(75) null,parentAffiliateIndex LONG,rootParent LONG,isRoot BOOLEAN,noOfChildAllowed INTEGER,level INTEGER,childHierarchyData VARCHAR(75) null)";
+    public static final String TABLE_SQL_CREATE = "create table affiliateHierarchy (companyId LONG,affiliateIndex LONG not null primary key,affiliateName VARCHAR(75) null,parentAffiliateIndex LONG,rootParent LONG,isRoot BOOLEAN,noOfChildAllowed INTEGER,level INTEGER,childHierarchyData VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table affiliateHierarchy";
     public static final String ORDER_BY_JPQL = " ORDER BY affiliateHierarchy.affiliateIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY affiliateHierarchy.affiliateIndex ASC";
@@ -98,32 +99,37 @@ public class AffiliateHierarchyModelImpl extends BaseModelImpl<AffiliateHierarch
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long ISROOT_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long LEVEL_COLUMN_BITMASK = 2L;
+    public static final long ISROOT_COLUMN_BITMASK = 2L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long NOOFCHILDALLOWED_COLUMN_BITMASK = 4L;
+    public static final long LEVEL_COLUMN_BITMASK = 4L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long PARENTAFFILIATEINDEX_COLUMN_BITMASK = 8L;
+    public static final long NOOFCHILDALLOWED_COLUMN_BITMASK = 8L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long ROOTPARENT_COLUMN_BITMASK = 16L;
+    public static final long PARENTAFFILIATEINDEX_COLUMN_BITMASK = 16L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long AFFILIATEINDEX_COLUMN_BITMASK = 32L;
+    public static final long ROOTPARENT_COLUMN_BITMASK = 32L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long AFFILIATEINDEX_COLUMN_BITMASK = 64L;
 
 
     /**
@@ -159,6 +165,7 @@ public class AffiliateHierarchyModelImpl extends BaseModelImpl<AffiliateHierarch
             return null;
         }
         AffiliateHierarchy model = new AffiliateHierarchyImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setAffiliateIndex(soapModel.getAffiliateIndex());
         model.setAffiliateName(soapModel.getAffiliateName());
         model.setParentAffiliateIndex(soapModel.getParentAffiliateIndex());
@@ -313,6 +320,8 @@ public class AffiliateHierarchyModelImpl extends BaseModelImpl<AffiliateHierarch
     {
         Map<String, Function<AffiliateHierarchy, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<AffiliateHierarchy, Object>>();
         Map<String, BiConsumer<AffiliateHierarchy, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<AffiliateHierarchy, ?>>();
+        attributeGetterFunctions.put("companyId", AffiliateHierarchy::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<AffiliateHierarchy, Long>) AffiliateHierarchy::setCompanyId);
         attributeGetterFunctions.put("affiliateIndex", AffiliateHierarchy::getAffiliateIndex);
         attributeSetterBiConsumers.put("affiliateIndex", (BiConsumer<AffiliateHierarchy, Long>) AffiliateHierarchy::setAffiliateIndex);
         attributeGetterFunctions.put("affiliateName", AffiliateHierarchy::getAffiliateName);
@@ -331,6 +340,36 @@ public class AffiliateHierarchyModelImpl extends BaseModelImpl<AffiliateHierarch
         attributeSetterBiConsumers.put("childHierarchyData", (BiConsumer<AffiliateHierarchy, String>) AffiliateHierarchy::setChildHierarchyData);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -579,7 +618,7 @@ public class AffiliateHierarchyModelImpl extends BaseModelImpl<AffiliateHierarch
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, AffiliateHierarchy.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), AffiliateHierarchy.class.getName(), getPrimaryKey());
     }
 
 
@@ -607,6 +646,7 @@ public class AffiliateHierarchyModelImpl extends BaseModelImpl<AffiliateHierarch
     public Object clone()
     {
         AffiliateHierarchyImpl affiliateHierarchyImpl = new AffiliateHierarchyImpl();
+        affiliateHierarchyImpl.setCompanyId(getCompanyId());
         affiliateHierarchyImpl.setAffiliateIndex(getAffiliateIndex());
         affiliateHierarchyImpl.setAffiliateName(getAffiliateName());
         affiliateHierarchyImpl.setParentAffiliateIndex(getParentAffiliateIndex());
@@ -704,6 +744,7 @@ public class AffiliateHierarchyModelImpl extends BaseModelImpl<AffiliateHierarch
     public CacheModel<AffiliateHierarchy> toCacheModel()
     {
         AffiliateHierarchyCacheModel affiliateHierarchyCacheModel = new AffiliateHierarchyCacheModel();
+        affiliateHierarchyCacheModel.companyId = getCompanyId();
         affiliateHierarchyCacheModel.affiliateIndex = getAffiliateIndex();
         affiliateHierarchyCacheModel.affiliateName = getAffiliateName();
         String affiliateName = affiliateHierarchyCacheModel.affiliateName;
@@ -790,6 +831,7 @@ public class AffiliateHierarchyModelImpl extends BaseModelImpl<AffiliateHierarch
         private static final Function<InvocationHandler, AffiliateHierarchy> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _affiliateIndex;
     private String _affiliateName;
     private Long _parentAffiliateIndex;
@@ -828,6 +870,7 @@ public class AffiliateHierarchyModelImpl extends BaseModelImpl<AffiliateHierarch
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("affiliateIndex", _affiliateIndex);
         _columnOriginalValues.put("affiliateName", _affiliateName);
         _columnOriginalValues.put("parentAffiliateIndex", _parentAffiliateIndex);
@@ -850,14 +893,15 @@ public class AffiliateHierarchyModelImpl extends BaseModelImpl<AffiliateHierarch
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("affiliateIndex", 1L);
-        columnBitmasks.put("affiliateName", 2L);
-        columnBitmasks.put("parentAffiliateIndex", 4L);
-        columnBitmasks.put("rootParent", 8L);
-        columnBitmasks.put("isRoot", 16L);
-        columnBitmasks.put("noOfChildAllowed", 32L);
-        columnBitmasks.put("level", 64L);
-        columnBitmasks.put("childHierarchyData", 128L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("affiliateIndex", 2L);
+        columnBitmasks.put("affiliateName", 4L);
+        columnBitmasks.put("parentAffiliateIndex", 8L);
+        columnBitmasks.put("rootParent", 16L);
+        columnBitmasks.put("isRoot", 32L);
+        columnBitmasks.put("noOfChildAllowed", 64L);
+        columnBitmasks.put("level", 128L);
+        columnBitmasks.put("childHierarchyData", 256L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;
