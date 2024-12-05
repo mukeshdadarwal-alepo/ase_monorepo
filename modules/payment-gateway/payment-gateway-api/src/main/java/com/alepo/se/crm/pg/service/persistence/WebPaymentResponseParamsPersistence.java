@@ -43,16 +43,240 @@ public interface WebPaymentResponseParamsPersistence extends BasePersistence<Web
      * this interface.
      */
     /**
-     * Returns all the web payment response paramses where paymentLogIndex = &#63;.
+     * Returns all the web payment response paramses where paymentLogIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param paymentLogIndex the payment log index
+     * @param companyId the company ID
      * @return the matching web payment response paramses
      */
-    public java.util.List<WebPaymentResponseParams> findByfetchByPaymentLogIndex(long paymentLogIndex);
+    public java.util.List<WebPaymentResponseParams> findByfetchByPaymentLogIndex(long paymentLogIndex, long companyId);
 
 
     /**
      * Returns a range of all the web payment response paramses where paymentLogIndex =
+     * &#63; and companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>WebPaymentResponseParamsModelImpl</code>.
+     * </p>
+     *
+     * @param paymentLogIndex the payment log index
+     * @param companyId the company ID
+     * @param start the lower bound of the range of web payment response paramses
+     * @param end the upper bound of the range of web payment response paramses (not
+     *            inclusive)
+     * @return the range of matching web payment response paramses
+     */
+    public java.util.List<WebPaymentResponseParams> findByfetchByPaymentLogIndex(long paymentLogIndex, long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the web payment response paramses where
+     * paymentLogIndex = &#63; and companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>WebPaymentResponseParamsModelImpl</code>.
+     * </p>
+     *
+     * @param paymentLogIndex the payment log index
+     * @param companyId the company ID
+     * @param start the lower bound of the range of web payment response paramses
+     * @param end the upper bound of the range of web payment response paramses (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching web payment response paramses
+     */
+    public java.util.List<WebPaymentResponseParams> findByfetchByPaymentLogIndex(long paymentLogIndex, long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<WebPaymentResponseParams> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the web payment response paramses where
+     * paymentLogIndex = &#63; and companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>WebPaymentResponseParamsModelImpl</code>.
+     * </p>
+     *
+     * @param paymentLogIndex the payment log index
+     * @param companyId the company ID
+     * @param start the lower bound of the range of web payment response paramses
+     * @param end the upper bound of the range of web payment response paramses (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching web payment response paramses
+     */
+    public java.util.List<WebPaymentResponseParams> findByfetchByPaymentLogIndex(long paymentLogIndex, long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<WebPaymentResponseParams> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first web payment response params in the ordered set where
+     * paymentLogIndex = &#63; and companyId = &#63;.
+     *
+     * @param paymentLogIndex the payment log index
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching web payment response params
+     * @throws NoSuchWebPaymentResponseParamsException if a matching web payment response
+     *             params could not be found
+     */
+    public WebPaymentResponseParams findByfetchByPaymentLogIndex_First(long paymentLogIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<WebPaymentResponseParams> orderByComparator)
+            throws NoSuchWebPaymentResponseParamsException;
+
+
+    /**
+     * Returns the first web payment response params in the ordered set where
+     * paymentLogIndex = &#63; and companyId = &#63;.
+     *
+     * @param paymentLogIndex the payment log index
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching web payment response params, or <code>null</code> if a
+     *         matching web payment response params could not be found
+     */
+    public WebPaymentResponseParams fetchByfetchByPaymentLogIndex_First(long paymentLogIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<WebPaymentResponseParams> orderByComparator);
+
+
+    /**
+     * Returns the last web payment response params in the ordered set where
+     * paymentLogIndex = &#63; and companyId = &#63;.
+     *
+     * @param paymentLogIndex the payment log index
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching web payment response params
+     * @throws NoSuchWebPaymentResponseParamsException if a matching web payment response
+     *             params could not be found
+     */
+    public WebPaymentResponseParams findByfetchByPaymentLogIndex_Last(long paymentLogIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<WebPaymentResponseParams> orderByComparator)
+            throws NoSuchWebPaymentResponseParamsException;
+
+
+    /**
+     * Returns the last web payment response params in the ordered set where
+     * paymentLogIndex = &#63; and companyId = &#63;.
+     *
+     * @param paymentLogIndex the payment log index
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching web payment response params, or <code>null</code> if a
+     *         matching web payment response params could not be found
+     */
+    public WebPaymentResponseParams fetchByfetchByPaymentLogIndex_Last(long paymentLogIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<WebPaymentResponseParams> orderByComparator);
+
+
+    /**
+     * Returns the web payment response paramses before and after the current web payment
+     * response params in the ordered set where paymentLogIndex = &#63; and companyId =
+     * &#63;.
+     *
+     * @param parameterIndex the primary key of the current web payment response params
+     * @param paymentLogIndex the payment log index
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next web payment response params
+     * @throws NoSuchWebPaymentResponseParamsException if a web payment response params
+     *             with the primary key could not be found
+     */
+    public WebPaymentResponseParams[] findByfetchByPaymentLogIndex_PrevAndNext(long parameterIndex, long paymentLogIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<WebPaymentResponseParams> orderByComparator)
+            throws NoSuchWebPaymentResponseParamsException;
+
+
+    /**
+     * Removes all the web payment response paramses where paymentLogIndex = &#63; and
+     * companyId = &#63; from the database.
+     *
+     * @param paymentLogIndex the payment log index
+     * @param companyId the company ID
+     */
+    public void removeByfetchByPaymentLogIndex(long paymentLogIndex, long companyId);
+
+
+    /**
+     * Returns the number of web payment response paramses where paymentLogIndex = &#63;
+     * and companyId = &#63;.
+     *
+     * @param paymentLogIndex the payment log index
+     * @param companyId the company ID
+     * @return the number of matching web payment response paramses
+     */
+    public int countByfetchByPaymentLogIndex(long paymentLogIndex, long companyId);
+
+
+    /**
+     * Returns all the web payment response paramses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching web payment response paramses
+     */
+    public java.util.List<WebPaymentResponseParams> findByCompanyId(long companyId);
+
+
+    /**
+     * Returns a range of all the web payment response paramses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>WebPaymentResponseParamsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of web payment response paramses
+     * @param end the upper bound of the range of web payment response paramses (not
+     *            inclusive)
+     * @return the range of matching web payment response paramses
+     */
+    public java.util.List<WebPaymentResponseParams> findByCompanyId(long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the web payment response paramses where companyId =
      * &#63;.
      *
      * <p>
@@ -67,32 +291,7 @@ public interface WebPaymentResponseParamsPersistence extends BasePersistence<Web
      * <code>WebPaymentResponseParamsModelImpl</code>.
      * </p>
      *
-     * @param paymentLogIndex the payment log index
-     * @param start the lower bound of the range of web payment response paramses
-     * @param end the upper bound of the range of web payment response paramses (not
-     *            inclusive)
-     * @return the range of matching web payment response paramses
-     */
-    public java.util.List<WebPaymentResponseParams> findByfetchByPaymentLogIndex(long paymentLogIndex, int start, int end);
-
-
-    /**
-     * Returns an ordered range of all the web payment response paramses where
-     * paymentLogIndex = &#63;.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from
-     * <code>WebPaymentResponseParamsModelImpl</code>.
-     * </p>
-     *
-     * @param paymentLogIndex the payment log index
+     * @param companyId the company ID
      * @param start the lower bound of the range of web payment response paramses
      * @param end the upper bound of the range of web payment response paramses (not
      *            inclusive)
@@ -100,13 +299,13 @@ public interface WebPaymentResponseParamsPersistence extends BasePersistence<Web
      *            <code>null</code>)
      * @return the ordered range of matching web payment response paramses
      */
-    public java.util.List<WebPaymentResponseParams> findByfetchByPaymentLogIndex(long paymentLogIndex, int start, int end,
+    public java.util.List<WebPaymentResponseParams> findByCompanyId(long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<WebPaymentResponseParams> orderByComparator);
 
 
     /**
-     * Returns an ordered range of all the web payment response paramses where
-     * paymentLogIndex = &#63;.
+     * Returns an ordered range of all the web payment response paramses where companyId =
+     * &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -120,7 +319,7 @@ public interface WebPaymentResponseParamsPersistence extends BasePersistence<Web
      * <code>WebPaymentResponseParamsModelImpl</code>.
      * </p>
      *
-     * @param paymentLogIndex the payment log index
+     * @param companyId the company ID
      * @param start the lower bound of the range of web payment response paramses
      * @param end the upper bound of the range of web payment response paramses (not
      *            inclusive)
@@ -129,103 +328,103 @@ public interface WebPaymentResponseParamsPersistence extends BasePersistence<Web
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching web payment response paramses
      */
-    public java.util.List<WebPaymentResponseParams> findByfetchByPaymentLogIndex(long paymentLogIndex, int start, int end,
+    public java.util.List<WebPaymentResponseParams> findByCompanyId(long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<WebPaymentResponseParams> orderByComparator, boolean useFinderCache);
 
 
     /**
-     * Returns the first web payment response params in the ordered set where
-     * paymentLogIndex = &#63;.
+     * Returns the first web payment response params in the ordered set where companyId =
+     * &#63;.
      *
-     * @param paymentLogIndex the payment log index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching web payment response params
      * @throws NoSuchWebPaymentResponseParamsException if a matching web payment response
      *             params could not be found
      */
-    public WebPaymentResponseParams findByfetchByPaymentLogIndex_First(long paymentLogIndex,
+    public WebPaymentResponseParams findByCompanyId_First(long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<WebPaymentResponseParams> orderByComparator)
             throws NoSuchWebPaymentResponseParamsException;
 
 
     /**
-     * Returns the first web payment response params in the ordered set where
-     * paymentLogIndex = &#63;.
+     * Returns the first web payment response params in the ordered set where companyId =
+     * &#63;.
      *
-     * @param paymentLogIndex the payment log index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching web payment response params, or <code>null</code> if a
      *         matching web payment response params could not be found
      */
-    public WebPaymentResponseParams fetchByfetchByPaymentLogIndex_First(long paymentLogIndex,
+    public WebPaymentResponseParams fetchByCompanyId_First(long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<WebPaymentResponseParams> orderByComparator);
 
 
     /**
-     * Returns the last web payment response params in the ordered set where
-     * paymentLogIndex = &#63;.
+     * Returns the last web payment response params in the ordered set where companyId =
+     * &#63;.
      *
-     * @param paymentLogIndex the payment log index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching web payment response params
      * @throws NoSuchWebPaymentResponseParamsException if a matching web payment response
      *             params could not be found
      */
-    public WebPaymentResponseParams findByfetchByPaymentLogIndex_Last(long paymentLogIndex,
+    public WebPaymentResponseParams findByCompanyId_Last(long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<WebPaymentResponseParams> orderByComparator)
             throws NoSuchWebPaymentResponseParamsException;
 
 
     /**
-     * Returns the last web payment response params in the ordered set where
-     * paymentLogIndex = &#63;.
+     * Returns the last web payment response params in the ordered set where companyId =
+     * &#63;.
      *
-     * @param paymentLogIndex the payment log index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching web payment response params, or <code>null</code> if a
      *         matching web payment response params could not be found
      */
-    public WebPaymentResponseParams fetchByfetchByPaymentLogIndex_Last(long paymentLogIndex,
+    public WebPaymentResponseParams fetchByCompanyId_Last(long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<WebPaymentResponseParams> orderByComparator);
 
 
     /**
      * Returns the web payment response paramses before and after the current web payment
-     * response params in the ordered set where paymentLogIndex = &#63;.
+     * response params in the ordered set where companyId = &#63;.
      *
      * @param parameterIndex the primary key of the current web payment response params
-     * @param paymentLogIndex the payment log index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next web payment response params
      * @throws NoSuchWebPaymentResponseParamsException if a web payment response params
      *             with the primary key could not be found
      */
-    public WebPaymentResponseParams[] findByfetchByPaymentLogIndex_PrevAndNext(long parameterIndex, long paymentLogIndex,
+    public WebPaymentResponseParams[] findByCompanyId_PrevAndNext(long parameterIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<WebPaymentResponseParams> orderByComparator)
             throws NoSuchWebPaymentResponseParamsException;
 
 
     /**
-     * Removes all the web payment response paramses where paymentLogIndex = &#63; from
-     * the database.
+     * Removes all the web payment response paramses where companyId = &#63; from the
+     * database.
      *
-     * @param paymentLogIndex the payment log index
+     * @param companyId the company ID
      */
-    public void removeByfetchByPaymentLogIndex(long paymentLogIndex);
+    public void removeByCompanyId(long companyId);
 
 
     /**
-     * Returns the number of web payment response paramses where paymentLogIndex = &#63;.
+     * Returns the number of web payment response paramses where companyId = &#63;.
      *
-     * @param paymentLogIndex the payment log index
+     * @param companyId the company ID
      * @return the number of matching web payment response paramses
      */
-    public int countByfetchByPaymentLogIndex(long paymentLogIndex);
+    public int countByCompanyId(long companyId);
 
 
     /**

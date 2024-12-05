@@ -138,19 +138,22 @@ public class PaymentGatewayParametersUtil
 
 
     /**
-     * Returns all the payment gateway parameterses where gatewayIndex = &#63;.
+     * Returns all the payment gateway parameterses where gatewayIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param gatewayIndex the gateway index
+     * @param companyId the company ID
      * @return the matching payment gateway parameterses
      */
-    public static List<PaymentGatewayParameters> findByfetchByGatewayIndex(long gatewayIndex)
+    public static List<PaymentGatewayParameters> findByfetchByGatewayIndex(long gatewayIndex, long companyId)
     {
-        return getPersistence().findByfetchByGatewayIndex(gatewayIndex);
+        return getPersistence().findByfetchByGatewayIndex(gatewayIndex, companyId);
     }
 
 
     /**
-     * Returns a range of all the payment gateway parameterses where gatewayIndex = &#63;.
+     * Returns a range of all the payment gateway parameterses where gatewayIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -165,20 +168,21 @@ public class PaymentGatewayParametersUtil
      * </p>
      *
      * @param gatewayIndex the gateway index
+     * @param companyId the company ID
      * @param start the lower bound of the range of payment gateway parameterses
      * @param end the upper bound of the range of payment gateway parameterses (not
      *            inclusive)
      * @return the range of matching payment gateway parameterses
      */
-    public static List<PaymentGatewayParameters> findByfetchByGatewayIndex(long gatewayIndex, int start, int end)
+    public static List<PaymentGatewayParameters> findByfetchByGatewayIndex(long gatewayIndex, long companyId, int start, int end)
     {
-        return getPersistence().findByfetchByGatewayIndex(gatewayIndex, start, end);
+        return getPersistence().findByfetchByGatewayIndex(gatewayIndex, companyId, start, end);
     }
 
 
     /**
      * Returns an ordered range of all the payment gateway parameterses where gatewayIndex
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -193,6 +197,7 @@ public class PaymentGatewayParametersUtil
      * </p>
      *
      * @param gatewayIndex the gateway index
+     * @param companyId the company ID
      * @param start the lower bound of the range of payment gateway parameterses
      * @param end the upper bound of the range of payment gateway parameterses (not
      *            inclusive)
@@ -200,16 +205,16 @@ public class PaymentGatewayParametersUtil
      *            <code>null</code>)
      * @return the ordered range of matching payment gateway parameterses
      */
-    public static List<PaymentGatewayParameters> findByfetchByGatewayIndex(long gatewayIndex, int start, int end,
+    public static List<PaymentGatewayParameters> findByfetchByGatewayIndex(long gatewayIndex, long companyId, int start, int end,
             OrderByComparator<PaymentGatewayParameters> orderByComparator)
     {
-        return getPersistence().findByfetchByGatewayIndex(gatewayIndex, start, end, orderByComparator);
+        return getPersistence().findByfetchByGatewayIndex(gatewayIndex, companyId, start, end, orderByComparator);
     }
 
 
     /**
      * Returns an ordered range of all the payment gateway parameterses where gatewayIndex
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -224,6 +229,7 @@ public class PaymentGatewayParametersUtil
      * </p>
      *
      * @param gatewayIndex the gateway index
+     * @param companyId the company ID
      * @param start the lower bound of the range of payment gateway parameterses
      * @param end the upper bound of the range of payment gateway parameterses (not
      *            inclusive)
@@ -232,126 +238,349 @@ public class PaymentGatewayParametersUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching payment gateway parameterses
      */
-    public static List<PaymentGatewayParameters> findByfetchByGatewayIndex(long gatewayIndex, int start, int end,
+    public static List<PaymentGatewayParameters> findByfetchByGatewayIndex(long gatewayIndex, long companyId, int start, int end,
             OrderByComparator<PaymentGatewayParameters> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findByfetchByGatewayIndex(gatewayIndex, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findByfetchByGatewayIndex(gatewayIndex, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
      * Returns the first payment gateway parameters in the ordered set where gatewayIndex
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * @param gatewayIndex the gateway index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching payment gateway parameters
      * @throws NoSuchPaymentGatewayParametersException if a matching payment gateway
      *             parameters could not be found
      */
-    public static PaymentGatewayParameters findByfetchByGatewayIndex_First(long gatewayIndex,
+    public static PaymentGatewayParameters findByfetchByGatewayIndex_First(long gatewayIndex, long companyId,
             OrderByComparator<PaymentGatewayParameters> orderByComparator)
             throws com.alepo.se.crm.pg.exception.NoSuchPaymentGatewayParametersException
     {
-        return getPersistence().findByfetchByGatewayIndex_First(gatewayIndex, orderByComparator);
+        return getPersistence().findByfetchByGatewayIndex_First(gatewayIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the first payment gateway parameters in the ordered set where gatewayIndex
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * @param gatewayIndex the gateway index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching payment gateway parameters, or <code>null</code> if a
      *         matching payment gateway parameters could not be found
      */
-    public static PaymentGatewayParameters fetchByfetchByGatewayIndex_First(long gatewayIndex,
+    public static PaymentGatewayParameters fetchByfetchByGatewayIndex_First(long gatewayIndex, long companyId,
             OrderByComparator<PaymentGatewayParameters> orderByComparator)
     {
-        return getPersistence().fetchByfetchByGatewayIndex_First(gatewayIndex, orderByComparator);
+        return getPersistence().fetchByfetchByGatewayIndex_First(gatewayIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last payment gateway parameters in the ordered set where gatewayIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param gatewayIndex the gateway index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching payment gateway parameters
      * @throws NoSuchPaymentGatewayParametersException if a matching payment gateway
      *             parameters could not be found
      */
-    public static PaymentGatewayParameters findByfetchByGatewayIndex_Last(long gatewayIndex,
+    public static PaymentGatewayParameters findByfetchByGatewayIndex_Last(long gatewayIndex, long companyId,
             OrderByComparator<PaymentGatewayParameters> orderByComparator)
             throws com.alepo.se.crm.pg.exception.NoSuchPaymentGatewayParametersException
     {
-        return getPersistence().findByfetchByGatewayIndex_Last(gatewayIndex, orderByComparator);
+        return getPersistence().findByfetchByGatewayIndex_Last(gatewayIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last payment gateway parameters in the ordered set where gatewayIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param gatewayIndex the gateway index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching payment gateway parameters, or <code>null</code> if a
      *         matching payment gateway parameters could not be found
      */
-    public static PaymentGatewayParameters fetchByfetchByGatewayIndex_Last(long gatewayIndex,
+    public static PaymentGatewayParameters fetchByfetchByGatewayIndex_Last(long gatewayIndex, long companyId,
             OrderByComparator<PaymentGatewayParameters> orderByComparator)
     {
-        return getPersistence().fetchByfetchByGatewayIndex_Last(gatewayIndex, orderByComparator);
+        return getPersistence().fetchByfetchByGatewayIndex_Last(gatewayIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the payment gateway parameterses before and after the current payment
-     * gateway parameters in the ordered set where gatewayIndex = &#63;.
+     * gateway parameters in the ordered set where gatewayIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param parameterIndex the primary key of the current payment gateway parameters
      * @param gatewayIndex the gateway index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next payment gateway parameters
      * @throws NoSuchPaymentGatewayParametersException if a payment gateway parameters
      *             with the primary key could not be found
      */
-    public static PaymentGatewayParameters[] findByfetchByGatewayIndex_PrevAndNext(long parameterIndex, long gatewayIndex,
+    public static PaymentGatewayParameters[] findByfetchByGatewayIndex_PrevAndNext(long parameterIndex, long gatewayIndex, long companyId,
             OrderByComparator<PaymentGatewayParameters> orderByComparator)
             throws com.alepo.se.crm.pg.exception.NoSuchPaymentGatewayParametersException
     {
-        return getPersistence().findByfetchByGatewayIndex_PrevAndNext(parameterIndex, gatewayIndex, orderByComparator);
+        return getPersistence().findByfetchByGatewayIndex_PrevAndNext(parameterIndex, gatewayIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Removes all the payment gateway parameterses where gatewayIndex = &#63; from the
-     * database.
+     * Removes all the payment gateway parameterses where gatewayIndex = &#63; and
+     * companyId = &#63; from the database.
      *
      * @param gatewayIndex the gateway index
+     * @param companyId the company ID
      */
-    public static void removeByfetchByGatewayIndex(long gatewayIndex)
+    public static void removeByfetchByGatewayIndex(long gatewayIndex, long companyId)
     {
-        getPersistence().removeByfetchByGatewayIndex(gatewayIndex);
+        getPersistence().removeByfetchByGatewayIndex(gatewayIndex, companyId);
     }
 
 
     /**
-     * Returns the number of payment gateway parameterses where gatewayIndex = &#63;.
+     * Returns the number of payment gateway parameterses where gatewayIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param gatewayIndex the gateway index
+     * @param companyId the company ID
      * @return the number of matching payment gateway parameterses
      */
-    public static int countByfetchByGatewayIndex(long gatewayIndex)
+    public static int countByfetchByGatewayIndex(long gatewayIndex, long companyId)
     {
-        return getPersistence().countByfetchByGatewayIndex(gatewayIndex);
+        return getPersistence().countByfetchByGatewayIndex(gatewayIndex, companyId);
+    }
+
+
+    /**
+     * Returns all the payment gateway parameterses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching payment gateway parameterses
+     */
+    public static List<PaymentGatewayParameters> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the payment gateway parameterses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>PaymentGatewayParametersModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of payment gateway parameterses
+     * @param end the upper bound of the range of payment gateway parameterses (not
+     *            inclusive)
+     * @return the range of matching payment gateway parameterses
+     */
+    public static List<PaymentGatewayParameters> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the payment gateway parameterses where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>PaymentGatewayParametersModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of payment gateway parameterses
+     * @param end the upper bound of the range of payment gateway parameterses (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching payment gateway parameterses
+     */
+    public static List<PaymentGatewayParameters> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<PaymentGatewayParameters> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the payment gateway parameterses where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>PaymentGatewayParametersModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of payment gateway parameterses
+     * @param end the upper bound of the range of payment gateway parameterses (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching payment gateway parameterses
+     */
+    public static List<PaymentGatewayParameters> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<PaymentGatewayParameters> orderByComparator, boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first payment gateway parameters in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching payment gateway parameters
+     * @throws NoSuchPaymentGatewayParametersException if a matching payment gateway
+     *             parameters could not be found
+     */
+    public static PaymentGatewayParameters findByCompanyId_First(long companyId, OrderByComparator<PaymentGatewayParameters> orderByComparator)
+            throws com.alepo.se.crm.pg.exception.NoSuchPaymentGatewayParametersException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first payment gateway parameters in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching payment gateway parameters, or <code>null</code> if a
+     *         matching payment gateway parameters could not be found
+     */
+    public static PaymentGatewayParameters fetchByCompanyId_First(long companyId, OrderByComparator<PaymentGatewayParameters> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last payment gateway parameters in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching payment gateway parameters
+     * @throws NoSuchPaymentGatewayParametersException if a matching payment gateway
+     *             parameters could not be found
+     */
+    public static PaymentGatewayParameters findByCompanyId_Last(long companyId, OrderByComparator<PaymentGatewayParameters> orderByComparator)
+            throws com.alepo.se.crm.pg.exception.NoSuchPaymentGatewayParametersException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last payment gateway parameters in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching payment gateway parameters, or <code>null</code> if a
+     *         matching payment gateway parameters could not be found
+     */
+    public static PaymentGatewayParameters fetchByCompanyId_Last(long companyId, OrderByComparator<PaymentGatewayParameters> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the payment gateway parameterses before and after the current payment
+     * gateway parameters in the ordered set where companyId = &#63;.
+     *
+     * @param parameterIndex the primary key of the current payment gateway parameters
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next payment gateway parameters
+     * @throws NoSuchPaymentGatewayParametersException if a payment gateway parameters
+     *             with the primary key could not be found
+     */
+    public static PaymentGatewayParameters[] findByCompanyId_PrevAndNext(long parameterIndex, long companyId,
+            OrderByComparator<PaymentGatewayParameters> orderByComparator)
+            throws com.alepo.se.crm.pg.exception.NoSuchPaymentGatewayParametersException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(parameterIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the payment gateway parameterses where companyId = &#63; from the
+     * database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of payment gateway parameterses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching payment gateway parameterses
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
     }
 
 

@@ -13,6 +13,7 @@ package com.alepo.se.crm.pg.model;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import org.osgi.annotation.versioning.ProviderType;
 
@@ -35,7 +36,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface PaymentGatewayParametersModel extends BaseModel<PaymentGatewayParameters>
+public interface PaymentGatewayParametersModel extends BaseModel<PaymentGatewayParameters>, ShardedModel
 {
 
     /*
@@ -59,6 +60,24 @@ public interface PaymentGatewayParametersModel extends BaseModel<PaymentGatewayP
      * @param primaryKey the primary key of this payment gateway parameters
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this payment gateway parameters.
+     *
+     * @return the company ID of this payment gateway parameters
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this payment gateway parameters.
+     *
+     * @param companyId the company ID of this payment gateway parameters
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

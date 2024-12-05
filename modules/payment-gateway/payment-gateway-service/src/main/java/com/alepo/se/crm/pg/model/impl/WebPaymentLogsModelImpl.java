@@ -22,6 +22,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -67,15 +68,16 @@ public class WebPaymentLogsModelImpl extends BaseModelImpl<WebPaymentLogs> imple
      * instead.
      */
     public static final String TABLE_NAME = "WebPaymentLogs";
-    public static final Object[][] TABLE_COLUMNS = {{"paymentLogIndex", Types.BIGINT}, {"version", Types.BIGINT}, {"gatewayIndex", Types.BIGINT},
-            {"userIndex", Types.BIGINT}, {"amount", Types.DOUBLE}, {"retryCount", Types.INTEGER}, {"paymentStatus", Types.INTEGER},
-            {"paymentDate", Types.TIMESTAMP}, {"lastProcessingDate", Types.TIMESTAMP}, {"txn_ref", Types.VARCHAR},
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"paymentLogIndex", Types.BIGINT}, {"version", Types.BIGINT},
+            {"gatewayIndex", Types.BIGINT}, {"userIndex", Types.BIGINT}, {"amount", Types.DOUBLE}, {"retryCount", Types.INTEGER},
+            {"paymentStatus", Types.INTEGER}, {"paymentDate", Types.TIMESTAMP}, {"lastProcessingDate", Types.TIMESTAMP}, {"txn_ref", Types.VARCHAR},
             {"paymentGatewayCode", Types.VARCHAR}, {"paymentGatewayMessage", Types.VARCHAR}, {"postAmountStatusCode", Types.VARCHAR},
             {"postAmountMessage", Types.VARCHAR}, {"failureReason", Types.VARCHAR}, {"userIpAddress", Types.VARCHAR}, {"Transactionfee", Types.FLOAT},
             {"InvoiceNumber", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("paymentLogIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("version", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("gatewayIndex", Types.BIGINT);
@@ -95,7 +97,7 @@ public class WebPaymentLogsModelImpl extends BaseModelImpl<WebPaymentLogs> imple
         TABLE_COLUMNS_MAP.put("Transactionfee", Types.FLOAT);
         TABLE_COLUMNS_MAP.put("InvoiceNumber", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table WebPaymentLogs (paymentLogIndex LONG not null primary key,version LONG,gatewayIndex LONG,userIndex LONG,amount DOUBLE,retryCount INTEGER,paymentStatus INTEGER,paymentDate DATE null,lastProcessingDate DATE null,txn_ref VARCHAR(75) null,paymentGatewayCode VARCHAR(75) null,paymentGatewayMessage VARCHAR(75) null,postAmountStatusCode VARCHAR(75) null,postAmountMessage VARCHAR(75) null,failureReason VARCHAR(75) null,userIpAddress VARCHAR(75) null,Transactionfee DOUBLE,InvoiceNumber VARCHAR(75) null)";
+    public static final String TABLE_SQL_CREATE = "create table WebPaymentLogs (companyId LONG,paymentLogIndex LONG not null primary key,version LONG,gatewayIndex LONG,userIndex LONG,amount DOUBLE,retryCount INTEGER,paymentStatus INTEGER,paymentDate DATE null,lastProcessingDate DATE null,txn_ref VARCHAR(75) null,paymentGatewayCode VARCHAR(75) null,paymentGatewayMessage VARCHAR(75) null,postAmountStatusCode VARCHAR(75) null,postAmountMessage VARCHAR(75) null,failureReason VARCHAR(75) null,userIpAddress VARCHAR(75) null,Transactionfee DOUBLE,InvoiceNumber VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table WebPaymentLogs";
     public static final String ORDER_BY_JPQL = " ORDER BY webPaymentLogs.paymentLogIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY WebPaymentLogs.paymentLogIndex ASC";
@@ -106,7 +108,12 @@ public class WebPaymentLogsModelImpl extends BaseModelImpl<WebPaymentLogs> imple
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long PAYMENTLOGINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long PAYMENTLOGINDEX_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -246,6 +253,8 @@ public class WebPaymentLogsModelImpl extends BaseModelImpl<WebPaymentLogs> imple
     {
         Map<String, Function<WebPaymentLogs, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<WebPaymentLogs, Object>>();
         Map<String, BiConsumer<WebPaymentLogs, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<WebPaymentLogs, ?>>();
+        attributeGetterFunctions.put("companyId", WebPaymentLogs::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<WebPaymentLogs, Long>) WebPaymentLogs::setCompanyId);
         attributeGetterFunctions.put("paymentLogIndex", WebPaymentLogs::getPaymentLogIndex);
         attributeSetterBiConsumers.put("paymentLogIndex", (BiConsumer<WebPaymentLogs, Long>) WebPaymentLogs::setPaymentLogIndex);
         attributeGetterFunctions.put("version", WebPaymentLogs::getVersion);
@@ -284,6 +293,35 @@ public class WebPaymentLogsModelImpl extends BaseModelImpl<WebPaymentLogs> imple
         attributeSetterBiConsumers.put("invoiceNumber", (BiConsumer<WebPaymentLogs, String>) WebPaymentLogs::setInvoiceNumber);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -691,7 +729,7 @@ public class WebPaymentLogsModelImpl extends BaseModelImpl<WebPaymentLogs> imple
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, WebPaymentLogs.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), WebPaymentLogs.class.getName(), getPrimaryKey());
     }
 
 
@@ -719,6 +757,7 @@ public class WebPaymentLogsModelImpl extends BaseModelImpl<WebPaymentLogs> imple
     public Object clone()
     {
         WebPaymentLogsImpl webPaymentLogsImpl = new WebPaymentLogsImpl();
+        webPaymentLogsImpl.setCompanyId(getCompanyId());
         webPaymentLogsImpl.setPaymentLogIndex(getPaymentLogIndex());
         webPaymentLogsImpl.setVersion(getVersion());
         webPaymentLogsImpl.setGatewayIndex(getGatewayIndex());
@@ -826,6 +865,7 @@ public class WebPaymentLogsModelImpl extends BaseModelImpl<WebPaymentLogs> imple
     public CacheModel<WebPaymentLogs> toCacheModel()
     {
         WebPaymentLogsCacheModel webPaymentLogsCacheModel = new WebPaymentLogsCacheModel();
+        webPaymentLogsCacheModel.companyId = getCompanyId();
         webPaymentLogsCacheModel.paymentLogIndex = getPaymentLogIndex();
         webPaymentLogsCacheModel.version = getVersion();
         webPaymentLogsCacheModel.gatewayIndex = getGatewayIndex();
@@ -956,6 +996,7 @@ public class WebPaymentLogsModelImpl extends BaseModelImpl<WebPaymentLogs> imple
         private static final Function<InvocationHandler, WebPaymentLogs> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _paymentLogIndex;
     private long _version;
     private long _gatewayIndex;
@@ -1005,6 +1046,7 @@ public class WebPaymentLogsModelImpl extends BaseModelImpl<WebPaymentLogs> imple
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("paymentLogIndex", _paymentLogIndex);
         _columnOriginalValues.put("version", _version);
         _columnOriginalValues.put("gatewayIndex", _gatewayIndex);
@@ -1045,24 +1087,25 @@ public class WebPaymentLogsModelImpl extends BaseModelImpl<WebPaymentLogs> imple
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("paymentLogIndex", 1L);
-        columnBitmasks.put("version", 2L);
-        columnBitmasks.put("gatewayIndex", 4L);
-        columnBitmasks.put("userIndex", 8L);
-        columnBitmasks.put("amount", 16L);
-        columnBitmasks.put("retryCount", 32L);
-        columnBitmasks.put("paymentStatus", 64L);
-        columnBitmasks.put("paymentDate", 128L);
-        columnBitmasks.put("lastProcessingDate", 256L);
-        columnBitmasks.put("txn_ref", 512L);
-        columnBitmasks.put("paymentGatewayCode", 1024L);
-        columnBitmasks.put("paymentGatewayMessage", 2048L);
-        columnBitmasks.put("postAmountStatusCode", 4096L);
-        columnBitmasks.put("postAmountMessage", 8192L);
-        columnBitmasks.put("failureReason", 16384L);
-        columnBitmasks.put("userIpAddress", 32768L);
-        columnBitmasks.put("Transactionfee", 65536L);
-        columnBitmasks.put("InvoiceNumber", 131072L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("paymentLogIndex", 2L);
+        columnBitmasks.put("version", 4L);
+        columnBitmasks.put("gatewayIndex", 8L);
+        columnBitmasks.put("userIndex", 16L);
+        columnBitmasks.put("amount", 32L);
+        columnBitmasks.put("retryCount", 64L);
+        columnBitmasks.put("paymentStatus", 128L);
+        columnBitmasks.put("paymentDate", 256L);
+        columnBitmasks.put("lastProcessingDate", 512L);
+        columnBitmasks.put("txn_ref", 1024L);
+        columnBitmasks.put("paymentGatewayCode", 2048L);
+        columnBitmasks.put("paymentGatewayMessage", 4096L);
+        columnBitmasks.put("postAmountStatusCode", 8192L);
+        columnBitmasks.put("postAmountMessage", 16384L);
+        columnBitmasks.put("failureReason", 32768L);
+        columnBitmasks.put("userIpAddress", 65536L);
+        columnBitmasks.put("Transactionfee", 131072L);
+        columnBitmasks.put("InvoiceNumber", 262144L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

@@ -43,6 +43,191 @@ public interface WebPaymentRetryResponsePersistence extends BasePersistence<WebP
      * interface.
      */
     /**
+     * Returns all the web payment retry responses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching web payment retry responses
+     */
+    public java.util.List<WebPaymentRetryResponse> findByCompanyId(long companyId);
+
+
+    /**
+     * Returns a range of all the web payment retry responses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>WebPaymentRetryResponseModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of web payment retry responses
+     * @param end the upper bound of the range of web payment retry responses (not
+     *            inclusive)
+     * @return the range of matching web payment retry responses
+     */
+    public java.util.List<WebPaymentRetryResponse> findByCompanyId(long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the web payment retry responses where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>WebPaymentRetryResponseModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of web payment retry responses
+     * @param end the upper bound of the range of web payment retry responses (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching web payment retry responses
+     */
+    public java.util.List<WebPaymentRetryResponse> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<WebPaymentRetryResponse> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the web payment retry responses where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>WebPaymentRetryResponseModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of web payment retry responses
+     * @param end the upper bound of the range of web payment retry responses (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching web payment retry responses
+     */
+    public java.util.List<WebPaymentRetryResponse> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<WebPaymentRetryResponse> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first web payment retry response in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching web payment retry response
+     * @throws NoSuchWebPaymentRetryResponseException if a matching web payment retry
+     *             response could not be found
+     */
+    public WebPaymentRetryResponse findByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<WebPaymentRetryResponse> orderByComparator)
+            throws NoSuchWebPaymentRetryResponseException;
+
+
+    /**
+     * Returns the first web payment retry response in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching web payment retry response, or <code>null</code> if a
+     *         matching web payment retry response could not be found
+     */
+    public WebPaymentRetryResponse fetchByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<WebPaymentRetryResponse> orderByComparator);
+
+
+    /**
+     * Returns the last web payment retry response in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching web payment retry response
+     * @throws NoSuchWebPaymentRetryResponseException if a matching web payment retry
+     *             response could not be found
+     */
+    public WebPaymentRetryResponse findByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<WebPaymentRetryResponse> orderByComparator)
+            throws NoSuchWebPaymentRetryResponseException;
+
+
+    /**
+     * Returns the last web payment retry response in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching web payment retry response, or <code>null</code> if a
+     *         matching web payment retry response could not be found
+     */
+    public WebPaymentRetryResponse fetchByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<WebPaymentRetryResponse> orderByComparator);
+
+
+    /**
+     * Returns the web payment retry responses before and after the current web payment
+     * retry response in the ordered set where companyId = &#63;.
+     *
+     * @param responseLogIndex the primary key of the current web payment retry response
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next web payment retry response
+     * @throws NoSuchWebPaymentRetryResponseException if a web payment retry response with
+     *             the primary key could not be found
+     */
+    public WebPaymentRetryResponse[] findByCompanyId_PrevAndNext(long responseLogIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<WebPaymentRetryResponse> orderByComparator)
+            throws NoSuchWebPaymentRetryResponseException;
+
+
+    /**
+     * Removes all the web payment retry responses where companyId = &#63; from the
+     * database.
+     *
+     * @param companyId the company ID
+     */
+    public void removeByCompanyId(long companyId);
+
+
+    /**
+     * Returns the number of web payment retry responses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching web payment retry responses
+     */
+    public int countByCompanyId(long companyId);
+
+
+    /**
      * Caches the web payment retry response in the entity cache if it is enabled.
      *
      * @param webPaymentRetryResponse the web payment retry response

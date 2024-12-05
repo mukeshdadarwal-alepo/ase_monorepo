@@ -31,6 +31,7 @@ public class PaymentGatewayConfigSoap implements Serializable
     public static PaymentGatewayConfigSoap toSoapModel(PaymentGatewayConfig model)
     {
         PaymentGatewayConfigSoap soapModel = new PaymentGatewayConfigSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setGatewayIndex(model.getGatewayIndex());
         soapModel.setGatewayName(model.getGatewayName());
         soapModel.setGatewayURL(model.getGatewayURL());
@@ -145,6 +146,18 @@ public class PaymentGatewayConfigSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setGatewayIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -861,6 +874,7 @@ public class PaymentGatewayConfigSoap implements Serializable
         _secretkey = secretkey;
     }
 
+    private long _companyId;
     private long _gatewayIndex;
     private String _gatewayName;
     private String _gatewayURL;

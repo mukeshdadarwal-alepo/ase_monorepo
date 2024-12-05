@@ -13,6 +13,7 @@ package com.alepo.se.crm.pg.model;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import java.util.Date;
 
@@ -37,7 +38,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface WebPaymentLogsModel extends BaseModel<WebPaymentLogs>
+public interface WebPaymentLogsModel extends BaseModel<WebPaymentLogs>, ShardedModel
 {
 
     /*
@@ -61,6 +62,24 @@ public interface WebPaymentLogsModel extends BaseModel<WebPaymentLogs>
      * @param primaryKey the primary key of this web payment logs
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this web payment logs.
+     *
+     * @return the company ID of this web payment logs
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this web payment logs.
+     *
+     * @param companyId the company ID of this web payment logs
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

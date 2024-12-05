@@ -62,8 +62,10 @@ public class PaymentGatewayParametersCacheModel implements CacheModel<PaymentGat
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(11);
-        sb.append("{parameterIndex=");
+        StringBundler sb = new StringBundler(13);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", parameterIndex=");
         sb.append(parameterIndex);
         sb.append(", gatewayIndex=");
         sb.append(gatewayIndex);
@@ -82,6 +84,7 @@ public class PaymentGatewayParametersCacheModel implements CacheModel<PaymentGat
     public PaymentGatewayParameters toEntityModel()
     {
         PaymentGatewayParametersImpl paymentGatewayParametersImpl = new PaymentGatewayParametersImpl();
+        paymentGatewayParametersImpl.setCompanyId(companyId);
         paymentGatewayParametersImpl.setParameterIndex(parameterIndex);
         paymentGatewayParametersImpl.setGatewayIndex(gatewayIndex);
         if (parameterName == null)
@@ -109,6 +112,7 @@ public class PaymentGatewayParametersCacheModel implements CacheModel<PaymentGat
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         parameterIndex = objectInput.readLong();
         gatewayIndex = objectInput.readLong();
         parameterName = objectInput.readUTF();
@@ -120,6 +124,7 @@ public class PaymentGatewayParametersCacheModel implements CacheModel<PaymentGat
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(parameterIndex);
         objectOutput.writeLong(gatewayIndex);
         if (parameterName == null)
@@ -141,6 +146,7 @@ public class PaymentGatewayParametersCacheModel implements CacheModel<PaymentGat
         objectOutput.writeBoolean(requestParam);
     }
 
+    public long companyId;
     public long parameterIndex;
     public long gatewayIndex;
     public String parameterName;

@@ -31,6 +31,7 @@ public class WebPaymentResponseParamsSoap implements Serializable
     public static WebPaymentResponseParamsSoap toSoapModel(WebPaymentResponseParams model)
     {
         WebPaymentResponseParamsSoap soapModel = new WebPaymentResponseParamsSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setPaymentLogIndex(model.getPaymentLogIndex());
         soapModel.setParameterIndex(model.getParameterIndex());
         soapModel.setParameterName(model.getParameterName());
@@ -97,6 +98,18 @@ public class WebPaymentResponseParamsSoap implements Serializable
     }
 
 
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
+    }
+
+
     public long getPaymentLogIndex()
     {
         return _paymentLogIndex;
@@ -144,6 +157,7 @@ public class WebPaymentResponseParamsSoap implements Serializable
         _parameterValue = parameterValue;
     }
 
+    private long _companyId;
     private long _paymentLogIndex;
     private long _parameterIndex;
     private String _parameterName;

@@ -62,8 +62,10 @@ public class WebPaymentRequestParamsCacheModel implements CacheModel<WebPaymentR
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(9);
-        sb.append("{paymentLogIndex=");
+        StringBundler sb = new StringBundler(11);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", paymentLogIndex=");
         sb.append(paymentLogIndex);
         sb.append(", parameterIndex=");
         sb.append(parameterIndex);
@@ -80,6 +82,7 @@ public class WebPaymentRequestParamsCacheModel implements CacheModel<WebPaymentR
     public WebPaymentRequestParams toEntityModel()
     {
         WebPaymentRequestParamsImpl webPaymentRequestParamsImpl = new WebPaymentRequestParamsImpl();
+        webPaymentRequestParamsImpl.setCompanyId(companyId);
         webPaymentRequestParamsImpl.setPaymentLogIndex(paymentLogIndex);
         webPaymentRequestParamsImpl.setParameterIndex(parameterIndex);
         if (parameterName == null)
@@ -106,6 +109,7 @@ public class WebPaymentRequestParamsCacheModel implements CacheModel<WebPaymentR
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         paymentLogIndex = objectInput.readLong();
         parameterIndex = objectInput.readLong();
         parameterName = objectInput.readUTF();
@@ -116,6 +120,7 @@ public class WebPaymentRequestParamsCacheModel implements CacheModel<WebPaymentR
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(paymentLogIndex);
         objectOutput.writeLong(parameterIndex);
         if (parameterName == null)
@@ -136,6 +141,7 @@ public class WebPaymentRequestParamsCacheModel implements CacheModel<WebPaymentR
         }
     }
 
+    public long companyId;
     public long paymentLogIndex;
     public long parameterIndex;
     public String parameterName;

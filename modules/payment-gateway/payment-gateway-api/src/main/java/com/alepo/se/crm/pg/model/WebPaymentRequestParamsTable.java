@@ -28,6 +28,7 @@ public class WebPaymentRequestParamsTable extends BaseTable<WebPaymentRequestPar
 {
 
     public static final WebPaymentRequestParamsTable INSTANCE = new WebPaymentRequestParamsTable();
+    public final Column<WebPaymentRequestParamsTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<WebPaymentRequestParamsTable, Long> paymentLogIndex = createColumn("paymentLogIndex", Long.class, Types.BIGINT,
             Column.FLAG_DEFAULT);
     public final Column<WebPaymentRequestParamsTable, Long> parameterIndex = createColumn("parameterIndex", Long.class, Types.BIGINT,

@@ -28,6 +28,7 @@ public class PaymentGatewayConfigTable extends BaseTable<PaymentGatewayConfigTab
 {
 
     public static final PaymentGatewayConfigTable INSTANCE = new PaymentGatewayConfigTable();
+    public final Column<PaymentGatewayConfigTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<PaymentGatewayConfigTable, Long> gatewayIndex = createColumn("gatewayIndex", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<PaymentGatewayConfigTable, String> gatewayName = createColumn("gatewayName", String.class, Types.VARCHAR,
             Column.FLAG_DEFAULT);

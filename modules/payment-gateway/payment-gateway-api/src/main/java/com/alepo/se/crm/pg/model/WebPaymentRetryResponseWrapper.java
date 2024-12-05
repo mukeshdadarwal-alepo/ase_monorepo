@@ -44,6 +44,7 @@ public class WebPaymentRetryResponseWrapper extends BaseModelWrapper<WebPaymentR
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("responseLogIndex", getResponseLogIndex());
         attributes.put("paymentLogIndex", getPaymentLogIndex());
         attributes.put("responseString", getResponseString());
@@ -55,6 +56,11 @@ public class WebPaymentRetryResponseWrapper extends BaseModelWrapper<WebPaymentR
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long responseLogIndex = (Long) attributes.get("responseLogIndex");
         if (responseLogIndex != null)
         {
@@ -75,6 +81,18 @@ public class WebPaymentRetryResponseWrapper extends BaseModelWrapper<WebPaymentR
         {
             setProcessingDate(processingDate);
         }
+    }
+
+
+    /**
+     * Returns the company ID of this web payment retry response.
+     *
+     * @return the company ID of this web payment retry response
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -142,6 +160,18 @@ public class WebPaymentRetryResponseWrapper extends BaseModelWrapper<WebPaymentR
     public void persist()
     {
         model.persist();
+    }
+
+
+    /**
+     * Sets the company ID of this web payment retry response.
+     *
+     * @param companyId the company ID of this web payment retry response
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

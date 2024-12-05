@@ -32,6 +32,7 @@ public class WebPaymentLogsSoap implements Serializable
     public static WebPaymentLogsSoap toSoapModel(WebPaymentLogs model)
     {
         WebPaymentLogsSoap soapModel = new WebPaymentLogsSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setPaymentLogIndex(model.getPaymentLogIndex());
         soapModel.setVersion(model.getVersion());
         soapModel.setGatewayIndex(model.getGatewayIndex());
@@ -109,6 +110,18 @@ public class WebPaymentLogsSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setPaymentLogIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -327,6 +340,7 @@ public class WebPaymentLogsSoap implements Serializable
         _invoiceNumber = invoiceNumber;
     }
 
+    private long _companyId;
     private long _paymentLogIndex;
     private long _version;
     private long _gatewayIndex;

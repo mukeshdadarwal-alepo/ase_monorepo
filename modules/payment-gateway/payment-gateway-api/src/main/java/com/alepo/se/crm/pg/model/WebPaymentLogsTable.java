@@ -30,6 +30,7 @@ public class WebPaymentLogsTable extends BaseTable<WebPaymentLogsTable>
 {
 
     public static final WebPaymentLogsTable INSTANCE = new WebPaymentLogsTable();
+    public final Column<WebPaymentLogsTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<WebPaymentLogsTable, Long> paymentLogIndex = createColumn("paymentLogIndex", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<WebPaymentLogsTable, Long> version = createColumn("version", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<WebPaymentLogsTable, Long> gatewayIndex = createColumn("gatewayIndex", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);

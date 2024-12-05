@@ -22,6 +22,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -67,17 +68,18 @@ public class WebPaymentRetryResponseModelImpl extends BaseModelImpl<WebPaymentRe
      * <code>WebPaymentRetryResponse</code> interface instead.
      */
     public static final String TABLE_NAME = "WebPaymentRetryResponse";
-    public static final Object[][] TABLE_COLUMNS = {{"responseLogIndex", Types.BIGINT}, {"paymentLogIndex", Types.BIGINT},
-            {"responseString", Types.VARCHAR}, {"processingDate", Types.TIMESTAMP}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"responseLogIndex", Types.BIGINT},
+            {"paymentLogIndex", Types.BIGINT}, {"responseString", Types.VARCHAR}, {"processingDate", Types.TIMESTAMP}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("responseLogIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("paymentLogIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("responseString", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("processingDate", Types.TIMESTAMP);
     }
-    public static final String TABLE_SQL_CREATE = "create table WebPaymentRetryResponse (responseLogIndex LONG not null primary key,paymentLogIndex LONG,responseString VARCHAR(75) null,processingDate DATE null)";
+    public static final String TABLE_SQL_CREATE = "create table WebPaymentRetryResponse (companyId LONG,responseLogIndex LONG not null primary key,paymentLogIndex LONG,responseString VARCHAR(75) null,processingDate DATE null)";
     public static final String TABLE_SQL_DROP = "drop table WebPaymentRetryResponse";
     public static final String ORDER_BY_JPQL = " ORDER BY webPaymentRetryResponse.responseLogIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY WebPaymentRetryResponse.responseLogIndex ASC";
@@ -88,7 +90,12 @@ public class WebPaymentRetryResponseModelImpl extends BaseModelImpl<WebPaymentRe
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long RESPONSELOGINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long RESPONSELOGINDEX_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -230,6 +237,8 @@ public class WebPaymentRetryResponseModelImpl extends BaseModelImpl<WebPaymentRe
     {
         Map<String, Function<WebPaymentRetryResponse, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<WebPaymentRetryResponse, Object>>();
         Map<String, BiConsumer<WebPaymentRetryResponse, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<WebPaymentRetryResponse, ?>>();
+        attributeGetterFunctions.put("companyId", WebPaymentRetryResponse::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<WebPaymentRetryResponse, Long>) WebPaymentRetryResponse::setCompanyId);
         attributeGetterFunctions.put("responseLogIndex", WebPaymentRetryResponse::getResponseLogIndex);
         attributeSetterBiConsumers.put("responseLogIndex", (BiConsumer<WebPaymentRetryResponse, Long>) WebPaymentRetryResponse::setResponseLogIndex);
         attributeGetterFunctions.put("paymentLogIndex", WebPaymentRetryResponse::getPaymentLogIndex);
@@ -240,6 +249,35 @@ public class WebPaymentRetryResponseModelImpl extends BaseModelImpl<WebPaymentRe
         attributeSetterBiConsumers.put("processingDate", (BiConsumer<WebPaymentRetryResponse, Date>) WebPaymentRetryResponse::setProcessingDate);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -346,7 +384,7 @@ public class WebPaymentRetryResponseModelImpl extends BaseModelImpl<WebPaymentRe
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, WebPaymentRetryResponse.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), WebPaymentRetryResponse.class.getName(), getPrimaryKey());
     }
 
 
@@ -374,6 +412,7 @@ public class WebPaymentRetryResponseModelImpl extends BaseModelImpl<WebPaymentRe
     public Object clone()
     {
         WebPaymentRetryResponseImpl webPaymentRetryResponseImpl = new WebPaymentRetryResponseImpl();
+        webPaymentRetryResponseImpl.setCompanyId(getCompanyId());
         webPaymentRetryResponseImpl.setResponseLogIndex(getResponseLogIndex());
         webPaymentRetryResponseImpl.setPaymentLogIndex(getPaymentLogIndex());
         webPaymentRetryResponseImpl.setResponseString(getResponseString());
@@ -467,6 +506,7 @@ public class WebPaymentRetryResponseModelImpl extends BaseModelImpl<WebPaymentRe
     public CacheModel<WebPaymentRetryResponse> toCacheModel()
     {
         WebPaymentRetryResponseCacheModel webPaymentRetryResponseCacheModel = new WebPaymentRetryResponseCacheModel();
+        webPaymentRetryResponseCacheModel.companyId = getCompanyId();
         webPaymentRetryResponseCacheModel.responseLogIndex = getResponseLogIndex();
         webPaymentRetryResponseCacheModel.paymentLogIndex = getPaymentLogIndex();
         webPaymentRetryResponseCacheModel.responseString = getResponseString();
@@ -540,6 +580,7 @@ public class WebPaymentRetryResponseModelImpl extends BaseModelImpl<WebPaymentRe
         private static final Function<InvocationHandler, WebPaymentRetryResponse> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _responseLogIndex;
     private long _paymentLogIndex;
     private String _responseString;
@@ -574,6 +615,7 @@ public class WebPaymentRetryResponseModelImpl extends BaseModelImpl<WebPaymentRe
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("responseLogIndex", _responseLogIndex);
         _columnOriginalValues.put("paymentLogIndex", _paymentLogIndex);
         _columnOriginalValues.put("responseString", _responseString);
@@ -592,10 +634,11 @@ public class WebPaymentRetryResponseModelImpl extends BaseModelImpl<WebPaymentRe
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("responseLogIndex", 1L);
-        columnBitmasks.put("paymentLogIndex", 2L);
-        columnBitmasks.put("responseString", 4L);
-        columnBitmasks.put("processingDate", 8L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("responseLogIndex", 2L);
+        columnBitmasks.put("paymentLogIndex", 4L);
+        columnBitmasks.put("responseString", 8L);
+        columnBitmasks.put("processingDate", 16L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;
