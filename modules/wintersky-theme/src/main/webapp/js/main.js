@@ -112,7 +112,74 @@ Liferay.on('allPortletsReady', function() {
 	jQuery('#content').addClass('alp-bg');
 
     window.addEventListener('load', applyThemeOnLoad);
+document.addEventListener('DOMContentLoaded', function() {
+    const checkSubmenuPosition = (submenu) => {
+        if (!submenu) return;
 
+        // Reset any previous positioning
+        submenu.style.top = '0';
+
+        // Force a reflow to get accurate measurements
+        void submenu.offsetHeight;
+
+        const rect = submenu.getBoundingClientRect();
+        const viewportHeight = window.innerHeight;
+        const parentRect = submenu.parentElement.getBoundingClientRect();
+
+        // Start from the top of the parent
+        let topPosition = 0;
+
+        // If menu extends below viewport, adjust upward
+        if (rect.bottom > viewportHeight) {
+            // Calculate how far up we need to move
+            topPosition = Math.max(
+                -(rect.height - (viewportHeight - parentRect.top) + 20), // Don't go higher than needed
+                -rect.height + 50 // Keep at least 50px visible
+            );
+        }
+
+        submenu.style.top = `${topPosition}px`;
+    };
+
+    // Handle third-level dropdowns
+    function setupDropdownListeners() {
+        document.querySelectorAll('#navbar-wrapper .dropdown-menu .dropdown-menu .dropdown').forEach(dropdown => {
+            dropdown.addEventListener('mouseenter', () => {
+                const submenu = dropdown.querySelector('.dropdown-menu');
+                if (submenu) {
+                    setTimeout(() => checkSubmenuPosition(submenu), 0);
+                }
+            });
+        });
+    }
+
+    // Initial setup
+    setupDropdownListeners();
+
+    // Handle window resize
+    let resizeTimeout;
+    window.addEventListener('resize', () => {
+        clearTimeout(resizeTimeout);
+        resizeTimeout = setTimeout(() => {
+            document.querySelectorAll('#navbar-wrapper .dropdown-menu .dropdown-menu .dropdown:hover > .dropdown-menu').forEach(submenu => {
+                checkSubmenuPosition(submenu);
+            });
+        }, 100);
+    });
+
+    // Observer for dynamic content changes
+    const observer = new MutationObserver(() => {
+        setupDropdownListeners();
+    });
+
+    const navbarWrapper = document.querySelector('#navbar-wrapper');
+    if (navbarWrapper) {
+        observer.observe(navbarWrapper, {
+            childList: true,
+            subtree: true
+        });
+    }
+});
 	//Date
 	jQuery('.fromDate, .fromDate_sql, .fromDateClass').removeClass('fromDate_sql fromDateClass').addClass('dateTime fromDate');
 	jQuery('.toDate, .toDate_sql, .toDateClass').removeClass('toDate_sql toDateClass').addClass('dateTime toDate');
