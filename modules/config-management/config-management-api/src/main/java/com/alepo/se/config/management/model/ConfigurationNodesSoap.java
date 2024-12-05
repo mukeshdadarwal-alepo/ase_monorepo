@@ -33,6 +33,7 @@ public class ConfigurationNodesSoap implements Serializable
     public static ConfigurationNodesSoap toSoapModel(ConfigurationNodes model)
     {
         ConfigurationNodesSoap soapModel = new ConfigurationNodesSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setRecId(model.getRecId());
         soapModel.setNodeId(model.getNodeId());
         soapModel.setSvnVersion(model.getSvnVersion());
@@ -98,6 +99,18 @@ public class ConfigurationNodesSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setRecId(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -172,6 +185,7 @@ public class ConfigurationNodesSoap implements Serializable
         _updatedDate = updatedDate;
     }
 
+    private long _companyId;
     private long _recId;
     private long _nodeId;
     private long _svnVersion;

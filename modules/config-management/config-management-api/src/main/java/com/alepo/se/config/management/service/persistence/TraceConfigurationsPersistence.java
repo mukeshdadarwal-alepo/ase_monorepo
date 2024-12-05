@@ -42,6 +42,175 @@ public interface TraceConfigurationsPersistence extends BasePersistence<TraceCon
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
     /**
+     * Returns all the trace configurationses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching trace configurationses
+     */
+    public java.util.List<TraceConfigurations> findByCompanyId(long companyId);
+
+
+    /**
+     * Returns a range of all the trace configurationses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>TraceConfigurationsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of trace configurationses
+     * @param end the upper bound of the range of trace configurationses (not inclusive)
+     * @return the range of matching trace configurationses
+     */
+    public java.util.List<TraceConfigurations> findByCompanyId(long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the trace configurationses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>TraceConfigurationsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of trace configurationses
+     * @param end the upper bound of the range of trace configurationses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching trace configurationses
+     */
+    public java.util.List<TraceConfigurations> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<TraceConfigurations> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the trace configurationses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>TraceConfigurationsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of trace configurationses
+     * @param end the upper bound of the range of trace configurationses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching trace configurationses
+     */
+    public java.util.List<TraceConfigurations> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<TraceConfigurations> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first trace configurations in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching trace configurations
+     * @throws NoSuchTraceConfigurationsException if a matching trace configurations could
+     *             not be found
+     */
+    public TraceConfigurations findByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<TraceConfigurations> orderByComparator) throws NoSuchTraceConfigurationsException;
+
+
+    /**
+     * Returns the first trace configurations in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching trace configurations, or <code>null</code> if a matching
+     *         trace configurations could not be found
+     */
+    public TraceConfigurations fetchByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<TraceConfigurations> orderByComparator);
+
+
+    /**
+     * Returns the last trace configurations in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching trace configurations
+     * @throws NoSuchTraceConfigurationsException if a matching trace configurations could
+     *             not be found
+     */
+    public TraceConfigurations findByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<TraceConfigurations> orderByComparator) throws NoSuchTraceConfigurationsException;
+
+
+    /**
+     * Returns the last trace configurations in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching trace configurations, or <code>null</code> if a matching
+     *         trace configurations could not be found
+     */
+    public TraceConfigurations fetchByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<TraceConfigurations> orderByComparator);
+
+
+    /**
+     * Returns the trace configurationses before and after the current trace
+     * configurations in the ordered set where companyId = &#63;.
+     *
+     * @param recId the primary key of the current trace configurations
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next trace configurations
+     * @throws NoSuchTraceConfigurationsException if a trace configurations with the
+     *             primary key could not be found
+     */
+    public TraceConfigurations[] findByCompanyId_PrevAndNext(long recId, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<TraceConfigurations> orderByComparator) throws NoSuchTraceConfigurationsException;
+
+
+    /**
+     * Removes all the trace configurationses where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public void removeByCompanyId(long companyId);
+
+
+    /**
+     * Returns the number of trace configurationses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching trace configurationses
+     */
+    public int countByCompanyId(long companyId);
+
+
+    /**
      * Caches the trace configurations in the entity cache if it is enabled.
      *
      * @param traceConfigurations the trace configurations

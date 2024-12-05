@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -72,12 +73,13 @@ public class ConfigurationsModelImpl extends BaseModelImpl<Configurations> imple
      * instead.
      */
     public static final String TABLE_NAME = "configurations";
-    public static final Object[][] TABLE_COLUMNS = {{"configId", Types.BIGINT}, {"updatingHost", Types.VARCHAR}, {"operationIds", Types.VARCHAR},
-            {"confPathId", Types.BIGINT}, {"configurationFile", Types.VARCHAR}, {"dateAdded", Types.TIMESTAMP}, {"configType", Types.VARCHAR},
-            {"clusterOperation", Types.INTEGER}, {"nodeTypeId", Types.BIGINT}, {"updatingUser", Types.VARCHAR}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"configId", Types.BIGINT}, {"updatingHost", Types.VARCHAR},
+            {"operationIds", Types.VARCHAR}, {"confPathId", Types.BIGINT}, {"configurationFile", Types.VARCHAR}, {"dateAdded", Types.TIMESTAMP},
+            {"configType", Types.VARCHAR}, {"clusterOperation", Types.INTEGER}, {"nodeTypeId", Types.BIGINT}, {"updatingUser", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("configId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("updatingHost", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("operationIds", Types.VARCHAR);
@@ -89,7 +91,7 @@ public class ConfigurationsModelImpl extends BaseModelImpl<Configurations> imple
         TABLE_COLUMNS_MAP.put("nodeTypeId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("updatingUser", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table configurations (configId LONG not null primary key,updatingHost VARCHAR(75) null,operationIds VARCHAR(75) null,confPathId LONG,configurationFile VARCHAR(75) null,dateAdded DATE null,configType VARCHAR(75) null,clusterOperation INTEGER,nodeTypeId LONG,updatingUser VARCHAR(75) null)";
+    public static final String TABLE_SQL_CREATE = "create table configurations (companyId LONG,configId LONG not null primary key,updatingHost VARCHAR(75) null,operationIds VARCHAR(75) null,confPathId LONG,configurationFile VARCHAR(75) null,dateAdded DATE null,configType VARCHAR(75) null,clusterOperation INTEGER,nodeTypeId LONG,updatingUser VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table configurations";
     public static final String ORDER_BY_JPQL = " ORDER BY configurations.configId ASC";
     public static final String ORDER_BY_SQL = " ORDER BY configurations.configId ASC";
@@ -100,7 +102,12 @@ public class ConfigurationsModelImpl extends BaseModelImpl<Configurations> imple
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long CONFIGID_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long CONFIGID_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -136,6 +143,7 @@ public class ConfigurationsModelImpl extends BaseModelImpl<Configurations> imple
             return null;
         }
         Configurations model = new ConfigurationsImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setConfigId(soapModel.getConfigId());
         model.setUpdatingHost(soapModel.getUpdatingHost());
         model.setOperationIds(soapModel.getOperationIds());
@@ -292,6 +300,8 @@ public class ConfigurationsModelImpl extends BaseModelImpl<Configurations> imple
     {
         Map<String, Function<Configurations, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<Configurations, Object>>();
         Map<String, BiConsumer<Configurations, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<Configurations, ?>>();
+        attributeGetterFunctions.put("companyId", Configurations::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<Configurations, Long>) Configurations::setCompanyId);
         attributeGetterFunctions.put("configId", Configurations::getConfigId);
         attributeSetterBiConsumers.put("configId", (BiConsumer<Configurations, Long>) Configurations::setConfigId);
         attributeGetterFunctions.put("updatingHost", Configurations::getUpdatingHost);
@@ -314,6 +324,36 @@ public class ConfigurationsModelImpl extends BaseModelImpl<Configurations> imple
         attributeSetterBiConsumers.put("updatingUser", (BiConsumer<Configurations, String>) Configurations::setUpdatingUser);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -566,7 +606,7 @@ public class ConfigurationsModelImpl extends BaseModelImpl<Configurations> imple
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, Configurations.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), Configurations.class.getName(), getPrimaryKey());
     }
 
 
@@ -594,6 +634,7 @@ public class ConfigurationsModelImpl extends BaseModelImpl<Configurations> imple
     public Object clone()
     {
         ConfigurationsImpl configurationsImpl = new ConfigurationsImpl();
+        configurationsImpl.setCompanyId(getCompanyId());
         configurationsImpl.setConfigId(getConfigId());
         configurationsImpl.setUpdatingHost(getUpdatingHost());
         configurationsImpl.setOperationIds(getOperationIds());
@@ -693,6 +734,7 @@ public class ConfigurationsModelImpl extends BaseModelImpl<Configurations> imple
     public CacheModel<Configurations> toCacheModel()
     {
         ConfigurationsCacheModel configurationsCacheModel = new ConfigurationsCacheModel();
+        configurationsCacheModel.companyId = getCompanyId();
         configurationsCacheModel.configId = getConfigId();
         configurationsCacheModel.updatingHost = getUpdatingHost();
         String updatingHost = configurationsCacheModel.updatingHost;
@@ -792,6 +834,7 @@ public class ConfigurationsModelImpl extends BaseModelImpl<Configurations> imple
         private static final Function<InvocationHandler, Configurations> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _configId;
     private String _updatingHost;
     private String _operationIds;
@@ -832,6 +875,7 @@ public class ConfigurationsModelImpl extends BaseModelImpl<Configurations> imple
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("configId", _configId);
         _columnOriginalValues.put("updatingHost", _updatingHost);
         _columnOriginalValues.put("operationIds", _operationIds);
@@ -856,16 +900,17 @@ public class ConfigurationsModelImpl extends BaseModelImpl<Configurations> imple
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("configId", 1L);
-        columnBitmasks.put("updatingHost", 2L);
-        columnBitmasks.put("operationIds", 4L);
-        columnBitmasks.put("confPathId", 8L);
-        columnBitmasks.put("configurationFile", 16L);
-        columnBitmasks.put("dateAdded", 32L);
-        columnBitmasks.put("configType", 64L);
-        columnBitmasks.put("clusterOperation", 128L);
-        columnBitmasks.put("nodeTypeId", 256L);
-        columnBitmasks.put("updatingUser", 512L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("configId", 2L);
+        columnBitmasks.put("updatingHost", 4L);
+        columnBitmasks.put("operationIds", 8L);
+        columnBitmasks.put("confPathId", 16L);
+        columnBitmasks.put("configurationFile", 32L);
+        columnBitmasks.put("dateAdded", 64L);
+        columnBitmasks.put("configType", 128L);
+        columnBitmasks.put("clusterOperation", 256L);
+        columnBitmasks.put("nodeTypeId", 512L);
+        columnBitmasks.put("updatingUser", 1024L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

@@ -138,6 +138,206 @@ public class ConfigurationNodesUtil
 
 
     /**
+     * Returns all the configuration nodeses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching configuration nodeses
+     */
+    public static List<ConfigurationNodes> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the configuration nodeses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ConfigurationNodesModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of configuration nodeses
+     * @param end the upper bound of the range of configuration nodeses (not inclusive)
+     * @return the range of matching configuration nodeses
+     */
+    public static List<ConfigurationNodes> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the configuration nodeses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ConfigurationNodesModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of configuration nodeses
+     * @param end the upper bound of the range of configuration nodeses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching configuration nodeses
+     */
+    public static List<ConfigurationNodes> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<ConfigurationNodes> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the configuration nodeses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ConfigurationNodesModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of configuration nodeses
+     * @param end the upper bound of the range of configuration nodeses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching configuration nodeses
+     */
+    public static List<ConfigurationNodes> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<ConfigurationNodes> orderByComparator, boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first configuration nodes in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching configuration nodes
+     * @throws NoSuchConfigurationNodesException if a matching configuration nodes could
+     *             not be found
+     */
+    public static ConfigurationNodes findByCompanyId_First(long companyId, OrderByComparator<ConfigurationNodes> orderByComparator)
+            throws com.alepo.se.config.management.exception.NoSuchConfigurationNodesException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first configuration nodes in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching configuration nodes, or <code>null</code> if a matching
+     *         configuration nodes could not be found
+     */
+    public static ConfigurationNodes fetchByCompanyId_First(long companyId, OrderByComparator<ConfigurationNodes> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last configuration nodes in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching configuration nodes
+     * @throws NoSuchConfigurationNodesException if a matching configuration nodes could
+     *             not be found
+     */
+    public static ConfigurationNodes findByCompanyId_Last(long companyId, OrderByComparator<ConfigurationNodes> orderByComparator)
+            throws com.alepo.se.config.management.exception.NoSuchConfigurationNodesException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last configuration nodes in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching configuration nodes, or <code>null</code> if a matching
+     *         configuration nodes could not be found
+     */
+    public static ConfigurationNodes fetchByCompanyId_Last(long companyId, OrderByComparator<ConfigurationNodes> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the configuration nodeses before and after the current configuration nodes
+     * in the ordered set where companyId = &#63;.
+     *
+     * @param recId the primary key of the current configuration nodes
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next configuration nodes
+     * @throws NoSuchConfigurationNodesException if a configuration nodes with the primary
+     *             key could not be found
+     */
+    public static ConfigurationNodes[] findByCompanyId_PrevAndNext(long recId, long companyId,
+            OrderByComparator<ConfigurationNodes> orderByComparator) throws com.alepo.se.config.management.exception.NoSuchConfigurationNodesException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(recId, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the configuration nodeses where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of configuration nodeses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching configuration nodeses
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
+    }
+
+
+    /**
      * Caches the configuration nodes in the entity cache if it is enabled.
      *
      * @param configurationNodes the configuration nodes

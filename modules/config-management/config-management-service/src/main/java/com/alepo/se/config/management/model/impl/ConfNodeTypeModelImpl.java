@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -70,18 +71,19 @@ public class ConfNodeTypeModelImpl extends BaseModelImpl<ConfNodeType> implement
      * type model instance should use the <code>ConfNodeType</code> interface instead.
      */
     public static final String TABLE_NAME = "confnodetypes";
-    public static final Object[][] TABLE_COLUMNS = {{"recid", Types.BIGINT}, {"typeName", Types.VARCHAR}, {"description", Types.VARCHAR},
-            {"params", Types.VARCHAR}, {"installationPath", Types.VARCHAR}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"recid", Types.BIGINT}, {"typeName", Types.VARCHAR},
+            {"description", Types.VARCHAR}, {"params", Types.VARCHAR}, {"installationPath", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("recid", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("typeName", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("description", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("params", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("installationPath", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table confnodetypes (recid LONG not null primary key,typeName VARCHAR(75) null,description VARCHAR(75) null,params VARCHAR(75) null,installationPath VARCHAR(75) null)";
+    public static final String TABLE_SQL_CREATE = "create table confnodetypes (companyId LONG,recid LONG not null primary key,typeName VARCHAR(75) null,description VARCHAR(75) null,params VARCHAR(75) null,installationPath VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table confnodetypes";
     public static final String ORDER_BY_JPQL = " ORDER BY confNodeType.recId ASC";
     public static final String ORDER_BY_SQL = " ORDER BY confnodetypes.recid ASC";
@@ -92,7 +94,12 @@ public class ConfNodeTypeModelImpl extends BaseModelImpl<ConfNodeType> implement
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long RECID_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long RECID_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -128,6 +135,7 @@ public class ConfNodeTypeModelImpl extends BaseModelImpl<ConfNodeType> implement
             return null;
         }
         ConfNodeType model = new ConfNodeTypeImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setRecId(soapModel.getRecId());
         model.setTypeName(soapModel.getTypeName());
         model.setDescription(soapModel.getDescription());
@@ -279,6 +287,8 @@ public class ConfNodeTypeModelImpl extends BaseModelImpl<ConfNodeType> implement
     {
         Map<String, Function<ConfNodeType, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<ConfNodeType, Object>>();
         Map<String, BiConsumer<ConfNodeType, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<ConfNodeType, ?>>();
+        attributeGetterFunctions.put("companyId", ConfNodeType::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<ConfNodeType, Long>) ConfNodeType::setCompanyId);
         attributeGetterFunctions.put("recId", ConfNodeType::getRecId);
         attributeSetterBiConsumers.put("recId", (BiConsumer<ConfNodeType, Long>) ConfNodeType::setRecId);
         attributeGetterFunctions.put("typeName", ConfNodeType::getTypeName);
@@ -291,6 +301,36 @@ public class ConfNodeTypeModelImpl extends BaseModelImpl<ConfNodeType> implement
         attributeSetterBiConsumers.put("installationPath", (BiConsumer<ConfNodeType, String>) ConfNodeType::setInstallationPath);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -441,7 +481,7 @@ public class ConfNodeTypeModelImpl extends BaseModelImpl<ConfNodeType> implement
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, ConfNodeType.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), ConfNodeType.class.getName(), getPrimaryKey());
     }
 
 
@@ -469,6 +509,7 @@ public class ConfNodeTypeModelImpl extends BaseModelImpl<ConfNodeType> implement
     public Object clone()
     {
         ConfNodeTypeImpl confNodeTypeImpl = new ConfNodeTypeImpl();
+        confNodeTypeImpl.setCompanyId(getCompanyId());
         confNodeTypeImpl.setRecId(getRecId());
         confNodeTypeImpl.setTypeName(getTypeName());
         confNodeTypeImpl.setDescription(getDescription());
@@ -563,6 +604,7 @@ public class ConfNodeTypeModelImpl extends BaseModelImpl<ConfNodeType> implement
     public CacheModel<ConfNodeType> toCacheModel()
     {
         ConfNodeTypeCacheModel confNodeTypeCacheModel = new ConfNodeTypeCacheModel();
+        confNodeTypeCacheModel.companyId = getCompanyId();
         confNodeTypeCacheModel.recId = getRecId();
         confNodeTypeCacheModel.typeName = getTypeName();
         String typeName = confNodeTypeCacheModel.typeName;
@@ -644,6 +686,7 @@ public class ConfNodeTypeModelImpl extends BaseModelImpl<ConfNodeType> implement
         private static final Function<InvocationHandler, ConfNodeType> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _recId;
     private String _typeName;
     private String _description;
@@ -680,6 +723,7 @@ public class ConfNodeTypeModelImpl extends BaseModelImpl<ConfNodeType> implement
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("recid", _recId);
         _columnOriginalValues.put("typeName", _typeName);
         _columnOriginalValues.put("description", _description);
@@ -706,11 +750,12 @@ public class ConfNodeTypeModelImpl extends BaseModelImpl<ConfNodeType> implement
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("recid", 1L);
-        columnBitmasks.put("typeName", 2L);
-        columnBitmasks.put("description", 4L);
-        columnBitmasks.put("params", 8L);
-        columnBitmasks.put("installationPath", 16L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("recid", 2L);
+        columnBitmasks.put("typeName", 4L);
+        columnBitmasks.put("description", 8L);
+        columnBitmasks.put("params", 16L);
+        columnBitmasks.put("installationPath", 32L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

@@ -40,6 +40,7 @@ public class LogPathWrapper extends BaseModelWrapper<LogPath> implements LogPath
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("recId", getRecId());
         attributes.put("nodeType", getNodeType());
         attributes.put("pathName", getPathName());
@@ -51,6 +52,11 @@ public class LogPathWrapper extends BaseModelWrapper<LogPath> implements LogPath
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long recId = (Long) attributes.get("recId");
         if (recId != null)
         {
@@ -71,6 +77,18 @@ public class LogPathWrapper extends BaseModelWrapper<LogPath> implements LogPath
         {
             setPath(path);
         }
+    }
+
+
+    /**
+     * Returns the company ID of this log path.
+     *
+     * @return the company ID of this log path
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -138,6 +156,18 @@ public class LogPathWrapper extends BaseModelWrapper<LogPath> implements LogPath
     public void persist()
     {
         model.persist();
+    }
+
+
+    /**
+     * Sets the company ID of this log path.
+     *
+     * @param companyId the company ID of this log path
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

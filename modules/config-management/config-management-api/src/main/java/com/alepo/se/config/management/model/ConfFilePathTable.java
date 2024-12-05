@@ -28,6 +28,7 @@ public class ConfFilePathTable extends BaseTable<ConfFilePathTable>
 {
 
     public static final ConfFilePathTable INSTANCE = new ConfFilePathTable();
+    public final Column<ConfFilePathTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<ConfFilePathTable, Long> recId = createColumn("recid", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<ConfFilePathTable, Long> nodeType = createColumn("nodeType", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<ConfFilePathTable, String> pathName = createColumn("pathName", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);

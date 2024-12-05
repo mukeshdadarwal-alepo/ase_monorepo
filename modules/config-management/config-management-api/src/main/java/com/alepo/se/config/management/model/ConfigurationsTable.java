@@ -30,6 +30,7 @@ public class ConfigurationsTable extends BaseTable<ConfigurationsTable>
 {
 
     public static final ConfigurationsTable INSTANCE = new ConfigurationsTable();
+    public final Column<ConfigurationsTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<ConfigurationsTable, Long> configId = createColumn("configId", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<ConfigurationsTable, String> updatingHost = createColumn("updatingHost", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
     public final Column<ConfigurationsTable, String> operationIds = createColumn("operationIds", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);

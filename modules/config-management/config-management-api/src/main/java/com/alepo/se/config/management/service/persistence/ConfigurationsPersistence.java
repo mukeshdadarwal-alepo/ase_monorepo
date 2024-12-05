@@ -42,6 +42,173 @@ public interface ConfigurationsPersistence extends BasePersistence<Configuration
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
     /**
+     * Returns all the configurationses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching configurationses
+     */
+    public java.util.List<Configurations> findByCompanyId(long companyId);
+
+
+    /**
+     * Returns a range of all the configurationses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ConfigurationsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of configurationses
+     * @param end the upper bound of the range of configurationses (not inclusive)
+     * @return the range of matching configurationses
+     */
+    public java.util.List<Configurations> findByCompanyId(long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the configurationses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ConfigurationsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of configurationses
+     * @param end the upper bound of the range of configurationses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching configurationses
+     */
+    public java.util.List<Configurations> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<Configurations> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the configurationses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ConfigurationsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of configurationses
+     * @param end the upper bound of the range of configurationses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching configurationses
+     */
+    public java.util.List<Configurations> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<Configurations> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first configurations in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching configurations
+     * @throws NoSuchConfigurationsException if a matching configurations could not be
+     *             found
+     */
+    public Configurations findByCompanyId_First(long companyId, com.liferay.portal.kernel.util.OrderByComparator<Configurations> orderByComparator)
+            throws NoSuchConfigurationsException;
+
+
+    /**
+     * Returns the first configurations in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching configurations, or <code>null</code> if a matching
+     *         configurations could not be found
+     */
+    public Configurations fetchByCompanyId_First(long companyId, com.liferay.portal.kernel.util.OrderByComparator<Configurations> orderByComparator);
+
+
+    /**
+     * Returns the last configurations in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching configurations
+     * @throws NoSuchConfigurationsException if a matching configurations could not be
+     *             found
+     */
+    public Configurations findByCompanyId_Last(long companyId, com.liferay.portal.kernel.util.OrderByComparator<Configurations> orderByComparator)
+            throws NoSuchConfigurationsException;
+
+
+    /**
+     * Returns the last configurations in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching configurations, or <code>null</code> if a matching
+     *         configurations could not be found
+     */
+    public Configurations fetchByCompanyId_Last(long companyId, com.liferay.portal.kernel.util.OrderByComparator<Configurations> orderByComparator);
+
+
+    /**
+     * Returns the configurationses before and after the current configurations in the
+     * ordered set where companyId = &#63;.
+     *
+     * @param configId the primary key of the current configurations
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next configurations
+     * @throws NoSuchConfigurationsException if a configurations with the primary key
+     *             could not be found
+     */
+    public Configurations[] findByCompanyId_PrevAndNext(long configId, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<Configurations> orderByComparator) throws NoSuchConfigurationsException;
+
+
+    /**
+     * Removes all the configurationses where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public void removeByCompanyId(long companyId);
+
+
+    /**
+     * Returns the number of configurationses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching configurationses
+     */
+    public int countByCompanyId(long companyId);
+
+
+    /**
      * Caches the configurations in the entity cache if it is enabled.
      *
      * @param configurations the configurations

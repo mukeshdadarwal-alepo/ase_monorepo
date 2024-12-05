@@ -40,6 +40,7 @@ public class ConfNodeTypeWrapper extends BaseModelWrapper<ConfNodeType> implemen
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("recId", getRecId());
         attributes.put("typeName", getTypeName());
         attributes.put("description", getDescription());
@@ -52,6 +53,11 @@ public class ConfNodeTypeWrapper extends BaseModelWrapper<ConfNodeType> implemen
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long recId = (Long) attributes.get("recId");
         if (recId != null)
         {
@@ -77,6 +83,18 @@ public class ConfNodeTypeWrapper extends BaseModelWrapper<ConfNodeType> implemen
         {
             setInstallationPath(installationPath);
         }
+    }
+
+
+    /**
+     * Returns the company ID of this conf node type.
+     *
+     * @return the company ID of this conf node type
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -156,6 +174,18 @@ public class ConfNodeTypeWrapper extends BaseModelWrapper<ConfNodeType> implemen
     public void persist()
     {
         model.persist();
+    }
+
+
+    /**
+     * Sets the company ID of this conf node type.
+     *
+     * @param companyId the company ID of this conf node type
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

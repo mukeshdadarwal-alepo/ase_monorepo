@@ -62,8 +62,10 @@ public class ConfNodeTypeCacheModel implements CacheModel<ConfNodeType>, Externa
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(11);
-        sb.append("{recId=");
+        StringBundler sb = new StringBundler(13);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", recId=");
         sb.append(recId);
         sb.append(", typeName=");
         sb.append(typeName);
@@ -82,6 +84,7 @@ public class ConfNodeTypeCacheModel implements CacheModel<ConfNodeType>, Externa
     public ConfNodeType toEntityModel()
     {
         ConfNodeTypeImpl confNodeTypeImpl = new ConfNodeTypeImpl();
+        confNodeTypeImpl.setCompanyId(companyId);
         confNodeTypeImpl.setRecId(recId);
         if (typeName == null)
         {
@@ -123,6 +126,7 @@ public class ConfNodeTypeCacheModel implements CacheModel<ConfNodeType>, Externa
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         recId = objectInput.readLong();
         typeName = objectInput.readUTF();
         description = objectInput.readUTF();
@@ -134,6 +138,7 @@ public class ConfNodeTypeCacheModel implements CacheModel<ConfNodeType>, Externa
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(recId);
         if (typeName == null)
         {
@@ -169,6 +174,7 @@ public class ConfNodeTypeCacheModel implements CacheModel<ConfNodeType>, Externa
         }
     }
 
+    public long companyId;
     public long recId;
     public String typeName;
     public String description;

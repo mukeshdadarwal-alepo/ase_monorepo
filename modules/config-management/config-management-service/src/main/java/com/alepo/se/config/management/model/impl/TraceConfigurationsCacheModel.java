@@ -62,8 +62,10 @@ public class TraceConfigurationsCacheModel implements CacheModel<TraceConfigurat
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(17);
-        sb.append("{recId=");
+        StringBundler sb = new StringBundler(19);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", recId=");
         sb.append(recId);
         sb.append(", attributeName=");
         sb.append(attributeName);
@@ -88,6 +90,7 @@ public class TraceConfigurationsCacheModel implements CacheModel<TraceConfigurat
     public TraceConfigurations toEntityModel()
     {
         TraceConfigurationsImpl traceConfigurationsImpl = new TraceConfigurationsImpl();
+        traceConfigurationsImpl.setCompanyId(companyId);
         traceConfigurationsImpl.setRecId(recId);
         if (attributeName == null)
         {
@@ -132,6 +135,7 @@ public class TraceConfigurationsCacheModel implements CacheModel<TraceConfigurat
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         recId = objectInput.readLong();
         attributeName = objectInput.readUTF();
         attributeValue = objectInput.readUTF();
@@ -146,6 +150,7 @@ public class TraceConfigurationsCacheModel implements CacheModel<TraceConfigurat
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(recId);
         if (attributeName == null)
         {
@@ -184,6 +189,7 @@ public class TraceConfigurationsCacheModel implements CacheModel<TraceConfigurat
         objectOutput.writeBoolean(TraceFlag);
     }
 
+    public long companyId;
     public long recId;
     public String attributeName;
     public String attributeValue;

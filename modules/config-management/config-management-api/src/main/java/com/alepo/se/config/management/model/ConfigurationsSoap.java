@@ -33,6 +33,7 @@ public class ConfigurationsSoap implements Serializable
     public static ConfigurationsSoap toSoapModel(Configurations model)
     {
         ConfigurationsSoap soapModel = new ConfigurationsSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setConfigId(model.getConfigId());
         soapModel.setUpdatingHost(model.getUpdatingHost());
         soapModel.setOperationIds(model.getOperationIds());
@@ -102,6 +103,18 @@ public class ConfigurationsSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setConfigId(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -224,6 +237,7 @@ public class ConfigurationsSoap implements Serializable
         _updatingUser = updatingUser;
     }
 
+    private long _companyId;
     private long _configId;
     private String _updatingHost;
     private String _operationIds;

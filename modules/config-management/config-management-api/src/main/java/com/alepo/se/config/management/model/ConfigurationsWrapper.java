@@ -41,6 +41,7 @@ public class ConfigurationsWrapper extends BaseModelWrapper<Configurations> impl
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("configId", getConfigId());
         attributes.put("updatingHost", getUpdatingHost());
         attributes.put("operationIds", getOperationIds());
@@ -58,6 +59,11 @@ public class ConfigurationsWrapper extends BaseModelWrapper<Configurations> impl
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long configId = (Long) attributes.get("configId");
         if (configId != null)
         {
@@ -120,6 +126,18 @@ public class ConfigurationsWrapper extends BaseModelWrapper<Configurations> impl
     public int getClusterOperation()
     {
         return model.getClusterOperation();
+    }
+
+
+    /**
+     * Returns the company ID of this configurations.
+     *
+     * @return the company ID of this configurations
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -259,6 +277,18 @@ public class ConfigurationsWrapper extends BaseModelWrapper<Configurations> impl
     public void setClusterOperation(int clusterOperation)
     {
         model.setClusterOperation(clusterOperation);
+    }
+
+
+    /**
+     * Sets the company ID of this configurations.
+     *
+     * @param companyId the company ID of this configurations
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 
