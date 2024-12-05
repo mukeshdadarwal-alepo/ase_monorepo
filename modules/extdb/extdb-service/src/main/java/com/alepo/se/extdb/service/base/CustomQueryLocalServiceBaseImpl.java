@@ -11,7 +11,6 @@
  */
 package com.alepo.se.extdb.service.base;
 
-import com.alepo.se.extdb.exception.*;
 import com.alepo.se.extdb.model.CustomQuery;
 import com.alepo.se.extdb.service.CustomQueryLocalService;
 import com.alepo.se.extdb.service.CustomQueryLocalServiceUtil;
