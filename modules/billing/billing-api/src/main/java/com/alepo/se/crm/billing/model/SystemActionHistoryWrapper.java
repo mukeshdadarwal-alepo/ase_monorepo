@@ -44,6 +44,7 @@ public class SystemActionHistoryWrapper extends BaseModelWrapper<SystemActionHis
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("actionType", getActionType());
         attributes.put("actionDate", getActionDate());
         attributes.put("startTime", getStartTime());
@@ -57,6 +58,11 @@ public class SystemActionHistoryWrapper extends BaseModelWrapper<SystemActionHis
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Integer actionType = (Integer) attributes.get("actionType");
         if (actionType != null)
         {
@@ -111,6 +117,18 @@ public class SystemActionHistoryWrapper extends BaseModelWrapper<SystemActionHis
     public int getActionType()
     {
         return model.getActionType();
+    }
+
+
+    /**
+     * Returns the company ID of this system action history.
+     *
+     * @return the company ID of this system action history
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -202,6 +220,18 @@ public class SystemActionHistoryWrapper extends BaseModelWrapper<SystemActionHis
     public void setActionType(int actionType)
     {
         model.setActionType(actionType);
+    }
+
+
+    /**
+     * Sets the company ID of this system action history.
+     *
+     * @param companyId the company ID of this system action history
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

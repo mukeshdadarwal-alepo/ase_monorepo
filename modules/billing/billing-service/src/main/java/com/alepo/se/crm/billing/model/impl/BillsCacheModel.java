@@ -64,8 +64,10 @@ public class BillsCacheModel implements CacheModel<Bills>, Externalizable
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(85);
-        sb.append("{billIndex=");
+        StringBundler sb = new StringBundler(87);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", billIndex=");
         sb.append(billIndex);
         sb.append(", billType=");
         sb.append(billType);
@@ -158,6 +160,7 @@ public class BillsCacheModel implements CacheModel<Bills>, Externalizable
     public Bills toEntityModel()
     {
         BillsImpl billsImpl = new BillsImpl();
+        billsImpl.setCompanyId(companyId);
         billsImpl.setBillIndex(billIndex);
         billsImpl.setBillType(billType);
         billsImpl.setUserIndex(userIndex);
@@ -320,6 +323,7 @@ public class BillsCacheModel implements CacheModel<Bills>, Externalizable
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         billIndex = objectInput.readLong();
         billType = objectInput.readInt();
         userIndex = objectInput.readLong();
@@ -368,6 +372,7 @@ public class BillsCacheModel implements CacheModel<Bills>, Externalizable
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(billIndex);
         objectOutput.writeInt(billType);
         objectOutput.writeLong(userIndex);
@@ -468,6 +473,7 @@ public class BillsCacheModel implements CacheModel<Bills>, Externalizable
         objectOutput.writeInt(billTestTargetIndex);
     }
 
+    public long companyId;
     public long billIndex;
     public int billType;
     public long userIndex;

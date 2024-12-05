@@ -28,6 +28,7 @@ public class BillsSectionsTable extends BaseTable<BillsSectionsTable>
 {
 
     public static final BillsSectionsTable INSTANCE = new BillsSectionsTable();
+    public final Column<BillsSectionsTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<BillsSectionsTable, Long> billSectionIndex = createColumn("BillSectionIndex", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<BillsSectionsTable, Integer> billIndex = createColumn("BillIndex", Integer.class, Types.INTEGER, Column.FLAG_PRIMARY);
     public final Column<BillsSectionsTable, Integer> type = createColumn("Type", Integer.class, Types.INTEGER, Column.FLAG_DEFAULT);

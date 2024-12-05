@@ -2,6 +2,7 @@
 
 <model-hints>
 	<model name="com.alepo.se.crm.billing.model.BillingStatistics">
+		<field name="companyId" type="long" />
 		<field name="billingStatisticsIndex" type="long" />
 		<field name="actionDate" type="Date" />
 		<field name="startTime" type="Date" />
@@ -15,6 +16,7 @@
 		<field name="duration" type="long" />
 	</model>
 	<model name="com.alepo.se.crm.billing.model.Bills">
+		<field name="companyId" type="long" />
 		<field name="billIndex" type="long" />
 		<field name="billType" type="int" />
 		<field name="userIndex" type="long" />
@@ -50,8 +52,16 @@
 		<field name="customField4" type="String" />
 		<field name="customField5" type="String" />
 		<field name="lastUpdateDate" type="Date" />
+		<field name="externalRefNo" type="String" />
+		<field name="usagePeriodStartDate" type="Date" />
+		<field name="usagePeriodEndDate" type="Date" />
+		<field name="srcAcctIndex" type="int" />
+		<field name="descAcctIndex" type="int" />
+		<field name="billingFunctionalCode" type="int" />
+		<field name="billTestTargetIndex" type="int" />
 	</model>
 	<model name="com.alepo.se.crm.billing.model.BillsSections">
+		<field name="companyId" type="long" />
 		<field name="billSectionIndex" type="long" />
 		<field name="billIndex" type="int" />
 		<field name="type" type="int" />
@@ -68,8 +78,12 @@
 		<field name="customField4" type="String" />
 		<field name="customField5" type="String" />
 		<field name="serviceTransactionIndex" type="Long" />
+		<field name="serviceOptionIndex" type="int" />
+		<field name="productIndex" type="int" />
+		<field name="serviceIdentifier" type="String" />
 	</model>
 	<model name="com.alepo.se.crm.billing.model.CashRegister">
+		<field name="companyId" type="long" />
 		<field name="cashRegisterIndex" type="long" />
 		<field name="cashRegisterId" type="String" />
 		<field name="description" type="String" />
@@ -82,6 +96,7 @@
 		<field name="status" type="int" />
 	</model>
 	<model name="com.alepo.se.crm.billing.model.CashRegisterAudit">
+		<field name="companyId" type="long" />
 		<field name="auditIndex" type="long" />
 		<field name="cashRegisterId" type="String" />
 		<field name="remarks" type="String" />
@@ -95,6 +110,7 @@
 		<field name="isVerified" type="boolean" />
 	</model>
 	<model name="com.alepo.se.crm.billing.model.CashRegisterLedger">
+		<field name="companyId" type="long" />
 		<field name="ledgerIndex" type="long" />
 		<field name="cashRegisterIndex" type="long" />
 		<field name="cashTendered" type="double" />
@@ -113,13 +129,19 @@
 		<field name="number" type="String" />
 	</model>
 	<model name="com.alepo.se.crm.billing.model.CurrencyExchangeRates">
+		<field name="companyId" type="long" />
 		<field name="currencyRatesIndex" type="long" />
 		<field name="fromCurrencyName" type="String" />
 		<field name="toCurrencyName" type="String" />
 		<field name="exchangeRate" type="Double" />
 		<field name="importDate" type="Date" />
 	</model>
+	<model name="com.alepo.se.crm.billing.model.CustomQuery">
+		<field name="companyId" type="long" />
+		<field name="queryId" type="long" />
+	</model>
 	<model name="com.alepo.se.crm.billing.model.InstalmentCharge">
+		<field name="companyId" type="long" />
 		<field name="instalmentChargeIndex" type="long" />
 		<field name="serviceOptionIndex" type="Long" />
 		<field name="serviceIndex" type="Long" />
@@ -130,8 +152,11 @@
 		<field name="billDate" type="Date" />
 		<field name="productIndex" type="Long" />
 		<field name="chargeType" type="int" />
+		<field name="instalmentNumber" type="int" />
+		<field name="billIndex" type="long" />
 	</model>
 	<model name="com.alepo.se.crm.billing.model.ManualBilling">
+		<field name="companyId" type="long" />
 		<field name="manualBillingIndex" type="long" />
 		<field name="createDate" type="Date" />
 		<field name="type" type="int" />
@@ -146,6 +171,7 @@
 		<field name="info2" type="String" />
 	</model>
 	<model name="com.alepo.se.crm.billing.model.PaymentAllocation">
+		<field name="companyId" type="long" />
 		<field name="paymentAllocationIndex" type="long" />
 		<field name="userIndex" type="long" />
 		<field name="paymentIndex" type="long" />
@@ -173,6 +199,7 @@
 		<field name="customDate5" type="Date" />
 	</model>
 	<model name="com.alepo.se.crm.billing.model.Payments">
+		<field name="companyId" type="long" />
 		<field name="paymentNumber" type="long" />
 		<field name="paymentMethod" type="int" />
 		<field name="createDate" type="Date" />
@@ -200,8 +227,10 @@
 		<field name="customDate2" type="Date" />
 		<field name="transactionFee" type="double" />
 		<field name="unAllocatedAmount" type="double" />
+		<field name="reversalPaymentNumber" type="long" />
 	</model>
 	<model name="com.alepo.se.crm.billing.model.ProvisioningTransaction">
+		<field name="companyId" type="long" />
 		<field name="provisioningTransactionIndex" type="long" />
 		<field name="createDate" type="Date" />
 		<field name="billIndex" type="long" />
@@ -213,13 +242,16 @@
 		<field name="serviceIndex" type="String" />
 	</model>
 	<model name="com.alepo.se.crm.billing.model.SystemActionHistory">
+		<field name="companyId" type="long" />
 		<field name="actionType" type="int" />
 		<field name="actionDate" type="Date" />
 		<field name="startTime" type="Date" />
 		<field name="endTime" type="Date" />
 		<field name="status" type="String" />
+		<field name="maxBillingErrorAllowed" type="int" />
 	</model>
 	<model name="com.alepo.se.crm.billing.model.UserAccumulateDays">
+		<field name="companyId" type="long" />
 		<field name="accumulateDaysIndex" type="long" />
 		<field name="userIndex" type="long" />
 		<field name="adjustedOnDate" type="Date" />

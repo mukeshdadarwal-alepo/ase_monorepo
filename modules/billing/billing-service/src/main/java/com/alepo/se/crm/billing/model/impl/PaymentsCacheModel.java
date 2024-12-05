@@ -64,8 +64,10 @@ public class PaymentsCacheModel implements CacheModel<Payments>, Externalizable
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(57);
-        sb.append("{paymentNumber=");
+        StringBundler sb = new StringBundler(59);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", paymentNumber=");
         sb.append(paymentNumber);
         sb.append(", paymentMethod=");
         sb.append(paymentMethod);
@@ -130,6 +132,7 @@ public class PaymentsCacheModel implements CacheModel<Payments>, Externalizable
     public Payments toEntityModel()
     {
         PaymentsImpl paymentsImpl = new PaymentsImpl();
+        paymentsImpl.setCompanyId(companyId);
         paymentsImpl.setPaymentNumber(paymentNumber);
         paymentsImpl.setPaymentMethod(paymentMethod);
         if (createDate == Long.MIN_VALUE)
@@ -292,6 +295,7 @@ public class PaymentsCacheModel implements CacheModel<Payments>, Externalizable
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         paymentNumber = objectInput.readLong();
         paymentMethod = objectInput.readInt();
         createDate = objectInput.readLong();
@@ -326,6 +330,7 @@ public class PaymentsCacheModel implements CacheModel<Payments>, Externalizable
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(paymentNumber);
         objectOutput.writeInt(paymentMethod);
         objectOutput.writeLong(createDate);
@@ -461,6 +466,7 @@ public class PaymentsCacheModel implements CacheModel<Payments>, Externalizable
         objectOutput.writeLong(reversalPaymentNumber);
     }
 
+    public long companyId;
     public long paymentNumber;
     public int paymentMethod;
     public long createDate;

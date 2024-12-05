@@ -21,6 +21,7 @@ import com.liferay.portal.kernel.json.JSON;
 import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -69,11 +70,12 @@ public class SystemActionHistoryModelImpl extends BaseModelImpl<SystemActionHist
      * interface instead.
      */
     public static final String TABLE_NAME = "systemactionhistory";
-    public static final Object[][] TABLE_COLUMNS = {{"ActionType", Types.INTEGER}, {"ActionDate", Types.TIMESTAMP}, {"StartTime", Types.TIMESTAMP},
-            {"EndTime", Types.TIMESTAMP}, {"Status", Types.VARCHAR}, {"MaxBillingErrorAllowed", Types.INTEGER}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"ActionType", Types.INTEGER}, {"ActionDate", Types.TIMESTAMP},
+            {"StartTime", Types.TIMESTAMP}, {"EndTime", Types.TIMESTAMP}, {"Status", Types.VARCHAR}, {"MaxBillingErrorAllowed", Types.INTEGER}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("ActionType", Types.INTEGER);
         TABLE_COLUMNS_MAP.put("ActionDate", Types.TIMESTAMP);
         TABLE_COLUMNS_MAP.put("StartTime", Types.TIMESTAMP);
@@ -81,7 +83,7 @@ public class SystemActionHistoryModelImpl extends BaseModelImpl<SystemActionHist
         TABLE_COLUMNS_MAP.put("Status", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("MaxBillingErrorAllowed", Types.INTEGER);
     }
-    public static final String TABLE_SQL_CREATE = "create table systemactionhistory (ActionType INTEGER not null primary key,ActionDate DATE null,StartTime DATE null,EndTime DATE null,Status VARCHAR(75) null,MaxBillingErrorAllowed INTEGER)";
+    public static final String TABLE_SQL_CREATE = "create table systemactionhistory (companyId LONG,ActionType INTEGER not null primary key,ActionDate DATE null,StartTime DATE null,EndTime DATE null,Status VARCHAR(75) null,MaxBillingErrorAllowed INTEGER)";
     public static final String TABLE_SQL_DROP = "drop table systemactionhistory";
     public static final String ORDER_BY_JPQL = " ORDER BY systemActionHistory.actionType ASC";
     public static final String ORDER_BY_SQL = " ORDER BY systemactionhistory.ActionType ASC";
@@ -92,7 +94,12 @@ public class SystemActionHistoryModelImpl extends BaseModelImpl<SystemActionHist
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long ACTIONTYPE_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long ACTIONTYPE_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -128,6 +135,7 @@ public class SystemActionHistoryModelImpl extends BaseModelImpl<SystemActionHist
             return null;
         }
         SystemActionHistory model = new SystemActionHistoryImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setActionType(soapModel.getActionType());
         model.setActionDate(soapModel.getActionDate());
         model.setStartTime(soapModel.getStartTime());
@@ -280,6 +288,8 @@ public class SystemActionHistoryModelImpl extends BaseModelImpl<SystemActionHist
     {
         Map<String, Function<SystemActionHistory, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<SystemActionHistory, Object>>();
         Map<String, BiConsumer<SystemActionHistory, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<SystemActionHistory, ?>>();
+        attributeGetterFunctions.put("companyId", SystemActionHistory::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<SystemActionHistory, Long>) SystemActionHistory::setCompanyId);
         attributeGetterFunctions.put("actionType", SystemActionHistory::getActionType);
         attributeSetterBiConsumers.put("actionType", (BiConsumer<SystemActionHistory, Integer>) SystemActionHistory::setActionType);
         attributeGetterFunctions.put("actionDate", SystemActionHistory::getActionDate);
@@ -295,6 +305,36 @@ public class SystemActionHistoryModelImpl extends BaseModelImpl<SystemActionHist
                 (BiConsumer<SystemActionHistory, Integer>) SystemActionHistory::setMaxBillingErrorAllowed);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -456,6 +496,7 @@ public class SystemActionHistoryModelImpl extends BaseModelImpl<SystemActionHist
     public Object clone()
     {
         SystemActionHistoryImpl systemActionHistoryImpl = new SystemActionHistoryImpl();
+        systemActionHistoryImpl.setCompanyId(getCompanyId());
         systemActionHistoryImpl.setActionType(getActionType());
         systemActionHistoryImpl.setActionDate(getActionDate());
         systemActionHistoryImpl.setStartTime(getStartTime());
@@ -551,6 +592,7 @@ public class SystemActionHistoryModelImpl extends BaseModelImpl<SystemActionHist
     public CacheModel<SystemActionHistory> toCacheModel()
     {
         SystemActionHistoryCacheModel systemActionHistoryCacheModel = new SystemActionHistoryCacheModel();
+        systemActionHistoryCacheModel.companyId = getCompanyId();
         systemActionHistoryCacheModel.actionType = getActionType();
         Date actionDate = getActionDate();
         if (actionDate != null)
@@ -642,6 +684,7 @@ public class SystemActionHistoryModelImpl extends BaseModelImpl<SystemActionHist
         private static final Function<InvocationHandler, SystemActionHistory> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private int _actionType;
     private Date _actionDate;
     private Date _startTime;
@@ -679,6 +722,7 @@ public class SystemActionHistoryModelImpl extends BaseModelImpl<SystemActionHist
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("ActionType", _actionType);
         _columnOriginalValues.put("ActionDate", _actionDate);
         _columnOriginalValues.put("StartTime", _startTime);
@@ -711,12 +755,13 @@ public class SystemActionHistoryModelImpl extends BaseModelImpl<SystemActionHist
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("ActionType", 1L);
-        columnBitmasks.put("ActionDate", 2L);
-        columnBitmasks.put("StartTime", 4L);
-        columnBitmasks.put("EndTime", 8L);
-        columnBitmasks.put("Status", 16L);
-        columnBitmasks.put("MaxBillingErrorAllowed", 32L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("ActionType", 2L);
+        columnBitmasks.put("ActionDate", 4L);
+        columnBitmasks.put("StartTime", 8L);
+        columnBitmasks.put("EndTime", 16L);
+        columnBitmasks.put("Status", 32L);
+        columnBitmasks.put("MaxBillingErrorAllowed", 64L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

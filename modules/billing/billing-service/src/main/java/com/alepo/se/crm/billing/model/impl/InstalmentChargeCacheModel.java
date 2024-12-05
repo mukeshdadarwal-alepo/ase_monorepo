@@ -64,8 +64,10 @@ public class InstalmentChargeCacheModel implements CacheModel<InstalmentCharge>,
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(25);
-        sb.append("{instalmentChargeIndex=");
+        StringBundler sb = new StringBundler(27);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", instalmentChargeIndex=");
         sb.append(instalmentChargeIndex);
         sb.append(", serviceOptionIndex=");
         sb.append(serviceOptionIndex);
@@ -98,6 +100,7 @@ public class InstalmentChargeCacheModel implements CacheModel<InstalmentCharge>,
     public InstalmentCharge toEntityModel()
     {
         InstalmentChargeImpl instalmentChargeImpl = new InstalmentChargeImpl();
+        instalmentChargeImpl.setCompanyId(companyId);
         instalmentChargeImpl.setInstalmentChargeIndex(instalmentChargeIndex);
         instalmentChargeImpl.setServiceOptionIndex(serviceOptionIndex);
         instalmentChargeImpl.setServiceIndex(serviceIndex);
@@ -132,6 +135,7 @@ public class InstalmentChargeCacheModel implements CacheModel<InstalmentCharge>,
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         instalmentChargeIndex = objectInput.readLong();
         serviceOptionIndex = objectInput.readLong();
         serviceIndex = objectInput.readLong();
@@ -150,6 +154,7 @@ public class InstalmentChargeCacheModel implements CacheModel<InstalmentCharge>,
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(instalmentChargeIndex);
         objectOutput.writeLong(serviceOptionIndex);
         objectOutput.writeLong(serviceIndex);
@@ -164,6 +169,7 @@ public class InstalmentChargeCacheModel implements CacheModel<InstalmentCharge>,
         objectOutput.writeLong(billIndex);
     }
 
+    public long companyId;
     public long instalmentChargeIndex;
     public long serviceOptionIndex;
     public long serviceIndex;

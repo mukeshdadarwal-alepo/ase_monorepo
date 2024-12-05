@@ -15,6 +15,7 @@ import com.alepo.se.crm.billing.service.persistence.BillsSectionsPK;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import org.osgi.annotation.versioning.ProviderType;
 
@@ -37,7 +38,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface BillsSectionsModel extends BaseModel<BillsSections>
+public interface BillsSectionsModel extends BaseModel<BillsSections>, ShardedModel
 {
 
     /*
@@ -60,6 +61,24 @@ public interface BillsSectionsModel extends BaseModel<BillsSections>
      * @param primaryKey the primary key of this bills sections
      */
     public void setPrimaryKey(BillsSectionsPK primaryKey);
+
+
+    /**
+     * Returns the company ID of this bills sections.
+     *
+     * @return the company ID of this bills sections
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this bills sections.
+     *
+     * @param companyId the company ID of this bills sections
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

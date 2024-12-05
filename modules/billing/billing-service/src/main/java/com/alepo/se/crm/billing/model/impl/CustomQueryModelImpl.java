@@ -64,13 +64,14 @@ public class CustomQueryModelImpl extends BaseModelImpl<CustomQuery> implements 
      * query model instance should use the <code>CustomQuery</code> interface instead.
      */
     public static final String TABLE_NAME = "QustomQuery";
-    public static final Object[][] TABLE_COLUMNS = {{"queryId", Types.BIGINT}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"queryId", Types.BIGINT}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("queryId", Types.BIGINT);
     }
-    public static final String TABLE_SQL_CREATE = "create table QustomQuery (queryId LONG not null primary key)";
+    public static final String TABLE_SQL_CREATE = "create table QustomQuery (companyId LONG,queryId LONG not null primary key)";
     public static final String TABLE_SQL_DROP = "drop table QustomQuery";
     public static final String ORDER_BY_JPQL = " ORDER BY customQuery.queryId ASC";
     public static final String ORDER_BY_SQL = " ORDER BY QustomQuery.queryId ASC";
@@ -221,10 +222,30 @@ public class CustomQueryModelImpl extends BaseModelImpl<CustomQuery> implements 
     {
         Map<String, Function<CustomQuery, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<CustomQuery, Object>>();
         Map<String, BiConsumer<CustomQuery, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<CustomQuery, ?>>();
+        attributeGetterFunctions.put("companyId", CustomQuery::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<CustomQuery, Long>) CustomQuery::setCompanyId);
         attributeGetterFunctions.put("queryId", CustomQuery::getQueryId);
         attributeSetterBiConsumers.put("queryId", (BiConsumer<CustomQuery, Long>) CustomQuery::setQueryId);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
     }
 
 
@@ -270,7 +291,7 @@ public class CustomQueryModelImpl extends BaseModelImpl<CustomQuery> implements 
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, CustomQuery.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), CustomQuery.class.getName(), getPrimaryKey());
     }
 
 
@@ -298,6 +319,7 @@ public class CustomQueryModelImpl extends BaseModelImpl<CustomQuery> implements 
     public Object clone()
     {
         CustomQueryImpl customQueryImpl = new CustomQueryImpl();
+        customQueryImpl.setCompanyId(getCompanyId());
         customQueryImpl.setQueryId(getQueryId());
         customQueryImpl.resetOriginalValues();
         return customQueryImpl;
@@ -388,6 +410,7 @@ public class CustomQueryModelImpl extends BaseModelImpl<CustomQuery> implements 
     public CacheModel<CustomQuery> toCacheModel()
     {
         CustomQueryCacheModel customQueryCacheModel = new CustomQueryCacheModel();
+        customQueryCacheModel.companyId = getCompanyId();
         customQueryCacheModel.queryId = getQueryId();
         return customQueryCacheModel;
     }
@@ -445,6 +468,7 @@ public class CustomQueryModelImpl extends BaseModelImpl<CustomQuery> implements 
         private static final Function<InvocationHandler, CustomQuery> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _queryId;
 
 
@@ -476,6 +500,7 @@ public class CustomQueryModelImpl extends BaseModelImpl<CustomQuery> implements 
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("queryId", _queryId);
     }
 
@@ -491,7 +516,8 @@ public class CustomQueryModelImpl extends BaseModelImpl<CustomQuery> implements 
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("queryId", 1L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("queryId", 2L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

@@ -34,6 +34,7 @@ public class BillsSectionsSoap implements Serializable
     public static BillsSectionsSoap toSoapModel(BillsSections model)
     {
         BillsSectionsSoap soapModel = new BillsSectionsSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setBillSectionIndex(model.getBillSectionIndex());
         soapModel.setBillIndex(model.getBillIndex());
         soapModel.setType(model.getType());
@@ -113,6 +114,18 @@ public class BillsSectionsSoap implements Serializable
     {
         setBillSectionIndex(pk.billSectionIndex);
         setBillIndex(pk.billIndex);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -343,6 +356,7 @@ public class BillsSectionsSoap implements Serializable
         _serviceIdentifier = serviceIdentifier;
     }
 
+    private long _companyId;
     private long _billSectionIndex;
     private int _billIndex;
     private int _type;

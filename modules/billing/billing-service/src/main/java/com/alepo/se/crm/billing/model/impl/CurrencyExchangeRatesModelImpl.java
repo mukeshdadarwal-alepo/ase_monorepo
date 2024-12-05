@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -72,18 +73,19 @@ public class CurrencyExchangeRatesModelImpl extends BaseModelImpl<CurrencyExchan
      * interface instead.
      */
     public static final String TABLE_NAME = "currencyexchangerates";
-    public static final Object[][] TABLE_COLUMNS = {{"CurrencyRatesIndex", Types.BIGINT}, {"FromCurrencyName", Types.VARCHAR},
-            {"ToCurrencyName", Types.VARCHAR}, {"ExchangeRate", Types.DOUBLE}, {"ImportDate", Types.TIMESTAMP}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"CurrencyRatesIndex", Types.BIGINT},
+            {"FromCurrencyName", Types.VARCHAR}, {"ToCurrencyName", Types.VARCHAR}, {"ExchangeRate", Types.DOUBLE}, {"ImportDate", Types.TIMESTAMP}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("CurrencyRatesIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("FromCurrencyName", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("ToCurrencyName", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("ExchangeRate", Types.DOUBLE);
         TABLE_COLUMNS_MAP.put("ImportDate", Types.TIMESTAMP);
     }
-    public static final String TABLE_SQL_CREATE = "create table currencyexchangerates (CurrencyRatesIndex LONG not null primary key,FromCurrencyName VARCHAR(75) null,ToCurrencyName VARCHAR(75) null,ExchangeRate DOUBLE,ImportDate DATE null)";
+    public static final String TABLE_SQL_CREATE = "create table currencyexchangerates (companyId LONG,CurrencyRatesIndex LONG not null primary key,FromCurrencyName VARCHAR(75) null,ToCurrencyName VARCHAR(75) null,ExchangeRate DOUBLE,ImportDate DATE null)";
     public static final String TABLE_SQL_DROP = "drop table currencyexchangerates";
     public static final String ORDER_BY_JPQL = " ORDER BY currencyExchangeRates.currencyRatesIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY currencyexchangerates.CurrencyRatesIndex ASC";
@@ -94,7 +96,12 @@ public class CurrencyExchangeRatesModelImpl extends BaseModelImpl<CurrencyExchan
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long CURRENCYRATESINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long CURRENCYRATESINDEX_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -130,6 +137,7 @@ public class CurrencyExchangeRatesModelImpl extends BaseModelImpl<CurrencyExchan
             return null;
         }
         CurrencyExchangeRates model = new CurrencyExchangeRatesImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setCurrencyRatesIndex(soapModel.getCurrencyRatesIndex());
         model.setFromCurrencyName(soapModel.getFromCurrencyName());
         model.setToCurrencyName(soapModel.getToCurrencyName());
@@ -281,6 +289,8 @@ public class CurrencyExchangeRatesModelImpl extends BaseModelImpl<CurrencyExchan
     {
         Map<String, Function<CurrencyExchangeRates, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<CurrencyExchangeRates, Object>>();
         Map<String, BiConsumer<CurrencyExchangeRates, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<CurrencyExchangeRates, ?>>();
+        attributeGetterFunctions.put("companyId", CurrencyExchangeRates::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<CurrencyExchangeRates, Long>) CurrencyExchangeRates::setCompanyId);
         attributeGetterFunctions.put("currencyRatesIndex", CurrencyExchangeRates::getCurrencyRatesIndex);
         attributeSetterBiConsumers.put("currencyRatesIndex", (BiConsumer<CurrencyExchangeRates, Long>) CurrencyExchangeRates::setCurrencyRatesIndex);
         attributeGetterFunctions.put("fromCurrencyName", CurrencyExchangeRates::getFromCurrencyName);
@@ -293,6 +303,36 @@ public class CurrencyExchangeRatesModelImpl extends BaseModelImpl<CurrencyExchan
         attributeSetterBiConsumers.put("importDate", (BiConsumer<CurrencyExchangeRates, Date>) CurrencyExchangeRates::setImportDate);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -429,7 +469,7 @@ public class CurrencyExchangeRatesModelImpl extends BaseModelImpl<CurrencyExchan
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, CurrencyExchangeRates.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), CurrencyExchangeRates.class.getName(), getPrimaryKey());
     }
 
 
@@ -457,6 +497,7 @@ public class CurrencyExchangeRatesModelImpl extends BaseModelImpl<CurrencyExchan
     public Object clone()
     {
         CurrencyExchangeRatesImpl currencyExchangeRatesImpl = new CurrencyExchangeRatesImpl();
+        currencyExchangeRatesImpl.setCompanyId(getCompanyId());
         currencyExchangeRatesImpl.setCurrencyRatesIndex(getCurrencyRatesIndex());
         currencyExchangeRatesImpl.setFromCurrencyName(getFromCurrencyName());
         currencyExchangeRatesImpl.setToCurrencyName(getToCurrencyName());
@@ -551,6 +592,7 @@ public class CurrencyExchangeRatesModelImpl extends BaseModelImpl<CurrencyExchan
     public CacheModel<CurrencyExchangeRates> toCacheModel()
     {
         CurrencyExchangeRatesCacheModel currencyExchangeRatesCacheModel = new CurrencyExchangeRatesCacheModel();
+        currencyExchangeRatesCacheModel.companyId = getCompanyId();
         currencyExchangeRatesCacheModel.currencyRatesIndex = getCurrencyRatesIndex();
         currencyExchangeRatesCacheModel.fromCurrencyName = getFromCurrencyName();
         String fromCurrencyName = currencyExchangeRatesCacheModel.fromCurrencyName;
@@ -634,6 +676,7 @@ public class CurrencyExchangeRatesModelImpl extends BaseModelImpl<CurrencyExchan
         private static final Function<InvocationHandler, CurrencyExchangeRates> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _currencyRatesIndex;
     private String _fromCurrencyName;
     private String _toCurrencyName;
@@ -670,6 +713,7 @@ public class CurrencyExchangeRatesModelImpl extends BaseModelImpl<CurrencyExchan
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("CurrencyRatesIndex", _currencyRatesIndex);
         _columnOriginalValues.put("FromCurrencyName", _fromCurrencyName);
         _columnOriginalValues.put("ToCurrencyName", _toCurrencyName);
@@ -700,11 +744,12 @@ public class CurrencyExchangeRatesModelImpl extends BaseModelImpl<CurrencyExchan
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("CurrencyRatesIndex", 1L);
-        columnBitmasks.put("FromCurrencyName", 2L);
-        columnBitmasks.put("ToCurrencyName", 4L);
-        columnBitmasks.put("ExchangeRate", 8L);
-        columnBitmasks.put("ImportDate", 16L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("CurrencyRatesIndex", 2L);
+        columnBitmasks.put("FromCurrencyName", 4L);
+        columnBitmasks.put("ToCurrencyName", 8L);
+        columnBitmasks.put("ExchangeRate", 16L);
+        columnBitmasks.put("ImportDate", 32L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

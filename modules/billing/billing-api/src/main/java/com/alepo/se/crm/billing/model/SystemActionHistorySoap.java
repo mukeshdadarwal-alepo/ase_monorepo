@@ -33,6 +33,7 @@ public class SystemActionHistorySoap implements Serializable
     public static SystemActionHistorySoap toSoapModel(SystemActionHistory model)
     {
         SystemActionHistorySoap soapModel = new SystemActionHistorySoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setActionType(model.getActionType());
         soapModel.setActionDate(model.getActionDate());
         soapModel.setStartTime(model.getStartTime());
@@ -98,6 +99,18 @@ public class SystemActionHistorySoap implements Serializable
     public void setPrimaryKey(int pk)
     {
         setActionType(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -172,6 +185,7 @@ public class SystemActionHistorySoap implements Serializable
         _maxBillingErrorAllowed = maxBillingErrorAllowed;
     }
 
+    private long _companyId;
     private int _actionType;
     private Date _actionDate;
     private Date _startTime;

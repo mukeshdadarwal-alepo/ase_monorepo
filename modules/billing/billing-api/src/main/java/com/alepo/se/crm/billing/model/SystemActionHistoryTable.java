@@ -30,6 +30,7 @@ public class SystemActionHistoryTable extends BaseTable<SystemActionHistoryTable
 {
 
     public static final SystemActionHistoryTable INSTANCE = new SystemActionHistoryTable();
+    public final Column<SystemActionHistoryTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<SystemActionHistoryTable, Integer> actionType = createColumn("ActionType", Integer.class, Types.INTEGER, Column.FLAG_PRIMARY);
     public final Column<SystemActionHistoryTable, Date> actionDate = createColumn("ActionDate", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);
     public final Column<SystemActionHistoryTable, Date> startTime = createColumn("StartTime", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);

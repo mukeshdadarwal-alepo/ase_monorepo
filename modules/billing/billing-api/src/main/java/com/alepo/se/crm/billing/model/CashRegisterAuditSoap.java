@@ -33,6 +33,7 @@ public class CashRegisterAuditSoap implements Serializable
     public static CashRegisterAuditSoap toSoapModel(CashRegisterAudit model)
     {
         CashRegisterAuditSoap soapModel = new CashRegisterAuditSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setAuditIndex(model.getAuditIndex());
         soapModel.setCashRegisterId(model.getCashRegisterId());
         soapModel.setRemarks(model.getRemarks());
@@ -103,6 +104,18 @@ public class CashRegisterAuditSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setAuditIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -243,6 +256,7 @@ public class CashRegisterAuditSoap implements Serializable
         _isVerified = isVerified;
     }
 
+    private long _companyId;
     private long _auditIndex;
     private String _cashRegisterId;
     private String _remarks;

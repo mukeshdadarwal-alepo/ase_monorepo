@@ -64,8 +64,10 @@ public class CurrencyExchangeRatesCacheModel implements CacheModel<CurrencyExcha
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(11);
-        sb.append("{currencyRatesIndex=");
+        StringBundler sb = new StringBundler(13);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", currencyRatesIndex=");
         sb.append(currencyRatesIndex);
         sb.append(", fromCurrencyName=");
         sb.append(fromCurrencyName);
@@ -84,6 +86,7 @@ public class CurrencyExchangeRatesCacheModel implements CacheModel<CurrencyExcha
     public CurrencyExchangeRates toEntityModel()
     {
         CurrencyExchangeRatesImpl currencyExchangeRatesImpl = new CurrencyExchangeRatesImpl();
+        currencyExchangeRatesImpl.setCompanyId(companyId);
         currencyExchangeRatesImpl.setCurrencyRatesIndex(currencyRatesIndex);
         if (fromCurrencyName == null)
         {
@@ -118,6 +121,7 @@ public class CurrencyExchangeRatesCacheModel implements CacheModel<CurrencyExcha
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         currencyRatesIndex = objectInput.readLong();
         fromCurrencyName = objectInput.readUTF();
         toCurrencyName = objectInput.readUTF();
@@ -129,6 +133,7 @@ public class CurrencyExchangeRatesCacheModel implements CacheModel<CurrencyExcha
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(currencyRatesIndex);
         if (fromCurrencyName == null)
         {
@@ -150,6 +155,7 @@ public class CurrencyExchangeRatesCacheModel implements CacheModel<CurrencyExcha
         objectOutput.writeLong(importDate);
     }
 
+    public long companyId;
     public long currencyRatesIndex;
     public String fromCurrencyName;
     public String toCurrencyName;

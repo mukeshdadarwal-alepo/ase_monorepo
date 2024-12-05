@@ -13,6 +13,7 @@ package com.alepo.se.crm.billing.model;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import java.util.Date;
 
@@ -37,7 +38,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface PaymentAllocationModel extends BaseModel<PaymentAllocation>
+public interface PaymentAllocationModel extends BaseModel<PaymentAllocation>, ShardedModel
 {
 
     /*
@@ -61,6 +62,24 @@ public interface PaymentAllocationModel extends BaseModel<PaymentAllocation>
      * @param primaryKey the primary key of this payment allocation
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this payment allocation.
+     *
+     * @return the company ID of this payment allocation
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this payment allocation.
+     *
+     * @param companyId the company ID of this payment allocation
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

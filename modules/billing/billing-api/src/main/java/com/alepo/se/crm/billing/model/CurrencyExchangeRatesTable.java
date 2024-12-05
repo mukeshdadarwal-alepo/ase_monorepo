@@ -30,6 +30,7 @@ public class CurrencyExchangeRatesTable extends BaseTable<CurrencyExchangeRatesT
 {
 
     public static final CurrencyExchangeRatesTable INSTANCE = new CurrencyExchangeRatesTable();
+    public final Column<CurrencyExchangeRatesTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<CurrencyExchangeRatesTable, Long> currencyRatesIndex = createColumn("CurrencyRatesIndex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<CurrencyExchangeRatesTable, String> fromCurrencyName = createColumn("FromCurrencyName", String.class, Types.VARCHAR,

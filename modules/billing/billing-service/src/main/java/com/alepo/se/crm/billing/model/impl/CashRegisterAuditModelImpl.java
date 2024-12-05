@@ -73,12 +73,14 @@ public class CashRegisterAuditModelImpl extends BaseModelImpl<CashRegisterAudit>
      * interface instead.
      */
     public static final String TABLE_NAME = "CashRegisterAudit";
-    public static final Object[][] TABLE_COLUMNS = {{"auditIndex", Types.BIGINT}, {"cashRegisterId", Types.VARCHAR}, {"remarks", Types.VARCHAR},
-            {"openBalance", Types.DOUBLE}, {"closeBalance", Types.DOUBLE}, {"balanceDifference", Types.DOUBLE}, {"updatedBy", Types.VARCHAR},
-            {"closeTime", Types.TIMESTAMP}, {"startDate", Types.TIMESTAMP}, {"status", Types.INTEGER}, {"isVerified", Types.BOOLEAN}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"auditIndex", Types.BIGINT}, {"cashRegisterId", Types.VARCHAR},
+            {"remarks", Types.VARCHAR}, {"openBalance", Types.DOUBLE}, {"closeBalance", Types.DOUBLE}, {"balanceDifference", Types.DOUBLE},
+            {"updatedBy", Types.VARCHAR}, {"closeTime", Types.TIMESTAMP}, {"startDate", Types.TIMESTAMP}, {"status", Types.INTEGER},
+            {"isVerified", Types.BOOLEAN}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("auditIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("cashRegisterId", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("remarks", Types.VARCHAR);
@@ -91,7 +93,7 @@ public class CashRegisterAuditModelImpl extends BaseModelImpl<CashRegisterAudit>
         TABLE_COLUMNS_MAP.put("status", Types.INTEGER);
         TABLE_COLUMNS_MAP.put("isVerified", Types.BOOLEAN);
     }
-    public static final String TABLE_SQL_CREATE = "create table CashRegisterAudit (auditIndex LONG not null primary key,cashRegisterId VARCHAR(75) null,remarks VARCHAR(75) null,openBalance DOUBLE,closeBalance DOUBLE,balanceDifference DOUBLE,updatedBy VARCHAR(75) null,closeTime DATE null,startDate DATE null,status INTEGER,isVerified BOOLEAN)";
+    public static final String TABLE_SQL_CREATE = "create table CashRegisterAudit (companyId LONG,auditIndex LONG not null primary key,cashRegisterId VARCHAR(75) null,remarks VARCHAR(75) null,openBalance DOUBLE,closeBalance DOUBLE,balanceDifference DOUBLE,updatedBy VARCHAR(75) null,closeTime DATE null,startDate DATE null,status INTEGER,isVerified BOOLEAN)";
     public static final String TABLE_SQL_DROP = "drop table CashRegisterAudit";
     public static final String ORDER_BY_JPQL = " ORDER BY cashRegisterAudit.auditIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY CashRegisterAudit.auditIndex ASC";
@@ -107,12 +109,17 @@ public class CashRegisterAuditModelImpl extends BaseModelImpl<CashRegisterAudit>
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long STATUS_COLUMN_BITMASK = 2L;
+    public static final long COMPANYID_COLUMN_BITMASK = 2L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long AUDITINDEX_COLUMN_BITMASK = 4L;
+    public static final long STATUS_COLUMN_BITMASK = 4L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long AUDITINDEX_COLUMN_BITMASK = 8L;
 
 
     /**
@@ -148,6 +155,7 @@ public class CashRegisterAuditModelImpl extends BaseModelImpl<CashRegisterAudit>
             return null;
         }
         CashRegisterAudit model = new CashRegisterAuditImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setAuditIndex(soapModel.getAuditIndex());
         model.setCashRegisterId(soapModel.getCashRegisterId());
         model.setRemarks(soapModel.getRemarks());
@@ -305,6 +313,8 @@ public class CashRegisterAuditModelImpl extends BaseModelImpl<CashRegisterAudit>
     {
         Map<String, Function<CashRegisterAudit, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<CashRegisterAudit, Object>>();
         Map<String, BiConsumer<CashRegisterAudit, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<CashRegisterAudit, ?>>();
+        attributeGetterFunctions.put("companyId", CashRegisterAudit::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<CashRegisterAudit, Long>) CashRegisterAudit::setCompanyId);
         attributeGetterFunctions.put("auditIndex", CashRegisterAudit::getAuditIndex);
         attributeSetterBiConsumers.put("auditIndex", (BiConsumer<CashRegisterAudit, Long>) CashRegisterAudit::setAuditIndex);
         attributeGetterFunctions.put("cashRegisterId", CashRegisterAudit::getCashRegisterId);
@@ -329,6 +339,36 @@ public class CashRegisterAuditModelImpl extends BaseModelImpl<CashRegisterAudit>
         attributeSetterBiConsumers.put("isVerified", (BiConsumer<CashRegisterAudit, Boolean>) CashRegisterAudit::setIsVerified);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -616,7 +656,7 @@ public class CashRegisterAuditModelImpl extends BaseModelImpl<CashRegisterAudit>
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, CashRegisterAudit.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), CashRegisterAudit.class.getName(), getPrimaryKey());
     }
 
 
@@ -644,6 +684,7 @@ public class CashRegisterAuditModelImpl extends BaseModelImpl<CashRegisterAudit>
     public Object clone()
     {
         CashRegisterAuditImpl cashRegisterAuditImpl = new CashRegisterAuditImpl();
+        cashRegisterAuditImpl.setCompanyId(getCompanyId());
         cashRegisterAuditImpl.setAuditIndex(getAuditIndex());
         cashRegisterAuditImpl.setCashRegisterId(getCashRegisterId());
         cashRegisterAuditImpl.setRemarks(getRemarks());
@@ -744,6 +785,7 @@ public class CashRegisterAuditModelImpl extends BaseModelImpl<CashRegisterAudit>
     public CacheModel<CashRegisterAudit> toCacheModel()
     {
         CashRegisterAuditCacheModel cashRegisterAuditCacheModel = new CashRegisterAuditCacheModel();
+        cashRegisterAuditCacheModel.companyId = getCompanyId();
         cashRegisterAuditCacheModel.auditIndex = getAuditIndex();
         cashRegisterAuditCacheModel.cashRegisterId = getCashRegisterId();
         String cashRegisterId = cashRegisterAuditCacheModel.cashRegisterId;
@@ -842,6 +884,7 @@ public class CashRegisterAuditModelImpl extends BaseModelImpl<CashRegisterAudit>
         private static final Function<InvocationHandler, CashRegisterAudit> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _auditIndex;
     private String _cashRegisterId;
     private String _remarks;
@@ -883,6 +926,7 @@ public class CashRegisterAuditModelImpl extends BaseModelImpl<CashRegisterAudit>
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("auditIndex", _auditIndex);
         _columnOriginalValues.put("cashRegisterId", _cashRegisterId);
         _columnOriginalValues.put("remarks", _remarks);
@@ -908,17 +952,18 @@ public class CashRegisterAuditModelImpl extends BaseModelImpl<CashRegisterAudit>
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("auditIndex", 1L);
-        columnBitmasks.put("cashRegisterId", 2L);
-        columnBitmasks.put("remarks", 4L);
-        columnBitmasks.put("openBalance", 8L);
-        columnBitmasks.put("closeBalance", 16L);
-        columnBitmasks.put("balanceDifference", 32L);
-        columnBitmasks.put("updatedBy", 64L);
-        columnBitmasks.put("closeTime", 128L);
-        columnBitmasks.put("startDate", 256L);
-        columnBitmasks.put("status", 512L);
-        columnBitmasks.put("isVerified", 1024L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("auditIndex", 2L);
+        columnBitmasks.put("cashRegisterId", 4L);
+        columnBitmasks.put("remarks", 8L);
+        columnBitmasks.put("openBalance", 16L);
+        columnBitmasks.put("closeBalance", 32L);
+        columnBitmasks.put("balanceDifference", 64L);
+        columnBitmasks.put("updatedBy", 128L);
+        columnBitmasks.put("closeTime", 256L);
+        columnBitmasks.put("startDate", 512L);
+        columnBitmasks.put("status", 1024L);
+        columnBitmasks.put("isVerified", 2048L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

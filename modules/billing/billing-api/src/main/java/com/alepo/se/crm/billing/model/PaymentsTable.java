@@ -30,6 +30,7 @@ public class PaymentsTable extends BaseTable<PaymentsTable>
 {
 
     public static final PaymentsTable INSTANCE = new PaymentsTable();
+    public final Column<PaymentsTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<PaymentsTable, Long> paymentNumber = createColumn("PaymentNumber", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<PaymentsTable, Integer> paymentMethod = createColumn("PaymentMethod", Integer.class, Types.INTEGER, Column.FLAG_DEFAULT);
     public final Column<PaymentsTable, Date> createDate = createColumn("CreateDate", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);

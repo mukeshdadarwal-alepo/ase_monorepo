@@ -73,16 +73,18 @@ public class PaymentAllocationModelImpl extends BaseModelImpl<PaymentAllocation>
      * instead.
      */
     public static final String TABLE_NAME = "paymentallocation";
-    public static final Object[][] TABLE_COLUMNS = {{"PaymentAllocationIndex", Types.BIGINT}, {"UserIndex", Types.BIGINT},
-            {"PaymentIndex", Types.BIGINT}, {"BillIndex", Types.BIGINT}, {"debitPaymentIndex", Types.BIGINT}, {"AllocatedAmount", Types.DOUBLE},
-            {"BillDueDate", Types.TIMESTAMP}, {"paymentDate", Types.TIMESTAMP}, {"DiscrepancyAdjusted", Types.INTEGER},
-            {"AdjustedGLCode", Types.INTEGER}, {"CustomField1", Types.VARCHAR}, {"CustomField2", Types.VARCHAR}, {"CustomField3", Types.VARCHAR},
-            {"CustomField4", Types.VARCHAR}, {"CustomField5", Types.VARCHAR}, {"CustomNumField1", Types.DOUBLE}, {"CustomNumField2", Types.DOUBLE},
-            {"CustomNumField3", Types.DOUBLE}, {"CustomNumField4", Types.DOUBLE}, {"CustomNumField5", Types.DOUBLE}, {"customDate1", Types.TIMESTAMP},
-            {"customDate2", Types.TIMESTAMP}, {"customDate3", Types.TIMESTAMP}, {"customDate4", Types.TIMESTAMP}, {"customDate5", Types.TIMESTAMP}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"PaymentAllocationIndex", Types.BIGINT},
+            {"UserIndex", Types.BIGINT}, {"PaymentIndex", Types.BIGINT}, {"BillIndex", Types.BIGINT}, {"debitPaymentIndex", Types.BIGINT},
+            {"AllocatedAmount", Types.DOUBLE}, {"BillDueDate", Types.TIMESTAMP}, {"paymentDate", Types.TIMESTAMP},
+            {"DiscrepancyAdjusted", Types.INTEGER}, {"AdjustedGLCode", Types.INTEGER}, {"CustomField1", Types.VARCHAR},
+            {"CustomField2", Types.VARCHAR}, {"CustomField3", Types.VARCHAR}, {"CustomField4", Types.VARCHAR}, {"CustomField5", Types.VARCHAR},
+            {"CustomNumField1", Types.DOUBLE}, {"CustomNumField2", Types.DOUBLE}, {"CustomNumField3", Types.DOUBLE},
+            {"CustomNumField4", Types.DOUBLE}, {"CustomNumField5", Types.DOUBLE}, {"customDate1", Types.TIMESTAMP}, {"customDate2", Types.TIMESTAMP},
+            {"customDate3", Types.TIMESTAMP}, {"customDate4", Types.TIMESTAMP}, {"customDate5", Types.TIMESTAMP}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("PaymentAllocationIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("UserIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("PaymentIndex", Types.BIGINT);
@@ -109,7 +111,7 @@ public class PaymentAllocationModelImpl extends BaseModelImpl<PaymentAllocation>
         TABLE_COLUMNS_MAP.put("customDate4", Types.TIMESTAMP);
         TABLE_COLUMNS_MAP.put("customDate5", Types.TIMESTAMP);
     }
-    public static final String TABLE_SQL_CREATE = "create table paymentallocation (PaymentAllocationIndex LONG not null primary key,UserIndex LONG,PaymentIndex LONG,BillIndex LONG,debitPaymentIndex LONG,AllocatedAmount DOUBLE,BillDueDate DATE null,paymentDate DATE null,DiscrepancyAdjusted INTEGER,AdjustedGLCode INTEGER,CustomField1 VARCHAR(75) null,CustomField2 VARCHAR(75) null,CustomField3 VARCHAR(75) null,CustomField4 VARCHAR(75) null,CustomField5 VARCHAR(75) null,CustomNumField1 DOUBLE,CustomNumField2 DOUBLE,CustomNumField3 DOUBLE,CustomNumField4 DOUBLE,CustomNumField5 DOUBLE,customDate1 DATE null,customDate2 DATE null,customDate3 DATE null,customDate4 DATE null,customDate5 DATE null)";
+    public static final String TABLE_SQL_CREATE = "create table paymentallocation (companyId LONG,PaymentAllocationIndex LONG not null primary key,UserIndex LONG,PaymentIndex LONG,BillIndex LONG,debitPaymentIndex LONG,AllocatedAmount DOUBLE,BillDueDate DATE null,paymentDate DATE null,DiscrepancyAdjusted INTEGER,AdjustedGLCode INTEGER,CustomField1 VARCHAR(75) null,CustomField2 VARCHAR(75) null,CustomField3 VARCHAR(75) null,CustomField4 VARCHAR(75) null,CustomField5 VARCHAR(75) null,CustomNumField1 DOUBLE,CustomNumField2 DOUBLE,CustomNumField3 DOUBLE,CustomNumField4 DOUBLE,CustomNumField5 DOUBLE,customDate1 DATE null,customDate2 DATE null,customDate3 DATE null,customDate4 DATE null,customDate5 DATE null)";
     public static final String TABLE_SQL_DROP = "drop table paymentallocation";
     public static final String ORDER_BY_JPQL = " ORDER BY paymentAllocation.paymentAllocationIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY paymentallocation.PaymentAllocationIndex ASC";
@@ -120,12 +122,17 @@ public class PaymentAllocationModelImpl extends BaseModelImpl<PaymentAllocation>
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long PAYMENTINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long PAYMENTALLOCATIONINDEX_COLUMN_BITMASK = 2L;
+    public static final long PAYMENTINDEX_COLUMN_BITMASK = 2L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long PAYMENTALLOCATIONINDEX_COLUMN_BITMASK = 4L;
 
 
     /**
@@ -161,6 +168,7 @@ public class PaymentAllocationModelImpl extends BaseModelImpl<PaymentAllocation>
             return null;
         }
         PaymentAllocation model = new PaymentAllocationImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setPaymentAllocationIndex(soapModel.getPaymentAllocationIndex());
         model.setUserIndex(soapModel.getUserIndex());
         model.setPaymentIndex(soapModel.getPaymentIndex());
@@ -332,6 +340,8 @@ public class PaymentAllocationModelImpl extends BaseModelImpl<PaymentAllocation>
     {
         Map<String, Function<PaymentAllocation, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<PaymentAllocation, Object>>();
         Map<String, BiConsumer<PaymentAllocation, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<PaymentAllocation, ?>>();
+        attributeGetterFunctions.put("companyId", PaymentAllocation::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<PaymentAllocation, Long>) PaymentAllocation::setCompanyId);
         attributeGetterFunctions.put("paymentAllocationIndex", PaymentAllocation::getPaymentAllocationIndex);
         attributeSetterBiConsumers.put("paymentAllocationIndex", (BiConsumer<PaymentAllocation, Long>) PaymentAllocation::setPaymentAllocationIndex);
         attributeGetterFunctions.put("userIndex", PaymentAllocation::getUserIndex);
@@ -384,6 +394,36 @@ public class PaymentAllocationModelImpl extends BaseModelImpl<PaymentAllocation>
         attributeSetterBiConsumers.put("customDate5", (BiConsumer<PaymentAllocation, Date>) PaymentAllocation::setCustomDate5);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -932,7 +972,7 @@ public class PaymentAllocationModelImpl extends BaseModelImpl<PaymentAllocation>
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, PaymentAllocation.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), PaymentAllocation.class.getName(), getPrimaryKey());
     }
 
 
@@ -960,6 +1000,7 @@ public class PaymentAllocationModelImpl extends BaseModelImpl<PaymentAllocation>
     public Object clone()
     {
         PaymentAllocationImpl paymentAllocationImpl = new PaymentAllocationImpl();
+        paymentAllocationImpl.setCompanyId(getCompanyId());
         paymentAllocationImpl.setPaymentAllocationIndex(getPaymentAllocationIndex());
         paymentAllocationImpl.setUserIndex(getUserIndex());
         paymentAllocationImpl.setPaymentIndex(getPaymentIndex());
@@ -1074,6 +1115,7 @@ public class PaymentAllocationModelImpl extends BaseModelImpl<PaymentAllocation>
     public CacheModel<PaymentAllocation> toCacheModel()
     {
         PaymentAllocationCacheModel paymentAllocationCacheModel = new PaymentAllocationCacheModel();
+        paymentAllocationCacheModel.companyId = getCompanyId();
         paymentAllocationCacheModel.paymentAllocationIndex = getPaymentAllocationIndex();
         paymentAllocationCacheModel.userIndex = getUserIndex();
         paymentAllocationCacheModel.paymentIndex = getPaymentIndex();
@@ -1236,6 +1278,7 @@ public class PaymentAllocationModelImpl extends BaseModelImpl<PaymentAllocation>
         private static final Function<InvocationHandler, PaymentAllocation> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _paymentAllocationIndex;
     private long _userIndex;
     private long _paymentIndex;
@@ -1292,6 +1335,7 @@ public class PaymentAllocationModelImpl extends BaseModelImpl<PaymentAllocation>
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("PaymentAllocationIndex", _paymentAllocationIndex);
         _columnOriginalValues.put("UserIndex", _userIndex);
         _columnOriginalValues.put("PaymentIndex", _paymentIndex);
@@ -1355,31 +1399,32 @@ public class PaymentAllocationModelImpl extends BaseModelImpl<PaymentAllocation>
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("PaymentAllocationIndex", 1L);
-        columnBitmasks.put("UserIndex", 2L);
-        columnBitmasks.put("PaymentIndex", 4L);
-        columnBitmasks.put("BillIndex", 8L);
-        columnBitmasks.put("debitPaymentIndex", 16L);
-        columnBitmasks.put("AllocatedAmount", 32L);
-        columnBitmasks.put("BillDueDate", 64L);
-        columnBitmasks.put("paymentDate", 128L);
-        columnBitmasks.put("DiscrepancyAdjusted", 256L);
-        columnBitmasks.put("AdjustedGLCode", 512L);
-        columnBitmasks.put("CustomField1", 1024L);
-        columnBitmasks.put("CustomField2", 2048L);
-        columnBitmasks.put("CustomField3", 4096L);
-        columnBitmasks.put("CustomField4", 8192L);
-        columnBitmasks.put("CustomField5", 16384L);
-        columnBitmasks.put("CustomNumField1", 32768L);
-        columnBitmasks.put("CustomNumField2", 65536L);
-        columnBitmasks.put("CustomNumField3", 131072L);
-        columnBitmasks.put("CustomNumField4", 262144L);
-        columnBitmasks.put("CustomNumField5", 524288L);
-        columnBitmasks.put("customDate1", 1048576L);
-        columnBitmasks.put("customDate2", 2097152L);
-        columnBitmasks.put("customDate3", 4194304L);
-        columnBitmasks.put("customDate4", 8388608L);
-        columnBitmasks.put("customDate5", 16777216L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("PaymentAllocationIndex", 2L);
+        columnBitmasks.put("UserIndex", 4L);
+        columnBitmasks.put("PaymentIndex", 8L);
+        columnBitmasks.put("BillIndex", 16L);
+        columnBitmasks.put("debitPaymentIndex", 32L);
+        columnBitmasks.put("AllocatedAmount", 64L);
+        columnBitmasks.put("BillDueDate", 128L);
+        columnBitmasks.put("paymentDate", 256L);
+        columnBitmasks.put("DiscrepancyAdjusted", 512L);
+        columnBitmasks.put("AdjustedGLCode", 1024L);
+        columnBitmasks.put("CustomField1", 2048L);
+        columnBitmasks.put("CustomField2", 4096L);
+        columnBitmasks.put("CustomField3", 8192L);
+        columnBitmasks.put("CustomField4", 16384L);
+        columnBitmasks.put("CustomField5", 32768L);
+        columnBitmasks.put("CustomNumField1", 65536L);
+        columnBitmasks.put("CustomNumField2", 131072L);
+        columnBitmasks.put("CustomNumField3", 262144L);
+        columnBitmasks.put("CustomNumField4", 524288L);
+        columnBitmasks.put("CustomNumField5", 1048576L);
+        columnBitmasks.put("customDate1", 2097152L);
+        columnBitmasks.put("customDate2", 4194304L);
+        columnBitmasks.put("customDate3", 8388608L);
+        columnBitmasks.put("customDate4", 16777216L);
+        columnBitmasks.put("customDate5", 33554432L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

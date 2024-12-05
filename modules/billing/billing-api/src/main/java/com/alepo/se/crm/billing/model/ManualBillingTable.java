@@ -30,6 +30,7 @@ public class ManualBillingTable extends BaseTable<ManualBillingTable>
 {
 
     public static final ManualBillingTable INSTANCE = new ManualBillingTable();
+    public final Column<ManualBillingTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<ManualBillingTable, Long> manualBillingIndex = createColumn("ManualBillingIndex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<ManualBillingTable, Date> createDate = createColumn("CreateDate", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);

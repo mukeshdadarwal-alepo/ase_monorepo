@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -71,13 +72,14 @@ public class ManualBillingModelImpl extends BaseModelImpl<ManualBilling> impleme
      * billing model instance should use the <code>ManualBilling</code> interface instead.
      */
     public static final String TABLE_NAME = "manualbilling";
-    public static final Object[][] TABLE_COLUMNS = {{"ManualBillingIndex", Types.BIGINT}, {"CreateDate", Types.TIMESTAMP}, {"Type", Types.INTEGER},
-            {"UserIndex", Types.BIGINT}, {"Creator", Types.BIGINT}, {"Charge", Types.FLOAT}, {"Remark", Types.VARCHAR},
-            {"ChargeGLCode", Types.INTEGER}, {"ChargePolicyIndex", Types.INTEGER}, {"Status", Types.INTEGER}, {"Info1", Types.VARCHAR},
-            {"Info2", Types.VARCHAR}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"ManualBillingIndex", Types.BIGINT},
+            {"CreateDate", Types.TIMESTAMP}, {"Type", Types.INTEGER}, {"UserIndex", Types.BIGINT}, {"Creator", Types.BIGINT}, {"Charge", Types.FLOAT},
+            {"Remark", Types.VARCHAR}, {"ChargeGLCode", Types.INTEGER}, {"ChargePolicyIndex", Types.INTEGER}, {"Status", Types.INTEGER},
+            {"Info1", Types.VARCHAR}, {"Info2", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("ManualBillingIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("CreateDate", Types.TIMESTAMP);
         TABLE_COLUMNS_MAP.put("Type", Types.INTEGER);
@@ -91,7 +93,7 @@ public class ManualBillingModelImpl extends BaseModelImpl<ManualBilling> impleme
         TABLE_COLUMNS_MAP.put("Info1", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("Info2", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table manualbilling (ManualBillingIndex LONG not null primary key,CreateDate DATE null,Type INTEGER,UserIndex LONG,Creator LONG,Charge DOUBLE,Remark VARCHAR(75) null,ChargeGLCode INTEGER,ChargePolicyIndex INTEGER,Status INTEGER,Info1 VARCHAR(75) null,Info2 VARCHAR(75) null)";
+    public static final String TABLE_SQL_CREATE = "create table manualbilling (companyId LONG,ManualBillingIndex LONG not null primary key,CreateDate DATE null,Type INTEGER,UserIndex LONG,Creator LONG,Charge DOUBLE,Remark VARCHAR(75) null,ChargeGLCode INTEGER,ChargePolicyIndex INTEGER,Status INTEGER,Info1 VARCHAR(75) null,Info2 VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table manualbilling";
     public static final String ORDER_BY_JPQL = " ORDER BY manualBilling.manualBillingIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY manualbilling.ManualBillingIndex ASC";
@@ -102,7 +104,12 @@ public class ManualBillingModelImpl extends BaseModelImpl<ManualBilling> impleme
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long MANUALBILLINGINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long MANUALBILLINGINDEX_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -138,6 +145,7 @@ public class ManualBillingModelImpl extends BaseModelImpl<ManualBilling> impleme
             return null;
         }
         ManualBilling model = new ManualBillingImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setManualBillingIndex(soapModel.getManualBillingIndex());
         model.setCreateDate(soapModel.getCreateDate());
         model.setType(soapModel.getType());
@@ -296,6 +304,8 @@ public class ManualBillingModelImpl extends BaseModelImpl<ManualBilling> impleme
     {
         Map<String, Function<ManualBilling, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<ManualBilling, Object>>();
         Map<String, BiConsumer<ManualBilling, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<ManualBilling, ?>>();
+        attributeGetterFunctions.put("companyId", ManualBilling::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<ManualBilling, Long>) ManualBilling::setCompanyId);
         attributeGetterFunctions.put("manualBillingIndex", ManualBilling::getManualBillingIndex);
         attributeSetterBiConsumers.put("manualBillingIndex", (BiConsumer<ManualBilling, Long>) ManualBilling::setManualBillingIndex);
         attributeGetterFunctions.put("createDate", ManualBilling::getCreateDate);
@@ -322,6 +332,36 @@ public class ManualBillingModelImpl extends BaseModelImpl<ManualBilling> impleme
         attributeSetterBiConsumers.put("info2", (BiConsumer<ManualBilling, String>) ManualBilling::setInfo2);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -598,7 +638,7 @@ public class ManualBillingModelImpl extends BaseModelImpl<ManualBilling> impleme
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, ManualBilling.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), ManualBilling.class.getName(), getPrimaryKey());
     }
 
 
@@ -626,6 +666,7 @@ public class ManualBillingModelImpl extends BaseModelImpl<ManualBilling> impleme
     public Object clone()
     {
         ManualBillingImpl manualBillingImpl = new ManualBillingImpl();
+        manualBillingImpl.setCompanyId(getCompanyId());
         manualBillingImpl.setManualBillingIndex(getManualBillingIndex());
         manualBillingImpl.setCreateDate(getCreateDate());
         manualBillingImpl.setType(getType());
@@ -727,6 +768,7 @@ public class ManualBillingModelImpl extends BaseModelImpl<ManualBilling> impleme
     public CacheModel<ManualBilling> toCacheModel()
     {
         ManualBillingCacheModel manualBillingCacheModel = new ManualBillingCacheModel();
+        manualBillingCacheModel.companyId = getCompanyId();
         manualBillingCacheModel.manualBillingIndex = getManualBillingIndex();
         Date createDate = getCreateDate();
         if (createDate != null)
@@ -818,6 +860,7 @@ public class ManualBillingModelImpl extends BaseModelImpl<ManualBilling> impleme
         private static final Function<InvocationHandler, ManualBilling> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _manualBillingIndex;
     private Date _createDate;
     private int _type;
@@ -861,6 +904,7 @@ public class ManualBillingModelImpl extends BaseModelImpl<ManualBilling> impleme
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("ManualBillingIndex", _manualBillingIndex);
         _columnOriginalValues.put("CreateDate", _createDate);
         _columnOriginalValues.put("Type", _type);
@@ -905,18 +949,19 @@ public class ManualBillingModelImpl extends BaseModelImpl<ManualBilling> impleme
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("ManualBillingIndex", 1L);
-        columnBitmasks.put("CreateDate", 2L);
-        columnBitmasks.put("Type", 4L);
-        columnBitmasks.put("UserIndex", 8L);
-        columnBitmasks.put("Creator", 16L);
-        columnBitmasks.put("Charge", 32L);
-        columnBitmasks.put("Remark", 64L);
-        columnBitmasks.put("ChargeGLCode", 128L);
-        columnBitmasks.put("ChargePolicyIndex", 256L);
-        columnBitmasks.put("Status", 512L);
-        columnBitmasks.put("Info1", 1024L);
-        columnBitmasks.put("Info2", 2048L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("ManualBillingIndex", 2L);
+        columnBitmasks.put("CreateDate", 4L);
+        columnBitmasks.put("Type", 8L);
+        columnBitmasks.put("UserIndex", 16L);
+        columnBitmasks.put("Creator", 32L);
+        columnBitmasks.put("Charge", 64L);
+        columnBitmasks.put("Remark", 128L);
+        columnBitmasks.put("ChargeGLCode", 256L);
+        columnBitmasks.put("ChargePolicyIndex", 512L);
+        columnBitmasks.put("Status", 1024L);
+        columnBitmasks.put("Info1", 2048L);
+        columnBitmasks.put("Info2", 4096L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

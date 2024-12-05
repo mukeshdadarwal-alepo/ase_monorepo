@@ -64,8 +64,10 @@ public class ManualBillingCacheModel implements CacheModel<ManualBilling>, Exter
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(25);
-        sb.append("{manualBillingIndex=");
+        StringBundler sb = new StringBundler(27);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", manualBillingIndex=");
         sb.append(manualBillingIndex);
         sb.append(", createDate=");
         sb.append(createDate);
@@ -98,6 +100,7 @@ public class ManualBillingCacheModel implements CacheModel<ManualBilling>, Exter
     public ManualBilling toEntityModel()
     {
         ManualBillingImpl manualBillingImpl = new ManualBillingImpl();
+        manualBillingImpl.setCompanyId(companyId);
         manualBillingImpl.setManualBillingIndex(manualBillingIndex);
         if (createDate == Long.MIN_VALUE)
         {
@@ -146,6 +149,7 @@ public class ManualBillingCacheModel implements CacheModel<ManualBilling>, Exter
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         manualBillingIndex = objectInput.readLong();
         createDate = objectInput.readLong();
         type = objectInput.readInt();
@@ -164,6 +168,7 @@ public class ManualBillingCacheModel implements CacheModel<ManualBilling>, Exter
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(manualBillingIndex);
         objectOutput.writeLong(createDate);
         objectOutput.writeInt(type);
@@ -199,6 +204,7 @@ public class ManualBillingCacheModel implements CacheModel<ManualBilling>, Exter
         }
     }
 
+    public long companyId;
     public long manualBillingIndex;
     public long createDate;
     public int type;

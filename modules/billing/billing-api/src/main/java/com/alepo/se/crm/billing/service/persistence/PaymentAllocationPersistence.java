@@ -42,16 +42,19 @@ public interface PaymentAllocationPersistence extends BasePersistence<PaymentAll
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
     /**
-     * Returns all the payment allocations where paymentIndex = &#63;.
+     * Returns all the payment allocations where paymentIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param paymentIndex the payment index
+     * @param companyId the company ID
      * @return the matching payment allocations
      */
-    public java.util.List<PaymentAllocation> findByAllocatedPaymentDetails(long paymentIndex);
+    public java.util.List<PaymentAllocation> findByAllocatedPaymentDetails(long paymentIndex, long companyId);
 
 
     /**
-     * Returns a range of all the payment allocations where paymentIndex = &#63;.
+     * Returns a range of all the payment allocations where paymentIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -65,15 +68,17 @@ public interface PaymentAllocationPersistence extends BasePersistence<PaymentAll
      * </p>
      *
      * @param paymentIndex the payment index
+     * @param companyId the company ID
      * @param start the lower bound of the range of payment allocations
      * @param end the upper bound of the range of payment allocations (not inclusive)
      * @return the range of matching payment allocations
      */
-    public java.util.List<PaymentAllocation> findByAllocatedPaymentDetails(long paymentIndex, int start, int end);
+    public java.util.List<PaymentAllocation> findByAllocatedPaymentDetails(long paymentIndex, long companyId, int start, int end);
 
 
     /**
-     * Returns an ordered range of all the payment allocations where paymentIndex = &#63;.
+     * Returns an ordered range of all the payment allocations where paymentIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -87,18 +92,20 @@ public interface PaymentAllocationPersistence extends BasePersistence<PaymentAll
      * </p>
      *
      * @param paymentIndex the payment index
+     * @param companyId the company ID
      * @param start the lower bound of the range of payment allocations
      * @param end the upper bound of the range of payment allocations (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching payment allocations
      */
-    public java.util.List<PaymentAllocation> findByAllocatedPaymentDetails(long paymentIndex, int start, int end,
+    public java.util.List<PaymentAllocation> findByAllocatedPaymentDetails(long paymentIndex, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<PaymentAllocation> orderByComparator);
 
 
     /**
-     * Returns an ordered range of all the payment allocations where paymentIndex = &#63;.
+     * Returns an ordered range of all the payment allocations where paymentIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -112,6 +119,7 @@ public interface PaymentAllocationPersistence extends BasePersistence<PaymentAll
      * </p>
      *
      * @param paymentIndex the payment index
+     * @param companyId the company ID
      * @param start the lower bound of the range of payment allocations
      * @param end the upper bound of the range of payment allocations (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -119,95 +127,277 @@ public interface PaymentAllocationPersistence extends BasePersistence<PaymentAll
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching payment allocations
      */
-    public java.util.List<PaymentAllocation> findByAllocatedPaymentDetails(long paymentIndex, int start, int end,
+    public java.util.List<PaymentAllocation> findByAllocatedPaymentDetails(long paymentIndex, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<PaymentAllocation> orderByComparator, boolean useFinderCache);
 
 
     /**
-     * Returns the first payment allocation in the ordered set where paymentIndex = &#63;.
+     * Returns the first payment allocation in the ordered set where paymentIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param paymentIndex the payment index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching payment allocation
      * @throws NoSuchPaymentAllocationException if a matching payment allocation could not
      *             be found
      */
-    public PaymentAllocation findByAllocatedPaymentDetails_First(long paymentIndex,
+    public PaymentAllocation findByAllocatedPaymentDetails_First(long paymentIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<PaymentAllocation> orderByComparator) throws NoSuchPaymentAllocationException;
 
 
     /**
-     * Returns the first payment allocation in the ordered set where paymentIndex = &#63;.
+     * Returns the first payment allocation in the ordered set where paymentIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param paymentIndex the payment index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching payment allocation, or <code>null</code> if a matching
      *         payment allocation could not be found
      */
-    public PaymentAllocation fetchByAllocatedPaymentDetails_First(long paymentIndex,
+    public PaymentAllocation fetchByAllocatedPaymentDetails_First(long paymentIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<PaymentAllocation> orderByComparator);
 
 
     /**
-     * Returns the last payment allocation in the ordered set where paymentIndex = &#63;.
+     * Returns the last payment allocation in the ordered set where paymentIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param paymentIndex the payment index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching payment allocation
      * @throws NoSuchPaymentAllocationException if a matching payment allocation could not
      *             be found
      */
-    public PaymentAllocation findByAllocatedPaymentDetails_Last(long paymentIndex,
+    public PaymentAllocation findByAllocatedPaymentDetails_Last(long paymentIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<PaymentAllocation> orderByComparator) throws NoSuchPaymentAllocationException;
 
 
     /**
-     * Returns the last payment allocation in the ordered set where paymentIndex = &#63;.
+     * Returns the last payment allocation in the ordered set where paymentIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param paymentIndex the payment index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching payment allocation, or <code>null</code> if a matching
      *         payment allocation could not be found
      */
-    public PaymentAllocation fetchByAllocatedPaymentDetails_Last(long paymentIndex,
+    public PaymentAllocation fetchByAllocatedPaymentDetails_Last(long paymentIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<PaymentAllocation> orderByComparator);
 
 
     /**
      * Returns the payment allocations before and after the current payment allocation in
-     * the ordered set where paymentIndex = &#63;.
+     * the ordered set where paymentIndex = &#63; and companyId = &#63;.
      *
      * @param paymentAllocationIndex the primary key of the current payment allocation
      * @param paymentIndex the payment index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next payment allocation
      * @throws NoSuchPaymentAllocationException if a payment allocation with the primary
      *             key could not be found
      */
-    public PaymentAllocation[] findByAllocatedPaymentDetails_PrevAndNext(long paymentAllocationIndex, long paymentIndex,
+    public PaymentAllocation[] findByAllocatedPaymentDetails_PrevAndNext(long paymentAllocationIndex, long paymentIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<PaymentAllocation> orderByComparator) throws NoSuchPaymentAllocationException;
 
 
     /**
-     * Removes all the payment allocations where paymentIndex = &#63; from the database.
+     * Removes all the payment allocations where paymentIndex = &#63; and companyId =
+     * &#63; from the database.
      *
      * @param paymentIndex the payment index
+     * @param companyId the company ID
      */
-    public void removeByAllocatedPaymentDetails(long paymentIndex);
+    public void removeByAllocatedPaymentDetails(long paymentIndex, long companyId);
 
 
     /**
-     * Returns the number of payment allocations where paymentIndex = &#63;.
+     * Returns the number of payment allocations where paymentIndex = &#63; and companyId
+     * = &#63;.
      *
      * @param paymentIndex the payment index
+     * @param companyId the company ID
      * @return the number of matching payment allocations
      */
-    public int countByAllocatedPaymentDetails(long paymentIndex);
+    public int countByAllocatedPaymentDetails(long paymentIndex, long companyId);
+
+
+    /**
+     * Returns all the payment allocations where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching payment allocations
+     */
+    public java.util.List<PaymentAllocation> findByCompanyId(long companyId);
+
+
+    /**
+     * Returns a range of all the payment allocations where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>PaymentAllocationModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of payment allocations
+     * @param end the upper bound of the range of payment allocations (not inclusive)
+     * @return the range of matching payment allocations
+     */
+    public java.util.List<PaymentAllocation> findByCompanyId(long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the payment allocations where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>PaymentAllocationModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of payment allocations
+     * @param end the upper bound of the range of payment allocations (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching payment allocations
+     */
+    public java.util.List<PaymentAllocation> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<PaymentAllocation> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the payment allocations where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>PaymentAllocationModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of payment allocations
+     * @param end the upper bound of the range of payment allocations (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching payment allocations
+     */
+    public java.util.List<PaymentAllocation> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<PaymentAllocation> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first payment allocation in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching payment allocation
+     * @throws NoSuchPaymentAllocationException if a matching payment allocation could not
+     *             be found
+     */
+    public PaymentAllocation findByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<PaymentAllocation> orderByComparator) throws NoSuchPaymentAllocationException;
+
+
+    /**
+     * Returns the first payment allocation in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching payment allocation, or <code>null</code> if a matching
+     *         payment allocation could not be found
+     */
+    public PaymentAllocation fetchByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<PaymentAllocation> orderByComparator);
+
+
+    /**
+     * Returns the last payment allocation in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching payment allocation
+     * @throws NoSuchPaymentAllocationException if a matching payment allocation could not
+     *             be found
+     */
+    public PaymentAllocation findByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<PaymentAllocation> orderByComparator) throws NoSuchPaymentAllocationException;
+
+
+    /**
+     * Returns the last payment allocation in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching payment allocation, or <code>null</code> if a matching
+     *         payment allocation could not be found
+     */
+    public PaymentAllocation fetchByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<PaymentAllocation> orderByComparator);
+
+
+    /**
+     * Returns the payment allocations before and after the current payment allocation in
+     * the ordered set where companyId = &#63;.
+     *
+     * @param paymentAllocationIndex the primary key of the current payment allocation
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next payment allocation
+     * @throws NoSuchPaymentAllocationException if a payment allocation with the primary
+     *             key could not be found
+     */
+    public PaymentAllocation[] findByCompanyId_PrevAndNext(long paymentAllocationIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<PaymentAllocation> orderByComparator) throws NoSuchPaymentAllocationException;
+
+
+    /**
+     * Removes all the payment allocations where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public void removeByCompanyId(long companyId);
+
+
+    /**
+     * Returns the number of payment allocations where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching payment allocations
+     */
+    public int countByCompanyId(long companyId);
 
 
     /**

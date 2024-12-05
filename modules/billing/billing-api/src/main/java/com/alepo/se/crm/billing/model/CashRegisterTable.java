@@ -30,6 +30,7 @@ public class CashRegisterTable extends BaseTable<CashRegisterTable>
 {
 
     public static final CashRegisterTable INSTANCE = new CashRegisterTable();
+    public final Column<CashRegisterTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<CashRegisterTable, Long> cashRegisterIndex = createColumn("cashRegisterIndex", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<CashRegisterTable, String> cashRegisterId = createColumn("cashRegisterId", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
     public final Column<CashRegisterTable, String> description = createColumn("description", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
