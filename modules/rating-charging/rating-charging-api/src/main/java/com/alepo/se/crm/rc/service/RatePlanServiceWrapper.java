@@ -1,18 +1,20 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
+ * This library is free software; you can redistribute it and/or modify it under
+ * the terms of the GNU Lesser General Public License as published by the Free
+ * Software Foundation; either version 2.1 of the License, or (at your option)
+ * any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+ * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
+ * details.
  */
+
 package com.alepo.se.crm.rc.service;
 
 import com.liferay.portal.kernel.service.ServiceWrapper;
-
 
 /**
  * Provides a wrapper for {@link RatePlanService}.
@@ -21,39 +23,33 @@ import com.liferay.portal.kernel.service.ServiceWrapper;
  * @see RatePlanService
  * @generated
  */
-public class RatePlanServiceWrapper implements RatePlanService, ServiceWrapper<RatePlanService>
-{
+public class RatePlanServiceWrapper
+	implements RatePlanService, ServiceWrapper<RatePlanService> {
 
-    public RatePlanServiceWrapper(RatePlanService ratePlanService)
-    {
-        _ratePlanService = ratePlanService;
-    }
+	public RatePlanServiceWrapper(RatePlanService ratePlanService) {
+		_ratePlanService = ratePlanService;
+	}
 
+	/**
+	 * Returns the OSGi service identifier.
+	 *
+	 * @return the OSGi service identifier
+	 */
+	@Override
+	public String getOSGiServiceIdentifier() {
+		return _ratePlanService.getOSGiServiceIdentifier();
+	}
 
-    /**
-     * Returns the OSGi service identifier.
-     *
-     * @return the OSGi service identifier
-     */
-    @Override
-    public String getOSGiServiceIdentifier()
-    {
-        return _ratePlanService.getOSGiServiceIdentifier();
-    }
+	@Override
+	public RatePlanService getWrappedService() {
+		return _ratePlanService;
+	}
 
+	@Override
+	public void setWrappedService(RatePlanService ratePlanService) {
+		_ratePlanService = ratePlanService;
+	}
 
-    @Override
-    public RatePlanService getWrappedService()
-    {
-        return _ratePlanService;
-    }
+	private RatePlanService _ratePlanService;
 
-
-    @Override
-    public void setWrappedService(RatePlanService ratePlanService)
-    {
-        _ratePlanService = ratePlanService;
-    }
-
-    private RatePlanService _ratePlanService;
 }
