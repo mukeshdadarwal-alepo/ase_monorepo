@@ -340,49 +340,22 @@ public class ServicesTransactionsImpl extends ServicesTransactionsBaseImpl
 
     public boolean isEsimService()
     {
-        Map<String, ServiceParameters> serviceParametersMap = ServiceParametersLocalServiceUtil.getAllServiceParameter(getServiceIndex(),
-                getServiceOptionIndex());
-        if (serviceParametersMap != null && serviceParametersMap.containsKey(StringPoolExt.ESIM))
-        {
-            ServiceParameters eSimParameter = serviceParametersMap.get(StringPoolExt.ESIM);
-            return Boolean.parseBoolean(eSimParameter.getValue());
-        }
-        return false;
+        String eSIMParamValue = getServiceParameterValue(StringPoolExt.ESIM);
+        return Boolean.parseBoolean(eSIMParamValue);
     }
 
 
-    public boolean isAllowEsimServiceCancellation(boolean forceCancellationOfEsimService, String iccidValue)
-    {
-        boolean isAllowCancel = true;
-        if (!forceCancellationOfEsimService)
-        {
-            if (StringUtils.isNotEmpty(iccidValue))
-            {
-                InventoryRepository inventoryRepository = InventoryRepositoryLocalServiceUtil.getInventoryRepository(iccidValue);
-                int esimStatus = inventoryRepository.getEsimStatus();
-                if (esimStatus == InventoryState.INSTALLED.getIntValue() || esimStatus == InventoryState.DOWNLOADED.getIntValue())
-                {
-                    isAllowCancel = false;
-                }
-            }
-            else
-            {
-                throw new AlepoRollBackException(SubscriberManagementErrorKeys.KEY_ICCID_NOT_FOUND);
-            }
-        }
-        return isAllowCancel;
-    }
 
 
-    public String getICCID()
+    public String getServiceParameterValue(String serviceParameterName)
     {
         Map<String, ServiceParameters> serviceParametersMap = ServiceParametersLocalServiceUtil.getAllServiceParameter(getServiceIndex(),
                 getServiceOptionIndex());
-        if (serviceParametersMap != null && serviceParametersMap.containsKey(StringPoolExt.ICCID))
+        if (serviceParametersMap != null && serviceParametersMap.containsKey(serviceParameterName))
         {
-            ServiceParameters iccidParameter = serviceParametersMap.get(StringPoolExt.ICCID);
-            String iccidValue = UIHelper.invokeMethod(this, iccidParameter.getServiceTransactionColumn());
-            return iccidValue;
+            ServiceParameters serviceParameter = serviceParametersMap.get(serviceParameterName);
+            String serviceParameterValue = UIHelper.invokeMethod(this, serviceParameter.getServiceTransactionColumn());
+            return serviceParameterValue;
         }
         return StringPool.BLANK;
     }

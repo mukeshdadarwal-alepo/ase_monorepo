@@ -566,13 +566,6 @@ public class ServicesTransactionsWrapper extends BaseModelWrapper<ServicesTransa
     }
 
 
-    @Override
-    public String getICCID()
-    {
-        return model.getICCID();
-    }
-
-
     /**
      * Returns the input data1 of this services transactions.
      *
@@ -1113,6 +1106,13 @@ public class ServicesTransactionsWrapper extends BaseModelWrapper<ServicesTransa
     }
 
 
+    @Override
+    public String getServiceParameterValue(String serviceParameterName)
+    {
+        return model.getServiceParameterValue(serviceParameterName);
+    }
+
+
     /**
      * Returns the service purchase date of this services transactions.
      *
@@ -1248,11 +1248,6 @@ public class ServicesTransactionsWrapper extends BaseModelWrapper<ServicesTransa
     }
 
 
-    @Override
-    public boolean isAllowEsimServiceCancellation(boolean forceCancellationOfEsimService, String iccidValue)
-    {
-        return model.isAllowEsimServiceCancellation(forceCancellationOfEsimService, iccidValue);
-    }
 
 
     @Override
