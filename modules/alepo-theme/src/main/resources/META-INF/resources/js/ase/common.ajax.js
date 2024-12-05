@@ -242,8 +242,6 @@ function modalPopup(_title, _url, _width=450, _height=630, dialogId) {
             modal: true,
             height: _height,
             width: _width,
-            preventBodyScrolling: true,
-            visible: true,
             after: {
                 render: function(event) {
                     const controlMenu = document.querySelector('.control-menu-container');
@@ -257,8 +255,7 @@ function modalPopup(_title, _url, _width=450, _height=630, dialogId) {
             }
         },
         dialogIframe: {
-            bodyCssClass: 'custom-css-class',
-            iframeCssClass: 'modal-iframe'
+            bodyCssClass: 'custom-css-class'
         },
         id: dialogId,
         title: Liferay.Language.get(""+_title),
@@ -323,10 +320,9 @@ function closePopup(dialogId) {
 		//In expression builder the popup is not closing thats why added this code snippet to close popup on click of the iframe close button
 		try {
 			parent.$("button").closest(".close").click();
+			parent.$("button").closest(".close").click();
 		} catch (e) {
 			// TODO: handle exception
-		}finally {
-			restoreControlMenu();
 		}
 		
 	}
