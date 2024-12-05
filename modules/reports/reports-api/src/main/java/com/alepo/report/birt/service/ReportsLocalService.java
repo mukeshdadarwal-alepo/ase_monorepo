@@ -12,7 +12,6 @@
 package com.alepo.report.birt.service;
 
 import com.alepo.report.birt.model.Reports;
-import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery;
@@ -48,7 +47,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
 public interface ReportsLocalService extends BaseLocalService, PersistedModelLocalService
 {
 

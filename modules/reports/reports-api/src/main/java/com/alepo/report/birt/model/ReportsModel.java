@@ -13,6 +13,7 @@ package com.alepo.report.birt.model;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import java.util.Date;
 
@@ -37,7 +38,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface ReportsModel extends BaseModel<Reports>
+public interface ReportsModel extends BaseModel<Reports>, ShardedModel
 {
 
     /*
@@ -60,6 +61,24 @@ public interface ReportsModel extends BaseModel<Reports>
      * @param primaryKey the primary key of this reports
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this reports.
+     *
+     * @return the company ID of this reports
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this reports.
+     *
+     * @param companyId the company ID of this reports
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

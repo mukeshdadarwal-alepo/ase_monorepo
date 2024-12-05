@@ -40,6 +40,7 @@ public class ReportRoleMappingWrapper extends BaseModelWrapper<ReportRoleMapping
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("mappingIndex", getMappingIndex());
         attributes.put("reportIndex", getReportIndex());
         attributes.put("roleId", getRoleId());
@@ -50,6 +51,11 @@ public class ReportRoleMappingWrapper extends BaseModelWrapper<ReportRoleMapping
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long mappingIndex = (Long) attributes.get("mappingIndex");
         if (mappingIndex != null)
         {
@@ -65,6 +71,18 @@ public class ReportRoleMappingWrapper extends BaseModelWrapper<ReportRoleMapping
         {
             setRoleId(roleId);
         }
+    }
+
+
+    /**
+     * Returns the company ID of this report role mapping.
+     *
+     * @return the company ID of this report role mapping
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -120,6 +138,18 @@ public class ReportRoleMappingWrapper extends BaseModelWrapper<ReportRoleMapping
     public void persist()
     {
         model.persist();
+    }
+
+
+    /**
+     * Sets the company ID of this report role mapping.
+     *
+     * @param companyId the company ID of this report role mapping
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

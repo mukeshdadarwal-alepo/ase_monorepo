@@ -32,6 +32,7 @@ import com.liferay.portal.kernel.dao.orm.SessionFactory;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 import com.liferay.portal.kernel.service.persistence.impl.BasePersistenceImpl;
 import com.liferay.portal.kernel.util.HashMapDictionary;
@@ -187,6 +188,7 @@ public class ReportRoleMappingPersistenceImpl extends BasePersistenceImpl<Report
         ReportRoleMapping reportRoleMapping = new ReportRoleMappingImpl();
         reportRoleMapping.setNew(true);
         reportRoleMapping.setPrimaryKey(mappingIndex);
+        reportRoleMapping.setCompanyId(CompanyThreadLocal.getCompanyId());
         return reportRoleMapping;
     }
 
