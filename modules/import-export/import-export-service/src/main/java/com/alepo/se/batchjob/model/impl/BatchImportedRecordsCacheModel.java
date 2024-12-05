@@ -62,8 +62,10 @@ public class BatchImportedRecordsCacheModel implements CacheModel<BatchImportedR
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(11);
-        sb.append("{recordIndex=");
+        StringBundler sb = new StringBundler(13);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", recordIndex=");
         sb.append(recordIndex);
         sb.append(", batchImportLogIndex=");
         sb.append(batchImportLogIndex);
@@ -82,6 +84,7 @@ public class BatchImportedRecordsCacheModel implements CacheModel<BatchImportedR
     public BatchImportedRecords toEntityModel()
     {
         BatchImportedRecordsImpl batchImportedRecordsImpl = new BatchImportedRecordsImpl();
+        batchImportedRecordsImpl.setCompanyId(companyId);
         batchImportedRecordsImpl.setRecordIndex(recordIndex);
         batchImportedRecordsImpl.setBatchImportLogIndex(batchImportLogIndex);
         if (errorCode == null)
@@ -116,6 +119,7 @@ public class BatchImportedRecordsCacheModel implements CacheModel<BatchImportedR
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         recordIndex = objectInput.readLong();
         batchImportLogIndex = objectInput.readLong();
         errorCode = objectInput.readUTF();
@@ -127,6 +131,7 @@ public class BatchImportedRecordsCacheModel implements CacheModel<BatchImportedR
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(recordIndex);
         objectOutput.writeLong(batchImportLogIndex);
         if (errorCode == null)
@@ -155,6 +160,7 @@ public class BatchImportedRecordsCacheModel implements CacheModel<BatchImportedR
         }
     }
 
+    public long companyId;
     public long recordIndex;
     public long batchImportLogIndex;
     public String errorCode;

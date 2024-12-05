@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -71,14 +72,16 @@ public class BatchImportFilesModelImpl extends BaseModelImpl<BatchImportFiles> i
      * instead.
      */
     public static final String TABLE_NAME = "batchimportfiles";
-    public static final Object[][] TABLE_COLUMNS = {{"BatchImportLogIndex", Types.BIGINT}, {"ImportFileContents", Types.VARCHAR}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"BatchImportLogIndex", Types.BIGINT},
+            {"ImportFileContents", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("BatchImportLogIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("ImportFileContents", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table batchimportfiles (BatchImportLogIndex LONG not null primary key,ImportFileContents VARCHAR(75) null)";
+    public static final String TABLE_SQL_CREATE = "create table batchimportfiles (companyId LONG,BatchImportLogIndex LONG not null primary key,ImportFileContents VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table batchimportfiles";
     public static final String ORDER_BY_JPQL = " ORDER BY batchImportFiles.batchImportLogIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY batchimportfiles.BatchImportLogIndex ASC";
@@ -89,7 +92,12 @@ public class BatchImportFilesModelImpl extends BaseModelImpl<BatchImportFiles> i
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long BATCHIMPORTLOGINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long BATCHIMPORTLOGINDEX_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -125,6 +133,7 @@ public class BatchImportFilesModelImpl extends BaseModelImpl<BatchImportFiles> i
             return null;
         }
         BatchImportFiles model = new BatchImportFilesImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setBatchImportLogIndex(soapModel.getBatchImportLogIndex());
         model.setImportFileContents(soapModel.getImportFileContents());
         return model;
@@ -273,12 +282,44 @@ public class BatchImportFilesModelImpl extends BaseModelImpl<BatchImportFiles> i
     {
         Map<String, Function<BatchImportFiles, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<BatchImportFiles, Object>>();
         Map<String, BiConsumer<BatchImportFiles, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<BatchImportFiles, ?>>();
+        attributeGetterFunctions.put("companyId", BatchImportFiles::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<BatchImportFiles, Long>) BatchImportFiles::setCompanyId);
         attributeGetterFunctions.put("batchImportLogIndex", BatchImportFiles::getBatchImportLogIndex);
         attributeSetterBiConsumers.put("batchImportLogIndex", (BiConsumer<BatchImportFiles, Long>) BatchImportFiles::setBatchImportLogIndex);
         attributeGetterFunctions.put("importFileContents", BatchImportFiles::getImportFileContents);
         attributeSetterBiConsumers.put("importFileContents", (BiConsumer<BatchImportFiles, String>) BatchImportFiles::setImportFileContents);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -351,7 +392,7 @@ public class BatchImportFilesModelImpl extends BaseModelImpl<BatchImportFiles> i
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, BatchImportFiles.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), BatchImportFiles.class.getName(), getPrimaryKey());
     }
 
 
@@ -379,6 +420,7 @@ public class BatchImportFilesModelImpl extends BaseModelImpl<BatchImportFiles> i
     public Object clone()
     {
         BatchImportFilesImpl batchImportFilesImpl = new BatchImportFilesImpl();
+        batchImportFilesImpl.setCompanyId(getCompanyId());
         batchImportFilesImpl.setBatchImportLogIndex(getBatchImportLogIndex());
         batchImportFilesImpl.setImportFileContents(getImportFileContents());
         batchImportFilesImpl.resetOriginalValues();
@@ -470,6 +512,7 @@ public class BatchImportFilesModelImpl extends BaseModelImpl<BatchImportFiles> i
     public CacheModel<BatchImportFiles> toCacheModel()
     {
         BatchImportFilesCacheModel batchImportFilesCacheModel = new BatchImportFilesCacheModel();
+        batchImportFilesCacheModel.companyId = getCompanyId();
         batchImportFilesCacheModel.batchImportLogIndex = getBatchImportLogIndex();
         batchImportFilesCacheModel.importFileContents = getImportFileContents();
         String importFileContents = batchImportFilesCacheModel.importFileContents;
@@ -533,6 +576,7 @@ public class BatchImportFilesModelImpl extends BaseModelImpl<BatchImportFiles> i
         private static final Function<InvocationHandler, BatchImportFiles> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _batchImportLogIndex;
     private String _importFileContents;
 
@@ -566,6 +610,7 @@ public class BatchImportFilesModelImpl extends BaseModelImpl<BatchImportFiles> i
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("BatchImportLogIndex", _batchImportLogIndex);
         _columnOriginalValues.put("ImportFileContents", _importFileContents);
     }
@@ -590,8 +635,9 @@ public class BatchImportFilesModelImpl extends BaseModelImpl<BatchImportFiles> i
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("BatchImportLogIndex", 1L);
-        columnBitmasks.put("ImportFileContents", 2L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("BatchImportLogIndex", 2L);
+        columnBitmasks.put("ImportFileContents", 4L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

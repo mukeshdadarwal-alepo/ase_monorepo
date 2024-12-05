@@ -28,6 +28,7 @@ public class BatchImportedRecordsTable extends BaseTable<BatchImportedRecordsTab
 {
 
     public static final BatchImportedRecordsTable INSTANCE = new BatchImportedRecordsTable();
+    public final Column<BatchImportedRecordsTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<BatchImportedRecordsTable, Long> recordIndex = createColumn("recordIndex", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<BatchImportedRecordsTable, Long> batchImportLogIndex = createColumn("batchImportLogIndex", Long.class, Types.BIGINT,
             Column.FLAG_DEFAULT);

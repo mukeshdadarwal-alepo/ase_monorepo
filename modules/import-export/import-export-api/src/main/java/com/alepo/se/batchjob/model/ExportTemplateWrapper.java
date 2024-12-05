@@ -41,6 +41,7 @@ public class ExportTemplateWrapper extends BaseModelWrapper<ExportTemplate> impl
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("templateIndex", getTemplateIndex());
         attributes.put("templateName", getTemplateName());
         attributes.put("templateDescription", getTemplateDescription());
@@ -60,6 +61,11 @@ public class ExportTemplateWrapper extends BaseModelWrapper<ExportTemplate> impl
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long templateIndex = (Long) attributes.get("templateIndex");
         if (templateIndex != null)
         {
@@ -120,6 +126,18 @@ public class ExportTemplateWrapper extends BaseModelWrapper<ExportTemplate> impl
         {
             setQueryId(queryId);
         }
+    }
+
+
+    /**
+     * Returns the company ID of this export template.
+     *
+     * @return the company ID of this export template
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -283,6 +301,18 @@ public class ExportTemplateWrapper extends BaseModelWrapper<ExportTemplate> impl
     public void persist()
     {
         model.persist();
+    }
+
+
+    /**
+     * Sets the company ID of this export template.
+     *
+     * @param companyId the company ID of this export template
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

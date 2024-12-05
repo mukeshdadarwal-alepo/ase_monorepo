@@ -32,6 +32,7 @@ public class BatchImportFilesSoap implements Serializable
     public static BatchImportFilesSoap toSoapModel(BatchImportFiles model)
     {
         BatchImportFilesSoap soapModel = new BatchImportFilesSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setBatchImportLogIndex(model.getBatchImportLogIndex());
         soapModel.setImportFileContents(model.getImportFileContents());
         return soapModel;
@@ -96,6 +97,18 @@ public class BatchImportFilesSoap implements Serializable
     }
 
 
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
+    }
+
+
     public long getBatchImportLogIndex()
     {
         return _batchImportLogIndex;
@@ -119,6 +132,7 @@ public class BatchImportFilesSoap implements Serializable
         _importFileContents = importFileContents;
     }
 
+    private long _companyId;
     private long _batchImportLogIndex;
     private String _importFileContents;
 }

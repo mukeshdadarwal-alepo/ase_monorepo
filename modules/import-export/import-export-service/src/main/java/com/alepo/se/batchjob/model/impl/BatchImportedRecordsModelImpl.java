@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -71,18 +72,19 @@ public class BatchImportedRecordsModelImpl extends BaseModelImpl<BatchImportedRe
      * interface instead.
      */
     public static final String TABLE_NAME = "batchimportedrecords";
-    public static final Object[][] TABLE_COLUMNS = {{"recordIndex", Types.BIGINT}, {"batchImportLogIndex", Types.BIGINT},
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"recordIndex", Types.BIGINT}, {"batchImportLogIndex", Types.BIGINT},
             {"ErrorCode", Types.VARCHAR}, {"ErrorMessage", Types.VARCHAR}, {"RecordData", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("recordIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("batchImportLogIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("ErrorCode", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("ErrorMessage", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("RecordData", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table batchimportedrecords (recordIndex LONG not null primary key,batchImportLogIndex LONG,ErrorCode VARCHAR(75) null,ErrorMessage VARCHAR(75) null,RecordData VARCHAR(75) null)";
+    public static final String TABLE_SQL_CREATE = "create table batchimportedrecords (companyId LONG,recordIndex LONG not null primary key,batchImportLogIndex LONG,ErrorCode VARCHAR(75) null,ErrorMessage VARCHAR(75) null,RecordData VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table batchimportedrecords";
     public static final String ORDER_BY_JPQL = " ORDER BY batchImportedRecords.recordIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY batchimportedrecords.recordIndex ASC";
@@ -93,7 +95,12 @@ public class BatchImportedRecordsModelImpl extends BaseModelImpl<BatchImportedRe
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long RECORDINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long RECORDINDEX_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -129,6 +136,7 @@ public class BatchImportedRecordsModelImpl extends BaseModelImpl<BatchImportedRe
             return null;
         }
         BatchImportedRecords model = new BatchImportedRecordsImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setRecordIndex(soapModel.getRecordIndex());
         model.setBatchImportLogIndex(soapModel.getBatchImportLogIndex());
         model.setErrorCode(soapModel.getErrorCode());
@@ -280,6 +288,8 @@ public class BatchImportedRecordsModelImpl extends BaseModelImpl<BatchImportedRe
     {
         Map<String, Function<BatchImportedRecords, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<BatchImportedRecords, Object>>();
         Map<String, BiConsumer<BatchImportedRecords, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<BatchImportedRecords, ?>>();
+        attributeGetterFunctions.put("companyId", BatchImportedRecords::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<BatchImportedRecords, Long>) BatchImportedRecords::setCompanyId);
         attributeGetterFunctions.put("recordIndex", BatchImportedRecords::getRecordIndex);
         attributeSetterBiConsumers.put("recordIndex", (BiConsumer<BatchImportedRecords, Long>) BatchImportedRecords::setRecordIndex);
         attributeGetterFunctions.put("batchImportLogIndex", BatchImportedRecords::getBatchImportLogIndex);
@@ -292,6 +302,36 @@ public class BatchImportedRecordsModelImpl extends BaseModelImpl<BatchImportedRe
         attributeSetterBiConsumers.put("recordData", (BiConsumer<BatchImportedRecords, String>) BatchImportedRecords::setRecordData);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -435,7 +475,7 @@ public class BatchImportedRecordsModelImpl extends BaseModelImpl<BatchImportedRe
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, BatchImportedRecords.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), BatchImportedRecords.class.getName(), getPrimaryKey());
     }
 
 
@@ -463,6 +503,7 @@ public class BatchImportedRecordsModelImpl extends BaseModelImpl<BatchImportedRe
     public Object clone()
     {
         BatchImportedRecordsImpl batchImportedRecordsImpl = new BatchImportedRecordsImpl();
+        batchImportedRecordsImpl.setCompanyId(getCompanyId());
         batchImportedRecordsImpl.setRecordIndex(getRecordIndex());
         batchImportedRecordsImpl.setBatchImportLogIndex(getBatchImportLogIndex());
         batchImportedRecordsImpl.setErrorCode(getErrorCode());
@@ -557,6 +598,7 @@ public class BatchImportedRecordsModelImpl extends BaseModelImpl<BatchImportedRe
     public CacheModel<BatchImportedRecords> toCacheModel()
     {
         BatchImportedRecordsCacheModel batchImportedRecordsCacheModel = new BatchImportedRecordsCacheModel();
+        batchImportedRecordsCacheModel.companyId = getCompanyId();
         batchImportedRecordsCacheModel.recordIndex = getRecordIndex();
         batchImportedRecordsCacheModel.batchImportLogIndex = getBatchImportLogIndex();
         batchImportedRecordsCacheModel.errorCode = getErrorCode();
@@ -633,6 +675,7 @@ public class BatchImportedRecordsModelImpl extends BaseModelImpl<BatchImportedRe
         private static final Function<InvocationHandler, BatchImportedRecords> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _recordIndex;
     private long _batchImportLogIndex;
     private String _errorCode;
@@ -669,6 +712,7 @@ public class BatchImportedRecordsModelImpl extends BaseModelImpl<BatchImportedRe
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("recordIndex", _recordIndex);
         _columnOriginalValues.put("batchImportLogIndex", _batchImportLogIndex);
         _columnOriginalValues.put("ErrorCode", _errorCode);
@@ -697,11 +741,12 @@ public class BatchImportedRecordsModelImpl extends BaseModelImpl<BatchImportedRe
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("recordIndex", 1L);
-        columnBitmasks.put("batchImportLogIndex", 2L);
-        columnBitmasks.put("ErrorCode", 4L);
-        columnBitmasks.put("ErrorMessage", 8L);
-        columnBitmasks.put("RecordData", 16L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("recordIndex", 2L);
+        columnBitmasks.put("batchImportLogIndex", 4L);
+        columnBitmasks.put("ErrorCode", 8L);
+        columnBitmasks.put("ErrorMessage", 16L);
+        columnBitmasks.put("RecordData", 32L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

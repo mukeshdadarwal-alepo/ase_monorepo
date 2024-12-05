@@ -33,6 +33,7 @@ public class ExportTemplateSoap implements Serializable
     public static ExportTemplateSoap toSoapModel(ExportTemplate model)
     {
         ExportTemplateSoap soapModel = new ExportTemplateSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setTemplateIndex(model.getTemplateIndex());
         soapModel.setTemplateName(model.getTemplateName());
         soapModel.setTemplateDescription(model.getTemplateDescription());
@@ -104,6 +105,18 @@ public class ExportTemplateSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setTemplateIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -250,6 +263,7 @@ public class ExportTemplateSoap implements Serializable
         _queryId = queryId;
     }
 
+    private long _companyId;
     private long _templateIndex;
     private String _templateName;
     private String _templateDescription;
