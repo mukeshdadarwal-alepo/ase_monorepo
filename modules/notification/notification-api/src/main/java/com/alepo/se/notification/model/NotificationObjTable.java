@@ -30,6 +30,7 @@ public class NotificationObjTable extends BaseTable<NotificationObjTable>
 {
 
     public static final NotificationObjTable INSTANCE = new NotificationObjTable();
+    public final Column<NotificationObjTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<NotificationObjTable, Long> notificationId = createColumn("notificationId", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<NotificationObjTable, String> contents = createColumn("contents", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
     public final Column<NotificationObjTable, Date> createdDate = createColumn("createdDate", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);

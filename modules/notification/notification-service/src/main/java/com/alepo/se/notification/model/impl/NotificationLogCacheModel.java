@@ -64,8 +64,10 @@ public class NotificationLogCacheModel implements CacheModel<NotificationLog>, E
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(27);
-        sb.append("{notificationLogId=");
+        StringBundler sb = new StringBundler(29);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", notificationLogId=");
         sb.append(notificationLogId);
         sb.append(", notificationId=");
         sb.append(notificationId);
@@ -100,6 +102,7 @@ public class NotificationLogCacheModel implements CacheModel<NotificationLog>, E
     public NotificationLog toEntityModel()
     {
         NotificationLogImpl notificationLogImpl = new NotificationLogImpl();
+        notificationLogImpl.setCompanyId(companyId);
         notificationLogImpl.setNotificationLogId(notificationLogId);
         notificationLogImpl.setNotificationId(notificationId);
         if (createdDate == Long.MIN_VALUE)
@@ -163,6 +166,7 @@ public class NotificationLogCacheModel implements CacheModel<NotificationLog>, E
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         notificationLogId = objectInput.readLong();
         notificationId = objectInput.readLong();
         createdDate = objectInput.readLong();
@@ -182,6 +186,7 @@ public class NotificationLogCacheModel implements CacheModel<NotificationLog>, E
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(notificationLogId);
         objectOutput.writeLong(notificationId);
         objectOutput.writeLong(createdDate);
@@ -225,6 +230,7 @@ public class NotificationLogCacheModel implements CacheModel<NotificationLog>, E
         }
     }
 
+    public long companyId;
     public long notificationLogId;
     public long notificationId;
     public long createdDate;

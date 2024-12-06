@@ -28,6 +28,7 @@ public class SMPPConfigurationTable extends BaseTable<SMPPConfigurationTable>
 {
 
     public static final SMPPConfigurationTable INSTANCE = new SMPPConfigurationTable();
+    public final Column<SMPPConfigurationTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<SMPPConfigurationTable, Integer> recId = createColumn("recid", Integer.class, Types.INTEGER, Column.FLAG_PRIMARY);
     public final Column<SMPPConfigurationTable, String> host = createColumn("host", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
     public final Column<SMPPConfigurationTable, String> port = createColumn("port", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);

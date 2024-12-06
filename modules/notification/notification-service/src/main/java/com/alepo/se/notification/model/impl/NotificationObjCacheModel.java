@@ -64,8 +64,10 @@ public class NotificationObjCacheModel implements CacheModel<NotificationObj>, E
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(25);
-        sb.append("{notificationId=");
+        StringBundler sb = new StringBundler(27);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", notificationId=");
         sb.append(notificationId);
         sb.append(", contents=");
         sb.append(contents);
@@ -98,6 +100,7 @@ public class NotificationObjCacheModel implements CacheModel<NotificationObj>, E
     public NotificationObj toEntityModel()
     {
         NotificationObjImpl notificationObjImpl = new NotificationObjImpl();
+        notificationObjImpl.setCompanyId(companyId);
         notificationObjImpl.setNotificationId(notificationId);
         if (contents == null)
         {
@@ -160,6 +163,7 @@ public class NotificationObjCacheModel implements CacheModel<NotificationObj>, E
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         notificationId = objectInput.readLong();
         contents = objectInput.readUTF();
         createdDate = objectInput.readLong();
@@ -178,6 +182,7 @@ public class NotificationObjCacheModel implements CacheModel<NotificationObj>, E
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(notificationId);
         if (contents == null)
         {
@@ -220,6 +225,7 @@ public class NotificationObjCacheModel implements CacheModel<NotificationObj>, E
         }
     }
 
+    public long companyId;
     public long notificationId;
     public String contents;
     public long createdDate;

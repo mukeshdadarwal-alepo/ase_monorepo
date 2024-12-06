@@ -7,11 +7,7 @@
 	<!-- web-service -->
 	<entity name="Notification" table="supplier" local-service="true"
 		remote-service="true">
-		<column name="companyId" type="long"/>
-		<!-- Add finder for companyId -->
-        <finder name="CompanyId" return-type="Collection">
-            <finder-column name="companyId" />
-        </finder>
+		<!-- Skipping to add company id as this is a dummy entity for exposing the soap webservice -->
 	</entity>
 	<entity name="Event" table="event" local-service="true" cache-enabled="false">
 		<column name="companyId" type="long"/>

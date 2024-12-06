@@ -30,6 +30,7 @@ public class NotificationLogTable extends BaseTable<NotificationLogTable>
 {
 
     public static final NotificationLogTable INSTANCE = new NotificationLogTable();
+    public final Column<NotificationLogTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<NotificationLogTable, Long> notificationLogId = createColumn("notificationLogId", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<NotificationLogTable, Long> notificationId = createColumn("notificationId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
