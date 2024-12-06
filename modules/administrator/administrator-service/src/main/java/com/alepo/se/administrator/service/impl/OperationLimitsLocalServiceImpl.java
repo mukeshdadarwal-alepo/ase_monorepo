@@ -10,6 +10,7 @@ import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.List;
 
@@ -56,7 +57,7 @@ public class OperationLimitsLocalServiceImpl extends OperationLimitsLocalService
     {
         try
         {
-            List<OperationLimits> listObj = operationLimitsPersistence.findByOperationsEvent(operationsEventIndex);
+            List<OperationLimits> listObj = operationLimitsPersistence.findByOperationsEvent(operationsEventIndex, CompanyThreadLocal.getCompanyId());
             if (listObj != null && listObj.size() > 0)
                 return true;
         }

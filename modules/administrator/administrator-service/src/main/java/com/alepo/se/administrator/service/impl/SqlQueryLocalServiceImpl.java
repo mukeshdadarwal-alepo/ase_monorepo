@@ -7,6 +7,7 @@ import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -70,9 +71,9 @@ public class SqlQueryLocalServiceImpl extends SqlQueryLocalServiceBaseImpl
          * having Database type as both "all" and "ALL".
          */
         List<SqlQuery> queriesListAll = new ArrayList<SqlQuery>();
-        queriesListAll.addAll(SqlQueryUtil.findByDatabaseType("all"));
-        queriesListAll.addAll(SqlQueryUtil.findByDatabaseType("ALL"));
-        List<SqlQuery> queriesListDatabaseSpecific = SqlQueryUtil.findByDatabaseType(databaseType);
+        queriesListAll.addAll(SqlQueryUtil.findByDatabaseType("all", CompanyThreadLocal.getCompanyId()));
+        queriesListAll.addAll(SqlQueryUtil.findByDatabaseType("ALL", CompanyThreadLocal.getCompanyId()));
+        List<SqlQuery> queriesListDatabaseSpecific = SqlQueryUtil.findByDatabaseType(databaseType, CompanyThreadLocal.getCompanyId());
         allSqlQueries.addAll(queriesListAll);
         allSqlQueries.addAll(queriesListDatabaseSpecific);
         return allSqlQueries;

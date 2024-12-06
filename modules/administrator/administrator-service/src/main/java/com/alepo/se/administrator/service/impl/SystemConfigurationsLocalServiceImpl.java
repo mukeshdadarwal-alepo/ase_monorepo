@@ -12,6 +12,7 @@ import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.util.PropsValues;
 
 import java.util.Arrays;
@@ -153,7 +154,7 @@ public class SystemConfigurationsLocalServiceImpl extends SystemConfigurationsLo
                 values = new TreeMap<String, String>(String.CASE_INSENSITIVE_ORDER);
                 long subSystemIndex = getSubSystemIndex(subSystemId);
                 List<SystemConfigurations> systemConfigurationsList = this.systemConfigurationsPersistence
-                        .findByConfigGroupAndSubSystemIndex(configGroup, subSystemIndex);
+                        .findByConfigGroupAndSubSystemIndex(configGroup, subSystemIndex, CompanyThreadLocal.getCompanyId());
                 if (systemConfigurationsList.size() > 0)
                 {
                     for (SystemConfigurations systemConfigurations : systemConfigurationsList)
@@ -213,7 +214,7 @@ public class SystemConfigurationsLocalServiceImpl extends SystemConfigurationsLo
                 values = new TreeMap<String, String>(String.CASE_INSENSITIVE_ORDER);
                 long subSystemIndex = getSubSystemIndex(subSystemId);
                 List<SystemConfigurations> systemConfigurationsList = this.systemConfigurationsPersistence
-                        .findByConfigGroupAndSubSystemIndex(configGroup, subSystemIndex);
+                        .findByConfigGroupAndSubSystemIndex(configGroup, subSystemIndex, CompanyThreadLocal.getCompanyId());
                 if (systemConfigurationsList.size() > 0)
                 {
                     String[] tags_array = tags_input.split(",");
@@ -319,7 +320,7 @@ public class SystemConfigurationsLocalServiceImpl extends SystemConfigurationsLo
     {
         try
         {
-            SubSystems subSystemId = subSystemsPersistence.findBySubSystemId(subsystemId);
+            SubSystems subSystemId = subSystemsPersistence.findBySubSystemId(subsystemId, CompanyThreadLocal.getCompanyId());
             return subSystemId.getSubSystemIndex();
         }
         catch (NoSuchSubSystemsException e)
