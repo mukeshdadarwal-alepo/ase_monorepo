@@ -41,6 +41,7 @@ public class NotificationObjWrapper extends BaseModelWrapper<NotificationObj> im
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("notificationId", getNotificationId());
         attributes.put("contents", getContents());
         attributes.put("createdDate", getCreatedDate());
@@ -60,6 +61,11 @@ public class NotificationObjWrapper extends BaseModelWrapper<NotificationObj> im
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long notificationId = (Long) attributes.get("notificationId");
         if (notificationId != null)
         {
@@ -120,6 +126,18 @@ public class NotificationObjWrapper extends BaseModelWrapper<NotificationObj> im
         {
             setSerializedObj(serializedObj);
         }
+    }
+
+
+    /**
+     * Returns the company ID of this notification obj.
+     *
+     * @return the company ID of this notification obj
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -296,6 +314,18 @@ public class NotificationObjWrapper extends BaseModelWrapper<NotificationObj> im
     public void persist()
     {
         model.persist();
+    }
+
+
+    /**
+     * Sets the company ID of this notification obj.
+     *
+     * @param companyId the company ID of this notification obj
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

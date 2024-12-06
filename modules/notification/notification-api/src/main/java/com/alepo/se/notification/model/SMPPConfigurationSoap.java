@@ -32,6 +32,7 @@ public class SMPPConfigurationSoap implements Serializable
     public static SMPPConfigurationSoap toSoapModel(SMPPConfiguration model)
     {
         SMPPConfigurationSoap soapModel = new SMPPConfigurationSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setRecId(model.getRecId());
         soapModel.setHost(model.getHost());
         soapModel.setPort(model.getPort());
@@ -106,6 +107,18 @@ public class SMPPConfigurationSoap implements Serializable
     public void setPrimaryKey(int pk)
     {
         setRecId(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -288,6 +301,7 @@ public class SMPPConfigurationSoap implements Serializable
         _password = password;
     }
 
+    private long _companyId;
     private int _recId;
     private String _host;
     private String _port;

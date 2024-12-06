@@ -42,6 +42,174 @@ public interface NotificationObjPersistence extends BasePersistence<Notification
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
     /**
+     * Returns all the notification objs where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching notification objs
+     */
+    public java.util.List<NotificationObj> findByCompanyId(long companyId);
+
+
+    /**
+     * Returns a range of all the notification objs where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>NotificationObjModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of notification objs
+     * @param end the upper bound of the range of notification objs (not inclusive)
+     * @return the range of matching notification objs
+     */
+    public java.util.List<NotificationObj> findByCompanyId(long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the notification objs where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>NotificationObjModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of notification objs
+     * @param end the upper bound of the range of notification objs (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching notification objs
+     */
+    public java.util.List<NotificationObj> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<NotificationObj> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the notification objs where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>NotificationObjModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of notification objs
+     * @param end the upper bound of the range of notification objs (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching notification objs
+     */
+    public java.util.List<NotificationObj> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<NotificationObj> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first notification obj in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching notification obj
+     * @throws NoSuchNotificationObjException if a matching notification obj could not be
+     *             found
+     */
+    public NotificationObj findByCompanyId_First(long companyId, com.liferay.portal.kernel.util.OrderByComparator<NotificationObj> orderByComparator)
+            throws NoSuchNotificationObjException;
+
+
+    /**
+     * Returns the first notification obj in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching notification obj, or <code>null</code> if a matching
+     *         notification obj could not be found
+     */
+    public NotificationObj fetchByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<NotificationObj> orderByComparator);
+
+
+    /**
+     * Returns the last notification obj in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching notification obj
+     * @throws NoSuchNotificationObjException if a matching notification obj could not be
+     *             found
+     */
+    public NotificationObj findByCompanyId_Last(long companyId, com.liferay.portal.kernel.util.OrderByComparator<NotificationObj> orderByComparator)
+            throws NoSuchNotificationObjException;
+
+
+    /**
+     * Returns the last notification obj in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching notification obj, or <code>null</code> if a matching
+     *         notification obj could not be found
+     */
+    public NotificationObj fetchByCompanyId_Last(long companyId, com.liferay.portal.kernel.util.OrderByComparator<NotificationObj> orderByComparator);
+
+
+    /**
+     * Returns the notification objs before and after the current notification obj in the
+     * ordered set where companyId = &#63;.
+     *
+     * @param notificationId the primary key of the current notification obj
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next notification obj
+     * @throws NoSuchNotificationObjException if a notification obj with the primary key
+     *             could not be found
+     */
+    public NotificationObj[] findByCompanyId_PrevAndNext(long notificationId, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<NotificationObj> orderByComparator) throws NoSuchNotificationObjException;
+
+
+    /**
+     * Removes all the notification objs where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public void removeByCompanyId(long companyId);
+
+
+    /**
+     * Returns the number of notification objs where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching notification objs
+     */
+    public int countByCompanyId(long companyId);
+
+
+    /**
      * Caches the notification obj in the entity cache if it is enabled.
      *
      * @param notificationObj the notification obj

@@ -1,10 +1,12 @@
 create table emailRuleLog (
+	companyId LONG,
 	emailRuleLogIndex LONG not null primary key,
 	executionTime DATE null,
 	ruleName VARCHAR(75) null
 );
 
 create table emailRuleTransactionLog (
+	companyId LONG,
 	emailRuleTransactionLogIndex LONG not null primary key,
 	emailRuleLogIndex LONG,
 	userIndex VARCHAR(75) null,
@@ -14,6 +16,7 @@ create table emailRuleTransactionLog (
 );
 
 create table emailrule (
+	companyId LONG,
 	ruleIndex LONG not null primary key,
 	ruleName VARCHAR(75) null,
 	run VARCHAR(75) null,
@@ -31,6 +34,7 @@ create table emailrule (
 );
 
 create table event (
+	companyId LONG,
 	eventname VARCHAR(75) not null primary key,
 	eventtype INTEGER,
 	subject VARCHAR(75) null,
@@ -48,6 +52,7 @@ create table event (
 );
 
 create table eventtype (
+	companyId LONG,
 	eventtypeid INTEGER not null primary key,
 	classname VARCHAR(75) null,
 	typename VARCHAR(75) null,
@@ -56,21 +61,30 @@ create table eventtype (
 );
 
 create table eventvariables (
+	companyId LONG,
 	variableName VARCHAR(75) not null primary key,
 	executeScript VARCHAR(75) null
 );
 
 create table notificationlogs (
+	companyId LONG,
 	notificationLogId LONG not null primary key,
 	notificationId LONG,
 	createdDate DATE null,
 	processDate DATE null,
 	responseCode INTEGER,
 	responseString VARCHAR(75) null,
-	currentRetryCount INTEGER
+	currentRetryCount INTEGER,
+	Contents VARCHAR(75) null,
+	EventName VARCHAR(75) null,
+	EventTypeIndex LONG,
+	TimeToLive LONG,
+	Sync BOOLEAN,
+	SerializedObj VARCHAR(75) null
 );
 
 create table notifications (
+	companyId LONG,
 	notificationId LONG not null primary key,
 	contents VARCHAR(75) null,
 	createdDate DATE null,
@@ -86,6 +100,7 @@ create table notifications (
 );
 
 create table smppconfigurations (
+	companyId LONG,
 	recid INTEGER not null primary key,
 	host VARCHAR(75) null,
 	port VARCHAR(75) null,

@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -72,13 +73,14 @@ public class NotificationObjModelImpl extends BaseModelImpl<NotificationObj> imp
      * interface instead.
      */
     public static final String TABLE_NAME = "notifications";
-    public static final Object[][] TABLE_COLUMNS = {{"notificationId", Types.BIGINT}, {"contents", Types.VARCHAR}, {"createdDate", Types.TIMESTAMP},
-            {"lastProcessDate", Types.TIMESTAMP}, {"responseCode", Types.INTEGER}, {"responseString", Types.VARCHAR}, {"retryCount", Types.INTEGER},
-            {"timetolive", Types.BIGINT}, {"sync", Types.BOOLEAN}, {"eventName", Types.VARCHAR}, {"eventTypeIndex", Types.BIGINT},
-            {"serializedObj", Types.VARCHAR}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"notificationId", Types.BIGINT}, {"contents", Types.VARCHAR},
+            {"createdDate", Types.TIMESTAMP}, {"lastProcessDate", Types.TIMESTAMP}, {"responseCode", Types.INTEGER},
+            {"responseString", Types.VARCHAR}, {"retryCount", Types.INTEGER}, {"timetolive", Types.BIGINT}, {"sync", Types.BOOLEAN},
+            {"eventName", Types.VARCHAR}, {"eventTypeIndex", Types.BIGINT}, {"serializedObj", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("notificationId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("contents", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("createdDate", Types.TIMESTAMP);
@@ -92,7 +94,7 @@ public class NotificationObjModelImpl extends BaseModelImpl<NotificationObj> imp
         TABLE_COLUMNS_MAP.put("eventTypeIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("serializedObj", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table notifications (notificationId LONG not null primary key,contents VARCHAR(75) null,createdDate DATE null,lastProcessDate DATE null,responseCode INTEGER,responseString VARCHAR(75) null,retryCount INTEGER,timetolive LONG,sync BOOLEAN,eventName VARCHAR(75) null,eventTypeIndex LONG,serializedObj VARCHAR(75) null)";
+    public static final String TABLE_SQL_CREATE = "create table notifications (companyId LONG,notificationId LONG not null primary key,contents VARCHAR(75) null,createdDate DATE null,lastProcessDate DATE null,responseCode INTEGER,responseString VARCHAR(75) null,retryCount INTEGER,timetolive LONG,sync BOOLEAN,eventName VARCHAR(75) null,eventTypeIndex LONG,serializedObj VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table notifications";
     public static final String ORDER_BY_JPQL = " ORDER BY notificationObj.notificationId ASC";
     public static final String ORDER_BY_SQL = " ORDER BY notifications.notificationId ASC";
@@ -103,7 +105,12 @@ public class NotificationObjModelImpl extends BaseModelImpl<NotificationObj> imp
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long NOTIFICATIONID_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long NOTIFICATIONID_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -139,6 +146,7 @@ public class NotificationObjModelImpl extends BaseModelImpl<NotificationObj> imp
             return null;
         }
         NotificationObj model = new NotificationObjImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setNotificationId(soapModel.getNotificationId());
         model.setContents(soapModel.getContents());
         model.setCreatedDate(soapModel.getCreatedDate());
@@ -297,6 +305,8 @@ public class NotificationObjModelImpl extends BaseModelImpl<NotificationObj> imp
     {
         Map<String, Function<NotificationObj, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<NotificationObj, Object>>();
         Map<String, BiConsumer<NotificationObj, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<NotificationObj, ?>>();
+        attributeGetterFunctions.put("companyId", NotificationObj::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<NotificationObj, Long>) NotificationObj::setCompanyId);
         attributeGetterFunctions.put("notificationId", NotificationObj::getNotificationId);
         attributeSetterBiConsumers.put("notificationId", (BiConsumer<NotificationObj, Long>) NotificationObj::setNotificationId);
         attributeGetterFunctions.put("contents", NotificationObj::getContents);
@@ -323,6 +333,36 @@ public class NotificationObjModelImpl extends BaseModelImpl<NotificationObj> imp
         attributeSetterBiConsumers.put("serializedObj", (BiConsumer<NotificationObj, String>) NotificationObj::setSerializedObj);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -614,7 +654,7 @@ public class NotificationObjModelImpl extends BaseModelImpl<NotificationObj> imp
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, NotificationObj.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), NotificationObj.class.getName(), getPrimaryKey());
     }
 
 
@@ -642,6 +682,7 @@ public class NotificationObjModelImpl extends BaseModelImpl<NotificationObj> imp
     public Object clone()
     {
         NotificationObjImpl notificationObjImpl = new NotificationObjImpl();
+        notificationObjImpl.setCompanyId(getCompanyId());
         notificationObjImpl.setNotificationId(getNotificationId());
         notificationObjImpl.setContents(getContents());
         notificationObjImpl.setCreatedDate(getCreatedDate());
@@ -743,6 +784,7 @@ public class NotificationObjModelImpl extends BaseModelImpl<NotificationObj> imp
     public CacheModel<NotificationObj> toCacheModel()
     {
         NotificationObjCacheModel notificationObjCacheModel = new NotificationObjCacheModel();
+        notificationObjCacheModel.companyId = getCompanyId();
         notificationObjCacheModel.notificationId = getNotificationId();
         notificationObjCacheModel.contents = getContents();
         String contents = notificationObjCacheModel.contents;
@@ -847,6 +889,7 @@ public class NotificationObjModelImpl extends BaseModelImpl<NotificationObj> imp
         private static final Function<InvocationHandler, NotificationObj> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _notificationId;
     private String _contents;
     private Date _createdDate;
@@ -889,6 +932,7 @@ public class NotificationObjModelImpl extends BaseModelImpl<NotificationObj> imp
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("notificationId", _notificationId);
         _columnOriginalValues.put("contents", _contents);
         _columnOriginalValues.put("createdDate", _createdDate);
@@ -915,18 +959,19 @@ public class NotificationObjModelImpl extends BaseModelImpl<NotificationObj> imp
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("notificationId", 1L);
-        columnBitmasks.put("contents", 2L);
-        columnBitmasks.put("createdDate", 4L);
-        columnBitmasks.put("lastProcessDate", 8L);
-        columnBitmasks.put("responseCode", 16L);
-        columnBitmasks.put("responseString", 32L);
-        columnBitmasks.put("retryCount", 64L);
-        columnBitmasks.put("timetolive", 128L);
-        columnBitmasks.put("sync", 256L);
-        columnBitmasks.put("eventName", 512L);
-        columnBitmasks.put("eventTypeIndex", 1024L);
-        columnBitmasks.put("serializedObj", 2048L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("notificationId", 2L);
+        columnBitmasks.put("contents", 4L);
+        columnBitmasks.put("createdDate", 8L);
+        columnBitmasks.put("lastProcessDate", 16L);
+        columnBitmasks.put("responseCode", 32L);
+        columnBitmasks.put("responseString", 64L);
+        columnBitmasks.put("retryCount", 128L);
+        columnBitmasks.put("timetolive", 256L);
+        columnBitmasks.put("sync", 512L);
+        columnBitmasks.put("eventName", 1024L);
+        columnBitmasks.put("eventTypeIndex", 2048L);
+        columnBitmasks.put("serializedObj", 4096L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;
