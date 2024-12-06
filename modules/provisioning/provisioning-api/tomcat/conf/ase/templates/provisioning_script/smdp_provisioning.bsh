@@ -1,9 +1,10 @@
+import org.apache.commons.lang.StringUtils;
+import org.json.JSONObject;
 import com.alepo.se.workflow.handler.*;
 import com.alepo.se.crm.inventory.model.InventoryRepository;
 import com.alepo.se.crm.inventory.service.InventoryRepositoryLocalServiceUtil;
 import com.alepo.se.crm.inventory.enums.InventoryState;
 import com.alepo.se.crm.subscriber.activity.processor.esim.EsimAcitivityUtil;
-import org.json.JSONObject;
 
 logger.info("=========eSIM Provisioning: IN===============================================");
 org.apache.log4j.MDC.put("RequestId",provisioningParam.get("transactionId"));
@@ -21,43 +22,44 @@ def serviceState = provisioningParam.get("SERVICESTATE");
 boolean onAdd = false, onRemove = false, onUpdate = false;
 
 boolean isEsimService = Boolean.parseBoolean(provisioningParam.get("ESIM"));
-logger.info("Service is of type ESIM: " + isEsimService);
+logger.info("ESIM service parameter value: " + isEsimService);
 
 boolean isSubscriberActive = provisioningParam.get("SUBSCRIBERSTATE").equals("ACTIVE");
 
-if(provisioningParam.get("PROVISIONING_HOOK").equalsIgnoreCase("Services.onAddCommand")) {
-	logger.info("eSIM provisioning command: Add");
+if(provisioningParam.get("PROVISIONING_HOOK").equalsIgnoreCase("Services.onAddCommand")) 
+{
 	onAdd = true;
 }
-else if(provisioningParam.get("PROVISIONING_HOOK").equalsIgnoreCase("Services.onUpdateCommand")) {
-	logger.info("eSIM provisioning command: Update");
+	else if(provisioningParam.get("PROVISIONING_HOOK").equalsIgnoreCase("Services.onUpdateCommand")) 
+{
 	Set<String> validOperations = Set.of("approveSubscriber");
 	onUpdate = validOperations.contains(operationName) && serviceState.equalsIgnoreCase("0");
 }
-else if(provisioningParam.get("PROVISIONING_HOOK").equalsIgnoreCase("Services.onRemoveCommand")) {
-	logger.info("eSIM provisioning command: Remove");
+	else if(provisioningParam.get("PROVISIONING_HOOK").equalsIgnoreCase("Services.onRemoveCommand")) 
+{
 	onRemove = true;
 	EID = provisioningParam.get("OLD_EID");
 	ICCID = provisioningParam.get("OLD_ICCID");	
 	isEsimService = StringUtils.isNotEmpty(ICCID);	
 }
-	
+		
 if(!isEsimService)
 {
-	logger.info("Service is not eSIM type. Skipping provisioning.");
+	logger.info("ESIM service parameter value is false, Skipping provisioning.");
 	response.setStatusCode(0);
-	response.setStatusMessage("Service is not eSIM type, Provisioning is skipped for " + operationName + " operation");
+	response.setStatusMessage("ESIM service parameter value is false, Provisioning is skipped");
 }
-if(onAdd && !isSubscriberActive)
+else if(onAdd && !isSubscriberActive)
 {
-	logger.info("Subscriber in not in Active state, Provisioning is skipped for " + operationName + " operation");
+	logger.info("Subscriber in not in Active state, Provisioning is skipped");
 	response.setStatusCode(0);
 	response.setStatusMessage("Subscriber in not in Active state, Provisioning is skipped for " + operationName + " operation");
 }
 else { 
+	logger.info("eSIM provisioning command: " + provisioningParam.get("PROVISIONING_HOOK"));
 	logger.info("EID in provisioning request: " + EID);
 	logger.info("ICCID in provisioning request: " + ICCID);
-		
+
 	if(onAdd || onUpdate)
 	{
 		ctx.setValue("iccid", ICCID);
