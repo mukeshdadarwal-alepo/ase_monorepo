@@ -12,4 +12,11 @@ a.morelink {
 .info {
 	height: 120px;
 }
+.h100{
+    height: 100px !important;
+}
+.banksToDeduct
+{
+	width : 100px !important;
+}
 </style>
