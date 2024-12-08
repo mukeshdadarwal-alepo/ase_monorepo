@@ -561,6 +561,14 @@ public class InventoryRepositoryLocalServiceWrapper implements InventoryReposito
     }
 
 
+    @Override
+    public java.util.List<com.alepo.se.crm.inventory.model.InventoryRepository> getInventoryRepositoryListByCustomQuery(String queryId,
+            java.util.Map<String, Object> filterClause) throws ClassNotFoundException
+    {
+        return _inventoryRepositoryLocalService.getInventoryRepositoryListByCustomQuery(queryId, filterClause);
+    }
+
+
     /**
      * Returns the status of inventory, or "No status defined" if the value is null.
      *

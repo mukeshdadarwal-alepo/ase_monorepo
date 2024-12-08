@@ -302,7 +302,7 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
         }
         logger.info("Check if this inventory is available");
         if ((inventoryRepository.getStatus() == AVAVILABLE_INVENTORY && inventoryRepository.getUserIndex() == 0l
-                && getInventoryStatus(inventoryItem).equalsIgnoreCase("Available") )
+                && getInventoryStatus(inventoryItem).equalsIgnoreCase("Available"))
                 || (isCapacityAvailable(inventoryRepository) && inventoryRepository.getUserIndex() == subscriberIndex))
         {
             return true;
@@ -1278,5 +1278,22 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
             logger.trace(e);
         }
         return listOfReservedInventories;
+    }
+
+
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    public List<InventoryRepository> getInventoryRepositoryListByCustomQuery(String queryId, Map<String, Object> filterClause)
+            throws ClassNotFoundException
+    {
+        String customQuery = SqlQueriesUtil.getInstance().getQuery(queryId);
+        customQuery = customQuery.replace("@APPLICATION_DATE@", AjaxHelper.getDbDateFormat(new Date()));
+        customQuery = customQuery.replace("SELECT_CLAUSE", "inventoryRepository.*");
+        customQuery = customQuery.replace("WHERE_CLAUSE", "1=1");
+        logger.debug("CustomQuery: " + customQuery);
+        Map<String, Class<?>> classMap = new HashMap<String, Class<?>>();
+        classMap.put("inventoryRepository", UIHelper.returnEntityIMPL(InventoryRepository.class));
+        List<InventoryRepository> inventoryRepositoryList = (List) CustomQueryLocalServiceUtil.queryResultSet(customQuery, null, classMap,
+                filterClause, 0, 99999);
+        return inventoryRepositoryList;
     }
 }

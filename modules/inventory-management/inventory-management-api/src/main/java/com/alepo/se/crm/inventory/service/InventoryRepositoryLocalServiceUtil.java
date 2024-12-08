@@ -23,6 +23,7 @@ import com.liferay.portal.kernel.util.OrderByComparator;
 import java.io.Serializable;
 
 import java.util.List;
+import java.util.Map;
 
 
 /**
@@ -515,6 +516,13 @@ public class InventoryRepositoryLocalServiceUtil
     public static InventoryRepository getInventoryRepositoryDB(String inventoryItem) throws SystemException
     {
         return getService().getInventoryRepositoryDB(inventoryItem);
+    }
+
+
+    public static List<InventoryRepository> getInventoryRepositoryListByCustomQuery(String queryId, Map<String, Object> filterClause)
+            throws ClassNotFoundException
+    {
+        return getService().getInventoryRepositoryListByCustomQuery(queryId, filterClause);
     }
 
 

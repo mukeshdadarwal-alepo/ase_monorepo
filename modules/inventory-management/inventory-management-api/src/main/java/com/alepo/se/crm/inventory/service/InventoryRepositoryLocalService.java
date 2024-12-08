@@ -16,7 +16,6 @@ import com.alepo.se.crm.inventory.exception.NoSuchInventoryRepositoryException;
 import com.alepo.se.crm.inventory.exception.NoSuchInventoryTypeException;
 import com.alepo.se.crm.inventory.model.InventoryRepository;
 import com.alepo.se.crm.inventory.model.StockTransferNotes;
-
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
@@ -35,9 +34,9 @@ import com.liferay.portal.kernel.transaction.Transactional;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
-
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import org.osgi.annotation.versioning.ProviderType;
 
@@ -446,6 +445,11 @@ public interface InventoryRepositoryLocalService extends BaseLocalService, Persi
      */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public InventoryRepository getInventoryRepositoryDB(String inventoryItem) throws SystemException;
+
+
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public List<InventoryRepository> getInventoryRepositoryListByCustomQuery(String queryId, Map<String, Object> filterClause)
+            throws ClassNotFoundException;
 
 
     /**
