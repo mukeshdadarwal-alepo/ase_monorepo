@@ -612,8 +612,18 @@ body {
     font-size: 12px;
     padding-top: 6px;
     font-weight: 900; /* Add this line for Font Awesome icons */
+     pointer-events: none;
 }
 
+.alepo-accordion-header {
+    cursor: pointer;
+}
+
+.alepo-accordion-header .accordion-toggle {
+    text-decoration: none;
+    position: relative;
+    padding-right: 20px; /* Make space for caret */
+}
 
 
 .alepo-accordion-header .accordion-toggle:after {
