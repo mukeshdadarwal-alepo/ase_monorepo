@@ -138,72 +138,80 @@ public class BillingStatisticsUtil
 
 
     /**
-     * Returns the billing statistics where status = &#63; or throws a
-     * <code>NoSuchBillingStatisticsException</code> if it could not be found.
+     * Returns the billing statistics where status = &#63; and companyId = &#63; or throws
+     * a <code>NoSuchBillingStatisticsException</code> if it could not be found.
      *
      * @param status the status
+     * @param companyId the company ID
      * @return the matching billing statistics
      * @throws NoSuchBillingStatisticsException if a matching billing statistics could not
      *             be found
      */
-    public static BillingStatistics findByBillingStatisticsByStatus(String status)
+    public static BillingStatistics findByBillingStatisticsByStatus(String status, long companyId)
             throws com.alepo.se.crm.billing.exception.NoSuchBillingStatisticsException
     {
-        return getPersistence().findByBillingStatisticsByStatus(status);
+        return getPersistence().findByBillingStatisticsByStatus(status, companyId);
     }
 
 
     /**
-     * Returns the billing statistics where status = &#63; or returns <code>null</code> if
-     * it could not be found. Uses the finder cache.
+     * Returns the billing statistics where status = &#63; and companyId = &#63; or
+     * returns <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param status the status
+     * @param companyId the company ID
      * @return the matching billing statistics, or <code>null</code> if a matching billing
      *         statistics could not be found
      */
-    public static BillingStatistics fetchByBillingStatisticsByStatus(String status)
+    public static BillingStatistics fetchByBillingStatisticsByStatus(String status, long companyId)
     {
-        return getPersistence().fetchByBillingStatisticsByStatus(status);
+        return getPersistence().fetchByBillingStatisticsByStatus(status, companyId);
     }
 
 
     /**
-     * Returns the billing statistics where status = &#63; or returns <code>null</code> if
-     * it could not be found, optionally using the finder cache.
+     * Returns the billing statistics where status = &#63; and companyId = &#63; or
+     * returns <code>null</code> if it could not be found, optionally using the finder
+     * cache.
      *
      * @param status the status
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching billing statistics, or <code>null</code> if a matching billing
      *         statistics could not be found
      */
-    public static BillingStatistics fetchByBillingStatisticsByStatus(String status, boolean useFinderCache)
+    public static BillingStatistics fetchByBillingStatisticsByStatus(String status, long companyId, boolean useFinderCache)
     {
-        return getPersistence().fetchByBillingStatisticsByStatus(status, useFinderCache);
+        return getPersistence().fetchByBillingStatisticsByStatus(status, companyId, useFinderCache);
     }
 
 
     /**
-     * Removes the billing statistics where status = &#63; from the database.
+     * Removes the billing statistics where status = &#63; and companyId = &#63; from the
+     * database.
      *
      * @param status the status
+     * @param companyId the company ID
      * @return the billing statistics that was removed
      */
-    public static BillingStatistics removeByBillingStatisticsByStatus(String status)
+    public static BillingStatistics removeByBillingStatisticsByStatus(String status, long companyId)
             throws com.alepo.se.crm.billing.exception.NoSuchBillingStatisticsException
     {
-        return getPersistence().removeByBillingStatisticsByStatus(status);
+        return getPersistence().removeByBillingStatisticsByStatus(status, companyId);
     }
 
 
     /**
-     * Returns the number of billing statisticses where status = &#63;.
+     * Returns the number of billing statisticses where status = &#63; and companyId =
+     * &#63;.
      *
      * @param status the status
+     * @param companyId the company ID
      * @return the number of matching billing statisticses
      */
-    public static int countByBillingStatisticsByStatus(String status)
+    public static int countByBillingStatisticsByStatus(String status, long companyId)
     {
-        return getPersistence().countByBillingStatisticsByStatus(status);
+        return getPersistence().countByBillingStatisticsByStatus(status, companyId);
     }
 
 

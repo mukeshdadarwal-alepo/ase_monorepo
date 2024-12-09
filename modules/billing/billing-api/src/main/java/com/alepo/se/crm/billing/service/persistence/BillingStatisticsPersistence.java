@@ -42,56 +42,64 @@ public interface BillingStatisticsPersistence extends BasePersistence<BillingSta
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
     /**
-     * Returns the billing statistics where status = &#63; or throws a
-     * <code>NoSuchBillingStatisticsException</code> if it could not be found.
+     * Returns the billing statistics where status = &#63; and companyId = &#63; or throws
+     * a <code>NoSuchBillingStatisticsException</code> if it could not be found.
      *
      * @param status the status
+     * @param companyId the company ID
      * @return the matching billing statistics
      * @throws NoSuchBillingStatisticsException if a matching billing statistics could not
      *             be found
      */
-    public BillingStatistics findByBillingStatisticsByStatus(String status) throws NoSuchBillingStatisticsException;
+    public BillingStatistics findByBillingStatisticsByStatus(String status, long companyId) throws NoSuchBillingStatisticsException;
 
 
     /**
-     * Returns the billing statistics where status = &#63; or returns <code>null</code> if
-     * it could not be found. Uses the finder cache.
+     * Returns the billing statistics where status = &#63; and companyId = &#63; or
+     * returns <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param status the status
+     * @param companyId the company ID
      * @return the matching billing statistics, or <code>null</code> if a matching billing
      *         statistics could not be found
      */
-    public BillingStatistics fetchByBillingStatisticsByStatus(String status);
+    public BillingStatistics fetchByBillingStatisticsByStatus(String status, long companyId);
 
 
     /**
-     * Returns the billing statistics where status = &#63; or returns <code>null</code> if
-     * it could not be found, optionally using the finder cache.
+     * Returns the billing statistics where status = &#63; and companyId = &#63; or
+     * returns <code>null</code> if it could not be found, optionally using the finder
+     * cache.
      *
      * @param status the status
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching billing statistics, or <code>null</code> if a matching billing
      *         statistics could not be found
      */
-    public BillingStatistics fetchByBillingStatisticsByStatus(String status, boolean useFinderCache);
+    public BillingStatistics fetchByBillingStatisticsByStatus(String status, long companyId, boolean useFinderCache);
 
 
     /**
-     * Removes the billing statistics where status = &#63; from the database.
+     * Removes the billing statistics where status = &#63; and companyId = &#63; from the
+     * database.
      *
      * @param status the status
+     * @param companyId the company ID
      * @return the billing statistics that was removed
      */
-    public BillingStatistics removeByBillingStatisticsByStatus(String status) throws NoSuchBillingStatisticsException;
+    public BillingStatistics removeByBillingStatisticsByStatus(String status, long companyId) throws NoSuchBillingStatisticsException;
 
 
     /**
-     * Returns the number of billing statisticses where status = &#63;.
+     * Returns the number of billing statisticses where status = &#63; and companyId =
+     * &#63;.
      *
      * @param status the status
+     * @param companyId the company ID
      * @return the number of matching billing statisticses
      */
-    public int countByBillingStatisticsByStatus(String status);
+    public int countByBillingStatisticsByStatus(String status, long companyId);
 
 
     /**

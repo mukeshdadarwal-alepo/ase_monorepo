@@ -410,6 +410,7 @@
 
 		<finder return-type="BillingStatistics" name="BillingStatisticsByStatus">
 			<finder-column name="status"></finder-column>
+			<finder-column name="companyId" />
 		</finder>
 		<!-- Add finder for companyId -->
         <finder name="CompanyId" return-type="Collection">
