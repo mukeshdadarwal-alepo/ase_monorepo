@@ -71,6 +71,7 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.lang.reflect.Method;
@@ -1703,7 +1704,7 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
             throws PortalException, SystemException
     {
         List<ServicesTransactions> servicesTransactionList = this.servicesTransactionsPersistence.findByExpierServicesTransactions(subscriberIndex,
-                productIndex, new Date());
+                productIndex, new Date(), CompanyThreadLocal.getCompanyId());
         return servicesTransactionList;
     }
 
@@ -1724,7 +1725,7 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
             throws PortalException, SystemException
     {
         List<ServicesTransactions> servicesTransactionList = this.servicesTransactionsPersistence.findByServicesTransactions(subscriberIndex,
-                productIndex, state);
+                productIndex, state, CompanyThreadLocal.getCompanyId());
         return servicesTransactionList;
     }
 
@@ -1773,7 +1774,7 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
             throws PortalException, SystemException
     {
         List<ServicesTransactions> servicesTransactionList = this.servicesTransactionsPersistence
-                .findByServicesTransactionsStateNotEqual(subscriberIndex, productIndex, state);
+                .findByServicesTransactionsStateNotEqual(subscriberIndex, productIndex, state, CompanyThreadLocal.getCompanyId());
         return servicesTransactionList;
     }
 
@@ -1795,7 +1796,7 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
             throws SystemException
     {
         return this.servicesTransactionsPersistence.findByServiceIndexAndUserIndexAndState(subscriberIndex, serviceIndex, planIndex,
-                ServiceState.CANCELLED.getIntValue());
+                ServiceState.CANCELLED.getIntValue(), CompanyThreadLocal.getCompanyId());
     }
 
 
@@ -1817,7 +1818,8 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
      */
     public List<ServicesTransactions> getServicesTransactions(Long subscriberIndex, int serviceOptionIndex, int notEqualState) throws SystemException
     {
-        return this.servicesTransactionsPersistence.findByByServiceOptionIndex(subscriberIndex, serviceOptionIndex, notEqualState);
+        return this.servicesTransactionsPersistence.findByByServiceOptionIndex(subscriberIndex, serviceOptionIndex, notEqualState,
+                CompanyThreadLocal.getCompanyId());
     }
 
 
@@ -2160,7 +2162,8 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
      */
     public List<ServicesTransactions> getServiceTransactions(long subscriberIndex, int serviceIndex, int serviceOptionIndex) throws SystemException
     {
-        return this.servicesTransactionsPersistence.findByServiceAndServiceOption(subscriberIndex, serviceIndex, serviceOptionIndex);
+        return this.servicesTransactionsPersistence.findByServiceAndServiceOption(subscriberIndex, serviceIndex, serviceOptionIndex,
+                CompanyThreadLocal.getCompanyId());
     }
 
 
@@ -2782,7 +2785,7 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
      */
     public List<ServicesTransactions> getServiceTransactions(long serviceIndex) throws SystemException
     {
-        return this.servicesTransactionsPersistence.findByServiceTransactionFromServiceIndex((int) serviceIndex);
+        return this.servicesTransactionsPersistence.findByServiceTransactionFromServiceIndex((int) serviceIndex, CompanyThreadLocal.getCompanyId());
     }
 
 
@@ -2802,7 +2805,8 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
      */
     public List<ServicesTransactions> getServiceTransactions(long serviceIndex, long serviceOptionIndex) throws SystemException
     {
-        return this.servicesTransactionsPersistence.findByServiceTransactionFromServiceOptionIndex((int) serviceIndex, (int) serviceOptionIndex);
+        return this.servicesTransactionsPersistence.findByServiceTransactionFromServiceOptionIndex((int) serviceIndex, (int) serviceOptionIndex,
+                CompanyThreadLocal.getCompanyId());
     }
 
 
@@ -3410,7 +3414,7 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
     public ServicesTransactions getServiceTransactionsBySubscriberAndService(long subscriberIndex, int serviceIndex)
             throws SystemException, NoSuchServicesTransactionsException
     {
-        return servicesTransactionsPersistence.findBySubscriberIndexAndServiceIndex(subscriberIndex, serviceIndex);
+        return servicesTransactionsPersistence.findBySubscriberIndexAndServiceIndex(subscriberIndex, serviceIndex, CompanyThreadLocal.getCompanyId());
     }
 
 
@@ -3587,7 +3591,7 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
     public List<ServicesTransactions> getServiceTransactionsBySubscriberIndex(long subscriberIndex)
             throws SystemException, NoSuchServicesTransactionsException
     {
-        return servicesTransactionsPersistence.findBySubscriberIndex(subscriberIndex);
+        return servicesTransactionsPersistence.findBySubscriberIndex(subscriberIndex, CompanyThreadLocal.getCompanyId());
     }
 
 
@@ -3738,7 +3742,8 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
     public List<ServicesTransactions> getServiceTransactionsBySubscriptionIdentifierIndex(long subscriptionIdentifierIndex)
             throws SystemException, NoSuchServicesTransactionsException
     {
-        return servicesTransactionsPersistence.findBySubscriptionIdentifierIndex(subscriptionIdentifierIndex, ServiceState.CANCELLED.getIntValue());
+        return servicesTransactionsPersistence.findBySubscriptionIdentifierIndex(subscriptionIdentifierIndex, ServiceState.CANCELLED.getIntValue(),
+                CompanyThreadLocal.getCompanyId());
     }
 
 
@@ -3757,7 +3762,8 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
     public List<ServicesTransactions> getServiceTransactionsBySubscriptionIdentifierIndexAndState(long subscriptionIdentifierIndex, int state)
             throws SystemException
     {
-        return servicesTransactionsPersistence.findBySubscriptionIdentifierIndexAndState(subscriptionIdentifierIndex, state);
+        return servicesTransactionsPersistence.findBySubscriptionIdentifierIndexAndState(subscriptionIdentifierIndex, state,
+                CompanyThreadLocal.getCompanyId());
     }
 
 

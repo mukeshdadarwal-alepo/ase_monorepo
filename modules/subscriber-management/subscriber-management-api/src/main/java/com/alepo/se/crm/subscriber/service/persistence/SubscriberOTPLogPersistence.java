@@ -42,56 +42,64 @@ public interface SubscriberOTPLogPersistence extends BasePersistence<SubscriberO
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
     /**
-     * Returns the subscriber otp log where emailOrMobile = &#63; or throws a
-     * <code>NoSuchSubscriberOTPLogException</code> if it could not be found.
+     * Returns the subscriber otp log where emailOrMobile = &#63; and companyId = &#63; or
+     * throws a <code>NoSuchSubscriberOTPLogException</code> if it could not be found.
      *
      * @param emailOrMobile the email or mobile
+     * @param companyId the company ID
      * @return the matching subscriber otp log
      * @throws NoSuchSubscriberOTPLogException if a matching subscriber otp log could not
      *             be found
      */
-    public SubscriberOTPLog findByEmailOrMobile(String emailOrMobile) throws NoSuchSubscriberOTPLogException;
+    public SubscriberOTPLog findByEmailOrMobile(String emailOrMobile, long companyId) throws NoSuchSubscriberOTPLogException;
 
 
     /**
-     * Returns the subscriber otp log where emailOrMobile = &#63; or returns
-     * <code>null</code> if it could not be found. Uses the finder cache.
+     * Returns the subscriber otp log where emailOrMobile = &#63; and companyId = &#63; or
+     * returns <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param emailOrMobile the email or mobile
+     * @param companyId the company ID
      * @return the matching subscriber otp log, or <code>null</code> if a matching
      *         subscriber otp log could not be found
      */
-    public SubscriberOTPLog fetchByEmailOrMobile(String emailOrMobile);
+    public SubscriberOTPLog fetchByEmailOrMobile(String emailOrMobile, long companyId);
 
 
     /**
-     * Returns the subscriber otp log where emailOrMobile = &#63; or returns
-     * <code>null</code> if it could not be found, optionally using the finder cache.
+     * Returns the subscriber otp log where emailOrMobile = &#63; and companyId = &#63; or
+     * returns <code>null</code> if it could not be found, optionally using the finder
+     * cache.
      *
      * @param emailOrMobile the email or mobile
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching subscriber otp log, or <code>null</code> if a matching
      *         subscriber otp log could not be found
      */
-    public SubscriberOTPLog fetchByEmailOrMobile(String emailOrMobile, boolean useFinderCache);
+    public SubscriberOTPLog fetchByEmailOrMobile(String emailOrMobile, long companyId, boolean useFinderCache);
 
 
     /**
-     * Removes the subscriber otp log where emailOrMobile = &#63; from the database.
+     * Removes the subscriber otp log where emailOrMobile = &#63; and companyId = &#63;
+     * from the database.
      *
      * @param emailOrMobile the email or mobile
+     * @param companyId the company ID
      * @return the subscriber otp log that was removed
      */
-    public SubscriberOTPLog removeByEmailOrMobile(String emailOrMobile) throws NoSuchSubscriberOTPLogException;
+    public SubscriberOTPLog removeByEmailOrMobile(String emailOrMobile, long companyId) throws NoSuchSubscriberOTPLogException;
 
 
     /**
-     * Returns the number of subscriber otp logs where emailOrMobile = &#63;.
+     * Returns the number of subscriber otp logs where emailOrMobile = &#63; and companyId
+     * = &#63;.
      *
      * @param emailOrMobile the email or mobile
+     * @param companyId the company ID
      * @return the number of matching subscriber otp logs
      */
-    public int countByEmailOrMobile(String emailOrMobile);
+    public int countByEmailOrMobile(String emailOrMobile, long companyId);
 
 
     /**

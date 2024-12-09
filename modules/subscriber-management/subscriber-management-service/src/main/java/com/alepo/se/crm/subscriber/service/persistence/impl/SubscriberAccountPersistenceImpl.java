@@ -98,24 +98,27 @@ public class SubscriberAccountPersistenceImpl extends BasePersistenceImpl<Subscr
 
 
     /**
-     * Returns the subscriber account where subscriberIndex = &#63; or throws a
-     * <code>NoSuchSubscriberAccountException</code> if it could not be found.
+     * Returns the subscriber account where subscriberIndex = &#63; and companyId = &#63;
+     * or throws a <code>NoSuchSubscriberAccountException</code> if it could not be found.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @return the matching subscriber account
      * @throws NoSuchSubscriberAccountException if a matching subscriber account could not
      *             be found
      */
     @Override
-    public SubscriberAccount findBySubscriberAccountBySubscriberIndex(long subscriberIndex) throws NoSuchSubscriberAccountException
+    public SubscriberAccount findBySubscriberAccountBySubscriberIndex(long subscriberIndex, long companyId) throws NoSuchSubscriberAccountException
     {
-        SubscriberAccount subscriberAccount = fetchBySubscriberAccountBySubscriberIndex(subscriberIndex);
+        SubscriberAccount subscriberAccount = fetchBySubscriberAccountBySubscriberIndex(subscriberIndex, companyId);
         if (subscriberAccount == null)
         {
-            StringBundler sb = new StringBundler(4);
+            StringBundler sb = new StringBundler(6);
             sb.append(_NO_SUCH_ENTITY_WITH_KEY);
             sb.append("subscriberIndex=");
             sb.append(subscriberIndex);
+            sb.append(", companyId=");
+            sb.append(companyId);
             sb.append("}");
             if (_log.isDebugEnabled())
             {
@@ -128,36 +131,39 @@ public class SubscriberAccountPersistenceImpl extends BasePersistenceImpl<Subscr
 
 
     /**
-     * Returns the subscriber account where subscriberIndex = &#63; or returns
-     * <code>null</code> if it could not be found. Uses the finder cache.
+     * Returns the subscriber account where subscriberIndex = &#63; and companyId = &#63;
+     * or returns <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @return the matching subscriber account, or <code>null</code> if a matching
      *         subscriber account could not be found
      */
     @Override
-    public SubscriberAccount fetchBySubscriberAccountBySubscriberIndex(long subscriberIndex)
+    public SubscriberAccount fetchBySubscriberAccountBySubscriberIndex(long subscriberIndex, long companyId)
     {
-        return fetchBySubscriberAccountBySubscriberIndex(subscriberIndex, true);
+        return fetchBySubscriberAccountBySubscriberIndex(subscriberIndex, companyId, true);
     }
 
 
     /**
-     * Returns the subscriber account where subscriberIndex = &#63; or returns
-     * <code>null</code> if it could not be found, optionally using the finder cache.
+     * Returns the subscriber account where subscriberIndex = &#63; and companyId = &#63;
+     * or returns <code>null</code> if it could not be found, optionally using the finder
+     * cache.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching subscriber account, or <code>null</code> if a matching
      *         subscriber account could not be found
      */
     @Override
-    public SubscriberAccount fetchBySubscriberAccountBySubscriberIndex(long subscriberIndex, boolean useFinderCache)
+    public SubscriberAccount fetchBySubscriberAccountBySubscriberIndex(long subscriberIndex, long companyId, boolean useFinderCache)
     {
         Object[] finderArgs = null;
         if (useFinderCache)
         {
-            finderArgs = new Object[]{subscriberIndex};
+            finderArgs = new Object[]{subscriberIndex, companyId};
         }
         Object result = null;
         if (useFinderCache)
@@ -167,16 +173,17 @@ public class SubscriberAccountPersistenceImpl extends BasePersistenceImpl<Subscr
         if (result instanceof SubscriberAccount)
         {
             SubscriberAccount subscriberAccount = (SubscriberAccount) result;
-            if (subscriberIndex != subscriberAccount.getSubscriberIndex())
+            if ((subscriberIndex != subscriberAccount.getSubscriberIndex()) || (companyId != subscriberAccount.getCompanyId()))
             {
                 result = null;
             }
         }
         if (result == null)
         {
-            StringBundler sb = new StringBundler(3);
+            StringBundler sb = new StringBundler(4);
             sb.append(_SQL_SELECT_SUBSCRIBERACCOUNT_WHERE);
             sb.append(_FINDER_COLUMN_SUBSCRIBERACCOUNTBYSUBSCRIBERINDEX_SUBSCRIBERINDEX_2);
+            sb.append(_FINDER_COLUMN_SUBSCRIBERACCOUNTBYSUBSCRIBERINDEX_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -185,6 +192,7 @@ public class SubscriberAccountPersistenceImpl extends BasePersistenceImpl<Subscr
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(subscriberIndex);
+                queryPos.add(companyId);
                 List<SubscriberAccount> list = query.list();
                 if (list.isEmpty())
                 {
@@ -202,11 +210,12 @@ public class SubscriberAccountPersistenceImpl extends BasePersistenceImpl<Subscr
                         {
                             if (!useFinderCache)
                             {
-                                finderArgs = new Object[]{subscriberIndex};
+                                finderArgs = new Object[]{subscriberIndex, companyId};
                             }
-                            _log.warn("SubscriberAccountPersistenceImpl.fetchBySubscriberAccountBySubscriberIndex(long, boolean) with parameters ("
-                                    + StringUtil.merge(finderArgs)
-                                    + ") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
+                            _log.warn(
+                                    "SubscriberAccountPersistenceImpl.fetchBySubscriberAccountBySubscriberIndex(long, long, boolean) with parameters ("
+                                            + StringUtil.merge(finderArgs)
+                                            + ") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
                         }
                     }
                     SubscriberAccount subscriberAccount = list.get(0);
@@ -235,36 +244,41 @@ public class SubscriberAccountPersistenceImpl extends BasePersistenceImpl<Subscr
 
 
     /**
-     * Removes the subscriber account where subscriberIndex = &#63; from the database.
+     * Removes the subscriber account where subscriberIndex = &#63; and companyId = &#63;
+     * from the database.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @return the subscriber account that was removed
      */
     @Override
-    public SubscriberAccount removeBySubscriberAccountBySubscriberIndex(long subscriberIndex) throws NoSuchSubscriberAccountException
+    public SubscriberAccount removeBySubscriberAccountBySubscriberIndex(long subscriberIndex, long companyId) throws NoSuchSubscriberAccountException
     {
-        SubscriberAccount subscriberAccount = findBySubscriberAccountBySubscriberIndex(subscriberIndex);
+        SubscriberAccount subscriberAccount = findBySubscriberAccountBySubscriberIndex(subscriberIndex, companyId);
         return remove(subscriberAccount);
     }
 
 
     /**
-     * Returns the number of subscriber accounts where subscriberIndex = &#63;.
+     * Returns the number of subscriber accounts where subscriberIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @return the number of matching subscriber accounts
      */
     @Override
-    public int countBySubscriberAccountBySubscriberIndex(long subscriberIndex)
+    public int countBySubscriberAccountBySubscriberIndex(long subscriberIndex, long companyId)
     {
         FinderPath finderPath = _finderPathCountBySubscriberAccountBySubscriberIndex;
-        Object[] finderArgs = new Object[]{subscriberIndex};
+        Object[] finderArgs = new Object[]{subscriberIndex, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(2);
+            StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_SUBSCRIBERACCOUNT_WHERE);
             sb.append(_FINDER_COLUMN_SUBSCRIBERACCOUNTBYSUBSCRIBERINDEX_SUBSCRIBERINDEX_2);
+            sb.append(_FINDER_COLUMN_SUBSCRIBERACCOUNTBYSUBSCRIBERINDEX_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -273,6 +287,7 @@ public class SubscriberAccountPersistenceImpl extends BasePersistenceImpl<Subscr
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(subscriberIndex);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -288,7 +303,8 @@ public class SubscriberAccountPersistenceImpl extends BasePersistenceImpl<Subscr
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_SUBSCRIBERACCOUNTBYSUBSCRIBERINDEX_SUBSCRIBERINDEX_2 = "subscriberAccount.subscriberIndex = ?";
+    private static final String _FINDER_COLUMN_SUBSCRIBERACCOUNTBYSUBSCRIBERINDEX_SUBSCRIBERINDEX_2 = "subscriberAccount.subscriberIndex = ? AND ";
+    private static final String _FINDER_COLUMN_SUBSCRIBERACCOUNTBYSUBSCRIBERINDEX_COMPANYID_2 = "subscriberAccount.companyId = ?";
     private FinderPath _finderPathWithPaginationFindByCompanyId;
     private FinderPath _finderPathWithoutPaginationFindByCompanyId;
     private FinderPath _finderPathCountByCompanyId;
@@ -816,8 +832,8 @@ public class SubscriberAccountPersistenceImpl extends BasePersistenceImpl<Subscr
     public void cacheResult(SubscriberAccount subscriberAccount)
     {
         dummyEntityCache.putResult(SubscriberAccountImpl.class, subscriberAccount.getPrimaryKey(), subscriberAccount);
-        dummyFinderCache.putResult(_finderPathFetchBySubscriberAccountBySubscriberIndex, new Object[]{subscriberAccount.getSubscriberIndex()},
-                subscriberAccount);
+        dummyFinderCache.putResult(_finderPathFetchBySubscriberAccountBySubscriberIndex,
+                new Object[]{subscriberAccount.getSubscriberIndex(), subscriberAccount.getCompanyId()}, subscriberAccount);
     }
 
 
@@ -893,7 +909,7 @@ public class SubscriberAccountPersistenceImpl extends BasePersistenceImpl<Subscr
 
     protected void cacheUniqueFindersCache(SubscriberAccountModelImpl subscriberAccountModelImpl)
     {
-        Object[] args = new Object[]{subscriberAccountModelImpl.getSubscriberIndex()};
+        Object[] args = new Object[]{subscriberAccountModelImpl.getSubscriberIndex(), subscriberAccountModelImpl.getCompanyId()};
         dummyFinderCache.putResult(_finderPathCountBySubscriberAccountBySubscriberIndex, args, Long.valueOf(1));
         dummyFinderCache.putResult(_finderPathFetchBySubscriberAccountBySubscriberIndex, args, subscriberAccountModelImpl);
     }
@@ -1379,9 +1395,10 @@ public class SubscriberAccountPersistenceImpl extends BasePersistenceImpl<Subscr
                 true);
         _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
         _finderPathFetchBySubscriberAccountBySubscriberIndex = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchBySubscriberAccountBySubscriberIndex",
-                new String[]{Long.class.getName()}, new String[]{"CNF1"}, true);
+                new String[]{Long.class.getName(), Long.class.getName()}, new String[]{"CNF1", "companyId"}, true);
         _finderPathCountBySubscriberAccountBySubscriberIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
-                "countBySubscriberAccountBySubscriberIndex", new String[]{Long.class.getName()}, new String[]{"CNF1"}, false);
+                "countBySubscriberAccountBySubscriberIndex", new String[]{Long.class.getName(), Long.class.getName()},
+                new String[]{"CNF1", "companyId"}, false);
         _finderPathWithPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByCompanyId",
                 new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
                 new String[]{"companyId"}, true);

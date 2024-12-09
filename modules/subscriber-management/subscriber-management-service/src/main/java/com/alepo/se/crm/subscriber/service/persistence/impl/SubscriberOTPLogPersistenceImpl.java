@@ -94,24 +94,27 @@ public class SubscriberOTPLogPersistenceImpl extends BasePersistenceImpl<Subscri
 
 
     /**
-     * Returns the subscriber otp log where emailOrMobile = &#63; or throws a
-     * <code>NoSuchSubscriberOTPLogException</code> if it could not be found.
+     * Returns the subscriber otp log where emailOrMobile = &#63; and companyId = &#63; or
+     * throws a <code>NoSuchSubscriberOTPLogException</code> if it could not be found.
      *
      * @param emailOrMobile the email or mobile
+     * @param companyId the company ID
      * @return the matching subscriber otp log
      * @throws NoSuchSubscriberOTPLogException if a matching subscriber otp log could not
      *             be found
      */
     @Override
-    public SubscriberOTPLog findByEmailOrMobile(String emailOrMobile) throws NoSuchSubscriberOTPLogException
+    public SubscriberOTPLog findByEmailOrMobile(String emailOrMobile, long companyId) throws NoSuchSubscriberOTPLogException
     {
-        SubscriberOTPLog subscriberOTPLog = fetchByEmailOrMobile(emailOrMobile);
+        SubscriberOTPLog subscriberOTPLog = fetchByEmailOrMobile(emailOrMobile, companyId);
         if (subscriberOTPLog == null)
         {
-            StringBundler sb = new StringBundler(4);
+            StringBundler sb = new StringBundler(6);
             sb.append(_NO_SUCH_ENTITY_WITH_KEY);
             sb.append("emailOrMobile=");
             sb.append(emailOrMobile);
+            sb.append(", companyId=");
+            sb.append(companyId);
             sb.append("}");
             if (_log.isDebugEnabled())
             {
@@ -124,37 +127,40 @@ public class SubscriberOTPLogPersistenceImpl extends BasePersistenceImpl<Subscri
 
 
     /**
-     * Returns the subscriber otp log where emailOrMobile = &#63; or returns
-     * <code>null</code> if it could not be found. Uses the finder cache.
+     * Returns the subscriber otp log where emailOrMobile = &#63; and companyId = &#63; or
+     * returns <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param emailOrMobile the email or mobile
+     * @param companyId the company ID
      * @return the matching subscriber otp log, or <code>null</code> if a matching
      *         subscriber otp log could not be found
      */
     @Override
-    public SubscriberOTPLog fetchByEmailOrMobile(String emailOrMobile)
+    public SubscriberOTPLog fetchByEmailOrMobile(String emailOrMobile, long companyId)
     {
-        return fetchByEmailOrMobile(emailOrMobile, true);
+        return fetchByEmailOrMobile(emailOrMobile, companyId, true);
     }
 
 
     /**
-     * Returns the subscriber otp log where emailOrMobile = &#63; or returns
-     * <code>null</code> if it could not be found, optionally using the finder cache.
+     * Returns the subscriber otp log where emailOrMobile = &#63; and companyId = &#63; or
+     * returns <code>null</code> if it could not be found, optionally using the finder
+     * cache.
      *
      * @param emailOrMobile the email or mobile
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching subscriber otp log, or <code>null</code> if a matching
      *         subscriber otp log could not be found
      */
     @Override
-    public SubscriberOTPLog fetchByEmailOrMobile(String emailOrMobile, boolean useFinderCache)
+    public SubscriberOTPLog fetchByEmailOrMobile(String emailOrMobile, long companyId, boolean useFinderCache)
     {
         emailOrMobile = Objects.toString(emailOrMobile, "");
         Object[] finderArgs = null;
         if (useFinderCache)
         {
-            finderArgs = new Object[]{emailOrMobile};
+            finderArgs = new Object[]{emailOrMobile, companyId};
         }
         Object result = null;
         if (useFinderCache)
@@ -164,14 +170,14 @@ public class SubscriberOTPLogPersistenceImpl extends BasePersistenceImpl<Subscri
         if (result instanceof SubscriberOTPLog)
         {
             SubscriberOTPLog subscriberOTPLog = (SubscriberOTPLog) result;
-            if (!Objects.equals(emailOrMobile, subscriberOTPLog.getEmailOrMobile()))
+            if (!Objects.equals(emailOrMobile, subscriberOTPLog.getEmailOrMobile()) || (companyId != subscriberOTPLog.getCompanyId()))
             {
                 result = null;
             }
         }
         if (result == null)
         {
-            StringBundler sb = new StringBundler(3);
+            StringBundler sb = new StringBundler(4);
             sb.append(_SQL_SELECT_SUBSCRIBEROTPLOG_WHERE);
             boolean bindEmailOrMobile = false;
             if (emailOrMobile.isEmpty())
@@ -183,6 +189,7 @@ public class SubscriberOTPLogPersistenceImpl extends BasePersistenceImpl<Subscri
                 bindEmailOrMobile = true;
                 sb.append(_FINDER_COLUMN_EMAILORMOBILE_EMAILORMOBILE_2);
             }
+            sb.append(_FINDER_COLUMN_EMAILORMOBILE_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -194,6 +201,7 @@ public class SubscriberOTPLogPersistenceImpl extends BasePersistenceImpl<Subscri
                 {
                     queryPos.add(emailOrMobile);
                 }
+                queryPos.add(companyId);
                 List<SubscriberOTPLog> list = query.list();
                 if (list.isEmpty())
                 {
@@ -211,9 +219,9 @@ public class SubscriberOTPLogPersistenceImpl extends BasePersistenceImpl<Subscri
                         {
                             if (!useFinderCache)
                             {
-                                finderArgs = new Object[]{emailOrMobile};
+                                finderArgs = new Object[]{emailOrMobile, companyId};
                             }
-                            _log.warn("SubscriberOTPLogPersistenceImpl.fetchByEmailOrMobile(String, boolean) with parameters ("
+                            _log.warn("SubscriberOTPLogPersistenceImpl.fetchByEmailOrMobile(String, long, boolean) with parameters ("
                                     + StringUtil.merge(finderArgs)
                                     + ") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
                         }
@@ -244,35 +252,39 @@ public class SubscriberOTPLogPersistenceImpl extends BasePersistenceImpl<Subscri
 
 
     /**
-     * Removes the subscriber otp log where emailOrMobile = &#63; from the database.
+     * Removes the subscriber otp log where emailOrMobile = &#63; and companyId = &#63;
+     * from the database.
      *
      * @param emailOrMobile the email or mobile
+     * @param companyId the company ID
      * @return the subscriber otp log that was removed
      */
     @Override
-    public SubscriberOTPLog removeByEmailOrMobile(String emailOrMobile) throws NoSuchSubscriberOTPLogException
+    public SubscriberOTPLog removeByEmailOrMobile(String emailOrMobile, long companyId) throws NoSuchSubscriberOTPLogException
     {
-        SubscriberOTPLog subscriberOTPLog = findByEmailOrMobile(emailOrMobile);
+        SubscriberOTPLog subscriberOTPLog = findByEmailOrMobile(emailOrMobile, companyId);
         return remove(subscriberOTPLog);
     }
 
 
     /**
-     * Returns the number of subscriber otp logs where emailOrMobile = &#63;.
+     * Returns the number of subscriber otp logs where emailOrMobile = &#63; and companyId
+     * = &#63;.
      *
      * @param emailOrMobile the email or mobile
+     * @param companyId the company ID
      * @return the number of matching subscriber otp logs
      */
     @Override
-    public int countByEmailOrMobile(String emailOrMobile)
+    public int countByEmailOrMobile(String emailOrMobile, long companyId)
     {
         emailOrMobile = Objects.toString(emailOrMobile, "");
         FinderPath finderPath = _finderPathCountByEmailOrMobile;
-        Object[] finderArgs = new Object[]{emailOrMobile};
+        Object[] finderArgs = new Object[]{emailOrMobile, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(2);
+            StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_SUBSCRIBEROTPLOG_WHERE);
             boolean bindEmailOrMobile = false;
             if (emailOrMobile.isEmpty())
@@ -284,6 +296,7 @@ public class SubscriberOTPLogPersistenceImpl extends BasePersistenceImpl<Subscri
                 bindEmailOrMobile = true;
                 sb.append(_FINDER_COLUMN_EMAILORMOBILE_EMAILORMOBILE_2);
             }
+            sb.append(_FINDER_COLUMN_EMAILORMOBILE_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -295,6 +308,7 @@ public class SubscriberOTPLogPersistenceImpl extends BasePersistenceImpl<Subscri
                 {
                     queryPos.add(emailOrMobile);
                 }
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -310,8 +324,9 @@ public class SubscriberOTPLogPersistenceImpl extends BasePersistenceImpl<Subscri
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_EMAILORMOBILE_EMAILORMOBILE_2 = "subscriberOTPLog.emailOrMobile = ?";
-    private static final String _FINDER_COLUMN_EMAILORMOBILE_EMAILORMOBILE_3 = "(subscriberOTPLog.emailOrMobile IS NULL OR subscriberOTPLog.emailOrMobile = '')";
+    private static final String _FINDER_COLUMN_EMAILORMOBILE_EMAILORMOBILE_2 = "subscriberOTPLog.emailOrMobile = ? AND ";
+    private static final String _FINDER_COLUMN_EMAILORMOBILE_EMAILORMOBILE_3 = "(subscriberOTPLog.emailOrMobile IS NULL OR subscriberOTPLog.emailOrMobile = '') AND ";
+    private static final String _FINDER_COLUMN_EMAILORMOBILE_COMPANYID_2 = "subscriberOTPLog.companyId = ?";
     private FinderPath _finderPathWithPaginationFindByCompanyId;
     private FinderPath _finderPathWithoutPaginationFindByCompanyId;
     private FinderPath _finderPathCountByCompanyId;
@@ -815,7 +830,8 @@ public class SubscriberOTPLogPersistenceImpl extends BasePersistenceImpl<Subscri
     public void cacheResult(SubscriberOTPLog subscriberOTPLog)
     {
         dummyEntityCache.putResult(SubscriberOTPLogImpl.class, subscriberOTPLog.getPrimaryKey(), subscriberOTPLog);
-        dummyFinderCache.putResult(_finderPathFetchByEmailOrMobile, new Object[]{subscriberOTPLog.getEmailOrMobile()}, subscriberOTPLog);
+        dummyFinderCache.putResult(_finderPathFetchByEmailOrMobile,
+                new Object[]{subscriberOTPLog.getEmailOrMobile(), subscriberOTPLog.getCompanyId()}, subscriberOTPLog);
     }
 
 
@@ -891,7 +907,7 @@ public class SubscriberOTPLogPersistenceImpl extends BasePersistenceImpl<Subscri
 
     protected void cacheUniqueFindersCache(SubscriberOTPLogModelImpl subscriberOTPLogModelImpl)
     {
-        Object[] args = new Object[]{subscriberOTPLogModelImpl.getEmailOrMobile()};
+        Object[] args = new Object[]{subscriberOTPLogModelImpl.getEmailOrMobile(), subscriberOTPLogModelImpl.getCompanyId()};
         dummyFinderCache.putResult(_finderPathCountByEmailOrMobile, args, Long.valueOf(1));
         dummyFinderCache.putResult(_finderPathFetchByEmailOrMobile, args, subscriberOTPLogModelImpl);
     }
@@ -1345,10 +1361,10 @@ public class SubscriberOTPLogPersistenceImpl extends BasePersistenceImpl<Subscri
         _finderPathWithoutPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0], new String[0],
                 true);
         _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
-        _finderPathFetchByEmailOrMobile = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchByEmailOrMobile", new String[]{String.class.getName()},
-                new String[]{"emailOrMobile"}, true);
+        _finderPathFetchByEmailOrMobile = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchByEmailOrMobile",
+                new String[]{String.class.getName(), Long.class.getName()}, new String[]{"emailOrMobile", "companyId"}, true);
         _finderPathCountByEmailOrMobile = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByEmailOrMobile",
-                new String[]{String.class.getName()}, new String[]{"emailOrMobile"}, false);
+                new String[]{String.class.getName(), Long.class.getName()}, new String[]{"emailOrMobile", "companyId"}, false);
         _finderPathWithPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByCompanyId",
                 new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
                 new String[]{"companyId"}, true);

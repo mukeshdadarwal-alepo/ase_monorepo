@@ -12,6 +12,7 @@ import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.Date;
@@ -171,7 +172,7 @@ public class UserDocumentsLocalServiceImpl extends UserDocumentsLocalServiceBase
     {
         try
         {
-            return userDocumentsPersistence.findBySubscriberDocument(subscriberIndex, "Subscriber photograph");
+            return userDocumentsPersistence.findBySubscriberDocument(subscriberIndex, "Subscriber photograph", CompanyThreadLocal.getCompanyId());
         }
         catch (Exception e)
         {

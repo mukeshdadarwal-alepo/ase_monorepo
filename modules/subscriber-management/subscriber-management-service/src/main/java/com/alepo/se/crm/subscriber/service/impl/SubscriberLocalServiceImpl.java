@@ -48,6 +48,7 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.math.BigDecimal;
 import java.util.Arrays;
@@ -211,7 +212,7 @@ public class SubscriberLocalServiceImpl extends SubscriberLocalServiceBaseImpl
      */
     public Subscriber getSubscriber(String subscriberID) throws SystemException, NoSuchSubscriberException
     {
-        return this.subscriberPersistence.findBysubscriberId(subscriberID);
+        return this.subscriberPersistence.findBysubscriberId(subscriberID, CompanyThreadLocal.getCompanyId());
     }
 
 
@@ -230,7 +231,7 @@ public class SubscriberLocalServiceImpl extends SubscriberLocalServiceBaseImpl
      */
     public List<Subscriber> getSubscriberAssociatedWithPlan(int planIndex) throws SystemException, NoSuchSubscriberException
     {
-        return this.subscriberPersistence.findBySubscriberAssociatedWithPlan(planIndex);
+        return this.subscriberPersistence.findBySubscriberAssociatedWithPlan(planIndex, CompanyThreadLocal.getCompanyId());
     }
 
 
@@ -249,7 +250,7 @@ public class SubscriberLocalServiceImpl extends SubscriberLocalServiceBaseImpl
      */
     public Subscriber getSubscriberAssociatedWithToken(String token) throws SystemException, NoSuchSubscriberException
     {
-        return this.subscriberPersistence.findBySubscriberAssociatedWithToken(token);
+        return this.subscriberPersistence.findBySubscriberAssociatedWithToken(token, CompanyThreadLocal.getCompanyId());
     }
 
 
@@ -504,7 +505,7 @@ public class SubscriberLocalServiceImpl extends SubscriberLocalServiceBaseImpl
      */
     public Long getTotalActiveSubscribers() throws SystemException
     {
-        List<Subscriber> listOfActiveSubscriber = this.subscriberPersistence.findByActiveSubscriber(true);
+        List<Subscriber> listOfActiveSubscriber = this.subscriberPersistence.findByActiveSubscriber(true, CompanyThreadLocal.getCompanyId());
         return (long) listOfActiveSubscriber.size();
     }
 

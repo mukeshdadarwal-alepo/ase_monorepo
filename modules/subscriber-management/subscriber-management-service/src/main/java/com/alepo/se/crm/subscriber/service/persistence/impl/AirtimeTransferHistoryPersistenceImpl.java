@@ -97,24 +97,28 @@ public class AirtimeTransferHistoryPersistenceImpl extends BasePersistenceImpl<A
 
 
     /**
-     * Returns the airtime transfer history where transferFrom = &#63; or throws a
-     * <code>NoSuchAirtimeTransferHistoryException</code> if it could not be found.
+     * Returns the airtime transfer history where transferFrom = &#63; and companyId =
+     * &#63; or throws a <code>NoSuchAirtimeTransferHistoryException</code> if it could
+     * not be found.
      *
      * @param transferFrom the transfer from
+     * @param companyId the company ID
      * @return the matching airtime transfer history
      * @throws NoSuchAirtimeTransferHistoryException if a matching airtime transfer
      *             history could not be found
      */
     @Override
-    public AirtimeTransferHistory findBysourceSubscriberIndex(String transferFrom) throws NoSuchAirtimeTransferHistoryException
+    public AirtimeTransferHistory findBysourceSubscriberIndex(String transferFrom, long companyId) throws NoSuchAirtimeTransferHistoryException
     {
-        AirtimeTransferHistory airtimeTransferHistory = fetchBysourceSubscriberIndex(transferFrom);
+        AirtimeTransferHistory airtimeTransferHistory = fetchBysourceSubscriberIndex(transferFrom, companyId);
         if (airtimeTransferHistory == null)
         {
-            StringBundler sb = new StringBundler(4);
+            StringBundler sb = new StringBundler(6);
             sb.append(_NO_SUCH_ENTITY_WITH_KEY);
             sb.append("transferFrom=");
             sb.append(transferFrom);
+            sb.append(", companyId=");
+            sb.append(companyId);
             sb.append("}");
             if (_log.isDebugEnabled())
             {
@@ -127,37 +131,40 @@ public class AirtimeTransferHistoryPersistenceImpl extends BasePersistenceImpl<A
 
 
     /**
-     * Returns the airtime transfer history where transferFrom = &#63; or returns
-     * <code>null</code> if it could not be found. Uses the finder cache.
+     * Returns the airtime transfer history where transferFrom = &#63; and companyId =
+     * &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param transferFrom the transfer from
+     * @param companyId the company ID
      * @return the matching airtime transfer history, or <code>null</code> if a matching
      *         airtime transfer history could not be found
      */
     @Override
-    public AirtimeTransferHistory fetchBysourceSubscriberIndex(String transferFrom)
+    public AirtimeTransferHistory fetchBysourceSubscriberIndex(String transferFrom, long companyId)
     {
-        return fetchBysourceSubscriberIndex(transferFrom, true);
+        return fetchBysourceSubscriberIndex(transferFrom, companyId, true);
     }
 
 
     /**
-     * Returns the airtime transfer history where transferFrom = &#63; or returns
-     * <code>null</code> if it could not be found, optionally using the finder cache.
+     * Returns the airtime transfer history where transferFrom = &#63; and companyId =
+     * &#63; or returns <code>null</code> if it could not be found, optionally using the
+     * finder cache.
      *
      * @param transferFrom the transfer from
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching airtime transfer history, or <code>null</code> if a matching
      *         airtime transfer history could not be found
      */
     @Override
-    public AirtimeTransferHistory fetchBysourceSubscriberIndex(String transferFrom, boolean useFinderCache)
+    public AirtimeTransferHistory fetchBysourceSubscriberIndex(String transferFrom, long companyId, boolean useFinderCache)
     {
         transferFrom = Objects.toString(transferFrom, "");
         Object[] finderArgs = null;
         if (useFinderCache)
         {
-            finderArgs = new Object[]{transferFrom};
+            finderArgs = new Object[]{transferFrom, companyId};
         }
         Object result = null;
         if (useFinderCache)
@@ -167,14 +174,14 @@ public class AirtimeTransferHistoryPersistenceImpl extends BasePersistenceImpl<A
         if (result instanceof AirtimeTransferHistory)
         {
             AirtimeTransferHistory airtimeTransferHistory = (AirtimeTransferHistory) result;
-            if (!Objects.equals(transferFrom, airtimeTransferHistory.getTransferFrom()))
+            if (!Objects.equals(transferFrom, airtimeTransferHistory.getTransferFrom()) || (companyId != airtimeTransferHistory.getCompanyId()))
             {
                 result = null;
             }
         }
         if (result == null)
         {
-            StringBundler sb = new StringBundler(3);
+            StringBundler sb = new StringBundler(4);
             sb.append(_SQL_SELECT_AIRTIMETRANSFERHISTORY_WHERE);
             boolean bindTransferFrom = false;
             if (transferFrom.isEmpty())
@@ -186,6 +193,7 @@ public class AirtimeTransferHistoryPersistenceImpl extends BasePersistenceImpl<A
                 bindTransferFrom = true;
                 sb.append(_FINDER_COLUMN_SOURCESUBSCRIBERINDEX_TRANSFERFROM_2);
             }
+            sb.append(_FINDER_COLUMN_SOURCESUBSCRIBERINDEX_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -197,6 +205,7 @@ public class AirtimeTransferHistoryPersistenceImpl extends BasePersistenceImpl<A
                 {
                     queryPos.add(transferFrom);
                 }
+                queryPos.add(companyId);
                 List<AirtimeTransferHistory> list = query.list();
                 if (list.isEmpty())
                 {
@@ -214,9 +223,9 @@ public class AirtimeTransferHistoryPersistenceImpl extends BasePersistenceImpl<A
                         {
                             if (!useFinderCache)
                             {
-                                finderArgs = new Object[]{transferFrom};
+                                finderArgs = new Object[]{transferFrom, companyId};
                             }
-                            _log.warn("AirtimeTransferHistoryPersistenceImpl.fetchBysourceSubscriberIndex(String, boolean) with parameters ("
+                            _log.warn("AirtimeTransferHistoryPersistenceImpl.fetchBysourceSubscriberIndex(String, long, boolean) with parameters ("
                                     + StringUtil.merge(finderArgs)
                                     + ") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
                         }
@@ -247,35 +256,39 @@ public class AirtimeTransferHistoryPersistenceImpl extends BasePersistenceImpl<A
 
 
     /**
-     * Removes the airtime transfer history where transferFrom = &#63; from the database.
+     * Removes the airtime transfer history where transferFrom = &#63; and companyId =
+     * &#63; from the database.
      *
      * @param transferFrom the transfer from
+     * @param companyId the company ID
      * @return the airtime transfer history that was removed
      */
     @Override
-    public AirtimeTransferHistory removeBysourceSubscriberIndex(String transferFrom) throws NoSuchAirtimeTransferHistoryException
+    public AirtimeTransferHistory removeBysourceSubscriberIndex(String transferFrom, long companyId) throws NoSuchAirtimeTransferHistoryException
     {
-        AirtimeTransferHistory airtimeTransferHistory = findBysourceSubscriberIndex(transferFrom);
+        AirtimeTransferHistory airtimeTransferHistory = findBysourceSubscriberIndex(transferFrom, companyId);
         return remove(airtimeTransferHistory);
     }
 
 
     /**
-     * Returns the number of airtime transfer histories where transferFrom = &#63;.
+     * Returns the number of airtime transfer histories where transferFrom = &#63; and
+     * companyId = &#63;.
      *
      * @param transferFrom the transfer from
+     * @param companyId the company ID
      * @return the number of matching airtime transfer histories
      */
     @Override
-    public int countBysourceSubscriberIndex(String transferFrom)
+    public int countBysourceSubscriberIndex(String transferFrom, long companyId)
     {
         transferFrom = Objects.toString(transferFrom, "");
         FinderPath finderPath = _finderPathCountBysourceSubscriberIndex;
-        Object[] finderArgs = new Object[]{transferFrom};
+        Object[] finderArgs = new Object[]{transferFrom, companyId};
         Long count = (Long) finderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(2);
+            StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_AIRTIMETRANSFERHISTORY_WHERE);
             boolean bindTransferFrom = false;
             if (transferFrom.isEmpty())
@@ -287,6 +300,7 @@ public class AirtimeTransferHistoryPersistenceImpl extends BasePersistenceImpl<A
                 bindTransferFrom = true;
                 sb.append(_FINDER_COLUMN_SOURCESUBSCRIBERINDEX_TRANSFERFROM_2);
             }
+            sb.append(_FINDER_COLUMN_SOURCESUBSCRIBERINDEX_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -298,6 +312,7 @@ public class AirtimeTransferHistoryPersistenceImpl extends BasePersistenceImpl<A
                 {
                     queryPos.add(transferFrom);
                 }
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 finderCache.putResult(finderPath, finderArgs, count);
             }
@@ -313,8 +328,9 @@ public class AirtimeTransferHistoryPersistenceImpl extends BasePersistenceImpl<A
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_SOURCESUBSCRIBERINDEX_TRANSFERFROM_2 = "airtimeTransferHistory.transferFrom = ?";
-    private static final String _FINDER_COLUMN_SOURCESUBSCRIBERINDEX_TRANSFERFROM_3 = "(airtimeTransferHistory.transferFrom IS NULL OR airtimeTransferHistory.transferFrom = '')";
+    private static final String _FINDER_COLUMN_SOURCESUBSCRIBERINDEX_TRANSFERFROM_2 = "airtimeTransferHistory.transferFrom = ? AND ";
+    private static final String _FINDER_COLUMN_SOURCESUBSCRIBERINDEX_TRANSFERFROM_3 = "(airtimeTransferHistory.transferFrom IS NULL OR airtimeTransferHistory.transferFrom = '') AND ";
+    private static final String _FINDER_COLUMN_SOURCESUBSCRIBERINDEX_COMPANYID_2 = "airtimeTransferHistory.companyId = ?";
     private FinderPath _finderPathWithPaginationFindByCompanyId;
     private FinderPath _finderPathWithoutPaginationFindByCompanyId;
     private FinderPath _finderPathCountByCompanyId;
@@ -849,8 +865,8 @@ public class AirtimeTransferHistoryPersistenceImpl extends BasePersistenceImpl<A
     public void cacheResult(AirtimeTransferHistory airtimeTransferHistory)
     {
         entityCache.putResult(AirtimeTransferHistoryImpl.class, airtimeTransferHistory.getPrimaryKey(), airtimeTransferHistory);
-        finderCache.putResult(_finderPathFetchBysourceSubscriberIndex, new Object[]{airtimeTransferHistory.getTransferFrom()},
-                airtimeTransferHistory);
+        finderCache.putResult(_finderPathFetchBysourceSubscriberIndex,
+                new Object[]{airtimeTransferHistory.getTransferFrom(), airtimeTransferHistory.getCompanyId()}, airtimeTransferHistory);
     }
 
 
@@ -926,7 +942,7 @@ public class AirtimeTransferHistoryPersistenceImpl extends BasePersistenceImpl<A
 
     protected void cacheUniqueFindersCache(AirtimeTransferHistoryModelImpl airtimeTransferHistoryModelImpl)
     {
-        Object[] args = new Object[]{airtimeTransferHistoryModelImpl.getTransferFrom()};
+        Object[] args = new Object[]{airtimeTransferHistoryModelImpl.getTransferFrom(), airtimeTransferHistoryModelImpl.getCompanyId()};
         finderCache.putResult(_finderPathCountBysourceSubscriberIndex, args, Long.valueOf(1));
         finderCache.putResult(_finderPathFetchBysourceSubscriberIndex, args, airtimeTransferHistoryModelImpl);
     }
@@ -1397,9 +1413,9 @@ public class AirtimeTransferHistoryPersistenceImpl extends BasePersistenceImpl<A
                 true);
         _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
         _finderPathFetchBysourceSubscriberIndex = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchBysourceSubscriberIndex",
-                new String[]{String.class.getName()}, new String[]{"transferFrom"}, true);
+                new String[]{String.class.getName(), Long.class.getName()}, new String[]{"transferFrom", "companyId"}, true);
         _finderPathCountBysourceSubscriberIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countBysourceSubscriberIndex",
-                new String[]{String.class.getName()}, new String[]{"transferFrom"}, false);
+                new String[]{String.class.getName(), Long.class.getName()}, new String[]{"transferFrom", "companyId"}, false);
         _finderPathWithPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByCompanyId",
                 new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
                 new String[]{"companyId"}, true);

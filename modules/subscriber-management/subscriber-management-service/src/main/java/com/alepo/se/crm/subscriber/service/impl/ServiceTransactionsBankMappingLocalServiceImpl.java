@@ -14,6 +14,7 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -98,7 +99,7 @@ public class ServiceTransactionsBankMappingLocalServiceImpl extends ServiceTrans
      */
     public ServiceTransactionsBankMapping getServiceBankMapping(long bankInstancesIndex) throws SystemException, PortalException
     {
-        return serviceTransactionsBankMappingPersistence.findByBankInstanceIndex(bankInstancesIndex);
+        return serviceTransactionsBankMappingPersistence.findByBankInstanceIndex(bankInstancesIndex, CompanyThreadLocal.getCompanyId());
     }
 
 
@@ -118,7 +119,7 @@ public class ServiceTransactionsBankMappingLocalServiceImpl extends ServiceTrans
     {
         List<Long> bankInstanceIndices = new ArrayList<Long>();
         List<ServiceTransactionsBankMapping> serviceBankMappingList = this.serviceTransactionsBankMappingPersistence
-                .findByServiceTransactionIndex(serviceTransactionIndex);
+                .findByServiceTransactionIndex(serviceTransactionIndex, CompanyThreadLocal.getCompanyId());
         for (ServiceTransactionsBankMapping serviceBankMapping : serviceBankMappingList)
         {
             bankInstanceIndices.add(serviceBankMapping.getBankInstanceIndex());
@@ -265,7 +266,7 @@ public class ServiceTransactionsBankMappingLocalServiceImpl extends ServiceTrans
      */
     public List<ServiceTransactionsBankMapping> findByServiceTransactionIndex(long serviceTransactionIndex) throws SystemException, PortalException
     {
-        return serviceTransactionsBankMappingPersistence.findByServiceTransactionIndex(serviceTransactionIndex);
+        return serviceTransactionsBankMappingPersistence.findByServiceTransactionIndex(serviceTransactionIndex, CompanyThreadLocal.getCompanyId());
     }
 
 

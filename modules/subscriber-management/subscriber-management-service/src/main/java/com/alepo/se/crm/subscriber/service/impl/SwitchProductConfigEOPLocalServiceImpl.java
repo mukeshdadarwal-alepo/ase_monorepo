@@ -21,6 +21,7 @@ import java.util.Date;
 import java.util.List;
 import com.alepo.se.crm.subscriber.model.SwitchProductConfigEOP;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 
 /**
@@ -56,25 +57,25 @@ public class SwitchProductConfigEOPLocalServiceImpl extends SwitchProductConfigE
 
     public List<SwitchProductConfigEOP> getSwitchProductConfigEOPsByUserIndex(long userIndex) throws SystemException
     {
-        return switchProductConfigEOPPersistence.findByUserIndex(userIndex);
+        return switchProductConfigEOPPersistence.findByUserIndex(userIndex, CompanyThreadLocal.getCompanyId());
     }
 
 
     public List<SwitchProductConfigEOP> getSwitchProductConfigEOPsByEffectiveDate(Date effectiveDate) throws SystemException
     {
-        return switchProductConfigEOPPersistence.findByEffectiveDate(effectiveDate);
+        return switchProductConfigEOPPersistence.findByEffectiveDate(effectiveDate, CompanyThreadLocal.getCompanyId());
     }
 
 
     public List<SwitchProductConfigEOP> getSwitchProductConfigEOPsByPlanIndex(long planIndex) throws SystemException
     {
-        return switchProductConfigEOPPersistence.findByPlanIndex(planIndex);
+        return switchProductConfigEOPPersistence.findByPlanIndex(planIndex, CompanyThreadLocal.getCompanyId());
     }
 
 
     public List<SwitchProductConfigEOP> getSwitchProductConfigEOPsByUserIndexAndOperationType(long userIndex, String operationType)
             throws SystemException
     {
-        return switchProductConfigEOPPersistence.findByUserIndexAndOperationType(userIndex, operationType);
+        return switchProductConfigEOPPersistence.findByUserIndexAndOperationType(userIndex, operationType, CompanyThreadLocal.getCompanyId());
     }
 }
