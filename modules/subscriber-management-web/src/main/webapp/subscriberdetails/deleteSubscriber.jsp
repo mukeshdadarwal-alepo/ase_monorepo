@@ -77,12 +77,13 @@
 						$('.actions').html(actionHTML);
 						showErrorAlert('#deleteusers-customer-fm',data.statusText);
 					}
-					showProgressAlert('#deleteusers-customer-fm');
+					resetProgressAlert('#deleteusers-customer-fm');
 				},
 				error: function(data)
 				{
 					showErrorAlert('#deleteusers-customer-fm',"Unkown Error");
 					$('#deleteusers-customer-fm').find('.actions').html(actionHTML);
+					resetProgressAlert('#deleteusers-customer-fm');
 				}
 				
 			});
