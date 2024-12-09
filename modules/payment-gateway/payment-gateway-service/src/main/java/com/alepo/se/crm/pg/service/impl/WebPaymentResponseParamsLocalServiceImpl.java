@@ -14,6 +14,7 @@ package com.alepo.se.crm.pg.service.impl;
 import com.alepo.se.crm.pg.model.WebPaymentResponseParams;
 import com.alepo.se.crm.pg.service.base.WebPaymentResponseParamsLocalServiceBaseImpl;
 import com.liferay.portal.aop.AopService;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -47,7 +48,7 @@ public class WebPaymentResponseParamsLocalServiceImpl extends WebPaymentResponse
     {
         try
         {
-            return webPaymentResponseParamsPersistence.findByfetchByPaymentLogIndex(paymentLogIndex);
+            return webPaymentResponseParamsPersistence.findByfetchByPaymentLogIndex(paymentLogIndex, CompanyThreadLocal.getCompanyId());
         }
         catch (Exception ex)
         {
