@@ -2712,4 +2712,27 @@
     <changeSet author='shubham.mahajan' id='21Nov2024_12:20:00_tag'>
         <tagDatabase tag='12.3.3_21Nov2024_12:20:00' />
     </changeSet>
+    <changeSet author='shubham.mahajan' id='09Dec2024_10:10:00'>
+        <comment>SER-12356 : Added condition to check if eSIM profile status of inventory is in Available State for inventory allocation</comment>
+        <sql>
+            <![CDATA[
+                UPDATE sqlquery SET SQLQUERY = 'SELECT SELECT_CLAUSE FROM inventoryRepository,inventoryType WHERE dateOfUse is null AND inventoryRepository.status=0 AND inventoryRepository.esimStatus=0 AND (userIndex is null OR userIndex=0) AND (releasedate is null OR @APPLICATION_DATE@ > DATE_ADD(releasedate,INTERVAL (CASE WHEN inventoryRepository.quarantineperiod >0 THEN inventoryRepository.quarantineperiod ELSE COALESCE(inventoryType.quarantineperiod, 0) END) DAY)) AND inventoryType.inventorytypeindex = inventoryRepository.inventorytypeindex AND WHERE_CLAUSE' WHERE QUERYID = 'INVENTORY_ALLOCATION.LIST';
+                
+                UPDATE sqlquery SET SQLQUERY = 'SELECT SELECT_CLAUSE FROM inventoryRepository,inventoryType WHERE (((userIndex is null OR userIndex=0) AND inventoryRepository.status=0 AND inventoryRepository.esimStatus=0) OR ( userIndex = @userIndex@ and inventoryRepository.availableCapacity>0 and inventoryRepository.status in (0,1))) AND  (releasedate is null OR @APPLICATION_DATE@ > DATE_ADD(releasedate,INTERVAL (CASE WHEN inventoryRepository.quarantineperiod >0 THEN inventoryRepository.quarantineperiod ELSE COALESCE(inventoryType.quarantineperiod, 0) END) DAY)) AND inventoryType.inventorytypeindex = inventoryRepository.inventorytypeindex AND WHERE_CLAUSE' WHERE QUERYID = 'INVENTORY_ALLOCATION_SERVICES.LIST';
+            ]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                    UPDATE sqlquery SET SQLQUERY = 'SELECT SELECT_CLAUSE FROM inventoryRepository,inventoryType WHERE dateOfUse is null AND inventoryRepository.status=0 AND (userIndex is null OR userIndex=0) AND (releasedate is null OR @APPLICATION_DATE@ > DATE_ADD(releasedate,INTERVAL (CASE WHEN inventoryRepository.quarantineperiod >0 THEN inventoryRepository.quarantineperiod ELSE COALESCE(inventoryType.quarantineperiod, 0) END) DAY)) AND inventoryType.inventorytypeindex = inventoryRepository.inventorytypeindex AND WHERE_CLAUSE' WHERE QUERYID = 'INVENTORY_ALLOCATION.LIST';
+                    
+                    UPDATE sqlquery SET SQLQUERY = 'SELECT SELECT_CLAUSE FROM inventoryRepository,inventoryType WHERE (((userIndex is null OR userIndex=0) AND inventoryRepository.status=0) OR ( userIndex = @userIndex@ and inventoryRepository.availableCapacity>0 and inventoryRepository.status in (0,1))) AND  (releasedate is null OR @APPLICATION_DATE@ > DATE_ADD(releasedate,INTERVAL (CASE WHEN inventoryRepository.quarantineperiod >0 THEN inventoryRepository.quarantineperiod ELSE COALESCE(inventoryType.quarantineperiod, 0) END) DAY)) AND inventoryType.inventorytypeindex = inventoryRepository.inventorytypeindex AND WHERE_CLAUSE' WHERE QUERYID = 'INVENTORY_ALLOCATION_SERVICES.LIST';
+                ]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='09Dec2024_10:10:00_tag'>
+        <tagDatabase tag='12.3.3_09Dec2024_10:10:00' />
+    </changeSet>
+    
 </databaseChangeLog>
