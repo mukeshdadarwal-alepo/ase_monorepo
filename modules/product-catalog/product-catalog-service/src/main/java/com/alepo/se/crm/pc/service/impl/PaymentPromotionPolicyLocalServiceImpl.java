@@ -5,6 +5,7 @@ import com.alepo.se.crm.pc.model.PaymentPromotionPolicy;
 import com.alepo.se.crm.pc.service.base.PaymentPromotionPolicyLocalServiceBaseImpl;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import org.osgi.service.component.annotations.Component;
 
@@ -47,7 +48,7 @@ public class PaymentPromotionPolicyLocalServiceImpl extends PaymentPromotionPoli
     public PaymentPromotionPolicy getPaymentPromotionPolicyByPaymentMethod(int paymentMethod)
             throws NoSuchPaymentPromotionPolicyException, SystemException
     {
-        return paymentPromotionPolicyPersistence.findByPaymentMethod(paymentMethod);
+        return paymentPromotionPolicyPersistence.findByPaymentMethod(paymentMethod, CompanyThreadLocal.getCompanyId());
     }
 
 

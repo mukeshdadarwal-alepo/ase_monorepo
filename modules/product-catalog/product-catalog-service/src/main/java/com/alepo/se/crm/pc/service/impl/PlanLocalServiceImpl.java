@@ -16,6 +16,7 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.List;
 
@@ -82,7 +83,7 @@ public class PlanLocalServiceImpl extends PlanLocalServiceBaseImpl
      */
     public Plan getPlan(String planName) throws SystemException
     {
-        return planPersistence.fetchByplanName(planName);
+        return planPersistence.fetchByplanName(planName, CompanyThreadLocal.getCompanyId());
     }
 
 
@@ -124,7 +125,7 @@ public class PlanLocalServiceImpl extends PlanLocalServiceBaseImpl
      */
     public List<Plan> getPlansByBillingPolicy(long billingIndex) throws SystemException, NoSuchPlanException
     {
-        return this.planPersistence.findByBillingIndex(billingIndex);
+        return this.planPersistence.findByBillingIndex(billingIndex, CompanyThreadLocal.getCompanyId());
     }
 
 

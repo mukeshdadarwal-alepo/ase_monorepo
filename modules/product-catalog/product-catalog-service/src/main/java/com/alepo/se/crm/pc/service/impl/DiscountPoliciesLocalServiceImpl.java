@@ -13,6 +13,7 @@ import com.liferay.portal.kernel.dao.orm.OrderFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.List;
 
@@ -212,7 +213,7 @@ public class DiscountPoliciesLocalServiceImpl extends DiscountPoliciesLocalServi
     {
         try
         {
-            return this.discountPoliciesPersistence.findBydiscountPoliciesByNoOfRentals(noOfRentals);
+            return this.discountPoliciesPersistence.findBydiscountPoliciesByNoOfRentals(noOfRentals, CompanyThreadLocal.getCompanyId());
         }
         catch (NoSuchDiscountPoliciesException e)
         {

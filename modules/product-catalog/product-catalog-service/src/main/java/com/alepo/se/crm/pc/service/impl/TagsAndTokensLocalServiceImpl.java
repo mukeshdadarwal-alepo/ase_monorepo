@@ -11,6 +11,7 @@ import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -132,7 +133,7 @@ public class TagsAndTokensLocalServiceImpl extends TagsAndTokensLocalServiceBase
      */
     public List<TagsAndTokens> getTagsAndTokensListByPlan(long planIndex) throws SystemException, NoSuchTagsAndTokensException
     {
-        return (List<TagsAndTokens>) this.tagsAndTokensPersistence.findByTagsAndTokensByPlan(planIndex);
+        return (List<TagsAndTokens>) this.tagsAndTokensPersistence.findByTagsAndTokensByPlan(planIndex, CompanyThreadLocal.getCompanyId());
     }
 
 

@@ -3,6 +3,7 @@ package com.alepo.se.crm.pc.service.impl;
 import com.alepo.se.crm.pc.model.RolloverPolicies;
 import com.alepo.se.crm.pc.service.base.RolloverPoliciesLocalServiceBaseImpl;
 import com.liferay.portal.aop.AopService;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import org.osgi.service.component.annotations.Component;
 
@@ -44,7 +45,7 @@ public class RolloverPoliciesLocalServiceImpl extends RolloverPoliciesLocalServi
     {
         try
         {
-            return this.rolloverPoliciesPersistence.findByRolloverPoliciesName(name);
+            return this.rolloverPoliciesPersistence.findByRolloverPoliciesName(name, CompanyThreadLocal.getCompanyId());
         }
         catch (Exception e)
         {

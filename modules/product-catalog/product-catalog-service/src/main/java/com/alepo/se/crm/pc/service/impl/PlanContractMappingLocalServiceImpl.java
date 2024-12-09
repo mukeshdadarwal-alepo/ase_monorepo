@@ -10,6 +10,7 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -55,7 +56,7 @@ public class PlanContractMappingLocalServiceImpl extends PlanContractMappingLoca
      */
     public List<PlanContractMapping> findByPlan(long planIndex) throws SystemException
     {
-        return this.planContractMappingPersistence.findByPlanContracts(planIndex);
+        return this.planContractMappingPersistence.findByPlanContracts(planIndex, CompanyThreadLocal.getCompanyId());
     }
 
 

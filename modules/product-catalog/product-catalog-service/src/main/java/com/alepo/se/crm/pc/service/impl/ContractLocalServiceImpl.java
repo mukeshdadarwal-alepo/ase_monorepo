@@ -14,6 +14,7 @@ import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.List;
 import java.util.Set;
@@ -60,7 +61,7 @@ public class ContractLocalServiceImpl extends ContractLocalServiceBaseImpl
      */
     public Contract findByName(String name) throws SystemException
     {
-        return this.contractPersistence.fetchByName(name);
+        return this.contractPersistence.fetchByName(name, CompanyThreadLocal.getCompanyId());
     }
 
 

@@ -11,6 +11,7 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.Collections;
 import java.util.List;
@@ -72,7 +73,7 @@ public class ServicesLocalServiceImpl extends ServicesLocalServiceBaseImpl
         {
             synchronized (allServiceMap)
             {
-                allServiceMap.put(serviceName, servicesPersistence.findByServiceName(serviceName));
+                allServiceMap.put(serviceName, servicesPersistence.findByServiceName(serviceName, CompanyThreadLocal.getCompanyId()));
             }
         }
         return allServiceMap.get(serviceName);
@@ -99,7 +100,7 @@ public class ServicesLocalServiceImpl extends ServicesLocalServiceBaseImpl
     {
         try
         {
-            if (servicesPersistence.findBySubscriptionTypeAndServiceIndex(subscriptionType, serviceIndex) == null)
+            if (servicesPersistence.findBySubscriptionTypeAndServiceIndex(subscriptionType, serviceIndex, CompanyThreadLocal.getCompanyId()) == null)
             {
                 return false;
             }
@@ -131,7 +132,7 @@ public class ServicesLocalServiceImpl extends ServicesLocalServiceBaseImpl
         List<Services> servicesList = Collections.emptyList();
         try
         {
-            servicesList = servicesPersistence.findBySubscriptionType(subscriptionType);
+            servicesList = servicesPersistence.findBySubscriptionType(subscriptionType, CompanyThreadLocal.getCompanyId());
         }
         catch (SystemException e)
         {

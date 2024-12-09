@@ -5,6 +5,7 @@ import com.alepo.se.crm.pc.model.TaxTypesExtended;
 import com.alepo.se.crm.pc.service.base.TaxTypesExtendedLocalServiceBaseImpl;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import org.osgi.service.component.annotations.Component;
 
@@ -42,7 +43,7 @@ public class TaxTypesExtendedLocalServiceImpl extends TaxTypesExtendedLocalServi
     {
         try
         {
-            return taxTypesExtendedPersistence.findByTaxTypeIndex(taxTypeIndex);
+            return taxTypesExtendedPersistence.findByTaxTypeIndex(taxTypeIndex, CompanyThreadLocal.getCompanyId());
         }
         catch (NoSuchTaxTypesExtendedException | SystemException e)
         {

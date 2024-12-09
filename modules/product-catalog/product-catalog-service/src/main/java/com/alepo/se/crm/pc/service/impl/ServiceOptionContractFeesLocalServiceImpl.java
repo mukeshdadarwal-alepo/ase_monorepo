@@ -11,6 +11,7 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.List;
 
@@ -60,7 +61,7 @@ public class ServiceOptionContractFeesLocalServiceImpl extends ServiceOptionCont
         List<ServiceOptionContractFees> optionFeesList = null;
         try
         {
-            return (List) this.serviceOptionContractFeesPersistence.findByServiceOption(serviceOptionIndex);
+            return (List) this.serviceOptionContractFeesPersistence.findByServiceOption(serviceOptionIndex, CompanyThreadLocal.getCompanyId());
         }
         catch (SystemException e)
         {
@@ -88,7 +89,7 @@ public class ServiceOptionContractFeesLocalServiceImpl extends ServiceOptionCont
     {
         FeesType feesTypeObj = FeesTypeLocalServiceUtil.findByGLCode((int) glCode);
         List<ServiceOptionContractFees> findByContractAndFeeType = this.serviceOptionContractFeesPersistence
-                .findByContractSpecificFee(serviceOptionIndex, feesTypeObj.getFeeTypeIndex(), contractIndex);
+                .findByContractSpecificFee(serviceOptionIndex, feesTypeObj.getFeeTypeIndex(), contractIndex, CompanyThreadLocal.getCompanyId());
         if (findByContractAndFeeType != null && !findByContractAndFeeType.isEmpty())
         {
             logger.debug(

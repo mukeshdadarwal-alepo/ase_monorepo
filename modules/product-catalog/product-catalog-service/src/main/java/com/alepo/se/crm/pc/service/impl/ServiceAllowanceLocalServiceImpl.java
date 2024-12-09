@@ -13,6 +13,7 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.List;
 import java.util.Map;
@@ -72,7 +73,8 @@ public class ServiceAllowanceLocalServiceImpl extends ServiceAllowanceLocalServi
         {
             synchronized (allServiceAllowanceListMap)
             {
-                allServiceAllowanceListMap.put(serviceOptionIndex, serviceAllowancePersistence.findByServiceOptionIndex(serviceOptionIndex));
+                allServiceAllowanceListMap.put(serviceOptionIndex,
+                        serviceAllowancePersistence.findByServiceOptionIndex(serviceOptionIndex, CompanyThreadLocal.getCompanyId()));
             }
         }
         return allServiceAllowanceListMap.get(serviceOptionIndex);
@@ -94,7 +96,7 @@ public class ServiceAllowanceLocalServiceImpl extends ServiceAllowanceLocalServi
     public ServiceAllowance getServiceBank(Long bankTyeIndex, Long serviceOptionIndex) throws SystemException
     {
         List<ServiceAllowance> serviceAllowanceList = this.serviceAllowancePersistence.findByServiceOptionAndBankType(serviceOptionIndex,
-                bankTyeIndex);
+                bankTyeIndex, CompanyThreadLocal.getCompanyId());
         if (serviceAllowanceList.size() > 0)
         {
             return serviceAllowanceList.get(0);
