@@ -6,6 +6,7 @@ import com.alepo.se.crm.billing.model.ProvisioningTransaction;
 import com.alepo.se.crm.billing.service.base.ProvisioningTransactionLocalServiceBaseImpl;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -42,7 +43,8 @@ public class ProvisioningTransactionLocalServiceImpl extends ProvisioningTransac
      */
     public List<ProvisioningTransaction> getProvisioningTransactionsWithBillIndex(Long invoiceNo) throws SystemException, AlepoRollBackException
     {
-        List<ProvisioningTransaction> provisioningTransactions = provisioningTransactionPersistence.findByBillIndex(invoiceNo);
+        List<ProvisioningTransaction> provisioningTransactions = provisioningTransactionPersistence.findByBillIndex(invoiceNo,
+                CompanyThreadLocal.getCompanyId());
         if (provisioningTransactions.isEmpty())
         {
             throw new AlepoRollBackException(BillingErrorKeys.KEY_FAILED_TO_FETCH_PROVISIONING_TRANSACTION, invoiceNo.toString());

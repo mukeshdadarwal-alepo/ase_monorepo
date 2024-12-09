@@ -5,6 +5,7 @@ import com.alepo.se.crm.billing.service.base.InstalmentChargeLocalServiceBaseImp
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.List;
 
@@ -42,6 +43,7 @@ public class InstalmentChargeLocalServiceImpl extends InstalmentChargeLocalServi
     public List<InstalmentCharge> getBalanceSetupFee(long subscriberIndex, long productIndex, long serviceOptionIndex, int chargeType)
             throws PortalException, SystemException
     {
-        return this.instalmentChargePersistence.findByBalanceSetupFee(subscriberIndex, productIndex, serviceOptionIndex, chargeType);
+        return this.instalmentChargePersistence.findByBalanceSetupFee(subscriberIndex, productIndex, serviceOptionIndex, chargeType,
+                CompanyThreadLocal.getCompanyId());
     }
 }

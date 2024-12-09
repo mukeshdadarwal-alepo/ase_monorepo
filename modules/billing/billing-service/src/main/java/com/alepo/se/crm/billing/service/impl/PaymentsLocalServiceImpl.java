@@ -23,6 +23,7 @@ import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.Date;
 import java.util.List;
@@ -329,7 +330,7 @@ public class PaymentsLocalServiceImpl extends PaymentsLocalServiceBaseImpl
      */
     public List<Payments> getUnallocatedPayments(long subscriberIndex) throws SystemException
     {
-        return paymentsPersistence.findByUnAllocatedAmount(subscriberIndex, 0d);
+        return paymentsPersistence.findByUnAllocatedAmount(subscriberIndex, 0d, CompanyThreadLocal.getCompanyId());
     }
 
 
@@ -346,7 +347,7 @@ public class PaymentsLocalServiceImpl extends PaymentsLocalServiceBaseImpl
      */
     public List<Payments> getNegativeUnallocatedPayments(long subscriberIndex) throws SystemException
     {
-        return paymentsPersistence.findBydebitedPayment(subscriberIndex, 0d);
+        return paymentsPersistence.findBydebitedPayment(subscriberIndex, 0d, CompanyThreadLocal.getCompanyId());
     }
 
 
@@ -426,6 +427,6 @@ public class PaymentsLocalServiceImpl extends PaymentsLocalServiceBaseImpl
 
     public List<Payments> getReversalPaymentsNumberList(long reversalPaymentNumber)
     {
-        return paymentsPersistence.findByReversalPaymentsList(reversalPaymentNumber);
+        return paymentsPersistence.findByReversalPaymentsList(reversalPaymentNumber, CompanyThreadLocal.getCompanyId());
     }
 }

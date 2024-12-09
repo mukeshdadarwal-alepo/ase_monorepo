@@ -12,6 +12,7 @@ import com.alepo.se.workflow.helper.ContextHelperUtil;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.List;
 
@@ -108,7 +109,8 @@ public class UserAccumulateDaysLocalServiceImpl extends UserAccumulateDaysLocalS
         UserAccumulateDaysLocalServiceUtil.addUserAccumulateDays(userAccumulateDay);
         try
         {
-            return this.userAccumulateDaysPersistence.findByUserAccumulateDays(subscriberIndex.intValue(), ContextHelperUtil.getContextDate());
+            return this.userAccumulateDaysPersistence.findByUserAccumulateDays(subscriberIndex.intValue(), ContextHelperUtil.getContextDate(),
+                    CompanyThreadLocal.getCompanyId());
         }
         catch (NoSuchUserAccumulateDaysException e)
         {

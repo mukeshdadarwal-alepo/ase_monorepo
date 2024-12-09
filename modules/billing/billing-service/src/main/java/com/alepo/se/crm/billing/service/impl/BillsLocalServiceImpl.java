@@ -16,6 +16,7 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.List;
 
@@ -50,7 +51,7 @@ public class BillsLocalServiceImpl extends BillsLocalServiceBaseImpl
      */
     public Bills getBills(Long billIndex, long userIndex) throws PortalException, SystemException
     {
-        return this.billsPersistence.findByBills(billIndex, userIndex);
+        return this.billsPersistence.findByBills(billIndex, userIndex, CompanyThreadLocal.getCompanyId());
     }
 
 
@@ -168,7 +169,7 @@ public class BillsLocalServiceImpl extends BillsLocalServiceBaseImpl
      */
     public List<Bills> fetchBillsBySubscriberIndex(long subscriberIndex) throws PortalException, SystemException
     {
-        return billsPersistence.findByBillsBySubscriberIndex(subscriberIndex);
+        return billsPersistence.findByBillsBySubscriberIndex(subscriberIndex, CompanyThreadLocal.getCompanyId());
     }
 
 
@@ -183,6 +184,6 @@ public class BillsLocalServiceImpl extends BillsLocalServiceBaseImpl
      */
     public List<Bills> getUnPaidBills(long subscriberIndex) throws SystemException
     {
-        return billsPersistence.findByUnPaidAmount(subscriberIndex, 0d, 1);
+        return billsPersistence.findByUnPaidAmount(subscriberIndex, 0d, 1, CompanyThreadLocal.getCompanyId());
     }
 }

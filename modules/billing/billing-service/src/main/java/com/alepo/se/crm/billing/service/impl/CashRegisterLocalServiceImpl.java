@@ -7,6 +7,7 @@ import com.alepo.se.workflow.helper.DependentCheckUtil;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import org.osgi.service.component.annotations.Component;
 
@@ -41,7 +42,7 @@ public class CashRegisterLocalServiceImpl extends CashRegisterLocalServiceBaseIm
      */
     public CashRegister getCashRegisterAsignee(String screenName) throws PortalException, SystemException
     {
-        return this.cashRegisterPersistence.findByAssignedTo(screenName);
+        return this.cashRegisterPersistence.findByAssignedTo(screenName, CompanyThreadLocal.getCompanyId());
     }
 
 
