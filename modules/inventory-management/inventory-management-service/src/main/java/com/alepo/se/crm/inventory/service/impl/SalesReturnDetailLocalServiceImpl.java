@@ -8,6 +8,7 @@ import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import org.osgi.service.component.annotations.Component;
 
@@ -46,7 +47,7 @@ public class SalesReturnDetailLocalServiceImpl extends SalesReturnDetailLocalSer
         SalesReturnDetail salesReturnDetail = SalesReturnDetailLocalServiceUtil.createSalesReturnDetail(0L);
         try
         {
-            salesReturnDetail = salesReturnDetailPersistence.findByDispatchOrderItemIndex(dispatchOrderItemIndex);
+            salesReturnDetail = salesReturnDetailPersistence.findByDispatchOrderItemIndex(dispatchOrderItemIndex, CompanyThreadLocal.getCompanyId());
         }
         catch (SystemException | NoSuchSalesReturnDetailException e)
         {

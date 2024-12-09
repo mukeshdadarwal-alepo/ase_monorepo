@@ -7,6 +7,7 @@ import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -50,7 +51,7 @@ public class InventoryDepletionThresholdLocalServiceImpl extends InventoryDeplet
         try
         {
             inventoryDepletionThreshold = inventoryDepletionThresholdPersistence.fetchByInventoryDepletionThreshold(affiliateIndex,
-                    inventoryTypeIndex);
+                    inventoryTypeIndex, CompanyThreadLocal.getCompanyId());
         }
         catch (SystemException e)
         {
@@ -77,7 +78,7 @@ public class InventoryDepletionThresholdLocalServiceImpl extends InventoryDeplet
         List<InventoryDepletionThreshold> inventoryDepletionThreshold = new ArrayList<InventoryDepletionThreshold>();
         try
         {
-            return inventoryDepletionThresholdPersistence.findByInventoryDepletionThresholds(affiliateIndex);
+            return inventoryDepletionThresholdPersistence.findByInventoryDepletionThresholds(affiliateIndex, CompanyThreadLocal.getCompanyId());
         }
         catch (SystemException e)
         {
