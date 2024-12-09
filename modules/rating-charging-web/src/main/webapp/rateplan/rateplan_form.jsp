@@ -343,15 +343,6 @@
         }
     });
 </script>
-<style>
-	.h100{
-		height: 100px !important;
-	}
-	#add-button
-    {
-    	 width : 100px !important;
-    }
-</style>
 
 <div class="card">	
        <form id="alepo-rateplan-fm" name="fm" action="${actionURL}" method="POST" >
@@ -491,7 +482,7 @@
                      <alepo-core:div  class="actions col-md-2 pb-2">
                         <div class="row pt-4">
                             <input type="hidden" name="defaultValue" id="defaultValue"/><input type="hidden" name="dataTypes" id="dataTypes"/><br/>
-							<button id="add-button" type="button" class="btn-add" to="<portlet:namespace/>banksToDeduct" from="<portlet:namespace/>fieldList"><i class="fa-solid fa-add btn-icon"></i><liferay-ui:message key="ADD_SELECTED" /></button><br>
+							<button id="add-button"  type="button" class="btn-add banksToDeduct" to="<portlet:namespace/>banksToDeduct" from="<portlet:namespace/>fieldList"><i class="fa-solid fa-add btn-icon"></i><liferay-ui:message key="ADD_SELECTED" /></button><br>
                         </div>
                         <div class="row pt-4">
                             <button id="button" type="button" class="btn-remove delete-button" to="<portlet:namespace/>banksToDeduct" from="<portlet:namespace/>fieldList"><i class="fa-solid fa-minus btn-icon"></i><liferay-ui:message key="REMOVE_DATA" /></button><br>
