@@ -85,8 +85,11 @@
 	});
 	$("#alepo-userdocuments-fm").submit(function(event) {
 		event.preventDefault(); 
-		resetDocument();
-    });	
+        var form = $(this);
+        if (form.valid()) {
+			resetDocument();
+        }
+    });
  }); 
  
  function onSuccessExecute(data){
