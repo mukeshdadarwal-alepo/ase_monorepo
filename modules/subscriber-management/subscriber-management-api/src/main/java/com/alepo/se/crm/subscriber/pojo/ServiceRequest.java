@@ -30,6 +30,8 @@ public class ServiceRequest
     private String provideTokens;
     private String requiredTokens;
     private String disallowedTokens;
+    private long serviceIndex;
+    private long serviceOptionIndex;
 
 
     /**
@@ -381,5 +383,49 @@ public class ServiceRequest
     public void setProvideTokens(String provideTokens)
     {
         this.provideTokens = provideTokens;
+    }
+
+
+    /**
+     * Sets the service index value.
+     *
+     * @param serviceIndex the service index to set
+     */
+    public void setServiceIndex(long serviceIndex)
+    {
+        this.serviceIndex = serviceIndex;
+    }
+
+
+    /**
+     * Gets the service index value.
+     *
+     * @return the current service index
+     */
+    public long getServiceIndex()
+    {
+        return serviceIndex;
+    }
+
+
+    /**
+     * Sets the service option index value.
+     *
+     * @param serviceOptionIndex the service option index to set
+     */
+    public void setServiceOptionIndex(long serviceOptionIndex)
+    {
+        this.serviceOptionIndex = serviceOptionIndex;
+    }
+
+
+    /**
+     * Gets the service option index value.
+     *
+     * @return the current service option index
+     */
+    public long getServiceOptionIndex()
+    {
+        return serviceOptionIndex;
     }
 }
