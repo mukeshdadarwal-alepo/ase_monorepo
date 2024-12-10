@@ -26,6 +26,7 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 
 import java.util.Date;
@@ -168,13 +169,13 @@ public class BulkModifyTicketsProcessor extends RequestProcessorAbstract
                     {
                         ticketSet.add(Long.valueOf(ticket1.trim()));
                         List<TicketHierarchy> childTicketHierarchyFromParentIndexList = TicketHierarchyUtil
-                                .findByParentTicketIndex(Long.valueOf(ticket1.trim()));
+                                .findByParentTicketIndex(Long.valueOf(ticket1.trim()), CompanyThreadLocal.getCompanyId());
                         for (TicketHierarchy hierarchy : childTicketHierarchyFromParentIndexList)
                         {
                             ticketSet.add(hierarchy.getTicketIndex());
                         }
                         List<TicketHierarchy> childTicketHierarchyFromRootIndexList = TicketHierarchyUtil
-                                .findByRootTicketIndex(Long.valueOf(ticket1.trim()));
+                                .findByRootTicketIndex(Long.valueOf(ticket1.trim()), CompanyThreadLocal.getCompanyId());
                         for (TicketHierarchy hierarchy : childTicketHierarchyFromRootIndexList)
                         {
                             ticketSet.add(hierarchy.getTicketIndex());
@@ -182,7 +183,8 @@ public class BulkModifyTicketsProcessor extends RequestProcessorAbstract
                     }
                     else
                     {
-                        List<TicketHierarchy> ticketHierarchyObj = TicketHierarchyUtil.findByParentTicketIndex(Long.valueOf(ticket1.trim()));
+                        List<TicketHierarchy> ticketHierarchyObj = TicketHierarchyUtil.findByParentTicketIndex(Long.valueOf(ticket1.trim()),
+                                CompanyThreadLocal.getCompanyId());
                         for (TicketHierarchy hierarchy : ticketHierarchyObj)
                         {
                             fetchTicketHierarchy(ticketSet, hierarchy);
@@ -444,7 +446,8 @@ public class BulkModifyTicketsProcessor extends RequestProcessorAbstract
         try
         {
             int i = 0;
-            List<TicketHierarchy> IndexList = TicketHierarchyUtil.findByParentTicketIndex(ticketH.getTicketIndex());
+            List<TicketHierarchy> IndexList = TicketHierarchyUtil.findByParentTicketIndex(ticketH.getTicketIndex(),
+                    CompanyThreadLocal.getCompanyId());
             for (TicketHierarchy b : IndexList)
             {
                 ticketSet.add(b.getTicketIndex());
