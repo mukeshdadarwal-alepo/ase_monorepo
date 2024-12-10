@@ -137,6 +137,202 @@ public class ReportsUtil
 
 
     /**
+     * Returns all the reportses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching reportses
+     */
+    public static List<Reports> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the reportses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ReportsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of reportses
+     * @param end the upper bound of the range of reportses (not inclusive)
+     * @return the range of matching reportses
+     */
+    public static List<Reports> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the reportses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ReportsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of reportses
+     * @param end the upper bound of the range of reportses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching reportses
+     */
+    public static List<Reports> findByCompanyId(long companyId, int start, int end, OrderByComparator<Reports> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the reportses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ReportsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of reportses
+     * @param end the upper bound of the range of reportses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching reportses
+     */
+    public static List<Reports> findByCompanyId(long companyId, int start, int end, OrderByComparator<Reports> orderByComparator,
+            boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first reports in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching reports
+     * @throws NoSuchReportsException if a matching reports could not be found
+     */
+    public static Reports findByCompanyId_First(long companyId, OrderByComparator<Reports> orderByComparator)
+            throws com.alepo.report.birt.exception.NoSuchReportsException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first reports in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching reports, or <code>null</code> if a matching reports
+     *         could not be found
+     */
+    public static Reports fetchByCompanyId_First(long companyId, OrderByComparator<Reports> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last reports in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching reports
+     * @throws NoSuchReportsException if a matching reports could not be found
+     */
+    public static Reports findByCompanyId_Last(long companyId, OrderByComparator<Reports> orderByComparator)
+            throws com.alepo.report.birt.exception.NoSuchReportsException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last reports in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching reports, or <code>null</code> if a matching reports could
+     *         not be found
+     */
+    public static Reports fetchByCompanyId_Last(long companyId, OrderByComparator<Reports> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the reportses before and after the current reports in the ordered set where
+     * companyId = &#63;.
+     *
+     * @param reportIndex the primary key of the current reports
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next reports
+     * @throws NoSuchReportsException if a reports with the primary key could not be found
+     */
+    public static Reports[] findByCompanyId_PrevAndNext(long reportIndex, long companyId, OrderByComparator<Reports> orderByComparator)
+            throws com.alepo.report.birt.exception.NoSuchReportsException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(reportIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the reportses where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of reportses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching reportses
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
+    }
+
+
+    /**
      * Caches the reports in the entity cache if it is enabled.
      *
      * @param reports the reports

@@ -20,6 +20,10 @@
 			db-name="LastUpdatedOn" />
 		<column name="lastUpdatedBy" type="String"
 			db-name="LastUpdatedBy" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 	<entity name="ReportRoleMapping" table="reportrolemapping"
 		local-service="true" cache-enabled="false" remote-service="false">
@@ -28,5 +32,9 @@
 			db-name="mappingIndex" />
 		<column name="reportIndex" type="long" db-name="reportIndex" />
 		<column name="roleId" type="long" db-name="roleId" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 </service-builder>
