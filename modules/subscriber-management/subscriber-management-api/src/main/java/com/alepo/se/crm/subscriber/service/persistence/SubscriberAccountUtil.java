@@ -138,72 +138,80 @@ public class SubscriberAccountUtil
 
 
     /**
-     * Returns the subscriber account where subscriberIndex = &#63; or throws a
-     * <code>NoSuchSubscriberAccountException</code> if it could not be found.
+     * Returns the subscriber account where subscriberIndex = &#63; and companyId = &#63;
+     * or throws a <code>NoSuchSubscriberAccountException</code> if it could not be found.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @return the matching subscriber account
      * @throws NoSuchSubscriberAccountException if a matching subscriber account could not
      *             be found
      */
-    public static SubscriberAccount findBySubscriberAccountBySubscriberIndex(long subscriberIndex)
+    public static SubscriberAccount findBySubscriberAccountBySubscriberIndex(long subscriberIndex, long companyId)
             throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberAccountException
     {
-        return getPersistence().findBySubscriberAccountBySubscriberIndex(subscriberIndex);
+        return getPersistence().findBySubscriberAccountBySubscriberIndex(subscriberIndex, companyId);
     }
 
 
     /**
-     * Returns the subscriber account where subscriberIndex = &#63; or returns
-     * <code>null</code> if it could not be found. Uses the finder cache.
+     * Returns the subscriber account where subscriberIndex = &#63; and companyId = &#63;
+     * or returns <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @return the matching subscriber account, or <code>null</code> if a matching
      *         subscriber account could not be found
      */
-    public static SubscriberAccount fetchBySubscriberAccountBySubscriberIndex(long subscriberIndex)
+    public static SubscriberAccount fetchBySubscriberAccountBySubscriberIndex(long subscriberIndex, long companyId)
     {
-        return getPersistence().fetchBySubscriberAccountBySubscriberIndex(subscriberIndex);
+        return getPersistence().fetchBySubscriberAccountBySubscriberIndex(subscriberIndex, companyId);
     }
 
 
     /**
-     * Returns the subscriber account where subscriberIndex = &#63; or returns
-     * <code>null</code> if it could not be found, optionally using the finder cache.
+     * Returns the subscriber account where subscriberIndex = &#63; and companyId = &#63;
+     * or returns <code>null</code> if it could not be found, optionally using the finder
+     * cache.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching subscriber account, or <code>null</code> if a matching
      *         subscriber account could not be found
      */
-    public static SubscriberAccount fetchBySubscriberAccountBySubscriberIndex(long subscriberIndex, boolean useFinderCache)
+    public static SubscriberAccount fetchBySubscriberAccountBySubscriberIndex(long subscriberIndex, long companyId, boolean useFinderCache)
     {
-        return getPersistence().fetchBySubscriberAccountBySubscriberIndex(subscriberIndex, useFinderCache);
+        return getPersistence().fetchBySubscriberAccountBySubscriberIndex(subscriberIndex, companyId, useFinderCache);
     }
 
 
     /**
-     * Removes the subscriber account where subscriberIndex = &#63; from the database.
+     * Removes the subscriber account where subscriberIndex = &#63; and companyId = &#63;
+     * from the database.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @return the subscriber account that was removed
      */
-    public static SubscriberAccount removeBySubscriberAccountBySubscriberIndex(long subscriberIndex)
+    public static SubscriberAccount removeBySubscriberAccountBySubscriberIndex(long subscriberIndex, long companyId)
             throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberAccountException
     {
-        return getPersistence().removeBySubscriberAccountBySubscriberIndex(subscriberIndex);
+        return getPersistence().removeBySubscriberAccountBySubscriberIndex(subscriberIndex, companyId);
     }
 
 
     /**
-     * Returns the number of subscriber accounts where subscriberIndex = &#63;.
+     * Returns the number of subscriber accounts where subscriberIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param subscriberIndex the subscriber index
+     * @param companyId the company ID
      * @return the number of matching subscriber accounts
      */
-    public static int countBySubscriberAccountBySubscriberIndex(long subscriberIndex)
+    public static int countBySubscriberAccountBySubscriberIndex(long subscriberIndex, long companyId)
     {
-        return getPersistence().countBySubscriberAccountBySubscriberIndex(subscriberIndex);
+        return getPersistence().countBySubscriberAccountBySubscriberIndex(subscriberIndex, companyId);
     }
 
 

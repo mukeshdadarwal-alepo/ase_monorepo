@@ -291,19 +291,22 @@ public class SubscriberDetailUtil
 
 
     /**
-     * Returns all the subscriber details where affiliateIndex = &#63;.
+     * Returns all the subscriber details where affiliateIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @return the matching subscriber details
      */
-    public static List<SubscriberDetail> findByAffiliateIndex(int affiliateIndex)
+    public static List<SubscriberDetail> findByAffiliateIndex(int affiliateIndex, long companyId)
     {
-        return getPersistence().findByAffiliateIndex(affiliateIndex);
+        return getPersistence().findByAffiliateIndex(affiliateIndex, companyId);
     }
 
 
     /**
-     * Returns a range of all the subscriber details where affiliateIndex = &#63;.
+     * Returns a range of all the subscriber details where affiliateIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -317,19 +320,20 @@ public class SubscriberDetailUtil
      * </p>
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscriber details
      * @param end the upper bound of the range of subscriber details (not inclusive)
      * @return the range of matching subscriber details
      */
-    public static List<SubscriberDetail> findByAffiliateIndex(int affiliateIndex, int start, int end)
+    public static List<SubscriberDetail> findByAffiliateIndex(int affiliateIndex, long companyId, int start, int end)
     {
-        return getPersistence().findByAffiliateIndex(affiliateIndex, start, end);
+        return getPersistence().findByAffiliateIndex(affiliateIndex, companyId, start, end);
     }
 
 
     /**
-     * Returns an ordered range of all the subscriber details where affiliateIndex =
-     * &#63;.
+     * Returns an ordered range of all the subscriber details where affiliateIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -343,22 +347,23 @@ public class SubscriberDetailUtil
      * </p>
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscriber details
      * @param end the upper bound of the range of subscriber details (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching subscriber details
      */
-    public static List<SubscriberDetail> findByAffiliateIndex(int affiliateIndex, int start, int end,
+    public static List<SubscriberDetail> findByAffiliateIndex(int affiliateIndex, long companyId, int start, int end,
             OrderByComparator<SubscriberDetail> orderByComparator)
     {
-        return getPersistence().findByAffiliateIndex(affiliateIndex, start, end, orderByComparator);
+        return getPersistence().findByAffiliateIndex(affiliateIndex, companyId, start, end, orderByComparator);
     }
 
 
     /**
-     * Returns an ordered range of all the subscriber details where affiliateIndex =
-     * &#63;.
+     * Returns an ordered range of all the subscriber details where affiliateIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -372,6 +377,7 @@ public class SubscriberDetailUtil
      * </p>
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscriber details
      * @param end the upper bound of the range of subscriber details (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -379,118 +385,131 @@ public class SubscriberDetailUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching subscriber details
      */
-    public static List<SubscriberDetail> findByAffiliateIndex(int affiliateIndex, int start, int end,
+    public static List<SubscriberDetail> findByAffiliateIndex(int affiliateIndex, long companyId, int start, int end,
             OrderByComparator<SubscriberDetail> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findByAffiliateIndex(affiliateIndex, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findByAffiliateIndex(affiliateIndex, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
-     * Returns the first subscriber detail in the ordered set where affiliateIndex =
-     * &#63;.
+     * Returns the first subscriber detail in the ordered set where affiliateIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching subscriber detail
      * @throws NoSuchSubscriberDetailException if a matching subscriber detail could not
      *             be found
      */
-    public static SubscriberDetail findByAffiliateIndex_First(int affiliateIndex, OrderByComparator<SubscriberDetail> orderByComparator)
-            throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberDetailException
+    public static SubscriberDetail findByAffiliateIndex_First(int affiliateIndex, long companyId,
+            OrderByComparator<SubscriberDetail> orderByComparator) throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberDetailException
     {
-        return getPersistence().findByAffiliateIndex_First(affiliateIndex, orderByComparator);
+        return getPersistence().findByAffiliateIndex_First(affiliateIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the first subscriber detail in the ordered set where affiliateIndex =
-     * &#63;.
+     * Returns the first subscriber detail in the ordered set where affiliateIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching subscriber detail, or <code>null</code> if a matching
      *         subscriber detail could not be found
      */
-    public static SubscriberDetail fetchByAffiliateIndex_First(int affiliateIndex, OrderByComparator<SubscriberDetail> orderByComparator)
+    public static SubscriberDetail fetchByAffiliateIndex_First(int affiliateIndex, long companyId,
+            OrderByComparator<SubscriberDetail> orderByComparator)
     {
-        return getPersistence().fetchByAffiliateIndex_First(affiliateIndex, orderByComparator);
+        return getPersistence().fetchByAffiliateIndex_First(affiliateIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last subscriber detail in the ordered set where affiliateIndex = &#63;.
+     * Returns the last subscriber detail in the ordered set where affiliateIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching subscriber detail
      * @throws NoSuchSubscriberDetailException if a matching subscriber detail could not
      *             be found
      */
-    public static SubscriberDetail findByAffiliateIndex_Last(int affiliateIndex, OrderByComparator<SubscriberDetail> orderByComparator)
-            throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberDetailException
+    public static SubscriberDetail findByAffiliateIndex_Last(int affiliateIndex, long companyId,
+            OrderByComparator<SubscriberDetail> orderByComparator) throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberDetailException
     {
-        return getPersistence().findByAffiliateIndex_Last(affiliateIndex, orderByComparator);
+        return getPersistence().findByAffiliateIndex_Last(affiliateIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last subscriber detail in the ordered set where affiliateIndex = &#63;.
+     * Returns the last subscriber detail in the ordered set where affiliateIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching subscriber detail, or <code>null</code> if a matching
      *         subscriber detail could not be found
      */
-    public static SubscriberDetail fetchByAffiliateIndex_Last(int affiliateIndex, OrderByComparator<SubscriberDetail> orderByComparator)
+    public static SubscriberDetail fetchByAffiliateIndex_Last(int affiliateIndex, long companyId,
+            OrderByComparator<SubscriberDetail> orderByComparator)
     {
-        return getPersistence().fetchByAffiliateIndex_Last(affiliateIndex, orderByComparator);
+        return getPersistence().fetchByAffiliateIndex_Last(affiliateIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the subscriber details before and after the current subscriber detail in
-     * the ordered set where affiliateIndex = &#63;.
+     * the ordered set where affiliateIndex = &#63; and companyId = &#63;.
      *
      * @param userIndex the primary key of the current subscriber detail
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next subscriber detail
      * @throws NoSuchSubscriberDetailException if a subscriber detail with the primary key
      *             could not be found
      */
-    public static SubscriberDetail[] findByAffiliateIndex_PrevAndNext(long userIndex, int affiliateIndex,
+    public static SubscriberDetail[] findByAffiliateIndex_PrevAndNext(long userIndex, int affiliateIndex, long companyId,
             OrderByComparator<SubscriberDetail> orderByComparator) throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberDetailException
     {
-        return getPersistence().findByAffiliateIndex_PrevAndNext(userIndex, affiliateIndex, orderByComparator);
+        return getPersistence().findByAffiliateIndex_PrevAndNext(userIndex, affiliateIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Removes all the subscriber details where affiliateIndex = &#63; from the database.
+     * Removes all the subscriber details where affiliateIndex = &#63; and companyId =
+     * &#63; from the database.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      */
-    public static void removeByAffiliateIndex(int affiliateIndex)
+    public static void removeByAffiliateIndex(int affiliateIndex, long companyId)
     {
-        getPersistence().removeByAffiliateIndex(affiliateIndex);
+        getPersistence().removeByAffiliateIndex(affiliateIndex, companyId);
     }
 
 
     /**
-     * Returns the number of subscriber details where affiliateIndex = &#63;.
+     * Returns the number of subscriber details where affiliateIndex = &#63; and companyId
+     * = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @return the number of matching subscriber details
      */
-    public static int countByAffiliateIndex(int affiliateIndex)
+    public static int countByAffiliateIndex(int affiliateIndex, long companyId)
     {
-        return getPersistence().countByAffiliateIndex(affiliateIndex);
+        return getPersistence().countByAffiliateIndex(affiliateIndex, companyId);
     }
 
 

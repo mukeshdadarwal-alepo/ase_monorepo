@@ -7,6 +7,7 @@ import com.alepo.se.crm.subscriber.service.persistence.SubscriberNotificationPre
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.List;
 
@@ -52,7 +53,8 @@ public class SubscriberNotificationPreferencesLocalServiceImpl extends Subscribe
     {
         try
         {
-            return this.subscriberNotificationPreferencesPersistence.findByEventNameAndSubscriberIndex(eventName, subscriberIndex);
+            return this.subscriberNotificationPreferencesPersistence.findByEventNameAndSubscriberIndex(eventName, subscriberIndex,
+                    CompanyThreadLocal.getCompanyId());
         }
         catch (NoSuchSubscriberNotificationPreferencesException | SystemException e)
         {
@@ -76,7 +78,7 @@ public class SubscriberNotificationPreferencesLocalServiceImpl extends Subscribe
     {
         try
         {
-            return this.subscriberNotificationPreferencesPersistence.findByEventName(eventName);
+            return this.subscriberNotificationPreferencesPersistence.findByEventName(eventName, CompanyThreadLocal.getCompanyId());
         }
         catch (SystemException e)
         {
@@ -101,7 +103,7 @@ public class SubscriberNotificationPreferencesLocalServiceImpl extends Subscribe
     {
         try
         {
-            return this.subscriberNotificationPreferencesPersistence.findBySubscriberIndex(SubscriberIndex);
+            return this.subscriberNotificationPreferencesPersistence.findBySubscriberIndex(SubscriberIndex, CompanyThreadLocal.getCompanyId());
         }
         catch (SystemException e)
         {

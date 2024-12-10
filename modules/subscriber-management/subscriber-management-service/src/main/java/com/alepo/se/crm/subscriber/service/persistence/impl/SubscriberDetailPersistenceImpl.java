@@ -571,20 +571,23 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
 
 
     /**
-     * Returns all the subscriber details where affiliateIndex = &#63;.
+     * Returns all the subscriber details where affiliateIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @return the matching subscriber details
      */
     @Override
-    public List<SubscriberDetail> findByAffiliateIndex(int affiliateIndex)
+    public List<SubscriberDetail> findByAffiliateIndex(int affiliateIndex, long companyId)
     {
-        return findByAffiliateIndex(affiliateIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findByAffiliateIndex(affiliateIndex, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
-     * Returns a range of all the subscriber details where affiliateIndex = &#63;.
+     * Returns a range of all the subscriber details where affiliateIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -598,20 +601,21 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
      * </p>
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscriber details
      * @param end the upper bound of the range of subscriber details (not inclusive)
      * @return the range of matching subscriber details
      */
     @Override
-    public List<SubscriberDetail> findByAffiliateIndex(int affiliateIndex, int start, int end)
+    public List<SubscriberDetail> findByAffiliateIndex(int affiliateIndex, long companyId, int start, int end)
     {
-        return findByAffiliateIndex(affiliateIndex, start, end, null);
+        return findByAffiliateIndex(affiliateIndex, companyId, start, end, null);
     }
 
 
     /**
-     * Returns an ordered range of all the subscriber details where affiliateIndex =
-     * &#63;.
+     * Returns an ordered range of all the subscriber details where affiliateIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -625,6 +629,7 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
      * </p>
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscriber details
      * @param end the upper bound of the range of subscriber details (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -632,15 +637,16 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
      * @return the ordered range of matching subscriber details
      */
     @Override
-    public List<SubscriberDetail> findByAffiliateIndex(int affiliateIndex, int start, int end, OrderByComparator<SubscriberDetail> orderByComparator)
+    public List<SubscriberDetail> findByAffiliateIndex(int affiliateIndex, long companyId, int start, int end,
+            OrderByComparator<SubscriberDetail> orderByComparator)
     {
-        return findByAffiliateIndex(affiliateIndex, start, end, orderByComparator, true);
+        return findByAffiliateIndex(affiliateIndex, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
-     * Returns an ordered range of all the subscriber details where affiliateIndex =
-     * &#63;.
+     * Returns an ordered range of all the subscriber details where affiliateIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -654,6 +660,7 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
      * </p>
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscriber details
      * @param end the upper bound of the range of subscriber details (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -662,8 +669,8 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
      * @return the ordered range of matching subscriber details
      */
     @Override
-    public List<SubscriberDetail> findByAffiliateIndex(int affiliateIndex, int start, int end, OrderByComparator<SubscriberDetail> orderByComparator,
-            boolean useFinderCache)
+    public List<SubscriberDetail> findByAffiliateIndex(int affiliateIndex, long companyId, int start, int end,
+            OrderByComparator<SubscriberDetail> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
         Object[] finderArgs = null;
@@ -672,13 +679,13 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
             if (useFinderCache)
             {
                 finderPath = _finderPathWithoutPaginationFindByAffiliateIndex;
-                finderArgs = new Object[]{affiliateIndex};
+                finderArgs = new Object[]{affiliateIndex, companyId};
             }
         }
         else if (useFinderCache)
         {
             finderPath = _finderPathWithPaginationFindByAffiliateIndex;
-            finderArgs = new Object[]{affiliateIndex, start, end, orderByComparator};
+            finderArgs = new Object[]{affiliateIndex, companyId, start, end, orderByComparator};
         }
         List<SubscriberDetail> list = null;
         if (useFinderCache)
@@ -688,7 +695,7 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
             {
                 for (SubscriberDetail subscriberDetail : list)
                 {
-                    if (affiliateIndex != subscriberDetail.getAffiliateIndex())
+                    if ((affiliateIndex != subscriberDetail.getAffiliateIndex()) || (companyId != subscriberDetail.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -701,14 +708,15 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(3);
+                sb = new StringBundler(4);
             }
             sb.append(_SQL_SELECT_SUBSCRIBERDETAIL_WHERE);
             sb.append(_FINDER_COLUMN_AFFILIATEINDEX_AFFILIATEINDEX_2);
+            sb.append(_FINDER_COLUMN_AFFILIATEINDEX_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -725,6 +733,7 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(affiliateIndex);
+                queryPos.add(companyId);
                 list = (List<SubscriberDetail>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -746,10 +755,11 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
 
 
     /**
-     * Returns the first subscriber detail in the ordered set where affiliateIndex =
-     * &#63;.
+     * Returns the first subscriber detail in the ordered set where affiliateIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching subscriber detail
@@ -757,37 +767,40 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
      *             be found
      */
     @Override
-    public SubscriberDetail findByAffiliateIndex_First(int affiliateIndex, OrderByComparator<SubscriberDetail> orderByComparator)
+    public SubscriberDetail findByAffiliateIndex_First(int affiliateIndex, long companyId, OrderByComparator<SubscriberDetail> orderByComparator)
             throws NoSuchSubscriberDetailException
     {
-        SubscriberDetail subscriberDetail = fetchByAffiliateIndex_First(affiliateIndex, orderByComparator);
+        SubscriberDetail subscriberDetail = fetchByAffiliateIndex_First(affiliateIndex, companyId, orderByComparator);
         if (subscriberDetail != null)
         {
             return subscriberDetail;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("affiliateIndex=");
         sb.append(affiliateIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchSubscriberDetailException(sb.toString());
     }
 
 
     /**
-     * Returns the first subscriber detail in the ordered set where affiliateIndex =
-     * &#63;.
+     * Returns the first subscriber detail in the ordered set where affiliateIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching subscriber detail, or <code>null</code> if a matching
      *         subscriber detail could not be found
      */
     @Override
-    public SubscriberDetail fetchByAffiliateIndex_First(int affiliateIndex, OrderByComparator<SubscriberDetail> orderByComparator)
+    public SubscriberDetail fetchByAffiliateIndex_First(int affiliateIndex, long companyId, OrderByComparator<SubscriberDetail> orderByComparator)
     {
-        List<SubscriberDetail> list = findByAffiliateIndex(affiliateIndex, 0, 1, orderByComparator);
+        List<SubscriberDetail> list = findByAffiliateIndex(affiliateIndex, companyId, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -797,9 +810,11 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
 
 
     /**
-     * Returns the last subscriber detail in the ordered set where affiliateIndex = &#63;.
+     * Returns the last subscriber detail in the ordered set where affiliateIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching subscriber detail
@@ -807,41 +822,45 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
      *             be found
      */
     @Override
-    public SubscriberDetail findByAffiliateIndex_Last(int affiliateIndex, OrderByComparator<SubscriberDetail> orderByComparator)
+    public SubscriberDetail findByAffiliateIndex_Last(int affiliateIndex, long companyId, OrderByComparator<SubscriberDetail> orderByComparator)
             throws NoSuchSubscriberDetailException
     {
-        SubscriberDetail subscriberDetail = fetchByAffiliateIndex_Last(affiliateIndex, orderByComparator);
+        SubscriberDetail subscriberDetail = fetchByAffiliateIndex_Last(affiliateIndex, companyId, orderByComparator);
         if (subscriberDetail != null)
         {
             return subscriberDetail;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("affiliateIndex=");
         sb.append(affiliateIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchSubscriberDetailException(sb.toString());
     }
 
 
     /**
-     * Returns the last subscriber detail in the ordered set where affiliateIndex = &#63;.
+     * Returns the last subscriber detail in the ordered set where affiliateIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching subscriber detail, or <code>null</code> if a matching
      *         subscriber detail could not be found
      */
     @Override
-    public SubscriberDetail fetchByAffiliateIndex_Last(int affiliateIndex, OrderByComparator<SubscriberDetail> orderByComparator)
+    public SubscriberDetail fetchByAffiliateIndex_Last(int affiliateIndex, long companyId, OrderByComparator<SubscriberDetail> orderByComparator)
     {
-        int count = countByAffiliateIndex(affiliateIndex);
+        int count = countByAffiliateIndex(affiliateIndex, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<SubscriberDetail> list = findByAffiliateIndex(affiliateIndex, count - 1, count, orderByComparator);
+        List<SubscriberDetail> list = findByAffiliateIndex(affiliateIndex, companyId, count - 1, count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -852,10 +871,11 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
 
     /**
      * Returns the subscriber details before and after the current subscriber detail in
-     * the ordered set where affiliateIndex = &#63;.
+     * the ordered set where affiliateIndex = &#63; and companyId = &#63;.
      *
      * @param userIndex the primary key of the current subscriber detail
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next subscriber detail
@@ -863,7 +883,7 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
      *             could not be found
      */
     @Override
-    public SubscriberDetail[] findByAffiliateIndex_PrevAndNext(long userIndex, int affiliateIndex,
+    public SubscriberDetail[] findByAffiliateIndex_PrevAndNext(long userIndex, int affiliateIndex, long companyId,
             OrderByComparator<SubscriberDetail> orderByComparator) throws NoSuchSubscriberDetailException
     {
         SubscriberDetail subscriberDetail = findByPrimaryKey(userIndex);
@@ -872,9 +892,9 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
         {
             session = openSession();
             SubscriberDetail[] array = new SubscriberDetailImpl[3];
-            array[0] = getByAffiliateIndex_PrevAndNext(session, subscriberDetail, affiliateIndex, orderByComparator, true);
+            array[0] = getByAffiliateIndex_PrevAndNext(session, subscriberDetail, affiliateIndex, companyId, orderByComparator, true);
             array[1] = subscriberDetail;
-            array[2] = getByAffiliateIndex_PrevAndNext(session, subscriberDetail, affiliateIndex, orderByComparator, false);
+            array[2] = getByAffiliateIndex_PrevAndNext(session, subscriberDetail, affiliateIndex, companyId, orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -888,21 +908,22 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
     }
 
 
-    protected SubscriberDetail getByAffiliateIndex_PrevAndNext(Session session, SubscriberDetail subscriberDetail, int affiliateIndex,
+    protected SubscriberDetail getByAffiliateIndex_PrevAndNext(Session session, SubscriberDetail subscriberDetail, int affiliateIndex, long companyId,
             OrderByComparator<SubscriberDetail> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(3);
+            sb = new StringBundler(4);
         }
         sb.append(_SQL_SELECT_SUBSCRIBERDETAIL_WHERE);
         sb.append(_FINDER_COLUMN_AFFILIATEINDEX_AFFILIATEINDEX_2);
+        sb.append(_FINDER_COLUMN_AFFILIATEINDEX_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -977,6 +998,7 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
         query.setMaxResults(2);
         QueryPos queryPos = QueryPos.getInstance(query);
         queryPos.add(affiliateIndex);
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(subscriberDetail))
@@ -997,14 +1019,16 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
 
 
     /**
-     * Removes all the subscriber details where affiliateIndex = &#63; from the database.
+     * Removes all the subscriber details where affiliateIndex = &#63; and companyId =
+     * &#63; from the database.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      */
     @Override
-    public void removeByAffiliateIndex(int affiliateIndex)
+    public void removeByAffiliateIndex(int affiliateIndex, long companyId)
     {
-        for (SubscriberDetail subscriberDetail : findByAffiliateIndex(affiliateIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        for (SubscriberDetail subscriberDetail : findByAffiliateIndex(affiliateIndex, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(subscriberDetail);
         }
@@ -1012,22 +1036,25 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
 
 
     /**
-     * Returns the number of subscriber details where affiliateIndex = &#63;.
+     * Returns the number of subscriber details where affiliateIndex = &#63; and companyId
+     * = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @return the number of matching subscriber details
      */
     @Override
-    public int countByAffiliateIndex(int affiliateIndex)
+    public int countByAffiliateIndex(int affiliateIndex, long companyId)
     {
         FinderPath finderPath = _finderPathCountByAffiliateIndex;
-        Object[] finderArgs = new Object[]{affiliateIndex};
+        Object[] finderArgs = new Object[]{affiliateIndex, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(2);
+            StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_SUBSCRIBERDETAIL_WHERE);
             sb.append(_FINDER_COLUMN_AFFILIATEINDEX_AFFILIATEINDEX_2);
+            sb.append(_FINDER_COLUMN_AFFILIATEINDEX_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -1036,6 +1063,7 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(affiliateIndex);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -1051,7 +1079,8 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_AFFILIATEINDEX_AFFILIATEINDEX_2 = "subscriberDetail.affiliateIndex = ?";
+    private static final String _FINDER_COLUMN_AFFILIATEINDEX_AFFILIATEINDEX_2 = "subscriberDetail.affiliateIndex = ? AND ";
+    private static final String _FINDER_COLUMN_AFFILIATEINDEX_COMPANYID_2 = "subscriberDetail.companyId = ?";
     private FinderPath _finderPathWithPaginationFindByChlidSubscribers;
     private FinderPath _finderPathWithoutPaginationFindByChlidSubscribers;
     private FinderPath _finderPathCountByChlidSubscribers;
@@ -2715,13 +2744,14 @@ public class SubscriberDetailPersistenceImpl extends BasePersistenceImpl<Subscri
                 new String[]{"Email", "companyId"}, true);
         _finderPathCountByEmail = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByEmail",
                 new String[]{String.class.getName(), Long.class.getName()}, new String[]{"Email", "companyId"}, false);
-        _finderPathWithPaginationFindByAffiliateIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByAffiliateIndex",
-                new String[]{Integer.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"AffiliateIndex"}, true);
+        _finderPathWithPaginationFindByAffiliateIndex = new FinderPath(
+                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByAffiliateIndex", new String[]{Integer.class.getName(), Long.class.getName(),
+                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"AffiliateIndex", "companyId"}, true);
         _finderPathWithoutPaginationFindByAffiliateIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByAffiliateIndex",
-                new String[]{Integer.class.getName()}, new String[]{"AffiliateIndex"}, true);
+                new String[]{Integer.class.getName(), Long.class.getName()}, new String[]{"AffiliateIndex", "companyId"}, true);
         _finderPathCountByAffiliateIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByAffiliateIndex",
-                new String[]{Integer.class.getName()}, new String[]{"AffiliateIndex"}, false);
+                new String[]{Integer.class.getName(), Long.class.getName()}, new String[]{"AffiliateIndex", "companyId"}, false);
         _finderPathWithPaginationFindByChlidSubscribers = new FinderPath(
                 FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByChlidSubscribers", new String[]{Integer.class.getName(), Long.class.getName(),
                         Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},

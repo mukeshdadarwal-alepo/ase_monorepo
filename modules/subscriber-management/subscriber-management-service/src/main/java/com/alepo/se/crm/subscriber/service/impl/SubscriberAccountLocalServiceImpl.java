@@ -5,6 +5,7 @@ import com.alepo.se.crm.subscriber.service.base.SubscriberAccountLocalServiceBas
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import org.osgi.service.component.annotations.Component;
 
@@ -55,7 +56,8 @@ public class SubscriberAccountLocalServiceImpl extends SubscriberAccountLocalSer
         SubscriberAccount subscriberAccount = null;
         try
         {
-            subscriberAccount = this.subscriberAccountPersistence.findBySubscriberAccountBySubscriberIndex(subscriberIndex);
+            subscriberAccount = this.subscriberAccountPersistence.findBySubscriberAccountBySubscriberIndex(subscriberIndex,
+                    CompanyThreadLocal.getCompanyId());
         }
         catch (NoSuchSubscriberAccountException e)
         {

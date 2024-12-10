@@ -174,6 +174,7 @@
 		</finder>
 		<finder return-type="Collection" name="AffiliateIndex">
 			<finder-column name="affiliateIndex" />
+			<finder-column name="companyId" />
 		</finder>
 		<finder return-type="Collection" name="ChlidSubscribers">
 			<finder-column name="mbrUserIndex" />
@@ -867,6 +868,7 @@
 		<column name="encryptedCustomField15" type="String" db-name="CF15" />
 		<finder return-type="SubscriberAccount" name="SubscriberAccountBySubscriberIndex" >
 			<finder-column name="subscriberIndex" />
+			<finder-column name="companyId" />
 		</finder>
 	    <!-- Add finder for companyId -->
         <finder name="CompanyId" return-type="Collection">
@@ -963,10 +965,12 @@
 		<column name="customDate5" type="Date" db-name="customDate5"></column>
 		<finder return-type="Collection" name="TargetIndex">
 			<finder-column name="billTestTargetIndex"></finder-column>
+			<finder-column name="companyId" />
 		</finder>
 		<finder return-type="BillTestUsers" name="TargetByTargetIndexAndUserIndex">
 			<finder-column name="billTestTargetIndex"></finder-column>
 			<finder-column name="userIndex"></finder-column>
+			<finder-column name="companyId" />
 		</finder>
 	    <!-- Add finder for companyId -->
         <finder name="CompanyId" return-type="Collection">
@@ -1094,6 +1098,7 @@
 		<column name="customNumField5" type="long" db-name="CustomNumField5"/>
 		<finder name="sourceSubscriberIndex" return-type="airtimeTransferHistory">
 			<finder-column name="transferFrom" />
+			<finder-column name="companyId" />
 		</finder>
 		<!-- Add finder for companyId -->
         <finder name="CompanyId" return-type="Collection">
@@ -1112,6 +1117,7 @@
 		<column name="invalidAttempts" type="int" db-name="invalidAttempts"></column>
 		<finder return-type="SubscriberOTPLog" name="EmailOrMobile">
 			<finder-column name="emailOrMobile"/>
+			<finder-column name="companyId" />
 		</finder>
 		<!-- Add finder for companyId -->
         <finder name="CompanyId" return-type="Collection">

@@ -43,56 +43,65 @@ public interface AirtimeTransferHistoryPersistence extends BasePersistence<Airti
      * interface.
      */
     /**
-     * Returns the airtime transfer history where transferFrom = &#63; or throws a
-     * <code>NoSuchAirtimeTransferHistoryException</code> if it could not be found.
+     * Returns the airtime transfer history where transferFrom = &#63; and companyId =
+     * &#63; or throws a <code>NoSuchAirtimeTransferHistoryException</code> if it could
+     * not be found.
      *
      * @param transferFrom the transfer from
+     * @param companyId the company ID
      * @return the matching airtime transfer history
      * @throws NoSuchAirtimeTransferHistoryException if a matching airtime transfer
      *             history could not be found
      */
-    public AirtimeTransferHistory findBysourceSubscriberIndex(String transferFrom) throws NoSuchAirtimeTransferHistoryException;
+    public AirtimeTransferHistory findBysourceSubscriberIndex(String transferFrom, long companyId) throws NoSuchAirtimeTransferHistoryException;
 
 
     /**
-     * Returns the airtime transfer history where transferFrom = &#63; or returns
-     * <code>null</code> if it could not be found. Uses the finder cache.
+     * Returns the airtime transfer history where transferFrom = &#63; and companyId =
+     * &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param transferFrom the transfer from
+     * @param companyId the company ID
      * @return the matching airtime transfer history, or <code>null</code> if a matching
      *         airtime transfer history could not be found
      */
-    public AirtimeTransferHistory fetchBysourceSubscriberIndex(String transferFrom);
+    public AirtimeTransferHistory fetchBysourceSubscriberIndex(String transferFrom, long companyId);
 
 
     /**
-     * Returns the airtime transfer history where transferFrom = &#63; or returns
-     * <code>null</code> if it could not be found, optionally using the finder cache.
+     * Returns the airtime transfer history where transferFrom = &#63; and companyId =
+     * &#63; or returns <code>null</code> if it could not be found, optionally using the
+     * finder cache.
      *
      * @param transferFrom the transfer from
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching airtime transfer history, or <code>null</code> if a matching
      *         airtime transfer history could not be found
      */
-    public AirtimeTransferHistory fetchBysourceSubscriberIndex(String transferFrom, boolean useFinderCache);
+    public AirtimeTransferHistory fetchBysourceSubscriberIndex(String transferFrom, long companyId, boolean useFinderCache);
 
 
     /**
-     * Removes the airtime transfer history where transferFrom = &#63; from the database.
+     * Removes the airtime transfer history where transferFrom = &#63; and companyId =
+     * &#63; from the database.
      *
      * @param transferFrom the transfer from
+     * @param companyId the company ID
      * @return the airtime transfer history that was removed
      */
-    public AirtimeTransferHistory removeBysourceSubscriberIndex(String transferFrom) throws NoSuchAirtimeTransferHistoryException;
+    public AirtimeTransferHistory removeBysourceSubscriberIndex(String transferFrom, long companyId) throws NoSuchAirtimeTransferHistoryException;
 
 
     /**
-     * Returns the number of airtime transfer histories where transferFrom = &#63;.
+     * Returns the number of airtime transfer histories where transferFrom = &#63; and
+     * companyId = &#63;.
      *
      * @param transferFrom the transfer from
+     * @param companyId the company ID
      * @return the number of matching airtime transfer histories
      */
-    public int countBysourceSubscriberIndex(String transferFrom);
+    public int countBysourceSubscriberIndex(String transferFrom, long companyId);
 
 
     /**

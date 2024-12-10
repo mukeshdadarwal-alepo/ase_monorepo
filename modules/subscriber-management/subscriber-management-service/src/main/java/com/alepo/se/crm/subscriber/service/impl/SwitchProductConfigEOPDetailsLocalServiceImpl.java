@@ -58,6 +58,7 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.petra.string.StringPool;
 
 
@@ -477,7 +478,7 @@ public class SwitchProductConfigEOPDetailsLocalServiceImpl extends SwitchProduct
 
     public List<SwitchProductConfigEOPDetails> getByPlanChangeRequest(long planChangeRequestIndex) throws SystemException
     {
-        return switchProductConfigEOPDetailsPersistence.findByPlanChangeRequest(planChangeRequestIndex);
+        return switchProductConfigEOPDetailsPersistence.findByPlanChangeRequest(planChangeRequestIndex, CompanyThreadLocal.getCompanyId());
     }
 
 
@@ -485,38 +486,40 @@ public class SwitchProductConfigEOPDetailsLocalServiceImpl extends SwitchProduct
             long serviceTransactionIndex) throws SystemException, NoSuchSwitchProductConfigEOPDetailsException
     {
         return switchProductConfigEOPDetailsPersistence.findByPlanChangeRequestIndexAndServiceTransactionIndex(planChangeRequestIndex,
-                serviceTransactionIndex);
+                serviceTransactionIndex, CompanyThreadLocal.getCompanyId());
     }
 
 
     public SwitchProductConfigEOPDetails getByServiceTransactionIndex(long serviceTransactionIndex)
             throws SystemException, NoSuchSwitchProductConfigEOPDetailsException
     {
-        return switchProductConfigEOPDetailsPersistence.findByServiceTransactionIndex(serviceTransactionIndex);
+        return switchProductConfigEOPDetailsPersistence.findByServiceTransactionIndex(serviceTransactionIndex, CompanyThreadLocal.getCompanyId());
     }
 
 
     public List<SwitchProductConfigEOPDetails> getByUserIndex(long userIndex) throws SystemException
     {
-        return switchProductConfigEOPDetailsPersistence.findByUserIndex(userIndex);
+        return switchProductConfigEOPDetailsPersistence.findByUserIndex(userIndex, CompanyThreadLocal.getCompanyId());
     }
 
 
     public List<SwitchProductConfigEOPDetails> getByUserIndexAndCommandState(long userIndex, int commandState) throws SystemException
     {
-        return switchProductConfigEOPDetailsPersistence.findByUserIndexAndCommandState(userIndex, commandState);
+        return switchProductConfigEOPDetailsPersistence.findByUserIndexAndCommandState(userIndex, commandState, CompanyThreadLocal.getCompanyId());
     }
 
 
     public List<SwitchProductConfigEOPDetails> getBySubscriptionIdAndState(long subscriptionIdentifierIndex, int state) throws SystemException
     {
-        return switchProductConfigEOPDetailsPersistence.findBySubscriptionIdentifierIndexAndState(subscriptionIdentifierIndex, state);
+        return switchProductConfigEOPDetailsPersistence.findBySubscriptionIdentifierIndexAndState(subscriptionIdentifierIndex, state,
+                CompanyThreadLocal.getCompanyId());
     }
 
 
     public List<SwitchProductConfigEOPDetails> getByUserIndexAndServiceTransactionIndex(long userIndex, long serviceTransactionIndex)
             throws SystemException
     {
-        return switchProductConfigEOPDetailsPersistence.findByUserIndexAndServiceTransactionIndex(userIndex, serviceTransactionIndex);
+        return switchProductConfigEOPDetailsPersistence.findByUserIndexAndServiceTransactionIndex(userIndex, serviceTransactionIndex,
+                CompanyThreadLocal.getCompanyId());
     }
 }

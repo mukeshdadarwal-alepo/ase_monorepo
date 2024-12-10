@@ -138,19 +138,22 @@ public class BillTestUsersUtil
 
 
     /**
-     * Returns all the bill test userses where billTestTargetIndex = &#63;.
+     * Returns all the bill test userses where billTestTargetIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param billTestTargetIndex the bill test target index
+     * @param companyId the company ID
      * @return the matching bill test userses
      */
-    public static List<BillTestUsers> findByTargetIndex(long billTestTargetIndex)
+    public static List<BillTestUsers> findByTargetIndex(long billTestTargetIndex, long companyId)
     {
-        return getPersistence().findByTargetIndex(billTestTargetIndex);
+        return getPersistence().findByTargetIndex(billTestTargetIndex, companyId);
     }
 
 
     /**
-     * Returns a range of all the bill test userses where billTestTargetIndex = &#63;.
+     * Returns a range of all the bill test userses where billTestTargetIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -164,19 +167,20 @@ public class BillTestUsersUtil
      * </p>
      *
      * @param billTestTargetIndex the bill test target index
+     * @param companyId the company ID
      * @param start the lower bound of the range of bill test userses
      * @param end the upper bound of the range of bill test userses (not inclusive)
      * @return the range of matching bill test userses
      */
-    public static List<BillTestUsers> findByTargetIndex(long billTestTargetIndex, int start, int end)
+    public static List<BillTestUsers> findByTargetIndex(long billTestTargetIndex, long companyId, int start, int end)
     {
-        return getPersistence().findByTargetIndex(billTestTargetIndex, start, end);
+        return getPersistence().findByTargetIndex(billTestTargetIndex, companyId, start, end);
     }
 
 
     /**
      * Returns an ordered range of all the bill test userses where billTestTargetIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -190,22 +194,23 @@ public class BillTestUsersUtil
      * </p>
      *
      * @param billTestTargetIndex the bill test target index
+     * @param companyId the company ID
      * @param start the lower bound of the range of bill test userses
      * @param end the upper bound of the range of bill test userses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching bill test userses
      */
-    public static List<BillTestUsers> findByTargetIndex(long billTestTargetIndex, int start, int end,
+    public static List<BillTestUsers> findByTargetIndex(long billTestTargetIndex, long companyId, int start, int end,
             OrderByComparator<BillTestUsers> orderByComparator)
     {
-        return getPersistence().findByTargetIndex(billTestTargetIndex, start, end, orderByComparator);
+        return getPersistence().findByTargetIndex(billTestTargetIndex, companyId, start, end, orderByComparator);
     }
 
 
     /**
      * Returns an ordered range of all the bill test userses where billTestTargetIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -219,6 +224,7 @@ public class BillTestUsersUtil
      * </p>
      *
      * @param billTestTargetIndex the bill test target index
+     * @param companyId the company ID
      * @param start the lower bound of the range of bill test userses
      * @param end the upper bound of the range of bill test userses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -226,199 +232,215 @@ public class BillTestUsersUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching bill test userses
      */
-    public static List<BillTestUsers> findByTargetIndex(long billTestTargetIndex, int start, int end,
+    public static List<BillTestUsers> findByTargetIndex(long billTestTargetIndex, long companyId, int start, int end,
             OrderByComparator<BillTestUsers> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findByTargetIndex(billTestTargetIndex, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findByTargetIndex(billTestTargetIndex, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
      * Returns the first bill test users in the ordered set where billTestTargetIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param billTestTargetIndex the bill test target index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching bill test users
      * @throws NoSuchBillTestUsersException if a matching bill test users could not be
      *             found
      */
-    public static BillTestUsers findByTargetIndex_First(long billTestTargetIndex, OrderByComparator<BillTestUsers> orderByComparator)
+    public static BillTestUsers findByTargetIndex_First(long billTestTargetIndex, long companyId, OrderByComparator<BillTestUsers> orderByComparator)
             throws com.alepo.se.crm.subscriber.exception.NoSuchBillTestUsersException
     {
-        return getPersistence().findByTargetIndex_First(billTestTargetIndex, orderByComparator);
+        return getPersistence().findByTargetIndex_First(billTestTargetIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the first bill test users in the ordered set where billTestTargetIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param billTestTargetIndex the bill test target index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching bill test users, or <code>null</code> if a matching bill
      *         test users could not be found
      */
-    public static BillTestUsers fetchByTargetIndex_First(long billTestTargetIndex, OrderByComparator<BillTestUsers> orderByComparator)
+    public static BillTestUsers fetchByTargetIndex_First(long billTestTargetIndex, long companyId, OrderByComparator<BillTestUsers> orderByComparator)
     {
-        return getPersistence().fetchByTargetIndex_First(billTestTargetIndex, orderByComparator);
+        return getPersistence().fetchByTargetIndex_First(billTestTargetIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last bill test users in the ordered set where billTestTargetIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param billTestTargetIndex the bill test target index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching bill test users
      * @throws NoSuchBillTestUsersException if a matching bill test users could not be
      *             found
      */
-    public static BillTestUsers findByTargetIndex_Last(long billTestTargetIndex, OrderByComparator<BillTestUsers> orderByComparator)
+    public static BillTestUsers findByTargetIndex_Last(long billTestTargetIndex, long companyId, OrderByComparator<BillTestUsers> orderByComparator)
             throws com.alepo.se.crm.subscriber.exception.NoSuchBillTestUsersException
     {
-        return getPersistence().findByTargetIndex_Last(billTestTargetIndex, orderByComparator);
+        return getPersistence().findByTargetIndex_Last(billTestTargetIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last bill test users in the ordered set where billTestTargetIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param billTestTargetIndex the bill test target index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching bill test users, or <code>null</code> if a matching bill
      *         test users could not be found
      */
-    public static BillTestUsers fetchByTargetIndex_Last(long billTestTargetIndex, OrderByComparator<BillTestUsers> orderByComparator)
+    public static BillTestUsers fetchByTargetIndex_Last(long billTestTargetIndex, long companyId, OrderByComparator<BillTestUsers> orderByComparator)
     {
-        return getPersistence().fetchByTargetIndex_Last(billTestTargetIndex, orderByComparator);
+        return getPersistence().fetchByTargetIndex_Last(billTestTargetIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the bill test userses before and after the current bill test users in the
-     * ordered set where billTestTargetIndex = &#63;.
+     * ordered set where billTestTargetIndex = &#63; and companyId = &#63;.
      *
      * @param id the primary key of the current bill test users
      * @param billTestTargetIndex the bill test target index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next bill test users
      * @throws NoSuchBillTestUsersException if a bill test users with the primary key
      *             could not be found
      */
-    public static BillTestUsers[] findByTargetIndex_PrevAndNext(long id, long billTestTargetIndex, OrderByComparator<BillTestUsers> orderByComparator)
-            throws com.alepo.se.crm.subscriber.exception.NoSuchBillTestUsersException
+    public static BillTestUsers[] findByTargetIndex_PrevAndNext(long id, long billTestTargetIndex, long companyId,
+            OrderByComparator<BillTestUsers> orderByComparator) throws com.alepo.se.crm.subscriber.exception.NoSuchBillTestUsersException
     {
-        return getPersistence().findByTargetIndex_PrevAndNext(id, billTestTargetIndex, orderByComparator);
+        return getPersistence().findByTargetIndex_PrevAndNext(id, billTestTargetIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Removes all the bill test userses where billTestTargetIndex = &#63; from the
-     * database.
+     * Removes all the bill test userses where billTestTargetIndex = &#63; and companyId =
+     * &#63; from the database.
      *
      * @param billTestTargetIndex the bill test target index
+     * @param companyId the company ID
      */
-    public static void removeByTargetIndex(long billTestTargetIndex)
+    public static void removeByTargetIndex(long billTestTargetIndex, long companyId)
     {
-        getPersistence().removeByTargetIndex(billTestTargetIndex);
-    }
-
-
-    /**
-     * Returns the number of bill test userses where billTestTargetIndex = &#63;.
-     *
-     * @param billTestTargetIndex the bill test target index
-     * @return the number of matching bill test userses
-     */
-    public static int countByTargetIndex(long billTestTargetIndex)
-    {
-        return getPersistence().countByTargetIndex(billTestTargetIndex);
-    }
-
-
-    /**
-     * Returns the bill test users where billTestTargetIndex = &#63; and userIndex = &#63;
-     * or throws a <code>NoSuchBillTestUsersException</code> if it could not be found.
-     *
-     * @param billTestTargetIndex the bill test target index
-     * @param userIndex the user index
-     * @return the matching bill test users
-     * @throws NoSuchBillTestUsersException if a matching bill test users could not be
-     *             found
-     */
-    public static BillTestUsers findByTargetByTargetIndexAndUserIndex(long billTestTargetIndex, long userIndex)
-            throws com.alepo.se.crm.subscriber.exception.NoSuchBillTestUsersException
-    {
-        return getPersistence().findByTargetByTargetIndexAndUserIndex(billTestTargetIndex, userIndex);
-    }
-
-
-    /**
-     * Returns the bill test users where billTestTargetIndex = &#63; and userIndex = &#63;
-     * or returns <code>null</code> if it could not be found. Uses the finder cache.
-     *
-     * @param billTestTargetIndex the bill test target index
-     * @param userIndex the user index
-     * @return the matching bill test users, or <code>null</code> if a matching bill test
-     *         users could not be found
-     */
-    public static BillTestUsers fetchByTargetByTargetIndexAndUserIndex(long billTestTargetIndex, long userIndex)
-    {
-        return getPersistence().fetchByTargetByTargetIndexAndUserIndex(billTestTargetIndex, userIndex);
-    }
-
-
-    /**
-     * Returns the bill test users where billTestTargetIndex = &#63; and userIndex = &#63;
-     * or returns <code>null</code> if it could not be found, optionally using the finder
-     * cache.
-     *
-     * @param billTestTargetIndex the bill test target index
-     * @param userIndex the user index
-     * @param useFinderCache whether to use the finder cache
-     * @return the matching bill test users, or <code>null</code> if a matching bill test
-     *         users could not be found
-     */
-    public static BillTestUsers fetchByTargetByTargetIndexAndUserIndex(long billTestTargetIndex, long userIndex, boolean useFinderCache)
-    {
-        return getPersistence().fetchByTargetByTargetIndexAndUserIndex(billTestTargetIndex, userIndex, useFinderCache);
-    }
-
-
-    /**
-     * Removes the bill test users where billTestTargetIndex = &#63; and userIndex = &#63;
-     * from the database.
-     *
-     * @param billTestTargetIndex the bill test target index
-     * @param userIndex the user index
-     * @return the bill test users that was removed
-     */
-    public static BillTestUsers removeByTargetByTargetIndexAndUserIndex(long billTestTargetIndex, long userIndex)
-            throws com.alepo.se.crm.subscriber.exception.NoSuchBillTestUsersException
-    {
-        return getPersistence().removeByTargetByTargetIndexAndUserIndex(billTestTargetIndex, userIndex);
+        getPersistence().removeByTargetIndex(billTestTargetIndex, companyId);
     }
 
 
     /**
      * Returns the number of bill test userses where billTestTargetIndex = &#63; and
-     * userIndex = &#63;.
+     * companyId = &#63;.
+     *
+     * @param billTestTargetIndex the bill test target index
+     * @param companyId the company ID
+     * @return the number of matching bill test userses
+     */
+    public static int countByTargetIndex(long billTestTargetIndex, long companyId)
+    {
+        return getPersistence().countByTargetIndex(billTestTargetIndex, companyId);
+    }
+
+
+    /**
+     * Returns the bill test users where billTestTargetIndex = &#63; and userIndex = &#63;
+     * and companyId = &#63; or throws a <code>NoSuchBillTestUsersException</code> if it
+     * could not be found.
      *
      * @param billTestTargetIndex the bill test target index
      * @param userIndex the user index
+     * @param companyId the company ID
+     * @return the matching bill test users
+     * @throws NoSuchBillTestUsersException if a matching bill test users could not be
+     *             found
+     */
+    public static BillTestUsers findByTargetByTargetIndexAndUserIndex(long billTestTargetIndex, long userIndex, long companyId)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchBillTestUsersException
+    {
+        return getPersistence().findByTargetByTargetIndexAndUserIndex(billTestTargetIndex, userIndex, companyId);
+    }
+
+
+    /**
+     * Returns the bill test users where billTestTargetIndex = &#63; and userIndex = &#63;
+     * and companyId = &#63; or returns <code>null</code> if it could not be found. Uses
+     * the finder cache.
+     *
+     * @param billTestTargetIndex the bill test target index
+     * @param userIndex the user index
+     * @param companyId the company ID
+     * @return the matching bill test users, or <code>null</code> if a matching bill test
+     *         users could not be found
+     */
+    public static BillTestUsers fetchByTargetByTargetIndexAndUserIndex(long billTestTargetIndex, long userIndex, long companyId)
+    {
+        return getPersistence().fetchByTargetByTargetIndexAndUserIndex(billTestTargetIndex, userIndex, companyId);
+    }
+
+
+    /**
+     * Returns the bill test users where billTestTargetIndex = &#63; and userIndex = &#63;
+     * and companyId = &#63; or returns <code>null</code> if it could not be found,
+     * optionally using the finder cache.
+     *
+     * @param billTestTargetIndex the bill test target index
+     * @param userIndex the user index
+     * @param companyId the company ID
+     * @param useFinderCache whether to use the finder cache
+     * @return the matching bill test users, or <code>null</code> if a matching bill test
+     *         users could not be found
+     */
+    public static BillTestUsers fetchByTargetByTargetIndexAndUserIndex(long billTestTargetIndex, long userIndex, long companyId,
+            boolean useFinderCache)
+    {
+        return getPersistence().fetchByTargetByTargetIndexAndUserIndex(billTestTargetIndex, userIndex, companyId, useFinderCache);
+    }
+
+
+    /**
+     * Removes the bill test users where billTestTargetIndex = &#63; and userIndex = &#63;
+     * and companyId = &#63; from the database.
+     *
+     * @param billTestTargetIndex the bill test target index
+     * @param userIndex the user index
+     * @param companyId the company ID
+     * @return the bill test users that was removed
+     */
+    public static BillTestUsers removeByTargetByTargetIndexAndUserIndex(long billTestTargetIndex, long userIndex, long companyId)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchBillTestUsersException
+    {
+        return getPersistence().removeByTargetByTargetIndexAndUserIndex(billTestTargetIndex, userIndex, companyId);
+    }
+
+
+    /**
+     * Returns the number of bill test userses where billTestTargetIndex = &#63; and
+     * userIndex = &#63; and companyId = &#63;.
+     *
+     * @param billTestTargetIndex the bill test target index
+     * @param userIndex the user index
+     * @param companyId the company ID
      * @return the number of matching bill test userses
      */
-    public static int countByTargetByTargetIndexAndUserIndex(long billTestTargetIndex, long userIndex)
+    public static int countByTargetByTargetIndexAndUserIndex(long billTestTargetIndex, long userIndex, long companyId)
     {
-        return getPersistence().countByTargetByTargetIndexAndUserIndex(billTestTargetIndex, userIndex);
+        return getPersistence().countByTargetByTargetIndexAndUserIndex(billTestTargetIndex, userIndex, companyId);
     }
 
 

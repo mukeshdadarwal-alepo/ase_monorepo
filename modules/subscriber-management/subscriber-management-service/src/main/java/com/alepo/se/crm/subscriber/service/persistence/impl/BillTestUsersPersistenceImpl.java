@@ -94,20 +94,23 @@ public class BillTestUsersPersistenceImpl extends BasePersistenceImpl<BillTestUs
 
 
     /**
-     * Returns all the bill test userses where billTestTargetIndex = &#63;.
+     * Returns all the bill test userses where billTestTargetIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param billTestTargetIndex the bill test target index
+     * @param companyId the company ID
      * @return the matching bill test userses
      */
     @Override
-    public List<BillTestUsers> findByTargetIndex(long billTestTargetIndex)
+    public List<BillTestUsers> findByTargetIndex(long billTestTargetIndex, long companyId)
     {
-        return findByTargetIndex(billTestTargetIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findByTargetIndex(billTestTargetIndex, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
-     * Returns a range of all the bill test userses where billTestTargetIndex = &#63;.
+     * Returns a range of all the bill test userses where billTestTargetIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -121,20 +124,21 @@ public class BillTestUsersPersistenceImpl extends BasePersistenceImpl<BillTestUs
      * </p>
      *
      * @param billTestTargetIndex the bill test target index
+     * @param companyId the company ID
      * @param start the lower bound of the range of bill test userses
      * @param end the upper bound of the range of bill test userses (not inclusive)
      * @return the range of matching bill test userses
      */
     @Override
-    public List<BillTestUsers> findByTargetIndex(long billTestTargetIndex, int start, int end)
+    public List<BillTestUsers> findByTargetIndex(long billTestTargetIndex, long companyId, int start, int end)
     {
-        return findByTargetIndex(billTestTargetIndex, start, end, null);
+        return findByTargetIndex(billTestTargetIndex, companyId, start, end, null);
     }
 
 
     /**
      * Returns an ordered range of all the bill test userses where billTestTargetIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -148,6 +152,7 @@ public class BillTestUsersPersistenceImpl extends BasePersistenceImpl<BillTestUs
      * </p>
      *
      * @param billTestTargetIndex the bill test target index
+     * @param companyId the company ID
      * @param start the lower bound of the range of bill test userses
      * @param end the upper bound of the range of bill test userses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -155,15 +160,16 @@ public class BillTestUsersPersistenceImpl extends BasePersistenceImpl<BillTestUs
      * @return the ordered range of matching bill test userses
      */
     @Override
-    public List<BillTestUsers> findByTargetIndex(long billTestTargetIndex, int start, int end, OrderByComparator<BillTestUsers> orderByComparator)
+    public List<BillTestUsers> findByTargetIndex(long billTestTargetIndex, long companyId, int start, int end,
+            OrderByComparator<BillTestUsers> orderByComparator)
     {
-        return findByTargetIndex(billTestTargetIndex, start, end, orderByComparator, true);
+        return findByTargetIndex(billTestTargetIndex, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
      * Returns an ordered range of all the bill test userses where billTestTargetIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -177,6 +183,7 @@ public class BillTestUsersPersistenceImpl extends BasePersistenceImpl<BillTestUs
      * </p>
      *
      * @param billTestTargetIndex the bill test target index
+     * @param companyId the company ID
      * @param start the lower bound of the range of bill test userses
      * @param end the upper bound of the range of bill test userses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -185,8 +192,8 @@ public class BillTestUsersPersistenceImpl extends BasePersistenceImpl<BillTestUs
      * @return the ordered range of matching bill test userses
      */
     @Override
-    public List<BillTestUsers> findByTargetIndex(long billTestTargetIndex, int start, int end, OrderByComparator<BillTestUsers> orderByComparator,
-            boolean useFinderCache)
+    public List<BillTestUsers> findByTargetIndex(long billTestTargetIndex, long companyId, int start, int end,
+            OrderByComparator<BillTestUsers> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
         Object[] finderArgs = null;
@@ -195,13 +202,13 @@ public class BillTestUsersPersistenceImpl extends BasePersistenceImpl<BillTestUs
             if (useFinderCache)
             {
                 finderPath = _finderPathWithoutPaginationFindByTargetIndex;
-                finderArgs = new Object[]{billTestTargetIndex};
+                finderArgs = new Object[]{billTestTargetIndex, companyId};
             }
         }
         else if (useFinderCache)
         {
             finderPath = _finderPathWithPaginationFindByTargetIndex;
-            finderArgs = new Object[]{billTestTargetIndex, start, end, orderByComparator};
+            finderArgs = new Object[]{billTestTargetIndex, companyId, start, end, orderByComparator};
         }
         List<BillTestUsers> list = null;
         if (useFinderCache)
@@ -211,7 +218,7 @@ public class BillTestUsersPersistenceImpl extends BasePersistenceImpl<BillTestUs
             {
                 for (BillTestUsers billTestUsers : list)
                 {
-                    if (billTestTargetIndex != billTestUsers.getBillTestTargetIndex())
+                    if ((billTestTargetIndex != billTestUsers.getBillTestTargetIndex()) || (companyId != billTestUsers.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -224,14 +231,15 @@ public class BillTestUsersPersistenceImpl extends BasePersistenceImpl<BillTestUs
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(3);
+                sb = new StringBundler(4);
             }
             sb.append(_SQL_SELECT_BILLTESTUSERS_WHERE);
             sb.append(_FINDER_COLUMN_TARGETINDEX_BILLTESTTARGETINDEX_2);
+            sb.append(_FINDER_COLUMN_TARGETINDEX_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -248,6 +256,7 @@ public class BillTestUsersPersistenceImpl extends BasePersistenceImpl<BillTestUs
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(billTestTargetIndex);
+                queryPos.add(companyId);
                 list = (List<BillTestUsers>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -270,9 +279,10 @@ public class BillTestUsersPersistenceImpl extends BasePersistenceImpl<BillTestUs
 
     /**
      * Returns the first bill test users in the ordered set where billTestTargetIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param billTestTargetIndex the bill test target index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching bill test users
@@ -280,18 +290,20 @@ public class BillTestUsersPersistenceImpl extends BasePersistenceImpl<BillTestUs
      *             found
      */
     @Override
-    public BillTestUsers findByTargetIndex_First(long billTestTargetIndex, OrderByComparator<BillTestUsers> orderByComparator)
+    public BillTestUsers findByTargetIndex_First(long billTestTargetIndex, long companyId, OrderByComparator<BillTestUsers> orderByComparator)
             throws NoSuchBillTestUsersException
     {
-        BillTestUsers billTestUsers = fetchByTargetIndex_First(billTestTargetIndex, orderByComparator);
+        BillTestUsers billTestUsers = fetchByTargetIndex_First(billTestTargetIndex, companyId, orderByComparator);
         if (billTestUsers != null)
         {
             return billTestUsers;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("billTestTargetIndex=");
         sb.append(billTestTargetIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchBillTestUsersException(sb.toString());
     }
@@ -299,18 +311,19 @@ public class BillTestUsersPersistenceImpl extends BasePersistenceImpl<BillTestUs
 
     /**
      * Returns the first bill test users in the ordered set where billTestTargetIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param billTestTargetIndex the bill test target index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching bill test users, or <code>null</code> if a matching bill
      *         test users could not be found
      */
     @Override
-    public BillTestUsers fetchByTargetIndex_First(long billTestTargetIndex, OrderByComparator<BillTestUsers> orderByComparator)
+    public BillTestUsers fetchByTargetIndex_First(long billTestTargetIndex, long companyId, OrderByComparator<BillTestUsers> orderByComparator)
     {
-        List<BillTestUsers> list = findByTargetIndex(billTestTargetIndex, 0, 1, orderByComparator);
+        List<BillTestUsers> list = findByTargetIndex(billTestTargetIndex, companyId, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -321,9 +334,10 @@ public class BillTestUsersPersistenceImpl extends BasePersistenceImpl<BillTestUs
 
     /**
      * Returns the last bill test users in the ordered set where billTestTargetIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param billTestTargetIndex the bill test target index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching bill test users
@@ -331,18 +345,20 @@ public class BillTestUsersPersistenceImpl extends BasePersistenceImpl<BillTestUs
      *             found
      */
     @Override
-    public BillTestUsers findByTargetIndex_Last(long billTestTargetIndex, OrderByComparator<BillTestUsers> orderByComparator)
+    public BillTestUsers findByTargetIndex_Last(long billTestTargetIndex, long companyId, OrderByComparator<BillTestUsers> orderByComparator)
             throws NoSuchBillTestUsersException
     {
-        BillTestUsers billTestUsers = fetchByTargetIndex_Last(billTestTargetIndex, orderByComparator);
+        BillTestUsers billTestUsers = fetchByTargetIndex_Last(billTestTargetIndex, companyId, orderByComparator);
         if (billTestUsers != null)
         {
             return billTestUsers;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("billTestTargetIndex=");
         sb.append(billTestTargetIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchBillTestUsersException(sb.toString());
     }
@@ -350,23 +366,24 @@ public class BillTestUsersPersistenceImpl extends BasePersistenceImpl<BillTestUs
 
     /**
      * Returns the last bill test users in the ordered set where billTestTargetIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param billTestTargetIndex the bill test target index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching bill test users, or <code>null</code> if a matching bill
      *         test users could not be found
      */
     @Override
-    public BillTestUsers fetchByTargetIndex_Last(long billTestTargetIndex, OrderByComparator<BillTestUsers> orderByComparator)
+    public BillTestUsers fetchByTargetIndex_Last(long billTestTargetIndex, long companyId, OrderByComparator<BillTestUsers> orderByComparator)
     {
-        int count = countByTargetIndex(billTestTargetIndex);
+        int count = countByTargetIndex(billTestTargetIndex, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<BillTestUsers> list = findByTargetIndex(billTestTargetIndex, count - 1, count, orderByComparator);
+        List<BillTestUsers> list = findByTargetIndex(billTestTargetIndex, companyId, count - 1, count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -377,10 +394,11 @@ public class BillTestUsersPersistenceImpl extends BasePersistenceImpl<BillTestUs
 
     /**
      * Returns the bill test userses before and after the current bill test users in the
-     * ordered set where billTestTargetIndex = &#63;.
+     * ordered set where billTestTargetIndex = &#63; and companyId = &#63;.
      *
      * @param id the primary key of the current bill test users
      * @param billTestTargetIndex the bill test target index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next bill test users
@@ -388,8 +406,8 @@ public class BillTestUsersPersistenceImpl extends BasePersistenceImpl<BillTestUs
      *             could not be found
      */
     @Override
-    public BillTestUsers[] findByTargetIndex_PrevAndNext(long id, long billTestTargetIndex, OrderByComparator<BillTestUsers> orderByComparator)
-            throws NoSuchBillTestUsersException
+    public BillTestUsers[] findByTargetIndex_PrevAndNext(long id, long billTestTargetIndex, long companyId,
+            OrderByComparator<BillTestUsers> orderByComparator) throws NoSuchBillTestUsersException
     {
         BillTestUsers billTestUsers = findByPrimaryKey(id);
         Session session = null;
@@ -397,9 +415,9 @@ public class BillTestUsersPersistenceImpl extends BasePersistenceImpl<BillTestUs
         {
             session = openSession();
             BillTestUsers[] array = new BillTestUsersImpl[3];
-            array[0] = getByTargetIndex_PrevAndNext(session, billTestUsers, billTestTargetIndex, orderByComparator, true);
+            array[0] = getByTargetIndex_PrevAndNext(session, billTestUsers, billTestTargetIndex, companyId, orderByComparator, true);
             array[1] = billTestUsers;
-            array[2] = getByTargetIndex_PrevAndNext(session, billTestUsers, billTestTargetIndex, orderByComparator, false);
+            array[2] = getByTargetIndex_PrevAndNext(session, billTestUsers, billTestTargetIndex, companyId, orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -413,21 +431,22 @@ public class BillTestUsersPersistenceImpl extends BasePersistenceImpl<BillTestUs
     }
 
 
-    protected BillTestUsers getByTargetIndex_PrevAndNext(Session session, BillTestUsers billTestUsers, long billTestTargetIndex,
+    protected BillTestUsers getByTargetIndex_PrevAndNext(Session session, BillTestUsers billTestUsers, long billTestTargetIndex, long companyId,
             OrderByComparator<BillTestUsers> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(3);
+            sb = new StringBundler(4);
         }
         sb.append(_SQL_SELECT_BILLTESTUSERS_WHERE);
         sb.append(_FINDER_COLUMN_TARGETINDEX_BILLTESTTARGETINDEX_2);
+        sb.append(_FINDER_COLUMN_TARGETINDEX_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -502,6 +521,7 @@ public class BillTestUsersPersistenceImpl extends BasePersistenceImpl<BillTestUs
         query.setMaxResults(2);
         QueryPos queryPos = QueryPos.getInstance(query);
         queryPos.add(billTestTargetIndex);
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(billTestUsers))
@@ -522,15 +542,16 @@ public class BillTestUsersPersistenceImpl extends BasePersistenceImpl<BillTestUs
 
 
     /**
-     * Removes all the bill test userses where billTestTargetIndex = &#63; from the
-     * database.
+     * Removes all the bill test userses where billTestTargetIndex = &#63; and companyId =
+     * &#63; from the database.
      *
      * @param billTestTargetIndex the bill test target index
+     * @param companyId the company ID
      */
     @Override
-    public void removeByTargetIndex(long billTestTargetIndex)
+    public void removeByTargetIndex(long billTestTargetIndex, long companyId)
     {
-        for (BillTestUsers billTestUsers : findByTargetIndex(billTestTargetIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        for (BillTestUsers billTestUsers : findByTargetIndex(billTestTargetIndex, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(billTestUsers);
         }
@@ -538,22 +559,25 @@ public class BillTestUsersPersistenceImpl extends BasePersistenceImpl<BillTestUs
 
 
     /**
-     * Returns the number of bill test userses where billTestTargetIndex = &#63;.
+     * Returns the number of bill test userses where billTestTargetIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param billTestTargetIndex the bill test target index
+     * @param companyId the company ID
      * @return the number of matching bill test userses
      */
     @Override
-    public int countByTargetIndex(long billTestTargetIndex)
+    public int countByTargetIndex(long billTestTargetIndex, long companyId)
     {
         FinderPath finderPath = _finderPathCountByTargetIndex;
-        Object[] finderArgs = new Object[]{billTestTargetIndex};
+        Object[] finderArgs = new Object[]{billTestTargetIndex, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(2);
+            StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_BILLTESTUSERS_WHERE);
             sb.append(_FINDER_COLUMN_TARGETINDEX_BILLTESTTARGETINDEX_2);
+            sb.append(_FINDER_COLUMN_TARGETINDEX_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -562,6 +586,7 @@ public class BillTestUsersPersistenceImpl extends BasePersistenceImpl<BillTestUs
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(billTestTargetIndex);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -577,33 +602,39 @@ public class BillTestUsersPersistenceImpl extends BasePersistenceImpl<BillTestUs
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_TARGETINDEX_BILLTESTTARGETINDEX_2 = "billTestUsers.billTestTargetIndex = ?";
+    private static final String _FINDER_COLUMN_TARGETINDEX_BILLTESTTARGETINDEX_2 = "billTestUsers.billTestTargetIndex = ? AND ";
+    private static final String _FINDER_COLUMN_TARGETINDEX_COMPANYID_2 = "billTestUsers.companyId = ?";
     private FinderPath _finderPathFetchByTargetByTargetIndexAndUserIndex;
     private FinderPath _finderPathCountByTargetByTargetIndexAndUserIndex;
 
 
     /**
      * Returns the bill test users where billTestTargetIndex = &#63; and userIndex = &#63;
-     * or throws a <code>NoSuchBillTestUsersException</code> if it could not be found.
+     * and companyId = &#63; or throws a <code>NoSuchBillTestUsersException</code> if it
+     * could not be found.
      *
      * @param billTestTargetIndex the bill test target index
      * @param userIndex the user index
+     * @param companyId the company ID
      * @return the matching bill test users
      * @throws NoSuchBillTestUsersException if a matching bill test users could not be
      *             found
      */
     @Override
-    public BillTestUsers findByTargetByTargetIndexAndUserIndex(long billTestTargetIndex, long userIndex) throws NoSuchBillTestUsersException
+    public BillTestUsers findByTargetByTargetIndexAndUserIndex(long billTestTargetIndex, long userIndex, long companyId)
+            throws NoSuchBillTestUsersException
     {
-        BillTestUsers billTestUsers = fetchByTargetByTargetIndexAndUserIndex(billTestTargetIndex, userIndex);
+        BillTestUsers billTestUsers = fetchByTargetByTargetIndexAndUserIndex(billTestTargetIndex, userIndex, companyId);
         if (billTestUsers == null)
         {
-            StringBundler sb = new StringBundler(6);
+            StringBundler sb = new StringBundler(8);
             sb.append(_NO_SUCH_ENTITY_WITH_KEY);
             sb.append("billTestTargetIndex=");
             sb.append(billTestTargetIndex);
             sb.append(", userIndex=");
             sb.append(userIndex);
+            sb.append(", companyId=");
+            sb.append(companyId);
             sb.append("}");
             if (_log.isDebugEnabled())
             {
@@ -617,38 +648,41 @@ public class BillTestUsersPersistenceImpl extends BasePersistenceImpl<BillTestUs
 
     /**
      * Returns the bill test users where billTestTargetIndex = &#63; and userIndex = &#63;
-     * or returns <code>null</code> if it could not be found. Uses the finder cache.
+     * and companyId = &#63; or returns <code>null</code> if it could not be found. Uses
+     * the finder cache.
      *
      * @param billTestTargetIndex the bill test target index
      * @param userIndex the user index
+     * @param companyId the company ID
      * @return the matching bill test users, or <code>null</code> if a matching bill test
      *         users could not be found
      */
     @Override
-    public BillTestUsers fetchByTargetByTargetIndexAndUserIndex(long billTestTargetIndex, long userIndex)
+    public BillTestUsers fetchByTargetByTargetIndexAndUserIndex(long billTestTargetIndex, long userIndex, long companyId)
     {
-        return fetchByTargetByTargetIndexAndUserIndex(billTestTargetIndex, userIndex, true);
+        return fetchByTargetByTargetIndexAndUserIndex(billTestTargetIndex, userIndex, companyId, true);
     }
 
 
     /**
      * Returns the bill test users where billTestTargetIndex = &#63; and userIndex = &#63;
-     * or returns <code>null</code> if it could not be found, optionally using the finder
-     * cache.
+     * and companyId = &#63; or returns <code>null</code> if it could not be found,
+     * optionally using the finder cache.
      *
      * @param billTestTargetIndex the bill test target index
      * @param userIndex the user index
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching bill test users, or <code>null</code> if a matching bill test
      *         users could not be found
      */
     @Override
-    public BillTestUsers fetchByTargetByTargetIndexAndUserIndex(long billTestTargetIndex, long userIndex, boolean useFinderCache)
+    public BillTestUsers fetchByTargetByTargetIndexAndUserIndex(long billTestTargetIndex, long userIndex, long companyId, boolean useFinderCache)
     {
         Object[] finderArgs = null;
         if (useFinderCache)
         {
-            finderArgs = new Object[]{billTestTargetIndex, userIndex};
+            finderArgs = new Object[]{billTestTargetIndex, userIndex, companyId};
         }
         Object result = null;
         if (useFinderCache)
@@ -658,17 +692,19 @@ public class BillTestUsersPersistenceImpl extends BasePersistenceImpl<BillTestUs
         if (result instanceof BillTestUsers)
         {
             BillTestUsers billTestUsers = (BillTestUsers) result;
-            if ((billTestTargetIndex != billTestUsers.getBillTestTargetIndex()) || (userIndex != billTestUsers.getUserIndex()))
+            if ((billTestTargetIndex != billTestUsers.getBillTestTargetIndex()) || (userIndex != billTestUsers.getUserIndex())
+                    || (companyId != billTestUsers.getCompanyId()))
             {
                 result = null;
             }
         }
         if (result == null)
         {
-            StringBundler sb = new StringBundler(4);
+            StringBundler sb = new StringBundler(5);
             sb.append(_SQL_SELECT_BILLTESTUSERS_WHERE);
             sb.append(_FINDER_COLUMN_TARGETBYTARGETINDEXANDUSERINDEX_BILLTESTTARGETINDEX_2);
             sb.append(_FINDER_COLUMN_TARGETBYTARGETINDEXANDUSERINDEX_USERINDEX_2);
+            sb.append(_FINDER_COLUMN_TARGETBYTARGETINDEXANDUSERINDEX_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -678,6 +714,7 @@ public class BillTestUsersPersistenceImpl extends BasePersistenceImpl<BillTestUs
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(billTestTargetIndex);
                 queryPos.add(userIndex);
+                queryPos.add(companyId);
                 List<BillTestUsers> list = query.list();
                 if (list.isEmpty())
                 {
@@ -695,11 +732,12 @@ public class BillTestUsersPersistenceImpl extends BasePersistenceImpl<BillTestUs
                         {
                             if (!useFinderCache)
                             {
-                                finderArgs = new Object[]{billTestTargetIndex, userIndex};
+                                finderArgs = new Object[]{billTestTargetIndex, userIndex, companyId};
                             }
-                            _log.warn("BillTestUsersPersistenceImpl.fetchByTargetByTargetIndexAndUserIndex(long, long, boolean) with parameters ("
-                                    + StringUtil.merge(finderArgs)
-                                    + ") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
+                            _log.warn(
+                                    "BillTestUsersPersistenceImpl.fetchByTargetByTargetIndexAndUserIndex(long, long, long, boolean) with parameters ("
+                                            + StringUtil.merge(finderArgs)
+                                            + ") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
                         }
                     }
                     BillTestUsers billTestUsers = list.get(0);
@@ -729,40 +767,44 @@ public class BillTestUsersPersistenceImpl extends BasePersistenceImpl<BillTestUs
 
     /**
      * Removes the bill test users where billTestTargetIndex = &#63; and userIndex = &#63;
-     * from the database.
+     * and companyId = &#63; from the database.
      *
      * @param billTestTargetIndex the bill test target index
      * @param userIndex the user index
+     * @param companyId the company ID
      * @return the bill test users that was removed
      */
     @Override
-    public BillTestUsers removeByTargetByTargetIndexAndUserIndex(long billTestTargetIndex, long userIndex) throws NoSuchBillTestUsersException
+    public BillTestUsers removeByTargetByTargetIndexAndUserIndex(long billTestTargetIndex, long userIndex, long companyId)
+            throws NoSuchBillTestUsersException
     {
-        BillTestUsers billTestUsers = findByTargetByTargetIndexAndUserIndex(billTestTargetIndex, userIndex);
+        BillTestUsers billTestUsers = findByTargetByTargetIndexAndUserIndex(billTestTargetIndex, userIndex, companyId);
         return remove(billTestUsers);
     }
 
 
     /**
      * Returns the number of bill test userses where billTestTargetIndex = &#63; and
-     * userIndex = &#63;.
+     * userIndex = &#63; and companyId = &#63;.
      *
      * @param billTestTargetIndex the bill test target index
      * @param userIndex the user index
+     * @param companyId the company ID
      * @return the number of matching bill test userses
      */
     @Override
-    public int countByTargetByTargetIndexAndUserIndex(long billTestTargetIndex, long userIndex)
+    public int countByTargetByTargetIndexAndUserIndex(long billTestTargetIndex, long userIndex, long companyId)
     {
         FinderPath finderPath = _finderPathCountByTargetByTargetIndexAndUserIndex;
-        Object[] finderArgs = new Object[]{billTestTargetIndex, userIndex};
+        Object[] finderArgs = new Object[]{billTestTargetIndex, userIndex, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(3);
+            StringBundler sb = new StringBundler(4);
             sb.append(_SQL_COUNT_BILLTESTUSERS_WHERE);
             sb.append(_FINDER_COLUMN_TARGETBYTARGETINDEXANDUSERINDEX_BILLTESTTARGETINDEX_2);
             sb.append(_FINDER_COLUMN_TARGETBYTARGETINDEXANDUSERINDEX_USERINDEX_2);
+            sb.append(_FINDER_COLUMN_TARGETBYTARGETINDEXANDUSERINDEX_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -772,6 +814,7 @@ public class BillTestUsersPersistenceImpl extends BasePersistenceImpl<BillTestUs
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(billTestTargetIndex);
                 queryPos.add(userIndex);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -788,7 +831,8 @@ public class BillTestUsersPersistenceImpl extends BasePersistenceImpl<BillTestUs
     }
 
     private static final String _FINDER_COLUMN_TARGETBYTARGETINDEXANDUSERINDEX_BILLTESTTARGETINDEX_2 = "billTestUsers.billTestTargetIndex = ? AND ";
-    private static final String _FINDER_COLUMN_TARGETBYTARGETINDEXANDUSERINDEX_USERINDEX_2 = "billTestUsers.userIndex = ?";
+    private static final String _FINDER_COLUMN_TARGETBYTARGETINDEXANDUSERINDEX_USERINDEX_2 = "billTestUsers.userIndex = ? AND ";
+    private static final String _FINDER_COLUMN_TARGETBYTARGETINDEXANDUSERINDEX_COMPANYID_2 = "billTestUsers.companyId = ?";
     private FinderPath _finderPathWithPaginationFindByCompanyId;
     private FinderPath _finderPathWithoutPaginationFindByCompanyId;
     private FinderPath _finderPathCountByCompanyId;
@@ -1291,7 +1335,7 @@ public class BillTestUsersPersistenceImpl extends BasePersistenceImpl<BillTestUs
     {
         dummyEntityCache.putResult(BillTestUsersImpl.class, billTestUsers.getPrimaryKey(), billTestUsers);
         dummyFinderCache.putResult(_finderPathFetchByTargetByTargetIndexAndUserIndex,
-                new Object[]{billTestUsers.getBillTestTargetIndex(), billTestUsers.getUserIndex()}, billTestUsers);
+                new Object[]{billTestUsers.getBillTestTargetIndex(), billTestUsers.getUserIndex(), billTestUsers.getCompanyId()}, billTestUsers);
     }
 
 
@@ -1367,7 +1411,8 @@ public class BillTestUsersPersistenceImpl extends BasePersistenceImpl<BillTestUs
 
     protected void cacheUniqueFindersCache(BillTestUsersModelImpl billTestUsersModelImpl)
     {
-        Object[] args = new Object[]{billTestUsersModelImpl.getBillTestTargetIndex(), billTestUsersModelImpl.getUserIndex()};
+        Object[] args = new Object[]{billTestUsersModelImpl.getBillTestTargetIndex(), billTestUsersModelImpl.getUserIndex(),
+                billTestUsersModelImpl.getCompanyId()};
         dummyFinderCache.putResult(_finderPathCountByTargetByTargetIndexAndUserIndex, args, Long.valueOf(1));
         dummyFinderCache.putResult(_finderPathFetchByTargetByTargetIndexAndUserIndex, args, billTestUsersModelImpl);
     }
@@ -1821,18 +1866,20 @@ public class BillTestUsersPersistenceImpl extends BasePersistenceImpl<BillTestUs
         _finderPathWithoutPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0], new String[0],
                 true);
         _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
-        _finderPathWithPaginationFindByTargetIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByTargetIndex",
-                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"billTestTargetIndex"}, true);
+        _finderPathWithPaginationFindByTargetIndex = new FinderPath(
+                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByTargetIndex", new String[]{Long.class.getName(), Long.class.getName(),
+                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"billTestTargetIndex", "companyId"}, true);
         _finderPathWithoutPaginationFindByTargetIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByTargetIndex",
-                new String[]{Long.class.getName()}, new String[]{"billTestTargetIndex"}, true);
+                new String[]{Long.class.getName(), Long.class.getName()}, new String[]{"billTestTargetIndex", "companyId"}, true);
         _finderPathCountByTargetIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByTargetIndex",
-                new String[]{Long.class.getName()}, new String[]{"billTestTargetIndex"}, false);
+                new String[]{Long.class.getName(), Long.class.getName()}, new String[]{"billTestTargetIndex", "companyId"}, false);
         _finderPathFetchByTargetByTargetIndexAndUserIndex = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchByTargetByTargetIndexAndUserIndex",
-                new String[]{Long.class.getName(), Long.class.getName()}, new String[]{"billTestTargetIndex", "userIndex"}, true);
+                new String[]{Long.class.getName(), Long.class.getName(), Long.class.getName()},
+                new String[]{"billTestTargetIndex", "userIndex", "companyId"}, true);
         _finderPathCountByTargetByTargetIndexAndUserIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
-                "countByTargetByTargetIndexAndUserIndex", new String[]{Long.class.getName(), Long.class.getName()},
-                new String[]{"billTestTargetIndex", "userIndex"}, false);
+                "countByTargetByTargetIndexAndUserIndex", new String[]{Long.class.getName(), Long.class.getName(), Long.class.getName()},
+                new String[]{"billTestTargetIndex", "userIndex", "companyId"}, false);
         _finderPathWithPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByCompanyId",
                 new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
                 new String[]{"companyId"}, true);

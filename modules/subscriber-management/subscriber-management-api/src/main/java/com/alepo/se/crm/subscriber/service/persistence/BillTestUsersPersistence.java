@@ -42,16 +42,19 @@ public interface BillTestUsersPersistence extends BasePersistence<BillTestUsers>
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
     /**
-     * Returns all the bill test userses where billTestTargetIndex = &#63;.
+     * Returns all the bill test userses where billTestTargetIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param billTestTargetIndex the bill test target index
+     * @param companyId the company ID
      * @return the matching bill test userses
      */
-    public java.util.List<BillTestUsers> findByTargetIndex(long billTestTargetIndex);
+    public java.util.List<BillTestUsers> findByTargetIndex(long billTestTargetIndex, long companyId);
 
 
     /**
-     * Returns a range of all the bill test userses where billTestTargetIndex = &#63;.
+     * Returns a range of all the bill test userses where billTestTargetIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -65,16 +68,17 @@ public interface BillTestUsersPersistence extends BasePersistence<BillTestUsers>
      * </p>
      *
      * @param billTestTargetIndex the bill test target index
+     * @param companyId the company ID
      * @param start the lower bound of the range of bill test userses
      * @param end the upper bound of the range of bill test userses (not inclusive)
      * @return the range of matching bill test userses
      */
-    public java.util.List<BillTestUsers> findByTargetIndex(long billTestTargetIndex, int start, int end);
+    public java.util.List<BillTestUsers> findByTargetIndex(long billTestTargetIndex, long companyId, int start, int end);
 
 
     /**
      * Returns an ordered range of all the bill test userses where billTestTargetIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -88,19 +92,20 @@ public interface BillTestUsersPersistence extends BasePersistence<BillTestUsers>
      * </p>
      *
      * @param billTestTargetIndex the bill test target index
+     * @param companyId the company ID
      * @param start the lower bound of the range of bill test userses
      * @param end the upper bound of the range of bill test userses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching bill test userses
      */
-    public java.util.List<BillTestUsers> findByTargetIndex(long billTestTargetIndex, int start, int end,
+    public java.util.List<BillTestUsers> findByTargetIndex(long billTestTargetIndex, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<BillTestUsers> orderByComparator);
 
 
     /**
      * Returns an ordered range of all the bill test userses where billTestTargetIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -114,6 +119,7 @@ public interface BillTestUsersPersistence extends BasePersistence<BillTestUsers>
      * </p>
      *
      * @param billTestTargetIndex the bill test target index
+     * @param companyId the company ID
      * @param start the lower bound of the range of bill test userses
      * @param end the upper bound of the range of bill test userses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -121,161 +127,178 @@ public interface BillTestUsersPersistence extends BasePersistence<BillTestUsers>
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching bill test userses
      */
-    public java.util.List<BillTestUsers> findByTargetIndex(long billTestTargetIndex, int start, int end,
+    public java.util.List<BillTestUsers> findByTargetIndex(long billTestTargetIndex, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<BillTestUsers> orderByComparator, boolean useFinderCache);
 
 
     /**
      * Returns the first bill test users in the ordered set where billTestTargetIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param billTestTargetIndex the bill test target index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching bill test users
      * @throws NoSuchBillTestUsersException if a matching bill test users could not be
      *             found
      */
-    public BillTestUsers findByTargetIndex_First(long billTestTargetIndex,
+    public BillTestUsers findByTargetIndex_First(long billTestTargetIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<BillTestUsers> orderByComparator) throws NoSuchBillTestUsersException;
 
 
     /**
      * Returns the first bill test users in the ordered set where billTestTargetIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param billTestTargetIndex the bill test target index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching bill test users, or <code>null</code> if a matching bill
      *         test users could not be found
      */
-    public BillTestUsers fetchByTargetIndex_First(long billTestTargetIndex,
+    public BillTestUsers fetchByTargetIndex_First(long billTestTargetIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<BillTestUsers> orderByComparator);
 
 
     /**
      * Returns the last bill test users in the ordered set where billTestTargetIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param billTestTargetIndex the bill test target index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching bill test users
      * @throws NoSuchBillTestUsersException if a matching bill test users could not be
      *             found
      */
-    public BillTestUsers findByTargetIndex_Last(long billTestTargetIndex,
+    public BillTestUsers findByTargetIndex_Last(long billTestTargetIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<BillTestUsers> orderByComparator) throws NoSuchBillTestUsersException;
 
 
     /**
      * Returns the last bill test users in the ordered set where billTestTargetIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param billTestTargetIndex the bill test target index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching bill test users, or <code>null</code> if a matching bill
      *         test users could not be found
      */
-    public BillTestUsers fetchByTargetIndex_Last(long billTestTargetIndex,
+    public BillTestUsers fetchByTargetIndex_Last(long billTestTargetIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<BillTestUsers> orderByComparator);
 
 
     /**
      * Returns the bill test userses before and after the current bill test users in the
-     * ordered set where billTestTargetIndex = &#63;.
+     * ordered set where billTestTargetIndex = &#63; and companyId = &#63;.
      *
      * @param id the primary key of the current bill test users
      * @param billTestTargetIndex the bill test target index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next bill test users
      * @throws NoSuchBillTestUsersException if a bill test users with the primary key
      *             could not be found
      */
-    public BillTestUsers[] findByTargetIndex_PrevAndNext(long id, long billTestTargetIndex,
+    public BillTestUsers[] findByTargetIndex_PrevAndNext(long id, long billTestTargetIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<BillTestUsers> orderByComparator) throws NoSuchBillTestUsersException;
 
 
     /**
-     * Removes all the bill test userses where billTestTargetIndex = &#63; from the
-     * database.
+     * Removes all the bill test userses where billTestTargetIndex = &#63; and companyId =
+     * &#63; from the database.
      *
      * @param billTestTargetIndex the bill test target index
+     * @param companyId the company ID
      */
-    public void removeByTargetIndex(long billTestTargetIndex);
-
-
-    /**
-     * Returns the number of bill test userses where billTestTargetIndex = &#63;.
-     *
-     * @param billTestTargetIndex the bill test target index
-     * @return the number of matching bill test userses
-     */
-    public int countByTargetIndex(long billTestTargetIndex);
-
-
-    /**
-     * Returns the bill test users where billTestTargetIndex = &#63; and userIndex = &#63;
-     * or throws a <code>NoSuchBillTestUsersException</code> if it could not be found.
-     *
-     * @param billTestTargetIndex the bill test target index
-     * @param userIndex the user index
-     * @return the matching bill test users
-     * @throws NoSuchBillTestUsersException if a matching bill test users could not be
-     *             found
-     */
-    public BillTestUsers findByTargetByTargetIndexAndUserIndex(long billTestTargetIndex, long userIndex) throws NoSuchBillTestUsersException;
-
-
-    /**
-     * Returns the bill test users where billTestTargetIndex = &#63; and userIndex = &#63;
-     * or returns <code>null</code> if it could not be found. Uses the finder cache.
-     *
-     * @param billTestTargetIndex the bill test target index
-     * @param userIndex the user index
-     * @return the matching bill test users, or <code>null</code> if a matching bill test
-     *         users could not be found
-     */
-    public BillTestUsers fetchByTargetByTargetIndexAndUserIndex(long billTestTargetIndex, long userIndex);
-
-
-    /**
-     * Returns the bill test users where billTestTargetIndex = &#63; and userIndex = &#63;
-     * or returns <code>null</code> if it could not be found, optionally using the finder
-     * cache.
-     *
-     * @param billTestTargetIndex the bill test target index
-     * @param userIndex the user index
-     * @param useFinderCache whether to use the finder cache
-     * @return the matching bill test users, or <code>null</code> if a matching bill test
-     *         users could not be found
-     */
-    public BillTestUsers fetchByTargetByTargetIndexAndUserIndex(long billTestTargetIndex, long userIndex, boolean useFinderCache);
-
-
-    /**
-     * Removes the bill test users where billTestTargetIndex = &#63; and userIndex = &#63;
-     * from the database.
-     *
-     * @param billTestTargetIndex the bill test target index
-     * @param userIndex the user index
-     * @return the bill test users that was removed
-     */
-    public BillTestUsers removeByTargetByTargetIndexAndUserIndex(long billTestTargetIndex, long userIndex) throws NoSuchBillTestUsersException;
+    public void removeByTargetIndex(long billTestTargetIndex, long companyId);
 
 
     /**
      * Returns the number of bill test userses where billTestTargetIndex = &#63; and
-     * userIndex = &#63;.
+     * companyId = &#63;.
+     *
+     * @param billTestTargetIndex the bill test target index
+     * @param companyId the company ID
+     * @return the number of matching bill test userses
+     */
+    public int countByTargetIndex(long billTestTargetIndex, long companyId);
+
+
+    /**
+     * Returns the bill test users where billTestTargetIndex = &#63; and userIndex = &#63;
+     * and companyId = &#63; or throws a <code>NoSuchBillTestUsersException</code> if it
+     * could not be found.
      *
      * @param billTestTargetIndex the bill test target index
      * @param userIndex the user index
+     * @param companyId the company ID
+     * @return the matching bill test users
+     * @throws NoSuchBillTestUsersException if a matching bill test users could not be
+     *             found
+     */
+    public BillTestUsers findByTargetByTargetIndexAndUserIndex(long billTestTargetIndex, long userIndex, long companyId)
+            throws NoSuchBillTestUsersException;
+
+
+    /**
+     * Returns the bill test users where billTestTargetIndex = &#63; and userIndex = &#63;
+     * and companyId = &#63; or returns <code>null</code> if it could not be found. Uses
+     * the finder cache.
+     *
+     * @param billTestTargetIndex the bill test target index
+     * @param userIndex the user index
+     * @param companyId the company ID
+     * @return the matching bill test users, or <code>null</code> if a matching bill test
+     *         users could not be found
+     */
+    public BillTestUsers fetchByTargetByTargetIndexAndUserIndex(long billTestTargetIndex, long userIndex, long companyId);
+
+
+    /**
+     * Returns the bill test users where billTestTargetIndex = &#63; and userIndex = &#63;
+     * and companyId = &#63; or returns <code>null</code> if it could not be found,
+     * optionally using the finder cache.
+     *
+     * @param billTestTargetIndex the bill test target index
+     * @param userIndex the user index
+     * @param companyId the company ID
+     * @param useFinderCache whether to use the finder cache
+     * @return the matching bill test users, or <code>null</code> if a matching bill test
+     *         users could not be found
+     */
+    public BillTestUsers fetchByTargetByTargetIndexAndUserIndex(long billTestTargetIndex, long userIndex, long companyId, boolean useFinderCache);
+
+
+    /**
+     * Removes the bill test users where billTestTargetIndex = &#63; and userIndex = &#63;
+     * and companyId = &#63; from the database.
+     *
+     * @param billTestTargetIndex the bill test target index
+     * @param userIndex the user index
+     * @param companyId the company ID
+     * @return the bill test users that was removed
+     */
+    public BillTestUsers removeByTargetByTargetIndexAndUserIndex(long billTestTargetIndex, long userIndex, long companyId)
+            throws NoSuchBillTestUsersException;
+
+
+    /**
+     * Returns the number of bill test userses where billTestTargetIndex = &#63; and
+     * userIndex = &#63; and companyId = &#63;.
+     *
+     * @param billTestTargetIndex the bill test target index
+     * @param userIndex the user index
+     * @param companyId the company ID
      * @return the number of matching bill test userses
      */
-    public int countByTargetByTargetIndexAndUserIndex(long billTestTargetIndex, long userIndex);
+    public int countByTargetByTargetIndexAndUserIndex(long billTestTargetIndex, long userIndex, long companyId);
 
 
     /**
