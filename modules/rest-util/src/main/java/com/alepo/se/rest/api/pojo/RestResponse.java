@@ -263,7 +263,7 @@ public class RestResponse
         }
         if (getKeyParamArray() != null && getKeyParamArray().length() > 0)
         {
-            repObjKeyParam.put(arrayResponseKey, getKeyParamArray());
+            repObjKeyParam.put(arrayResponseKey, parseNestedJsonArrayElements());
         }
         return repObjKeyParam.toString();
     }
@@ -405,9 +405,78 @@ public class RestResponse
         }
         if (getKeyParamArray() != null && getKeyParamArray().length() > 0)
         {
-            repObjKeyParam.put(arrayResponseKey, getKeyParamArray());
+            repObjKeyParam.put(arrayResponseKey, parseNestedJsonArrayElements());
         }
         return repObjKeyParam.toString();
+    }
+
+
+    /**
+     * Parses a JSONArray containing nested JSON elements. This method processes each
+     * element in the array, attempting to parse any nested JSON structures within them.
+     * 
+     * The method performs the following operations: 1. Validates the input array for null
+     * or empty conditions 2. Creates a new JSONArray to store processed elements 3.
+     * Iterates through each element in the input array 4. Processes each element to
+     * handle any nested JSON structures
+     * 
+     * @return JSONArray A new array containing all processed elements with parsed nested
+     *         JSON structures. Returns an empty JSONArray if input is null or empty.
+     */
+    private JSONArray parseNestedJsonArrayElements()
+    {
+        if (getKeyParamArray() == null || getKeyParamArray().length() == 0)
+        {
+            return JSONFactoryUtil.createJSONArray();
+        }
+        JSONArray processedArray = JSONFactoryUtil.createJSONArray();
+        for (int i = 0; i < getKeyParamArray().length(); i++)
+        {
+            JSONObject processedObject = parseJsonElement(getKeyParamArray().get(i));
+            if (processedObject != null)
+            {
+                processedArray.put(processedObject);
+            }
+        }
+        return processedArray;
+    }
+
+
+    /**
+     * Parses a single JSON element and processes any nested JSON structures within it.
+     * This method converts the input element to a JSON object and processes all its
+     * key-value pairs.
+     * 
+     * The method performs the following steps: 1. Converts the input element to a JSON
+     * object 2. Creates a new JSON object to store processed values 3. Iterates through
+     * all keys in the input object 4. Processes each value, parsing any nested JSON
+     * structures
+     * 
+     * @param element The object to be parsed as a JSON element. Should be a valid JSON
+     *            string representation.
+     * @return JSONObject A new JSON object with all nested structures properly parsed.
+     *         Returns null if parsing fails.
+     */
+    private JSONObject parseJsonElement(Object element)
+    {
+        try
+        {
+            JSONObject jsonObject = JSONFactoryUtil.createJSONObject(String.valueOf(element));
+            JSONObject processedObject = JSONFactoryUtil.createJSONObject();
+            Iterator<String> keys = jsonObject.keys();
+            while (keys.hasNext())
+            {
+                String key = keys.next();
+                Object value = jsonObject.get(key);
+                processedObject.put(key, tryToParseJSON(value));
+            }
+            return processedObject;
+        }
+        catch (Exception e)
+        {
+            _log.debug("Failed to parse JSON element: " + e.getMessage());
+            return null;
+        }
     }
 
 
