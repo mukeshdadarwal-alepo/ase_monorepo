@@ -205,7 +205,7 @@ public class RenewSubscriberExecutor implements Callable<List<String>>
                     }
                 }
                 RolloverPolicies policy = RolloverPolicyUtility.getInstance().fetchRolloverPolicy(Long.parseLong(String.valueOf(transaction[1])),Long.parseLong(String.valueOf(transaction[12])));
-                if (!policy.isCarryForwardAcrossCycles()) {
+                if (policy!=null  && !policy.isCarryForwardAcrossCycles()) {
                     rollOveredBalance=0d;
                 }
                 double balance = Double.valueOf(String.valueOf(transaction[11]));
