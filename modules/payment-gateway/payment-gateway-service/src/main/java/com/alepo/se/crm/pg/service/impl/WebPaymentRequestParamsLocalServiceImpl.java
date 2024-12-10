@@ -14,6 +14,7 @@ package com.alepo.se.crm.pg.service.impl;
 import com.alepo.se.crm.pg.model.WebPaymentRequestParams;
 import com.alepo.se.crm.pg.service.base.WebPaymentRequestParamsLocalServiceBaseImpl;
 import com.liferay.portal.aop.AopService;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -46,7 +47,7 @@ public class WebPaymentRequestParamsLocalServiceImpl extends WebPaymentRequestPa
     {
         try
         {
-            return webPaymentRequestParamsPersistence.findByfetchByPaymentLogIndex(paymentLogIndex);
+            return webPaymentRequestParamsPersistence.findByfetchByPaymentLogIndex(paymentLogIndex, CompanyThreadLocal.getCompanyId());
         }
         catch (Exception ex)
         {
