@@ -4,6 +4,7 @@ import com.alepo.se.crm.inventory.model.StockTransferItems;
 import com.alepo.se.crm.inventory.service.base.StockTransferItemsLocalServiceBaseImpl;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.List;
 
@@ -36,6 +37,6 @@ public class StockTransferItemsLocalServiceImpl extends StockTransferItemsLocalS
      */
     public List<StockTransferItems> getByTransferNoteIndex(long noteIndex) throws SystemException
     {
-        return this.stockTransferItemsPersistence.findByNoteIndex(noteIndex);
+        return this.stockTransferItemsPersistence.findByNoteIndex(noteIndex, CompanyThreadLocal.getCompanyId());
     }
 }

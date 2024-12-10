@@ -10,6 +10,7 @@ import com.liferay.petra.string.StringPool;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -44,7 +45,7 @@ public class InventoryTypeConfigLocalServiceImpl extends InventoryTypeConfigLoca
     {
         try
         {
-            return inventoryTypeConfigPersistence.fetchByinventoryTypeIndex(inventoryTypeIndex);
+            return inventoryTypeConfigPersistence.fetchByinventoryTypeIndex(inventoryTypeIndex, CompanyThreadLocal.getCompanyId());
         }
         catch (SystemException e)
         {
@@ -67,7 +68,8 @@ public class InventoryTypeConfigLocalServiceImpl extends InventoryTypeConfigLoca
     {
         try
         {
-            InventoryTypeConfig inventoryConfig = inventoryTypeConfigPersistence.fetchByinventoryTypeIndex(inventoryTypeIndex);
+            InventoryTypeConfig inventoryConfig = inventoryTypeConfigPersistence.fetchByinventoryTypeIndex(inventoryTypeIndex,
+                    CompanyThreadLocal.getCompanyId());
             if (inventoryConfig == null)
             {
                 return null;
@@ -100,7 +102,8 @@ public class InventoryTypeConfigLocalServiceImpl extends InventoryTypeConfigLoca
     {
         try
         {
-            InventoryTypeConfig inventoryConfig = inventoryTypeConfigPersistence.fetchByinventoryTypeIndex(inventoryTypeIndex);
+            InventoryTypeConfig inventoryConfig = inventoryTypeConfigPersistence.fetchByinventoryTypeIndex(inventoryTypeIndex,
+                    CompanyThreadLocal.getCompanyId());
             if (inventoryConfig == null)
             {
                 return null;
@@ -130,7 +133,8 @@ public class InventoryTypeConfigLocalServiceImpl extends InventoryTypeConfigLoca
         List<TaxTypes> taxTypesList = new ArrayList<TaxTypes>();
         try
         {
-            InventoryTypeConfig inventoryConfig = inventoryTypeConfigPersistence.fetchByinventoryTypeIndex(inventoryTypeIndex);
+            InventoryTypeConfig inventoryConfig = inventoryTypeConfigPersistence.fetchByinventoryTypeIndex(inventoryTypeIndex,
+                    CompanyThreadLocal.getCompanyId());
             if (inventoryConfig == null)
             {
                 return taxTypesList;

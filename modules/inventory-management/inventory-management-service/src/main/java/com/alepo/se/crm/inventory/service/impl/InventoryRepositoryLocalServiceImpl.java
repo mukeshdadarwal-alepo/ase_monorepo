@@ -32,6 +32,7 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.util.PropsUtil;
 
 import java.util.ArrayList;
@@ -117,7 +118,8 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
          * @AIGeneratedComment.
          */
         HashMap<String, String> subscriberInventoryMap = new HashMap<String, String>();
-        List<InventoryRepository> inventoryList = this.inventoryRepositoryPersistence.findByUserInventory(subscriberIndex, ALLOCATED_INVENTORY);
+        List<InventoryRepository> inventoryList = this.inventoryRepositoryPersistence.findByUserInventory(subscriberIndex, ALLOCATED_INVENTORY,
+                CompanyThreadLocal.getCompanyId());
         String value = null;
         if (inventoryList.size() != 0)
         {
@@ -350,7 +352,8 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
      */
     public List<InventoryRepository> getAffiliateInventories(String affiliateName) throws SystemException, AlepoRollBackException
     {
-        List<InventoryRepository> inventoryWithAffiliate = this.inventoryRepositoryPersistence.findByAffiliateInventories(affiliateName);
+        List<InventoryRepository> inventoryWithAffiliate = this.inventoryRepositoryPersistence.findByAffiliateInventories(affiliateName,
+                CompanyThreadLocal.getCompanyId());
         logger.debug("Affiliate " + affiliateName + " have the inventories:" + inventoryWithAffiliate);
         return inventoryWithAffiliate;
     }
@@ -519,8 +522,8 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
      */
     public List<InventoryRepository> getSubscriberInventoryByType(long subscriberIndex, int inventoryTypeIndex) throws SystemException
     {
-        List<InventoryRepository> inventoryRepositories = this.inventoryRepositoryPersistence
-                .findByUserInventoryByInventoryTypeIndex((int) subscriberIndex, null, ALLOCATED_INVENTORY, inventoryTypeIndex);
+        List<InventoryRepository> inventoryRepositories = this.inventoryRepositoryPersistence.findByUserInventoryByInventoryTypeIndex(
+                (int) subscriberIndex, null, ALLOCATED_INVENTORY, inventoryTypeIndex, CompanyThreadLocal.getCompanyId());
         return inventoryRepositories;
     }
 
@@ -540,7 +543,8 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
         List<InventoryRepository> listOfAllocatedSubscriberInventories = new ArrayList<InventoryRepository>();
         try
         {
-            listOfAllocatedSubscriberInventories = this.inventoryRepositoryPersistence.findByUserInventory(subscriberIndex, ALLOCATED_INVENTORY);
+            listOfAllocatedSubscriberInventories = this.inventoryRepositoryPersistence.findByUserInventory(subscriberIndex, ALLOCATED_INVENTORY,
+                    CompanyThreadLocal.getCompanyId());
         }
         catch (SystemException e)
         {
@@ -566,7 +570,8 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
         List<InventoryRepository> listOfBlockedInventories = new ArrayList<InventoryRepository>();
         try
         {
-            listOfBlockedInventories = this.inventoryRepositoryPersistence.findByUserInventory(subscriberIndex, BLOCKED_INVENTORY);
+            listOfBlockedInventories = this.inventoryRepositoryPersistence.findByUserInventory(subscriberIndex, BLOCKED_INVENTORY,
+                    CompanyThreadLocal.getCompanyId());
         }
         catch (SystemException e)
         {
@@ -591,7 +596,7 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
      */
     public List<InventoryRepository> getInventoryRepositoryByInventoryType(int inventoryTypeIndex) throws SystemException
     {
-        return this.inventoryRepositoryPersistence.findByInventoryType(inventoryTypeIndex);
+        return this.inventoryRepositoryPersistence.findByInventoryType(inventoryTypeIndex, CompanyThreadLocal.getCompanyId());
     }
 
 
@@ -792,7 +797,8 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
     public InventoryRepository getInventoryRepositoryBySubscriberAndInventory(long subscriberIndex, int inventoryTypeIndex)
             throws SystemException, NoSuchInventoryRepositoryException
     {
-        return this.inventoryRepositoryPersistence.findBySubscriberAndInventory(subscriberIndex, inventoryTypeIndex);
+        return this.inventoryRepositoryPersistence.findBySubscriberAndInventory(subscriberIndex, inventoryTypeIndex,
+                CompanyThreadLocal.getCompanyId());
     }
 
 
@@ -810,7 +816,7 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
      */
     public InventoryRepository findByInventoryItem(String inventoryItem) throws SystemException, NoSuchInventoryRepositoryException
     {
-        return this.inventoryRepositoryPersistence.findByInventoryItem(inventoryItem);
+        return this.inventoryRepositoryPersistence.findByInventoryItem(inventoryItem, CompanyThreadLocal.getCompanyId());
     }
 
 
@@ -1089,7 +1095,7 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
     public InventoryRepository getBySerialNumberAndLocation(String serialNumber, String location)
             throws SystemException, NoSuchInventoryRepositoryException
     {
-        return inventoryRepositoryPersistence.fetchBySerialNumberAndLocation(serialNumber, location);
+        return inventoryRepositoryPersistence.fetchBySerialNumberAndLocation(serialNumber, location, CompanyThreadLocal.getCompanyId());
     }
 
 
@@ -1107,7 +1113,7 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
      */
     public InventoryRepository getInventoryBySerialNumberAndStatus(String serialNumber, int status) throws SystemException, PortalException
     {
-        return inventoryRepositoryPersistence.fetchBySerialNumberAndStatus(serialNumber, status);
+        return inventoryRepositoryPersistence.fetchBySerialNumberAndStatus(serialNumber, status, CompanyThreadLocal.getCompanyId());
     }
 
 
@@ -1124,7 +1130,7 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
      */
     public InventoryRepository getInventoryBySerialNumber(String serialNumber) throws SystemException, PortalException
     {
-        return inventoryRepositoryPersistence.fetchBySerialNumber(serialNumber);
+        return inventoryRepositoryPersistence.fetchBySerialNumber(serialNumber, CompanyThreadLocal.getCompanyId());
     }
 
 
@@ -1142,7 +1148,7 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
     public InventoryRepository getInventoryBySerialNumberAndSubscriberIndex(String serialNumber, long subscriberIndex)
             throws SystemException, PortalException
     {
-        return inventoryRepositoryPersistence.fetchBySerialNumberAndSubscriberIndex(serialNumber, subscriberIndex);
+        return inventoryRepositoryPersistence.fetchBySerialNumberAndSubscriberIndex(serialNumber, subscriberIndex, CompanyThreadLocal.getCompanyId());
     }
 
 
@@ -1161,7 +1167,8 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
     public InventoryRepository getInventoryBySerialNumberLocationAndSubscriberIndex(String serialNumber, String location, long subscriberIndex)
             throws SystemException, PortalException
     {
-        return inventoryRepositoryPersistence.fetchBySerialNumberLocationAndSubscriberIndex(serialNumber, location, subscriberIndex);
+        return inventoryRepositoryPersistence.fetchBySerialNumberLocationAndSubscriberIndex(serialNumber, location, subscriberIndex,
+                CompanyThreadLocal.getCompanyId());
     }
 
 
@@ -1270,7 +1277,8 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
         List<InventoryRepository> listOfReservedInventories = new ArrayList<InventoryRepository>();
         try
         {
-            listOfReservedInventories = this.inventoryRepositoryPersistence.findBySubscriberReservedInventories(subscriberIndex, 0);
+            listOfReservedInventories = this.inventoryRepositoryPersistence.findBySubscriberReservedInventories(subscriberIndex, 0,
+                    CompanyThreadLocal.getCompanyId());
         }
         catch (SystemException e)
         {
