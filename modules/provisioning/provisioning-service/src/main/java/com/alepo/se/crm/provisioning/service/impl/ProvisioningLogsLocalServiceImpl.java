@@ -6,6 +6,7 @@ import com.alepo.se.crm.provisioning.service.base.ProvisioningLogsLocalServiceBa
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.Date;
 import java.util.List;
@@ -51,7 +52,8 @@ public class ProvisioningLogsLocalServiceImpl extends ProvisioningLogsLocalServi
     public ProvisioningLogs getByProvisioningTransactionIdAndUserIndex(String provisioningTransactionId, long userIndex)
             throws NoSuchProvisioningLogsException, SystemException
     {
-        return provisioningLogsPersistence.findByProvisioningTransactionIdAndUserIndex(provisioningTransactionId, userIndex);
+        return provisioningLogsPersistence.findByProvisioningTransactionIdAndUserIndex(provisioningTransactionId, userIndex,
+                CompanyThreadLocal.getCompanyId());
     }
 
 
@@ -75,7 +77,7 @@ public class ProvisioningLogsLocalServiceImpl extends ProvisioningLogsLocalServi
             Date dateOfProvisioning) throws NoSuchProvisioningLogsException, SystemException
     {
         return provisioningLogsPersistence.findByProvisioningTransactionIdAndUserIndexAndDate(provisioningTransactionId, userIndex,
-                dateOfProvisioning);
+                dateOfProvisioning, CompanyThreadLocal.getCompanyId());
     }
 
 
@@ -96,7 +98,7 @@ public class ProvisioningLogsLocalServiceImpl extends ProvisioningLogsLocalServi
      */
     public ProvisioningLogs getByProvisioningTransactionId(String provisioningTransactionId) throws NoSuchProvisioningLogsException, SystemException
     {
-        return provisioningLogsPersistence.findByProvisioningTransactionId(provisioningTransactionId);
+        return provisioningLogsPersistence.findByProvisioningTransactionId(provisioningTransactionId, CompanyThreadLocal.getCompanyId());
     }
 
 
@@ -116,7 +118,7 @@ public class ProvisioningLogsLocalServiceImpl extends ProvisioningLogsLocalServi
     public List<ProvisioningLogs> getByUserIndexAndTransactionIndex(long userindex, long serviceTransactionIndex)
             throws NoSuchProvisioningLogsException, SystemException
     {
-        return provisioningLogsPersistence.findByUserIndexAndTransactionIndex(userindex, serviceTransactionIndex);
+        return provisioningLogsPersistence.findByUserIndexAndTransactionIndex(userindex, serviceTransactionIndex, CompanyThreadLocal.getCompanyId());
     }
 
 
@@ -135,7 +137,8 @@ public class ProvisioningLogsLocalServiceImpl extends ProvisioningLogsLocalServi
     public ProvisioningLogs getProvisioningLogs(long provisioningLogIndex, Date dateOfProvisioning)
             throws NoSuchProvisioningLogsException, SystemException, PortalException
     {
-        return provisioningLogsPersistence.findByProvisioningIndexAndDate(provisioningLogIndex, dateOfProvisioning);
+        return provisioningLogsPersistence.findByProvisioningIndexAndDate(provisioningLogIndex, dateOfProvisioning,
+                CompanyThreadLocal.getCompanyId());
     }
 
 
