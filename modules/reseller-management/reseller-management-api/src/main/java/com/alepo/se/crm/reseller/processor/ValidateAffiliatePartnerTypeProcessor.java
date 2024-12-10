@@ -20,7 +20,7 @@ public class ValidateAffiliatePartnerTypeProcessor extends RequestProcessorAbstr
     }
 
 
-    protected DelegateResponse processRequest(DelegateContext ctx)
+    public DelegateResponse processRequest(DelegateContext ctx)
     {
         DelegateResponse response = DelegateResponse.createResponse();
         try
@@ -38,7 +38,7 @@ public class ValidateAffiliatePartnerTypeProcessor extends RequestProcessorAbstr
         }
         catch (Exception e)
         {
-            response.setStatusKey(operation, ResellerErrorCode.KEY_FAILED, e.getMessage());
+            response.setStatusKey(ctx.getOperationCode(),ResellerErrorCode.KEY_FAILED, e.getMessage());
             return response;
         }
         return response;
