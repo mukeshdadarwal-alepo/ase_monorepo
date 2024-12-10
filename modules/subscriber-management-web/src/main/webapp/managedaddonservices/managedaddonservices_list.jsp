@@ -355,8 +355,8 @@
 				if(data.statusCode==0 && data.additional){
 					var obj=data.additional;
 					var keys=Object.keys(data.additional);
-
-					if(aData['providesTokens']==='ESIM')
+					const isEsimService = Object.keys(obj).some(key => key.toLowerCase() === 'esim' && obj[key].toLowerCase() === 'true');
+					if(isEsimService)
 					{
 						rowOut += '<tr>';
 						rowOut += '<td width="15%" ><div class="pt-1"><label><liferay-ui:message key="esim_activation" /></label></div></td><td><a class="viewQRClass" onclick="viewQRCode()"><liferay-ui:message key="esim_view_detail" /></a></td>';
@@ -369,7 +369,7 @@
 						 	rowOut += '<td width="15%"><div class="pt-1"><label><liferay-ui:message key="'+keys[index]+'" /></label></div></td><td >' + obj[keys[index]] + '</td>';
 						 	rowOut += '</tr>';
 					}
-					if (keys.some(key => key.toLowerCase().includes('iccid'))) {
+					if (keys.some(key => key.toLowerCase() === 'iccid')) {
 					<%
 					try {
 						InventoryType inventoryType = InventoryTypeLocalServiceUtil.getInventoryType("ICCID");
