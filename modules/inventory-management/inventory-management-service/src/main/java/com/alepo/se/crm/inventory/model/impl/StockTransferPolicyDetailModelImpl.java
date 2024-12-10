@@ -70,12 +70,13 @@ public class StockTransferPolicyDetailModelImpl extends BaseModelImpl<StockTrans
      * <code>StockTransferPolicyDetail</code> interface instead.
      */
     public static final String TABLE_NAME = "stockTransferPolicyDetail";
-    public static final Object[][] TABLE_COLUMNS = {{"policyDetailIndex", Types.BIGINT}, {"policyIndex", Types.BIGINT},
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"policyDetailIndex", Types.BIGINT}, {"policyIndex", Types.BIGINT},
             {"taxTypeIndex", Types.BIGINT}, {"discountType", Types.INTEGER}, {"discount", Types.DOUBLE}, {"InventoryTypeIndex", Types.BIGINT},
             {"cost", Types.DOUBLE}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("policyDetailIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("policyIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("taxTypeIndex", Types.BIGINT);
@@ -84,7 +85,7 @@ public class StockTransferPolicyDetailModelImpl extends BaseModelImpl<StockTrans
         TABLE_COLUMNS_MAP.put("InventoryTypeIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("cost", Types.DOUBLE);
     }
-    public static final String TABLE_SQL_CREATE = "create table stockTransferPolicyDetail (policyDetailIndex LONG not null,policyIndex LONG,taxTypeIndex LONG,discountType INTEGER,discount DOUBLE,InventoryTypeIndex LONG not null,cost DOUBLE,primary key (policyDetailIndex, InventoryTypeIndex))";
+    public static final String TABLE_SQL_CREATE = "create table stockTransferPolicyDetail (companyId LONG,policyDetailIndex LONG not null,policyIndex LONG,taxTypeIndex LONG,discountType INTEGER,discount DOUBLE,InventoryTypeIndex LONG not null,cost DOUBLE,primary key (policyDetailIndex, InventoryTypeIndex))";
     public static final String TABLE_SQL_DROP = "drop table stockTransferPolicyDetail";
     public static final String ORDER_BY_JPQL = " ORDER BY stockTransferPolicyDetail.id.policyDetailIndex ASC, stockTransferPolicyDetail.id.inventoryTypeIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY stockTransferPolicyDetail.policyDetailIndex ASC, stockTransferPolicyDetail.InventoryTypeIndex ASC";
@@ -95,17 +96,22 @@ public class StockTransferPolicyDetailModelImpl extends BaseModelImpl<StockTrans
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long INVENTORYTYPEINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long POLICYINDEX_COLUMN_BITMASK = 2L;
+    public static final long INVENTORYTYPEINDEX_COLUMN_BITMASK = 2L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long POLICYDETAILINDEX_COLUMN_BITMASK = 4L;
+    public static final long POLICYINDEX_COLUMN_BITMASK = 4L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long POLICYDETAILINDEX_COLUMN_BITMASK = 8L;
 
 
     /**
@@ -141,6 +147,7 @@ public class StockTransferPolicyDetailModelImpl extends BaseModelImpl<StockTrans
             return null;
         }
         StockTransferPolicyDetail model = new StockTransferPolicyDetailImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setPolicyDetailIndex(soapModel.getPolicyDetailIndex());
         model.setPolicyIndex(soapModel.getPolicyIndex());
         model.setTaxTypeIndex(soapModel.getTaxTypeIndex());
@@ -297,6 +304,8 @@ public class StockTransferPolicyDetailModelImpl extends BaseModelImpl<StockTrans
     {
         Map<String, Function<StockTransferPolicyDetail, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<StockTransferPolicyDetail, Object>>();
         Map<String, BiConsumer<StockTransferPolicyDetail, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<StockTransferPolicyDetail, ?>>();
+        attributeGetterFunctions.put("companyId", StockTransferPolicyDetail::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<StockTransferPolicyDetail, Long>) StockTransferPolicyDetail::setCompanyId);
         attributeGetterFunctions.put("policyDetailIndex", StockTransferPolicyDetail::getPolicyDetailIndex);
         attributeSetterBiConsumers.put("policyDetailIndex",
                 (BiConsumer<StockTransferPolicyDetail, Long>) StockTransferPolicyDetail::setPolicyDetailIndex);
@@ -315,6 +324,36 @@ public class StockTransferPolicyDetailModelImpl extends BaseModelImpl<StockTrans
         attributeSetterBiConsumers.put("cost", (BiConsumer<StockTransferPolicyDetail, Double>) StockTransferPolicyDetail::setCost);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -510,6 +549,7 @@ public class StockTransferPolicyDetailModelImpl extends BaseModelImpl<StockTrans
     public Object clone()
     {
         StockTransferPolicyDetailImpl stockTransferPolicyDetailImpl = new StockTransferPolicyDetailImpl();
+        stockTransferPolicyDetailImpl.setCompanyId(getCompanyId());
         stockTransferPolicyDetailImpl.setPolicyDetailIndex(getPolicyDetailIndex());
         stockTransferPolicyDetailImpl.setPolicyIndex(getPolicyIndex());
         stockTransferPolicyDetailImpl.setTaxTypeIndex(getTaxTypeIndex());
@@ -596,6 +636,7 @@ public class StockTransferPolicyDetailModelImpl extends BaseModelImpl<StockTrans
     {
         StockTransferPolicyDetailCacheModel stockTransferPolicyDetailCacheModel = new StockTransferPolicyDetailCacheModel();
         stockTransferPolicyDetailCacheModel.stockTransferPolicyDetailPK = getPrimaryKey();
+        stockTransferPolicyDetailCacheModel.companyId = getCompanyId();
         stockTransferPolicyDetailCacheModel.policyDetailIndex = getPolicyDetailIndex();
         stockTransferPolicyDetailCacheModel.policyIndex = getPolicyIndex();
         stockTransferPolicyDetailCacheModel.taxTypeIndex = getTaxTypeIndex();
@@ -659,6 +700,7 @@ public class StockTransferPolicyDetailModelImpl extends BaseModelImpl<StockTrans
         private static final Function<InvocationHandler, StockTransferPolicyDetail> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _policyDetailIndex;
     private long _policyIndex;
     private long _taxTypeIndex;
@@ -697,6 +739,7 @@ public class StockTransferPolicyDetailModelImpl extends BaseModelImpl<StockTrans
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("policyDetailIndex", _policyDetailIndex);
         _columnOriginalValues.put("policyIndex", _policyIndex);
         _columnOriginalValues.put("taxTypeIndex", _taxTypeIndex);
@@ -725,13 +768,14 @@ public class StockTransferPolicyDetailModelImpl extends BaseModelImpl<StockTrans
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("policyDetailIndex", 1L);
-        columnBitmasks.put("policyIndex", 2L);
-        columnBitmasks.put("taxTypeIndex", 4L);
-        columnBitmasks.put("discountType", 8L);
-        columnBitmasks.put("discount", 16L);
-        columnBitmasks.put("InventoryTypeIndex", 32L);
-        columnBitmasks.put("cost", 64L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("policyDetailIndex", 2L);
+        columnBitmasks.put("policyIndex", 4L);
+        columnBitmasks.put("taxTypeIndex", 8L);
+        columnBitmasks.put("discountType", 16L);
+        columnBitmasks.put("discount", 32L);
+        columnBitmasks.put("InventoryTypeIndex", 64L);
+        columnBitmasks.put("cost", 128L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

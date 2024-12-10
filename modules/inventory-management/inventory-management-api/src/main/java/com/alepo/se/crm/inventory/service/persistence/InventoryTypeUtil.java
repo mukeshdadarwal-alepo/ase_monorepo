@@ -138,91 +138,101 @@ public class InventoryTypeUtil
 
 
     /**
-     * Returns the inventory type where inventoryTypeName = &#63; or throws a
-     * <code>NoSuchInventoryTypeException</code> if it could not be found.
+     * Returns the inventory type where inventoryTypeName = &#63; and companyId = &#63; or
+     * throws a <code>NoSuchInventoryTypeException</code> if it could not be found.
      *
      * @param inventoryTypeName the inventory type name
+     * @param companyId the company ID
      * @return the matching inventory type
      * @throws NoSuchInventoryTypeException if a matching inventory type could not be
      *             found
      */
-    public static InventoryType findByInventoryTypeName(String inventoryTypeName)
+    public static InventoryType findByInventoryTypeName(String inventoryTypeName, long companyId)
             throws com.alepo.se.crm.inventory.exception.NoSuchInventoryTypeException
     {
-        return getPersistence().findByInventoryTypeName(inventoryTypeName);
+        return getPersistence().findByInventoryTypeName(inventoryTypeName, companyId);
     }
 
 
     /**
-     * Returns the inventory type where inventoryTypeName = &#63; or returns
-     * <code>null</code> if it could not be found. Uses the finder cache.
+     * Returns the inventory type where inventoryTypeName = &#63; and companyId = &#63; or
+     * returns <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param inventoryTypeName the inventory type name
+     * @param companyId the company ID
      * @return the matching inventory type, or <code>null</code> if a matching inventory
      *         type could not be found
      */
-    public static InventoryType fetchByInventoryTypeName(String inventoryTypeName)
+    public static InventoryType fetchByInventoryTypeName(String inventoryTypeName, long companyId)
     {
-        return getPersistence().fetchByInventoryTypeName(inventoryTypeName);
+        return getPersistence().fetchByInventoryTypeName(inventoryTypeName, companyId);
     }
 
 
     /**
-     * Returns the inventory type where inventoryTypeName = &#63; or returns
-     * <code>null</code> if it could not be found, optionally using the finder cache.
+     * Returns the inventory type where inventoryTypeName = &#63; and companyId = &#63; or
+     * returns <code>null</code> if it could not be found, optionally using the finder
+     * cache.
      *
      * @param inventoryTypeName the inventory type name
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching inventory type, or <code>null</code> if a matching inventory
      *         type could not be found
      */
-    public static InventoryType fetchByInventoryTypeName(String inventoryTypeName, boolean useFinderCache)
+    public static InventoryType fetchByInventoryTypeName(String inventoryTypeName, long companyId, boolean useFinderCache)
     {
-        return getPersistence().fetchByInventoryTypeName(inventoryTypeName, useFinderCache);
+        return getPersistence().fetchByInventoryTypeName(inventoryTypeName, companyId, useFinderCache);
     }
 
 
     /**
-     * Removes the inventory type where inventoryTypeName = &#63; from the database.
+     * Removes the inventory type where inventoryTypeName = &#63; and companyId = &#63;
+     * from the database.
      *
      * @param inventoryTypeName the inventory type name
+     * @param companyId the company ID
      * @return the inventory type that was removed
      */
-    public static InventoryType removeByInventoryTypeName(String inventoryTypeName)
+    public static InventoryType removeByInventoryTypeName(String inventoryTypeName, long companyId)
             throws com.alepo.se.crm.inventory.exception.NoSuchInventoryTypeException
     {
-        return getPersistence().removeByInventoryTypeName(inventoryTypeName);
+        return getPersistence().removeByInventoryTypeName(inventoryTypeName, companyId);
     }
 
 
     /**
-     * Returns the number of inventory types where inventoryTypeName = &#63;.
+     * Returns the number of inventory types where inventoryTypeName = &#63; and companyId
+     * = &#63;.
      *
      * @param inventoryTypeName the inventory type name
+     * @param companyId the company ID
      * @return the number of matching inventory types
      */
-    public static int countByInventoryTypeName(String inventoryTypeName)
+    public static int countByInventoryTypeName(String inventoryTypeName, long companyId)
     {
-        return getPersistence().countByInventoryTypeName(inventoryTypeName);
+        return getPersistence().countByInventoryTypeName(inventoryTypeName, companyId);
     }
 
 
     /**
-     * Returns all the inventory types where category = &#63; and subcategory = &#63;.
+     * Returns all the inventory types where category = &#63; and subcategory = &#63; and
+     * companyId = &#63;.
      *
      * @param category the category
      * @param subcategory the subcategory
+     * @param companyId the company ID
      * @return the matching inventory types
      */
-    public static List<InventoryType> findByCategoryAndSubcategory(Integer category, Integer subcategory)
+    public static List<InventoryType> findByCategoryAndSubcategory(Integer category, Integer subcategory, long companyId)
     {
-        return getPersistence().findByCategoryAndSubcategory(category, subcategory);
+        return getPersistence().findByCategoryAndSubcategory(category, subcategory, companyId);
     }
 
 
     /**
      * Returns a range of all the inventory types where category = &#63; and subcategory =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -237,19 +247,20 @@ public class InventoryTypeUtil
      *
      * @param category the category
      * @param subcategory the subcategory
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory types
      * @param end the upper bound of the range of inventory types (not inclusive)
      * @return the range of matching inventory types
      */
-    public static List<InventoryType> findByCategoryAndSubcategory(Integer category, Integer subcategory, int start, int end)
+    public static List<InventoryType> findByCategoryAndSubcategory(Integer category, Integer subcategory, long companyId, int start, int end)
     {
-        return getPersistence().findByCategoryAndSubcategory(category, subcategory, start, end);
+        return getPersistence().findByCategoryAndSubcategory(category, subcategory, companyId, start, end);
     }
 
 
     /**
      * Returns an ordered range of all the inventory types where category = &#63; and
-     * subcategory = &#63;.
+     * subcategory = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -264,22 +275,23 @@ public class InventoryTypeUtil
      *
      * @param category the category
      * @param subcategory the subcategory
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory types
      * @param end the upper bound of the range of inventory types (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching inventory types
      */
-    public static List<InventoryType> findByCategoryAndSubcategory(Integer category, Integer subcategory, int start, int end,
+    public static List<InventoryType> findByCategoryAndSubcategory(Integer category, Integer subcategory, long companyId, int start, int end,
             OrderByComparator<InventoryType> orderByComparator)
     {
-        return getPersistence().findByCategoryAndSubcategory(category, subcategory, start, end, orderByComparator);
+        return getPersistence().findByCategoryAndSubcategory(category, subcategory, companyId, start, end, orderByComparator);
     }
 
 
     /**
      * Returns an ordered range of all the inventory types where category = &#63; and
-     * subcategory = &#63;.
+     * subcategory = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -294,6 +306,7 @@ public class InventoryTypeUtil
      *
      * @param category the category
      * @param subcategory the subcategory
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory types
      * @param end the upper bound of the range of inventory types (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -301,94 +314,99 @@ public class InventoryTypeUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching inventory types
      */
-    public static List<InventoryType> findByCategoryAndSubcategory(Integer category, Integer subcategory, int start, int end,
+    public static List<InventoryType> findByCategoryAndSubcategory(Integer category, Integer subcategory, long companyId, int start, int end,
             OrderByComparator<InventoryType> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findByCategoryAndSubcategory(category, subcategory, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findByCategoryAndSubcategory(category, subcategory, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
      * Returns the first inventory type in the ordered set where category = &#63; and
-     * subcategory = &#63;.
+     * subcategory = &#63; and companyId = &#63;.
      *
      * @param category the category
      * @param subcategory the subcategory
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching inventory type
      * @throws NoSuchInventoryTypeException if a matching inventory type could not be
      *             found
      */
-    public static InventoryType findByCategoryAndSubcategory_First(Integer category, Integer subcategory,
+    public static InventoryType findByCategoryAndSubcategory_First(Integer category, Integer subcategory, long companyId,
             OrderByComparator<InventoryType> orderByComparator) throws com.alepo.se.crm.inventory.exception.NoSuchInventoryTypeException
     {
-        return getPersistence().findByCategoryAndSubcategory_First(category, subcategory, orderByComparator);
+        return getPersistence().findByCategoryAndSubcategory_First(category, subcategory, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the first inventory type in the ordered set where category = &#63; and
-     * subcategory = &#63;.
+     * subcategory = &#63; and companyId = &#63;.
      *
      * @param category the category
      * @param subcategory the subcategory
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching inventory type, or <code>null</code> if a matching
      *         inventory type could not be found
      */
-    public static InventoryType fetchByCategoryAndSubcategory_First(Integer category, Integer subcategory,
+    public static InventoryType fetchByCategoryAndSubcategory_First(Integer category, Integer subcategory, long companyId,
             OrderByComparator<InventoryType> orderByComparator)
     {
-        return getPersistence().fetchByCategoryAndSubcategory_First(category, subcategory, orderByComparator);
+        return getPersistence().fetchByCategoryAndSubcategory_First(category, subcategory, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last inventory type in the ordered set where category = &#63; and
-     * subcategory = &#63;.
+     * subcategory = &#63; and companyId = &#63;.
      *
      * @param category the category
      * @param subcategory the subcategory
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching inventory type
      * @throws NoSuchInventoryTypeException if a matching inventory type could not be
      *             found
      */
-    public static InventoryType findByCategoryAndSubcategory_Last(Integer category, Integer subcategory,
+    public static InventoryType findByCategoryAndSubcategory_Last(Integer category, Integer subcategory, long companyId,
             OrderByComparator<InventoryType> orderByComparator) throws com.alepo.se.crm.inventory.exception.NoSuchInventoryTypeException
     {
-        return getPersistence().findByCategoryAndSubcategory_Last(category, subcategory, orderByComparator);
+        return getPersistence().findByCategoryAndSubcategory_Last(category, subcategory, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last inventory type in the ordered set where category = &#63; and
-     * subcategory = &#63;.
+     * subcategory = &#63; and companyId = &#63;.
      *
      * @param category the category
      * @param subcategory the subcategory
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching inventory type, or <code>null</code> if a matching
      *         inventory type could not be found
      */
-    public static InventoryType fetchByCategoryAndSubcategory_Last(Integer category, Integer subcategory,
+    public static InventoryType fetchByCategoryAndSubcategory_Last(Integer category, Integer subcategory, long companyId,
             OrderByComparator<InventoryType> orderByComparator)
     {
-        return getPersistence().fetchByCategoryAndSubcategory_Last(category, subcategory, orderByComparator);
+        return getPersistence().fetchByCategoryAndSubcategory_Last(category, subcategory, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the inventory types before and after the current inventory type in the
-     * ordered set where category = &#63; and subcategory = &#63;.
+     * ordered set where category = &#63; and subcategory = &#63; and companyId = &#63;.
      *
      * @param inventoryTypeIndex the primary key of the current inventory type
      * @param category the category
      * @param subcategory the subcategory
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next inventory type
@@ -396,53 +414,58 @@ public class InventoryTypeUtil
      *             not be found
      */
     public static InventoryType[] findByCategoryAndSubcategory_PrevAndNext(long inventoryTypeIndex, Integer category, Integer subcategory,
-            OrderByComparator<InventoryType> orderByComparator) throws com.alepo.se.crm.inventory.exception.NoSuchInventoryTypeException
+            long companyId, OrderByComparator<InventoryType> orderByComparator)
+            throws com.alepo.se.crm.inventory.exception.NoSuchInventoryTypeException
     {
-        return getPersistence().findByCategoryAndSubcategory_PrevAndNext(inventoryTypeIndex, category, subcategory, orderByComparator);
+        return getPersistence().findByCategoryAndSubcategory_PrevAndNext(inventoryTypeIndex, category, subcategory, companyId, orderByComparator);
     }
 
 
     /**
-     * Removes all the inventory types where category = &#63; and subcategory = &#63; from
-     * the database.
+     * Removes all the inventory types where category = &#63; and subcategory = &#63; and
+     * companyId = &#63; from the database.
      *
      * @param category the category
      * @param subcategory the subcategory
+     * @param companyId the company ID
      */
-    public static void removeByCategoryAndSubcategory(Integer category, Integer subcategory)
+    public static void removeByCategoryAndSubcategory(Integer category, Integer subcategory, long companyId)
     {
-        getPersistence().removeByCategoryAndSubcategory(category, subcategory);
+        getPersistence().removeByCategoryAndSubcategory(category, subcategory, companyId);
     }
 
 
     /**
      * Returns the number of inventory types where category = &#63; and subcategory =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param category the category
      * @param subcategory the subcategory
+     * @param companyId the company ID
      * @return the number of matching inventory types
      */
-    public static int countByCategoryAndSubcategory(Integer category, Integer subcategory)
+    public static int countByCategoryAndSubcategory(Integer category, Integer subcategory, long companyId)
     {
-        return getPersistence().countByCategoryAndSubcategory(category, subcategory);
+        return getPersistence().countByCategoryAndSubcategory(category, subcategory, companyId);
     }
 
 
     /**
-     * Returns all the inventory types where category = &#63;.
+     * Returns all the inventory types where category = &#63; and companyId = &#63;.
      *
      * @param category the category
+     * @param companyId the company ID
      * @return the matching inventory types
      */
-    public static List<InventoryType> findByCategory(Integer category)
+    public static List<InventoryType> findByCategory(Integer category, long companyId)
     {
-        return getPersistence().findByCategory(category);
+        return getPersistence().findByCategory(category, companyId);
     }
 
 
     /**
-     * Returns a range of all the inventory types where category = &#63;.
+     * Returns a range of all the inventory types where category = &#63; and companyId =
+     * &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -456,18 +479,20 @@ public class InventoryTypeUtil
      * </p>
      *
      * @param category the category
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory types
      * @param end the upper bound of the range of inventory types (not inclusive)
      * @return the range of matching inventory types
      */
-    public static List<InventoryType> findByCategory(Integer category, int start, int end)
+    public static List<InventoryType> findByCategory(Integer category, long companyId, int start, int end)
     {
-        return getPersistence().findByCategory(category, start, end);
+        return getPersistence().findByCategory(category, companyId, start, end);
     }
 
 
     /**
-     * Returns an ordered range of all the inventory types where category = &#63;.
+     * Returns an ordered range of all the inventory types where category = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -481,20 +506,23 @@ public class InventoryTypeUtil
      * </p>
      *
      * @param category the category
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory types
      * @param end the upper bound of the range of inventory types (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching inventory types
      */
-    public static List<InventoryType> findByCategory(Integer category, int start, int end, OrderByComparator<InventoryType> orderByComparator)
+    public static List<InventoryType> findByCategory(Integer category, long companyId, int start, int end,
+            OrderByComparator<InventoryType> orderByComparator)
     {
-        return getPersistence().findByCategory(category, start, end, orderByComparator);
+        return getPersistence().findByCategory(category, companyId, start, end, orderByComparator);
     }
 
 
     /**
-     * Returns an ordered range of all the inventory types where category = &#63;.
+     * Returns an ordered range of all the inventory types where category = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -508,6 +536,7 @@ public class InventoryTypeUtil
      * </p>
      *
      * @param category the category
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory types
      * @param end the upper bound of the range of inventory types (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -515,133 +544,147 @@ public class InventoryTypeUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching inventory types
      */
-    public static List<InventoryType> findByCategory(Integer category, int start, int end, OrderByComparator<InventoryType> orderByComparator,
-            boolean useFinderCache)
+    public static List<InventoryType> findByCategory(Integer category, long companyId, int start, int end,
+            OrderByComparator<InventoryType> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findByCategory(category, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findByCategory(category, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
-     * Returns the first inventory type in the ordered set where category = &#63;.
+     * Returns the first inventory type in the ordered set where category = &#63; and
+     * companyId = &#63;.
      *
      * @param category the category
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching inventory type
      * @throws NoSuchInventoryTypeException if a matching inventory type could not be
      *             found
      */
-    public static InventoryType findByCategory_First(Integer category, OrderByComparator<InventoryType> orderByComparator)
+    public static InventoryType findByCategory_First(Integer category, long companyId, OrderByComparator<InventoryType> orderByComparator)
             throws com.alepo.se.crm.inventory.exception.NoSuchInventoryTypeException
     {
-        return getPersistence().findByCategory_First(category, orderByComparator);
+        return getPersistence().findByCategory_First(category, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the first inventory type in the ordered set where category = &#63;.
+     * Returns the first inventory type in the ordered set where category = &#63; and
+     * companyId = &#63;.
      *
      * @param category the category
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching inventory type, or <code>null</code> if a matching
      *         inventory type could not be found
      */
-    public static InventoryType fetchByCategory_First(Integer category, OrderByComparator<InventoryType> orderByComparator)
+    public static InventoryType fetchByCategory_First(Integer category, long companyId, OrderByComparator<InventoryType> orderByComparator)
     {
-        return getPersistence().fetchByCategory_First(category, orderByComparator);
+        return getPersistence().fetchByCategory_First(category, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last inventory type in the ordered set where category = &#63;.
+     * Returns the last inventory type in the ordered set where category = &#63; and
+     * companyId = &#63;.
      *
      * @param category the category
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching inventory type
      * @throws NoSuchInventoryTypeException if a matching inventory type could not be
      *             found
      */
-    public static InventoryType findByCategory_Last(Integer category, OrderByComparator<InventoryType> orderByComparator)
+    public static InventoryType findByCategory_Last(Integer category, long companyId, OrderByComparator<InventoryType> orderByComparator)
             throws com.alepo.se.crm.inventory.exception.NoSuchInventoryTypeException
     {
-        return getPersistence().findByCategory_Last(category, orderByComparator);
+        return getPersistence().findByCategory_Last(category, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last inventory type in the ordered set where category = &#63;.
+     * Returns the last inventory type in the ordered set where category = &#63; and
+     * companyId = &#63;.
      *
      * @param category the category
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching inventory type, or <code>null</code> if a matching
      *         inventory type could not be found
      */
-    public static InventoryType fetchByCategory_Last(Integer category, OrderByComparator<InventoryType> orderByComparator)
+    public static InventoryType fetchByCategory_Last(Integer category, long companyId, OrderByComparator<InventoryType> orderByComparator)
     {
-        return getPersistence().fetchByCategory_Last(category, orderByComparator);
+        return getPersistence().fetchByCategory_Last(category, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the inventory types before and after the current inventory type in the
-     * ordered set where category = &#63;.
+     * ordered set where category = &#63; and companyId = &#63;.
      *
      * @param inventoryTypeIndex the primary key of the current inventory type
      * @param category the category
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next inventory type
      * @throws NoSuchInventoryTypeException if a inventory type with the primary key could
      *             not be found
      */
-    public static InventoryType[] findByCategory_PrevAndNext(long inventoryTypeIndex, Integer category,
+    public static InventoryType[] findByCategory_PrevAndNext(long inventoryTypeIndex, Integer category, long companyId,
             OrderByComparator<InventoryType> orderByComparator) throws com.alepo.se.crm.inventory.exception.NoSuchInventoryTypeException
     {
-        return getPersistence().findByCategory_PrevAndNext(inventoryTypeIndex, category, orderByComparator);
+        return getPersistence().findByCategory_PrevAndNext(inventoryTypeIndex, category, companyId, orderByComparator);
     }
 
 
     /**
-     * Removes all the inventory types where category = &#63; from the database.
+     * Removes all the inventory types where category = &#63; and companyId = &#63; from
+     * the database.
      *
      * @param category the category
+     * @param companyId the company ID
      */
-    public static void removeByCategory(Integer category)
+    public static void removeByCategory(Integer category, long companyId)
     {
-        getPersistence().removeByCategory(category);
+        getPersistence().removeByCategory(category, companyId);
     }
 
 
     /**
-     * Returns the number of inventory types where category = &#63;.
+     * Returns the number of inventory types where category = &#63; and companyId = &#63;.
      *
      * @param category the category
+     * @param companyId the company ID
      * @return the number of matching inventory types
      */
-    public static int countByCategory(Integer category)
+    public static int countByCategory(Integer category, long companyId)
     {
-        return getPersistence().countByCategory(category);
+        return getPersistence().countByCategory(category, companyId);
     }
 
 
     /**
-     * Returns all the inventory types where isSaleable = &#63;.
+     * Returns all the inventory types where isSaleable = &#63; and companyId = &#63;.
      *
      * @param isSaleable the is saleable
+     * @param companyId the company ID
      * @return the matching inventory types
      */
-    public static List<InventoryType> findByIsSaleable(boolean isSaleable)
+    public static List<InventoryType> findByIsSaleable(boolean isSaleable, long companyId)
     {
-        return getPersistence().findByIsSaleable(isSaleable);
+        return getPersistence().findByIsSaleable(isSaleable, companyId);
     }
 
 
     /**
-     * Returns a range of all the inventory types where isSaleable = &#63;.
+     * Returns a range of all the inventory types where isSaleable = &#63; and companyId =
+     * &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -655,18 +698,20 @@ public class InventoryTypeUtil
      * </p>
      *
      * @param isSaleable the is saleable
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory types
      * @param end the upper bound of the range of inventory types (not inclusive)
      * @return the range of matching inventory types
      */
-    public static List<InventoryType> findByIsSaleable(boolean isSaleable, int start, int end)
+    public static List<InventoryType> findByIsSaleable(boolean isSaleable, long companyId, int start, int end)
     {
-        return getPersistence().findByIsSaleable(isSaleable, start, end);
+        return getPersistence().findByIsSaleable(isSaleable, companyId, start, end);
     }
 
 
     /**
-     * Returns an ordered range of all the inventory types where isSaleable = &#63;.
+     * Returns an ordered range of all the inventory types where isSaleable = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -680,20 +725,23 @@ public class InventoryTypeUtil
      * </p>
      *
      * @param isSaleable the is saleable
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory types
      * @param end the upper bound of the range of inventory types (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching inventory types
      */
-    public static List<InventoryType> findByIsSaleable(boolean isSaleable, int start, int end, OrderByComparator<InventoryType> orderByComparator)
+    public static List<InventoryType> findByIsSaleable(boolean isSaleable, long companyId, int start, int end,
+            OrderByComparator<InventoryType> orderByComparator)
     {
-        return getPersistence().findByIsSaleable(isSaleable, start, end, orderByComparator);
+        return getPersistence().findByIsSaleable(isSaleable, companyId, start, end, orderByComparator);
     }
 
 
     /**
-     * Returns an ordered range of all the inventory types where isSaleable = &#63;.
+     * Returns an ordered range of all the inventory types where isSaleable = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -707,6 +755,7 @@ public class InventoryTypeUtil
      * </p>
      *
      * @param isSaleable the is saleable
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory types
      * @param end the upper bound of the range of inventory types (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -714,134 +763,381 @@ public class InventoryTypeUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching inventory types
      */
-    public static List<InventoryType> findByIsSaleable(boolean isSaleable, int start, int end, OrderByComparator<InventoryType> orderByComparator,
-            boolean useFinderCache)
+    public static List<InventoryType> findByIsSaleable(boolean isSaleable, long companyId, int start, int end,
+            OrderByComparator<InventoryType> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findByIsSaleable(isSaleable, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findByIsSaleable(isSaleable, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
-     * Returns the first inventory type in the ordered set where isSaleable = &#63;.
+     * Returns the first inventory type in the ordered set where isSaleable = &#63; and
+     * companyId = &#63;.
      *
      * @param isSaleable the is saleable
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching inventory type
      * @throws NoSuchInventoryTypeException if a matching inventory type could not be
      *             found
      */
-    public static InventoryType findByIsSaleable_First(boolean isSaleable, OrderByComparator<InventoryType> orderByComparator)
+    public static InventoryType findByIsSaleable_First(boolean isSaleable, long companyId, OrderByComparator<InventoryType> orderByComparator)
             throws com.alepo.se.crm.inventory.exception.NoSuchInventoryTypeException
     {
-        return getPersistence().findByIsSaleable_First(isSaleable, orderByComparator);
+        return getPersistence().findByIsSaleable_First(isSaleable, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the first inventory type in the ordered set where isSaleable = &#63;.
+     * Returns the first inventory type in the ordered set where isSaleable = &#63; and
+     * companyId = &#63;.
      *
      * @param isSaleable the is saleable
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching inventory type, or <code>null</code> if a matching
      *         inventory type could not be found
      */
-    public static InventoryType fetchByIsSaleable_First(boolean isSaleable, OrderByComparator<InventoryType> orderByComparator)
+    public static InventoryType fetchByIsSaleable_First(boolean isSaleable, long companyId, OrderByComparator<InventoryType> orderByComparator)
     {
-        return getPersistence().fetchByIsSaleable_First(isSaleable, orderByComparator);
+        return getPersistence().fetchByIsSaleable_First(isSaleable, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last inventory type in the ordered set where isSaleable = &#63;.
+     * Returns the last inventory type in the ordered set where isSaleable = &#63; and
+     * companyId = &#63;.
      *
      * @param isSaleable the is saleable
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching inventory type
      * @throws NoSuchInventoryTypeException if a matching inventory type could not be
      *             found
      */
-    public static InventoryType findByIsSaleable_Last(boolean isSaleable, OrderByComparator<InventoryType> orderByComparator)
+    public static InventoryType findByIsSaleable_Last(boolean isSaleable, long companyId, OrderByComparator<InventoryType> orderByComparator)
             throws com.alepo.se.crm.inventory.exception.NoSuchInventoryTypeException
     {
-        return getPersistence().findByIsSaleable_Last(isSaleable, orderByComparator);
+        return getPersistence().findByIsSaleable_Last(isSaleable, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last inventory type in the ordered set where isSaleable = &#63;.
+     * Returns the last inventory type in the ordered set where isSaleable = &#63; and
+     * companyId = &#63;.
      *
      * @param isSaleable the is saleable
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching inventory type, or <code>null</code> if a matching
      *         inventory type could not be found
      */
-    public static InventoryType fetchByIsSaleable_Last(boolean isSaleable, OrderByComparator<InventoryType> orderByComparator)
+    public static InventoryType fetchByIsSaleable_Last(boolean isSaleable, long companyId, OrderByComparator<InventoryType> orderByComparator)
     {
-        return getPersistence().fetchByIsSaleable_Last(isSaleable, orderByComparator);
+        return getPersistence().fetchByIsSaleable_Last(isSaleable, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the inventory types before and after the current inventory type in the
-     * ordered set where isSaleable = &#63;.
+     * ordered set where isSaleable = &#63; and companyId = &#63;.
      *
      * @param inventoryTypeIndex the primary key of the current inventory type
      * @param isSaleable the is saleable
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next inventory type
      * @throws NoSuchInventoryTypeException if a inventory type with the primary key could
      *             not be found
      */
-    public static InventoryType[] findByIsSaleable_PrevAndNext(long inventoryTypeIndex, boolean isSaleable,
+    public static InventoryType[] findByIsSaleable_PrevAndNext(long inventoryTypeIndex, boolean isSaleable, long companyId,
             OrderByComparator<InventoryType> orderByComparator) throws com.alepo.se.crm.inventory.exception.NoSuchInventoryTypeException
     {
-        return getPersistence().findByIsSaleable_PrevAndNext(inventoryTypeIndex, isSaleable, orderByComparator);
+        return getPersistence().findByIsSaleable_PrevAndNext(inventoryTypeIndex, isSaleable, companyId, orderByComparator);
     }
 
 
     /**
-     * Removes all the inventory types where isSaleable = &#63; from the database.
+     * Removes all the inventory types where isSaleable = &#63; and companyId = &#63; from
+     * the database.
      *
      * @param isSaleable the is saleable
+     * @param companyId the company ID
      */
-    public static void removeByIsSaleable(boolean isSaleable)
+    public static void removeByIsSaleable(boolean isSaleable, long companyId)
     {
-        getPersistence().removeByIsSaleable(isSaleable);
+        getPersistence().removeByIsSaleable(isSaleable, companyId);
     }
 
 
     /**
-     * Returns the number of inventory types where isSaleable = &#63;.
+     * Returns the number of inventory types where isSaleable = &#63; and companyId =
+     * &#63;.
      *
      * @param isSaleable the is saleable
+     * @param companyId the company ID
      * @return the number of matching inventory types
      */
-    public static int countByIsSaleable(boolean isSaleable)
+    public static int countByIsSaleable(boolean isSaleable, long companyId)
     {
-        return getPersistence().countByIsSaleable(isSaleable);
+        return getPersistence().countByIsSaleable(isSaleable, companyId);
     }
 
 
     /**
-     * Returns all the inventory types where saleableTag = &#63; and isSaleable = &#63;.
+     * Returns all the inventory types where saleableTag = &#63; and isSaleable = &#63;
+     * and companyId = &#63;.
      *
      * @param saleableTag the saleable tag
      * @param isSaleable the is saleable
+     * @param companyId the company ID
      * @return the matching inventory types
      */
-    public static List<InventoryType> findBySaleableTag(String saleableTag, boolean isSaleable)
+    public static List<InventoryType> findBySaleableTag(String saleableTag, boolean isSaleable, long companyId)
     {
-        return getPersistence().findBySaleableTag(saleableTag, isSaleable);
+        return getPersistence().findBySaleableTag(saleableTag, isSaleable, companyId);
     }
 
 
     /**
      * Returns a range of all the inventory types where saleableTag = &#63; and isSaleable
+     * = &#63; and companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>InventoryTypeModelImpl</code>.
+     * </p>
+     *
+     * @param saleableTag the saleable tag
+     * @param isSaleable the is saleable
+     * @param companyId the company ID
+     * @param start the lower bound of the range of inventory types
+     * @param end the upper bound of the range of inventory types (not inclusive)
+     * @return the range of matching inventory types
+     */
+    public static List<InventoryType> findBySaleableTag(String saleableTag, boolean isSaleable, long companyId, int start, int end)
+    {
+        return getPersistence().findBySaleableTag(saleableTag, isSaleable, companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the inventory types where saleableTag = &#63; and
+     * isSaleable = &#63; and companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>InventoryTypeModelImpl</code>.
+     * </p>
+     *
+     * @param saleableTag the saleable tag
+     * @param isSaleable the is saleable
+     * @param companyId the company ID
+     * @param start the lower bound of the range of inventory types
+     * @param end the upper bound of the range of inventory types (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching inventory types
+     */
+    public static List<InventoryType> findBySaleableTag(String saleableTag, boolean isSaleable, long companyId, int start, int end,
+            OrderByComparator<InventoryType> orderByComparator)
+    {
+        return getPersistence().findBySaleableTag(saleableTag, isSaleable, companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the inventory types where saleableTag = &#63; and
+     * isSaleable = &#63; and companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>InventoryTypeModelImpl</code>.
+     * </p>
+     *
+     * @param saleableTag the saleable tag
+     * @param isSaleable the is saleable
+     * @param companyId the company ID
+     * @param start the lower bound of the range of inventory types
+     * @param end the upper bound of the range of inventory types (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching inventory types
+     */
+    public static List<InventoryType> findBySaleableTag(String saleableTag, boolean isSaleable, long companyId, int start, int end,
+            OrderByComparator<InventoryType> orderByComparator, boolean useFinderCache)
+    {
+        return getPersistence().findBySaleableTag(saleableTag, isSaleable, companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first inventory type in the ordered set where saleableTag = &#63; and
+     * isSaleable = &#63; and companyId = &#63;.
+     *
+     * @param saleableTag the saleable tag
+     * @param isSaleable the is saleable
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching inventory type
+     * @throws NoSuchInventoryTypeException if a matching inventory type could not be
+     *             found
+     */
+    public static InventoryType findBySaleableTag_First(String saleableTag, boolean isSaleable, long companyId,
+            OrderByComparator<InventoryType> orderByComparator) throws com.alepo.se.crm.inventory.exception.NoSuchInventoryTypeException
+    {
+        return getPersistence().findBySaleableTag_First(saleableTag, isSaleable, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first inventory type in the ordered set where saleableTag = &#63; and
+     * isSaleable = &#63; and companyId = &#63;.
+     *
+     * @param saleableTag the saleable tag
+     * @param isSaleable the is saleable
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching inventory type, or <code>null</code> if a matching
+     *         inventory type could not be found
+     */
+    public static InventoryType fetchBySaleableTag_First(String saleableTag, boolean isSaleable, long companyId,
+            OrderByComparator<InventoryType> orderByComparator)
+    {
+        return getPersistence().fetchBySaleableTag_First(saleableTag, isSaleable, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last inventory type in the ordered set where saleableTag = &#63; and
+     * isSaleable = &#63; and companyId = &#63;.
+     *
+     * @param saleableTag the saleable tag
+     * @param isSaleable the is saleable
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching inventory type
+     * @throws NoSuchInventoryTypeException if a matching inventory type could not be
+     *             found
+     */
+    public static InventoryType findBySaleableTag_Last(String saleableTag, boolean isSaleable, long companyId,
+            OrderByComparator<InventoryType> orderByComparator) throws com.alepo.se.crm.inventory.exception.NoSuchInventoryTypeException
+    {
+        return getPersistence().findBySaleableTag_Last(saleableTag, isSaleable, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last inventory type in the ordered set where saleableTag = &#63; and
+     * isSaleable = &#63; and companyId = &#63;.
+     *
+     * @param saleableTag the saleable tag
+     * @param isSaleable the is saleable
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching inventory type, or <code>null</code> if a matching
+     *         inventory type could not be found
+     */
+    public static InventoryType fetchBySaleableTag_Last(String saleableTag, boolean isSaleable, long companyId,
+            OrderByComparator<InventoryType> orderByComparator)
+    {
+        return getPersistence().fetchBySaleableTag_Last(saleableTag, isSaleable, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the inventory types before and after the current inventory type in the
+     * ordered set where saleableTag = &#63; and isSaleable = &#63; and companyId = &#63;.
+     *
+     * @param inventoryTypeIndex the primary key of the current inventory type
+     * @param saleableTag the saleable tag
+     * @param isSaleable the is saleable
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next inventory type
+     * @throws NoSuchInventoryTypeException if a inventory type with the primary key could
+     *             not be found
+     */
+    public static InventoryType[] findBySaleableTag_PrevAndNext(long inventoryTypeIndex, String saleableTag, boolean isSaleable, long companyId,
+            OrderByComparator<InventoryType> orderByComparator) throws com.alepo.se.crm.inventory.exception.NoSuchInventoryTypeException
+    {
+        return getPersistence().findBySaleableTag_PrevAndNext(inventoryTypeIndex, saleableTag, isSaleable, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the inventory types where saleableTag = &#63; and isSaleable = &#63;
+     * and companyId = &#63; from the database.
+     *
+     * @param saleableTag the saleable tag
+     * @param isSaleable the is saleable
+     * @param companyId the company ID
+     */
+    public static void removeBySaleableTag(String saleableTag, boolean isSaleable, long companyId)
+    {
+        getPersistence().removeBySaleableTag(saleableTag, isSaleable, companyId);
+    }
+
+
+    /**
+     * Returns the number of inventory types where saleableTag = &#63; and isSaleable =
+     * &#63; and companyId = &#63;.
+     *
+     * @param saleableTag the saleable tag
+     * @param isSaleable the is saleable
+     * @param companyId the company ID
+     * @return the number of matching inventory types
+     */
+    public static int countBySaleableTag(String saleableTag, boolean isSaleable, long companyId)
+    {
+        return getPersistence().countBySaleableTag(saleableTag, isSaleable, companyId);
+    }
+
+
+    /**
+     * Returns all the inventory types where isAutoAccept = &#63; and companyId = &#63;.
+     *
+     * @param isAutoAccept the is auto accept
+     * @param companyId the company ID
+     * @return the matching inventory types
+     */
+    public static List<InventoryType> findByisAutoAccept(boolean isAutoAccept, long companyId)
+    {
+        return getPersistence().findByisAutoAccept(isAutoAccept, companyId);
+    }
+
+
+    /**
+     * Returns a range of all the inventory types where isAutoAccept = &#63; and companyId
      * = &#63;.
      *
      * <p>
@@ -855,21 +1151,21 @@ public class InventoryTypeUtil
      * include the default ORDER BY logic from <code>InventoryTypeModelImpl</code>.
      * </p>
      *
-     * @param saleableTag the saleable tag
-     * @param isSaleable the is saleable
+     * @param isAutoAccept the is auto accept
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory types
      * @param end the upper bound of the range of inventory types (not inclusive)
      * @return the range of matching inventory types
      */
-    public static List<InventoryType> findBySaleableTag(String saleableTag, boolean isSaleable, int start, int end)
+    public static List<InventoryType> findByisAutoAccept(boolean isAutoAccept, long companyId, int start, int end)
     {
-        return getPersistence().findBySaleableTag(saleableTag, isSaleable, start, end);
+        return getPersistence().findByisAutoAccept(isAutoAccept, companyId, start, end);
     }
 
 
     /**
-     * Returns an ordered range of all the inventory types where saleableTag = &#63; and
-     * isSaleable = &#63;.
+     * Returns an ordered range of all the inventory types where isAutoAccept = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -882,24 +1178,24 @@ public class InventoryTypeUtil
      * include the default ORDER BY logic from <code>InventoryTypeModelImpl</code>.
      * </p>
      *
-     * @param saleableTag the saleable tag
-     * @param isSaleable the is saleable
+     * @param isAutoAccept the is auto accept
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory types
      * @param end the upper bound of the range of inventory types (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching inventory types
      */
-    public static List<InventoryType> findBySaleableTag(String saleableTag, boolean isSaleable, int start, int end,
+    public static List<InventoryType> findByisAutoAccept(boolean isAutoAccept, long companyId, int start, int end,
             OrderByComparator<InventoryType> orderByComparator)
     {
-        return getPersistence().findBySaleableTag(saleableTag, isSaleable, start, end, orderByComparator);
+        return getPersistence().findByisAutoAccept(isAutoAccept, companyId, start, end, orderByComparator);
     }
 
 
     /**
-     * Returns an ordered range of all the inventory types where saleableTag = &#63; and
-     * isSaleable = &#63;.
+     * Returns an ordered range of all the inventory types where isAutoAccept = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -912,8 +1208,8 @@ public class InventoryTypeUtil
      * include the default ORDER BY logic from <code>InventoryTypeModelImpl</code>.
      * </p>
      *
-     * @param saleableTag the saleable tag
-     * @param isSaleable the is saleable
+     * @param isAutoAccept the is auto accept
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory types
      * @param end the upper bound of the range of inventory types (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -921,146 +1217,146 @@ public class InventoryTypeUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching inventory types
      */
-    public static List<InventoryType> findBySaleableTag(String saleableTag, boolean isSaleable, int start, int end,
+    public static List<InventoryType> findByisAutoAccept(boolean isAutoAccept, long companyId, int start, int end,
             OrderByComparator<InventoryType> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findBySaleableTag(saleableTag, isSaleable, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findByisAutoAccept(isAutoAccept, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
-     * Returns the first inventory type in the ordered set where saleableTag = &#63; and
-     * isSaleable = &#63;.
+     * Returns the first inventory type in the ordered set where isAutoAccept = &#63; and
+     * companyId = &#63;.
      *
-     * @param saleableTag the saleable tag
-     * @param isSaleable the is saleable
+     * @param isAutoAccept the is auto accept
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching inventory type
      * @throws NoSuchInventoryTypeException if a matching inventory type could not be
      *             found
      */
-    public static InventoryType findBySaleableTag_First(String saleableTag, boolean isSaleable, OrderByComparator<InventoryType> orderByComparator)
+    public static InventoryType findByisAutoAccept_First(boolean isAutoAccept, long companyId, OrderByComparator<InventoryType> orderByComparator)
             throws com.alepo.se.crm.inventory.exception.NoSuchInventoryTypeException
     {
-        return getPersistence().findBySaleableTag_First(saleableTag, isSaleable, orderByComparator);
+        return getPersistence().findByisAutoAccept_First(isAutoAccept, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the first inventory type in the ordered set where saleableTag = &#63; and
-     * isSaleable = &#63;.
+     * Returns the first inventory type in the ordered set where isAutoAccept = &#63; and
+     * companyId = &#63;.
      *
-     * @param saleableTag the saleable tag
-     * @param isSaleable the is saleable
+     * @param isAutoAccept the is auto accept
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching inventory type, or <code>null</code> if a matching
      *         inventory type could not be found
      */
-    public static InventoryType fetchBySaleableTag_First(String saleableTag, boolean isSaleable, OrderByComparator<InventoryType> orderByComparator)
+    public static InventoryType fetchByisAutoAccept_First(boolean isAutoAccept, long companyId, OrderByComparator<InventoryType> orderByComparator)
     {
-        return getPersistence().fetchBySaleableTag_First(saleableTag, isSaleable, orderByComparator);
+        return getPersistence().fetchByisAutoAccept_First(isAutoAccept, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last inventory type in the ordered set where saleableTag = &#63; and
-     * isSaleable = &#63;.
+     * Returns the last inventory type in the ordered set where isAutoAccept = &#63; and
+     * companyId = &#63;.
      *
-     * @param saleableTag the saleable tag
-     * @param isSaleable the is saleable
+     * @param isAutoAccept the is auto accept
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching inventory type
      * @throws NoSuchInventoryTypeException if a matching inventory type could not be
      *             found
      */
-    public static InventoryType findBySaleableTag_Last(String saleableTag, boolean isSaleable, OrderByComparator<InventoryType> orderByComparator)
+    public static InventoryType findByisAutoAccept_Last(boolean isAutoAccept, long companyId, OrderByComparator<InventoryType> orderByComparator)
             throws com.alepo.se.crm.inventory.exception.NoSuchInventoryTypeException
     {
-        return getPersistence().findBySaleableTag_Last(saleableTag, isSaleable, orderByComparator);
+        return getPersistence().findByisAutoAccept_Last(isAutoAccept, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last inventory type in the ordered set where saleableTag = &#63; and
-     * isSaleable = &#63;.
+     * Returns the last inventory type in the ordered set where isAutoAccept = &#63; and
+     * companyId = &#63;.
      *
-     * @param saleableTag the saleable tag
-     * @param isSaleable the is saleable
+     * @param isAutoAccept the is auto accept
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching inventory type, or <code>null</code> if a matching
      *         inventory type could not be found
      */
-    public static InventoryType fetchBySaleableTag_Last(String saleableTag, boolean isSaleable, OrderByComparator<InventoryType> orderByComparator)
+    public static InventoryType fetchByisAutoAccept_Last(boolean isAutoAccept, long companyId, OrderByComparator<InventoryType> orderByComparator)
     {
-        return getPersistence().fetchBySaleableTag_Last(saleableTag, isSaleable, orderByComparator);
+        return getPersistence().fetchByisAutoAccept_Last(isAutoAccept, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the inventory types before and after the current inventory type in the
-     * ordered set where saleableTag = &#63; and isSaleable = &#63;.
+     * ordered set where isAutoAccept = &#63; and companyId = &#63;.
      *
      * @param inventoryTypeIndex the primary key of the current inventory type
-     * @param saleableTag the saleable tag
-     * @param isSaleable the is saleable
+     * @param isAutoAccept the is auto accept
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next inventory type
      * @throws NoSuchInventoryTypeException if a inventory type with the primary key could
      *             not be found
      */
-    public static InventoryType[] findBySaleableTag_PrevAndNext(long inventoryTypeIndex, String saleableTag, boolean isSaleable,
+    public static InventoryType[] findByisAutoAccept_PrevAndNext(long inventoryTypeIndex, boolean isAutoAccept, long companyId,
             OrderByComparator<InventoryType> orderByComparator) throws com.alepo.se.crm.inventory.exception.NoSuchInventoryTypeException
     {
-        return getPersistence().findBySaleableTag_PrevAndNext(inventoryTypeIndex, saleableTag, isSaleable, orderByComparator);
+        return getPersistence().findByisAutoAccept_PrevAndNext(inventoryTypeIndex, isAutoAccept, companyId, orderByComparator);
     }
 
 
     /**
-     * Removes all the inventory types where saleableTag = &#63; and isSaleable = &#63;
+     * Removes all the inventory types where isAutoAccept = &#63; and companyId = &#63;
      * from the database.
      *
-     * @param saleableTag the saleable tag
-     * @param isSaleable the is saleable
+     * @param isAutoAccept the is auto accept
+     * @param companyId the company ID
      */
-    public static void removeBySaleableTag(String saleableTag, boolean isSaleable)
+    public static void removeByisAutoAccept(boolean isAutoAccept, long companyId)
     {
-        getPersistence().removeBySaleableTag(saleableTag, isSaleable);
+        getPersistence().removeByisAutoAccept(isAutoAccept, companyId);
     }
 
 
     /**
-     * Returns the number of inventory types where saleableTag = &#63; and isSaleable =
+     * Returns the number of inventory types where isAutoAccept = &#63; and companyId =
      * &#63;.
      *
-     * @param saleableTag the saleable tag
-     * @param isSaleable the is saleable
+     * @param isAutoAccept the is auto accept
+     * @param companyId the company ID
      * @return the number of matching inventory types
      */
-    public static int countBySaleableTag(String saleableTag, boolean isSaleable)
+    public static int countByisAutoAccept(boolean isAutoAccept, long companyId)
     {
-        return getPersistence().countBySaleableTag(saleableTag, isSaleable);
+        return getPersistence().countByisAutoAccept(isAutoAccept, companyId);
     }
 
 
     /**
-     * Returns all the inventory types where isAutoAccept = &#63;.
+     * Returns all the inventory types where companyId = &#63;.
      *
-     * @param isAutoAccept the is auto accept
+     * @param companyId the company ID
      * @return the matching inventory types
      */
-    public static List<InventoryType> findByisAutoAccept(boolean isAutoAccept)
+    public static List<InventoryType> findByCompanyId(long companyId)
     {
-        return getPersistence().findByisAutoAccept(isAutoAccept);
+        return getPersistence().findByCompanyId(companyId);
     }
 
 
     /**
-     * Returns a range of all the inventory types where isAutoAccept = &#63;.
+     * Returns a range of all the inventory types where companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1073,19 +1369,19 @@ public class InventoryTypeUtil
      * include the default ORDER BY logic from <code>InventoryTypeModelImpl</code>.
      * </p>
      *
-     * @param isAutoAccept the is auto accept
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory types
      * @param end the upper bound of the range of inventory types (not inclusive)
      * @return the range of matching inventory types
      */
-    public static List<InventoryType> findByisAutoAccept(boolean isAutoAccept, int start, int end)
+    public static List<InventoryType> findByCompanyId(long companyId, int start, int end)
     {
-        return getPersistence().findByisAutoAccept(isAutoAccept, start, end);
+        return getPersistence().findByCompanyId(companyId, start, end);
     }
 
 
     /**
-     * Returns an ordered range of all the inventory types where isAutoAccept = &#63;.
+     * Returns an ordered range of all the inventory types where companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1098,21 +1394,21 @@ public class InventoryTypeUtil
      * include the default ORDER BY logic from <code>InventoryTypeModelImpl</code>.
      * </p>
      *
-     * @param isAutoAccept the is auto accept
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory types
      * @param end the upper bound of the range of inventory types (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching inventory types
      */
-    public static List<InventoryType> findByisAutoAccept(boolean isAutoAccept, int start, int end, OrderByComparator<InventoryType> orderByComparator)
+    public static List<InventoryType> findByCompanyId(long companyId, int start, int end, OrderByComparator<InventoryType> orderByComparator)
     {
-        return getPersistence().findByisAutoAccept(isAutoAccept, start, end, orderByComparator);
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
     }
 
 
     /**
-     * Returns an ordered range of all the inventory types where isAutoAccept = &#63;.
+     * Returns an ordered range of all the inventory types where companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1125,7 +1421,7 @@ public class InventoryTypeUtil
      * include the default ORDER BY logic from <code>InventoryTypeModelImpl</code>.
      * </p>
      *
-     * @param isAutoAccept the is auto accept
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory types
      * @param end the upper bound of the range of inventory types (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -1133,116 +1429,116 @@ public class InventoryTypeUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching inventory types
      */
-    public static List<InventoryType> findByisAutoAccept(boolean isAutoAccept, int start, int end, OrderByComparator<InventoryType> orderByComparator,
+    public static List<InventoryType> findByCompanyId(long companyId, int start, int end, OrderByComparator<InventoryType> orderByComparator,
             boolean useFinderCache)
     {
-        return getPersistence().findByisAutoAccept(isAutoAccept, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
-     * Returns the first inventory type in the ordered set where isAutoAccept = &#63;.
+     * Returns the first inventory type in the ordered set where companyId = &#63;.
      *
-     * @param isAutoAccept the is auto accept
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching inventory type
      * @throws NoSuchInventoryTypeException if a matching inventory type could not be
      *             found
      */
-    public static InventoryType findByisAutoAccept_First(boolean isAutoAccept, OrderByComparator<InventoryType> orderByComparator)
+    public static InventoryType findByCompanyId_First(long companyId, OrderByComparator<InventoryType> orderByComparator)
             throws com.alepo.se.crm.inventory.exception.NoSuchInventoryTypeException
     {
-        return getPersistence().findByisAutoAccept_First(isAutoAccept, orderByComparator);
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the first inventory type in the ordered set where isAutoAccept = &#63;.
+     * Returns the first inventory type in the ordered set where companyId = &#63;.
      *
-     * @param isAutoAccept the is auto accept
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching inventory type, or <code>null</code> if a matching
      *         inventory type could not be found
      */
-    public static InventoryType fetchByisAutoAccept_First(boolean isAutoAccept, OrderByComparator<InventoryType> orderByComparator)
+    public static InventoryType fetchByCompanyId_First(long companyId, OrderByComparator<InventoryType> orderByComparator)
     {
-        return getPersistence().fetchByisAutoAccept_First(isAutoAccept, orderByComparator);
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last inventory type in the ordered set where isAutoAccept = &#63;.
+     * Returns the last inventory type in the ordered set where companyId = &#63;.
      *
-     * @param isAutoAccept the is auto accept
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching inventory type
      * @throws NoSuchInventoryTypeException if a matching inventory type could not be
      *             found
      */
-    public static InventoryType findByisAutoAccept_Last(boolean isAutoAccept, OrderByComparator<InventoryType> orderByComparator)
+    public static InventoryType findByCompanyId_Last(long companyId, OrderByComparator<InventoryType> orderByComparator)
             throws com.alepo.se.crm.inventory.exception.NoSuchInventoryTypeException
     {
-        return getPersistence().findByisAutoAccept_Last(isAutoAccept, orderByComparator);
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last inventory type in the ordered set where isAutoAccept = &#63;.
+     * Returns the last inventory type in the ordered set where companyId = &#63;.
      *
-     * @param isAutoAccept the is auto accept
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching inventory type, or <code>null</code> if a matching
      *         inventory type could not be found
      */
-    public static InventoryType fetchByisAutoAccept_Last(boolean isAutoAccept, OrderByComparator<InventoryType> orderByComparator)
+    public static InventoryType fetchByCompanyId_Last(long companyId, OrderByComparator<InventoryType> orderByComparator)
     {
-        return getPersistence().fetchByisAutoAccept_Last(isAutoAccept, orderByComparator);
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
     }
 
 
     /**
      * Returns the inventory types before and after the current inventory type in the
-     * ordered set where isAutoAccept = &#63;.
+     * ordered set where companyId = &#63;.
      *
      * @param inventoryTypeIndex the primary key of the current inventory type
-     * @param isAutoAccept the is auto accept
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next inventory type
      * @throws NoSuchInventoryTypeException if a inventory type with the primary key could
      *             not be found
      */
-    public static InventoryType[] findByisAutoAccept_PrevAndNext(long inventoryTypeIndex, boolean isAutoAccept,
+    public static InventoryType[] findByCompanyId_PrevAndNext(long inventoryTypeIndex, long companyId,
             OrderByComparator<InventoryType> orderByComparator) throws com.alepo.se.crm.inventory.exception.NoSuchInventoryTypeException
     {
-        return getPersistence().findByisAutoAccept_PrevAndNext(inventoryTypeIndex, isAutoAccept, orderByComparator);
+        return getPersistence().findByCompanyId_PrevAndNext(inventoryTypeIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Removes all the inventory types where isAutoAccept = &#63; from the database.
+     * Removes all the inventory types where companyId = &#63; from the database.
      *
-     * @param isAutoAccept the is auto accept
+     * @param companyId the company ID
      */
-    public static void removeByisAutoAccept(boolean isAutoAccept)
+    public static void removeByCompanyId(long companyId)
     {
-        getPersistence().removeByisAutoAccept(isAutoAccept);
+        getPersistence().removeByCompanyId(companyId);
     }
 
 
     /**
-     * Returns the number of inventory types where isAutoAccept = &#63;.
+     * Returns the number of inventory types where companyId = &#63;.
      *
-     * @param isAutoAccept the is auto accept
+     * @param companyId the company ID
      * @return the number of matching inventory types
      */
-    public static int countByisAutoAccept(boolean isAutoAccept)
+    public static int countByCompanyId(long companyId)
     {
-        return getPersistence().countByisAutoAccept(isAutoAccept);
+        return getPersistence().countByCompanyId(companyId);
     }
 
 

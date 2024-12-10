@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -71,13 +72,15 @@ public class StockTransferNoteDetailModelImpl extends BaseModelImpl<StockTransfe
      * <code>StockTransferNoteDetail</code> interface instead.
      */
     public static final String TABLE_NAME = "StockTransferNoteDetail";
-    public static final Object[][] TABLE_COLUMNS = {{"stockTransferNoteDetailIndex", Types.BIGINT}, {"NoteIndex", Types.BIGINT},
-            {"InventoryTypeIndex", Types.BIGINT}, {"quantity", Types.BIGINT}, {"cost", Types.DOUBLE}, {"tax", Types.DOUBLE},
-            {"calculatedTax", Types.DOUBLE}, {"discount", Types.DOUBLE}, {"calculatedDiscount", Types.DOUBLE}, {"taxExclusiveAmount", Types.DOUBLE},
-            {"discountType", Types.INTEGER}, {"total", Types.DOUBLE}, {"totalWaiverAmount", Types.DOUBLE}, {"taxTypeIndex", Types.BIGINT}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"stockTransferNoteDetailIndex", Types.BIGINT},
+            {"NoteIndex", Types.BIGINT}, {"InventoryTypeIndex", Types.BIGINT}, {"quantity", Types.BIGINT}, {"cost", Types.DOUBLE},
+            {"tax", Types.DOUBLE}, {"calculatedTax", Types.DOUBLE}, {"discount", Types.DOUBLE}, {"calculatedDiscount", Types.DOUBLE},
+            {"taxExclusiveAmount", Types.DOUBLE}, {"discountType", Types.INTEGER}, {"total", Types.DOUBLE}, {"totalWaiverAmount", Types.DOUBLE},
+            {"taxTypeIndex", Types.BIGINT}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("stockTransferNoteDetailIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("NoteIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("InventoryTypeIndex", Types.BIGINT);
@@ -93,7 +96,7 @@ public class StockTransferNoteDetailModelImpl extends BaseModelImpl<StockTransfe
         TABLE_COLUMNS_MAP.put("totalWaiverAmount", Types.DOUBLE);
         TABLE_COLUMNS_MAP.put("taxTypeIndex", Types.BIGINT);
     }
-    public static final String TABLE_SQL_CREATE = "create table StockTransferNoteDetail (stockTransferNoteDetailIndex LONG not null primary key,NoteIndex LONG,InventoryTypeIndex LONG,quantity LONG,cost DOUBLE,tax DOUBLE,calculatedTax DOUBLE,discount DOUBLE,calculatedDiscount DOUBLE,taxExclusiveAmount DOUBLE,discountType INTEGER,total DOUBLE,totalWaiverAmount DOUBLE,taxTypeIndex LONG)";
+    public static final String TABLE_SQL_CREATE = "create table StockTransferNoteDetail (companyId LONG,stockTransferNoteDetailIndex LONG not null primary key,NoteIndex LONG,InventoryTypeIndex LONG,quantity LONG,cost DOUBLE,tax DOUBLE,calculatedTax DOUBLE,discount DOUBLE,calculatedDiscount DOUBLE,taxExclusiveAmount DOUBLE,discountType INTEGER,total DOUBLE,totalWaiverAmount DOUBLE,taxTypeIndex LONG)";
     public static final String TABLE_SQL_DROP = "drop table StockTransferNoteDetail";
     public static final String ORDER_BY_JPQL = " ORDER BY stockTransferNoteDetail.stockTransferNoteDetailIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY StockTransferNoteDetail.stockTransferNoteDetailIndex ASC";
@@ -104,7 +107,12 @@ public class StockTransferNoteDetailModelImpl extends BaseModelImpl<StockTransfe
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long STOCKTRANSFERNOTEDETAILINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long STOCKTRANSFERNOTEDETAILINDEX_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -140,6 +148,7 @@ public class StockTransferNoteDetailModelImpl extends BaseModelImpl<StockTransfe
             return null;
         }
         StockTransferNoteDetail model = new StockTransferNoteDetailImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setStockTransferNoteDetailIndex(soapModel.getStockTransferNoteDetailIndex());
         model.setNoteIndex(soapModel.getNoteIndex());
         model.setInventoryTypeIndex(soapModel.getInventoryTypeIndex());
@@ -302,6 +311,8 @@ public class StockTransferNoteDetailModelImpl extends BaseModelImpl<StockTransfe
     {
         Map<String, Function<StockTransferNoteDetail, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<StockTransferNoteDetail, Object>>();
         Map<String, BiConsumer<StockTransferNoteDetail, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<StockTransferNoteDetail, ?>>();
+        attributeGetterFunctions.put("companyId", StockTransferNoteDetail::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<StockTransferNoteDetail, Long>) StockTransferNoteDetail::setCompanyId);
         attributeGetterFunctions.put("stockTransferNoteDetailIndex", StockTransferNoteDetail::getStockTransferNoteDetailIndex);
         attributeSetterBiConsumers.put("stockTransferNoteDetailIndex",
                 (BiConsumer<StockTransferNoteDetail, Long>) StockTransferNoteDetail::setStockTransferNoteDetailIndex);
@@ -337,6 +348,36 @@ public class StockTransferNoteDetailModelImpl extends BaseModelImpl<StockTransfe
         attributeSetterBiConsumers.put("taxTypeIndex", (BiConsumer<StockTransferNoteDetail, Long>) StockTransferNoteDetail::setTaxTypeIndex);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -630,7 +671,7 @@ public class StockTransferNoteDetailModelImpl extends BaseModelImpl<StockTransfe
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, StockTransferNoteDetail.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), StockTransferNoteDetail.class.getName(), getPrimaryKey());
     }
 
 
@@ -658,6 +699,7 @@ public class StockTransferNoteDetailModelImpl extends BaseModelImpl<StockTransfe
     public Object clone()
     {
         StockTransferNoteDetailImpl stockTransferNoteDetailImpl = new StockTransferNoteDetailImpl();
+        stockTransferNoteDetailImpl.setCompanyId(getCompanyId());
         stockTransferNoteDetailImpl.setStockTransferNoteDetailIndex(getStockTransferNoteDetailIndex());
         stockTransferNoteDetailImpl.setNoteIndex(getNoteIndex());
         stockTransferNoteDetailImpl.setInventoryTypeIndex(getInventoryTypeIndex());
@@ -761,6 +803,7 @@ public class StockTransferNoteDetailModelImpl extends BaseModelImpl<StockTransfe
     public CacheModel<StockTransferNoteDetail> toCacheModel()
     {
         StockTransferNoteDetailCacheModel stockTransferNoteDetailCacheModel = new StockTransferNoteDetailCacheModel();
+        stockTransferNoteDetailCacheModel.companyId = getCompanyId();
         stockTransferNoteDetailCacheModel.stockTransferNoteDetailIndex = getStockTransferNoteDetailIndex();
         stockTransferNoteDetailCacheModel.noteIndex = getNoteIndex();
         stockTransferNoteDetailCacheModel.inventoryTypeIndex = getInventoryTypeIndex();
@@ -831,6 +874,7 @@ public class StockTransferNoteDetailModelImpl extends BaseModelImpl<StockTransfe
         private static final Function<InvocationHandler, StockTransferNoteDetail> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _stockTransferNoteDetailIndex;
     private long _noteIndex;
     private long _inventoryTypeIndex;
@@ -876,6 +920,7 @@ public class StockTransferNoteDetailModelImpl extends BaseModelImpl<StockTransfe
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("stockTransferNoteDetailIndex", _stockTransferNoteDetailIndex);
         _columnOriginalValues.put("NoteIndex", _noteIndex);
         _columnOriginalValues.put("InventoryTypeIndex", _inventoryTypeIndex);
@@ -912,20 +957,21 @@ public class StockTransferNoteDetailModelImpl extends BaseModelImpl<StockTransfe
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("stockTransferNoteDetailIndex", 1L);
-        columnBitmasks.put("NoteIndex", 2L);
-        columnBitmasks.put("InventoryTypeIndex", 4L);
-        columnBitmasks.put("quantity", 8L);
-        columnBitmasks.put("cost", 16L);
-        columnBitmasks.put("tax", 32L);
-        columnBitmasks.put("calculatedTax", 64L);
-        columnBitmasks.put("discount", 128L);
-        columnBitmasks.put("calculatedDiscount", 256L);
-        columnBitmasks.put("taxExclusiveAmount", 512L);
-        columnBitmasks.put("discountType", 1024L);
-        columnBitmasks.put("total", 2048L);
-        columnBitmasks.put("totalWaiverAmount", 4096L);
-        columnBitmasks.put("taxTypeIndex", 8192L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("stockTransferNoteDetailIndex", 2L);
+        columnBitmasks.put("NoteIndex", 4L);
+        columnBitmasks.put("InventoryTypeIndex", 8L);
+        columnBitmasks.put("quantity", 16L);
+        columnBitmasks.put("cost", 32L);
+        columnBitmasks.put("tax", 64L);
+        columnBitmasks.put("calculatedTax", 128L);
+        columnBitmasks.put("discount", 256L);
+        columnBitmasks.put("calculatedDiscount", 512L);
+        columnBitmasks.put("taxExclusiveAmount", 1024L);
+        columnBitmasks.put("discountType", 2048L);
+        columnBitmasks.put("total", 4096L);
+        columnBitmasks.put("totalWaiverAmount", 8192L);
+        columnBitmasks.put("taxTypeIndex", 16384L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

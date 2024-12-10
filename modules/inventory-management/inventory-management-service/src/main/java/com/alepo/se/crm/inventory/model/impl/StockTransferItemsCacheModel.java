@@ -62,8 +62,10 @@ public class StockTransferItemsCacheModel implements CacheModel<StockTransferIte
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(7);
-        sb.append("{transferItemIndex=");
+        StringBundler sb = new StringBundler(9);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", transferItemIndex=");
         sb.append(transferItemIndex);
         sb.append(", itemIndex=");
         sb.append(itemIndex);
@@ -78,6 +80,7 @@ public class StockTransferItemsCacheModel implements CacheModel<StockTransferIte
     public StockTransferItems toEntityModel()
     {
         StockTransferItemsImpl stockTransferItemsImpl = new StockTransferItemsImpl();
+        stockTransferItemsImpl.setCompanyId(companyId);
         stockTransferItemsImpl.setTransferItemIndex(transferItemIndex);
         stockTransferItemsImpl.setItemIndex(itemIndex);
         stockTransferItemsImpl.setNoteIndex(noteIndex);
@@ -89,6 +92,7 @@ public class StockTransferItemsCacheModel implements CacheModel<StockTransferIte
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         transferItemIndex = objectInput.readLong();
         itemIndex = objectInput.readLong();
         noteIndex = objectInput.readLong();
@@ -98,11 +102,13 @@ public class StockTransferItemsCacheModel implements CacheModel<StockTransferIte
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(transferItemIndex);
         objectOutput.writeLong(itemIndex);
         objectOutput.writeLong(noteIndex);
     }
 
+    public long companyId;
     public long transferItemIndex;
     public long itemIndex;
     public long noteIndex;

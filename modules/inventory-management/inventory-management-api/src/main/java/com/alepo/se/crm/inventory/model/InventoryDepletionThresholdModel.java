@@ -12,6 +12,7 @@
 package com.alepo.se.crm.inventory.model;
 
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import org.osgi.annotation.versioning.ProviderType;
 
@@ -34,7 +35,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface InventoryDepletionThresholdModel extends BaseModel<InventoryDepletionThreshold>
+public interface InventoryDepletionThresholdModel extends BaseModel<InventoryDepletionThreshold>, ShardedModel
 {
 
     /*
@@ -58,6 +59,24 @@ public interface InventoryDepletionThresholdModel extends BaseModel<InventoryDep
      * @param primaryKey the primary key of this inventory depletion threshold
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this inventory depletion threshold.
+     *
+     * @return the company ID of this inventory depletion threshold
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this inventory depletion threshold.
+     *
+     * @param companyId the company ID of this inventory depletion threshold
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

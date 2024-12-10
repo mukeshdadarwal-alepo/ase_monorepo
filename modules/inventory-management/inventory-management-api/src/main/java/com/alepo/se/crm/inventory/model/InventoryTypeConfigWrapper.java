@@ -43,6 +43,7 @@ public class InventoryTypeConfigWrapper extends BaseModelWrapper<InventoryTypeCo
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("configIndex", getConfigIndex());
         attributes.put("inventorySalesConfigName", getInventorySalesConfigName());
         attributes.put("description", getDescription());
@@ -57,6 +58,11 @@ public class InventoryTypeConfigWrapper extends BaseModelWrapper<InventoryTypeCo
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long configIndex = (Long) attributes.get("configIndex");
         if (configIndex != null)
         {
@@ -92,6 +98,18 @@ public class InventoryTypeConfigWrapper extends BaseModelWrapper<InventoryTypeCo
         {
             setStateTaxPolicyIndex(stateTaxPolicyIndex);
         }
+    }
+
+
+    /**
+     * Returns the company ID of this inventory type config.
+     *
+     * @return the company ID of this inventory type config
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -195,6 +213,18 @@ public class InventoryTypeConfigWrapper extends BaseModelWrapper<InventoryTypeCo
     public void persist()
     {
         model.persist();
+    }
+
+
+    /**
+     * Sets the company ID of this inventory type config.
+     *
+     * @param companyId the company ID of this inventory type config
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

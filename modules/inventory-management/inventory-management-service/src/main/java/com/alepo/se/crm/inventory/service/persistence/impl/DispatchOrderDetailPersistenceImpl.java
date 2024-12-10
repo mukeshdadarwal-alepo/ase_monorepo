@@ -33,6 +33,7 @@ import com.liferay.portal.kernel.dao.orm.SessionFactory;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 import com.liferay.portal.kernel.service.persistence.impl.BasePersistenceImpl;
 import com.liferay.portal.kernel.util.HashMapDictionary;
@@ -94,20 +95,23 @@ public class DispatchOrderDetailPersistenceImpl extends BasePersistenceImpl<Disp
 
 
     /**
-     * Returns all the dispatch order details where dispatchOrderIndex = &#63;.
+     * Returns all the dispatch order details where dispatchOrderIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param dispatchOrderIndex the dispatch order index
+     * @param companyId the company ID
      * @return the matching dispatch order details
      */
     @Override
-    public List<DispatchOrderDetail> findByDispatchOrderIndex(long dispatchOrderIndex)
+    public List<DispatchOrderDetail> findByDispatchOrderIndex(long dispatchOrderIndex, long companyId)
     {
-        return findByDispatchOrderIndex(dispatchOrderIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findByDispatchOrderIndex(dispatchOrderIndex, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
-     * Returns a range of all the dispatch order details where dispatchOrderIndex = &#63;.
+     * Returns a range of all the dispatch order details where dispatchOrderIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -121,20 +125,21 @@ public class DispatchOrderDetailPersistenceImpl extends BasePersistenceImpl<Disp
      * </p>
      *
      * @param dispatchOrderIndex the dispatch order index
+     * @param companyId the company ID
      * @param start the lower bound of the range of dispatch order details
      * @param end the upper bound of the range of dispatch order details (not inclusive)
      * @return the range of matching dispatch order details
      */
     @Override
-    public List<DispatchOrderDetail> findByDispatchOrderIndex(long dispatchOrderIndex, int start, int end)
+    public List<DispatchOrderDetail> findByDispatchOrderIndex(long dispatchOrderIndex, long companyId, int start, int end)
     {
-        return findByDispatchOrderIndex(dispatchOrderIndex, start, end, null);
+        return findByDispatchOrderIndex(dispatchOrderIndex, companyId, start, end, null);
     }
 
 
     /**
      * Returns an ordered range of all the dispatch order details where dispatchOrderIndex
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -148,6 +153,7 @@ public class DispatchOrderDetailPersistenceImpl extends BasePersistenceImpl<Disp
      * </p>
      *
      * @param dispatchOrderIndex the dispatch order index
+     * @param companyId the company ID
      * @param start the lower bound of the range of dispatch order details
      * @param end the upper bound of the range of dispatch order details (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -155,16 +161,16 @@ public class DispatchOrderDetailPersistenceImpl extends BasePersistenceImpl<Disp
      * @return the ordered range of matching dispatch order details
      */
     @Override
-    public List<DispatchOrderDetail> findByDispatchOrderIndex(long dispatchOrderIndex, int start, int end,
+    public List<DispatchOrderDetail> findByDispatchOrderIndex(long dispatchOrderIndex, long companyId, int start, int end,
             OrderByComparator<DispatchOrderDetail> orderByComparator)
     {
-        return findByDispatchOrderIndex(dispatchOrderIndex, start, end, orderByComparator, true);
+        return findByDispatchOrderIndex(dispatchOrderIndex, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
      * Returns an ordered range of all the dispatch order details where dispatchOrderIndex
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -178,6 +184,7 @@ public class DispatchOrderDetailPersistenceImpl extends BasePersistenceImpl<Disp
      * </p>
      *
      * @param dispatchOrderIndex the dispatch order index
+     * @param companyId the company ID
      * @param start the lower bound of the range of dispatch order details
      * @param end the upper bound of the range of dispatch order details (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -186,7 +193,7 @@ public class DispatchOrderDetailPersistenceImpl extends BasePersistenceImpl<Disp
      * @return the ordered range of matching dispatch order details
      */
     @Override
-    public List<DispatchOrderDetail> findByDispatchOrderIndex(long dispatchOrderIndex, int start, int end,
+    public List<DispatchOrderDetail> findByDispatchOrderIndex(long dispatchOrderIndex, long companyId, int start, int end,
             OrderByComparator<DispatchOrderDetail> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
@@ -196,13 +203,13 @@ public class DispatchOrderDetailPersistenceImpl extends BasePersistenceImpl<Disp
             if (useFinderCache)
             {
                 finderPath = _finderPathWithoutPaginationFindByDispatchOrderIndex;
-                finderArgs = new Object[]{dispatchOrderIndex};
+                finderArgs = new Object[]{dispatchOrderIndex, companyId};
             }
         }
         else if (useFinderCache)
         {
             finderPath = _finderPathWithPaginationFindByDispatchOrderIndex;
-            finderArgs = new Object[]{dispatchOrderIndex, start, end, orderByComparator};
+            finderArgs = new Object[]{dispatchOrderIndex, companyId, start, end, orderByComparator};
         }
         List<DispatchOrderDetail> list = null;
         if (useFinderCache)
@@ -212,7 +219,7 @@ public class DispatchOrderDetailPersistenceImpl extends BasePersistenceImpl<Disp
             {
                 for (DispatchOrderDetail dispatchOrderDetail : list)
                 {
-                    if (dispatchOrderIndex != dispatchOrderDetail.getDispatchOrderIndex())
+                    if ((dispatchOrderIndex != dispatchOrderDetail.getDispatchOrderIndex()) || (companyId != dispatchOrderDetail.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -225,14 +232,15 @@ public class DispatchOrderDetailPersistenceImpl extends BasePersistenceImpl<Disp
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(3);
+                sb = new StringBundler(4);
             }
             sb.append(_SQL_SELECT_DISPATCHORDERDETAIL_WHERE);
             sb.append(_FINDER_COLUMN_DISPATCHORDERINDEX_DISPATCHORDERINDEX_2);
+            sb.append(_FINDER_COLUMN_DISPATCHORDERINDEX_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -249,6 +257,7 @@ public class DispatchOrderDetailPersistenceImpl extends BasePersistenceImpl<Disp
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(dispatchOrderIndex);
+                queryPos.add(companyId);
                 list = (List<DispatchOrderDetail>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -271,9 +280,10 @@ public class DispatchOrderDetailPersistenceImpl extends BasePersistenceImpl<Disp
 
     /**
      * Returns the first dispatch order detail in the ordered set where dispatchOrderIndex
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * @param dispatchOrderIndex the dispatch order index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching dispatch order detail
@@ -281,18 +291,20 @@ public class DispatchOrderDetailPersistenceImpl extends BasePersistenceImpl<Disp
      *             could not be found
      */
     @Override
-    public DispatchOrderDetail findByDispatchOrderIndex_First(long dispatchOrderIndex, OrderByComparator<DispatchOrderDetail> orderByComparator)
-            throws NoSuchDispatchOrderDetailException
+    public DispatchOrderDetail findByDispatchOrderIndex_First(long dispatchOrderIndex, long companyId,
+            OrderByComparator<DispatchOrderDetail> orderByComparator) throws NoSuchDispatchOrderDetailException
     {
-        DispatchOrderDetail dispatchOrderDetail = fetchByDispatchOrderIndex_First(dispatchOrderIndex, orderByComparator);
+        DispatchOrderDetail dispatchOrderDetail = fetchByDispatchOrderIndex_First(dispatchOrderIndex, companyId, orderByComparator);
         if (dispatchOrderDetail != null)
         {
             return dispatchOrderDetail;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("dispatchOrderIndex=");
         sb.append(dispatchOrderIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchDispatchOrderDetailException(sb.toString());
     }
@@ -300,18 +312,20 @@ public class DispatchOrderDetailPersistenceImpl extends BasePersistenceImpl<Disp
 
     /**
      * Returns the first dispatch order detail in the ordered set where dispatchOrderIndex
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * @param dispatchOrderIndex the dispatch order index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching dispatch order detail, or <code>null</code> if a
      *         matching dispatch order detail could not be found
      */
     @Override
-    public DispatchOrderDetail fetchByDispatchOrderIndex_First(long dispatchOrderIndex, OrderByComparator<DispatchOrderDetail> orderByComparator)
+    public DispatchOrderDetail fetchByDispatchOrderIndex_First(long dispatchOrderIndex, long companyId,
+            OrderByComparator<DispatchOrderDetail> orderByComparator)
     {
-        List<DispatchOrderDetail> list = findByDispatchOrderIndex(dispatchOrderIndex, 0, 1, orderByComparator);
+        List<DispatchOrderDetail> list = findByDispatchOrderIndex(dispatchOrderIndex, companyId, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -322,9 +336,10 @@ public class DispatchOrderDetailPersistenceImpl extends BasePersistenceImpl<Disp
 
     /**
      * Returns the last dispatch order detail in the ordered set where dispatchOrderIndex
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * @param dispatchOrderIndex the dispatch order index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching dispatch order detail
@@ -332,18 +347,20 @@ public class DispatchOrderDetailPersistenceImpl extends BasePersistenceImpl<Disp
      *             could not be found
      */
     @Override
-    public DispatchOrderDetail findByDispatchOrderIndex_Last(long dispatchOrderIndex, OrderByComparator<DispatchOrderDetail> orderByComparator)
-            throws NoSuchDispatchOrderDetailException
+    public DispatchOrderDetail findByDispatchOrderIndex_Last(long dispatchOrderIndex, long companyId,
+            OrderByComparator<DispatchOrderDetail> orderByComparator) throws NoSuchDispatchOrderDetailException
     {
-        DispatchOrderDetail dispatchOrderDetail = fetchByDispatchOrderIndex_Last(dispatchOrderIndex, orderByComparator);
+        DispatchOrderDetail dispatchOrderDetail = fetchByDispatchOrderIndex_Last(dispatchOrderIndex, companyId, orderByComparator);
         if (dispatchOrderDetail != null)
         {
             return dispatchOrderDetail;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("dispatchOrderIndex=");
         sb.append(dispatchOrderIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchDispatchOrderDetailException(sb.toString());
     }
@@ -351,23 +368,25 @@ public class DispatchOrderDetailPersistenceImpl extends BasePersistenceImpl<Disp
 
     /**
      * Returns the last dispatch order detail in the ordered set where dispatchOrderIndex
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * @param dispatchOrderIndex the dispatch order index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching dispatch order detail, or <code>null</code> if a matching
      *         dispatch order detail could not be found
      */
     @Override
-    public DispatchOrderDetail fetchByDispatchOrderIndex_Last(long dispatchOrderIndex, OrderByComparator<DispatchOrderDetail> orderByComparator)
+    public DispatchOrderDetail fetchByDispatchOrderIndex_Last(long dispatchOrderIndex, long companyId,
+            OrderByComparator<DispatchOrderDetail> orderByComparator)
     {
-        int count = countByDispatchOrderIndex(dispatchOrderIndex);
+        int count = countByDispatchOrderIndex(dispatchOrderIndex, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<DispatchOrderDetail> list = findByDispatchOrderIndex(dispatchOrderIndex, count - 1, count, orderByComparator);
+        List<DispatchOrderDetail> list = findByDispatchOrderIndex(dispatchOrderIndex, companyId, count - 1, count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -378,11 +397,12 @@ public class DispatchOrderDetailPersistenceImpl extends BasePersistenceImpl<Disp
 
     /**
      * Returns the dispatch order details before and after the current dispatch order
-     * detail in the ordered set where dispatchOrderIndex = &#63;.
+     * detail in the ordered set where dispatchOrderIndex = &#63; and companyId = &#63;.
      *
      * @param dispatchOrderDetailIndex the primary key of the current dispatch order
      *            detail
      * @param dispatchOrderIndex the dispatch order index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next dispatch order detail
@@ -390,7 +410,7 @@ public class DispatchOrderDetailPersistenceImpl extends BasePersistenceImpl<Disp
      *             primary key could not be found
      */
     @Override
-    public DispatchOrderDetail[] findByDispatchOrderIndex_PrevAndNext(long dispatchOrderDetailIndex, long dispatchOrderIndex,
+    public DispatchOrderDetail[] findByDispatchOrderIndex_PrevAndNext(long dispatchOrderDetailIndex, long dispatchOrderIndex, long companyId,
             OrderByComparator<DispatchOrderDetail> orderByComparator) throws NoSuchDispatchOrderDetailException
     {
         DispatchOrderDetail dispatchOrderDetail = findByPrimaryKey(dispatchOrderDetailIndex);
@@ -399,9 +419,9 @@ public class DispatchOrderDetailPersistenceImpl extends BasePersistenceImpl<Disp
         {
             session = openSession();
             DispatchOrderDetail[] array = new DispatchOrderDetailImpl[3];
-            array[0] = getByDispatchOrderIndex_PrevAndNext(session, dispatchOrderDetail, dispatchOrderIndex, orderByComparator, true);
+            array[0] = getByDispatchOrderIndex_PrevAndNext(session, dispatchOrderDetail, dispatchOrderIndex, companyId, orderByComparator, true);
             array[1] = dispatchOrderDetail;
-            array[2] = getByDispatchOrderIndex_PrevAndNext(session, dispatchOrderDetail, dispatchOrderIndex, orderByComparator, false);
+            array[2] = getByDispatchOrderIndex_PrevAndNext(session, dispatchOrderDetail, dispatchOrderIndex, companyId, orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -416,20 +436,21 @@ public class DispatchOrderDetailPersistenceImpl extends BasePersistenceImpl<Disp
 
 
     protected DispatchOrderDetail getByDispatchOrderIndex_PrevAndNext(Session session, DispatchOrderDetail dispatchOrderDetail,
-            long dispatchOrderIndex, OrderByComparator<DispatchOrderDetail> orderByComparator, boolean previous)
+            long dispatchOrderIndex, long companyId, OrderByComparator<DispatchOrderDetail> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(3);
+            sb = new StringBundler(4);
         }
         sb.append(_SQL_SELECT_DISPATCHORDERDETAIL_WHERE);
         sb.append(_FINDER_COLUMN_DISPATCHORDERINDEX_DISPATCHORDERINDEX_2);
+        sb.append(_FINDER_COLUMN_DISPATCHORDERINDEX_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -504,6 +525,7 @@ public class DispatchOrderDetailPersistenceImpl extends BasePersistenceImpl<Disp
         query.setMaxResults(2);
         QueryPos queryPos = QueryPos.getInstance(query);
         queryPos.add(dispatchOrderIndex);
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(dispatchOrderDetail))
@@ -524,15 +546,17 @@ public class DispatchOrderDetailPersistenceImpl extends BasePersistenceImpl<Disp
 
 
     /**
-     * Removes all the dispatch order details where dispatchOrderIndex = &#63; from the
-     * database.
+     * Removes all the dispatch order details where dispatchOrderIndex = &#63; and
+     * companyId = &#63; from the database.
      *
      * @param dispatchOrderIndex the dispatch order index
+     * @param companyId the company ID
      */
     @Override
-    public void removeByDispatchOrderIndex(long dispatchOrderIndex)
+    public void removeByDispatchOrderIndex(long dispatchOrderIndex, long companyId)
     {
-        for (DispatchOrderDetail dispatchOrderDetail : findByDispatchOrderIndex(dispatchOrderIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        for (DispatchOrderDetail dispatchOrderDetail : findByDispatchOrderIndex(dispatchOrderIndex, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS,
+                null))
         {
             remove(dispatchOrderDetail);
         }
@@ -540,22 +564,25 @@ public class DispatchOrderDetailPersistenceImpl extends BasePersistenceImpl<Disp
 
 
     /**
-     * Returns the number of dispatch order details where dispatchOrderIndex = &#63;.
+     * Returns the number of dispatch order details where dispatchOrderIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param dispatchOrderIndex the dispatch order index
+     * @param companyId the company ID
      * @return the number of matching dispatch order details
      */
     @Override
-    public int countByDispatchOrderIndex(long dispatchOrderIndex)
+    public int countByDispatchOrderIndex(long dispatchOrderIndex, long companyId)
     {
         FinderPath finderPath = _finderPathCountByDispatchOrderIndex;
-        Object[] finderArgs = new Object[]{dispatchOrderIndex};
+        Object[] finderArgs = new Object[]{dispatchOrderIndex, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(2);
+            StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_DISPATCHORDERDETAIL_WHERE);
             sb.append(_FINDER_COLUMN_DISPATCHORDERINDEX_DISPATCHORDERINDEX_2);
+            sb.append(_FINDER_COLUMN_DISPATCHORDERINDEX_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -564,6 +591,7 @@ public class DispatchOrderDetailPersistenceImpl extends BasePersistenceImpl<Disp
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(dispatchOrderIndex);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -579,7 +607,492 @@ public class DispatchOrderDetailPersistenceImpl extends BasePersistenceImpl<Disp
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_DISPATCHORDERINDEX_DISPATCHORDERINDEX_2 = "dispatchOrderDetail.dispatchOrderIndex = ?";
+    private static final String _FINDER_COLUMN_DISPATCHORDERINDEX_DISPATCHORDERINDEX_2 = "dispatchOrderDetail.dispatchOrderIndex = ? AND ";
+    private static final String _FINDER_COLUMN_DISPATCHORDERINDEX_COMPANYID_2 = "dispatchOrderDetail.companyId = ?";
+    private FinderPath _finderPathWithPaginationFindByCompanyId;
+    private FinderPath _finderPathWithoutPaginationFindByCompanyId;
+    private FinderPath _finderPathCountByCompanyId;
+
+
+    /**
+     * Returns all the dispatch order details where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching dispatch order details
+     */
+    @Override
+    public List<DispatchOrderDetail> findByCompanyId(long companyId)
+    {
+        return findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+    }
+
+
+    /**
+     * Returns a range of all the dispatch order details where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>DispatchOrderDetailModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of dispatch order details
+     * @param end the upper bound of the range of dispatch order details (not inclusive)
+     * @return the range of matching dispatch order details
+     */
+    @Override
+    public List<DispatchOrderDetail> findByCompanyId(long companyId, int start, int end)
+    {
+        return findByCompanyId(companyId, start, end, null);
+    }
+
+
+    /**
+     * Returns an ordered range of all the dispatch order details where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>DispatchOrderDetailModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of dispatch order details
+     * @param end the upper bound of the range of dispatch order details (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching dispatch order details
+     */
+    @Override
+    public List<DispatchOrderDetail> findByCompanyId(long companyId, int start, int end, OrderByComparator<DispatchOrderDetail> orderByComparator)
+    {
+        return findByCompanyId(companyId, start, end, orderByComparator, true);
+    }
+
+
+    /**
+     * Returns an ordered range of all the dispatch order details where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>DispatchOrderDetailModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of dispatch order details
+     * @param end the upper bound of the range of dispatch order details (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching dispatch order details
+     */
+    @Override
+    public List<DispatchOrderDetail> findByCompanyId(long companyId, int start, int end, OrderByComparator<DispatchOrderDetail> orderByComparator,
+            boolean useFinderCache)
+    {
+        FinderPath finderPath = null;
+        Object[] finderArgs = null;
+        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
+        {
+            if (useFinderCache)
+            {
+                finderPath = _finderPathWithoutPaginationFindByCompanyId;
+                finderArgs = new Object[]{companyId};
+            }
+        }
+        else if (useFinderCache)
+        {
+            finderPath = _finderPathWithPaginationFindByCompanyId;
+            finderArgs = new Object[]{companyId, start, end, orderByComparator};
+        }
+        List<DispatchOrderDetail> list = null;
+        if (useFinderCache)
+        {
+            list = (List<DispatchOrderDetail>) dummyFinderCache.getResult(finderPath, finderArgs);
+            if ((list != null) && !list.isEmpty())
+            {
+                for (DispatchOrderDetail dispatchOrderDetail : list)
+                {
+                    if (companyId != dispatchOrderDetail.getCompanyId())
+                    {
+                        list = null;
+                        break;
+                    }
+                }
+            }
+        }
+        if (list == null)
+        {
+            StringBundler sb = null;
+            if (orderByComparator != null)
+            {
+                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+            }
+            else
+            {
+                sb = new StringBundler(3);
+            }
+            sb.append(_SQL_SELECT_DISPATCHORDERDETAIL_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            if (orderByComparator != null)
+            {
+                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+            }
+            else
+            {
+                sb.append(DispatchOrderDetailModelImpl.ORDER_BY_JPQL);
+            }
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                list = (List<DispatchOrderDetail>) QueryUtil.list(query, getDialect(), start, end);
+                cacheResult(list);
+                if (useFinderCache)
+                {
+                    dummyFinderCache.putResult(finderPath, finderArgs, list);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return list;
+    }
+
+
+    /**
+     * Returns the first dispatch order detail in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching dispatch order detail
+     * @throws NoSuchDispatchOrderDetailException if a matching dispatch order detail
+     *             could not be found
+     */
+    @Override
+    public DispatchOrderDetail findByCompanyId_First(long companyId, OrderByComparator<DispatchOrderDetail> orderByComparator)
+            throws NoSuchDispatchOrderDetailException
+    {
+        DispatchOrderDetail dispatchOrderDetail = fetchByCompanyId_First(companyId, orderByComparator);
+        if (dispatchOrderDetail != null)
+        {
+            return dispatchOrderDetail;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchDispatchOrderDetailException(sb.toString());
+    }
+
+
+    /**
+     * Returns the first dispatch order detail in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching dispatch order detail, or <code>null</code> if a
+     *         matching dispatch order detail could not be found
+     */
+    @Override
+    public DispatchOrderDetail fetchByCompanyId_First(long companyId, OrderByComparator<DispatchOrderDetail> orderByComparator)
+    {
+        List<DispatchOrderDetail> list = findByCompanyId(companyId, 0, 1, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the last dispatch order detail in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching dispatch order detail
+     * @throws NoSuchDispatchOrderDetailException if a matching dispatch order detail
+     *             could not be found
+     */
+    @Override
+    public DispatchOrderDetail findByCompanyId_Last(long companyId, OrderByComparator<DispatchOrderDetail> orderByComparator)
+            throws NoSuchDispatchOrderDetailException
+    {
+        DispatchOrderDetail dispatchOrderDetail = fetchByCompanyId_Last(companyId, orderByComparator);
+        if (dispatchOrderDetail != null)
+        {
+            return dispatchOrderDetail;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchDispatchOrderDetailException(sb.toString());
+    }
+
+
+    /**
+     * Returns the last dispatch order detail in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching dispatch order detail, or <code>null</code> if a matching
+     *         dispatch order detail could not be found
+     */
+    @Override
+    public DispatchOrderDetail fetchByCompanyId_Last(long companyId, OrderByComparator<DispatchOrderDetail> orderByComparator)
+    {
+        int count = countByCompanyId(companyId);
+        if (count == 0)
+        {
+            return null;
+        }
+        List<DispatchOrderDetail> list = findByCompanyId(companyId, count - 1, count, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the dispatch order details before and after the current dispatch order
+     * detail in the ordered set where companyId = &#63;.
+     *
+     * @param dispatchOrderDetailIndex the primary key of the current dispatch order
+     *            detail
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next dispatch order detail
+     * @throws NoSuchDispatchOrderDetailException if a dispatch order detail with the
+     *             primary key could not be found
+     */
+    @Override
+    public DispatchOrderDetail[] findByCompanyId_PrevAndNext(long dispatchOrderDetailIndex, long companyId,
+            OrderByComparator<DispatchOrderDetail> orderByComparator) throws NoSuchDispatchOrderDetailException
+    {
+        DispatchOrderDetail dispatchOrderDetail = findByPrimaryKey(dispatchOrderDetailIndex);
+        Session session = null;
+        try
+        {
+            session = openSession();
+            DispatchOrderDetail[] array = new DispatchOrderDetailImpl[3];
+            array[0] = getByCompanyId_PrevAndNext(session, dispatchOrderDetail, companyId, orderByComparator, true);
+            array[1] = dispatchOrderDetail;
+            array[2] = getByCompanyId_PrevAndNext(session, dispatchOrderDetail, companyId, orderByComparator, false);
+            return array;
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+    }
+
+
+    protected DispatchOrderDetail getByCompanyId_PrevAndNext(Session session, DispatchOrderDetail dispatchOrderDetail, long companyId,
+            OrderByComparator<DispatchOrderDetail> orderByComparator, boolean previous)
+    {
+        StringBundler sb = null;
+        if (orderByComparator != null)
+        {
+            sb = new StringBundler(
+                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+        }
+        else
+        {
+            sb = new StringBundler(3);
+        }
+        sb.append(_SQL_SELECT_DISPATCHORDERDETAIL_WHERE);
+        sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+        if (orderByComparator != null)
+        {
+            String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
+            if (orderByConditionFields.length > 0)
+            {
+                sb.append(WHERE_AND);
+            }
+            for (int i = 0; i < orderByConditionFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByConditionFields[i]);
+                if ((i + 1) < orderByConditionFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN);
+                    }
+                }
+            }
+            sb.append(ORDER_BY_CLAUSE);
+            String[] orderByFields = orderByComparator.getOrderByFields();
+            for (int i = 0; i < orderByFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByFields[i]);
+                if ((i + 1) < orderByFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC);
+                    }
+                }
+            }
+        }
+        else
+        {
+            sb.append(DispatchOrderDetailModelImpl.ORDER_BY_JPQL);
+        }
+        String sql = sb.toString();
+        Query query = session.createQuery(sql);
+        query.setFirstResult(0);
+        query.setMaxResults(2);
+        QueryPos queryPos = QueryPos.getInstance(query);
+        queryPos.add(companyId);
+        if (orderByComparator != null)
+        {
+            for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(dispatchOrderDetail))
+            {
+                queryPos.add(orderByConditionValue);
+            }
+        }
+        List<DispatchOrderDetail> list = query.list();
+        if (list.size() == 2)
+        {
+            return list.get(1);
+        }
+        else
+        {
+            return null;
+        }
+    }
+
+
+    /**
+     * Removes all the dispatch order details where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    @Override
+    public void removeByCompanyId(long companyId)
+    {
+        for (DispatchOrderDetail dispatchOrderDetail : findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        {
+            remove(dispatchOrderDetail);
+        }
+    }
+
+
+    /**
+     * Returns the number of dispatch order details where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching dispatch order details
+     */
+    @Override
+    public int countByCompanyId(long companyId)
+    {
+        FinderPath finderPath = _finderPathCountByCompanyId;
+        Object[] finderArgs = new Object[]{companyId};
+        Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
+        if (count == null)
+        {
+            StringBundler sb = new StringBundler(2);
+            sb.append(_SQL_COUNT_DISPATCHORDERDETAIL_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                count = (Long) query.uniqueResult();
+                dummyFinderCache.putResult(finderPath, finderArgs, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+    private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "dispatchOrderDetail.companyId = ?";
 
 
     public DispatchOrderDetailPersistenceImpl()
@@ -701,6 +1214,7 @@ public class DispatchOrderDetailPersistenceImpl extends BasePersistenceImpl<Disp
         DispatchOrderDetail dispatchOrderDetail = new DispatchOrderDetailImpl();
         dispatchOrderDetail.setNew(true);
         dispatchOrderDetail.setPrimaryKey(dispatchOrderDetailIndex);
+        dispatchOrderDetail.setCompanyId(CompanyThreadLocal.getCompanyId());
         return dispatchOrderDetail;
     }
 
@@ -1142,13 +1656,21 @@ public class DispatchOrderDetailPersistenceImpl extends BasePersistenceImpl<Disp
         _finderPathWithoutPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0], new String[0],
                 true);
         _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
-        _finderPathWithPaginationFindByDispatchOrderIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByDispatchOrderIndex",
-                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"DispatchOrderIndex"}, true);
+        _finderPathWithPaginationFindByDispatchOrderIndex = new FinderPath(
+                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByDispatchOrderIndex", new String[]{Long.class.getName(), Long.class.getName(),
+                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"DispatchOrderIndex", "companyId"}, true);
         _finderPathWithoutPaginationFindByDispatchOrderIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByDispatchOrderIndex",
-                new String[]{Long.class.getName()}, new String[]{"DispatchOrderIndex"}, true);
+                new String[]{Long.class.getName(), Long.class.getName()}, new String[]{"DispatchOrderIndex", "companyId"}, true);
         _finderPathCountByDispatchOrderIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByDispatchOrderIndex",
-                new String[]{Long.class.getName()}, new String[]{"DispatchOrderIndex"}, false);
+                new String[]{Long.class.getName(), Long.class.getName()}, new String[]{"DispatchOrderIndex", "companyId"}, false);
+        _finderPathWithPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"companyId"}, true);
+        _finderPathWithoutPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, true);
+        _finderPathCountByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, false);
     }
 
 

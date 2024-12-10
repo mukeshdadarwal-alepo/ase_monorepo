@@ -72,11 +72,12 @@ public class SalesReturnDetailModelImpl extends BaseModelImpl<SalesReturnDetail>
      * interface instead.
      */
     public static final String TABLE_NAME = "SalesReturnDetail";
-    public static final Object[][] TABLE_COLUMNS = {{"returnDetailIndex", Types.BIGINT}, {"returnIndex", Types.BIGINT},
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"returnDetailIndex", Types.BIGINT}, {"returnIndex", Types.BIGINT},
             {"DispatchOrderItemIndex", Types.BIGINT}, {"Reason", Types.VARCHAR}, {"Remark", Types.VARCHAR}, {"Refund", Types.DOUBLE}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("returnDetailIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("returnIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("DispatchOrderItemIndex", Types.BIGINT);
@@ -84,7 +85,7 @@ public class SalesReturnDetailModelImpl extends BaseModelImpl<SalesReturnDetail>
         TABLE_COLUMNS_MAP.put("Remark", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("Refund", Types.DOUBLE);
     }
-    public static final String TABLE_SQL_CREATE = "create table SalesReturnDetail (returnDetailIndex LONG not null primary key,returnIndex LONG,DispatchOrderItemIndex LONG,Reason VARCHAR(75) null,Remark VARCHAR(75) null,Refund DOUBLE)";
+    public static final String TABLE_SQL_CREATE = "create table SalesReturnDetail (companyId LONG,returnDetailIndex LONG not null primary key,returnIndex LONG,DispatchOrderItemIndex LONG,Reason VARCHAR(75) null,Remark VARCHAR(75) null,Refund DOUBLE)";
     public static final String TABLE_SQL_DROP = "drop table SalesReturnDetail";
     public static final String ORDER_BY_JPQL = " ORDER BY salesReturnDetail.returnDetailIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY SalesReturnDetail.returnDetailIndex ASC";
@@ -95,12 +96,17 @@ public class SalesReturnDetailModelImpl extends BaseModelImpl<SalesReturnDetail>
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long DISPATCHORDERITEMINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long RETURNDETAILINDEX_COLUMN_BITMASK = 2L;
+    public static final long DISPATCHORDERITEMINDEX_COLUMN_BITMASK = 2L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long RETURNDETAILINDEX_COLUMN_BITMASK = 4L;
 
 
     /**
@@ -136,6 +142,7 @@ public class SalesReturnDetailModelImpl extends BaseModelImpl<SalesReturnDetail>
             return null;
         }
         SalesReturnDetail model = new SalesReturnDetailImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setReturnDetailIndex(soapModel.getReturnDetailIndex());
         model.setReturnIndex(soapModel.getReturnIndex());
         model.setDispatchOrderItemIndex(soapModel.getDispatchOrderItemIndex());
@@ -288,6 +295,8 @@ public class SalesReturnDetailModelImpl extends BaseModelImpl<SalesReturnDetail>
     {
         Map<String, Function<SalesReturnDetail, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<SalesReturnDetail, Object>>();
         Map<String, BiConsumer<SalesReturnDetail, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<SalesReturnDetail, ?>>();
+        attributeGetterFunctions.put("companyId", SalesReturnDetail::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<SalesReturnDetail, Long>) SalesReturnDetail::setCompanyId);
         attributeGetterFunctions.put("returnDetailIndex", SalesReturnDetail::getReturnDetailIndex);
         attributeSetterBiConsumers.put("returnDetailIndex", (BiConsumer<SalesReturnDetail, Long>) SalesReturnDetail::setReturnDetailIndex);
         attributeGetterFunctions.put("returnIndex", SalesReturnDetail::getReturnIndex);
@@ -302,6 +311,36 @@ public class SalesReturnDetailModelImpl extends BaseModelImpl<SalesReturnDetail>
         attributeSetterBiConsumers.put("refund", (BiConsumer<SalesReturnDetail, Double>) SalesReturnDetail::setRefund);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -468,7 +507,7 @@ public class SalesReturnDetailModelImpl extends BaseModelImpl<SalesReturnDetail>
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, SalesReturnDetail.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), SalesReturnDetail.class.getName(), getPrimaryKey());
     }
 
 
@@ -496,6 +535,7 @@ public class SalesReturnDetailModelImpl extends BaseModelImpl<SalesReturnDetail>
     public Object clone()
     {
         SalesReturnDetailImpl salesReturnDetailImpl = new SalesReturnDetailImpl();
+        salesReturnDetailImpl.setCompanyId(getCompanyId());
         salesReturnDetailImpl.setReturnDetailIndex(getReturnDetailIndex());
         salesReturnDetailImpl.setReturnIndex(getReturnIndex());
         salesReturnDetailImpl.setDispatchOrderItemIndex(getDispatchOrderItemIndex());
@@ -591,6 +631,7 @@ public class SalesReturnDetailModelImpl extends BaseModelImpl<SalesReturnDetail>
     public CacheModel<SalesReturnDetail> toCacheModel()
     {
         SalesReturnDetailCacheModel salesReturnDetailCacheModel = new SalesReturnDetailCacheModel();
+        salesReturnDetailCacheModel.companyId = getCompanyId();
         salesReturnDetailCacheModel.returnDetailIndex = getReturnDetailIndex();
         salesReturnDetailCacheModel.returnIndex = getReturnIndex();
         salesReturnDetailCacheModel.dispatchOrderItemIndex = getDispatchOrderItemIndex();
@@ -663,6 +704,7 @@ public class SalesReturnDetailModelImpl extends BaseModelImpl<SalesReturnDetail>
         private static final Function<InvocationHandler, SalesReturnDetail> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _returnDetailIndex;
     private long _returnIndex;
     private long _dispatchOrderItemIndex;
@@ -700,6 +742,7 @@ public class SalesReturnDetailModelImpl extends BaseModelImpl<SalesReturnDetail>
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("returnDetailIndex", _returnDetailIndex);
         _columnOriginalValues.put("returnIndex", _returnIndex);
         _columnOriginalValues.put("DispatchOrderItemIndex", _dispatchOrderItemIndex);
@@ -730,12 +773,13 @@ public class SalesReturnDetailModelImpl extends BaseModelImpl<SalesReturnDetail>
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("returnDetailIndex", 1L);
-        columnBitmasks.put("returnIndex", 2L);
-        columnBitmasks.put("DispatchOrderItemIndex", 4L);
-        columnBitmasks.put("Reason", 8L);
-        columnBitmasks.put("Remark", 16L);
-        columnBitmasks.put("Refund", 32L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("returnDetailIndex", 2L);
+        columnBitmasks.put("returnIndex", 4L);
+        columnBitmasks.put("DispatchOrderItemIndex", 8L);
+        columnBitmasks.put("Reason", 16L);
+        columnBitmasks.put("Remark", 32L);
+        columnBitmasks.put("Refund", 64L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

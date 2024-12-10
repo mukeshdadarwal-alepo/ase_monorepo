@@ -13,6 +13,7 @@ package com.alepo.se.crm.inventory.model;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import java.util.Date;
 
@@ -37,7 +38,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface SalesOrderModel extends BaseModel<SalesOrder>
+public interface SalesOrderModel extends BaseModel<SalesOrder>, ShardedModel
 {
 
     /*
@@ -60,6 +61,24 @@ public interface SalesOrderModel extends BaseModel<SalesOrder>
      * @param primaryKey the primary key of this sales order
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this sales order.
+     *
+     * @return the company ID of this sales order
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this sales order.
+     *
+     * @param companyId the company ID of this sales order
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

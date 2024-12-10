@@ -33,6 +33,7 @@ public class AirtimeReversalsSoap implements Serializable
     public static AirtimeReversalsSoap toSoapModel(AirtimeReversals model)
     {
         AirtimeReversalsSoap soapModel = new AirtimeReversalsSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setAirtimeReversalIndex(model.getAirtimeReversalIndex());
         soapModel.setSalesOrderIndex(model.getSalesOrderIndex());
         soapModel.setDispatchOrderDetailIndex(model.getDispatchOrderDetailIndex());
@@ -105,6 +106,18 @@ public class AirtimeReversalsSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setAirtimeReversalIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -263,6 +276,7 @@ public class AirtimeReversalsSoap implements Serializable
         _rewardPoints = rewardPoints;
     }
 
+    private long _companyId;
     private long _airtimeReversalIndex;
     private long _salesOrderIndex;
     private long _dispatchOrderDetailIndex;

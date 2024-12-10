@@ -15,6 +15,7 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.HashMap;
 import java.util.Iterator;
@@ -62,7 +63,7 @@ public class StockTransferPolicyDetailLocalServiceImpl extends StockTransferPoli
             long policyIndex = stockTransferPolicy.getPolicyIndex();
             try
             {
-                stockTransferPolicyDetailPersistence.findByPolicy(policyIndex)
+                stockTransferPolicyDetailPersistence.findByPolicy(policyIndex, CompanyThreadLocal.getCompanyId())
                         .forEach(policyDetail -> inventoryTypeWiseCostMap.put(policyDetail.getInventoryTypeIndex(), policyDetail));
             }
             catch (SystemException e)
@@ -90,7 +91,7 @@ public class StockTransferPolicyDetailLocalServiceImpl extends StockTransferPoli
         Map<Long, StockTransferPolicyDetail> inventoryTypeWiseCostMap = new HashMap<>();
         try
         {
-            stockTransferPolicyDetailPersistence.findByPolicy(policyIndex)
+            stockTransferPolicyDetailPersistence.findByPolicy(policyIndex, CompanyThreadLocal.getCompanyId())
                     .forEach(policyDetail -> inventoryTypeWiseCostMap.put(policyDetail.getInventoryTypeIndex(), policyDetail));
         }
         catch (SystemException e)
@@ -115,7 +116,7 @@ public class StockTransferPolicyDetailLocalServiceImpl extends StockTransferPoli
     {
         try
         {
-            return stockTransferPolicyDetailPersistence.findByPolicy(policyIndex);
+            return stockTransferPolicyDetailPersistence.findByPolicy(policyIndex, CompanyThreadLocal.getCompanyId());
         }
         catch (SystemException e)
         {
@@ -168,7 +169,8 @@ public class StockTransferPolicyDetailLocalServiceImpl extends StockTransferPoli
         StockTransferPolicyDetail stockTransferPolicyDetail = null;
         try
         {
-            stockTransferPolicyDetail = stockTransferPolicyDetailPersistence.fetchByPolicyAndInventory(policyIndex, inventoryTypeIndex);
+            stockTransferPolicyDetail = stockTransferPolicyDetailPersistence.fetchByPolicyAndInventory(policyIndex, inventoryTypeIndex,
+                    CompanyThreadLocal.getCompanyId());
         }
         catch (SystemException e)
         {

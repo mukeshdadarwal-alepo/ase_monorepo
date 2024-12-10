@@ -71,23 +71,24 @@ public class InventoryTypeModelImpl extends BaseModelImpl<InventoryType> impleme
      * type model instance should use the <code>InventoryType</code> interface instead.
      */
     public static final String TABLE_NAME = "inventorytype";
-    public static final Object[][] TABLE_COLUMNS = {{"InventoryTypeIndex", Types.BIGINT}, {"InventoryTypeName", Types.VARCHAR},
-            {"Description", Types.VARCHAR}, {"InventoryType", Types.INTEGER}, {"InventorySubType", Types.INTEGER},
-            {"QuarantinePeriod", Types.INTEGER}, {"DepletionalertThreshold", Types.INTEGER}, {"InputDataLabel1", Types.VARCHAR},
-            {"InputDataLabel2", Types.VARCHAR}, {"InputDataLabel3", Types.VARCHAR}, {"InputDataLabel4", Types.VARCHAR},
-            {"InputDataLabel5", Types.VARCHAR}, {"InputDataLabel6", Types.VARCHAR}, {"InputDataLabel7", Types.VARCHAR},
-            {"InputDataLabel8", Types.VARCHAR}, {"InputDataLabel9", Types.VARCHAR}, {"InputDataLabel10", Types.VARCHAR},
-            {"InputDataLabel11", Types.VARCHAR}, {"InputDataLabel12", Types.VARCHAR}, {"InputDataLabel13", Types.VARCHAR},
-            {"InputDataLabel14", Types.VARCHAR}, {"InputDataLabel15", Types.VARCHAR}, {"InputDataLabel16", Types.VARCHAR},
-            {"InputDataLabel17", Types.VARCHAR}, {"InputDataLabel18", Types.VARCHAR}, {"InputDataLabel19", Types.VARCHAR},
-            {"InputDataLabel20", Types.VARCHAR}, {"InputDataLabel21", Types.VARCHAR}, {"InputDataLabel22", Types.VARCHAR},
-            {"InputDataLabel23", Types.VARCHAR}, {"InputDataLabel24", Types.VARCHAR}, {"InputDataLabel25", Types.VARCHAR},
-            {"InputDataLabel26", Types.VARCHAR}, {"InputDataLabel27", Types.VARCHAR}, {"InputDataLabel28", Types.VARCHAR},
-            {"InputDataLabel29", Types.VARCHAR}, {"InputDataLabel30", Types.VARCHAR}, {"cost", Types.DOUBLE}, {"isSaleable", Types.BOOLEAN},
-            {"SaleableTag", Types.VARCHAR}, {"totalCapacity", Types.INTEGER}, {"isAutoAccept", Types.BOOLEAN}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"InventoryTypeIndex", Types.BIGINT},
+            {"InventoryTypeName", Types.VARCHAR}, {"Description", Types.VARCHAR}, {"InventoryType", Types.INTEGER},
+            {"InventorySubType", Types.INTEGER}, {"QuarantinePeriod", Types.INTEGER}, {"DepletionalertThreshold", Types.INTEGER},
+            {"InputDataLabel1", Types.VARCHAR}, {"InputDataLabel2", Types.VARCHAR}, {"InputDataLabel3", Types.VARCHAR},
+            {"InputDataLabel4", Types.VARCHAR}, {"InputDataLabel5", Types.VARCHAR}, {"InputDataLabel6", Types.VARCHAR},
+            {"InputDataLabel7", Types.VARCHAR}, {"InputDataLabel8", Types.VARCHAR}, {"InputDataLabel9", Types.VARCHAR},
+            {"InputDataLabel10", Types.VARCHAR}, {"InputDataLabel11", Types.VARCHAR}, {"InputDataLabel12", Types.VARCHAR},
+            {"InputDataLabel13", Types.VARCHAR}, {"InputDataLabel14", Types.VARCHAR}, {"InputDataLabel15", Types.VARCHAR},
+            {"InputDataLabel16", Types.VARCHAR}, {"InputDataLabel17", Types.VARCHAR}, {"InputDataLabel18", Types.VARCHAR},
+            {"InputDataLabel19", Types.VARCHAR}, {"InputDataLabel20", Types.VARCHAR}, {"InputDataLabel21", Types.VARCHAR},
+            {"InputDataLabel22", Types.VARCHAR}, {"InputDataLabel23", Types.VARCHAR}, {"InputDataLabel24", Types.VARCHAR},
+            {"InputDataLabel25", Types.VARCHAR}, {"InputDataLabel26", Types.VARCHAR}, {"InputDataLabel27", Types.VARCHAR},
+            {"InputDataLabel28", Types.VARCHAR}, {"InputDataLabel29", Types.VARCHAR}, {"InputDataLabel30", Types.VARCHAR}, {"cost", Types.DOUBLE},
+            {"isSaleable", Types.BOOLEAN}, {"SaleableTag", Types.VARCHAR}, {"totalCapacity", Types.INTEGER}, {"isAutoAccept", Types.BOOLEAN}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("InventoryTypeIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("InventoryTypeName", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("Description", Types.VARCHAR);
@@ -131,7 +132,7 @@ public class InventoryTypeModelImpl extends BaseModelImpl<InventoryType> impleme
         TABLE_COLUMNS_MAP.put("totalCapacity", Types.INTEGER);
         TABLE_COLUMNS_MAP.put("isAutoAccept", Types.BOOLEAN);
     }
-    public static final String TABLE_SQL_CREATE = "create table inventorytype (InventoryTypeIndex LONG not null primary key,InventoryTypeName VARCHAR(75) null,Description VARCHAR(75) null,InventoryType INTEGER,InventorySubType INTEGER,QuarantinePeriod INTEGER,DepletionalertThreshold INTEGER,InputDataLabel1 VARCHAR(75) null,InputDataLabel2 VARCHAR(75) null,InputDataLabel3 VARCHAR(75) null,InputDataLabel4 VARCHAR(75) null,InputDataLabel5 VARCHAR(75) null,InputDataLabel6 VARCHAR(75) null,InputDataLabel7 VARCHAR(75) null,InputDataLabel8 VARCHAR(75) null,InputDataLabel9 VARCHAR(75) null,InputDataLabel10 VARCHAR(75) null,InputDataLabel11 VARCHAR(75) null,InputDataLabel12 VARCHAR(75) null,InputDataLabel13 VARCHAR(75) null,InputDataLabel14 VARCHAR(75) null,InputDataLabel15 VARCHAR(75) null,InputDataLabel16 VARCHAR(75) null,InputDataLabel17 VARCHAR(75) null,InputDataLabel18 VARCHAR(75) null,InputDataLabel19 VARCHAR(75) null,InputDataLabel20 VARCHAR(75) null,InputDataLabel21 VARCHAR(75) null,InputDataLabel22 VARCHAR(75) null,InputDataLabel23 VARCHAR(75) null,InputDataLabel24 VARCHAR(75) null,InputDataLabel25 VARCHAR(75) null,InputDataLabel26 VARCHAR(75) null,InputDataLabel27 VARCHAR(75) null,InputDataLabel28 VARCHAR(75) null,InputDataLabel29 VARCHAR(75) null,InputDataLabel30 VARCHAR(75) null,cost DOUBLE,isSaleable BOOLEAN,SaleableTag VARCHAR(75) null,totalCapacity INTEGER,isAutoAccept BOOLEAN)";
+    public static final String TABLE_SQL_CREATE = "create table inventorytype (companyId LONG,InventoryTypeIndex LONG not null primary key,InventoryTypeName VARCHAR(75) null,Description VARCHAR(75) null,InventoryType INTEGER,InventorySubType INTEGER,QuarantinePeriod INTEGER,DepletionalertThreshold INTEGER,InputDataLabel1 VARCHAR(75) null,InputDataLabel2 VARCHAR(75) null,InputDataLabel3 VARCHAR(75) null,InputDataLabel4 VARCHAR(75) null,InputDataLabel5 VARCHAR(75) null,InputDataLabel6 VARCHAR(75) null,InputDataLabel7 VARCHAR(75) null,InputDataLabel8 VARCHAR(75) null,InputDataLabel9 VARCHAR(75) null,InputDataLabel10 VARCHAR(75) null,InputDataLabel11 VARCHAR(75) null,InputDataLabel12 VARCHAR(75) null,InputDataLabel13 VARCHAR(75) null,InputDataLabel14 VARCHAR(75) null,InputDataLabel15 VARCHAR(75) null,InputDataLabel16 VARCHAR(75) null,InputDataLabel17 VARCHAR(75) null,InputDataLabel18 VARCHAR(75) null,InputDataLabel19 VARCHAR(75) null,InputDataLabel20 VARCHAR(75) null,InputDataLabel21 VARCHAR(75) null,InputDataLabel22 VARCHAR(75) null,InputDataLabel23 VARCHAR(75) null,InputDataLabel24 VARCHAR(75) null,InputDataLabel25 VARCHAR(75) null,InputDataLabel26 VARCHAR(75) null,InputDataLabel27 VARCHAR(75) null,InputDataLabel28 VARCHAR(75) null,InputDataLabel29 VARCHAR(75) null,InputDataLabel30 VARCHAR(75) null,cost DOUBLE,isSaleable BOOLEAN,SaleableTag VARCHAR(75) null,totalCapacity INTEGER,isAutoAccept BOOLEAN)";
     public static final String TABLE_SQL_DROP = "drop table inventorytype";
     public static final String ORDER_BY_JPQL = " ORDER BY inventoryType.inventoryTypeName ASC, inventoryType.saleableTag ASC";
     public static final String ORDER_BY_SQL = " ORDER BY inventorytype.InventoryTypeName ASC, inventorytype.SaleableTag ASC";
@@ -147,27 +148,32 @@ public class InventoryTypeModelImpl extends BaseModelImpl<InventoryType> impleme
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long INVENTORYTYPENAME_COLUMN_BITMASK = 2L;
+    public static final long COMPANYID_COLUMN_BITMASK = 2L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long ISAUTOACCEPT_COLUMN_BITMASK = 4L;
+    public static final long INVENTORYTYPENAME_COLUMN_BITMASK = 4L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long ISSALEABLE_COLUMN_BITMASK = 8L;
+    public static final long ISAUTOACCEPT_COLUMN_BITMASK = 8L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long SALEABLETAG_COLUMN_BITMASK = 16L;
+    public static final long ISSALEABLE_COLUMN_BITMASK = 16L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long SUBCATEGORY_COLUMN_BITMASK = 32L;
+    public static final long SALEABLETAG_COLUMN_BITMASK = 32L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long SUBCATEGORY_COLUMN_BITMASK = 64L;
 
 
     /**
@@ -203,6 +209,7 @@ public class InventoryTypeModelImpl extends BaseModelImpl<InventoryType> impleme
             return null;
         }
         InventoryType model = new InventoryTypeImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setInventoryTypeIndex(soapModel.getInventoryTypeIndex());
         model.setInventoryTypeName(soapModel.getInventoryTypeName());
         model.setDescription(soapModel.getDescription());
@@ -391,6 +398,8 @@ public class InventoryTypeModelImpl extends BaseModelImpl<InventoryType> impleme
     {
         Map<String, Function<InventoryType, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<InventoryType, Object>>();
         Map<String, BiConsumer<InventoryType, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<InventoryType, ?>>();
+        attributeGetterFunctions.put("companyId", InventoryType::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<InventoryType, Long>) InventoryType::setCompanyId);
         attributeGetterFunctions.put("inventoryTypeIndex", InventoryType::getInventoryTypeIndex);
         attributeSetterBiConsumers.put("inventoryTypeIndex", (BiConsumer<InventoryType, Long>) InventoryType::setInventoryTypeIndex);
         attributeGetterFunctions.put("inventoryTypeName", InventoryType::getInventoryTypeName);
@@ -477,6 +486,36 @@ public class InventoryTypeModelImpl extends BaseModelImpl<InventoryType> impleme
         attributeSetterBiConsumers.put("isAutoAccept", (BiConsumer<InventoryType, Boolean>) InventoryType::setIsAutoAccept);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -1615,7 +1654,7 @@ public class InventoryTypeModelImpl extends BaseModelImpl<InventoryType> impleme
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, InventoryType.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), InventoryType.class.getName(), getPrimaryKey());
     }
 
 
@@ -1643,6 +1682,7 @@ public class InventoryTypeModelImpl extends BaseModelImpl<InventoryType> impleme
     public Object clone()
     {
         InventoryTypeImpl inventoryTypeImpl = new InventoryTypeImpl();
+        inventoryTypeImpl.setCompanyId(getCompanyId());
         inventoryTypeImpl.setInventoryTypeIndex(getInventoryTypeIndex());
         inventoryTypeImpl.setInventoryTypeName(getInventoryTypeName());
         inventoryTypeImpl.setDescription(getDescription());
@@ -1773,6 +1813,7 @@ public class InventoryTypeModelImpl extends BaseModelImpl<InventoryType> impleme
     public CacheModel<InventoryType> toCacheModel()
     {
         InventoryTypeCacheModel inventoryTypeCacheModel = new InventoryTypeCacheModel();
+        inventoryTypeCacheModel.companyId = getCompanyId();
         inventoryTypeCacheModel.inventoryTypeIndex = getInventoryTypeIndex();
         inventoryTypeCacheModel.inventoryTypeName = getInventoryTypeName();
         String inventoryTypeName = inventoryTypeCacheModel.inventoryTypeName;
@@ -2052,6 +2093,7 @@ public class InventoryTypeModelImpl extends BaseModelImpl<InventoryType> impleme
         private static final Function<InvocationHandler, InventoryType> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _inventoryTypeIndex;
     private String _inventoryTypeName;
     private String _description;
@@ -2125,6 +2167,7 @@ public class InventoryTypeModelImpl extends BaseModelImpl<InventoryType> impleme
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("InventoryTypeIndex", _inventoryTypeIndex);
         _columnOriginalValues.put("InventoryTypeName", _inventoryTypeName);
         _columnOriginalValues.put("Description", _description);
@@ -2225,48 +2268,49 @@ public class InventoryTypeModelImpl extends BaseModelImpl<InventoryType> impleme
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("InventoryTypeIndex", 1L);
-        columnBitmasks.put("InventoryTypeName", 2L);
-        columnBitmasks.put("Description", 4L);
-        columnBitmasks.put("InventoryType", 8L);
-        columnBitmasks.put("InventorySubType", 16L);
-        columnBitmasks.put("QuarantinePeriod", 32L);
-        columnBitmasks.put("DepletionalertThreshold", 64L);
-        columnBitmasks.put("InputDataLabel1", 128L);
-        columnBitmasks.put("InputDataLabel2", 256L);
-        columnBitmasks.put("InputDataLabel3", 512L);
-        columnBitmasks.put("InputDataLabel4", 1024L);
-        columnBitmasks.put("InputDataLabel5", 2048L);
-        columnBitmasks.put("InputDataLabel6", 4096L);
-        columnBitmasks.put("InputDataLabel7", 8192L);
-        columnBitmasks.put("InputDataLabel8", 16384L);
-        columnBitmasks.put("InputDataLabel9", 32768L);
-        columnBitmasks.put("InputDataLabel10", 65536L);
-        columnBitmasks.put("InputDataLabel11", 131072L);
-        columnBitmasks.put("InputDataLabel12", 262144L);
-        columnBitmasks.put("InputDataLabel13", 524288L);
-        columnBitmasks.put("InputDataLabel14", 1048576L);
-        columnBitmasks.put("InputDataLabel15", 2097152L);
-        columnBitmasks.put("InputDataLabel16", 4194304L);
-        columnBitmasks.put("InputDataLabel17", 8388608L);
-        columnBitmasks.put("InputDataLabel18", 16777216L);
-        columnBitmasks.put("InputDataLabel19", 33554432L);
-        columnBitmasks.put("InputDataLabel20", 67108864L);
-        columnBitmasks.put("InputDataLabel21", 134217728L);
-        columnBitmasks.put("InputDataLabel22", 268435456L);
-        columnBitmasks.put("InputDataLabel23", 536870912L);
-        columnBitmasks.put("InputDataLabel24", 1073741824L);
-        columnBitmasks.put("InputDataLabel25", 2147483648L);
-        columnBitmasks.put("InputDataLabel26", 4294967296L);
-        columnBitmasks.put("InputDataLabel27", 8589934592L);
-        columnBitmasks.put("InputDataLabel28", 17179869184L);
-        columnBitmasks.put("InputDataLabel29", 34359738368L);
-        columnBitmasks.put("InputDataLabel30", 68719476736L);
-        columnBitmasks.put("cost", 137438953472L);
-        columnBitmasks.put("isSaleable", 274877906944L);
-        columnBitmasks.put("SaleableTag", 549755813888L);
-        columnBitmasks.put("totalCapacity", 1099511627776L);
-        columnBitmasks.put("isAutoAccept", 2199023255552L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("InventoryTypeIndex", 2L);
+        columnBitmasks.put("InventoryTypeName", 4L);
+        columnBitmasks.put("Description", 8L);
+        columnBitmasks.put("InventoryType", 16L);
+        columnBitmasks.put("InventorySubType", 32L);
+        columnBitmasks.put("QuarantinePeriod", 64L);
+        columnBitmasks.put("DepletionalertThreshold", 128L);
+        columnBitmasks.put("InputDataLabel1", 256L);
+        columnBitmasks.put("InputDataLabel2", 512L);
+        columnBitmasks.put("InputDataLabel3", 1024L);
+        columnBitmasks.put("InputDataLabel4", 2048L);
+        columnBitmasks.put("InputDataLabel5", 4096L);
+        columnBitmasks.put("InputDataLabel6", 8192L);
+        columnBitmasks.put("InputDataLabel7", 16384L);
+        columnBitmasks.put("InputDataLabel8", 32768L);
+        columnBitmasks.put("InputDataLabel9", 65536L);
+        columnBitmasks.put("InputDataLabel10", 131072L);
+        columnBitmasks.put("InputDataLabel11", 262144L);
+        columnBitmasks.put("InputDataLabel12", 524288L);
+        columnBitmasks.put("InputDataLabel13", 1048576L);
+        columnBitmasks.put("InputDataLabel14", 2097152L);
+        columnBitmasks.put("InputDataLabel15", 4194304L);
+        columnBitmasks.put("InputDataLabel16", 8388608L);
+        columnBitmasks.put("InputDataLabel17", 16777216L);
+        columnBitmasks.put("InputDataLabel18", 33554432L);
+        columnBitmasks.put("InputDataLabel19", 67108864L);
+        columnBitmasks.put("InputDataLabel20", 134217728L);
+        columnBitmasks.put("InputDataLabel21", 268435456L);
+        columnBitmasks.put("InputDataLabel22", 536870912L);
+        columnBitmasks.put("InputDataLabel23", 1073741824L);
+        columnBitmasks.put("InputDataLabel24", 2147483648L);
+        columnBitmasks.put("InputDataLabel25", 4294967296L);
+        columnBitmasks.put("InputDataLabel26", 8589934592L);
+        columnBitmasks.put("InputDataLabel27", 17179869184L);
+        columnBitmasks.put("InputDataLabel28", 34359738368L);
+        columnBitmasks.put("InputDataLabel29", 68719476736L);
+        columnBitmasks.put("InputDataLabel30", 137438953472L);
+        columnBitmasks.put("cost", 274877906944L);
+        columnBitmasks.put("isSaleable", 549755813888L);
+        columnBitmasks.put("SaleableTag", 1099511627776L);
+        columnBitmasks.put("totalCapacity", 2199023255552L);
+        columnBitmasks.put("isAutoAccept", 4398046511104L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

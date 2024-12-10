@@ -43,6 +43,7 @@ public class InventoryDepletionThresholdWrapper extends BaseModelWrapper<Invento
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("thresholdIndex", getThresholdIndex());
         attributes.put("inventoryTypeIndex", getInventoryTypeIndex());
         attributes.put("affiliateIndex", getAffiliateIndex());
@@ -54,6 +55,11 @@ public class InventoryDepletionThresholdWrapper extends BaseModelWrapper<Invento
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long thresholdIndex = (Long) attributes.get("thresholdIndex");
         if (thresholdIndex != null)
         {
@@ -86,6 +92,18 @@ public class InventoryDepletionThresholdWrapper extends BaseModelWrapper<Invento
     public long getAffiliateIndex()
     {
         return model.getAffiliateIndex();
+    }
+
+
+    /**
+     * Returns the company ID of this inventory depletion threshold.
+     *
+     * @return the company ID of this inventory depletion threshold
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -153,6 +171,18 @@ public class InventoryDepletionThresholdWrapper extends BaseModelWrapper<Invento
     public void setAffiliateIndex(long affiliateIndex)
     {
         model.setAffiliateIndex(affiliateIndex);
+    }
+
+
+    /**
+     * Sets the company ID of this inventory depletion threshold.
+     *
+     * @param companyId the company ID of this inventory depletion threshold
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

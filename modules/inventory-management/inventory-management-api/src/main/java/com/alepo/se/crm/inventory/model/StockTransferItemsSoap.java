@@ -32,6 +32,7 @@ public class StockTransferItemsSoap implements Serializable
     public static StockTransferItemsSoap toSoapModel(StockTransferItems model)
     {
         StockTransferItemsSoap soapModel = new StockTransferItemsSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setTransferItemIndex(model.getTransferItemIndex());
         soapModel.setItemIndex(model.getItemIndex());
         soapModel.setNoteIndex(model.getNoteIndex());
@@ -97,6 +98,18 @@ public class StockTransferItemsSoap implements Serializable
     }
 
 
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
+    }
+
+
     public long getTransferItemIndex()
     {
         return _transferItemIndex;
@@ -132,6 +145,7 @@ public class StockTransferItemsSoap implements Serializable
         _noteIndex = noteIndex;
     }
 
+    private long _companyId;
     private long _transferItemIndex;
     private long _itemIndex;
     private long _noteIndex;

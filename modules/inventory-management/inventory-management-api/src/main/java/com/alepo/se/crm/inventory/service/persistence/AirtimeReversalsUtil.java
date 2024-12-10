@@ -138,19 +138,22 @@ public class AirtimeReversalsUtil
 
 
     /**
-     * Returns all the airtime reversalses where affiliateIndex = &#63;.
+     * Returns all the airtime reversalses where affiliateIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @return the matching airtime reversalses
      */
-    public static List<AirtimeReversals> findByaffiliateIndex(long affiliateIndex)
+    public static List<AirtimeReversals> findByaffiliateIndex(long affiliateIndex, long companyId)
     {
-        return getPersistence().findByaffiliateIndex(affiliateIndex);
+        return getPersistence().findByaffiliateIndex(affiliateIndex, companyId);
     }
 
 
     /**
-     * Returns a range of all the airtime reversalses where affiliateIndex = &#63;.
+     * Returns a range of all the airtime reversalses where affiliateIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -164,19 +167,20 @@ public class AirtimeReversalsUtil
      * </p>
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param start the lower bound of the range of airtime reversalses
      * @param end the upper bound of the range of airtime reversalses (not inclusive)
      * @return the range of matching airtime reversalses
      */
-    public static List<AirtimeReversals> findByaffiliateIndex(long affiliateIndex, int start, int end)
+    public static List<AirtimeReversals> findByaffiliateIndex(long affiliateIndex, long companyId, int start, int end)
     {
-        return getPersistence().findByaffiliateIndex(affiliateIndex, start, end);
+        return getPersistence().findByaffiliateIndex(affiliateIndex, companyId, start, end);
     }
 
 
     /**
      * Returns an ordered range of all the airtime reversalses where affiliateIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -190,22 +194,23 @@ public class AirtimeReversalsUtil
      * </p>
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param start the lower bound of the range of airtime reversalses
      * @param end the upper bound of the range of airtime reversalses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching airtime reversalses
      */
-    public static List<AirtimeReversals> findByaffiliateIndex(long affiliateIndex, int start, int end,
+    public static List<AirtimeReversals> findByaffiliateIndex(long affiliateIndex, long companyId, int start, int end,
             OrderByComparator<AirtimeReversals> orderByComparator)
     {
-        return getPersistence().findByaffiliateIndex(affiliateIndex, start, end, orderByComparator);
+        return getPersistence().findByaffiliateIndex(affiliateIndex, companyId, start, end, orderByComparator);
     }
 
 
     /**
      * Returns an ordered range of all the airtime reversalses where affiliateIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -219,6 +224,7 @@ public class AirtimeReversalsUtil
      * </p>
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param start the lower bound of the range of airtime reversalses
      * @param end the upper bound of the range of airtime reversalses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -226,189 +232,410 @@ public class AirtimeReversalsUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching airtime reversalses
      */
-    public static List<AirtimeReversals> findByaffiliateIndex(long affiliateIndex, int start, int end,
+    public static List<AirtimeReversals> findByaffiliateIndex(long affiliateIndex, long companyId, int start, int end,
             OrderByComparator<AirtimeReversals> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findByaffiliateIndex(affiliateIndex, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findByaffiliateIndex(affiliateIndex, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
-     * Returns the first airtime reversals in the ordered set where affiliateIndex =
-     * &#63;.
+     * Returns the first airtime reversals in the ordered set where affiliateIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching airtime reversals
      * @throws NoSuchAirtimeReversalsException if a matching airtime reversals could not
      *             be found
      */
-    public static AirtimeReversals findByaffiliateIndex_First(long affiliateIndex, OrderByComparator<AirtimeReversals> orderByComparator)
-            throws com.alepo.se.crm.inventory.exception.NoSuchAirtimeReversalsException
+    public static AirtimeReversals findByaffiliateIndex_First(long affiliateIndex, long companyId,
+            OrderByComparator<AirtimeReversals> orderByComparator) throws com.alepo.se.crm.inventory.exception.NoSuchAirtimeReversalsException
     {
-        return getPersistence().findByaffiliateIndex_First(affiliateIndex, orderByComparator);
+        return getPersistence().findByaffiliateIndex_First(affiliateIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the first airtime reversals in the ordered set where affiliateIndex =
-     * &#63;.
+     * Returns the first airtime reversals in the ordered set where affiliateIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching airtime reversals, or <code>null</code> if a matching
      *         airtime reversals could not be found
      */
-    public static AirtimeReversals fetchByaffiliateIndex_First(long affiliateIndex, OrderByComparator<AirtimeReversals> orderByComparator)
+    public static AirtimeReversals fetchByaffiliateIndex_First(long affiliateIndex, long companyId,
+            OrderByComparator<AirtimeReversals> orderByComparator)
     {
-        return getPersistence().fetchByaffiliateIndex_First(affiliateIndex, orderByComparator);
+        return getPersistence().fetchByaffiliateIndex_First(affiliateIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last airtime reversals in the ordered set where affiliateIndex = &#63;.
+     * Returns the last airtime reversals in the ordered set where affiliateIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching airtime reversals
      * @throws NoSuchAirtimeReversalsException if a matching airtime reversals could not
      *             be found
      */
-    public static AirtimeReversals findByaffiliateIndex_Last(long affiliateIndex, OrderByComparator<AirtimeReversals> orderByComparator)
-            throws com.alepo.se.crm.inventory.exception.NoSuchAirtimeReversalsException
+    public static AirtimeReversals findByaffiliateIndex_Last(long affiliateIndex, long companyId,
+            OrderByComparator<AirtimeReversals> orderByComparator) throws com.alepo.se.crm.inventory.exception.NoSuchAirtimeReversalsException
     {
-        return getPersistence().findByaffiliateIndex_Last(affiliateIndex, orderByComparator);
+        return getPersistence().findByaffiliateIndex_Last(affiliateIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last airtime reversals in the ordered set where affiliateIndex = &#63;.
+     * Returns the last airtime reversals in the ordered set where affiliateIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching airtime reversals, or <code>null</code> if a matching
      *         airtime reversals could not be found
      */
-    public static AirtimeReversals fetchByaffiliateIndex_Last(long affiliateIndex, OrderByComparator<AirtimeReversals> orderByComparator)
+    public static AirtimeReversals fetchByaffiliateIndex_Last(long affiliateIndex, long companyId,
+            OrderByComparator<AirtimeReversals> orderByComparator)
     {
-        return getPersistence().fetchByaffiliateIndex_Last(affiliateIndex, orderByComparator);
+        return getPersistence().fetchByaffiliateIndex_Last(affiliateIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the airtime reversalses before and after the current airtime reversals in
-     * the ordered set where affiliateIndex = &#63;.
+     * the ordered set where affiliateIndex = &#63; and companyId = &#63;.
      *
      * @param airtimeReversalIndex the primary key of the current airtime reversals
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next airtime reversals
      * @throws NoSuchAirtimeReversalsException if a airtime reversals with the primary key
      *             could not be found
      */
-    public static AirtimeReversals[] findByaffiliateIndex_PrevAndNext(long airtimeReversalIndex, long affiliateIndex,
+    public static AirtimeReversals[] findByaffiliateIndex_PrevAndNext(long airtimeReversalIndex, long affiliateIndex, long companyId,
             OrderByComparator<AirtimeReversals> orderByComparator) throws com.alepo.se.crm.inventory.exception.NoSuchAirtimeReversalsException
     {
-        return getPersistence().findByaffiliateIndex_PrevAndNext(airtimeReversalIndex, affiliateIndex, orderByComparator);
+        return getPersistence().findByaffiliateIndex_PrevAndNext(airtimeReversalIndex, affiliateIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Removes all the airtime reversalses where affiliateIndex = &#63; from the database.
+     * Removes all the airtime reversalses where affiliateIndex = &#63; and companyId =
+     * &#63; from the database.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      */
-    public static void removeByaffiliateIndex(long affiliateIndex)
+    public static void removeByaffiliateIndex(long affiliateIndex, long companyId)
     {
-        getPersistence().removeByaffiliateIndex(affiliateIndex);
+        getPersistence().removeByaffiliateIndex(affiliateIndex, companyId);
     }
 
 
     /**
-     * Returns the number of airtime reversalses where affiliateIndex = &#63;.
+     * Returns the number of airtime reversalses where affiliateIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @return the number of matching airtime reversalses
      */
-    public static int countByaffiliateIndex(long affiliateIndex)
+    public static int countByaffiliateIndex(long affiliateIndex, long companyId)
     {
-        return getPersistence().countByaffiliateIndex(affiliateIndex);
+        return getPersistence().countByaffiliateIndex(affiliateIndex, companyId);
     }
 
 
     /**
-     * Returns the airtime reversals where dispatchOrderDetailIndex = &#63; or throws a
-     * <code>NoSuchAirtimeReversalsException</code> if it could not be found.
+     * Returns the airtime reversals where dispatchOrderDetailIndex = &#63; and companyId
+     * = &#63; or throws a <code>NoSuchAirtimeReversalsException</code> if it could not be
+     * found.
      *
      * @param dispatchOrderDetailIndex the dispatch order detail index
+     * @param companyId the company ID
      * @return the matching airtime reversals
      * @throws NoSuchAirtimeReversalsException if a matching airtime reversals could not
      *             be found
      */
-    public static AirtimeReversals findBydispatchOrderDetailIndex(long dispatchOrderDetailIndex)
+    public static AirtimeReversals findBydispatchOrderDetailIndex(long dispatchOrderDetailIndex, long companyId)
             throws com.alepo.se.crm.inventory.exception.NoSuchAirtimeReversalsException
     {
-        return getPersistence().findBydispatchOrderDetailIndex(dispatchOrderDetailIndex);
+        return getPersistence().findBydispatchOrderDetailIndex(dispatchOrderDetailIndex, companyId);
     }
 
 
     /**
-     * Returns the airtime reversals where dispatchOrderDetailIndex = &#63; or returns
-     * <code>null</code> if it could not be found. Uses the finder cache.
+     * Returns the airtime reversals where dispatchOrderDetailIndex = &#63; and companyId
+     * = &#63; or returns <code>null</code> if it could not be found. Uses the finder
+     * cache.
      *
      * @param dispatchOrderDetailIndex the dispatch order detail index
+     * @param companyId the company ID
      * @return the matching airtime reversals, or <code>null</code> if a matching airtime
      *         reversals could not be found
      */
-    public static AirtimeReversals fetchBydispatchOrderDetailIndex(long dispatchOrderDetailIndex)
+    public static AirtimeReversals fetchBydispatchOrderDetailIndex(long dispatchOrderDetailIndex, long companyId)
     {
-        return getPersistence().fetchBydispatchOrderDetailIndex(dispatchOrderDetailIndex);
+        return getPersistence().fetchBydispatchOrderDetailIndex(dispatchOrderDetailIndex, companyId);
     }
 
 
     /**
-     * Returns the airtime reversals where dispatchOrderDetailIndex = &#63; or returns
-     * <code>null</code> if it could not be found, optionally using the finder cache.
+     * Returns the airtime reversals where dispatchOrderDetailIndex = &#63; and companyId
+     * = &#63; or returns <code>null</code> if it could not be found, optionally using the
+     * finder cache.
      *
      * @param dispatchOrderDetailIndex the dispatch order detail index
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching airtime reversals, or <code>null</code> if a matching airtime
      *         reversals could not be found
      */
-    public static AirtimeReversals fetchBydispatchOrderDetailIndex(long dispatchOrderDetailIndex, boolean useFinderCache)
+    public static AirtimeReversals fetchBydispatchOrderDetailIndex(long dispatchOrderDetailIndex, long companyId, boolean useFinderCache)
     {
-        return getPersistence().fetchBydispatchOrderDetailIndex(dispatchOrderDetailIndex, useFinderCache);
+        return getPersistence().fetchBydispatchOrderDetailIndex(dispatchOrderDetailIndex, companyId, useFinderCache);
     }
 
 
     /**
-     * Removes the airtime reversals where dispatchOrderDetailIndex = &#63; from the
-     * database.
+     * Removes the airtime reversals where dispatchOrderDetailIndex = &#63; and companyId
+     * = &#63; from the database.
      *
      * @param dispatchOrderDetailIndex the dispatch order detail index
+     * @param companyId the company ID
      * @return the airtime reversals that was removed
      */
-    public static AirtimeReversals removeBydispatchOrderDetailIndex(long dispatchOrderDetailIndex)
+    public static AirtimeReversals removeBydispatchOrderDetailIndex(long dispatchOrderDetailIndex, long companyId)
             throws com.alepo.se.crm.inventory.exception.NoSuchAirtimeReversalsException
     {
-        return getPersistence().removeBydispatchOrderDetailIndex(dispatchOrderDetailIndex);
+        return getPersistence().removeBydispatchOrderDetailIndex(dispatchOrderDetailIndex, companyId);
     }
 
 
     /**
-     * Returns the number of airtime reversalses where dispatchOrderDetailIndex = &#63;.
+     * Returns the number of airtime reversalses where dispatchOrderDetailIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param dispatchOrderDetailIndex the dispatch order detail index
+     * @param companyId the company ID
      * @return the number of matching airtime reversalses
      */
-    public static int countBydispatchOrderDetailIndex(long dispatchOrderDetailIndex)
+    public static int countBydispatchOrderDetailIndex(long dispatchOrderDetailIndex, long companyId)
     {
-        return getPersistence().countBydispatchOrderDetailIndex(dispatchOrderDetailIndex);
+        return getPersistence().countBydispatchOrderDetailIndex(dispatchOrderDetailIndex, companyId);
+    }
+
+
+    /**
+     * Returns all the airtime reversalses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching airtime reversalses
+     */
+    public static List<AirtimeReversals> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the airtime reversalses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>AirtimeReversalsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of airtime reversalses
+     * @param end the upper bound of the range of airtime reversalses (not inclusive)
+     * @return the range of matching airtime reversalses
+     */
+    public static List<AirtimeReversals> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the airtime reversalses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>AirtimeReversalsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of airtime reversalses
+     * @param end the upper bound of the range of airtime reversalses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching airtime reversalses
+     */
+    public static List<AirtimeReversals> findByCompanyId(long companyId, int start, int end, OrderByComparator<AirtimeReversals> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the airtime reversalses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>AirtimeReversalsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of airtime reversalses
+     * @param end the upper bound of the range of airtime reversalses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching airtime reversalses
+     */
+    public static List<AirtimeReversals> findByCompanyId(long companyId, int start, int end, OrderByComparator<AirtimeReversals> orderByComparator,
+            boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first airtime reversals in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching airtime reversals
+     * @throws NoSuchAirtimeReversalsException if a matching airtime reversals could not
+     *             be found
+     */
+    public static AirtimeReversals findByCompanyId_First(long companyId, OrderByComparator<AirtimeReversals> orderByComparator)
+            throws com.alepo.se.crm.inventory.exception.NoSuchAirtimeReversalsException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first airtime reversals in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching airtime reversals, or <code>null</code> if a matching
+     *         airtime reversals could not be found
+     */
+    public static AirtimeReversals fetchByCompanyId_First(long companyId, OrderByComparator<AirtimeReversals> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last airtime reversals in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching airtime reversals
+     * @throws NoSuchAirtimeReversalsException if a matching airtime reversals could not
+     *             be found
+     */
+    public static AirtimeReversals findByCompanyId_Last(long companyId, OrderByComparator<AirtimeReversals> orderByComparator)
+            throws com.alepo.se.crm.inventory.exception.NoSuchAirtimeReversalsException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last airtime reversals in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching airtime reversals, or <code>null</code> if a matching
+     *         airtime reversals could not be found
+     */
+    public static AirtimeReversals fetchByCompanyId_Last(long companyId, OrderByComparator<AirtimeReversals> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the airtime reversalses before and after the current airtime reversals in
+     * the ordered set where companyId = &#63;.
+     *
+     * @param airtimeReversalIndex the primary key of the current airtime reversals
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next airtime reversals
+     * @throws NoSuchAirtimeReversalsException if a airtime reversals with the primary key
+     *             could not be found
+     */
+    public static AirtimeReversals[] findByCompanyId_PrevAndNext(long airtimeReversalIndex, long companyId,
+            OrderByComparator<AirtimeReversals> orderByComparator) throws com.alepo.se.crm.inventory.exception.NoSuchAirtimeReversalsException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(airtimeReversalIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the airtime reversalses where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of airtime reversalses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching airtime reversalses
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
     }
 
 

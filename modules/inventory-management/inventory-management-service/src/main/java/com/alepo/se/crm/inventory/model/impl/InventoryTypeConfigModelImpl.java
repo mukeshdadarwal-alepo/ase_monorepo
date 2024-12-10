@@ -72,12 +72,13 @@ public class InventoryTypeConfigModelImpl extends BaseModelImpl<InventoryTypeCon
      * interface instead.
      */
     public static final String TABLE_NAME = "InventoryTypeConfig";
-    public static final Object[][] TABLE_COLUMNS = {{"configIndex", Types.BIGINT}, {"inventorySalesConfigName", Types.VARCHAR},
-            {"description", Types.VARCHAR}, {"InventoryTypeIndex", Types.BIGINT}, {"discountPolicyIndex", Types.BIGINT},
-            {"globalTaxPolicyIndex", Types.BIGINT}, {"stateTaxPolicyIndex", Types.VARCHAR}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"configIndex", Types.BIGINT},
+            {"inventorySalesConfigName", Types.VARCHAR}, {"description", Types.VARCHAR}, {"InventoryTypeIndex", Types.BIGINT},
+            {"discountPolicyIndex", Types.BIGINT}, {"globalTaxPolicyIndex", Types.BIGINT}, {"stateTaxPolicyIndex", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("configIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("inventorySalesConfigName", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("description", Types.VARCHAR);
@@ -86,7 +87,7 @@ public class InventoryTypeConfigModelImpl extends BaseModelImpl<InventoryTypeCon
         TABLE_COLUMNS_MAP.put("globalTaxPolicyIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("stateTaxPolicyIndex", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table InventoryTypeConfig (configIndex LONG not null primary key,inventorySalesConfigName VARCHAR(75) null,description VARCHAR(75) null,InventoryTypeIndex LONG,discountPolicyIndex LONG,globalTaxPolicyIndex LONG,stateTaxPolicyIndex VARCHAR(75) null)";
+    public static final String TABLE_SQL_CREATE = "create table InventoryTypeConfig (companyId LONG,configIndex LONG not null primary key,inventorySalesConfigName VARCHAR(75) null,description VARCHAR(75) null,InventoryTypeIndex LONG,discountPolicyIndex LONG,globalTaxPolicyIndex LONG,stateTaxPolicyIndex VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table InventoryTypeConfig";
     public static final String ORDER_BY_JPQL = " ORDER BY inventoryTypeConfig.configIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY InventoryTypeConfig.configIndex ASC";
@@ -97,12 +98,17 @@ public class InventoryTypeConfigModelImpl extends BaseModelImpl<InventoryTypeCon
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long INVENTORYTYPEINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long CONFIGINDEX_COLUMN_BITMASK = 2L;
+    public static final long INVENTORYTYPEINDEX_COLUMN_BITMASK = 2L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long CONFIGINDEX_COLUMN_BITMASK = 4L;
 
 
     /**
@@ -138,6 +144,7 @@ public class InventoryTypeConfigModelImpl extends BaseModelImpl<InventoryTypeCon
             return null;
         }
         InventoryTypeConfig model = new InventoryTypeConfigImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setConfigIndex(soapModel.getConfigIndex());
         model.setInventorySalesConfigName(soapModel.getInventorySalesConfigName());
         model.setDescription(soapModel.getDescription());
@@ -291,6 +298,8 @@ public class InventoryTypeConfigModelImpl extends BaseModelImpl<InventoryTypeCon
     {
         Map<String, Function<InventoryTypeConfig, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<InventoryTypeConfig, Object>>();
         Map<String, BiConsumer<InventoryTypeConfig, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<InventoryTypeConfig, ?>>();
+        attributeGetterFunctions.put("companyId", InventoryTypeConfig::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<InventoryTypeConfig, Long>) InventoryTypeConfig::setCompanyId);
         attributeGetterFunctions.put("configIndex", InventoryTypeConfig::getConfigIndex);
         attributeSetterBiConsumers.put("configIndex", (BiConsumer<InventoryTypeConfig, Long>) InventoryTypeConfig::setConfigIndex);
         attributeGetterFunctions.put("inventorySalesConfigName", InventoryTypeConfig::getInventorySalesConfigName);
@@ -308,6 +317,36 @@ public class InventoryTypeConfigModelImpl extends BaseModelImpl<InventoryTypeCon
         attributeSetterBiConsumers.put("stateTaxPolicyIndex", (BiConsumer<InventoryTypeConfig, String>) InventoryTypeConfig::setStateTaxPolicyIndex);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -500,7 +539,7 @@ public class InventoryTypeConfigModelImpl extends BaseModelImpl<InventoryTypeCon
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, InventoryTypeConfig.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), InventoryTypeConfig.class.getName(), getPrimaryKey());
     }
 
 
@@ -528,6 +567,7 @@ public class InventoryTypeConfigModelImpl extends BaseModelImpl<InventoryTypeCon
     public Object clone()
     {
         InventoryTypeConfigImpl inventoryTypeConfigImpl = new InventoryTypeConfigImpl();
+        inventoryTypeConfigImpl.setCompanyId(getCompanyId());
         inventoryTypeConfigImpl.setConfigIndex(getConfigIndex());
         inventoryTypeConfigImpl.setInventorySalesConfigName(getInventorySalesConfigName());
         inventoryTypeConfigImpl.setDescription(getDescription());
@@ -624,6 +664,7 @@ public class InventoryTypeConfigModelImpl extends BaseModelImpl<InventoryTypeCon
     public CacheModel<InventoryTypeConfig> toCacheModel()
     {
         InventoryTypeConfigCacheModel inventoryTypeConfigCacheModel = new InventoryTypeConfigCacheModel();
+        inventoryTypeConfigCacheModel.companyId = getCompanyId();
         inventoryTypeConfigCacheModel.configIndex = getConfigIndex();
         inventoryTypeConfigCacheModel.inventorySalesConfigName = getInventorySalesConfigName();
         String inventorySalesConfigName = inventoryTypeConfigCacheModel.inventorySalesConfigName;
@@ -702,6 +743,7 @@ public class InventoryTypeConfigModelImpl extends BaseModelImpl<InventoryTypeCon
         private static final Function<InvocationHandler, InventoryTypeConfig> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _configIndex;
     private String _inventorySalesConfigName;
     private String _description;
@@ -740,6 +782,7 @@ public class InventoryTypeConfigModelImpl extends BaseModelImpl<InventoryTypeCon
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("configIndex", _configIndex);
         _columnOriginalValues.put("inventorySalesConfigName", _inventorySalesConfigName);
         _columnOriginalValues.put("description", _description);
@@ -768,13 +811,14 @@ public class InventoryTypeConfigModelImpl extends BaseModelImpl<InventoryTypeCon
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("configIndex", 1L);
-        columnBitmasks.put("inventorySalesConfigName", 2L);
-        columnBitmasks.put("description", 4L);
-        columnBitmasks.put("InventoryTypeIndex", 8L);
-        columnBitmasks.put("discountPolicyIndex", 16L);
-        columnBitmasks.put("globalTaxPolicyIndex", 32L);
-        columnBitmasks.put("stateTaxPolicyIndex", 64L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("configIndex", 2L);
+        columnBitmasks.put("inventorySalesConfigName", 4L);
+        columnBitmasks.put("description", 8L);
+        columnBitmasks.put("InventoryTypeIndex", 16L);
+        columnBitmasks.put("discountPolicyIndex", 32L);
+        columnBitmasks.put("globalTaxPolicyIndex", 64L);
+        columnBitmasks.put("stateTaxPolicyIndex", 128L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

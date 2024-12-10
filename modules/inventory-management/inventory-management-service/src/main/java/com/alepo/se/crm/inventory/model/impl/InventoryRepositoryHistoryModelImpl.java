@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -72,18 +73,19 @@ public class InventoryRepositoryHistoryModelImpl extends BaseModelImpl<Inventory
      * <code>InventoryRepositoryHistory</code> interface instead.
      */
     public static final String TABLE_NAME = "inventoryRepositoryHistory";
-    public static final Object[][] TABLE_COLUMNS = {{"inventoryRepositoryHistoryIndex", Types.BIGINT}, {"inventoryRepositoryIndex", Types.BIGINT},
-            {"QuarantinePeriod", Types.INTEGER}, {"ReleaseDate", Types.TIMESTAMP}, {"operation", Types.VARCHAR}, {"performedOn", Types.TIMESTAMP},
-            {"performedBy", Types.VARCHAR}, {"performedByType", Types.VARCHAR}, {"toLocation", Types.VARCHAR}, {"toLocationType", Types.VARCHAR},
-            {"fromLocation", Types.VARCHAR}, {"fromLocationType", Types.VARCHAR}, {"oldStatus", Types.INTEGER}, {"newStatus", Types.INTEGER},
-            {"CustomField1", Types.VARCHAR}, {"CustomField2", Types.VARCHAR}, {"CustomField3", Types.VARCHAR}, {"CustomField4", Types.VARCHAR},
-            {"CustomField5", Types.VARCHAR}, {"CustomNumField1", Types.DOUBLE}, {"CustomNumField2", Types.DOUBLE}, {"CustomNumField3", Types.DOUBLE},
-            {"CustomNumField4", Types.DOUBLE}, {"CustomNumField5", Types.DOUBLE}, {"customDateField1", Types.TIMESTAMP},
-            {"customDateField2", Types.TIMESTAMP}, {"customDateField3", Types.TIMESTAMP}, {"customDateField4", Types.TIMESTAMP},
-            {"customDateField5", Types.TIMESTAMP}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"inventoryRepositoryHistoryIndex", Types.BIGINT},
+            {"inventoryRepositoryIndex", Types.BIGINT}, {"QuarantinePeriod", Types.INTEGER}, {"ReleaseDate", Types.TIMESTAMP},
+            {"operation", Types.VARCHAR}, {"performedOn", Types.TIMESTAMP}, {"performedBy", Types.VARCHAR}, {"performedByType", Types.VARCHAR},
+            {"toLocation", Types.VARCHAR}, {"toLocationType", Types.VARCHAR}, {"fromLocation", Types.VARCHAR}, {"fromLocationType", Types.VARCHAR},
+            {"oldStatus", Types.INTEGER}, {"newStatus", Types.INTEGER}, {"CustomField1", Types.VARCHAR}, {"CustomField2", Types.VARCHAR},
+            {"CustomField3", Types.VARCHAR}, {"CustomField4", Types.VARCHAR}, {"CustomField5", Types.VARCHAR}, {"CustomNumField1", Types.DOUBLE},
+            {"CustomNumField2", Types.DOUBLE}, {"CustomNumField3", Types.DOUBLE}, {"CustomNumField4", Types.DOUBLE},
+            {"CustomNumField5", Types.DOUBLE}, {"customDateField1", Types.TIMESTAMP}, {"customDateField2", Types.TIMESTAMP},
+            {"customDateField3", Types.TIMESTAMP}, {"customDateField4", Types.TIMESTAMP}, {"customDateField5", Types.TIMESTAMP}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("inventoryRepositoryHistoryIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("inventoryRepositoryIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("QuarantinePeriod", Types.INTEGER);
@@ -114,7 +116,7 @@ public class InventoryRepositoryHistoryModelImpl extends BaseModelImpl<Inventory
         TABLE_COLUMNS_MAP.put("customDateField4", Types.TIMESTAMP);
         TABLE_COLUMNS_MAP.put("customDateField5", Types.TIMESTAMP);
     }
-    public static final String TABLE_SQL_CREATE = "create table inventoryRepositoryHistory (inventoryRepositoryHistoryIndex LONG not null primary key,inventoryRepositoryIndex LONG,QuarantinePeriod INTEGER,ReleaseDate DATE null,operation VARCHAR(75) null,performedOn DATE null,performedBy VARCHAR(75) null,performedByType VARCHAR(75) null,toLocation VARCHAR(75) null,toLocationType VARCHAR(75) null,fromLocation VARCHAR(75) null,fromLocationType VARCHAR(75) null,oldStatus INTEGER,newStatus INTEGER,CustomField1 VARCHAR(75) null,CustomField2 VARCHAR(75) null,CustomField3 VARCHAR(75) null,CustomField4 VARCHAR(75) null,CustomField5 VARCHAR(75) null,CustomNumField1 DOUBLE,CustomNumField2 DOUBLE,CustomNumField3 DOUBLE,CustomNumField4 DOUBLE,CustomNumField5 DOUBLE,customDateField1 DATE null,customDateField2 DATE null,customDateField3 DATE null,customDateField4 DATE null,customDateField5 DATE null)";
+    public static final String TABLE_SQL_CREATE = "create table inventoryRepositoryHistory (companyId LONG,inventoryRepositoryHistoryIndex LONG not null primary key,inventoryRepositoryIndex LONG,QuarantinePeriod INTEGER,ReleaseDate DATE null,operation VARCHAR(75) null,performedOn DATE null,performedBy VARCHAR(75) null,performedByType VARCHAR(75) null,toLocation VARCHAR(75) null,toLocationType VARCHAR(75) null,fromLocation VARCHAR(75) null,fromLocationType VARCHAR(75) null,oldStatus INTEGER,newStatus INTEGER,CustomField1 VARCHAR(75) null,CustomField2 VARCHAR(75) null,CustomField3 VARCHAR(75) null,CustomField4 VARCHAR(75) null,CustomField5 VARCHAR(75) null,CustomNumField1 DOUBLE,CustomNumField2 DOUBLE,CustomNumField3 DOUBLE,CustomNumField4 DOUBLE,CustomNumField5 DOUBLE,customDateField1 DATE null,customDateField2 DATE null,customDateField3 DATE null,customDateField4 DATE null,customDateField5 DATE null)";
     public static final String TABLE_SQL_DROP = "drop table inventoryRepositoryHistory";
     public static final String ORDER_BY_JPQL = " ORDER BY inventoryRepositoryHistory.inventoryRepositoryHistoryIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY inventoryRepositoryHistory.inventoryRepositoryHistoryIndex ASC";
@@ -125,7 +127,12 @@ public class InventoryRepositoryHistoryModelImpl extends BaseModelImpl<Inventory
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long INVENTORYREPOSITORYHISTORYINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long INVENTORYREPOSITORYHISTORYINDEX_COLUMN_BITMASK = 2L;
 
 
     /**
@@ -161,6 +168,7 @@ public class InventoryRepositoryHistoryModelImpl extends BaseModelImpl<Inventory
             return null;
         }
         InventoryRepositoryHistory model = new InventoryRepositoryHistoryImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setInventoryRepositoryHistoryIndex(soapModel.getInventoryRepositoryHistoryIndex());
         model.setInventoryRepositoryIndex(soapModel.getInventoryRepositoryIndex());
         model.setQuarantinePeriod(soapModel.getQuarantinePeriod());
@@ -338,6 +346,8 @@ public class InventoryRepositoryHistoryModelImpl extends BaseModelImpl<Inventory
     {
         Map<String, Function<InventoryRepositoryHistory, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<InventoryRepositoryHistory, Object>>();
         Map<String, BiConsumer<InventoryRepositoryHistory, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<InventoryRepositoryHistory, ?>>();
+        attributeGetterFunctions.put("companyId", InventoryRepositoryHistory::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<InventoryRepositoryHistory, Long>) InventoryRepositoryHistory::setCompanyId);
         attributeGetterFunctions.put("inventoryRepositoryHistoryIndex", InventoryRepositoryHistory::getInventoryRepositoryHistoryIndex);
         attributeSetterBiConsumers.put("inventoryRepositoryHistoryIndex",
                 (BiConsumer<InventoryRepositoryHistory, Long>) InventoryRepositoryHistory::setInventoryRepositoryHistoryIndex);
@@ -409,6 +419,36 @@ public class InventoryRepositoryHistoryModelImpl extends BaseModelImpl<Inventory
         attributeSetterBiConsumers.put("customDate5", (BiConsumer<InventoryRepositoryHistory, Date>) InventoryRepositoryHistory::setCustomDate5);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -1071,7 +1111,7 @@ public class InventoryRepositoryHistoryModelImpl extends BaseModelImpl<Inventory
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, InventoryRepositoryHistory.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), InventoryRepositoryHistory.class.getName(), getPrimaryKey());
     }
 
 
@@ -1099,6 +1139,7 @@ public class InventoryRepositoryHistoryModelImpl extends BaseModelImpl<Inventory
     public Object clone()
     {
         InventoryRepositoryHistoryImpl inventoryRepositoryHistoryImpl = new InventoryRepositoryHistoryImpl();
+        inventoryRepositoryHistoryImpl.setCompanyId(getCompanyId());
         inventoryRepositoryHistoryImpl.setInventoryRepositoryHistoryIndex(getInventoryRepositoryHistoryIndex());
         inventoryRepositoryHistoryImpl.setInventoryRepositoryIndex(getInventoryRepositoryIndex());
         inventoryRepositoryHistoryImpl.setQuarantinePeriod(getQuarantinePeriod());
@@ -1217,6 +1258,7 @@ public class InventoryRepositoryHistoryModelImpl extends BaseModelImpl<Inventory
     public CacheModel<InventoryRepositoryHistory> toCacheModel()
     {
         InventoryRepositoryHistoryCacheModel inventoryRepositoryHistoryCacheModel = new InventoryRepositoryHistoryCacheModel();
+        inventoryRepositoryHistoryCacheModel.companyId = getCompanyId();
         inventoryRepositoryHistoryCacheModel.inventoryRepositoryHistoryIndex = getInventoryRepositoryHistoryIndex();
         inventoryRepositoryHistoryCacheModel.inventoryRepositoryIndex = getInventoryRepositoryIndex();
         inventoryRepositoryHistoryCacheModel.quarantinePeriod = getQuarantinePeriod();
@@ -1418,6 +1460,7 @@ public class InventoryRepositoryHistoryModelImpl extends BaseModelImpl<Inventory
         private static final Function<InvocationHandler, InventoryRepositoryHistory> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _inventoryRepositoryHistoryIndex;
     private long _inventoryRepositoryIndex;
     private int _quarantinePeriod;
@@ -1478,6 +1521,7 @@ public class InventoryRepositoryHistoryModelImpl extends BaseModelImpl<Inventory
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("inventoryRepositoryHistoryIndex", _inventoryRepositoryHistoryIndex);
         _columnOriginalValues.put("inventoryRepositoryIndex", _inventoryRepositoryIndex);
         _columnOriginalValues.put("QuarantinePeriod", _quarantinePeriod);
@@ -1544,35 +1588,36 @@ public class InventoryRepositoryHistoryModelImpl extends BaseModelImpl<Inventory
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("inventoryRepositoryHistoryIndex", 1L);
-        columnBitmasks.put("inventoryRepositoryIndex", 2L);
-        columnBitmasks.put("QuarantinePeriod", 4L);
-        columnBitmasks.put("ReleaseDate", 8L);
-        columnBitmasks.put("operation", 16L);
-        columnBitmasks.put("performedOn", 32L);
-        columnBitmasks.put("performedBy", 64L);
-        columnBitmasks.put("performedByType", 128L);
-        columnBitmasks.put("toLocation", 256L);
-        columnBitmasks.put("toLocationType", 512L);
-        columnBitmasks.put("fromLocation", 1024L);
-        columnBitmasks.put("fromLocationType", 2048L);
-        columnBitmasks.put("oldStatus", 4096L);
-        columnBitmasks.put("newStatus", 8192L);
-        columnBitmasks.put("CustomField1", 16384L);
-        columnBitmasks.put("CustomField2", 32768L);
-        columnBitmasks.put("CustomField3", 65536L);
-        columnBitmasks.put("CustomField4", 131072L);
-        columnBitmasks.put("CustomField5", 262144L);
-        columnBitmasks.put("CustomNumField1", 524288L);
-        columnBitmasks.put("CustomNumField2", 1048576L);
-        columnBitmasks.put("CustomNumField3", 2097152L);
-        columnBitmasks.put("CustomNumField4", 4194304L);
-        columnBitmasks.put("CustomNumField5", 8388608L);
-        columnBitmasks.put("customDateField1", 16777216L);
-        columnBitmasks.put("customDateField2", 33554432L);
-        columnBitmasks.put("customDateField3", 67108864L);
-        columnBitmasks.put("customDateField4", 134217728L);
-        columnBitmasks.put("customDateField5", 268435456L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("inventoryRepositoryHistoryIndex", 2L);
+        columnBitmasks.put("inventoryRepositoryIndex", 4L);
+        columnBitmasks.put("QuarantinePeriod", 8L);
+        columnBitmasks.put("ReleaseDate", 16L);
+        columnBitmasks.put("operation", 32L);
+        columnBitmasks.put("performedOn", 64L);
+        columnBitmasks.put("performedBy", 128L);
+        columnBitmasks.put("performedByType", 256L);
+        columnBitmasks.put("toLocation", 512L);
+        columnBitmasks.put("toLocationType", 1024L);
+        columnBitmasks.put("fromLocation", 2048L);
+        columnBitmasks.put("fromLocationType", 4096L);
+        columnBitmasks.put("oldStatus", 8192L);
+        columnBitmasks.put("newStatus", 16384L);
+        columnBitmasks.put("CustomField1", 32768L);
+        columnBitmasks.put("CustomField2", 65536L);
+        columnBitmasks.put("CustomField3", 131072L);
+        columnBitmasks.put("CustomField4", 262144L);
+        columnBitmasks.put("CustomField5", 524288L);
+        columnBitmasks.put("CustomNumField1", 1048576L);
+        columnBitmasks.put("CustomNumField2", 2097152L);
+        columnBitmasks.put("CustomNumField3", 4194304L);
+        columnBitmasks.put("CustomNumField4", 8388608L);
+        columnBitmasks.put("CustomNumField5", 16777216L);
+        columnBitmasks.put("customDateField1", 33554432L);
+        columnBitmasks.put("customDateField2", 67108864L);
+        columnBitmasks.put("customDateField3", 134217728L);
+        columnBitmasks.put("customDateField4", 268435456L);
+        columnBitmasks.put("customDateField5", 536870912L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

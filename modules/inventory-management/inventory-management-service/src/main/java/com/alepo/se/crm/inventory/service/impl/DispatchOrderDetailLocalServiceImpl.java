@@ -5,6 +5,7 @@ import com.alepo.se.crm.inventory.service.base.DispatchOrderDetailLocalServiceBa
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.List;
 import java.util.Optional;
@@ -41,7 +42,7 @@ public class DispatchOrderDetailLocalServiceImpl extends DispatchOrderDetailLoca
      */
     public List<DispatchOrderDetail> getDispatchOrderDetails(long dispatchOrderIndex) throws SystemException
     {
-        return dispatchOrderDetailPersistence.findByDispatchOrderIndex(dispatchOrderIndex);
+        return dispatchOrderDetailPersistence.findByDispatchOrderIndex(dispatchOrderIndex, CompanyThreadLocal.getCompanyId());
     }
 
 

@@ -28,6 +28,7 @@ public class DispatchOrderDetailTable extends BaseTable<DispatchOrderDetailTable
 {
 
     public static final DispatchOrderDetailTable INSTANCE = new DispatchOrderDetailTable();
+    public final Column<DispatchOrderDetailTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<DispatchOrderDetailTable, Long> dispatchOrderDetailIndex = createColumn("DispatchOrderDetailIndex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<DispatchOrderDetailTable, Long> dispatchOrderIndex = createColumn("DispatchOrderIndex", Long.class, Types.BIGINT,

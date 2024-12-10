@@ -138,6 +138,203 @@ public class CustomQueryUtil
 
 
     /**
+     * Returns all the custom queries where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching custom queries
+     */
+    public static List<CustomQuery> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the custom queries where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>CustomQueryModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of custom queries
+     * @param end the upper bound of the range of custom queries (not inclusive)
+     * @return the range of matching custom queries
+     */
+    public static List<CustomQuery> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the custom queries where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>CustomQueryModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of custom queries
+     * @param end the upper bound of the range of custom queries (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching custom queries
+     */
+    public static List<CustomQuery> findByCompanyId(long companyId, int start, int end, OrderByComparator<CustomQuery> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the custom queries where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>CustomQueryModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of custom queries
+     * @param end the upper bound of the range of custom queries (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching custom queries
+     */
+    public static List<CustomQuery> findByCompanyId(long companyId, int start, int end, OrderByComparator<CustomQuery> orderByComparator,
+            boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first custom query in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching custom query
+     * @throws NoSuchCustomQueryException if a matching custom query could not be found
+     */
+    public static CustomQuery findByCompanyId_First(long companyId, OrderByComparator<CustomQuery> orderByComparator)
+            throws com.alepo.se.crm.inventory.exception.NoSuchCustomQueryException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first custom query in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching custom query, or <code>null</code> if a matching custom
+     *         query could not be found
+     */
+    public static CustomQuery fetchByCompanyId_First(long companyId, OrderByComparator<CustomQuery> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last custom query in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching custom query
+     * @throws NoSuchCustomQueryException if a matching custom query could not be found
+     */
+    public static CustomQuery findByCompanyId_Last(long companyId, OrderByComparator<CustomQuery> orderByComparator)
+            throws com.alepo.se.crm.inventory.exception.NoSuchCustomQueryException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last custom query in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching custom query, or <code>null</code> if a matching custom
+     *         query could not be found
+     */
+    public static CustomQuery fetchByCompanyId_Last(long companyId, OrderByComparator<CustomQuery> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the custom queries before and after the current custom query in the ordered
+     * set where companyId = &#63;.
+     *
+     * @param queryId the primary key of the current custom query
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next custom query
+     * @throws NoSuchCustomQueryException if a custom query with the primary key could not
+     *             be found
+     */
+    public static CustomQuery[] findByCompanyId_PrevAndNext(long queryId, long companyId, OrderByComparator<CustomQuery> orderByComparator)
+            throws com.alepo.se.crm.inventory.exception.NoSuchCustomQueryException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(queryId, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the custom queries where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of custom queries where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching custom queries
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
+    }
+
+
+    /**
      * Caches the custom query in the entity cache if it is enabled.
      *
      * @param customQuery the custom query

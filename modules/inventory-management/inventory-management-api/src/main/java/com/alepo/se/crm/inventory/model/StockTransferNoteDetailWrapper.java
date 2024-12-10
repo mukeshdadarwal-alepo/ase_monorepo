@@ -43,6 +43,7 @@ public class StockTransferNoteDetailWrapper extends BaseModelWrapper<StockTransf
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("stockTransferNoteDetailIndex", getStockTransferNoteDetailIndex());
         attributes.put("noteIndex", getNoteIndex());
         attributes.put("inventoryTypeIndex", getInventoryTypeIndex());
@@ -64,6 +65,11 @@ public class StockTransferNoteDetailWrapper extends BaseModelWrapper<StockTransf
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long stockTransferNoteDetailIndex = (Long) attributes.get("stockTransferNoteDetailIndex");
         if (stockTransferNoteDetailIndex != null)
         {
@@ -158,6 +164,18 @@ public class StockTransferNoteDetailWrapper extends BaseModelWrapper<StockTransf
     public double getCalculatedTax()
     {
         return model.getCalculatedTax();
+    }
+
+
+    /**
+     * Returns the company ID of this stock transfer note detail.
+     *
+     * @return the company ID of this stock transfer note detail
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -346,6 +364,18 @@ public class StockTransferNoteDetailWrapper extends BaseModelWrapper<StockTransf
     public void setCalculatedTax(double calculatedTax)
     {
         model.setCalculatedTax(calculatedTax);
+    }
+
+
+    /**
+     * Sets the company ID of this stock transfer note detail.
+     *
+     * @param companyId the company ID of this stock transfer note detail
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

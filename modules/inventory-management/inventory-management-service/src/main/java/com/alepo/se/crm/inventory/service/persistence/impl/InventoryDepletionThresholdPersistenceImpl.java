@@ -33,6 +33,7 @@ import com.liferay.portal.kernel.dao.orm.SessionFactory;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 import com.liferay.portal.kernel.service.persistence.impl.BasePersistenceImpl;
 import com.liferay.portal.kernel.util.HashMapDictionary;
@@ -98,21 +99,23 @@ public class InventoryDepletionThresholdPersistenceImpl extends BasePersistenceI
 
 
     /**
-     * Returns all the inventory depletion thresholds where affiliateIndex = &#63;.
+     * Returns all the inventory depletion thresholds where affiliateIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @return the matching inventory depletion thresholds
      */
     @Override
-    public List<InventoryDepletionThreshold> findByInventoryDepletionThresholds(long affiliateIndex)
+    public List<InventoryDepletionThreshold> findByInventoryDepletionThresholds(long affiliateIndex, long companyId)
     {
-        return findByInventoryDepletionThresholds(affiliateIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findByInventoryDepletionThresholds(affiliateIndex, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
      * Returns a range of all the inventory depletion thresholds where affiliateIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -127,21 +130,22 @@ public class InventoryDepletionThresholdPersistenceImpl extends BasePersistenceI
      * </p>
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory depletion thresholds
      * @param end the upper bound of the range of inventory depletion thresholds (not
      *            inclusive)
      * @return the range of matching inventory depletion thresholds
      */
     @Override
-    public List<InventoryDepletionThreshold> findByInventoryDepletionThresholds(long affiliateIndex, int start, int end)
+    public List<InventoryDepletionThreshold> findByInventoryDepletionThresholds(long affiliateIndex, long companyId, int start, int end)
     {
-        return findByInventoryDepletionThresholds(affiliateIndex, start, end, null);
+        return findByInventoryDepletionThresholds(affiliateIndex, companyId, start, end, null);
     }
 
 
     /**
      * Returns an ordered range of all the inventory depletion thresholds where
-     * affiliateIndex = &#63;.
+     * affiliateIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -156,6 +160,7 @@ public class InventoryDepletionThresholdPersistenceImpl extends BasePersistenceI
      * </p>
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory depletion thresholds
      * @param end the upper bound of the range of inventory depletion thresholds (not
      *            inclusive)
@@ -164,16 +169,16 @@ public class InventoryDepletionThresholdPersistenceImpl extends BasePersistenceI
      * @return the ordered range of matching inventory depletion thresholds
      */
     @Override
-    public List<InventoryDepletionThreshold> findByInventoryDepletionThresholds(long affiliateIndex, int start, int end,
+    public List<InventoryDepletionThreshold> findByInventoryDepletionThresholds(long affiliateIndex, long companyId, int start, int end,
             OrderByComparator<InventoryDepletionThreshold> orderByComparator)
     {
-        return findByInventoryDepletionThresholds(affiliateIndex, start, end, orderByComparator, true);
+        return findByInventoryDepletionThresholds(affiliateIndex, companyId, start, end, orderByComparator, true);
     }
 
 
     /**
      * Returns an ordered range of all the inventory depletion thresholds where
-     * affiliateIndex = &#63;.
+     * affiliateIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -188,6 +193,7 @@ public class InventoryDepletionThresholdPersistenceImpl extends BasePersistenceI
      * </p>
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory depletion thresholds
      * @param end the upper bound of the range of inventory depletion thresholds (not
      *            inclusive)
@@ -197,7 +203,7 @@ public class InventoryDepletionThresholdPersistenceImpl extends BasePersistenceI
      * @return the ordered range of matching inventory depletion thresholds
      */
     @Override
-    public List<InventoryDepletionThreshold> findByInventoryDepletionThresholds(long affiliateIndex, int start, int end,
+    public List<InventoryDepletionThreshold> findByInventoryDepletionThresholds(long affiliateIndex, long companyId, int start, int end,
             OrderByComparator<InventoryDepletionThreshold> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
@@ -207,13 +213,13 @@ public class InventoryDepletionThresholdPersistenceImpl extends BasePersistenceI
             if (useFinderCache)
             {
                 finderPath = _finderPathWithoutPaginationFindByInventoryDepletionThresholds;
-                finderArgs = new Object[]{affiliateIndex};
+                finderArgs = new Object[]{affiliateIndex, companyId};
             }
         }
         else if (useFinderCache)
         {
             finderPath = _finderPathWithPaginationFindByInventoryDepletionThresholds;
-            finderArgs = new Object[]{affiliateIndex, start, end, orderByComparator};
+            finderArgs = new Object[]{affiliateIndex, companyId, start, end, orderByComparator};
         }
         List<InventoryDepletionThreshold> list = null;
         if (useFinderCache)
@@ -223,7 +229,8 @@ public class InventoryDepletionThresholdPersistenceImpl extends BasePersistenceI
             {
                 for (InventoryDepletionThreshold inventoryDepletionThreshold : list)
                 {
-                    if (affiliateIndex != inventoryDepletionThreshold.getAffiliateIndex())
+                    if ((affiliateIndex != inventoryDepletionThreshold.getAffiliateIndex())
+                            || (companyId != inventoryDepletionThreshold.getCompanyId()))
                     {
                         list = null;
                         break;
@@ -236,14 +243,15 @@ public class InventoryDepletionThresholdPersistenceImpl extends BasePersistenceI
             StringBundler sb = null;
             if (orderByComparator != null)
             {
-                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
             }
             else
             {
-                sb = new StringBundler(3);
+                sb = new StringBundler(4);
             }
             sb.append(_SQL_SELECT_INVENTORYDEPLETIONTHRESHOLD_WHERE);
             sb.append(_FINDER_COLUMN_INVENTORYDEPLETIONTHRESHOLDS_AFFILIATEINDEX_2);
+            sb.append(_FINDER_COLUMN_INVENTORYDEPLETIONTHRESHOLDS_COMPANYID_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -260,6 +268,7 @@ public class InventoryDepletionThresholdPersistenceImpl extends BasePersistenceI
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(affiliateIndex);
+                queryPos.add(companyId);
                 list = (List<InventoryDepletionThreshold>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -282,9 +291,10 @@ public class InventoryDepletionThresholdPersistenceImpl extends BasePersistenceI
 
     /**
      * Returns the first inventory depletion threshold in the ordered set where
-     * affiliateIndex = &#63;.
+     * affiliateIndex = &#63; and companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching inventory depletion threshold
@@ -292,18 +302,21 @@ public class InventoryDepletionThresholdPersistenceImpl extends BasePersistenceI
      *             depletion threshold could not be found
      */
     @Override
-    public InventoryDepletionThreshold findByInventoryDepletionThresholds_First(long affiliateIndex,
+    public InventoryDepletionThreshold findByInventoryDepletionThresholds_First(long affiliateIndex, long companyId,
             OrderByComparator<InventoryDepletionThreshold> orderByComparator) throws NoSuchInventoryDepletionThresholdException
     {
-        InventoryDepletionThreshold inventoryDepletionThreshold = fetchByInventoryDepletionThresholds_First(affiliateIndex, orderByComparator);
+        InventoryDepletionThreshold inventoryDepletionThreshold = fetchByInventoryDepletionThresholds_First(affiliateIndex, companyId,
+                orderByComparator);
         if (inventoryDepletionThreshold != null)
         {
             return inventoryDepletionThreshold;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("affiliateIndex=");
         sb.append(affiliateIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchInventoryDepletionThresholdException(sb.toString());
     }
@@ -311,19 +324,20 @@ public class InventoryDepletionThresholdPersistenceImpl extends BasePersistenceI
 
     /**
      * Returns the first inventory depletion threshold in the ordered set where
-     * affiliateIndex = &#63;.
+     * affiliateIndex = &#63; and companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching inventory depletion threshold, or <code>null</code> if a
      *         matching inventory depletion threshold could not be found
      */
     @Override
-    public InventoryDepletionThreshold fetchByInventoryDepletionThresholds_First(long affiliateIndex,
+    public InventoryDepletionThreshold fetchByInventoryDepletionThresholds_First(long affiliateIndex, long companyId,
             OrderByComparator<InventoryDepletionThreshold> orderByComparator)
     {
-        List<InventoryDepletionThreshold> list = findByInventoryDepletionThresholds(affiliateIndex, 0, 1, orderByComparator);
+        List<InventoryDepletionThreshold> list = findByInventoryDepletionThresholds(affiliateIndex, companyId, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -334,9 +348,10 @@ public class InventoryDepletionThresholdPersistenceImpl extends BasePersistenceI
 
     /**
      * Returns the last inventory depletion threshold in the ordered set where
-     * affiliateIndex = &#63;.
+     * affiliateIndex = &#63; and companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching inventory depletion threshold
@@ -344,18 +359,21 @@ public class InventoryDepletionThresholdPersistenceImpl extends BasePersistenceI
      *             depletion threshold could not be found
      */
     @Override
-    public InventoryDepletionThreshold findByInventoryDepletionThresholds_Last(long affiliateIndex,
+    public InventoryDepletionThreshold findByInventoryDepletionThresholds_Last(long affiliateIndex, long companyId,
             OrderByComparator<InventoryDepletionThreshold> orderByComparator) throws NoSuchInventoryDepletionThresholdException
     {
-        InventoryDepletionThreshold inventoryDepletionThreshold = fetchByInventoryDepletionThresholds_Last(affiliateIndex, orderByComparator);
+        InventoryDepletionThreshold inventoryDepletionThreshold = fetchByInventoryDepletionThresholds_Last(affiliateIndex, companyId,
+                orderByComparator);
         if (inventoryDepletionThreshold != null)
         {
             return inventoryDepletionThreshold;
         }
-        StringBundler sb = new StringBundler(4);
+        StringBundler sb = new StringBundler(6);
         sb.append(_NO_SUCH_ENTITY_WITH_KEY);
         sb.append("affiliateIndex=");
         sb.append(affiliateIndex);
+        sb.append(", companyId=");
+        sb.append(companyId);
         sb.append("}");
         throw new NoSuchInventoryDepletionThresholdException(sb.toString());
     }
@@ -363,24 +381,25 @@ public class InventoryDepletionThresholdPersistenceImpl extends BasePersistenceI
 
     /**
      * Returns the last inventory depletion threshold in the ordered set where
-     * affiliateIndex = &#63;.
+     * affiliateIndex = &#63; and companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching inventory depletion threshold, or <code>null</code> if a
      *         matching inventory depletion threshold could not be found
      */
     @Override
-    public InventoryDepletionThreshold fetchByInventoryDepletionThresholds_Last(long affiliateIndex,
+    public InventoryDepletionThreshold fetchByInventoryDepletionThresholds_Last(long affiliateIndex, long companyId,
             OrderByComparator<InventoryDepletionThreshold> orderByComparator)
     {
-        int count = countByInventoryDepletionThresholds(affiliateIndex);
+        int count = countByInventoryDepletionThresholds(affiliateIndex, companyId);
         if (count == 0)
         {
             return null;
         }
-        List<InventoryDepletionThreshold> list = findByInventoryDepletionThresholds(affiliateIndex, count - 1, count, orderByComparator);
+        List<InventoryDepletionThreshold> list = findByInventoryDepletionThresholds(affiliateIndex, companyId, count - 1, count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -391,10 +410,12 @@ public class InventoryDepletionThresholdPersistenceImpl extends BasePersistenceI
 
     /**
      * Returns the inventory depletion thresholds before and after the current inventory
-     * depletion threshold in the ordered set where affiliateIndex = &#63;.
+     * depletion threshold in the ordered set where affiliateIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param thresholdIndex the primary key of the current inventory depletion threshold
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next inventory depletion threshold
@@ -402,7 +423,7 @@ public class InventoryDepletionThresholdPersistenceImpl extends BasePersistenceI
      *             threshold with the primary key could not be found
      */
     @Override
-    public InventoryDepletionThreshold[] findByInventoryDepletionThresholds_PrevAndNext(long thresholdIndex, long affiliateIndex,
+    public InventoryDepletionThreshold[] findByInventoryDepletionThresholds_PrevAndNext(long thresholdIndex, long affiliateIndex, long companyId,
             OrderByComparator<InventoryDepletionThreshold> orderByComparator) throws NoSuchInventoryDepletionThresholdException
     {
         InventoryDepletionThreshold inventoryDepletionThreshold = findByPrimaryKey(thresholdIndex);
@@ -411,9 +432,11 @@ public class InventoryDepletionThresholdPersistenceImpl extends BasePersistenceI
         {
             session = openSession();
             InventoryDepletionThreshold[] array = new InventoryDepletionThresholdImpl[3];
-            array[0] = getByInventoryDepletionThresholds_PrevAndNext(session, inventoryDepletionThreshold, affiliateIndex, orderByComparator, true);
+            array[0] = getByInventoryDepletionThresholds_PrevAndNext(session, inventoryDepletionThreshold, affiliateIndex, companyId,
+                    orderByComparator, true);
             array[1] = inventoryDepletionThreshold;
-            array[2] = getByInventoryDepletionThresholds_PrevAndNext(session, inventoryDepletionThreshold, affiliateIndex, orderByComparator, false);
+            array[2] = getByInventoryDepletionThresholds_PrevAndNext(session, inventoryDepletionThreshold, affiliateIndex, companyId,
+                    orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -428,21 +451,22 @@ public class InventoryDepletionThresholdPersistenceImpl extends BasePersistenceI
 
 
     protected InventoryDepletionThreshold getByInventoryDepletionThresholds_PrevAndNext(Session session,
-            InventoryDepletionThreshold inventoryDepletionThreshold, long affiliateIndex,
+            InventoryDepletionThreshold inventoryDepletionThreshold, long affiliateIndex, long companyId,
             OrderByComparator<InventoryDepletionThreshold> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
         if (orderByComparator != null)
         {
             sb = new StringBundler(
-                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
         }
         else
         {
-            sb = new StringBundler(3);
+            sb = new StringBundler(4);
         }
         sb.append(_SQL_SELECT_INVENTORYDEPLETIONTHRESHOLD_WHERE);
         sb.append(_FINDER_COLUMN_INVENTORYDEPLETIONTHRESHOLDS_AFFILIATEINDEX_2);
+        sb.append(_FINDER_COLUMN_INVENTORYDEPLETIONTHRESHOLDS_COMPANYID_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -517,6 +541,7 @@ public class InventoryDepletionThresholdPersistenceImpl extends BasePersistenceI
         query.setMaxResults(2);
         QueryPos queryPos = QueryPos.getInstance(query);
         queryPos.add(affiliateIndex);
+        queryPos.add(companyId);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(inventoryDepletionThreshold))
@@ -537,16 +562,17 @@ public class InventoryDepletionThresholdPersistenceImpl extends BasePersistenceI
 
 
     /**
-     * Removes all the inventory depletion thresholds where affiliateIndex = &#63; from
-     * the database.
+     * Removes all the inventory depletion thresholds where affiliateIndex = &#63; and
+     * companyId = &#63; from the database.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      */
     @Override
-    public void removeByInventoryDepletionThresholds(long affiliateIndex)
+    public void removeByInventoryDepletionThresholds(long affiliateIndex, long companyId)
     {
-        for (InventoryDepletionThreshold inventoryDepletionThreshold : findByInventoryDepletionThresholds(affiliateIndex, QueryUtil.ALL_POS,
-                QueryUtil.ALL_POS, null))
+        for (InventoryDepletionThreshold inventoryDepletionThreshold : findByInventoryDepletionThresholds(affiliateIndex, companyId,
+                QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(inventoryDepletionThreshold);
         }
@@ -554,22 +580,25 @@ public class InventoryDepletionThresholdPersistenceImpl extends BasePersistenceI
 
 
     /**
-     * Returns the number of inventory depletion thresholds where affiliateIndex = &#63;.
+     * Returns the number of inventory depletion thresholds where affiliateIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @return the number of matching inventory depletion thresholds
      */
     @Override
-    public int countByInventoryDepletionThresholds(long affiliateIndex)
+    public int countByInventoryDepletionThresholds(long affiliateIndex, long companyId)
     {
         FinderPath finderPath = _finderPathCountByInventoryDepletionThresholds;
-        Object[] finderArgs = new Object[]{affiliateIndex};
+        Object[] finderArgs = new Object[]{affiliateIndex, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(2);
+            StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_INVENTORYDEPLETIONTHRESHOLD_WHERE);
             sb.append(_FINDER_COLUMN_INVENTORYDEPLETIONTHRESHOLDS_AFFILIATEINDEX_2);
+            sb.append(_FINDER_COLUMN_INVENTORYDEPLETIONTHRESHOLDS_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -578,6 +607,7 @@ public class InventoryDepletionThresholdPersistenceImpl extends BasePersistenceI
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(affiliateIndex);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -593,35 +623,39 @@ public class InventoryDepletionThresholdPersistenceImpl extends BasePersistenceI
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_INVENTORYDEPLETIONTHRESHOLDS_AFFILIATEINDEX_2 = "inventoryDepletionThreshold.affiliateIndex = ?";
+    private static final String _FINDER_COLUMN_INVENTORYDEPLETIONTHRESHOLDS_AFFILIATEINDEX_2 = "inventoryDepletionThreshold.affiliateIndex = ? AND ";
+    private static final String _FINDER_COLUMN_INVENTORYDEPLETIONTHRESHOLDS_COMPANYID_2 = "inventoryDepletionThreshold.companyId = ?";
     private FinderPath _finderPathFetchByInventoryDepletionThreshold;
     private FinderPath _finderPathCountByInventoryDepletionThreshold;
 
 
     /**
      * Returns the inventory depletion threshold where affiliateIndex = &#63; and
-     * inventoryTypeIndex = &#63; or throws a
+     * inventoryTypeIndex = &#63; and companyId = &#63; or throws a
      * <code>NoSuchInventoryDepletionThresholdException</code> if it could not be found.
      *
      * @param affiliateIndex the affiliate index
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @return the matching inventory depletion threshold
      * @throws NoSuchInventoryDepletionThresholdException if a matching inventory
      *             depletion threshold could not be found
      */
     @Override
-    public InventoryDepletionThreshold findByInventoryDepletionThreshold(long affiliateIndex, long inventoryTypeIndex)
+    public InventoryDepletionThreshold findByInventoryDepletionThreshold(long affiliateIndex, long inventoryTypeIndex, long companyId)
             throws NoSuchInventoryDepletionThresholdException
     {
-        InventoryDepletionThreshold inventoryDepletionThreshold = fetchByInventoryDepletionThreshold(affiliateIndex, inventoryTypeIndex);
+        InventoryDepletionThreshold inventoryDepletionThreshold = fetchByInventoryDepletionThreshold(affiliateIndex, inventoryTypeIndex, companyId);
         if (inventoryDepletionThreshold == null)
         {
-            StringBundler sb = new StringBundler(6);
+            StringBundler sb = new StringBundler(8);
             sb.append(_NO_SUCH_ENTITY_WITH_KEY);
             sb.append("affiliateIndex=");
             sb.append(affiliateIndex);
             sb.append(", inventoryTypeIndex=");
             sb.append(inventoryTypeIndex);
+            sb.append(", companyId=");
+            sb.append(companyId);
             sb.append("}");
             if (_log.isDebugEnabled())
             {
@@ -635,39 +669,42 @@ public class InventoryDepletionThresholdPersistenceImpl extends BasePersistenceI
 
     /**
      * Returns the inventory depletion threshold where affiliateIndex = &#63; and
-     * inventoryTypeIndex = &#63; or returns <code>null</code> if it could not be found.
-     * Uses the finder cache.
+     * inventoryTypeIndex = &#63; and companyId = &#63; or returns <code>null</code> if it
+     * could not be found. Uses the finder cache.
      *
      * @param affiliateIndex the affiliate index
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @return the matching inventory depletion threshold, or <code>null</code> if a
      *         matching inventory depletion threshold could not be found
      */
     @Override
-    public InventoryDepletionThreshold fetchByInventoryDepletionThreshold(long affiliateIndex, long inventoryTypeIndex)
+    public InventoryDepletionThreshold fetchByInventoryDepletionThreshold(long affiliateIndex, long inventoryTypeIndex, long companyId)
     {
-        return fetchByInventoryDepletionThreshold(affiliateIndex, inventoryTypeIndex, true);
+        return fetchByInventoryDepletionThreshold(affiliateIndex, inventoryTypeIndex, companyId, true);
     }
 
 
     /**
      * Returns the inventory depletion threshold where affiliateIndex = &#63; and
-     * inventoryTypeIndex = &#63; or returns <code>null</code> if it could not be found,
-     * optionally using the finder cache.
+     * inventoryTypeIndex = &#63; and companyId = &#63; or returns <code>null</code> if it
+     * could not be found, optionally using the finder cache.
      *
      * @param affiliateIndex the affiliate index
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching inventory depletion threshold, or <code>null</code> if a
      *         matching inventory depletion threshold could not be found
      */
     @Override
-    public InventoryDepletionThreshold fetchByInventoryDepletionThreshold(long affiliateIndex, long inventoryTypeIndex, boolean useFinderCache)
+    public InventoryDepletionThreshold fetchByInventoryDepletionThreshold(long affiliateIndex, long inventoryTypeIndex, long companyId,
+            boolean useFinderCache)
     {
         Object[] finderArgs = null;
         if (useFinderCache)
         {
-            finderArgs = new Object[]{affiliateIndex, inventoryTypeIndex};
+            finderArgs = new Object[]{affiliateIndex, inventoryTypeIndex, companyId};
         }
         Object result = null;
         if (useFinderCache)
@@ -678,17 +715,19 @@ public class InventoryDepletionThresholdPersistenceImpl extends BasePersistenceI
         {
             InventoryDepletionThreshold inventoryDepletionThreshold = (InventoryDepletionThreshold) result;
             if ((affiliateIndex != inventoryDepletionThreshold.getAffiliateIndex())
-                    || (inventoryTypeIndex != inventoryDepletionThreshold.getInventoryTypeIndex()))
+                    || (inventoryTypeIndex != inventoryDepletionThreshold.getInventoryTypeIndex())
+                    || (companyId != inventoryDepletionThreshold.getCompanyId()))
             {
                 result = null;
             }
         }
         if (result == null)
         {
-            StringBundler sb = new StringBundler(4);
+            StringBundler sb = new StringBundler(5);
             sb.append(_SQL_SELECT_INVENTORYDEPLETIONTHRESHOLD_WHERE);
             sb.append(_FINDER_COLUMN_INVENTORYDEPLETIONTHRESHOLD_AFFILIATEINDEX_2);
             sb.append(_FINDER_COLUMN_INVENTORYDEPLETIONTHRESHOLD_INVENTORYTYPEINDEX_2);
+            sb.append(_FINDER_COLUMN_INVENTORYDEPLETIONTHRESHOLD_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -698,6 +737,7 @@ public class InventoryDepletionThresholdPersistenceImpl extends BasePersistenceI
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(affiliateIndex);
                 queryPos.add(inventoryTypeIndex);
+                queryPos.add(companyId);
                 List<InventoryDepletionThreshold> list = query.list();
                 if (list.isEmpty())
                 {
@@ -715,10 +755,10 @@ public class InventoryDepletionThresholdPersistenceImpl extends BasePersistenceI
                         {
                             if (!useFinderCache)
                             {
-                                finderArgs = new Object[]{affiliateIndex, inventoryTypeIndex};
+                                finderArgs = new Object[]{affiliateIndex, inventoryTypeIndex, companyId};
                             }
                             _log.warn(
-                                    "InventoryDepletionThresholdPersistenceImpl.fetchByInventoryDepletionThreshold(long, long, boolean) with parameters ("
+                                    "InventoryDepletionThresholdPersistenceImpl.fetchByInventoryDepletionThreshold(long, long, long, boolean) with parameters ("
                                             + StringUtil.merge(finderArgs)
                                             + ") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
                         }
@@ -750,41 +790,44 @@ public class InventoryDepletionThresholdPersistenceImpl extends BasePersistenceI
 
     /**
      * Removes the inventory depletion threshold where affiliateIndex = &#63; and
-     * inventoryTypeIndex = &#63; from the database.
+     * inventoryTypeIndex = &#63; and companyId = &#63; from the database.
      *
      * @param affiliateIndex the affiliate index
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @return the inventory depletion threshold that was removed
      */
     @Override
-    public InventoryDepletionThreshold removeByInventoryDepletionThreshold(long affiliateIndex, long inventoryTypeIndex)
+    public InventoryDepletionThreshold removeByInventoryDepletionThreshold(long affiliateIndex, long inventoryTypeIndex, long companyId)
             throws NoSuchInventoryDepletionThresholdException
     {
-        InventoryDepletionThreshold inventoryDepletionThreshold = findByInventoryDepletionThreshold(affiliateIndex, inventoryTypeIndex);
+        InventoryDepletionThreshold inventoryDepletionThreshold = findByInventoryDepletionThreshold(affiliateIndex, inventoryTypeIndex, companyId);
         return remove(inventoryDepletionThreshold);
     }
 
 
     /**
      * Returns the number of inventory depletion thresholds where affiliateIndex = &#63;
-     * and inventoryTypeIndex = &#63;.
+     * and inventoryTypeIndex = &#63; and companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @return the number of matching inventory depletion thresholds
      */
     @Override
-    public int countByInventoryDepletionThreshold(long affiliateIndex, long inventoryTypeIndex)
+    public int countByInventoryDepletionThreshold(long affiliateIndex, long inventoryTypeIndex, long companyId)
     {
         FinderPath finderPath = _finderPathCountByInventoryDepletionThreshold;
-        Object[] finderArgs = new Object[]{affiliateIndex, inventoryTypeIndex};
+        Object[] finderArgs = new Object[]{affiliateIndex, inventoryTypeIndex, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(3);
+            StringBundler sb = new StringBundler(4);
             sb.append(_SQL_COUNT_INVENTORYDEPLETIONTHRESHOLD_WHERE);
             sb.append(_FINDER_COLUMN_INVENTORYDEPLETIONTHRESHOLD_AFFILIATEINDEX_2);
             sb.append(_FINDER_COLUMN_INVENTORYDEPLETIONTHRESHOLD_INVENTORYTYPEINDEX_2);
+            sb.append(_FINDER_COLUMN_INVENTORYDEPLETIONTHRESHOLD_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -794,6 +837,7 @@ public class InventoryDepletionThresholdPersistenceImpl extends BasePersistenceI
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(affiliateIndex);
                 queryPos.add(inventoryTypeIndex);
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -810,7 +854,505 @@ public class InventoryDepletionThresholdPersistenceImpl extends BasePersistenceI
     }
 
     private static final String _FINDER_COLUMN_INVENTORYDEPLETIONTHRESHOLD_AFFILIATEINDEX_2 = "inventoryDepletionThreshold.affiliateIndex = ? AND ";
-    private static final String _FINDER_COLUMN_INVENTORYDEPLETIONTHRESHOLD_INVENTORYTYPEINDEX_2 = "inventoryDepletionThreshold.inventoryTypeIndex = ?";
+    private static final String _FINDER_COLUMN_INVENTORYDEPLETIONTHRESHOLD_INVENTORYTYPEINDEX_2 = "inventoryDepletionThreshold.inventoryTypeIndex = ? AND ";
+    private static final String _FINDER_COLUMN_INVENTORYDEPLETIONTHRESHOLD_COMPANYID_2 = "inventoryDepletionThreshold.companyId = ?";
+    private FinderPath _finderPathWithPaginationFindByCompanyId;
+    private FinderPath _finderPathWithoutPaginationFindByCompanyId;
+    private FinderPath _finderPathCountByCompanyId;
+
+
+    /**
+     * Returns all the inventory depletion thresholds where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching inventory depletion thresholds
+     */
+    @Override
+    public List<InventoryDepletionThreshold> findByCompanyId(long companyId)
+    {
+        return findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+    }
+
+
+    /**
+     * Returns a range of all the inventory depletion thresholds where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>InventoryDepletionThresholdModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of inventory depletion thresholds
+     * @param end the upper bound of the range of inventory depletion thresholds (not
+     *            inclusive)
+     * @return the range of matching inventory depletion thresholds
+     */
+    @Override
+    public List<InventoryDepletionThreshold> findByCompanyId(long companyId, int start, int end)
+    {
+        return findByCompanyId(companyId, start, end, null);
+    }
+
+
+    /**
+     * Returns an ordered range of all the inventory depletion thresholds where companyId
+     * = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>InventoryDepletionThresholdModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of inventory depletion thresholds
+     * @param end the upper bound of the range of inventory depletion thresholds (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching inventory depletion thresholds
+     */
+    @Override
+    public List<InventoryDepletionThreshold> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<InventoryDepletionThreshold> orderByComparator)
+    {
+        return findByCompanyId(companyId, start, end, orderByComparator, true);
+    }
+
+
+    /**
+     * Returns an ordered range of all the inventory depletion thresholds where companyId
+     * = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>InventoryDepletionThresholdModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of inventory depletion thresholds
+     * @param end the upper bound of the range of inventory depletion thresholds (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching inventory depletion thresholds
+     */
+    @Override
+    public List<InventoryDepletionThreshold> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<InventoryDepletionThreshold> orderByComparator, boolean useFinderCache)
+    {
+        FinderPath finderPath = null;
+        Object[] finderArgs = null;
+        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
+        {
+            if (useFinderCache)
+            {
+                finderPath = _finderPathWithoutPaginationFindByCompanyId;
+                finderArgs = new Object[]{companyId};
+            }
+        }
+        else if (useFinderCache)
+        {
+            finderPath = _finderPathWithPaginationFindByCompanyId;
+            finderArgs = new Object[]{companyId, start, end, orderByComparator};
+        }
+        List<InventoryDepletionThreshold> list = null;
+        if (useFinderCache)
+        {
+            list = (List<InventoryDepletionThreshold>) dummyFinderCache.getResult(finderPath, finderArgs);
+            if ((list != null) && !list.isEmpty())
+            {
+                for (InventoryDepletionThreshold inventoryDepletionThreshold : list)
+                {
+                    if (companyId != inventoryDepletionThreshold.getCompanyId())
+                    {
+                        list = null;
+                        break;
+                    }
+                }
+            }
+        }
+        if (list == null)
+        {
+            StringBundler sb = null;
+            if (orderByComparator != null)
+            {
+                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+            }
+            else
+            {
+                sb = new StringBundler(3);
+            }
+            sb.append(_SQL_SELECT_INVENTORYDEPLETIONTHRESHOLD_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            if (orderByComparator != null)
+            {
+                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+            }
+            else
+            {
+                sb.append(InventoryDepletionThresholdModelImpl.ORDER_BY_JPQL);
+            }
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                list = (List<InventoryDepletionThreshold>) QueryUtil.list(query, getDialect(), start, end);
+                cacheResult(list);
+                if (useFinderCache)
+                {
+                    dummyFinderCache.putResult(finderPath, finderArgs, list);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return list;
+    }
+
+
+    /**
+     * Returns the first inventory depletion threshold in the ordered set where companyId
+     * = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching inventory depletion threshold
+     * @throws NoSuchInventoryDepletionThresholdException if a matching inventory
+     *             depletion threshold could not be found
+     */
+    @Override
+    public InventoryDepletionThreshold findByCompanyId_First(long companyId, OrderByComparator<InventoryDepletionThreshold> orderByComparator)
+            throws NoSuchInventoryDepletionThresholdException
+    {
+        InventoryDepletionThreshold inventoryDepletionThreshold = fetchByCompanyId_First(companyId, orderByComparator);
+        if (inventoryDepletionThreshold != null)
+        {
+            return inventoryDepletionThreshold;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchInventoryDepletionThresholdException(sb.toString());
+    }
+
+
+    /**
+     * Returns the first inventory depletion threshold in the ordered set where companyId
+     * = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching inventory depletion threshold, or <code>null</code> if a
+     *         matching inventory depletion threshold could not be found
+     */
+    @Override
+    public InventoryDepletionThreshold fetchByCompanyId_First(long companyId, OrderByComparator<InventoryDepletionThreshold> orderByComparator)
+    {
+        List<InventoryDepletionThreshold> list = findByCompanyId(companyId, 0, 1, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the last inventory depletion threshold in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching inventory depletion threshold
+     * @throws NoSuchInventoryDepletionThresholdException if a matching inventory
+     *             depletion threshold could not be found
+     */
+    @Override
+    public InventoryDepletionThreshold findByCompanyId_Last(long companyId, OrderByComparator<InventoryDepletionThreshold> orderByComparator)
+            throws NoSuchInventoryDepletionThresholdException
+    {
+        InventoryDepletionThreshold inventoryDepletionThreshold = fetchByCompanyId_Last(companyId, orderByComparator);
+        if (inventoryDepletionThreshold != null)
+        {
+            return inventoryDepletionThreshold;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("companyId=");
+        sb.append(companyId);
+        sb.append("}");
+        throw new NoSuchInventoryDepletionThresholdException(sb.toString());
+    }
+
+
+    /**
+     * Returns the last inventory depletion threshold in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching inventory depletion threshold, or <code>null</code> if a
+     *         matching inventory depletion threshold could not be found
+     */
+    @Override
+    public InventoryDepletionThreshold fetchByCompanyId_Last(long companyId, OrderByComparator<InventoryDepletionThreshold> orderByComparator)
+    {
+        int count = countByCompanyId(companyId);
+        if (count == 0)
+        {
+            return null;
+        }
+        List<InventoryDepletionThreshold> list = findByCompanyId(companyId, count - 1, count, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the inventory depletion thresholds before and after the current inventory
+     * depletion threshold in the ordered set where companyId = &#63;.
+     *
+     * @param thresholdIndex the primary key of the current inventory depletion threshold
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next inventory depletion threshold
+     * @throws NoSuchInventoryDepletionThresholdException if a inventory depletion
+     *             threshold with the primary key could not be found
+     */
+    @Override
+    public InventoryDepletionThreshold[] findByCompanyId_PrevAndNext(long thresholdIndex, long companyId,
+            OrderByComparator<InventoryDepletionThreshold> orderByComparator) throws NoSuchInventoryDepletionThresholdException
+    {
+        InventoryDepletionThreshold inventoryDepletionThreshold = findByPrimaryKey(thresholdIndex);
+        Session session = null;
+        try
+        {
+            session = openSession();
+            InventoryDepletionThreshold[] array = new InventoryDepletionThresholdImpl[3];
+            array[0] = getByCompanyId_PrevAndNext(session, inventoryDepletionThreshold, companyId, orderByComparator, true);
+            array[1] = inventoryDepletionThreshold;
+            array[2] = getByCompanyId_PrevAndNext(session, inventoryDepletionThreshold, companyId, orderByComparator, false);
+            return array;
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+    }
+
+
+    protected InventoryDepletionThreshold getByCompanyId_PrevAndNext(Session session, InventoryDepletionThreshold inventoryDepletionThreshold,
+            long companyId, OrderByComparator<InventoryDepletionThreshold> orderByComparator, boolean previous)
+    {
+        StringBundler sb = null;
+        if (orderByComparator != null)
+        {
+            sb = new StringBundler(
+                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+        }
+        else
+        {
+            sb = new StringBundler(3);
+        }
+        sb.append(_SQL_SELECT_INVENTORYDEPLETIONTHRESHOLD_WHERE);
+        sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+        if (orderByComparator != null)
+        {
+            String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
+            if (orderByConditionFields.length > 0)
+            {
+                sb.append(WHERE_AND);
+            }
+            for (int i = 0; i < orderByConditionFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByConditionFields[i]);
+                if ((i + 1) < orderByConditionFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN);
+                    }
+                }
+            }
+            sb.append(ORDER_BY_CLAUSE);
+            String[] orderByFields = orderByComparator.getOrderByFields();
+            for (int i = 0; i < orderByFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByFields[i]);
+                if ((i + 1) < orderByFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC);
+                    }
+                }
+            }
+        }
+        else
+        {
+            sb.append(InventoryDepletionThresholdModelImpl.ORDER_BY_JPQL);
+        }
+        String sql = sb.toString();
+        Query query = session.createQuery(sql);
+        query.setFirstResult(0);
+        query.setMaxResults(2);
+        QueryPos queryPos = QueryPos.getInstance(query);
+        queryPos.add(companyId);
+        if (orderByComparator != null)
+        {
+            for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(inventoryDepletionThreshold))
+            {
+                queryPos.add(orderByConditionValue);
+            }
+        }
+        List<InventoryDepletionThreshold> list = query.list();
+        if (list.size() == 2)
+        {
+            return list.get(1);
+        }
+        else
+        {
+            return null;
+        }
+    }
+
+
+    /**
+     * Removes all the inventory depletion thresholds where companyId = &#63; from the
+     * database.
+     *
+     * @param companyId the company ID
+     */
+    @Override
+    public void removeByCompanyId(long companyId)
+    {
+        for (InventoryDepletionThreshold inventoryDepletionThreshold : findByCompanyId(companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        {
+            remove(inventoryDepletionThreshold);
+        }
+    }
+
+
+    /**
+     * Returns the number of inventory depletion thresholds where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching inventory depletion thresholds
+     */
+    @Override
+    public int countByCompanyId(long companyId)
+    {
+        FinderPath finderPath = _finderPathCountByCompanyId;
+        Object[] finderArgs = new Object[]{companyId};
+        Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
+        if (count == null)
+        {
+            StringBundler sb = new StringBundler(2);
+            sb.append(_SQL_COUNT_INVENTORYDEPLETIONTHRESHOLD_WHERE);
+            sb.append(_FINDER_COLUMN_COMPANYID_COMPANYID_2);
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(companyId);
+                count = (Long) query.uniqueResult();
+                dummyFinderCache.putResult(finderPath, finderArgs, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+    private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "inventoryDepletionThreshold.companyId = ?";
 
 
     public InventoryDepletionThresholdPersistenceImpl()
@@ -834,8 +1376,9 @@ public class InventoryDepletionThresholdPersistenceImpl extends BasePersistenceI
     public void cacheResult(InventoryDepletionThreshold inventoryDepletionThreshold)
     {
         dummyEntityCache.putResult(InventoryDepletionThresholdImpl.class, inventoryDepletionThreshold.getPrimaryKey(), inventoryDepletionThreshold);
-        dummyFinderCache.putResult(_finderPathFetchByInventoryDepletionThreshold,
-                new Object[]{inventoryDepletionThreshold.getAffiliateIndex(), inventoryDepletionThreshold.getInventoryTypeIndex()},
+        dummyFinderCache.putResult(
+                _finderPathFetchByInventoryDepletionThreshold, new Object[]{inventoryDepletionThreshold.getAffiliateIndex(),
+                        inventoryDepletionThreshold.getInventoryTypeIndex(), inventoryDepletionThreshold.getCompanyId()},
                 inventoryDepletionThreshold);
     }
 
@@ -913,7 +1456,7 @@ public class InventoryDepletionThresholdPersistenceImpl extends BasePersistenceI
     protected void cacheUniqueFindersCache(InventoryDepletionThresholdModelImpl inventoryDepletionThresholdModelImpl)
     {
         Object[] args = new Object[]{inventoryDepletionThresholdModelImpl.getAffiliateIndex(),
-                inventoryDepletionThresholdModelImpl.getInventoryTypeIndex()};
+                inventoryDepletionThresholdModelImpl.getInventoryTypeIndex(), inventoryDepletionThresholdModelImpl.getCompanyId()};
         dummyFinderCache.putResult(_finderPathCountByInventoryDepletionThreshold, args, Long.valueOf(1));
         dummyFinderCache.putResult(_finderPathFetchByInventoryDepletionThreshold, args, inventoryDepletionThresholdModelImpl);
     }
@@ -932,6 +1475,7 @@ public class InventoryDepletionThresholdPersistenceImpl extends BasePersistenceI
         InventoryDepletionThreshold inventoryDepletionThreshold = new InventoryDepletionThresholdImpl();
         inventoryDepletionThreshold.setNew(true);
         inventoryDepletionThreshold.setPrimaryKey(thresholdIndex);
+        inventoryDepletionThreshold.setCompanyId(CompanyThreadLocal.getCompanyId());
         return inventoryDepletionThreshold;
     }
 
@@ -1383,19 +1927,29 @@ public class InventoryDepletionThresholdPersistenceImpl extends BasePersistenceI
         _finderPathWithoutPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0], new String[0],
                 true);
         _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
-        _finderPathWithPaginationFindByInventoryDepletionThresholds = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION,
-                "findByInventoryDepletionThresholds",
-                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"affiliateIndex"}, true);
+        _finderPathWithPaginationFindByInventoryDepletionThresholds = new FinderPath(
+                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByInventoryDepletionThresholds", new String[]{Long.class.getName(), Long.class.getName(),
+                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"affiliateIndex", "companyId"}, true);
         _finderPathWithoutPaginationFindByInventoryDepletionThresholds = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
-                "findByInventoryDepletionThresholds", new String[]{Long.class.getName()}, new String[]{"affiliateIndex"}, true);
+                "findByInventoryDepletionThresholds", new String[]{Long.class.getName(), Long.class.getName()},
+                new String[]{"affiliateIndex", "companyId"}, true);
         _finderPathCountByInventoryDepletionThresholds = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
-                "countByInventoryDepletionThresholds", new String[]{Long.class.getName()}, new String[]{"affiliateIndex"}, false);
+                "countByInventoryDepletionThresholds", new String[]{Long.class.getName(), Long.class.getName()},
+                new String[]{"affiliateIndex", "companyId"}, false);
         _finderPathFetchByInventoryDepletionThreshold = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchByInventoryDepletionThreshold",
-                new String[]{Long.class.getName(), Long.class.getName()}, new String[]{"affiliateIndex", "InventoryTypeIndex"}, true);
+                new String[]{Long.class.getName(), Long.class.getName(), Long.class.getName()},
+                new String[]{"affiliateIndex", "InventoryTypeIndex", "companyId"}, true);
         _finderPathCountByInventoryDepletionThreshold = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
-                "countByInventoryDepletionThreshold", new String[]{Long.class.getName(), Long.class.getName()},
-                new String[]{"affiliateIndex", "InventoryTypeIndex"}, false);
+                "countByInventoryDepletionThreshold", new String[]{Long.class.getName(), Long.class.getName(), Long.class.getName()},
+                new String[]{"affiliateIndex", "InventoryTypeIndex", "companyId"}, false);
+        _finderPathWithPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"companyId"}, true);
+        _finderPathWithoutPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, true);
+        _finderPathCountByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByCompanyId",
+                new String[]{Long.class.getName()}, new String[]{"companyId"}, false);
     }
 
 

@@ -64,8 +64,10 @@ public class SalesOrderCacheModel implements CacheModel<SalesOrder>, Externaliza
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(15);
-        sb.append("{salesOrderIndex=");
+        StringBundler sb = new StringBundler(17);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", salesOrderIndex=");
         sb.append(salesOrderIndex);
         sb.append(", salesOrderDate=");
         sb.append(salesOrderDate);
@@ -88,6 +90,7 @@ public class SalesOrderCacheModel implements CacheModel<SalesOrder>, Externaliza
     public SalesOrder toEntityModel()
     {
         SalesOrderImpl salesOrderImpl = new SalesOrderImpl();
+        salesOrderImpl.setCompanyId(companyId);
         salesOrderImpl.setSalesOrderIndex(salesOrderIndex);
         if (salesOrderDate == Long.MIN_VALUE)
         {
@@ -124,6 +127,7 @@ public class SalesOrderCacheModel implements CacheModel<SalesOrder>, Externaliza
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         salesOrderIndex = objectInput.readLong();
         salesOrderDate = objectInput.readLong();
         customerName = objectInput.readUTF();
@@ -137,6 +141,7 @@ public class SalesOrderCacheModel implements CacheModel<SalesOrder>, Externaliza
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(salesOrderIndex);
         objectOutput.writeLong(salesOrderDate);
         if (customerName == null)
@@ -160,6 +165,7 @@ public class SalesOrderCacheModel implements CacheModel<SalesOrder>, Externaliza
         objectOutput.writeBoolean(dispatched);
     }
 
+    public long companyId;
     public long salesOrderIndex;
     public long salesOrderDate;
     public String customerName;

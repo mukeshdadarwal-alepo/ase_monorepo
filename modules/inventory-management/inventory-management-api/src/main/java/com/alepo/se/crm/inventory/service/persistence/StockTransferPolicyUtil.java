@@ -138,19 +138,22 @@ public class StockTransferPolicyUtil
 
 
     /**
-     * Returns all the stock transfer policies where affiliateIndex = &#63;.
+     * Returns all the stock transfer policies where affiliateIndex = &#63; and companyId
+     * = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @return the matching stock transfer policies
      */
-    public static List<StockTransferPolicy> findByAffiliate(long affiliateIndex)
+    public static List<StockTransferPolicy> findByAffiliate(long affiliateIndex, long companyId)
     {
-        return getPersistence().findByAffiliate(affiliateIndex);
+        return getPersistence().findByAffiliate(affiliateIndex, companyId);
     }
 
 
     /**
-     * Returns a range of all the stock transfer policies where affiliateIndex = &#63;.
+     * Returns a range of all the stock transfer policies where affiliateIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -164,19 +167,20 @@ public class StockTransferPolicyUtil
      * </p>
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param start the lower bound of the range of stock transfer policies
      * @param end the upper bound of the range of stock transfer policies (not inclusive)
      * @return the range of matching stock transfer policies
      */
-    public static List<StockTransferPolicy> findByAffiliate(long affiliateIndex, int start, int end)
+    public static List<StockTransferPolicy> findByAffiliate(long affiliateIndex, long companyId, int start, int end)
     {
-        return getPersistence().findByAffiliate(affiliateIndex, start, end);
+        return getPersistence().findByAffiliate(affiliateIndex, companyId, start, end);
     }
 
 
     /**
      * Returns an ordered range of all the stock transfer policies where affiliateIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -190,22 +194,23 @@ public class StockTransferPolicyUtil
      * </p>
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param start the lower bound of the range of stock transfer policies
      * @param end the upper bound of the range of stock transfer policies (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching stock transfer policies
      */
-    public static List<StockTransferPolicy> findByAffiliate(long affiliateIndex, int start, int end,
+    public static List<StockTransferPolicy> findByAffiliate(long affiliateIndex, long companyId, int start, int end,
             OrderByComparator<StockTransferPolicy> orderByComparator)
     {
-        return getPersistence().findByAffiliate(affiliateIndex, start, end, orderByComparator);
+        return getPersistence().findByAffiliate(affiliateIndex, companyId, start, end, orderByComparator);
     }
 
 
     /**
      * Returns an ordered range of all the stock transfer policies where affiliateIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -219,6 +224,7 @@ public class StockTransferPolicyUtil
      * </p>
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param start the lower bound of the range of stock transfer policies
      * @param end the upper bound of the range of stock transfer policies (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -226,193 +232,413 @@ public class StockTransferPolicyUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching stock transfer policies
      */
-    public static List<StockTransferPolicy> findByAffiliate(long affiliateIndex, int start, int end,
+    public static List<StockTransferPolicy> findByAffiliate(long affiliateIndex, long companyId, int start, int end,
             OrderByComparator<StockTransferPolicy> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findByAffiliate(affiliateIndex, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findByAffiliate(affiliateIndex, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
      * Returns the first stock transfer policy in the ordered set where affiliateIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching stock transfer policy
      * @throws NoSuchStockTransferPolicyException if a matching stock transfer policy
      *             could not be found
      */
-    public static StockTransferPolicy findByAffiliate_First(long affiliateIndex, OrderByComparator<StockTransferPolicy> orderByComparator)
-            throws com.alepo.se.crm.inventory.exception.NoSuchStockTransferPolicyException
+    public static StockTransferPolicy findByAffiliate_First(long affiliateIndex, long companyId,
+            OrderByComparator<StockTransferPolicy> orderByComparator) throws com.alepo.se.crm.inventory.exception.NoSuchStockTransferPolicyException
     {
-        return getPersistence().findByAffiliate_First(affiliateIndex, orderByComparator);
+        return getPersistence().findByAffiliate_First(affiliateIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the first stock transfer policy in the ordered set where affiliateIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching stock transfer policy, or <code>null</code> if a
      *         matching stock transfer policy could not be found
      */
-    public static StockTransferPolicy fetchByAffiliate_First(long affiliateIndex, OrderByComparator<StockTransferPolicy> orderByComparator)
+    public static StockTransferPolicy fetchByAffiliate_First(long affiliateIndex, long companyId,
+            OrderByComparator<StockTransferPolicy> orderByComparator)
     {
-        return getPersistence().fetchByAffiliate_First(affiliateIndex, orderByComparator);
+        return getPersistence().fetchByAffiliate_First(affiliateIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last stock transfer policy in the ordered set where affiliateIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching stock transfer policy
      * @throws NoSuchStockTransferPolicyException if a matching stock transfer policy
      *             could not be found
      */
-    public static StockTransferPolicy findByAffiliate_Last(long affiliateIndex, OrderByComparator<StockTransferPolicy> orderByComparator)
-            throws com.alepo.se.crm.inventory.exception.NoSuchStockTransferPolicyException
+    public static StockTransferPolicy findByAffiliate_Last(long affiliateIndex, long companyId,
+            OrderByComparator<StockTransferPolicy> orderByComparator) throws com.alepo.se.crm.inventory.exception.NoSuchStockTransferPolicyException
     {
-        return getPersistence().findByAffiliate_Last(affiliateIndex, orderByComparator);
+        return getPersistence().findByAffiliate_Last(affiliateIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last stock transfer policy in the ordered set where affiliateIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching stock transfer policy, or <code>null</code> if a matching
      *         stock transfer policy could not be found
      */
-    public static StockTransferPolicy fetchByAffiliate_Last(long affiliateIndex, OrderByComparator<StockTransferPolicy> orderByComparator)
+    public static StockTransferPolicy fetchByAffiliate_Last(long affiliateIndex, long companyId,
+            OrderByComparator<StockTransferPolicy> orderByComparator)
     {
-        return getPersistence().fetchByAffiliate_Last(affiliateIndex, orderByComparator);
+        return getPersistence().fetchByAffiliate_Last(affiliateIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the stock transfer policies before and after the current stock transfer
-     * policy in the ordered set where affiliateIndex = &#63;.
+     * policy in the ordered set where affiliateIndex = &#63; and companyId = &#63;.
      *
      * @param policyIndex the primary key of the current stock transfer policy
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next stock transfer policy
      * @throws NoSuchStockTransferPolicyException if a stock transfer policy with the
      *             primary key could not be found
      */
-    public static StockTransferPolicy[] findByAffiliate_PrevAndNext(long policyIndex, long affiliateIndex,
+    public static StockTransferPolicy[] findByAffiliate_PrevAndNext(long policyIndex, long affiliateIndex, long companyId,
             OrderByComparator<StockTransferPolicy> orderByComparator) throws com.alepo.se.crm.inventory.exception.NoSuchStockTransferPolicyException
     {
-        return getPersistence().findByAffiliate_PrevAndNext(policyIndex, affiliateIndex, orderByComparator);
+        return getPersistence().findByAffiliate_PrevAndNext(policyIndex, affiliateIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Removes all the stock transfer policies where affiliateIndex = &#63; from the
-     * database.
+     * Removes all the stock transfer policies where affiliateIndex = &#63; and companyId
+     * = &#63; from the database.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      */
-    public static void removeByAffiliate(long affiliateIndex)
+    public static void removeByAffiliate(long affiliateIndex, long companyId)
     {
-        getPersistence().removeByAffiliate(affiliateIndex);
+        getPersistence().removeByAffiliate(affiliateIndex, companyId);
     }
 
 
     /**
-     * Returns the number of stock transfer policies where affiliateIndex = &#63;.
+     * Returns the number of stock transfer policies where affiliateIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @return the number of matching stock transfer policies
      */
-    public static int countByAffiliate(long affiliateIndex)
+    public static int countByAffiliate(long affiliateIndex, long companyId)
     {
-        return getPersistence().countByAffiliate(affiliateIndex);
+        return getPersistence().countByAffiliate(affiliateIndex, companyId);
     }
 
 
     /**
-     * Returns the stock transfer policy where stockTransferPolicyName = &#63; or throws a
-     * <code>NoSuchStockTransferPolicyException</code> if it could not be found.
+     * Returns the stock transfer policy where stockTransferPolicyName = &#63; and
+     * companyId = &#63; or throws a <code>NoSuchStockTransferPolicyException</code> if it
+     * could not be found.
      *
      * @param stockTransferPolicyName the stock transfer policy name
+     * @param companyId the company ID
      * @return the matching stock transfer policy
      * @throws NoSuchStockTransferPolicyException if a matching stock transfer policy
      *             could not be found
      */
-    public static StockTransferPolicy findBystockTransferPolicyName(String stockTransferPolicyName)
+    public static StockTransferPolicy findBystockTransferPolicyName(String stockTransferPolicyName, long companyId)
             throws com.alepo.se.crm.inventory.exception.NoSuchStockTransferPolicyException
     {
-        return getPersistence().findBystockTransferPolicyName(stockTransferPolicyName);
+        return getPersistence().findBystockTransferPolicyName(stockTransferPolicyName, companyId);
     }
 
 
     /**
-     * Returns the stock transfer policy where stockTransferPolicyName = &#63; or returns
-     * <code>null</code> if it could not be found. Uses the finder cache.
+     * Returns the stock transfer policy where stockTransferPolicyName = &#63; and
+     * companyId = &#63; or returns <code>null</code> if it could not be found. Uses the
+     * finder cache.
      *
      * @param stockTransferPolicyName the stock transfer policy name
+     * @param companyId the company ID
      * @return the matching stock transfer policy, or <code>null</code> if a matching
      *         stock transfer policy could not be found
      */
-    public static StockTransferPolicy fetchBystockTransferPolicyName(String stockTransferPolicyName)
+    public static StockTransferPolicy fetchBystockTransferPolicyName(String stockTransferPolicyName, long companyId)
     {
-        return getPersistence().fetchBystockTransferPolicyName(stockTransferPolicyName);
+        return getPersistence().fetchBystockTransferPolicyName(stockTransferPolicyName, companyId);
     }
 
 
     /**
-     * Returns the stock transfer policy where stockTransferPolicyName = &#63; or returns
-     * <code>null</code> if it could not be found, optionally using the finder cache.
+     * Returns the stock transfer policy where stockTransferPolicyName = &#63; and
+     * companyId = &#63; or returns <code>null</code> if it could not be found, optionally
+     * using the finder cache.
      *
      * @param stockTransferPolicyName the stock transfer policy name
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching stock transfer policy, or <code>null</code> if a matching
      *         stock transfer policy could not be found
      */
-    public static StockTransferPolicy fetchBystockTransferPolicyName(String stockTransferPolicyName, boolean useFinderCache)
+    public static StockTransferPolicy fetchBystockTransferPolicyName(String stockTransferPolicyName, long companyId, boolean useFinderCache)
     {
-        return getPersistence().fetchBystockTransferPolicyName(stockTransferPolicyName, useFinderCache);
+        return getPersistence().fetchBystockTransferPolicyName(stockTransferPolicyName, companyId, useFinderCache);
     }
 
 
     /**
-     * Removes the stock transfer policy where stockTransferPolicyName = &#63; from the
-     * database.
+     * Removes the stock transfer policy where stockTransferPolicyName = &#63; and
+     * companyId = &#63; from the database.
      *
      * @param stockTransferPolicyName the stock transfer policy name
+     * @param companyId the company ID
      * @return the stock transfer policy that was removed
      */
-    public static StockTransferPolicy removeBystockTransferPolicyName(String stockTransferPolicyName)
+    public static StockTransferPolicy removeBystockTransferPolicyName(String stockTransferPolicyName, long companyId)
             throws com.alepo.se.crm.inventory.exception.NoSuchStockTransferPolicyException
     {
-        return getPersistence().removeBystockTransferPolicyName(stockTransferPolicyName);
+        return getPersistence().removeBystockTransferPolicyName(stockTransferPolicyName, companyId);
     }
 
 
     /**
-     * Returns the number of stock transfer policies where stockTransferPolicyName =
-     * &#63;.
+     * Returns the number of stock transfer policies where stockTransferPolicyName = &#63;
+     * and companyId = &#63;.
      *
      * @param stockTransferPolicyName the stock transfer policy name
+     * @param companyId the company ID
      * @return the number of matching stock transfer policies
      */
-    public static int countBystockTransferPolicyName(String stockTransferPolicyName)
+    public static int countBystockTransferPolicyName(String stockTransferPolicyName, long companyId)
     {
-        return getPersistence().countBystockTransferPolicyName(stockTransferPolicyName);
+        return getPersistence().countBystockTransferPolicyName(stockTransferPolicyName, companyId);
+    }
+
+
+    /**
+     * Returns all the stock transfer policies where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching stock transfer policies
+     */
+    public static List<StockTransferPolicy> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the stock transfer policies where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>StockTransferPolicyModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of stock transfer policies
+     * @param end the upper bound of the range of stock transfer policies (not inclusive)
+     * @return the range of matching stock transfer policies
+     */
+    public static List<StockTransferPolicy> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the stock transfer policies where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>StockTransferPolicyModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of stock transfer policies
+     * @param end the upper bound of the range of stock transfer policies (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching stock transfer policies
+     */
+    public static List<StockTransferPolicy> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<StockTransferPolicy> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the stock transfer policies where companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>StockTransferPolicyModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of stock transfer policies
+     * @param end the upper bound of the range of stock transfer policies (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching stock transfer policies
+     */
+    public static List<StockTransferPolicy> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<StockTransferPolicy> orderByComparator, boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first stock transfer policy in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching stock transfer policy
+     * @throws NoSuchStockTransferPolicyException if a matching stock transfer policy
+     *             could not be found
+     */
+    public static StockTransferPolicy findByCompanyId_First(long companyId, OrderByComparator<StockTransferPolicy> orderByComparator)
+            throws com.alepo.se.crm.inventory.exception.NoSuchStockTransferPolicyException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first stock transfer policy in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching stock transfer policy, or <code>null</code> if a
+     *         matching stock transfer policy could not be found
+     */
+    public static StockTransferPolicy fetchByCompanyId_First(long companyId, OrderByComparator<StockTransferPolicy> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last stock transfer policy in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching stock transfer policy
+     * @throws NoSuchStockTransferPolicyException if a matching stock transfer policy
+     *             could not be found
+     */
+    public static StockTransferPolicy findByCompanyId_Last(long companyId, OrderByComparator<StockTransferPolicy> orderByComparator)
+            throws com.alepo.se.crm.inventory.exception.NoSuchStockTransferPolicyException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last stock transfer policy in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching stock transfer policy, or <code>null</code> if a matching
+     *         stock transfer policy could not be found
+     */
+    public static StockTransferPolicy fetchByCompanyId_Last(long companyId, OrderByComparator<StockTransferPolicy> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the stock transfer policies before and after the current stock transfer
+     * policy in the ordered set where companyId = &#63;.
+     *
+     * @param policyIndex the primary key of the current stock transfer policy
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next stock transfer policy
+     * @throws NoSuchStockTransferPolicyException if a stock transfer policy with the
+     *             primary key could not be found
+     */
+    public static StockTransferPolicy[] findByCompanyId_PrevAndNext(long policyIndex, long companyId,
+            OrderByComparator<StockTransferPolicy> orderByComparator) throws com.alepo.se.crm.inventory.exception.NoSuchStockTransferPolicyException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(policyIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the stock transfer policies where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of stock transfer policies where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching stock transfer policies
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
     }
 
 

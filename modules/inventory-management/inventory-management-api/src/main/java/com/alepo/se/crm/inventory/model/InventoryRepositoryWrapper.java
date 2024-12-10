@@ -44,6 +44,7 @@ public class InventoryRepositoryWrapper extends BaseModelWrapper<InventoryReposi
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("inventoryRepositoryIndex", getInventoryRepositoryIndex());
         attributes.put("inventoryItem", getInventoryItem());
         attributes.put("userIndex", getUserIndex());
@@ -99,6 +100,11 @@ public class InventoryRepositoryWrapper extends BaseModelWrapper<InventoryReposi
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long inventoryRepositoryIndex = (Long) attributes.get("inventoryRepositoryIndex");
         if (inventoryRepositoryIndex != null)
         {
@@ -363,6 +369,18 @@ public class InventoryRepositoryWrapper extends BaseModelWrapper<InventoryReposi
     public String getBatchNumber()
     {
         return model.getBatchNumber();
+    }
+
+
+    /**
+     * Returns the company ID of this inventory repository.
+     *
+     * @return the company ID of this inventory repository
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -958,6 +976,18 @@ public class InventoryRepositoryWrapper extends BaseModelWrapper<InventoryReposi
     public void setBatchNumber(String batchNumber)
     {
         model.setBatchNumber(batchNumber);
+    }
+
+
+    /**
+     * Sets the company ID of this inventory repository.
+     *
+     * @param companyId the company ID of this inventory repository
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

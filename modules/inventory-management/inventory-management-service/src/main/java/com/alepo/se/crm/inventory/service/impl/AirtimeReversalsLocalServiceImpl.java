@@ -4,6 +4,7 @@ import com.alepo.se.crm.inventory.model.AirtimeReversals;
 import com.alepo.se.crm.inventory.service.base.AirtimeReversalsLocalServiceBaseImpl;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import org.osgi.service.component.annotations.Component;
 
@@ -37,7 +38,7 @@ public class AirtimeReversalsLocalServiceImpl extends AirtimeReversalsLocalServi
     {
         try
         {
-            return airtimeReversalsPersistence.fetchBydispatchOrderDetailIndex(index);
+            return airtimeReversalsPersistence.fetchBydispatchOrderDetailIndex(index, CompanyThreadLocal.getCompanyId());
         }
         catch (SystemException e)
         {

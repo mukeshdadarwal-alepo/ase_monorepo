@@ -33,6 +33,7 @@ public class SalesReturnSoap implements Serializable
     public static SalesReturnSoap toSoapModel(SalesReturn model)
     {
         SalesReturnSoap soapModel = new SalesReturnSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setReturnIndex(model.getReturnIndex());
         soapModel.setDispatchOrderIndex(model.getDispatchOrderIndex());
         soapModel.setRefundTotal(model.getRefundTotal());
@@ -98,6 +99,18 @@ public class SalesReturnSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setReturnIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -172,6 +185,7 @@ public class SalesReturnSoap implements Serializable
         _downloadFilePath = downloadFilePath;
     }
 
+    private long _companyId;
     private long _returnIndex;
     private long _dispatchOrderIndex;
     private double _refundTotal;

@@ -73,18 +73,19 @@ public class StockTransferHistoryModelImpl extends BaseModelImpl<StockTransferHi
      * interface instead.
      */
     public static final String TABLE_NAME = "StockTransferHistory";
-    public static final Object[][] TABLE_COLUMNS = {{"id", Types.BIGINT}, {"stockTransferId", Types.BIGINT}, {"status", Types.INTEGER},
-            {"transactionDate", Types.TIMESTAMP}, {"performedBy", Types.VARCHAR}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"id", Types.BIGINT}, {"stockTransferId", Types.BIGINT},
+            {"status", Types.INTEGER}, {"transactionDate", Types.TIMESTAMP}, {"performedBy", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("id", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("stockTransferId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("status", Types.INTEGER);
         TABLE_COLUMNS_MAP.put("transactionDate", Types.TIMESTAMP);
         TABLE_COLUMNS_MAP.put("performedBy", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table StockTransferHistory (id LONG not null primary key,stockTransferId LONG,status INTEGER,transactionDate DATE null,performedBy VARCHAR(75) null)";
+    public static final String TABLE_SQL_CREATE = "create table StockTransferHistory (companyId LONG,id LONG not null primary key,stockTransferId LONG,status INTEGER,transactionDate DATE null,performedBy VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table StockTransferHistory";
     public static final String ORDER_BY_JPQL = " ORDER BY stockTransferHistory.id ASC";
     public static final String ORDER_BY_SQL = " ORDER BY StockTransferHistory.id ASC";
@@ -95,12 +96,17 @@ public class StockTransferHistoryModelImpl extends BaseModelImpl<StockTransferHi
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long STOCKTRANSFERID_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long ID_COLUMN_BITMASK = 2L;
+    public static final long STOCKTRANSFERID_COLUMN_BITMASK = 2L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long ID_COLUMN_BITMASK = 4L;
 
 
     /**
@@ -136,6 +142,7 @@ public class StockTransferHistoryModelImpl extends BaseModelImpl<StockTransferHi
             return null;
         }
         StockTransferHistory model = new StockTransferHistoryImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setId(soapModel.getId());
         model.setStockTransferId(soapModel.getStockTransferId());
         model.setStatus(soapModel.getStatus());
@@ -287,6 +294,8 @@ public class StockTransferHistoryModelImpl extends BaseModelImpl<StockTransferHi
     {
         Map<String, Function<StockTransferHistory, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<StockTransferHistory, Object>>();
         Map<String, BiConsumer<StockTransferHistory, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<StockTransferHistory, ?>>();
+        attributeGetterFunctions.put("companyId", StockTransferHistory::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<StockTransferHistory, Long>) StockTransferHistory::setCompanyId);
         attributeGetterFunctions.put("id", StockTransferHistory::getId);
         attributeSetterBiConsumers.put("id", (BiConsumer<StockTransferHistory, Long>) StockTransferHistory::setId);
         attributeGetterFunctions.put("stockTransferId", StockTransferHistory::getStockTransferId);
@@ -299,6 +308,36 @@ public class StockTransferHistoryModelImpl extends BaseModelImpl<StockTransferHi
         attributeSetterBiConsumers.put("performedBy", (BiConsumer<StockTransferHistory, String>) StockTransferHistory::setPerformedBy);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -439,7 +478,7 @@ public class StockTransferHistoryModelImpl extends BaseModelImpl<StockTransferHi
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, StockTransferHistory.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), StockTransferHistory.class.getName(), getPrimaryKey());
     }
 
 
@@ -467,6 +506,7 @@ public class StockTransferHistoryModelImpl extends BaseModelImpl<StockTransferHi
     public Object clone()
     {
         StockTransferHistoryImpl stockTransferHistoryImpl = new StockTransferHistoryImpl();
+        stockTransferHistoryImpl.setCompanyId(getCompanyId());
         stockTransferHistoryImpl.setId(getId());
         stockTransferHistoryImpl.setStockTransferId(getStockTransferId());
         stockTransferHistoryImpl.setStatus(getStatus());
@@ -561,6 +601,7 @@ public class StockTransferHistoryModelImpl extends BaseModelImpl<StockTransferHi
     public CacheModel<StockTransferHistory> toCacheModel()
     {
         StockTransferHistoryCacheModel stockTransferHistoryCacheModel = new StockTransferHistoryCacheModel();
+        stockTransferHistoryCacheModel.companyId = getCompanyId();
         stockTransferHistoryCacheModel.id = getId();
         stockTransferHistoryCacheModel.stockTransferId = getStockTransferId();
         stockTransferHistoryCacheModel.status = getStatus();
@@ -635,6 +676,7 @@ public class StockTransferHistoryModelImpl extends BaseModelImpl<StockTransferHi
         private static final Function<InvocationHandler, StockTransferHistory> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _id;
     private long _stockTransferId;
     private int _status;
@@ -670,6 +712,7 @@ public class StockTransferHistoryModelImpl extends BaseModelImpl<StockTransferHi
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("id", _id);
         _columnOriginalValues.put("stockTransferId", _stockTransferId);
         _columnOriginalValues.put("status", _status);
@@ -689,11 +732,12 @@ public class StockTransferHistoryModelImpl extends BaseModelImpl<StockTransferHi
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("id", 1L);
-        columnBitmasks.put("stockTransferId", 2L);
-        columnBitmasks.put("status", 4L);
-        columnBitmasks.put("transactionDate", 8L);
-        columnBitmasks.put("performedBy", 16L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("id", 2L);
+        columnBitmasks.put("stockTransferId", 4L);
+        columnBitmasks.put("status", 8L);
+        columnBitmasks.put("transactionDate", 16L);
+        columnBitmasks.put("performedBy", 32L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

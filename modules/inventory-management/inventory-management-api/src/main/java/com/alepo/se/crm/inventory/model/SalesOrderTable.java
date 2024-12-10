@@ -30,6 +30,7 @@ public class SalesOrderTable extends BaseTable<SalesOrderTable>
 {
 
     public static final SalesOrderTable INSTANCE = new SalesOrderTable();
+    public final Column<SalesOrderTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<SalesOrderTable, Long> salesOrderIndex = createColumn("SalesOrderIndex", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<SalesOrderTable, Date> salesOrderDate = createColumn("SalesOrderDate", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);
     public final Column<SalesOrderTable, String> customerName = createColumn("customerName", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);

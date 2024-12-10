@@ -42,71 +42,81 @@ public interface InventoryTypePersistence extends BasePersistence<InventoryType>
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
     /**
-     * Returns the inventory type where inventoryTypeName = &#63; or throws a
-     * <code>NoSuchInventoryTypeException</code> if it could not be found.
+     * Returns the inventory type where inventoryTypeName = &#63; and companyId = &#63; or
+     * throws a <code>NoSuchInventoryTypeException</code> if it could not be found.
      *
      * @param inventoryTypeName the inventory type name
+     * @param companyId the company ID
      * @return the matching inventory type
      * @throws NoSuchInventoryTypeException if a matching inventory type could not be
      *             found
      */
-    public InventoryType findByInventoryTypeName(String inventoryTypeName) throws NoSuchInventoryTypeException;
+    public InventoryType findByInventoryTypeName(String inventoryTypeName, long companyId) throws NoSuchInventoryTypeException;
 
 
     /**
-     * Returns the inventory type where inventoryTypeName = &#63; or returns
-     * <code>null</code> if it could not be found. Uses the finder cache.
+     * Returns the inventory type where inventoryTypeName = &#63; and companyId = &#63; or
+     * returns <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param inventoryTypeName the inventory type name
+     * @param companyId the company ID
      * @return the matching inventory type, or <code>null</code> if a matching inventory
      *         type could not be found
      */
-    public InventoryType fetchByInventoryTypeName(String inventoryTypeName);
+    public InventoryType fetchByInventoryTypeName(String inventoryTypeName, long companyId);
 
 
     /**
-     * Returns the inventory type where inventoryTypeName = &#63; or returns
-     * <code>null</code> if it could not be found, optionally using the finder cache.
+     * Returns the inventory type where inventoryTypeName = &#63; and companyId = &#63; or
+     * returns <code>null</code> if it could not be found, optionally using the finder
+     * cache.
      *
      * @param inventoryTypeName the inventory type name
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching inventory type, or <code>null</code> if a matching inventory
      *         type could not be found
      */
-    public InventoryType fetchByInventoryTypeName(String inventoryTypeName, boolean useFinderCache);
+    public InventoryType fetchByInventoryTypeName(String inventoryTypeName, long companyId, boolean useFinderCache);
 
 
     /**
-     * Removes the inventory type where inventoryTypeName = &#63; from the database.
+     * Removes the inventory type where inventoryTypeName = &#63; and companyId = &#63;
+     * from the database.
      *
      * @param inventoryTypeName the inventory type name
+     * @param companyId the company ID
      * @return the inventory type that was removed
      */
-    public InventoryType removeByInventoryTypeName(String inventoryTypeName) throws NoSuchInventoryTypeException;
+    public InventoryType removeByInventoryTypeName(String inventoryTypeName, long companyId) throws NoSuchInventoryTypeException;
 
 
     /**
-     * Returns the number of inventory types where inventoryTypeName = &#63;.
+     * Returns the number of inventory types where inventoryTypeName = &#63; and companyId
+     * = &#63;.
      *
      * @param inventoryTypeName the inventory type name
+     * @param companyId the company ID
      * @return the number of matching inventory types
      */
-    public int countByInventoryTypeName(String inventoryTypeName);
+    public int countByInventoryTypeName(String inventoryTypeName, long companyId);
 
 
     /**
-     * Returns all the inventory types where category = &#63; and subcategory = &#63;.
+     * Returns all the inventory types where category = &#63; and subcategory = &#63; and
+     * companyId = &#63;.
      *
      * @param category the category
      * @param subcategory the subcategory
+     * @param companyId the company ID
      * @return the matching inventory types
      */
-    public java.util.List<InventoryType> findByCategoryAndSubcategory(Integer category, Integer subcategory);
+    public java.util.List<InventoryType> findByCategoryAndSubcategory(Integer category, Integer subcategory, long companyId);
 
 
     /**
      * Returns a range of all the inventory types where category = &#63; and subcategory =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -121,16 +131,17 @@ public interface InventoryTypePersistence extends BasePersistence<InventoryType>
      *
      * @param category the category
      * @param subcategory the subcategory
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory types
      * @param end the upper bound of the range of inventory types (not inclusive)
      * @return the range of matching inventory types
      */
-    public java.util.List<InventoryType> findByCategoryAndSubcategory(Integer category, Integer subcategory, int start, int end);
+    public java.util.List<InventoryType> findByCategoryAndSubcategory(Integer category, Integer subcategory, long companyId, int start, int end);
 
 
     /**
      * Returns an ordered range of all the inventory types where category = &#63; and
-     * subcategory = &#63;.
+     * subcategory = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -145,19 +156,20 @@ public interface InventoryTypePersistence extends BasePersistence<InventoryType>
      *
      * @param category the category
      * @param subcategory the subcategory
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory types
      * @param end the upper bound of the range of inventory types (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching inventory types
      */
-    public java.util.List<InventoryType> findByCategoryAndSubcategory(Integer category, Integer subcategory, int start, int end,
+    public java.util.List<InventoryType> findByCategoryAndSubcategory(Integer category, Integer subcategory, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<InventoryType> orderByComparator);
 
 
     /**
      * Returns an ordered range of all the inventory types where category = &#63; and
-     * subcategory = &#63;.
+     * subcategory = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -172,6 +184,7 @@ public interface InventoryTypePersistence extends BasePersistence<InventoryType>
      *
      * @param category the category
      * @param subcategory the subcategory
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory types
      * @param end the upper bound of the range of inventory types (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -179,121 +192,130 @@ public interface InventoryTypePersistence extends BasePersistence<InventoryType>
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching inventory types
      */
-    public java.util.List<InventoryType> findByCategoryAndSubcategory(Integer category, Integer subcategory, int start, int end,
+    public java.util.List<InventoryType> findByCategoryAndSubcategory(Integer category, Integer subcategory, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<InventoryType> orderByComparator, boolean useFinderCache);
 
 
     /**
      * Returns the first inventory type in the ordered set where category = &#63; and
-     * subcategory = &#63;.
+     * subcategory = &#63; and companyId = &#63;.
      *
      * @param category the category
      * @param subcategory the subcategory
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching inventory type
      * @throws NoSuchInventoryTypeException if a matching inventory type could not be
      *             found
      */
-    public InventoryType findByCategoryAndSubcategory_First(Integer category, Integer subcategory,
+    public InventoryType findByCategoryAndSubcategory_First(Integer category, Integer subcategory, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<InventoryType> orderByComparator) throws NoSuchInventoryTypeException;
 
 
     /**
      * Returns the first inventory type in the ordered set where category = &#63; and
-     * subcategory = &#63;.
+     * subcategory = &#63; and companyId = &#63;.
      *
      * @param category the category
      * @param subcategory the subcategory
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching inventory type, or <code>null</code> if a matching
      *         inventory type could not be found
      */
-    public InventoryType fetchByCategoryAndSubcategory_First(Integer category, Integer subcategory,
+    public InventoryType fetchByCategoryAndSubcategory_First(Integer category, Integer subcategory, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<InventoryType> orderByComparator);
 
 
     /**
      * Returns the last inventory type in the ordered set where category = &#63; and
-     * subcategory = &#63;.
+     * subcategory = &#63; and companyId = &#63;.
      *
      * @param category the category
      * @param subcategory the subcategory
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching inventory type
      * @throws NoSuchInventoryTypeException if a matching inventory type could not be
      *             found
      */
-    public InventoryType findByCategoryAndSubcategory_Last(Integer category, Integer subcategory,
+    public InventoryType findByCategoryAndSubcategory_Last(Integer category, Integer subcategory, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<InventoryType> orderByComparator) throws NoSuchInventoryTypeException;
 
 
     /**
      * Returns the last inventory type in the ordered set where category = &#63; and
-     * subcategory = &#63;.
+     * subcategory = &#63; and companyId = &#63;.
      *
      * @param category the category
      * @param subcategory the subcategory
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching inventory type, or <code>null</code> if a matching
      *         inventory type could not be found
      */
-    public InventoryType fetchByCategoryAndSubcategory_Last(Integer category, Integer subcategory,
+    public InventoryType fetchByCategoryAndSubcategory_Last(Integer category, Integer subcategory, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<InventoryType> orderByComparator);
 
 
     /**
      * Returns the inventory types before and after the current inventory type in the
-     * ordered set where category = &#63; and subcategory = &#63;.
+     * ordered set where category = &#63; and subcategory = &#63; and companyId = &#63;.
      *
      * @param inventoryTypeIndex the primary key of the current inventory type
      * @param category the category
      * @param subcategory the subcategory
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next inventory type
      * @throws NoSuchInventoryTypeException if a inventory type with the primary key could
      *             not be found
      */
-    public InventoryType[] findByCategoryAndSubcategory_PrevAndNext(long inventoryTypeIndex, Integer category, Integer subcategory,
+    public InventoryType[] findByCategoryAndSubcategory_PrevAndNext(long inventoryTypeIndex, Integer category, Integer subcategory, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<InventoryType> orderByComparator) throws NoSuchInventoryTypeException;
 
 
     /**
-     * Removes all the inventory types where category = &#63; and subcategory = &#63; from
-     * the database.
+     * Removes all the inventory types where category = &#63; and subcategory = &#63; and
+     * companyId = &#63; from the database.
      *
      * @param category the category
      * @param subcategory the subcategory
+     * @param companyId the company ID
      */
-    public void removeByCategoryAndSubcategory(Integer category, Integer subcategory);
+    public void removeByCategoryAndSubcategory(Integer category, Integer subcategory, long companyId);
 
 
     /**
      * Returns the number of inventory types where category = &#63; and subcategory =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param category the category
      * @param subcategory the subcategory
+     * @param companyId the company ID
      * @return the number of matching inventory types
      */
-    public int countByCategoryAndSubcategory(Integer category, Integer subcategory);
+    public int countByCategoryAndSubcategory(Integer category, Integer subcategory, long companyId);
 
 
     /**
-     * Returns all the inventory types where category = &#63;.
+     * Returns all the inventory types where category = &#63; and companyId = &#63;.
      *
      * @param category the category
+     * @param companyId the company ID
      * @return the matching inventory types
      */
-    public java.util.List<InventoryType> findByCategory(Integer category);
+    public java.util.List<InventoryType> findByCategory(Integer category, long companyId);
 
 
     /**
-     * Returns a range of all the inventory types where category = &#63;.
+     * Returns a range of all the inventory types where category = &#63; and companyId =
+     * &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -307,15 +329,17 @@ public interface InventoryTypePersistence extends BasePersistence<InventoryType>
      * </p>
      *
      * @param category the category
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory types
      * @param end the upper bound of the range of inventory types (not inclusive)
      * @return the range of matching inventory types
      */
-    public java.util.List<InventoryType> findByCategory(Integer category, int start, int end);
+    public java.util.List<InventoryType> findByCategory(Integer category, long companyId, int start, int end);
 
 
     /**
-     * Returns an ordered range of all the inventory types where category = &#63;.
+     * Returns an ordered range of all the inventory types where category = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -329,18 +353,20 @@ public interface InventoryTypePersistence extends BasePersistence<InventoryType>
      * </p>
      *
      * @param category the category
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory types
      * @param end the upper bound of the range of inventory types (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching inventory types
      */
-    public java.util.List<InventoryType> findByCategory(Integer category, int start, int end,
+    public java.util.List<InventoryType> findByCategory(Integer category, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<InventoryType> orderByComparator);
 
 
     /**
-     * Returns an ordered range of all the inventory types where category = &#63;.
+     * Returns an ordered range of all the inventory types where category = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -354,6 +380,7 @@ public interface InventoryTypePersistence extends BasePersistence<InventoryType>
      * </p>
      *
      * @param category the category
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory types
      * @param end the upper bound of the range of inventory types (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -361,106 +388,122 @@ public interface InventoryTypePersistence extends BasePersistence<InventoryType>
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching inventory types
      */
-    public java.util.List<InventoryType> findByCategory(Integer category, int start, int end,
+    public java.util.List<InventoryType> findByCategory(Integer category, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<InventoryType> orderByComparator, boolean useFinderCache);
 
 
     /**
-     * Returns the first inventory type in the ordered set where category = &#63;.
+     * Returns the first inventory type in the ordered set where category = &#63; and
+     * companyId = &#63;.
      *
      * @param category the category
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching inventory type
      * @throws NoSuchInventoryTypeException if a matching inventory type could not be
      *             found
      */
-    public InventoryType findByCategory_First(Integer category, com.liferay.portal.kernel.util.OrderByComparator<InventoryType> orderByComparator)
-            throws NoSuchInventoryTypeException;
+    public InventoryType findByCategory_First(Integer category, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<InventoryType> orderByComparator) throws NoSuchInventoryTypeException;
 
 
     /**
-     * Returns the first inventory type in the ordered set where category = &#63;.
+     * Returns the first inventory type in the ordered set where category = &#63; and
+     * companyId = &#63;.
      *
      * @param category the category
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching inventory type, or <code>null</code> if a matching
      *         inventory type could not be found
      */
-    public InventoryType fetchByCategory_First(Integer category, com.liferay.portal.kernel.util.OrderByComparator<InventoryType> orderByComparator);
+    public InventoryType fetchByCategory_First(Integer category, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<InventoryType> orderByComparator);
 
 
     /**
-     * Returns the last inventory type in the ordered set where category = &#63;.
+     * Returns the last inventory type in the ordered set where category = &#63; and
+     * companyId = &#63;.
      *
      * @param category the category
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching inventory type
      * @throws NoSuchInventoryTypeException if a matching inventory type could not be
      *             found
      */
-    public InventoryType findByCategory_Last(Integer category, com.liferay.portal.kernel.util.OrderByComparator<InventoryType> orderByComparator)
-            throws NoSuchInventoryTypeException;
+    public InventoryType findByCategory_Last(Integer category, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<InventoryType> orderByComparator) throws NoSuchInventoryTypeException;
 
 
     /**
-     * Returns the last inventory type in the ordered set where category = &#63;.
+     * Returns the last inventory type in the ordered set where category = &#63; and
+     * companyId = &#63;.
      *
      * @param category the category
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching inventory type, or <code>null</code> if a matching
      *         inventory type could not be found
      */
-    public InventoryType fetchByCategory_Last(Integer category, com.liferay.portal.kernel.util.OrderByComparator<InventoryType> orderByComparator);
+    public InventoryType fetchByCategory_Last(Integer category, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<InventoryType> orderByComparator);
 
 
     /**
      * Returns the inventory types before and after the current inventory type in the
-     * ordered set where category = &#63;.
+     * ordered set where category = &#63; and companyId = &#63;.
      *
      * @param inventoryTypeIndex the primary key of the current inventory type
      * @param category the category
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next inventory type
      * @throws NoSuchInventoryTypeException if a inventory type with the primary key could
      *             not be found
      */
-    public InventoryType[] findByCategory_PrevAndNext(long inventoryTypeIndex, Integer category,
+    public InventoryType[] findByCategory_PrevAndNext(long inventoryTypeIndex, Integer category, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<InventoryType> orderByComparator) throws NoSuchInventoryTypeException;
 
 
     /**
-     * Removes all the inventory types where category = &#63; from the database.
+     * Removes all the inventory types where category = &#63; and companyId = &#63; from
+     * the database.
      *
      * @param category the category
+     * @param companyId the company ID
      */
-    public void removeByCategory(Integer category);
+    public void removeByCategory(Integer category, long companyId);
 
 
     /**
-     * Returns the number of inventory types where category = &#63;.
+     * Returns the number of inventory types where category = &#63; and companyId = &#63;.
      *
      * @param category the category
+     * @param companyId the company ID
      * @return the number of matching inventory types
      */
-    public int countByCategory(Integer category);
+    public int countByCategory(Integer category, long companyId);
 
 
     /**
-     * Returns all the inventory types where isSaleable = &#63;.
+     * Returns all the inventory types where isSaleable = &#63; and companyId = &#63;.
      *
      * @param isSaleable the is saleable
+     * @param companyId the company ID
      * @return the matching inventory types
      */
-    public java.util.List<InventoryType> findByIsSaleable(boolean isSaleable);
+    public java.util.List<InventoryType> findByIsSaleable(boolean isSaleable, long companyId);
 
 
     /**
-     * Returns a range of all the inventory types where isSaleable = &#63;.
+     * Returns a range of all the inventory types where isSaleable = &#63; and companyId =
+     * &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -474,15 +517,17 @@ public interface InventoryTypePersistence extends BasePersistence<InventoryType>
      * </p>
      *
      * @param isSaleable the is saleable
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory types
      * @param end the upper bound of the range of inventory types (not inclusive)
      * @return the range of matching inventory types
      */
-    public java.util.List<InventoryType> findByIsSaleable(boolean isSaleable, int start, int end);
+    public java.util.List<InventoryType> findByIsSaleable(boolean isSaleable, long companyId, int start, int end);
 
 
     /**
-     * Returns an ordered range of all the inventory types where isSaleable = &#63;.
+     * Returns an ordered range of all the inventory types where isSaleable = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -496,18 +541,20 @@ public interface InventoryTypePersistence extends BasePersistence<InventoryType>
      * </p>
      *
      * @param isSaleable the is saleable
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory types
      * @param end the upper bound of the range of inventory types (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching inventory types
      */
-    public java.util.List<InventoryType> findByIsSaleable(boolean isSaleable, int start, int end,
+    public java.util.List<InventoryType> findByIsSaleable(boolean isSaleable, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<InventoryType> orderByComparator);
 
 
     /**
-     * Returns an ordered range of all the inventory types where isSaleable = &#63;.
+     * Returns an ordered range of all the inventory types where isSaleable = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -521,6 +568,7 @@ public interface InventoryTypePersistence extends BasePersistence<InventoryType>
      * </p>
      *
      * @param isSaleable the is saleable
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory types
      * @param end the upper bound of the range of inventory types (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -528,109 +576,323 @@ public interface InventoryTypePersistence extends BasePersistence<InventoryType>
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching inventory types
      */
-    public java.util.List<InventoryType> findByIsSaleable(boolean isSaleable, int start, int end,
+    public java.util.List<InventoryType> findByIsSaleable(boolean isSaleable, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<InventoryType> orderByComparator, boolean useFinderCache);
 
 
     /**
-     * Returns the first inventory type in the ordered set where isSaleable = &#63;.
+     * Returns the first inventory type in the ordered set where isSaleable = &#63; and
+     * companyId = &#63;.
      *
      * @param isSaleable the is saleable
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching inventory type
      * @throws NoSuchInventoryTypeException if a matching inventory type could not be
      *             found
      */
-    public InventoryType findByIsSaleable_First(boolean isSaleable, com.liferay.portal.kernel.util.OrderByComparator<InventoryType> orderByComparator)
-            throws NoSuchInventoryTypeException;
+    public InventoryType findByIsSaleable_First(boolean isSaleable, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<InventoryType> orderByComparator) throws NoSuchInventoryTypeException;
 
 
     /**
-     * Returns the first inventory type in the ordered set where isSaleable = &#63;.
+     * Returns the first inventory type in the ordered set where isSaleable = &#63; and
+     * companyId = &#63;.
      *
      * @param isSaleable the is saleable
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching inventory type, or <code>null</code> if a matching
      *         inventory type could not be found
      */
-    public InventoryType fetchByIsSaleable_First(boolean isSaleable,
+    public InventoryType fetchByIsSaleable_First(boolean isSaleable, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<InventoryType> orderByComparator);
 
 
     /**
-     * Returns the last inventory type in the ordered set where isSaleable = &#63;.
+     * Returns the last inventory type in the ordered set where isSaleable = &#63; and
+     * companyId = &#63;.
      *
      * @param isSaleable the is saleable
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching inventory type
      * @throws NoSuchInventoryTypeException if a matching inventory type could not be
      *             found
      */
-    public InventoryType findByIsSaleable_Last(boolean isSaleable, com.liferay.portal.kernel.util.OrderByComparator<InventoryType> orderByComparator)
-            throws NoSuchInventoryTypeException;
+    public InventoryType findByIsSaleable_Last(boolean isSaleable, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<InventoryType> orderByComparator) throws NoSuchInventoryTypeException;
 
 
     /**
-     * Returns the last inventory type in the ordered set where isSaleable = &#63;.
+     * Returns the last inventory type in the ordered set where isSaleable = &#63; and
+     * companyId = &#63;.
      *
      * @param isSaleable the is saleable
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching inventory type, or <code>null</code> if a matching
      *         inventory type could not be found
      */
-    public InventoryType fetchByIsSaleable_Last(boolean isSaleable,
+    public InventoryType fetchByIsSaleable_Last(boolean isSaleable, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<InventoryType> orderByComparator);
 
 
     /**
      * Returns the inventory types before and after the current inventory type in the
-     * ordered set where isSaleable = &#63;.
+     * ordered set where isSaleable = &#63; and companyId = &#63;.
      *
      * @param inventoryTypeIndex the primary key of the current inventory type
      * @param isSaleable the is saleable
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next inventory type
      * @throws NoSuchInventoryTypeException if a inventory type with the primary key could
      *             not be found
      */
-    public InventoryType[] findByIsSaleable_PrevAndNext(long inventoryTypeIndex, boolean isSaleable,
+    public InventoryType[] findByIsSaleable_PrevAndNext(long inventoryTypeIndex, boolean isSaleable, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<InventoryType> orderByComparator) throws NoSuchInventoryTypeException;
 
 
     /**
-     * Removes all the inventory types where isSaleable = &#63; from the database.
+     * Removes all the inventory types where isSaleable = &#63; and companyId = &#63; from
+     * the database.
      *
      * @param isSaleable the is saleable
+     * @param companyId the company ID
      */
-    public void removeByIsSaleable(boolean isSaleable);
+    public void removeByIsSaleable(boolean isSaleable, long companyId);
 
 
     /**
-     * Returns the number of inventory types where isSaleable = &#63;.
+     * Returns the number of inventory types where isSaleable = &#63; and companyId =
+     * &#63;.
      *
      * @param isSaleable the is saleable
+     * @param companyId the company ID
      * @return the number of matching inventory types
      */
-    public int countByIsSaleable(boolean isSaleable);
+    public int countByIsSaleable(boolean isSaleable, long companyId);
 
 
     /**
-     * Returns all the inventory types where saleableTag = &#63; and isSaleable = &#63;.
+     * Returns all the inventory types where saleableTag = &#63; and isSaleable = &#63;
+     * and companyId = &#63;.
      *
      * @param saleableTag the saleable tag
      * @param isSaleable the is saleable
+     * @param companyId the company ID
      * @return the matching inventory types
      */
-    public java.util.List<InventoryType> findBySaleableTag(String saleableTag, boolean isSaleable);
+    public java.util.List<InventoryType> findBySaleableTag(String saleableTag, boolean isSaleable, long companyId);
 
 
     /**
      * Returns a range of all the inventory types where saleableTag = &#63; and isSaleable
+     * = &#63; and companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>InventoryTypeModelImpl</code>.
+     * </p>
+     *
+     * @param saleableTag the saleable tag
+     * @param isSaleable the is saleable
+     * @param companyId the company ID
+     * @param start the lower bound of the range of inventory types
+     * @param end the upper bound of the range of inventory types (not inclusive)
+     * @return the range of matching inventory types
+     */
+    public java.util.List<InventoryType> findBySaleableTag(String saleableTag, boolean isSaleable, long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the inventory types where saleableTag = &#63; and
+     * isSaleable = &#63; and companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>InventoryTypeModelImpl</code>.
+     * </p>
+     *
+     * @param saleableTag the saleable tag
+     * @param isSaleable the is saleable
+     * @param companyId the company ID
+     * @param start the lower bound of the range of inventory types
+     * @param end the upper bound of the range of inventory types (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching inventory types
+     */
+    public java.util.List<InventoryType> findBySaleableTag(String saleableTag, boolean isSaleable, long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<InventoryType> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the inventory types where saleableTag = &#63; and
+     * isSaleable = &#63; and companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>InventoryTypeModelImpl</code>.
+     * </p>
+     *
+     * @param saleableTag the saleable tag
+     * @param isSaleable the is saleable
+     * @param companyId the company ID
+     * @param start the lower bound of the range of inventory types
+     * @param end the upper bound of the range of inventory types (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching inventory types
+     */
+    public java.util.List<InventoryType> findBySaleableTag(String saleableTag, boolean isSaleable, long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<InventoryType> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first inventory type in the ordered set where saleableTag = &#63; and
+     * isSaleable = &#63; and companyId = &#63;.
+     *
+     * @param saleableTag the saleable tag
+     * @param isSaleable the is saleable
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching inventory type
+     * @throws NoSuchInventoryTypeException if a matching inventory type could not be
+     *             found
+     */
+    public InventoryType findBySaleableTag_First(String saleableTag, boolean isSaleable, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<InventoryType> orderByComparator) throws NoSuchInventoryTypeException;
+
+
+    /**
+     * Returns the first inventory type in the ordered set where saleableTag = &#63; and
+     * isSaleable = &#63; and companyId = &#63;.
+     *
+     * @param saleableTag the saleable tag
+     * @param isSaleable the is saleable
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching inventory type, or <code>null</code> if a matching
+     *         inventory type could not be found
+     */
+    public InventoryType fetchBySaleableTag_First(String saleableTag, boolean isSaleable, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<InventoryType> orderByComparator);
+
+
+    /**
+     * Returns the last inventory type in the ordered set where saleableTag = &#63; and
+     * isSaleable = &#63; and companyId = &#63;.
+     *
+     * @param saleableTag the saleable tag
+     * @param isSaleable the is saleable
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching inventory type
+     * @throws NoSuchInventoryTypeException if a matching inventory type could not be
+     *             found
+     */
+    public InventoryType findBySaleableTag_Last(String saleableTag, boolean isSaleable, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<InventoryType> orderByComparator) throws NoSuchInventoryTypeException;
+
+
+    /**
+     * Returns the last inventory type in the ordered set where saleableTag = &#63; and
+     * isSaleable = &#63; and companyId = &#63;.
+     *
+     * @param saleableTag the saleable tag
+     * @param isSaleable the is saleable
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching inventory type, or <code>null</code> if a matching
+     *         inventory type could not be found
+     */
+    public InventoryType fetchBySaleableTag_Last(String saleableTag, boolean isSaleable, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<InventoryType> orderByComparator);
+
+
+    /**
+     * Returns the inventory types before and after the current inventory type in the
+     * ordered set where saleableTag = &#63; and isSaleable = &#63; and companyId = &#63;.
+     *
+     * @param inventoryTypeIndex the primary key of the current inventory type
+     * @param saleableTag the saleable tag
+     * @param isSaleable the is saleable
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next inventory type
+     * @throws NoSuchInventoryTypeException if a inventory type with the primary key could
+     *             not be found
+     */
+    public InventoryType[] findBySaleableTag_PrevAndNext(long inventoryTypeIndex, String saleableTag, boolean isSaleable, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<InventoryType> orderByComparator) throws NoSuchInventoryTypeException;
+
+
+    /**
+     * Removes all the inventory types where saleableTag = &#63; and isSaleable = &#63;
+     * and companyId = &#63; from the database.
+     *
+     * @param saleableTag the saleable tag
+     * @param isSaleable the is saleable
+     * @param companyId the company ID
+     */
+    public void removeBySaleableTag(String saleableTag, boolean isSaleable, long companyId);
+
+
+    /**
+     * Returns the number of inventory types where saleableTag = &#63; and isSaleable =
+     * &#63; and companyId = &#63;.
+     *
+     * @param saleableTag the saleable tag
+     * @param isSaleable the is saleable
+     * @param companyId the company ID
+     * @return the number of matching inventory types
+     */
+    public int countBySaleableTag(String saleableTag, boolean isSaleable, long companyId);
+
+
+    /**
+     * Returns all the inventory types where isAutoAccept = &#63; and companyId = &#63;.
+     *
+     * @param isAutoAccept the is auto accept
+     * @param companyId the company ID
+     * @return the matching inventory types
+     */
+    public java.util.List<InventoryType> findByisAutoAccept(boolean isAutoAccept, long companyId);
+
+
+    /**
+     * Returns a range of all the inventory types where isAutoAccept = &#63; and companyId
      * = &#63;.
      *
      * <p>
@@ -644,18 +906,18 @@ public interface InventoryTypePersistence extends BasePersistence<InventoryType>
      * include the default ORDER BY logic from <code>InventoryTypeModelImpl</code>.
      * </p>
      *
-     * @param saleableTag the saleable tag
-     * @param isSaleable the is saleable
+     * @param isAutoAccept the is auto accept
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory types
      * @param end the upper bound of the range of inventory types (not inclusive)
      * @return the range of matching inventory types
      */
-    public java.util.List<InventoryType> findBySaleableTag(String saleableTag, boolean isSaleable, int start, int end);
+    public java.util.List<InventoryType> findByisAutoAccept(boolean isAutoAccept, long companyId, int start, int end);
 
 
     /**
-     * Returns an ordered range of all the inventory types where saleableTag = &#63; and
-     * isSaleable = &#63;.
+     * Returns an ordered range of all the inventory types where isAutoAccept = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -668,21 +930,21 @@ public interface InventoryTypePersistence extends BasePersistence<InventoryType>
      * include the default ORDER BY logic from <code>InventoryTypeModelImpl</code>.
      * </p>
      *
-     * @param saleableTag the saleable tag
-     * @param isSaleable the is saleable
+     * @param isAutoAccept the is auto accept
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory types
      * @param end the upper bound of the range of inventory types (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching inventory types
      */
-    public java.util.List<InventoryType> findBySaleableTag(String saleableTag, boolean isSaleable, int start, int end,
+    public java.util.List<InventoryType> findByisAutoAccept(boolean isAutoAccept, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<InventoryType> orderByComparator);
 
 
     /**
-     * Returns an ordered range of all the inventory types where saleableTag = &#63; and
-     * isSaleable = &#63;.
+     * Returns an ordered range of all the inventory types where isAutoAccept = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -695,8 +957,8 @@ public interface InventoryTypePersistence extends BasePersistence<InventoryType>
      * include the default ORDER BY logic from <code>InventoryTypeModelImpl</code>.
      * </p>
      *
-     * @param saleableTag the saleable tag
-     * @param isSaleable the is saleable
+     * @param isAutoAccept the is auto accept
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory types
      * @param end the upper bound of the range of inventory types (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -704,121 +966,121 @@ public interface InventoryTypePersistence extends BasePersistence<InventoryType>
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching inventory types
      */
-    public java.util.List<InventoryType> findBySaleableTag(String saleableTag, boolean isSaleable, int start, int end,
+    public java.util.List<InventoryType> findByisAutoAccept(boolean isAutoAccept, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<InventoryType> orderByComparator, boolean useFinderCache);
 
 
     /**
-     * Returns the first inventory type in the ordered set where saleableTag = &#63; and
-     * isSaleable = &#63;.
+     * Returns the first inventory type in the ordered set where isAutoAccept = &#63; and
+     * companyId = &#63;.
      *
-     * @param saleableTag the saleable tag
-     * @param isSaleable the is saleable
+     * @param isAutoAccept the is auto accept
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching inventory type
      * @throws NoSuchInventoryTypeException if a matching inventory type could not be
      *             found
      */
-    public InventoryType findBySaleableTag_First(String saleableTag, boolean isSaleable,
+    public InventoryType findByisAutoAccept_First(boolean isAutoAccept, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<InventoryType> orderByComparator) throws NoSuchInventoryTypeException;
 
 
     /**
-     * Returns the first inventory type in the ordered set where saleableTag = &#63; and
-     * isSaleable = &#63;.
+     * Returns the first inventory type in the ordered set where isAutoAccept = &#63; and
+     * companyId = &#63;.
      *
-     * @param saleableTag the saleable tag
-     * @param isSaleable the is saleable
+     * @param isAutoAccept the is auto accept
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching inventory type, or <code>null</code> if a matching
      *         inventory type could not be found
      */
-    public InventoryType fetchBySaleableTag_First(String saleableTag, boolean isSaleable,
+    public InventoryType fetchByisAutoAccept_First(boolean isAutoAccept, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<InventoryType> orderByComparator);
 
 
     /**
-     * Returns the last inventory type in the ordered set where saleableTag = &#63; and
-     * isSaleable = &#63;.
+     * Returns the last inventory type in the ordered set where isAutoAccept = &#63; and
+     * companyId = &#63;.
      *
-     * @param saleableTag the saleable tag
-     * @param isSaleable the is saleable
+     * @param isAutoAccept the is auto accept
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching inventory type
      * @throws NoSuchInventoryTypeException if a matching inventory type could not be
      *             found
      */
-    public InventoryType findBySaleableTag_Last(String saleableTag, boolean isSaleable,
+    public InventoryType findByisAutoAccept_Last(boolean isAutoAccept, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<InventoryType> orderByComparator) throws NoSuchInventoryTypeException;
 
 
     /**
-     * Returns the last inventory type in the ordered set where saleableTag = &#63; and
-     * isSaleable = &#63;.
+     * Returns the last inventory type in the ordered set where isAutoAccept = &#63; and
+     * companyId = &#63;.
      *
-     * @param saleableTag the saleable tag
-     * @param isSaleable the is saleable
+     * @param isAutoAccept the is auto accept
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching inventory type, or <code>null</code> if a matching
      *         inventory type could not be found
      */
-    public InventoryType fetchBySaleableTag_Last(String saleableTag, boolean isSaleable,
+    public InventoryType fetchByisAutoAccept_Last(boolean isAutoAccept, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<InventoryType> orderByComparator);
 
 
     /**
      * Returns the inventory types before and after the current inventory type in the
-     * ordered set where saleableTag = &#63; and isSaleable = &#63;.
+     * ordered set where isAutoAccept = &#63; and companyId = &#63;.
      *
      * @param inventoryTypeIndex the primary key of the current inventory type
-     * @param saleableTag the saleable tag
-     * @param isSaleable the is saleable
+     * @param isAutoAccept the is auto accept
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next inventory type
      * @throws NoSuchInventoryTypeException if a inventory type with the primary key could
      *             not be found
      */
-    public InventoryType[] findBySaleableTag_PrevAndNext(long inventoryTypeIndex, String saleableTag, boolean isSaleable,
+    public InventoryType[] findByisAutoAccept_PrevAndNext(long inventoryTypeIndex, boolean isAutoAccept, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<InventoryType> orderByComparator) throws NoSuchInventoryTypeException;
 
 
     /**
-     * Removes all the inventory types where saleableTag = &#63; and isSaleable = &#63;
+     * Removes all the inventory types where isAutoAccept = &#63; and companyId = &#63;
      * from the database.
      *
-     * @param saleableTag the saleable tag
-     * @param isSaleable the is saleable
+     * @param isAutoAccept the is auto accept
+     * @param companyId the company ID
      */
-    public void removeBySaleableTag(String saleableTag, boolean isSaleable);
+    public void removeByisAutoAccept(boolean isAutoAccept, long companyId);
 
 
     /**
-     * Returns the number of inventory types where saleableTag = &#63; and isSaleable =
+     * Returns the number of inventory types where isAutoAccept = &#63; and companyId =
      * &#63;.
      *
-     * @param saleableTag the saleable tag
-     * @param isSaleable the is saleable
+     * @param isAutoAccept the is auto accept
+     * @param companyId the company ID
      * @return the number of matching inventory types
      */
-    public int countBySaleableTag(String saleableTag, boolean isSaleable);
+    public int countByisAutoAccept(boolean isAutoAccept, long companyId);
 
 
     /**
-     * Returns all the inventory types where isAutoAccept = &#63;.
+     * Returns all the inventory types where companyId = &#63;.
      *
-     * @param isAutoAccept the is auto accept
+     * @param companyId the company ID
      * @return the matching inventory types
      */
-    public java.util.List<InventoryType> findByisAutoAccept(boolean isAutoAccept);
+    public java.util.List<InventoryType> findByCompanyId(long companyId);
 
 
     /**
-     * Returns a range of all the inventory types where isAutoAccept = &#63;.
+     * Returns a range of all the inventory types where companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -831,16 +1093,16 @@ public interface InventoryTypePersistence extends BasePersistence<InventoryType>
      * include the default ORDER BY logic from <code>InventoryTypeModelImpl</code>.
      * </p>
      *
-     * @param isAutoAccept the is auto accept
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory types
      * @param end the upper bound of the range of inventory types (not inclusive)
      * @return the range of matching inventory types
      */
-    public java.util.List<InventoryType> findByisAutoAccept(boolean isAutoAccept, int start, int end);
+    public java.util.List<InventoryType> findByCompanyId(long companyId, int start, int end);
 
 
     /**
-     * Returns an ordered range of all the inventory types where isAutoAccept = &#63;.
+     * Returns an ordered range of all the inventory types where companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -853,19 +1115,19 @@ public interface InventoryTypePersistence extends BasePersistence<InventoryType>
      * include the default ORDER BY logic from <code>InventoryTypeModelImpl</code>.
      * </p>
      *
-     * @param isAutoAccept the is auto accept
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory types
      * @param end the upper bound of the range of inventory types (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching inventory types
      */
-    public java.util.List<InventoryType> findByisAutoAccept(boolean isAutoAccept, int start, int end,
+    public java.util.List<InventoryType> findByCompanyId(long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<InventoryType> orderByComparator);
 
 
     /**
-     * Returns an ordered range of all the inventory types where isAutoAccept = &#63;.
+     * Returns an ordered range of all the inventory types where companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -878,7 +1140,7 @@ public interface InventoryTypePersistence extends BasePersistence<InventoryType>
      * include the default ORDER BY logic from <code>InventoryTypeModelImpl</code>.
      * </p>
      *
-     * @param isAutoAccept the is auto accept
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory types
      * @param end the upper bound of the range of inventory types (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -886,95 +1148,93 @@ public interface InventoryTypePersistence extends BasePersistence<InventoryType>
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching inventory types
      */
-    public java.util.List<InventoryType> findByisAutoAccept(boolean isAutoAccept, int start, int end,
+    public java.util.List<InventoryType> findByCompanyId(long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<InventoryType> orderByComparator, boolean useFinderCache);
 
 
     /**
-     * Returns the first inventory type in the ordered set where isAutoAccept = &#63;.
+     * Returns the first inventory type in the ordered set where companyId = &#63;.
      *
-     * @param isAutoAccept the is auto accept
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching inventory type
      * @throws NoSuchInventoryTypeException if a matching inventory type could not be
      *             found
      */
-    public InventoryType findByisAutoAccept_First(boolean isAutoAccept,
-            com.liferay.portal.kernel.util.OrderByComparator<InventoryType> orderByComparator) throws NoSuchInventoryTypeException;
+    public InventoryType findByCompanyId_First(long companyId, com.liferay.portal.kernel.util.OrderByComparator<InventoryType> orderByComparator)
+            throws NoSuchInventoryTypeException;
 
 
     /**
-     * Returns the first inventory type in the ordered set where isAutoAccept = &#63;.
+     * Returns the first inventory type in the ordered set where companyId = &#63;.
      *
-     * @param isAutoAccept the is auto accept
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching inventory type, or <code>null</code> if a matching
      *         inventory type could not be found
      */
-    public InventoryType fetchByisAutoAccept_First(boolean isAutoAccept,
-            com.liferay.portal.kernel.util.OrderByComparator<InventoryType> orderByComparator);
+    public InventoryType fetchByCompanyId_First(long companyId, com.liferay.portal.kernel.util.OrderByComparator<InventoryType> orderByComparator);
 
 
     /**
-     * Returns the last inventory type in the ordered set where isAutoAccept = &#63;.
+     * Returns the last inventory type in the ordered set where companyId = &#63;.
      *
-     * @param isAutoAccept the is auto accept
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching inventory type
      * @throws NoSuchInventoryTypeException if a matching inventory type could not be
      *             found
      */
-    public InventoryType findByisAutoAccept_Last(boolean isAutoAccept,
-            com.liferay.portal.kernel.util.OrderByComparator<InventoryType> orderByComparator) throws NoSuchInventoryTypeException;
+    public InventoryType findByCompanyId_Last(long companyId, com.liferay.portal.kernel.util.OrderByComparator<InventoryType> orderByComparator)
+            throws NoSuchInventoryTypeException;
 
 
     /**
-     * Returns the last inventory type in the ordered set where isAutoAccept = &#63;.
+     * Returns the last inventory type in the ordered set where companyId = &#63;.
      *
-     * @param isAutoAccept the is auto accept
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching inventory type, or <code>null</code> if a matching
      *         inventory type could not be found
      */
-    public InventoryType fetchByisAutoAccept_Last(boolean isAutoAccept,
-            com.liferay.portal.kernel.util.OrderByComparator<InventoryType> orderByComparator);
+    public InventoryType fetchByCompanyId_Last(long companyId, com.liferay.portal.kernel.util.OrderByComparator<InventoryType> orderByComparator);
 
 
     /**
      * Returns the inventory types before and after the current inventory type in the
-     * ordered set where isAutoAccept = &#63;.
+     * ordered set where companyId = &#63;.
      *
      * @param inventoryTypeIndex the primary key of the current inventory type
-     * @param isAutoAccept the is auto accept
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next inventory type
      * @throws NoSuchInventoryTypeException if a inventory type with the primary key could
      *             not be found
      */
-    public InventoryType[] findByisAutoAccept_PrevAndNext(long inventoryTypeIndex, boolean isAutoAccept,
+    public InventoryType[] findByCompanyId_PrevAndNext(long inventoryTypeIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<InventoryType> orderByComparator) throws NoSuchInventoryTypeException;
 
 
     /**
-     * Removes all the inventory types where isAutoAccept = &#63; from the database.
+     * Removes all the inventory types where companyId = &#63; from the database.
      *
-     * @param isAutoAccept the is auto accept
+     * @param companyId the company ID
      */
-    public void removeByisAutoAccept(boolean isAutoAccept);
+    public void removeByCompanyId(long companyId);
 
 
     /**
-     * Returns the number of inventory types where isAutoAccept = &#63;.
+     * Returns the number of inventory types where companyId = &#63;.
      *
-     * @param isAutoAccept the is auto accept
+     * @param companyId the company ID
      * @return the number of matching inventory types
      */
-    public int countByisAutoAccept(boolean isAutoAccept);
+    public int countByCompanyId(long companyId);
 
 
     /**
