@@ -5,6 +5,7 @@ import com.alepo.se.crm.subscriber.model.BillTestUsers;
 import com.alepo.se.crm.subscriber.service.base.BillTestUsersLocalServiceBaseImpl;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.List;
 
@@ -49,7 +50,7 @@ public class BillTestUsersLocalServiceImpl extends BillTestUsersLocalServiceBase
      */
     public List<BillTestUsers> getRelationsByTargetIndex(long targetIndex) throws SystemException
     {
-        return billTestUsersPersistence.findByTargetIndex(targetIndex);
+        return billTestUsersPersistence.findByTargetIndex(targetIndex, CompanyThreadLocal.getCompanyId());
     }
 
 
@@ -69,6 +70,6 @@ public class BillTestUsersLocalServiceImpl extends BillTestUsersLocalServiceBase
      */
     public BillTestUsers getRelationsByTargetIndexAndUserId(long targetIndex, long userIIndex) throws NoSuchBillTestUsersException, SystemException
     {
-        return billTestUsersPersistence.findByTargetByTargetIndexAndUserIndex(targetIndex, userIIndex);
+        return billTestUsersPersistence.findByTargetByTargetIndexAndUserIndex(targetIndex, userIIndex, CompanyThreadLocal.getCompanyId());
     }
 }

@@ -138,72 +138,80 @@ public class SubscriberOTPLogUtil
 
 
     /**
-     * Returns the subscriber otp log where emailOrMobile = &#63; or throws a
-     * <code>NoSuchSubscriberOTPLogException</code> if it could not be found.
+     * Returns the subscriber otp log where emailOrMobile = &#63; and companyId = &#63; or
+     * throws a <code>NoSuchSubscriberOTPLogException</code> if it could not be found.
      *
      * @param emailOrMobile the email or mobile
+     * @param companyId the company ID
      * @return the matching subscriber otp log
      * @throws NoSuchSubscriberOTPLogException if a matching subscriber otp log could not
      *             be found
      */
-    public static SubscriberOTPLog findByEmailOrMobile(String emailOrMobile)
+    public static SubscriberOTPLog findByEmailOrMobile(String emailOrMobile, long companyId)
             throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberOTPLogException
     {
-        return getPersistence().findByEmailOrMobile(emailOrMobile);
+        return getPersistence().findByEmailOrMobile(emailOrMobile, companyId);
     }
 
 
     /**
-     * Returns the subscriber otp log where emailOrMobile = &#63; or returns
-     * <code>null</code> if it could not be found. Uses the finder cache.
+     * Returns the subscriber otp log where emailOrMobile = &#63; and companyId = &#63; or
+     * returns <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param emailOrMobile the email or mobile
+     * @param companyId the company ID
      * @return the matching subscriber otp log, or <code>null</code> if a matching
      *         subscriber otp log could not be found
      */
-    public static SubscriberOTPLog fetchByEmailOrMobile(String emailOrMobile)
+    public static SubscriberOTPLog fetchByEmailOrMobile(String emailOrMobile, long companyId)
     {
-        return getPersistence().fetchByEmailOrMobile(emailOrMobile);
+        return getPersistence().fetchByEmailOrMobile(emailOrMobile, companyId);
     }
 
 
     /**
-     * Returns the subscriber otp log where emailOrMobile = &#63; or returns
-     * <code>null</code> if it could not be found, optionally using the finder cache.
+     * Returns the subscriber otp log where emailOrMobile = &#63; and companyId = &#63; or
+     * returns <code>null</code> if it could not be found, optionally using the finder
+     * cache.
      *
      * @param emailOrMobile the email or mobile
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching subscriber otp log, or <code>null</code> if a matching
      *         subscriber otp log could not be found
      */
-    public static SubscriberOTPLog fetchByEmailOrMobile(String emailOrMobile, boolean useFinderCache)
+    public static SubscriberOTPLog fetchByEmailOrMobile(String emailOrMobile, long companyId, boolean useFinderCache)
     {
-        return getPersistence().fetchByEmailOrMobile(emailOrMobile, useFinderCache);
+        return getPersistence().fetchByEmailOrMobile(emailOrMobile, companyId, useFinderCache);
     }
 
 
     /**
-     * Removes the subscriber otp log where emailOrMobile = &#63; from the database.
+     * Removes the subscriber otp log where emailOrMobile = &#63; and companyId = &#63;
+     * from the database.
      *
      * @param emailOrMobile the email or mobile
+     * @param companyId the company ID
      * @return the subscriber otp log that was removed
      */
-    public static SubscriberOTPLog removeByEmailOrMobile(String emailOrMobile)
+    public static SubscriberOTPLog removeByEmailOrMobile(String emailOrMobile, long companyId)
             throws com.alepo.se.crm.subscriber.exception.NoSuchSubscriberOTPLogException
     {
-        return getPersistence().removeByEmailOrMobile(emailOrMobile);
+        return getPersistence().removeByEmailOrMobile(emailOrMobile, companyId);
     }
 
 
     /**
-     * Returns the number of subscriber otp logs where emailOrMobile = &#63;.
+     * Returns the number of subscriber otp logs where emailOrMobile = &#63; and companyId
+     * = &#63;.
      *
      * @param emailOrMobile the email or mobile
+     * @param companyId the company ID
      * @return the number of matching subscriber otp logs
      */
-    public static int countByEmailOrMobile(String emailOrMobile)
+    public static int countByEmailOrMobile(String emailOrMobile, long companyId)
     {
-        return getPersistence().countByEmailOrMobile(emailOrMobile);
+        return getPersistence().countByEmailOrMobile(emailOrMobile, companyId);
     }
 
 

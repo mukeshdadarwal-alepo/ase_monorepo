@@ -17,6 +17,7 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.Date;
 import java.util.List;
@@ -186,7 +187,8 @@ public class SubscriberRewardPointLocalServiceImpl extends SubscriberRewardPoint
      */
     public List<SubscriberRewardPoint> getActiveRewardPoints(long subscriberIndex) throws SystemException
     {
-        return this.subscriberRewardPointPersistence.findBySubscriberActiveRewardPoints(subscriberIndex, new Date(), 0l);
+        return this.subscriberRewardPointPersistence.findBySubscriberActiveRewardPoints(subscriberIndex, new Date(), 0l,
+                CompanyThreadLocal.getCompanyId());
     }
 
 
@@ -204,7 +206,7 @@ public class SubscriberRewardPointLocalServiceImpl extends SubscriberRewardPoint
      */
     public List<SubscriberRewardPoint> getExpireRewardPoint(Date currentDate) throws SystemException
     {
-        return this.subscriberRewardPointPersistence.findBySubscriberExpireRewardPoint(currentDate, false);
+        return this.subscriberRewardPointPersistence.findBySubscriberExpireRewardPoint(currentDate, false, CompanyThreadLocal.getCompanyId());
     }
 
 

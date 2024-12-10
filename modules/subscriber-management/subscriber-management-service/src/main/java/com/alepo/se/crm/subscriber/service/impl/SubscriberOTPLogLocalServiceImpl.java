@@ -7,6 +7,7 @@ import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import org.osgi.service.component.annotations.Component;
 
@@ -52,7 +53,7 @@ public class SubscriberOTPLogLocalServiceImpl extends SubscriberOTPLogLocalServi
     {
         try
         {
-            return subscriberOTPLogPersistence.fetchByEmailOrMobile(emailOrMobile);
+            return subscriberOTPLogPersistence.fetchByEmailOrMobile(emailOrMobile, CompanyThreadLocal.getCompanyId());
         }
         catch (SystemException e)
         {
@@ -76,7 +77,7 @@ public class SubscriberOTPLogLocalServiceImpl extends SubscriberOTPLogLocalServi
     {
         try
         {
-            deleteSubscriberOTPLog(subscriberOTPLogPersistence.findByEmailOrMobile(emailOrMobile));
+            deleteSubscriberOTPLog(subscriberOTPLogPersistence.findByEmailOrMobile(emailOrMobile, CompanyThreadLocal.getCompanyId()));
         }
         catch (SystemException | NoSuchSubscriberOTPLogException e)
         {

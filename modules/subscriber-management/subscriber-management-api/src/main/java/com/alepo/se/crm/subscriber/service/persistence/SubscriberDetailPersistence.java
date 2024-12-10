@@ -161,16 +161,19 @@ public interface SubscriberDetailPersistence extends BasePersistence<SubscriberD
 
 
     /**
-     * Returns all the subscriber details where affiliateIndex = &#63;.
+     * Returns all the subscriber details where affiliateIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @return the matching subscriber details
      */
-    public java.util.List<SubscriberDetail> findByAffiliateIndex(int affiliateIndex);
+    public java.util.List<SubscriberDetail> findByAffiliateIndex(int affiliateIndex, long companyId);
 
 
     /**
-     * Returns a range of all the subscriber details where affiliateIndex = &#63;.
+     * Returns a range of all the subscriber details where affiliateIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -184,16 +187,17 @@ public interface SubscriberDetailPersistence extends BasePersistence<SubscriberD
      * </p>
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscriber details
      * @param end the upper bound of the range of subscriber details (not inclusive)
      * @return the range of matching subscriber details
      */
-    public java.util.List<SubscriberDetail> findByAffiliateIndex(int affiliateIndex, int start, int end);
+    public java.util.List<SubscriberDetail> findByAffiliateIndex(int affiliateIndex, long companyId, int start, int end);
 
 
     /**
-     * Returns an ordered range of all the subscriber details where affiliateIndex =
-     * &#63;.
+     * Returns an ordered range of all the subscriber details where affiliateIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -207,19 +211,20 @@ public interface SubscriberDetailPersistence extends BasePersistence<SubscriberD
      * </p>
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscriber details
      * @param end the upper bound of the range of subscriber details (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching subscriber details
      */
-    public java.util.List<SubscriberDetail> findByAffiliateIndex(int affiliateIndex, int start, int end,
+    public java.util.List<SubscriberDetail> findByAffiliateIndex(int affiliateIndex, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<SubscriberDetail> orderByComparator);
 
 
     /**
-     * Returns an ordered range of all the subscriber details where affiliateIndex =
-     * &#63;.
+     * Returns an ordered range of all the subscriber details where affiliateIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -233,6 +238,7 @@ public interface SubscriberDetailPersistence extends BasePersistence<SubscriberD
      * </p>
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param start the lower bound of the range of subscriber details
      * @param end the upper bound of the range of subscriber details (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -240,97 +246,108 @@ public interface SubscriberDetailPersistence extends BasePersistence<SubscriberD
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching subscriber details
      */
-    public java.util.List<SubscriberDetail> findByAffiliateIndex(int affiliateIndex, int start, int end,
+    public java.util.List<SubscriberDetail> findByAffiliateIndex(int affiliateIndex, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<SubscriberDetail> orderByComparator, boolean useFinderCache);
 
 
     /**
-     * Returns the first subscriber detail in the ordered set where affiliateIndex =
-     * &#63;.
+     * Returns the first subscriber detail in the ordered set where affiliateIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching subscriber detail
      * @throws NoSuchSubscriberDetailException if a matching subscriber detail could not
      *             be found
      */
-    public SubscriberDetail findByAffiliateIndex_First(int affiliateIndex,
+    public SubscriberDetail findByAffiliateIndex_First(int affiliateIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<SubscriberDetail> orderByComparator) throws NoSuchSubscriberDetailException;
 
 
     /**
-     * Returns the first subscriber detail in the ordered set where affiliateIndex =
-     * &#63;.
+     * Returns the first subscriber detail in the ordered set where affiliateIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching subscriber detail, or <code>null</code> if a matching
      *         subscriber detail could not be found
      */
-    public SubscriberDetail fetchByAffiliateIndex_First(int affiliateIndex,
+    public SubscriberDetail fetchByAffiliateIndex_First(int affiliateIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<SubscriberDetail> orderByComparator);
 
 
     /**
-     * Returns the last subscriber detail in the ordered set where affiliateIndex = &#63;.
+     * Returns the last subscriber detail in the ordered set where affiliateIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching subscriber detail
      * @throws NoSuchSubscriberDetailException if a matching subscriber detail could not
      *             be found
      */
-    public SubscriberDetail findByAffiliateIndex_Last(int affiliateIndex,
+    public SubscriberDetail findByAffiliateIndex_Last(int affiliateIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<SubscriberDetail> orderByComparator) throws NoSuchSubscriberDetailException;
 
 
     /**
-     * Returns the last subscriber detail in the ordered set where affiliateIndex = &#63;.
+     * Returns the last subscriber detail in the ordered set where affiliateIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching subscriber detail, or <code>null</code> if a matching
      *         subscriber detail could not be found
      */
-    public SubscriberDetail fetchByAffiliateIndex_Last(int affiliateIndex,
+    public SubscriberDetail fetchByAffiliateIndex_Last(int affiliateIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<SubscriberDetail> orderByComparator);
 
 
     /**
      * Returns the subscriber details before and after the current subscriber detail in
-     * the ordered set where affiliateIndex = &#63;.
+     * the ordered set where affiliateIndex = &#63; and companyId = &#63;.
      *
      * @param userIndex the primary key of the current subscriber detail
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next subscriber detail
      * @throws NoSuchSubscriberDetailException if a subscriber detail with the primary key
      *             could not be found
      */
-    public SubscriberDetail[] findByAffiliateIndex_PrevAndNext(long userIndex, int affiliateIndex,
+    public SubscriberDetail[] findByAffiliateIndex_PrevAndNext(long userIndex, int affiliateIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<SubscriberDetail> orderByComparator) throws NoSuchSubscriberDetailException;
 
 
     /**
-     * Removes all the subscriber details where affiliateIndex = &#63; from the database.
+     * Removes all the subscriber details where affiliateIndex = &#63; and companyId =
+     * &#63; from the database.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      */
-    public void removeByAffiliateIndex(int affiliateIndex);
+    public void removeByAffiliateIndex(int affiliateIndex, long companyId);
 
 
     /**
-     * Returns the number of subscriber details where affiliateIndex = &#63;.
+     * Returns the number of subscriber details where affiliateIndex = &#63; and companyId
+     * = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @return the number of matching subscriber details
      */
-    public int countByAffiliateIndex(int affiliateIndex);
+    public int countByAffiliateIndex(int affiliateIndex, long companyId);
 
 
     /**
