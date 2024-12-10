@@ -1,4 +1,5 @@
 create table DispatchOrder (
+	companyId LONG,
 	DispatchOrderIndex LONG not null primary key,
 	DispatchDate DATE null,
 	SalesOrderIndex LONG,
@@ -21,6 +22,7 @@ create table DispatchOrder (
 );
 
 create table DispatchOrderDetail (
+	companyId LONG,
 	DispatchOrderDetailIndex LONG not null primary key,
 	DispatchOrderIndex LONG,
 	InventoryTypeIndex LONG,
@@ -40,6 +42,7 @@ create table DispatchOrderDetail (
 );
 
 create table InventoryDepletionThreshold (
+	companyId LONG,
 	thresholdIndex LONG not null primary key,
 	InventoryTypeIndex LONG,
 	affiliateIndex LONG,
@@ -47,6 +50,7 @@ create table InventoryDepletionThreshold (
 );
 
 create table InventoryTypeConfig (
+	companyId LONG,
 	configIndex LONG not null primary key,
 	inventorySalesConfigName VARCHAR(75) null,
 	description VARCHAR(75) null,
@@ -56,7 +60,13 @@ create table InventoryTypeConfig (
 	stateTaxPolicyIndex VARCHAR(75) null
 );
 
+create table QustomQuery (
+	companyId LONG,
+	queryId LONG not null primary key
+);
+
 create table SalesOrder (
+	companyId LONG,
 	SalesOrderIndex LONG not null primary key,
 	SalesOrderDate DATE null,
 	customerName VARCHAR(75) null,
@@ -67,6 +77,7 @@ create table SalesOrder (
 );
 
 create table SalesOrderDetail (
+	companyId LONG,
 	SalesOrderDetailIndex LONG not null primary key,
 	SalesOrderIndex LONG,
 	InventoryTypeIndex LONG,
@@ -82,6 +93,7 @@ create table SalesOrderDetail (
 );
 
 create table SalesReturn (
+	companyId LONG,
 	returnIndex LONG not null primary key,
 	DispatchOrderIndex LONG,
 	RefundTotal DOUBLE,
@@ -91,6 +103,7 @@ create table SalesReturn (
 );
 
 create table SalesReturnDetail (
+	companyId LONG,
 	returnDetailIndex LONG not null primary key,
 	returnIndex LONG,
 	DispatchOrderItemIndex LONG,
@@ -100,6 +113,7 @@ create table SalesReturnDetail (
 );
 
 create table StockTransferHistory (
+	companyId LONG,
 	id LONG not null primary key,
 	stockTransferId LONG,
 	status INTEGER,
@@ -108,12 +122,14 @@ create table StockTransferHistory (
 );
 
 create table StockTransferItems (
+	companyId LONG,
 	TransferItemIndex LONG not null primary key,
 	ItemIndex LONG,
 	NoteIndex LONG
 );
 
 create table StockTransferNoteDetail (
+	companyId LONG,
 	stockTransferNoteDetailIndex LONG not null primary key,
 	NoteIndex LONG,
 	InventoryTypeIndex LONG,
@@ -131,6 +147,7 @@ create table StockTransferNoteDetail (
 );
 
 create table StockTransferNotes (
+	companyId LONG,
 	NoteIndex LONG not null primary key,
 	TransferType VARCHAR(75) null,
 	CreationTime DATE null,
@@ -145,6 +162,7 @@ create table StockTransferNotes (
 );
 
 create table airtimeTransaction (
+	companyId LONG,
 	airtimeTransactionIndex LONG not null primary key,
 	historyIndex LONG,
 	afiliateIndex LONG,
@@ -179,6 +197,7 @@ create table airtimeTransaction (
 );
 
 create table airtimereversals (
+	companyId LONG,
 	AIRTIMEREVERSALINDEX LONG not null primary key,
 	SALESORDERINDEX LONG,
 	DISPATCHORDERDETAILINDEX LONG,
@@ -195,6 +214,7 @@ create table airtimereversals (
 );
 
 create table inventoryRepositoryHistory (
+	companyId LONG,
 	inventoryRepositoryHistoryIndex LONG not null primary key,
 	inventoryRepositoryIndex LONG,
 	QuarantinePeriod INTEGER,
@@ -227,6 +247,7 @@ create table inventoryRepositoryHistory (
 );
 
 create table inventoryrepository (
+	companyId LONG,
 	InventoryRepositoryIndex LONG not null primary key,
 	InventoryItem VARCHAR(75) null,
 	UserIndex LONG,
@@ -278,6 +299,7 @@ create table inventoryrepository (
 );
 
 create table inventorytype (
+	companyId LONG,
 	InventoryTypeIndex LONG not null primary key,
 	InventoryTypeName VARCHAR(75) null,
 	Description VARCHAR(75) null,
@@ -323,6 +345,7 @@ create table inventorytype (
 );
 
 create table stockTransferPolicy (
+	companyId LONG,
 	policyIndex LONG not null primary key,
 	affiliateIndex LONG,
 	description VARCHAR(75) null,
@@ -334,6 +357,7 @@ create table stockTransferPolicy (
 );
 
 create table stockTransferPolicyDetail (
+	companyId LONG,
 	policyDetailIndex LONG not null,
 	policyIndex LONG,
 	taxTypeIndex LONG,

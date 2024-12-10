@@ -13,6 +13,7 @@ package com.alepo.se.crm.inventory.model;
 
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.model.ShardedModel;
 
 import java.util.Date;
 
@@ -37,7 +38,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface DispatchOrderModel extends BaseModel<DispatchOrder>
+public interface DispatchOrderModel extends BaseModel<DispatchOrder>, ShardedModel
 {
 
     /*
@@ -61,6 +62,24 @@ public interface DispatchOrderModel extends BaseModel<DispatchOrder>
      * @param primaryKey the primary key of this dispatch order
      */
     public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the company ID of this dispatch order.
+     *
+     * @return the company ID of this dispatch order
+     */
+    @Override
+    public long getCompanyId();
+
+
+    /**
+     * Sets the company ID of this dispatch order.
+     *
+     * @param companyId the company ID of this dispatch order
+     */
+    @Override
+    public void setCompanyId(long companyId);
 
 
     /**

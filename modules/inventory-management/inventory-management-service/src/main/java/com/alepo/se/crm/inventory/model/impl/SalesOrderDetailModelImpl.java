@@ -72,13 +72,14 @@ public class SalesOrderDetailModelImpl extends BaseModelImpl<SalesOrderDetail> i
      * instead.
      */
     public static final String TABLE_NAME = "SalesOrderDetail";
-    public static final Object[][] TABLE_COLUMNS = {{"SalesOrderDetailIndex", Types.BIGINT}, {"SalesOrderIndex", Types.BIGINT},
-            {"InventoryTypeIndex", Types.BIGINT}, {"DeviceType", Types.VARCHAR}, {"quantity", Types.BIGINT}, {"cost", Types.DOUBLE},
-            {"taxPercent", Types.DOUBLE}, {"discountPercent", Types.DOUBLE}, {"SerialNumber", Types.VARCHAR}, {"DiscountFlat", Types.DOUBLE},
-            {"taxExclusiveAmount", Types.DOUBLE}, {"taxTypeIndex", Types.BIGINT}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"SalesOrderDetailIndex", Types.BIGINT},
+            {"SalesOrderIndex", Types.BIGINT}, {"InventoryTypeIndex", Types.BIGINT}, {"DeviceType", Types.VARCHAR}, {"quantity", Types.BIGINT},
+            {"cost", Types.DOUBLE}, {"taxPercent", Types.DOUBLE}, {"discountPercent", Types.DOUBLE}, {"SerialNumber", Types.VARCHAR},
+            {"DiscountFlat", Types.DOUBLE}, {"taxExclusiveAmount", Types.DOUBLE}, {"taxTypeIndex", Types.BIGINT}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("SalesOrderDetailIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("SalesOrderIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("InventoryTypeIndex", Types.BIGINT);
@@ -92,7 +93,7 @@ public class SalesOrderDetailModelImpl extends BaseModelImpl<SalesOrderDetail> i
         TABLE_COLUMNS_MAP.put("taxExclusiveAmount", Types.DOUBLE);
         TABLE_COLUMNS_MAP.put("taxTypeIndex", Types.BIGINT);
     }
-    public static final String TABLE_SQL_CREATE = "create table SalesOrderDetail (SalesOrderDetailIndex LONG not null primary key,SalesOrderIndex LONG,InventoryTypeIndex LONG,DeviceType VARCHAR(75) null,quantity LONG,cost DOUBLE,taxPercent DOUBLE,discountPercent DOUBLE,SerialNumber VARCHAR(75) null,DiscountFlat DOUBLE,taxExclusiveAmount DOUBLE,taxTypeIndex LONG)";
+    public static final String TABLE_SQL_CREATE = "create table SalesOrderDetail (companyId LONG,SalesOrderDetailIndex LONG not null primary key,SalesOrderIndex LONG,InventoryTypeIndex LONG,DeviceType VARCHAR(75) null,quantity LONG,cost DOUBLE,taxPercent DOUBLE,discountPercent DOUBLE,SerialNumber VARCHAR(75) null,DiscountFlat DOUBLE,taxExclusiveAmount DOUBLE,taxTypeIndex LONG)";
     public static final String TABLE_SQL_DROP = "drop table SalesOrderDetail";
     public static final String ORDER_BY_JPQL = " ORDER BY salesOrderDetail.salesOrderDetailIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY SalesOrderDetail.SalesOrderDetailIndex ASC";
@@ -103,17 +104,22 @@ public class SalesOrderDetailModelImpl extends BaseModelImpl<SalesOrderDetail> i
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long SALESORDERINDEX_COLUMN_BITMASK = 1L;
+    public static final long COMPANYID_COLUMN_BITMASK = 1L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long SERIALNUMBER_COLUMN_BITMASK = 2L;
+    public static final long SALESORDERINDEX_COLUMN_BITMASK = 2L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long SALESORDERDETAILINDEX_COLUMN_BITMASK = 4L;
+    public static final long SERIALNUMBER_COLUMN_BITMASK = 4L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long SALESORDERDETAILINDEX_COLUMN_BITMASK = 8L;
 
 
     /**
@@ -149,6 +155,7 @@ public class SalesOrderDetailModelImpl extends BaseModelImpl<SalesOrderDetail> i
             return null;
         }
         SalesOrderDetail model = new SalesOrderDetailImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setSalesOrderDetailIndex(soapModel.getSalesOrderDetailIndex());
         model.setSalesOrderIndex(soapModel.getSalesOrderIndex());
         model.setInventoryTypeIndex(soapModel.getInventoryTypeIndex());
@@ -307,6 +314,8 @@ public class SalesOrderDetailModelImpl extends BaseModelImpl<SalesOrderDetail> i
     {
         Map<String, Function<SalesOrderDetail, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<SalesOrderDetail, Object>>();
         Map<String, BiConsumer<SalesOrderDetail, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<SalesOrderDetail, ?>>();
+        attributeGetterFunctions.put("companyId", SalesOrderDetail::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<SalesOrderDetail, Long>) SalesOrderDetail::setCompanyId);
         attributeGetterFunctions.put("salesOrderDetailIndex", SalesOrderDetail::getSalesOrderDetailIndex);
         attributeSetterBiConsumers.put("salesOrderDetailIndex", (BiConsumer<SalesOrderDetail, Long>) SalesOrderDetail::setSalesOrderDetailIndex);
         attributeGetterFunctions.put("salesOrderIndex", SalesOrderDetail::getSalesOrderIndex);
@@ -333,6 +342,36 @@ public class SalesOrderDetailModelImpl extends BaseModelImpl<SalesOrderDetail> i
         attributeSetterBiConsumers.put("taxTypeIndex", (BiConsumer<SalesOrderDetail, Long>) SalesOrderDetail::setTaxTypeIndex);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -624,7 +663,7 @@ public class SalesOrderDetailModelImpl extends BaseModelImpl<SalesOrderDetail> i
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, SalesOrderDetail.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), SalesOrderDetail.class.getName(), getPrimaryKey());
     }
 
 
@@ -652,6 +691,7 @@ public class SalesOrderDetailModelImpl extends BaseModelImpl<SalesOrderDetail> i
     public Object clone()
     {
         SalesOrderDetailImpl salesOrderDetailImpl = new SalesOrderDetailImpl();
+        salesOrderDetailImpl.setCompanyId(getCompanyId());
         salesOrderDetailImpl.setSalesOrderDetailIndex(getSalesOrderDetailIndex());
         salesOrderDetailImpl.setSalesOrderIndex(getSalesOrderIndex());
         salesOrderDetailImpl.setInventoryTypeIndex(getInventoryTypeIndex());
@@ -753,6 +793,7 @@ public class SalesOrderDetailModelImpl extends BaseModelImpl<SalesOrderDetail> i
     public CacheModel<SalesOrderDetail> toCacheModel()
     {
         SalesOrderDetailCacheModel salesOrderDetailCacheModel = new SalesOrderDetailCacheModel();
+        salesOrderDetailCacheModel.companyId = getCompanyId();
         salesOrderDetailCacheModel.salesOrderDetailIndex = getSalesOrderDetailIndex();
         salesOrderDetailCacheModel.salesOrderIndex = getSalesOrderIndex();
         salesOrderDetailCacheModel.inventoryTypeIndex = getInventoryTypeIndex();
@@ -831,6 +872,7 @@ public class SalesOrderDetailModelImpl extends BaseModelImpl<SalesOrderDetail> i
         private static final Function<InvocationHandler, SalesOrderDetail> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _salesOrderDetailIndex;
     private long _salesOrderIndex;
     private long _inventoryTypeIndex;
@@ -874,6 +916,7 @@ public class SalesOrderDetailModelImpl extends BaseModelImpl<SalesOrderDetail> i
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("SalesOrderDetailIndex", _salesOrderDetailIndex);
         _columnOriginalValues.put("SalesOrderIndex", _salesOrderIndex);
         _columnOriginalValues.put("InventoryTypeIndex", _inventoryTypeIndex);
@@ -912,18 +955,19 @@ public class SalesOrderDetailModelImpl extends BaseModelImpl<SalesOrderDetail> i
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("SalesOrderDetailIndex", 1L);
-        columnBitmasks.put("SalesOrderIndex", 2L);
-        columnBitmasks.put("InventoryTypeIndex", 4L);
-        columnBitmasks.put("DeviceType", 8L);
-        columnBitmasks.put("quantity", 16L);
-        columnBitmasks.put("cost", 32L);
-        columnBitmasks.put("taxPercent", 64L);
-        columnBitmasks.put("discountPercent", 128L);
-        columnBitmasks.put("SerialNumber", 256L);
-        columnBitmasks.put("DiscountFlat", 512L);
-        columnBitmasks.put("taxExclusiveAmount", 1024L);
-        columnBitmasks.put("taxTypeIndex", 2048L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("SalesOrderDetailIndex", 2L);
+        columnBitmasks.put("SalesOrderIndex", 4L);
+        columnBitmasks.put("InventoryTypeIndex", 8L);
+        columnBitmasks.put("DeviceType", 16L);
+        columnBitmasks.put("quantity", 32L);
+        columnBitmasks.put("cost", 64L);
+        columnBitmasks.put("taxPercent", 128L);
+        columnBitmasks.put("discountPercent", 256L);
+        columnBitmasks.put("SerialNumber", 512L);
+        columnBitmasks.put("DiscountFlat", 1024L);
+        columnBitmasks.put("taxExclusiveAmount", 2048L);
+        columnBitmasks.put("taxTypeIndex", 4096L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

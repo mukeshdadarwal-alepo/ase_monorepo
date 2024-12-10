@@ -32,6 +32,7 @@ public class InventoryDepletionThresholdSoap implements Serializable
     public static InventoryDepletionThresholdSoap toSoapModel(InventoryDepletionThreshold model)
     {
         InventoryDepletionThresholdSoap soapModel = new InventoryDepletionThresholdSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setThresholdIndex(model.getThresholdIndex());
         soapModel.setInventoryTypeIndex(model.getInventoryTypeIndex());
         soapModel.setAffiliateIndex(model.getAffiliateIndex());
@@ -98,6 +99,18 @@ public class InventoryDepletionThresholdSoap implements Serializable
     }
 
 
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
+    }
+
+
     public long getThresholdIndex()
     {
         return _thresholdIndex;
@@ -145,6 +158,7 @@ public class InventoryDepletionThresholdSoap implements Serializable
         _depletionAlertThreshold = depletionAlertThreshold;
     }
 
+    private long _companyId;
     private long _thresholdIndex;
     private long _inventoryTypeIndex;
     private long _affiliateIndex;

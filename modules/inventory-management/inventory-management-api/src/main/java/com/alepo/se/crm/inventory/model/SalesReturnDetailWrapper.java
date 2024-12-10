@@ -40,6 +40,7 @@ public class SalesReturnDetailWrapper extends BaseModelWrapper<SalesReturnDetail
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("returnDetailIndex", getReturnDetailIndex());
         attributes.put("returnIndex", getReturnIndex());
         attributes.put("dispatchOrderItemIndex", getDispatchOrderItemIndex());
@@ -53,6 +54,11 @@ public class SalesReturnDetailWrapper extends BaseModelWrapper<SalesReturnDetail
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long returnDetailIndex = (Long) attributes.get("returnDetailIndex");
         if (returnDetailIndex != null)
         {
@@ -83,6 +89,18 @@ public class SalesReturnDetailWrapper extends BaseModelWrapper<SalesReturnDetail
         {
             setRefund(refund);
         }
+    }
+
+
+    /**
+     * Returns the company ID of this sales return detail.
+     *
+     * @return the company ID of this sales return detail
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -174,6 +192,18 @@ public class SalesReturnDetailWrapper extends BaseModelWrapper<SalesReturnDetail
     public void persist()
     {
         model.persist();
+    }
+
+
+    /**
+     * Sets the company ID of this sales return detail.
+     *
+     * @param companyId the company ID of this sales return detail
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

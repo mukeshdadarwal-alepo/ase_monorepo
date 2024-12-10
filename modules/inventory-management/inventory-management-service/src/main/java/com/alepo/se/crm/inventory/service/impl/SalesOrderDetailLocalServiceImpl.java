@@ -6,11 +6,14 @@ import com.alepo.se.crm.inventory.model.SalesOrder;
 import com.alepo.se.crm.inventory.model.SalesOrderDetail;
 import com.alepo.se.crm.inventory.service.SalesOrderLocalServiceUtil;
 import com.alepo.se.crm.inventory.service.base.SalesOrderDetailLocalServiceBaseImpl;
+import com.liferay.petra.string.StringPool;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 import org.osgi.service.component.annotations.Component;
 
@@ -55,7 +58,7 @@ public class SalesOrderDetailLocalServiceImpl extends SalesOrderDetailLocalServi
         try
         {
             SalesOrder salesOrder = SalesOrderLocalServiceUtil.getUnDispatchedOrderByAffiliateAndSystemUser(affiliateIndex, systemUserIndex);
-            return salesOrderDetailPersistence.findBySalesOrderIndex(salesOrder.getSalesOrderIndex());
+            return salesOrderDetailPersistence.findBySalesOrderIndex(salesOrder.getSalesOrderIndex(), CompanyThreadLocal.getCompanyId());
         }
         catch (NoSuchSalesOrderException | SystemException e)
         {
@@ -80,7 +83,7 @@ public class SalesOrderDetailLocalServiceImpl extends SalesOrderDetailLocalServi
     {
         try
         {
-            return salesOrderDetailPersistence.findBySalesOrderIndex(salesOrderIndex);
+            return salesOrderDetailPersistence.findBySalesOrderIndex(salesOrderIndex, CompanyThreadLocal.getCompanyId());
         }
         catch (SystemException e)
         {
@@ -106,7 +109,7 @@ public class SalesOrderDetailLocalServiceImpl extends SalesOrderDetailLocalServi
     {
         try
         {
-            return salesOrderDetailPersistence.findBySalesOrderIndexAndSerialNumber(salesOrderIndex, serialNumber);
+            return salesOrderDetailPersistence.findBySalesOrderIndexAndSerialNumber(salesOrderIndex, serialNumber, CompanyThreadLocal.getCompanyId());
         }
         catch (SystemException | NoSuchSalesOrderDetailException e)
         {

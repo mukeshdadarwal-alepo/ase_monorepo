@@ -28,6 +28,7 @@ public class InventoryDepletionThresholdTable extends BaseTable<InventoryDepleti
 {
 
     public static final InventoryDepletionThresholdTable INSTANCE = new InventoryDepletionThresholdTable();
+    public final Column<InventoryDepletionThresholdTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<InventoryDepletionThresholdTable, Long> thresholdIndex = createColumn("thresholdIndex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<InventoryDepletionThresholdTable, Long> inventoryTypeIndex = createColumn("InventoryTypeIndex", Long.class, Types.BIGINT,

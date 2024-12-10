@@ -32,6 +32,7 @@ public class StockTransferNoteDetailSoap implements Serializable
     public static StockTransferNoteDetailSoap toSoapModel(StockTransferNoteDetail model)
     {
         StockTransferNoteDetailSoap soapModel = new StockTransferNoteDetailSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setStockTransferNoteDetailIndex(model.getStockTransferNoteDetailIndex());
         soapModel.setNoteIndex(model.getNoteIndex());
         soapModel.setInventoryTypeIndex(model.getInventoryTypeIndex());
@@ -105,6 +106,18 @@ public class StockTransferNoteDetailSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setStockTransferNoteDetailIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -275,6 +288,7 @@ public class StockTransferNoteDetailSoap implements Serializable
         _taxTypeIndex = taxTypeIndex;
     }
 
+    private long _companyId;
     private long _stockTransferNoteDetailIndex;
     private long _noteIndex;
     private long _inventoryTypeIndex;

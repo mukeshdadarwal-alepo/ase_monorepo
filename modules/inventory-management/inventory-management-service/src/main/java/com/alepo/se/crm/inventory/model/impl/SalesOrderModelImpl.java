@@ -71,12 +71,13 @@ public class SalesOrderModelImpl extends BaseModelImpl<SalesOrder> implements Sa
      * order model instance should use the <code>SalesOrder</code> interface instead.
      */
     public static final String TABLE_NAME = "SalesOrder";
-    public static final Object[][] TABLE_COLUMNS = {{"SalesOrderIndex", Types.BIGINT}, {"SalesOrderDate", Types.TIMESTAMP},
-            {"customerName", Types.VARCHAR}, {"customerMobile", Types.VARCHAR}, {"AffiliateIndex", Types.BIGINT}, {"SystemUserIndex", Types.BIGINT},
-            {"dispatched", Types.BOOLEAN}};
+    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"SalesOrderIndex", Types.BIGINT},
+            {"SalesOrderDate", Types.TIMESTAMP}, {"customerName", Types.VARCHAR}, {"customerMobile", Types.VARCHAR}, {"AffiliateIndex", Types.BIGINT},
+            {"SystemUserIndex", Types.BIGINT}, {"dispatched", Types.BOOLEAN}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("SalesOrderIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("SalesOrderDate", Types.TIMESTAMP);
         TABLE_COLUMNS_MAP.put("customerName", Types.VARCHAR);
@@ -85,7 +86,7 @@ public class SalesOrderModelImpl extends BaseModelImpl<SalesOrder> implements Sa
         TABLE_COLUMNS_MAP.put("SystemUserIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("dispatched", Types.BOOLEAN);
     }
-    public static final String TABLE_SQL_CREATE = "create table SalesOrder (SalesOrderIndex LONG not null primary key,SalesOrderDate DATE null,customerName VARCHAR(75) null,customerMobile VARCHAR(75) null,AffiliateIndex LONG,SystemUserIndex LONG,dispatched BOOLEAN)";
+    public static final String TABLE_SQL_CREATE = "create table SalesOrder (companyId LONG,SalesOrderIndex LONG not null primary key,SalesOrderDate DATE null,customerName VARCHAR(75) null,customerMobile VARCHAR(75) null,AffiliateIndex LONG,SystemUserIndex LONG,dispatched BOOLEAN)";
     public static final String TABLE_SQL_DROP = "drop table SalesOrder";
     public static final String ORDER_BY_JPQL = " ORDER BY salesOrder.salesOrderIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY SalesOrder.SalesOrderIndex ASC";
@@ -101,17 +102,22 @@ public class SalesOrderModelImpl extends BaseModelImpl<SalesOrder> implements Sa
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long DISPATCHED_COLUMN_BITMASK = 2L;
+    public static final long COMPANYID_COLUMN_BITMASK = 2L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long SYSTEMUSERINDEX_COLUMN_BITMASK = 4L;
+    public static final long DISPATCHED_COLUMN_BITMASK = 4L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long SALESORDERINDEX_COLUMN_BITMASK = 8L;
+    public static final long SYSTEMUSERINDEX_COLUMN_BITMASK = 8L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long SALESORDERINDEX_COLUMN_BITMASK = 16L;
 
 
     /**
@@ -147,6 +153,7 @@ public class SalesOrderModelImpl extends BaseModelImpl<SalesOrder> implements Sa
             return null;
         }
         SalesOrder model = new SalesOrderImpl();
+        model.setCompanyId(soapModel.getCompanyId());
         model.setSalesOrderIndex(soapModel.getSalesOrderIndex());
         model.setSalesOrderDate(soapModel.getSalesOrderDate());
         model.setCustomerName(soapModel.getCustomerName());
@@ -300,6 +307,8 @@ public class SalesOrderModelImpl extends BaseModelImpl<SalesOrder> implements Sa
     {
         Map<String, Function<SalesOrder, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<SalesOrder, Object>>();
         Map<String, BiConsumer<SalesOrder, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<SalesOrder, ?>>();
+        attributeGetterFunctions.put("companyId", SalesOrder::getCompanyId);
+        attributeSetterBiConsumers.put("companyId", (BiConsumer<SalesOrder, Long>) SalesOrder::setCompanyId);
         attributeGetterFunctions.put("salesOrderIndex", SalesOrder::getSalesOrderIndex);
         attributeSetterBiConsumers.put("salesOrderIndex", (BiConsumer<SalesOrder, Long>) SalesOrder::setSalesOrderIndex);
         attributeGetterFunctions.put("salesOrderDate", SalesOrder::getSalesOrderDate);
@@ -316,6 +325,36 @@ public class SalesOrderModelImpl extends BaseModelImpl<SalesOrder> implements Sa
         attributeSetterBiConsumers.put("dispatched", (BiConsumer<SalesOrder, Boolean>) SalesOrder::setDispatched);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _companyId = companyId;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public long getOriginalCompanyId()
+    {
+        return GetterUtil.getLong(this.<Long> getColumnOriginalValue("companyId"));
     }
 
 
@@ -531,7 +570,7 @@ public class SalesOrderModelImpl extends BaseModelImpl<SalesOrder> implements Sa
     @Override
     public ExpandoBridge getExpandoBridge()
     {
-        return ExpandoBridgeFactoryUtil.getExpandoBridge(0, SalesOrder.class.getName(), getPrimaryKey());
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), SalesOrder.class.getName(), getPrimaryKey());
     }
 
 
@@ -559,6 +598,7 @@ public class SalesOrderModelImpl extends BaseModelImpl<SalesOrder> implements Sa
     public Object clone()
     {
         SalesOrderImpl salesOrderImpl = new SalesOrderImpl();
+        salesOrderImpl.setCompanyId(getCompanyId());
         salesOrderImpl.setSalesOrderIndex(getSalesOrderIndex());
         salesOrderImpl.setSalesOrderDate(getSalesOrderDate());
         salesOrderImpl.setCustomerName(getCustomerName());
@@ -655,6 +695,7 @@ public class SalesOrderModelImpl extends BaseModelImpl<SalesOrder> implements Sa
     public CacheModel<SalesOrder> toCacheModel()
     {
         SalesOrderCacheModel salesOrderCacheModel = new SalesOrderCacheModel();
+        salesOrderCacheModel.companyId = getCompanyId();
         salesOrderCacheModel.salesOrderIndex = getSalesOrderIndex();
         Date salesOrderDate = getSalesOrderDate();
         if (salesOrderDate != null)
@@ -736,6 +777,7 @@ public class SalesOrderModelImpl extends BaseModelImpl<SalesOrder> implements Sa
         private static final Function<InvocationHandler, SalesOrder> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _companyId;
     private long _salesOrderIndex;
     private Date _salesOrderDate;
     private String _customerName;
@@ -774,6 +816,7 @@ public class SalesOrderModelImpl extends BaseModelImpl<SalesOrder> implements Sa
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("SalesOrderIndex", _salesOrderIndex);
         _columnOriginalValues.put("SalesOrderDate", _salesOrderDate);
         _columnOriginalValues.put("customerName", _customerName);
@@ -805,13 +848,14 @@ public class SalesOrderModelImpl extends BaseModelImpl<SalesOrder> implements Sa
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("SalesOrderIndex", 1L);
-        columnBitmasks.put("SalesOrderDate", 2L);
-        columnBitmasks.put("customerName", 4L);
-        columnBitmasks.put("customerMobile", 8L);
-        columnBitmasks.put("AffiliateIndex", 16L);
-        columnBitmasks.put("SystemUserIndex", 32L);
-        columnBitmasks.put("dispatched", 64L);
+        columnBitmasks.put("companyId", 1L);
+        columnBitmasks.put("SalesOrderIndex", 2L);
+        columnBitmasks.put("SalesOrderDate", 4L);
+        columnBitmasks.put("customerName", 8L);
+        columnBitmasks.put("customerMobile", 16L);
+        columnBitmasks.put("AffiliateIndex", 32L);
+        columnBitmasks.put("SystemUserIndex", 64L);
+        columnBitmasks.put("dispatched", 128L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

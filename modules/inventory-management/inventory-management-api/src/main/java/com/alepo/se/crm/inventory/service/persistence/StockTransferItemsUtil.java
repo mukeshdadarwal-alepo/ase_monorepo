@@ -138,19 +138,22 @@ public class StockTransferItemsUtil
 
 
     /**
-     * Returns all the stock transfer itemses where noteIndex = &#63;.
+     * Returns all the stock transfer itemses where noteIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param noteIndex the note index
+     * @param companyId the company ID
      * @return the matching stock transfer itemses
      */
-    public static List<StockTransferItems> findByNoteIndex(long noteIndex)
+    public static List<StockTransferItems> findByNoteIndex(long noteIndex, long companyId)
     {
-        return getPersistence().findByNoteIndex(noteIndex);
+        return getPersistence().findByNoteIndex(noteIndex, companyId);
     }
 
 
     /**
-     * Returns a range of all the stock transfer itemses where noteIndex = &#63;.
+     * Returns a range of all the stock transfer itemses where noteIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -164,18 +167,20 @@ public class StockTransferItemsUtil
      * </p>
      *
      * @param noteIndex the note index
+     * @param companyId the company ID
      * @param start the lower bound of the range of stock transfer itemses
      * @param end the upper bound of the range of stock transfer itemses (not inclusive)
      * @return the range of matching stock transfer itemses
      */
-    public static List<StockTransferItems> findByNoteIndex(long noteIndex, int start, int end)
+    public static List<StockTransferItems> findByNoteIndex(long noteIndex, long companyId, int start, int end)
     {
-        return getPersistence().findByNoteIndex(noteIndex, start, end);
+        return getPersistence().findByNoteIndex(noteIndex, companyId, start, end);
     }
 
 
     /**
-     * Returns an ordered range of all the stock transfer itemses where noteIndex = &#63;.
+     * Returns an ordered range of all the stock transfer itemses where noteIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -189,21 +194,23 @@ public class StockTransferItemsUtil
      * </p>
      *
      * @param noteIndex the note index
+     * @param companyId the company ID
      * @param start the lower bound of the range of stock transfer itemses
      * @param end the upper bound of the range of stock transfer itemses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching stock transfer itemses
      */
-    public static List<StockTransferItems> findByNoteIndex(long noteIndex, int start, int end,
+    public static List<StockTransferItems> findByNoteIndex(long noteIndex, long companyId, int start, int end,
             OrderByComparator<StockTransferItems> orderByComparator)
     {
-        return getPersistence().findByNoteIndex(noteIndex, start, end, orderByComparator);
+        return getPersistence().findByNoteIndex(noteIndex, companyId, start, end, orderByComparator);
     }
 
 
     /**
-     * Returns an ordered range of all the stock transfer itemses where noteIndex = &#63;.
+     * Returns an ordered range of all the stock transfer itemses where noteIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -217,6 +224,7 @@ public class StockTransferItemsUtil
      * </p>
      *
      * @param noteIndex the note index
+     * @param companyId the company ID
      * @param start the lower bound of the range of stock transfer itemses
      * @param end the upper bound of the range of stock transfer itemses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -224,116 +232,329 @@ public class StockTransferItemsUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching stock transfer itemses
      */
-    public static List<StockTransferItems> findByNoteIndex(long noteIndex, int start, int end,
+    public static List<StockTransferItems> findByNoteIndex(long noteIndex, long companyId, int start, int end,
             OrderByComparator<StockTransferItems> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findByNoteIndex(noteIndex, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findByNoteIndex(noteIndex, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
-     * Returns the first stock transfer items in the ordered set where noteIndex = &#63;.
+     * Returns the first stock transfer items in the ordered set where noteIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param noteIndex the note index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching stock transfer items
      * @throws NoSuchStockTransferItemsException if a matching stock transfer items could
      *             not be found
      */
-    public static StockTransferItems findByNoteIndex_First(long noteIndex, OrderByComparator<StockTransferItems> orderByComparator)
+    public static StockTransferItems findByNoteIndex_First(long noteIndex, long companyId, OrderByComparator<StockTransferItems> orderByComparator)
             throws com.alepo.se.crm.inventory.exception.NoSuchStockTransferItemsException
     {
-        return getPersistence().findByNoteIndex_First(noteIndex, orderByComparator);
+        return getPersistence().findByNoteIndex_First(noteIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the first stock transfer items in the ordered set where noteIndex = &#63;.
+     * Returns the first stock transfer items in the ordered set where noteIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param noteIndex the note index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching stock transfer items, or <code>null</code> if a matching
      *         stock transfer items could not be found
      */
-    public static StockTransferItems fetchByNoteIndex_First(long noteIndex, OrderByComparator<StockTransferItems> orderByComparator)
+    public static StockTransferItems fetchByNoteIndex_First(long noteIndex, long companyId, OrderByComparator<StockTransferItems> orderByComparator)
     {
-        return getPersistence().fetchByNoteIndex_First(noteIndex, orderByComparator);
+        return getPersistence().fetchByNoteIndex_First(noteIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last stock transfer items in the ordered set where noteIndex = &#63;.
+     * Returns the last stock transfer items in the ordered set where noteIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param noteIndex the note index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching stock transfer items
      * @throws NoSuchStockTransferItemsException if a matching stock transfer items could
      *             not be found
      */
-    public static StockTransferItems findByNoteIndex_Last(long noteIndex, OrderByComparator<StockTransferItems> orderByComparator)
+    public static StockTransferItems findByNoteIndex_Last(long noteIndex, long companyId, OrderByComparator<StockTransferItems> orderByComparator)
             throws com.alepo.se.crm.inventory.exception.NoSuchStockTransferItemsException
     {
-        return getPersistence().findByNoteIndex_Last(noteIndex, orderByComparator);
+        return getPersistence().findByNoteIndex_Last(noteIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last stock transfer items in the ordered set where noteIndex = &#63;.
+     * Returns the last stock transfer items in the ordered set where noteIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param noteIndex the note index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching stock transfer items, or <code>null</code> if a matching
      *         stock transfer items could not be found
      */
-    public static StockTransferItems fetchByNoteIndex_Last(long noteIndex, OrderByComparator<StockTransferItems> orderByComparator)
+    public static StockTransferItems fetchByNoteIndex_Last(long noteIndex, long companyId, OrderByComparator<StockTransferItems> orderByComparator)
     {
-        return getPersistence().fetchByNoteIndex_Last(noteIndex, orderByComparator);
+        return getPersistence().fetchByNoteIndex_Last(noteIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the stock transfer itemses before and after the current stock transfer
-     * items in the ordered set where noteIndex = &#63;.
+     * items in the ordered set where noteIndex = &#63; and companyId = &#63;.
      *
      * @param transferItemIndex the primary key of the current stock transfer items
      * @param noteIndex the note index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next stock transfer items
      * @throws NoSuchStockTransferItemsException if a stock transfer items with the
      *             primary key could not be found
      */
-    public static StockTransferItems[] findByNoteIndex_PrevAndNext(long transferItemIndex, long noteIndex,
+    public static StockTransferItems[] findByNoteIndex_PrevAndNext(long transferItemIndex, long noteIndex, long companyId,
             OrderByComparator<StockTransferItems> orderByComparator) throws com.alepo.se.crm.inventory.exception.NoSuchStockTransferItemsException
     {
-        return getPersistence().findByNoteIndex_PrevAndNext(transferItemIndex, noteIndex, orderByComparator);
+        return getPersistence().findByNoteIndex_PrevAndNext(transferItemIndex, noteIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Removes all the stock transfer itemses where noteIndex = &#63; from the database.
+     * Removes all the stock transfer itemses where noteIndex = &#63; and companyId =
+     * &#63; from the database.
      *
      * @param noteIndex the note index
+     * @param companyId the company ID
      */
-    public static void removeByNoteIndex(long noteIndex)
+    public static void removeByNoteIndex(long noteIndex, long companyId)
     {
-        getPersistence().removeByNoteIndex(noteIndex);
+        getPersistence().removeByNoteIndex(noteIndex, companyId);
     }
 
 
     /**
-     * Returns the number of stock transfer itemses where noteIndex = &#63;.
+     * Returns the number of stock transfer itemses where noteIndex = &#63; and companyId
+     * = &#63;.
      *
      * @param noteIndex the note index
+     * @param companyId the company ID
      * @return the number of matching stock transfer itemses
      */
-    public static int countByNoteIndex(long noteIndex)
+    public static int countByNoteIndex(long noteIndex, long companyId)
     {
-        return getPersistence().countByNoteIndex(noteIndex);
+        return getPersistence().countByNoteIndex(noteIndex, companyId);
+    }
+
+
+    /**
+     * Returns all the stock transfer itemses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching stock transfer itemses
+     */
+    public static List<StockTransferItems> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the stock transfer itemses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>StockTransferItemsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of stock transfer itemses
+     * @param end the upper bound of the range of stock transfer itemses (not inclusive)
+     * @return the range of matching stock transfer itemses
+     */
+    public static List<StockTransferItems> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the stock transfer itemses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>StockTransferItemsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of stock transfer itemses
+     * @param end the upper bound of the range of stock transfer itemses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching stock transfer itemses
+     */
+    public static List<StockTransferItems> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<StockTransferItems> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the stock transfer itemses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>StockTransferItemsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of stock transfer itemses
+     * @param end the upper bound of the range of stock transfer itemses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching stock transfer itemses
+     */
+    public static List<StockTransferItems> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<StockTransferItems> orderByComparator, boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first stock transfer items in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching stock transfer items
+     * @throws NoSuchStockTransferItemsException if a matching stock transfer items could
+     *             not be found
+     */
+    public static StockTransferItems findByCompanyId_First(long companyId, OrderByComparator<StockTransferItems> orderByComparator)
+            throws com.alepo.se.crm.inventory.exception.NoSuchStockTransferItemsException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first stock transfer items in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching stock transfer items, or <code>null</code> if a matching
+     *         stock transfer items could not be found
+     */
+    public static StockTransferItems fetchByCompanyId_First(long companyId, OrderByComparator<StockTransferItems> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last stock transfer items in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching stock transfer items
+     * @throws NoSuchStockTransferItemsException if a matching stock transfer items could
+     *             not be found
+     */
+    public static StockTransferItems findByCompanyId_Last(long companyId, OrderByComparator<StockTransferItems> orderByComparator)
+            throws com.alepo.se.crm.inventory.exception.NoSuchStockTransferItemsException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last stock transfer items in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching stock transfer items, or <code>null</code> if a matching
+     *         stock transfer items could not be found
+     */
+    public static StockTransferItems fetchByCompanyId_Last(long companyId, OrderByComparator<StockTransferItems> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the stock transfer itemses before and after the current stock transfer
+     * items in the ordered set where companyId = &#63;.
+     *
+     * @param transferItemIndex the primary key of the current stock transfer items
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next stock transfer items
+     * @throws NoSuchStockTransferItemsException if a stock transfer items with the
+     *             primary key could not be found
+     */
+    public static StockTransferItems[] findByCompanyId_PrevAndNext(long transferItemIndex, long companyId,
+            OrderByComparator<StockTransferItems> orderByComparator) throws com.alepo.se.crm.inventory.exception.NoSuchStockTransferItemsException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(transferItemIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the stock transfer itemses where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of stock transfer itemses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching stock transfer itemses
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
     }
 
 

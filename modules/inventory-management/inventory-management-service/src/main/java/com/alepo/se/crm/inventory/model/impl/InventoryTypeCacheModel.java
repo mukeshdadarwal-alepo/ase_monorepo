@@ -62,8 +62,10 @@ public class InventoryTypeCacheModel implements CacheModel<InventoryType>, Exter
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(85);
-        sb.append("{inventoryTypeIndex=");
+        StringBundler sb = new StringBundler(87);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", inventoryTypeIndex=");
         sb.append(inventoryTypeIndex);
         sb.append(", inventoryTypeName=");
         sb.append(inventoryTypeName);
@@ -156,6 +158,7 @@ public class InventoryTypeCacheModel implements CacheModel<InventoryType>, Exter
     public InventoryType toEntityModel()
     {
         InventoryTypeImpl inventoryTypeImpl = new InventoryTypeImpl();
+        inventoryTypeImpl.setCompanyId(companyId);
         inventoryTypeImpl.setInventoryTypeIndex(inventoryTypeIndex);
         if (inventoryTypeName == null)
         {
@@ -437,6 +440,7 @@ public class InventoryTypeCacheModel implements CacheModel<InventoryType>, Exter
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         inventoryTypeIndex = objectInput.readLong();
         inventoryTypeName = objectInput.readUTF();
         description = objectInput.readUTF();
@@ -485,6 +489,7 @@ public class InventoryTypeCacheModel implements CacheModel<InventoryType>, Exter
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(inventoryTypeIndex);
         if (inventoryTypeName == null)
         {
@@ -760,6 +765,7 @@ public class InventoryTypeCacheModel implements CacheModel<InventoryType>, Exter
         objectOutput.writeBoolean(isAutoAccept);
     }
 
+    public long companyId;
     public long inventoryTypeIndex;
     public String inventoryTypeName;
     public String description;

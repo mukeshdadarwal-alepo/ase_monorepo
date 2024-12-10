@@ -64,8 +64,10 @@ public class DispatchOrderCacheModel implements CacheModel<DispatchOrder>, Exter
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(39);
-        sb.append("{dispatchOrderIndex=");
+        StringBundler sb = new StringBundler(41);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", dispatchOrderIndex=");
         sb.append(dispatchOrderIndex);
         sb.append(", DispatchDate=");
         sb.append(DispatchDate);
@@ -112,6 +114,7 @@ public class DispatchOrderCacheModel implements CacheModel<DispatchOrder>, Exter
     public DispatchOrder toEntityModel()
     {
         DispatchOrderImpl dispatchOrderImpl = new DispatchOrderImpl();
+        dispatchOrderImpl.setCompanyId(companyId);
         dispatchOrderImpl.setDispatchOrderIndex(dispatchOrderIndex);
         if (DispatchDate == Long.MIN_VALUE)
         {
@@ -188,6 +191,7 @@ public class DispatchOrderCacheModel implements CacheModel<DispatchOrder>, Exter
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         dispatchOrderIndex = objectInput.readLong();
         DispatchDate = objectInput.readLong();
         salesOrderIndex = objectInput.readLong();
@@ -213,6 +217,7 @@ public class DispatchOrderCacheModel implements CacheModel<DispatchOrder>, Exter
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(dispatchOrderIndex);
         objectOutput.writeLong(DispatchDate);
         objectOutput.writeLong(salesOrderIndex);
@@ -276,6 +281,7 @@ public class DispatchOrderCacheModel implements CacheModel<DispatchOrder>, Exter
         }
     }
 
+    public long companyId;
     public long dispatchOrderIndex;
     public long DispatchDate;
     public long salesOrderIndex;

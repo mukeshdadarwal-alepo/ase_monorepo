@@ -139,20 +139,22 @@ public class InventoryDepletionThresholdUtil
 
 
     /**
-     * Returns all the inventory depletion thresholds where affiliateIndex = &#63;.
+     * Returns all the inventory depletion thresholds where affiliateIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @return the matching inventory depletion thresholds
      */
-    public static List<InventoryDepletionThreshold> findByInventoryDepletionThresholds(long affiliateIndex)
+    public static List<InventoryDepletionThreshold> findByInventoryDepletionThresholds(long affiliateIndex, long companyId)
     {
-        return getPersistence().findByInventoryDepletionThresholds(affiliateIndex);
+        return getPersistence().findByInventoryDepletionThresholds(affiliateIndex, companyId);
     }
 
 
     /**
      * Returns a range of all the inventory depletion thresholds where affiliateIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -167,20 +169,21 @@ public class InventoryDepletionThresholdUtil
      * </p>
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory depletion thresholds
      * @param end the upper bound of the range of inventory depletion thresholds (not
      *            inclusive)
      * @return the range of matching inventory depletion thresholds
      */
-    public static List<InventoryDepletionThreshold> findByInventoryDepletionThresholds(long affiliateIndex, int start, int end)
+    public static List<InventoryDepletionThreshold> findByInventoryDepletionThresholds(long affiliateIndex, long companyId, int start, int end)
     {
-        return getPersistence().findByInventoryDepletionThresholds(affiliateIndex, start, end);
+        return getPersistence().findByInventoryDepletionThresholds(affiliateIndex, companyId, start, end);
     }
 
 
     /**
      * Returns an ordered range of all the inventory depletion thresholds where
-     * affiliateIndex = &#63;.
+     * affiliateIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -195,6 +198,7 @@ public class InventoryDepletionThresholdUtil
      * </p>
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory depletion thresholds
      * @param end the upper bound of the range of inventory depletion thresholds (not
      *            inclusive)
@@ -202,16 +206,16 @@ public class InventoryDepletionThresholdUtil
      *            <code>null</code>)
      * @return the ordered range of matching inventory depletion thresholds
      */
-    public static List<InventoryDepletionThreshold> findByInventoryDepletionThresholds(long affiliateIndex, int start, int end,
+    public static List<InventoryDepletionThreshold> findByInventoryDepletionThresholds(long affiliateIndex, long companyId, int start, int end,
             OrderByComparator<InventoryDepletionThreshold> orderByComparator)
     {
-        return getPersistence().findByInventoryDepletionThresholds(affiliateIndex, start, end, orderByComparator);
+        return getPersistence().findByInventoryDepletionThresholds(affiliateIndex, companyId, start, end, orderByComparator);
     }
 
 
     /**
      * Returns an ordered range of all the inventory depletion thresholds where
-     * affiliateIndex = &#63;.
+     * affiliateIndex = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -226,6 +230,7 @@ public class InventoryDepletionThresholdUtil
      * </p>
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory depletion thresholds
      * @param end the upper bound of the range of inventory depletion thresholds (not
      *            inclusive)
@@ -234,91 +239,97 @@ public class InventoryDepletionThresholdUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching inventory depletion thresholds
      */
-    public static List<InventoryDepletionThreshold> findByInventoryDepletionThresholds(long affiliateIndex, int start, int end,
+    public static List<InventoryDepletionThreshold> findByInventoryDepletionThresholds(long affiliateIndex, long companyId, int start, int end,
             OrderByComparator<InventoryDepletionThreshold> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findByInventoryDepletionThresholds(affiliateIndex, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findByInventoryDepletionThresholds(affiliateIndex, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
      * Returns the first inventory depletion threshold in the ordered set where
-     * affiliateIndex = &#63;.
+     * affiliateIndex = &#63; and companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching inventory depletion threshold
      * @throws NoSuchInventoryDepletionThresholdException if a matching inventory
      *             depletion threshold could not be found
      */
-    public static InventoryDepletionThreshold findByInventoryDepletionThresholds_First(long affiliateIndex,
+    public static InventoryDepletionThreshold findByInventoryDepletionThresholds_First(long affiliateIndex, long companyId,
             OrderByComparator<InventoryDepletionThreshold> orderByComparator)
             throws com.alepo.se.crm.inventory.exception.NoSuchInventoryDepletionThresholdException
     {
-        return getPersistence().findByInventoryDepletionThresholds_First(affiliateIndex, orderByComparator);
+        return getPersistence().findByInventoryDepletionThresholds_First(affiliateIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the first inventory depletion threshold in the ordered set where
-     * affiliateIndex = &#63;.
+     * affiliateIndex = &#63; and companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching inventory depletion threshold, or <code>null</code> if a
      *         matching inventory depletion threshold could not be found
      */
-    public static InventoryDepletionThreshold fetchByInventoryDepletionThresholds_First(long affiliateIndex,
+    public static InventoryDepletionThreshold fetchByInventoryDepletionThresholds_First(long affiliateIndex, long companyId,
             OrderByComparator<InventoryDepletionThreshold> orderByComparator)
     {
-        return getPersistence().fetchByInventoryDepletionThresholds_First(affiliateIndex, orderByComparator);
+        return getPersistence().fetchByInventoryDepletionThresholds_First(affiliateIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last inventory depletion threshold in the ordered set where
-     * affiliateIndex = &#63;.
+     * affiliateIndex = &#63; and companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching inventory depletion threshold
      * @throws NoSuchInventoryDepletionThresholdException if a matching inventory
      *             depletion threshold could not be found
      */
-    public static InventoryDepletionThreshold findByInventoryDepletionThresholds_Last(long affiliateIndex,
+    public static InventoryDepletionThreshold findByInventoryDepletionThresholds_Last(long affiliateIndex, long companyId,
             OrderByComparator<InventoryDepletionThreshold> orderByComparator)
             throws com.alepo.se.crm.inventory.exception.NoSuchInventoryDepletionThresholdException
     {
-        return getPersistence().findByInventoryDepletionThresholds_Last(affiliateIndex, orderByComparator);
+        return getPersistence().findByInventoryDepletionThresholds_Last(affiliateIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last inventory depletion threshold in the ordered set where
-     * affiliateIndex = &#63;.
+     * affiliateIndex = &#63; and companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching inventory depletion threshold, or <code>null</code> if a
      *         matching inventory depletion threshold could not be found
      */
-    public static InventoryDepletionThreshold fetchByInventoryDepletionThresholds_Last(long affiliateIndex,
+    public static InventoryDepletionThreshold fetchByInventoryDepletionThresholds_Last(long affiliateIndex, long companyId,
             OrderByComparator<InventoryDepletionThreshold> orderByComparator)
     {
-        return getPersistence().fetchByInventoryDepletionThresholds_Last(affiliateIndex, orderByComparator);
+        return getPersistence().fetchByInventoryDepletionThresholds_Last(affiliateIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the inventory depletion thresholds before and after the current inventory
-     * depletion threshold in the ordered set where affiliateIndex = &#63;.
+     * depletion threshold in the ordered set where affiliateIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param thresholdIndex the primary key of the current inventory depletion threshold
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next inventory depletion threshold
@@ -326,114 +337,337 @@ public class InventoryDepletionThresholdUtil
      *             threshold with the primary key could not be found
      */
     public static InventoryDepletionThreshold[] findByInventoryDepletionThresholds_PrevAndNext(long thresholdIndex, long affiliateIndex,
-            OrderByComparator<InventoryDepletionThreshold> orderByComparator)
+            long companyId, OrderByComparator<InventoryDepletionThreshold> orderByComparator)
             throws com.alepo.se.crm.inventory.exception.NoSuchInventoryDepletionThresholdException
     {
-        return getPersistence().findByInventoryDepletionThresholds_PrevAndNext(thresholdIndex, affiliateIndex, orderByComparator);
+        return getPersistence().findByInventoryDepletionThresholds_PrevAndNext(thresholdIndex, affiliateIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Removes all the inventory depletion thresholds where affiliateIndex = &#63; from
-     * the database.
+     * Removes all the inventory depletion thresholds where affiliateIndex = &#63; and
+     * companyId = &#63; from the database.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      */
-    public static void removeByInventoryDepletionThresholds(long affiliateIndex)
+    public static void removeByInventoryDepletionThresholds(long affiliateIndex, long companyId)
     {
-        getPersistence().removeByInventoryDepletionThresholds(affiliateIndex);
-    }
-
-
-    /**
-     * Returns the number of inventory depletion thresholds where affiliateIndex = &#63;.
-     *
-     * @param affiliateIndex the affiliate index
-     * @return the number of matching inventory depletion thresholds
-     */
-    public static int countByInventoryDepletionThresholds(long affiliateIndex)
-    {
-        return getPersistence().countByInventoryDepletionThresholds(affiliateIndex);
-    }
-
-
-    /**
-     * Returns the inventory depletion threshold where affiliateIndex = &#63; and
-     * inventoryTypeIndex = &#63; or throws a
-     * <code>NoSuchInventoryDepletionThresholdException</code> if it could not be found.
-     *
-     * @param affiliateIndex the affiliate index
-     * @param inventoryTypeIndex the inventory type index
-     * @return the matching inventory depletion threshold
-     * @throws NoSuchInventoryDepletionThresholdException if a matching inventory
-     *             depletion threshold could not be found
-     */
-    public static InventoryDepletionThreshold findByInventoryDepletionThreshold(long affiliateIndex, long inventoryTypeIndex)
-            throws com.alepo.se.crm.inventory.exception.NoSuchInventoryDepletionThresholdException
-    {
-        return getPersistence().findByInventoryDepletionThreshold(affiliateIndex, inventoryTypeIndex);
-    }
-
-
-    /**
-     * Returns the inventory depletion threshold where affiliateIndex = &#63; and
-     * inventoryTypeIndex = &#63; or returns <code>null</code> if it could not be found.
-     * Uses the finder cache.
-     *
-     * @param affiliateIndex the affiliate index
-     * @param inventoryTypeIndex the inventory type index
-     * @return the matching inventory depletion threshold, or <code>null</code> if a
-     *         matching inventory depletion threshold could not be found
-     */
-    public static InventoryDepletionThreshold fetchByInventoryDepletionThreshold(long affiliateIndex, long inventoryTypeIndex)
-    {
-        return getPersistence().fetchByInventoryDepletionThreshold(affiliateIndex, inventoryTypeIndex);
-    }
-
-
-    /**
-     * Returns the inventory depletion threshold where affiliateIndex = &#63; and
-     * inventoryTypeIndex = &#63; or returns <code>null</code> if it could not be found,
-     * optionally using the finder cache.
-     *
-     * @param affiliateIndex the affiliate index
-     * @param inventoryTypeIndex the inventory type index
-     * @param useFinderCache whether to use the finder cache
-     * @return the matching inventory depletion threshold, or <code>null</code> if a
-     *         matching inventory depletion threshold could not be found
-     */
-    public static InventoryDepletionThreshold fetchByInventoryDepletionThreshold(long affiliateIndex, long inventoryTypeIndex, boolean useFinderCache)
-    {
-        return getPersistence().fetchByInventoryDepletionThreshold(affiliateIndex, inventoryTypeIndex, useFinderCache);
-    }
-
-
-    /**
-     * Removes the inventory depletion threshold where affiliateIndex = &#63; and
-     * inventoryTypeIndex = &#63; from the database.
-     *
-     * @param affiliateIndex the affiliate index
-     * @param inventoryTypeIndex the inventory type index
-     * @return the inventory depletion threshold that was removed
-     */
-    public static InventoryDepletionThreshold removeByInventoryDepletionThreshold(long affiliateIndex, long inventoryTypeIndex)
-            throws com.alepo.se.crm.inventory.exception.NoSuchInventoryDepletionThresholdException
-    {
-        return getPersistence().removeByInventoryDepletionThreshold(affiliateIndex, inventoryTypeIndex);
+        getPersistence().removeByInventoryDepletionThresholds(affiliateIndex, companyId);
     }
 
 
     /**
      * Returns the number of inventory depletion thresholds where affiliateIndex = &#63;
-     * and inventoryTypeIndex = &#63;.
+     * and companyId = &#63;.
+     *
+     * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
+     * @return the number of matching inventory depletion thresholds
+     */
+    public static int countByInventoryDepletionThresholds(long affiliateIndex, long companyId)
+    {
+        return getPersistence().countByInventoryDepletionThresholds(affiliateIndex, companyId);
+    }
+
+
+    /**
+     * Returns the inventory depletion threshold where affiliateIndex = &#63; and
+     * inventoryTypeIndex = &#63; and companyId = &#63; or throws a
+     * <code>NoSuchInventoryDepletionThresholdException</code> if it could not be found.
      *
      * @param affiliateIndex the affiliate index
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
+     * @return the matching inventory depletion threshold
+     * @throws NoSuchInventoryDepletionThresholdException if a matching inventory
+     *             depletion threshold could not be found
+     */
+    public static InventoryDepletionThreshold findByInventoryDepletionThreshold(long affiliateIndex, long inventoryTypeIndex, long companyId)
+            throws com.alepo.se.crm.inventory.exception.NoSuchInventoryDepletionThresholdException
+    {
+        return getPersistence().findByInventoryDepletionThreshold(affiliateIndex, inventoryTypeIndex, companyId);
+    }
+
+
+    /**
+     * Returns the inventory depletion threshold where affiliateIndex = &#63; and
+     * inventoryTypeIndex = &#63; and companyId = &#63; or returns <code>null</code> if it
+     * could not be found. Uses the finder cache.
+     *
+     * @param affiliateIndex the affiliate index
+     * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
+     * @return the matching inventory depletion threshold, or <code>null</code> if a
+     *         matching inventory depletion threshold could not be found
+     */
+    public static InventoryDepletionThreshold fetchByInventoryDepletionThreshold(long affiliateIndex, long inventoryTypeIndex, long companyId)
+    {
+        return getPersistence().fetchByInventoryDepletionThreshold(affiliateIndex, inventoryTypeIndex, companyId);
+    }
+
+
+    /**
+     * Returns the inventory depletion threshold where affiliateIndex = &#63; and
+     * inventoryTypeIndex = &#63; and companyId = &#63; or returns <code>null</code> if it
+     * could not be found, optionally using the finder cache.
+     *
+     * @param affiliateIndex the affiliate index
+     * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
+     * @param useFinderCache whether to use the finder cache
+     * @return the matching inventory depletion threshold, or <code>null</code> if a
+     *         matching inventory depletion threshold could not be found
+     */
+    public static InventoryDepletionThreshold fetchByInventoryDepletionThreshold(long affiliateIndex, long inventoryTypeIndex, long companyId,
+            boolean useFinderCache)
+    {
+        return getPersistence().fetchByInventoryDepletionThreshold(affiliateIndex, inventoryTypeIndex, companyId, useFinderCache);
+    }
+
+
+    /**
+     * Removes the inventory depletion threshold where affiliateIndex = &#63; and
+     * inventoryTypeIndex = &#63; and companyId = &#63; from the database.
+     *
+     * @param affiliateIndex the affiliate index
+     * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
+     * @return the inventory depletion threshold that was removed
+     */
+    public static InventoryDepletionThreshold removeByInventoryDepletionThreshold(long affiliateIndex, long inventoryTypeIndex, long companyId)
+            throws com.alepo.se.crm.inventory.exception.NoSuchInventoryDepletionThresholdException
+    {
+        return getPersistence().removeByInventoryDepletionThreshold(affiliateIndex, inventoryTypeIndex, companyId);
+    }
+
+
+    /**
+     * Returns the number of inventory depletion thresholds where affiliateIndex = &#63;
+     * and inventoryTypeIndex = &#63; and companyId = &#63;.
+     *
+     * @param affiliateIndex the affiliate index
+     * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @return the number of matching inventory depletion thresholds
      */
-    public static int countByInventoryDepletionThreshold(long affiliateIndex, long inventoryTypeIndex)
+    public static int countByInventoryDepletionThreshold(long affiliateIndex, long inventoryTypeIndex, long companyId)
     {
-        return getPersistence().countByInventoryDepletionThreshold(affiliateIndex, inventoryTypeIndex);
+        return getPersistence().countByInventoryDepletionThreshold(affiliateIndex, inventoryTypeIndex, companyId);
+    }
+
+
+    /**
+     * Returns all the inventory depletion thresholds where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching inventory depletion thresholds
+     */
+    public static List<InventoryDepletionThreshold> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the inventory depletion thresholds where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>InventoryDepletionThresholdModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of inventory depletion thresholds
+     * @param end the upper bound of the range of inventory depletion thresholds (not
+     *            inclusive)
+     * @return the range of matching inventory depletion thresholds
+     */
+    public static List<InventoryDepletionThreshold> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the inventory depletion thresholds where companyId
+     * = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>InventoryDepletionThresholdModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of inventory depletion thresholds
+     * @param end the upper bound of the range of inventory depletion thresholds (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching inventory depletion thresholds
+     */
+    public static List<InventoryDepletionThreshold> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<InventoryDepletionThreshold> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the inventory depletion thresholds where companyId
+     * = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>InventoryDepletionThresholdModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of inventory depletion thresholds
+     * @param end the upper bound of the range of inventory depletion thresholds (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching inventory depletion thresholds
+     */
+    public static List<InventoryDepletionThreshold> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<InventoryDepletionThreshold> orderByComparator, boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first inventory depletion threshold in the ordered set where companyId
+     * = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching inventory depletion threshold
+     * @throws NoSuchInventoryDepletionThresholdException if a matching inventory
+     *             depletion threshold could not be found
+     */
+    public static InventoryDepletionThreshold findByCompanyId_First(long companyId, OrderByComparator<InventoryDepletionThreshold> orderByComparator)
+            throws com.alepo.se.crm.inventory.exception.NoSuchInventoryDepletionThresholdException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first inventory depletion threshold in the ordered set where companyId
+     * = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching inventory depletion threshold, or <code>null</code> if a
+     *         matching inventory depletion threshold could not be found
+     */
+    public static InventoryDepletionThreshold fetchByCompanyId_First(long companyId, OrderByComparator<InventoryDepletionThreshold> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last inventory depletion threshold in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching inventory depletion threshold
+     * @throws NoSuchInventoryDepletionThresholdException if a matching inventory
+     *             depletion threshold could not be found
+     */
+    public static InventoryDepletionThreshold findByCompanyId_Last(long companyId, OrderByComparator<InventoryDepletionThreshold> orderByComparator)
+            throws com.alepo.se.crm.inventory.exception.NoSuchInventoryDepletionThresholdException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last inventory depletion threshold in the ordered set where companyId =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching inventory depletion threshold, or <code>null</code> if a
+     *         matching inventory depletion threshold could not be found
+     */
+    public static InventoryDepletionThreshold fetchByCompanyId_Last(long companyId, OrderByComparator<InventoryDepletionThreshold> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the inventory depletion thresholds before and after the current inventory
+     * depletion threshold in the ordered set where companyId = &#63;.
+     *
+     * @param thresholdIndex the primary key of the current inventory depletion threshold
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next inventory depletion threshold
+     * @throws NoSuchInventoryDepletionThresholdException if a inventory depletion
+     *             threshold with the primary key could not be found
+     */
+    public static InventoryDepletionThreshold[] findByCompanyId_PrevAndNext(long thresholdIndex, long companyId,
+            OrderByComparator<InventoryDepletionThreshold> orderByComparator)
+            throws com.alepo.se.crm.inventory.exception.NoSuchInventoryDepletionThresholdException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(thresholdIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the inventory depletion thresholds where companyId = &#63; from the
+     * database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of inventory depletion thresholds where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching inventory depletion thresholds
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
     }
 
 

@@ -28,6 +28,7 @@ public class SalesOrderDetailTable extends BaseTable<SalesOrderDetailTable>
 {
 
     public static final SalesOrderDetailTable INSTANCE = new SalesOrderDetailTable();
+    public final Column<SalesOrderDetailTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<SalesOrderDetailTable, Long> salesOrderDetailIndex = createColumn("SalesOrderDetailIndex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<SalesOrderDetailTable, Long> salesOrderIndex = createColumn("SalesOrderIndex", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);

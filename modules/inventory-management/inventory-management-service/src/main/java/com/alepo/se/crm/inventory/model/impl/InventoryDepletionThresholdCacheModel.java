@@ -62,8 +62,10 @@ public class InventoryDepletionThresholdCacheModel implements CacheModel<Invento
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(9);
-        sb.append("{thresholdIndex=");
+        StringBundler sb = new StringBundler(11);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", thresholdIndex=");
         sb.append(thresholdIndex);
         sb.append(", inventoryTypeIndex=");
         sb.append(inventoryTypeIndex);
@@ -80,6 +82,7 @@ public class InventoryDepletionThresholdCacheModel implements CacheModel<Invento
     public InventoryDepletionThreshold toEntityModel()
     {
         InventoryDepletionThresholdImpl inventoryDepletionThresholdImpl = new InventoryDepletionThresholdImpl();
+        inventoryDepletionThresholdImpl.setCompanyId(companyId);
         inventoryDepletionThresholdImpl.setThresholdIndex(thresholdIndex);
         inventoryDepletionThresholdImpl.setInventoryTypeIndex(inventoryTypeIndex);
         inventoryDepletionThresholdImpl.setAffiliateIndex(affiliateIndex);
@@ -92,6 +95,7 @@ public class InventoryDepletionThresholdCacheModel implements CacheModel<Invento
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         thresholdIndex = objectInput.readLong();
         inventoryTypeIndex = objectInput.readLong();
         affiliateIndex = objectInput.readLong();
@@ -102,12 +106,14 @@ public class InventoryDepletionThresholdCacheModel implements CacheModel<Invento
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(thresholdIndex);
         objectOutput.writeLong(inventoryTypeIndex);
         objectOutput.writeLong(affiliateIndex);
         objectOutput.writeLong(depletionAlertThreshold);
     }
 
+    public long companyId;
     public long thresholdIndex;
     public long inventoryTypeIndex;
     public long affiliateIndex;

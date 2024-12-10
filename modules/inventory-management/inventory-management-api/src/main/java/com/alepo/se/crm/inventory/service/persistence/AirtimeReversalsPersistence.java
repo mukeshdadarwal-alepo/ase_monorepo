@@ -42,16 +42,19 @@ public interface AirtimeReversalsPersistence extends BasePersistence<AirtimeReve
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
     /**
-     * Returns all the airtime reversalses where affiliateIndex = &#63;.
+     * Returns all the airtime reversalses where affiliateIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @return the matching airtime reversalses
      */
-    public java.util.List<AirtimeReversals> findByaffiliateIndex(long affiliateIndex);
+    public java.util.List<AirtimeReversals> findByaffiliateIndex(long affiliateIndex, long companyId);
 
 
     /**
-     * Returns a range of all the airtime reversalses where affiliateIndex = &#63;.
+     * Returns a range of all the airtime reversalses where affiliateIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -65,16 +68,17 @@ public interface AirtimeReversalsPersistence extends BasePersistence<AirtimeReve
      * </p>
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param start the lower bound of the range of airtime reversalses
      * @param end the upper bound of the range of airtime reversalses (not inclusive)
      * @return the range of matching airtime reversalses
      */
-    public java.util.List<AirtimeReversals> findByaffiliateIndex(long affiliateIndex, int start, int end);
+    public java.util.List<AirtimeReversals> findByaffiliateIndex(long affiliateIndex, long companyId, int start, int end);
 
 
     /**
      * Returns an ordered range of all the airtime reversalses where affiliateIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -88,19 +92,20 @@ public interface AirtimeReversalsPersistence extends BasePersistence<AirtimeReve
      * </p>
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param start the lower bound of the range of airtime reversalses
      * @param end the upper bound of the range of airtime reversalses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching airtime reversalses
      */
-    public java.util.List<AirtimeReversals> findByaffiliateIndex(long affiliateIndex, int start, int end,
+    public java.util.List<AirtimeReversals> findByaffiliateIndex(long affiliateIndex, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<AirtimeReversals> orderByComparator);
 
 
     /**
      * Returns an ordered range of all the airtime reversalses where affiliateIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -114,6 +119,7 @@ public interface AirtimeReversalsPersistence extends BasePersistence<AirtimeReve
      * </p>
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param start the lower bound of the range of airtime reversalses
      * @param end the upper bound of the range of airtime reversalses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -121,151 +127,340 @@ public interface AirtimeReversalsPersistence extends BasePersistence<AirtimeReve
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching airtime reversalses
      */
-    public java.util.List<AirtimeReversals> findByaffiliateIndex(long affiliateIndex, int start, int end,
+    public java.util.List<AirtimeReversals> findByaffiliateIndex(long affiliateIndex, long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<AirtimeReversals> orderByComparator, boolean useFinderCache);
 
 
     /**
-     * Returns the first airtime reversals in the ordered set where affiliateIndex =
-     * &#63;.
+     * Returns the first airtime reversals in the ordered set where affiliateIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching airtime reversals
      * @throws NoSuchAirtimeReversalsException if a matching airtime reversals could not
      *             be found
      */
-    public AirtimeReversals findByaffiliateIndex_First(long affiliateIndex,
+    public AirtimeReversals findByaffiliateIndex_First(long affiliateIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<AirtimeReversals> orderByComparator) throws NoSuchAirtimeReversalsException;
 
 
     /**
-     * Returns the first airtime reversals in the ordered set where affiliateIndex =
-     * &#63;.
+     * Returns the first airtime reversals in the ordered set where affiliateIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching airtime reversals, or <code>null</code> if a matching
      *         airtime reversals could not be found
      */
-    public AirtimeReversals fetchByaffiliateIndex_First(long affiliateIndex,
+    public AirtimeReversals fetchByaffiliateIndex_First(long affiliateIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<AirtimeReversals> orderByComparator);
 
 
     /**
-     * Returns the last airtime reversals in the ordered set where affiliateIndex = &#63;.
+     * Returns the last airtime reversals in the ordered set where affiliateIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching airtime reversals
      * @throws NoSuchAirtimeReversalsException if a matching airtime reversals could not
      *             be found
      */
-    public AirtimeReversals findByaffiliateIndex_Last(long affiliateIndex,
+    public AirtimeReversals findByaffiliateIndex_Last(long affiliateIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<AirtimeReversals> orderByComparator) throws NoSuchAirtimeReversalsException;
 
 
     /**
-     * Returns the last airtime reversals in the ordered set where affiliateIndex = &#63;.
+     * Returns the last airtime reversals in the ordered set where affiliateIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching airtime reversals, or <code>null</code> if a matching
      *         airtime reversals could not be found
      */
-    public AirtimeReversals fetchByaffiliateIndex_Last(long affiliateIndex,
+    public AirtimeReversals fetchByaffiliateIndex_Last(long affiliateIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<AirtimeReversals> orderByComparator);
 
 
     /**
      * Returns the airtime reversalses before and after the current airtime reversals in
-     * the ordered set where affiliateIndex = &#63;.
+     * the ordered set where affiliateIndex = &#63; and companyId = &#63;.
      *
      * @param airtimeReversalIndex the primary key of the current airtime reversals
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next airtime reversals
      * @throws NoSuchAirtimeReversalsException if a airtime reversals with the primary key
      *             could not be found
      */
-    public AirtimeReversals[] findByaffiliateIndex_PrevAndNext(long airtimeReversalIndex, long affiliateIndex,
+    public AirtimeReversals[] findByaffiliateIndex_PrevAndNext(long airtimeReversalIndex, long affiliateIndex, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<AirtimeReversals> orderByComparator) throws NoSuchAirtimeReversalsException;
 
 
     /**
-     * Removes all the airtime reversalses where affiliateIndex = &#63; from the database.
+     * Removes all the airtime reversalses where affiliateIndex = &#63; and companyId =
+     * &#63; from the database.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      */
-    public void removeByaffiliateIndex(long affiliateIndex);
+    public void removeByaffiliateIndex(long affiliateIndex, long companyId);
 
 
     /**
-     * Returns the number of airtime reversalses where affiliateIndex = &#63;.
+     * Returns the number of airtime reversalses where affiliateIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param affiliateIndex the affiliate index
+     * @param companyId the company ID
      * @return the number of matching airtime reversalses
      */
-    public int countByaffiliateIndex(long affiliateIndex);
+    public int countByaffiliateIndex(long affiliateIndex, long companyId);
 
 
     /**
-     * Returns the airtime reversals where dispatchOrderDetailIndex = &#63; or throws a
-     * <code>NoSuchAirtimeReversalsException</code> if it could not be found.
+     * Returns the airtime reversals where dispatchOrderDetailIndex = &#63; and companyId
+     * = &#63; or throws a <code>NoSuchAirtimeReversalsException</code> if it could not be
+     * found.
      *
      * @param dispatchOrderDetailIndex the dispatch order detail index
+     * @param companyId the company ID
      * @return the matching airtime reversals
      * @throws NoSuchAirtimeReversalsException if a matching airtime reversals could not
      *             be found
      */
-    public AirtimeReversals findBydispatchOrderDetailIndex(long dispatchOrderDetailIndex) throws NoSuchAirtimeReversalsException;
+    public AirtimeReversals findBydispatchOrderDetailIndex(long dispatchOrderDetailIndex, long companyId) throws NoSuchAirtimeReversalsException;
 
 
     /**
-     * Returns the airtime reversals where dispatchOrderDetailIndex = &#63; or returns
-     * <code>null</code> if it could not be found. Uses the finder cache.
+     * Returns the airtime reversals where dispatchOrderDetailIndex = &#63; and companyId
+     * = &#63; or returns <code>null</code> if it could not be found. Uses the finder
+     * cache.
      *
      * @param dispatchOrderDetailIndex the dispatch order detail index
+     * @param companyId the company ID
      * @return the matching airtime reversals, or <code>null</code> if a matching airtime
      *         reversals could not be found
      */
-    public AirtimeReversals fetchBydispatchOrderDetailIndex(long dispatchOrderDetailIndex);
+    public AirtimeReversals fetchBydispatchOrderDetailIndex(long dispatchOrderDetailIndex, long companyId);
 
 
     /**
-     * Returns the airtime reversals where dispatchOrderDetailIndex = &#63; or returns
-     * <code>null</code> if it could not be found, optionally using the finder cache.
+     * Returns the airtime reversals where dispatchOrderDetailIndex = &#63; and companyId
+     * = &#63; or returns <code>null</code> if it could not be found, optionally using the
+     * finder cache.
      *
      * @param dispatchOrderDetailIndex the dispatch order detail index
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching airtime reversals, or <code>null</code> if a matching airtime
      *         reversals could not be found
      */
-    public AirtimeReversals fetchBydispatchOrderDetailIndex(long dispatchOrderDetailIndex, boolean useFinderCache);
+    public AirtimeReversals fetchBydispatchOrderDetailIndex(long dispatchOrderDetailIndex, long companyId, boolean useFinderCache);
 
 
     /**
-     * Removes the airtime reversals where dispatchOrderDetailIndex = &#63; from the
-     * database.
+     * Removes the airtime reversals where dispatchOrderDetailIndex = &#63; and companyId
+     * = &#63; from the database.
      *
      * @param dispatchOrderDetailIndex the dispatch order detail index
+     * @param companyId the company ID
      * @return the airtime reversals that was removed
      */
-    public AirtimeReversals removeBydispatchOrderDetailIndex(long dispatchOrderDetailIndex) throws NoSuchAirtimeReversalsException;
+    public AirtimeReversals removeBydispatchOrderDetailIndex(long dispatchOrderDetailIndex, long companyId) throws NoSuchAirtimeReversalsException;
 
 
     /**
-     * Returns the number of airtime reversalses where dispatchOrderDetailIndex = &#63;.
+     * Returns the number of airtime reversalses where dispatchOrderDetailIndex = &#63;
+     * and companyId = &#63;.
      *
      * @param dispatchOrderDetailIndex the dispatch order detail index
+     * @param companyId the company ID
      * @return the number of matching airtime reversalses
      */
-    public int countBydispatchOrderDetailIndex(long dispatchOrderDetailIndex);
+    public int countBydispatchOrderDetailIndex(long dispatchOrderDetailIndex, long companyId);
+
+
+    /**
+     * Returns all the airtime reversalses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching airtime reversalses
+     */
+    public java.util.List<AirtimeReversals> findByCompanyId(long companyId);
+
+
+    /**
+     * Returns a range of all the airtime reversalses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>AirtimeReversalsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of airtime reversalses
+     * @param end the upper bound of the range of airtime reversalses (not inclusive)
+     * @return the range of matching airtime reversalses
+     */
+    public java.util.List<AirtimeReversals> findByCompanyId(long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the airtime reversalses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>AirtimeReversalsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of airtime reversalses
+     * @param end the upper bound of the range of airtime reversalses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching airtime reversalses
+     */
+    public java.util.List<AirtimeReversals> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<AirtimeReversals> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the airtime reversalses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>AirtimeReversalsModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of airtime reversalses
+     * @param end the upper bound of the range of airtime reversalses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching airtime reversalses
+     */
+    public java.util.List<AirtimeReversals> findByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<AirtimeReversals> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first airtime reversals in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching airtime reversals
+     * @throws NoSuchAirtimeReversalsException if a matching airtime reversals could not
+     *             be found
+     */
+    public AirtimeReversals findByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<AirtimeReversals> orderByComparator) throws NoSuchAirtimeReversalsException;
+
+
+    /**
+     * Returns the first airtime reversals in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching airtime reversals, or <code>null</code> if a matching
+     *         airtime reversals could not be found
+     */
+    public AirtimeReversals fetchByCompanyId_First(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<AirtimeReversals> orderByComparator);
+
+
+    /**
+     * Returns the last airtime reversals in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching airtime reversals
+     * @throws NoSuchAirtimeReversalsException if a matching airtime reversals could not
+     *             be found
+     */
+    public AirtimeReversals findByCompanyId_Last(long companyId, com.liferay.portal.kernel.util.OrderByComparator<AirtimeReversals> orderByComparator)
+            throws NoSuchAirtimeReversalsException;
+
+
+    /**
+     * Returns the last airtime reversals in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching airtime reversals, or <code>null</code> if a matching
+     *         airtime reversals could not be found
+     */
+    public AirtimeReversals fetchByCompanyId_Last(long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<AirtimeReversals> orderByComparator);
+
+
+    /**
+     * Returns the airtime reversalses before and after the current airtime reversals in
+     * the ordered set where companyId = &#63;.
+     *
+     * @param airtimeReversalIndex the primary key of the current airtime reversals
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next airtime reversals
+     * @throws NoSuchAirtimeReversalsException if a airtime reversals with the primary key
+     *             could not be found
+     */
+    public AirtimeReversals[] findByCompanyId_PrevAndNext(long airtimeReversalIndex, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<AirtimeReversals> orderByComparator) throws NoSuchAirtimeReversalsException;
+
+
+    /**
+     * Removes all the airtime reversalses where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public void removeByCompanyId(long companyId);
+
+
+    /**
+     * Returns the number of airtime reversalses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching airtime reversalses
+     */
+    public int countByCompanyId(long companyId);
 
 
     /**

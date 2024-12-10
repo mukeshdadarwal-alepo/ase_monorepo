@@ -62,8 +62,10 @@ public class SalesReturnDetailCacheModel implements CacheModel<SalesReturnDetail
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(13);
-        sb.append("{returnDetailIndex=");
+        StringBundler sb = new StringBundler(15);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", returnDetailIndex=");
         sb.append(returnDetailIndex);
         sb.append(", returnIndex=");
         sb.append(returnIndex);
@@ -84,6 +86,7 @@ public class SalesReturnDetailCacheModel implements CacheModel<SalesReturnDetail
     public SalesReturnDetail toEntityModel()
     {
         SalesReturnDetailImpl salesReturnDetailImpl = new SalesReturnDetailImpl();
+        salesReturnDetailImpl.setCompanyId(companyId);
         salesReturnDetailImpl.setReturnDetailIndex(returnDetailIndex);
         salesReturnDetailImpl.setReturnIndex(returnIndex);
         salesReturnDetailImpl.setDispatchOrderItemIndex(dispatchOrderItemIndex);
@@ -112,6 +115,7 @@ public class SalesReturnDetailCacheModel implements CacheModel<SalesReturnDetail
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         returnDetailIndex = objectInput.readLong();
         returnIndex = objectInput.readLong();
         dispatchOrderItemIndex = objectInput.readLong();
@@ -124,6 +128,7 @@ public class SalesReturnDetailCacheModel implements CacheModel<SalesReturnDetail
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(returnDetailIndex);
         objectOutput.writeLong(returnIndex);
         objectOutput.writeLong(dispatchOrderItemIndex);
@@ -146,6 +151,7 @@ public class SalesReturnDetailCacheModel implements CacheModel<SalesReturnDetail
         objectOutput.writeDouble(refund);
     }
 
+    public long companyId;
     public long returnDetailIndex;
     public long returnIndex;
     public long dispatchOrderItemIndex;

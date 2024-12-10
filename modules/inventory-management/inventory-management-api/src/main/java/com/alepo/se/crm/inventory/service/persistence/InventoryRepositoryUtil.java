@@ -139,21 +139,23 @@ public class InventoryRepositoryUtil
 
 
     /**
-     * Returns all the inventory repositories where userIndex = &#63; and status = &#63;.
+     * Returns all the inventory repositories where userIndex = &#63; and status = &#63;
+     * and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param status the status
+     * @param companyId the company ID
      * @return the matching inventory repositories
      */
-    public static List<InventoryRepository> findByUserInventory(long userIndex, int status)
+    public static List<InventoryRepository> findByUserInventory(long userIndex, int status, long companyId)
     {
-        return getPersistence().findByUserInventory(userIndex, status);
+        return getPersistence().findByUserInventory(userIndex, status, companyId);
     }
 
 
     /**
      * Returns a range of all the inventory repositories where userIndex = &#63; and
-     * status = &#63;.
+     * status = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -168,19 +170,20 @@ public class InventoryRepositoryUtil
      *
      * @param userIndex the user index
      * @param status the status
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory repositories
      * @param end the upper bound of the range of inventory repositories (not inclusive)
      * @return the range of matching inventory repositories
      */
-    public static List<InventoryRepository> findByUserInventory(long userIndex, int status, int start, int end)
+    public static List<InventoryRepository> findByUserInventory(long userIndex, int status, long companyId, int start, int end)
     {
-        return getPersistence().findByUserInventory(userIndex, status, start, end);
+        return getPersistence().findByUserInventory(userIndex, status, companyId, start, end);
     }
 
 
     /**
      * Returns an ordered range of all the inventory repositories where userIndex = &#63;
-     * and status = &#63;.
+     * and status = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -195,22 +198,23 @@ public class InventoryRepositoryUtil
      *
      * @param userIndex the user index
      * @param status the status
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory repositories
      * @param end the upper bound of the range of inventory repositories (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching inventory repositories
      */
-    public static List<InventoryRepository> findByUserInventory(long userIndex, int status, int start, int end,
+    public static List<InventoryRepository> findByUserInventory(long userIndex, int status, long companyId, int start, int end,
             OrderByComparator<InventoryRepository> orderByComparator)
     {
-        return getPersistence().findByUserInventory(userIndex, status, start, end, orderByComparator);
+        return getPersistence().findByUserInventory(userIndex, status, companyId, start, end, orderByComparator);
     }
 
 
     /**
      * Returns an ordered range of all the inventory repositories where userIndex = &#63;
-     * and status = &#63;.
+     * and status = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -225,6 +229,7 @@ public class InventoryRepositoryUtil
      *
      * @param userIndex the user index
      * @param status the status
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory repositories
      * @param end the upper bound of the range of inventory repositories (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -232,146 +237,159 @@ public class InventoryRepositoryUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching inventory repositories
      */
-    public static List<InventoryRepository> findByUserInventory(long userIndex, int status, int start, int end,
+    public static List<InventoryRepository> findByUserInventory(long userIndex, int status, long companyId, int start, int end,
             OrderByComparator<InventoryRepository> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findByUserInventory(userIndex, status, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findByUserInventory(userIndex, status, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
      * Returns the first inventory repository in the ordered set where userIndex = &#63;
-     * and status = &#63;.
+     * and status = &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param status the status
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching inventory repository
      * @throws NoSuchInventoryRepositoryException if a matching inventory repository could
      *             not be found
      */
-    public static InventoryRepository findByUserInventory_First(long userIndex, int status, OrderByComparator<InventoryRepository> orderByComparator)
-            throws com.alepo.se.crm.inventory.exception.NoSuchInventoryRepositoryException
+    public static InventoryRepository findByUserInventory_First(long userIndex, int status, long companyId,
+            OrderByComparator<InventoryRepository> orderByComparator) throws com.alepo.se.crm.inventory.exception.NoSuchInventoryRepositoryException
     {
-        return getPersistence().findByUserInventory_First(userIndex, status, orderByComparator);
+        return getPersistence().findByUserInventory_First(userIndex, status, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the first inventory repository in the ordered set where userIndex = &#63;
-     * and status = &#63;.
+     * and status = &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param status the status
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching inventory repository, or <code>null</code> if a matching
      *         inventory repository could not be found
      */
-    public static InventoryRepository fetchByUserInventory_First(long userIndex, int status, OrderByComparator<InventoryRepository> orderByComparator)
+    public static InventoryRepository fetchByUserInventory_First(long userIndex, int status, long companyId,
+            OrderByComparator<InventoryRepository> orderByComparator)
     {
-        return getPersistence().fetchByUserInventory_First(userIndex, status, orderByComparator);
+        return getPersistence().fetchByUserInventory_First(userIndex, status, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last inventory repository in the ordered set where userIndex = &#63;
-     * and status = &#63;.
+     * and status = &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param status the status
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching inventory repository
      * @throws NoSuchInventoryRepositoryException if a matching inventory repository could
      *             not be found
      */
-    public static InventoryRepository findByUserInventory_Last(long userIndex, int status, OrderByComparator<InventoryRepository> orderByComparator)
-            throws com.alepo.se.crm.inventory.exception.NoSuchInventoryRepositoryException
+    public static InventoryRepository findByUserInventory_Last(long userIndex, int status, long companyId,
+            OrderByComparator<InventoryRepository> orderByComparator) throws com.alepo.se.crm.inventory.exception.NoSuchInventoryRepositoryException
     {
-        return getPersistence().findByUserInventory_Last(userIndex, status, orderByComparator);
+        return getPersistence().findByUserInventory_Last(userIndex, status, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last inventory repository in the ordered set where userIndex = &#63;
-     * and status = &#63;.
+     * and status = &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param status the status
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching inventory repository, or <code>null</code> if a matching
      *         inventory repository could not be found
      */
-    public static InventoryRepository fetchByUserInventory_Last(long userIndex, int status, OrderByComparator<InventoryRepository> orderByComparator)
+    public static InventoryRepository fetchByUserInventory_Last(long userIndex, int status, long companyId,
+            OrderByComparator<InventoryRepository> orderByComparator)
     {
-        return getPersistence().fetchByUserInventory_Last(userIndex, status, orderByComparator);
+        return getPersistence().fetchByUserInventory_Last(userIndex, status, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the inventory repositories before and after the current inventory
-     * repository in the ordered set where userIndex = &#63; and status = &#63;.
+     * repository in the ordered set where userIndex = &#63; and status = &#63; and
+     * companyId = &#63;.
      *
      * @param inventoryRepositoryIndex the primary key of the current inventory repository
      * @param userIndex the user index
      * @param status the status
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next inventory repository
      * @throws NoSuchInventoryRepositoryException if a inventory repository with the
      *             primary key could not be found
      */
-    public static InventoryRepository[] findByUserInventory_PrevAndNext(long inventoryRepositoryIndex, long userIndex, int status,
+    public static InventoryRepository[] findByUserInventory_PrevAndNext(long inventoryRepositoryIndex, long userIndex, int status, long companyId,
             OrderByComparator<InventoryRepository> orderByComparator) throws com.alepo.se.crm.inventory.exception.NoSuchInventoryRepositoryException
     {
-        return getPersistence().findByUserInventory_PrevAndNext(inventoryRepositoryIndex, userIndex, status, orderByComparator);
+        return getPersistence().findByUserInventory_PrevAndNext(inventoryRepositoryIndex, userIndex, status, companyId, orderByComparator);
     }
 
 
     /**
      * Removes all the inventory repositories where userIndex = &#63; and status = &#63;
-     * from the database.
+     * and companyId = &#63; from the database.
      *
      * @param userIndex the user index
      * @param status the status
+     * @param companyId the company ID
      */
-    public static void removeByUserInventory(long userIndex, int status)
+    public static void removeByUserInventory(long userIndex, int status, long companyId)
     {
-        getPersistence().removeByUserInventory(userIndex, status);
+        getPersistence().removeByUserInventory(userIndex, status, companyId);
     }
 
 
     /**
      * Returns the number of inventory repositories where userIndex = &#63; and status =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param status the status
+     * @param companyId the company ID
      * @return the number of matching inventory repositories
      */
-    public static int countByUserInventory(long userIndex, int status)
+    public static int countByUserInventory(long userIndex, int status, long companyId)
     {
-        return getPersistence().countByUserInventory(userIndex, status);
+        return getPersistence().countByUserInventory(userIndex, status, companyId);
     }
 
 
     /**
-     * Returns all the inventory repositories where location = &#63;.
+     * Returns all the inventory repositories where location = &#63; and companyId =
+     * &#63;.
      *
      * @param location the location
+     * @param companyId the company ID
      * @return the matching inventory repositories
      */
-    public static List<InventoryRepository> findByAffiliateInventories(String location)
+    public static List<InventoryRepository> findByAffiliateInventories(String location, long companyId)
     {
-        return getPersistence().findByAffiliateInventories(location);
+        return getPersistence().findByAffiliateInventories(location, companyId);
     }
 
 
     /**
-     * Returns a range of all the inventory repositories where location = &#63;.
+     * Returns a range of all the inventory repositories where location = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -385,18 +403,20 @@ public class InventoryRepositoryUtil
      * </p>
      *
      * @param location the location
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory repositories
      * @param end the upper bound of the range of inventory repositories (not inclusive)
      * @return the range of matching inventory repositories
      */
-    public static List<InventoryRepository> findByAffiliateInventories(String location, int start, int end)
+    public static List<InventoryRepository> findByAffiliateInventories(String location, long companyId, int start, int end)
     {
-        return getPersistence().findByAffiliateInventories(location, start, end);
+        return getPersistence().findByAffiliateInventories(location, companyId, start, end);
     }
 
 
     /**
-     * Returns an ordered range of all the inventory repositories where location = &#63;.
+     * Returns an ordered range of all the inventory repositories where location = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -410,21 +430,23 @@ public class InventoryRepositoryUtil
      * </p>
      *
      * @param location the location
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory repositories
      * @param end the upper bound of the range of inventory repositories (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching inventory repositories
      */
-    public static List<InventoryRepository> findByAffiliateInventories(String location, int start, int end,
+    public static List<InventoryRepository> findByAffiliateInventories(String location, long companyId, int start, int end,
             OrderByComparator<InventoryRepository> orderByComparator)
     {
-        return getPersistence().findByAffiliateInventories(location, start, end, orderByComparator);
+        return getPersistence().findByAffiliateInventories(location, companyId, start, end, orderByComparator);
     }
 
 
     /**
-     * Returns an ordered range of all the inventory repositories where location = &#63;.
+     * Returns an ordered range of all the inventory repositories where location = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -438,6 +460,7 @@ public class InventoryRepositoryUtil
      * </p>
      *
      * @param location the location
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory repositories
      * @param end the upper bound of the range of inventory repositories (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -445,139 +468,156 @@ public class InventoryRepositoryUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching inventory repositories
      */
-    public static List<InventoryRepository> findByAffiliateInventories(String location, int start, int end,
+    public static List<InventoryRepository> findByAffiliateInventories(String location, long companyId, int start, int end,
             OrderByComparator<InventoryRepository> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findByAffiliateInventories(location, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findByAffiliateInventories(location, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
-     * Returns the first inventory repository in the ordered set where location = &#63;.
+     * Returns the first inventory repository in the ordered set where location = &#63;
+     * and companyId = &#63;.
      *
      * @param location the location
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching inventory repository
      * @throws NoSuchInventoryRepositoryException if a matching inventory repository could
      *             not be found
      */
-    public static InventoryRepository findByAffiliateInventories_First(String location, OrderByComparator<InventoryRepository> orderByComparator)
-            throws com.alepo.se.crm.inventory.exception.NoSuchInventoryRepositoryException
+    public static InventoryRepository findByAffiliateInventories_First(String location, long companyId,
+            OrderByComparator<InventoryRepository> orderByComparator) throws com.alepo.se.crm.inventory.exception.NoSuchInventoryRepositoryException
     {
-        return getPersistence().findByAffiliateInventories_First(location, orderByComparator);
+        return getPersistence().findByAffiliateInventories_First(location, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the first inventory repository in the ordered set where location = &#63;.
+     * Returns the first inventory repository in the ordered set where location = &#63;
+     * and companyId = &#63;.
      *
      * @param location the location
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching inventory repository, or <code>null</code> if a matching
      *         inventory repository could not be found
      */
-    public static InventoryRepository fetchByAffiliateInventories_First(String location, OrderByComparator<InventoryRepository> orderByComparator)
+    public static InventoryRepository fetchByAffiliateInventories_First(String location, long companyId,
+            OrderByComparator<InventoryRepository> orderByComparator)
     {
-        return getPersistence().fetchByAffiliateInventories_First(location, orderByComparator);
+        return getPersistence().fetchByAffiliateInventories_First(location, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last inventory repository in the ordered set where location = &#63;.
+     * Returns the last inventory repository in the ordered set where location = &#63; and
+     * companyId = &#63;.
      *
      * @param location the location
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching inventory repository
      * @throws NoSuchInventoryRepositoryException if a matching inventory repository could
      *             not be found
      */
-    public static InventoryRepository findByAffiliateInventories_Last(String location, OrderByComparator<InventoryRepository> orderByComparator)
-            throws com.alepo.se.crm.inventory.exception.NoSuchInventoryRepositoryException
+    public static InventoryRepository findByAffiliateInventories_Last(String location, long companyId,
+            OrderByComparator<InventoryRepository> orderByComparator) throws com.alepo.se.crm.inventory.exception.NoSuchInventoryRepositoryException
     {
-        return getPersistence().findByAffiliateInventories_Last(location, orderByComparator);
+        return getPersistence().findByAffiliateInventories_Last(location, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last inventory repository in the ordered set where location = &#63;.
+     * Returns the last inventory repository in the ordered set where location = &#63; and
+     * companyId = &#63;.
      *
      * @param location the location
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching inventory repository, or <code>null</code> if a matching
      *         inventory repository could not be found
      */
-    public static InventoryRepository fetchByAffiliateInventories_Last(String location, OrderByComparator<InventoryRepository> orderByComparator)
+    public static InventoryRepository fetchByAffiliateInventories_Last(String location, long companyId,
+            OrderByComparator<InventoryRepository> orderByComparator)
     {
-        return getPersistence().fetchByAffiliateInventories_Last(location, orderByComparator);
+        return getPersistence().fetchByAffiliateInventories_Last(location, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the inventory repositories before and after the current inventory
-     * repository in the ordered set where location = &#63;.
+     * repository in the ordered set where location = &#63; and companyId = &#63;.
      *
      * @param inventoryRepositoryIndex the primary key of the current inventory repository
      * @param location the location
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next inventory repository
      * @throws NoSuchInventoryRepositoryException if a inventory repository with the
      *             primary key could not be found
      */
-    public static InventoryRepository[] findByAffiliateInventories_PrevAndNext(long inventoryRepositoryIndex, String location,
+    public static InventoryRepository[] findByAffiliateInventories_PrevAndNext(long inventoryRepositoryIndex, String location, long companyId,
             OrderByComparator<InventoryRepository> orderByComparator) throws com.alepo.se.crm.inventory.exception.NoSuchInventoryRepositoryException
     {
-        return getPersistence().findByAffiliateInventories_PrevAndNext(inventoryRepositoryIndex, location, orderByComparator);
+        return getPersistence().findByAffiliateInventories_PrevAndNext(inventoryRepositoryIndex, location, companyId, orderByComparator);
     }
 
 
     /**
-     * Removes all the inventory repositories where location = &#63; from the database.
+     * Removes all the inventory repositories where location = &#63; and companyId = &#63;
+     * from the database.
      *
      * @param location the location
+     * @param companyId the company ID
      */
-    public static void removeByAffiliateInventories(String location)
+    public static void removeByAffiliateInventories(String location, long companyId)
     {
-        getPersistence().removeByAffiliateInventories(location);
+        getPersistence().removeByAffiliateInventories(location, companyId);
     }
 
 
     /**
-     * Returns the number of inventory repositories where location = &#63;.
+     * Returns the number of inventory repositories where location = &#63; and companyId =
+     * &#63;.
      *
      * @param location the location
+     * @param companyId the company ID
      * @return the number of matching inventory repositories
      */
-    public static int countByAffiliateInventories(String location)
+    public static int countByAffiliateInventories(String location, long companyId)
     {
-        return getPersistence().countByAffiliateInventories(location);
+        return getPersistence().countByAffiliateInventories(location, companyId);
     }
 
 
     /**
      * Returns all the inventory repositories where userIndex = &#63; and dateOfUse &ne;
-     * &#63; and status = &#63; and inventoryTypeIndex = &#63;.
+     * &#63; and status = &#63; and inventoryTypeIndex = &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param dateOfUse the date of use
      * @param status the status
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @return the matching inventory repositories
      */
     public static List<InventoryRepository> findByUserInventoryByInventoryTypeIndex(long userIndex, Date dateOfUse, int status,
-            int inventoryTypeIndex)
+            int inventoryTypeIndex, long companyId)
     {
-        return getPersistence().findByUserInventoryByInventoryTypeIndex(userIndex, dateOfUse, status, inventoryTypeIndex);
+        return getPersistence().findByUserInventoryByInventoryTypeIndex(userIndex, dateOfUse, status, inventoryTypeIndex, companyId);
     }
 
 
     /**
      * Returns a range of all the inventory repositories where userIndex = &#63; and
-     * dateOfUse &ne; &#63; and status = &#63; and inventoryTypeIndex = &#63;.
+     * dateOfUse &ne; &#63; and status = &#63; and inventoryTypeIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -594,20 +634,22 @@ public class InventoryRepositoryUtil
      * @param dateOfUse the date of use
      * @param status the status
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory repositories
      * @param end the upper bound of the range of inventory repositories (not inclusive)
      * @return the range of matching inventory repositories
      */
     public static List<InventoryRepository> findByUserInventoryByInventoryTypeIndex(long userIndex, Date dateOfUse, int status,
-            int inventoryTypeIndex, int start, int end)
+            int inventoryTypeIndex, long companyId, int start, int end)
     {
-        return getPersistence().findByUserInventoryByInventoryTypeIndex(userIndex, dateOfUse, status, inventoryTypeIndex, start, end);
+        return getPersistence().findByUserInventoryByInventoryTypeIndex(userIndex, dateOfUse, status, inventoryTypeIndex, companyId, start, end);
     }
 
 
     /**
      * Returns an ordered range of all the inventory repositories where userIndex = &#63;
-     * and dateOfUse &ne; &#63; and status = &#63; and inventoryTypeIndex = &#63;.
+     * and dateOfUse &ne; &#63; and status = &#63; and inventoryTypeIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -624,6 +666,7 @@ public class InventoryRepositoryUtil
      * @param dateOfUse the date of use
      * @param status the status
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory repositories
      * @param end the upper bound of the range of inventory repositories (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -631,16 +674,17 @@ public class InventoryRepositoryUtil
      * @return the ordered range of matching inventory repositories
      */
     public static List<InventoryRepository> findByUserInventoryByInventoryTypeIndex(long userIndex, Date dateOfUse, int status,
-            int inventoryTypeIndex, int start, int end, OrderByComparator<InventoryRepository> orderByComparator)
+            int inventoryTypeIndex, long companyId, int start, int end, OrderByComparator<InventoryRepository> orderByComparator)
     {
-        return getPersistence().findByUserInventoryByInventoryTypeIndex(userIndex, dateOfUse, status, inventoryTypeIndex, start, end,
+        return getPersistence().findByUserInventoryByInventoryTypeIndex(userIndex, dateOfUse, status, inventoryTypeIndex, companyId, start, end,
                 orderByComparator);
     }
 
 
     /**
      * Returns an ordered range of all the inventory repositories where userIndex = &#63;
-     * and dateOfUse &ne; &#63; and status = &#63; and inventoryTypeIndex = &#63;.
+     * and dateOfUse &ne; &#63; and status = &#63; and inventoryTypeIndex = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -657,6 +701,7 @@ public class InventoryRepositoryUtil
      * @param dateOfUse the date of use
      * @param status the status
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory repositories
      * @param end the upper bound of the range of inventory repositories (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -665,21 +710,24 @@ public class InventoryRepositoryUtil
      * @return the ordered range of matching inventory repositories
      */
     public static List<InventoryRepository> findByUserInventoryByInventoryTypeIndex(long userIndex, Date dateOfUse, int status,
-            int inventoryTypeIndex, int start, int end, OrderByComparator<InventoryRepository> orderByComparator, boolean useFinderCache)
+            int inventoryTypeIndex, long companyId, int start, int end, OrderByComparator<InventoryRepository> orderByComparator,
+            boolean useFinderCache)
     {
-        return getPersistence().findByUserInventoryByInventoryTypeIndex(userIndex, dateOfUse, status, inventoryTypeIndex, start, end,
+        return getPersistence().findByUserInventoryByInventoryTypeIndex(userIndex, dateOfUse, status, inventoryTypeIndex, companyId, start, end,
                 orderByComparator, useFinderCache);
     }
 
 
     /**
      * Returns the first inventory repository in the ordered set where userIndex = &#63;
-     * and dateOfUse &ne; &#63; and status = &#63; and inventoryTypeIndex = &#63;.
+     * and dateOfUse &ne; &#63; and status = &#63; and inventoryTypeIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param userIndex the user index
      * @param dateOfUse the date of use
      * @param status the status
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching inventory repository
@@ -687,41 +735,47 @@ public class InventoryRepositoryUtil
      *             not be found
      */
     public static InventoryRepository findByUserInventoryByInventoryTypeIndex_First(long userIndex, Date dateOfUse, int status,
-            int inventoryTypeIndex, OrderByComparator<InventoryRepository> orderByComparator)
+            int inventoryTypeIndex, long companyId, OrderByComparator<InventoryRepository> orderByComparator)
             throws com.alepo.se.crm.inventory.exception.NoSuchInventoryRepositoryException
     {
-        return getPersistence().findByUserInventoryByInventoryTypeIndex_First(userIndex, dateOfUse, status, inventoryTypeIndex, orderByComparator);
+        return getPersistence().findByUserInventoryByInventoryTypeIndex_First(userIndex, dateOfUse, status, inventoryTypeIndex, companyId,
+                orderByComparator);
     }
 
 
     /**
      * Returns the first inventory repository in the ordered set where userIndex = &#63;
-     * and dateOfUse &ne; &#63; and status = &#63; and inventoryTypeIndex = &#63;.
+     * and dateOfUse &ne; &#63; and status = &#63; and inventoryTypeIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param userIndex the user index
      * @param dateOfUse the date of use
      * @param status the status
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching inventory repository, or <code>null</code> if a matching
      *         inventory repository could not be found
      */
     public static InventoryRepository fetchByUserInventoryByInventoryTypeIndex_First(long userIndex, Date dateOfUse, int status,
-            int inventoryTypeIndex, OrderByComparator<InventoryRepository> orderByComparator)
+            int inventoryTypeIndex, long companyId, OrderByComparator<InventoryRepository> orderByComparator)
     {
-        return getPersistence().fetchByUserInventoryByInventoryTypeIndex_First(userIndex, dateOfUse, status, inventoryTypeIndex, orderByComparator);
+        return getPersistence().fetchByUserInventoryByInventoryTypeIndex_First(userIndex, dateOfUse, status, inventoryTypeIndex, companyId,
+                orderByComparator);
     }
 
 
     /**
      * Returns the last inventory repository in the ordered set where userIndex = &#63;
-     * and dateOfUse &ne; &#63; and status = &#63; and inventoryTypeIndex = &#63;.
+     * and dateOfUse &ne; &#63; and status = &#63; and inventoryTypeIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param userIndex the user index
      * @param dateOfUse the date of use
      * @param status the status
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching inventory repository
@@ -729,42 +783,48 @@ public class InventoryRepositoryUtil
      *             not be found
      */
     public static InventoryRepository findByUserInventoryByInventoryTypeIndex_Last(long userIndex, Date dateOfUse, int status, int inventoryTypeIndex,
-            OrderByComparator<InventoryRepository> orderByComparator) throws com.alepo.se.crm.inventory.exception.NoSuchInventoryRepositoryException
+            long companyId, OrderByComparator<InventoryRepository> orderByComparator)
+            throws com.alepo.se.crm.inventory.exception.NoSuchInventoryRepositoryException
     {
-        return getPersistence().findByUserInventoryByInventoryTypeIndex_Last(userIndex, dateOfUse, status, inventoryTypeIndex, orderByComparator);
+        return getPersistence().findByUserInventoryByInventoryTypeIndex_Last(userIndex, dateOfUse, status, inventoryTypeIndex, companyId,
+                orderByComparator);
     }
 
 
     /**
      * Returns the last inventory repository in the ordered set where userIndex = &#63;
-     * and dateOfUse &ne; &#63; and status = &#63; and inventoryTypeIndex = &#63;.
+     * and dateOfUse &ne; &#63; and status = &#63; and inventoryTypeIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param userIndex the user index
      * @param dateOfUse the date of use
      * @param status the status
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching inventory repository, or <code>null</code> if a matching
      *         inventory repository could not be found
      */
     public static InventoryRepository fetchByUserInventoryByInventoryTypeIndex_Last(long userIndex, Date dateOfUse, int status,
-            int inventoryTypeIndex, OrderByComparator<InventoryRepository> orderByComparator)
+            int inventoryTypeIndex, long companyId, OrderByComparator<InventoryRepository> orderByComparator)
     {
-        return getPersistence().fetchByUserInventoryByInventoryTypeIndex_Last(userIndex, dateOfUse, status, inventoryTypeIndex, orderByComparator);
+        return getPersistence().fetchByUserInventoryByInventoryTypeIndex_Last(userIndex, dateOfUse, status, inventoryTypeIndex, companyId,
+                orderByComparator);
     }
 
 
     /**
      * Returns the inventory repositories before and after the current inventory
      * repository in the ordered set where userIndex = &#63; and dateOfUse &ne; &#63; and
-     * status = &#63; and inventoryTypeIndex = &#63;.
+     * status = &#63; and inventoryTypeIndex = &#63; and companyId = &#63;.
      *
      * @param inventoryRepositoryIndex the primary key of the current inventory repository
      * @param userIndex the user index
      * @param dateOfUse the date of use
      * @param status the status
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next inventory repository
@@ -772,59 +832,65 @@ public class InventoryRepositoryUtil
      *             primary key could not be found
      */
     public static InventoryRepository[] findByUserInventoryByInventoryTypeIndex_PrevAndNext(long inventoryRepositoryIndex, long userIndex,
-            Date dateOfUse, int status, int inventoryTypeIndex, OrderByComparator<InventoryRepository> orderByComparator)
+            Date dateOfUse, int status, int inventoryTypeIndex, long companyId, OrderByComparator<InventoryRepository> orderByComparator)
             throws com.alepo.se.crm.inventory.exception.NoSuchInventoryRepositoryException
     {
         return getPersistence().findByUserInventoryByInventoryTypeIndex_PrevAndNext(inventoryRepositoryIndex, userIndex, dateOfUse, status,
-                inventoryTypeIndex, orderByComparator);
+                inventoryTypeIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Removes all the inventory repositories where userIndex = &#63; and dateOfUse &ne;
-     * &#63; and status = &#63; and inventoryTypeIndex = &#63; from the database.
+     * &#63; and status = &#63; and inventoryTypeIndex = &#63; and companyId = &#63; from
+     * the database.
      *
      * @param userIndex the user index
      * @param dateOfUse the date of use
      * @param status the status
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      */
-    public static void removeByUserInventoryByInventoryTypeIndex(long userIndex, Date dateOfUse, int status, int inventoryTypeIndex)
+    public static void removeByUserInventoryByInventoryTypeIndex(long userIndex, Date dateOfUse, int status, int inventoryTypeIndex, long companyId)
     {
-        getPersistence().removeByUserInventoryByInventoryTypeIndex(userIndex, dateOfUse, status, inventoryTypeIndex);
+        getPersistence().removeByUserInventoryByInventoryTypeIndex(userIndex, dateOfUse, status, inventoryTypeIndex, companyId);
     }
 
 
     /**
      * Returns the number of inventory repositories where userIndex = &#63; and dateOfUse
-     * &ne; &#63; and status = &#63; and inventoryTypeIndex = &#63;.
+     * &ne; &#63; and status = &#63; and inventoryTypeIndex = &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param dateOfUse the date of use
      * @param status the status
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @return the number of matching inventory repositories
      */
-    public static int countByUserInventoryByInventoryTypeIndex(long userIndex, Date dateOfUse, int status, int inventoryTypeIndex)
+    public static int countByUserInventoryByInventoryTypeIndex(long userIndex, Date dateOfUse, int status, int inventoryTypeIndex, long companyId)
     {
-        return getPersistence().countByUserInventoryByInventoryTypeIndex(userIndex, dateOfUse, status, inventoryTypeIndex);
+        return getPersistence().countByUserInventoryByInventoryTypeIndex(userIndex, dateOfUse, status, inventoryTypeIndex, companyId);
     }
 
 
     /**
-     * Returns all the inventory repositories where inventoryTypeIndex = &#63;.
+     * Returns all the inventory repositories where inventoryTypeIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @return the matching inventory repositories
      */
-    public static List<InventoryRepository> findByInventoryType(int inventoryTypeIndex)
+    public static List<InventoryRepository> findByInventoryType(int inventoryTypeIndex, long companyId)
     {
-        return getPersistence().findByInventoryType(inventoryTypeIndex);
+        return getPersistence().findByInventoryType(inventoryTypeIndex, companyId);
     }
 
 
     /**
-     * Returns a range of all the inventory repositories where inventoryTypeIndex = &#63;.
+     * Returns a range of all the inventory repositories where inventoryTypeIndex = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -838,19 +904,20 @@ public class InventoryRepositoryUtil
      * </p>
      *
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory repositories
      * @param end the upper bound of the range of inventory repositories (not inclusive)
      * @return the range of matching inventory repositories
      */
-    public static List<InventoryRepository> findByInventoryType(int inventoryTypeIndex, int start, int end)
+    public static List<InventoryRepository> findByInventoryType(int inventoryTypeIndex, long companyId, int start, int end)
     {
-        return getPersistence().findByInventoryType(inventoryTypeIndex, start, end);
+        return getPersistence().findByInventoryType(inventoryTypeIndex, companyId, start, end);
     }
 
 
     /**
      * Returns an ordered range of all the inventory repositories where inventoryTypeIndex
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -864,22 +931,23 @@ public class InventoryRepositoryUtil
      * </p>
      *
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory repositories
      * @param end the upper bound of the range of inventory repositories (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching inventory repositories
      */
-    public static List<InventoryRepository> findByInventoryType(int inventoryTypeIndex, int start, int end,
+    public static List<InventoryRepository> findByInventoryType(int inventoryTypeIndex, long companyId, int start, int end,
             OrderByComparator<InventoryRepository> orderByComparator)
     {
-        return getPersistence().findByInventoryType(inventoryTypeIndex, start, end, orderByComparator);
+        return getPersistence().findByInventoryType(inventoryTypeIndex, companyId, start, end, orderByComparator);
     }
 
 
     /**
      * Returns an ordered range of all the inventory repositories where inventoryTypeIndex
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -893,6 +961,7 @@ public class InventoryRepositoryUtil
      * </p>
      *
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory repositories
      * @param end the upper bound of the range of inventory repositories (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -900,857 +969,933 @@ public class InventoryRepositoryUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching inventory repositories
      */
-    public static List<InventoryRepository> findByInventoryType(int inventoryTypeIndex, int start, int end,
+    public static List<InventoryRepository> findByInventoryType(int inventoryTypeIndex, long companyId, int start, int end,
             OrderByComparator<InventoryRepository> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findByInventoryType(inventoryTypeIndex, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findByInventoryType(inventoryTypeIndex, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
      * Returns the first inventory repository in the ordered set where inventoryTypeIndex
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching inventory repository
      * @throws NoSuchInventoryRepositoryException if a matching inventory repository could
      *             not be found
      */
-    public static InventoryRepository findByInventoryType_First(int inventoryTypeIndex, OrderByComparator<InventoryRepository> orderByComparator)
-            throws com.alepo.se.crm.inventory.exception.NoSuchInventoryRepositoryException
+    public static InventoryRepository findByInventoryType_First(int inventoryTypeIndex, long companyId,
+            OrderByComparator<InventoryRepository> orderByComparator) throws com.alepo.se.crm.inventory.exception.NoSuchInventoryRepositoryException
     {
-        return getPersistence().findByInventoryType_First(inventoryTypeIndex, orderByComparator);
+        return getPersistence().findByInventoryType_First(inventoryTypeIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the first inventory repository in the ordered set where inventoryTypeIndex
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching inventory repository, or <code>null</code> if a matching
      *         inventory repository could not be found
      */
-    public static InventoryRepository fetchByInventoryType_First(int inventoryTypeIndex, OrderByComparator<InventoryRepository> orderByComparator)
+    public static InventoryRepository fetchByInventoryType_First(int inventoryTypeIndex, long companyId,
+            OrderByComparator<InventoryRepository> orderByComparator)
     {
-        return getPersistence().fetchByInventoryType_First(inventoryTypeIndex, orderByComparator);
+        return getPersistence().fetchByInventoryType_First(inventoryTypeIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last inventory repository in the ordered set where inventoryTypeIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching inventory repository
      * @throws NoSuchInventoryRepositoryException if a matching inventory repository could
      *             not be found
      */
-    public static InventoryRepository findByInventoryType_Last(int inventoryTypeIndex, OrderByComparator<InventoryRepository> orderByComparator)
-            throws com.alepo.se.crm.inventory.exception.NoSuchInventoryRepositoryException
+    public static InventoryRepository findByInventoryType_Last(int inventoryTypeIndex, long companyId,
+            OrderByComparator<InventoryRepository> orderByComparator) throws com.alepo.se.crm.inventory.exception.NoSuchInventoryRepositoryException
     {
-        return getPersistence().findByInventoryType_Last(inventoryTypeIndex, orderByComparator);
+        return getPersistence().findByInventoryType_Last(inventoryTypeIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last inventory repository in the ordered set where inventoryTypeIndex =
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching inventory repository, or <code>null</code> if a matching
      *         inventory repository could not be found
      */
-    public static InventoryRepository fetchByInventoryType_Last(int inventoryTypeIndex, OrderByComparator<InventoryRepository> orderByComparator)
+    public static InventoryRepository fetchByInventoryType_Last(int inventoryTypeIndex, long companyId,
+            OrderByComparator<InventoryRepository> orderByComparator)
     {
-        return getPersistence().fetchByInventoryType_Last(inventoryTypeIndex, orderByComparator);
+        return getPersistence().fetchByInventoryType_Last(inventoryTypeIndex, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the inventory repositories before and after the current inventory
-     * repository in the ordered set where inventoryTypeIndex = &#63;.
+     * repository in the ordered set where inventoryTypeIndex = &#63; and companyId =
+     * &#63;.
      *
      * @param inventoryRepositoryIndex the primary key of the current inventory repository
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next inventory repository
      * @throws NoSuchInventoryRepositoryException if a inventory repository with the
      *             primary key could not be found
      */
-    public static InventoryRepository[] findByInventoryType_PrevAndNext(long inventoryRepositoryIndex, int inventoryTypeIndex,
+    public static InventoryRepository[] findByInventoryType_PrevAndNext(long inventoryRepositoryIndex, int inventoryTypeIndex, long companyId,
             OrderByComparator<InventoryRepository> orderByComparator) throws com.alepo.se.crm.inventory.exception.NoSuchInventoryRepositoryException
     {
-        return getPersistence().findByInventoryType_PrevAndNext(inventoryRepositoryIndex, inventoryTypeIndex, orderByComparator);
+        return getPersistence().findByInventoryType_PrevAndNext(inventoryRepositoryIndex, inventoryTypeIndex, companyId, orderByComparator);
     }
 
 
     /**
-     * Removes all the inventory repositories where inventoryTypeIndex = &#63; from the
-     * database.
+     * Removes all the inventory repositories where inventoryTypeIndex = &#63; and
+     * companyId = &#63; from the database.
      *
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      */
-    public static void removeByInventoryType(int inventoryTypeIndex)
+    public static void removeByInventoryType(int inventoryTypeIndex, long companyId)
     {
-        getPersistence().removeByInventoryType(inventoryTypeIndex);
+        getPersistence().removeByInventoryType(inventoryTypeIndex, companyId);
     }
 
 
     /**
-     * Returns the number of inventory repositories where inventoryTypeIndex = &#63;.
+     * Returns the number of inventory repositories where inventoryTypeIndex = &#63; and
+     * companyId = &#63;.
      *
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @return the number of matching inventory repositories
      */
-    public static int countByInventoryType(int inventoryTypeIndex)
+    public static int countByInventoryType(int inventoryTypeIndex, long companyId)
     {
-        return getPersistence().countByInventoryType(inventoryTypeIndex);
+        return getPersistence().countByInventoryType(inventoryTypeIndex, companyId);
     }
 
 
     /**
-     * Returns the inventory repository where inventoryItem = &#63; or throws a
-     * <code>NoSuchInventoryRepositoryException</code> if it could not be found.
+     * Returns the inventory repository where inventoryItem = &#63; and companyId = &#63;
+     * or throws a <code>NoSuchInventoryRepositoryException</code> if it could not be
+     * found.
      *
      * @param inventoryItem the inventory item
+     * @param companyId the company ID
      * @return the matching inventory repository
      * @throws NoSuchInventoryRepositoryException if a matching inventory repository could
      *             not be found
      */
-    public static InventoryRepository findByInventoryItem(String inventoryItem)
+    public static InventoryRepository findByInventoryItem(String inventoryItem, long companyId)
             throws com.alepo.se.crm.inventory.exception.NoSuchInventoryRepositoryException
     {
-        return getPersistence().findByInventoryItem(inventoryItem);
+        return getPersistence().findByInventoryItem(inventoryItem, companyId);
     }
 
 
     /**
-     * Returns the inventory repository where inventoryItem = &#63; or returns
-     * <code>null</code> if it could not be found. Uses the finder cache.
+     * Returns the inventory repository where inventoryItem = &#63; and companyId = &#63;
+     * or returns <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param inventoryItem the inventory item
+     * @param companyId the company ID
      * @return the matching inventory repository, or <code>null</code> if a matching
      *         inventory repository could not be found
      */
-    public static InventoryRepository fetchByInventoryItem(String inventoryItem)
+    public static InventoryRepository fetchByInventoryItem(String inventoryItem, long companyId)
     {
-        return getPersistence().fetchByInventoryItem(inventoryItem);
+        return getPersistence().fetchByInventoryItem(inventoryItem, companyId);
     }
 
 
     /**
-     * Returns the inventory repository where inventoryItem = &#63; or returns
-     * <code>null</code> if it could not be found, optionally using the finder cache.
+     * Returns the inventory repository where inventoryItem = &#63; and companyId = &#63;
+     * or returns <code>null</code> if it could not be found, optionally using the finder
+     * cache.
      *
      * @param inventoryItem the inventory item
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching inventory repository, or <code>null</code> if a matching
      *         inventory repository could not be found
      */
-    public static InventoryRepository fetchByInventoryItem(String inventoryItem, boolean useFinderCache)
+    public static InventoryRepository fetchByInventoryItem(String inventoryItem, long companyId, boolean useFinderCache)
     {
-        return getPersistence().fetchByInventoryItem(inventoryItem, useFinderCache);
+        return getPersistence().fetchByInventoryItem(inventoryItem, companyId, useFinderCache);
     }
 
 
     /**
-     * Removes the inventory repository where inventoryItem = &#63; from the database.
+     * Removes the inventory repository where inventoryItem = &#63; and companyId = &#63;
+     * from the database.
      *
      * @param inventoryItem the inventory item
+     * @param companyId the company ID
      * @return the inventory repository that was removed
      */
-    public static InventoryRepository removeByInventoryItem(String inventoryItem)
+    public static InventoryRepository removeByInventoryItem(String inventoryItem, long companyId)
             throws com.alepo.se.crm.inventory.exception.NoSuchInventoryRepositoryException
     {
-        return getPersistence().removeByInventoryItem(inventoryItem);
+        return getPersistence().removeByInventoryItem(inventoryItem, companyId);
     }
 
 
     /**
-     * Returns the number of inventory repositories where inventoryItem = &#63;.
+     * Returns the number of inventory repositories where inventoryItem = &#63; and
+     * companyId = &#63;.
      *
      * @param inventoryItem the inventory item
+     * @param companyId the company ID
      * @return the number of matching inventory repositories
      */
-    public static int countByInventoryItem(String inventoryItem)
+    public static int countByInventoryItem(String inventoryItem, long companyId)
     {
-        return getPersistence().countByInventoryItem(inventoryItem);
+        return getPersistence().countByInventoryItem(inventoryItem, companyId);
     }
 
 
     /**
      * Returns the inventory repository where userIndex = &#63; and inventoryTypeIndex =
-     * &#63; or throws a <code>NoSuchInventoryRepositoryException</code> if it could not
-     * be found.
+     * &#63; and companyId = &#63; or throws a
+     * <code>NoSuchInventoryRepositoryException</code> if it could not be found.
      *
      * @param userIndex the user index
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @return the matching inventory repository
      * @throws NoSuchInventoryRepositoryException if a matching inventory repository could
      *             not be found
      */
-    public static InventoryRepository findBySubscriberAndInventory(long userIndex, int inventoryTypeIndex)
+    public static InventoryRepository findBySubscriberAndInventory(long userIndex, int inventoryTypeIndex, long companyId)
             throws com.alepo.se.crm.inventory.exception.NoSuchInventoryRepositoryException
     {
-        return getPersistence().findBySubscriberAndInventory(userIndex, inventoryTypeIndex);
+        return getPersistence().findBySubscriberAndInventory(userIndex, inventoryTypeIndex, companyId);
     }
 
 
     /**
      * Returns the inventory repository where userIndex = &#63; and inventoryTypeIndex =
-     * &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
+     * &#63; and companyId = &#63; or returns <code>null</code> if it could not be found.
+     * Uses the finder cache.
      *
      * @param userIndex the user index
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @return the matching inventory repository, or <code>null</code> if a matching
      *         inventory repository could not be found
      */
-    public static InventoryRepository fetchBySubscriberAndInventory(long userIndex, int inventoryTypeIndex)
+    public static InventoryRepository fetchBySubscriberAndInventory(long userIndex, int inventoryTypeIndex, long companyId)
     {
-        return getPersistence().fetchBySubscriberAndInventory(userIndex, inventoryTypeIndex);
+        return getPersistence().fetchBySubscriberAndInventory(userIndex, inventoryTypeIndex, companyId);
     }
 
 
     /**
      * Returns the inventory repository where userIndex = &#63; and inventoryTypeIndex =
-     * &#63; or returns <code>null</code> if it could not be found, optionally using the
-     * finder cache.
+     * &#63; and companyId = &#63; or returns <code>null</code> if it could not be found,
+     * optionally using the finder cache.
      *
      * @param userIndex the user index
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching inventory repository, or <code>null</code> if a matching
      *         inventory repository could not be found
      */
-    public static InventoryRepository fetchBySubscriberAndInventory(long userIndex, int inventoryTypeIndex, boolean useFinderCache)
+    public static InventoryRepository fetchBySubscriberAndInventory(long userIndex, int inventoryTypeIndex, long companyId, boolean useFinderCache)
     {
-        return getPersistence().fetchBySubscriberAndInventory(userIndex, inventoryTypeIndex, useFinderCache);
+        return getPersistence().fetchBySubscriberAndInventory(userIndex, inventoryTypeIndex, companyId, useFinderCache);
     }
 
 
     /**
      * Removes the inventory repository where userIndex = &#63; and inventoryTypeIndex =
-     * &#63; from the database.
+     * &#63; and companyId = &#63; from the database.
      *
      * @param userIndex the user index
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @return the inventory repository that was removed
      */
-    public static InventoryRepository removeBySubscriberAndInventory(long userIndex, int inventoryTypeIndex)
+    public static InventoryRepository removeBySubscriberAndInventory(long userIndex, int inventoryTypeIndex, long companyId)
             throws com.alepo.se.crm.inventory.exception.NoSuchInventoryRepositoryException
     {
-        return getPersistence().removeBySubscriberAndInventory(userIndex, inventoryTypeIndex);
+        return getPersistence().removeBySubscriberAndInventory(userIndex, inventoryTypeIndex, companyId);
     }
 
 
     /**
      * Returns the number of inventory repositories where userIndex = &#63; and
-     * inventoryTypeIndex = &#63;.
+     * inventoryTypeIndex = &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param inventoryTypeIndex the inventory type index
+     * @param companyId the company ID
      * @return the number of matching inventory repositories
      */
-    public static int countBySubscriberAndInventory(long userIndex, int inventoryTypeIndex)
+    public static int countBySubscriberAndInventory(long userIndex, int inventoryTypeIndex, long companyId)
     {
-        return getPersistence().countBySubscriberAndInventory(userIndex, inventoryTypeIndex);
+        return getPersistence().countBySubscriberAndInventory(userIndex, inventoryTypeIndex, companyId);
     }
 
 
     /**
      * Returns the inventory repository where inventoryTypeIndex = &#63; and serialNumber
-     * = &#63; and location = &#63; and status = &#63; or throws a
+     * = &#63; and location = &#63; and status = &#63; and companyId = &#63; or throws a
      * <code>NoSuchInventoryRepositoryException</code> if it could not be found.
      *
      * @param inventoryTypeIndex the inventory type index
      * @param serialNumber the serial number
      * @param location the location
      * @param status the status
+     * @param companyId the company ID
      * @return the matching inventory repository
      * @throws NoSuchInventoryRepositoryException if a matching inventory repository could
      *             not be found
      */
-    public static InventoryRepository findByInventoryTypeAndSerialNumber(int inventoryTypeIndex, String serialNumber, String location, int status)
-            throws com.alepo.se.crm.inventory.exception.NoSuchInventoryRepositoryException
+    public static InventoryRepository findByInventoryTypeAndSerialNumber(int inventoryTypeIndex, String serialNumber, String location, int status,
+            long companyId) throws com.alepo.se.crm.inventory.exception.NoSuchInventoryRepositoryException
     {
-        return getPersistence().findByInventoryTypeAndSerialNumber(inventoryTypeIndex, serialNumber, location, status);
+        return getPersistence().findByInventoryTypeAndSerialNumber(inventoryTypeIndex, serialNumber, location, status, companyId);
     }
 
 
     /**
      * Returns the inventory repository where inventoryTypeIndex = &#63; and serialNumber
-     * = &#63; and location = &#63; and status = &#63; or returns <code>null</code> if it
-     * could not be found. Uses the finder cache.
+     * = &#63; and location = &#63; and status = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param inventoryTypeIndex the inventory type index
      * @param serialNumber the serial number
      * @param location the location
      * @param status the status
+     * @param companyId the company ID
      * @return the matching inventory repository, or <code>null</code> if a matching
      *         inventory repository could not be found
      */
-    public static InventoryRepository fetchByInventoryTypeAndSerialNumber(int inventoryTypeIndex, String serialNumber, String location, int status)
+    public static InventoryRepository fetchByInventoryTypeAndSerialNumber(int inventoryTypeIndex, String serialNumber, String location, int status,
+            long companyId)
     {
-        return getPersistence().fetchByInventoryTypeAndSerialNumber(inventoryTypeIndex, serialNumber, location, status);
+        return getPersistence().fetchByInventoryTypeAndSerialNumber(inventoryTypeIndex, serialNumber, location, status, companyId);
     }
 
 
     /**
      * Returns the inventory repository where inventoryTypeIndex = &#63; and serialNumber
-     * = &#63; and location = &#63; and status = &#63; or returns <code>null</code> if it
-     * could not be found, optionally using the finder cache.
+     * = &#63; and location = &#63; and status = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found, optionally using the finder cache.
      *
      * @param inventoryTypeIndex the inventory type index
      * @param serialNumber the serial number
      * @param location the location
      * @param status the status
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching inventory repository, or <code>null</code> if a matching
      *         inventory repository could not be found
      */
     public static InventoryRepository fetchByInventoryTypeAndSerialNumber(int inventoryTypeIndex, String serialNumber, String location, int status,
-            boolean useFinderCache)
+            long companyId, boolean useFinderCache)
     {
-        return getPersistence().fetchByInventoryTypeAndSerialNumber(inventoryTypeIndex, serialNumber, location, status, useFinderCache);
+        return getPersistence().fetchByInventoryTypeAndSerialNumber(inventoryTypeIndex, serialNumber, location, status, companyId, useFinderCache);
     }
 
 
     /**
      * Removes the inventory repository where inventoryTypeIndex = &#63; and serialNumber
-     * = &#63; and location = &#63; and status = &#63; from the database.
+     * = &#63; and location = &#63; and status = &#63; and companyId = &#63; from the
+     * database.
      *
      * @param inventoryTypeIndex the inventory type index
      * @param serialNumber the serial number
      * @param location the location
      * @param status the status
+     * @param companyId the company ID
      * @return the inventory repository that was removed
      */
-    public static InventoryRepository removeByInventoryTypeAndSerialNumber(int inventoryTypeIndex, String serialNumber, String location, int status)
-            throws com.alepo.se.crm.inventory.exception.NoSuchInventoryRepositoryException
+    public static InventoryRepository removeByInventoryTypeAndSerialNumber(int inventoryTypeIndex, String serialNumber, String location, int status,
+            long companyId) throws com.alepo.se.crm.inventory.exception.NoSuchInventoryRepositoryException
     {
-        return getPersistence().removeByInventoryTypeAndSerialNumber(inventoryTypeIndex, serialNumber, location, status);
+        return getPersistence().removeByInventoryTypeAndSerialNumber(inventoryTypeIndex, serialNumber, location, status, companyId);
     }
 
 
     /**
      * Returns the number of inventory repositories where inventoryTypeIndex = &#63; and
-     * serialNumber = &#63; and location = &#63; and status = &#63;.
+     * serialNumber = &#63; and location = &#63; and status = &#63; and companyId = &#63;.
      *
      * @param inventoryTypeIndex the inventory type index
      * @param serialNumber the serial number
      * @param location the location
      * @param status the status
+     * @param companyId the company ID
      * @return the number of matching inventory repositories
      */
-    public static int countByInventoryTypeAndSerialNumber(int inventoryTypeIndex, String serialNumber, String location, int status)
+    public static int countByInventoryTypeAndSerialNumber(int inventoryTypeIndex, String serialNumber, String location, int status, long companyId)
     {
-        return getPersistence().countByInventoryTypeAndSerialNumber(inventoryTypeIndex, serialNumber, location, status);
+        return getPersistence().countByInventoryTypeAndSerialNumber(inventoryTypeIndex, serialNumber, location, status, companyId);
     }
 
 
     /**
      * Returns the inventory repository where inventoryTypeIndex = &#63; and location =
-     * &#63; and status = &#63; or throws a
+     * &#63; and status = &#63; and companyId = &#63; or throws a
      * <code>NoSuchInventoryRepositoryException</code> if it could not be found.
      *
      * @param inventoryTypeIndex the inventory type index
      * @param location the location
      * @param status the status
+     * @param companyId the company ID
      * @return the matching inventory repository
      * @throws NoSuchInventoryRepositoryException if a matching inventory repository could
      *             not be found
      */
-    public static InventoryRepository findByRandomAvailableInventory(int inventoryTypeIndex, String location, int status)
+    public static InventoryRepository findByRandomAvailableInventory(int inventoryTypeIndex, String location, int status, long companyId)
             throws com.alepo.se.crm.inventory.exception.NoSuchInventoryRepositoryException
     {
-        return getPersistence().findByRandomAvailableInventory(inventoryTypeIndex, location, status);
+        return getPersistence().findByRandomAvailableInventory(inventoryTypeIndex, location, status, companyId);
     }
 
 
     /**
      * Returns the inventory repository where inventoryTypeIndex = &#63; and location =
-     * &#63; and status = &#63; or returns <code>null</code> if it could not be found.
-     * Uses the finder cache.
+     * &#63; and status = &#63; and companyId = &#63; or returns <code>null</code> if it
+     * could not be found. Uses the finder cache.
      *
      * @param inventoryTypeIndex the inventory type index
      * @param location the location
      * @param status the status
+     * @param companyId the company ID
      * @return the matching inventory repository, or <code>null</code> if a matching
      *         inventory repository could not be found
      */
-    public static InventoryRepository fetchByRandomAvailableInventory(int inventoryTypeIndex, String location, int status)
+    public static InventoryRepository fetchByRandomAvailableInventory(int inventoryTypeIndex, String location, int status, long companyId)
     {
-        return getPersistence().fetchByRandomAvailableInventory(inventoryTypeIndex, location, status);
+        return getPersistence().fetchByRandomAvailableInventory(inventoryTypeIndex, location, status, companyId);
     }
 
 
     /**
      * Returns the inventory repository where inventoryTypeIndex = &#63; and location =
-     * &#63; and status = &#63; or returns <code>null</code> if it could not be found,
-     * optionally using the finder cache.
+     * &#63; and status = &#63; and companyId = &#63; or returns <code>null</code> if it
+     * could not be found, optionally using the finder cache.
      *
      * @param inventoryTypeIndex the inventory type index
      * @param location the location
      * @param status the status
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching inventory repository, or <code>null</code> if a matching
      *         inventory repository could not be found
      */
-    public static InventoryRepository fetchByRandomAvailableInventory(int inventoryTypeIndex, String location, int status, boolean useFinderCache)
+    public static InventoryRepository fetchByRandomAvailableInventory(int inventoryTypeIndex, String location, int status, long companyId,
+            boolean useFinderCache)
     {
-        return getPersistence().fetchByRandomAvailableInventory(inventoryTypeIndex, location, status, useFinderCache);
+        return getPersistence().fetchByRandomAvailableInventory(inventoryTypeIndex, location, status, companyId, useFinderCache);
     }
 
 
     /**
      * Removes the inventory repository where inventoryTypeIndex = &#63; and location =
-     * &#63; and status = &#63; from the database.
+     * &#63; and status = &#63; and companyId = &#63; from the database.
      *
      * @param inventoryTypeIndex the inventory type index
      * @param location the location
      * @param status the status
+     * @param companyId the company ID
      * @return the inventory repository that was removed
      */
-    public static InventoryRepository removeByRandomAvailableInventory(int inventoryTypeIndex, String location, int status)
+    public static InventoryRepository removeByRandomAvailableInventory(int inventoryTypeIndex, String location, int status, long companyId)
             throws com.alepo.se.crm.inventory.exception.NoSuchInventoryRepositoryException
     {
-        return getPersistence().removeByRandomAvailableInventory(inventoryTypeIndex, location, status);
+        return getPersistence().removeByRandomAvailableInventory(inventoryTypeIndex, location, status, companyId);
     }
 
 
     /**
      * Returns the number of inventory repositories where inventoryTypeIndex = &#63; and
-     * location = &#63; and status = &#63;.
+     * location = &#63; and status = &#63; and companyId = &#63;.
      *
      * @param inventoryTypeIndex the inventory type index
      * @param location the location
      * @param status the status
+     * @param companyId the company ID
      * @return the number of matching inventory repositories
      */
-    public static int countByRandomAvailableInventory(int inventoryTypeIndex, String location, int status)
+    public static int countByRandomAvailableInventory(int inventoryTypeIndex, String location, int status, long companyId)
     {
-        return getPersistence().countByRandomAvailableInventory(inventoryTypeIndex, location, status);
+        return getPersistence().countByRandomAvailableInventory(inventoryTypeIndex, location, status, companyId);
     }
 
 
     /**
-     * Returns the inventory repository where serialNumber = &#63; and location = &#63; or
-     * throws a <code>NoSuchInventoryRepositoryException</code> if it could not be found.
+     * Returns the inventory repository where serialNumber = &#63; and location = &#63;
+     * and companyId = &#63; or throws a <code>NoSuchInventoryRepositoryException</code>
+     * if it could not be found.
      *
      * @param serialNumber the serial number
      * @param location the location
+     * @param companyId the company ID
      * @return the matching inventory repository
      * @throws NoSuchInventoryRepositoryException if a matching inventory repository could
      *             not be found
      */
-    public static InventoryRepository findBySerialNumberAndLocation(String serialNumber, String location)
+    public static InventoryRepository findBySerialNumberAndLocation(String serialNumber, String location, long companyId)
             throws com.alepo.se.crm.inventory.exception.NoSuchInventoryRepositoryException
     {
-        return getPersistence().findBySerialNumberAndLocation(serialNumber, location);
+        return getPersistence().findBySerialNumberAndLocation(serialNumber, location, companyId);
     }
 
 
     /**
-     * Returns the inventory repository where serialNumber = &#63; and location = &#63; or
-     * returns <code>null</code> if it could not be found. Uses the finder cache.
+     * Returns the inventory repository where serialNumber = &#63; and location = &#63;
+     * and companyId = &#63; or returns <code>null</code> if it could not be found. Uses
+     * the finder cache.
      *
      * @param serialNumber the serial number
      * @param location the location
+     * @param companyId the company ID
      * @return the matching inventory repository, or <code>null</code> if a matching
      *         inventory repository could not be found
      */
-    public static InventoryRepository fetchBySerialNumberAndLocation(String serialNumber, String location)
+    public static InventoryRepository fetchBySerialNumberAndLocation(String serialNumber, String location, long companyId)
     {
-        return getPersistence().fetchBySerialNumberAndLocation(serialNumber, location);
+        return getPersistence().fetchBySerialNumberAndLocation(serialNumber, location, companyId);
     }
 
 
     /**
-     * Returns the inventory repository where serialNumber = &#63; and location = &#63; or
-     * returns <code>null</code> if it could not be found, optionally using the finder
-     * cache.
+     * Returns the inventory repository where serialNumber = &#63; and location = &#63;
+     * and companyId = &#63; or returns <code>null</code> if it could not be found,
+     * optionally using the finder cache.
      *
      * @param serialNumber the serial number
      * @param location the location
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching inventory repository, or <code>null</code> if a matching
      *         inventory repository could not be found
      */
-    public static InventoryRepository fetchBySerialNumberAndLocation(String serialNumber, String location, boolean useFinderCache)
+    public static InventoryRepository fetchBySerialNumberAndLocation(String serialNumber, String location, long companyId, boolean useFinderCache)
     {
-        return getPersistence().fetchBySerialNumberAndLocation(serialNumber, location, useFinderCache);
+        return getPersistence().fetchBySerialNumberAndLocation(serialNumber, location, companyId, useFinderCache);
     }
 
 
     /**
      * Removes the inventory repository where serialNumber = &#63; and location = &#63;
-     * from the database.
+     * and companyId = &#63; from the database.
      *
      * @param serialNumber the serial number
      * @param location the location
+     * @param companyId the company ID
      * @return the inventory repository that was removed
      */
-    public static InventoryRepository removeBySerialNumberAndLocation(String serialNumber, String location)
+    public static InventoryRepository removeBySerialNumberAndLocation(String serialNumber, String location, long companyId)
             throws com.alepo.se.crm.inventory.exception.NoSuchInventoryRepositoryException
     {
-        return getPersistence().removeBySerialNumberAndLocation(serialNumber, location);
+        return getPersistence().removeBySerialNumberAndLocation(serialNumber, location, companyId);
     }
 
 
     /**
      * Returns the number of inventory repositories where serialNumber = &#63; and
-     * location = &#63;.
+     * location = &#63; and companyId = &#63;.
      *
      * @param serialNumber the serial number
      * @param location the location
+     * @param companyId the company ID
      * @return the number of matching inventory repositories
      */
-    public static int countBySerialNumberAndLocation(String serialNumber, String location)
+    public static int countBySerialNumberAndLocation(String serialNumber, String location, long companyId)
     {
-        return getPersistence().countBySerialNumberAndLocation(serialNumber, location);
+        return getPersistence().countBySerialNumberAndLocation(serialNumber, location, companyId);
     }
 
 
     /**
-     * Returns the inventory repository where serialNumber = &#63; and status = &#63; or
-     * throws a <code>NoSuchInventoryRepositoryException</code> if it could not be found.
+     * Returns the inventory repository where serialNumber = &#63; and status = &#63; and
+     * companyId = &#63; or throws a <code>NoSuchInventoryRepositoryException</code> if it
+     * could not be found.
      *
      * @param serialNumber the serial number
      * @param status the status
+     * @param companyId the company ID
      * @return the matching inventory repository
      * @throws NoSuchInventoryRepositoryException if a matching inventory repository could
      *             not be found
      */
-    public static InventoryRepository findBySerialNumberAndStatus(String serialNumber, int status)
+    public static InventoryRepository findBySerialNumberAndStatus(String serialNumber, int status, long companyId)
             throws com.alepo.se.crm.inventory.exception.NoSuchInventoryRepositoryException
     {
-        return getPersistence().findBySerialNumberAndStatus(serialNumber, status);
+        return getPersistence().findBySerialNumberAndStatus(serialNumber, status, companyId);
     }
 
 
     /**
-     * Returns the inventory repository where serialNumber = &#63; and status = &#63; or
-     * returns <code>null</code> if it could not be found. Uses the finder cache.
+     * Returns the inventory repository where serialNumber = &#63; and status = &#63; and
+     * companyId = &#63; or returns <code>null</code> if it could not be found. Uses the
+     * finder cache.
      *
      * @param serialNumber the serial number
      * @param status the status
+     * @param companyId the company ID
      * @return the matching inventory repository, or <code>null</code> if a matching
      *         inventory repository could not be found
      */
-    public static InventoryRepository fetchBySerialNumberAndStatus(String serialNumber, int status)
+    public static InventoryRepository fetchBySerialNumberAndStatus(String serialNumber, int status, long companyId)
     {
-        return getPersistence().fetchBySerialNumberAndStatus(serialNumber, status);
+        return getPersistence().fetchBySerialNumberAndStatus(serialNumber, status, companyId);
     }
 
 
     /**
-     * Returns the inventory repository where serialNumber = &#63; and status = &#63; or
-     * returns <code>null</code> if it could not be found, optionally using the finder
-     * cache.
+     * Returns the inventory repository where serialNumber = &#63; and status = &#63; and
+     * companyId = &#63; or returns <code>null</code> if it could not be found, optionally
+     * using the finder cache.
      *
      * @param serialNumber the serial number
      * @param status the status
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching inventory repository, or <code>null</code> if a matching
      *         inventory repository could not be found
      */
-    public static InventoryRepository fetchBySerialNumberAndStatus(String serialNumber, int status, boolean useFinderCache)
+    public static InventoryRepository fetchBySerialNumberAndStatus(String serialNumber, int status, long companyId, boolean useFinderCache)
     {
-        return getPersistence().fetchBySerialNumberAndStatus(serialNumber, status, useFinderCache);
+        return getPersistence().fetchBySerialNumberAndStatus(serialNumber, status, companyId, useFinderCache);
     }
 
 
     /**
-     * Removes the inventory repository where serialNumber = &#63; and status = &#63; from
-     * the database.
+     * Removes the inventory repository where serialNumber = &#63; and status = &#63; and
+     * companyId = &#63; from the database.
      *
      * @param serialNumber the serial number
      * @param status the status
+     * @param companyId the company ID
      * @return the inventory repository that was removed
      */
-    public static InventoryRepository removeBySerialNumberAndStatus(String serialNumber, int status)
+    public static InventoryRepository removeBySerialNumberAndStatus(String serialNumber, int status, long companyId)
             throws com.alepo.se.crm.inventory.exception.NoSuchInventoryRepositoryException
     {
-        return getPersistence().removeBySerialNumberAndStatus(serialNumber, status);
+        return getPersistence().removeBySerialNumberAndStatus(serialNumber, status, companyId);
     }
 
 
     /**
      * Returns the number of inventory repositories where serialNumber = &#63; and status
-     * = &#63;.
+     * = &#63; and companyId = &#63;.
      *
      * @param serialNumber the serial number
      * @param status the status
+     * @param companyId the company ID
      * @return the number of matching inventory repositories
      */
-    public static int countBySerialNumberAndStatus(String serialNumber, int status)
+    public static int countBySerialNumberAndStatus(String serialNumber, int status, long companyId)
     {
-        return getPersistence().countBySerialNumberAndStatus(serialNumber, status);
+        return getPersistence().countBySerialNumberAndStatus(serialNumber, status, companyId);
     }
 
 
     /**
-     * Returns the inventory repository where serialNumber = &#63; or throws a
-     * <code>NoSuchInventoryRepositoryException</code> if it could not be found.
-     *
-     * @param serialNumber the serial number
-     * @return the matching inventory repository
-     * @throws NoSuchInventoryRepositoryException if a matching inventory repository could
-     *             not be found
-     */
-    public static InventoryRepository findBySerialNumber(String serialNumber)
-            throws com.alepo.se.crm.inventory.exception.NoSuchInventoryRepositoryException
-    {
-        return getPersistence().findBySerialNumber(serialNumber);
-    }
-
-
-    /**
-     * Returns the inventory repository where serialNumber = &#63; or returns
-     * <code>null</code> if it could not be found. Uses the finder cache.
-     *
-     * @param serialNumber the serial number
-     * @return the matching inventory repository, or <code>null</code> if a matching
-     *         inventory repository could not be found
-     */
-    public static InventoryRepository fetchBySerialNumber(String serialNumber)
-    {
-        return getPersistence().fetchBySerialNumber(serialNumber);
-    }
-
-
-    /**
-     * Returns the inventory repository where serialNumber = &#63; or returns
-     * <code>null</code> if it could not be found, optionally using the finder cache.
-     *
-     * @param serialNumber the serial number
-     * @param useFinderCache whether to use the finder cache
-     * @return the matching inventory repository, or <code>null</code> if a matching
-     *         inventory repository could not be found
-     */
-    public static InventoryRepository fetchBySerialNumber(String serialNumber, boolean useFinderCache)
-    {
-        return getPersistence().fetchBySerialNumber(serialNumber, useFinderCache);
-    }
-
-
-    /**
-     * Removes the inventory repository where serialNumber = &#63; from the database.
-     *
-     * @param serialNumber the serial number
-     * @return the inventory repository that was removed
-     */
-    public static InventoryRepository removeBySerialNumber(String serialNumber)
-            throws com.alepo.se.crm.inventory.exception.NoSuchInventoryRepositoryException
-    {
-        return getPersistence().removeBySerialNumber(serialNumber);
-    }
-
-
-    /**
-     * Returns the number of inventory repositories where serialNumber = &#63;.
-     *
-     * @param serialNumber the serial number
-     * @return the number of matching inventory repositories
-     */
-    public static int countBySerialNumber(String serialNumber)
-    {
-        return getPersistence().countBySerialNumber(serialNumber);
-    }
-
-
-    /**
-     * Returns the inventory repository where serialNumber = &#63; and userIndex = &#63;
+     * Returns the inventory repository where serialNumber = &#63; and companyId = &#63;
      * or throws a <code>NoSuchInventoryRepositoryException</code> if it could not be
      * found.
      *
      * @param serialNumber the serial number
-     * @param userIndex the user index
+     * @param companyId the company ID
      * @return the matching inventory repository
      * @throws NoSuchInventoryRepositoryException if a matching inventory repository could
      *             not be found
      */
-    public static InventoryRepository findBySerialNumberAndSubscriberIndex(String serialNumber, long userIndex)
+    public static InventoryRepository findBySerialNumber(String serialNumber, long companyId)
             throws com.alepo.se.crm.inventory.exception.NoSuchInventoryRepositoryException
     {
-        return getPersistence().findBySerialNumberAndSubscriberIndex(serialNumber, userIndex);
+        return getPersistence().findBySerialNumber(serialNumber, companyId);
     }
 
 
     /**
-     * Returns the inventory repository where serialNumber = &#63; and userIndex = &#63;
+     * Returns the inventory repository where serialNumber = &#63; and companyId = &#63;
      * or returns <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param serialNumber the serial number
-     * @param userIndex the user index
+     * @param companyId the company ID
      * @return the matching inventory repository, or <code>null</code> if a matching
      *         inventory repository could not be found
      */
-    public static InventoryRepository fetchBySerialNumberAndSubscriberIndex(String serialNumber, long userIndex)
+    public static InventoryRepository fetchBySerialNumber(String serialNumber, long companyId)
     {
-        return getPersistence().fetchBySerialNumberAndSubscriberIndex(serialNumber, userIndex);
+        return getPersistence().fetchBySerialNumber(serialNumber, companyId);
     }
 
 
     /**
-     * Returns the inventory repository where serialNumber = &#63; and userIndex = &#63;
+     * Returns the inventory repository where serialNumber = &#63; and companyId = &#63;
      * or returns <code>null</code> if it could not be found, optionally using the finder
      * cache.
      *
      * @param serialNumber the serial number
-     * @param userIndex the user index
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching inventory repository, or <code>null</code> if a matching
      *         inventory repository could not be found
      */
-    public static InventoryRepository fetchBySerialNumberAndSubscriberIndex(String serialNumber, long userIndex, boolean useFinderCache)
+    public static InventoryRepository fetchBySerialNumber(String serialNumber, long companyId, boolean useFinderCache)
     {
-        return getPersistence().fetchBySerialNumberAndSubscriberIndex(serialNumber, userIndex, useFinderCache);
+        return getPersistence().fetchBySerialNumber(serialNumber, companyId, useFinderCache);
+    }
+
+
+    /**
+     * Removes the inventory repository where serialNumber = &#63; and companyId = &#63;
+     * from the database.
+     *
+     * @param serialNumber the serial number
+     * @param companyId the company ID
+     * @return the inventory repository that was removed
+     */
+    public static InventoryRepository removeBySerialNumber(String serialNumber, long companyId)
+            throws com.alepo.se.crm.inventory.exception.NoSuchInventoryRepositoryException
+    {
+        return getPersistence().removeBySerialNumber(serialNumber, companyId);
+    }
+
+
+    /**
+     * Returns the number of inventory repositories where serialNumber = &#63; and
+     * companyId = &#63;.
+     *
+     * @param serialNumber the serial number
+     * @param companyId the company ID
+     * @return the number of matching inventory repositories
+     */
+    public static int countBySerialNumber(String serialNumber, long companyId)
+    {
+        return getPersistence().countBySerialNumber(serialNumber, companyId);
+    }
+
+
+    /**
+     * Returns the inventory repository where serialNumber = &#63; and userIndex = &#63;
+     * and companyId = &#63; or throws a <code>NoSuchInventoryRepositoryException</code>
+     * if it could not be found.
+     *
+     * @param serialNumber the serial number
+     * @param userIndex the user index
+     * @param companyId the company ID
+     * @return the matching inventory repository
+     * @throws NoSuchInventoryRepositoryException if a matching inventory repository could
+     *             not be found
+     */
+    public static InventoryRepository findBySerialNumberAndSubscriberIndex(String serialNumber, long userIndex, long companyId)
+            throws com.alepo.se.crm.inventory.exception.NoSuchInventoryRepositoryException
+    {
+        return getPersistence().findBySerialNumberAndSubscriberIndex(serialNumber, userIndex, companyId);
+    }
+
+
+    /**
+     * Returns the inventory repository where serialNumber = &#63; and userIndex = &#63;
+     * and companyId = &#63; or returns <code>null</code> if it could not be found. Uses
+     * the finder cache.
+     *
+     * @param serialNumber the serial number
+     * @param userIndex the user index
+     * @param companyId the company ID
+     * @return the matching inventory repository, or <code>null</code> if a matching
+     *         inventory repository could not be found
+     */
+    public static InventoryRepository fetchBySerialNumberAndSubscriberIndex(String serialNumber, long userIndex, long companyId)
+    {
+        return getPersistence().fetchBySerialNumberAndSubscriberIndex(serialNumber, userIndex, companyId);
+    }
+
+
+    /**
+     * Returns the inventory repository where serialNumber = &#63; and userIndex = &#63;
+     * and companyId = &#63; or returns <code>null</code> if it could not be found,
+     * optionally using the finder cache.
+     *
+     * @param serialNumber the serial number
+     * @param userIndex the user index
+     * @param companyId the company ID
+     * @param useFinderCache whether to use the finder cache
+     * @return the matching inventory repository, or <code>null</code> if a matching
+     *         inventory repository could not be found
+     */
+    public static InventoryRepository fetchBySerialNumberAndSubscriberIndex(String serialNumber, long userIndex, long companyId,
+            boolean useFinderCache)
+    {
+        return getPersistence().fetchBySerialNumberAndSubscriberIndex(serialNumber, userIndex, companyId, useFinderCache);
     }
 
 
     /**
      * Removes the inventory repository where serialNumber = &#63; and userIndex = &#63;
-     * from the database.
+     * and companyId = &#63; from the database.
      *
      * @param serialNumber the serial number
      * @param userIndex the user index
+     * @param companyId the company ID
      * @return the inventory repository that was removed
      */
-    public static InventoryRepository removeBySerialNumberAndSubscriberIndex(String serialNumber, long userIndex)
+    public static InventoryRepository removeBySerialNumberAndSubscriberIndex(String serialNumber, long userIndex, long companyId)
             throws com.alepo.se.crm.inventory.exception.NoSuchInventoryRepositoryException
     {
-        return getPersistence().removeBySerialNumberAndSubscriberIndex(serialNumber, userIndex);
+        return getPersistence().removeBySerialNumberAndSubscriberIndex(serialNumber, userIndex, companyId);
     }
 
 
     /**
      * Returns the number of inventory repositories where serialNumber = &#63; and
-     * userIndex = &#63;.
+     * userIndex = &#63; and companyId = &#63;.
      *
      * @param serialNumber the serial number
      * @param userIndex the user index
+     * @param companyId the company ID
      * @return the number of matching inventory repositories
      */
-    public static int countBySerialNumberAndSubscriberIndex(String serialNumber, long userIndex)
+    public static int countBySerialNumberAndSubscriberIndex(String serialNumber, long userIndex, long companyId)
     {
-        return getPersistence().countBySerialNumberAndSubscriberIndex(serialNumber, userIndex);
+        return getPersistence().countBySerialNumberAndSubscriberIndex(serialNumber, userIndex, companyId);
     }
 
 
     /**
      * Returns the inventory repository where serialNumber = &#63; and location = &#63;
-     * and userIndex = &#63; or throws a <code>NoSuchInventoryRepositoryException</code>
-     * if it could not be found.
+     * and userIndex = &#63; and companyId = &#63; or throws a
+     * <code>NoSuchInventoryRepositoryException</code> if it could not be found.
      *
      * @param serialNumber the serial number
      * @param location the location
      * @param userIndex the user index
+     * @param companyId the company ID
      * @return the matching inventory repository
      * @throws NoSuchInventoryRepositoryException if a matching inventory repository could
      *             not be found
      */
-    public static InventoryRepository findBySerialNumberLocationAndSubscriberIndex(String serialNumber, String location, long userIndex)
-            throws com.alepo.se.crm.inventory.exception.NoSuchInventoryRepositoryException
+    public static InventoryRepository findBySerialNumberLocationAndSubscriberIndex(String serialNumber, String location, long userIndex,
+            long companyId) throws com.alepo.se.crm.inventory.exception.NoSuchInventoryRepositoryException
     {
-        return getPersistence().findBySerialNumberLocationAndSubscriberIndex(serialNumber, location, userIndex);
+        return getPersistence().findBySerialNumberLocationAndSubscriberIndex(serialNumber, location, userIndex, companyId);
     }
 
 
     /**
      * Returns the inventory repository where serialNumber = &#63; and location = &#63;
-     * and userIndex = &#63; or returns <code>null</code> if it could not be found. Uses
-     * the finder cache.
+     * and userIndex = &#63; and companyId = &#63; or returns <code>null</code> if it
+     * could not be found. Uses the finder cache.
      *
      * @param serialNumber the serial number
      * @param location the location
      * @param userIndex the user index
+     * @param companyId the company ID
      * @return the matching inventory repository, or <code>null</code> if a matching
      *         inventory repository could not be found
      */
-    public static InventoryRepository fetchBySerialNumberLocationAndSubscriberIndex(String serialNumber, String location, long userIndex)
+    public static InventoryRepository fetchBySerialNumberLocationAndSubscriberIndex(String serialNumber, String location, long userIndex,
+            long companyId)
     {
-        return getPersistence().fetchBySerialNumberLocationAndSubscriberIndex(serialNumber, location, userIndex);
+        return getPersistence().fetchBySerialNumberLocationAndSubscriberIndex(serialNumber, location, userIndex, companyId);
     }
 
 
     /**
      * Returns the inventory repository where serialNumber = &#63; and location = &#63;
-     * and userIndex = &#63; or returns <code>null</code> if it could not be found,
-     * optionally using the finder cache.
+     * and userIndex = &#63; and companyId = &#63; or returns <code>null</code> if it
+     * could not be found, optionally using the finder cache.
      *
      * @param serialNumber the serial number
      * @param location the location
      * @param userIndex the user index
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching inventory repository, or <code>null</code> if a matching
      *         inventory repository could not be found
      */
     public static InventoryRepository fetchBySerialNumberLocationAndSubscriberIndex(String serialNumber, String location, long userIndex,
-            boolean useFinderCache)
+            long companyId, boolean useFinderCache)
     {
-        return getPersistence().fetchBySerialNumberLocationAndSubscriberIndex(serialNumber, location, userIndex, useFinderCache);
+        return getPersistence().fetchBySerialNumberLocationAndSubscriberIndex(serialNumber, location, userIndex, companyId, useFinderCache);
     }
 
 
     /**
      * Removes the inventory repository where serialNumber = &#63; and location = &#63;
-     * and userIndex = &#63; from the database.
+     * and userIndex = &#63; and companyId = &#63; from the database.
      *
      * @param serialNumber the serial number
      * @param location the location
      * @param userIndex the user index
+     * @param companyId the company ID
      * @return the inventory repository that was removed
      */
-    public static InventoryRepository removeBySerialNumberLocationAndSubscriberIndex(String serialNumber, String location, long userIndex)
-            throws com.alepo.se.crm.inventory.exception.NoSuchInventoryRepositoryException
+    public static InventoryRepository removeBySerialNumberLocationAndSubscriberIndex(String serialNumber, String location, long userIndex,
+            long companyId) throws com.alepo.se.crm.inventory.exception.NoSuchInventoryRepositoryException
     {
-        return getPersistence().removeBySerialNumberLocationAndSubscriberIndex(serialNumber, location, userIndex);
+        return getPersistence().removeBySerialNumberLocationAndSubscriberIndex(serialNumber, location, userIndex, companyId);
     }
 
 
     /**
      * Returns the number of inventory repositories where serialNumber = &#63; and
-     * location = &#63; and userIndex = &#63;.
+     * location = &#63; and userIndex = &#63; and companyId = &#63;.
      *
      * @param serialNumber the serial number
      * @param location the location
      * @param userIndex the user index
+     * @param companyId the company ID
      * @return the number of matching inventory repositories
      */
-    public static int countBySerialNumberLocationAndSubscriberIndex(String serialNumber, String location, long userIndex)
+    public static int countBySerialNumberLocationAndSubscriberIndex(String serialNumber, String location, long userIndex, long companyId)
     {
-        return getPersistence().countBySerialNumberLocationAndSubscriberIndex(serialNumber, location, userIndex);
+        return getPersistence().countBySerialNumberLocationAndSubscriberIndex(serialNumber, location, userIndex, companyId);
     }
 
 
     /**
      * Returns all the inventory repositories where userIndex = &#63; and reservedCapacity
-     * &ge; &#63;.
+     * &ge; &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param reservedCapacity the reserved capacity
+     * @param companyId the company ID
      * @return the matching inventory repositories
      */
-    public static List<InventoryRepository> findBySubscriberReservedInventories(long userIndex, int reservedCapacity)
+    public static List<InventoryRepository> findBySubscriberReservedInventories(long userIndex, int reservedCapacity, long companyId)
     {
-        return getPersistence().findBySubscriberReservedInventories(userIndex, reservedCapacity);
+        return getPersistence().findBySubscriberReservedInventories(userIndex, reservedCapacity, companyId);
     }
 
 
     /**
      * Returns a range of all the inventory repositories where userIndex = &#63; and
-     * reservedCapacity &ge; &#63;.
+     * reservedCapacity &ge; &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1765,19 +1910,21 @@ public class InventoryRepositoryUtil
      *
      * @param userIndex the user index
      * @param reservedCapacity the reserved capacity
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory repositories
      * @param end the upper bound of the range of inventory repositories (not inclusive)
      * @return the range of matching inventory repositories
      */
-    public static List<InventoryRepository> findBySubscriberReservedInventories(long userIndex, int reservedCapacity, int start, int end)
+    public static List<InventoryRepository> findBySubscriberReservedInventories(long userIndex, int reservedCapacity, long companyId, int start,
+            int end)
     {
-        return getPersistence().findBySubscriberReservedInventories(userIndex, reservedCapacity, start, end);
+        return getPersistence().findBySubscriberReservedInventories(userIndex, reservedCapacity, companyId, start, end);
     }
 
 
     /**
      * Returns an ordered range of all the inventory repositories where userIndex = &#63;
-     * and reservedCapacity &ge; &#63;.
+     * and reservedCapacity &ge; &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1792,22 +1939,23 @@ public class InventoryRepositoryUtil
      *
      * @param userIndex the user index
      * @param reservedCapacity the reserved capacity
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory repositories
      * @param end the upper bound of the range of inventory repositories (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching inventory repositories
      */
-    public static List<InventoryRepository> findBySubscriberReservedInventories(long userIndex, int reservedCapacity, int start, int end,
-            OrderByComparator<InventoryRepository> orderByComparator)
+    public static List<InventoryRepository> findBySubscriberReservedInventories(long userIndex, int reservedCapacity, long companyId, int start,
+            int end, OrderByComparator<InventoryRepository> orderByComparator)
     {
-        return getPersistence().findBySubscriberReservedInventories(userIndex, reservedCapacity, start, end, orderByComparator);
+        return getPersistence().findBySubscriberReservedInventories(userIndex, reservedCapacity, companyId, start, end, orderByComparator);
     }
 
 
     /**
      * Returns an ordered range of all the inventory repositories where userIndex = &#63;
-     * and reservedCapacity &ge; &#63;.
+     * and reservedCapacity &ge; &#63; and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -1822,6 +1970,7 @@ public class InventoryRepositoryUtil
      *
      * @param userIndex the user index
      * @param reservedCapacity the reserved capacity
+     * @param companyId the company ID
      * @param start the lower bound of the range of inventory repositories
      * @param end the upper bound of the range of inventory repositories (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -1829,95 +1978,101 @@ public class InventoryRepositoryUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching inventory repositories
      */
-    public static List<InventoryRepository> findBySubscriberReservedInventories(long userIndex, int reservedCapacity, int start, int end,
-            OrderByComparator<InventoryRepository> orderByComparator, boolean useFinderCache)
+    public static List<InventoryRepository> findBySubscriberReservedInventories(long userIndex, int reservedCapacity, long companyId, int start,
+            int end, OrderByComparator<InventoryRepository> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findBySubscriberReservedInventories(userIndex, reservedCapacity, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findBySubscriberReservedInventories(userIndex, reservedCapacity, companyId, start, end, orderByComparator,
+                useFinderCache);
     }
 
 
     /**
      * Returns the first inventory repository in the ordered set where userIndex = &#63;
-     * and reservedCapacity &ge; &#63;.
+     * and reservedCapacity &ge; &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param reservedCapacity the reserved capacity
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching inventory repository
      * @throws NoSuchInventoryRepositoryException if a matching inventory repository could
      *             not be found
      */
-    public static InventoryRepository findBySubscriberReservedInventories_First(long userIndex, int reservedCapacity,
+    public static InventoryRepository findBySubscriberReservedInventories_First(long userIndex, int reservedCapacity, long companyId,
             OrderByComparator<InventoryRepository> orderByComparator) throws com.alepo.se.crm.inventory.exception.NoSuchInventoryRepositoryException
     {
-        return getPersistence().findBySubscriberReservedInventories_First(userIndex, reservedCapacity, orderByComparator);
+        return getPersistence().findBySubscriberReservedInventories_First(userIndex, reservedCapacity, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the first inventory repository in the ordered set where userIndex = &#63;
-     * and reservedCapacity &ge; &#63;.
+     * and reservedCapacity &ge; &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param reservedCapacity the reserved capacity
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching inventory repository, or <code>null</code> if a matching
      *         inventory repository could not be found
      */
-    public static InventoryRepository fetchBySubscriberReservedInventories_First(long userIndex, int reservedCapacity,
+    public static InventoryRepository fetchBySubscriberReservedInventories_First(long userIndex, int reservedCapacity, long companyId,
             OrderByComparator<InventoryRepository> orderByComparator)
     {
-        return getPersistence().fetchBySubscriberReservedInventories_First(userIndex, reservedCapacity, orderByComparator);
+        return getPersistence().fetchBySubscriberReservedInventories_First(userIndex, reservedCapacity, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last inventory repository in the ordered set where userIndex = &#63;
-     * and reservedCapacity &ge; &#63;.
+     * and reservedCapacity &ge; &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param reservedCapacity the reserved capacity
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching inventory repository
      * @throws NoSuchInventoryRepositoryException if a matching inventory repository could
      *             not be found
      */
-    public static InventoryRepository findBySubscriberReservedInventories_Last(long userIndex, int reservedCapacity,
+    public static InventoryRepository findBySubscriberReservedInventories_Last(long userIndex, int reservedCapacity, long companyId,
             OrderByComparator<InventoryRepository> orderByComparator) throws com.alepo.se.crm.inventory.exception.NoSuchInventoryRepositoryException
     {
-        return getPersistence().findBySubscriberReservedInventories_Last(userIndex, reservedCapacity, orderByComparator);
+        return getPersistence().findBySubscriberReservedInventories_Last(userIndex, reservedCapacity, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the last inventory repository in the ordered set where userIndex = &#63;
-     * and reservedCapacity &ge; &#63;.
+     * and reservedCapacity &ge; &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param reservedCapacity the reserved capacity
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching inventory repository, or <code>null</code> if a matching
      *         inventory repository could not be found
      */
-    public static InventoryRepository fetchBySubscriberReservedInventories_Last(long userIndex, int reservedCapacity,
+    public static InventoryRepository fetchBySubscriberReservedInventories_Last(long userIndex, int reservedCapacity, long companyId,
             OrderByComparator<InventoryRepository> orderByComparator)
     {
-        return getPersistence().fetchBySubscriberReservedInventories_Last(userIndex, reservedCapacity, orderByComparator);
+        return getPersistence().fetchBySubscriberReservedInventories_Last(userIndex, reservedCapacity, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the inventory repositories before and after the current inventory
      * repository in the ordered set where userIndex = &#63; and reservedCapacity &ge;
-     * &#63;.
+     * &#63; and companyId = &#63;.
      *
      * @param inventoryRepositoryIndex the primary key of the current inventory repository
      * @param userIndex the user index
      * @param reservedCapacity the reserved capacity
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next inventory repository
@@ -1925,38 +2080,240 @@ public class InventoryRepositoryUtil
      *             primary key could not be found
      */
     public static InventoryRepository[] findBySubscriberReservedInventories_PrevAndNext(long inventoryRepositoryIndex, long userIndex,
-            int reservedCapacity, OrderByComparator<InventoryRepository> orderByComparator)
+            int reservedCapacity, long companyId, OrderByComparator<InventoryRepository> orderByComparator)
             throws com.alepo.se.crm.inventory.exception.NoSuchInventoryRepositoryException
     {
-        return getPersistence().findBySubscriberReservedInventories_PrevAndNext(inventoryRepositoryIndex, userIndex, reservedCapacity,
+        return getPersistence().findBySubscriberReservedInventories_PrevAndNext(inventoryRepositoryIndex, userIndex, reservedCapacity, companyId,
                 orderByComparator);
     }
 
 
     /**
      * Removes all the inventory repositories where userIndex = &#63; and reservedCapacity
-     * &ge; &#63; from the database.
+     * &ge; &#63; and companyId = &#63; from the database.
      *
      * @param userIndex the user index
      * @param reservedCapacity the reserved capacity
+     * @param companyId the company ID
      */
-    public static void removeBySubscriberReservedInventories(long userIndex, int reservedCapacity)
+    public static void removeBySubscriberReservedInventories(long userIndex, int reservedCapacity, long companyId)
     {
-        getPersistence().removeBySubscriberReservedInventories(userIndex, reservedCapacity);
+        getPersistence().removeBySubscriberReservedInventories(userIndex, reservedCapacity, companyId);
     }
 
 
     /**
      * Returns the number of inventory repositories where userIndex = &#63; and
-     * reservedCapacity &ge; &#63;.
+     * reservedCapacity &ge; &#63; and companyId = &#63;.
      *
      * @param userIndex the user index
      * @param reservedCapacity the reserved capacity
+     * @param companyId the company ID
      * @return the number of matching inventory repositories
      */
-    public static int countBySubscriberReservedInventories(long userIndex, int reservedCapacity)
+    public static int countBySubscriberReservedInventories(long userIndex, int reservedCapacity, long companyId)
     {
-        return getPersistence().countBySubscriberReservedInventories(userIndex, reservedCapacity);
+        return getPersistence().countBySubscriberReservedInventories(userIndex, reservedCapacity, companyId);
+    }
+
+
+    /**
+     * Returns all the inventory repositories where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching inventory repositories
+     */
+    public static List<InventoryRepository> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the inventory repositories where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>InventoryRepositoryModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of inventory repositories
+     * @param end the upper bound of the range of inventory repositories (not inclusive)
+     * @return the range of matching inventory repositories
+     */
+    public static List<InventoryRepository> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the inventory repositories where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>InventoryRepositoryModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of inventory repositories
+     * @param end the upper bound of the range of inventory repositories (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching inventory repositories
+     */
+    public static List<InventoryRepository> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<InventoryRepository> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the inventory repositories where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>InventoryRepositoryModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of inventory repositories
+     * @param end the upper bound of the range of inventory repositories (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching inventory repositories
+     */
+    public static List<InventoryRepository> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<InventoryRepository> orderByComparator, boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first inventory repository in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching inventory repository
+     * @throws NoSuchInventoryRepositoryException if a matching inventory repository could
+     *             not be found
+     */
+    public static InventoryRepository findByCompanyId_First(long companyId, OrderByComparator<InventoryRepository> orderByComparator)
+            throws com.alepo.se.crm.inventory.exception.NoSuchInventoryRepositoryException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first inventory repository in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching inventory repository, or <code>null</code> if a matching
+     *         inventory repository could not be found
+     */
+    public static InventoryRepository fetchByCompanyId_First(long companyId, OrderByComparator<InventoryRepository> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last inventory repository in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching inventory repository
+     * @throws NoSuchInventoryRepositoryException if a matching inventory repository could
+     *             not be found
+     */
+    public static InventoryRepository findByCompanyId_Last(long companyId, OrderByComparator<InventoryRepository> orderByComparator)
+            throws com.alepo.se.crm.inventory.exception.NoSuchInventoryRepositoryException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last inventory repository in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching inventory repository, or <code>null</code> if a matching
+     *         inventory repository could not be found
+     */
+    public static InventoryRepository fetchByCompanyId_Last(long companyId, OrderByComparator<InventoryRepository> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the inventory repositories before and after the current inventory
+     * repository in the ordered set where companyId = &#63;.
+     *
+     * @param inventoryRepositoryIndex the primary key of the current inventory repository
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next inventory repository
+     * @throws NoSuchInventoryRepositoryException if a inventory repository with the
+     *             primary key could not be found
+     */
+    public static InventoryRepository[] findByCompanyId_PrevAndNext(long inventoryRepositoryIndex, long companyId,
+            OrderByComparator<InventoryRepository> orderByComparator) throws com.alepo.se.crm.inventory.exception.NoSuchInventoryRepositoryException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(inventoryRepositoryIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the inventory repositories where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of inventory repositories where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching inventory repositories
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
     }
 
 

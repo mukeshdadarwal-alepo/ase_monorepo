@@ -62,8 +62,10 @@ public class SalesOrderDetailCacheModel implements CacheModel<SalesOrderDetail>,
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(25);
-        sb.append("{salesOrderDetailIndex=");
+        StringBundler sb = new StringBundler(27);
+        sb.append("{companyId=");
+        sb.append(companyId);
+        sb.append(", salesOrderDetailIndex=");
         sb.append(salesOrderDetailIndex);
         sb.append(", salesOrderIndex=");
         sb.append(salesOrderIndex);
@@ -96,6 +98,7 @@ public class SalesOrderDetailCacheModel implements CacheModel<SalesOrderDetail>,
     public SalesOrderDetail toEntityModel()
     {
         SalesOrderDetailImpl salesOrderDetailImpl = new SalesOrderDetailImpl();
+        salesOrderDetailImpl.setCompanyId(companyId);
         salesOrderDetailImpl.setSalesOrderDetailIndex(salesOrderDetailIndex);
         salesOrderDetailImpl.setSalesOrderIndex(salesOrderIndex);
         salesOrderDetailImpl.setInventoryTypeIndex(inventoryTypeIndex);
@@ -130,6 +133,7 @@ public class SalesOrderDetailCacheModel implements CacheModel<SalesOrderDetail>,
     @Override
     public void readExternal(ObjectInput objectInput) throws IOException
     {
+        companyId = objectInput.readLong();
         salesOrderDetailIndex = objectInput.readLong();
         salesOrderIndex = objectInput.readLong();
         inventoryTypeIndex = objectInput.readLong();
@@ -148,6 +152,7 @@ public class SalesOrderDetailCacheModel implements CacheModel<SalesOrderDetail>,
     @Override
     public void writeExternal(ObjectOutput objectOutput) throws IOException
     {
+        objectOutput.writeLong(companyId);
         objectOutput.writeLong(salesOrderDetailIndex);
         objectOutput.writeLong(salesOrderIndex);
         objectOutput.writeLong(inventoryTypeIndex);
@@ -176,6 +181,7 @@ public class SalesOrderDetailCacheModel implements CacheModel<SalesOrderDetail>,
         objectOutput.writeLong(taxTypeIndex);
     }
 
+    public long companyId;
     public long salesOrderDetailIndex;
     public long salesOrderIndex;
     public long inventoryTypeIndex;

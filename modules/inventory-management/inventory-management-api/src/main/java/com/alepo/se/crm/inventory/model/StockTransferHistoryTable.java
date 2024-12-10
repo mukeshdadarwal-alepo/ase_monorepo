@@ -30,6 +30,7 @@ public class StockTransferHistoryTable extends BaseTable<StockTransferHistoryTab
 {
 
     public static final StockTransferHistoryTable INSTANCE = new StockTransferHistoryTable();
+    public final Column<StockTransferHistoryTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<StockTransferHistoryTable, Long> id = createColumn("id", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<StockTransferHistoryTable, Long> stockTransferId = createColumn("stockTransferId", Long.class, Types.BIGINT,
             Column.FLAG_DEFAULT);

@@ -41,6 +41,7 @@ public class AirtimeReversalsWrapper extends BaseModelWrapper<AirtimeReversals> 
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("airtimeReversalIndex", getAirtimeReversalIndex());
         attributes.put("salesOrderIndex", getSalesOrderIndex());
         attributes.put("dispatchOrderDetailIndex", getDispatchOrderDetailIndex());
@@ -61,6 +62,11 @@ public class AirtimeReversalsWrapper extends BaseModelWrapper<AirtimeReversals> 
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long airtimeReversalIndex = (Long) attributes.get("airtimeReversalIndex");
         if (airtimeReversalIndex != null)
         {
@@ -162,6 +168,18 @@ public class AirtimeReversalsWrapper extends BaseModelWrapper<AirtimeReversals> 
     public String getComments()
     {
         return model.getComments();
+    }
+
+
+    /**
+     * Returns the company ID of this airtime reversals.
+     *
+     * @return the company ID of this airtime reversals
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -337,6 +355,18 @@ public class AirtimeReversalsWrapper extends BaseModelWrapper<AirtimeReversals> 
     public void setComments(String comments)
     {
         model.setComments(comments);
+    }
+
+
+    /**
+     * Sets the company ID of this airtime reversals.
+     *
+     * @param companyId the company ID of this airtime reversals
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

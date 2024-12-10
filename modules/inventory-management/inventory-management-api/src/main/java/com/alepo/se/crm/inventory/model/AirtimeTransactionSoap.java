@@ -33,6 +33,7 @@ public class AirtimeTransactionSoap implements Serializable
     public static AirtimeTransactionSoap toSoapModel(AirtimeTransaction model)
     {
         AirtimeTransactionSoap soapModel = new AirtimeTransactionSoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setAirtimeTransactionIndex(model.getAirtimeTransactionIndex());
         soapModel.setHistoryIndex(model.getHistoryIndex());
         soapModel.setAfiliateIndex(model.getAfiliateIndex());
@@ -123,6 +124,18 @@ public class AirtimeTransactionSoap implements Serializable
     public void setPrimaryKey(long pk)
     {
         setAirtimeTransactionIndex(pk);
+    }
+
+
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
     }
 
 
@@ -497,6 +510,7 @@ public class AirtimeTransactionSoap implements Serializable
         _taxTypeIndex = taxTypeIndex;
     }
 
+    private long _companyId;
     private long _airtimeTransactionIndex;
     private long _historyIndex;
     private long _afiliateIndex;

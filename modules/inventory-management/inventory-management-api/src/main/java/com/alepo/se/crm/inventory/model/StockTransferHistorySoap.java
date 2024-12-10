@@ -33,6 +33,7 @@ public class StockTransferHistorySoap implements Serializable
     public static StockTransferHistorySoap toSoapModel(StockTransferHistory model)
     {
         StockTransferHistorySoap soapModel = new StockTransferHistorySoap();
+        soapModel.setCompanyId(model.getCompanyId());
         soapModel.setId(model.getId());
         soapModel.setStockTransferId(model.getStockTransferId());
         soapModel.setStatus(model.getStatus());
@@ -100,6 +101,18 @@ public class StockTransferHistorySoap implements Serializable
     }
 
 
+    public long getCompanyId()
+    {
+        return _companyId;
+    }
+
+
+    public void setCompanyId(long companyId)
+    {
+        _companyId = companyId;
+    }
+
+
     public long getId()
     {
         return _id;
@@ -159,6 +172,7 @@ public class StockTransferHistorySoap implements Serializable
         _performedBy = performedBy;
     }
 
+    private long _companyId;
     private long _id;
     private long _stockTransferId;
     private int _status;

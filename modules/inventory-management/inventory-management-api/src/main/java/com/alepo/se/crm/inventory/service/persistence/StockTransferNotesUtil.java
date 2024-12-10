@@ -138,19 +138,22 @@ public class StockTransferNotesUtil
 
 
     /**
-     * Returns all the stock transfer noteses where transferTo = &#63;.
+     * Returns all the stock transfer noteses where transferTo = &#63; and companyId =
+     * &#63;.
      *
      * @param transferTo the transfer to
+     * @param companyId the company ID
      * @return the matching stock transfer noteses
      */
-    public static List<StockTransferNotes> findByAffiliateStock(String transferTo)
+    public static List<StockTransferNotes> findByAffiliateStock(String transferTo, long companyId)
     {
-        return getPersistence().findByAffiliateStock(transferTo);
+        return getPersistence().findByAffiliateStock(transferTo, companyId);
     }
 
 
     /**
-     * Returns a range of all the stock transfer noteses where transferTo = &#63;.
+     * Returns a range of all the stock transfer noteses where transferTo = &#63; and
+     * companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -164,19 +167,20 @@ public class StockTransferNotesUtil
      * </p>
      *
      * @param transferTo the transfer to
+     * @param companyId the company ID
      * @param start the lower bound of the range of stock transfer noteses
      * @param end the upper bound of the range of stock transfer noteses (not inclusive)
      * @return the range of matching stock transfer noteses
      */
-    public static List<StockTransferNotes> findByAffiliateStock(String transferTo, int start, int end)
+    public static List<StockTransferNotes> findByAffiliateStock(String transferTo, long companyId, int start, int end)
     {
-        return getPersistence().findByAffiliateStock(transferTo, start, end);
+        return getPersistence().findByAffiliateStock(transferTo, companyId, start, end);
     }
 
 
     /**
-     * Returns an ordered range of all the stock transfer noteses where transferTo =
-     * &#63;.
+     * Returns an ordered range of all the stock transfer noteses where transferTo = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -190,22 +194,23 @@ public class StockTransferNotesUtil
      * </p>
      *
      * @param transferTo the transfer to
+     * @param companyId the company ID
      * @param start the lower bound of the range of stock transfer noteses
      * @param end the upper bound of the range of stock transfer noteses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching stock transfer noteses
      */
-    public static List<StockTransferNotes> findByAffiliateStock(String transferTo, int start, int end,
+    public static List<StockTransferNotes> findByAffiliateStock(String transferTo, long companyId, int start, int end,
             OrderByComparator<StockTransferNotes> orderByComparator)
     {
-        return getPersistence().findByAffiliateStock(transferTo, start, end, orderByComparator);
+        return getPersistence().findByAffiliateStock(transferTo, companyId, start, end, orderByComparator);
     }
 
 
     /**
-     * Returns an ordered range of all the stock transfer noteses where transferTo =
-     * &#63;.
+     * Returns an ordered range of all the stock transfer noteses where transferTo = &#63;
+     * and companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -219,6 +224,7 @@ public class StockTransferNotesUtil
      * </p>
      *
      * @param transferTo the transfer to
+     * @param companyId the company ID
      * @param start the lower bound of the range of stock transfer noteses
      * @param end the upper bound of the range of stock transfer noteses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -226,116 +232,331 @@ public class StockTransferNotesUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching stock transfer noteses
      */
-    public static List<StockTransferNotes> findByAffiliateStock(String transferTo, int start, int end,
+    public static List<StockTransferNotes> findByAffiliateStock(String transferTo, long companyId, int start, int end,
             OrderByComparator<StockTransferNotes> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findByAffiliateStock(transferTo, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findByAffiliateStock(transferTo, companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
-     * Returns the first stock transfer notes in the ordered set where transferTo = &#63;.
+     * Returns the first stock transfer notes in the ordered set where transferTo = &#63;
+     * and companyId = &#63;.
      *
      * @param transferTo the transfer to
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching stock transfer notes
      * @throws NoSuchStockTransferNotesException if a matching stock transfer notes could
      *             not be found
      */
-    public static StockTransferNotes findByAffiliateStock_First(String transferTo, OrderByComparator<StockTransferNotes> orderByComparator)
-            throws com.alepo.se.crm.inventory.exception.NoSuchStockTransferNotesException
+    public static StockTransferNotes findByAffiliateStock_First(String transferTo, long companyId,
+            OrderByComparator<StockTransferNotes> orderByComparator) throws com.alepo.se.crm.inventory.exception.NoSuchStockTransferNotesException
     {
-        return getPersistence().findByAffiliateStock_First(transferTo, orderByComparator);
+        return getPersistence().findByAffiliateStock_First(transferTo, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the first stock transfer notes in the ordered set where transferTo = &#63;.
+     * Returns the first stock transfer notes in the ordered set where transferTo = &#63;
+     * and companyId = &#63;.
      *
      * @param transferTo the transfer to
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching stock transfer notes, or <code>null</code> if a matching
      *         stock transfer notes could not be found
      */
-    public static StockTransferNotes fetchByAffiliateStock_First(String transferTo, OrderByComparator<StockTransferNotes> orderByComparator)
+    public static StockTransferNotes fetchByAffiliateStock_First(String transferTo, long companyId,
+            OrderByComparator<StockTransferNotes> orderByComparator)
     {
-        return getPersistence().fetchByAffiliateStock_First(transferTo, orderByComparator);
+        return getPersistence().fetchByAffiliateStock_First(transferTo, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last stock transfer notes in the ordered set where transferTo = &#63;.
+     * Returns the last stock transfer notes in the ordered set where transferTo = &#63;
+     * and companyId = &#63;.
      *
      * @param transferTo the transfer to
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching stock transfer notes
      * @throws NoSuchStockTransferNotesException if a matching stock transfer notes could
      *             not be found
      */
-    public static StockTransferNotes findByAffiliateStock_Last(String transferTo, OrderByComparator<StockTransferNotes> orderByComparator)
-            throws com.alepo.se.crm.inventory.exception.NoSuchStockTransferNotesException
+    public static StockTransferNotes findByAffiliateStock_Last(String transferTo, long companyId,
+            OrderByComparator<StockTransferNotes> orderByComparator) throws com.alepo.se.crm.inventory.exception.NoSuchStockTransferNotesException
     {
-        return getPersistence().findByAffiliateStock_Last(transferTo, orderByComparator);
+        return getPersistence().findByAffiliateStock_Last(transferTo, companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last stock transfer notes in the ordered set where transferTo = &#63;.
+     * Returns the last stock transfer notes in the ordered set where transferTo = &#63;
+     * and companyId = &#63;.
      *
      * @param transferTo the transfer to
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching stock transfer notes, or <code>null</code> if a matching
      *         stock transfer notes could not be found
      */
-    public static StockTransferNotes fetchByAffiliateStock_Last(String transferTo, OrderByComparator<StockTransferNotes> orderByComparator)
+    public static StockTransferNotes fetchByAffiliateStock_Last(String transferTo, long companyId,
+            OrderByComparator<StockTransferNotes> orderByComparator)
     {
-        return getPersistence().fetchByAffiliateStock_Last(transferTo, orderByComparator);
+        return getPersistence().fetchByAffiliateStock_Last(transferTo, companyId, orderByComparator);
     }
 
 
     /**
      * Returns the stock transfer noteses before and after the current stock transfer
-     * notes in the ordered set where transferTo = &#63;.
+     * notes in the ordered set where transferTo = &#63; and companyId = &#63;.
      *
      * @param noteIndex the primary key of the current stock transfer notes
      * @param transferTo the transfer to
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next stock transfer notes
      * @throws NoSuchStockTransferNotesException if a stock transfer notes with the
      *             primary key could not be found
      */
-    public static StockTransferNotes[] findByAffiliateStock_PrevAndNext(long noteIndex, String transferTo,
+    public static StockTransferNotes[] findByAffiliateStock_PrevAndNext(long noteIndex, String transferTo, long companyId,
             OrderByComparator<StockTransferNotes> orderByComparator) throws com.alepo.se.crm.inventory.exception.NoSuchStockTransferNotesException
     {
-        return getPersistence().findByAffiliateStock_PrevAndNext(noteIndex, transferTo, orderByComparator);
+        return getPersistence().findByAffiliateStock_PrevAndNext(noteIndex, transferTo, companyId, orderByComparator);
     }
 
 
     /**
-     * Removes all the stock transfer noteses where transferTo = &#63; from the database.
+     * Removes all the stock transfer noteses where transferTo = &#63; and companyId =
+     * &#63; from the database.
      *
      * @param transferTo the transfer to
+     * @param companyId the company ID
      */
-    public static void removeByAffiliateStock(String transferTo)
+    public static void removeByAffiliateStock(String transferTo, long companyId)
     {
-        getPersistence().removeByAffiliateStock(transferTo);
+        getPersistence().removeByAffiliateStock(transferTo, companyId);
     }
 
 
     /**
-     * Returns the number of stock transfer noteses where transferTo = &#63;.
+     * Returns the number of stock transfer noteses where transferTo = &#63; and companyId
+     * = &#63;.
      *
      * @param transferTo the transfer to
+     * @param companyId the company ID
      * @return the number of matching stock transfer noteses
      */
-    public static int countByAffiliateStock(String transferTo)
+    public static int countByAffiliateStock(String transferTo, long companyId)
     {
-        return getPersistence().countByAffiliateStock(transferTo);
+        return getPersistence().countByAffiliateStock(transferTo, companyId);
+    }
+
+
+    /**
+     * Returns all the stock transfer noteses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the matching stock transfer noteses
+     */
+    public static List<StockTransferNotes> findByCompanyId(long companyId)
+    {
+        return getPersistence().findByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all the stock transfer noteses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>StockTransferNotesModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of stock transfer noteses
+     * @param end the upper bound of the range of stock transfer noteses (not inclusive)
+     * @return the range of matching stock transfer noteses
+     */
+    public static List<StockTransferNotes> findByCompanyId(long companyId, int start, int end)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the stock transfer noteses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>StockTransferNotesModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of stock transfer noteses
+     * @param end the upper bound of the range of stock transfer noteses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching stock transfer noteses
+     */
+    public static List<StockTransferNotes> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<StockTransferNotes> orderByComparator)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the stock transfer noteses where companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>StockTransferNotesModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of stock transfer noteses
+     * @param end the upper bound of the range of stock transfer noteses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching stock transfer noteses
+     */
+    public static List<StockTransferNotes> findByCompanyId(long companyId, int start, int end,
+            OrderByComparator<StockTransferNotes> orderByComparator, boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first stock transfer notes in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching stock transfer notes
+     * @throws NoSuchStockTransferNotesException if a matching stock transfer notes could
+     *             not be found
+     */
+    public static StockTransferNotes findByCompanyId_First(long companyId, OrderByComparator<StockTransferNotes> orderByComparator)
+            throws com.alepo.se.crm.inventory.exception.NoSuchStockTransferNotesException
+    {
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first stock transfer notes in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching stock transfer notes, or <code>null</code> if a matching
+     *         stock transfer notes could not be found
+     */
+    public static StockTransferNotes fetchByCompanyId_First(long companyId, OrderByComparator<StockTransferNotes> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last stock transfer notes in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching stock transfer notes
+     * @throws NoSuchStockTransferNotesException if a matching stock transfer notes could
+     *             not be found
+     */
+    public static StockTransferNotes findByCompanyId_Last(long companyId, OrderByComparator<StockTransferNotes> orderByComparator)
+            throws com.alepo.se.crm.inventory.exception.NoSuchStockTransferNotesException
+    {
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last stock transfer notes in the ordered set where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching stock transfer notes, or <code>null</code> if a matching
+     *         stock transfer notes could not be found
+     */
+    public static StockTransferNotes fetchByCompanyId_Last(long companyId, OrderByComparator<StockTransferNotes> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the stock transfer noteses before and after the current stock transfer
+     * notes in the ordered set where companyId = &#63;.
+     *
+     * @param noteIndex the primary key of the current stock transfer notes
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next stock transfer notes
+     * @throws NoSuchStockTransferNotesException if a stock transfer notes with the
+     *             primary key could not be found
+     */
+    public static StockTransferNotes[] findByCompanyId_PrevAndNext(long noteIndex, long companyId,
+            OrderByComparator<StockTransferNotes> orderByComparator) throws com.alepo.se.crm.inventory.exception.NoSuchStockTransferNotesException
+    {
+        return getPersistence().findByCompanyId_PrevAndNext(noteIndex, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the stock transfer noteses where companyId = &#63; from the database.
+     *
+     * @param companyId the company ID
+     */
+    public static void removeByCompanyId(long companyId)
+    {
+        getPersistence().removeByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns the number of stock transfer noteses where companyId = &#63;.
+     *
+     * @param companyId the company ID
+     * @return the number of matching stock transfer noteses
+     */
+    public static int countByCompanyId(long companyId)
+    {
+        return getPersistence().countByCompanyId(companyId);
     }
 
 

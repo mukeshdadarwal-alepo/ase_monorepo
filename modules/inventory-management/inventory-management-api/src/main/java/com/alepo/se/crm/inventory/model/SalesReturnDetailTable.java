@@ -28,6 +28,7 @@ public class SalesReturnDetailTable extends BaseTable<SalesReturnDetailTable>
 {
 
     public static final SalesReturnDetailTable INSTANCE = new SalesReturnDetailTable();
+    public final Column<SalesReturnDetailTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<SalesReturnDetailTable, Long> returnDetailIndex = createColumn("returnDetailIndex", Long.class, Types.BIGINT,
             Column.FLAG_PRIMARY);
     public final Column<SalesReturnDetailTable, Long> returnIndex = createColumn("returnIndex", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);

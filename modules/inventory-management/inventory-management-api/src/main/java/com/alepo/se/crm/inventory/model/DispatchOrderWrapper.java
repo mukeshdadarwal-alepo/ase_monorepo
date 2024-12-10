@@ -41,6 +41,7 @@ public class DispatchOrderWrapper extends BaseModelWrapper<DispatchOrder> implem
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("dispatchOrderIndex", getDispatchOrderIndex());
         attributes.put("DispatchDate", getDispatchDate());
         attributes.put("salesOrderIndex", getSalesOrderIndex());
@@ -67,6 +68,11 @@ public class DispatchOrderWrapper extends BaseModelWrapper<DispatchOrder> implem
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long dispatchOrderIndex = (Long) attributes.get("dispatchOrderIndex");
         if (dispatchOrderIndex != null)
         {
@@ -174,6 +180,18 @@ public class DispatchOrderWrapper extends BaseModelWrapper<DispatchOrder> implem
     public long getAffiliateIndex()
     {
         return model.getAffiliateIndex();
+    }
+
+
+    /**
+     * Returns the company ID of this dispatch order.
+     *
+     * @return the company ID of this dispatch order
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -450,6 +468,18 @@ public class DispatchOrderWrapper extends BaseModelWrapper<DispatchOrder> implem
     public void setAffiliateIndex(long affiliateIndex)
     {
         model.setAffiliateIndex(affiliateIndex);
+    }
+
+
+    /**
+     * Sets the company ID of this dispatch order.
+     *
+     * @param companyId the company ID of this dispatch order
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 

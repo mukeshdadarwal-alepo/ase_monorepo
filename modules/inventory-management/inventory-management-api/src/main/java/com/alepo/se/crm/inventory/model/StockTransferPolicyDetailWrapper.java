@@ -43,6 +43,7 @@ public class StockTransferPolicyDetailWrapper extends BaseModelWrapper<StockTran
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("companyId", getCompanyId());
         attributes.put("policyDetailIndex", getPolicyDetailIndex());
         attributes.put("policyIndex", getPolicyIndex());
         attributes.put("taxTypeIndex", getTaxTypeIndex());
@@ -57,6 +58,11 @@ public class StockTransferPolicyDetailWrapper extends BaseModelWrapper<StockTran
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long companyId = (Long) attributes.get("companyId");
+        if (companyId != null)
+        {
+            setCompanyId(companyId);
+        }
         Long policyDetailIndex = (Long) attributes.get("policyDetailIndex");
         if (policyDetailIndex != null)
         {
@@ -92,6 +98,18 @@ public class StockTransferPolicyDetailWrapper extends BaseModelWrapper<StockTran
         {
             setCost(cost);
         }
+    }
+
+
+    /**
+     * Returns the company ID of this stock transfer policy detail.
+     *
+     * @return the company ID of this stock transfer policy detail
+     */
+    @Override
+    public long getCompanyId()
+    {
+        return model.getCompanyId();
     }
 
 
@@ -195,6 +213,18 @@ public class StockTransferPolicyDetailWrapper extends BaseModelWrapper<StockTran
     public void persist()
     {
         model.persist();
+    }
+
+
+    /**
+     * Sets the company ID of this stock transfer policy detail.
+     *
+     * @param companyId the company ID of this stock transfer policy detail
+     */
+    @Override
+    public void setCompanyId(long companyId)
+    {
+        model.setCompanyId(companyId);
     }
 
 
