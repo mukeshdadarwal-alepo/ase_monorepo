@@ -18,7 +18,7 @@
 	String serviceOptionElementName=ParamUtil.getString(request, "serviceOptionElementName","");
 	long subscriberIndex=ParamUtil.getLong(request, "subscriberIndex",0);
     boolean enableLocalInventory = GetterUtil.getBoolean(
-            SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "eSim Configurations", "enableLocalInventory"));
+            SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "eSim Configurations", "enableLocalInventory"), false);
 	//Get Service 
 	Services service=ServicesLocalServiceUtil.getServices((long)serviceIndex);
 	ServiceOptions serviceOption=ServiceOptionsLocalServiceUtil.getServiceOptions((long)serviceOptionIndex);
