@@ -265,7 +265,6 @@ public class TroubleTicketsLocalServiceImpl extends TroubleTicketsLocalServiceBa
     {
         DelegateContext context = DelegateHandlerThreadLocal.getThreadObect().getContext();
         context.setValue("modifiedValues",ticket);
-        context.setOperationCode("updateTroubleTicket");
         String modifiedValues = context.getKeyparamMap().get("modifiedValues").toString();
         boolean updateTTFlag = (modifiedValues.contains("ttSubCategoryIndex") || (modifiedValues.contains("ttCategoryIndex")))
                 && context.getOperationCode().equalsIgnoreCase("updateTroubleTicket");
