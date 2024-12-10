@@ -88,6 +88,10 @@
 			<finder-column name="operationsEventIndex" />
 			<finder-column name="companyId" />
 		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
 	</entity>
 
 	<!-- OperationsHistory -->

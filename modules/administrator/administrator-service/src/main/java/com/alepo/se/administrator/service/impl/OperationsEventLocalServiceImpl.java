@@ -9,6 +9,7 @@ import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
@@ -57,7 +58,7 @@ public class OperationsEventLocalServiceImpl extends OperationsEventLocalService
      */
     public OperationsEvent getOperationsEvent(String commandName) throws NoSuchOperationsEventException, SystemException
     {
-        return this.operationsEventPersistence.findByCommandName(commandName);
+        return this.operationsEventPersistence.findByCommandName(commandName, CompanyThreadLocal.getCompanyId());
     }
 
 
