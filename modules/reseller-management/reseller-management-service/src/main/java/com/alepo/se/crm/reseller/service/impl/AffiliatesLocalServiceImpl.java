@@ -27,6 +27,7 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.ArrayList;
@@ -84,7 +85,7 @@ public class AffiliatesLocalServiceImpl extends AffiliatesLocalServiceBaseImpl
     {
         try
         {
-            return affiliatesPersistence.fetchByMobileNumber(mobileNumber);
+            return affiliatesPersistence.fetchByMobileNumber(mobileNumber, CompanyThreadLocal.getCompanyId());
         }
         catch (SystemException e)
         {
@@ -292,7 +293,7 @@ public class AffiliatesLocalServiceImpl extends AffiliatesLocalServiceBaseImpl
             List<Affiliates> allAffiliateList = new ArrayList<>();
             if (affiliateIndex == 0)
             {
-                allAffiliateList = affiliatesPersistence.findByAccountStatus(0);
+                allAffiliateList = affiliatesPersistence.findByAccountStatus(0, CompanyThreadLocal.getCompanyId());
                 if (transferFromAffiliateIndex != 0)
                     affiliate = AffiliatesLocalServiceUtil.getAffiliates(transferFromAffiliateIndex);
             }
@@ -400,11 +401,11 @@ public class AffiliatesLocalServiceImpl extends AffiliatesLocalServiceBaseImpl
                 }
                 if (!allowExternalToInternalTransfers && affiliate != null && affiliate.getPartnerType() == 3)
                 {
-                    allAffiliateList = affiliatesPersistence.findByAccountStatusAndPartnerType(0, 3);
+                    allAffiliateList = affiliatesPersistence.findByAccountStatusAndPartnerType(0, 3, CompanyThreadLocal.getCompanyId());
                 }
                 else
                 {
-                    allAffiliateList = affiliatesPersistence.findByAccountStatus(0);
+                    allAffiliateList = affiliatesPersistence.findByAccountStatus(0, CompanyThreadLocal.getCompanyId());
                 }
             }
             else
