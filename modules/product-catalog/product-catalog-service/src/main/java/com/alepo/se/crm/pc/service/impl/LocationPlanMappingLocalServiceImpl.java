@@ -6,6 +6,7 @@ import com.alepo.se.crm.pc.service.base.LocationPlanMappingLocalServiceBaseImpl;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -98,7 +99,8 @@ public class LocationPlanMappingLocalServiceImpl extends LocationPlanMappingLoca
      */
     public void removePlanLocationMapping(long planIndex) throws SystemException
     {
-        List<LocationPlanMapping> plansLocations = this.locationPlanMappingPersistence.findByPlanLocations(planIndex);
+        List<LocationPlanMapping> plansLocations = this.locationPlanMappingPersistence.findByPlanLocations(planIndex,
+                CompanyThreadLocal.getCompanyId());
         if (!plansLocations.isEmpty())
         {
             for (LocationPlanMapping locationPlanMapping : plansLocations)
@@ -121,7 +123,7 @@ public class LocationPlanMappingLocalServiceImpl extends LocationPlanMappingLoca
      */
     public List<LocationPlanMapping> getPlanLocationList(long planIndex) throws SystemException
     {
-        return this.locationPlanMappingPersistence.findByPlanLocations(planIndex);
+        return this.locationPlanMappingPersistence.findByPlanLocations(planIndex, CompanyThreadLocal.getCompanyId());
     }
 
 
@@ -137,7 +139,8 @@ public class LocationPlanMappingLocalServiceImpl extends LocationPlanMappingLoca
     public List<Long> getLocations(long planIndex) throws SystemException
     {
         List<Long> locationList = new ArrayList<Long>();
-        List<LocationPlanMapping> plansLocations = this.locationPlanMappingPersistence.findByPlanLocations(planIndex);
+        List<LocationPlanMapping> plansLocations = this.locationPlanMappingPersistence.findByPlanLocations(planIndex,
+                CompanyThreadLocal.getCompanyId());
         for (LocationPlanMapping locationPlan : plansLocations)
         {
             locationList.add(locationPlan.getLocationIndex());

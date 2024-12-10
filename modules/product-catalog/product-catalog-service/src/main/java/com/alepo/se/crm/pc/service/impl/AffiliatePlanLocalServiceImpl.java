@@ -6,6 +6,7 @@ import com.alepo.se.crm.pc.service.base.AffiliatePlanLocalServiceBaseImpl;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -121,7 +122,7 @@ public class AffiliatePlanLocalServiceImpl extends AffiliatePlanLocalServiceBase
      */
     public List<AffiliatePlan> getAffiliatePlans(long planIndex) throws SystemException
     {
-        return this.affiliatePlanPersistence.findByAffiliatePlans(planIndex);
+        return this.affiliatePlanPersistence.findByAffiliatePlans(planIndex, CompanyThreadLocal.getCompanyId());
     }
 
 
