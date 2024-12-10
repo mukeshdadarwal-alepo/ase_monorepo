@@ -10,6 +10,7 @@ import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.lang.reflect.InvocationTargetException;
 import java.util.List;
@@ -75,7 +76,7 @@ public class ProvisioningTargetsLocalServiceImpl extends ProvisioningTargetsLoca
     public List<ProvisioningTargets> getActiveProvisioningTargets() throws SystemException, NoSuchMethodException, ClassNotFoundException,
             IllegalArgumentException, IllegalAccessException, InvocationTargetException
     {
-        return provisioningTargetsPersistence.findByStatus(true);
+        return provisioningTargetsPersistence.findByStatus(true, CompanyThreadLocal.getCompanyId());
     }
 
 
@@ -96,7 +97,7 @@ public class ProvisioningTargetsLocalServiceImpl extends ProvisioningTargetsLoca
     public List<ProvisioningTargets> getInActiveProvisioningTargets() throws SystemException, NoSuchMethodException, ClassNotFoundException,
             IllegalArgumentException, IllegalAccessException, InvocationTargetException
     {
-        return provisioningTargetsPersistence.findByStatus(false);
+        return provisioningTargetsPersistence.findByStatus(false, CompanyThreadLocal.getCompanyId());
     }
 
 
@@ -117,7 +118,7 @@ public class ProvisioningTargetsLocalServiceImpl extends ProvisioningTargetsLoca
     public List<ProvisioningTargets> getAsyncProvisioningTargets() throws SystemException, NoSuchMethodException, ClassNotFoundException,
             IllegalArgumentException, IllegalAccessException, InvocationTargetException
     {
-        return provisioningTargetsPersistence.findByIsAsync(true);
+        return provisioningTargetsPersistence.findByIsAsync(true, CompanyThreadLocal.getCompanyId());
     }
 
 
@@ -138,7 +139,7 @@ public class ProvisioningTargetsLocalServiceImpl extends ProvisioningTargetsLoca
     public List<ProvisioningTargets> getSyncProvisioningTargets() throws SystemException, NoSuchMethodException, ClassNotFoundException,
             IllegalArgumentException, IllegalAccessException, InvocationTargetException
     {
-        return provisioningTargetsPersistence.findByIsAsync(false);
+        return provisioningTargetsPersistence.findByIsAsync(false, CompanyThreadLocal.getCompanyId());
     }
 
 
@@ -207,7 +208,7 @@ public class ProvisioningTargetsLocalServiceImpl extends ProvisioningTargetsLoca
             synchronized (PROVISIONING_TARGETS_CACHE)
             {
                 PROVISIONING_TARGETS_CACHE.put(provisioningTargetsName,
-                        provisioningTargetsPersistence.findByprovisioningTargetName(provisioningTargetsName));
+                        provisioningTargetsPersistence.findByprovisioningTargetName(provisioningTargetsName, CompanyThreadLocal.getCompanyId()));
             }
         }
         return PROVISIONING_TARGETS_CACHE.get(provisioningTargetsName);
