@@ -2752,5 +2752,23 @@
     <changeSet author='shubham.mahajan' id='09Dec2024_20:10:00_tag'>
         <tagDatabase tag='12.3.3_09Dec2024_20:10:00' />
     </changeSet>
+    <changeSet author='rimjhim.agarwal' id='10Dec2024_13:03:00'>
+        <comment>SER-12290 :CRM 12.3.2 | getTroubletTicketList API is not returning trouble tickets which are created for customers as assigned to a specific affiliate</comment>
+        <sql>
+            <![CDATA[
+				UPDATE sqlquery SET SQLQUERY = "Select [SELECT_CLAUSE] from troubletickets LEFT JOIN USERGROUP ON (TROUBLETICKETS.USERGROUPINDEX = USERGROUP.USERGROUPID) LEFT JOIN troubleticketcategory ON (troubletickets.TTCATEGORYINDEX = troubleticketcategory.TTCATEGORYINDEX) LEFT JOIN users ON (users.userindex = troubletickets.userindex) LEFT JOIN TROUBLETICKETSUBCATEGORY ON TROUBLETICKETSUBCATEGORY.TTSUBCATEGORYINDEX = troubletickets.TTSUBCATEGORYINDEX LEFT JOIN SystemConfigurations s ON (s.subSystemIndex=1 AND s.configGroup = 'TTStatus' AND s.configkey = troubletickets.status) LEFT JOIN affiliates affiliates ON (affiliates.affiliateIndex=troubletickets.assignedaffiliateIndex) where 1=1 [WHERE_CLAUSE] order by troubletickets.createDate [ORDERBY_CLAUSE]" WHERE QUERYID = 'GETTROUBLETTICKETLIST';
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+				  UPDATE sqlquery SET SQLQUERY = "Select [SELECT_CLAUSE] from troubletickets LEFT JOIN USERGROUP ON (TROUBLETICKETS.USERGROUPINDEX = USERGROUP.USERGROUPID) LEFT JOIN troubleticketcategory ON (troubletickets.TTCATEGORYINDEX = troubleticketcategory.TTCATEGORYINDEX) LEFT JOIN users ON (users.userindex = troubletickets.userindex) LEFT JOIN TROUBLETICKETSUBCATEGORY ON TROUBLETICKETSUBCATEGORY.TTSUBCATEGORYINDEX = troubletickets.TTSUBCATEGORYINDEX LEFT JOIN SystemConfigurations s ON (s.subSystemIndex=1 AND s.configGroup = 'TTStatus' AND s.configkey = troubletickets.status) LEFT JOIN affiliates affiliates ON (affiliates.affiliateIndex=troubletickets.affiliateIndex) where 1=1 [WHERE_CLAUSE] order by troubletickets.createDate [ORDERBY_CLAUSE]" WHERE QUERYID = 'GETTROUBLETTICKETLIST';
+			    ]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='rimjhim.agarwal' id='10Dec2024_13:03:00_tag'>
+        <tagDatabase tag='12.3.3_10Dec2024_13:03:00' />
+    </changeSet>
     
 </databaseChangeLog>
