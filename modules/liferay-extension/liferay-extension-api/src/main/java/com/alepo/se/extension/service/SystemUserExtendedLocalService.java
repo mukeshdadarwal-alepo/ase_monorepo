@@ -11,6 +11,7 @@
  */
 package com.alepo.se.extension.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.extension.exception.NoSuchSystemUserExtendedException;
 import com.alepo.se.extension.model.SystemUserExtended;
 
@@ -54,7 +55,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
 public interface SystemUserExtendedLocalService extends BaseLocalService, PersistedModelLocalService
 {
 
