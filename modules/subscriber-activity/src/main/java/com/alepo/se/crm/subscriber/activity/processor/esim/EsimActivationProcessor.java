@@ -22,11 +22,10 @@ import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.servlet.HttpHeaders;
-import com.liferay.portal.kernel.servlet.HttpMethods;
 import com.liferay.portal.kernel.util.GetterUtil;
 
-import java.io.IOException;
 import java.net.HttpURLConnection;
+import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
@@ -147,16 +146,26 @@ public class EsimActivationProcessor extends RequestProcessorAbstract
             {
                 EsimActivityLogProcessor.initiateEsimActivityLog(ctx, jsonObject.toJSONString(), smdpAPI);
             }
-            JSONObject apiResponse = RestHttpClient.invokeRestAPI(apiURL, jsonObject.toJSONString(), HttpMethods.POST, getAPIHeaders());
-            response = extractAPIResponse(apiResponse, response, ctx);
+            JSONObject jsonResponse = RestHttpClient.getInstance().makeRequest(apiURL, RestHttpClient.HttpMethod.POST, getAPIHeaders(),
+                    jsonObject.toJSONString(), RestHttpClient.ContentType.JSON);
+            if (GetterUtil.getInteger(jsonResponse.get("statusCode")) == HttpURLConnection.HTTP_OK)
+            {
+                response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_SUCCESS);
+            }
+            else
+            {
+                response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_SMDP_REQUEST_FAILED);
+            }
+            response.setValue("responseBody", jsonResponse.get("responseBody"));
             if (isEsimLoggingEnable)
             {
-                EsimActivityLogProcessor.updateEsimApiResponse(ctx, apiResponse);
+                EsimActivityLogProcessor.updateEsimApiResponse(ctx, jsonResponse);
             }
         }
-        catch (NoSuchProvisioningTargetsException | SystemException | IOException e)
+        catch (NoSuchProvisioningTargetsException | SystemException e)
         {
-            e.printStackTrace();
+            logger.error("Failed to process operation " + smdpAPI, e);
+            response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_FAILED_TO_PROCESS_OPERATION);
         }
         return response;
     }
@@ -199,33 +208,6 @@ public class EsimActivationProcessor extends RequestProcessorAbstract
     }
 
 
-    /**
-     * Extracts relevant data from the API response and populates it into the
-     * DelegateResponse object. It parses the JSONObject representing the API response,
-     * extracts necessary information, and updates the response object.
-     *
-     * @param apiResponse The JSONObject containing the API response data.
-     * @param response The DelegateResponse object to be populated with extracted data.
-     * @param ctx The context holding additional information for processing.
-     * @return The updated DelegateResponse object with data extracted from the API
-     *         response.
-     *
-     * @AIGeneratedComment.
-     */
-    private DelegateResponse extractAPIResponse(JSONObject apiResponse, DelegateResponse response, DelegateContext ctx)
-    {
-        if (GetterUtil.getInteger(String.valueOf(apiResponse.get("responseCode"))) == HttpURLConnection.HTTP_OK)
-        {
-            response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_SUCCESS);
-            response.setValue("ResponseBody", apiResponse.get("responseMessage"));
-        }
-        else
-        {
-            response.setStatusKey(ctx.getOperationCode(), String.valueOf(apiResponse.get("responseMessage")));
-            response.setValue("ResponseBody", apiResponse.get("responseMessage"));
-        }
-        return response;
-    }
 
 
     /**
@@ -247,9 +229,8 @@ public class EsimActivationProcessor extends RequestProcessorAbstract
         headers.put("functionRequesterIdentifier", "API Requester");
         headers.put("functionCallIdentifier", "UNIVERSAL SERVICE");
         String credentials = provisioningTarget.getWebServiceEndPointUser() + ":" + provisioningTarget.getWebServiceEndPointPassword();
-        String encodedCredentials = Base64.getEncoder().encodeToString(credentials.getBytes());
+        String encodedCredentials = Base64.getEncoder().encodeToString(credentials.getBytes(StandardCharsets.UTF_8));
         headers.put(HttpHeaders.AUTHORIZATION, "Basic " + encodedCredentials);
-        headers.put(HttpHeaders.CONTENT_TYPE, "application/json");
         return headers;
     }
 
@@ -290,19 +271,19 @@ public class EsimActivationProcessor extends RequestProcessorAbstract
                 else
                 {
                     logger.error("No inventory found for EID: " + eid + " / ICCID: " + iccid);
-                    response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_INVENTORY_NOT_FOUND);
+                    response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_INVENTORY_IS_UNAVAILABLE);
                 }
             }
             else
             {
                 logger.error("No notificationPointStatus found in the request");
-                response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_INVENTORY_NOT_FOUND);
+                response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_INVENTORY_IS_UNAVAILABLE);
             }
         }
         catch (JSONException e)
         {
             logger.error("Error while updating esim profile status: " + e.getMessage());
-            response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_INVENTORY_NOT_FOUND);
+            response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_INVENTORY_IS_UNAVAILABLE);
         }
         return response;
     }
