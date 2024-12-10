@@ -5,9 +5,7 @@ import com.alepo.se.notification.model.Event;
 import com.alepo.se.notification.service.EventLocalService;
 import com.alepo.se.notification.service.EventLocalServiceWrapper;
 import com.liferay.petra.sql.dsl.query.DSLQuery;
-import com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
-import com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery;
 import com.liferay.portal.kernel.dao.orm.Projection;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.model.PersistedModel;
@@ -79,25 +77,6 @@ public class EventServiceWrapper extends EventLocalServiceWrapper
     public long dynamicQueryCount(DynamicQuery dynamicQuery, Projection projection)
     {
         return super.dynamicQueryCount(DynamicQueryUtil.addCompanyIdRestriction(dynamicQuery), projection);
-    }
-
-
-    // ActionableDynamicQuery methods
-    @Override
-    public ActionableDynamicQuery getActionableDynamicQuery()
-    {
-        ActionableDynamicQuery actionableDynamicQuery = super.getActionableDynamicQuery();
-        actionableDynamicQuery.setAddCriteriaMethod(dynamicQuery -> DynamicQueryUtil.addCompanyIdRestriction(dynamicQuery));
-        return actionableDynamicQuery;
-    }
-
-
-    @Override
-    public IndexableActionableDynamicQuery getIndexableActionableDynamicQuery()
-    {
-        IndexableActionableDynamicQuery indexableActionableDynamicQuery = super.getIndexableActionableDynamicQuery();
-        indexableActionableDynamicQuery.setAddCriteriaMethod(dynamicQuery -> DynamicQueryUtil.addCompanyIdRestriction(dynamicQuery));
-        return indexableActionableDynamicQuery;
     }
 
 
