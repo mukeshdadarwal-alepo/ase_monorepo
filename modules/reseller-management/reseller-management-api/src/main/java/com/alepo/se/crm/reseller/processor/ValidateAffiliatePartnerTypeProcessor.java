@@ -39,7 +39,6 @@ public class ValidateAffiliatePartnerTypeProcessor extends RequestProcessorAbstr
         catch (Exception e)
         {
             response.setStatusKey(ctx.getOperationCode(),ResellerErrorCode.KEY_FAILED, e.getMessage());
-            return response;
         }
         return response;
     }
