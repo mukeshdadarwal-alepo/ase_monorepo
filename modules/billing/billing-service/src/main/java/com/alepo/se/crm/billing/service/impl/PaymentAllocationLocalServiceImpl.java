@@ -18,6 +18,7 @@ import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.text.DecimalFormat;
 import java.util.ArrayList;
@@ -420,6 +421,6 @@ public class PaymentAllocationLocalServiceImpl extends PaymentAllocationLocalSer
 
     public List<PaymentAllocation> getAllocatedPaymentsDetails(long paymentNumber)
     {
-        return this.paymentAllocationPersistence.findByAllocatedPaymentDetails(paymentNumber);
+        return this.paymentAllocationPersistence.findByAllocatedPaymentDetails(paymentNumber, CompanyThreadLocal.getCompanyId());
     }
 }

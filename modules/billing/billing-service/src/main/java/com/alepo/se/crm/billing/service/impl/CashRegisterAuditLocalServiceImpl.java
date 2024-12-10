@@ -4,6 +4,7 @@ import com.alepo.se.crm.billing.model.CashRegisterAudit;
 import com.alepo.se.crm.billing.service.base.CashRegisterAuditLocalServiceBaseImpl;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import org.osgi.service.component.annotations.Component;
 
@@ -36,6 +37,6 @@ public class CashRegisterAuditLocalServiceImpl extends CashRegisterAuditLocalSer
      */
     public CashRegisterAudit getByCashRegisterIdAndStatus(String cashRegisterId, int status) throws SystemException
     {
-        return this.cashRegisterAuditPersistence.fetchByCashRegisterAudit(cashRegisterId, status);
+        return this.cashRegisterAuditPersistence.fetchByCashRegisterAudit(cashRegisterId, status, CompanyThreadLocal.getCompanyId());
     }
 }

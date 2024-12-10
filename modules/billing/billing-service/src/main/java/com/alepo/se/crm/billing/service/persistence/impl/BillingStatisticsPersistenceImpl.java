@@ -96,24 +96,27 @@ public class BillingStatisticsPersistenceImpl extends BasePersistenceImpl<Billin
 
 
     /**
-     * Returns the billing statistics where status = &#63; or throws a
-     * <code>NoSuchBillingStatisticsException</code> if it could not be found.
+     * Returns the billing statistics where status = &#63; and companyId = &#63; or throws
+     * a <code>NoSuchBillingStatisticsException</code> if it could not be found.
      *
      * @param status the status
+     * @param companyId the company ID
      * @return the matching billing statistics
      * @throws NoSuchBillingStatisticsException if a matching billing statistics could not
      *             be found
      */
     @Override
-    public BillingStatistics findByBillingStatisticsByStatus(String status) throws NoSuchBillingStatisticsException
+    public BillingStatistics findByBillingStatisticsByStatus(String status, long companyId) throws NoSuchBillingStatisticsException
     {
-        BillingStatistics billingStatistics = fetchByBillingStatisticsByStatus(status);
+        BillingStatistics billingStatistics = fetchByBillingStatisticsByStatus(status, companyId);
         if (billingStatistics == null)
         {
-            StringBundler sb = new StringBundler(4);
+            StringBundler sb = new StringBundler(6);
             sb.append(_NO_SUCH_ENTITY_WITH_KEY);
             sb.append("status=");
             sb.append(status);
+            sb.append(", companyId=");
+            sb.append(companyId);
             sb.append("}");
             if (_log.isDebugEnabled())
             {
@@ -126,37 +129,40 @@ public class BillingStatisticsPersistenceImpl extends BasePersistenceImpl<Billin
 
 
     /**
-     * Returns the billing statistics where status = &#63; or returns <code>null</code> if
-     * it could not be found. Uses the finder cache.
+     * Returns the billing statistics where status = &#63; and companyId = &#63; or
+     * returns <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param status the status
+     * @param companyId the company ID
      * @return the matching billing statistics, or <code>null</code> if a matching billing
      *         statistics could not be found
      */
     @Override
-    public BillingStatistics fetchByBillingStatisticsByStatus(String status)
+    public BillingStatistics fetchByBillingStatisticsByStatus(String status, long companyId)
     {
-        return fetchByBillingStatisticsByStatus(status, true);
+        return fetchByBillingStatisticsByStatus(status, companyId, true);
     }
 
 
     /**
-     * Returns the billing statistics where status = &#63; or returns <code>null</code> if
-     * it could not be found, optionally using the finder cache.
+     * Returns the billing statistics where status = &#63; and companyId = &#63; or
+     * returns <code>null</code> if it could not be found, optionally using the finder
+     * cache.
      *
      * @param status the status
+     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching billing statistics, or <code>null</code> if a matching billing
      *         statistics could not be found
      */
     @Override
-    public BillingStatistics fetchByBillingStatisticsByStatus(String status, boolean useFinderCache)
+    public BillingStatistics fetchByBillingStatisticsByStatus(String status, long companyId, boolean useFinderCache)
     {
         status = Objects.toString(status, "");
         Object[] finderArgs = null;
         if (useFinderCache)
         {
-            finderArgs = new Object[]{status};
+            finderArgs = new Object[]{status, companyId};
         }
         Object result = null;
         if (useFinderCache)
@@ -166,14 +172,14 @@ public class BillingStatisticsPersistenceImpl extends BasePersistenceImpl<Billin
         if (result instanceof BillingStatistics)
         {
             BillingStatistics billingStatistics = (BillingStatistics) result;
-            if (!Objects.equals(status, billingStatistics.getStatus()))
+            if (!Objects.equals(status, billingStatistics.getStatus()) || (companyId != billingStatistics.getCompanyId()))
             {
                 result = null;
             }
         }
         if (result == null)
         {
-            StringBundler sb = new StringBundler(3);
+            StringBundler sb = new StringBundler(4);
             sb.append(_SQL_SELECT_BILLINGSTATISTICS_WHERE);
             boolean bindStatus = false;
             if (status.isEmpty())
@@ -185,6 +191,7 @@ public class BillingStatisticsPersistenceImpl extends BasePersistenceImpl<Billin
                 bindStatus = true;
                 sb.append(_FINDER_COLUMN_BILLINGSTATISTICSBYSTATUS_STATUS_2);
             }
+            sb.append(_FINDER_COLUMN_BILLINGSTATISTICSBYSTATUS_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -196,6 +203,7 @@ public class BillingStatisticsPersistenceImpl extends BasePersistenceImpl<Billin
                 {
                     queryPos.add(status);
                 }
+                queryPos.add(companyId);
                 List<BillingStatistics> list = query.list();
                 if (list.isEmpty())
                 {
@@ -213,9 +221,9 @@ public class BillingStatisticsPersistenceImpl extends BasePersistenceImpl<Billin
                         {
                             if (!useFinderCache)
                             {
-                                finderArgs = new Object[]{status};
+                                finderArgs = new Object[]{status, companyId};
                             }
-                            _log.warn("BillingStatisticsPersistenceImpl.fetchByBillingStatisticsByStatus(String, boolean) with parameters ("
+                            _log.warn("BillingStatisticsPersistenceImpl.fetchByBillingStatisticsByStatus(String, long, boolean) with parameters ("
                                     + StringUtil.merge(finderArgs)
                                     + ") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
                         }
@@ -246,35 +254,39 @@ public class BillingStatisticsPersistenceImpl extends BasePersistenceImpl<Billin
 
 
     /**
-     * Removes the billing statistics where status = &#63; from the database.
+     * Removes the billing statistics where status = &#63; and companyId = &#63; from the
+     * database.
      *
      * @param status the status
+     * @param companyId the company ID
      * @return the billing statistics that was removed
      */
     @Override
-    public BillingStatistics removeByBillingStatisticsByStatus(String status) throws NoSuchBillingStatisticsException
+    public BillingStatistics removeByBillingStatisticsByStatus(String status, long companyId) throws NoSuchBillingStatisticsException
     {
-        BillingStatistics billingStatistics = findByBillingStatisticsByStatus(status);
+        BillingStatistics billingStatistics = findByBillingStatisticsByStatus(status, companyId);
         return remove(billingStatistics);
     }
 
 
     /**
-     * Returns the number of billing statisticses where status = &#63;.
+     * Returns the number of billing statisticses where status = &#63; and companyId =
+     * &#63;.
      *
      * @param status the status
+     * @param companyId the company ID
      * @return the number of matching billing statisticses
      */
     @Override
-    public int countByBillingStatisticsByStatus(String status)
+    public int countByBillingStatisticsByStatus(String status, long companyId)
     {
         status = Objects.toString(status, "");
         FinderPath finderPath = _finderPathCountByBillingStatisticsByStatus;
-        Object[] finderArgs = new Object[]{status};
+        Object[] finderArgs = new Object[]{status, companyId};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
-            StringBundler sb = new StringBundler(2);
+            StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_BILLINGSTATISTICS_WHERE);
             boolean bindStatus = false;
             if (status.isEmpty())
@@ -286,6 +298,7 @@ public class BillingStatisticsPersistenceImpl extends BasePersistenceImpl<Billin
                 bindStatus = true;
                 sb.append(_FINDER_COLUMN_BILLINGSTATISTICSBYSTATUS_STATUS_2);
             }
+            sb.append(_FINDER_COLUMN_BILLINGSTATISTICSBYSTATUS_COMPANYID_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -297,6 +310,7 @@ public class BillingStatisticsPersistenceImpl extends BasePersistenceImpl<Billin
                 {
                     queryPos.add(status);
                 }
+                queryPos.add(companyId);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -312,8 +326,9 @@ public class BillingStatisticsPersistenceImpl extends BasePersistenceImpl<Billin
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_BILLINGSTATISTICSBYSTATUS_STATUS_2 = "billingStatistics.status = ?";
-    private static final String _FINDER_COLUMN_BILLINGSTATISTICSBYSTATUS_STATUS_3 = "(billingStatistics.status IS NULL OR billingStatistics.status = '')";
+    private static final String _FINDER_COLUMN_BILLINGSTATISTICSBYSTATUS_STATUS_2 = "billingStatistics.status = ? AND ";
+    private static final String _FINDER_COLUMN_BILLINGSTATISTICSBYSTATUS_STATUS_3 = "(billingStatistics.status IS NULL OR billingStatistics.status = '') AND ";
+    private static final String _FINDER_COLUMN_BILLINGSTATISTICSBYSTATUS_COMPANYID_2 = "billingStatistics.companyId = ?";
     private FinderPath _finderPathWithPaginationFindByCompanyId;
     private FinderPath _finderPathWithoutPaginationFindByCompanyId;
     private FinderPath _finderPathCountByCompanyId;
@@ -828,7 +843,8 @@ public class BillingStatisticsPersistenceImpl extends BasePersistenceImpl<Billin
     public void cacheResult(BillingStatistics billingStatistics)
     {
         dummyEntityCache.putResult(BillingStatisticsImpl.class, billingStatistics.getPrimaryKey(), billingStatistics);
-        dummyFinderCache.putResult(_finderPathFetchByBillingStatisticsByStatus, new Object[]{billingStatistics.getStatus()}, billingStatistics);
+        dummyFinderCache.putResult(_finderPathFetchByBillingStatisticsByStatus,
+                new Object[]{billingStatistics.getStatus(), billingStatistics.getCompanyId()}, billingStatistics);
     }
 
 
@@ -904,7 +920,7 @@ public class BillingStatisticsPersistenceImpl extends BasePersistenceImpl<Billin
 
     protected void cacheUniqueFindersCache(BillingStatisticsModelImpl billingStatisticsModelImpl)
     {
-        Object[] args = new Object[]{billingStatisticsModelImpl.getStatus()};
+        Object[] args = new Object[]{billingStatisticsModelImpl.getStatus(), billingStatisticsModelImpl.getCompanyId()};
         dummyFinderCache.putResult(_finderPathCountByBillingStatisticsByStatus, args, Long.valueOf(1));
         dummyFinderCache.putResult(_finderPathFetchByBillingStatisticsByStatus, args, billingStatisticsModelImpl);
     }
@@ -1366,9 +1382,9 @@ public class BillingStatisticsPersistenceImpl extends BasePersistenceImpl<Billin
                 true);
         _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
         _finderPathFetchByBillingStatisticsByStatus = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchByBillingStatisticsByStatus",
-                new String[]{String.class.getName()}, new String[]{"status"}, true);
+                new String[]{String.class.getName(), Long.class.getName()}, new String[]{"status", "companyId"}, true);
         _finderPathCountByBillingStatisticsByStatus = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByBillingStatisticsByStatus",
-                new String[]{String.class.getName()}, new String[]{"status"}, false);
+                new String[]{String.class.getName(), Long.class.getName()}, new String[]{"status", "companyId"}, false);
         _finderPathWithPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByCompanyId",
                 new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
                 new String[]{"companyId"}, true);
