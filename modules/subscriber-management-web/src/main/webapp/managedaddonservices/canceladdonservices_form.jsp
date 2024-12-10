@@ -11,22 +11,45 @@
     boolean isAlreadyScheduled = ParamUtil.getBoolean(request, "isAlreadyScheduled");
 	Services service=ServicesLocalServiceUtil.getServices(serviceName);
     boolean omsFlag = service.isExternalCancellationRequired();
+
+	PortletURL esimURL=PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	esimURL.setWindowState(LiferayWindowState.POP_UP);
+	esimURL.setParameter("mvcPath", "/managedaddonservices/esimswitchservice.jsp");
+	esimURL.setParameter("userId", subscriberId);
    %>
    <style type="text/css">		
 		@import "<%=ctxPath%>/css/css_wizard/smart_wizard.css";
 	</style>
 <script type="text/javascript">
-jQuery(document).ready(function() {
-	makeAjaxSubmit('alepo-manageservice-fm', false, true);
-});
+	jQuery(document).ready(function() {
+		makeAjaxSubmit('alepo-manageservice-fm', false, true, false, false, false, false, true);
+	});
 
-function onSuccessExecute(data){
-	$('.save-button').hide();
-	$('#reload-account-summary').click();
-	parent.oTableManageAddonServices.draw(true);
-	parent.oTableAddonServices.draw(true);
-	loadLeftTreePane();
-}
+	function onSuccessExecute(data){
+		$('.save-button').hide();
+		$('#reload-account-summary').click();
+		parent.oTableManageAddonServices.draw(true);
+		parent.oTableAddonServices.draw(true);
+		loadLeftTreePane();
+	}
+
+	function onErrorExecute(data)
+	{
+		if (data.statusCode == 900100206){
+
+			modalPopup('<liferay-ui:message key="ESIM_SWITCH_SERVICES"/>', '<%=esimURL%>','500','280','esimPopup');
+		}
+		else{
+			showErrorAlert($('#' + formId), data.statusText);
+		}
+	}
+
+	function forceCancellationOfEsimService()
+	{
+		var actionForm = document.getElementById('alepo-manageservice-fm');
+		actionForm.action = actionForm.action + '&forceCancellationOfEsimService=true';
+		document.getElementById('update-button').click();
+	}
 
 </script>
 	
@@ -64,7 +87,7 @@ function onSuccessExecute(data){
 			</div>
 		</div>
 	<div class="actions alepo-card-footer  mr-0 pr-0 alepo-card-footer mx-2">
-		<button type="submit" class="save-button"><i class="fa-solid fa-xmark btn-icon"></i><liferay-ui:message key="Cancel"/>
+		<button type="submit" id="update-button" class="save-button"><i class="fa-solid fa-xmark btn-icon"></i><liferay-ui:message key="Cancel"/>
 		</button>
 		<button type="button" class="cancel-button" onclick="Liferay.Popup.close(this);"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CLOSE"/>
 		</button>
