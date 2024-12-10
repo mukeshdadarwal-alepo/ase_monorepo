@@ -14,6 +14,7 @@ package com.alepo.se.crm.pg.service.impl;
 import com.alepo.se.crm.pg.model.PaymentGatewayParameters;
 import com.alepo.se.crm.pg.service.base.PaymentGatewayParametersLocalServiceBaseImpl;
 import com.liferay.portal.aop.AopService;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -47,7 +48,7 @@ public class PaymentGatewayParametersLocalServiceImpl extends PaymentGatewayPara
     {
         try
         {
-            return paymentGatewayParametersPersistence.findByfetchByGatewayIndex(gatewayIndex);
+            return paymentGatewayParametersPersistence.findByfetchByGatewayIndex(gatewayIndex, CompanyThreadLocal.getCompanyId());
         }
         catch (Exception ex)
         {
@@ -58,7 +59,8 @@ public class PaymentGatewayParametersLocalServiceImpl extends PaymentGatewayPara
 
     public void deleteByGatewayIndex(long gatewayIndex) throws Exception
     {
-        List<PaymentGatewayParameters> parameters = paymentGatewayParametersPersistence.findByfetchByGatewayIndex(gatewayIndex);
+        List<PaymentGatewayParameters> parameters = paymentGatewayParametersPersistence.findByfetchByGatewayIndex(gatewayIndex,
+                CompanyThreadLocal.getCompanyId());
         for (PaymentGatewayParameters param : parameters)
         {
             paymentGatewayParametersPersistence.remove(param);
