@@ -96,4 +96,6 @@ public class StringPoolExt extends StringPool
     public static final String MSISDN = "MSISDN";
     public static final String IMSI = "IMSI";
     public static final String BLOCKED = "Blocked";
+    public static final String SELECT_CLAUSE = "SELECT_CLAUSE";
+    public static final String WHERE_CLAUSE = "WHERE_CLAUSE";
 }
