@@ -18,6 +18,7 @@ import com.alepo.se.crm.inventory.service.StockTransferItemsLocalServiceUtil;
 import com.alepo.se.crm.inventory.service.base.InventoryRepositoryLocalServiceBaseImpl;
 import com.alepo.se.crm.inventory.util.InventoryDepletionThread;
 import com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil;
+import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.helper.ContextHelperUtil;
 import com.alepo.se.workflow.helper.DependentCheckUtil;
 import com.alepo.se.workflow.utils.AjaxHelper;
@@ -1283,17 +1284,23 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
 
     @SuppressWarnings({"unchecked", "rawtypes"})
     public List<InventoryRepository> getInventoryRepositoryListByCustomQuery(String queryId, Map<String, Object> filterClause)
-            throws ClassNotFoundException
     {
-        String customQuery = SqlQueriesUtil.getInstance().getQuery(queryId);
-        customQuery = customQuery.replace("@APPLICATION_DATE@", AjaxHelper.getDbDateFormat(new Date()));
-        customQuery = customQuery.replace("SELECT_CLAUSE", "inventoryRepository.*");
-        customQuery = customQuery.replace("WHERE_CLAUSE", "1=1");
-        logger.debug("CustomQuery: " + customQuery);
-        Map<String, Class<?>> classMap = new HashMap<String, Class<?>>();
-        classMap.put("inventoryRepository", UIHelper.returnEntityIMPL(InventoryRepository.class));
-        List<InventoryRepository> inventoryRepositoryList = (List) CustomQueryLocalServiceUtil.queryResultSet(customQuery, null, classMap,
-                filterClause, 0, 99999);
+        List<InventoryRepository> inventoryRepositoryList = new ArrayList<>();
+        try
+        {
+            String customQuery = SqlQueriesUtil.getInstance().getQuery(queryId);
+            customQuery = customQuery.replace("@APPLICATION_DATE@", AjaxHelper.getDbDateFormat(new Date()));
+            customQuery = customQuery.replace(StringPoolExt.SELECT_CLAUSE, "inventoryRepository.*");
+            customQuery = customQuery.replace(StringPoolExt.WHERE_CLAUSE, "1=1");
+            logger.debug("CustomQuery: " + customQuery);
+            Map<String, Class<?>> classMap = new HashMap<String, Class<?>>();
+            classMap.put("inventoryRepository", UIHelper.returnEntityIMPL(InventoryRepository.class));
+            inventoryRepositoryList = (List) CustomQueryLocalServiceUtil.queryResultSet(customQuery, null, classMap, filterClause, 0, 99999);
+        }
+        catch (ClassNotFoundException e)
+        {
+            logger.error("Failed to get inventoryRepository list by custom query" + e.getMessage(), e);
+        }
         return inventoryRepositoryList;
     }
 }

@@ -11,8 +11,9 @@
  */
 package com.alepo.se.crm.inventory.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.crm.inventory.exception.NoSuchInventoryRepositoryException;
 import com.alepo.se.crm.inventory.model.InventoryRepository;
-
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.exception.PortalException;
@@ -21,7 +22,6 @@ import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
-
 import java.util.List;
 import java.util.Map;
 
@@ -520,7 +520,6 @@ public class InventoryRepositoryLocalServiceUtil
 
 
     public static List<InventoryRepository> getInventoryRepositoryListByCustomQuery(String queryId, Map<String, Object> filterClause)
-            throws ClassNotFoundException
     {
         return getService().getInventoryRepositoryListByCustomQuery(queryId, filterClause);
     }

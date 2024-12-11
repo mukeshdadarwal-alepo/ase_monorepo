@@ -11,6 +11,10 @@
  */
 package com.alepo.se.crm.inventory.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.crm.inventory.exception.NoSuchInventoryRepositoryException;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.service.ServiceWrapper;
 
 
@@ -563,7 +567,7 @@ public class InventoryRepositoryLocalServiceWrapper implements InventoryReposito
 
     @Override
     public java.util.List<com.alepo.se.crm.inventory.model.InventoryRepository> getInventoryRepositoryListByCustomQuery(String queryId,
-            java.util.Map<String, Object> filterClause) throws ClassNotFoundException
+            java.util.Map<String, Object> filterClause)
     {
         return _inventoryRepositoryLocalService.getInventoryRepositoryListByCustomQuery(queryId, filterClause);
     }

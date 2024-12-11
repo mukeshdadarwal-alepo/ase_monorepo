@@ -448,8 +448,7 @@ public interface InventoryRepositoryLocalService extends BaseLocalService, Persi
 
 
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-    public List<InventoryRepository> getInventoryRepositoryListByCustomQuery(String queryId, Map<String, Object> filterClause)
-            throws ClassNotFoundException;
+    public List<InventoryRepository> getInventoryRepositoryListByCustomQuery(String queryId, Map<String, Object> filterClause);
 
 
     /**
