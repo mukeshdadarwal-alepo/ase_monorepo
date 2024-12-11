@@ -106,4 +106,5 @@ public interface SubscriberManagementErrorKeys extends BasicErrorCodes
     public static final String KEY_AFFILIATE_NOT_ACTIVE = "AFFILIATE_NOT_ACTIVE";
     public static final String KEY_SYSTEM_USER_NOT_ACTIVE = "SYSTEM_USER_NOT_ACTIVE";
     public static final String KEY_SERVICE_UPDATE_NOT_ALLOWED = "SERVICE_UPDATE_NOT_ALLOWED";
+    public static final String KEY_FILE_EXTENSION_NOT_ALLOWED="FILE_EXTENSION_NOT_ALLOWED";
 }
