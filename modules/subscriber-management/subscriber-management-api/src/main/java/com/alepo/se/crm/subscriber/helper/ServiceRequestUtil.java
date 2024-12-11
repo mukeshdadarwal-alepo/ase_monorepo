@@ -1,6 +1,5 @@
 package com.alepo.se.crm.subscriber.helper;
 
-import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
@@ -25,11 +24,10 @@ import com.alepo.se.crm.subscriber.model.ServicesTransactions;
 import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.pojo.ServiceRequest;
 import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
+import com.alepo.se.utils.PipelineOperationsConstants;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.helper.ContextHelperUtil;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
-import com.alepo.se.utils.PipelineOperationsConstants;
-
 import com.liferay.portal.kernel.dao.orm.OrderFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil;
@@ -140,7 +138,8 @@ public final class ServiceRequestUtil
                         if (ctx.getOperationCode().equalsIgnoreCase(ADD_SUBSCRIBER) && isServiceAssociatedWithPlan(service.getServiceIndex(),
                                 planObj.getPlanIndex(), serviceOptions.getServiceOptionIndex()))
                         {
-                            processServiceRequest(ctx, ctxRequestMap, returnServiceRequestObject, serviceName, serviceOptionName, service);
+                            processServiceRequest(ctx, ctxRequestMap, returnServiceRequestObject, serviceName, serviceOptionName, service,
+                                    serviceOptions);
                         }
                         else if ((ctx.getOperationCode().equalsIgnoreCase(ADD_SUBSCRIBER) || isFromPurchaseServices)
                                 && !isServiceAssociatedWithPlan(service.getServiceIndex(), planObj.getPlanIndex(),
@@ -163,7 +162,8 @@ public final class ServiceRequestUtil
                         }
                         else
                         {
-                            processServiceRequest(ctx, ctxRequestMap, returnServiceRequestObject, serviceName, serviceOptionName, service);
+                            processServiceRequest(ctx, ctxRequestMap, returnServiceRequestObject, serviceName, serviceOptionName, service,
+                                    serviceOptions);
                         }
                     }
                 }
@@ -216,11 +216,12 @@ public final class ServiceRequestUtil
      * @param serviceOptionName The name of the service option to be considered in the
      *            request.
      * @param service The service object that is being processed.
+     * @param serviceOptions
      *
      * @AIGeneratedComment.
      */
     private static void processServiceRequest(DelegateContext ctx, Map<String, Object> ctxRequestMap, List<ServiceRequest> returnServiceRequestObject,
-            String serviceName, String serviceOptionName, Services service)
+            String serviceName, String serviceOptionName, Services service, ServiceOptions serviceOptions)
             throws NoSuchServiceOptionsException, SystemException, AlepoRollBackException
     {
         {
@@ -230,6 +231,8 @@ public final class ServiceRequestUtil
             ServiceRequest serviceRequest = ServiceRequest.createServiceRequest();
             serviceRequest.setServiceName(serviceName);
             serviceRequest.setServiceOptionName(serviceOptionName);
+            serviceRequest.setServiceIndex(service.getServiceIndex());
+            serviceRequest.setServiceOptionIndex(serviceOptions.getServiceOptionIndex());
             serviceRequest.setInputDataParameters(inputDataParameters);
             serviceRequest.setEventType(getEventType(ctx.getOperationCode()));
             serviceRequest.setPurchaseOption(serviceOption.getPurchaseOption());
@@ -438,7 +441,8 @@ public final class ServiceRequestUtil
         }
         else if (opearationName.equalsIgnoreCase(PURCHASE_SERVICE) || opearationName.equalsIgnoreCase(PURCHASE_SERVICE_EOP)
                 || opearationName.equalsIgnoreCase(SWITCH_PRODUCT) || opearationName.equalsIgnoreCase(ADD_SUBSCRIPTION_SERVICE)
-                || opearationName.equalsIgnoreCase(ADD_AFFILIATE_SERVICE) || opearationName.equalsIgnoreCase(ADD_AFFILIATE_WITH_PLAN_SERVICE) || PipelineOperationsConstants.SWITCHPRODUCTCONFIGEOP.equalsIgnoreCase(opearationName))
+                || opearationName.equalsIgnoreCase(ADD_AFFILIATE_SERVICE) || opearationName.equalsIgnoreCase(ADD_AFFILIATE_WITH_PLAN_SERVICE)
+                || PipelineOperationsConstants.SWITCHPRODUCTCONFIGEOP.equalsIgnoreCase(opearationName))
         {
             return 3;
         }

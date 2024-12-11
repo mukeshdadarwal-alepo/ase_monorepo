@@ -5,6 +5,11 @@ import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.crm.billing.model.Bills;
 import com.alepo.se.crm.billing.service.BillsLocalServiceUtil;
 import com.alepo.se.crm.billing.service.PaymentAllocationLocalServiceUtil;
+import com.alepo.se.crm.inventory.enums.InventoryState;
+import com.alepo.se.crm.inventory.exception.NoSuchInventoryTypeException;
+import com.alepo.se.crm.inventory.model.InventoryRepository;
+import com.alepo.se.crm.inventory.model.InventoryType;
+import com.alepo.se.crm.inventory.service.InventoryTypeLocalServiceUtil;
 import com.alepo.se.crm.pc.model.Contract;
 import com.alepo.se.crm.pc.model.Plan;
 import com.alepo.se.crm.pc.service.ContractLocalServiceUtil;
@@ -25,6 +30,7 @@ import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.alepo.se.workflow.utils.AjaxHelper;
 import com.alepo.se.workflow.utils.UIHelper;
+import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.json.JSONArray;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
@@ -324,6 +330,7 @@ public class GetSubscriberInfoProcessor extends RequestProcessorAbstract
                 response.setValue("contractTenure", contractObj.getTenure());
                 response.setValue("timeSpentInContract", String.valueOf(getTimeSpentInContract(subscriber.getPurchaseContractDate())));
             }
+            checkEsimAssociation(subscriber, response);
         }
         catch (Exception e)
         {
@@ -331,6 +338,42 @@ public class GetSubscriberInfoProcessor extends RequestProcessorAbstract
             response.setStatusKey(operation, SubscriberManagementErrorKeys.KEY_FAILED_TO_FETCH_SUBSCRIBER_DETAIL);
         }
         return response;
+    }
+
+
+    /**
+     * Checks if the given subscriber has an associated eSIM.
+     * 
+     * @param subscriber The subscriber to check for eSIM association
+     * @param response The response object to store the result
+     */
+    @SuppressWarnings("unchecked")
+    private void checkEsimAssociation(Subscriber subscriber, DelegateResponse response)
+    {
+        try
+        {
+            InventoryType iccidType = InventoryTypeLocalServiceUtil.getInventoryType("ICCID");
+            List<InventoryRepository> inventories = (List<InventoryRepository>) response.getKeyparamMap().get("userInventories");
+            boolean hasMatchingInventory = false;
+            for (InventoryRepository inventory : inventories)
+            {
+                if (inventory.getInventoryTypeIndex() == iccidType.getInventoryTypeIndex())
+                {
+                    hasMatchingInventory = true;
+                    response.setValue("hasEsim", StringPool.TRUE);
+                    response.setValue("esimProfileStatus", InventoryState.getInventoryStateName(inventory.getEsimStatus()));
+                }
+            }
+            if (!hasMatchingInventory)
+            {
+                response.setValue("hasEsim", StringPool.FALSE);
+            }
+        }
+        catch (SystemException | NoSuchInventoryTypeException e)
+        {
+            logger.error("Error checking eSIM association for subscriber: " + subscriber.getSubscriberId());
+            response.setValue("hasEsim", StringPool.FALSE);
+        }
     }
 
 
