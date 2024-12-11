@@ -5,7 +5,6 @@
 <%@page import="com.liferay.portal.kernel.model.Layout"%>
 <%@page import="com.alepo.se.crm.inventory.model.InventoryType"%>
 <%@page import="com.alepo.se.crm.inventory.service.InventoryTypeLocalServiceUtil"%>
-<%@page import="com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil" %>
 
 <%! Log logger=LogFactoryUtil.getLog("com.alepo.serviceslist_jsp"); %>
 <%
@@ -17,11 +16,8 @@
 	int serviceOptionIndex=ParamUtil.getInteger(request, "serviceOptionIndex");
 	String serviceOptionElementName=ParamUtil.getString(request, "serviceOptionElementName","");
 	long subscriberIndex=ParamUtil.getLong(request, "subscriberIndex",0);
-    boolean enableLocalInventory = GetterUtil.getBoolean(
-            SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "eSim Configurations", "enableLocalInventory"), false);
 	//Get Service 
 	Services service=ServicesLocalServiceUtil.getServices((long)serviceIndex);
-	ServiceOptions serviceOption=ServiceOptionsLocalServiceUtil.getServiceOptions((long)serviceOptionIndex);
 	//
 	Layout layout1=LayoutLocalServiceUtil.getFriendlyURLLayout(themeDisplay.getScopeGroupId(), true, "/inventory-repository");
 	PortletURL inventoryListURL = PortletURLFactoryUtil.create(request, "inventoryrepository_WAR_inventorymanagement", layout1.getPlid(), PortletRequest.RENDER_PHASE);
@@ -130,15 +126,6 @@
         <%
         for(ServiceParameters serviceParameter : allParametersList){
             String parameterName = serviceParameter.getParameterName();
-            boolean shouldDisplay = false;
-            // Check conditions:
-            // 1. If parameter is not ICCID, show it
-            // 2. If parameter is ICCID and enableLocalInventory is true, show it
-            if(!"ICCID".equals(parameterName) ||
-                    ("ICCID".equals(parameterName) && enableLocalInventory)) {
-                shouldDisplay = true;
-            }
-            if(shouldDisplay){
             int valueInputControl = serviceParameter.getValueInputControl();
             int displayType = serviceParameter.getDisplayType();
             String validation = serviceParameter.getValidation();
@@ -256,7 +243,7 @@
                                 class='<%=validation.replaceAll(","," ") +" "+regexClass %> form-control'/>
                         <button id="search-button_<%=serviceOptionIndex %>_<%=serviceParameter.getParameterName()%>" name="search" type="button"
                                 onClick="renderURLInv('<%=bundledInventoryParameter %>', '<%=serviceOptionIndex %>', '<%=serviceOptionElementName+"_"+serviceParameter.getParameterName()%>', '<%=serviceParameter.getInventoryTypeIndex() %>','<%=serviceOptionElementName%>')"
-                                class="search-icon-button"><i class="fa-solid fa-magnifying-glass gray-icon"></i></button>
+                                class="search-icon-button" <%=displayType==3?"disabled":"" %>><i class="fa-solid fa-magnifying-glass gray-icon"></i></button>
                     </div>
                 <% } else { %>
                     <input  type="<%=validation.contains("mask")?"password":"text" %>" <%=displayType==3?"readonly":"" %>
@@ -310,6 +297,6 @@
 
 
             </div>
-        <% }} %>
+        <% } %>
     </div>
 </div>
