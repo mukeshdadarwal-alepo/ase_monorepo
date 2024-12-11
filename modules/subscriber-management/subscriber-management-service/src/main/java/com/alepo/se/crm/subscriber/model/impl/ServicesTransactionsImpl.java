@@ -20,6 +20,8 @@ import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 import java.util.Date;
 import java.util.Map;
@@ -41,6 +43,7 @@ import org.apache.commons.lang.StringUtils;
  */
 public class ServicesTransactionsImpl extends ServicesTransactionsBaseImpl
 {
+
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -48,6 +51,8 @@ public class ServicesTransactionsImpl extends ServicesTransactionsBaseImpl
      * should use the corresponding interface {@link
      * com.alepo.se.crm.subscriber.model.ServicesTransactions} instead.
      */
+    private static final Log logger = LogFactoryUtil.getLog(ServicesTransactionsImpl.class);
+
 
     /**
      * Retrieves the subscriber associated with the service transaction. This method
@@ -343,8 +348,16 @@ public class ServicesTransactionsImpl extends ServicesTransactionsBaseImpl
 
     public String getServiceParameterValue(String serviceParameterName)
     {
-        ServiceParameters serviceParameter = ServiceParametersLocalServiceUtil.findParameterServiceAndServiceOptions(serviceParameterName,
-                getServiceIndex(), getServiceOptionIndex());
-        return UIHelper.invokeMethod(this, serviceParameter.getServiceTransactionColumn());
+        try
+        {
+            ServiceParameters serviceParameter = ServiceParametersLocalServiceUtil.findParameterServiceAndServiceOptions(serviceParameterName,
+                    getServiceIndex(), getServiceOptionIndex());
+            return UIHelper.invokeMethod(this, serviceParameter.getServiceTransactionColumn());
+        }
+        catch (SystemException e)
+        {
+            logger.error("Service Parameter " + serviceParameterName + "could not be found", e);
+        }
+        return StringPool.BLANK;
     }
 }
