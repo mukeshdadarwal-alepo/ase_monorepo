@@ -76,18 +76,28 @@ public class UserDocumentsAction extends GenericCRUDPortlet
             File source = uploadRequest.getFile("dataFile");
             if (source != null)
             {
+                String allowedFileExtensions = GetterUtil.getString(userDocumentsConfig.get("allowedFileExtensions"),StringPool.BLANK);
                 long allowedFileContentLength = GetterUtil.getLong(userDocumentsConfig.get("allowedFileContentLength"), 0);
                 long contentLength = source.length();
+                String fileName = uploadRequest.getFileName("dataFile");
+                int lastDotIndex = fileName.lastIndexOf(".");
+                if (lastDotIndex != -1) {
+                    String fileExtension = fileName.substring(lastDotIndex + 1).toLowerCase();
+                    if (!allowedFileExtensions.contains(fileExtension)) {
+                        DelegateResponse fileResponse = new DelegateResponse();
+                        fileResponse.setStatusKey("documentUpload", SubscriberManagementErrorKeys.KEY_FILE_EXTENSION_NOT_ALLOWED, fileExtension);
+                        return new ActionResponseClass(fileResponse.getStatusCode(), fileResponse.getStatusMessage(), ctx.getValue("newObject"));
+                    }
+                }
                 if (allowedFileContentLength != -1 && allowedFileContentLength < contentLength)
                 {
                     DelegateResponse fileResponse = new DelegateResponse();
                     fileResponse.setStatusKey("documentUpload", SubscriberManagementErrorKeys.KEY_FILE_SIZE_BIGGER_THAN_ALLOWED,
-                            String.valueOf(allowedFileContentLength), String.valueOf(contentLength));
+                            formatFileSize(allowedFileContentLength), formatFileSize(contentLength));
                     return new ActionResponseClass(fileResponse.getStatusCode(), fileResponse.getStatusMessage(), ctx.getValue("newObject"));
                 }
                 String subscriberId = SubscriberLocalServiceUtil.getSubscriber(subscriberIndex).getSubscriberId();
                 String filePath = userDocumentsConfig.get("fileUploadPath").toString() + File.separator + subscriberId;
-                String fileName = uploadRequest.getFileName("dataFile");
                 String contentType = uploadRequest.getContentType("dataFile");
                 filePath += File.separator + fileName;
                 FileUtil.copyFile(source.getAbsolutePath(), filePath);
@@ -260,5 +270,21 @@ public class UserDocumentsAction extends GenericCRUDPortlet
     public static byte[] toByteArray(String s)
     {
         return DatatypeConverter.parseHexBinary(s);
+    }
+
+    private String formatFileSize(long bytes) {
+        if (bytes < 0) return String.valueOf(bytes);
+        if (bytes >= 1_000_000_000) { // 1000 * 1000 * 1000
+            return String.format("%.2f GB", bytes / 1_000_000_000.0);
+        }
+        else if (bytes >= 1_000_000) { // 1000 * 1000
+            return String.format("%.2f MB", bytes / 1_000_000.0);
+        }
+        else if (bytes >= 1000) {
+            return String.format("%.2f KB", bytes / 1000.0);
+        }
+        else {
+            return bytes + " bytes";
+        }
     }
 }
