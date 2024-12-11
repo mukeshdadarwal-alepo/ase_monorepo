@@ -10,6 +10,7 @@ import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery;
 import com.liferay.portal.kernel.dao.orm.Projection;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.ServiceWrapper;
@@ -124,7 +125,7 @@ public class QrCodeServiceWrapper extends QrCodeLocalServiceWrapper
     {
         if (qrCode.getCompanyId() != CompanyThreadLocal.getCompanyId())
         {
-            throw new PortalException(COMPANY_MISMATCH_MESSAGE);
+            throw new SystemException(COMPANY_MISMATCH_MESSAGE);
         }
         return super.deleteQrCode(qrCode);
     }
@@ -163,7 +164,7 @@ public class QrCodeServiceWrapper extends QrCodeLocalServiceWrapper
         }
         else if (qrCode.getCompanyId() != CompanyThreadLocal.getCompanyId())
         {
-            throw new PortalException(COMPANY_MISMATCH_MESSAGE);
+            throw new SystemException(COMPANY_MISMATCH_MESSAGE);
         }
         return super.updateQrCode(qrCode);
     }

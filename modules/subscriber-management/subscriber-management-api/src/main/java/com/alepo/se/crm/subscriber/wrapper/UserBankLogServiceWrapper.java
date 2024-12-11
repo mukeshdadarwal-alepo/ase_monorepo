@@ -8,6 +8,7 @@ import com.alepo.se.crm.subscriber.service.UserBankLogLocalService;
 import com.alepo.se.crm.subscriber.service.UserBankLogLocalServiceWrapper;
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery;
+import com.liferay.portal.kernel.dao.orm.Criterion;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery;
 import com.liferay.portal.kernel.dao.orm.Projection;
@@ -161,37 +162,7 @@ public class UserBankLogServiceWrapper extends UserBankLogLocalServiceWrapper
     }
 
 
-    @Override
-    public UserBankLog updateUserBankLog(UserBankLog userBankLog)
-    {
-        if (userBankLog.getCompanyId() == 0)
-        {
-            userBankLog.setCompanyId(CompanyThreadLocal.getCompanyId());
-        }
-        else if (userBankLog.getCompanyId() != CompanyThreadLocal.getCompanyId())
-        {
-            throw new SystemException(COMPANY_MISMATCH_MESSAGE);
-        }
-        return super.updateUserBankLog(userBankLog);
-    }
-
-
-    // List and Count methods
-    @Override
-    public List<UserBankLog> getUserBankLogs(int start, int end)
-    {
-        return super.dynamicQuery(DynamicQueryUtil.addCompanyIdRestriction(super.dynamicQuery()), start, end);
-    }
-
-
-    @Override
-    public int getUserBankLogsCount()
-    {
-        return (int) super.dynamicQueryCount(DynamicQueryUtil.addCompanyIdRestriction(super.dynamicQuery()));
-    }
-
-
-    // Custom business methods with company ID handling
+    // Custom Banking Methods
     @Override
     public void addUserBankLog(String userIndex, double balance, Long bankTypeIndex, String transactionType)
             throws SystemException, NoSuchOperationsEventException
@@ -223,11 +194,32 @@ public class UserBankLogServiceWrapper extends UserBankLogLocalServiceWrapper
 
 
     @Override
-    public List<UserBankLog> getAuditBankListOfSubscriber(Subscriber subscriber)
+    public UserBankLog updateUserBankLog(UserBankLog userBankLog)
     {
-        DynamicQuery query = super.dynamicQuery();
-        query.add(DynamicQueryUtil.addCompanyIdRestriction(query));
-        return super.getAuditBankListOfSubscriber(subscriber);
+        if (userBankLog.getCompanyId() == 0)
+        {
+            userBankLog.setCompanyId(CompanyThreadLocal.getCompanyId());
+        }
+        else if (userBankLog.getCompanyId() != CompanyThreadLocal.getCompanyId())
+        {
+            throw new SystemException(COMPANY_MISMATCH_MESSAGE);
+        }
+        return super.updateUserBankLog(userBankLog);
+    }
+
+
+    // List and Count methods
+    @Override
+    public List<UserBankLog> getUserBankLogs(int start, int end)
+    {
+        return super.dynamicQuery(DynamicQueryUtil.addCompanyIdRestriction(super.dynamicQuery()), start, end);
+    }
+
+
+    @Override
+    public int getUserBankLogsCount()
+    {
+        return (int) super.dynamicQueryCount(DynamicQueryUtil.addCompanyIdRestriction(super.dynamicQuery()));
     }
 
 
