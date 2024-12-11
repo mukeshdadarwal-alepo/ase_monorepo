@@ -39,7 +39,7 @@
 							parent.showSuccessAlert('#oTableCustomerDetails-list',data.statusText);
 							parent.callSearch();
 						}else{
-							parent.showSuccessAlert('#alepo-tabs',data.statusText);
+							parent.$('.subscriber-wrapper').html('<span class="response portlet-msg-success"> '+ data.statusText +' </span>');
 						}	
 						$('.cancel-button').click();				
 					}
@@ -48,13 +48,13 @@
 						$('.actions').html(actionHTML);
 						showErrorAlert('#deleteusers-fm',data.statusText);
 					}
-					showProgressAlert('#deleteusers-fm');
+					resetProgressAlert('#deleteusers-fm');
 				},
 				error: function(data)
 				{
 					$('.actions').html(actionHTML);
 					showErrorAlert('#deleteusers-fm',"Unkown Error");
-					showProgressAlert('#deleteusers-fm');
+					resetProgressAlert('#deleteusers-fm');
 				}
 				
 			});

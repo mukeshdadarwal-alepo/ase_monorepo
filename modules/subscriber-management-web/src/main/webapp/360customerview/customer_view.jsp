@@ -79,6 +79,7 @@
 				<portlet:param name="userIndex" value="${cusPojo.subscriber.subscriberIndex}" />
 				<portlet:param name="userId" value="${cusPojo.subscriber.subscriberId}" />
 			</liferay-portlet:renderURL>
+ <div class="subscriber-wrapper">
  <div class="360-holder">
         	<%@ include file="360head.jsp"%>
  </div>
@@ -131,7 +132,7 @@
 			</alepo-core:div>
 		</alepo-core:div>
 </alepo-core:div>
-
+</div>
 <script type="text/javascript">
     function initScrollableTabs(tabsSelector) {
         const $tabsNav = $(`${tabsSelector} .ui-tabs-nav`);
