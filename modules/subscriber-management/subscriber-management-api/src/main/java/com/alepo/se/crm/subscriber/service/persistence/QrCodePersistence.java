@@ -84,7 +84,75 @@ public interface QrCodePersistence extends BasePersistence<QrCode> {
 	 * @param subscriberIndex the subscriber index
 	 * @return the number of matching qr codes
 	 */
-	public int countBySubscriberIndex(Long subscriberIndex);
+    public int countBySubscriberIndex(Long subscriberIndex);
+
+
+    /**
+     * Returns the qr code where subscriberIndex = &#63; and entity = &#63; and
+     * entityIndex = &#63; or throws a <code>NoSuchQrCodeException</code> if it could not
+     * be found.
+     *
+     * @param subscriberIndex the subscriber index
+     * @param entity the entity
+     * @param entityIndex the entity index
+     * @return the matching qr code
+     * @throws NoSuchQrCodeException if a matching qr code could not be found
+     */
+    public QrCode findBysubscriberAndEntity(Long subscriberIndex, String entity, Long entityIndex) throws NoSuchQrCodeException;
+
+
+    /**
+     * Returns the qr code where subscriberIndex = &#63; and entity = &#63; and
+     * entityIndex = &#63; or returns <code>null</code> if it could not be found. Uses the
+     * finder cache.
+     *
+     * @param subscriberIndex the subscriber index
+     * @param entity the entity
+     * @param entityIndex the entity index
+     * @return the matching qr code, or <code>null</code> if a matching qr code could not
+     *         be found
+     */
+    public QrCode fetchBysubscriberAndEntity(Long subscriberIndex, String entity, Long entityIndex);
+
+
+    /**
+     * Returns the qr code where subscriberIndex = &#63; and entity = &#63; and
+     * entityIndex = &#63; or returns <code>null</code> if it could not be found,
+     * optionally using the finder cache.
+     *
+     * @param subscriberIndex the subscriber index
+     * @param entity the entity
+     * @param entityIndex the entity index
+     * @param useFinderCache whether to use the finder cache
+     * @return the matching qr code, or <code>null</code> if a matching qr code could not
+     *         be found
+     */
+    public QrCode fetchBysubscriberAndEntity(Long subscriberIndex, String entity, Long entityIndex, boolean useFinderCache);
+
+
+    /**
+     * Removes the qr code where subscriberIndex = &#63; and entity = &#63; and
+     * entityIndex = &#63; from the database.
+     *
+     * @param subscriberIndex the subscriber index
+     * @param entity the entity
+     * @param entityIndex the entity index
+     * @return the qr code that was removed
+     */
+    public QrCode removeBysubscriberAndEntity(Long subscriberIndex, String entity, Long entityIndex) throws NoSuchQrCodeException;
+
+
+    /**
+     * Returns the number of qr codes where subscriberIndex = &#63; and entity = &#63; and
+     * entityIndex = &#63;.
+     *
+     * @param subscriberIndex the subscriber index
+     * @param entity the entity
+     * @param entityIndex the entity index
+     * @return the number of matching qr codes
+     */
+    public int countBysubscriberAndEntity(Long subscriberIndex, String entity, Long entityIndex);
+
 
 	/**
 	 * Caches the qr code in the entity cache if it is enabled.

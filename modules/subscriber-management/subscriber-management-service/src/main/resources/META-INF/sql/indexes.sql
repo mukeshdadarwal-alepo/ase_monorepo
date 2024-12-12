@@ -26,6 +26,8 @@ create index IX_851D3EBB on passwordhistory (subscriberIndex);
 
 create index IX_C1DF7955 on pinhistory (subscriberindex);
 
+create index IX_733102E2 on qrcode (SubscriberIndex, Entity[$COLUMN_LENGTH:75$], EntityIndex);
+
 create index IX_4540DA86 on qrcode (SubscriberIndex);
 
 create index IX_DE596DCE on qrcodehistory (SubscriberIndex);
