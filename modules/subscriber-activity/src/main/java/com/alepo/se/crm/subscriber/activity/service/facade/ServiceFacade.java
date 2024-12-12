@@ -28,7 +28,7 @@ import com.alepo.se.crm.pc.service.ServicesLocalServiceUtil;
 import com.alepo.se.crm.subscriber.action.utils.ServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.crm.subscriber.activity.processor.bonusPoint.RewardPointUtils;
-import com.alepo.se.crm.subscriber.activity.processor.esim.EsimAcitivityUtil;
+import com.alepo.se.crm.subscriber.activity.processor.esim.EsimActivityUtil;
 import com.alepo.se.crm.subscriber.activity.processor.switchproduct.eop.ManageServiceEOPRequestProcessor;
 import com.alepo.se.crm.subscriber.constants.SubscriberManagementErrorKeys;
 import com.alepo.se.crm.subscriber.enums.ServiceState;
@@ -252,9 +252,9 @@ public final class ServiceFacade
             // serviceRequest.getServiceOptionName(),
             // subscriber.getSubscriberIndex());
             Map<String, String> serviceParameters = serviceRequest.getInputDataParameters();
-            if (isESIMServiceToPurchase(serviceParameters))
+            if (isESimService(serviceParameters))
             {
-                EsimAcitivityUtil.processEsimInventoryAllocation(ctx, serviceParameters);
+                EsimActivityUtil.processEsimInventoryAllocation(ctx, serviceParameters, serviceRequest);
             }
             ServicesTransactions serviceTransaction = ServicesTransactionsLocalServiceUtil.addServicesTransactions(subscriber, subscriberDetail,
                     serviceOption, serviceRequest.getInputDataParameters(), servicesTransactionIndex);
@@ -943,7 +943,7 @@ public final class ServiceFacade
             ServiceBankFacade.getInstance().cancelBank(servicesTransactions);
             if (isEsimService)
             {
-                handleEsimPostCancellation(ctx, users.getSubscriberId(), servicesTransactions);
+                handleEsimPostCancellation(ctx, servicesTransactions);
             }
         }
         logger.info("Subscriber's service and banks cancelled before finalize.");
@@ -977,13 +977,26 @@ public final class ServiceFacade
         for (ServiceRequest serviceRequest : serviceRequests)
         {
             long serviceTransactionIndex = Long.parseLong(serviceRequest.getServiceTransactionIndex());
-            updatedChangedAttributes.putAll(serviceRequest.getInputDataParameters());
+            ServicesTransactions servicesTransaction = ServicesTransactionsLocalServiceUtil.getServicesTransactions(serviceTransactionIndex);
+            Map<String, String> serviceParameters = serviceRequest.getInputDataParameters();
+            updatedChangedAttributes.putAll(serviceParameters);
             if (ctx.getOperationCode().equalsIgnoreCase("updateSubscriberService"))
             {
                 paramDifference(originalAttributes, updatedChangedAttributes, serviceTransactionIndex);
             }
+            if (isESimService(serviceParameters))
+            {
+                boolean isESimSwitchRequest = EsimActivityUtil.isESimSwitchRequest(servicesTransaction, serviceParameters);
+                if (isESimSwitchRequest)
+                {
+                    validateEsimServiceCancellation(ctx, servicesTransaction);
+                    EsimActivityUtil.processEsimInventoryAllocation(ctx, serviceParameters, serviceRequest);
+                }
+            }
+            //Update Service
             ServicesTransactionsLocalServiceUtil.updateServiceTransaction(serviceTransactionIndex, serviceRequest.getInputDataParameters(),
                     subscriber, subscriberDetail);
+            //
         }
         if (ctx.getOperationCode().equalsIgnoreCase("updateSubscriberService"))
         {
@@ -1299,7 +1312,12 @@ public final class ServiceFacade
                     }
                     for (ServicesTransactions servicesTransactions : servicesTransactionList)
                     {
-                        invokeCancelService(servicesTransactions, servicesTransactions.fetchServiceOption(), true);
+                        boolean forceCancel = false;
+                        if (servicesTransactions.isEsimService())
+                        {
+                            forceCancel = Boolean.parseBoolean((String) ctx.getValue("forceCancellationOfEsimService"));
+                        }
+                        invokeCancelService(servicesTransactions, servicesTransactions.fetchServiceOption(), true, forceCancel);
                         canceledServicesTransactionIndex.add(String.valueOf(servicesTransactions.getServiceTransactionIndex()));
                     }
                 }
@@ -1318,17 +1336,18 @@ public final class ServiceFacade
     }
 
 
-    private void handleEsimPostCancellation(DelegateContext ctx, String subscriberId, ServicesTransactions serviceTransaction)
+    public void handleEsimPostCancellation(DelegateContext ctx, ServicesTransactions serviceTransaction)
     {
-        boolean forceCancellationOfEsimService = Boolean.parseBoolean((String) ctx.getValue("forceCancellationOfEsimService"));
+        boolean isBlockICCID = Boolean.parseBoolean((String) ctx.getValue("isBlockICCID"));
         boolean isPurchaseOperation = Boolean.parseBoolean((String) ctx.getValue("isPurchaseRequest"));
-        if (forceCancellationOfEsimService)
+        if (isBlockICCID)
         {
             blockICCID((String) ctx.getValue("ICCID"));
         }
         else if (isPurchaseOperation)
         {
-            EsimAcitivityUtil.processESimCancelOrder(subscriberId, (String) ctx.getValue("ICCID"));
+            InventoryRepository inventory = InventoryRepositoryLocalServiceUtil.getInventoryRepository((String) ctx.getValue("ICCID"));
+            EsimActivityUtil.processESimCancelOrder((String) ctx.getValue("EID"), (String) ctx.getValue("ICCID"), ctx, inventory, true);
         }
     }
 
@@ -1336,19 +1355,22 @@ public final class ServiceFacade
     public void validateEsimServiceCancellation(DelegateContext ctx, ServicesTransactions servicesTransactions)
     {
         String iccidValue = servicesTransactions.getServiceParameterValue(StringPoolExt.ICCID);
+        String eidValue = servicesTransactions.getServiceParameterValue(StringPoolExt.EID);
         ctx.setValue("ICCID", iccidValue);
+        ctx.setValue("EID", eidValue);
+        InventoryRepository inventoryRepository = InventoryRepositoryLocalServiceUtil.getInventoryRepository(iccidValue);
+        int esimStatus = inventoryRepository.getEsimStatus();
         boolean isAllowCancel = true;
         boolean forceCancel = Boolean.parseBoolean((String) ctx.getValue("forceCancellationOfEsimService"));
-        if (!forceCancel)
+        if (esimStatus == InventoryState.INSTALLED.getIntValue() || esimStatus == InventoryState.DOWNLOADED.getIntValue())
         {
-            InventoryRepository inventoryRepository = InventoryRepositoryLocalServiceUtil.getInventoryRepository(iccidValue);
-            int esimStatus = inventoryRepository.getEsimStatus();
-            if (esimStatus == InventoryState.INSTALLED.getIntValue() || esimStatus == InventoryState.DOWNLOADED.getIntValue())
+            isAllowCancel = false;
+            if (forceCancel)
             {
-                isAllowCancel = false;
+                ctx.setValue("isBlockICCID", "true");
             }
         }
-        if (!isAllowCancel)
+        if (!isAllowCancel && !forceCancel)
         {
             throw new AlepoRollBackException(SubscriberManagementErrorKeys.KEY_ESIM_SERVICE_CANCEL_NOT_ALLOWED);
         }
@@ -1367,7 +1389,7 @@ public final class ServiceFacade
     protected void invokeCancelService(ServicesTransactions servicesTransactions, ServiceOptions optionToPurchase)
             throws NumberFormatException, PortalException, SystemException, AlepoRollBackException, AlepoCustomException
     {
-        invokeCancelService(servicesTransactions, optionToPurchase, false);
+        invokeCancelService(servicesTransactions, optionToPurchase, false, false);
     }
 
 
@@ -1381,8 +1403,8 @@ public final class ServiceFacade
      * @param skipSettingTokens Flag indicating whether to skip setting tokens during the
      *            cancellation process. @AIGeneratedComment.
      */
-    protected void invokeCancelService(ServicesTransactions servicesTransactions, ServiceOptions optionToCancel, boolean skipSettingTokens)
-            throws NumberFormatException, PortalException, SystemException, AlepoRollBackException, AlepoCustomException
+    protected void invokeCancelService(ServicesTransactions servicesTransactions, ServiceOptions optionToCancel, boolean skipSettingTokens,
+            boolean forceCancel) throws NumberFormatException, PortalException, SystemException, AlepoRollBackException, AlepoCustomException
     {
         ServiceOptions serviceOption = ServiceOptionsLocalServiceUtil
                 .getServiceOptions(Long.parseLong(servicesTransactions.getServiceOptionIndex() + ""));
@@ -1406,6 +1428,7 @@ public final class ServiceFacade
         cancelServiceContext.setValue("isPurchaseRequest", "true");
         cancelServiceContext.setValue("purchaseOptionIndex", optionToCancel.getServiceOptionIndex());
         cancelServiceContext.setValue("purchaseOptionName", optionToCancel.getServiceOptionName());
+        cancelServiceContext.setValue("forceCancellationOfEsimService", String.valueOf(forceCancel));
         cancelServiceContext.setValue(Subscriber.class.getName(), subscriber);
         cancelServiceContext.setValue(SubscriberDetail.class.getName(), subscriberDetail);;
         if (skipSettingTokens)
@@ -2057,7 +2080,7 @@ public final class ServiceFacade
         //
         if (isEsimService)
         {
-            handleEsimPostCancellation(ctx, subscriber.getSubscriberId(), serviceTransaction);
+            handleEsimPostCancellation(ctx, serviceTransaction);
         }
         if (ctx.getOperationCode().equalsIgnoreCase(CANCEL_SERVICE))
         {
@@ -2260,7 +2283,7 @@ public final class ServiceFacade
     }
 
 
-    private boolean isESIMServiceToPurchase(Map<String, String> inputDataParameters)
+    private boolean isESimService(Map<String, String> inputDataParameters)
     {
         if (inputDataParameters != null && inputDataParameters.containsKey(StringPoolExt.ESIM))
         {
@@ -2272,12 +2295,15 @@ public final class ServiceFacade
 
     private void blockICCID(String iccid)
     {
-        logger.info("Blocking ICCID inventory " + iccid);
-        InventoryRepository inventory = InventoryRepositoryLocalServiceUtil.getInventoryRepository(iccid);
-        Map<String, String> inventoryStates = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "InventoryStatus");
-        String blockedStateIntValue = inventoryStates.entrySet().stream().filter(entry -> StringPoolExt.BLOCKED.equals(entry.getValue()))
-                .map(Map.Entry::getKey).findFirst().orElse(null);
-        inventory.setStatus(Integer.valueOf(blockedStateIntValue));
-        InventoryRepositoryLocalServiceUtil.updateInventoryRepository(inventory);
+        try
+        {
+            logger.info("Blocking ICCID inventory " + iccid);
+            InventoryRepository inventory = InventoryRepositoryLocalServiceUtil.getInventoryRepository(iccid);
+            InventoryRepositoryLocalServiceUtil.blockInventory(inventory);
+        }
+        catch (SystemException | PortalException e)
+        {
+            logger.error(e);
+        }
     }
 }
