@@ -311,38 +311,41 @@ public class KeycloakImpl implements KeycloakService
     @Override
     public void changePassword(User userObj, String newPassword, boolean passwordReset) throws PortalException
     {
-        String keycloakUserId = getKeycloakUserId(userObj);
-        if (isSSOEnabled && !keycloakUserId.isEmpty())
+        if (isSSOEnabled)
         {
-            try (CloseableHttpClient client = HttpClients.createDefault())
+            String keycloakUserId = getKeycloakUserId(userObj);
+            if (!keycloakUserId.isEmpty())
             {
-                URI uri = new URI(getServerURL() + "/admin/realms/" + getClientRealm() + "/users/" + keycloakUserId + "/reset-password");
-                JSONObject jsonObj = JSONFactoryUtil.createJSONObject();
-                jsonObj.put("type", "password");
-                jsonObj.put("value", newPassword);
-                jsonObj.put("temporary", passwordReset);
-                StringEntity stringEntity = new StringEntity(jsonObj.toString());
-                HttpPut httpPut = new HttpPut(uri);
-                httpPut.setHeader("Content-Type", "application/json");
-                httpPut.setHeader("Authorization", "Bearer " + keycloak.tokenManager().getAccessTokenString());
-                httpPut.setEntity(stringEntity);
-                HttpResponse response = client.execute(httpPut);
-                if (response.getStatusLine().getStatusCode() == 204)
+                try (CloseableHttpClient client = HttpClients.createDefault())
                 {
-                    _log.info("User Password changed successfully in Keycloak");
+                    URI uri = new URI(getServerURL() + "/admin/realms/" + getClientRealm() + "/users/" + keycloakUserId + "/reset-password");
+                    JSONObject jsonObj = JSONFactoryUtil.createJSONObject();
+                    jsonObj.put("type", "password");
+                    jsonObj.put("value", newPassword);
+                    jsonObj.put("temporary", passwordReset);
+                    StringEntity stringEntity = new StringEntity(jsonObj.toString());
+                    HttpPut httpPut = new HttpPut(uri);
+                    httpPut.setHeader("Content-Type", "application/json");
+                    httpPut.setHeader("Authorization", "Bearer " + keycloak.tokenManager().getAccessTokenString());
+                    httpPut.setEntity(stringEntity);
+                    HttpResponse response = client.execute(httpPut);
+                    if (response.getStatusLine().getStatusCode() == 204)
+                    {
+                        _log.info("User Password changed successfully in Keycloak");
+                    }
+                    else
+                    {
+                        String responseString = EntityUtils.toString(response.getEntity());
+                        JSONObject jsonObject = JSONFactoryUtil.createJSONObject(responseString);
+                        String errorDescription = jsonObject.getString("error_description");
+                        _log.error("Failed to change user password in Keycloak: " + errorDescription);
+                        throw new PortalException(errorDescription);
+                    }
                 }
-                else
+                catch (URISyntaxException | IOException | JSONException ex)
                 {
-                    String responseString = EntityUtils.toString(response.getEntity());
-                    JSONObject jsonObject = JSONFactoryUtil.createJSONObject(responseString);
-                    String errorDescription = jsonObject.getString("error_description");
-                    _log.error("Failed to change user password in Keycloak: " + errorDescription);
-                    throw new PortalException(errorDescription);
+                    throw new PortalException("Failed to change user password in Keycloak: " + ex.getMessage());
                 }
-            }
-            catch (URISyntaxException | IOException | JSONException ex)
-            {
-                throw new PortalException("Failed to change user password in Keycloak: " + ex.getMessage());
             }
         }
     }
