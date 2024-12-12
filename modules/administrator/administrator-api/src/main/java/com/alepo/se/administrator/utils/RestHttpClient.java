@@ -79,8 +79,8 @@ public class RestHttpClient
             }
             // Create JSON response
             JSONObject jsonResponse = JSONFactoryUtil.createJSONObject();
-            jsonResponse.put("responseMessage", response.toString());
-            jsonResponse.put("responseCode", responseCode);
+            jsonResponse.put("responseBody", response.toString());
+            jsonResponse.put("statusCode", responseCode);
             return jsonResponse;
         }
         finally
