@@ -16,6 +16,7 @@ import com.alepo.se.crm.pc.model.ServiceParameters;
 import com.alepo.se.crm.pc.service.ServiceParametersLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.crm.subscriber.activity.processor.history.SubscriberOperationsHistoryUtil;
+import com.alepo.se.crm.subscriber.model.ServicesTransactions;
 import com.alepo.se.crm.subscriber.pojo.ServiceRequest;
 import com.alepo.se.utils.PipelineOperationsConstants;
 import com.alepo.se.utils.constants.StringPoolExt;
@@ -25,8 +26,6 @@ import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.SystemException;
-import com.liferay.portal.kernel.json.JSONException;
-import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
@@ -78,22 +77,24 @@ public class EsimActivityUtil
         }
         else
         {
-            inventory = validateAndRetrieveInventory(eidValue, iccidValue);
+            inventory = validateAndRetrieveInventory(eidValue, iccidValue, ctx);
         }
         ctx.setValue("EID", eidValue);
         ctx.setValue("ICCID", inventory.getInventoryItem());
         DelegateResponse downloadOrderResponse = DelegateHandler.getInstance().process(ctx, PipelineOperationsConstants.ESIMDOWNLOADORDER);
-        if (downloadOrderResponse.getStatusCode() == 0 || downloadOrderResponse.getStatusCode() == 200)
+        if (downloadOrderResponse.getStatusCode() == 0)
         {
             inventory.setEsimStatus(InventoryState.LINKED.getIntValue());
             InventoryRepositoryLocalServiceUtil.updateInventoryRepository(inventory);
-            // TODO: Check whether explicit operations history logging is required
+            // TODO: Explicit operations history logging is required, check whether
+            // history can be logged implicity
             logOperationsHistory(ctx);
         }
         else
         {
-            logger.error("Failed to perform operation eSimDownloadOrder : " + downloadOrderResponse.getStatusMessage());
-            throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_ERROR_DURING_INVENTORY_ALLOCATION);
+            String errorMessage = (String) downloadOrderResponse.getKeyparamMap().get("errorMessage");
+            logger.error(errorMessage);
+            throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_ERROR_SMDP_DOWNLOAD_ORDER, errorMessage);
         }
     }
 
@@ -105,27 +106,18 @@ public class EsimActivityUtil
         // Pass operator specific profileType
         ctx.setValue("profileType", StringPool.BLANK);
         DelegateResponse downloadOrderResponse = DelegateHandler.getInstance().process(ctx, PipelineOperationsConstants.ESIMDOWNLOADORDER);
-        if (downloadOrderResponse.getStatusCode() == 0 || downloadOrderResponse.getStatusCode() == 200)
+        if (downloadOrderResponse.getStatusCode() == 0)
         {
-            try
-            {
-                String jsonString = (String) downloadOrderResponse.getKeyparamMap().get("responseBody");
-                JSONObject jsonResponse = JSONFactoryUtil.createJSONObject(jsonString);
-                String iccidValue = jsonResponse.getString("iccid");
-                logger.info("ICCID received in SMDP response: " + iccidValue);
-                InventoryRepository inventory = validateAndRetrieveInventory(eidValue, iccidValue);
-                inventory.setEsimStatus(InventoryState.LINKED.getIntValue());
-                InventoryRepositoryLocalServiceUtil.updateInventoryRepository(inventory);
-                String imsiValue = getIMSIFromBundledInventory(inventory, serviceRequest);
-                eSimServiceParameters.put(StringPoolExt.ICCID, iccidValue);
-                eSimServiceParameters.put(StringPoolExt.IMSI, imsiValue);
-                logOperationsHistory(ctx);
-            }
-            catch (JSONException e)
-            {
-                logger.error("Error while parsing response string to JSON " + e.getMessage(), e);
-                throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_ERROR_DURING_INVENTORY_ALLOCATION);
-            }
+            JSONObject jsonResponse = (JSONObject) downloadOrderResponse.getKeyparamMap().get("responseBody");
+            String iccidValue = jsonResponse.getString("iccid");
+            logger.info("ICCID received in SMDP response: " + iccidValue);
+            InventoryRepository inventory = validateAndRetrieveInventory(eidValue, iccidValue, ctx);
+            inventory.setEsimStatus(InventoryState.LINKED.getIntValue());
+            InventoryRepositoryLocalServiceUtil.updateInventoryRepository(inventory);
+            String imsiValue = getIMSIFromBundledInventory(inventory, serviceRequest);
+            eSimServiceParameters.put(StringPoolExt.ICCID, iccidValue);
+            eSimServiceParameters.put(StringPoolExt.IMSI, imsiValue);
+            logOperationsHistory(ctx);
         }
         else
         {
@@ -184,7 +176,7 @@ public class EsimActivityUtil
             logger.error("Inventory type ICCID does not exist: " + e.getMessage(), e);
             throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_INVENTORY_TYPE_DOES_NOT_EXIST, StringPoolExt.ICCID);
         }
-        catch (SystemException | ClassNotFoundException e)
+        catch (SystemException e)
         {
             logger.error("Failed to get Inventory type ICCID: " + e.getMessage(), e);
             throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_FAILED_TO_GET_RANDOM_ICCID);
@@ -226,7 +218,7 @@ public class EsimActivityUtil
     }
 
 
-    private static InventoryRepository validateAndRetrieveInventory(String eidValue, String iccidValue)
+    private static InventoryRepository validateAndRetrieveInventory(String eidValue, String iccidValue, DelegateContext ctx)
     {
         try
         {
@@ -242,7 +234,7 @@ public class EsimActivityUtil
         {
             if (!isLocalInventoryFlow())
             {
-                processESimCancelOrder(eidValue, iccidValue);
+                processESimCancelOrder(eidValue, iccidValue, ctx, null, false);
             }
             throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_INVENTORY_IS_UNAVAILABLE, iccidValue);
         }
@@ -266,24 +258,36 @@ public class EsimActivityUtil
     }
 
 
-    public static DelegateResponse processESimCancelOrder(String eid, String iccid)
+    public static DelegateResponse processESimCancelOrder(String eid, String iccid, DelegateContext ctx, InventoryRepository inventory,
+            boolean isUpdateInventory)
     {
         DelegateResponse cancelOrderResponse = new DelegateResponse();
         logger.info("Processing eSimCancelOrder operation with ICCID: " + iccid);
-        DelegateContext cancelOrderContext = new DelegateContext();
-        cancelOrderContext.setValue("eid", eid);
-        cancelOrderContext.setValue("iccid", iccid);
-        cancelOrderContext.setValue("finalProfileStatusIndicator", "AVAILABLE");
-        cancelOrderResponse = DelegateHandler.getInstance().process(cancelOrderContext, PipelineOperationsConstants.ESIMCANCELORDER);
+        ctx.setValue("eid", eid);
+        ctx.setValue("iccid", iccid);
+        cancelOrderResponse = DelegateHandler.getInstance().process(ctx, PipelineOperationsConstants.ESIMCANCELORDER);
+        if (isUpdateInventory && cancelOrderResponse.getStatusCode() == 0)
+        {
+            inventory.setEsimStatus(InventoryState.AVAILABLE.getIntValue());
+            InventoryRepositoryLocalServiceUtil.updateInventoryRepository(inventory);
+            logger.info("eSim Profile status for ICCID " + iccid + " is updated to Available");
+        }
         return cancelOrderResponse;
     }
 
 
-    public static void updateESimProfileStatusToAvailable(String iccid)
+    public static boolean isESimSwitchRequest(ServicesTransactions servicesTransaction, Map<String, String> serviceParameters)
     {
-        InventoryRepository inventory = InventoryRepositoryLocalServiceUtil.getInventoryRepository(iccid);
-        inventory.setEsimStatus(InventoryState.AVAILABLE.getIntValue());
-        InventoryRepositoryLocalServiceUtil.updateInventoryRepository(inventory);
-        logger.info("ICCID eSim Profile status is updated to Available");
+        boolean isESimSwitchRequest = false;
+        if (serviceParameters != null && StringUtils.isNotBlank(serviceParameters.get(StringPoolExt.EID)))
+        {
+            String newEID = serviceParameters.get(StringPoolExt.EID);
+            String oldEID = servicesTransaction.getServiceParameterValue(StringPoolExt.EID);
+            if (!StringUtils.equals(newEID.trim(), oldEID.trim()))
+            {
+                isESimSwitchRequest = true;
+            }
+        }
+        return isESimSwitchRequest;
     }
 }

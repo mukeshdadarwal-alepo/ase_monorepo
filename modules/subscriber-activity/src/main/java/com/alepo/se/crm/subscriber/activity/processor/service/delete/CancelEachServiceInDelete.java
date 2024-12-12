@@ -4,6 +4,7 @@ import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.pc.model.ServiceOptions;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
+import com.alepo.se.crm.subscriber.activity.service.facade.ServiceFacade;
 import com.alepo.se.crm.subscriber.model.ServicesTransactions;
 import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.pojo.ServiceRequest;
@@ -11,10 +12,11 @@ import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
-import org.osgi.service.component.annotations.Component;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
+
+import org.osgi.service.component.annotations.Component;
 
 
 /**
@@ -78,8 +80,20 @@ public class CancelEachServiceInDelete extends RequestProcessorAbstract
             ctx.setValue(ServiceOptions.class.getName(), serviceOptions);
             ctx.setValue("serviceIndex", String.valueOf(servicesTransaction.getServiceIndex()));
             ctx.setValue("servicesTransactionIndex", String.valueOf(servicesTransaction.getServiceTransactionIndex()));
+            boolean isEsimService = servicesTransaction.isEsimService();
+            ServiceFacade service = ServiceFacade.getInstance(ctx.getOperationCode());
+            if (isEsimService)
+            {
+                service.validateEsimServiceCancellation(ctx, servicesTransaction);
+            }
+            //Cancel Service
             ServicesTransactionsLocalServiceUtil.cancelServiceTransaction(servicesTransaction, (Subscriber) ctx.getValue(Subscriber.class.getName()),
                     serviceOptions, ctx.getDateStamp());
+            //
+            if (isEsimService)
+            {
+                service.handleEsimPostCancellation(ctx, servicesTransaction);
+            }
             response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_SUCCESS);
         }
         catch (AlepoRollBackException se)

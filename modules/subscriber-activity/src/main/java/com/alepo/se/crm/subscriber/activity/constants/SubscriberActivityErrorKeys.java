@@ -280,4 +280,6 @@ public interface SubscriberActivityErrorKeys extends BasicErrorCodes
     public static final String KEY_ICCID_INVENTORY_UNAVAILABLE="ICCID_INVENTORY_UNAVAILABLE";
     public static final String KEY_SMDP_REQUEST_FAILED="SMDP_REQUEST_FAILED";
     public static final String KEY_INCORRECT_BUNDLED_INVENTORY_CONFIGURATION="INCORRECT_BUNDLED_INVENTORY_CONFIGURATION";
+    public static final String KEY_ERROR_SMDP_DOWNLOAD_ORDER="ERROR_SMDP_DOWNLOAD_ORDER";
+    public static final String KEY_FAILED_TO_CREATE_JSON="FAILED_TO_CREATE_JSON";
 }
