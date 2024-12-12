@@ -22,6 +22,7 @@ import com.liferay.portal.kernel.upload.UploadPortletRequest;
 import com.liferay.portal.kernel.util.FileUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.PortalUtil;
+import org.apache.commons.lang.StringUtils;
 
 import java.io.File;
 import java.io.IOException;
@@ -46,7 +47,9 @@ import javax.xml.bind.DatatypeConverter;
  */
 public class UserDocumentsAction extends GenericCRUDPortlet
 {
-
+    private static final long BYTES_PER_GB = 1_000_000_000;
+    private static final long BYTES_PER_MB = 1_000_000;
+    private static final long BYTES_PER_KB = 1000;
     /**
      * Processes a create action for a given entity. This method is responsible for
      * handling the creation logic and may throw a custom exception if the operation
@@ -76,18 +79,28 @@ public class UserDocumentsAction extends GenericCRUDPortlet
             File source = uploadRequest.getFile("dataFile");
             if (source != null)
             {
+                String allowedFileExtensions = GetterUtil.getString(userDocumentsConfig.get("allowedFileExtensions"),StringUtils.EMPTY);
                 long allowedFileContentLength = GetterUtil.getLong(userDocumentsConfig.get("allowedFileContentLength"), 0);
                 long contentLength = source.length();
+                String fileName = uploadRequest.getFileName("dataFile");
+                int lastDotIndex = StringUtils.lastIndexOf(fileName, ".");
+                if (lastDotIndex != -1) {
+                    String fileExtension = fileName.substring(lastDotIndex + 1).toLowerCase();
+                    if (!allowedFileExtensions.contains(fileExtension)) {
+                        DelegateResponse fileResponse = new DelegateResponse();
+                        fileResponse.setStatusKey("documentUpload", SubscriberManagementErrorKeys.KEY_FILE_EXTENSION_NOT_ALLOWED, fileExtension);
+                        return new ActionResponseClass(fileResponse.getStatusCode(), fileResponse.getStatusMessage(), ctx.getValue("newObject"));
+                    }
+                }
                 if (allowedFileContentLength != -1 && allowedFileContentLength < contentLength)
                 {
                     DelegateResponse fileResponse = new DelegateResponse();
                     fileResponse.setStatusKey("documentUpload", SubscriberManagementErrorKeys.KEY_FILE_SIZE_BIGGER_THAN_ALLOWED,
-                            String.valueOf(allowedFileContentLength), String.valueOf(contentLength));
+                            formatFileSize(allowedFileContentLength), formatFileSize(contentLength));
                     return new ActionResponseClass(fileResponse.getStatusCode(), fileResponse.getStatusMessage(), ctx.getValue("newObject"));
                 }
                 String subscriberId = SubscriberLocalServiceUtil.getSubscriber(subscriberIndex).getSubscriberId();
                 String filePath = userDocumentsConfig.get("fileUploadPath").toString() + File.separator + subscriberId;
-                String fileName = uploadRequest.getFileName("dataFile");
                 String contentType = uploadRequest.getContentType("dataFile");
                 filePath += File.separator + fileName;
                 FileUtil.copyFile(source.getAbsolutePath(), filePath);
@@ -260,5 +273,31 @@ public class UserDocumentsAction extends GenericCRUDPortlet
     public static byte[] toByteArray(String s)
     {
         return DatatypeConverter.parseHexBinary(s);
+    }
+    /**
+     * Formats the given file size in bytes into a human-readable string representation.
+     * The file size is displayed in the largest appropriate unit (GB, MB, KB, or bytes).
+     *
+     * @param bytes The file size in bytes to be formatted.
+     * @return A string representation of the file size in the appropriate unit.
+     *
+     *  @AIGeneratedComment.
+     */
+    private String formatFileSize(long bytes) {
+        if (bytes < 0) {
+            return "0 bytes"; // Return a meaningful value for negative input
+        }
+        if (bytes >= BYTES_PER_GB) {
+            return String.format("%.2f GB", (double) bytes / BYTES_PER_GB);
+        }
+        else if (bytes >= BYTES_PER_MB) {
+            return String.format("%.2f MB", (double) bytes / BYTES_PER_MB);
+        }
+        else if (bytes >= BYTES_PER_KB) {
+            return String.format("%.2f KB", (double) bytes / BYTES_PER_KB);
+        }
+        else {
+            return bytes + " bytes";
+        }
     }
 }
