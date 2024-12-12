@@ -297,6 +297,13 @@ public class QrCodeLocalServiceWrapper implements QrCodeLocalService, ServiceWra
     }
 
 
+    @Override
+    public com.alepo.se.crm.subscriber.model.QrCode getQrCodeBySubscriberAndEntity(long subscriberIndex, String entity, long entityIndex)
+    {
+        return _qrCodeLocalService.getQrCodeBySubscriberAndEntity(subscriberIndex, entity, entityIndex);
+    }
+
+
     /**
      * Returns a range of all the qr codes.
      *
