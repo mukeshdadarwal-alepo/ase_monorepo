@@ -332,7 +332,7 @@ function closeForm(url) {
 	location.href=url;
 }
 
-function makeAjaxSubmit(formId, doFormReset, extendSuccessAction, onSuccessCallBack, onErrorCallBack, customMsgFlag ,buttonsToDisable) {
+function makeAjaxSubmit(formId, doFormReset, extendSuccessAction, onSuccessCallBack, onErrorCallBack, customMsgFlag ,buttonsToDisable, extendErrorAction) {
 	var actionHTML;
 	clearAlert();
 	jQuery('#' + formId).addClass('crudform error');
@@ -382,7 +382,14 @@ function makeAjaxSubmit(formId, doFormReset, extendSuccessAction, onSuccessCallB
 		    			resetForm(formId);
 		    		}
 				} else {
-					showErrorAlert($('#' + formId), data.statusText);
+					if(extendErrorAction)
+					{
+						onErrorExecute(data);
+					}
+					else
+					{
+						showErrorAlert($('#' + formId), data.statusText);
+					}
 				}
 				resetProgressAlert($('#' + formId));
 			}catch(err){
