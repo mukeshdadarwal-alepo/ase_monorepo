@@ -265,6 +265,10 @@ public interface QrCodeLocalService extends BaseLocalService, PersistedModelLoca
     public QrCode getQrCode(long qrCodeIndex) throws PortalException;
 
 
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public QrCode getQrCodeBySubscriberAndEntity(long subscriberIndex, String entity, long entityIndex);
+
+
     /**
      * Returns a range of all the qr codes.
      *

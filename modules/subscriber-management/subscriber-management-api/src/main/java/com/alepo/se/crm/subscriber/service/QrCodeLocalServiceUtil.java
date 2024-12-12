@@ -288,6 +288,12 @@ public class QrCodeLocalServiceUtil
     }
 
 
+    public static QrCode getQrCodeBySubscriberAndEntity(long subscriberIndex, String entity, long entityIndex)
+    {
+        return getService().getQrCodeBySubscriberAndEntity(subscriberIndex, entity, entityIndex);
+    }
+
+
     /**
      * Returns a range of all the qr codes.
      *
