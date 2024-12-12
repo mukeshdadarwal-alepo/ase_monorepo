@@ -23,31 +23,31 @@
 	globalTimeFormat = "HH:mm:ss";
 	globalServerDateTime = null;
 	calendarDateFormat = "dd-M-yy";
-	toastTimeProperty = '${toastTimeProperty}';
-	alepoColor50 = '${alepoColor50}';
-	alepoColor100 = '${alepoColor100}';
-	alepoColor200 = '${alepoColor200}';
-	alepoColor300 = '${alepoColor300}';
-	alepoColor400 = '${alepoColor400}';
-	alepoColor500 = '${alepoColor500}';
-	alepoColor600 = '${alepoColor600}';
-	alepoColor700 = '${alepoColor700}';
-	alepoColor800 = '${alepoColor800}';
-	alepoColor900 = '${alepoColor900}';
-	alepoColor950 = '${alepoColor950}';
+	toastTimeProperty = '${toastTimeProperty!""}';
+	alepoColor50 = '${alepoColor50!"#fff0f1"}';
+	alepoColor100 = '${alepoColor100!"#ffe2e4"}';
+	alepoColor200 = '${alepoColor200!"#ffc9cf"}';
+	alepoColor300 = '${alepoColor300!"#ff9da9"}';
+	alepoColor400 = '${alepoColor400!"#ff667b"}';
+	alepoColor500 = '${alepoColor500!"#ff3152"}';
+	alepoColor600 = '${alepoColor600!"#f00e3c"}';
+	alepoColor700 = '${alepoColor700!"#e10538"}';
+	alepoColor800 = '${alepoColor800!"#aa0732"}';
+	alepoColor900 = '${alepoColor900!"#910a31"}';
+	alepoColor950 = '${alepoColor950!"#520016"}';
 	alepoColorWhite='#ffffff';
 	alepoColorBlack='#1b1e21';
-	var logoLightPath = '${logo_light_path}';
-    var logoDarkPath = '${logo_dark_path}';
+	var logoLightPath = '${logo_light_path!""}';
+    var logoDarkPath = '${logo_dark_path!""}';
     var defaultLightLogo = '${themeDisplay.getPathThemeImages()}/logo/logo-light.png';
     var defaultDarkLogo = '${themeDisplay.getPathThemeImages()}/logo/logo-dark.png';
-    var initialIsDark = ${is_dark_theme?string};
+    var initialIsDark = ${(is_dark_theme!false)?string};
 
 	<#if globalDateFormat??>
-		globalDateFormat = '${globalDateFormat}';
-		globalTimeFormat = '${globalTimeFormat}';
-		globalServerDateTime = '${globalServerDateTime}';
-		calendarDateFormat = '${calendarDateFormat}';
+		globalDateFormat = '${globalDateFormat!"dd-MMM-yyyy"}';
+		globalTimeFormat = '${globalTimeFormat!"HH:mm:ss"}';
+		globalServerDateTime = '${globalServerDateTime!""}';
+		calendarDateFormat = '${calendarDateFormat!"dd-M-yy"}';
 	</#if>
 		function loadLogo(isDark) {
 		var logoPath = isDark ? logoDarkPath : logoLightPath;
@@ -89,20 +89,20 @@
 </script>
 
 <div class="d-flex flex-column min-vh-100">
-	<#if show_control_menu>
+	<#if show_control_menu!false>
         <@liferay.control_menu />
     </#if>
 
 	<div class="d-flex flex-column flex-fill" id="wrapper">
-		<#if show_header>
+		<#if show_header!false>
 			<header id="banner">
 				<div class="navbar navbar-classic navbar-expand-md navbar-light pb-3 px-0" id="navbar-wrapper" >
 					<div class="container-fluid px-0">
-						<a class="${logo_css_class} align-items-center d-inline-flex d-md-none logo-xs" href="${site_default_url}" rel="nofollow">
-							<img alt="${logo_description}" class="mr-2" height="56" src="${site_logo}" />
+						<a class="${logo_css_class!""} align-items-center d-inline-flex d-md-none logo-xs" href="${site_default_url!""}" rel="nofollow">
+							<img alt="${logo_description!""}" class="mr-2" height="56" src="${site_logo!""}" />
 
-							<#if show_site_name>
-								<h2 class="font-weight-bold h2 mb-0 text-dark">${site_name}</h2>
+							<#if show_site_name!false>
+								<h2 class="font-weight-bold h2 mb-0 text-dark">${site_name!""}</h2>
 							</#if>
 						</a>
 
@@ -112,15 +112,15 @@
 			</header>
 		</#if>
 
-		<section class="${portal_content_css_class} flex-fill" id="content">
-			<h2 class="sr-only" role="heading" aria-level="1">${the_title}</h2>
+		<section class="${portal_content_css_class!""} flex-fill" id="content">
+			<h2 class="sr-only" role="heading" aria-level="1">${the_title!""}</h2>
 
-			<#if selectable>
+			<#if selectable!false>
 				<@liferay_util["include"] page=content_include />
 			<#else>
 				${portletDisplay.recycle()}
 
-				${portletDisplay.setTitle(the_title)}
+				${portletDisplay.setTitle(the_title!"")}
 
 				<@liferay_theme["wrap-portlet"] page="portlet.ftl">
 					<@liferay_util["include"] page=content_include />
@@ -128,18 +128,18 @@
 			</#if>
 		</section>
 
-		<#if show_footer>
+		<#if show_footer!false>
 			<footer id="footer" role="contentinfo">
 				<div class="container-fluid p-3">
 					<div class="row px-2">
 						<div class="col-4 text-center text-md-left">
 							<@liferay.language key="footer-copyright" />
 							<a class="footer-text-color" target="_blank" href="<@liferay.language key="footer.company.url" />" rel="external"><@liferay.language key="footer.company" /></a>&nbsp;<@liferay.language key="footer.year" />&nbsp;
-							| &nbsp;<a class="footer-text-color" href="/o/alepo-theme/html/agreement.html" target="popup" 
-  									onclick="window.open('/o/alepo-theme/html/agreement.html','popup','width=600,height=600'); return false;"><@liferay.language key="footer.company.agreement" /></a> 
+							| &nbsp;<a class="footer-text-color" href="/o/alepo-theme/html/agreement.html" target="popup"
+  									onclick="window.open('/o/alepo-theme/html/agreement.html','popup','width=600,height=600'); return false;"><@liferay.language key="footer.company.agreement" /></a>
 						</div>
 						<div class="col text-center text-md-left">
-						<marquee class="license_expiration_message"> ${license_expiration_message} </marquee>
+						<marquee class="license_expiration_message"> ${license_expiration_message!""} </marquee>
 						</div>
 					</div>
 				</div>
