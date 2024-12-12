@@ -34,7 +34,7 @@ if(provisioningParam.get("PROVISIONING_HOOK").equalsIgnoreCase("Services.onAddCo
 }
 else if(provisioningParam.get("PROVISIONING_HOOK").equalsIgnoreCase("Services.onUpdateCommand")) 
 {
-	Set<String> validOperations = new HashSet<String>(Arrays.asList("approveSubscriber", "updateSubscriberService"));
+	Set<String> validOperations = Set.of("approveSubscriber", "updateSubscriberService");
 	if (validOperations.contains(operationName) && "0".equals(serviceState)) 
 	{
     	if ("updateSubscriberService".equalsIgnoreCase(operationName)) {
