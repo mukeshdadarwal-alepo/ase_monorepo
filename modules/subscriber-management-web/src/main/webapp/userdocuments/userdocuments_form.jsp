@@ -83,13 +83,7 @@
 				$(".allfiles").show();
 			}	
 	});
-	$("#alepo-userdocuments-fm").submit(function(event) {
-		event.preventDefault();
-        var form = $(this);
-        if (form.valid()) {
-			resetDocument();
-        }
-    });
+
  }); 
  
  function onSuccessExecute(data){
@@ -102,6 +96,8 @@
 	        $('#documentType').val('');
 	        $('#user_document').val('');
 	        $('#uploadDocument').val('');
+	        const fileNameDisplay = document.getElementById('fileName');
+	        fileNameDisplay.textContent = 'No file chosen';
 	        $('#description').val('');
  }
  
