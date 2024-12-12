@@ -5,9 +5,6 @@
     boolean isFinalize = "true".equals(finalizeParam);
 %>
 <script type="text/javascript">
-    jQuery(document).ready(function () {
-        // Initialize any needed setup
-    });
 
     function proceedDetails(event) {
         event.preventDefault();
