@@ -11,6 +11,7 @@ import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
+import com.liferay.portal.kernel.util.PortalUtil;
 
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -38,39 +39,17 @@ public class CustomQueryFinderImpl extends CustomQueryFinderBaseImpl implements 
         }
         try
         {
-            long companyId = CompanyThreadLocal.getCompanyId();
+            long companyId = CompanyThreadLocal.getCompanyId() == 0 ? PortalUtil.getDefaultCompanyId() : CompanyThreadLocal.getCompanyId();
             // Normalize the query string by replacing newline and carriage return
             String normalizedSql = sql.replace("\n", " ").replace("\r", " ").trim();
-            // Pattern to match WHERE clause and everything after it
-            Pattern wherePattern = Pattern.compile("\\bWHERE\\b(.*?)(group by|order by|limit|$)", Pattern.CASE_INSENSITIVE);
-            // Pattern to match clauses that come after the table name
-            Pattern clausesPattern = Pattern.compile("\\b(group by|order by|limit)\\b.*$", Pattern.CASE_INSENSITIVE);
-            Matcher whereMatcher = wherePattern.matcher(normalizedSql);
-            if (whereMatcher.find())
-            {
-                // If WHERE exists, insert company restriction at the start of WHERE
-                // clause
-                return normalizedSql.replaceFirst("(?i)WHERE", "WHERE companyId = " + companyId + " AND ");
-            }
-            else
-            {
-                // If WHERE doesn't exist, find where to insert it
-                Matcher clausesMatcher = clausesPattern.matcher(normalizedSql);
-                if (clausesMatcher.find())
-                {
-                    // Insert WHERE before the found clause
-                    String beforeClauses = normalizedSql.substring(0, clausesMatcher.start()).trim();
-                    String afterClauses = normalizedSql.substring(clausesMatcher.start());
-                    return beforeClauses + " WHERE companyId = " + companyId + " " + afterClauses;
-                }
-                else
-                {
-                    // No special clauses, just append WHERE
-                    return normalizedSql + " WHERE companyId = " + companyId;
-                }
-            }
+            // Use case-insensitive regular expression to match ${companyId} in any case
+            Pattern pattern = Pattern.compile("\\$\\{companyid\\}", Pattern.CASE_INSENSITIVE);
+            Matcher matcher = pattern.matcher(normalizedSql);
+            // Replace all occurrences of the pattern with the actual companyId
+            normalizedSql = matcher.replaceAll(String.valueOf(companyId));
+            return normalizedSql;
         }
-        catch (Exception e)
+        catch (RuntimeException e)
         {
             logger.error("Error in addCompanyIdRestriction: " + e.getMessage(), e);
             return sql;
