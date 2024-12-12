@@ -1123,6 +1123,11 @@
         <finder return-type="QrCode" name="SubscriberIndex">
         	<finder-column name="subscriberIndex"/>
         </finder>
+        <finder return-type="QrCode" name="subscriberAndEntity">
+        	<finder-column name="subscriberIndex"/>
+        	<finder-column name="entity"/>
+        	<finder-column name="entityIndex"/>
+    	</finder>
     </entity>
     
     <entity name="QrCodeHistory" table="qrcodehistory" local-service="true" cache-enabled="false">
