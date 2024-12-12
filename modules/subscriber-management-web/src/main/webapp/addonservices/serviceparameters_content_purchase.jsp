@@ -50,13 +50,21 @@
 										    regexClass=" RegularExpression";
 										    expression="expression='"+regex+"'";										    
 										}
-										%>								
+										%>
 									<tr style="display:<%=displayType.equals("4")?"none":"" %>">
 										<td width="25%">
 										<label style="vertical-align:middle; text-align:center;"> <%=parameterName%>  </label>
 										 <input type="hidden"  name="<portlet:namespace/>serviceParameterName" value="<%=parameterName%>"> </td>
 										<td width="50%" style="white-space: normal;">
-										<%		
+										<%
+											if(displayType.equals("4")) {
+										%>
+											<input type="hidden"
+												   name="<portlet:namespace/>serviceTransactionColumn<%=parameterName%>"
+												   value="<%=stiValue%>"
+												   optionval='<%=serviceName+"-"+keyValueMap.get("parameterName") %>'>
+											<%
+											}
 										//logger.info("valueInputControl is======="+valueInputControl);
 										if(valueInputControl.equals("1") && keyValueMap.get("isIdentifierForAddon").equalsIgnoreCase("true")){										
 											%>
@@ -78,7 +86,7 @@
 										<select id="outputDataId<%=counter%>" name="<portlet:namespace/>serviceTransactionColumn<%=parameterName%>" style="width: 240px;" optionval='<%=serviceName+"-"+keyValueMap.get("parameterName") %>'>
 													<option value="">None</option>
 													
-													
+
 													<%
 													if( keyValueMap.get("dropdownValuesOfControl") !=null){ 
 														String[] paramValues = keyValueMap.get("dropdownValuesOfControl").split(",");
