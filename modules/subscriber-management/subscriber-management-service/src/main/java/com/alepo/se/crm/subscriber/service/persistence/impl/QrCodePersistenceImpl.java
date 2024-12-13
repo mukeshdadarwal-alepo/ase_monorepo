@@ -311,6 +311,306 @@ public class QrCodePersistenceImpl
 		_FINDER_COLUMN_SUBSCRIBERINDEX_SUBSCRIBERINDEX_2 =
 			"qrCode.subscriberIndex = ?";
 
+	private FinderPath _finderPathFetchBysubscriberAndEntity;
+	private FinderPath _finderPathCountBysubscriberAndEntity;
+
+	/**
+	 * Returns the qr code where subscriberIndex = &#63; and entity = &#63; and entityIndex = &#63; or throws a <code>NoSuchQrCodeException</code> if it could not be found.
+	 *
+	 * @param subscriberIndex the subscriber index
+	 * @param entity the entity
+	 * @param entityIndex the entity index
+	 * @return the matching qr code
+	 * @throws NoSuchQrCodeException if a matching qr code could not be found
+	 */
+	@Override
+	public QrCode findBysubscriberAndEntity(
+			Long subscriberIndex, String entity, Long entityIndex)
+		throws NoSuchQrCodeException {
+
+		QrCode qrCode = fetchBysubscriberAndEntity(
+			subscriberIndex, entity, entityIndex);
+
+		if (qrCode == null) {
+			StringBundler sb = new StringBundler(8);
+
+			sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+
+			sb.append("subscriberIndex=");
+			sb.append(subscriberIndex);
+
+			sb.append(", entity=");
+			sb.append(entity);
+
+			sb.append(", entityIndex=");
+			sb.append(entityIndex);
+
+			sb.append("}");
+
+			if (_log.isDebugEnabled()) {
+				_log.debug(sb.toString());
+			}
+
+			throw new NoSuchQrCodeException(sb.toString());
+		}
+
+		return qrCode;
+	}
+
+	/**
+	 * Returns the qr code where subscriberIndex = &#63; and entity = &#63; and entityIndex = &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
+	 *
+	 * @param subscriberIndex the subscriber index
+	 * @param entity the entity
+	 * @param entityIndex the entity index
+	 * @return the matching qr code, or <code>null</code> if a matching qr code could not be found
+	 */
+	@Override
+	public QrCode fetchBysubscriberAndEntity(
+		Long subscriberIndex, String entity, Long entityIndex) {
+
+		return fetchBysubscriberAndEntity(
+			subscriberIndex, entity, entityIndex, true);
+	}
+
+	/**
+	 * Returns the qr code where subscriberIndex = &#63; and entity = &#63; and entityIndex = &#63; or returns <code>null</code> if it could not be found, optionally using the finder cache.
+	 *
+	 * @param subscriberIndex the subscriber index
+	 * @param entity the entity
+	 * @param entityIndex the entity index
+	 * @param useFinderCache whether to use the finder cache
+	 * @return the matching qr code, or <code>null</code> if a matching qr code could not be found
+	 */
+	@Override
+	public QrCode fetchBysubscriberAndEntity(
+		Long subscriberIndex, String entity, Long entityIndex,
+		boolean useFinderCache) {
+
+		entity = Objects.toString(entity, "");
+
+		Object[] finderArgs = null;
+
+		if (useFinderCache) {
+			finderArgs = new Object[] {subscriberIndex, entity, entityIndex};
+		}
+
+		Object result = null;
+
+		if (useFinderCache) {
+			result = dummyFinderCache.getResult(
+				_finderPathFetchBysubscriberAndEntity, finderArgs);
+		}
+
+		if (result instanceof QrCode) {
+			QrCode qrCode = (QrCode)result;
+
+			if (!Objects.equals(subscriberIndex, qrCode.getSubscriberIndex()) ||
+				!Objects.equals(entity, qrCode.getEntity()) ||
+				!Objects.equals(entityIndex, qrCode.getEntityIndex())) {
+
+				result = null;
+			}
+		}
+
+		if (result == null) {
+			StringBundler sb = new StringBundler(5);
+
+			sb.append(_SQL_SELECT_QRCODE_WHERE);
+
+			sb.append(_FINDER_COLUMN_SUBSCRIBERANDENTITY_SUBSCRIBERINDEX_2);
+
+			boolean bindEntity = false;
+
+			if (entity.isEmpty()) {
+				sb.append(_FINDER_COLUMN_SUBSCRIBERANDENTITY_ENTITY_3);
+			}
+			else {
+				bindEntity = true;
+
+				sb.append(_FINDER_COLUMN_SUBSCRIBERANDENTITY_ENTITY_2);
+			}
+
+			sb.append(_FINDER_COLUMN_SUBSCRIBERANDENTITY_ENTITYINDEX_2);
+
+			String sql = sb.toString();
+
+			Session session = null;
+
+			try {
+				session = openSession();
+
+				Query query = session.createQuery(sql);
+
+				QueryPos queryPos = QueryPos.getInstance(query);
+
+				queryPos.add(subscriberIndex.longValue());
+
+				if (bindEntity) {
+					queryPos.add(entity);
+				}
+
+				queryPos.add(entityIndex.longValue());
+
+				List<QrCode> list = query.list();
+
+				if (list.isEmpty()) {
+					if (useFinderCache) {
+						dummyFinderCache.putResult(
+							_finderPathFetchBysubscriberAndEntity, finderArgs,
+							list);
+					}
+				}
+				else {
+					if (list.size() > 1) {
+						Collections.sort(list, Collections.reverseOrder());
+
+						if (_log.isWarnEnabled()) {
+							if (!useFinderCache) {
+								finderArgs = new Object[] {
+									subscriberIndex, entity, entityIndex
+								};
+							}
+
+							_log.warn(
+								"QrCodePersistenceImpl.fetchBysubscriberAndEntity(Long, String, Long, boolean) with parameters (" +
+									StringUtil.merge(finderArgs) +
+										") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
+						}
+					}
+
+					QrCode qrCode = list.get(0);
+
+					result = qrCode;
+
+					cacheResult(qrCode);
+				}
+			}
+			catch (Exception exception) {
+				throw processException(exception);
+			}
+			finally {
+				closeSession(session);
+			}
+		}
+
+		if (result instanceof List<?>) {
+			return null;
+		}
+		else {
+			return (QrCode)result;
+		}
+	}
+
+	/**
+	 * Removes the qr code where subscriberIndex = &#63; and entity = &#63; and entityIndex = &#63; from the database.
+	 *
+	 * @param subscriberIndex the subscriber index
+	 * @param entity the entity
+	 * @param entityIndex the entity index
+	 * @return the qr code that was removed
+	 */
+	@Override
+	public QrCode removeBysubscriberAndEntity(
+			Long subscriberIndex, String entity, Long entityIndex)
+		throws NoSuchQrCodeException {
+
+		QrCode qrCode = findBysubscriberAndEntity(
+			subscriberIndex, entity, entityIndex);
+
+		return remove(qrCode);
+	}
+
+	/**
+	 * Returns the number of qr codes where subscriberIndex = &#63; and entity = &#63; and entityIndex = &#63;.
+	 *
+	 * @param subscriberIndex the subscriber index
+	 * @param entity the entity
+	 * @param entityIndex the entity index
+	 * @return the number of matching qr codes
+	 */
+	@Override
+	public int countBysubscriberAndEntity(
+		Long subscriberIndex, String entity, Long entityIndex) {
+
+		entity = Objects.toString(entity, "");
+
+		FinderPath finderPath = _finderPathCountBysubscriberAndEntity;
+
+		Object[] finderArgs = new Object[] {
+			subscriberIndex, entity, entityIndex
+		};
+
+		Long count = (Long)dummyFinderCache.getResult(finderPath, finderArgs);
+
+		if (count == null) {
+			StringBundler sb = new StringBundler(4);
+
+			sb.append(_SQL_COUNT_QRCODE_WHERE);
+
+			sb.append(_FINDER_COLUMN_SUBSCRIBERANDENTITY_SUBSCRIBERINDEX_2);
+
+			boolean bindEntity = false;
+
+			if (entity.isEmpty()) {
+				sb.append(_FINDER_COLUMN_SUBSCRIBERANDENTITY_ENTITY_3);
+			}
+			else {
+				bindEntity = true;
+
+				sb.append(_FINDER_COLUMN_SUBSCRIBERANDENTITY_ENTITY_2);
+			}
+
+			sb.append(_FINDER_COLUMN_SUBSCRIBERANDENTITY_ENTITYINDEX_2);
+
+			String sql = sb.toString();
+
+			Session session = null;
+
+			try {
+				session = openSession();
+
+				Query query = session.createQuery(sql);
+
+				QueryPos queryPos = QueryPos.getInstance(query);
+
+				queryPos.add(subscriberIndex.longValue());
+
+				if (bindEntity) {
+					queryPos.add(entity);
+				}
+
+				queryPos.add(entityIndex.longValue());
+
+				count = (Long)query.uniqueResult();
+
+				dummyFinderCache.putResult(finderPath, finderArgs, count);
+			}
+			catch (Exception exception) {
+				throw processException(exception);
+			}
+			finally {
+				closeSession(session);
+			}
+		}
+
+		return count.intValue();
+	}
+
+	private static final String
+		_FINDER_COLUMN_SUBSCRIBERANDENTITY_SUBSCRIBERINDEX_2 =
+			"qrCode.subscriberIndex = ? AND ";
+
+	private static final String _FINDER_COLUMN_SUBSCRIBERANDENTITY_ENTITY_2 =
+		"qrCode.entity = ? AND ";
+
+	private static final String _FINDER_COLUMN_SUBSCRIBERANDENTITY_ENTITY_3 =
+		"(qrCode.entity IS NULL OR qrCode.entity = '') AND ";
+
+	private static final String
+		_FINDER_COLUMN_SUBSCRIBERANDENTITY_ENTITYINDEX_2 =
+			"qrCode.entityIndex = ?";
+
 	public QrCodePersistenceImpl() {
 		Map<String, String> dbColumnNames = new HashMap<String, String>();
 
@@ -347,6 +647,14 @@ public class QrCodePersistenceImpl
 		dummyFinderCache.putResult(
 			_finderPathFetchBySubscriberIndex,
 			new Object[] {qrCode.getSubscriberIndex()}, qrCode);
+
+		dummyFinderCache.putResult(
+			_finderPathFetchBysubscriberAndEntity,
+			new Object[] {
+				qrCode.getSubscriberIndex(), qrCode.getEntity(),
+				qrCode.getEntityIndex()
+			},
+			qrCode);
 	}
 
 	/**
@@ -414,6 +722,16 @@ public class QrCodePersistenceImpl
 			_finderPathCountBySubscriberIndex, args, Long.valueOf(1));
 		dummyFinderCache.putResult(
 			_finderPathFetchBySubscriberIndex, args, qrCodeModelImpl);
+
+		args = new Object[] {
+			qrCodeModelImpl.getSubscriberIndex(), qrCodeModelImpl.getEntity(),
+			qrCodeModelImpl.getEntityIndex()
+		};
+
+		dummyFinderCache.putResult(
+			_finderPathCountBysubscriberAndEntity, args, Long.valueOf(1));
+		dummyFinderCache.putResult(
+			_finderPathFetchBysubscriberAndEntity, args, qrCodeModelImpl);
 	}
 
 	/**
@@ -853,6 +1171,23 @@ public class QrCodePersistenceImpl
 			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countBySubscriberIndex",
 			new String[] {Long.class.getName()},
 			new String[] {"SubscriberIndex"}, false);
+
+		_finderPathFetchBysubscriberAndEntity = new FinderPath(
+			FINDER_CLASS_NAME_ENTITY, "fetchBysubscriberAndEntity",
+			new String[] {
+				Long.class.getName(), String.class.getName(),
+				Long.class.getName()
+			},
+			new String[] {"SubscriberIndex", "Entity", "EntityIndex"}, true);
+
+		_finderPathCountBysubscriberAndEntity = new FinderPath(
+			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
+			"countBysubscriberAndEntity",
+			new String[] {
+				Long.class.getName(), String.class.getName(),
+				Long.class.getName()
+			},
+			new String[] {"SubscriberIndex", "Entity", "EntityIndex"}, false);
 	}
 
 	@Deactivate
