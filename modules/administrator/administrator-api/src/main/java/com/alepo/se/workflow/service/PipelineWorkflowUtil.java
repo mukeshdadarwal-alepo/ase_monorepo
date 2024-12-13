@@ -100,16 +100,17 @@ public class PipelineWorkflowUtil
     {
         try
         {
+            long companyId = CompanyThreadLocal.getCompanyId() == 0 ? PortalUtil.getDefaultCompanyId() : CompanyThreadLocal.getCompanyId();
             String query = null;
             if (cls.getSimpleName().equals("PipelineOperations"))
             {
-                query = "select max(operationIndex),1 from pipelineoperations";
+                query = "select max(operationIndex),1 from pipelineoperations where companyId=${companyId}";
             }
             else if (cls.getSimpleName().equals("PipelineProcessors"))
             {
-                query = "select max(processorIndex),1 from pipelineprocessors";
+                query = "select max(processorIndex),1 from pipelineprocessors where companyId=${companyId}";
             }
-            CounterLocalServiceUtil.reset(cls.getName());
+            CounterLocalServiceUtil.reset(companyId + "_" + cls.getName());
             List<Object> items = CustomQueryLocalServiceUtil.queryResultSet(query, 0, 1);
             long counterVal = 0L;
             for (Object item : items)
@@ -118,17 +119,17 @@ public class PipelineWorkflowUtil
                 counterVal = GetterUtil.getLong(String.valueOf(values[0]));
                 try
                 {
-                    String updateQuery = "update counter set currentId=" + counterVal + " where name = '" + cls.getName() + "'";
+                    String updateQuery = "update counter set currentId=" + counterVal + " where name = '${companyId}_" + cls.getName() + "'";
                     int queryExecute = CustomQueryLocalServiceUtil.queryExecute(updateQuery, null);
                     if (queryExecute == 0)
                     {
-                        String insertQuery = "insert into counter (name,currentId) values('" + cls.getName() + "'," + counterVal + ")";
+                        String insertQuery = "insert into counter (name,currentId) values('${companyId}_" + cls.getName() + "'," + counterVal + ")";
                         CustomQueryLocalServiceUtil.queryExecute(insertQuery, null);
                     }
                 }
                 catch (Exception ex)
                 {
-                    String insertQuery = "insert into counter (name,currentId) values('" + cls.getName() + "'," + counterVal + ")";
+                    String insertQuery = "insert into counter (name,currentId) values('${companyId}_" + cls.getName() + "'," + counterVal + ")";
                     CustomQueryLocalServiceUtil.queryExecute(insertQuery, null);
                 }
             }
