@@ -136,7 +136,7 @@ public class ProvideAffiliateAllowances extends RequestProcessorAbstract
     public String bankTypeIndexFromBankName(String bankName)
     {
         String bankTypeIndex = "";
-        String bankTypeQuery = "select banktypeindex from banktypes where bankname = '" + bankName + "'";
+        String bankTypeQuery = "select banktypeindex from banktypes where companyId=${CompanyId} and bankname = '" + bankName + "'";
         logger.info("Executing Query : " + bankTypeQuery);
         try
         {
