@@ -134,7 +134,7 @@ public class AddUpdateServiceOptionsFees extends RequestProcessorAbstract
             if (serviceTagsList.contains("Alacarte"))
             {
                 logger.info("Alacarte Service Found");
-                String updateQuery = "update serviceoptions set UPDATEALLOWED = 0 where serviceoptionIndex = "
+                String updateQuery = "update serviceoptions set UPDATEALLOWED = 0 where companyId=${CompanyId} and serviceoptionIndex = "
                         + serviceOption.getServiceOptionIndex();
                 CustomQueryLocalServiceUtil.queryExecute(updateQuery, null);
             }
