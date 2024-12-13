@@ -77,7 +77,7 @@ public class InventoryUpdateAdvice
                     if (inventoryDepletionThreshold != null && inventoryDepletionThreshold.getDepletionAlertThreshold() > 0)
                     {
                         customQuery = "SELECT count(inventoryRepositoryIndex) FROM inventoryrepository inventoryrepository      "
-                                + "join inventorytype inventorytype on inventoryrepository.InventoryTypeIndex=inventorytype.InventoryTypeIndex WHERE 1=1 and (inventoryrepository.status = '0' AND "
+                                + "join inventorytype inventorytype on inventoryrepository.InventoryTypeIndex=inventorytype.InventoryTypeIndex and inventoryrepository.companyId=inventorytype.companyId WHERE companyId=${CompanyId} and (inventoryrepository.status = '0' AND "
                                 + "inventorytype.inventorytypename = '@INVENTORYTYPENAME@' AND inventoryrepository.location = '@AffiliateName@')";
                         customQuery = customQuery.replace("@INVENTORYTYPENAME@", inventoryType.getInventoryTypeName());
                         customQuery = customQuery.replace("@AffiliateName@", afflilateName);

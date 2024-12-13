@@ -258,7 +258,7 @@ public class InventoryRepoHistoryAdvice
     {
         try
         {
-            String query = "Select Status,Location, UserIndex from inventoryrepository where inventoryRepositoryIndex=" + inventoryRepositoryIndex;
+            String query = "Select Status,Location, UserIndex from inventoryrepository where companyId=${CompanyId} and inventoryRepositoryIndex=" + inventoryRepositoryIndex;
             logger.debug("Query to fetch status and location " + query);
             List<Object[]> status = (List) CustomQueryLocalServiceUtil.queryResultSet(query, null, null, null, 1);
             if (status.size() == 1)
@@ -444,7 +444,7 @@ public class InventoryRepoHistoryAdvice
     {
         try
         {
-            String query = "Select userId,userIndex from users where userIndex=" + userIndex;
+            String query = "Select userId,userIndex from users where companyId=${CompanyId} and userIndex=" + userIndex;
             logger.debug("Query to fetch userId " + query);
             List<Object[]> userIds = (List) CustomQueryLocalServiceUtil.queryResultSet(query, null, null, null, 1);
             if (userIds.size() == 1)
