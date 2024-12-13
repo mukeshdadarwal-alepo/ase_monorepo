@@ -57,7 +57,7 @@ public class NotificationServiceImpl extends NotificationServiceBaseImpl
 {
 
     public static final String SEPERATOR = "=============================================";
-    private static String notificationPrefQuery = " select userIndex from UserNotificationPreferences where userIndex=[USERINDEX] and eventName='[EVENTNAME]'";
+    private static String notificationPrefQuery = " select userIndex from UserNotificationPreferences where companyId=${CompanyId} and userIndex=[USERINDEX] and eventName='[EVENTNAME]'";
 
 
     /**

@@ -265,7 +265,7 @@ public final class LicenseExpiryNotificationSender implements Serializable
      */
     private String getEmailToString()
     {
-        String query = "select emailAddress from user_ Join users_roles on users_roles.userid = user_.userid   join role_ on role_.roleid = users_roles.roleid where role_.name=\"Co-Admin\" and role_.subtype=\"System Admin\"";
+        String query = "select emailAddress from user_ Join users_roles on users_roles.userid = user_.userid and users_roles.companyId = user_.companyId join role_ on role_.roleid = users_roles.roleid and role_.companyId = users_roles.companyId where user_.companyId=${companyId} and role_.name=\"Co-Admin\" and role_.subtype=\"System Admin\"";
         String emailString = StringPool.BLANK;
         try
         {
