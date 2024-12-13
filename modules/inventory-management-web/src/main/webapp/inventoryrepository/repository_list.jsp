@@ -422,8 +422,27 @@ $(document).ready(function() {
 	<%	}	%>
 	}
 
-	
+	function toggleAccordion() {
+        // Select the accordion elements
+        var $accordion = $('#alepo-search-accordion-oTableInventory-Acc-searchtab');
+        var $collapseElement = $accordion.find('.collapse');
+        var $accordionToggle = $accordion.find('.accordion-toggle');
 
+        if (oTableInventory) {
+            // Check if there are any rows in the table
+            if (oTableInventory.rows().data().length == 0) {
+                // No rows, open the accordion
+                $collapseElement.addClass('show');
+                $accordionToggle.removeClass('collapsed');
+                $accordionToggle.attr('aria-expanded', 'true');
+            } else {
+                // Rows exist, close the accordion
+                $collapseElement.removeClass('show');
+                $accordionToggle.addClass('collapsed');
+                $accordionToggle.attr('aria-expanded', 'false');
+            }
+        }
+    }
 </script>
 
 <alepo-datatable:datatable tableIdentifier="oTableInventory" 
@@ -523,7 +542,8 @@ $(document).ready(function() {
 		showUpdateLink="false" 
 		addUpdateWithPopup="false"
 		usePostMethod="true"
-		beforecallbackfunction="getAppFilter">
+		beforecallbackfunction="getAppFilter"
+		afterCallBackFunction="toggleAccordion">
 		
 		<fnrender columnIndex="0">
         	return "<input type='checkbox' name='deleteItem' value='" + row['inventoryrepositoryindex'] 
