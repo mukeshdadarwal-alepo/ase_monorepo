@@ -109,7 +109,7 @@ public class RateReferenceTableImportHelper
                     }
                     String dataRowStr = StringUtils.join(dataRowArray, StringPool.COMMA);
                     String insertQuery = "Insert into " + tableName + StringPool.OPEN_PARENTHESIS + templateStr + ") values ( " + dataRowStr
-                            + StringPool.CLOSE_PARENTHESIS + " where companyId=${CompanyId} ";
+                            + StringPool.CLOSE_PARENTHESIS;
                     CustomQueryLocalServiceUtil.queryExecute(insertQuery, null);
                 }
                 else
