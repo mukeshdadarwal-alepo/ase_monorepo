@@ -109,7 +109,7 @@ public class RenewSubscriberExecutor implements Callable<List<String>>
         logger.debug("Fetched user bank " + transactionList.size());
         List<Long> serviceOptionsList = new ArrayList<>();
         List<Object> carryRewardPoint = new ArrayList<>();
-        String queryForCarryRewardPoint = "select sum(TRANSACTIONVALUE) from rewardpointsstatement where EXPIRYDATE>=STR_TO_DATE('" + billingDate
+        String queryForCarryRewardPoint = "select sum(TRANSACTIONVALUE) from rewardpointsstatement where companyId=${CompanyId} and EXPIRYDATE>=STR_TO_DATE('" + billingDate
                 + "','%Y-%m-%d %H:%i:%s') and SUBSCRIBERINDEX=" + userIndex;
         logger.info("query to excecute :" + queryForCarryRewardPoint);
         carryRewardPoint = CustomQueryLocalServiceUtil.queryResultSet(queryForCarryRewardPoint, 0, 1);
@@ -154,7 +154,7 @@ public class RenewSubscriberExecutor implements Callable<List<String>>
                             subscriberRewardPointHistory.setOperationCode("RenewServiceBank");
                             SubscriberRewardPointHistoryLocalServiceUtil.addSubscriberRewardPointHistory(subscriberRewardPointHistory);
                             List<Object> rewardPointIndexList = new ArrayList<>();
-                            String queryForRewardPointIndex = "select REWARDPOINTINDEX from subscriberrewardpoints where USERINDEX="
+                            String queryForRewardPointIndex = "select REWARDPOINTINDEX from subscriberrewardpoints where companyId=${CompanyId} and USERINDEX="
                                     + Long.parseLong(String.valueOf(transaction[3]));
                             rewardPointIndexList = CustomQueryLocalServiceUtil.queryResultSet(queryForRewardPointIndex, 0, 1);
                             Long rewardPointIndex = CollectionUtils.isNotEmpty(rewardPointIndexList)

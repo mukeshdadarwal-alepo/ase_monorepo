@@ -398,7 +398,7 @@ public class ValidateAndDebitAffiliateBalance extends RequestProcessorAbstract
 
         String customQuery = StringPool.BLANK;
         int paymentNumberIndex = Integer.parseInt(ctx.getStringValue("reversePaymentNumber"));
-        customQuery = "SELECT CREATEDATE FROM payments WHERE PAYMENTNUMBER =" + paymentNumberIndex;
+        customQuery = "SELECT CREATEDATE FROM payments WHERE companyId=${CompanyId} and PAYMENTNUMBER =" + paymentNumberIndex;
         List<Object> items = CustomQueryLocalServiceUtil.queryResultSet(customQuery, 0, 10000);
         for(Object obj: items) {
             Date originalPaymentDate = (Date) obj;
