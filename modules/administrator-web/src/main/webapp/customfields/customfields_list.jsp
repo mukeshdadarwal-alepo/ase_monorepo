@@ -14,7 +14,7 @@
 	resourceURL.setParameter("queryId", "customfields.list");
 	
 	StringBuilder mapStringBuilder = new StringBuilder();
-	String query = "SELECT entityName from customFieldsEntity group by entityName order by entityName";
+	String query = "SELECT entityName from customFieldsEntity where companyId=${CompanyId} group by entityName order by entityName";
 	List<Object> items = CustomQueryLocalServiceUtil.queryResultSet(query, null, null, null);
 	for(Object obj:items)
 	{
