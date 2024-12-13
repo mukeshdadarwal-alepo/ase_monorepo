@@ -385,7 +385,7 @@ public class AffiliateHierarchyProcessor extends RequestProcessorAbstract
                     return response;
                 }
                 String checkIndex = String.valueOf(loggedInAffiliate.getAffiliateIndex());
-                String checkEligibleAffiliateIndexQuery = "select affiliateIndex from affiliateHierarchy where PARENTAFFILIATEINDEX=" + checkIndex
+                String checkEligibleAffiliateIndexQuery = "select affiliateIndex from affiliateHierarchy where companyId=${CompanyId} and PARENTAFFILIATEINDEX=" + checkIndex
                         + " or (ROOTPARENT=" + checkIndex + " and PARENTAFFILIATEINDEX not in (" + checkIndex + ",0))";
                 logger.info("Executing Query : " + checkEligibleAffiliateIndexQuery);
                 eligibleIndexList = (List) CustomQueryLocalServiceUtil.queryResultSet(checkEligibleAffiliateIndexQuery,
