@@ -21,6 +21,7 @@ import com.alepo.se.utils.logger.PerformanceLogger;
 import com.alepo.se.utils.user.UserObjectThreadLocal;
 import com.alepo.se.utils.user.UserThreadObject;
 import com.alepo.se.workflow.annotations.Loggable;
+import com.alepo.se.workflow.handler.listener.ActivationListener;
 import com.alepo.se.workflow.handler.listener.DelegatePostOperationListener;
 import com.alepo.se.workflow.handler.listener.DelegatePreOperationListener;
 import com.alepo.se.workflow.handler.listener.impl.audit.AuditTrailThreadLocal;
@@ -41,11 +42,7 @@ import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.ServiceContextThreadLocal;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
-import com.liferay.portal.kernel.util.PortalUtil;
 import com.liferay.portal.util.PropsValues;
-import org.osgi.service.component.annotations.ReferenceCardinality;
-import org.osgi.service.component.annotations.ReferencePolicy;
-import com.alepo.se.workflow.handler.listener.ActivationListener;
 
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -64,6 +61,8 @@ import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Deactivate;
 import org.osgi.service.component.annotations.Reference;
+import org.osgi.service.component.annotations.ReferenceCardinality;
+import org.osgi.service.component.annotations.ReferencePolicy;
 
 
 /**
@@ -79,7 +78,7 @@ import org.osgi.service.component.annotations.Reference;
  *
  * @author jitendra.jaware
  */
-@Component(property = {"service.ranking:Integer=10"}, service = DelegateHandlerService.class)
+@Component(property = {"service.ranking:Integer=0"}, service = DelegateHandlerService.class)
 public class DelegateHandler implements DelegateHandlerService
 {
 

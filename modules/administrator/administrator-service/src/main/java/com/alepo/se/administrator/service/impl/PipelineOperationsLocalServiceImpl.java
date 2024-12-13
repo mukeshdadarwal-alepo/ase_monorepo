@@ -99,7 +99,8 @@ public class PipelineOperationsLocalServiceImpl extends PipelineOperationsLocalS
     {
         if (addMode)
         {
-            pipelineOperations.setOperationIndex(CounterLocalServiceUtil.increment(PipelineOperations.class.getName()));
+            pipelineOperations.setOperationIndex(
+                    CounterLocalServiceUtil.increment(CompanyThreadLocal.getCompanyId() + "_" + PipelineOperations.class.getName()));
             pipelineOperations = addPipelineOperations(pipelineOperations);
         }
         else
@@ -229,8 +230,8 @@ public class PipelineOperationsLocalServiceImpl extends PipelineOperationsLocalS
     {
         for (int i = 0; i < processorArrays.length(); i++)
         {
-            PipelineProcessors processor = PipelineProcessorsLocalServiceUtil
-                    .createPipelineProcessors(CounterLocalServiceUtil.increment(PipelineProcessors.class.getName()));
+            PipelineProcessors processor = PipelineProcessorsLocalServiceUtil.createPipelineProcessors(
+                    CounterLocalServiceUtil.increment(CompanyThreadLocal.getCompanyId() + "_" + PipelineProcessors.class.getName()));
             long parentProcessorIndexTmp = processor.getProcessorIndex();
             JSONObject obj = processorArrays.getJSONObject(i);
             String processorType = obj.getString("processor");
