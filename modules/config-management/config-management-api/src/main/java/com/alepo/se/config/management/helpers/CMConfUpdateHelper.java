@@ -81,7 +81,7 @@ public final class CMConfUpdateHelper extends Thread
             {
                 _log.info("configuration loop called...");
                 String query = "SELECT MAX(CN.CONFIGID), CN.NODEID, C.CONFPATHID,C.CONFIGTYPE FROM CONFIGURATIONNODES CN,"
-                        + "CONFIGURATIONS C WHERE  CN.CONFIGID = C.CONFIGID AND CN.ISPROCESSED = 0 "
+                        + "CONFIGURATIONS C WHERE  CN.COMPANYID = C.COMPANYID and C.COMPANYID=${CompanyId} and CN.CONFIGID = C.CONFIGID AND CN.ISPROCESSED = 0 "
                         + "GROUP BY CN.NODEID, C.CONFPATHID,C.CONFIGTYPE";
                 _log.debug("configuration Query = " + query);
                 List<Object> items = CustomQueryLocalServiceUtil.queryResultSet(query, null, null, null);
