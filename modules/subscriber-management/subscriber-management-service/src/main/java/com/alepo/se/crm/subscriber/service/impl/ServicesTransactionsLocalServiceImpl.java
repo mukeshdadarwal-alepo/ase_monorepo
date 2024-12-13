@@ -2072,7 +2072,7 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
                     .getServiceParameterByInventoryType(inventoryRepositoryTemp.getInventoryTypeIndex());
             logger.info("Number of service parameters with this inventory type " + serviceParameterByInventoryType.size());
             StringBuffer queryString = new StringBuffer(
-                    " SELECT SERVICETRANSACTIONINDEX,USERINDEX FROM SERVICESTRANSACTIONS WHERE USERINDEX = " + subscriberIndex + " AND (");
+                    " SELECT SERVICETRANSACTIONINDEX,USERINDEX FROM SERVICESTRANSACTIONS WHERE companyId=${CompanyId} and USERINDEX = " + subscriberIndex + " AND (");
             for (ServiceParameters serviceParameters : serviceParameterByInventoryType)
             {
                 logger.info("Iterating through service parameters by invnetory type");
@@ -3385,8 +3385,8 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
             String PLPMEMBER = inputParameters.get("PLPMEMBER");
             if (inputParameters.containsKey("PLPMEMBER") && StringUtils.isNotEmpty(PLPMEMBER))
             {
-                String plpDuplicateQuery = "select p.* from users u,subscriptions sb,PLPMembers p where u.userIndex=sb.subscriberId "
-                        + " and sb.SUBSCRIPTIONINDEX=p.SUBSCRIPTIONINDEX and u.userid='" + subscriber.getSubscriberId() + "' and p.PLPMEMBER='"
+                String plpDuplicateQuery = "select p.* from users u,subscriptions sb,PLPMembers p where u.companyId=sb.companyId and p.companyId=sb.companyId and u.userIndex=sb.subscriberId "
+                        + " and sb.SUBSCRIPTIONINDEX=p.SUBSCRIPTIONINDEX and u.companyId=${CompanyId} and u.userid='" + subscriber.getSubscriberId() + "' and p.PLPMEMBER='"
                         + PLPMEMBER + "'";
                 List<Object> queryResultSet = CustomQueryLocalServiceUtil.queryResultSet(plpDuplicateQuery, 1);
                 logger.debug("PlpDuplicateQuery ResultSet :" + queryResultSet.size());

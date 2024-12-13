@@ -165,7 +165,7 @@ public class CreditTransferHistoryLocalServiceImpl extends CreditTransferHistory
      */
     public double getTotalBalanceTransferredToday(long sourceSubIndex, long bankTypeIndex) throws SystemException
     {
-        String query = "select sum(BALANCETRANSFERRED) from credittransferhistory where SOURCESUBSCRIBERINDEX =" + sourceSubIndex
+        String query = "select sum(BALANCETRANSFERRED) from credittransferhistory where companyId=${CompanyId} and SOURCESUBSCRIBERINDEX =" + sourceSubIndex
                 + " and BANKTYPEINDEX=" + bankTypeIndex + " and cast(TRANSACTIONDATE as date)  = cast(now() as date)";
         logger.info("query to execute: " + query);
         List<Object> balanceObj = CustomQueryLocalServiceUtil.queryResultSet(query, null, null, null);
@@ -193,7 +193,7 @@ public class CreditTransferHistoryLocalServiceImpl extends CreditTransferHistory
     public double getTotalBalanceTransferredThisMonth(long sourceSubIndex, long bankTypeIndex, String startDate, String endDate)
             throws SystemException
     {
-        String query = "select sum(BALANCETRANSFERRED) from credittransferhistory where SOURCESUBSCRIBERINDEX =" + sourceSubIndex
+        String query = "select sum(BALANCETRANSFERRED) from credittransferhistory where companyId=${CompanyId} and SOURCESUBSCRIBERINDEX =" + sourceSubIndex
                 + " and BANKTYPEINDEX=" + bankTypeIndex + " and (cast(TRANSACTIONDATE as date) between '" + startDate + "' and '" + endDate + "')";
         logger.info("query to execute: " + query);
         List<Object> balanceObj = CustomQueryLocalServiceUtil.queryResultSet(query, null, null, null);
@@ -222,7 +222,7 @@ public class CreditTransferHistoryLocalServiceImpl extends CreditTransferHistory
     public double getTotalBalanceTransferredThisBillingCycle(long sourceSubIndex, long bankTypeIndex, String startDate, String endDate)
             throws SystemException
     {
-        String query = "select sum(BALANCETRANSFERRED) from credittransferhistory where SOURCESUBSCRIBERINDEX =" + sourceSubIndex
+        String query = "select sum(BALANCETRANSFERRED) from credittransferhistory where companyId=${CompanyId} and SOURCESUBSCRIBERINDEX =" + sourceSubIndex
                 + " and BANKTYPEINDEX=" + bankTypeIndex + " and (cast(TRANSACTIONDATE as date) between '" + startDate + "' and '" + endDate + "')";
         logger.info("query to execute: " + query);
         List<Object> balanceObj = CustomQueryLocalServiceUtil.queryResultSet(query, null, null, null);

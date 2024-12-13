@@ -165,7 +165,7 @@ public class UserBankLogLocalServiceImpl extends UserBankLogLocalServiceBaseImpl
     @SuppressWarnings({"unchecked", "rawtypes"})
     public List<UserBankLog> getAuditBankListOfSubscriber(Subscriber subcriber)
     {
-        String queryFetchBankLog = "SELECT USERBANKLOG.* FROM USERBANKLOG WHERE USERINDEX= " + subcriber.getSubscriberIndex();
+        String queryFetchBankLog = "SELECT USERBANKLOG.* FROM USERBANKLOG WHERE companyId=${CompanyId} and USERINDEX= " + subcriber.getSubscriberIndex();
         List userBankLogList = new ArrayList(0);
         Map<String, Class<?>> UserBankMap = new HashMap<String, Class<?>>();
         UserBankMap.put("USERBANKLOG", UserBankLogImpl.class);
