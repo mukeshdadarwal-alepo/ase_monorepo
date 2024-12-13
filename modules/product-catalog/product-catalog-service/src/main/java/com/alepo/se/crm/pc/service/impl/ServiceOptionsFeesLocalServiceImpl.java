@@ -58,7 +58,8 @@ public class ServiceOptionsFeesLocalServiceImpl extends ServiceOptionsFeesLocalS
      */
     public List<Object> getReferenceColumns(String referenceTable) throws SystemException
     {
-        List<Object> columnList_ = CustomQueryLocalServiceUtil.queryResultSet("Select * FROM " + referenceTable, 1000);
+        List<Object> columnList_ = CustomQueryLocalServiceUtil.queryResultSet("Select * FROM " + referenceTable + " where companyId=${CompanyId} ",
+                1000);
         if (columnList_ != null && !columnList_.isEmpty())
         {
             return columnList_;
