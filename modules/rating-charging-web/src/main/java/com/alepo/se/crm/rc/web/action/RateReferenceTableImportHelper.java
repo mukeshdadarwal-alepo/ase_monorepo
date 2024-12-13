@@ -109,7 +109,7 @@ public class RateReferenceTableImportHelper
                     }
                     String dataRowStr = StringUtils.join(dataRowArray, StringPool.COMMA);
                     String insertQuery = "Insert into " + tableName + StringPool.OPEN_PARENTHESIS + templateStr + ") values ( " + dataRowStr
-                            + StringPool.CLOSE_PARENTHESIS;
+                            + StringPool.CLOSE_PARENTHESIS + " where companyId=${CompanyId} ";
                     CustomQueryLocalServiceUtil.queryExecute(insertQuery, null);
                 }
                 else
@@ -158,7 +158,8 @@ public class RateReferenceTableImportHelper
         {
             String _queryColums = "SERVICECATEGORYINDEX INT(11) NOT NULL AUTO_INCREMENT ," + "CONTENTLABEL VARCHAR(100) NOT NULL, "
                     + "CATEGORY VARCHAR(100) NOT NULL ," + "DESCRIPTION VARCHAR(400) ," + "RATE1 DOUBLE NOT NULL ,"
-                    + "RATE2 DOUBLE NOT NULL DEFAULT 0," + "RATE3 DOUBLE NOT NULL DEFAULT 0," + "PRIMARY KEY (SERVICECATEGORYINDEX)";
+                    + "RATE2 DOUBLE NOT NULL DEFAULT 0," + "RATE3 DOUBLE NOT NULL DEFAULT 0," + "companyId int(11) NOT NULL,"
+                    + "PRIMARY KEY (SERVICECATEGORYINDEX)," + "KEY IX_SQLQUERY_COMPANYID (companyId)";
             String _createQuery = "create table " + referenceTableName + " ( " + _queryColums + " );";
             CustomQueryLocalServiceUtil.queryExecute(_createQuery, null);
         }
