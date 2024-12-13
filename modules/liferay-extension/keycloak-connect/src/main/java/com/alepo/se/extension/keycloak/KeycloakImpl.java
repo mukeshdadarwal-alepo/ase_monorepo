@@ -732,7 +732,7 @@ public class KeycloakImpl implements KeycloakService
         try
         {
             List<Object> affiliateindexList_ = CustomQueryLocalServiceUtil.queryResultSet(
-                    "Select affiliateName from affiliates where affiliateIndex=\'" + String.valueOf(affiliateIndex) + "\'", null, null, null, 1);
+                    "Select affiliateName from affiliates where companyId=${CompanyId} and affiliateIndex=\'" + String.valueOf(affiliateIndex) + "\'", null, null, null, 1);
             if (affiliateindexList_ != null && !affiliateindexList_.isEmpty())
             {
                 return String.valueOf(affiliateindexList_.get(0));

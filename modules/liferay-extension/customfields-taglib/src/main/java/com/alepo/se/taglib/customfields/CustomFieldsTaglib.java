@@ -149,7 +149,7 @@ public class CustomFieldsTaglib extends TagSupport implements TagInf
             {
             }
             String query = String.format(
-                    "SELECT fieldName from customFieldsEntity where entityName ='%s' and enabled='1' order by orderNumber,fieldName", entityName);
+                    "SELECT fieldName from customFieldsEntity where companyId=${CompanyId} and entityName ='%s' and enabled='1' order by orderNumber,fieldName", entityName);
             List<Object> items = CustomQueryLocalServiceUtil.queryResultSet(query, null, null, null);
             if (items.size() > 0)
             {

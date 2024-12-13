@@ -528,7 +528,7 @@ public class SystemUserExtendedLocalServiceImpl extends SystemUserExtendedLocalS
         }
         try
         {
-            String query = "DELETE FROM DATATABLEVIEWPREFERENCES WHERE USERID = '[USERID]'";
+            String query = "DELETE FROM DATATABLEVIEWPREFERENCES WHERE COMPANYID=${CompanyId} AND USERID = '[USERID]'";
             query = query.replace("[USERID]", String.valueOf(userId));
             CustomQueryLocalServiceUtil.queryExecute(query, null);
         }
