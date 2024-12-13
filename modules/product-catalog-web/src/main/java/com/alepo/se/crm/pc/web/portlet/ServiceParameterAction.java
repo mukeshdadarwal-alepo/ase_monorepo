@@ -251,7 +251,8 @@ public class ServiceParameterAction extends GenericPortlet
          * @AIGeneratedComment.
          */
         List<String> tagsGroupList = new ArrayList<String>();
-        String tagsQuery = "select CATEGORY from " + referenceTableName + " where companyId=${CompanyId} ";
+        String companyIdClause = " where companyId=${CompanyId} ";
+        String tagsQuery = "select CATEGORY from " + referenceTableName + companyIdClause;
         tagsGroupList = (List) CustomQueryLocalServiceUtil.queryResultSet(tagsQuery, null, null, null);
         /**
          * Initializes a concurrent hash map to store unique tags with their corresponding
