@@ -7,7 +7,7 @@ String noteType = request.getParameter("noteType");
 	add(PropertyFactoryUtil.forName("troubleTicketIndex").eq(troubleTicketIndex));
 List<Object> ticketHistoryList = TroubleTicketsHistoryLocalServiceUtil.dynamicQuery(ticketHistory);*/
 
-String query = "SELECT INTERNALCOMMENTS,EXTERNALCOMMENTS,OPERATOR,LASTMODIFY FROM troubleticketshistory where TROUBLETICKETINDEX = " + troubleTicketIndex;
+String query = "SELECT INTERNALCOMMENTS,EXTERNALCOMMENTS,OPERATOR,LASTMODIFY FROM troubleticketshistory where companyId=${CompanyId} and TROUBLETICKETINDEX = " + troubleTicketIndex;
 List<Object> ticketHistoryList = CustomQueryLocalServiceUtil.queryResultSet(query, 9999);
 
 %>
