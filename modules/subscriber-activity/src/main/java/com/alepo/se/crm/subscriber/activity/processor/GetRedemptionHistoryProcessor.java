@@ -81,9 +81,10 @@ public class GetRedemptionHistoryProcessor extends RequestProcessorAbstract
         Long subscriberId = Long.parseLong(ctx.getStringValue("subscriberIndex"));
         try
         {
-            String query1 = "select HISTORYINDEX from rewardpointsstatement where SUBSCRIBERINDEX=" + subscriberId + " order by HISTORYINDEX asc";
-            String query2 = "select rewardpointhistoryindex from subscriberrewardpointhistory where userindex=" + subscriberId
-                    + " order by rewardpointhistoryindex asc";
+            String query1 = "select HISTORYINDEX from rewardpointsstatement where companyId=${CompanyId} and SUBSCRIBERINDEX=" + subscriberId
+                    + " order by HISTORYINDEX asc";
+            String query2 = "select rewardpointhistoryindex from subscriberrewardpointhistory where companyId=${CompanyId} and userindex="
+                    + subscriberId + " order by rewardpointhistoryindex asc";
             logger_.info("Executing query1:" + query1);
             logger_.info("Executing query2:" + query2);
             List<Object> rewardPointStatmentList = CustomQueryLocalServiceUtil.queryResultSet(query1, 100);
