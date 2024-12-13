@@ -52,7 +52,7 @@ public final class InvoicePathUtil
         {
             Map<String, String> configMap = ConfUtil.getInstance().getKeyValues("[Misc]", "rbs.conf");
             String webInvoicePath = configMap.get("GlobalFileBasePath");
-            String mainquery = "select bills.Status from bills where billIndex=" + invoiceNumber;
+            String mainquery = "select bills.Status from bills where companyId=${CompanyId} and billIndex=" + invoiceNumber;
             List<Object> status = CustomQueryLocalServiceUtil.queryResultSet(mainquery, 1000);
             String fileName = "";
             if (status.contains(0))
