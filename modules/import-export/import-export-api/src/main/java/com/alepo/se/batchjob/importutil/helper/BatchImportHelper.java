@@ -252,7 +252,7 @@ public final class BatchImportHelper
         try
         {
             StringBuffer query = new StringBuffer(100);
-            query.append("update  BatchImportLogs set status = 3 where Identifier ='" + getNetworkUUID() + "' and (status = 1 or status = 0) ");
+            query.append("update  BatchImportLogs set status = 3 where companyId=${CompanyId} and Identifier ='" + getNetworkUUID() + "' and (status = 1 or status = 0) ");
             if (!FileImporter.getRunningJobs().isEmpty())
             {
                 Set<Long> keySet = FileImporter.getRunningJobs().keySet();
