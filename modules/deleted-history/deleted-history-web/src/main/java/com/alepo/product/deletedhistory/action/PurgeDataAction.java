@@ -117,13 +117,13 @@ public class PurgeDataAction extends GenericPortlet
                 response.setStatusText("Purge Date Cannot be Empty");
                 return response;
             }
-            String sqlQuery = "Delete From " + tableNamePurge + " Where " + columnNamePurge + "<=" + AjaxHelper.getDbDateFormat(purgeToDate);
+            String sqlQuery = "Delete From " + tableNamePurge + " Where companyId=${CompanyId} and " + columnNamePurge + "<=" + AjaxHelper.getDbDateFormat(purgeToDate);
             if (tableNamePurge.equalsIgnoreCase("statgroups") || tableNamePurge.equalsIgnoreCase("statgroupsdaily")
                     || tableNamePurge.equalsIgnoreCase("statnas") || tableNamePurge.equalsIgnoreCase("statradius")
                     || tableNamePurge.equalsIgnoreCase("statsystem"))
             {
                 Date date = AjaxHelper.convertStringToDate(purgeToDate);
-                sqlQuery = "Delete From " + tableNamePurge + " Where " + columnNamePurge + "<='" + formattoQuery.format(date) + "'";
+                sqlQuery = "Delete From " + tableNamePurge + " Where companyId=${CompanyId} and " + columnNamePurge + "<='" + formattoQuery.format(date) + "'";
             }
             logger.debug("SQL Query to fire=" + sqlQuery);
             int result = executeQuery(sqlQuery);
