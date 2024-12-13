@@ -98,7 +98,7 @@ public class RateReferenceTableImportHelper
             {
                 String[] dataRowArray = columnList.split("\\|", -1);
                 String contentLabelValue = dataRowArray[0];
-                String insertQuery1 = "select * from " + tableName + " where contentlabel='" + contentLabelValue + "'";
+                String insertQuery1 = "select * from " + tableName + " where companyId=${CompanyId} and contentlabel='" + contentLabelValue + "'";
                 List<Object> obj = CustomQueryLocalServiceUtil.queryResultSet(insertQuery1, 10);
                 if (obj.isEmpty())
                 {
