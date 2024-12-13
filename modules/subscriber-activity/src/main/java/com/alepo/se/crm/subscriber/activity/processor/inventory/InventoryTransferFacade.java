@@ -94,7 +94,7 @@ public class InventoryTransferFacade
      */
     protected DecimalFormat df = new DecimalFormat(constantsMap.get("currencyFormat"));
     private static final String inventoryLockInsert = "insert into inventoryLockRecords values ";
-    private static final String inventoryLockDelete = "delete from inventoryLockRecords where inventoryIndex in (";
+    private static final String inventoryLockDelete = "delete from inventoryLockRecords where companyId=${CompanyId} and inventoryIndex in (";
 
 
     /**
