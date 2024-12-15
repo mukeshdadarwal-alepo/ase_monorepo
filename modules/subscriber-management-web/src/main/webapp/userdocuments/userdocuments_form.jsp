@@ -83,17 +83,12 @@
 				$(".allfiles").show();
 			}	
 	});
-	$("#alepo-userdocuments-fm").submit(function(event) {
-		event.preventDefault(); 
-        var form = $(this);
-        if (form.valid()) {
-			resetDocument();
-        }
-    });
+
  }); 
  
  function onSuccessExecute(data){
-	 	oTableUserDocuments.draw(true);
+        resetDocument();
+	 	parent.oTableUserDocuments.draw(true);
 		$('.save-button').hide();
  }
   
@@ -101,6 +96,8 @@
 	        $('#documentType').val('');
 	        $('#user_document').val('');
 	        $('#uploadDocument').val('');
+	        const fileNameDisplay = document.getElementById('fileName');
+	        fileNameDisplay.textContent = 'No file chosen';
 	        $('#description').val('');
  }
  
