@@ -1264,5 +1264,53 @@
 			<finder-column name="state" comparator="!=" />
 		</finder>
 	</entity>
-	
+	<entity name="PortRequests" table="portrequests" local-service="true" cache-enabled="false">
+		<column name="portRequestId" type="long" primary="true" db-name="PortRequestId" />
+		<column name="transactionId" type="String" db-name="TransactionId" />
+		<column name="portDirection" type="String" db-name="PortDirection" />
+		<column name="portStatus" type="int" db-name="PortStatus" />
+		<column name="requestedPortDate" type="Date" db-name="RequestedPortDate" />
+		<column name="lastModifiedDate" type="Date" db-name="LastModifiedDate" />
+		<column name="numbertoPort" type="String" db-name="NumbertoPort" />
+		<column name="customerFirstname" type="String" db-name="CustomerFirstname" />
+		<column name="customerLastname" type="String" db-name="CustomerLastname" />
+		<column name="subscriberId" type="String" db-name="SubscriberId" />
+		<column name="currentProviderId" type="String" db-name="CurrentProviderId" />
+		<column name="currentProviderName" type="String" db-name="CurrentProviderName" />
+		<column name="accountNumber" type="String" db-name="AccountNumber" />
+		<column name="email" type="String" db-name="Email" />
+		<column name="contactNumber" type="String" db-name="ContactNumber" />
+		<column name="validationPIN" type="String" db-name="ValidationPIN" />
+		<column name="addressLine1" type="String" db-name="AddressLine1" />
+		<column name="addressLine2" type="String" db-name="AddressLine2" />
+		<column name="city" type="String" db-name="City" />
+		<column name="state" type="String" db-name="State" />
+		<column name="postalCode" type="String" db-name="PostalCode" />
+		<column name="country" type="long" db-name="Country" />
+		<column name="deviceId" type="String" db-name="DeviceId" />
+		<column name="cancelDependencies" type="String" db-name="CancelDependencies" />
+		<column name="preferredWindow" type="String" db-name="PreferredWindow" />
+		<column name="dealerName" type="String" db-name="DealerName" />
+		<column name="dealerContact" type="String" db-name="DealerContact" />
+		<column name="dealerContactNo" type="String" db-name="DealerContactNo" />
+		<column name="rejectionReason" type="String" db-name="RejectionReason" />
+		<column name="customField1" type="String" db-name="CustomField1" />
+		<column name="customField2" type="String" db-name="CustomField2" />
+		<column name="customField3" type="String" db-name="CustomField3" />
+		<column name="customField4" type="String" db-name="CustomField4" />
+		<column name="customField5" type="String" db-name="CustomField5" />
+		<column name="customNumField1" type="double" db-name="CustomNumField1" />
+		<column name="customNumField2" type="double" db-name="CustomNumField2" />
+		<column name="customNumField3" type="double" db-name="CustomNumField3" />
+		<column name="customNumField4" type="double" db-name="CustomNumField4" />
+		<column name="customNumField5" type="double" db-name="CustomNumField5" />
+		<column name="customDateField1" type="Date" db-name="CustomDateField1" />
+		<column name="customDateField2" type="Date" db-name="CustomDateField2" />
+		<column name="customDateField3" type="Date" db-name="CustomDateField3" />
+		<column name="customDateField4" type="Date" db-name="CustomDateField4" />
+		<column name="customDateField5" type="Date" db-name="CustomDateField5" />
+		<finder name="SubscriberId" return-type="PortRequests">
+			<finder-column name="subscriberId" />
+		</finder>
+	</entity>
 </service-builder>
