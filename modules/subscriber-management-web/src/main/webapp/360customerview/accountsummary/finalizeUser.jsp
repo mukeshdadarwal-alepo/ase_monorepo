@@ -40,7 +40,6 @@
 	esimURL.setWindowState(LiferayWindowState.POP_UP);
 	esimURL.setParameter("mvcPath", "/managedaddonservices/esimswitchservice.jsp");
 	esimURL.setParameter("userId", subscriber.getSubscriberId());
-	esimURL.setParameter("finalize", "true");
 %>
 
 <script type="text/javascript">

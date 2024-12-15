@@ -28,11 +28,7 @@
     <form id="alepo-esimswitchservice-fm" name="<portlet:namespace/>mangeservice-fm">
         <alepo-core:div class="col-md-12 pb-2 px-4">
             <alepo-core:div class="row mt-1">
-                <% if (isFinalize) { %>
-                <label><liferay-ui:message key="ESIM_SERVICE_FINALIZATION"/></label>
-                <% } else { %>
-                <label><liferay-ui:message key="ESIM_SIM_REPLACEMENT"/></label>
-                <% } %>
+                <label><liferay-ui:message key="ESIM_FORCE_CANCELLATION"/></label>
             </alepo-core:div>
 
         </alepo-core:div>
