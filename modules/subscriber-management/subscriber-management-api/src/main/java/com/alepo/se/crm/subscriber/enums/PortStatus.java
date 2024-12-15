@@ -1,7 +1,7 @@
 package com.alepo.se.crm.subscriber.enums;
 
 /**
- * Enum representing various states of inventory.
+ * Enum representing various status of portRequests.
  */
 public enum PortStatus
 {
