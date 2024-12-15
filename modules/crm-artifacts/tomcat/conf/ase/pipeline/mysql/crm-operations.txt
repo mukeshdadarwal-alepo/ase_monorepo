@@ -3004,3 +3004,12 @@ JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.switchproduct.eop
 [authenticateReseller]
 JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@username,password
 JavaProcessor@|@com.alepo.se.crm.reseller.processor.AffiliateAuthenticatorProcessor@|@
+
+[addPortRequest][Add port Request in system]
+JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@PortDirection,NumberToPort
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.AddPortRequestProcessor@|@
+JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"entityClass":"com.alepo.se.crm.subscriber.model.PortRequests","generatePrimaryKey":"true","command":"add","uniqueCheckColumns":"transactionId"}
+
+[updatePortRequest][Update port Request in system]
+JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@portStatus,rejectionReason,susbscriberId
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.UpdatePortRequestProcessor@|@
