@@ -1309,8 +1309,8 @@
 		<column name="customDateField3" type="Date" db-name="CustomDateField3" />
 		<column name="customDateField4" type="Date" db-name="CustomDateField4" />
 		<column name="customDateField5" type="Date" db-name="CustomDateField5" />
-		<finder name="SubscriberId" return-type="PortRequests">
-			<finder-column name="subscriberId" />
+		<finder name="NumberToPort" return-type="PortRequests">
+			<finder-column name="NumberToPort" />
 		</finder>
 	</entity>
 </service-builder>
