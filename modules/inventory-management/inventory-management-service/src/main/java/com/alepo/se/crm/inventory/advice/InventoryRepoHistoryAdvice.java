@@ -14,7 +14,6 @@ import com.alepo.se.workflow.handler.DelegateHandlerThreadLocal;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
-
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
@@ -67,9 +66,11 @@ public class InventoryRepoHistoryAdvice
         InventoryRepository inventoryRepository = (InventoryRepository) jp.getArgs()[0];
         String username = getUsername();
         String subscriberId;
-        if(DelegateHandlerThreadLocal.getThreadObect().getContext() != null){
+        if (DelegateHandlerThreadLocal.getThreadObect().getContext() != null)
+        {
             subscriberId = (String) DelegateHandlerThreadLocal.getThreadObect().getContext().getValue("subscriberId");
-        }else
+        }
+        else
         {
             subscriberId = getUserId(String.valueOf(inventoryRepository.getUserIndex()));
         }
@@ -94,6 +95,7 @@ public class InventoryRepoHistoryAdvice
                         Integer oldStatus = (Integer) oldData[0];
                         String oldLocation = String.valueOf(oldData[1]);
                         String oldUserIndex = String.valueOf(oldData[2]);
+                        Integer oldEsimStatus = (Integer) oldData[3];
                         if (oldStatus != inventoryRepository.getStatus())
                         {
                             logger.debug("inventoryRepository " + inventoryRepository.getInventoryItem() + " new Status  "
@@ -122,6 +124,12 @@ public class InventoryRepoHistoryAdvice
                         {
                             logger.debug("inventoryRepository " + inventoryRepository.getInventoryItem() + " new userindex "
                                     + inventoryRepository.getUserIndex() + " old userindex  " + oldUserIndex);
+                            writeInventoryRepoHistory(inventoryRepository, oldData, username, subscriberId);
+                        }
+                        else if (oldEsimStatus != inventoryRepository.getEsimStatus())
+                        {
+                            logger.debug("inventoryRepository " + inventoryRepository.getInventoryItem() + " new eSIM profile Status "
+                                    + inventoryRepository.getEsimStatus() + " old eSIM profile Status " + oldEsimStatus);
                             writeInventoryRepoHistory(inventoryRepository, oldData, username, subscriberId);
                         }
                     }
@@ -256,7 +264,7 @@ public class InventoryRepoHistoryAdvice
     {
         try
         {
-            String query = "Select Status,Location, UserIndex from inventoryrepository where inventoryRepositoryIndex=" + inventoryRepositoryIndex;
+            String query = "Select Status, Location, UserIndex, esimStatus from inventoryrepository where inventoryRepositoryIndex=" + inventoryRepositoryIndex;
             logger.debug("Query to fetch status and location " + query);
             List<Object[]> status = (List) CustomQueryLocalServiceUtil.queryResultSet(query, null, null, null, 1);
             if (status.size() == 1)
