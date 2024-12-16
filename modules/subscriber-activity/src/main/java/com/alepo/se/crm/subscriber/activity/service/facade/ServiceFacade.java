@@ -984,19 +984,24 @@ public final class ServiceFacade
             {
                 paramDifference(originalAttributes, updatedChangedAttributes, serviceTransactionIndex);
             }
+            boolean isESimSwitchRequest = false;
             if (isESimService(serviceParameters))
             {
-                boolean isESimSwitchRequest = EsimActivityUtil.isESimSwitchRequest(servicesTransaction, serviceParameters);
+                isESimSwitchRequest = EsimActivityUtil.isESimSwitchRequest(servicesTransaction, serviceParameters);
                 if (isESimSwitchRequest)
                 {
                     validateEsimServiceCancellation(ctx, servicesTransaction);
                     EsimActivityUtil.processEsimInventoryAllocation(ctx, serviceParameters, serviceRequest);
                 }
             }
-            //Update Service
+            // Update Service
             ServicesTransactionsLocalServiceUtil.updateServiceTransaction(serviceTransactionIndex, serviceRequest.getInputDataParameters(),
                     subscriber, subscriberDetail);
             //
+            if (isESimSwitchRequest)
+            {
+                handleEsimPostUpdate(ctx, servicesTransaction);
+            }
         }
         if (ctx.getOperationCode().equalsIgnoreCase("updateSubscriberService"))
         {
@@ -1336,19 +1341,31 @@ public final class ServiceFacade
     }
 
 
-    public void handleEsimPostCancellation(DelegateContext ctx, ServicesTransactions serviceTransaction)
+    public void handleEsimPostCancelOrUpdate(DelegateContext ctx, ServicesTransactions serviceTransaction)
     {
         boolean isBlockICCID = Boolean.parseBoolean((String) ctx.getValue("isBlockICCID"));
         boolean isPurchaseOperation = Boolean.parseBoolean((String) ctx.getValue("isPurchaseRequest"));
         if (isBlockICCID)
         {
-            blockICCID((String) ctx.getValue("ICCID"));
+            blockICCID((String) ctx.getValue("iccidToBlock"));
         }
         else if (isPurchaseOperation)
         {
             InventoryRepository inventory = InventoryRepositoryLocalServiceUtil.getInventoryRepository((String) ctx.getValue("ICCID"));
             EsimActivityUtil.processESimCancelOrder((String) ctx.getValue("EID"), (String) ctx.getValue("ICCID"), ctx, inventory, true);
         }
+    }
+
+
+    public void handleEsimPostCancellation(DelegateContext ctx, ServicesTransactions serviceTransaction)
+    {
+        handleEsimPostCancelOrUpdate(ctx, serviceTransaction);
+    }
+
+
+    public void handleEsimPostUpdate(DelegateContext ctx, ServicesTransactions serviceTransaction)
+    {
+        handleEsimPostCancelOrUpdate(ctx, serviceTransaction);
     }
 
 
@@ -1368,6 +1385,7 @@ public final class ServiceFacade
             if (forceCancel)
             {
                 ctx.setValue("isBlockICCID", "true");
+                ctx.setValue("iccidToBlock", iccidValue);
             }
         }
         if (!isAllowCancel && !forceCancel)

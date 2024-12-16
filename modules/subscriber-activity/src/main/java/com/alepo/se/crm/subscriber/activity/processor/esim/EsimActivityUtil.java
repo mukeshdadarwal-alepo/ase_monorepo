@@ -34,6 +34,7 @@ import com.liferay.portal.kernel.util.GetterUtil;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.regex.Pattern;
 
 import org.apache.commons.lang.StringUtils;
@@ -48,7 +49,7 @@ public class EsimActivityUtil
 
     private static boolean isLocalInventoryFlow()
     {
-        return GetterUtil.getBoolean(ConfUtil.getInstance().getKeyValue("eSim Configurations", "enableLocalInventory", StringPool.BLANK), false);
+        return GetterUtil.getBoolean(ConfUtil.getInstance().getKeyValue("eSim Configurations", "enableLocalInventory", StringPool.BLANK), true);
     }
 
 
@@ -59,7 +60,7 @@ public class EsimActivityUtil
         String iccidValue = eSimServiceParameters.get(StringPoolExt.ICCID);
         if (isLocalInventoryFlow())
         {
-            processLocalInventory(eidValue, iccidValue, ctx);
+            processLocalInventory(eidValue, iccidValue, ctx, eSimServiceParameters, serviceRequest);
         }
         else
         {
@@ -68,12 +69,16 @@ public class EsimActivityUtil
     }
 
 
-    private static void processLocalInventory(String eidValue, String iccidValue, DelegateContext ctx)
+    private static void processLocalInventory(String eidValue, String iccidValue, DelegateContext ctx, Map<String, String> eSimServiceParameters,
+            ServiceRequest serviceRequest)
     {
         InventoryRepository inventory = null;
         if (StringUtils.isBlank(iccidValue))
         {
             inventory = selectRandomICCID(ctx.getOperationCode());
+            String imsiValue = getIMSIFromBundledInventory(inventory, serviceRequest);
+            eSimServiceParameters.put(StringPoolExt.ICCID, inventory.getInventoryItem());
+            eSimServiceParameters.put(StringPoolExt.IMSI, imsiValue);
         }
         else
         {
@@ -152,11 +157,20 @@ public class EsimActivityUtil
         try
         {
             String queryId = StringPool.BLANK;
-            if (operation.equalsIgnoreCase(PipelineOperationsConstants.ADDSUBSCRIBER))
+            /*
+             * operations1 is set of operations which use query
+             * "INVENTORY_ALLOCATION.LIST" for listing eligible inventories for allocation
+             * from UI. operations2 is set of operations which use query
+             * "INVENTORY_ALLOCATION_SERVICES.LIST" for listing eligible inventories for
+             * allocation from UI
+             */
+            Set<String> operations1 = Set.of(PipelineOperationsConstants.ADDSUBSCRIBER, PipelineOperationsConstants.ADDSUBSCRIPTIONSERVICE);
+            Set<String> operations2 = Set.of(PipelineOperationsConstants.PURCHASESERVICE, PipelineOperationsConstants.UPDATESUBSCRIBERSERVICE);
+            if (operations1.contains(operation))
             {
                 queryId = "INVENTORY_ALLOCATION.LIST";
             }
-            else if (operation.equalsIgnoreCase(PipelineOperationsConstants.PURCHASESERVICE))
+            else if (operations2.contains(operation))
             {
                 queryId = "INVENTORY_ALLOCATION_SERVICES.LIST";
             }
