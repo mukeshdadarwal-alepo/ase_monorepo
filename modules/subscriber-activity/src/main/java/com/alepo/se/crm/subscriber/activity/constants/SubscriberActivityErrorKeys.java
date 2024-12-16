@@ -285,4 +285,7 @@ public interface SubscriberActivityErrorKeys extends BasicErrorCodes
     public static final String KEY_NO_PORT_REQUEST_FOUND = "NO_PORT_REQUEST_FOUND";
     public static final String KEY_FAILED_TO_UPDATE_PORT_REQUEST = "FAILED_TO_UPDATE_PORT_REQUEST";
     public static final String KEY_FAILED_TO_ADD_PORT_REQUEST = "FAILED_TO_ADD_PORT_REQUEST";
+    public static final String KEY_FAILED_TO_LINK_SUBSCRIBER = "FAILED_TO_LINK_SUBSCRIBER";
+    public static final String KEY_FAILED_TO_DELINK_SUBSCRIBER = "FAILED_TO_DELINK_SUBSCRIBER";
+    public static final String KEY_FAILED_TO_UPDATE_SELFCARE_STATUS = "FAILED_TO_UPDATE_SELFCARE_STATUS";
 }
