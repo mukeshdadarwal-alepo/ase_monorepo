@@ -49,7 +49,7 @@ public class UpdatePortRequestProcessor extends RequestProcessorAbstract
             portRequest.setLastModifiedDate(new Date());
             PortRequestsLocalServiceUtil.updatePortRequests(portRequest);
             OperationsEvent event = OperationsEventLocalServiceUtil.getOperationsEvent(PipelineOperationsConstants.UPDATEPORTREQUEST);
-            if (event != null && event.isOperationHistorySupported())
+            if (event != null && event.isOperationHistorySupported() && ctx.containsKey("subscriberId"))
             {
                 SubscriberOperationsHistoryUtil.writeOperationsHistory(event.getCommandName(), event, ctx);
             }
