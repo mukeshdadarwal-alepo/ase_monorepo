@@ -54,8 +54,9 @@ public class PortRequestsLocalServiceImpl extends PortRequestsLocalServiceBaseIm
     @Override
     public PortRequests addPortRequests(PortRequests portRequests)
     {
-        portRequests.setRequestedPortDate(new Date());
-        portRequests.setLastModifiedDate(new Date());
+        Date currentDate = new Date();
+        portRequests.setRequestedPortDate(currentDate);
+        portRequests.setLastModifiedDate(currentDate);
         portRequests.setTransactionId(UUID.randomUUID().toString());
         return super.addPortRequests(portRequests);
     }
