@@ -403,7 +403,7 @@
 
 	function viewQRCode(){
 		var url = '<%=viewQRDetails%>';
-		modalPopup('eSim Activation Details',url,"450","430");
+		modalPopup('<liferay-ui:message key="ESIM_ACTIVATION_LINK"/>',url,"450","430");
 		return true;
 	}
 </script>
