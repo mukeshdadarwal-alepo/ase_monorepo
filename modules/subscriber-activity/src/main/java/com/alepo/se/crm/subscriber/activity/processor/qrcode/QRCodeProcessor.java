@@ -1,4 +1,5 @@
 package com.alepo.se.crm.subscriber.activity.processor.qrcode;
+
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.crm.subscriber.model.QrCode;
@@ -22,11 +23,15 @@ import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
+
 import java.util.Date;
 import java.util.Iterator;
 import java.util.Map;
+
 import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
+
+
 /**
  * Handles the processing of QR code-related requests such as creation, update, deletion,
  * and retrieval. This class extends RequestProcessorAbstract to implement the specific
@@ -39,8 +44,11 @@ import org.osgi.service.component.annotations.Component;
 @Component(service = RequestProcessorAbstract.class)
 public class QRCodeProcessor extends RequestProcessorAbstract
 {
+
     private static Log logger = LogFactoryUtil.getLog(QRCodeProcessor.class);
-    private Long subscriberIndex = 0l;
+    private long subscriberIndex;
+
+
     /**
      * Constructs a new QRCodeProcessor with the specified configuration parameter.
      *
@@ -55,6 +63,8 @@ public class QRCodeProcessor extends RequestProcessorAbstract
     {
         super(configurationParam, false);
     }
+
+
     /**
      * Processes the incoming request for QR code operations based on the delegate
      * context. This method acts as an entry point for QR code creation, update, deletion,
@@ -77,13 +87,13 @@ public class QRCodeProcessor extends RequestProcessorAbstract
         switch (configParameters)
         {
             case PipelineOperationsConstants.ESIMADDQRCODE :
-                delegateResponse = addQRCode(ctx, delegateResponse);
+                addQRCode(ctx, delegateResponse);
                 break;
             case PipelineOperationsConstants.ESIMUPDATEQRCODE :
                 updateQRCode(ctx, delegateResponse);
                 break;
             case PipelineOperationsConstants.ESIMGETQRCODEDETAILS :
-                delegateResponse = getQrCodeDetails(ctx, delegateResponse);
+                getQrCodeDetails(ctx, delegateResponse);
                 break;
             case PipelineOperationsConstants.ESIMDELETEQRCODE :
                 deleteQrCode(ctx, delegateResponse);
@@ -94,75 +104,8 @@ public class QRCodeProcessor extends RequestProcessorAbstract
         }
         return delegateResponse;
     }
-    /**
-     * Deletes the QR code specified in the delegate context and updates the delegate
-     * response.
-     *
-     * @param ctx The delegate context containing the QR code identifier to be deleted.
-     * @param delegateResponse The response object to be updated after the QR code is
-     *            deleted.
-     *
-     * @AIGeneratedComment.
-     */
-    private void deleteQrCode(DelegateContext ctx, DelegateResponse delegateResponse)
-    {
-        try
-        {
-            QrCode qrCode = existingQrCode(subscriberIndex);
-            if (null != qrCode)
-            {
-                addQrCodeHistory(qrCode);
-                QrCodeLocalServiceUtil.deleteQrCode(qrCode);
-                logger.debug("Deleted qr code : " + qrCode);
-                ctx.setValue("QrCodeString", QRCodeHelper.createQRCode(qrCode.getQrcodeString()));
-            }
-            else
-            {
-                delegateResponse.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_QR_CODE_NOT_CREATED);
-            }
-        }
-        catch (SystemException | JSONException e)
-        {
-            logger.info("Error Occured : " + e.getMessage());
-        }
-    }
-    /**
-     * Retrieves the details of a QR code based on the delegate context and updates the
-     * delegate response.
-     *
-     * @param ctx The delegate context containing the QR code identifier.
-     * @param delegateResponse The response object to be updated with the QR code details.
-     * @return The updated delegate response with the QR code details.
-     *
-     * @AIGeneratedComment.
-     */
-    private DelegateResponse getQrCodeDetails(DelegateContext ctx, DelegateResponse delegateResponse)
-    {
-        try
-        {
-            QrCode qrCode = existingQrCode(subscriberIndex);
-            if (qrCode != null)
-            {
-                JSONObject jsonObj = JSONFactoryUtil.createJSONObject(qrCode.getQrcodeString());
-                Iterator<String> keysIterator = jsonObj.keys();
-                while (keysIterator.hasNext())
-                {
-                    String key = keysIterator.next();
-                    delegateResponse.setValue(key, StringUtils.defaultString(jsonObj.getString(key)));
-                }
-                delegateResponse.setValue("QrCodeString", QRCodeHelper.createQRCode(qrCode.getQrcodeString()));
-            }
-            else
-            {
-                delegateResponse.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_RECORD_NOT_FOUND);
-            }
-        }
-        catch (SystemException | JSONException e)
-        {
-            logger.info("Error Occured : " + e.getMessage());
-        }
-        return delegateResponse;
-    }
+
+
     /**
      * Adds a new QR code based on the delegate context and updates the delegate response.
      *
@@ -173,7 +116,7 @@ public class QRCodeProcessor extends RequestProcessorAbstract
      *
      * @AIGeneratedComment.
      */
-    private DelegateResponse addQRCode(DelegateContext ctx, DelegateResponse delegateResponse)
+    private void addQRCode(DelegateContext ctx, DelegateResponse delegateResponse)
     {
         try
         {
@@ -184,13 +127,19 @@ public class QRCodeProcessor extends RequestProcessorAbstract
         {
             logger_.info("No subscriber exists with the subscriber index : " + subscriberIndex);
             delegateResponse.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_RECORD_NOT_FOUND);
-            return delegateResponse;
+            return;
         }
         try
         {
-            Map<String, Object> paramMap = ctx.getKeyparamMap();
-            if (existingQrCode(subscriberIndex) == null)
+            boolean isAddQrCode = true;
+            QrCode existingQrCode = getExistingQrCode(ctx);
+            if (existingQrCode != null)
             {
+                isAddQrCode = checkIfEsimSwicthRequest(ctx, existingQrCode);
+            }
+            if (isAddQrCode)
+            {
+                Map<String, Object> paramMap = ctx.getKeyparamMap();
                 QrCode qrCode = QrCodeLocalServiceUtil.createQrCode(CounterLocalServiceUtil.increment(QrCode.class.getName()));
                 qrCode.setGenerateDate(new Date());
                 // set 1 for active,0 for inactive
@@ -210,24 +159,11 @@ public class QRCodeProcessor extends RequestProcessorAbstract
         }
         catch (SystemException e)
         {
-            logger.info("Error Occured : " + e.getMessage());
+            logger.error("Error Occured : " + e.getMessage());
         }
-        return delegateResponse;
     }
-    /**
-     * Retrieves an existing QR code associated with the given subscriber index.
-     *
-     * @param subscriberIndex The index of the subscriber whose QR code is to be
-     *            retrieved.
-     * @return The retrieved QR code if it exists.
-     * @throws SystemException if there is an error accessing the system's data.
-     *
-     * @AIGeneratedComment.
-     */
-    private QrCode existingQrCode(Long subscriberIndex) throws SystemException
-    {
-        return QrCodeLocalServiceUtil.getQrCodeBySubscriberIndex(subscriberIndex);
-    }
+
+
     /**
      * Updates the QR code information based on the context and response provided.
      *
@@ -242,7 +178,7 @@ public class QRCodeProcessor extends RequestProcessorAbstract
         try
         {
             Map<String, Object> paramMap = ctx.getKeyparamMap();
-            QrCode qrCode = existingQrCode(subscriberIndex);
+            QrCode qrCode = getExistingQrCode(ctx);
             if (qrCode != null)
             {
                 addQrCodeHistory(qrCode);
@@ -266,6 +202,80 @@ public class QRCodeProcessor extends RequestProcessorAbstract
             logger.info("Error Occured : " + e.getMessage());
         }
     }
+
+
+    /**
+     * Deletes the QR code specified in the delegate context and updates the delegate
+     * response.
+     *
+     * @param ctx The delegate context containing the QR code identifier to be deleted.
+     * @param delegateResponse The response object to be updated after the QR code is
+     *            deleted.
+     *
+     * @AIGeneratedComment.
+     */
+    private void deleteQrCode(DelegateContext ctx, DelegateResponse delegateResponse)
+    {
+        try
+        {
+            QrCode qrCode = getExistingQrCode(ctx);
+            if (null != qrCode)
+            {
+                addQrCodeHistory(qrCode);
+                QrCodeLocalServiceUtil.deleteQrCode(qrCode);
+                logger.debug("Deleted qr code : " + qrCode);
+                ctx.setValue("QrCodeString", QRCodeHelper.createQRCode(qrCode.getQrcodeString()));
+            }
+            else
+            {
+                delegateResponse.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_QR_CODE_NOT_CREATED);
+            }
+        }
+        catch (SystemException | JSONException e)
+        {
+            logger.info("Error Occured : " + e.getMessage());
+        }
+    }
+
+
+    /**
+     * Retrieves the details of a QR code based on the delegate context and updates the
+     * delegate response.
+     *
+     * @param ctx The delegate context containing the QR code identifier.
+     * @param delegateResponse The response object to be updated with the QR code details.
+     * @return The updated delegate response with the QR code details.
+     *
+     * @AIGeneratedComment.
+     */
+    private void getQrCodeDetails(DelegateContext ctx, DelegateResponse delegateResponse)
+    {
+        try
+        {
+            QrCode qrCode = getExistingQrCode(ctx);
+            if (qrCode != null)
+            {
+                JSONObject jsonObj = JSONFactoryUtil.createJSONObject(qrCode.getQrcodeString());
+                Iterator<String> keysIterator = jsonObj.keys();
+                while (keysIterator.hasNext())
+                {
+                    String key = keysIterator.next();
+                    delegateResponse.setValue(key, StringUtils.defaultString(jsonObj.getString(key)));
+                }
+                delegateResponse.setValue("QrCodeString", QRCodeHelper.createQRCode(qrCode.getQrcodeString()));
+            }
+            else
+            {
+                delegateResponse.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_RECORD_NOT_FOUND);
+            }
+        }
+        catch (SystemException | JSONException e)
+        {
+            logger.info("Error Occured : " + e.getMessage());
+        }
+    }
+
+
     /**
      * Adds the provided QR code to the history log.
      *
@@ -298,5 +308,44 @@ public class QRCodeProcessor extends RequestProcessorAbstract
             logger.info("It seems that there is an issue with adding update qr code history");
         }
     }
-}
 
+
+    /**
+     * Retrieves an existing QR code associated with the given subscriber index.
+     * 
+     * @param ctx
+     *
+     * @param subscriberIndex The index of the subscriber whose QR code is to be
+     *            retrieved.
+     * @return The retrieved QR code if it exists.
+     * @throws SystemException if there is an error accessing the system's data.
+     *
+     * @AIGeneratedComment.
+     */
+    private QrCode getExistingQrCode(DelegateContext ctx)
+    {
+        if (ctx.containsKey("serviceTransactionIndex"))
+        {
+            long serviceTransactionIndex = Long.valueOf(ctx.getStringValue("serviceTransactionIndex"));
+            return QrCodeLocalServiceUtil.getQrCodeBySubscriberAndEntity(subscriberIndex, ServicesTransactions.class.getName(),
+                    serviceTransactionIndex);
+        }
+        else
+        {
+            return QrCodeLocalServiceUtil.getQrCodeBySubscriberIndex(subscriberIndex);
+        }
+    }
+
+
+    private boolean checkIfEsimSwicthRequest(DelegateContext ctx, QrCode qrCode)
+    {
+        boolean isEsimSwitchRequest = GetterUtil.getBoolean(ctx.getValue("isEsimSwitchRequest"), false);
+        if (isEsimSwitchRequest)
+        {
+            addQrCodeHistory(qrCode);
+            QrCodeLocalServiceUtil.deleteQrCode(qrCode);
+            return true;
+        }
+        return false;
+    }
+}

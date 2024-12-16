@@ -146,7 +146,7 @@ public class PlanSwitchRollOverProcessor extends RequestProcessorAbstract
                         logger_.debug("Rollovered Balance : " + rolledoverBalance);
                         logger_.debug("New bank balance before rollover  : " + newBankInstances.getBalance());
                         RolloverPolicies policy = RolloverPolicyUtility.getInstance().fetchRolloverPolicy(cancelServiceOptionIndex, oldBankInstancesList.get(bankInstancesIncrement).getBankTypeIndex());
-                        if (!policy.isCarryForwardAcrossCycles()) {
+                        if (policy!=null && !policy.isCarryForwardAcrossCycles()) {
                             rolledoverBalance=0d;
                         }
                         if (rolledoverBalance > 0)
