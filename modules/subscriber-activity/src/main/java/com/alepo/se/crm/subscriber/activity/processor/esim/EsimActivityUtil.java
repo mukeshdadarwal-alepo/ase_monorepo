@@ -48,7 +48,7 @@ public class EsimActivityUtil
 
     private static boolean isLocalInventoryFlow()
     {
-        return GetterUtil.getBoolean(ConfUtil.getInstance().getKeyValue("eSim Configurations", "enableLocalInventory", StringPool.BLANK), false);
+        return GetterUtil.getBoolean(ConfUtil.getInstance().getKeyValue("eSim Configurations", "enableLocalInventory", StringPool.BLANK), true);
     }
 
 
@@ -59,7 +59,7 @@ public class EsimActivityUtil
         String iccidValue = eSimServiceParameters.get(StringPoolExt.ICCID);
         if (isLocalInventoryFlow())
         {
-            processLocalInventory(eidValue, iccidValue, ctx);
+            processLocalInventory(eidValue, iccidValue, ctx, eSimServiceParameters, serviceRequest);
         }
         else
         {
@@ -68,12 +68,16 @@ public class EsimActivityUtil
     }
 
 
-    private static void processLocalInventory(String eidValue, String iccidValue, DelegateContext ctx)
+    private static void processLocalInventory(String eidValue, String iccidValue, DelegateContext ctx, Map<String, String> eSimServiceParameters,
+            ServiceRequest serviceRequest)
     {
         InventoryRepository inventory = null;
         if (StringUtils.isBlank(iccidValue))
         {
             inventory = selectRandomICCID(ctx.getOperationCode());
+            String imsiValue = getIMSIFromBundledInventory(inventory, serviceRequest);
+            eSimServiceParameters.put(StringPoolExt.ICCID, inventory.getInventoryItem());
+            eSimServiceParameters.put(StringPoolExt.IMSI, imsiValue);
         }
         else
         {
