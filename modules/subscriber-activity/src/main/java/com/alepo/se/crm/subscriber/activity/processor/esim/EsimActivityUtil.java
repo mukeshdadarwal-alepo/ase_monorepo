@@ -34,6 +34,7 @@ import com.liferay.portal.kernel.util.GetterUtil;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.regex.Pattern;
 
 import org.apache.commons.lang.StringUtils;
@@ -156,11 +157,20 @@ public class EsimActivityUtil
         try
         {
             String queryId = StringPool.BLANK;
-            if (operation.equalsIgnoreCase(PipelineOperationsConstants.ADDSUBSCRIBER))
+            /*
+             * operations1 is set of operations which use query
+             * "INVENTORY_ALLOCATION.LIST" for listing eligible inventories for allocation
+             * from UI. operations2 is set of operations which use query
+             * "INVENTORY_ALLOCATION_SERVICES.LIST" for listing eligible inventories for
+             * allocation from UI
+             */
+            Set<String> operations1 = Set.of(PipelineOperationsConstants.ADDSUBSCRIBER, PipelineOperationsConstants.ADDSUBSCRIPTIONSERVICE);
+            Set<String> operations2 = Set.of(PipelineOperationsConstants.PURCHASESERVICE, PipelineOperationsConstants.UPDATESUBSCRIBERSERVICE);
+            if (operations1.contains(operation))
             {
                 queryId = "INVENTORY_ALLOCATION.LIST";
             }
-            else if (operation.equalsIgnoreCase(PipelineOperationsConstants.PURCHASESERVICE))
+            else if (operations2.contains(operation))
             {
                 queryId = "INVENTORY_ALLOCATION_SERVICES.LIST";
             }
