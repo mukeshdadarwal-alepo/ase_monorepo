@@ -3004,3 +3004,16 @@ JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.switchproduct.eop
 [authenticateReseller]
 JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@username,password
 JavaProcessor@|@com.alepo.se.crm.reseller.processor.AffiliateAuthenticatorProcessor@|@
+
+[UpdateSelfcareStatus]
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.UpdateAccountProcessor@|@
+
+[LinkSubscriber]
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.wsrc.processor.TokenValidatorProcessor@|@
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.UpdateAccountProcessor@|@
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.userhierarchy.SubscriberHierarchyProcessor@|@
+
+[DeLinkSubscriber]
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.UpdateAccountProcessor@|@
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.userhierarchy.SubscriberHierarchyProcessor@|@
+
