@@ -1867,7 +1867,6 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
         serviceTransaction.setRatingTokens(StringPool.BLANK);
         serviceTransaction.setServiceTokens(StringPool.BLANK);
         serviceTransaction.setPriorityTokens(StringPool.BLANK);
-        serviceTransaction.setBarringStatus(BARRED);
         // reset input parameters
         resetParameters(serviceTransaction, option, subscriber);
         if (subscriber.isPrepaid() && !serviceTransaction.fetchServiceOption().isPerpetual())
