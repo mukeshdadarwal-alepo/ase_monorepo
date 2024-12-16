@@ -38,7 +38,7 @@ public class UpdatePortRequestProcessor extends RequestProcessorAbstract
         DelegateResponse response = getNewResponseObject();
         try
         {
-            PortRequests portRequest = PortRequestsLocalServiceUtil.getPortRequestsBySubscriberId(ctx.getStringValue("subscriberId"));
+            PortRequests portRequest = PortRequestsLocalServiceUtil.getPortRequestsByNumbertoPort(ctx.getStringValue("NumberToPort"));
             if (portRequest == null)
             {
                 response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_NO_PORT_REQUEST_FOUND);
