@@ -168,6 +168,16 @@ public class EsimActivationProcessor extends RequestProcessorAbstract
         return response;
     }
 
+    /**
+     * Validates the mandatory parameters for downloadOrder API required for eSIM activation based on the local inventory configuration.
+     * If local inventory is enabled, it checks for ICCID presence.
+     * If local inventory is disabled, it checks for profile type presence.
+     *
+     * @param ctx The DelegateContext containing the request parameters
+     * @throws AlepoRollBackException if mandatory parameters are missing:
+     *         - When local inventory is enabled: if ICCID is missing or blank
+     *         - When local inventory is disabled: if profile type is missing or blank
+     */
     private void validateMandatoryParameter(DelegateContext ctx) {
         String localInventory = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "eSim Configurations", "enableLocalInventory");
         if (Boolean.parseBoolean(localInventory)) {
