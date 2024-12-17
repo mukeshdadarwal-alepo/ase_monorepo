@@ -3005,7 +3005,6 @@ JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.switchproduct.eop
 JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@username,password
 JavaProcessor@|@com.alepo.se.crm.reseller.processor.AffiliateAuthenticatorProcessor@|@
 
-<<<<<<< HEAD
 [addPortRequest][Add port Request in system]
 JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@PortDirection,NumberToPort
 JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"entityClass":"com.alepo.se.crm.subscriber.model.PortRequests","generatePrimaryKey":"true","command":"add","uniqueCheckColumns":"transactionId"}
@@ -3018,7 +3017,6 @@ JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.UpdatePortRequest
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchPortRequestProcessor@|@
 JavaProcessor@|@com.alepo.se.administrator.processor.list.SqlTableConfigProcessor@|@{"withoutWhereClause":"true","request":"portStatus:portRequests.portStatus:eq;portRequestId:portRequests.portRequestId:eq;requestedPortDate:portRequests.requestedPortDate:eq;portRequests.subscriberId:subscriberId:eq;portRequests.numberToPort:numberToPort:eq;","response":"portRequests.portrequestId:portRequestId;portRequests.transactionId:transactionId;portRequests.portDirection:portDirection;portRequests.portStatus:portStatus;portRequests.requestedPortDate:requestedPortDate;portRequests.lastModifiedDate:lastModifiedDate;portRequests.numberToPort:numberToPort;portRequests.customerFirstname:customerFirstname;portRequests.customerLastname:customerLastname;portRequests.subscriberId:subscriberId;portRequests.currentProviderId:currentProviderId;portRequests.currentProviderName:currentProviderName;portRequests.accountNumber:accountNumber;portRequests.email:email;portRequests.contactNumber:contactNumber;portRequests.validationPin:validationPin;portRequests.addressLine1:addressLine1;portRequests.addressLine2:addressLine2;portRequests.city:city;portRequests.state:state;portRequests.postalCode:postalCode;portRequests.country:country;portRequests.deviceId:deviceId;portRequests.cancelDependencies:cancelDependencies;portRequests.preferredWindow:preferredWindow;portRequests.dealerName:dealerName;portRequests.dealerContact:dealerContact;portRequests.dealerContactNo:dealerContactNo;portRequests.rejectionReason:rejectionReason;portRequests.customField1:customField1;portRequests.customField2:customField2;portRequests.customField3:customField3;portRequests.customField4:customField4;portRequests.customField5:customField5;portRequests.customNumfield1:customNumfield1;portRequests.customNumfield2:customNumfield2;portRequests.customNumfield3:customNumfield3;portRequests.customNumfield4:customNumfield4;portRequests.customNumfield5:customNumfield5;portRequests.customDateField1:customDateField1;portRequests.customDateField2:customDateField2;portRequests.customDateField3:customDateField3;portRequests.customDateField4:customDateField4;portRequests.customDateField5:customDateField5;","query":"PortRequestsQuery","maxresultset":"","orderby":"ASC"}
 
-=======
 [UpdateSelfcareStatus]
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.UpdateAccountProcessor@|@
 
@@ -3030,5 +3028,4 @@ JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.userhierarchy.Sub
 [DeLinkSubscriber]
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.UpdateAccountProcessor@|@
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.userhierarchy.SubscriberHierarchyProcessor@|@
->>>>>>> 9b95be4cbfe1f4c3fa94183ec48957203f40d1da
 
