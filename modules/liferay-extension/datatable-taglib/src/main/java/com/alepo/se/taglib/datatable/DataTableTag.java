@@ -202,7 +202,7 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
                 || (prefString != null && !prefString.equals(StringPool.BLANK)))
         {
             out.append(String.format(
-                    "<div class=\"accordion\" id=\"alepo-search-accordion-%s\"><div class=\"card\"><div class=\"alepo-list-search alepo-card-header card-header\" data-toggle=\"collapse\" data-target=\"#collapse-%s\" aria-expanded=\"true\"><a class=\"accordion-toggle generic-text-color\" data-toggle=\"collapse\" data-parent=\"#accordion\" href=\"#collapse-%s\">%s</a></div><div id=\"collapse-%s\" class=\"collapse \" data-parent=\"#alepo-search-accordion-%s\"><div class=\"card-body\">",
+                    "<div class=\"accordion\" id=\"alepo-search-accordion-%s\"><div class=\"card\"><div class=\"alepo-list-search alepo-card-header card-header\" data-toggle=\"collapse\" data-target=\"#collapse-%s\" aria-expanded=\"false\"><a class=\"accordion-toggle collapsed generic-text-color\" data-toggle=\"collapse\" data-parent=\"#accordion\" aria-expanded=\"false\" href=\"#collapse-%s\" >%s</a></div><div id=\"collapse-%s\" class=\"collapse \" data-parent=\"#alepo-search-accordion-%s\"><div class=\"card-body\">",
                     AccordionId, AccordionId, AccordionId, getLanguageValue("SEARCH"), AccordionId, AccordionId));
             getSearchTableHTMLForm(out, prefString);
             out.append("</div></div></div></div>");
@@ -956,10 +956,24 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
             }
             //
             out.append("} ");
-            out.append("function " + tableIdentifier
-                    + "_cancelPage(){ $(\"#search-list-panel\").show();$(\"#view-content-panel\").html(\"\");$(\"#view-content-panel\").hide();   "
-                    + tableIdentifier + ".draw(false);} ");
-            out.append("function showPageData(data){$(\"#search-list-panel\").hide(); $(\"#view-content-panel\").show();}");
+            out.append("$(document).ready(function() {" +
+                    "$('.alepo-list-search').on('shown.bs.collapse hidden.bs.collapse', function() {" +
+                    "    syncAccordionIcon();" +
+                    "});" +
+                    "syncAccordionIcon();" +
+                    "});");
+            out.append("function showPageData(data) {" +
+                    "$(\"#search-list-panel\").hide();" +
+                    "$(\"#view-content-panel\").show();" +
+                    "syncAccordionIcon();" +
+                    "}");
+            out.append("function " + tableIdentifier + "_cancelPage() {" +
+                    "$(\"#search-list-panel\").show();" +
+                    "$(\"#view-content-panel\").html(\"\");" +
+                    "$(\"#view-content-panel\").hide();" +
+                    tableIdentifier + ".draw(false);" +
+                    "syncAccordionIcon();" +
+                    "} ");
         }
         // with next page...
         out.append("</script>");
