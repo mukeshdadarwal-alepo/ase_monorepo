@@ -75,7 +75,7 @@ public class DeleteSubscriberSQLUtilImpl implements DeleteSubscriberSQLUtil
             // Delete from SERVICESTRANSACTIONS
             "DELETE FROM SERVICESTRANSACTIONS WHERE companyId=${CompanyId} AND USERINDEX = '[USERINDEX]'",
             // Insert into USERSHISTORY
-            "INSERT INTO USERSHISTORY SELECT [SYSTEM_DATE] AS HISTORYDATE, USERS.* FROM USERS WHERE companyId=${CompanyId} AND companyId=${CompanyId} AND USERINDEX = '[USERINDEX]'",
+            "INSERT INTO USERSHISTORY SELECT [SYSTEM_DATE] AS HISTORYDATE, USERS.* FROM USERS WHERE companyId=${CompanyId} AND USERINDEX = '[USERINDEX]'",
             // Delete from USERS
             "DELETE FROM USERS WHERE companyId=${CompanyId} AND USERINDEX = [USERINDEX]",
             // Delete from USEROPERATIONLOCK
