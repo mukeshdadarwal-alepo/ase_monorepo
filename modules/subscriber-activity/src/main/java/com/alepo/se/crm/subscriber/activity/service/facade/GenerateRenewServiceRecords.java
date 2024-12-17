@@ -173,6 +173,7 @@ public final class GenerateRenewServiceRecords
             else
             {
                 Long sourceIP = CommonUtils.getInstance().convertStringIntoInt(InetAddress.getLocalHost().getHostAddress());
+                Long companyId=CompanyThreadLocal.getCompanyId();
                 String billigEndDate = getBillingDate(numberOFDayInAdvance);
                 List<Object[]> extractedList = getData(queryId, ffmJobDefiniation, limit, billigEndDate);
                 logger.debug("Total records " + extractedList.size());
@@ -192,10 +193,10 @@ public final class GenerateRenewServiceRecords
                             {
                                 CustomQueryLocalServiceUtil.queryExecute(query, null);
                             }
-                            String operationHistoryInsert = "INSERT INTO OPERATIONSHISTORY (USERINDEX, OPERATIONSEVENTINDEX, EVENTDATE, COMMENTS, SOURCE, OPERATORID, SOURCEIP,CHANNELID) VALUES ('"
+                            String operationHistoryInsert = "INSERT INTO OPERATIONSHISTORY (USERINDEX, OPERATIONSEVENTINDEX, EVENTDATE, COMMENTS, SOURCE, OPERATORID, SOURCEIP,CHANNELID,companyId) VALUES ('"
                                     + String.valueOf(objArray[0]) + "', '" + renewBanksOperationsEventIndex + "', '"
                                     + (new SimpleDateFormat("yyyy-MM-dd HH:mm:ss")).format(new Date())
-                                    + "', 'Renew Subscriber Banks', 'Bulk update', 'System', '" + sourceIP + "','" + channelId + "')";
+                                    + "', 'Renew Subscriber Banks', 'Bulk update', 'System', '" + sourceIP + "','" + channelId + "', '" + companyId + "')";
                             CustomQueryLocalServiceUtil.queryExecute(operationHistoryInsert, null);
                         }
                         catch (Exception e)
