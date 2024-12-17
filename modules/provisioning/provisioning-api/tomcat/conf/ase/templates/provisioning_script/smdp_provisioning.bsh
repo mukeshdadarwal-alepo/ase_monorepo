@@ -79,6 +79,7 @@ else {
 		DelegateContext confirmOrderContext = new DelegateContext();
 		confirmOrderContext.setValue("iccid", ICCID);
 		confirmOrderContext.setValue("subscriberIndex", subscriberIndex);
+		confirmOrderContext.setValue("releaseFlag", false);
 		confirmOrderContext.setOperationCode("eSimConfirmOrder");
 		logger.info("Processing eSimConfirmOrder operation...");
 		DelegateResponse confirmOrderResponse = DelegateHandler.getInstance().process(confirmOrderContext);
