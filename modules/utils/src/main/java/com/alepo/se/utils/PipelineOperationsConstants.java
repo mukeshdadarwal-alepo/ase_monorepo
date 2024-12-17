@@ -448,4 +448,8 @@ public class PipelineOperationsConstants
     public static final String SCHEDULECANCELSERVICEEOP = "ScheduleCancelServiceEOP";
     public static final String REVOKECANCELSERVICEEOP = "RevokeCancelServiceEOP";
     public static final String REPLACESIM = "ReplaceSIM";
+    public static final String UPDATEPORTREQUEST="updatePortRequest";
+    public static final String LINKSUBSCRIBER = "LinkSubscriber";
+    public static final String DELINKSUBSCRIBER = "DeLinkSubscriber";
+    public static final String UPDATESELFCARESTATUS = "UpdateSelfcareStatus";
 }
