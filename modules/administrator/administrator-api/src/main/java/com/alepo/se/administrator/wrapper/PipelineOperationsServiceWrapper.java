@@ -119,15 +119,6 @@ public class PipelineOperationsServiceWrapper extends PipelineOperationsLocalSer
 
 
     @Override
-    public PipelineOperations createPipelineOperations(long operationIndex)
-    {
-        PipelineOperations pipelineOperations = super.createPipelineOperations(operationIndex);
-        pipelineOperations.setCompanyId(CompanyThreadLocal.getCompanyId());
-        return pipelineOperations;
-    }
-
-
-    @Override
     public PipelineOperations deletePipelineOperations(long operationIndex) throws PortalException, SystemException
     {
         PipelineOperations pipelineOperations = fetchPipelineOperations(operationIndex);
