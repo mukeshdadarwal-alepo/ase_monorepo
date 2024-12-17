@@ -1,5 +1,6 @@
 package com.alepo.se.crm.subscriber.activity.processor;
 
+import org.apache.commons.lang.StringUtils;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.crm.subscriber.enums.PortStatus;
 import com.alepo.se.workflow.handler.DelegateContext;
@@ -51,7 +52,14 @@ public class FetchPortRequestProcessor extends RequestProcessorAbstract
     public DelegateResponse processRequest(DelegateContext ctx)
     {
         DelegateResponse response = new DelegateResponse();
-        ctx.setValue("portStatus", PortStatus.valueOf(ctx.getStringValue("portStatus").toUpperCase()).getIntValue());
+        if(ctx.containsKey("portStatus"))
+        {
+            if((ctx.getStringValue("portStatus")==null)&& StringUtils.isEmpty(ctx.getStringValue("portStatus")))
+            {
+                response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_PORT_STATUS_NOT_FOUND);
+            }
+            ctx.setValue("portStatus", PortStatus.valueOf(ctx.getStringValue("portStatus").toUpperCase()).getIntValue());
+        }
         response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_SUCCESS);
         return response;
     }
