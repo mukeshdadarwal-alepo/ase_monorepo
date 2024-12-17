@@ -43,7 +43,7 @@ public class CustomQueryFinderImpl extends CustomQueryFinderBaseImpl implements 
             // Normalize the query string by replacing newline and carriage return
             String normalizedSql = sql.replace("\n", " ").replace("\r", " ").trim();
             // Use case-insensitive regular expression to match ${companyId} in any case
-            Pattern pattern = Pattern.compile("\\$\\{companyid\\}", Pattern.CASE_INSENSITIVE);
+            Pattern pattern = Pattern.compile("\\$\\{companyId\\}", Pattern.CASE_INSENSITIVE);
             Matcher matcher = pattern.matcher(normalizedSql);
             // Replace all occurrences of the pattern with the actual companyId
             normalizedSql = matcher.replaceAll(String.valueOf(companyId));
