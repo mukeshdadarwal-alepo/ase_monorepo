@@ -2,6 +2,8 @@ package com.alepo.se.crm.subscriber.activity.processor.esim;
 
 import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.administrator.utils.RestHttpClient;
 import com.alepo.se.crm.inventory.enums.InventoryState;
 import com.alepo.se.crm.inventory.model.InventoryRepository;
@@ -10,6 +12,7 @@ import com.alepo.se.crm.provisioning.exception.NoSuchProvisioningTargetsExceptio
 import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
 import com.alepo.se.crm.provisioning.service.ProvisioningTargetsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
+import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
@@ -109,6 +112,7 @@ public class EsimActivationProcessor extends RequestProcessorAbstract
             switch (smdpAPI.toLowerCase())
             {
                 case "downloadorder" :
+                    validateMandatoryParameter(ctx);
                     apiURL = getApiUrl("downloadOrderApiURL");
                     break;
                 case "confirmorder" :
@@ -151,6 +155,10 @@ public class EsimActivationProcessor extends RequestProcessorAbstract
             {
                 EsimActivityLogProcessor.updateEsimApiResponse(ctx, jsonResponse);
             }
+        }catch (AlepoRollBackException e)
+        {
+            logger_.error(e);
+            response.setStatus(operation, e);
         }
         catch (NoSuchProvisioningTargetsException | SystemException | IOException e)
         {
@@ -158,6 +166,19 @@ public class EsimActivationProcessor extends RequestProcessorAbstract
             response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_FAILED_TO_PROCESS_OPERATION);
         }
         return response;
+    }
+
+    private void validateMandatoryParameter(DelegateContext ctx) {
+        String localInventory = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "eSim Configurations", "enableLocalInventory");
+        if (Boolean.parseBoolean(localInventory)) {
+            if (!ctx.containsKey("iccid") || StringUtils.isNotBlank(ctx.getStringValue("iccid"))){
+                throw new AlepoRollBackException(BasicErrorCodes.KEY_MANDATORY_PARAMETER_MISSING,StringPoolExt.ICCID);
+            }
+        }else{
+            if (!ctx.containsKey("profileType") || StringUtils.isNotBlank(ctx.getStringValue("profileType"))){
+                throw new AlepoRollBackException(BasicErrorCodes.KEY_MANDATORY_PARAMETER_MISSING,StringPoolExt.PROFILETYPE);
+            }
+        }
     }
 
 
