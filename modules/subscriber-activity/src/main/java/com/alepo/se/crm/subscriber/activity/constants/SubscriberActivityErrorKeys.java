@@ -289,4 +289,6 @@ public interface SubscriberActivityErrorKeys extends BasicErrorCodes
     public static final String KEY_FAILED_TO_DELINK_SUBSCRIBER = "FAILED_TO_DELINK_SUBSCRIBER";
     public static final String KEY_FAILED_TO_UPDATE_SELFCARE_STATUS = "FAILED_TO_UPDATE_SELFCARE_STATUS";
     public static final String KEY_INVALID_CHILD_SUBSCRIBER = "INVALID_CHILD_SUBSCRIBER";
+    public static final String KEY_PORT_STATUS_NOT_FOUND="PORT_STATUS_NOT_FOUND";
 }
+
