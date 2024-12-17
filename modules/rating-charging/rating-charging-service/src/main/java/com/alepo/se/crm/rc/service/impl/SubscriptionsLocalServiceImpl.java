@@ -48,7 +48,7 @@ public class SubscriptionsLocalServiceImpl extends SubscriptionsLocalServiceBase
     private static final Log _logger = LogFactoryUtil.getLog(SubscriptionsLocalServiceImpl.class);
     private static final List<String> SQL_QUERIES = Collections
             .unmodifiableList(Arrays.asList("INSERT INTO SUBSCRIPTIONSHISTORY SELECT SUBSCRIPTIONS.*,[SYSTEM_DATE] AS HISTORYDATE FROM SUBSCRIPTIONS"
-                    + " WHERE SUBSCRIPTIONINDEX = '[SUBSCRIPTIONINDEX]'"));
+                    + " WHERE companyId=${CompanyId} and SUBSCRIPTIONINDEX = '[SUBSCRIPTIONINDEX]'"));
 
 
     /**
