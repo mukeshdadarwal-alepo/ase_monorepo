@@ -4,6 +4,8 @@
 boolean isFromCust360 = GetterUtil.getBoolean(GetterUtil.getString(request.getParameter("isFromCust360")),false);
 String recId = GetterUtil.getString(request.getParameter("recId"));
 
+String pushVariables = "appFilter=table.DeletedOperationsHistory.UserIndex:" + recId;
+
 Map<String, String> configurationMap = ConfUtil.getInstance().getKeyValues("[Misc]", "rbs.conf");
 String operationsListString = configurationMap.get("HideOpearionEvents");
 Set<String> operationsEventsSet = (operationsListString != null) ? new HashSet<>(Arrays.asList(operationsListString.split(","))) : Collections.emptySet();
@@ -128,8 +130,9 @@ $(document).ready(function()
 	deleteVisible="false" 
 	showUpdateLink="false" 
 	addUpdateWithPopup="false"
+	pushVariables="<%=pushVariables%>"
 	dateRangeRestriction="table.DeletedOperationsHistory.EventDate:10">
-
+		
 	<searchColumnCriterias columnName="table.DeletedOperationsHistory.OperationsEventIndex">      
 	</searchColumnCriterias>
 	<searchColumnValues columnName="table.DeletedOperationsHistory.OperationsEventIndex">
