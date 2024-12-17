@@ -6,7 +6,6 @@ import com.alepo.se.crm.pc.service.TagsAndTokensLocalServiceUtil;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.log.Log;
@@ -136,6 +135,10 @@ public class FilterPlansBasedOnUserRoles extends RequestProcessorAbstract
                         if (!planTags.isEmpty())
                         {
                             parameterMap.put("tags", planTags);
+                        }
+                        if (tempMap.containsKey("autoApprove"))
+                        {
+                            parameterMap.put("autoApprove", "0".equals(tempMap.get("autoApprove")) ? "false" : "true");
                         }
                         mapObj.add(parameterMap);
                         planList.add(tempMap.get("planIndex"));
