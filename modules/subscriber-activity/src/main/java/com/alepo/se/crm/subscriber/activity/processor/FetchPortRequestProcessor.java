@@ -59,8 +59,8 @@ public class FetchPortRequestProcessor extends RequestProcessorAbstract
                 response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_PORT_STATUS_NOT_FOUND);
             }
             ctx.setValue("portStatus", PortStatus.valueOf(ctx.getStringValue("portStatus").toUpperCase()).getIntValue());
+            response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_SUCCESS);
         }
-        response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_SUCCESS);
         return response;
     }
 }
