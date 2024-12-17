@@ -99,15 +99,6 @@ public class PipelineProcessorsServiceWrapper extends PipelineProcessorsLocalSer
 
 
     @Override
-    public PipelineProcessors createPipelineProcessors(long processorIndex)
-    {
-        PipelineProcessors pipelineProcessors = super.createPipelineProcessors(processorIndex);
-        pipelineProcessors.setCompanyId(CompanyThreadLocal.getCompanyId());
-        return pipelineProcessors;
-    }
-
-
-    @Override
     public PipelineProcessors deletePipelineProcessors(long processorIndex) throws PortalException
     {
         PipelineProcessors pipelineProcessors = fetchPipelineProcessors(processorIndex);
