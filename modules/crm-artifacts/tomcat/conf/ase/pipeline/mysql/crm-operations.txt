@@ -2925,15 +2925,19 @@ JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.voucher.GetRefill
 JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@inventorySaleSMSParam|CANCELEOPSERVICES|false|false
 
 [eSimDownloadOrder]
+JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@eid
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.esim.EsimActivationProcessor@|@downloadOrder
 
 [eSimConfirmOrder]
+JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@iccid,releaseFlag
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.esim.EsimActivationProcessor@|@confirmOrder
 
 [eSimCancelOrder]
+JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@iccid,finalProfileStatusIndicator
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.esim.EsimActivationProcessor@|@cancelOrder
 
 [eSimReleaseProfile]
+JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@iccid
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.esim.EsimActivationProcessor@|@releaseProfile
 
 [eSimProfileInfo]
