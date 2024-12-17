@@ -181,7 +181,7 @@ public class EsimActivityUtil
                     filterClause);
             if (inventoryRepositoryList.size() <= 0)
             {
-                throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_ICCID_INVENTORY_UNAVAILABLE);
+                throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_INVENTORY_UNAVAILABLE, StringPoolExt.ICCID);
             }
             return inventoryRepositoryList.get(0);
         }
@@ -193,7 +193,7 @@ public class EsimActivityUtil
         catch (SystemException e)
         {
             logger.error("Failed to get Inventory type ICCID: " + e.getMessage(), e);
-            throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_FAILED_TO_GET_RANDOM_ICCID);
+            throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_FAILED_TO_ALLOCATE_RANDOM_INVENTORY, StringPoolExt.ICCID);
         }
     }
 
