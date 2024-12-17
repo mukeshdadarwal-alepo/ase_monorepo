@@ -279,7 +279,7 @@ public class EsimActivityUtil
         logger.info("Processing eSimCancelOrder operation with ICCID: " + iccid);
         ctx.setValue("eid", eid);
         ctx.setValue("iccid", iccid);
-        ctx.setValue("finalProfileStatusIndicator", "Available");
+        ctx.setValue("finalProfileStatusIndicator", StringPoolExt.AVAILABLE);
         cancelOrderResponse = DelegateHandler.getInstance().process(ctx, PipelineOperationsConstants.ESIMCANCELORDER);
         if (isUpdateInventory && cancelOrderResponse.getStatusCode() == 0)
         {

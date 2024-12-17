@@ -171,12 +171,12 @@ public class EsimActivationProcessor extends RequestProcessorAbstract
     private void validateMandatoryParameter(DelegateContext ctx) {
         String localInventory = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "eSim Configurations", "enableLocalInventory");
         if (Boolean.parseBoolean(localInventory)) {
-            if (!ctx.containsKey("iccid") || StringUtils.isNotBlank(ctx.getStringValue("iccid"))){
+            if (!ctx.containsKey("iccid") || StringUtils.isBlank(ctx.getStringValue("iccid"))){
                 throw new AlepoRollBackException(BasicErrorCodes.KEY_MANDATORY_PARAMETER_MISSING,StringPoolExt.ICCID);
             }
         }else{
-            if (!ctx.containsKey("profileType") || StringUtils.isNotBlank(ctx.getStringValue("profileType"))){
-                throw new AlepoRollBackException(BasicErrorCodes.KEY_MANDATORY_PARAMETER_MISSING,StringPoolExt.PROFILETYPE);
+            if (!ctx.containsKey("profileType") || StringUtils.isBlank(ctx.getStringValue("profileType"))){
+                throw new AlepoRollBackException(BasicErrorCodes.KEY_MANDATORY_PARAMETER_MISSING,StringPoolExt.PROFILE_TYPE);
             }
         }
     }
