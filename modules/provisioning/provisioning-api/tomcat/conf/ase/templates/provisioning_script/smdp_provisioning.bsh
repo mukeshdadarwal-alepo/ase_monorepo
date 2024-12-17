@@ -6,9 +6,12 @@ import com.alepo.se.crm.subscriber.activity.processor.esim.EsimActivityUtil;
 import com.liferay.portal.kernel.json.JSONObject;
 import org.apache.commons.lang.StringUtils;
 
-logger.info("=========eSIM Provisioning: IN===============================================");
-org.apache.log4j.MDC.put("RequestId",provisioningParam.get("transactionId"));
-logger.info("transactionId: " + provisioningParam.get("transactionId"));
+logger.info("=========eSIM Provisioning: IN========================================================================");
+
+def transactionId = provisioningParam.get("transactionId")
+org.apache.log4j.MDC.put("RequestId", transactionId);
+logger.info("transactionId: " + transactionId);
+
 logger.info("Provisioning is called for operation: " + operationName);
 logger.info("arguments in provisioning script "+arguments);
 
@@ -20,8 +23,11 @@ def ICCID = provisioningParam.get("ICCID");
 def OLD_EID = provisioningParam.get("OLD_EID");
 def OLD_ICCID = provisioningParam.get("OLD_ICCID");
 def serviceState = provisioningParam.get("SERVICESTATE");
+def subscriberId = provisioningParam.get("SUBSCRIBERID");
 
 boolean onAdd = false, onRemove = false, onUpdate = false;
+
+boolean isEsimSwitchRequest = false;
 
 boolean isEsimService = Boolean.parseBoolean(provisioningParam.get("ESIM"));
 logger.info("ESIM service parameter value: " + isEsimService);
@@ -35,16 +41,21 @@ if(provisioningParam.get("PROVISIONING_HOOK").equalsIgnoreCase("Services.onAddCo
 else if(provisioningParam.get("PROVISIONING_HOOK").equalsIgnoreCase("Services.onUpdateCommand")) 
 {
 	Set<String> validOperations = Set.of("approveSubscriber", "updateSubscriberService");
-	if (validOperations.contains(operationName) && "0".equals(serviceState)) 
+	if (validOperations.contains(operationName) && serviceState.equals("0")) 
 	{
-    	if ("updateSubscriberService".equalsIgnoreCase(operationName)) {
+    	if ("updateSubscriberService".equalsIgnoreCase(operationName)) 
+    	{
         	onUpdate = !StringUtils.equals(EID.trim(), OLD_EID.trim());
-    	} else {
+        	isEsimSwitchRequest = true;
+    	} 
+    	else 
+    	{
         	onUpdate = true;
     	}
 	}
 	if(!onUpdate)
 	{
+		logger.info("Service parameter EID is not changed, Provisioning is skipped");
 		response.setStatusCode(0);
 		response.setStatusMessage("Service parameter EID is not changed, Provisioning is skipped");
 	}
@@ -112,6 +123,7 @@ else {
 				addQrContext.setValue("serviceTransactionIndex", provisioningParam.get("serviceTransactionIndex"));
 				addQrContext.setValue("subscriberIndex", subscriberIndex);
 				addQrContext.setValue("MatchingId", matchingId);
+				addQrContext.setValue("isEsimSwitchRequest", isEsimSwitchRequest);
 				logger.info("Processing addQrCode operation...");
 				DelegateResponse addQrResponse = DelegateHandler.getInstance().process(addQrContext);
 				
@@ -125,6 +137,14 @@ else {
 				}
 				response.setStatusCode(0);
 				response.setStatusMessage("SM-DP+ Provisioning is successful for eSIM activation");
+				
+				if(isEsimSwitchRequest)
+				{
+					onRemove = true;
+					EID = OLD_EID;
+					ICCID = OLD_ICCID;
+					logger.info("Initiating cancelOrder of old eSIM profile with EID " + EID + " and ICCID " + ICCID);
+				}
 			}
 			else
 			{
@@ -155,12 +175,19 @@ else {
 		{
 			logger.info("Processing eSimCancelOrder operation...");
 			DelegateContext cancelOrderContext = new DelegateContext();
+			cancelOrderContext.setValue("subscriberIndex", subscriberIndex);
 			DelegateResponse cancelOrderResponse = EsimActivityUtil.processESimCancelOrder(EID, ICCID, cancelOrderContext, inventory, true);
 			if (cancelOrderResponse.getStatusCode() == 0)
 			{
 				logger.info("eSimCancelOrder operation is successful");
 				response.setStatusCode(0);
-				response.setStatusMessage("eSimCancelOrder operation is successful");
+				if (isEsimSwitchRequest)
+				{
+					response.setStatusMessage("SM-DP+ Provisioning is successful for eSIM activation of new ICCID and cancelOrder of old ICCID");
+				}
+				else {
+					response.setStatusMessage("SM-DP+ Provisioning is successful for eSIM cancelOrder");
+				}
 			}
 			else
 			{
@@ -172,4 +199,4 @@ else {
 		}	
 	}
 }
-logger.info("=========eSIM Provisioning: OUT===============================================");
+logger.info("=========eSIM Provisioning: OUT===========================================================================");
