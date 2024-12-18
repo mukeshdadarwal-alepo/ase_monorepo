@@ -157,7 +157,7 @@ public class EsimActivationProcessor extends RequestProcessorAbstract
             }
         }catch (AlepoRollBackException e)
         {
-            logger_.error(e);
+            logger.error("Failed to process operation " + smdpAPI, e);
             response.setStatus(operation, e);
         }
         catch (NoSuchProvisioningTargetsException | SystemException | IOException e)
@@ -179,8 +179,8 @@ public class EsimActivationProcessor extends RequestProcessorAbstract
      *         - When local inventory is disabled: if profile type is missing or blank
      */
     private void validateMandatoryParameter(DelegateContext ctx) {
-        String localInventory = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "eSim Configurations", "enableLocalInventory");
-        if (Boolean.parseBoolean(localInventory)) {
+        boolean localInventory = GetterUtil.getBoolean(ConfUtil.getInstance().getKeyValue("eSim Configurations", "enableLocalInventory", StringPool.BLANK), true);
+        if (localInventory) {
             if (!ctx.containsKey("iccid") || StringUtils.isBlank(ctx.getStringValue("iccid"))){
                 throw new AlepoRollBackException(BasicErrorCodes.KEY_MANDATORY_PARAMETER_MISSING,StringPoolExt.ICCID);
             }
