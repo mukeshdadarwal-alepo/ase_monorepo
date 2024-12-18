@@ -2810,5 +2810,45 @@
     <changeSet author='rimjhim.agarwal' id='17Dec2024_15:03:00_tag'>
         <tagDatabase tag='12.3.3_17Dec2024_15:03:00' />
     </changeSet>
-
+	<changeSet author='mayur.jaware' id='18Dec2024_12:55:00'>
+	    <comment>SER-12279:Add Tiered tariff is giving duplicate error.</comment>
+	    <sql endDelimiter="GO" stripComments="true">
+	        <![CDATA[
+	            GO
+				CREATE TRIGGER BEFORE_INSERT_TIEREDTARIFFPOLICY BEFORE INSERT ON tieredtariffpolicy
+				FOR EACH ROW
+				BEGIN
+					IF NEW.RATINGGROUPIDENTIFIER = 0 THEN
+						SET NEW.RATINGGROUPIDENTIFIER = NULL;
+					END IF;
+					IF NEW.SERVICEIDENTIFIER = 0 THEN
+						SET NEW.SERVICEIDENTIFIER = NULL;
+					END IF;
+				END
+	            GO
+				CREATE TRIGGER BEFORE_UPDATE_TIEREDTARIFFPOLICY BEFORE UPDATE ON tieredtariffpolicy
+				FOR EACH ROW
+				BEGIN
+					IF NEW.RATINGGROUPIDENTIFIER = 0 THEN
+						SET NEW.RATINGGROUPIDENTIFIER = NULL;
+					END IF;
+					IF NEW.SERVICEIDENTIFIER = 0 THEN
+						SET NEW.SERVICEIDENTIFIER = NULL;
+					END IF;
+				END
+	            GO
+	        ]]>
+	    </sql>
+	    <rollback>
+	        <sql>
+	            <![CDATA[
+	                DROP TRIGGER IF EXISTS BEFORE_INSERT_TIEREDTARIFFPOLICY;
+	                DROP TRIGGER IF EXISTS BEFORE_UPDATE_TIEREDTARIFFPOLICY;
+	            ]]>
+	        </sql>
+	    </rollback>
+	</changeSet>
+	<changeSet author='mayur.jaware' id='18Dec2024_12:55:00_tag'>
+	    <tagDatabase tag='12.3.3_18Dec2024_12:55:00' />
+	</changeSet>
 </databaseChangeLog>
