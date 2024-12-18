@@ -2792,7 +2792,25 @@
     <changeSet author='rimjhim.agarwal' id='15Dec2024_13:03:00_tag'>
         <tagDatabase tag='12.3.3_15Dec2024_13:03:00' />
     </changeSet>
-    <changeSet author='mayur.jaware' id='18Dec2024_10:30:00'>
+    <changeSet author='rimjhim.agarwal' id='17Dec2024_15:03:00'>
+        <comment>SER-12297:As an operator, I want CRM to expose a get API that will retrieve port request details So that the porting request details can be retrieved by the external systems</comment>
+        <sql>
+            <![CDATA[
+              INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION) VALUES ('PortRequestsQuery', 'SELECT SELECT_CLAUSE FROM portRequests where 1=1 WHERE_CLAUSE', 'ALL', 'Fetches portRequest details');
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                  DELETE FROM sqlquery WHERE queryid = 'PortRequestsQuery';
+			    ]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='rimjhim.agarwal' id='17Dec2024_15:03:00_tag'>
+        <tagDatabase tag='12.3.3_17Dec2024_15:03:00' />
+    </changeSet>
+	<changeSet author='mayur.jaware' id='18Dec2024_12:55:00'>
 	    <comment>SER-12279:Add Tiered tariff is giving duplicate error.</comment>
 	    <sql endDelimiter="GO" stripComments="true">
 	        <![CDATA[
@@ -2830,7 +2848,7 @@
 	        </sql>
 	    </rollback>
 	</changeSet>
-	<changeSet author='mayur.jaware' id='18Dec2024_10:30:00_tag'>
-	    <tagDatabase tag='12.3.3_18Dec2024_10:30:00' />
+	<changeSet author='mayur.jaware' id='18Dec2024_12:55:00_tag'>
+	    <tagDatabase tag='12.3.3_18Dec2024_12:55:00' />
 	</changeSet>
 </databaseChangeLog>
