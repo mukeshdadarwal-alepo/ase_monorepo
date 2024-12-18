@@ -194,7 +194,7 @@
 		document.getElementById("reset").click();
 		initAll();
 	}
-	
+
 </script>
 <alepo-core:div class="card">
 <form id="alepo-rollover-fm" name="fm"  class="crudform" method="POST" onSubmit="transformData()" onreset="resetAction()" action="<%=actionURL%>">
@@ -238,8 +238,7 @@
 						<alepo-core:div class="col-md-6 pb-2 pt-4" dependson="carryforwardacrosscycles">
 							<alepo-core:div class="row" dependson="carryforwardacrosscycles">
 								<alepo-core:div>
-									<input type="checkbox" name="_rollover_WAR_productcatalog_carryforwardacrosscycles" id="carryforwardacrosscycles" class="carryforwardacrosscycles"
-										   value="1" checked="1"  dependson="carryforwardacrosscycles" />
+									<alepo-core:check name="carryforwardacrosscycles" class="carryforwardacrosscycles" id="carryforwardacrosscycles" value="1" checked="true" dependson="carryforwardacrosscycles" />
 								</alepo-core:div>
 								<label class="carryforwardacrosscycles">
 									<alepo-core:message key="Accumulate_Rollover_Data_Across_Billing_Cycles" />
