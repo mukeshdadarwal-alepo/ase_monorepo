@@ -2792,7 +2792,66 @@
     <changeSet author='rimjhim.agarwal' id='15Dec2024_13:03:00_tag'>
         <tagDatabase tag='12.3.3_15Dec2024_13:03:00' />
     </changeSet>
-	<changeSet author='ratnesh.sachan' id='16December2024_15:45:30'>
+    <changeSet author='rimjhim.agarwal' id='17Dec2024_15:03:00'>
+        <comment>SER-12297:As an operator, I want CRM to expose a get API that will retrieve port request details So that the porting request details can be retrieved by the external systems</comment>
+        <sql>
+            <![CDATA[
+              INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION) VALUES ('PortRequestsQuery', 'SELECT SELECT_CLAUSE FROM portRequests where 1=1 WHERE_CLAUSE', 'ALL', 'Fetches portRequest details');
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                  DELETE FROM sqlquery WHERE queryid = 'PortRequestsQuery';
+			    ]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='rimjhim.agarwal' id='17Dec2024_15:03:00_tag'>
+        <tagDatabase tag='12.3.3_17Dec2024_15:03:00' />
+    </changeSet>
+	<changeSet author='mayur.jaware' id='18Dec2024_12:55:00'>
+	    <comment>SER-12279:Add Tiered tariff is giving duplicate error.</comment>
+	    <sql endDelimiter="GO" stripComments="true">
+	        <![CDATA[
+	            GO
+				CREATE TRIGGER BEFORE_INSERT_TIEREDTARIFFPOLICY BEFORE INSERT ON tieredtariffpolicy
+				FOR EACH ROW
+				BEGIN
+					IF NEW.RATINGGROUPIDENTIFIER = 0 THEN
+						SET NEW.RATINGGROUPIDENTIFIER = NULL;
+					END IF;
+					IF NEW.SERVICEIDENTIFIER = 0 THEN
+						SET NEW.SERVICEIDENTIFIER = NULL;
+					END IF;
+				END
+	            GO
+				CREATE TRIGGER BEFORE_UPDATE_TIEREDTARIFFPOLICY BEFORE UPDATE ON tieredtariffpolicy
+				FOR EACH ROW
+				BEGIN
+					IF NEW.RATINGGROUPIDENTIFIER = 0 THEN
+						SET NEW.RATINGGROUPIDENTIFIER = NULL;
+					END IF;
+					IF NEW.SERVICEIDENTIFIER = 0 THEN
+						SET NEW.SERVICEIDENTIFIER = NULL;
+					END IF;
+				END
+	            GO
+	        ]]>
+	    </sql>
+	    <rollback>
+	        <sql>
+	            <![CDATA[
+	                DROP TRIGGER IF EXISTS BEFORE_INSERT_TIEREDTARIFFPOLICY;
+	                DROP TRIGGER IF EXISTS BEFORE_UPDATE_TIEREDTARIFFPOLICY;
+	            ]]>
+	        </sql>
+	    </rollback>
+	</changeSet>
+	<changeSet author='mayur.jaware' id='18Dec2024_12:55:00_tag'>
+	    <tagDatabase tag='12.3.3_18Dec2024_12:55:00' />
+	</changeSet>
+	<changeSet author='ratnesh.sachan' id='18December2024_15:45:30'>
         <comment>SER-12051:Selfcare App Security fixes</comment>
         <sql>
             <![CDATA[
@@ -2813,7 +2872,7 @@
             </sql>
         </rollback>
     </changeSet>
-    <changeSet author='ratnesh.sachan' id='16December2024_15:45:30_tag'>
-        <tagDatabase tag='12.3.3_16December2024_15:45:30' />
+    <changeSet author='ratnesh.sachan' id='18December2024_15:45:30_tag'>
+        <tagDatabase tag='12.3.3_18December2024_15:45:30' />
     </changeSet>
 </databaseChangeLog>
