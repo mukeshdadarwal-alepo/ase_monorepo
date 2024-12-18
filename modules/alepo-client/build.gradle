@@ -43,11 +43,11 @@ dependencies {
 	compileOnly 'jakarta.xml.ws:jakarta.xml.ws-api:2.3.3'
 	compileOnly 'com.sun.xml.ws:jaxws-rt:2.3.3'
 	compileOnly 'javax.xml:jaxrpc-api:1.1'
-	compileOnly group: 'org.json', name: 'json', version: '20210307'
+	compileOnly group: 'org.json', name: 'json', version: '20231013'
 	// https://mvnrepository.com/artifact/com.sun.jersey/jersey-client
 	compileInclude group: "org.codehaus.groovy", name: "groovy", version: "2.4.21"
-	compileOnly 'commons-io:commons-io:2.8.0'
-	compileOnly 'org.keycloak:keycloak-core:16.1.0'
+	compileOnly 'commons-io:commons-io:2.14.0'
+	compileOnly 'org.keycloak:keycloak-core:26.0.6'
 }
 
 jacocoTestReport {
