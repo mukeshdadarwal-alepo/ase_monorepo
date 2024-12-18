@@ -2851,4 +2851,28 @@
 	<changeSet author='mayur.jaware' id='18Dec2024_12:55:00_tag'>
 	    <tagDatabase tag='12.3.3_18Dec2024_12:55:00' />
 	</changeSet>
+	<changeSet author='ratnesh.sachan' id='18December2024_15:45:30'>
+        <comment>SER-12051:Selfcare App Security fixes</comment>
+        <sql>
+            <![CDATA[
+				update systemconfigurations set configvalue='{"addSubscriber":"ADD","deleteSubscriber":"DELETE","updateAccountType":"UPDATE","updateSubscriberDetailAdditionalInformation":"UPDATE","getUserHierarchy":"GETHIERARCHY","loadChildSubscribers":"LOADCHILD","LinkSubscriber":"UPDATE","DeLinkSubscriber":"UPDATE"}' where configkey='CustomerHierarchySupportedOps';
+				INSERT INTO operationsevent (COMMANDNAME, DISPLAYEVENTNAME, FIELDSUPDATED, ENTITYCLASS, ALLOWINSERT, ROLLBACKSUPPORTED, OPERATIONHISTORYSUPPORTED, RELATIVE) VALUES ('LinkSubscriber', 'Link subscriber with child subscriber', 'mbrUserIndex,isMbr,PAYMENTRESPONSIBLE', 'com.alepo.se.crm.subscriber.model.SubscriberDetail', '0', '0', '1', '0');
+				INSERT INTO operationsevent (COMMANDNAME, DISPLAYEVENTNAME, FIELDSUPDATED, ENTITYCLASS, ALLOWINSERT, ROLLBACKSUPPORTED, OPERATIONHISTORYSUPPORTED, RELATIVE) VALUES ('DeLinkSubscriber', 'De Link child subscriber', '', '', '0', '0', '1', '0');
+				INSERT INTO operationsevent (COMMANDNAME, DISPLAYEVENTNAME, FIELDSUPDATED, ENTITYCLASS, ALLOWINSERT, ROLLBACKSUPPORTED, OPERATIONHISTORYSUPPORTED, RELATIVE) VALUES ('UpdateSelfcareStatus', 'update subscribers selfare access status', '', '', '0', '0', '1', '0');
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					update systemconfigurations set configvalue='{"addSubscriber":"ADD","deleteSubscriber":"DELETE","updateAccountType":"UPDATE","updateSubscriberDetailAdditionalInformation":"UPDATE","getUserHierarchy":"GETHIERARCHY","loadChildSubscribers":"LOADCHILD"}' where configkey='CustomerHierarchySupportedOps';
+					DELETE FROM operationsevent WHERE COMMANDNAME = 'LinkSubscriber';
+				    DELETE FROM operationsevent WHERE COMMANDNAME = 'DeLinkSubscriber';
+					DELETE FROM operationsevent WHERE COMMANDNAME = 'UpdateSelfcareStatus';
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='ratnesh.sachan' id='18December2024_15:45:30_tag'>
+        <tagDatabase tag='12.3.3_18December2024_15:45:30' />
+    </changeSet>
 </databaseChangeLog>
