@@ -39,6 +39,11 @@ tasks.withType(Checkstyle) {
 configurations {
     // configuration that holds jars to include in the jar
     extraLibs
+    all {
+        resolutionStrategy {
+            force 'org.jasypt:jasypt:1.9.2'
+        }
+    }
 }
 dependencies {
 	compileOnly project(":modules:utils")
