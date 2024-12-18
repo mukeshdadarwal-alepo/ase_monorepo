@@ -40,9 +40,9 @@ dependencies {
 	compileOnly project(":modules:utils")
     compileOnly project(":modules:administrator:administrator-api")
     compileOnly project(":modules:jmxagent")
-	compileOnly 'commons-io:commons-io:2.8.0'
+	compileOnly 'commons-io:commons-io:2.14.0'
 	compileOnly group: "com.liferay.portal", name: "release.portal.api"
-	compileOnly group: 'org.json', name: 'json', version: '20210307'
+	compileOnly group: 'org.json', name: 'json', version: '20231013'
 	compileInclude group: 'org.tmatesoft.svnkit', name: 'svnkit', version: '1.9.1'
 }
 
