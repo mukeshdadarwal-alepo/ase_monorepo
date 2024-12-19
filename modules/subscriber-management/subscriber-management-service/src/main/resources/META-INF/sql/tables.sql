@@ -327,7 +327,7 @@ create table portrequests (
 	PortStatus INTEGER,
 	RequestedPortDate DATE null,
 	LastModifiedDate DATE null,
-	NumbertoPort VARCHAR(75) null,
+	NumberToPort VARCHAR(75) null,
 	CustomerFirstname VARCHAR(75) null,
 	CustomerLastname VARCHAR(75) null,
 	SubscriberId VARCHAR(75) null,

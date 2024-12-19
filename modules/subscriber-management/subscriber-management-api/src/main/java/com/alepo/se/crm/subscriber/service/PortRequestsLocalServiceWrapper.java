@@ -275,10 +275,18 @@ public class PortRequestsLocalServiceWrapper
 
 	@Override
 	public com.alepo.se.crm.subscriber.model.PortRequests
-		getPortRequestsByNumbertoPort(String NumbertoPort) {
+		getPortRequestsByNumbertoPort(String NumberToPort) {
 
 		return _portRequestsLocalService.getPortRequestsByNumbertoPort(
-			NumbertoPort);
+			NumberToPort);
+	}
+
+	@Override
+	public com.alepo.se.crm.subscriber.model.PortRequests
+		getPortRequestsBySubscriberId(String SubscriberId) {
+
+		return _portRequestsLocalService.getPortRequestsBySubscriberId(
+			SubscriberId);
 	}
 
 	/**

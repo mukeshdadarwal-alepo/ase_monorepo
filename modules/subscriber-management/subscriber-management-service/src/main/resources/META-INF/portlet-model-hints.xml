@@ -249,7 +249,7 @@
 		<field name="portStatus" type="int" />
 		<field name="requestedPortDate" type="Date" />
 		<field name="lastModifiedDate" type="Date" />
-		<field name="numbertoPort" type="String" />
+		<field name="numberToPort" type="String" />
 		<field name="customerFirstname" type="String" />
 		<field name="customerLastname" type="String" />
 		<field name="subscriberId" type="String" />

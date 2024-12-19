@@ -66,4 +66,9 @@ public class PortRequestsLocalServiceImpl extends PortRequestsLocalServiceBaseIm
     {
         return portRequestsPersistence.fetchByNumberToPort(NumberToPort);
     }
+
+    public PortRequests getPortRequestsBySubscriberId(String SubscriberId)
+    {
+        return portRequestsPersistence.fetchBySubscriberId(SubscriberId);
+    }
 }

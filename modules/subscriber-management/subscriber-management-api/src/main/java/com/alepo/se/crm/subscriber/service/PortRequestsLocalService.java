@@ -231,7 +231,10 @@ public interface PortRequestsLocalService
 		throws PortalException;
 
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public PortRequests getPortRequestsByNumbertoPort(String NumbertoPort);
+	public PortRequests getPortRequestsByNumbertoPort(String NumberToPort);
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public PortRequests getPortRequestsBySubscriberId(String SubscriberId);
 
 	/**
 	 * Returns a range of all the port requestses.

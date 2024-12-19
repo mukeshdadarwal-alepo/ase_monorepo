@@ -48,7 +48,7 @@ public class PortRequestsWrapper
 		attributes.put("portStatus", getPortStatus());
 		attributes.put("requestedPortDate", getRequestedPortDate());
 		attributes.put("lastModifiedDate", getLastModifiedDate());
-		attributes.put("numbertoPort", getNumbertoPort());
+		attributes.put("numberToPort", getNumberToPort());
 		attributes.put("customerFirstname", getCustomerFirstname());
 		attributes.put("customerLastname", getCustomerLastname());
 		attributes.put("subscriberId", getSubscriberId());
@@ -128,10 +128,10 @@ public class PortRequestsWrapper
 			setLastModifiedDate(lastModifiedDate);
 		}
 
-		String numbertoPort = (String)attributes.get("numbertoPort");
+		String numberToPort = (String)attributes.get("numberToPort");
 
-		if (numbertoPort != null) {
-			setNumbertoPort(numbertoPort);
+		if (numberToPort != null) {
+			setNumberToPort(numberToPort);
 		}
 
 		String customerFirstname = (String)attributes.get("customerFirstname");
@@ -680,13 +680,13 @@ public class PortRequestsWrapper
 	}
 
 	/**
-	 * Returns the numberto port of this port requests.
+	 * Returns the number to port of this port requests.
 	 *
-	 * @return the numberto port of this port requests
+	 * @return the number to port of this port requests
 	 */
 	@Override
-	public String getNumbertoPort() {
-		return model.getNumbertoPort();
+	public String getNumberToPort() {
+		return model.getNumberToPort();
 	}
 
 	/**
@@ -1135,13 +1135,13 @@ public class PortRequestsWrapper
 	}
 
 	/**
-	 * Sets the numberto port of this port requests.
+	 * Sets the number to port of this port requests.
 	 *
-	 * @param numbertoPort the numberto port of this port requests
+	 * @param numberToPort the number to port of this port requests
 	 */
 	@Override
-	public void setNumbertoPort(String numbertoPort) {
-		model.setNumbertoPort(numbertoPort);
+	public void setNumberToPort(String numberToPort) {
+		model.setNumberToPort(numberToPort);
 	}
 
 	/**

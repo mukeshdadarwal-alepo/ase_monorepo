@@ -48,8 +48,8 @@ public class PortRequestsTable extends BaseTable<PortRequestsTable> {
 		createColumn(
 			"LastModifiedDate", Date.class, Types.TIMESTAMP,
 			Column.FLAG_DEFAULT);
-	public final Column<PortRequestsTable, String> numbertoPort = createColumn(
-		"NumbertoPort", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+	public final Column<PortRequestsTable, String> numberToPort = createColumn(
+		"NumberToPort", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 	public final Column<PortRequestsTable, String> customerFirstname =
 		createColumn(
 			"CustomerFirstname", String.class, Types.VARCHAR,

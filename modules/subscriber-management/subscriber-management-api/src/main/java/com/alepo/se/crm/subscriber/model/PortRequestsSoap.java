@@ -39,7 +39,7 @@ public class PortRequestsSoap implements Serializable {
 		soapModel.setPortStatus(model.getPortStatus());
 		soapModel.setRequestedPortDate(model.getRequestedPortDate());
 		soapModel.setLastModifiedDate(model.getLastModifiedDate());
-		soapModel.setNumbertoPort(model.getNumbertoPort());
+		soapModel.setNumberToPort(model.getNumberToPort());
 		soapModel.setCustomerFirstname(model.getCustomerFirstname());
 		soapModel.setCustomerLastname(model.getCustomerLastname());
 		soapModel.setSubscriberId(model.getSubscriberId());
@@ -178,12 +178,12 @@ public class PortRequestsSoap implements Serializable {
 		_lastModifiedDate = lastModifiedDate;
 	}
 
-	public String getNumbertoPort() {
-		return _numbertoPort;
+	public String getNumberToPort() {
+		return _numberToPort;
 	}
 
-	public void setNumbertoPort(String numbertoPort) {
-		_numbertoPort = numbertoPort;
+	public void setNumberToPort(String numberToPort) {
+		_numberToPort = numberToPort;
 	}
 
 	public String getCustomerFirstname() {
@@ -488,7 +488,7 @@ public class PortRequestsSoap implements Serializable {
 	private int _portStatus;
 	private Date _requestedPortDate;
 	private Date _lastModifiedDate;
-	private String _numbertoPort;
+	private String _numberToPort;
 	private String _customerFirstname;
 	private String _customerLastname;
 	private String _subscriberId;
