@@ -2792,4 +2792,22 @@
     <changeSet author='rimjhim.agarwal' id='15Dec2024_13:03:00_tag'>
         <tagDatabase tag='12.3.3_15Dec2024_13:03:00' />
     </changeSet>
+    <changeSet author='shubham.mahajan' id='19Dec2024_15:36:00'>
+        <comment>SER-12346 : Added operation event for new operation replaceSim</comment>
+        <sql>
+            <![CDATA[
+            	INSERT INTO operationsevent (COMMANDNAME, DISPLAYEVENTNAME, ENTITYCLASS, ALLOWINSERT, ROLLBACKSUPPORTED, FIELDPERMISSIONKEY, OPERATIONHISTORYSUPPORTED, RELATIVE) VALUES ('replaceSim', 'Replace Sim', 'com.alepo.se.crm.subscriber.model.Subscriber', '0', '0', '', '1', '0');
+            ]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                	DELETE FROM operationsevent WHERE COMMANDNAME = 'replaceSim';
+                ]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='19Dec2024_15:36:00_tag'>
+        <tagDatabase tag='12.3.3_19Dec2024_15:36:00' />
+    </changeSet>
 </databaseChangeLog>
