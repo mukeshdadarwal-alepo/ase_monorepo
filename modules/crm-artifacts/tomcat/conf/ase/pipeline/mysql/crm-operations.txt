@@ -122,7 +122,7 @@ JavaProcessor@|@com.alepo.se.crm.tt.processor.TicketAttachmentProcessor@|@
 [fetchSubscriberDetails]
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
 JavaProcessor@|@com.alepo.se.crm.subscriber.wsrc.processor.GetSubscriberInfoProcessor@|@
-JavaProcessor@|@com.alepo.se.workflow.processor.base.SetResponseProcessor@|@subscriberIndex|subscriberId|contractType|userName|paymentResponsible|accountStatus|userAccountType|firstName|email|mobile
+JavaProcessor@|@com.alepo.se.workflow.processor.base.SetResponseProcessor@|@subscriberIndex|subscriberId|contractType|userName|paymentResponsible|accountStatus|userAccountType|firstName|email|mobile|hasPortRequest|hasEsim
 
 [SystemUserAuthenticatePIN][This operation is used Authenticate PIN linked to deviceToken]
 JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@PIN
