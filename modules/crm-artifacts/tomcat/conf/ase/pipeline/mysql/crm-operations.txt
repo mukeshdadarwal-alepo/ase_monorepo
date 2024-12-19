@@ -3017,3 +3017,8 @@ JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.userhierarchy.Sub
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.UpdateAccountProcessor@|@
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.userhierarchy.SubscriberHierarchyProcessor@|@
 
+[replaceSim][This operation is used to perform SIM replacement, eSIM to eSIM or Physical to Physical]
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.sim.replace.SimReplaceProcessor@|@
+Operation@|@updateSubscriberService
+
+
