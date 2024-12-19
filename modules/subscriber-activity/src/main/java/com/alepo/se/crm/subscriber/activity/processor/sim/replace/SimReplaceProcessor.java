@@ -37,8 +37,8 @@ public class SimReplaceProcessor extends RequestProcessorAbstract
 {
 
     private static final String SERVICE_PREFIX = "service_";
-    private static final String PARAMETER_SUFIX = "_parameters";
-    private static final String SERVICE_IDENTIFIER = "_identifier";
+    private static final String PARAMETER_SUFFIX = "_parameters";
+    private static final String SERVICE_IDENTIFIER_SUFFIX = "_identifier";
 
 
     public SimReplaceProcessor() throws AlepoCustomException
@@ -94,12 +94,12 @@ public class SimReplaceProcessor extends RequestProcessorAbstract
         }
         catch (AlepoRollBackException e)
         {
-            logger_.error(e);
+            logger_.error("Error in processing SIM replacement : " + e.getMessage(), e);
             response.setStatus(operation, e);
         }
         catch (SystemException | PortalException e)
         {
-            logger_.error(e);
+            logger_.error("Error in processing SIM replacement : " + e.getMessage(), e);
             response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_FAILED_SIM_REPLACE, e.getMessage());
         }
         return response;
@@ -111,11 +111,12 @@ public class SimReplaceProcessor extends RequestProcessorAbstract
     {
         try
         {
-            if (!ctx.containsKey(serviceName + SERVICE_IDENTIFIER) || StringUtils.isBlank(ctx.getStringValue(serviceName + SERVICE_IDENTIFIER)))
+            if (!ctx.containsKey(serviceName + SERVICE_IDENTIFIER_SUFFIX)
+                    || StringUtils.isBlank(ctx.getStringValue(serviceName + SERVICE_IDENTIFIER_SUFFIX)))
             {
                 throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_MANDATORY_SERVICE_IDENTIFIER_KEY_MISSING);
             }
-            String serviceTransactionIndex = ctx.getStringValue(serviceName + SERVICE_IDENTIFIER);
+            String serviceTransactionIndex = ctx.getStringValue(serviceName + SERVICE_IDENTIFIER_SUFFIX);
             ServicesTransactions servicesTransaction = ServicesTransactionsLocalServiceUtil
                     .getServicesTransactions(Long.valueOf(serviceTransactionIndex));
             if (servicesTransaction.getUserIndex() != GetterUtil.getLong(ctx.getValue("subscriberIndex")))
@@ -124,7 +125,7 @@ public class SimReplaceProcessor extends RequestProcessorAbstract
             }
             if (servicesTransaction.isEsimService())
             {
-                if (!ctx.containsKey(serviceName + PARAMETER_SUFIX) || StringUtils.isBlank(ctx.getStringValue(serviceName + PARAMETER_SUFIX)))
+                if (!ctx.containsKey(serviceName + PARAMETER_SUFFIX) || StringUtils.isBlank(ctx.getStringValue(serviceName + PARAMETER_SUFFIX)))
                 {
                     throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_MANDATORY_SERVICE_PARAMETERS_KEY_MISSING);
                 }
@@ -159,7 +160,7 @@ public class SimReplaceProcessor extends RequestProcessorAbstract
 
     private void updateServiceParameters(DelegateContext ctx, String serviceParamToAppend, String serviceName)
     {
-        String strInputDataParameters = ctx.getStringValue(serviceName + PARAMETER_SUFIX);
+        String strInputDataParameters = ctx.getStringValue(serviceName + PARAMETER_SUFFIX);
         StringBuilder builder = new StringBuilder(strInputDataParameters);
         if (StringUtils.isNotBlank(strInputDataParameters) && !builder.toString().endsWith(StringPool.SEMICOLON))
         {
@@ -167,14 +168,14 @@ public class SimReplaceProcessor extends RequestProcessorAbstract
         }
         builder.append(serviceParamToAppend);
         strInputDataParameters = builder.toString();
-        ctx.setValue(serviceName + PARAMETER_SUFIX, strInputDataParameters);
+        ctx.setValue(serviceName + PARAMETER_SUFFIX, strInputDataParameters);
     }
 
 
     private InventoryRepository selectRandomIMSI(DelegateContext ctx) throws NoSuchInventoryTypeException, SystemException
     {
         String queryId = "INVENTORY_ALLOCATION_SERVICES.LIST";
-        Map<String, Object> filterClause = new HashMap<String, Object>();
+        Map<String, Object> filterClause = new HashMap<>();
         Map<String, String> placeholders = new HashMap<>();
         InventoryType inventoryType = InventoryTypeLocalServiceUtil.getInventoryType(StringPoolExt.IMSI);
         filterClause.put("inventorytype.inventorytypeindex", inventoryType.getInventoryTypeIndex());
