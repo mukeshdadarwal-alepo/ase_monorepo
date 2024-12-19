@@ -87,7 +87,7 @@ public class ServiceParameterInfoProcessor extends RequestProcessorAbstract
                     for (Map.Entry<String, ServiceParameters> entry : serviceParamMap.entrySet())
                     {
                         ServiceParameters serviceParameter = entry.getValue();
-                        if (serviceParameter.getStoreValueIn().contains("ServicesTransactions"))
+                        if (serviceParameter.getStoreValueIn().contains("ServicesTransactions") && serviceParameter.getDisplayType() != 4)
                         {
                             String value = (String) UIHelper.getValue(serviceTransaction, serviceParameter.getServiceTransactionColumn(), true);
                             logger_.info("column:" + serviceParameter.getParameterName() + " value :" + value);
