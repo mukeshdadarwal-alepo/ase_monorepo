@@ -233,7 +233,7 @@ public class EsimActivityUtil
         if (StringUtils.isBlank(msisdnValue))
         {
             if (!operation.equalsIgnoreCase(PipelineOperationsConstants.UPDATESUBSCRIBERSERVICE)
-                    && operation.equalsIgnoreCase(PipelineOperationsConstants.REPLACESIM))
+                    && !operation.equalsIgnoreCase(PipelineOperationsConstants.REPLACESIM))
             {
                 throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_MSISDN_NOT_FOUND_OR_IS_EMPTY);
             }
