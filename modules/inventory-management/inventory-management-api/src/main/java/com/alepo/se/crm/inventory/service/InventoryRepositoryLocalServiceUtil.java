@@ -519,9 +519,9 @@ public class InventoryRepositoryLocalServiceUtil
     }
 
 
-    public static List<InventoryRepository> getInventoryRepositoryListByCustomQuery(String queryId, Map<String, Object> filterClause)
+    public static List<InventoryRepository> getInventoryRepositoryListByCustomQuery(String queryId, Map<String, Object> filterClause, Map<String, String> placeholders)
     {
-        return getService().getInventoryRepositoryListByCustomQuery(queryId, filterClause);
+        return getService().getInventoryRepositoryListByCustomQuery(queryId, filterClause, placeholders);
     }
 
 

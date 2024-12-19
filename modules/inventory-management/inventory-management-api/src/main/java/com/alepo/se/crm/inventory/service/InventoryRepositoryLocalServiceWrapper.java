@@ -17,6 +17,8 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.service.ServiceWrapper;
 
+import java.util.Map;
+
 
 /**
  * Provides a wrapper for {@link InventoryRepositoryLocalService}.
@@ -567,9 +569,9 @@ public class InventoryRepositoryLocalServiceWrapper implements InventoryReposito
 
     @Override
     public java.util.List<com.alepo.se.crm.inventory.model.InventoryRepository> getInventoryRepositoryListByCustomQuery(String queryId,
-            java.util.Map<String, Object> filterClause)
+            java.util.Map<String, Object> filterClause, Map<String, String> placeholders)
     {
-        return _inventoryRepositoryLocalService.getInventoryRepositoryListByCustomQuery(queryId, filterClause);
+        return _inventoryRepositoryLocalService.getInventoryRepositoryListByCustomQuery(queryId, filterClause, placeholders);
     }
 
 
