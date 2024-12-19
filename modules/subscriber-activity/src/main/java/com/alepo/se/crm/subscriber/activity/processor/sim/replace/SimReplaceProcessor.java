@@ -32,6 +32,24 @@ import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
 
 
+/**
+ * Processor class responsible for handling SIM card replacement requests in the CRM
+ * system. This processor supports two types of SIM replacements:
+ * <ul>
+ * <li>eSIM to eSIM replacement</li>
+ * <li>Physical SIM to Physical SIM replacement</li>
+ * </ul>
+ * 
+ * The processor validates the subscriber and service information, then processes the
+ * replacement request based on the SIM type. For physical SIM replacements, it can either
+ * use a provided IMSI or automatically select one from the inventory. For eSIM
+ * replacements, it validates the EID (eUICC Identifier) to ensure it's different from the
+ * existing one.
+ *
+ * @author Shubham.Mahajan
+ * @version 1.0
+ * @since 1.0
+ */
 @Component(service = RequestProcessorAbstract.class)
 public class SimReplaceProcessor extends RequestProcessorAbstract
 {
@@ -41,12 +59,38 @@ public class SimReplaceProcessor extends RequestProcessorAbstract
     private static final String SERVICE_IDENTIFIER_SUFFIX = "_identifier";
 
 
+    /**
+     * Constructor for SimReplaceProcessor.
+     * 
+     * @throws AlepoCustomException if initialization fails
+     */
     public SimReplaceProcessor() throws AlepoCustomException
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes a SIM replacement request.
+     *
+     * @param ctx The delegate context containing request parameters and subscriber
+     *            information
+     * @return DelegateResponse containing the status of the operation
+     *
+     * @throws AlepoRollBackException if:
+     *             <ul>
+     *             <li>Mandatory service name is missing</li>
+     *             <li>Service identifier is missing or invalid</li>
+     *             <li>Service is not associated with the user</li>
+     *             <li>Required service parameters are missing</li>
+     *             <li>For eSIM replacement, if EID parameter is missing or same as old
+     *             EID</li>
+     *             <li>For physical SIM replacement, if no IMSI is available in
+     *             inventory</li>
+     *             </ul>
+     * @throws SystemException if there's a system-level error during processing
+     * @throws PortalException if there's an error accessing portal services
+     */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -106,6 +150,16 @@ public class SimReplaceProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Validates if the request is for eSIM replacement and performs necessary checks.
+     *
+     * @param ctx The delegate context
+     * @param serviceName The name of the service being processed
+     * @param inputServiceParameters Map containing input service parameters
+     * @return boolean true if it's an eSIM replacement request, false otherwise
+     * @throws PortalException if there's an error accessing portal services
+     * @throws AlepoRollBackException if validation fails
+     */
     private boolean isEsimReplaceRequest(DelegateContext ctx, String serviceName, Map<String, String> inputServiceParameters)
             throws NumberFormatException, PortalException
     {
@@ -150,6 +204,13 @@ public class SimReplaceProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Validates the subscriber information and updates the context with subscriber index.
+     *
+     * @param ctx The delegate context
+     * @throws NoSuchSubscriberException if subscriber is not found
+     * @throws SystemException if there's a system-level error
+     */
     private void validateSubscriber(DelegateContext ctx) throws NoSuchSubscriberException, SystemException
     {
         String subscriberId = ctx.getStringValue("subscriberId");
@@ -158,6 +219,14 @@ public class SimReplaceProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Updates the service parameters with additional parameters required for SIM
+     * replacement.
+     *
+     * @param ctx The delegate context
+     * @param serviceParamToAppend The parameter to be appended
+     * @param serviceName The name of the service
+     */
     private void updateServiceParameters(DelegateContext ctx, String serviceParamToAppend, String serviceName)
     {
         String strInputDataParameters = ctx.getStringValue(serviceName + PARAMETER_SUFFIX);
@@ -172,6 +241,15 @@ public class SimReplaceProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Selects a random IMSI from the inventory for physical SIM replacement.
+     *
+     * @param ctx The delegate context
+     * @return InventoryRepository containing the selected IMSI
+     * @throws NoSuchInventoryTypeException if IMSI inventory type is not found
+     * @throws SystemException if there's a system-level error
+     * @throws AlepoRollBackException if no IMSI is available in inventory
+     */
     private InventoryRepository selectRandomIMSI(DelegateContext ctx) throws NoSuchInventoryTypeException, SystemException
     {
         String queryId = "INVENTORY_ALLOCATION_SERVICES.LIST";
