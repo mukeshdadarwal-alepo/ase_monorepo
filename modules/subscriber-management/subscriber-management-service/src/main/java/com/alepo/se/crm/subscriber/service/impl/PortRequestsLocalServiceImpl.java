@@ -67,6 +67,12 @@ public class PortRequestsLocalServiceImpl extends PortRequestsLocalServiceBaseIm
         return portRequestsPersistence.fetchByNumberToPort(NumberToPort);
     }
 
+    /**
+     * Retrieves port request details for a given subscriber ID.
+     *
+     * @param SubscriberId The unique identifier of the subscriber to fetch port request for
+     * @return PortRequests object containing the port request details if found, null otherwise
+     */
     public PortRequests getPortRequestsBySubscriberId(String SubscriberId)
     {
         return portRequestsPersistence.fetchBySubscriberId(SubscriberId);
