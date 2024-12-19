@@ -3,6 +3,7 @@ package com.alepo.se.crm.reseller.processor;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
+import com.alepo.se.crm.reseller.constants.AffiliateState;
 import com.alepo.se.crm.reseller.constants.ResellerErrorCode;
 import com.alepo.se.crm.reseller.model.AffiliateHierarchy;
 import com.alepo.se.crm.reseller.model.Affiliates;
@@ -476,6 +477,11 @@ public class AffiliateHierarchyProcessor extends RequestProcessorAbstract
      */
     private AffiliateHierarchy validateParent(long parentAffiliateIndex) throws PortalException, SystemException, AlepoCustomException
     {
+        Affiliates actualParentAffiliates = AffiliatesLocalServiceUtil.getAffiliates(parentAffiliateIndex);
+        if (actualParentAffiliates.getAccountStatus() != AffiliateState.Active.getIntValue())
+        {
+            throw new AlepoCustomException("createOrUpdateHierarchy", ResellerErrorCode.KEY_PARENT_AFFILIATE_NOT_IN_ACTIVE_STATE);
+        }
         AffiliateHierarchy parentAffiliateHierarchy = AffiliateHierarchyLocalServiceUtil.getAffiliateHierarchy(parentAffiliateIndex);
         int noOfImmediateChild = AffiliateHierarchyLocalServiceUtil.getImmediateChildAffiliate(parentAffiliateIndex).size();
         if (parentAffiliateHierarchy.getNoOfChildAllowed() == 0 || noOfImmediateChild >= parentAffiliateHierarchy.getNoOfChildAllowed())
