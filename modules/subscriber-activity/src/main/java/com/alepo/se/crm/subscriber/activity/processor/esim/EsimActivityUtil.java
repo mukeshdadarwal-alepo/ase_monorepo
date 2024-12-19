@@ -55,7 +55,7 @@ public class EsimActivityUtil
 
     public static void processEsimInventoryAllocation(DelegateContext ctx, Map<String, String> eSimServiceParameters, ServiceRequest serviceRequest)
     {
-        validateESimServiceParameters(eSimServiceParameters);
+        validateESimServiceParameters(ctx.getOperationCode(), eSimServiceParameters);
         String eidValue = eSimServiceParameters.get(StringPoolExt.EID);
         String iccidValue = eSimServiceParameters.get(StringPoolExt.ICCID);
         if (isLocalInventoryFlow())
@@ -75,7 +75,7 @@ public class EsimActivityUtil
         InventoryRepository inventory = null;
         if (StringUtils.isBlank(iccidValue))
         {
-            inventory = selectRandomICCID(ctx.getOperationCode());
+            inventory = selectRandomICCID(ctx.getOperationCode(), ctx);
             String imsiValue = getIMSIFromBundledInventory(inventory, serviceRequest);
             eSimServiceParameters.put(StringPoolExt.ICCID, inventory.getInventoryItem());
             eSimServiceParameters.put(StringPoolExt.IMSI, imsiValue);
@@ -152,7 +152,7 @@ public class EsimActivityUtil
     }
 
 
-    private static InventoryRepository selectRandomICCID(String operation)
+    private static InventoryRepository selectRandomICCID(String operation, DelegateContext ctx)
     {
         try
         {
@@ -164,8 +164,11 @@ public class EsimActivityUtil
              * "INVENTORY_ALLOCATION_SERVICES.LIST" for listing eligible inventories for
              * allocation from UI
              */
-            Set<String> operations1 = Set.of(PipelineOperationsConstants.ADDSUBSCRIBER, PipelineOperationsConstants.ADDSUBSCRIPTIONSERVICE);
-            Set<String> operations2 = Set.of(PipelineOperationsConstants.PURCHASESERVICE, PipelineOperationsConstants.UPDATESUBSCRIBERSERVICE);
+            Set<String> operations1 = Set.of(PipelineOperationsConstants.ADDSUBSCRIBER.toUpperCase(),
+                    PipelineOperationsConstants.ADDSUBSCRIPTIONSERVICE.toUpperCase());
+            Set<String> operations2 = Set.of(PipelineOperationsConstants.PURCHASESERVICE.toUpperCase(),
+                    PipelineOperationsConstants.UPDATESUBSCRIBERSERVICE.toUpperCase(), PipelineOperationsConstants.REPLACESIM.toUpperCase());
+            operation = operation.toUpperCase();
             if (operations1.contains(operation))
             {
                 queryId = "INVENTORY_ALLOCATION.LIST";
@@ -174,11 +177,13 @@ public class EsimActivityUtil
             {
                 queryId = "INVENTORY_ALLOCATION_SERVICES.LIST";
             }
-            Map<String, Object> filterClause = new HashMap<String, Object>();
+            Map<String, Object> filterClause = new HashMap<>();
+            Map<String, String> placeholders = new HashMap<>();
             InventoryType inventoryType = InventoryTypeLocalServiceUtil.getInventoryType(StringPoolExt.ICCID);
             filterClause.put("inventorytype.inventorytypeindex", inventoryType.getInventoryTypeIndex());
+            placeholders.put("@userIndex@", ctx.getStringValue("subscriberIndex"));
             List<InventoryRepository> inventoryRepositoryList = InventoryRepositoryLocalServiceUtil.getInventoryRepositoryListByCustomQuery(queryId,
-                    filterClause);
+                    filterClause, placeholders);
             if (inventoryRepositoryList.size() <= 0)
             {
                 throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_INVENTORY_UNAVAILABLE, StringPoolExt.ICCID);
@@ -198,7 +203,7 @@ public class EsimActivityUtil
     }
 
 
-    private static void validateESimServiceParameters(Map<String, String> eSimServiceParameters) throws AlepoRollBackException
+    private static void validateESimServiceParameters(String operation, Map<String, String> eSimServiceParameters) throws AlepoRollBackException
     {
         String eidValue = eSimServiceParameters.get(StringPoolExt.EID);
         String iccidValue = eSimServiceParameters.get(StringPoolExt.ICCID);
@@ -227,7 +232,11 @@ public class EsimActivityUtil
         }
         if (StringUtils.isBlank(msisdnValue))
         {
-            throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_MSISDN_NOT_FOUND_OR_IS_EMPTY);
+            if (!operation.equalsIgnoreCase(PipelineOperationsConstants.UPDATESUBSCRIBERSERVICE)
+                    && operation.equalsIgnoreCase(PipelineOperationsConstants.REPLACESIM))
+            {
+                throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_MSISDN_NOT_FOUND_OR_IS_EMPTY);
+            }
         }
     }
 
