@@ -34,6 +34,11 @@ public class ServiceParameterInfoProcessor extends RequestProcessorAbstract
 {
 
     /**
+     * Constant representing hidden display type for service parameters
+     */
+    private static final int DISPLAY_TYPE_HIDDEN = 4;
+
+    /**
      * Constructor for ServiceParameterInfoProcessor. Initializes a new instance of the
      * processor which may throw an AlepoCustomException.
      *
@@ -87,7 +92,7 @@ public class ServiceParameterInfoProcessor extends RequestProcessorAbstract
                     for (Map.Entry<String, ServiceParameters> entry : serviceParamMap.entrySet())
                     {
                         ServiceParameters serviceParameter = entry.getValue();
-                        if (serviceParameter.getStoreValueIn().contains("ServicesTransactions") && serviceParameter.getDisplayType() != 4)
+                        if (serviceParameter.getStoreValueIn().contains("ServicesTransactions") && serviceParameter.getDisplayType() != DISPLAY_TYPE_HIDDEN)
                         {
                             String value = (String) UIHelper.getValue(serviceTransaction, serviceParameter.getServiceTransactionColumn(), true);
                             logger_.info("column:" + serviceParameter.getParameterName() + " value :" + value);
