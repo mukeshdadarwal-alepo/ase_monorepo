@@ -298,4 +298,6 @@ public interface SubscriberActivityErrorKeys extends BasicErrorCodes
     public static final String KEY_SERVICE_IS_NOT_ESIM_TYPE = "SERVICE_IS_NOT_ESIM_TYPE";
     public static final String KEY_SERVICE_IDENTIFIER_IS_NOT_NUMBER = "SERVICE_IDENTIFIER_IS_NOT_NUMBER";
     public static final String KEY_MANDATORY_SERVICE_PARAMETER_MISSING = "MANDATORY_SERVICE_PARAMETER_MISSING";
+    public static final String KEY_PORT_STATUS_NOT_FOUND="PORT_STATUS_NOT_FOUND";
 }
+
