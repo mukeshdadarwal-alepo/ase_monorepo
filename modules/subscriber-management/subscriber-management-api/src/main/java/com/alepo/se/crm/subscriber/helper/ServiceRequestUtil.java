@@ -191,7 +191,7 @@ public final class ServiceRequestUtil
         catch (SystemException | NoSuchServiceOptionsException | NoSuchServicesException e)
         {
             logger_.error(e);
-            throw new AlepoRollBackException(ctx.getOperationCode(), SubscriberManagementErrorKeys.KEY_TO_FAILED_ADD_SERVICE, e.getMessage());
+            throw new AlepoRollBackException(SubscriberManagementErrorKeys.KEY_TO_FAILED_ADD_SERVICE, e.getMessage());
         }
         catch (PortalException e)
         {
