@@ -369,7 +369,7 @@
 						 	rowOut += '<td width="15%"><div class="pt-1"><label><liferay-ui:message key="'+keys[index]+'" /></label></div></td><td >' + obj[keys[index]] + '</td>';
 						 	rowOut += '</tr>';
 					}
-					if (keys.some(key => key.toLowerCase() === 'iccid')) {
+					if (isEsimService) {
 					<%
 					try {
 						InventoryType inventoryType = InventoryTypeLocalServiceUtil.getInventoryType("ICCID");
