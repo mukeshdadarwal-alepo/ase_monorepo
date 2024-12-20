@@ -155,7 +155,8 @@ public class EsimActivationProcessor extends RequestProcessorAbstract
             {
                 EsimActivityLogProcessor.updateEsimApiResponse(ctx, jsonResponse);
             }
-        }catch (AlepoRollBackException e)
+        }
+        catch (AlepoRollBackException e)
         {
             logger.error("Failed to process operation " + smdpAPI, e);
             response.setStatus(operation, e);
@@ -168,25 +169,34 @@ public class EsimActivationProcessor extends RequestProcessorAbstract
         return response;
     }
 
+
     /**
-     * Validates the mandatory parameters for downloadOrder API required for eSIM activation based on the local inventory configuration.
-     * If local inventory is enabled, it checks for ICCID presence.
-     * If local inventory is disabled, it checks for profile type presence.
+     * Validates the mandatory parameters for downloadOrder API required for eSIM
+     * activation based on the local inventory configuration. If local inventory is
+     * enabled, it checks for ICCID presence. If local inventory is disabled, it checks
+     * for profile type presence.
      *
      * @param ctx The DelegateContext containing the request parameters
-     * @throws AlepoRollBackException if mandatory parameters are missing:
-     *         - When local inventory is enabled: if ICCID is missing or blank
-     *         - When local inventory is disabled: if profile type is missing or blank
+     * @throws AlepoRollBackException if mandatory parameters are missing: - When local
+     *             inventory is enabled: if ICCID is missing or blank - When local
+     *             inventory is disabled: if profile type is missing or blank
      */
-    private void validateMandatoryParameter(DelegateContext ctx) {
-        boolean localInventory = GetterUtil.getBoolean(ConfUtil.getInstance().getKeyValue("eSim Configurations", "enableLocalInventory", StringPool.BLANK), true);
-        if (localInventory) {
-            if (!ctx.containsKey("iccid") || StringUtils.isBlank(ctx.getStringValue("iccid"))){
-                throw new AlepoRollBackException(BasicErrorCodes.KEY_MANDATORY_PARAMETER_MISSING,StringPoolExt.ICCID);
+    private void validateMandatoryParameter(DelegateContext ctx)
+    {
+        boolean localInventory = GetterUtil
+                .getBoolean(ConfUtil.getInstance().getKeyValue("eSim Configurations", "enableLocalInventory", StringPool.BLANK), true);
+        if (localInventory)
+        {
+            if (!ctx.containsKey("iccid") || StringUtils.isBlank(ctx.getStringValue("iccid")))
+            {
+                throw new AlepoRollBackException(BasicErrorCodes.KEY_MANDATORY_PARAMETER_MISSING, StringPoolExt.ICCID);
             }
-        }else{
-            if (!ctx.containsKey("profileType") || StringUtils.isBlank(ctx.getStringValue("profileType"))){
-                throw new AlepoRollBackException(BasicErrorCodes.KEY_MANDATORY_PARAMETER_MISSING,StringPoolExt.PROFILE_TYPE);
+        }
+        else
+        {
+            if (!ctx.containsKey("profileType") || StringUtils.isBlank(ctx.getStringValue("profileType")))
+            {
+                throw new AlepoRollBackException(BasicErrorCodes.KEY_MANDATORY_PARAMETER_MISSING, StringPoolExt.PROFILE_TYPE);
             }
         }
     }
