@@ -99,6 +99,12 @@ public class PipelineOperationsLocalServiceImpl extends PipelineOperationsLocalS
     {
         if (addMode)
         {
+            if (pipelineOperations.getOperationIndex() == 0)
+            {
+                logger.info("OperationIndex is 0 so Setting OperationIndex in the PipelineOperations from the Counter table ");
+                pipelineOperations.setOperationIndex(
+                        CounterLocalServiceUtil.increment(CompanyThreadLocal.getCompanyId() + "_" + PipelineOperations.class.getName()));
+            }
             pipelineOperations = addPipelineOperations(pipelineOperations);
         }
         else
