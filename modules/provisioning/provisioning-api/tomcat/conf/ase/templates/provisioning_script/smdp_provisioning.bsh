@@ -33,40 +33,6 @@ boolean isEsimService = Boolean.parseBoolean(provisioningParam.get("ESIM"));
 logger.info("ESIM service parameter value: " + isEsimService);
 
 boolean isSubscriberActive = provisioningParam.get("SUBSCRIBERSTATE").equals("ACTIVE");
-
-if(provisioningParam.get("PROVISIONING_HOOK").equalsIgnoreCase("Services.onAddCommand")) 
-{
-	onAdd = true;
-}
-else if(provisioningParam.get("PROVISIONING_HOOK").equalsIgnoreCase("Services.onUpdateCommand")) 
-{
-	Set<String> validOperations = Set.of("approveSubscriber", "updateSubscriberService");
-	if (validOperations.contains(operationName) && serviceState.equals("0")) 
-	{
-    	if ("updateSubscriberService".equalsIgnoreCase(operationName)) 
-    	{
-        	onUpdate = !StringUtils.equals(EID.trim(), OLD_EID.trim());
-        	isEsimSwitchRequest = true;
-    	} 
-    	else 
-    	{
-        	onUpdate = true;
-    	}
-	}
-	if(!onUpdate)
-	{
-		logger.info("Service parameter EID is not changed, Provisioning is skipped");
-		response.setStatusCode(0);
-		response.setStatusMessage("Service parameter EID is not changed, Provisioning is skipped");
-	}
-}
-else if(provisioningParam.get("PROVISIONING_HOOK").equalsIgnoreCase("Services.onRemoveCommand")) 
-{
-	onRemove = true;
-	EID = OLD_EID;
-	ICCID = OLD_ICCID;	
-	isEsimService = StringUtils.isNotEmpty(ICCID);	
-}
 		
 if(!isEsimService)
 {
@@ -80,7 +46,51 @@ else if(onAdd && !isSubscriberActive)
 	response.setStatusCode(0);
 	response.setStatusMessage("Subscriber in not in Active state, Provisioning is skipped");
 }
-else { 
+else {
+	
+	if(provisioningParam.get("PROVISIONING_HOOK").equalsIgnoreCase("Services.onAddCommand")) 
+	{
+		onAdd = true;
+	}
+	else if(provisioningParam.get("PROVISIONING_HOOK").equalsIgnoreCase("Services.onUpdateCommand")) 
+	{
+		//Operations in which EID is not updated
+		Set<String> operations1 = Set.of("approveSubscriber".toUpperCase());
+		//Operations in which EID is updated
+		Set<String> operations2 = Set.of("replaceSim".toUpperCase(), "updateSubscriberService".toUpperCase());
+		if (operations1.contains(operationName.toUpperCase()) && serviceState.equals("0")) 
+		{
+    		onUpdate = true;
+		}
+		else if (operations2.contains(operationName.toUpperCase()) && serviceState.equals("0")) 
+		{
+    		if (!StringUtils.equals(EID.trim(), OLD_EID.trim())) 
+    		{
+        		onUpdate = true;
+        		isEsimSwitchRequest = true;
+    		} 
+    		else 
+    		{
+        		logger.info("Service parameter EID is not changed in update command, Provisioning is skipped");
+				response.setStatusCode(0);
+				response.setStatusMessage("Service parameter EID is not changed in update command, Provisioning is skipped");
+    		}
+		}
+		else
+		{
+			logger.info("Provisioning is not required for this operation, Provisioning is skipped");
+			response.setStatusCode(0);
+			response.setStatusMessage("Provisioning is not required for this operation, Provisioning is skipped");
+		}
+	}
+	else if(provisioningParam.get("PROVISIONING_HOOK").equalsIgnoreCase("Services.onRemoveCommand")) 
+	{
+		onRemove = true;
+		EID = OLD_EID;
+		ICCID = OLD_ICCID;	
+		isEsimService = StringUtils.isNotEmpty(ICCID);	
+	}
+	
 	logger.info("eSIM provisioning command: " + provisioningParam.get("PROVISIONING_HOOK"));
 	logger.info("EID in provisioning request: " + EID);
 	logger.info("ICCID in provisioning request: " + ICCID);
