@@ -55,6 +55,7 @@ Export-Package: \
     com.alepo.se.crm.subscriber.activity.processor.utils,\
     com.alepo.se.crm.subscriber.activity.processor.vo,\
     com.alepo.se.crm.subscriber.activity.processor.voucher,\
+    com.alepo.se.crm.subscriber.activity.processor.sim.replace,\
     com.alepo.se.crm.subscriber.activity.service.facade,\
     com.alepo.se.crm.subscriber.activity.service.schedulers,\
     com.alepo.se.crm.subscriber.activity.wsrc.processor,\
