@@ -138,8 +138,7 @@ public final class ServiceRequestUtil
                         if (ctx.getOperationCode().equalsIgnoreCase(ADD_SUBSCRIBER) && isServiceAssociatedWithPlan(service.getServiceIndex(),
                                 planObj.getPlanIndex(), serviceOptions.getServiceOptionIndex()))
                         {
-                            processServiceRequest(ctx, ctxRequestMap, returnServiceRequestObject, serviceName, serviceOptionName, service,
-                                    serviceOptions);
+                            processServiceRequest(ctx, ctxRequestMap, returnServiceRequestObject, service, serviceOptions);
                         }
                         else if ((ctx.getOperationCode().equalsIgnoreCase(ADD_SUBSCRIBER) || isFromPurchaseServices)
                                 && !isServiceAssociatedWithPlan(service.getServiceIndex(), planObj.getPlanIndex(),
@@ -162,8 +161,7 @@ public final class ServiceRequestUtil
                         }
                         else
                         {
-                            processServiceRequest(ctx, ctxRequestMap, returnServiceRequestObject, serviceName, serviceOptionName, service,
-                                    serviceOptions);
+                            processServiceRequest(ctx, ctxRequestMap, returnServiceRequestObject, service, serviceOptions);
                         }
                     }
                 }
@@ -193,7 +191,7 @@ public final class ServiceRequestUtil
         catch (SystemException | NoSuchServiceOptionsException | NoSuchServicesException e)
         {
             logger_.error(e);
-            throw new AlepoRollBackException(ctx.getOperationCode(), SubscriberManagementErrorKeys.KEY_TO_FAILED_ADD_SERVICE, e.getMessage());
+            throw new AlepoRollBackException(SubscriberManagementErrorKeys.KEY_TO_FAILED_ADD_SERVICE, e.getMessage());
         }
         catch (PortalException e)
         {
@@ -221,18 +219,16 @@ public final class ServiceRequestUtil
      * @AIGeneratedComment.
      */
     private static void processServiceRequest(DelegateContext ctx, Map<String, Object> ctxRequestMap, List<ServiceRequest> returnServiceRequestObject,
-            String serviceName, String serviceOptionName, Services service, ServiceOptions serviceOptions)
-            throws NoSuchServiceOptionsException, SystemException, AlepoRollBackException
+            Services service, ServiceOptions serviceOption) throws NoSuchServiceOptionsException, SystemException, AlepoRollBackException
     {
         {
-            ServiceOptions serviceOption = (ServiceOptions) ServiceOptionsLocalServiceUtil.getServiceOptions(serviceOptionName);
-            Map<String, String> inputDataParameters = getInputParameterMap(ctxRequestMap, serviceName);
+            Map<String, String> inputDataParameters = getInputParameterMap(ctxRequestMap, service.getServiceName());
             String affiliateName = ctx.getStringValue("affiliateName");
             ServiceRequest serviceRequest = ServiceRequest.createServiceRequest();
-            serviceRequest.setServiceName(serviceName);
-            serviceRequest.setServiceOptionName(serviceOptionName);
+            serviceRequest.setServiceName(service.getServiceName());
+            serviceRequest.setServiceOptionName(serviceOption.getServiceOptionName());
             serviceRequest.setServiceIndex(service.getServiceIndex());
-            serviceRequest.setServiceOptionIndex(serviceOptions.getServiceOptionIndex());
+            serviceRequest.setServiceOptionIndex(serviceOption.getServiceOptionIndex());
             serviceRequest.setInputDataParameters(inputDataParameters);
             serviceRequest.setEventType(getEventType(ctx.getOperationCode()));
             serviceRequest.setPurchaseOption(serviceOption.getPurchaseOption());
@@ -376,7 +372,7 @@ public final class ServiceRequestUtil
      *
      * @AIGeneratedComment.
      */
-    private static boolean containsServiceName(Entry<String, Object> entry)
+    public static boolean containsServiceName(Entry<String, Object> entry)
     {
         String key = entry.getKey();
         if (StringUtils.isNotEmpty(key) && key.toLowerCase(Locale.getDefault()).startsWith(SERVICE_PREFIX))
@@ -399,7 +395,7 @@ public final class ServiceRequestUtil
      *
      * @AIGeneratedComment.
      */
-    private static Map<String, String> getInputParameterMap(Map<String, Object> contextMap, String serviceName)
+    public static Map<String, String> getInputParameterMap(Map<String, Object> contextMap, String serviceName)
     {
         String strInputDataParameters = ContextHelperUtil.getString(contextMap.get(serviceName + PRARMETER_SUFIX));
         Map<String, String> inputDataParameters = new HashMap<String, String>();
