@@ -356,7 +356,7 @@ public class ServicesTransactionsImpl extends ServicesTransactionsBaseImpl
         }
         catch (SystemException e)
         {
-            logger.error("Service Parameter " + serviceParameterName + "could not be found", e);
+            logger.debug("Service Parameter " + serviceParameterName + " does not exist");
         }
         return StringPool.BLANK;
     }
