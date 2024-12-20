@@ -72,7 +72,7 @@ public class PortRequestsModelImpl
 		{"PortRequestId", Types.BIGINT}, {"TransactionId", Types.VARCHAR},
 		{"PortDirection", Types.VARCHAR}, {"PortStatus", Types.INTEGER},
 		{"RequestedPortDate", Types.TIMESTAMP},
-		{"LastModifiedDate", Types.TIMESTAMP}, {"NumbertoPort", Types.VARCHAR},
+		{"LastModifiedDate", Types.TIMESTAMP}, {"NumberToPort", Types.VARCHAR},
 		{"CustomerFirstname", Types.VARCHAR},
 		{"CustomerLastname", Types.VARCHAR}, {"SubscriberId", Types.VARCHAR},
 		{"CurrentProviderId", Types.VARCHAR},
@@ -108,7 +108,7 @@ public class PortRequestsModelImpl
 		TABLE_COLUMNS_MAP.put("PortStatus", Types.INTEGER);
 		TABLE_COLUMNS_MAP.put("RequestedPortDate", Types.TIMESTAMP);
 		TABLE_COLUMNS_MAP.put("LastModifiedDate", Types.TIMESTAMP);
-		TABLE_COLUMNS_MAP.put("NumbertoPort", Types.VARCHAR);
+		TABLE_COLUMNS_MAP.put("NumberToPort", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("CustomerFirstname", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("CustomerLastname", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("SubscriberId", Types.VARCHAR);
@@ -149,7 +149,7 @@ public class PortRequestsModelImpl
 	}
 
 	public static final String TABLE_SQL_CREATE =
-		"create table portrequests (PortRequestId LONG not null primary key,TransactionId VARCHAR(75) null,PortDirection VARCHAR(75) null,PortStatus INTEGER,RequestedPortDate DATE null,LastModifiedDate DATE null,NumbertoPort VARCHAR(75) null,CustomerFirstname VARCHAR(75) null,CustomerLastname VARCHAR(75) null,SubscriberId VARCHAR(75) null,CurrentProviderId VARCHAR(75) null,CurrentProviderName VARCHAR(75) null,AccountNumber VARCHAR(75) null,Email VARCHAR(75) null,ContactNumber VARCHAR(75) null,ValidationPIN VARCHAR(75) null,AddressLine1 VARCHAR(75) null,AddressLine2 VARCHAR(75) null,City VARCHAR(75) null,State VARCHAR(75) null,PostalCode VARCHAR(75) null,Country LONG,DeviceId VARCHAR(75) null,CancelDependencies VARCHAR(75) null,PreferredWindow VARCHAR(75) null,DealerName VARCHAR(75) null,DealerContact VARCHAR(75) null,DealerContactNo VARCHAR(75) null,RejectionReason VARCHAR(75) null,CustomField1 VARCHAR(75) null,CustomField2 VARCHAR(75) null,CustomField3 VARCHAR(75) null,CustomField4 VARCHAR(75) null,CustomField5 VARCHAR(75) null,CustomNumField1 DOUBLE,CustomNumField2 DOUBLE,CustomNumField3 DOUBLE,CustomNumField4 DOUBLE,CustomNumField5 DOUBLE,CustomDateField1 DATE null,CustomDateField2 DATE null,CustomDateField3 DATE null,CustomDateField4 DATE null,CustomDateField5 DATE null)";
+		"create table portrequests (PortRequestId LONG not null primary key,TransactionId VARCHAR(75) null,PortDirection VARCHAR(75) null,PortStatus INTEGER,RequestedPortDate DATE null,LastModifiedDate DATE null,NumberToPort VARCHAR(75) null,CustomerFirstname VARCHAR(75) null,CustomerLastname VARCHAR(75) null,SubscriberId VARCHAR(75) null,CurrentProviderId VARCHAR(75) null,CurrentProviderName VARCHAR(75) null,AccountNumber VARCHAR(75) null,Email VARCHAR(75) null,ContactNumber VARCHAR(75) null,ValidationPIN VARCHAR(75) null,AddressLine1 VARCHAR(75) null,AddressLine2 VARCHAR(75) null,City VARCHAR(75) null,State VARCHAR(75) null,PostalCode VARCHAR(75) null,Country LONG,DeviceId VARCHAR(75) null,CancelDependencies VARCHAR(75) null,PreferredWindow VARCHAR(75) null,DealerName VARCHAR(75) null,DealerContact VARCHAR(75) null,DealerContactNo VARCHAR(75) null,RejectionReason VARCHAR(75) null,CustomField1 VARCHAR(75) null,CustomField2 VARCHAR(75) null,CustomField3 VARCHAR(75) null,CustomField4 VARCHAR(75) null,CustomField5 VARCHAR(75) null,CustomNumField1 DOUBLE,CustomNumField2 DOUBLE,CustomNumField3 DOUBLE,CustomNumField4 DOUBLE,CustomNumField5 DOUBLE,CustomDateField1 DATE null,CustomDateField2 DATE null,CustomDateField3 DATE null,CustomDateField4 DATE null,CustomDateField5 DATE null)";
 
 	public static final String TABLE_SQL_DROP = "drop table portrequests";
 
@@ -172,11 +172,17 @@ public class PortRequestsModelImpl
 	public static final long NUMBERTOPORT_COLUMN_BITMASK = 1L;
 
 	/**
+	 * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+	 */
+	@Deprecated
+	public static final long SUBSCRIBERID_COLUMN_BITMASK = 2L;
+
+	/**
 	 * @deprecated As of Athanasius (7.3.x), replaced by {@link
 	 *		#getColumnBitmask(String)}
 	 */
 	@Deprecated
-	public static final long PORTREQUESTID_COLUMN_BITMASK = 2L;
+	public static final long PORTREQUESTID_COLUMN_BITMASK = 4L;
 
 	/**
 	 * @deprecated As of Athanasius (7.3.x), with no direct replacement
@@ -213,7 +219,7 @@ public class PortRequestsModelImpl
 		model.setPortStatus(soapModel.getPortStatus());
 		model.setRequestedPortDate(soapModel.getRequestedPortDate());
 		model.setLastModifiedDate(soapModel.getLastModifiedDate());
-		model.setNumbertoPort(soapModel.getNumbertoPort());
+		model.setNumberToPort(soapModel.getNumberToPort());
 		model.setCustomerFirstname(soapModel.getCustomerFirstname());
 		model.setCustomerLastname(soapModel.getCustomerLastname());
 		model.setSubscriberId(soapModel.getSubscriberId());
@@ -432,10 +438,10 @@ public class PortRequestsModelImpl
 			"lastModifiedDate",
 			(BiConsumer<PortRequests, Date>)PortRequests::setLastModifiedDate);
 		attributeGetterFunctions.put(
-			"numbertoPort", PortRequests::getNumbertoPort);
+			"numberToPort", PortRequests::getNumberToPort);
 		attributeSetterBiConsumers.put(
-			"numbertoPort",
-			(BiConsumer<PortRequests, String>)PortRequests::setNumbertoPort);
+			"numberToPort",
+			(BiConsumer<PortRequests, String>)PortRequests::setNumberToPort);
 		attributeGetterFunctions.put(
 			"customerFirstname", PortRequests::getCustomerFirstname);
 		attributeSetterBiConsumers.put(
@@ -725,22 +731,22 @@ public class PortRequestsModelImpl
 
 	@JSON
 	@Override
-	public String getNumbertoPort() {
-		if (_numbertoPort == null) {
+	public String getNumberToPort() {
+		if (_numberToPort == null) {
 			return "";
 		}
 		else {
-			return _numbertoPort;
+			return _numberToPort;
 		}
 	}
 
 	@Override
-	public void setNumbertoPort(String numbertoPort) {
+	public void setNumberToPort(String numberToPort) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_numbertoPort = numbertoPort;
+		_numberToPort = numberToPort;
 	}
 
 	/**
@@ -748,8 +754,8 @@ public class PortRequestsModelImpl
 	 *             #getColumnOriginalValue(String)}
 	 */
 	@Deprecated
-	public String getOriginalNumbertoPort() {
-		return getColumnOriginalValue("NumbertoPort");
+	public String getOriginalNumberToPort() {
+		return getColumnOriginalValue("NumberToPort");
 	}
 
 	@JSON
@@ -810,6 +816,15 @@ public class PortRequestsModelImpl
 		}
 
 		_subscriberId = subscriberId;
+	}
+
+	/**
+	 * @deprecated As of Athanasius (7.3.x), replaced by {@link
+	 *             #getColumnOriginalValue(String)}
+	 */
+	@Deprecated
+	public String getOriginalSubscriberId() {
+		return getColumnOriginalValue("SubscriberId");
 	}
 
 	@JSON
@@ -1497,7 +1512,7 @@ public class PortRequestsModelImpl
 		portRequestsImpl.setPortStatus(getPortStatus());
 		portRequestsImpl.setRequestedPortDate(getRequestedPortDate());
 		portRequestsImpl.setLastModifiedDate(getLastModifiedDate());
-		portRequestsImpl.setNumbertoPort(getNumbertoPort());
+		portRequestsImpl.setNumberToPort(getNumberToPort());
 		portRequestsImpl.setCustomerFirstname(getCustomerFirstname());
 		portRequestsImpl.setCustomerLastname(getCustomerLastname());
 		portRequestsImpl.setSubscriberId(getSubscriberId());
@@ -1653,12 +1668,12 @@ public class PortRequestsModelImpl
 			portRequestsCacheModel.lastModifiedDate = Long.MIN_VALUE;
 		}
 
-		portRequestsCacheModel.numbertoPort = getNumbertoPort();
+		portRequestsCacheModel.numberToPort = getNumberToPort();
 
-		String numbertoPort = portRequestsCacheModel.numbertoPort;
+		String numberToPort = portRequestsCacheModel.numberToPort;
 
-		if ((numbertoPort != null) && (numbertoPort.length() == 0)) {
-			portRequestsCacheModel.numbertoPort = null;
+		if ((numberToPort != null) && (numberToPort.length() == 0)) {
+			portRequestsCacheModel.numberToPort = null;
 		}
 
 		portRequestsCacheModel.customerFirstname = getCustomerFirstname();
@@ -2014,7 +2029,7 @@ public class PortRequestsModelImpl
 	private int _portStatus;
 	private Date _requestedPortDate;
 	private Date _lastModifiedDate;
-	private String _numbertoPort;
+	private String _numberToPort;
 	private String _customerFirstname;
 	private String _customerLastname;
 	private String _subscriberId;
@@ -2088,7 +2103,7 @@ public class PortRequestsModelImpl
 		_columnOriginalValues.put("PortStatus", _portStatus);
 		_columnOriginalValues.put("RequestedPortDate", _requestedPortDate);
 		_columnOriginalValues.put("LastModifiedDate", _lastModifiedDate);
-		_columnOriginalValues.put("NumbertoPort", _numbertoPort);
+		_columnOriginalValues.put("NumberToPort", _numberToPort);
 		_columnOriginalValues.put("CustomerFirstname", _customerFirstname);
 		_columnOriginalValues.put("CustomerLastname", _customerLastname);
 		_columnOriginalValues.put("SubscriberId", _subscriberId);
@@ -2139,7 +2154,7 @@ public class PortRequestsModelImpl
 		attributeNames.put("PortStatus", "portStatus");
 		attributeNames.put("RequestedPortDate", "requestedPortDate");
 		attributeNames.put("LastModifiedDate", "lastModifiedDate");
-		attributeNames.put("NumbertoPort", "numbertoPort");
+		attributeNames.put("NumberToPort", "numberToPort");
 		attributeNames.put("CustomerFirstname", "customerFirstname");
 		attributeNames.put("CustomerLastname", "customerLastname");
 		attributeNames.put("SubscriberId", "subscriberId");
@@ -2204,7 +2219,7 @@ public class PortRequestsModelImpl
 
 		columnBitmasks.put("LastModifiedDate", 32L);
 
-		columnBitmasks.put("NumbertoPort", 64L);
+		columnBitmasks.put("NumberToPort", 64L);
 
 		columnBitmasks.put("CustomerFirstname", 128L);
 

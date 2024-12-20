@@ -142,19 +142,19 @@ public interface PortRequestsModel extends BaseModel<PortRequests> {
 	public void setLastModifiedDate(Date lastModifiedDate);
 
 	/**
-	 * Returns the numberto port of this port requests.
+	 * Returns the number to port of this port requests.
 	 *
-	 * @return the numberto port of this port requests
+	 * @return the number to port of this port requests
 	 */
 	@AutoEscape
-	public String getNumbertoPort();
+	public String getNumberToPort();
 
 	/**
-	 * Sets the numberto port of this port requests.
+	 * Sets the number to port of this port requests.
 	 *
-	 * @param numbertoPort the numberto port of this port requests
+	 * @param numberToPort the number to port of this port requests
 	 */
-	public void setNumbertoPort(String numbertoPort);
+	public void setNumberToPort(String numberToPort);
 
 	/**
 	 * Returns the customer firstname of this port requests.

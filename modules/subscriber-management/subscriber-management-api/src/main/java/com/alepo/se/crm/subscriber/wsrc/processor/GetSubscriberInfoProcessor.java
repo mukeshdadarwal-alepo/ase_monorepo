@@ -17,11 +17,9 @@ import com.alepo.se.crm.pc.service.PlanLocalServiceUtil;
 import com.alepo.se.crm.reseller.model.AffiliateHierarchy;
 import com.alepo.se.crm.reseller.service.AffiliateHierarchyLocalServiceUtil;
 import com.alepo.se.crm.subscriber.constants.SubscriberManagementErrorKeys;
-import com.alepo.se.crm.subscriber.model.FreezeRequests;
-import com.alepo.se.crm.subscriber.model.Subscriber;
-import com.alepo.se.crm.subscriber.model.SubscriberDetail;
-import com.alepo.se.crm.subscriber.model.SubscriberRewardPoint;
+import com.alepo.se.crm.subscriber.model.*;
 import com.alepo.se.crm.subscriber.service.FreezeRequestsLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.PortRequestsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberRewardPointLocalServiceUtil;
 import com.alepo.se.utils.constants.BasicErrorCodes;
@@ -331,6 +329,7 @@ public class GetSubscriberInfoProcessor extends RequestProcessorAbstract
                 response.setValue("timeSpentInContract", String.valueOf(getTimeSpentInContract(subscriber.getPurchaseContractDate())));
             }
             checkEsimAssociation(subscriber, response);
+            checkPortInIdentifierAssociation(subscriber, response);
         }
         catch (Exception e)
         {
@@ -373,6 +372,33 @@ public class GetSubscriberInfoProcessor extends RequestProcessorAbstract
         {
             logger.error("Error checking eSIM association for subscriber: " + subscriber.getSubscriberId());
             response.setValue("hasEsim", StringPool.FALSE);
+        }
+    }
+
+
+    /**
+     * Checks if the given subscriber has an associated port in identifier.
+     *
+     * @param subscriber The subscriber to check for port in identifier association
+     * @param response The response object to store the result
+     */
+    @SuppressWarnings("unchecked")
+    private void checkPortInIdentifierAssociation(Subscriber subscriber, DelegateResponse response)
+    {
+        try
+        {
+            String subscriberId = subscriber.getSubscriberId();
+            PortRequests portRequest = PortRequestsLocalServiceUtil.getPortRequestsBySubscriberId(subscriberId);
+            if (portRequest != null)
+            {
+                response.setValue("portStatus", String.valueOf(portRequest.getPortStatus()));
+                response.setValue("hasPortRequest", StringPool.TRUE);
+            }
+        }
+        catch (SystemException e)
+        {
+            logger.error("Error checking Port In Identifier association for subscriber: " + subscriber.getSubscriberId());
+            response.setValue("hasPortRequest", StringPool.FALSE);
         }
     }
 

@@ -42,49 +42,94 @@ public interface PortRequestsPersistence extends BasePersistence<PortRequests> {
 	 */
 
 	/**
-	 * Returns the port requests where numbertoPort = &#63; or throws a <code>NoSuchPortRequestsException</code> if it could not be found.
+	 * Returns the port requests where numberToPort = &#63; or throws a <code>NoSuchPortRequestsException</code> if it could not be found.
 	 *
-	 * @param numbertoPort the numberto port
+	 * @param numberToPort the number to port
 	 * @return the matching port requests
 	 * @throws NoSuchPortRequestsException if a matching port requests could not be found
 	 */
-	public PortRequests findByNumberToPort(String numbertoPort)
+	public PortRequests findByNumberToPort(String numberToPort)
 		throws NoSuchPortRequestsException;
 
 	/**
-	 * Returns the port requests where numbertoPort = &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
+	 * Returns the port requests where numberToPort = &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
 	 *
-	 * @param numbertoPort the numberto port
+	 * @param numberToPort the number to port
 	 * @return the matching port requests, or <code>null</code> if a matching port requests could not be found
 	 */
-	public PortRequests fetchByNumberToPort(String numbertoPort);
+	public PortRequests fetchByNumberToPort(String numberToPort);
 
 	/**
-	 * Returns the port requests where numbertoPort = &#63; or returns <code>null</code> if it could not be found, optionally using the finder cache.
+	 * Returns the port requests where numberToPort = &#63; or returns <code>null</code> if it could not be found, optionally using the finder cache.
 	 *
-	 * @param numbertoPort the numberto port
+	 * @param numberToPort the number to port
 	 * @param useFinderCache whether to use the finder cache
 	 * @return the matching port requests, or <code>null</code> if a matching port requests could not be found
 	 */
 	public PortRequests fetchByNumberToPort(
-		String numbertoPort, boolean useFinderCache);
+		String numberToPort, boolean useFinderCache);
 
 	/**
-	 * Removes the port requests where numbertoPort = &#63; from the database.
+	 * Removes the port requests where numberToPort = &#63; from the database.
 	 *
-	 * @param numbertoPort the numberto port
+	 * @param numberToPort the number to port
 	 * @return the port requests that was removed
 	 */
-	public PortRequests removeByNumberToPort(String numbertoPort)
+	public PortRequests removeByNumberToPort(String numberToPort)
 		throws NoSuchPortRequestsException;
 
 	/**
-	 * Returns the number of port requestses where numbertoPort = &#63;.
+	 * Returns the number of port requestses where numberToPort = &#63;.
 	 *
-	 * @param numbertoPort the numberto port
+	 * @param numberToPort the number to port
 	 * @return the number of matching port requestses
 	 */
-	public int countByNumberToPort(String numbertoPort);
+	public int countByNumberToPort(String numberToPort);
+
+	/**
+	 * Returns the port requests where subscriberId = &#63; or throws a <code>NoSuchPortRequestsException</code> if it could not be found.
+	 *
+	 * @param subscriberId the subscriber ID
+	 * @return the matching port requests
+	 * @throws NoSuchPortRequestsException if a matching port requests could not be found
+	 */
+	public PortRequests findBySubscriberId(String subscriberId)
+		throws NoSuchPortRequestsException;
+
+	/**
+	 * Returns the port requests where subscriberId = &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
+	 *
+	 * @param subscriberId the subscriber ID
+	 * @return the matching port requests, or <code>null</code> if a matching port requests could not be found
+	 */
+	public PortRequests fetchBySubscriberId(String subscriberId);
+
+	/**
+	 * Returns the port requests where subscriberId = &#63; or returns <code>null</code> if it could not be found, optionally using the finder cache.
+	 *
+	 * @param subscriberId the subscriber ID
+	 * @param useFinderCache whether to use the finder cache
+	 * @return the matching port requests, or <code>null</code> if a matching port requests could not be found
+	 */
+	public PortRequests fetchBySubscriberId(
+		String subscriberId, boolean useFinderCache);
+
+	/**
+	 * Removes the port requests where subscriberId = &#63; from the database.
+	 *
+	 * @param subscriberId the subscriber ID
+	 * @return the port requests that was removed
+	 */
+	public PortRequests removeBySubscriberId(String subscriberId)
+		throws NoSuchPortRequestsException;
+
+	/**
+	 * Returns the number of port requestses where subscriberId = &#63;.
+	 *
+	 * @param subscriberId the subscriber ID
+	 * @return the number of matching port requestses
+	 */
+	public int countBySubscriberId(String subscriberId);
 
 	/**
 	 * Caches the port requests in the entity cache if it is enabled.

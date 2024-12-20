@@ -26,7 +26,7 @@ create index IX_851D3EBB on passwordhistory (subscriberIndex);
 
 create index IX_C1DF7955 on pinhistory (subscriberindex);
 
-create index IX_F290D584 on portrequests (NumbertoPort[$COLUMN_LENGTH:75$]);
+create index IX_F66B39A4 on portrequests (NumberToPort[$COLUMN_LENGTH:75$]);
 create index IX_FF6FE382 on portrequests (SubscriberId[$COLUMN_LENGTH:75$]);
 
 create index IX_733102E2 on qrcode (SubscriberIndex, Entity[$COLUMN_LENGTH:75$], EntityIndex);

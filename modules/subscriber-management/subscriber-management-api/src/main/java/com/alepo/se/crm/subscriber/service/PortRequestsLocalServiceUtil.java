@@ -251,9 +251,15 @@ public class PortRequestsLocalServiceUtil {
 	}
 
 	public static PortRequests getPortRequestsByNumbertoPort(
-		String NumbertoPort) {
+		String NumberToPort) {
 
-		return getService().getPortRequestsByNumbertoPort(NumbertoPort);
+		return getService().getPortRequestsByNumbertoPort(NumberToPort);
+	}
+
+	public static PortRequests getPortRequestsBySubscriberId(
+		String SubscriberId) {
+
+		return getService().getPortRequestsBySubscriberId(SubscriberId);
 	}
 
 	/**

@@ -125,64 +125,125 @@ public class PortRequestsUtil {
 	}
 
 	/**
-	 * Returns the port requests where numbertoPort = &#63; or throws a <code>NoSuchPortRequestsException</code> if it could not be found.
+	 * Returns the port requests where numberToPort = &#63; or throws a <code>NoSuchPortRequestsException</code> if it could not be found.
 	 *
-	 * @param numbertoPort the numberto port
+	 * @param numberToPort the number to port
 	 * @return the matching port requests
 	 * @throws NoSuchPortRequestsException if a matching port requests could not be found
 	 */
-	public static PortRequests findByNumberToPort(String numbertoPort)
+	public static PortRequests findByNumberToPort(String numberToPort)
 		throws com.alepo.se.crm.subscriber.exception.
 			NoSuchPortRequestsException {
 
-		return getPersistence().findByNumberToPort(numbertoPort);
+		return getPersistence().findByNumberToPort(numberToPort);
 	}
 
 	/**
-	 * Returns the port requests where numbertoPort = &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
+	 * Returns the port requests where numberToPort = &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
 	 *
-	 * @param numbertoPort the numberto port
+	 * @param numberToPort the number to port
 	 * @return the matching port requests, or <code>null</code> if a matching port requests could not be found
 	 */
-	public static PortRequests fetchByNumberToPort(String numbertoPort) {
-		return getPersistence().fetchByNumberToPort(numbertoPort);
+	public static PortRequests fetchByNumberToPort(String numberToPort) {
+		return getPersistence().fetchByNumberToPort(numberToPort);
 	}
 
 	/**
-	 * Returns the port requests where numbertoPort = &#63; or returns <code>null</code> if it could not be found, optionally using the finder cache.
+	 * Returns the port requests where numberToPort = &#63; or returns <code>null</code> if it could not be found, optionally using the finder cache.
 	 *
-	 * @param numbertoPort the numberto port
+	 * @param numberToPort the number to port
 	 * @param useFinderCache whether to use the finder cache
 	 * @return the matching port requests, or <code>null</code> if a matching port requests could not be found
 	 */
 	public static PortRequests fetchByNumberToPort(
-		String numbertoPort, boolean useFinderCache) {
+		String numberToPort, boolean useFinderCache) {
 
 		return getPersistence().fetchByNumberToPort(
-			numbertoPort, useFinderCache);
+			numberToPort, useFinderCache);
 	}
 
 	/**
-	 * Removes the port requests where numbertoPort = &#63; from the database.
+	 * Removes the port requests where numberToPort = &#63; from the database.
 	 *
-	 * @param numbertoPort the numberto port
+	 * @param numberToPort the number to port
 	 * @return the port requests that was removed
 	 */
-	public static PortRequests removeByNumberToPort(String numbertoPort)
+	public static PortRequests removeByNumberToPort(String numberToPort)
 		throws com.alepo.se.crm.subscriber.exception.
 			NoSuchPortRequestsException {
 
-		return getPersistence().removeByNumberToPort(numbertoPort);
+		return getPersistence().removeByNumberToPort(numberToPort);
 	}
 
 	/**
-	 * Returns the number of port requestses where numbertoPort = &#63;.
+	 * Returns the number of port requestses where numberToPort = &#63;.
 	 *
-	 * @param numbertoPort the numberto port
+	 * @param numberToPort the number to port
 	 * @return the number of matching port requestses
 	 */
-	public static int countByNumberToPort(String numbertoPort) {
-		return getPersistence().countByNumberToPort(numbertoPort);
+	public static int countByNumberToPort(String numberToPort) {
+		return getPersistence().countByNumberToPort(numberToPort);
+	}
+
+	/**
+	 * Returns the port requests where subscriberId = &#63; or throws a <code>NoSuchPortRequestsException</code> if it could not be found.
+	 *
+	 * @param subscriberId the subscriber ID
+	 * @return the matching port requests
+	 * @throws NoSuchPortRequestsException if a matching port requests could not be found
+	 */
+	public static PortRequests findBySubscriberId(String subscriberId)
+		throws com.alepo.se.crm.subscriber.exception.
+			NoSuchPortRequestsException {
+
+		return getPersistence().findBySubscriberId(subscriberId);
+	}
+
+	/**
+	 * Returns the port requests where subscriberId = &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
+	 *
+	 * @param subscriberId the subscriber ID
+	 * @return the matching port requests, or <code>null</code> if a matching port requests could not be found
+	 */
+	public static PortRequests fetchBySubscriberId(String subscriberId) {
+		return getPersistence().fetchBySubscriberId(subscriberId);
+	}
+
+	/**
+	 * Returns the port requests where subscriberId = &#63; or returns <code>null</code> if it could not be found, optionally using the finder cache.
+	 *
+	 * @param subscriberId the subscriber ID
+	 * @param useFinderCache whether to use the finder cache
+	 * @return the matching port requests, or <code>null</code> if a matching port requests could not be found
+	 */
+	public static PortRequests fetchBySubscriberId(
+		String subscriberId, boolean useFinderCache) {
+
+		return getPersistence().fetchBySubscriberId(
+			subscriberId, useFinderCache);
+	}
+
+	/**
+	 * Removes the port requests where subscriberId = &#63; from the database.
+	 *
+	 * @param subscriberId the subscriber ID
+	 * @return the port requests that was removed
+	 */
+	public static PortRequests removeBySubscriberId(String subscriberId)
+		throws com.alepo.se.crm.subscriber.exception.
+			NoSuchPortRequestsException {
+
+		return getPersistence().removeBySubscriberId(subscriberId);
+	}
+
+	/**
+	 * Returns the number of port requestses where subscriberId = &#63;.
+	 *
+	 * @param subscriberId the subscriber ID
+	 * @return the number of matching port requestses
+	 */
+	public static int countBySubscriberId(String subscriberId) {
+		return getPersistence().countBySubscriberId(subscriberId);
 	}
 
 	/**

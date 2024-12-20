@@ -1271,7 +1271,7 @@
 		<column name="portStatus" type="int" db-name="PortStatus" />
 		<column name="requestedPortDate" type="Date" db-name="RequestedPortDate" />
 		<column name="lastModifiedDate" type="Date" db-name="LastModifiedDate" />
-		<column name="numbertoPort" type="String" db-name="NumbertoPort" />
+		<column name="numberToPort" type="String" db-name="NumberToPort" />
 		<column name="customerFirstname" type="String" db-name="CustomerFirstname" />
 		<column name="customerLastname" type="String" db-name="CustomerLastname" />
 		<column name="subscriberId" type="String" db-name="SubscriberId" />
@@ -1310,7 +1310,10 @@
 		<column name="customDateField4" type="Date" db-name="CustomDateField4" />
 		<column name="customDateField5" type="Date" db-name="CustomDateField5" />
 		<finder name="NumberToPort" return-type="PortRequests">
-			<finder-column name="NumberToPort" />
+			<finder-column name="numberToPort" />
+		</finder>
+		<finder name="SubscriberId" return-type="PortRequests">
+			<finder-column name="subscriberId" />
 		</finder>
 	</entity>
 </service-builder>

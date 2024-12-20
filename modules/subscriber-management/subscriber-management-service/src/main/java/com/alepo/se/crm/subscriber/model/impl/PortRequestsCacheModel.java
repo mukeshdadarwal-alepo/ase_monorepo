@@ -77,8 +77,8 @@ public class PortRequestsCacheModel
 		sb.append(requestedPortDate);
 		sb.append(", lastModifiedDate=");
 		sb.append(lastModifiedDate);
-		sb.append(", numbertoPort=");
-		sb.append(numbertoPort);
+		sb.append(", numberToPort=");
+		sb.append(numberToPort);
 		sb.append(", customerFirstname=");
 		sb.append(customerFirstname);
 		sb.append(", customerLastname=");
@@ -194,11 +194,11 @@ public class PortRequestsCacheModel
 			portRequestsImpl.setLastModifiedDate(new Date(lastModifiedDate));
 		}
 
-		if (numbertoPort == null) {
-			portRequestsImpl.setNumbertoPort("");
+		if (numberToPort == null) {
+			portRequestsImpl.setNumberToPort("");
 		}
 		else {
-			portRequestsImpl.setNumbertoPort(numbertoPort);
+			portRequestsImpl.setNumberToPort(numberToPort);
 		}
 
 		if (customerFirstname == null) {
@@ -440,7 +440,7 @@ public class PortRequestsCacheModel
 		portStatus = objectInput.readInt();
 		requestedPortDate = objectInput.readLong();
 		lastModifiedDate = objectInput.readLong();
-		numbertoPort = objectInput.readUTF();
+		numberToPort = objectInput.readUTF();
 		customerFirstname = objectInput.readUTF();
 		customerLastname = objectInput.readUTF();
 		subscriberId = objectInput.readUTF();
@@ -508,11 +508,11 @@ public class PortRequestsCacheModel
 		objectOutput.writeLong(requestedPortDate);
 		objectOutput.writeLong(lastModifiedDate);
 
-		if (numbertoPort == null) {
+		if (numberToPort == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(numbertoPort);
+			objectOutput.writeUTF(numberToPort);
 		}
 
 		if (customerFirstname == null) {
@@ -721,7 +721,7 @@ public class PortRequestsCacheModel
 	public int portStatus;
 	public long requestedPortDate;
 	public long lastModifiedDate;
-	public String numbertoPort;
+	public String numberToPort;
 	public String customerFirstname;
 	public String customerLastname;
 	public String subscriberId;

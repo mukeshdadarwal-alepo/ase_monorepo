@@ -101,25 +101,25 @@ public class PortRequestsPersistenceImpl
 	private FinderPath _finderPathCountByNumberToPort;
 
 	/**
-	 * Returns the port requests where numbertoPort = &#63; or throws a <code>NoSuchPortRequestsException</code> if it could not be found.
+	 * Returns the port requests where numberToPort = &#63; or throws a <code>NoSuchPortRequestsException</code> if it could not be found.
 	 *
-	 * @param numbertoPort the numberto port
+	 * @param numberToPort the number to port
 	 * @return the matching port requests
 	 * @throws NoSuchPortRequestsException if a matching port requests could not be found
 	 */
 	@Override
-	public PortRequests findByNumberToPort(String numbertoPort)
+	public PortRequests findByNumberToPort(String numberToPort)
 		throws NoSuchPortRequestsException {
 
-		PortRequests portRequests = fetchByNumberToPort(numbertoPort);
+		PortRequests portRequests = fetchByNumberToPort(numberToPort);
 
 		if (portRequests == null) {
 			StringBundler sb = new StringBundler(4);
 
 			sb.append(_NO_SUCH_ENTITY_WITH_KEY);
 
-			sb.append("numbertoPort=");
-			sb.append(numbertoPort);
+			sb.append("numberToPort=");
+			sb.append(numberToPort);
 
 			sb.append("}");
 
@@ -134,33 +134,33 @@ public class PortRequestsPersistenceImpl
 	}
 
 	/**
-	 * Returns the port requests where numbertoPort = &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
+	 * Returns the port requests where numberToPort = &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
 	 *
-	 * @param numbertoPort the numberto port
+	 * @param numberToPort the number to port
 	 * @return the matching port requests, or <code>null</code> if a matching port requests could not be found
 	 */
 	@Override
-	public PortRequests fetchByNumberToPort(String numbertoPort) {
-		return fetchByNumberToPort(numbertoPort, true);
+	public PortRequests fetchByNumberToPort(String numberToPort) {
+		return fetchByNumberToPort(numberToPort, true);
 	}
 
 	/**
-	 * Returns the port requests where numbertoPort = &#63; or returns <code>null</code> if it could not be found, optionally using the finder cache.
+	 * Returns the port requests where numberToPort = &#63; or returns <code>null</code> if it could not be found, optionally using the finder cache.
 	 *
-	 * @param numbertoPort the numberto port
+	 * @param numberToPort the number to port
 	 * @param useFinderCache whether to use the finder cache
 	 * @return the matching port requests, or <code>null</code> if a matching port requests could not be found
 	 */
 	@Override
 	public PortRequests fetchByNumberToPort(
-		String numbertoPort, boolean useFinderCache) {
+		String numberToPort, boolean useFinderCache) {
 
-		numbertoPort = Objects.toString(numbertoPort, "");
+		numberToPort = Objects.toString(numberToPort, "");
 
 		Object[] finderArgs = null;
 
 		if (useFinderCache) {
-			finderArgs = new Object[] {numbertoPort};
+			finderArgs = new Object[] {numberToPort};
 		}
 
 		Object result = null;
@@ -173,7 +173,7 @@ public class PortRequestsPersistenceImpl
 		if (result instanceof PortRequests) {
 			PortRequests portRequests = (PortRequests)result;
 
-			if (!Objects.equals(numbertoPort, portRequests.getNumbertoPort())) {
+			if (!Objects.equals(numberToPort, portRequests.getNumberToPort())) {
 				result = null;
 			}
 		}
@@ -183,13 +183,13 @@ public class PortRequestsPersistenceImpl
 
 			sb.append(_SQL_SELECT_PORTREQUESTS_WHERE);
 
-			boolean bindNumbertoPort = false;
+			boolean bindNumberToPort = false;
 
-			if (numbertoPort.isEmpty()) {
+			if (numberToPort.isEmpty()) {
 				sb.append(_FINDER_COLUMN_NUMBERTOPORT_NUMBERTOPORT_3);
 			}
 			else {
-				bindNumbertoPort = true;
+				bindNumberToPort = true;
 
 				sb.append(_FINDER_COLUMN_NUMBERTOPORT_NUMBERTOPORT_2);
 			}
@@ -205,8 +205,8 @@ public class PortRequestsPersistenceImpl
 
 				QueryPos queryPos = QueryPos.getInstance(query);
 
-				if (bindNumbertoPort) {
-					queryPos.add(numbertoPort);
+				if (bindNumberToPort) {
+					queryPos.add(numberToPort);
 				}
 
 				List<PortRequests> list = query.list();
@@ -223,7 +223,7 @@ public class PortRequestsPersistenceImpl
 
 						if (_log.isWarnEnabled()) {
 							if (!useFinderCache) {
-								finderArgs = new Object[] {numbertoPort};
+								finderArgs = new Object[] {numberToPort};
 							}
 
 							_log.warn(
@@ -257,33 +257,33 @@ public class PortRequestsPersistenceImpl
 	}
 
 	/**
-	 * Removes the port requests where numbertoPort = &#63; from the database.
+	 * Removes the port requests where numberToPort = &#63; from the database.
 	 *
-	 * @param numbertoPort the numberto port
+	 * @param numberToPort the number to port
 	 * @return the port requests that was removed
 	 */
 	@Override
-	public PortRequests removeByNumberToPort(String numbertoPort)
+	public PortRequests removeByNumberToPort(String numberToPort)
 		throws NoSuchPortRequestsException {
 
-		PortRequests portRequests = findByNumberToPort(numbertoPort);
+		PortRequests portRequests = findByNumberToPort(numberToPort);
 
 		return remove(portRequests);
 	}
 
 	/**
-	 * Returns the number of port requestses where numbertoPort = &#63;.
+	 * Returns the number of port requestses where numberToPort = &#63;.
 	 *
-	 * @param numbertoPort the numberto port
+	 * @param numberToPort the number to port
 	 * @return the number of matching port requestses
 	 */
 	@Override
-	public int countByNumberToPort(String numbertoPort) {
-		numbertoPort = Objects.toString(numbertoPort, "");
+	public int countByNumberToPort(String numberToPort) {
+		numberToPort = Objects.toString(numberToPort, "");
 
 		FinderPath finderPath = _finderPathCountByNumberToPort;
 
-		Object[] finderArgs = new Object[] {numbertoPort};
+		Object[] finderArgs = new Object[] {numberToPort};
 
 		Long count = (Long)dummyFinderCache.getResult(finderPath, finderArgs);
 
@@ -292,13 +292,13 @@ public class PortRequestsPersistenceImpl
 
 			sb.append(_SQL_COUNT_PORTREQUESTS_WHERE);
 
-			boolean bindNumbertoPort = false;
+			boolean bindNumberToPort = false;
 
-			if (numbertoPort.isEmpty()) {
+			if (numberToPort.isEmpty()) {
 				sb.append(_FINDER_COLUMN_NUMBERTOPORT_NUMBERTOPORT_3);
 			}
 			else {
-				bindNumbertoPort = true;
+				bindNumberToPort = true;
 
 				sb.append(_FINDER_COLUMN_NUMBERTOPORT_NUMBERTOPORT_2);
 			}
@@ -314,8 +314,8 @@ public class PortRequestsPersistenceImpl
 
 				QueryPos queryPos = QueryPos.getInstance(query);
 
-				if (bindNumbertoPort) {
-					queryPos.add(numbertoPort);
+				if (bindNumberToPort) {
+					queryPos.add(numberToPort);
 				}
 
 				count = (Long)query.uniqueResult();
@@ -334,10 +334,252 @@ public class PortRequestsPersistenceImpl
 	}
 
 	private static final String _FINDER_COLUMN_NUMBERTOPORT_NUMBERTOPORT_2 =
-		"portRequests.numbertoPort = ?";
+		"portRequests.numberToPort = ?";
 
 	private static final String _FINDER_COLUMN_NUMBERTOPORT_NUMBERTOPORT_3 =
-		"(portRequests.numbertoPort IS NULL OR portRequests.numbertoPort = '')";
+		"(portRequests.numberToPort IS NULL OR portRequests.numberToPort = '')";
+
+	private FinderPath _finderPathFetchBySubscriberId;
+	private FinderPath _finderPathCountBySubscriberId;
+
+	/**
+	 * Returns the port requests where subscriberId = &#63; or throws a <code>NoSuchPortRequestsException</code> if it could not be found.
+	 *
+	 * @param subscriberId the subscriber ID
+	 * @return the matching port requests
+	 * @throws NoSuchPortRequestsException if a matching port requests could not be found
+	 */
+	@Override
+	public PortRequests findBySubscriberId(String subscriberId)
+		throws NoSuchPortRequestsException {
+
+		PortRequests portRequests = fetchBySubscriberId(subscriberId);
+
+		if (portRequests == null) {
+			StringBundler sb = new StringBundler(4);
+
+			sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+
+			sb.append("subscriberId=");
+			sb.append(subscriberId);
+
+			sb.append("}");
+
+			if (_log.isDebugEnabled()) {
+				_log.debug(sb.toString());
+			}
+
+			throw new NoSuchPortRequestsException(sb.toString());
+		}
+
+		return portRequests;
+	}
+
+	/**
+	 * Returns the port requests where subscriberId = &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
+	 *
+	 * @param subscriberId the subscriber ID
+	 * @return the matching port requests, or <code>null</code> if a matching port requests could not be found
+	 */
+	@Override
+	public PortRequests fetchBySubscriberId(String subscriberId) {
+		return fetchBySubscriberId(subscriberId, true);
+	}
+
+	/**
+	 * Returns the port requests where subscriberId = &#63; or returns <code>null</code> if it could not be found, optionally using the finder cache.
+	 *
+	 * @param subscriberId the subscriber ID
+	 * @param useFinderCache whether to use the finder cache
+	 * @return the matching port requests, or <code>null</code> if a matching port requests could not be found
+	 */
+	@Override
+	public PortRequests fetchBySubscriberId(
+		String subscriberId, boolean useFinderCache) {
+
+		subscriberId = Objects.toString(subscriberId, "");
+
+		Object[] finderArgs = null;
+
+		if (useFinderCache) {
+			finderArgs = new Object[] {subscriberId};
+		}
+
+		Object result = null;
+
+		if (useFinderCache) {
+			result = dummyFinderCache.getResult(
+				_finderPathFetchBySubscriberId, finderArgs);
+		}
+
+		if (result instanceof PortRequests) {
+			PortRequests portRequests = (PortRequests)result;
+
+			if (!Objects.equals(subscriberId, portRequests.getSubscriberId())) {
+				result = null;
+			}
+		}
+
+		if (result == null) {
+			StringBundler sb = new StringBundler(3);
+
+			sb.append(_SQL_SELECT_PORTREQUESTS_WHERE);
+
+			boolean bindSubscriberId = false;
+
+			if (subscriberId.isEmpty()) {
+				sb.append(_FINDER_COLUMN_SUBSCRIBERID_SUBSCRIBERID_3);
+			}
+			else {
+				bindSubscriberId = true;
+
+				sb.append(_FINDER_COLUMN_SUBSCRIBERID_SUBSCRIBERID_2);
+			}
+
+			String sql = sb.toString();
+
+			Session session = null;
+
+			try {
+				session = openSession();
+
+				Query query = session.createQuery(sql);
+
+				QueryPos queryPos = QueryPos.getInstance(query);
+
+				if (bindSubscriberId) {
+					queryPos.add(subscriberId);
+				}
+
+				List<PortRequests> list = query.list();
+
+				if (list.isEmpty()) {
+					if (useFinderCache) {
+						dummyFinderCache.putResult(
+							_finderPathFetchBySubscriberId, finderArgs, list);
+					}
+				}
+				else {
+					if (list.size() > 1) {
+						Collections.sort(list, Collections.reverseOrder());
+
+						if (_log.isWarnEnabled()) {
+							if (!useFinderCache) {
+								finderArgs = new Object[] {subscriberId};
+							}
+
+							_log.warn(
+								"PortRequestsPersistenceImpl.fetchBySubscriberId(String, boolean) with parameters (" +
+									StringUtil.merge(finderArgs) +
+										") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
+						}
+					}
+
+					PortRequests portRequests = list.get(0);
+
+					result = portRequests;
+
+					cacheResult(portRequests);
+				}
+			}
+			catch (Exception exception) {
+				throw processException(exception);
+			}
+			finally {
+				closeSession(session);
+			}
+		}
+
+		if (result instanceof List<?>) {
+			return null;
+		}
+		else {
+			return (PortRequests)result;
+		}
+	}
+
+	/**
+	 * Removes the port requests where subscriberId = &#63; from the database.
+	 *
+	 * @param subscriberId the subscriber ID
+	 * @return the port requests that was removed
+	 */
+	@Override
+	public PortRequests removeBySubscriberId(String subscriberId)
+		throws NoSuchPortRequestsException {
+
+		PortRequests portRequests = findBySubscriberId(subscriberId);
+
+		return remove(portRequests);
+	}
+
+	/**
+	 * Returns the number of port requestses where subscriberId = &#63;.
+	 *
+	 * @param subscriberId the subscriber ID
+	 * @return the number of matching port requestses
+	 */
+	@Override
+	public int countBySubscriberId(String subscriberId) {
+		subscriberId = Objects.toString(subscriberId, "");
+
+		FinderPath finderPath = _finderPathCountBySubscriberId;
+
+		Object[] finderArgs = new Object[] {subscriberId};
+
+		Long count = (Long)dummyFinderCache.getResult(finderPath, finderArgs);
+
+		if (count == null) {
+			StringBundler sb = new StringBundler(2);
+
+			sb.append(_SQL_COUNT_PORTREQUESTS_WHERE);
+
+			boolean bindSubscriberId = false;
+
+			if (subscriberId.isEmpty()) {
+				sb.append(_FINDER_COLUMN_SUBSCRIBERID_SUBSCRIBERID_3);
+			}
+			else {
+				bindSubscriberId = true;
+
+				sb.append(_FINDER_COLUMN_SUBSCRIBERID_SUBSCRIBERID_2);
+			}
+
+			String sql = sb.toString();
+
+			Session session = null;
+
+			try {
+				session = openSession();
+
+				Query query = session.createQuery(sql);
+
+				QueryPos queryPos = QueryPos.getInstance(query);
+
+				if (bindSubscriberId) {
+					queryPos.add(subscriberId);
+				}
+
+				count = (Long)query.uniqueResult();
+
+				dummyFinderCache.putResult(finderPath, finderArgs, count);
+			}
+			catch (Exception exception) {
+				throw processException(exception);
+			}
+			finally {
+				closeSession(session);
+			}
+		}
+
+		return count.intValue();
+	}
+
+	private static final String _FINDER_COLUMN_SUBSCRIBERID_SUBSCRIBERID_2 =
+		"portRequests.subscriberId = ?";
+
+	private static final String _FINDER_COLUMN_SUBSCRIBERID_SUBSCRIBERID_3 =
+		"(portRequests.subscriberId IS NULL OR portRequests.subscriberId = '')";
 
 	public PortRequestsPersistenceImpl() {
 		Map<String, String> dbColumnNames = new HashMap<String, String>();
@@ -348,7 +590,7 @@ public class PortRequestsPersistenceImpl
 		dbColumnNames.put("portStatus", "PortStatus");
 		dbColumnNames.put("requestedPortDate", "RequestedPortDate");
 		dbColumnNames.put("lastModifiedDate", "LastModifiedDate");
-		dbColumnNames.put("numbertoPort", "NumbertoPort");
+		dbColumnNames.put("numberToPort", "NumberToPort");
 		dbColumnNames.put("customerFirstname", "CustomerFirstname");
 		dbColumnNames.put("customerLastname", "CustomerLastname");
 		dbColumnNames.put("subscriberId", "SubscriberId");
@@ -409,7 +651,11 @@ public class PortRequestsPersistenceImpl
 
 		dummyFinderCache.putResult(
 			_finderPathFetchByNumberToPort,
-			new Object[] {portRequests.getNumbertoPort()}, portRequests);
+			new Object[] {portRequests.getNumberToPort()}, portRequests);
+
+		dummyFinderCache.putResult(
+			_finderPathFetchBySubscriberId,
+			new Object[] {portRequests.getSubscriberId()}, portRequests);
 	}
 
 	/**
@@ -474,12 +720,19 @@ public class PortRequestsPersistenceImpl
 	protected void cacheUniqueFindersCache(
 		PortRequestsModelImpl portRequestsModelImpl) {
 
-		Object[] args = new Object[] {portRequestsModelImpl.getNumbertoPort()};
+		Object[] args = new Object[] {portRequestsModelImpl.getNumberToPort()};
 
 		dummyFinderCache.putResult(
 			_finderPathCountByNumberToPort, args, Long.valueOf(1));
 		dummyFinderCache.putResult(
 			_finderPathFetchByNumberToPort, args, portRequestsModelImpl);
+
+		args = new Object[] {portRequestsModelImpl.getSubscriberId()};
+
+		dummyFinderCache.putResult(
+			_finderPathCountBySubscriberId, args, Long.valueOf(1));
+		dummyFinderCache.putResult(
+			_finderPathFetchBySubscriberId, args, portRequestsModelImpl);
 	}
 
 	/**
@@ -920,12 +1173,22 @@ public class PortRequestsPersistenceImpl
 		_finderPathFetchByNumberToPort = new FinderPath(
 			FINDER_CLASS_NAME_ENTITY, "fetchByNumberToPort",
 			new String[] {String.class.getName()},
-			new String[] {"NumbertoPort"}, true);
+			new String[] {"NumberToPort"}, true);
 
 		_finderPathCountByNumberToPort = new FinderPath(
 			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByNumberToPort",
 			new String[] {String.class.getName()},
-			new String[] {"NumbertoPort"}, false);
+			new String[] {"NumberToPort"}, false);
+
+		_finderPathFetchBySubscriberId = new FinderPath(
+			FINDER_CLASS_NAME_ENTITY, "fetchBySubscriberId",
+			new String[] {String.class.getName()},
+			new String[] {"SubscriberId"}, true);
+
+		_finderPathCountBySubscriberId = new FinderPath(
+			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countBySubscriberId",
+			new String[] {String.class.getName()},
+			new String[] {"SubscriberId"}, false);
 	}
 
 	@Deactivate
@@ -989,7 +1252,7 @@ public class PortRequestsPersistenceImpl
 	private static final Set<String> _badColumnNames = SetUtil.fromArray(
 		new String[] {
 			"portRequestId", "transactionId", "portDirection", "portStatus",
-			"requestedPortDate", "lastModifiedDate", "numbertoPort",
+			"requestedPortDate", "lastModifiedDate", "numberToPort",
 			"customerFirstname", "customerLastname", "subscriberId",
 			"currentProviderId", "currentProviderName", "accountNumber",
 			"email", "contactNumber", "validationPIN", "addressLine1",
