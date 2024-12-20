@@ -2,6 +2,8 @@ package com.alepo.se.crm.subscriber.activity.processor.esim;
 
 import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.administrator.utils.RestHttpClient;
 import com.alepo.se.crm.inventory.enums.InventoryState;
 import com.alepo.se.crm.inventory.model.InventoryRepository;
@@ -10,6 +12,7 @@ import com.alepo.se.crm.provisioning.exception.NoSuchProvisioningTargetsExceptio
 import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
 import com.alepo.se.crm.provisioning.service.ProvisioningTargetsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
+import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
@@ -109,6 +112,7 @@ public class EsimActivationProcessor extends RequestProcessorAbstract
             switch (smdpAPI.toLowerCase())
             {
                 case "downloadorder" :
+                    validateMandatoryParameter(ctx);
                     apiURL = getApiUrl("downloadOrderApiURL");
                     break;
                 case "confirmorder" :
@@ -152,12 +156,49 @@ public class EsimActivationProcessor extends RequestProcessorAbstract
                 EsimActivityLogProcessor.updateEsimApiResponse(ctx, jsonResponse);
             }
         }
+        catch (AlepoRollBackException e)
+        {
+            logger.error("Failed to process operation " + smdpAPI, e);
+            response.setStatus(operation, e);
+        }
         catch (NoSuchProvisioningTargetsException | SystemException | IOException e)
         {
             logger.error("Failed to process operation " + smdpAPI, e);
             response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_FAILED_TO_PROCESS_OPERATION);
         }
         return response;
+    }
+
+
+    /**
+     * Validates the mandatory parameters for downloadOrder API required for eSIM
+     * activation based on the local inventory configuration. If local inventory is
+     * enabled, it checks for ICCID presence. If local inventory is disabled, it checks
+     * for profile type presence.
+     *
+     * @param ctx The DelegateContext containing the request parameters
+     * @throws AlepoRollBackException if mandatory parameters are missing: - When local
+     *             inventory is enabled: if ICCID is missing or blank - When local
+     *             inventory is disabled: if profile type is missing or blank
+     */
+    private void validateMandatoryParameter(DelegateContext ctx)
+    {
+        boolean localInventory = GetterUtil
+                .getBoolean(ConfUtil.getInstance().getKeyValue("eSim Configurations", "enableLocalInventory", StringPool.BLANK), true);
+        if (localInventory)
+        {
+            if (!ctx.containsKey("iccid") || StringUtils.isBlank(ctx.getStringValue("iccid")))
+            {
+                throw new AlepoRollBackException(BasicErrorCodes.KEY_MANDATORY_PARAMETER_MISSING, StringPoolExt.ICCID);
+            }
+        }
+        else
+        {
+            if (!ctx.containsKey("profileType") || StringUtils.isBlank(ctx.getStringValue("profileType")))
+            {
+                throw new AlepoRollBackException(BasicErrorCodes.KEY_MANDATORY_PARAMETER_MISSING, StringPoolExt.PROFILE_TYPE);
+            }
+        }
     }
 
 
