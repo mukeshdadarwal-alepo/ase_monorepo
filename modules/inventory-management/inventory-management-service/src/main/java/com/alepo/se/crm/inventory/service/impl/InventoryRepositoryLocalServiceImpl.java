@@ -1283,7 +1283,8 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
 
 
     @SuppressWarnings({"unchecked", "rawtypes"})
-    public List<InventoryRepository> getInventoryRepositoryListByCustomQuery(String queryId, Map<String, Object> filterClause)
+    public List<InventoryRepository> getInventoryRepositoryListByCustomQuery(String queryId, Map<String, Object> filterClause,
+            Map<String, String> placeholderValues)
     {
         List<InventoryRepository> inventoryRepositoryList = new ArrayList<>();
         try
@@ -1292,6 +1293,13 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
             customQuery = customQuery.replace("@APPLICATION_DATE@", AjaxHelper.getDbDateFormat(new Date()));
             customQuery = customQuery.replace(StringPoolExt.SELECT_CLAUSE, "inventoryRepository.*");
             customQuery = customQuery.replace(StringPoolExt.WHERE_CLAUSE, "1=1");
+            if (placeholderValues != null)
+            {
+                for (Map.Entry<String, String> entry : placeholderValues.entrySet())
+                {
+                    customQuery = customQuery.replace(entry.getKey(), entry.getValue());
+                }
+            }
             logger.debug("CustomQuery: " + customQuery);
             Map<String, Class<?>> classMap = new HashMap<String, Class<?>>();
             classMap.put("inventoryRepository", UIHelper.returnEntityIMPL(InventoryRepository.class));
