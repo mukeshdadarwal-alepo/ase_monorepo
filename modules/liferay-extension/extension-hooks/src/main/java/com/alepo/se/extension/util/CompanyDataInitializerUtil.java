@@ -140,7 +140,7 @@ public class CompanyDataInitializerUtil
         {
             if (e instanceof ORMException)
             {
-                LOGGER.error("could not able to create the seed data for table : " + tableName);
+                LOGGER.error("Could not create the seed data for table:" + tableName);
             }
             else
             {
