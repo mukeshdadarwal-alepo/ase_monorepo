@@ -209,6 +209,8 @@ create table inventoryRepositoryHistory (
 	fromLocationType VARCHAR(75) null,
 	oldStatus INTEGER,
 	newStatus INTEGER,
+	oldEsimStatus INTEGER,
+	newEsimStatus INTEGER,
 	CustomField1 VARCHAR(75) null,
 	CustomField2 VARCHAR(75) null,
 	CustomField3 VARCHAR(75) null,
