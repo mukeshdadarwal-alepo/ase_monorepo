@@ -104,11 +104,11 @@ public class PipelineWorkflowUtil
             String query = null;
             if (cls.getSimpleName().equals("PipelineOperations"))
             {
-                query = "select max(operationIndex),1 from pipelineoperations where companyId=${companyId}";
+                query = "select max(operationIndex),1 from pipelineoperations";
             }
             else if (cls.getSimpleName().equals("PipelineProcessors"))
             {
-                query = "select max(processorIndex),1 from pipelineprocessors where companyId=${companyId}";
+                query = "select max(processorIndex),1 from pipelineprocessors";
             }
             CounterLocalServiceUtil.reset(companyId + "_" + cls.getName());
             List<Object> items = CustomQueryLocalServiceUtil.queryResultSet(query, 0, 1);
