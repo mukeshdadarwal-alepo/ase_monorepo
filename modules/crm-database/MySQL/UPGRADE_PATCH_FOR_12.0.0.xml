@@ -2709,11 +2709,17 @@
             </sql>
         </rollback>
     </changeSet>
-    <changeSet author='shubham.mahajan' id='21Nov2024_12:20:00_tag'>
-        <tagDatabase tag='12.3.3_21Nov2024_12:20:00' />
+   <changeSet author="jitendra.jaware" id="03Dec2024_12:20:00">
+        <comment>Adding multi-tenant support</comment>
+        <sqlFile path="multi-tenant-alter-stmt.sql" 
+                 encoding="UTF-8"
+                 splitStatements="true"
+                 stripComments="true"
+                 endDelimiter=";"
+                 relativeToChangelogFile="true"/>
     </changeSet>
-	<include file="multi-tenant-alter-stmt.sql" relativeToChangelogFile="true"/> 
-	<changeSet author='jitendra.jaware' id='03Dec2024_12:20:00_tag'>
-		<tagDatabase tag='13.0.0_Multitenant_Changes' />
-	</changeSet>
+
+    <changeSet author='jitendra.jaware' id='03Dec2024_12:20:00_tag'>
+        <tagDatabase tag='13.0.0_Multitenant_Changes' />
+    </changeSet>
 </databaseChangeLog>
