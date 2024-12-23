@@ -139,7 +139,10 @@ public class SystemConfigurationsLocalServiceImpl extends SystemConfigurationsLo
     public Map<String, String> getConfiguration(String subSystemId, String configGroup) throws SystemException
     {
         Map<String, String> values = null;
-        final String configGroup_SystemId = configGroup.concat(StringPool.UNDERLINE).concat(subSystemId);
+        Long companyId = CompanyThreadLocal.getCompanyId();
+        final String configGroup_SystemId = new StringBuilder().append(companyId).append(StringPool.UNDERLINE).append(configGroup)
+                .append(StringPool.UNDERLINE).append(subSystemId).toString();
+        logger.debug("Key to find the systemConfigurations in the cache : " + configGroup_SystemId);
         // Checking if the SystemConfigurations cache is empty. If it empty then reloading
         // it with values from database.
         // reinitialize.
@@ -204,8 +207,9 @@ public class SystemConfigurationsLocalServiceImpl extends SystemConfigurationsLo
     public Map<String, String> getConfiguration(String subSystemId, String configGroup, String tags_input) throws SystemException
     {
         Map<String, String> values = null;
-        final String configGroup_SystemId_tags = configGroup.concat(StringPool.UNDERLINE).concat(subSystemId).concat(StringPool.UNDERLINE)
-                .concat(tags_input);
+        Long companyId = CompanyThreadLocal.getCompanyId();
+        final String configGroup_SystemId_tags = new StringBuilder().append(companyId).append(StringPool.UNDERLINE).append(configGroup)
+                .append(StringPool.UNDERLINE).append(subSystemId).append(StringPool.UNDERLINE).append(tags_input).toString();
         logger.debug("Input Tags passed: " + tags_input);
         if (cacheValues.isEmpty() || !cacheValues.containsKey(configGroup_SystemId_tags))
         {

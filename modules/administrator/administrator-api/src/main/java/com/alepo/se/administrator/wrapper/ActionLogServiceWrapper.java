@@ -48,19 +48,6 @@ public class ActionLogServiceWrapper extends ActionLogLocalServiceWrapper
     }
 
 
-    // Custom Implementation Methods
-    @Override
-    public ActionLog addActionLog(String screenName, int operation, Object obj) throws Exception
-    {
-        ActionLog actionLog = super.addActionLog(screenName, operation, obj);
-        if (actionLog != null)
-        {
-            actionLog.setCompanyId(CompanyThreadLocal.getCompanyId());
-        }
-        return actionLog;
-    }
-
-
     @Override
     public List<ActionLog> getActionLogByTableNameRecordId(String tableName, String recordId) throws SystemException
     {
