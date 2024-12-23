@@ -264,7 +264,8 @@ public class InventoryRepoHistoryAdvice
     {
         try
         {
-            String query = "Select Status, Location, UserIndex, esimStatus from inventoryrepository where inventoryRepositoryIndex=" + inventoryRepositoryIndex;
+            String query = "Select Status, Location, UserIndex, esimStatus from inventoryrepository where inventoryRepositoryIndex="
+                    + inventoryRepositoryIndex;
             logger.debug("Query to fetch status and location " + query);
             List<Object[]> status = (List) CustomQueryLocalServiceUtil.queryResultSet(query, null, null, null, 1);
             if (status.size() == 1)
@@ -360,6 +361,7 @@ public class InventoryRepoHistoryAdvice
             invRepoHistory.setInventoryRepositoryIndex(inventoryRepository.getInventoryRepositoryIndex());
             invRepoHistory.setPerformedOn(new Date());
             invRepoHistory.setNewStatus(inventoryRepository.getStatus());
+            invRepoHistory.setNewEsimStatus(inventoryRepository.getEsimStatus());
             InventoryType inventoryType = InventoryTypeLocalServiceUtil.getInventoryType((long) inventoryRepository.getInventoryTypeIndex());
             if (inventoryRepository.getQuarantinePeriod() != 0)
             {
@@ -377,6 +379,7 @@ public class InventoryRepoHistoryAdvice
             if (oldInventory != null)
             {
                 invRepoHistory.setOldStatus((Integer) oldInventory[0]);
+                invRepoHistory.setOldEsimStatus((Integer) oldInventory[3]);
             }
             invRepoHistory.setOperation(getOperationName(inventoryRepository, oldInventory));
             // inventory Transfer case with or without auto approved
@@ -504,6 +507,10 @@ public class InventoryRepoHistoryAdvice
                 && !String.valueOf(oldInventory[2]).equalsIgnoreCase("0") && inventoryRepository.getUserIndex() == 0)
         {
             operationName = "Reserved inventory released";
+        }
+        else if (Integer.parseInt(String.valueOf(oldInventory[3])) != inventoryRepository.getEsimStatus())
+        {
+            operationName = "Updated eSIM profile status";
         }
         else if (status == 1)
         {
