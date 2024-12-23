@@ -58,6 +58,8 @@ public class InventoryRepositoryHistoryWrapper extends BaseModelWrapper<Inventor
         attributes.put("fromLocationType", getFromLocationType());
         attributes.put("oldStatus", getOldStatus());
         attributes.put("newStatus", getNewStatus());
+        attributes.put("oldEsimStatus", getOldEsimStatus());
+        attributes.put("newEsimStatus", getNewEsimStatus());
         attributes.put("customField1", getCustomField1());
         attributes.put("customField2", getCustomField2());
         attributes.put("customField3", getCustomField3());
@@ -149,6 +151,16 @@ public class InventoryRepositoryHistoryWrapper extends BaseModelWrapper<Inventor
         if (newStatus != null)
         {
             setNewStatus(newStatus);
+        }
+        Integer oldEsimStatus = (Integer) attributes.get("oldEsimStatus");
+        if (oldEsimStatus != null)
+        {
+            setOldEsimStatus(oldEsimStatus);
+        }
+        Integer newEsimStatus = (Integer) attributes.get("newEsimStatus");
+        if (newEsimStatus != null)
+        {
+            setNewEsimStatus(newEsimStatus);
         }
         String customField1 = (String) attributes.get("customField1");
         if (customField1 != null)
@@ -458,6 +470,18 @@ public class InventoryRepositoryHistoryWrapper extends BaseModelWrapper<Inventor
 
 
     /**
+     * Returns the new esim status of this inventory repository history.
+     *
+     * @return the new esim status of this inventory repository history
+     */
+    @Override
+    public int getNewEsimStatus()
+    {
+        return model.getNewEsimStatus();
+    }
+
+
+    /**
      * Returns the new status of this inventory repository history.
      *
      * @return the new status of this inventory repository history
@@ -466,6 +490,18 @@ public class InventoryRepositoryHistoryWrapper extends BaseModelWrapper<Inventor
     public int getNewStatus()
     {
         return model.getNewStatus();
+    }
+
+
+    /**
+     * Returns the old esim status of this inventory repository history.
+     *
+     * @return the old esim status of this inventory repository history
+     */
+    @Override
+    public int getOldEsimStatus()
+    {
+        return model.getOldEsimStatus();
     }
 
 
@@ -827,6 +863,18 @@ public class InventoryRepositoryHistoryWrapper extends BaseModelWrapper<Inventor
 
 
     /**
+     * Sets the new esim status of this inventory repository history.
+     *
+     * @param newEsimStatus the new esim status of this inventory repository history
+     */
+    @Override
+    public void setNewEsimStatus(int newEsimStatus)
+    {
+        model.setNewEsimStatus(newEsimStatus);
+    }
+
+
+    /**
      * Sets the new status of this inventory repository history.
      *
      * @param newStatus the new status of this inventory repository history
@@ -835,6 +883,18 @@ public class InventoryRepositoryHistoryWrapper extends BaseModelWrapper<Inventor
     public void setNewStatus(int newStatus)
     {
         model.setNewStatus(newStatus);
+    }
+
+
+    /**
+     * Sets the old esim status of this inventory repository history.
+     *
+     * @param oldEsimStatus the old esim status of this inventory repository history
+     */
+    @Override
+    public void setOldEsimStatus(int oldEsimStatus)
+    {
+        model.setOldEsimStatus(oldEsimStatus);
     }
 
 
