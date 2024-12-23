@@ -14,7 +14,6 @@ package com.alepo.se.crm.inventory.model.impl;
 import com.alepo.se.crm.inventory.model.InventoryRepositoryHistory;
 import com.alepo.se.crm.inventory.model.InventoryRepositoryHistoryModel;
 import com.alepo.se.crm.inventory.model.InventoryRepositoryHistorySoap;
-
 import com.liferay.expando.kernel.model.ExpandoBridge;
 import com.liferay.expando.kernel.util.ExpandoBridgeFactoryUtil;
 import com.liferay.petra.string.StringBundler;
@@ -27,12 +26,9 @@ import com.liferay.portal.kernel.service.ServiceContext;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
-
 import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationHandler;
-
 import java.sql.Types;
-
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Date;
@@ -76,11 +72,11 @@ public class InventoryRepositoryHistoryModelImpl extends BaseModelImpl<Inventory
             {"QuarantinePeriod", Types.INTEGER}, {"ReleaseDate", Types.TIMESTAMP}, {"operation", Types.VARCHAR}, {"performedOn", Types.TIMESTAMP},
             {"performedBy", Types.VARCHAR}, {"performedByType", Types.VARCHAR}, {"toLocation", Types.VARCHAR}, {"toLocationType", Types.VARCHAR},
             {"fromLocation", Types.VARCHAR}, {"fromLocationType", Types.VARCHAR}, {"oldStatus", Types.INTEGER}, {"newStatus", Types.INTEGER},
-            {"CustomField1", Types.VARCHAR}, {"CustomField2", Types.VARCHAR}, {"CustomField3", Types.VARCHAR}, {"CustomField4", Types.VARCHAR},
-            {"CustomField5", Types.VARCHAR}, {"CustomNumField1", Types.DOUBLE}, {"CustomNumField2", Types.DOUBLE}, {"CustomNumField3", Types.DOUBLE},
-            {"CustomNumField4", Types.DOUBLE}, {"CustomNumField5", Types.DOUBLE}, {"customDateField1", Types.TIMESTAMP},
-            {"customDateField2", Types.TIMESTAMP}, {"customDateField3", Types.TIMESTAMP}, {"customDateField4", Types.TIMESTAMP},
-            {"customDateField5", Types.TIMESTAMP}};
+            {"oldEsimStatus", Types.INTEGER}, {"newEsimStatus", Types.INTEGER}, {"CustomField1", Types.VARCHAR}, {"CustomField2", Types.VARCHAR},
+            {"CustomField3", Types.VARCHAR}, {"CustomField4", Types.VARCHAR}, {"CustomField5", Types.VARCHAR}, {"CustomNumField1", Types.DOUBLE},
+            {"CustomNumField2", Types.DOUBLE}, {"CustomNumField3", Types.DOUBLE}, {"CustomNumField4", Types.DOUBLE},
+            {"CustomNumField5", Types.DOUBLE}, {"customDateField1", Types.TIMESTAMP}, {"customDateField2", Types.TIMESTAMP},
+            {"customDateField3", Types.TIMESTAMP}, {"customDateField4", Types.TIMESTAMP}, {"customDateField5", Types.TIMESTAMP}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
@@ -98,6 +94,8 @@ public class InventoryRepositoryHistoryModelImpl extends BaseModelImpl<Inventory
         TABLE_COLUMNS_MAP.put("fromLocationType", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("oldStatus", Types.INTEGER);
         TABLE_COLUMNS_MAP.put("newStatus", Types.INTEGER);
+        TABLE_COLUMNS_MAP.put("oldEsimStatus", Types.INTEGER);
+        TABLE_COLUMNS_MAP.put("newEsimStatus", Types.INTEGER);
         TABLE_COLUMNS_MAP.put("CustomField1", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("CustomField2", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("CustomField3", Types.VARCHAR);
@@ -114,7 +112,7 @@ public class InventoryRepositoryHistoryModelImpl extends BaseModelImpl<Inventory
         TABLE_COLUMNS_MAP.put("customDateField4", Types.TIMESTAMP);
         TABLE_COLUMNS_MAP.put("customDateField5", Types.TIMESTAMP);
     }
-    public static final String TABLE_SQL_CREATE = "create table inventoryRepositoryHistory (inventoryRepositoryHistoryIndex LONG not null primary key,inventoryRepositoryIndex LONG,QuarantinePeriod INTEGER,ReleaseDate DATE null,operation VARCHAR(75) null,performedOn DATE null,performedBy VARCHAR(75) null,performedByType VARCHAR(75) null,toLocation VARCHAR(75) null,toLocationType VARCHAR(75) null,fromLocation VARCHAR(75) null,fromLocationType VARCHAR(75) null,oldStatus INTEGER,newStatus INTEGER,CustomField1 VARCHAR(75) null,CustomField2 VARCHAR(75) null,CustomField3 VARCHAR(75) null,CustomField4 VARCHAR(75) null,CustomField5 VARCHAR(75) null,CustomNumField1 DOUBLE,CustomNumField2 DOUBLE,CustomNumField3 DOUBLE,CustomNumField4 DOUBLE,CustomNumField5 DOUBLE,customDateField1 DATE null,customDateField2 DATE null,customDateField3 DATE null,customDateField4 DATE null,customDateField5 DATE null)";
+    public static final String TABLE_SQL_CREATE = "create table inventoryRepositoryHistory (inventoryRepositoryHistoryIndex LONG not null primary key,inventoryRepositoryIndex LONG,QuarantinePeriod INTEGER,ReleaseDate DATE null,operation VARCHAR(75) null,performedOn DATE null,performedBy VARCHAR(75) null,performedByType VARCHAR(75) null,toLocation VARCHAR(75) null,toLocationType VARCHAR(75) null,fromLocation VARCHAR(75) null,fromLocationType VARCHAR(75) null,oldStatus INTEGER,newStatus INTEGER,oldEsimStatus INTEGER,newEsimStatus INTEGER,CustomField1 VARCHAR(75) null,CustomField2 VARCHAR(75) null,CustomField3 VARCHAR(75) null,CustomField4 VARCHAR(75) null,CustomField5 VARCHAR(75) null,CustomNumField1 DOUBLE,CustomNumField2 DOUBLE,CustomNumField3 DOUBLE,CustomNumField4 DOUBLE,CustomNumField5 DOUBLE,customDateField1 DATE null,customDateField2 DATE null,customDateField3 DATE null,customDateField4 DATE null,customDateField5 DATE null)";
     public static final String TABLE_SQL_DROP = "drop table inventoryRepositoryHistory";
     public static final String ORDER_BY_JPQL = " ORDER BY inventoryRepositoryHistory.inventoryRepositoryHistoryIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY inventoryRepositoryHistory.inventoryRepositoryHistoryIndex ASC";
@@ -175,6 +173,8 @@ public class InventoryRepositoryHistoryModelImpl extends BaseModelImpl<Inventory
         model.setFromLocationType(soapModel.getFromLocationType());
         model.setOldStatus(soapModel.getOldStatus());
         model.setNewStatus(soapModel.getNewStatus());
+        model.setOldEsimStatus(soapModel.getOldEsimStatus());
+        model.setNewEsimStatus(soapModel.getNewEsimStatus());
         model.setCustomField1(soapModel.getCustomField1());
         model.setCustomField2(soapModel.getCustomField2());
         model.setCustomField3(soapModel.getCustomField3());
@@ -372,6 +372,12 @@ public class InventoryRepositoryHistoryModelImpl extends BaseModelImpl<Inventory
         attributeSetterBiConsumers.put("oldStatus", (BiConsumer<InventoryRepositoryHistory, Integer>) InventoryRepositoryHistory::setOldStatus);
         attributeGetterFunctions.put("newStatus", InventoryRepositoryHistory::getNewStatus);
         attributeSetterBiConsumers.put("newStatus", (BiConsumer<InventoryRepositoryHistory, Integer>) InventoryRepositoryHistory::setNewStatus);
+        attributeGetterFunctions.put("oldEsimStatus", InventoryRepositoryHistory::getOldEsimStatus);
+        attributeSetterBiConsumers.put("oldEsimStatus",
+                (BiConsumer<InventoryRepositoryHistory, Integer>) InventoryRepositoryHistory::setOldEsimStatus);
+        attributeGetterFunctions.put("newEsimStatus", InventoryRepositoryHistory::getNewEsimStatus);
+        attributeSetterBiConsumers.put("newEsimStatus",
+                (BiConsumer<InventoryRepositoryHistory, Integer>) InventoryRepositoryHistory::setNewEsimStatus);
         attributeGetterFunctions.put("customField1", InventoryRepositoryHistory::getCustomField1);
         attributeSetterBiConsumers.put("customField1", (BiConsumer<InventoryRepositoryHistory, String>) InventoryRepositoryHistory::setCustomField1);
         attributeGetterFunctions.put("customField2", InventoryRepositoryHistory::getCustomField2);
@@ -724,6 +730,44 @@ public class InventoryRepositoryHistoryModelImpl extends BaseModelImpl<Inventory
             _setColumnOriginalValues();
         }
         _newStatus = newStatus;
+    }
+
+
+    @JSON
+    @Override
+    public int getOldEsimStatus()
+    {
+        return _oldEsimStatus;
+    }
+
+
+    @Override
+    public void setOldEsimStatus(int oldEsimStatus)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _oldEsimStatus = oldEsimStatus;
+    }
+
+
+    @JSON
+    @Override
+    public int getNewEsimStatus()
+    {
+        return _newEsimStatus;
+    }
+
+
+    @Override
+    public void setNewEsimStatus(int newEsimStatus)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _newEsimStatus = newEsimStatus;
     }
 
 
@@ -1113,6 +1157,8 @@ public class InventoryRepositoryHistoryModelImpl extends BaseModelImpl<Inventory
         inventoryRepositoryHistoryImpl.setFromLocationType(getFromLocationType());
         inventoryRepositoryHistoryImpl.setOldStatus(getOldStatus());
         inventoryRepositoryHistoryImpl.setNewStatus(getNewStatus());
+        inventoryRepositoryHistoryImpl.setOldEsimStatus(getOldEsimStatus());
+        inventoryRepositoryHistoryImpl.setNewEsimStatus(getNewEsimStatus());
         inventoryRepositoryHistoryImpl.setCustomField1(getCustomField1());
         inventoryRepositoryHistoryImpl.setCustomField2(getCustomField2());
         inventoryRepositoryHistoryImpl.setCustomField3(getCustomField3());
@@ -1282,6 +1328,8 @@ public class InventoryRepositoryHistoryModelImpl extends BaseModelImpl<Inventory
         }
         inventoryRepositoryHistoryCacheModel.oldStatus = getOldStatus();
         inventoryRepositoryHistoryCacheModel.newStatus = getNewStatus();
+        inventoryRepositoryHistoryCacheModel.oldEsimStatus = getOldEsimStatus();
+        inventoryRepositoryHistoryCacheModel.newEsimStatus = getNewEsimStatus();
         inventoryRepositoryHistoryCacheModel.customField1 = getCustomField1();
         String customField1 = inventoryRepositoryHistoryCacheModel.customField1;
         if ((customField1 != null) && (customField1.length() == 0))
@@ -1432,6 +1480,8 @@ public class InventoryRepositoryHistoryModelImpl extends BaseModelImpl<Inventory
     private String _fromLocationType;
     private int _oldStatus;
     private int _newStatus;
+    private int _oldEsimStatus;
+    private int _newEsimStatus;
     private String _customField1;
     private String _customField2;
     private String _customField3;
@@ -1492,6 +1542,8 @@ public class InventoryRepositoryHistoryModelImpl extends BaseModelImpl<Inventory
         _columnOriginalValues.put("fromLocationType", _fromLocationType);
         _columnOriginalValues.put("oldStatus", _oldStatus);
         _columnOriginalValues.put("newStatus", _newStatus);
+        _columnOriginalValues.put("oldEsimStatus", _oldEsimStatus);
+        _columnOriginalValues.put("newEsimStatus", _newEsimStatus);
         _columnOriginalValues.put("CustomField1", _customField1);
         _columnOriginalValues.put("CustomField2", _customField2);
         _columnOriginalValues.put("CustomField3", _customField3);
@@ -1558,21 +1610,23 @@ public class InventoryRepositoryHistoryModelImpl extends BaseModelImpl<Inventory
         columnBitmasks.put("fromLocationType", 2048L);
         columnBitmasks.put("oldStatus", 4096L);
         columnBitmasks.put("newStatus", 8192L);
-        columnBitmasks.put("CustomField1", 16384L);
-        columnBitmasks.put("CustomField2", 32768L);
-        columnBitmasks.put("CustomField3", 65536L);
-        columnBitmasks.put("CustomField4", 131072L);
-        columnBitmasks.put("CustomField5", 262144L);
-        columnBitmasks.put("CustomNumField1", 524288L);
-        columnBitmasks.put("CustomNumField2", 1048576L);
-        columnBitmasks.put("CustomNumField3", 2097152L);
-        columnBitmasks.put("CustomNumField4", 4194304L);
-        columnBitmasks.put("CustomNumField5", 8388608L);
-        columnBitmasks.put("customDateField1", 16777216L);
-        columnBitmasks.put("customDateField2", 33554432L);
-        columnBitmasks.put("customDateField3", 67108864L);
-        columnBitmasks.put("customDateField4", 134217728L);
-        columnBitmasks.put("customDateField5", 268435456L);
+        columnBitmasks.put("oldEsimStatus", 16384L);
+        columnBitmasks.put("newEsimStatus", 32768L);
+        columnBitmasks.put("CustomField1", 65536L);
+        columnBitmasks.put("CustomField2", 131072L);
+        columnBitmasks.put("CustomField3", 262144L);
+        columnBitmasks.put("CustomField4", 524288L);
+        columnBitmasks.put("CustomField5", 1048576L);
+        columnBitmasks.put("CustomNumField1", 2097152L);
+        columnBitmasks.put("CustomNumField2", 4194304L);
+        columnBitmasks.put("CustomNumField3", 8388608L);
+        columnBitmasks.put("CustomNumField4", 16777216L);
+        columnBitmasks.put("CustomNumField5", 33554432L);
+        columnBitmasks.put("customDateField1", 67108864L);
+        columnBitmasks.put("customDateField2", 134217728L);
+        columnBitmasks.put("customDateField3", 268435456L);
+        columnBitmasks.put("customDateField4", 536870912L);
+        columnBitmasks.put("customDateField5", 1073741824L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

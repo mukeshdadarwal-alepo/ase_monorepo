@@ -49,6 +49,9 @@
 		<field name="customNumField5" type="long" />
 		<field name="taxTypeIndex" type="long" />
 	</model>
+	<model name="com.alepo.se.crm.inventory.model.CustomQuery">
+		<field name="queryId" type="long" />
+	</model>
 	<model name="com.alepo.se.crm.inventory.model.DispatchOrder">
 		<field name="dispatchOrderIndex" type="long" />
 		<field name="DispatchDate" type="Date" />
@@ -159,6 +162,8 @@
 		<field name="fromLocationType" type="String" />
 		<field name="oldStatus" type="int" />
 		<field name="newStatus" type="int" />
+		<field name="oldEsimStatus" type="int" />
+		<field name="newEsimStatus" type="int" />
 		<field name="customField1" type="String" />
 		<field name="customField2" type="String" />
 		<field name="customField3" type="String" />
