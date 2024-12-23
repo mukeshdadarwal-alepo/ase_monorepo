@@ -15,6 +15,7 @@ import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.Date;
@@ -167,6 +168,7 @@ public class SubscriberOperationsErrorHistoryUtil implements Runnable
                 }
                 operationsErrorHistory.setTransactionID(transactionID);
                 operationsErrorHistory.setInstanceId(UIHelper.getNonNullStringValue(MDC.get("instanceId")));
+                operationsErrorHistory.setCompanyId(CompanyThreadLocal.getCompanyId());
                 OperationsErrorHistoryLocalServiceUtil.addOperationsErrorHistory(operationsErrorHistory);
                 logger_.debug("operationsErrorHistory : " + operationsErrorHistory);
             }
