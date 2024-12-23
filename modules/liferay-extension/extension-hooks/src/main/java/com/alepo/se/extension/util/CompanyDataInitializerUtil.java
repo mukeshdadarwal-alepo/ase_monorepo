@@ -22,7 +22,7 @@ public class CompanyDataInitializerUtil
 {
 
     private static final Log LOGGER = LogFactoryUtil.getLog(CompanyDataInitializerUtil.class);
-    private static String DB_NAME;
+    private static final String DB_NAME = getDatabaseName();
     private static final long DEFAULT_COMPANY_ID = 0;
 
 
@@ -39,7 +39,6 @@ public class CompanyDataInitializerUtil
 
     public static void initializeCompanyData(Company company) throws Exception
     {
-        getDatabaseName();
         List<String> seedTables = getSeedTables();
         LOGGER.info("seed tables : " + seedTables);
         for (String tableName : seedTables)
@@ -49,7 +48,7 @@ public class CompanyDataInitializerUtil
     }
 
 
-    private static void getDatabaseName()
+    private static String getDatabaseName()
     {
         String dbName = null;
         Connection connection = null;
@@ -61,12 +60,12 @@ public class CompanyDataInitializerUtil
                 connection = DataAccess.getConnection();
                 dbName = connection.getCatalog();
             }
-            DB_NAME = dbName;
+            return dbName;
         }
         catch (Exception e)
         {
             LOGGER.error("Error getting database name", e);
-            DB_NAME = "crm_db";
+            return "crm_db";
         }
         finally
         {
