@@ -2893,4 +2893,22 @@
     <changeSet author='shubham.mahajan' id='19Dec2024_15:36:00_tag'>
         <tagDatabase tag='12.3.3_19Dec2024_15:36:00' />
     </changeSet>
+	<changeSet author='shubham.mahajan' id='23Dec2024_14:30:00'>
+        <comment>SER-12436 : Added new columns in inventoryrepositoryhistory to maintain eSIM profile status change</comment>
+        <sql>
+            <![CDATA[
+            	ALTER TABLE inventoryrepositoryhistory ADD COLUMN oldEsimStatus INT(2) NULL AFTER newStatus, ADD COLUMN newEsimStatus INT(2) NULL AFTER oldEsimStatus;
+            ]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                	ALTER TABLE inventoryrepositoryhistory DROP COLUMN newEsimStatus, DROP COLUMN oldEsimStatus;
+                ]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='23Dec2024_14:30:00_tag'>
+        <tagDatabase tag='12.3.3_23Dec2024_14:30:00' />
+    </changeSet>
 </databaseChangeLog>
