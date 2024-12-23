@@ -160,8 +160,7 @@ public class DependentCheckUtil
             for (String queryVar : extractQueryVariables)
             {
                 buffer.append("\\[").append(queryVar).append("\\]");
-                translatedQuery = Matcher.quoteReplacement(translatedQuery).replaceAll(buffer.toString(),
-                        Matcher.quoteReplacement(String.valueOf(filterMap.get(queryVar))));
+                translatedQuery = translatedQuery.replaceAll(buffer.toString(), Matcher.quoteReplacement(String.valueOf(filterMap.get(queryVar))));
                 buffer.setLength(0);
             }
         }
