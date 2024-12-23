@@ -81,7 +81,7 @@
                                             <a class="dropdown-item" href="${nav_child.getURL()}" ${nav_child.getTarget()}>${nav_child.getName()}<span class="float-right">${nav_child.hasChildren()?string('<i class="fa-solid fa-angle-right fa-xs"></i>', '')}</span></a>
 
                                             <#if nav_child.hasChildren()>
-                                                <ul class="dropdown-menu <#if nav_item?index gte 5>dropdown-menu-left</#if>" aria-labelledby="layout_${nav_child.getLayoutId()}">
+                                                <ul class="dropdown-menu" aria-labelledby="layout_${nav_child.getLayoutId()}">
                                                     <#list nav_child.getChildren() as nav_level1_child>
                                                         <#assign
                                                             nav_level1_child_css_class = "navlevel1"
@@ -107,7 +107,7 @@
                                                             <a class="dropdown-item" href="${nav_level1_child.getURL()}" ${nav_level1_child.getTarget()}>${nav_level1_child.getName()} <span class="float-right">${nav_level1_child.hasChildren()?string('<i class="fa-solid fa-angle-right fa-xs"></i>', '')}</span></a>
 
                                                             <#if nav_level1_child.hasChildren()>
-                                                                <ul class="dropdown-menu <#if nav_item?index gte 5>dropdown-menu-left</#if>" aria-labelledby="layout_${nav_level1_child.getLayoutId()}">
+                                                                <ul class="dropdown-menu" aria-labelledby="layout_${nav_level1_child.getLayoutId()}">
                                                                     <#list nav_level1_child.getChildren() as nav_level2_child>
                                                                         <#assign
                                                                             nav_level2_child_css_class = "navlevel2"
@@ -173,7 +173,7 @@
     <div class="user-actions-wrapper position-absolute">
         <div class="navbar-nav user-actions d-flex align-items-center">
             <div class="nav-item theme-toggle">
-                <a><svg class="lexicon-icon lexicon-icon-moon" role="presentation" id="toggle-color"><use href="/o/wintersky-theme/images/clay/icons.svg#moon"></use></svg></a>
+                <a title="Toggle Theme"><svg class="lexicon-icon lexicon-icon-moon" role="presentation" id="toggle-color"><use href="/o/wintersky-theme/images/clay/icons.svg#moon"></use></svg></a>
             </div>
             <div class="nav-item language-selector">
                 <@liferay_portlet["runtime"]
