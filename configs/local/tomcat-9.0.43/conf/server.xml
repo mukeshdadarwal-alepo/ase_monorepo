@@ -50,7 +50,7 @@
       maximumPoolSize="200"
       connectionTimeout="300000"
       dataSourceClassName="org.mariadb.jdbc.MariaDbDataSource"
-      dataSource.url="jdbc:mariadb://172.16.110.39:3306/lportalga?useUnicode=true&amp;characterEncoding=UTF-8&amp;useFastDateParsing=false&amp;zeroDateTimeBehavior=convertToNull&amp;useOldAliasMetadataBehavior=true"
+      dataSource.url="jdbc:mariadb://172.16.110.39:3306/lportalga?useUnicode=true&amp;characterEncoding=UTF-8&amp;useFastDateParsing=false&amp;zeroDateTimeBehavior=convertToNull&amp;useOldAliasMetadataBehavior=true&amp;allowPublicKeyRetrieval=true"
       dataSource.user="root"
       dataSource.password="password" autoCommit="true"/>
     <Resource name="jdbc/WriteLiferayPool" auth="Container" connectionTestQuery="Select 1"
@@ -60,7 +60,7 @@
       maximumPoolSize="200"
       connectionTimeout="300000"
       dataSourceClassName="org.mariadb.jdbc.MariaDbDataSource"
-      dataSource.url="jdbc:mariadb://172.16.110.39:3306/lportalga?useUnicode=true&amp;characterEncoding=UTF-8&amp;useFastDateParsing=false&amp;zeroDateTimeBehavior=convertToNull&amp;useOldAliasMetadataBehavior=true"
+      dataSource.url="jdbc:mariadb://172.16.110.39:3306/lportalga?useUnicode=true&amp;characterEncoding=UTF-8&amp;useFastDateParsing=false&amp;zeroDateTimeBehavior=convertToNull&amp;useOldAliasMetadataBehavior=true&amp;allowPublicKeyRetrieval=true"
       dataSource.user="root"
       dataSource.password="password" autoCommit="true"/>  
     <Resource name="jdbc/SecondaryLiferayPool" auth="Container" connectionTestQuery="Select 1"
@@ -70,7 +70,7 @@
       maximumPoolSize="200"
       connectionTimeout="300000"
       dataSourceClassName="org.mariadb.jdbc.MariaDbDataSource"
-      dataSource.url="jdbc:mariadb://172.16.110.39:3306/lportalga?useUnicode=true&amp;characterEncoding=UTF-8&amp;useFastDateParsing=false&amp;zeroDateTimeBehavior=convertToNull&amp;useOldAliasMetadataBehavior=true"
+      dataSource.url="jdbc:mariadb://172.16.110.39:3306/lportalga?useUnicode=true&amp;characterEncoding=UTF-8&amp;useFastDateParsing=false&amp;zeroDateTimeBehavior=convertToNull&amp;useOldAliasMetadataBehavior=true&amp;allowPublicKeyRetrieval=true"
       dataSource.user="root"
       dataSource.password="password" autoCommit="true"/>
   </GlobalNamingResources>
