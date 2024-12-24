@@ -52,13 +52,17 @@ public class FetchPortRequestProcessor extends RequestProcessorAbstract
     public DelegateResponse processRequest(DelegateContext ctx)
     {
         DelegateResponse response = new DelegateResponse();
-        if(ctx.containsKey("portStatus"))
+        if (ctx.containsKey("portStatus"))
         {
-            if((ctx.getStringValue("portStatus")==null)&& StringUtils.isEmpty(ctx.getStringValue("portStatus")))
+            if ((ctx.getStringValue("portStatus") == null) && StringUtils.isEmpty(ctx.getStringValue("portStatus")))
             {
                 response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_PORT_STATUS_NOT_FOUND);
             }
             ctx.setValue("portStatus", PortStatus.valueOf(ctx.getStringValue("portStatus").toUpperCase()).getIntValue());
+            response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_SUCCESS);
+        }
+        else
+        {
             response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_SUCCESS);
         }
         return response;
