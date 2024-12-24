@@ -80,7 +80,7 @@ public class UpdatePortRequestProcessor extends RequestProcessorAbstract
         }
         catch (Exception e)
         {
-            logger_.error("Error occurred: " + e.getMessage());
+            logger_.error("Failed to update port-in request: " + e.getMessage());
         }
         return null;
     }
