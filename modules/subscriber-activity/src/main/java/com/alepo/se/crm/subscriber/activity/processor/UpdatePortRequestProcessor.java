@@ -2,6 +2,8 @@ package com.alepo.se.crm.subscriber.activity.processor;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.model.OperationsEvent;
+import com.alepo.se.administrator.security.EncoderAlgo;
+import com.alepo.se.administrator.security.EncoderFactory;
 import com.alepo.se.administrator.service.OperationsEventLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.crm.subscriber.activity.processor.history.SubscriberOperationsHistoryUtil;
@@ -44,6 +46,11 @@ public class UpdatePortRequestProcessor extends RequestProcessorAbstract
                 response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_NO_PORT_REQUEST_FOUND);
                 return response;
             }
+            if (ctx.containsKey("validationPIN"))
+            {
+                String validationPIN = encryptPIN(ctx.getStringValue("validationPIN"));
+                portRequest.setValidationPIN(validationPIN);
+            }
             portRequest.setPortStatus(PortStatus.valueOf(ctx.getStringValue("portStatus").toUpperCase()).getIntValue());
             portRequest.setRejectionReason(ctx.getStringValue("rejectionReason"));
             portRequest.setLastModifiedDate(new Date());
@@ -61,5 +68,20 @@ public class UpdatePortRequestProcessor extends RequestProcessorAbstract
             response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_FAILED_TO_UPDATE_PORT_REQUEST);
         }
         return response;
+    }
+
+
+    private String encryptPIN(String pin)
+    {
+        EncoderAlgo algo = EncoderFactory.createAlgoFactory(this.getClass().getName());
+        try
+        {
+            return algo.encrypt(pin);
+        }
+        catch (Exception e)
+        {
+            logger_.error("Error occurred: " + e.getMessage());
+        }
+        return null;
     }
 }
