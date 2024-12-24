@@ -2709,6 +2709,9 @@
             </sql>
         </rollback>
     </changeSet>
+	<changeSet author='shubham.mahajan' id='21Nov2024_12:20:00_tag'>
+		<tagDatabase tag='12.3.3_21Nov2024_12:20:00' />
+    </changeSet>
    <changeSet author="jitendra.jaware" id="03Dec2024_12:20:00">
         <comment>Adding multi-tenant support</comment>
         <sqlFile path="multi-tenant-alter-stmt.sql" 
