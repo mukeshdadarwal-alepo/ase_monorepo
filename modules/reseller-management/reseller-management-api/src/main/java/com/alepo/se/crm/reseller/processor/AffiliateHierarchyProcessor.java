@@ -493,12 +493,14 @@ public class AffiliateHierarchyProcessor extends RequestProcessorAbstract
             throw new AlepoCustomException("createOrUpdateHierarchy", ResellerErrorCode.KEY_NO_OF_ALLOWED_CHILD_EXCEEDED);
         }
         long loggedInAffiliateIndex = LiferayExtensionHelper.getLoggedInAffiliateIndex();
-        String loggedInAffiliateheirarchyIndexs = AffiliateHierarchyCollaborator.extractChilds(String.valueOf(loggedInAffiliateIndex));
-        Set<Long> hierarchyAffiliates = Arrays.stream(loggedInAffiliateheirarchyIndexs.replaceAll("[()]", "").split(","))
-                .filter(StringUtils::isNotBlank).map(String::trim).map(Long::parseLong).collect(Collectors.toSet());
-        if (loggedInAffiliateIndex != 0 && !hierarchyAffiliates.contains(parentAffiliateIndex))
-        {
-            throw new AlepoCustomException("createOrUpdateHierarchy", ResellerErrorCode.KEY_PARENT_AFFILIATE_NOT_IN_VALID_HIERARCHY);
+        if(loggedInAffiliateIndex > 0) {
+            String loggedInAffiliateheirarchyIndexs = AffiliateHierarchyCollaborator.extractChilds(String.valueOf(loggedInAffiliateIndex));
+            Set<Long> hierarchyAffiliates = Arrays.stream(loggedInAffiliateheirarchyIndexs.replaceAll("[()]", "").split(","))
+                    .filter(StringUtils::isNotBlank).map(String::trim).map(Long::parseLong).collect(Collectors.toSet());
+            if (!hierarchyAffiliates.contains(parentAffiliateIndex))
+            {
+                throw new AlepoCustomException("createOrUpdateHierarchy", ResellerErrorCode.KEY_PARENT_AFFILIATE_NOT_IN_VALID_HIERARCHY);
+            }
         }
         return parentAffiliateHierarchy;
     }
