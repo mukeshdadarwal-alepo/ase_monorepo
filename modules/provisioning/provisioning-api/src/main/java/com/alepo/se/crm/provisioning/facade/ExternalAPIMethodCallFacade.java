@@ -9,10 +9,12 @@ import com.alepo.se.crm.provisioning.helper.ProvisioningHelper;
 import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
 import com.alepo.se.crm.provisioning.service.ProvisioningTargetsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.enums.SubscriberState;
+import com.alepo.se.crm.subscriber.model.PortRequests;
 import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.taglib.util.LiferayExtensionHelper;
 import com.alepo.se.utils.constants.BasicErrorCodes;
+import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.constants.AdminErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
@@ -208,6 +210,10 @@ public class ExternalAPIMethodCallFacade
         {
             jsonObject = this.simulateRadius(ctx, provisioningTargets);
         }
+        else if ("sendPortInDetails".equalsIgnoreCase(callMethod))
+        {
+            jsonObject = this.sendPortInDetails(ctx);
+        }
         else
         {
             throw new AlepoCustomException(ctx.getOperationCode(), ProvisioningErrorKeys.KEY_FAILED_TO_EXECUTE_COMMANDS, callMethod);
@@ -215,6 +221,33 @@ public class ExternalAPIMethodCallFacade
         json = (JSONObject) jsonObject;
         delegateResponse.setValue("operationSuccess", json);
         return delegateResponse;
+    }
+
+
+    private JSONObject sendPortInDetails(DelegateContext ctx)
+    {
+        JSONObject json = JSONFactoryUtil.createJSONObject();
+        PortRequests portRequest = (PortRequests) ctx.getValue(PortRequests.class.getName());
+        if (portRequest.getPortDirection().equalsIgnoreCase(StringPoolExt.IN))
+        {
+            logger.info("sendPortInRequestDetails called");
+            String url = getProvisioningTargets().getWebServiceEndPoint();
+            alepoRest.addParameter("NumberToPort", portRequest.getNumberToPort());
+            alepoRest.addParameter("CustomerFirstname", portRequest.getCustomerFirstname());
+            alepoRest.addParameter("CustomerLastname", portRequest.getCustomerLastname());
+            RestResponse response = alepoRest.post(url);
+            if (response.getStatusCode() == 200)
+            {
+                response.setStatusCode(0);
+                json.put("previousProviderResponse", response.getResponseObject().toString());
+                logger.debug(json.toString());
+            }
+            else
+            {
+                json.put("previousProviderResponse", "Failed to send Port-In details to Previous Service Provider");
+            }
+        }
+        return json;
     }
 
 
