@@ -860,7 +860,7 @@
                         <div class="col-lg-6 col-md-6 col-xs-6  addDataPass" dependson="addDataPass_edit">
                                 <c:choose>
                                     <c:when test="${_currentState ne 'FINALIZED'}">
-                                        <a href="javascript: void(0);" class="editHotlineStatus" onClick="modalPopup('<liferay-ui:message key="ADDDATAPASS" />', '${openPageUrl}&CMD=AddDataPass&mvcPath=/360customerview/accountsummary/accountsummary_includes/addDataPass.jsp', 500, 440);" >
+                                        <a href="javascript: void(0);" class="editHotlineStatus" onClick="modalPopup('<liferay-ui:message key="ADDDATAPASS" />', '${openPageUrl}&CMD=AddDataPass&mvcPath=/360customerview/accountsummary/accountsummary_includes/addDataPass.jsp', 420, 420);" >
                                         <i id="block1_edit_addDataPass" class="fa-solid fa-pen-to-square gray-icon ml-1 mt-1"></i>
                                         </a>
                                     </c:when>
