@@ -788,12 +788,14 @@
                                     </c:otherwise>
                                     </c:choose>
                                 </div>
+                                <% if(isShowable("updateAffiliate")){ %>
                                 <alepo-core:div dependson="updateAffiliate" class="col" >
                                     <a href="javascript: void(0);"  class="changeAffiliate" onclick="modalPopup('<liferay-ui:message key="UPDATE_AFFILIATE_ID"/>',
                                     '${openPageUrl}&CMD=affiliateIdUpdate&conditional=true&toDisplay=affiliateIdUpdate&affiliateName=${cusPojo.subscriberDetail.affiliateName}&affiliateIndex=${cusPojo.subscriberDetail.affiliateIndex}&mvcPath=/360customerview/accountsummary/accountsummary_includes/affiliateUpdate.jsp', 400, 310);">
                                     <i id="block2_affiliateId_edit" class="fa-solid fa-pen-to-square gray-icon ml-1 mt-1"></i>
                                     </a>
                                 </alepo-core:div>
+                                <%} %>
                             </div>
                         </div>
                     </div>
