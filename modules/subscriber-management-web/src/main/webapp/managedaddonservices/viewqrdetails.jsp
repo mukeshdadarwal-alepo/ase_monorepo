@@ -108,7 +108,7 @@
         </table>
 
         <div class="activationLink pt-2" style="text-align: center;">
-            <label class="activation_link" style="color:#BF0000" onclick="resendCode()"><liferay-ui:message key="resend_activation_link"/></label>
+            <a class="activation_link" onclick="resendCode()"><liferay-ui:message key="resend_activation_link"/></a>
         </div>
     </div>
 </div>
