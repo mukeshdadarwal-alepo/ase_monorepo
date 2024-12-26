@@ -2796,7 +2796,7 @@
         <comment>SER-12297:As an operator, I want CRM to expose a get API that will retrieve port request details So that the porting request details can be retrieved by the external systems</comment>
         <sql>
             <![CDATA[
-              INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION) VALUES ('PortRequestsQuery', 'SELECT SELECT_CLAUSE FROM portRequests where 1=1 WHERE_CLAUSE', 'ALL', 'Fetches portRequest details');
+              INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION) VALUES ('PortRequestsQuery', 'SELECT [SELECT_CLAUSE] FROM portRequests where 1=1 [WHERE_CLAUSE]', 'ALL', 'Fetches portRequest details');
 			]]>
         </sql>
         <rollback>
