@@ -4143,3 +4143,76 @@ nav.quick-access-nav ~ div:not(.d-flex) .sticky-nav-wrapper {
 body.guest-site.signed-out .flex-fill {
    margin-top: 0px;
 }
+
+.moon .select2-container--default .select2-selection--single {
+    background-color: var(--alepo-dark700);
+    border: 1px solid var(--alepo-dark950);
+    border-radius: 4px;
+}
+
+.moon .select2-container--default .select2-selection--single .select2-selection__rendered {
+    color: var(--alepo-color1000);
+    line-height: 28px;
+}
+
+.moon .select2-dropdown {
+    background-color: var(--alepo-dark700);
+    border: 1px solid var(--alepo-dark950);
+    border-radius: 4px;
+    box-sizing: border-box;
+    display: block;
+    position: absolute;
+    left: -100000px;
+    width: 100%;
+    z-index: 1051;
+}
+
+.moon .select2-container--default .select2-search--dropdown .select2-search__field {
+    border: 1px solid var(--alepo-dark950);
+}
+
+.moon .select2-container--default .select2-results__option[aria-selected=true] {
+    background-color: var(--alepo-dark700);
+}
+
+#alepo-left-tabs .ui-state-default a, #alepo-left-tabs .ui-state-default a:link, #alepo-left-tabs .ui-state-default a:visited, #alepo-left-tabs a.ui-button, #alepo-left-tabs a:link.ui-button, #alepo-left-tabs a:visited.ui-button, #alepo-left-tabs .ui-button {
+    color: #919191;
+    background-color: var(--alepo-dark700);
+}
+
+#alepo-left-tabs .ui-widget-header {
+    border: none;
+    min-height: 60px;
+    margin-left: 20px;
+    margin-right: 20px;
+    background-color: var(--alepo-dark700) !important;
+}
+
+#alepo-left-tabs .ui-state-hover a, #alepo-left-tabs .ui-state-hover a:hover, #alepo-left-tabs .ui-state-hover a:link, #alepo-left-tabs .ui-state-hover a:visited, #alepo-left-tabs .ui-state-focus a, #alepo-left-tabs .ui-state-focus a:hover, #alepo-left-tabs .ui-state-focus a:link, #alepo-left-tabs .ui-state-focus a:visited, #alepo-left-tabs a.ui-button:hover, #alepo-left-tabs a.ui-button:focus {
+    color: var(--alepo-color1000) !important;
+}
+
+#alepo-left-tabs .ui-state-active a, #alepo-left-tabs .ui-state-active a:link, #alepo-left-tabs .ui-state-active a:visited {
+    color: var(--alepo-color1000) !important;
+    background-color: var(--alepo-background-white) !important;
+    border-right: none;
+}
+
+#alepo-left-tabs .ui-state-default, #alepo-left-tabs .ui-widget-content .ui-state-default, #alepo-left-tabs .ui-widget-header .ui-state-default, #alepo-left-tabs .ui-button, #alepo-left-tabs html .ui-button.ui-state-disabled:hover, #alepo-left-tabs html .ui-button.ui-state-disabled:active {
+    background: var(--alepo-background-white) !important;
+    border-bottom: 2px solid var(--alepo-dark400) !important;
+    border-top: none !important;
+    border-right: 2px solid var(--alepo-dark400) !important;
+    border-left: 2px solid var(--alepo-dark400) !important;
+}
+
+#alepo-left-tabs .ui-tabs-active.ui-state-active {
+    border-bottom: 2px solid var(--alepo-dark400) !important;
+    border-top: none !important;
+    border-left: none !important;
+    border-right: none !important;
+}
+
+.normal-label{
+	font-weight: normal !important;
+}
