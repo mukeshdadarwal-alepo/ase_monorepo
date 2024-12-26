@@ -37,7 +37,9 @@
             <input type="hidden" name="<portlet:namespace/>lastName" class="lastName" />
             <input type="hidden" name="<portlet:namespace/>email" class="email" value="<%=affiliates.getEmail() %>"/>
             <input type="hidden" name="affiliateName" class=""  value ="<%=affiliates.getAffiliateName() %>"/>
-            <alepo-core:submit  id="update-button" languageKey="UPDATE" iconClass="fa-solid fa-floppy-disk btn-icon"  onclick="return chkFields();" dependson="update"/> 
+            <%if(isShowable("update")){ %>
+            <alepo-core:submit  id="update-button" languageKey="UPDATE" iconClass="fa-solid fa-floppy-disk btn-icon"  onclick="return chkFields();" dependson="update"/>
+            <%} %> 
             <alepo-core:button id="cancel-button" class="back-button"  iconClass="fa-solid fa-xmark btn-outline-icon"  languageKey="CANCEL_BUTTON" onclick="Close()"  />
         </div>
     </form>
