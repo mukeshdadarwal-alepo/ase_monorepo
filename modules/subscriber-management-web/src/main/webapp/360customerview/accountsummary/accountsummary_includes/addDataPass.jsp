@@ -34,7 +34,7 @@
 					<div class="input-group-prepend">
 						<span class="input-group-text input-group-left">MB</span>
 					</div>
-					<alepo-core:input id="expireValue" min="1" name="allotment" class="required digit prepend-left ml-0"/>
+					<alepo-core:input id="expireValue" min="1" name="allotment" class="required digit prepend-left ml-0" style="min-width: 85%;"/>
 	            </div>
             </alepo-core:div>
          </alepo-core:div>
