@@ -62,7 +62,7 @@
         return toDateTimeFormat(row['CreateDate']);				
     </fnrender>	
 	<fnrender columnIndex="4"> 	
-		return parseInt(row['Type'])==1 ? "Credit" : "Debit";
+		if(parseFloat(row['Charge'])>= 0) { return "Debit"; } else { return "Credit"; }
     </fnrender>	
 	<fnrender columnIndex="6">
 	    return getGLCodeName(row['ChargeGLCode']);
