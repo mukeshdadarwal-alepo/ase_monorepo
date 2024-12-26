@@ -4175,12 +4175,12 @@ body.guest-site.signed-out .flex-fill {
     background-color: var(--alepo-dark700);
 }
 
-#alepo-left-tabs .ui-state-default a, #alepo-left-tabs .ui-state-default a:link, #alepo-left-tabs .ui-state-default a:visited, #alepo-left-tabs a.ui-button, #alepo-left-tabs a:link.ui-button, #alepo-left-tabs a:visited.ui-button, #alepo-left-tabs .ui-button {
+.moon #alepo-left-tabs .ui-state-default a,.moon #alepo-left-tabs .ui-state-default a:link,.moon #alepo-left-tabs .ui-state-default a:visited,.moon #alepo-left-tabs a.ui-button,.moon #alepo-left-tabs a:link.ui-button,.moon #alepo-left-tabs a:visited.ui-button,.moon #alepo-left-tabs .ui-button {
     color: #919191;
     background-color: var(--alepo-dark700);
 }
 
-#alepo-left-tabs .ui-widget-header {
+.moon #alepo-left-tabs .ui-widget-header {
     border: none;
     min-height: 60px;
     margin-left: 20px;
@@ -4188,17 +4188,17 @@ body.guest-site.signed-out .flex-fill {
     background-color: var(--alepo-dark700) !important;
 }
 
-#alepo-left-tabs .ui-state-hover a, #alepo-left-tabs .ui-state-hover a:hover, #alepo-left-tabs .ui-state-hover a:link, #alepo-left-tabs .ui-state-hover a:visited, #alepo-left-tabs .ui-state-focus a, #alepo-left-tabs .ui-state-focus a:hover, #alepo-left-tabs .ui-state-focus a:link, #alepo-left-tabs .ui-state-focus a:visited, #alepo-left-tabs a.ui-button:hover, #alepo-left-tabs a.ui-button:focus {
+.moon #alepo-left-tabs .ui-state-hover a,.moon #alepo-left-tabs .ui-state-hover a:hover,.moon #alepo-left-tabs .ui-state-hover a:link,.moon #alepo-left-tabs .ui-state-hover a:visited,.moon #alepo-left-tabs .ui-state-focus a,.moon #alepo-left-tabs .ui-state-focus a:hover,.moon #alepo-left-tabs .ui-state-focus a:link,.moon #alepo-left-tabs .ui-state-focus a:visited,.moon #alepo-left-tabs a.ui-button:hover,.moon #alepo-left-tabs a.ui-button:focus {
     color: var(--alepo-color1000) !important;
 }
 
-#alepo-left-tabs .ui-state-active a, #alepo-left-tabs .ui-state-active a:link, #alepo-left-tabs .ui-state-active a:visited {
+.moon #alepo-left-tabs .ui-state-active a,.moon #alepo-left-tabs .ui-state-active a:link,.moon #alepo-left-tabs .ui-state-active a:visited {
     color: var(--alepo-color1000) !important;
     background-color: var(--alepo-background-white) !important;
     border-right: none;
 }
 
-#alepo-left-tabs .ui-state-default, #alepo-left-tabs .ui-widget-content .ui-state-default, #alepo-left-tabs .ui-widget-header .ui-state-default, #alepo-left-tabs .ui-button, #alepo-left-tabs html .ui-button.ui-state-disabled:hover, #alepo-left-tabs html .ui-button.ui-state-disabled:active {
+.moon #alepo-left-tabs .ui-state-default,.moon #alepo-left-tabs .ui-widget-content .ui-state-default,.moon #alepo-left-tabs .ui-widget-header .ui-state-default,.moon #alepo-left-tabs .ui-button,.moon #alepo-left-tabs html .ui-button.ui-state-disabled:hover,.moon #alepo-left-tabs html .ui-button.ui-state-disabled:active {
     background: var(--alepo-background-white) !important;
     border-bottom: 2px solid var(--alepo-dark400) !important;
     border-top: none !important;
@@ -4206,7 +4206,7 @@ body.guest-site.signed-out .flex-fill {
     border-left: 2px solid var(--alepo-dark400) !important;
 }
 
-#alepo-left-tabs .ui-tabs-active.ui-state-active {
+.moon #alepo-left-tabs .ui-tabs-active.ui-state-active {
     border-bottom: 2px solid var(--alepo-dark400) !important;
     border-top: none !important;
     border-left: none !important;
