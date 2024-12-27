@@ -14,10 +14,26 @@ import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Reference;
 
 
+/**
+ * CustomSessionExpiryFilter implements the SSO interface to manage session-related
+ * behaviors in a Liferay portal environment. This component handles session expiration
+ * redirects and login-related URL management.
+ * 
+ * The filter is registered as an immediate OSGi component providing the SSO service,
+ * allowing it to integrate seamlessly with Liferay's authentication framework.
+ */
 @Component(immediate = true, service = SSO.class)
 public class CustomSessionExpiryFilter implements SSO
 {
 
+    /**
+     * Generates the URL where users should be redirected when their session expires. This
+     * method constructs a logout URL based on the company's portal URL.
+     *
+     * @param companyId The ID of the Liferay company/instance
+     * @return The complete logout URL for session expiration redirect, or an empty string
+     *         if the company cannot be found
+     */
     @Override
     public String getSessionExpirationRedirectUrl(long companyId)
     {
@@ -54,6 +70,14 @@ public class CustomSessionExpiryFilter implements SSO
     }
 
 
+    /**
+     * Checks if session redirect on expire is enabled for the specified company. This
+     * method retrieves the session timeout redirect preference from the company's portal
+     * preferences.
+     *
+     * @param companyId The ID of the Liferay company/instance
+     * @return true if session redirect on expire is enabled, false otherwise
+     */
     @Override
     public boolean isSessionRedirectOnExpire(long companyId)
     {
