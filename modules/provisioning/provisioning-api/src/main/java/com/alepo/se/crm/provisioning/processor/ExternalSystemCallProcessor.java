@@ -70,6 +70,10 @@ public class ExternalSystemCallProcessor extends RequestProcessorAbstract
         try
         {
             ExternalAPIMethodCallFacade methodCall = new ExternalAPIMethodCallFacade(externalSystem);
+            if(!ctx.containsKey("callMethod"))
+            {
+               ctx.setValue("callMethod", configuration.split(",")[1]); 
+            }
             response = methodCall.processMethodCall(ctx);
             response.setStatusKey(operation, BasicErrorCodes.KEY_SUCCESS);
         }
