@@ -376,9 +376,12 @@ public class InventoryRepoHistoryAdvice
                 invRepoHistory.setQuarantinePeriod(0);
             }
             invRepoHistory.setReleaseDate(inventoryRepository.getReleaseDate());
-            if (oldInventory != null && oldInventory[0] != null && oldInventory[3] != null)
+            if (oldInventory != null && oldInventory[0] != null)
             {
                 invRepoHistory.setOldStatus((Integer) oldInventory[0]);
+            }
+            if (oldInventory != null && oldInventory[3] != null)
+            {
                 invRepoHistory.setOldEsimStatus((Integer) oldInventory[3]);
             }
             invRepoHistory.setOperation(getOperationName(inventoryRepository, oldInventory));
