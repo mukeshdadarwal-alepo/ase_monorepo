@@ -39,6 +39,8 @@
 	alepoColorBlack='#1b1e21';
 	var logoLightPath = '${logo_light_path}';
     var logoDarkPath = '${logo_dark_path}';
+    var infographicsLightPath = '${infographics_light_path}';
+    var infographicsDarkPath = '${infographics_dark_path}';
     var defaultLightLogo = '${themeDisplay.getPathThemeImages()}/logo/logo-light.png';
     var defaultDarkLogo = '${themeDisplay.getPathThemeImages()}/logo/logo-dark.png';
     var initialIsDark = ${is_dark_theme?string};

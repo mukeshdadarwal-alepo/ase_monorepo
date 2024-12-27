@@ -4143,3 +4143,46 @@ nav.quick-access-nav ~ div:not(.d-flex) .sticky-nav-wrapper {
 body.guest-site.signed-out .flex-fill {
    margin-top: 0px;
 }
+
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    width: 100%;
+    box-sizing: border-box;
+    background-color: var(--alepo-color0);
+}
+
+.moon .login-container {
+        background-color: var(--alepo-dark600);
+}
+
+
+.sign-in-form {
+    width: 100%;
+    padding: 45px;
+}
+.infographics-portlet {
+    width: 100%;
+    height: 100%; /* Adjust based on your header/footer */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.infographics-container {
+    height: 100%;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 5rem;
+}
+
+.infographics-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* This maintains aspect ratio while filling container */
+    transition: opacity 0.3s ease;
+}
