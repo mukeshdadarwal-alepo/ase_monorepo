@@ -511,7 +511,8 @@ public class InventoryRepoHistoryAdvice
         {
             operationName = "Reserved inventory released";
         }
-        else if (Integer.parseInt(String.valueOf(oldInventory[3])) != inventoryRepository.getEsimStatus())
+        else if (oldInventory != null && oldInventory[3] != null
+                && Integer.parseInt(String.valueOf(oldInventory[3])) != inventoryRepository.getEsimStatus())
         {
             operationName = "Updated eSIM profile status";
         }
