@@ -3016,7 +3016,7 @@ JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"
 JavaProcessor@|@com.alepo.se.crm.provisioning.processor.ExternalSystemCallProcessor@|@PortInPreviousProvider,sendPortInDetails
 
 [updatePortRequest][Update port Request in system]
-JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@portStatus,rejectionReason,NumberToPort
+JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@portStatus,NumberToPort
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.UpdatePortRequestProcessor@|@
 
 [fetchPortRequest][This operation is used to fetch portRequests in system]
