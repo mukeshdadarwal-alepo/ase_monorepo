@@ -2929,4 +2929,22 @@
     <changeSet author='shubham.mahajan' id='27Dec2024_11:00:00_tag'>
         <tagDatabase tag='12.3.3_27Dec2024_11:00:00' />
     </changeSet>
+	<changeSet author='ruhi.sharma' id='27December2024_14:45:00'>
+        <comment>SER-12496 : As a CSR agent, I shall be able to view the port-in requests in the system</comment>
+        <sql>
+            <![CDATA[
+				INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION) VALUES ('PORTREQUESTS.LIST', 'Select SELECT_CLAUSE From portrequests where WHERE_CLAUSE', 'ALL', 'List down the port in requests');
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					DELETE FROM sqlquery WHERE QUERYID = 'PORTREQUESTS.LIST';
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='ruhi.sharma' id='27December2024_14:45:00_tag'>
+        <tagDatabase tag='12.3.3_27December2024_14:45:00' />
+    </changeSet>
 </databaseChangeLog>
