@@ -59,15 +59,3 @@ boolean initialIsDark = GetterUtil.getBoolean(CookieKeys.getCookie(request, "dar
         });
     });
 </aui:script>
-
-<%
-// Debug code to see all available attributes
-java.util.Enumeration<String> attrs = request.getAttributeNames();
-while (attrs.hasMoreElements()) {
-    String attrName = attrs.nextElement();
-    Object attrValue = request.getAttribute(attrName);
-    if (attrName.contains("infographics")) {
-        System.out.println("Request Attribute: " + attrName + " = " + attrValue);
-    }
-}
-%>
