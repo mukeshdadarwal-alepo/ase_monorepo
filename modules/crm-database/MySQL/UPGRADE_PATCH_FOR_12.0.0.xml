@@ -2911,4 +2911,22 @@
     <changeSet author='shubham.mahajan' id='23Dec2024_14:30:00_tag'>
         <tagDatabase tag='12.3.3_23Dec2024_14:30:00' />
     </changeSet>
+	<changeSet author='shubham.mahajan' id='27Dec2024_11:00:00'>
+        <comment>SER-12504 : Added new Provisioning Target for Port-In Agent to which Port-In request details would be sent</comment>
+        <sql>
+            <![CDATA[
+            	INSERT INTO provisioningtargets (PROVISIONINGTARGETINDEX, PROVISIONINGTARGETNAME, PROVISIONINGTARGETLABEL, DESCRIPTION, EXECUTIONORDER, WEBSERVICEENDPOINT, WEBSERVICEENDPOINTUSER, WEBSERVICEENDPOINTPASSWORD, PASSWORDENCRYPTIONMETHOD, ASYNC, BASICAUTH, ACTIVE) VALUES (14, 'PortInAgent', 'PortInAgent', 'Port-In Agent', '14', 'http://172.16.110.84:5000/sendPortInRequestDetails', 'external', '6cb7ac42f50ee6c88a38a44cb2c90c63', '7', '0', '1', '0');
+            ]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                	delete from provisioningtargets where PROVISIONINGTARGETNAME = 'PortInAgent';
+                ]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='27Dec2024_11:00:00_tag'>
+        <tagDatabase tag='12.3.3_27Dec2024_11:00:00' />
+    </changeSet>
 </databaseChangeLog>
