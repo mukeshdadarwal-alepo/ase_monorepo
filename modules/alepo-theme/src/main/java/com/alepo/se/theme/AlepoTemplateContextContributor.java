@@ -22,6 +22,7 @@ import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.WebKeys;
 import com.liferay.portal.util.PropsUtil;
 
+import java.net.URL;
 import java.text.SimpleDateFormat;
 import java.util.Arrays;
 import java.util.Date;
@@ -81,6 +82,8 @@ public class AlepoTemplateContextContributor implements TemplateContextContribut
         contextObjects.put("toastTimeProperty", getToastTimeProperty());
         contextObjects.put("logo_light_path", getLogoUrl(themeDisplay, "logo-light"));
         contextObjects.put("logo_dark_path", getLogoUrl(themeDisplay, "logo-dark"));
+        contextObjects.put("infographics_light_path", getInfographicsUrl(themeDisplay, "infographics-light"));
+        contextObjects.put("infographics_dark_path", getInfographicsUrl(themeDisplay, "infographics-dark"));
         boolean isDarkTheme = GetterUtil.getBoolean(
                 CookieKeys.getCookie(httpServletRequest, "darkTheme"), false);
 
@@ -160,6 +163,32 @@ public class AlepoTemplateContextContributor implements TemplateContextContribut
         }
     }
 
+    private String getInfographicsUrl(ThemeDisplay themeDisplay, String defaultFileName) {
+        String fileName = defaultFileName.replace(".svg", "");
+
+        LOGGER.trace("Getting infographics URL for fileName: " + fileName);
+
+        try {
+            // Try to get the file from Document Library
+            FileEntry fileEntry = dlAppLocalService.getFileEntry(
+                    themeDisplay.getScopeGroupId(),
+                    DLFolderConstants.DEFAULT_PARENT_FOLDER_ID,
+                    fileName
+            );
+
+            if (fileEntry != null) {
+                String url = "/documents/" + themeDisplay.getScopeGroupId() + "/" +
+                        fileEntry.getFolderId() + "/" + fileEntry.getTitle();
+                LOGGER.trace("Using Document Library URL: " + url);
+                return url;
+            }
+        } catch (Exception e) {
+            LOGGER.trace("File not found in Document Library, using theme fallback", e);
+        }
+
+        // If we get here, use theme fallback
+        return "/o/wintersky-theme/images/infographics/" + defaultFileName + ".svg";
+    }
 
     private Map<String, String> parseColorConfig(String colorConfig)
     {
