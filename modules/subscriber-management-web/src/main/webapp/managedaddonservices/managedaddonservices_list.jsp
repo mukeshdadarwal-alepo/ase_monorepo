@@ -465,7 +465,9 @@
 	sAjaxSource="<%=cleanResourceURL.toString() %>"
 	showUpdateLink="false">
 	<actionHTML> 
+	<%if(isShowable("purchaseService")){ %>
 		<alepo-core:button class="btn btn-primary" dependson="purchaseService" languageKey="PURCHASE_SERVICE" onclick="return goToAddSubscriptionsURLwizard();"></alepo-core:button>
+	<%} %>
 		<%if(StringUtils.isNotEmpty(identifierIndex)){ %>
 			<button type='button' name='cancelSubscription' class="cancel-button" onclick="return cancelSubscriptions('<%=identifierIndex %>','<%=subscriptionType %>');"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL_SUBSCRIPTION" />
 			</button>

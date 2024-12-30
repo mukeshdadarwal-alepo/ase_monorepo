@@ -392,7 +392,7 @@
 						</c:choose>
 					</div>
 				</alepo-core:div>
-
+				
 				<alepo-core:div class="row nowrap pb-2 mb-1" id="block2_discountPolicyIndex" dependson="discountPolicyIndex">
 					<div class="col-lg-6 col-md-6 col-xs-6">
 						<label class="pull-text-right"><liferay-ui:message key="DISCOUNT_POLICY_INDEX" /></label>
@@ -417,9 +417,11 @@
 								</label>
 							</c:otherwise>
 						</c:choose>
+						<%if(isShowable("discountPolicyIndex")) {%>
 						<a href="javascript: void(0);"  class="changeDiscountPolicy" onclick="modalPopup('<liferay-ui:message key="UPDATE_ACCOUNTS"/>', '${openPageUrl}&CMD=AccountInformationEdit&conditional=true&toDisplay=discountPolicyIndex&mvcPath=/360customerview/accountsummary/accountsummary_includes/accountInformationEdit.jsp', 400, 300);">
 							<i id="block2_discount_edit" class="fa-solid fa-pen-to-square gray-icon ml-1 mt-1"></i>
 						</a>
+						<%} %>
 					</div>
 				</alepo-core:div>
 
@@ -491,17 +493,17 @@
 							<label class="pull-text-right"><liferay-ui:message key="ENABLE_DIRECT_DEBIT"/></label>
 						</div>
 						<div class="col-lg-6 col-md-6 col-xs-6">
-	      							<label class="switch">
-										<input type="checkbox" name="paymentType" id="paymentType" onchange="changePaymentType();">
-										<div class="slider round"></div>
-									</label>
-	    						<div class="" id="EnableDirectDebit">
-										<div class="col-lg-9 col-md-9 col-xs-9">
-										<a href="javascript: void(0);" class="accountInformationChange" onclick="modalPopup('<liferay-ui:message key="BANK_ACCOUNT_DETAILS"/>', '${openPageUrl}&CMD=bankAccountDetails&mvcPath=/360customerview/accountsummary/accountsummary_includes/bankAccountDetails.jsp', 700, 600);">
-											<i id="block2_accountInformationChange" class="fa-solid fa-pen-to-square gray-icon mr-2 mt-2"></i>
-										</a>
-										</div>
-	   						 	</div>
+								<label class="switch">
+									<input type="checkbox" name="paymentType" id="paymentType" onchange="changePaymentType();">
+									<div class="slider round"></div>
+								</label>
+								<div class="" id="EnableDirectDebit">
+									<div class="col-lg-9 col-md-9 col-xs-9">
+									<a href="javascript: void(0);" class="accountInformationChange" onclick="modalPopup('<liferay-ui:message key="BANK_ACCOUNT_DETAILS"/>', '${openPageUrl}&CMD=bankAccountDetails&mvcPath=/360customerview/accountsummary/accountsummary_includes/bankAccountDetails.jsp', 700, 600);">
+										<i id="block2_accountInformationChange" class="fa-solid fa-pen-to-square gray-icon mr-2 mt-2"></i>
+									</a>
+									</div>		
+								</div>
 						</div>
 					</alepo-core:div>
 				</alepo-core:div>
