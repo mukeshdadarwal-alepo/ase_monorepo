@@ -676,12 +676,13 @@
         <customfields:customfields entity="SystemUserExtended" recordId="<%=String.valueOf(extendedUser.getUserId())%>" />
 	</div>
 	<div class="actions alepo-card-footer mx-2">
-			<%if(createUser){ %>
+			<%if(createUser && isShowable("save")){ %>
 	        <alepo-core:submit class="save-button" languageKey="SAVE" iconClass="fa-solid fa-floppy-disk btn-icon"  onclick="return saveCustomerForm();" dependson="save"/>
 	     <!--    <input class="reset-button" onclick="resetFormLater()" type="reset" value="<liferay-ui:message key="RESET" />">  -->
         <%}else{ %>
+        	<%if(isShowable("update")){ %>
           	<alepo-core:submit class="save-button" languageKey="UPDATE" iconClass="fa-solid fa-floppy-disk btn-icon" onclick="return saveCustomerForm();" dependson="update"/>
-        <% }%>
+        <% }}%>
 			 <button class="cancel-button" type="button" onclick="location.href='<%=affiliate360URL.toString()%>'"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL" />
 			</button>
       </div>
