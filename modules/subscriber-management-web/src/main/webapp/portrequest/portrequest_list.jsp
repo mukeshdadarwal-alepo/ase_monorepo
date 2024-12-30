@@ -82,8 +82,7 @@
 		   table.portrequests.customerFirstname,
 		   table.portrequests.subscriberId,
 		   table.portrequests.numberToPort,
-           table.portrequests.portStatus,
-           table.portrequests.rejectionReason"
+           table.portrequests.portStatus"
        queryId="PORTREQUESTS.LIST"
        entityClass="<%=PortRequests.class.getName()%>"
        processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
