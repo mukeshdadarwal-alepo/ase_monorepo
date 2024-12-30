@@ -4143,3 +4143,102 @@ nav.quick-access-nav ~ div:not(.d-flex) .sticky-nav-wrapper {
 body.guest-site.signed-out .flex-fill {
    margin-top: 0px;
 }
+
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    width: 100%;
+    box-sizing: border-box;
+    background-color: var(--alepo-color0);
+}
+
+.moon .login-container {
+        background-color: var(--alepo-dark600);
+}
+
+
+.sign-in-form {
+    width: 100%;
+    padding: 45px;
+}
+.infographics-portlet {
+    width: 100%;
+    height: 100%; /* Adjust based on your header/footer */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.infographics-container {
+    height: 100%;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 5rem;
+}
+
+.infographics-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* This maintains aspect ratio while filling container */
+    transition: opacity 0.3s ease;
+}
+
+.moon .portlet-layout .portlet .portlet-title-text {
+    color: var(--alepo-color1000);
+}
+
+.moon .navigation-bar-light {
+    background-color: var(--alepo-dark700);
+    border-color: var(--alepo-dark700);
+    border-style: solid;
+}
+
+.moon .navigation-bar-light .nav-link.active{
+      color: var(--alepo-color1000);
+  }
+
+.moon .navigation-bar-light .nav-link,.moon .navigation-bar-light .navbar-nav .btn-unstyled {
+      color: var(--alepo-color-black);
+  }
+
+  .moon .management-bar-light {
+            background-color: var(--alepo-dark700);
+        }
+
+  .moon .management-bar-light .nav-link,.moon .management-bar-light .navbar-nav .btn-unstyled {
+            color: var(--alepo-color1000);
+        }
+
+  .moon .list-group-notification .list-group-item-primary {
+      background-color: var(--alepo-dark700);
+      box-shadow: inset 0.5rem 0 var(--alepo-color500), inset -0.0625rem 0 var(--alepo-color0), inset 0 0.0625rem var(--alepo-color0), inset 0 -0.0625rem var(--alepo-color0);
+  }
+
+  .moon .lfr-search-container-wrapper a:not(.component-action) {
+        color: var(--alepo-color1000);
+    }
+
+  .moon .list-group-item-primary {
+            color: var(--alepo-color500);
+        }
+  .moon .management-bar-primary {
+            background-color: var(--alepo-dark700);
+            border-color: var(--alepo-color500);
+            color: var(--alepo-color1000);
+        }
+  .moon .management-bar-primary .nav-link,.moon .management-bar-primary .navbar-nav .btn-unstyled {
+            color: var(--alepo-color1000);
+        }
+
+  .moon .menubar-vertical-expand-lg.menubar-transparent .nav-link.active {
+            background-color: var(--alepo-dark700);
+            color: var(--alepo-color1000);
+        }
+
+  .moon .sheet-subtitle {
+            color: var(--alepo-color1000);
+        }
