@@ -3,6 +3,7 @@ package com.alepo.se.crm.subscriber.activity.processor.freeze;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.crm.subscriber.model.FreezeRequests;
+import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.service.FreezeRequestsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
@@ -92,12 +93,14 @@ public class FreezeBatchProcessor
                     Long freezeRequestIndex = Long.parseLong(obj.toString());
                     logger.debug("Freeze Request Index : " + freezeRequestIndex);
                     FreezeRequests freezeRequests = FreezeRequestsLocalServiceUtil.getFreezeRequests(freezeRequestIndex);
+                    Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(freezeRequests.getSubscriberIndex());
                     DelegateResponse responseBatch = new DelegateResponse();
                     DelegateContext freezeBatch = new DelegateContext();
                     logger.debug("Subscriber index to freeze : " + freezeRequests.getSubscriberIndex());
                     freezeBatch.setValue("subscriberIndex", String.valueOf(freezeRequests.getSubscriberIndex()));
                     freezeBatch.setValue("freezeRequestIndex", freezeRequests.getFreezeRequestIndex());
-                    freezeBatch.setValue("oldObject", SubscriberLocalServiceUtil.getSubscriber(freezeRequests.getSubscriberIndex()));
+                    freezeBatch.setValue("oldObject", subscriber);
+                    freezeBatch.setValue(Subscriber.class.getName(), subscriber);
                     freezeBatch.setOperationCode("ScheduledFreezeJob");
                     try
                     {
