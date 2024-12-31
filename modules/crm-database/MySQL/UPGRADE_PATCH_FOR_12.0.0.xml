@@ -2947,4 +2947,26 @@
     <changeSet author='ruhi.sharma' id='27December2024_14:45:00_tag'>
         <tagDatabase tag='12.3.3_27December2024_14:45:00' />
     </changeSet>
+	<changeSet author='ruhi.sharma' id='31December2024_15:45:00'>
+       <comment>CRMUP-12059 : Document upload feature not working from Selfcare</comment>
+       <sql>
+           <![CDATA[
+   			   INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, LISTVALUE, DISABLED, WhoCanUpdate) VALUES ('allowedFileContentLength', '51200', 'text', 2, 'UserDocuments', 'This configuration is used to define the allowed maximum file size to upload as a subscriber document. If the value is 51200 it does not check for file size.', '', 0, 'Authorized System User,SI');
+               INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, LISTVALUE, DISABLED, WhoCanUpdate) VALUES ('allowedFileExtensions', 'txt,png,jpg,jpeg,doc,docx,xls', 'text', 2, 'UserDocuments', 'This configuration is used to define comma separated list of file extensions supported for subscriber''s documents in the Alepo system.', '', 0, 'Authorized System User,SI');
+               INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, LISTVALUE, DISABLED, WhoCanUpdate) VALUES ('allowedImageExtensions', 'jpg,jpeg', 'text', 2, 'UserDocuments', 'This configuration is used to define the allowed image extensions to upload the subscriber document.', '', 0, 'Authorized System User,SI');
+   		]]>
+       </sql>
+       <rollback>
+           <sql>
+               <![CDATA[
+   				DELETE FROM systemconfigurations WHERE CONFIGKEY = 'allowedFileContentLength' AND CONFIGGROUP = 'UserDocuments' AND SUBSYSTEMINDEX = 2;
+                DELETE FROM systemconfigurations WHERE CONFIGKEY = 'allowedFileExtensions' AND CONFIGGROUP = 'UserDocuments' AND SUBSYSTEMINDEX = 2;
+                DELETE FROM systemconfigurations WHERE CONFIGKEY = 'allowedImageExtensions' AND CONFIGGROUP = 'UserDocuments' AND SUBSYSTEMINDEX = 2;
+   			]]>
+           </sql>
+       </rollback>
+   </changeSet>
+   <changeSet author='ruhi.sharma' id='31December2024_15:45:00_tag'>
+       <tagDatabase tag='12.3.3_31December2024_15:45:00' />
+   </changeSet>
 </databaseChangeLog>
