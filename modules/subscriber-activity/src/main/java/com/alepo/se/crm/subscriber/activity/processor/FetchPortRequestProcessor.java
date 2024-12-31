@@ -54,17 +54,14 @@ public class FetchPortRequestProcessor extends RequestProcessorAbstract
         DelegateResponse response = new DelegateResponse();
         if (ctx.containsKey("portStatus"))
         {
-            if ((ctx.getStringValue("portStatus") == null) && StringUtils.isEmpty(ctx.getStringValue("portStatus")))
+            if (StringUtils.isBlank(ctx.getStringValue("portStatus")))
             {
                 response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_PORT_STATUS_NOT_FOUND);
+                return response;
             }
             ctx.setValue("portStatus", PortStatus.valueOf(ctx.getStringValue("portStatus").toUpperCase()).getIntValue());
-            response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_SUCCESS);
         }
-        else
-        {
-            response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_SUCCESS);
-        }
+        response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_SUCCESS);
         return response;
     }
 }
