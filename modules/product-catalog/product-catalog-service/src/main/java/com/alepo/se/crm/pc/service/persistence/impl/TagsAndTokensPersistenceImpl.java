@@ -19,7 +19,6 @@ import com.alepo.se.crm.pc.model.impl.TagsAndTokensModelImpl;
 import com.alepo.se.crm.pc.service.persistence.TagsAndTokensPK;
 import com.alepo.se.crm.pc.service.persistence.TagsAndTokensPersistence;
 import com.alepo.se.crm.pc.service.persistence.impl.constants.productcatalogPersistenceConstants;
-
 import com.liferay.petra.string.StringBundler;
 import com.liferay.portal.kernel.configuration.Configuration;
 import com.liferay.portal.kernel.dao.orm.ArgumentsResolver;
@@ -40,14 +39,15 @@ import com.liferay.portal.kernel.util.HashMapDictionary;
 import com.liferay.portal.kernel.util.OrderByComparator;
 import com.liferay.portal.kernel.util.ProxyUtil;
 import com.liferay.portal.kernel.util.SetUtil;
+import com.liferay.portal.kernel.util.StringUtil;
 
 import java.io.Serializable;
-
 import java.lang.reflect.InvocationHandler;
-
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -571,6 +571,287 @@ public class TagsAndTokensPersistenceImpl extends BasePersistenceImpl<TagsAndTok
     }
 
     private static final String _FINDER_COLUMN_TAGSANDTOKENSBYPLAN_ENTITYINDEX_2 = "tagsAndTokens.id.entityIndex = ?";
+    private FinderPath _finderPathFetchByEntityAndEntityIndexAndTagName;
+    private FinderPath _finderPathCountByEntityAndEntityIndexAndTagName;
+
+
+    /**
+     * Returns the tags and tokens where entity = &#63; and entityIndex = &#63; and
+     * tagToken = &#63; or throws a <code>NoSuchTagsAndTokensException</code> if it could
+     * not be found.
+     *
+     * @param entity the entity
+     * @param entityIndex the entity index
+     * @param tagToken the tag token
+     * @return the matching tags and tokens
+     * @throws NoSuchTagsAndTokensException if a matching tags and tokens could not be
+     *             found
+     */
+    @Override
+    public TagsAndTokens findByEntityAndEntityIndexAndTagName(String entity, long entityIndex, String tagToken) throws NoSuchTagsAndTokensException
+    {
+        TagsAndTokens tagsAndTokens = fetchByEntityAndEntityIndexAndTagName(entity, entityIndex, tagToken);
+        if (tagsAndTokens == null)
+        {
+            StringBundler sb = new StringBundler(8);
+            sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+            sb.append("entity=");
+            sb.append(entity);
+            sb.append(", entityIndex=");
+            sb.append(entityIndex);
+            sb.append(", tagToken=");
+            sb.append(tagToken);
+            sb.append("}");
+            if (_log.isDebugEnabled())
+            {
+                _log.debug(sb.toString());
+            }
+            throw new NoSuchTagsAndTokensException(sb.toString());
+        }
+        return tagsAndTokens;
+    }
+
+
+    /**
+     * Returns the tags and tokens where entity = &#63; and entityIndex = &#63; and
+     * tagToken = &#63; or returns <code>null</code> if it could not be found. Uses the
+     * finder cache.
+     *
+     * @param entity the entity
+     * @param entityIndex the entity index
+     * @param tagToken the tag token
+     * @return the matching tags and tokens, or <code>null</code> if a matching tags and
+     *         tokens could not be found
+     */
+    @Override
+    public TagsAndTokens fetchByEntityAndEntityIndexAndTagName(String entity, long entityIndex, String tagToken)
+    {
+        return fetchByEntityAndEntityIndexAndTagName(entity, entityIndex, tagToken, true);
+    }
+
+
+    /**
+     * Returns the tags and tokens where entity = &#63; and entityIndex = &#63; and
+     * tagToken = &#63; or returns <code>null</code> if it could not be found, optionally
+     * using the finder cache.
+     *
+     * @param entity the entity
+     * @param entityIndex the entity index
+     * @param tagToken the tag token
+     * @param useFinderCache whether to use the finder cache
+     * @return the matching tags and tokens, or <code>null</code> if a matching tags and
+     *         tokens could not be found
+     */
+    @Override
+    public TagsAndTokens fetchByEntityAndEntityIndexAndTagName(String entity, long entityIndex, String tagToken, boolean useFinderCache)
+    {
+        entity = Objects.toString(entity, "");
+        tagToken = Objects.toString(tagToken, "");
+        Object[] finderArgs = null;
+        if (useFinderCache)
+        {
+            finderArgs = new Object[]{entity, entityIndex, tagToken};
+        }
+        Object result = null;
+        if (useFinderCache)
+        {
+            result = finderCache.getResult(_finderPathFetchByEntityAndEntityIndexAndTagName, finderArgs);
+        }
+        if (result instanceof TagsAndTokens)
+        {
+            TagsAndTokens tagsAndTokens = (TagsAndTokens) result;
+            if (!Objects.equals(entity, tagsAndTokens.getEntity()) || (entityIndex != tagsAndTokens.getEntityIndex())
+                    || !Objects.equals(tagToken, tagsAndTokens.getTagToken()))
+            {
+                result = null;
+            }
+        }
+        if (result == null)
+        {
+            StringBundler sb = new StringBundler(5);
+            sb.append(_SQL_SELECT_TAGSANDTOKENS_WHERE);
+            boolean bindEntity = false;
+            if (entity.isEmpty())
+            {
+                sb.append(_FINDER_COLUMN_ENTITYANDENTITYINDEXANDTAGNAME_ENTITY_3);
+            }
+            else
+            {
+                bindEntity = true;
+                sb.append(_FINDER_COLUMN_ENTITYANDENTITYINDEXANDTAGNAME_ENTITY_2);
+            }
+            sb.append(_FINDER_COLUMN_ENTITYANDENTITYINDEXANDTAGNAME_ENTITYINDEX_2);
+            boolean bindTagToken = false;
+            if (tagToken.isEmpty())
+            {
+                sb.append(_FINDER_COLUMN_ENTITYANDENTITYINDEXANDTAGNAME_TAGTOKEN_3);
+            }
+            else
+            {
+                bindTagToken = true;
+                sb.append(_FINDER_COLUMN_ENTITYANDENTITYINDEXANDTAGNAME_TAGTOKEN_2);
+            }
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                if (bindEntity)
+                {
+                    queryPos.add(entity);
+                }
+                queryPos.add(entityIndex);
+                if (bindTagToken)
+                {
+                    queryPos.add(tagToken);
+                }
+                List<TagsAndTokens> list = query.list();
+                if (list.isEmpty())
+                {
+                    if (useFinderCache)
+                    {
+                        finderCache.putResult(_finderPathFetchByEntityAndEntityIndexAndTagName, finderArgs, list);
+                    }
+                }
+                else
+                {
+                    if (list.size() > 1)
+                    {
+                        Collections.sort(list, Collections.reverseOrder());
+                        if (_log.isWarnEnabled())
+                        {
+                            if (!useFinderCache)
+                            {
+                                finderArgs = new Object[]{entity, entityIndex, tagToken};
+                            }
+                            _log.warn(
+                                    "TagsAndTokensPersistenceImpl.fetchByEntityAndEntityIndexAndTagName(String, long, String, boolean) with parameters ("
+                                            + StringUtil.merge(finderArgs)
+                                            + ") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
+                        }
+                    }
+                    TagsAndTokens tagsAndTokens = list.get(0);
+                    result = tagsAndTokens;
+                    cacheResult(tagsAndTokens);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        if (result instanceof List<?>)
+        {
+            return null;
+        }
+        else
+        {
+            return (TagsAndTokens) result;
+        }
+    }
+
+
+    /**
+     * Removes the tags and tokens where entity = &#63; and entityIndex = &#63; and
+     * tagToken = &#63; from the database.
+     *
+     * @param entity the entity
+     * @param entityIndex the entity index
+     * @param tagToken the tag token
+     * @return the tags and tokens that was removed
+     */
+    @Override
+    public TagsAndTokens removeByEntityAndEntityIndexAndTagName(String entity, long entityIndex, String tagToken) throws NoSuchTagsAndTokensException
+    {
+        TagsAndTokens tagsAndTokens = findByEntityAndEntityIndexAndTagName(entity, entityIndex, tagToken);
+        return remove(tagsAndTokens);
+    }
+
+
+    /**
+     * Returns the number of tags and tokenses where entity = &#63; and entityIndex =
+     * &#63; and tagToken = &#63;.
+     *
+     * @param entity the entity
+     * @param entityIndex the entity index
+     * @param tagToken the tag token
+     * @return the number of matching tags and tokenses
+     */
+    @Override
+    public int countByEntityAndEntityIndexAndTagName(String entity, long entityIndex, String tagToken)
+    {
+        entity = Objects.toString(entity, "");
+        tagToken = Objects.toString(tagToken, "");
+        FinderPath finderPath = _finderPathCountByEntityAndEntityIndexAndTagName;
+        Object[] finderArgs = new Object[]{entity, entityIndex, tagToken};
+        Long count = (Long) finderCache.getResult(finderPath, finderArgs);
+        if (count == null)
+        {
+            StringBundler sb = new StringBundler(4);
+            sb.append(_SQL_COUNT_TAGSANDTOKENS_WHERE);
+            boolean bindEntity = false;
+            if (entity.isEmpty())
+            {
+                sb.append(_FINDER_COLUMN_ENTITYANDENTITYINDEXANDTAGNAME_ENTITY_3);
+            }
+            else
+            {
+                bindEntity = true;
+                sb.append(_FINDER_COLUMN_ENTITYANDENTITYINDEXANDTAGNAME_ENTITY_2);
+            }
+            sb.append(_FINDER_COLUMN_ENTITYANDENTITYINDEXANDTAGNAME_ENTITYINDEX_2);
+            boolean bindTagToken = false;
+            if (tagToken.isEmpty())
+            {
+                sb.append(_FINDER_COLUMN_ENTITYANDENTITYINDEXANDTAGNAME_TAGTOKEN_3);
+            }
+            else
+            {
+                bindTagToken = true;
+                sb.append(_FINDER_COLUMN_ENTITYANDENTITYINDEXANDTAGNAME_TAGTOKEN_2);
+            }
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                if (bindEntity)
+                {
+                    queryPos.add(entity);
+                }
+                queryPos.add(entityIndex);
+                if (bindTagToken)
+                {
+                    queryPos.add(tagToken);
+                }
+                count = (Long) query.uniqueResult();
+                finderCache.putResult(finderPath, finderArgs, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+    private static final String _FINDER_COLUMN_ENTITYANDENTITYINDEXANDTAGNAME_ENTITY_2 = "tagsAndTokens.id.entity = ? AND ";
+    private static final String _FINDER_COLUMN_ENTITYANDENTITYINDEXANDTAGNAME_ENTITY_3 = "(tagsAndTokens.id.entity IS NULL OR tagsAndTokens.id.entity = '') AND ";
+    private static final String _FINDER_COLUMN_ENTITYANDENTITYINDEXANDTAGNAME_ENTITYINDEX_2 = "tagsAndTokens.id.entityIndex = ? AND ";
+    private static final String _FINDER_COLUMN_ENTITYANDENTITYINDEXANDTAGNAME_TAGTOKEN_2 = "tagsAndTokens.id.tagToken = ?";
+    private static final String _FINDER_COLUMN_ENTITYANDENTITYINDEXANDTAGNAME_TAGTOKEN_3 = "(tagsAndTokens.id.tagToken IS NULL OR tagsAndTokens.id.tagToken = '')";
 
 
     public TagsAndTokensPersistenceImpl()
@@ -595,6 +876,8 @@ public class TagsAndTokensPersistenceImpl extends BasePersistenceImpl<TagsAndTok
     public void cacheResult(TagsAndTokens tagsAndTokens)
     {
         entityCache.putResult(TagsAndTokensImpl.class, tagsAndTokens.getPrimaryKey(), tagsAndTokens);
+        finderCache.putResult(_finderPathFetchByEntityAndEntityIndexAndTagName,
+                new Object[]{tagsAndTokens.getEntity(), tagsAndTokens.getEntityIndex(), tagsAndTokens.getTagToken()}, tagsAndTokens);
     }
 
 
@@ -665,6 +948,15 @@ public class TagsAndTokensPersistenceImpl extends BasePersistenceImpl<TagsAndTok
         {
             entityCache.removeResult(TagsAndTokensImpl.class, primaryKey);
         }
+    }
+
+
+    protected void cacheUniqueFindersCache(TagsAndTokensModelImpl tagsAndTokensModelImpl)
+    {
+        Object[] args = new Object[]{tagsAndTokensModelImpl.getEntity(), tagsAndTokensModelImpl.getEntityIndex(),
+                tagsAndTokensModelImpl.getTagToken()};
+        finderCache.putResult(_finderPathCountByEntityAndEntityIndexAndTagName, args, Long.valueOf(1));
+        finderCache.putResult(_finderPathFetchByEntityAndEntityIndexAndTagName, args, tagsAndTokensModelImpl);
     }
 
 
@@ -812,6 +1104,7 @@ public class TagsAndTokensPersistenceImpl extends BasePersistenceImpl<TagsAndTok
             closeSession(session);
         }
         entityCache.putResult(TagsAndTokensImpl.class, tagsAndTokensModelImpl, false, true);
+        cacheUniqueFindersCache(tagsAndTokensModelImpl);
         if (isNew)
         {
             tagsAndTokens.setNew(false);
@@ -1135,6 +1428,12 @@ public class TagsAndTokensPersistenceImpl extends BasePersistenceImpl<TagsAndTok
                 new String[]{Long.class.getName()}, new String[]{"entityindex"}, true);
         _finderPathCountByTagsAndTokensByPlan = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByTagsAndTokensByPlan",
                 new String[]{Long.class.getName()}, new String[]{"entityindex"}, false);
+        _finderPathFetchByEntityAndEntityIndexAndTagName = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchByEntityAndEntityIndexAndTagName",
+                new String[]{String.class.getName(), Long.class.getName(), String.class.getName()},
+                new String[]{"entity", "entityindex", "tag_token"}, true);
+        _finderPathCountByEntityAndEntityIndexAndTagName = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
+                "countByEntityAndEntityIndexAndTagName", new String[]{String.class.getName(), Long.class.getName(), String.class.getName()},
+                new String[]{"entity", "entityindex", "tag_token"}, false);
     }
 
 

@@ -13,7 +13,6 @@ package com.alepo.se.crm.pc.service.persistence;
 
 import com.alepo.se.crm.pc.exception.NoSuchTagsAndTokensException;
 import com.alepo.se.crm.pc.model.TagsAndTokens;
-
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 
 import java.util.Set;
@@ -210,6 +209,74 @@ public interface TagsAndTokensPersistence extends BasePersistence<TagsAndTokens>
      * @return the number of matching tags and tokenses
      */
     public int countByTagsAndTokensByPlan(long entityIndex);
+
+
+    /**
+     * Returns the tags and tokens where entity = &#63; and entityIndex = &#63; and
+     * tagToken = &#63; or throws a <code>NoSuchTagsAndTokensException</code> if it could
+     * not be found.
+     *
+     * @param entity the entity
+     * @param entityIndex the entity index
+     * @param tagToken the tag token
+     * @return the matching tags and tokens
+     * @throws NoSuchTagsAndTokensException if a matching tags and tokens could not be
+     *             found
+     */
+    public TagsAndTokens findByEntityAndEntityIndexAndTagName(String entity, long entityIndex, String tagToken) throws NoSuchTagsAndTokensException;
+
+
+    /**
+     * Returns the tags and tokens where entity = &#63; and entityIndex = &#63; and
+     * tagToken = &#63; or returns <code>null</code> if it could not be found. Uses the
+     * finder cache.
+     *
+     * @param entity the entity
+     * @param entityIndex the entity index
+     * @param tagToken the tag token
+     * @return the matching tags and tokens, or <code>null</code> if a matching tags and
+     *         tokens could not be found
+     */
+    public TagsAndTokens fetchByEntityAndEntityIndexAndTagName(String entity, long entityIndex, String tagToken);
+
+
+    /**
+     * Returns the tags and tokens where entity = &#63; and entityIndex = &#63; and
+     * tagToken = &#63; or returns <code>null</code> if it could not be found, optionally
+     * using the finder cache.
+     *
+     * @param entity the entity
+     * @param entityIndex the entity index
+     * @param tagToken the tag token
+     * @param useFinderCache whether to use the finder cache
+     * @return the matching tags and tokens, or <code>null</code> if a matching tags and
+     *         tokens could not be found
+     */
+    public TagsAndTokens fetchByEntityAndEntityIndexAndTagName(String entity, long entityIndex, String tagToken, boolean useFinderCache);
+
+
+    /**
+     * Removes the tags and tokens where entity = &#63; and entityIndex = &#63; and
+     * tagToken = &#63; from the database.
+     *
+     * @param entity the entity
+     * @param entityIndex the entity index
+     * @param tagToken the tag token
+     * @return the tags and tokens that was removed
+     */
+    public TagsAndTokens removeByEntityAndEntityIndexAndTagName(String entity, long entityIndex, String tagToken) throws NoSuchTagsAndTokensException;
+
+
+    /**
+     * Returns the number of tags and tokenses where entity = &#63; and entityIndex =
+     * &#63; and tagToken = &#63;.
+     *
+     * @param entity the entity
+     * @param entityIndex the entity index
+     * @param tagToken the tag token
+     * @return the number of matching tags and tokenses
+     */
+    public int countByEntityAndEntityIndexAndTagName(String entity, long entityIndex, String tagToken);
 
 
     /**
