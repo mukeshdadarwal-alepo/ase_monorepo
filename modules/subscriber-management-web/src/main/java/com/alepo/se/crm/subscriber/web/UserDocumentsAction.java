@@ -190,8 +190,7 @@ public class UserDocumentsAction extends GenericCRUDPortlet
             }
             if (deletedRecords == pKeys.length)
             {
-                response.setStatusKey(operation, AdminErrorCodes.KEY_RECORD_DELETED_SUCCESSFULLY, String.valueOf(deletedRecords),
-                        LanguageUtil.get(CommonUtils.getUserLocale(), entityName));
+                response.setStatusKey(operation, String.valueOf(deletedRecords) + " Record(s) deleted successfully.");
             }
             else if (deletedRecords == 0 && pKeys.length > 0)
             {
