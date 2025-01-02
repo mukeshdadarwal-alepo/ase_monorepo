@@ -18,6 +18,17 @@ request.setAttribute("dir", dir);
 	downloadPhotoURL.setParameter("downloadRequest", "downloadRequest");
 	UserDocuments userDocuments=UserDocumentsLocalServiceUtil.getSubscriberPic(subscriberObj.getSubscriberIndex());
 %>
+
+<script type="text/javascript">
+    $(document).ready(function() {
+        // Get the subscriber state from a data attribute
+        var subscriberState = '<%= subCurrentState %>';
+
+        if(subscriberState === 'FINALIZED') {
+            $("#reload-account-summary").addClass("ml-10");
+        }
+    });
+</script>
 <liferay-portlet:renderURL windowState="pop_up" varImpl="uploadPhoto">
 				<portlet:param name="mvcPath" value="/userdocuments/userdocuments_form.jsp" />
 				<portlet:param name="recId" value="${cusPojo.subscriber.subscriberIndex}" />
