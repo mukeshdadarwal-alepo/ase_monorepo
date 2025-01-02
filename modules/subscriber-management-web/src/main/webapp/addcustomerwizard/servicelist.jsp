@@ -204,6 +204,11 @@
 
 %>
 
+<style type="text/css">
+	@import "<%=ctxPath%>/css/css_wizard/smart_wizard.css";
+	@import "<%=ctxPath%>/css/css_wizard/wizard_custom.css";
+</style>
+
 <script type="text/javascript">
     function renderURLInv(parameter, serviceOptionIndex, appendCounterId, inventoryTypeIndex)
     {
@@ -1615,11 +1620,9 @@
         <% 	}
 	else
             { %>
-        <table width='100%' class='taglib-search-iterator'>
-            <tr>
-                <td>No Services available for this product</td>
-            </tr>
-        </table>
+        <div class="note-message">
+			No Services available for this product
+		</div>
         <% 	} %>
     </liferay-ui:panel-container>
 </div>
@@ -1654,12 +1657,3 @@
         // $(".stepContainer").height($(".stepContainer").find("div:not(:hidden)").height());
     });
 </script>
-
-
-<style>
-    .width110{
-        width: 110px !important;
-    }
-
-</style>
-
