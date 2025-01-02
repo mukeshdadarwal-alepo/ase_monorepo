@@ -22,6 +22,7 @@ import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.utils.constants.BasicErrorCodes;
+import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
@@ -219,6 +220,11 @@ public class ServiceConfigurationPostProcessor extends RequestProcessorAbstract
             if (ctx.containsKey("rowMap"))
             {
                 Map<String, String>[] maps = (Map<String, String>[]) ctx.getValue("rowMap");
+                boolean isFilterSimTypeServices = Boolean.parseBoolean(ctx.getStringValue("filterSimTypeServices"));
+                if (isFilterSimTypeServices)
+                {
+                    maps = filterSimTypeServices(maps);
+                }
                 for (int i = 0; i < maps.length; i++)
                 {
                     Map<String, String> tempMap = maps[i];
@@ -280,8 +286,9 @@ public class ServiceConfigurationPostProcessor extends RequestProcessorAbstract
                         parameterMap.put("purchaseOption", tempMap.get("purchaseOption"));
                         parameterMap.put("serviceOptionDeposit", optionDeposit);
                         parameterMap.put("subscriptionToken", subscriptionToken);
-                        parameterMap.put("isContainsAlacarteTag", TagsAndTokensLocalServiceUtil.getTag(Long.valueOf(serviceIndex), Services.class)
-                                .contains(ConfUtil.getInstance().getKeyValue("Misc", "alacarteServiceTag", "Alacarte")) ? "true" : "false");
+                        parameterMap.put("isContainsAlacarteTag",
+                                TagsAndTokensLocalServiceUtil.isTagAndTokenExists(Services.class.getName(), Long.valueOf(serviceIndex),
+                                        ConfUtil.getInstance().getKeyValue("Misc", "alacarteServiceTag", "Alacarte")) ? "true" : "false");
                         String providesToken = serviceOptionObj.getProvidesTokens();
                         parameterMap.put("providesToken", providesToken);
                         Services service = ServicesLocalServiceUtil.getServices(Long.parseLong(serviceIndex));
@@ -393,6 +400,35 @@ public class ServiceConfigurationPostProcessor extends RequestProcessorAbstract
         response.setValue("rowMap", mapObj.toArray(new Map[mapObj.size()]));
         response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_SUCCESS);
         return response;
+    }
+
+
+    private Map<String, String>[] filterSimTypeServices(Map<String, String>[] maps)
+    {
+        Set<String> simTypeServiceIndexes = new HashSet<>();
+        Set<String> checkedServiceIndexes = new HashSet<>();
+        List<Map<String, String>> filteredList = new ArrayList<>();
+        for (Map<String, String> map : maps)
+        {
+            String serviceIndex = map.get("serviceIndex");
+            // Check service type only once per serviceIndex
+            if (!checkedServiceIndexes.contains(serviceIndex))
+            {
+                boolean isSimType = TagsAndTokensLocalServiceUtil.isTagAndTokenExists(Services.class.getName(), Long.parseLong(serviceIndex),
+                        StringPoolExt.SIM_TYPE);
+                if (isSimType)
+                {
+                    simTypeServiceIndexes.add(serviceIndex);
+                }
+                checkedServiceIndexes.add(serviceIndex);
+            }
+            // Add to filtered list if not a SIM type service
+            if (!simTypeServiceIndexes.contains(serviceIndex))
+            {
+                filteredList.add(map);
+            }
+        }
+        return filteredList.toArray(new Map[0]);
     }
 
 

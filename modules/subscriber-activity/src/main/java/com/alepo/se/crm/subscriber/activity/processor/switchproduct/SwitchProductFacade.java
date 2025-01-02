@@ -12,6 +12,7 @@ import com.alepo.se.crm.pc.model.Services;
 import com.alepo.se.crm.pc.service.PlanLocalServiceUtil;
 import com.alepo.se.crm.pc.service.ServiceOptionsLocalServiceUtil;
 import com.alepo.se.crm.pc.service.ServicesLocalServiceUtil;
+import com.alepo.se.crm.pc.service.TagsAndTokensLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.crm.subscriber.activity.processor.bonusPoint.RewardPointUtils;
 import com.alepo.se.crm.subscriber.activity.service.facade.ServiceBankFacade;
@@ -27,6 +28,7 @@ import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.crm.subscriber.threadlocal.CanceledServiceOptionThreadLocal;
 import com.alepo.se.utils.PipelineOperationsConstants;
+import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandlerThreadLocal;
 import com.alepo.se.workflow.handler.DelegateResponse;
@@ -361,6 +363,7 @@ public class SwitchProductFacade
         // in processContextAndValidate method
         for (ServiceRequest serviceRequest : serviceRequests)
         {
+            validateIfAllowedForSwitch(serviceRequest.getServiceIndex());
             serviceRequest.log(logger_);
             serviceRequestsList.add(serviceRequest);
         }
@@ -668,6 +671,16 @@ public class SwitchProductFacade
         else
         {
             logger_.debug("Billing is disable so no neeed to set plan index for Billing");
+        }
+    }
+
+
+    private void validateIfAllowedForSwitch(long serviceIndex)
+    {
+        boolean isSimType = TagsAndTokensLocalServiceUtil.isTagAndTokenExists(Services.class.getName(), serviceIndex, StringPoolExt.SIM_TYPE);
+        if (isSimType)
+        {
+            throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_SERVICE_NOT_ALLOWED_FOR_SWITCH);
         }
     }
 }
