@@ -380,6 +380,11 @@
 		<finder return-type="Collection" name="TagsAndTokensByPlan">
 			<finder-column name="entityIndex" />
 		</finder>
+		<finder return-type="TagsAndTokens" name="EntityAndEntityIndexAndTagName">
+        	<finder-column name="entity" />
+        	<finder-column name="entityIndex" />
+        	<finder-column name="tagToken" />
+    	</finder>
 	</entity>
 	
 	<entity name="PlanServiceOptions" table="planserviceoptions" local-service="true" cache-enabled="true">

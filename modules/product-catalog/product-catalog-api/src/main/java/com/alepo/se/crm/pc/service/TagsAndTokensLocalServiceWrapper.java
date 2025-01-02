@@ -11,6 +11,8 @@
  */
 package com.alepo.se.crm.pc.service;
 
+import com.alepo.se.crm.pc.exception.NoSuchTagsAndTokensException;
+import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.service.ServiceWrapper;
 
 
@@ -372,6 +374,13 @@ public class TagsAndTokensLocalServiceWrapper implements ServiceWrapper<TagsAndT
             throws com.alepo.se.crm.pc.exception.NoSuchTagsAndTokensException, com.liferay.portal.kernel.exception.SystemException
     {
         return _tagsAndTokensLocalService.getTagsAndTokensListByPlan(planIndex);
+    }
+
+
+    @Override
+    public boolean isTagAndTokenExists(String entity, long entityIndex, String tagToken)
+    {
+        return _tagsAndTokensLocalService.isTagAndTokenExists(entity, entityIndex, tagToken);
     }
 
 
