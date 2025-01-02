@@ -31,7 +31,6 @@ public class CompanyModelListener extends BaseModelListener<Company> {
 
 		} catch (Exception e) {
 			LOGGER.error("Failed to initialize company data for WebId: " + company.getWebId(), e);
-			throw new ModelListenerException("Failed to initialize company data", e);
 		}
 	}
 }
