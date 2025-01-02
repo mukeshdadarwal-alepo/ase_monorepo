@@ -3,40 +3,41 @@ package com.alepo.se.crm.subscriber.activity.processor.switchproduct;
 import static com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys.KEY_FAILED_TO_CANCEL_SERVICE;
 import static com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys.KEY_SUCCESS;
 
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.crm.pc.constants.ProductCatalogErrorKeys;
+import com.alepo.se.crm.pc.model.ServiceOptions;
+import com.alepo.se.crm.pc.service.ServiceOptionsLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
+import com.alepo.se.crm.subscriber.activity.processor.utils.ServiceConfigEOPConversionUtil;
+import com.alepo.se.crm.subscriber.activity.service.facade.ServiceFacade;
+import com.alepo.se.crm.subscriber.enums.SwitchProductConfigEOPConstants;
+import com.alepo.se.crm.subscriber.model.ServicesTransactions;
+import com.alepo.se.crm.subscriber.model.Subscriber;
+import com.alepo.se.crm.subscriber.model.SubscriberDetail;
+import com.alepo.se.crm.subscriber.model.SwitchProductConfigEOP;
+import com.alepo.se.crm.subscriber.model.SwitchProductConfigEOPDetails;
+import com.alepo.se.crm.subscriber.pojo.ServiceRequest;
+import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.SwitchProductConfigEOPDetailsLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.SwitchProductConfigEOPLocalServiceUtil;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.Date;
 import java.util.List;
 
 import org.osgi.service.component.annotations.Component;
 
-import com.alepo.se.administrator.custom.exception.AlepoCustomException;
-import com.alepo.se.crm.subscriber.enums.SwitchProductConfigEOPConstants;
-import com.alepo.se.workflow.handler.DelegateContext;
-import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.crm.pc.constants.ProductCatalogErrorKeys;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
-import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
-import com.alepo.se.crm.subscriber.activity.processor.utils.ServiceConfigEOPConversionUtil;
-import com.alepo.se.crm.subscriber.activity.service.facade.ServiceFacade;
-import com.alepo.se.crm.subscriber.pojo.ServiceRequest;
-import com.alepo.se.crm.pc.model.ServiceOptions;
-import com.alepo.se.crm.subscriber.model.ServicesTransactions;
-import com.alepo.se.crm.subscriber.model.Subscriber;
-import com.alepo.se.crm.subscriber.model.SubscriberDetail;
-import com.alepo.se.crm.subscriber.model.SwitchProductConfigEOP;
-import com.alepo.se.crm.subscriber.model.SwitchProductConfigEOPDetails;
-import com.alepo.se.crm.pc.service.ServiceOptionsLocalServiceUtil;
-import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
-import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
-import com.alepo.se.crm.subscriber.service.SwitchProductConfigEOPDetailsLocalServiceUtil;
-import com.alepo.se.crm.subscriber.service.SwitchProductConfigEOPLocalServiceUtil;
-import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
-import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
-import com.liferay.portal.kernel.exception.PortalException;
-import com.liferay.portal.kernel.exception.SystemException;
-import com.liferay.portal.kernel.log.Log;
-import com.liferay.portal.kernel.log.LogFactoryUtil;
-import com.liferay.portal.kernel.util.GetterUtil;
 
 @Component(service = RequestProcessorAbstract.class)
 public class SwitchProductConfigEOPProcessor extends RequestProcessor
@@ -51,6 +52,7 @@ public class SwitchProductConfigEOPProcessor extends RequestProcessor
     private SubscriberDetail subscriberDetail;
     private long eopRequestIndex;
     private long destinationPlanIndex;
+
 
     public SwitchProductConfigEOPProcessor() throws AlepoCustomException
     {
@@ -71,7 +73,8 @@ public class SwitchProductConfigEOPProcessor extends RequestProcessor
         try
         {
             DelegateResponse switchProductConfigEopContext = new SwitchProductEOPFacade().prepareSwitchProductConfigContextForEOP(ctx);
-            if (ProductCatalogErrorKeys.KEY_SERVICE_OPTION_NOT_ASSOCIATED_WITH_PLAN.equalsIgnoreCase(switchProductConfigEopContext.getStatusKey()))
+            if (ProductCatalogErrorKeys.KEY_SERVICE_OPTION_NOT_ASSOCIATED_WITH_PLAN.equalsIgnoreCase(switchProductConfigEopContext.getStatusKey())
+                    || SubscriberActivityErrorKeys.KEY_SERVICE_NOT_ALLOWED_FOR_SWITCH.equalsIgnoreCase(switchProductConfigEopContext.getStatusKey()))
             {
                 return switchProductConfigEopContext;
             }
@@ -103,6 +106,7 @@ public class SwitchProductConfigEOPProcessor extends RequestProcessor
         return response;
     }
 
+
     private boolean isSwitchProductEopAlreadyScheduled(long subscriberIndex)
     {
         try
@@ -119,7 +123,8 @@ public class SwitchProductConfigEOPProcessor extends RequestProcessor
             return false; // Assume not scheduled in case of error
         }
     }
-    
+
+
     private void isSwitchProductEopAlreadyScheduledThenRevoke(long subscriberIndex)
     {
         try
@@ -245,12 +250,11 @@ public class SwitchProductConfigEOPProcessor extends RequestProcessor
                 SwitchProductConfigEOPDetails switchPlanEop = SwitchProductConfigEOPDetailsLocalServiceUtil
                         .createSwitchProductConfigEOPDetails(subscriber, subscriberDetail, serviceOption, serviceRequest.getInputDataParameters());
                 // Process deposit amount
-                String waiverDepositAmount = ServiceFacade.getInstance(ctx.getOperationCode())
-                        .getWaiverDepositAmount(null, serviceRequest, ctx);
+                String waiverDepositAmount = ServiceFacade.getInstance(ctx.getOperationCode()).getWaiverDepositAmount(null, serviceRequest, ctx);
                 String depositObjString = ctx.getStringValue("depositObjectString");
                 long contractIndex = ctx.containsKey("contractIndex") ? GetterUtil.getLong(String.valueOf(ctx.getValue("contractIndex"))) : 0;
                 SwitchProductConfigEOPDetailsLocalServiceUtil.processSwitchProductDepositAmount(switchPlanEop, serviceOption, waiverDepositAmount,
-                        contractIndex,depositObjString);
+                        contractIndex, depositObjString);
                 // Set additional details and persist
                 switchPlanEop.setPlanChangeRequestIndex(eopRequestIndex);
                 switchPlanEop.setCommandState(SwitchProductConfigEOPConstants.CommandType.PURCHASE.getState());
