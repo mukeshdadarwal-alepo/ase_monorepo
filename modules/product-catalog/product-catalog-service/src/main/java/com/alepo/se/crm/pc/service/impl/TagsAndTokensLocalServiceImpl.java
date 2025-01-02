@@ -204,10 +204,6 @@ public class TagsAndTokensLocalServiceImpl extends TagsAndTokensLocalServiceBase
     public boolean isTagAndTokenExists(String entity, long entityIndex, String tagToken)
     {
         TagsAndTokens tagsAndToken = this.tagsAndTokensPersistence.fetchByEntityAndEntityIndexAndTagName(entity, entityIndex, tagToken);
-        if (tagsAndToken != null)
-        {
-            return true;
-        }
-        return false;
+        return tagsAndToken != null;
     }
 }
