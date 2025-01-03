@@ -94,8 +94,8 @@ create table bills (
 	UsagePeriodStartDate DATE null,
 	UsagePeriodEndDate DATE null,
 	SrcAcctIndex INTEGER,
-	descAcctIndex INTEGER,
-	BillingFunctionalCode INTEGER,
+	destAcctIndex INTEGER,
+	billingFunctionCode INTEGER,
 	BillTestTargetIndex INTEGER
 );
 

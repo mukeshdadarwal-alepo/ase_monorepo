@@ -4,7 +4,7 @@ create index IX_F5FFAA5D on CashRegisterAudit (companyId);
 create index IX_F68D82E3 on CashRegisterLedger (companyId);
 
 create index IX_C872CB84 on billingstatistics (companyId);
-create index IX_4A3E150A on billingstatistics (status[$COLUMN_LENGTH:75$]);
+create index IX_3FFD44DE on billingstatistics (status[$COLUMN_LENGTH:75$], companyId);
 
 create index IX_63E161FA on bills (BillIndex, UserIndex, companyId);
 create index IX_B71D51AC on bills (UserIndex, UnpaidAmount, Status, companyId);
