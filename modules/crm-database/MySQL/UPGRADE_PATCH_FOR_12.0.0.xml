@@ -2736,4 +2736,18 @@
     <changeSet author='mukesh.dadarwal' id='23Dec2024_20:20:00_tag'>
         <tagDatabase tag='13.0.0_Multitenant_Changes' />
     </changeSet>
+	
+	<changeSet author="mukesh.dadarwal" id="26Dec2024_20:20:00">
+        <comment>Adding multi-tenant changes</comment>
+        <sqlFile path="multi-tenant-changes.sql" 
+                 encoding="UTF-8"
+                 splitStatements="true"
+                 stripComments="true"
+                 endDelimiter=";"
+                 relativeToChangelogFile="true"/>
+    </changeSet>
+    <changeSet author='mukesh.dadarwal' id='26Dec2024_20:20:00_tag'>
+        <tagDatabase tag='13.0.0_Multitenant_Changes' />
+    </changeSet>
+	
 </databaseChangeLog>
