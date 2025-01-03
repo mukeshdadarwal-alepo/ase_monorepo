@@ -74,6 +74,7 @@ public class CustomerViewAction extends GenericPortlet
     private static final SimpleDateFormat df = new SimpleDateFormat(ConfUtil.get("admin.date.format") + " " + ConfUtil.get("admin.time.format"));
     private static boolean isViewEnabled = GetterUtil
             .getBoolean(ConfUtil.getInstance().getKeyValue("ViewAllSubscriber", "ViewAllSubscriber", "Message.properties"));
+    private static final int PARTNER_TYPE_EXTERNAL = 3;
 
 
     /**
@@ -355,8 +356,7 @@ public class CustomerViewAction extends GenericPortlet
         boolean validFlag = false;
         if (isViewEnabled)
         {
-            validFlag = true;
-            return validFlag;
+            return true;
         }
         HttpServletRequest request = PortalUtil.getHttpServletRequest(renderRequest);
         long affiliateIndex = LiferayExtensionHelper.getLoggedInAffiliateIndex();
@@ -374,7 +374,7 @@ public class CustomerViewAction extends GenericPortlet
         try
         {
             Affiliates affiliates = AffiliatesLocalServiceUtil.getAffiliates(affiliateIndex);
-            if ((isViewEnabled && affiliates != null && affiliates.getPartnerType() != 3))
+            if ((isViewEnabled && affiliates != null && affiliates.getPartnerType() != PARTNER_TYPE_EXTERNAL))
             {
                 validFlag = true;
             }
