@@ -132,13 +132,8 @@
     renderServices.setWindowState(LiferayWindowState.POP_UP);
     Map<String, String> currencyOptionList = ConfUtil.getInstance().getKeyValues("[Supported_Currencies]", "admin.conf");
     DecimalFormat decimalFormat = new DecimalFormat("0.00");
-    String fromChangeProduct = request.getParameter("fromChangeProduct");
-    if(fromChangeProduct == null )
-    {
-        fromChangeProduct = "false";
-    } else {
-        fromChangeProduct = "true";
-    }
+    
+    boolean fromChangeProduct = Boolean.parseBoolean(request.getParameter("fromChangeProduct"));
 
     int showOtherServicesCount=0;
     Map<String, Object> responseMap = new HashMap<String, Object>();
@@ -159,6 +154,10 @@
     context.setValue("product", productName);
     context.setValue("subscriptionType", subscriptionType);
     context.setValue("subscriberId", subscriberId);
+    if(fromChangeProduct)
+    {
+        context.setValue("filterSimTypeServices", "true");
+    }
     if(StringUtils.isNotEmpty(contractIndex))
     {
         context.setValue("contractIndex", contractIndex);
@@ -204,6 +203,11 @@
     packageListURL.setParameter("CMD","channellist");
 
 %>
+
+<style type="text/css">
+	@import "<%=ctxPath%>/css/css_wizard/smart_wizard.css";
+	@import "<%=ctxPath%>/css/css_wizard/wizard_custom.css";
+</style>
 
 <script type="text/javascript">
     function renderURLInv(parameter, serviceOptionIndex, appendCounterId, inventoryTypeIndex)
@@ -386,7 +390,7 @@
 </script>
 <div id="service-renderer" class="portal-add-content alpservicetablewrapper">
     <liferay-ui:panel-container id="panel-manage-container">
-        <% 	if (delegateResponse.getStatusCode() == 0) { %>
+        <% 	if (delegateResponse.getStatusCode() == 0 && rowMap.length > 0) { %>
         <table width='100%' class='taglib-search-iterator'>
             <tr class='header'>
                 <th width="5%"></th>
@@ -435,8 +439,7 @@
                 <td width="15%"></td>
                 <td width="15%" style="text-align: right;"><%=GetterUtil.get(objMap.get("serviceToken"), "") %> </td>
             </tr>
-            <%	boolean bChangeProduct = Boolean.parseBoolean(fromChangeProduct);
-                boolean aServiceOptionIsAlreadySelected = false;
+            <%  boolean aServiceOptionIsAlreadySelected = false;
                 for (int paramIndex = 0; paramIndex < rowMap.length; paramIndex++)
                 {
 
@@ -479,7 +482,7 @@
                         //logger.info("8 (paramIndex==(rowMap.length-1)): "+(paramIndex==(rowMap.length-1)));
                         //logger.info("9 aServiceOptionIsAlreadySelected: "+aServiceOptionIsAlreadySelected);
                         //logger.info("10 ====================================================aServiceOptionIsAlreadySelected: "+aServiceOptionIsAlreadySelected);
-                        if(bChangeProduct && (paramIndex==(rowMap.length-1)) && !aServiceOptionIsAlreadySelected)
+                        if(fromChangeProduct && (paramIndex==(rowMap.length-1)) && !aServiceOptionIsAlreadySelected)
                         {
                             //logger.info("11  making it explicitly selected as service is compulsary and no serviceOption was purchased");
                             check = true;
@@ -491,7 +494,7 @@
                            onclick="javascript:displayTemplate('<%=serviceIndex%>','<%=serviceOptionIndex%>');setService('<%=serviceIndex%>');"
                            value="<%=serviceOptionIndex%>-<%=serviceIndex%>" optionval='<%=serviceName+"-"+paramMap.get("serviceOptionName") %>'/>
                     <%	} else { %>
-                    <input type="radio"  <%=Boolean.parseBoolean(fromChangeProduct)?getSelectedAttribute(check,isServiceOptionAlreadyPurchased):""  %>
+                    <input type="radio"  <%=fromChangeProduct?getSelectedAttribute(check,isServiceOptionAlreadyPurchased):""  %>
                            name="serviceOptionIndex<%=serviceIndex%>"
                            onclick="javascript:displayTemplate('<%=serviceIndex%>','<%=serviceOptionIndex%>');setService('<%=serviceIndex%>');"
                            value="<%=serviceOptionIndex%>-<%=serviceIndex%>" optionval='<%=serviceName+"-"+paramMap.get("serviceOptionName") %>'/>
@@ -573,7 +576,7 @@
                 </td>
             </tr>
             <%	}	%>
-            <tr <%=(Boolean.parseBoolean(fromChangeProduct) && paramMap.containsKey("alreadyPurchasedParameters"))? "style='display:none'" : "" %>>
+            <tr <%=(fromChangeProduct && paramMap.containsKey("alreadyPurchasedParameters"))? "style='display:none'" : "" %>>
                 <td></td>
                 <td>
                     <table width='100%' colspan='3' style="display: none;" class="template<%=serviceIndex%>" id="table<%=serviceOptionIndex%>">
@@ -1097,7 +1100,7 @@
                 %>
                 <tr >
                     <td width="5%">
-                        <input type='radio' name="serviceOptionIndex<%=serviceIndex%>" <%= Boolean.parseBoolean(fromChangeProduct) ? getSelectedAttribute(check,isServiceOptionAlreadyPurchased):"" %>
+                        <input type='radio' name="serviceOptionIndex<%=serviceIndex%>" <%= fromChangeProduct ? getSelectedAttribute(check,isServiceOptionAlreadyPurchased):"" %>
                                value="<%=serviceOptionIndex%>-<%=serviceIndex%>"
                                onclick="javascript:displayTemplate('<%=serviceIndex%>','<%=serviceOptionIndex%>');setService('<%=serviceIndex%>');"
                                class="serviceOptionIndex<%=serviceIndex%>" id="ser" readonly="readonly" optionval='<%=serviceName+"-"+paramMap.get("serviceOptionName") %>'/>
@@ -1182,7 +1185,7 @@
                     </td>
                 </tr>
                 <% 	} %>
-                <tr <%=(Boolean.parseBoolean(fromChangeProduct) && paramMap.containsKey("alreadyPurchasedParameters"))? "style='display:none'" : "" %>>
+                <tr <%=(fromChangeProduct && paramMap.containsKey("alreadyPurchasedParameters"))? "style='display:none'" : "" %>>
                     <td></td>
                     <td>
                         <table width='100%' style="display: none;" colspan='3' class="template<%=serviceIndex%>" id="table<%=serviceOptionIndex%>">
@@ -1617,11 +1620,9 @@
         <% 	}
 	else
             { %>
-        <table width='100%' class='taglib-search-iterator'>
-            <tr>
-                <td>No Services available for this product</td>
-            </tr>
-        </table>
+        <div class="note-message">
+			No Services available for this product
+		</div>
         <% 	} %>
     </liferay-ui:panel-container>
 </div>
@@ -1656,12 +1657,3 @@
         // $(".stepContainer").height($(".stepContainer").find("div:not(:hidden)").height());
     });
 </script>
-
-
-<style>
-    .width110{
-        width: 110px !important;
-    }
-
-</style>
-
