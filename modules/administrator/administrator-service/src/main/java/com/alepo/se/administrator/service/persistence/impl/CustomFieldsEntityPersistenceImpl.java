@@ -645,7 +645,7 @@ public class CustomFieldsEntityPersistenceImpl extends BasePersistenceImpl<Custo
 
     private static final String _FINDER_COLUMN_ENTITYNAME_ENTITYNAME_2 = "customFieldsEntity.id.entityName = ? AND ";
     private static final String _FINDER_COLUMN_ENTITYNAME_ENTITYNAME_3 = "(customFieldsEntity.id.entityName IS NULL OR customFieldsEntity.id.entityName = '') AND ";
-    private static final String _FINDER_COLUMN_ENTITYNAME_COMPANYID_2 = "customFieldsEntity.companyId = ?";
+    private static final String _FINDER_COLUMN_ENTITYNAME_COMPANYID_2 = "customFieldsEntity.id.companyId = ?";
     private FinderPath _finderPathWithPaginationFindByCompanyId;
     private FinderPath _finderPathWithoutPaginationFindByCompanyId;
     private FinderPath _finderPathCountByCompanyId;
@@ -1128,7 +1128,7 @@ public class CustomFieldsEntityPersistenceImpl extends BasePersistenceImpl<Custo
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "customFieldsEntity.companyId = ?";
+    private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "customFieldsEntity.id.companyId = ?";
 
 
     public CustomFieldsEntityPersistenceImpl()
@@ -1748,7 +1748,7 @@ public class CustomFieldsEntityPersistenceImpl extends BasePersistenceImpl<Custo
     private static final String _NO_SUCH_ENTITY_WITH_KEY = "No CustomFieldsEntity exists with the key {";
     private static final Log _log = LogFactoryUtil.getLog(CustomFieldsEntityPersistenceImpl.class);
     private static final Set<String> _badColumnNames = SetUtil.fromArray(new String[]{"orderNumber"});
-    private static final Set<String> _compoundPKColumnNames = SetUtil.fromArray(new String[]{"entityName", "fieldName"});
+    private static final Set<String> _compoundPKColumnNames = SetUtil.fromArray(new String[]{"companyId", "entityName", "fieldName"});
 
 
     @Override

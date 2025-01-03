@@ -6,7 +6,6 @@ import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.administrator.datatable.list.DataTableAjaxProcessor;
 import com.alepo.se.administrator.processor.ajax.GenericAjaxProcessor;
 import com.alepo.se.administrator.processor.list.SQLTableAjaxProcessor;
-import com.alepo.se.administrator.processor.list.WebServiceTableAjaxProcessor;
 import com.alepo.se.administrator.utils.ActionResponseClass;
 import com.alepo.se.administrator.utils.CommonUtils;
 import com.alepo.se.administrator.utils.Status;
@@ -71,7 +70,7 @@ import org.apache.commons.lang.StringUtils;
  * their individual portlet.
  *
  * @AIGeneratedComment.
- * 
+ *
  * @author jitendra.jaware
  */
 public class GenericPortlet extends MVCPortlet
@@ -619,8 +618,11 @@ public class GenericPortlet extends MVCPortlet
                 resourceResponse.setContentType(ContentTypes.APPLICATION_JSON);
                 if ("REMOTE".equalsIgnoreCase(request.getParameter("MODE")))
                 {
-                    WebServiceTableAjaxProcessor processor = WebServiceTableAjaxProcessor.getInstance();
-                    out.print(processor.processRequest(request, request.getParameter("REMOTE_COMMAND")));
+                    // This needs to be removed as this is creating unnecessary dependency
+                    // WebServiceTableAjaxProcessor processor =
+                    // WebServiceTableAjaxProcessor.getInstance();
+                    // out.print(processor.processRequest(request,
+                    // request.getParameter("REMOTE_COMMAND")));
                 }
                 else if (!ParamUtil.getString(resourceRequest, "modelClass", StringPool.BLANK).equals(""))
                 {

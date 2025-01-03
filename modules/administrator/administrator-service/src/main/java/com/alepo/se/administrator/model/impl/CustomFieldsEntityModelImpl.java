@@ -87,10 +87,10 @@ public class CustomFieldsEntityModelImpl extends BaseModelImpl<CustomFieldsEntit
         TABLE_COLUMNS_MAP.put("fieldLength", Types.INTEGER);
         TABLE_COLUMNS_MAP.put("OrderNumber", Types.INTEGER);
     }
-    public static final String TABLE_SQL_CREATE = "create table customFieldsEntity (companyId LONG,entityName VARCHAR(75) not null,fieldName VARCHAR(75) not null,fieldlabel VARCHAR(75) null,fieldvalues VARCHAR(75) null,required BOOLEAN,validation VARCHAR(75) null,expression VARCHAR(75) null,fieldtype VARCHAR(75) null,isnumeric BOOLEAN,enabled BOOLEAN,readonly BOOLEAN,fieldLength INTEGER,OrderNumber INTEGER,primary key (entityName, fieldName))";
+    public static final String TABLE_SQL_CREATE = "create table customFieldsEntity (companyId LONG not null,entityName VARCHAR(75) not null,fieldName VARCHAR(75) not null,fieldlabel VARCHAR(75) null,fieldvalues VARCHAR(75) null,required BOOLEAN,validation VARCHAR(75) null,expression VARCHAR(75) null,fieldtype VARCHAR(75) null,isnumeric BOOLEAN,enabled BOOLEAN,readonly BOOLEAN,fieldLength INTEGER,OrderNumber INTEGER,primary key (companyId, entityName, fieldName))";
     public static final String TABLE_SQL_DROP = "drop table customFieldsEntity";
-    public static final String ORDER_BY_JPQL = " ORDER BY customFieldsEntity.id.entityName ASC, customFieldsEntity.id.fieldName ASC";
-    public static final String ORDER_BY_SQL = " ORDER BY customFieldsEntity.entityName ASC, customFieldsEntity.fieldName ASC";
+    public static final String ORDER_BY_JPQL = " ORDER BY customFieldsEntity.id.companyId ASC, customFieldsEntity.id.entityName ASC, customFieldsEntity.id.fieldName ASC";
+    public static final String ORDER_BY_SQL = " ORDER BY customFieldsEntity.companyId ASC, customFieldsEntity.entityName ASC, customFieldsEntity.fieldName ASC";
     public static final String DATA_SOURCE = "liferayDataSource";
     public static final String SESSION_FACTORY = "liferaySessionFactory";
     public static final String TX_MANAGER = "liferayTransactionManager";
@@ -137,13 +137,14 @@ public class CustomFieldsEntityModelImpl extends BaseModelImpl<CustomFieldsEntit
     @Override
     public CustomFieldsEntityPK getPrimaryKey()
     {
-        return new CustomFieldsEntityPK(_entityName, _fieldName);
+        return new CustomFieldsEntityPK(_companyId, _entityName, _fieldName);
     }
 
 
     @Override
     public void setPrimaryKey(CustomFieldsEntityPK primaryKey)
     {
+        setCompanyId(primaryKey.companyId);
         setEntityName(primaryKey.entityName);
         setFieldName(primaryKey.fieldName);
     }
@@ -152,7 +153,7 @@ public class CustomFieldsEntityModelImpl extends BaseModelImpl<CustomFieldsEntit
     @Override
     public Serializable getPrimaryKeyObj()
     {
-        return new CustomFieldsEntityPK(_entityName, _fieldName);
+        return new CustomFieldsEntityPK(_companyId, _entityName, _fieldName);
     }
 
 

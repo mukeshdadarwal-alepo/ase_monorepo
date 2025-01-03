@@ -11,12 +11,13 @@
  */
 package com.alepo.se.administrator.service;
 
-import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.administrator.model.CustomFieldsEntity;
 import com.alepo.se.administrator.service.persistence.CustomFieldsEntityPK;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
+import com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
+import com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery;
 import com.liferay.portal.kernel.dao.orm.Projection;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
@@ -47,7 +48,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
 public interface CustomFieldsEntityLocalService extends BaseLocalService, PersistedModelLocalService
 {
 
@@ -233,6 +234,10 @@ public interface CustomFieldsEntityLocalService extends BaseLocalService, Persis
     public CustomFieldsEntity fetchCustomFieldsEntity(CustomFieldsEntityPK customFieldsEntityPK);
 
 
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public ActionableDynamicQuery getActionableDynamicQuery();
+
+
     /**
      * Returns a range of all the custom fields entities.
      *
@@ -275,6 +280,10 @@ public interface CustomFieldsEntityLocalService extends BaseLocalService, Persis
      */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public CustomFieldsEntity getCustomFieldsEntity(CustomFieldsEntityPK customFieldsEntityPK) throws PortalException;
+
+
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public IndexableActionableDynamicQuery getIndexableActionableDynamicQuery();
 
 
     /**

@@ -11,7 +11,6 @@
  */
 package com.alepo.se.administrator.service;
 
-import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.administrator.model.LogedInTableauClientIp;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
@@ -46,7 +45,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
 public interface LogedInTableauClientIpLocalService extends BaseLocalService, PersistedModelLocalService
 {
 

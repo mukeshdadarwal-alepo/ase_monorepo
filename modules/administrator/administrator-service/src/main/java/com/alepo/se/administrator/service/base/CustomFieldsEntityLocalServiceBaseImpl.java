@@ -41,8 +41,11 @@ import com.liferay.portal.kernel.dao.db.DB;
 import com.liferay.portal.kernel.dao.db.DBManagerUtil;
 import com.liferay.portal.kernel.dao.jdbc.SqlUpdate;
 import com.liferay.portal.kernel.dao.jdbc.SqlUpdateFactoryUtil;
+import com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery;
+import com.liferay.portal.kernel.dao.orm.DefaultActionableDynamicQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
+import com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery;
 import com.liferay.portal.kernel.dao.orm.Projection;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
@@ -309,6 +312,39 @@ public abstract class CustomFieldsEntityLocalServiceBaseImpl extends BaseLocalSe
     public CustomFieldsEntity getCustomFieldsEntity(CustomFieldsEntityPK customFieldsEntityPK) throws PortalException
     {
         return customFieldsEntityPersistence.findByPrimaryKey(customFieldsEntityPK);
+    }
+
+
+    @Override
+    public ActionableDynamicQuery getActionableDynamicQuery()
+    {
+        ActionableDynamicQuery actionableDynamicQuery = new DefaultActionableDynamicQuery();
+        actionableDynamicQuery.setBaseLocalService(customFieldsEntityLocalService);
+        actionableDynamicQuery.setClassLoader(getClassLoader());
+        actionableDynamicQuery.setModelClass(CustomFieldsEntity.class);
+        actionableDynamicQuery.setPrimaryKeyPropertyName("primaryKey.companyId");
+        return actionableDynamicQuery;
+    }
+
+
+    @Override
+    public IndexableActionableDynamicQuery getIndexableActionableDynamicQuery()
+    {
+        IndexableActionableDynamicQuery indexableActionableDynamicQuery = new IndexableActionableDynamicQuery();
+        indexableActionableDynamicQuery.setBaseLocalService(customFieldsEntityLocalService);
+        indexableActionableDynamicQuery.setClassLoader(getClassLoader());
+        indexableActionableDynamicQuery.setModelClass(CustomFieldsEntity.class);
+        indexableActionableDynamicQuery.setPrimaryKeyPropertyName("primaryKey.companyId");
+        return indexableActionableDynamicQuery;
+    }
+
+
+    protected void initActionableDynamicQuery(ActionableDynamicQuery actionableDynamicQuery)
+    {
+        actionableDynamicQuery.setBaseLocalService(customFieldsEntityLocalService);
+        actionableDynamicQuery.setClassLoader(getClassLoader());
+        actionableDynamicQuery.setModelClass(CustomFieldsEntity.class);
+        actionableDynamicQuery.setPrimaryKeyPropertyName("primaryKey.companyId");
     }
 
 
