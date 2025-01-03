@@ -48,6 +48,8 @@ public class TemplateContentGenerator
     private static final String END_IP = "EndIp";
     private static final String IP = "Ip";
     private static final String DEFAULT_GATEWAY = "DefaultGateway";
+    public static final String ALEPO_MODEL_PATTERN = "com.alepo.se.%.model.%";
+    public static final String AAA_MODEL_PATTERN = "%aaa.ems.server.model%";
 
 
     /**
@@ -104,8 +106,8 @@ public class TemplateContentGenerator
         try
         {
             DynamicQuery dynamicQuery = ClassNameLocalServiceUtil.dynamicQuery()
-                    .add(RestrictionsFactoryUtil.or(RestrictionsFactoryUtil.ilike("value", "%aaa.ems.server.model%"),
-                            RestrictionsFactoryUtil.ilike("value", "com.alepo.se.%.model.%")))
+                    .add(RestrictionsFactoryUtil.or(RestrictionsFactoryUtil.ilike("value", AAA_MODEL_PATTERN),
+                            RestrictionsFactoryUtil.ilike("value", ALEPO_MODEL_PATTERN)))
                     .setProjection(ProjectionFactoryUtil.property("value"));
             List<Object> entityList = (List) ClassNameLocalServiceUtil.dynamicQuery(dynamicQuery);
             for (Object entity : entityList)
