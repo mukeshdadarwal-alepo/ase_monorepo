@@ -1,0 +1,151 @@
+package com.alepo.se.extension.util;
+
+import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
+import com.liferay.petra.string.StringPool;
+import com.liferay.portal.kernel.dao.jdbc.DataAccess;
+import com.liferay.portal.kernel.dao.orm.ORMException;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.model.Company;
+import com.liferay.portal.kernel.util.PropsUtil;
+import com.liferay.portal.kernel.util.StringUtil;
+
+import java.sql.Connection;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
+
+
+public class CompanyDataInitializerUtil
+{
+
+    private static final Log LOGGER = LogFactoryUtil.getLog(CompanyDataInitializerUtil.class);
+    private static final String DB_NAME = getDatabaseName();
+    private static final long DEFAULT_COMPANY_ID = 0;
+
+
+    private static List<String> getSeedTables()
+    {
+        String tablesProperty = PropsUtil.get("company.seed.tables");
+        if (tablesProperty != null && !tablesProperty.isEmpty())
+        {
+            return Arrays.asList(StringUtil.split(tablesProperty.trim(), StringPool.COMMA));
+        }
+        return Arrays.asList("event", "eventtype");
+    }
+
+
+    public static void initializeCompanyData(Company company) throws Exception
+    {
+        List<String> seedTables = getSeedTables();
+        LOGGER.info("seed tables : " + seedTables);
+        for (String tableName : seedTables)
+        {
+            copySeedDataForTable(tableName, company.getCompanyId());
+        }
+    }
+
+
+    private static String getDatabaseName()
+    {
+        String dbName = null;
+        Connection connection = null;
+        try
+        {
+            dbName = PropsUtil.get("jdbc.default.databaseName");
+            if (dbName == null || dbName.isEmpty())
+            {
+                connection = DataAccess.getConnection();
+                dbName = connection.getCatalog();
+            }
+            return dbName;
+        }
+        catch (Exception e)
+        {
+            LOGGER.error("Error getting database name", e);
+            return "crm_db";
+        }
+        finally
+        {
+            DataAccess.cleanUp(connection);
+        }
+    }
+
+
+    private static Set<String> getAutoIncrementColumns(String tableName) throws Exception
+    {
+        Set<String> autoIncrementColumns = new HashSet<>();
+        String autoIncrementQuery = "SELECT COLUMN_NAME FROM information_schema.columns " + "WHERE table_name = '" + tableName + "' "
+                + "AND table_schema = " + StringPool.APOSTROPHE + DB_NAME + StringPool.APOSTROPHE + " " + "AND EXTRA like '%auto_increment%'";
+        List<Object> columns = CustomQueryLocalServiceUtil.queryResultSet(autoIncrementQuery, 200);
+        for (Object column : columns)
+        {
+            autoIncrementColumns.add(column.toString().toLowerCase());
+        }
+        return autoIncrementColumns;
+    }
+
+
+    private static void copySeedDataForTable(String tableName, long newCompanyId) throws Exception
+    {
+        LOGGER.info("Starting data initialization for table: " + tableName);
+        try
+        {
+            String checkColumnQuery = "SELECT COUNT(*) FROM information_schema.columns " + "WHERE table_name = '" + tableName + "' "
+                    + "AND column_name = 'companyId' " + "AND table_schema = " + StringPool.APOSTROPHE + DB_NAME + StringPool.APOSTROPHE;
+            List<Object> columnCheck = CustomQueryLocalServiceUtil.queryResultSet(checkColumnQuery, 1);
+            if (columnCheck.isEmpty())
+            {
+                LOGGER.warn("Table " + tableName + " does not have companyId column. Skipping.");
+                return;
+            }
+            // Get auto-increment columns
+            Set<String> autoIncrementColumns = getAutoIncrementColumns(tableName);
+            LOGGER.info("Auto-increment columns for table " + tableName + ": " + autoIncrementColumns);
+            StringBuilder insertQuery = new StringBuilder();
+            insertQuery.append("INSERT INTO ").append(tableName).append(" (");
+            String columnQuery = "SELECT COLUMN_NAME FROM information_schema.columns " + "WHERE table_name = '" + tableName + "' "
+                    + "AND table_schema = " + StringPool.APOSTROPHE + DB_NAME + StringPool.APOSTROPHE + " " + "ORDER BY ORDINAL_POSITION";
+            List<Object> columns = CustomQueryLocalServiceUtil.queryResultSet(columnQuery, 200);
+            List<String> insertColumns = new ArrayList<>();
+            List<String> selectColumns = new ArrayList<>();
+            for (Object column : columns)
+            {
+                String columnName = column.toString();
+                String columnNameLower = columnName.toLowerCase();
+                insertColumns.add(columnName);
+                if (autoIncrementColumns.contains(columnNameLower))
+                {
+                    selectColumns.add("NULL");
+                }
+                else if (columnName.equalsIgnoreCase("companyid"))
+                {
+                    selectColumns.add(String.valueOf(newCompanyId));
+                }
+                else
+                {
+                    selectColumns.add(columnName);
+                }
+            }
+            insertQuery.append(String.join(", ", insertColumns)).append(") SELECT ").append(String.join(", ", selectColumns)).append(" FROM ")
+                    .append(tableName).append(" WHERE companyId = " + DEFAULT_COMPANY_ID);
+            LOGGER.info("Seed data creating Query : " + insertQuery.toString());
+            CustomQueryLocalServiceUtil.queryExecute(insertQuery.toString(), null);
+            LOGGER.info("Completed data initialization for table: " + tableName);
+        }
+        catch (Exception e)
+        {
+            if (e instanceof ORMException)
+            {
+                LOGGER.error("Could not create the seed data for table:" + tableName);
+            }
+            else
+            {
+                LOGGER.error("Error initializing data for table " + tableName, e);
+                throw e;
+            }
+        }
+    }
+}
