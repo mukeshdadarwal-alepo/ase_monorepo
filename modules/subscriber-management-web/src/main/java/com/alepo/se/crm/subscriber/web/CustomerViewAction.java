@@ -70,7 +70,6 @@ public class CustomerViewAction extends GenericPortlet
      *
      * @AIGeneratedComment.
      */
-    private static final SimpleDateFormat df = new SimpleDateFormat(ConfUtil.get("admin.date.format") + " " + ConfUtil.get("admin.time.format"));
     private static boolean isViewEnabled = GetterUtil
             .getBoolean(ConfUtil.getInstance().getKeyValue("ViewAllSubscriber", "ViewAllSubscriber", "Message.properties"));
 
@@ -239,6 +238,7 @@ public class CustomerViewAction extends GenericPortlet
      */
     public void renderSpecific(RenderRequest renderRequest, RenderResponse renderResponse) throws IOException, PortletException
     {
+        SimpleDateFormat df = new SimpleDateFormat(ConfUtil.get("admin.date.format") + " " + ConfUtil.get("admin.time.format"));
         String cmd = renderRequest.getParameter("CMD");
         if (cmd == null)
         {
