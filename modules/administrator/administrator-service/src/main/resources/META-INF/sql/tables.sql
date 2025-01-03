@@ -35,7 +35,7 @@ create table actionlog (
 );
 
 create table customFieldsEntity (
-	companyId LONG,
+	companyId LONG not null,
 	entityName VARCHAR(75) not null,
 	fieldName VARCHAR(75) not null,
 	fieldlabel VARCHAR(75) null,
@@ -49,7 +49,7 @@ create table customFieldsEntity (
 	readonly BOOLEAN,
 	fieldLength INTEGER,
 	OrderNumber INTEGER,
-	primary key (entityName, fieldName)
+	primary key (companyId, entityName, fieldName)
 );
 
 create table languageresources (

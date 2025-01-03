@@ -2,13 +2,13 @@ create index IX_35F628B3 on DataTableViewPreferences (companyId);
 
 create index IX_F2012614 on actionlog (companyId);
 
-create index IX_8DFA27B5 on customFieldsEntity (companyId);
 create index IX_562FB6F3 on customFieldsEntity (entityName[$COLUMN_LENGTH:75$], companyId);
 
 create index IX_DA777D90 on logedInTableauClientIp (ClientIp[$COLUMN_LENGTH:75$], companyId);
 create index IX_BA3163B6 on logedInTableauClientIp (companyId);
 
 create index IX_66A79F0B on operationlimits (OperationsEventIndex, companyId);
+create index IX_B0DC8EC3 on operationlimits (companyId);
 
 create index IX_4A69BC0A on operationsErrorhistory (companyId);
 

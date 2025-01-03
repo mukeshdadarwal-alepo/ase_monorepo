@@ -186,7 +186,7 @@ public class CustomFieldsEntityCacheModel implements CacheModel<CustomFieldsEnti
         readonly = objectInput.readBoolean();
         fieldLength = objectInput.readInt();
         orderNumber = objectInput.readInt();
-        customFieldsEntityPK = new CustomFieldsEntityPK(entityName, fieldName);
+        customFieldsEntityPK = new CustomFieldsEntityPK(companyId, entityName, fieldName);
     }
 
 

@@ -618,9 +618,11 @@ public class GenericPortlet extends MVCPortlet
                 resourceResponse.setContentType(ContentTypes.APPLICATION_JSON);
                 if ("REMOTE".equalsIgnoreCase(request.getParameter("MODE")))
                 {
-                    //This needs to be removed as this is creating unnecessary dependency
-                    //WebServiceTableAjaxProcessor processor = WebServiceTableAjaxProcessor.getInstance();
-                    //out.print(processor.processRequest(request, request.getParameter("REMOTE_COMMAND")));
+                    // This needs to be removed as this is creating unnecessary dependency
+                    // WebServiceTableAjaxProcessor processor =
+                    // WebServiceTableAjaxProcessor.getInstance();
+                    // out.print(processor.processRequest(request,
+                    // request.getParameter("REMOTE_COMMAND")));
                 }
                 else if (!ParamUtil.getString(resourceRequest, "modelClass", StringPool.BLANK).equals(""))
                 {

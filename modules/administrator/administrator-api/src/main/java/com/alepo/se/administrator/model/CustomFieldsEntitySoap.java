@@ -99,12 +99,13 @@ public class CustomFieldsEntitySoap implements Serializable
 
     public CustomFieldsEntityPK getPrimaryKey()
     {
-        return new CustomFieldsEntityPK(_entityName, _fieldName);
+        return new CustomFieldsEntityPK(_companyId, _entityName, _fieldName);
     }
 
 
     public void setPrimaryKey(CustomFieldsEntityPK pk)
     {
+        setCompanyId(pk.companyId);
         setEntityName(pk.entityName);
         setFieldName(pk.fieldName);
     }

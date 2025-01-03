@@ -262,7 +262,7 @@
 	<!-- CustomFieldsEntity -->
 	<entity name="CustomFieldsEntity" table="customFieldsEntity"
 		local-service="true" cache-enabled="true" remote-service="false">
-		<column name="companyId" type="long"/>
+		<column name="companyId" type="long" primary="true"/>
 		<column name="entityName" type="String" primary="true"
 			db-name="entityName" />
 		<column name="fieldName" type="String" primary="true"

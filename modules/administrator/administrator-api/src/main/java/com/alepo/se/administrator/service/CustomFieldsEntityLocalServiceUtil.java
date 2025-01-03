@@ -248,6 +248,12 @@ public class CustomFieldsEntityLocalServiceUtil
     }
 
 
+    public static com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery getActionableDynamicQuery()
+    {
+        return getService().getActionableDynamicQuery();
+    }
+
+
     /**
      * Returns a range of all the custom fields entities.
      *
@@ -296,6 +302,12 @@ public class CustomFieldsEntityLocalServiceUtil
             throws PortalException
     {
         return getService().getCustomFieldsEntity(customFieldsEntityPK);
+    }
+
+
+    public static com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery getIndexableActionableDynamicQuery()
+    {
+        return getService().getIndexableActionableDynamicQuery();
     }
 
 
