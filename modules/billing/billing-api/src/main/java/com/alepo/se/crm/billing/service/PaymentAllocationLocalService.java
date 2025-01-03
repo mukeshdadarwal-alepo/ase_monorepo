@@ -11,7 +11,6 @@
  */
 package com.alepo.se.crm.billing.service;
 
-import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.billing.model.Bills;
 import com.alepo.se.crm.billing.model.PaymentAllocation;
 import com.alepo.se.crm.billing.model.Payments;
@@ -51,7 +50,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
 public interface PaymentAllocationLocalService extends BaseLocalService, PersistedModelLocalService
 {
 

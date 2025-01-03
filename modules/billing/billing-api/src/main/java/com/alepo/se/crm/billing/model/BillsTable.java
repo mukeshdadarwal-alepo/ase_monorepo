@@ -77,8 +77,8 @@ public class BillsTable extends BaseTable<BillsTable>
             Column.FLAG_DEFAULT);
     public final Column<BillsTable, Date> usagePeriodEndDate = createColumn("UsagePeriodEndDate", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);
     public final Column<BillsTable, Integer> srcAcctIndex = createColumn("SrcAcctIndex", Integer.class, Types.INTEGER, Column.FLAG_DEFAULT);
-    public final Column<BillsTable, Integer> descAcctIndex = createColumn("descAcctIndex", Integer.class, Types.INTEGER, Column.FLAG_DEFAULT);
-    public final Column<BillsTable, Integer> billingFunctionalCode = createColumn("BillingFunctionalCode", Integer.class, Types.INTEGER,
+    public final Column<BillsTable, Integer> descAcctIndex = createColumn("destAcctIndex", Integer.class, Types.INTEGER, Column.FLAG_DEFAULT);
+    public final Column<BillsTable, Integer> billingFunctionalCode = createColumn("billingFunctionCode", Integer.class, Types.INTEGER,
             Column.FLAG_DEFAULT);
     public final Column<BillsTable, Integer> billTestTargetIndex = createColumn("BillTestTargetIndex", Integer.class, Types.INTEGER,
             Column.FLAG_DEFAULT);

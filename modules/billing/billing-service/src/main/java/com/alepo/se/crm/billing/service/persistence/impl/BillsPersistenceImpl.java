@@ -1888,7 +1888,8 @@ public class BillsPersistenceImpl extends BasePersistenceImpl<Bills> implements 
         dbColumnNames.put("usagePeriodStartDate", "UsagePeriodStartDate");
         dbColumnNames.put("usagePeriodEndDate", "UsagePeriodEndDate");
         dbColumnNames.put("srcAcctIndex", "SrcAcctIndex");
-        dbColumnNames.put("billingFunctionalCode", "BillingFunctionalCode");
+        dbColumnNames.put("descAcctIndex", "destAcctIndex");
+        dbColumnNames.put("billingFunctionalCode", "billingFunctionCode");
         dbColumnNames.put("billTestTargetIndex", "BillTestTargetIndex");
         setDBColumnNames(dbColumnNames);
         setModelClass(Bills.class);
@@ -2510,13 +2511,13 @@ public class BillsPersistenceImpl extends BasePersistenceImpl<Bills> implements 
     private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY = "No Bills exists with the primary key ";
     private static final String _NO_SUCH_ENTITY_WITH_KEY = "No Bills exists with the key {";
     private static final Log _log = LogFactoryUtil.getLog(BillsPersistenceImpl.class);
-    private static final Set<String> _badColumnNames = SetUtil
-            .fromArray(new String[]{"billIndex", "billType", "userIndex", "paymentNumber", "billStartDate", "billEndDate", "createDate", "emailed",
-                    "charged", "emailedSessions", "exported1", "exported2", "paymentBalance", "total", "subTotal", "exported3", "dueDate",
-                    "invoicePath", "preferredCurrency", "totalForeignCurrencyCharge", "toForeignCurrencyExchRate", "fromForeignCurrencyExchRate",
-                    "foreignCurrencyTotal", "foreignCurrencySubTotal", "unpaidAmount", "payBydate", "sendForAllocation", "status",
-                    "referenceBillIndex", "customField1", "customField2", "customField3", "customField4", "customField5", "lastUpdateDate",
-                    "externalRefNo", "usagePeriodStartDate", "usagePeriodEndDate", "srcAcctIndex", "billingFunctionalCode", "billTestTargetIndex"});
+    private static final Set<String> _badColumnNames = SetUtil.fromArray(new String[]{"billIndex", "billType", "userIndex", "paymentNumber",
+            "billStartDate", "billEndDate", "createDate", "emailed", "charged", "emailedSessions", "exported1", "exported2", "paymentBalance",
+            "total", "subTotal", "exported3", "dueDate", "invoicePath", "preferredCurrency", "totalForeignCurrencyCharge",
+            "toForeignCurrencyExchRate", "fromForeignCurrencyExchRate", "foreignCurrencyTotal", "foreignCurrencySubTotal", "unpaidAmount",
+            "payBydate", "sendForAllocation", "status", "referenceBillIndex", "customField1", "customField2", "customField3", "customField4",
+            "customField5", "lastUpdateDate", "externalRefNo", "usagePeriodStartDate", "usagePeriodEndDate", "srcAcctIndex", "descAcctIndex",
+            "billingFunctionalCode", "billTestTargetIndex"});
 
 
     @Override

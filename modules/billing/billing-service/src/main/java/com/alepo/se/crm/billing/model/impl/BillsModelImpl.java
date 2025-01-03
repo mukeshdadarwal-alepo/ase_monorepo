@@ -82,7 +82,7 @@ public class BillsModelImpl extends BaseModelImpl<Bills> implements BillsModel
             {"ReferenceBillIndex", Types.INTEGER}, {"CustomField1", Types.VARCHAR}, {"CustomField2", Types.VARCHAR}, {"CustomField3", Types.VARCHAR},
             {"CustomField4", Types.VARCHAR}, {"CustomField5", Types.VARCHAR}, {"LastUpdateDate", Types.TIMESTAMP}, {"ExternalRefNo", Types.VARCHAR},
             {"UsagePeriodStartDate", Types.TIMESTAMP}, {"UsagePeriodEndDate", Types.TIMESTAMP}, {"SrcAcctIndex", Types.INTEGER},
-            {"descAcctIndex", Types.INTEGER}, {"BillingFunctionalCode", Types.INTEGER}, {"BillTestTargetIndex", Types.INTEGER}};
+            {"destAcctIndex", Types.INTEGER}, {"billingFunctionCode", Types.INTEGER}, {"BillTestTargetIndex", Types.INTEGER}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
@@ -126,11 +126,11 @@ public class BillsModelImpl extends BaseModelImpl<Bills> implements BillsModel
         TABLE_COLUMNS_MAP.put("UsagePeriodStartDate", Types.TIMESTAMP);
         TABLE_COLUMNS_MAP.put("UsagePeriodEndDate", Types.TIMESTAMP);
         TABLE_COLUMNS_MAP.put("SrcAcctIndex", Types.INTEGER);
-        TABLE_COLUMNS_MAP.put("descAcctIndex", Types.INTEGER);
-        TABLE_COLUMNS_MAP.put("BillingFunctionalCode", Types.INTEGER);
+        TABLE_COLUMNS_MAP.put("destAcctIndex", Types.INTEGER);
+        TABLE_COLUMNS_MAP.put("billingFunctionCode", Types.INTEGER);
         TABLE_COLUMNS_MAP.put("BillTestTargetIndex", Types.INTEGER);
     }
-    public static final String TABLE_SQL_CREATE = "create table bills (companyId LONG,BillIndex LONG not null primary key,BillType INTEGER,UserIndex LONG,PaymentNumber INTEGER,BillStartDate DATE null,BillEndDate DATE null,CreateDate DATE null,Emailed BOOLEAN,Charged BOOLEAN,EmailedSessions BOOLEAN,Exported1 BOOLEAN,Exported2 BOOLEAN,PaymentBalance DOUBLE,Total DOUBLE,SubTotal DOUBLE,Exported3 INTEGER,DueDate DATE null,InvoicePath VARCHAR(75) null,PreferredCurrency VARCHAR(75) null,TotalForeignCurrencyCharge DOUBLE,ToForeignCurrencyExchRate DOUBLE,FromForeignCurrencyExchRate DOUBLE,ForeignCurrencyTotal DOUBLE,ForeignCurrencySubTotal DOUBLE,UnpaidAmount DOUBLE,PayBydate DATE null,SendForAllocation BOOLEAN,Status INTEGER,ReferenceBillIndex INTEGER,CustomField1 VARCHAR(75) null,CustomField2 VARCHAR(75) null,CustomField3 VARCHAR(75) null,CustomField4 VARCHAR(75) null,CustomField5 VARCHAR(75) null,LastUpdateDate DATE null,ExternalRefNo VARCHAR(75) null,UsagePeriodStartDate DATE null,UsagePeriodEndDate DATE null,SrcAcctIndex INTEGER,descAcctIndex INTEGER,BillingFunctionalCode INTEGER,BillTestTargetIndex INTEGER)";
+    public static final String TABLE_SQL_CREATE = "create table bills (companyId LONG,BillIndex LONG not null primary key,BillType INTEGER,UserIndex LONG,PaymentNumber INTEGER,BillStartDate DATE null,BillEndDate DATE null,CreateDate DATE null,Emailed BOOLEAN,Charged BOOLEAN,EmailedSessions BOOLEAN,Exported1 BOOLEAN,Exported2 BOOLEAN,PaymentBalance DOUBLE,Total DOUBLE,SubTotal DOUBLE,Exported3 INTEGER,DueDate DATE null,InvoicePath VARCHAR(75) null,PreferredCurrency VARCHAR(75) null,TotalForeignCurrencyCharge DOUBLE,ToForeignCurrencyExchRate DOUBLE,FromForeignCurrencyExchRate DOUBLE,ForeignCurrencyTotal DOUBLE,ForeignCurrencySubTotal DOUBLE,UnpaidAmount DOUBLE,PayBydate DATE null,SendForAllocation BOOLEAN,Status INTEGER,ReferenceBillIndex INTEGER,CustomField1 VARCHAR(75) null,CustomField2 VARCHAR(75) null,CustomField3 VARCHAR(75) null,CustomField4 VARCHAR(75) null,CustomField5 VARCHAR(75) null,LastUpdateDate DATE null,ExternalRefNo VARCHAR(75) null,UsagePeriodStartDate DATE null,UsagePeriodEndDate DATE null,SrcAcctIndex INTEGER,destAcctIndex INTEGER,billingFunctionCode INTEGER,BillTestTargetIndex INTEGER)";
     public static final String TABLE_SQL_DROP = "drop table bills";
     public static final String ORDER_BY_JPQL = " ORDER BY bills.createDate ASC";
     public static final String ORDER_BY_SQL = " ORDER BY bills.CreateDate ASC";
@@ -1953,8 +1953,8 @@ public class BillsModelImpl extends BaseModelImpl<Bills> implements BillsModel
         _columnOriginalValues.put("UsagePeriodStartDate", _usagePeriodStartDate);
         _columnOriginalValues.put("UsagePeriodEndDate", _usagePeriodEndDate);
         _columnOriginalValues.put("SrcAcctIndex", _srcAcctIndex);
-        _columnOriginalValues.put("descAcctIndex", _descAcctIndex);
-        _columnOriginalValues.put("BillingFunctionalCode", _billingFunctionalCode);
+        _columnOriginalValues.put("destAcctIndex", _descAcctIndex);
+        _columnOriginalValues.put("billingFunctionCode", _billingFunctionalCode);
         _columnOriginalValues.put("BillTestTargetIndex", _billTestTargetIndex);
     }
 
@@ -2001,7 +2001,8 @@ public class BillsModelImpl extends BaseModelImpl<Bills> implements BillsModel
         attributeNames.put("UsagePeriodStartDate", "usagePeriodStartDate");
         attributeNames.put("UsagePeriodEndDate", "usagePeriodEndDate");
         attributeNames.put("SrcAcctIndex", "srcAcctIndex");
-        attributeNames.put("BillingFunctionalCode", "billingFunctionalCode");
+        attributeNames.put("destAcctIndex", "descAcctIndex");
+        attributeNames.put("billingFunctionCode", "billingFunctionalCode");
         attributeNames.put("BillTestTargetIndex", "billTestTargetIndex");
         _attributeNames = Collections.unmodifiableMap(attributeNames);
     }
@@ -2057,8 +2058,8 @@ public class BillsModelImpl extends BaseModelImpl<Bills> implements BillsModel
         columnBitmasks.put("UsagePeriodStartDate", 137438953472L);
         columnBitmasks.put("UsagePeriodEndDate", 274877906944L);
         columnBitmasks.put("SrcAcctIndex", 549755813888L);
-        columnBitmasks.put("descAcctIndex", 1099511627776L);
-        columnBitmasks.put("BillingFunctionalCode", 2199023255552L);
+        columnBitmasks.put("destAcctIndex", 1099511627776L);
+        columnBitmasks.put("billingFunctionCode", 2199023255552L);
         columnBitmasks.put("BillTestTargetIndex", 4398046511104L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
