@@ -2969,4 +2969,22 @@
    <changeSet author='ruhi.sharma' id='31December2024_15:45:00_tag'>
        <tagDatabase tag='12.3.3_31December2024_15:45:00' />
    </changeSet>
+   <changeSet author='ruhi.sharma' id='03January2025_10:45:30'>
+        <comment>SER-12459: As an operator I want CRM to expose an API that will give the inventory and Inventory parameter mapping so that it is easier for the external system like selfcare to identify the inventory parameters associated with the inventory</comment>
+        <sql>
+            <![CDATA[
+                INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION) VALUES ('InventoryTypeParameter', 'SELECT [SELECT_CLAUSE] FROM inventorytype where 1=1 [WHERE_CLAUSE]', 'ALL', 'List all parameters with inventory type');
+            ]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                    DELETE FROM sqlquery WHERE QUERYID = 'InventoryTypeParameter';
+                ]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='ruhi.sharma' id='03January2025_10:45:30_tag'>
+        <tagDatabase tag='12.3.3_03January2025_10:45:30' />
+    </changeSet>
 </databaseChangeLog>
