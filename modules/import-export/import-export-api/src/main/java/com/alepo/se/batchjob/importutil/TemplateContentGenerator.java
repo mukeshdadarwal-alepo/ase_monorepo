@@ -103,7 +103,9 @@ public class TemplateContentGenerator
         List<String> tablesList = new ArrayList<String>();
         try
         {
-            DynamicQuery dynamicQuery = ClassNameLocalServiceUtil.dynamicQuery().add(RestrictionsFactoryUtil.ilike("value", "com.alepo.se.%.model.%"))
+            DynamicQuery dynamicQuery = ClassNameLocalServiceUtil.dynamicQuery()
+                    .add(RestrictionsFactoryUtil.or(RestrictionsFactoryUtil.ilike("value", "%aaa.ems.server.model%"),
+                            RestrictionsFactoryUtil.ilike("value", "com.alepo.se.%.model.%")))
                     .setProjection(ProjectionFactoryUtil.property("value"));
             List<Object> entityList = (List) ClassNameLocalServiceUtil.dynamicQuery(dynamicQuery);
             for (Object entity : entityList)
