@@ -11,7 +11,7 @@
 	String []recVal = StringUtils.split(ParamUtil.getString(request,"recId",StringPool.BLANK),StringPool.COMMA);
 	String entityName = recVal[0];
 	String fieldName = recVal[1];
-	CustomFieldsEntity record = CustomFieldsEntityLocalServiceUtil.getCustomFieldsEntity(new CustomFieldsEntityPK(entityName,fieldName));
+	CustomFieldsEntity record = CustomFieldsEntityLocalServiceUtil.getCustomFieldsEntity(new CustomFieldsEntityPK(CompanyThreadLocal.getCompanyId(),entityName,fieldName));
 	request.setAttribute("record",record);
 %>
 <script>
