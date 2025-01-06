@@ -108,10 +108,6 @@ public class RolloverPolicyUtility
     public double calculateRolloverBalance(RolloverPolicies policy, double oldBalance)
     {
         double rolloverBalance = 0d;
-        logger.info("Is carry forward across cycle: "+policy.isCarryForwardAcrossCycles());
-        if (!policy.isCarryForwardAcrossCycles()) {
-            return rolloverBalance;
-        }
         if (policy.getRolloverAmountType() == customRolloverAmount)
         {
             if (policy.getRolloverAmount() > oldBalance)
@@ -174,7 +170,12 @@ public class RolloverPolicyUtility
             DelegateHandlerThreadLocal.getThreadObect().setContext(ctx);
         }
         ctx.setValue("transferRolloverBank", String.valueOf(policy.getRolloverBank()));
-        BankInstancesLocalServiceUtil.allocateSubscriberBank(allowance, serviceTransactionIndex, subscriberIndex, getDate(policy.getValidFor()));
+        ctx.setValue("rolloverPolicyIndex",String.valueOf(policy.getRolloverPolicyIndex()));
+        long bankInstanceIndex = BankInstancesLocalServiceUtil.allocateSubscriberBank(allowance, serviceTransactionIndex, subscriberIndex, getDate(policy.getValidFor()));
+        if (!policy.isCarryForwardAcrossCycles())
+        {
+
+        }
         allowance.setCreditLimit(policy.getMaxBankLimit());
     }
 

@@ -204,10 +204,6 @@ public class RenewSubscriberExecutor implements Callable<List<String>>
                         serviceOptionsList.add(Long.parseLong(String.valueOf(transaction[1])));
                     }
                 }
-                RolloverPolicies policy = RolloverPolicyUtility.getInstance().fetchRolloverPolicy(Long.parseLong(String.valueOf(transaction[1])),Long.parseLong(String.valueOf(transaction[12])));
-                if (policy!=null  && !policy.isCarryForwardAcrossCycles()) {
-                    rollOveredBalance=0d;
-                }
                 double balance = Double.valueOf(String.valueOf(transaction[11]));
                 String bankStatement = "UPDATE BANKINSTANCES SET VALIDITYDATE='" + dateFormat.format(endDate) + "',PREVIOUSBALANCE="
                         + String.valueOf(transaction[10]) + ",BALANCE=" + (balance + rollOveredBalance)
