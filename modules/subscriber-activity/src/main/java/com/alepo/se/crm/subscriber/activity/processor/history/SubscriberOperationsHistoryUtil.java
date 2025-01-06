@@ -81,6 +81,7 @@ public class SubscriberOperationsHistoryUtil implements Runnable
     private static final String defaultIp = "0.0.0.0";
     private static final String localIP = "127.0.0.1";
 
+
     /**
      * Default constructor for SubscriberOperationsHistoryUtil. Initializes a new instance
      * of the utility class without any predefined context or response. This is typically
@@ -661,6 +662,14 @@ public class SubscriberOperationsHistoryUtil implements Runnable
         {
             logger_.info("operationCommand : " + operationsEvent.getCommandName());
             operationsHistory.setOperatorID(ctx.getStringValue("Actor"));
+            if (ctx.containsKey("remoteIp") && StringUtils.isNotBlank(ctx.getStringValue("remoteIp")))
+            {
+                operationsHistory.setSourceIp(CommonUtils.getInstance().convertStringIntoInt(ctx.getStringValue("remoteIp")));
+            }
+            if (ctx.containsKey("source") && StringUtils.isNotBlank(ctx.getStringValue("source")))
+            {
+                operationsHistory.setSource(ctx.getStringValue("source"));
+            }
         }
         else if (ctx.getUser().getScreenName().equalsIgnoreCase(DelegateContext.WSRC_SUBSYSTEM))
         {
