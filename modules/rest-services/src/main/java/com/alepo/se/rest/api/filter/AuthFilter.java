@@ -62,11 +62,11 @@ public interface AuthFilter
 
     static Response getAuthError(String errorKey)
     {
-        JSONObject responeObject = JSONFactoryUtil.createJSONObject();
+        JSONObject responseObject = JSONFactoryUtil.createJSONObject();
         DelegateResponse delegateResponse = DelegateResponse.createResponse();
         delegateResponse.setStatusKey(StringPool.BLANK, errorKey);
-        responeObject.put("errorMessage", delegateResponse.getStatusMessage());
-        responeObject.put("errorCode", delegateResponse.getStatusCode());
-        return Response.status(401).entity(responeObject.toString()).build();
+        responseObject.put("errorMessage", delegateResponse.getStatusMessage());
+        responseObject.put("errorCode", delegateResponse.getStatusCode());
+        return Response.status(401).entity(responseObject.toString()).build();
     }
 }
