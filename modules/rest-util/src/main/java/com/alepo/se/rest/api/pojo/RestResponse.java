@@ -357,7 +357,8 @@ public class RestResponse
         }
         else if (getErrorCode()
                 .equals(String.valueOf(StatusCodeUtil.getInstance().getStatusCode(StringPool.BLANK, BasicErrorCodes.KEY_RESOURCE_NOT_FOUND)))
-                || getErrorCode().equals("resourceNotFound"))
+                || getErrorCode().equals("resourceNotFound") 
+                || getErrorCode().equals(String.valueOf(StatusCodeUtil.getInstance().getStatusCode(StringPool.BLANK, BasicErrorCodes.KEY_RECORD_NOT_FOUND) )))
         {
             return httpResponseWithMessage(404);
         }
