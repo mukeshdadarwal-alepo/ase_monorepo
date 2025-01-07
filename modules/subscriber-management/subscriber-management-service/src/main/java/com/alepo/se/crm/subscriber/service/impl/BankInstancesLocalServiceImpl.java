@@ -7,9 +7,11 @@ import com.alepo.se.crm.billing.exception.NoSuchUserAccumulateDaysException;
 import com.alepo.se.crm.billing.service.UserAccumulateDaysLocalServiceUtil;
 import com.alepo.se.crm.pc.constants.ServiceOptionType;
 import com.alepo.se.crm.pc.model.BillingPolicy;
+import com.alepo.se.crm.pc.model.RolloverPolicies;
 import com.alepo.se.crm.pc.model.ServiceAllowance;
 import com.alepo.se.crm.pc.model.ServiceOptions;
 import com.alepo.se.crm.pc.service.BillingPolicyLocalServiceUtil;
+import com.alepo.se.crm.pc.service.RolloverPoliciesLocalServiceUtil;
 import com.alepo.se.crm.pc.service.ServiceAllowanceLocalServiceUtil;
 import com.alepo.se.crm.pc.service.ServiceOptionsLocalServiceUtil;
 import com.alepo.se.crm.rc.exception.NoSuchBankTypesException;
@@ -694,6 +696,8 @@ public class BankInstancesLocalServiceImpl extends BankInstancesLocalServiceBase
         {
             logger_.info("Subscriber don't have allowance with bank type index " + bankTypeIndex
                     + " so creating new allowance from service allowance index " + serviceBank.getServiceAllowanceIndex());
+            DelegateContext ctx = DelegateHandlerThreadLocal.getThreadObect().getContext();
+            ctx.setValue("isAddBankInstances", "true");
             bankInstance = addBankInstances(serviceBank, subscriber, serviceEndDate, transaction);
         }
         else
@@ -1037,7 +1041,26 @@ public class BankInstancesLocalServiceImpl extends BankInstancesLocalServiceBase
         else
         {
             logger_.debug("Bank is Active.so data can be Accumulated/Rollovered");
-            bankInstance.setBalance(bankInstance.getBalance() + proratedBalance);
+            if (ctx.containsKey("transferRolloverBank"))
+            {
+                String policyIndexStr = (String) ctx.getValue("rolloverPolicyIndex");
+                logger_.debug("Rollover policy index:" + Long.parseLong(policyIndexStr));
+                RolloverPolicies rolloverPolicy = RolloverPoliciesLocalServiceUtil.getRolloverPolicies(Long.parseLong(policyIndexStr));
+                if (rolloverPolicy != null && !rolloverPolicy.isCarryForwardAcrossCycles())
+                {
+                    bankInstance.setBalance(proratedBalance);
+                    logger_.debug("As carry forward across cycle is true, removing rollover balance from previous month and assigning balance of last month"
+                            + proratedBalance);
+                }
+                else
+                {
+                    bankInstance.setBalance(bankInstance.getBalance() + proratedBalance);
+                }
+            }
+            else
+            {
+                bankInstance.setBalance(bankInstance.getBalance() + proratedBalance);
+            }
         }
     }
 
