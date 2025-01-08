@@ -25,14 +25,20 @@ def OLD_ICCID = provisioningParam.get("OLD_ICCID");
 def serviceState = provisioningParam.get("SERVICESTATE");
 def subscriberId = provisioningParam.get("SUBSCRIBERID");
 
-boolean onAdd = false, onRemove = false, onUpdate = false;
+boolean onAdd = provisioningParam.get("PROVISIONING_HOOK").equalsIgnoreCase("Services.onAddCommand");
+boolean onRemove = false, onUpdate = false;
 
 boolean isEsimSwitchRequest = false;
 
 boolean isEsimService = Boolean.parseBoolean(provisioningParam.get("ESIM"));
-logger.info("ESIM service parameter value: " + isEsimService);
 
 boolean isSubscriberActive = provisioningParam.get("SUBSCRIBERSTATE").equals("ACTIVE");
+
+if(provisioningParam.get("PROVISIONING_HOOK").equalsIgnoreCase("Services.onRemoveCommand")) 
+{
+	onRemove = true;	
+	isEsimService = Boolean.parseBoolean(provisioningParam.get("OLD_ESIM"));
+}
 		
 if(!isEsimService)
 {
@@ -48,14 +54,10 @@ else if(onAdd && !isSubscriberActive)
 }
 else {
 	
-	if(provisioningParam.get("PROVISIONING_HOOK").equalsIgnoreCase("Services.onAddCommand")) 
-	{
-		onAdd = true;
-	}
-	else if(provisioningParam.get("PROVISIONING_HOOK").equalsIgnoreCase("Services.onUpdateCommand")) 
+	if(provisioningParam.get("PROVISIONING_HOOK").equalsIgnoreCase("Services.onUpdateCommand")) 
 	{
 		//Operations in which EID is not updated
-		Set<String> operations1 = Set.of("approveSubscriber".toUpperCase());
+		Set<String> operations1 = Set.of("approveSubscriber".toUpperCase(), "startOnFirstConnect".toUpperCase());
 		//Operations in which EID is updated
 		Set<String> operations2 = Set.of("replaceSim".toUpperCase(), "updateSubscriberService".toUpperCase());
 		if (operations1.contains(operationName.toUpperCase()) && serviceState.equals("0")) 
@@ -83,20 +85,13 @@ else {
 			response.setStatusMessage("Provisioning is not required for this operation, Provisioning is skipped");
 		}
 	}
-	else if(provisioningParam.get("PROVISIONING_HOOK").equalsIgnoreCase("Services.onRemoveCommand")) 
-	{
-		onRemove = true;
-		EID = OLD_EID;
-		ICCID = OLD_ICCID;	
-		isEsimService = StringUtils.isNotEmpty(ICCID);	
-	}
 	
-	logger.info("eSIM provisioning command: " + provisioningParam.get("PROVISIONING_HOOK"));
-	logger.info("EID in provisioning request: " + EID);
-	logger.info("ICCID in provisioning request: " + ICCID);
-
 	if(onAdd || onUpdate)
 	{
+		logger.info("eSIM provisioning command: " + provisioningParam.get("PROVISIONING_HOOK"));
+		logger.info("EID in provisioning request: " + EID);
+		logger.info("ICCID in provisioning request: " + ICCID);
+		
 		DelegateContext confirmOrderContext = new DelegateContext();
 		confirmOrderContext.setValue("iccid", ICCID);
 		confirmOrderContext.setValue("subscriberIndex", subscriberIndex);
@@ -151,9 +146,7 @@ else {
 				if(isEsimSwitchRequest)
 				{
 					onRemove = true;
-					EID = OLD_EID;
-					ICCID = OLD_ICCID;
-					logger.info("Initiating cancelOrder of old eSIM profile with EID " + EID + " and ICCID " + ICCID);
+					logger.info("Initiating cancelOrder of old eSIM profile with EID " + OLD_EID + " and ICCID " + OLD_ICCID);
 				}
 			}
 			else
@@ -174,7 +167,11 @@ else {
 	}
 	if (onRemove)
 	{	
-		InventoryRepository inventory = InventoryRepositoryLocalServiceUtil.getInventoryRepository(ICCID);
+		logger.info("eSIM provisioning command: " + provisioningParam.get("PROVISIONING_HOOK"));
+		logger.info("EID in provisioning request: " + OLD_EID);
+		logger.info("ICCID in provisioning request: " + OLD_ICCID);
+		
+		InventoryRepository inventory = InventoryRepositoryLocalServiceUtil.getInventoryRepository(OLD_ICCID);
 		if(inventory.getStatus() == 3)
 		{
 			logger.info("ICCID is blocked as eSIM Profile status is in downloaded/installed state, skipping cancelOrder operation");
@@ -186,7 +183,7 @@ else {
 			logger.info("Processing eSimCancelOrder operation...");
 			DelegateContext cancelOrderContext = new DelegateContext();
 			cancelOrderContext.setValue("subscriberIndex", subscriberIndex);
-			DelegateResponse cancelOrderResponse = EsimActivityUtil.processESimCancelOrder(EID, ICCID, cancelOrderContext, inventory, true);
+			DelegateResponse cancelOrderResponse = EsimActivityUtil.processESimCancelOrder(OLD_EID, OLD_ICCID, cancelOrderContext, inventory, true);
 			if (cancelOrderResponse.getStatusCode() == 0)
 			{
 				logger.info("eSimCancelOrder operation is successful");
