@@ -1,5 +1,8 @@
 package com.alepo.se.rest.api.filter;
 
+import com.alepo.se.rest.api.pojo.RestResponse;
+import com.alepo.se.utils.constants.BasicErrorCodes;
+import com.alepo.se.workflow.handler.DelegateResponse;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.Validator;
@@ -13,12 +16,8 @@ import javax.servlet.ServletException;
 import javax.servlet.ServletRequest;
 import javax.servlet.ServletResponse;
 import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletRequestWrapper;
-import java.util.Collections;
-import java.util.Enumeration;
-import java.util.HashMap;
+import javax.servlet.http.HttpServletResponse;
 import java.util.Map;
-import java.util.Vector;
 import java.util.regex.Pattern;
 
 import org.osgi.service.component.annotations.Component;
@@ -45,9 +44,7 @@ public class XSSSecurityFilter implements Filter {
             "data:text/html", "data:text/javascript"
     };
 
-    // Precompiled regex pattern for better performance
     private static final Pattern XSS_PATTERN = Pattern.compile(".*[<>\"'%;()&+].*");
-    private static final Pattern HTML_TAG_PATTERN = Pattern.compile("<[^>]*>");
 
     @Override
     public void init(FilterConfig filterConfig) throws ServletException {
@@ -62,99 +59,70 @@ public class XSSSecurityFilter implements Filter {
     @Override
     public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain)
             throws IOException, ServletException {
+
         HttpServletRequest httpRequest = (HttpServletRequest) request;
-        XSSRequestWrapper wrappedRequest = new XSSRequestWrapper(httpRequest);
-        chain.doFilter(wrappedRequest, response);
+        HttpServletResponse httpResponse = (HttpServletResponse) response;
+
+        // Check parameters for XSS attempts
+        Map<String, String[]> parameterMap = httpRequest.getParameterMap();
+        String suspiciousParam = findSuspiciousParameter(parameterMap);
+
+        if (suspiciousParam != null) {
+            _log.warn("XSS attempt detected in parameter: " + suspiciousParam);
+            sendStandardErrorResponse(httpResponse, suspiciousParam);
+            return;
+        }
+
+        chain.doFilter(request, response);
     }
 
-    private static class XSSRequestWrapper extends HttpServletRequestWrapper {
-        private final Map<String, String[]> sanitizedParams;
-
-        public XSSRequestWrapper(HttpServletRequest request) {
-            super(request);
-            this.sanitizedParams = sanitizeParameterMap(request.getParameterMap());
-        }
-
-        @Override
-        public String getParameter(String name) {
-            String[] values = getParameterValues(name);
-            if (values != null && values.length > 0) {
-                return values[0];
-            }
-            return null;
-        }
-
-        @Override
-        public Map<String, String[]> getParameterMap() {
-            return Collections.unmodifiableMap(sanitizedParams);
-        }
-
-        @Override
-        public Enumeration<String> getParameterNames() {
-            return new Vector<>(sanitizedParams.keySet()).elements();
-        }
-
-        @Override
-        public String[] getParameterValues(String name) {
-            return sanitizedParams.get(name);
-        }
-
-        private static Map<String, String[]> sanitizeParameterMap(Map<String, String[]> parameterMap) {
-            Map<String, String[]> result = new HashMap<>();
-
-            for (Map.Entry<String, String[]> entry : parameterMap.entrySet()) {
-                String[] values = entry.getValue();
-                if (values != null) {
-                    String[] sanitizedValues = new String[values.length];
-                    for (int i = 0; i < values.length; i++) {
-                        sanitizedValues[i] = sanitizeContent(values[i]);
+    private String findSuspiciousParameter(Map<String, String[]> parameterMap) {
+        for (Map.Entry<String, String[]> entry : parameterMap.entrySet()) {
+            String[] values = entry.getValue();
+            if (values != null) {
+                for (String value : values) {
+                    if (value != null && containsSuspiciousPattern(value)) {
+                        return entry.getKey();
                     }
-                    result.put(entry.getKey(), sanitizedValues);
                 }
             }
+        }
+        return null;
+    }
 
-            return result;
+    private static boolean containsSuspiciousPattern(String input) {
+        if (Validator.isNull(input)) {
+            return false;
         }
 
-        private static String sanitizeContent(String content) {
-            if (Validator.isNull(content)) {
-                return StringPool.BLANK;
+        final String normalizedInput = input.toLowerCase();
+
+        // Check for known suspicious patterns
+        for (String pattern : SUSPICIOUS_PATTERNS) {
+            if (normalizedInput.contains(pattern)) {
+                return true;
             }
-
-            // Check for suspicious patterns
-            if (containsSuspiciousPattern(content)) {
-                // Log only the fact that suspicious content was detected, not the content itself
-                _log.warn("Potentially malicious content detected for parameter sanitization");
-
-                // Strip out all HTML tags
-                String sanitized = HTML_TAG_PATTERN.matcher(content).replaceAll(StringPool.BLANK);
-
-                // Remove any potentially dangerous patterns
-                return sanitized.replaceAll("(?i)javascript:", StringPool.BLANK)
-                        .replaceAll("(?i)vbscript:", StringPool.BLANK)
-                        .replaceAll("(?i)data:", StringPool.BLANK)
-                        .replaceAll("(?i)expression\\(", StringPool.BLANK)
-                        .replaceAll("[<>]", StringPool.BLANK);  // Remove any remaining angle brackets
-            }
-
-            return content;
         }
 
-        private static boolean containsSuspiciousPattern(String input) {
-            if (Validator.isNull(input)) {
-                return false;
-            }
+        // Check for potentially malicious characters
+        return XSS_PATTERN.matcher(normalizedInput).matches();
+    }
 
-            final String normalizedInput = input.toLowerCase();
+    private void sendStandardErrorResponse(HttpServletResponse response, String paramName) throws IOException {
+        response.setContentType("application/json");
+        response.setCharacterEncoding("UTF-8");
+        response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
 
-            for (String pattern : SUSPICIOUS_PATTERNS) {
-                if (normalizedInput.contains(pattern)) {
-                    return true;
-                }
-            }
+        // Create standard DelegateResponse with error status
+        DelegateResponse delegateResponse = DelegateResponse.createResponse();
+        delegateResponse.setStatusKey(StringPool.BLANK, BasicErrorCodes.KEY_XSS_ATTEMPT_DETECTED);
 
-            // Check for additional XSS patterns using precompiled pattern
-            return XSS_PATTERN.matcher(normalizedInput).matches();
-        }
+        // Convert to RestResponse for consistent error handling
+        RestResponse restResponse = new RestResponse();
+        restResponse.setErrorCode(String.valueOf(delegateResponse.getStatusCode()));
+        restResponse.setErrorMessage(delegateResponse.getStatusMessage());
+
+        response.getWriter().write(restResponse.createResponse(true).getEntity().toString());
+        response.getWriter().flush();
     }
 }
