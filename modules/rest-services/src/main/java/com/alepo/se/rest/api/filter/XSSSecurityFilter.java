@@ -2,8 +2,6 @@ package com.alepo.se.rest.api.filter;
 
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
-import com.liferay.portal.kernel.util.HtmlUtil;
-import com.liferay.portal.kernel.util.ParamUtil;
 import com.liferay.portal.kernel.util.Validator;
 import com.liferay.petra.string.StringPool;
 
@@ -21,6 +19,7 @@ import java.util.Enumeration;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Vector;
+import java.util.regex.Pattern;
 
 import org.osgi.service.component.annotations.Component;
 
@@ -30,7 +29,7 @@ import org.osgi.service.component.annotations.Component;
                 "servlet-context-name=",
                 "servlet-filter-name=XSS Security Filter",
                 "url-pattern=/o/rest-services/*",
-                "before-filter=Security Filter"  // This ensures it runs before the authentication filter
+                "before-filter=Security Filter"
         },
         service = Filter.class
 )
@@ -46,6 +45,10 @@ public class XSSSecurityFilter implements Filter {
             "data:text/html", "data:text/javascript"
     };
 
+    // Precompiled regex pattern for better performance
+    private static final Pattern XSS_PATTERN = Pattern.compile(".*[<>\"'%;()&+].*");
+    private static final Pattern HTML_TAG_PATTERN = Pattern.compile("<[^>]*>");
+
     @Override
     public void init(FilterConfig filterConfig) throws ServletException {
         _log.info("Initializing XSS Security Filter");
@@ -59,15 +62,13 @@ public class XSSSecurityFilter implements Filter {
     @Override
     public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain)
             throws IOException, ServletException {
-
         HttpServletRequest httpRequest = (HttpServletRequest) request;
         XSSRequestWrapper wrappedRequest = new XSSRequestWrapper(httpRequest);
-
         chain.doFilter(wrappedRequest, response);
     }
 
-    private class XSSRequestWrapper extends HttpServletRequestWrapper {
-        private Map<String, String[]> sanitizedParams;
+    private static class XSSRequestWrapper extends HttpServletRequestWrapper {
+        private final Map<String, String[]> sanitizedParams;
 
         public XSSRequestWrapper(HttpServletRequest request) {
             super(request);
@@ -98,7 +99,7 @@ public class XSSSecurityFilter implements Filter {
             return sanitizedParams.get(name);
         }
 
-        private Map<String, String[]> sanitizeParameterMap(Map<String, String[]> parameterMap) {
+        private static Map<String, String[]> sanitizeParameterMap(Map<String, String[]> parameterMap) {
             Map<String, String[]> result = new HashMap<>();
 
             for (Map.Entry<String, String[]> entry : parameterMap.entrySet()) {
@@ -115,37 +116,36 @@ public class XSSSecurityFilter implements Filter {
             return result;
         }
 
-        private String sanitizeContent(String content) {
+        private static String sanitizeContent(String content) {
             if (Validator.isNull(content)) {
                 return StringPool.BLANK;
             }
 
             // Check for suspicious patterns
             if (containsSuspiciousPattern(content)) {
-                _log.warn("Potentially malicious content detected: " + content);
+                // Log only the fact that suspicious content was detected, not the content itself
+                _log.warn("Potentially malicious content detected for parameter sanitization");
 
                 // Strip out all HTML tags
-                String sanitized = content.replaceAll("<[^>]*>", StringPool.BLANK);
+                String sanitized = HTML_TAG_PATTERN.matcher(content).replaceAll(StringPool.BLANK);
 
                 // Remove any potentially dangerous patterns
-                sanitized = sanitized.replaceAll("(?i)javascript:", StringPool.BLANK)
+                return sanitized.replaceAll("(?i)javascript:", StringPool.BLANK)
                         .replaceAll("(?i)vbscript:", StringPool.BLANK)
                         .replaceAll("(?i)data:", StringPool.BLANK)
                         .replaceAll("(?i)expression\\(", StringPool.BLANK)
                         .replaceAll("[<>]", StringPool.BLANK);  // Remove any remaining angle brackets
-
-                return sanitized;
             }
 
             return content;
         }
 
-        private boolean containsSuspiciousPattern(String input) {
+        private static boolean containsSuspiciousPattern(String input) {
             if (Validator.isNull(input)) {
                 return false;
             }
 
-            String normalizedInput = input.toLowerCase();
+            final String normalizedInput = input.toLowerCase();
 
             for (String pattern : SUSPICIOUS_PATTERNS) {
                 if (normalizedInput.contains(pattern)) {
@@ -153,8 +153,8 @@ public class XSSSecurityFilter implements Filter {
                 }
             }
 
-            // Check for additional XSS patterns
-            return normalizedInput.matches(".*[<>\"'%;()&+].*");
+            // Check for additional XSS patterns using precompiled pattern
+            return XSS_PATTERN.matcher(normalizedInput).matches();
         }
     }
 }
