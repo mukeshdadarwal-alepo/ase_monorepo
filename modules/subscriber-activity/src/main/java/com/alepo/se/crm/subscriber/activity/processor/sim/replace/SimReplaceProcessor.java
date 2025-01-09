@@ -111,7 +111,7 @@ public class SimReplaceProcessor extends RequestProcessorAbstract
                     if (isEsimReplaceRequest)
                     {
                         // eSIM to eSIM SIM replacement
-                        serviceParamToAppend = "ESIM=true";
+                        serviceParamToAppend = "ESIM=TRUE";
                     }
                     else
                     {
