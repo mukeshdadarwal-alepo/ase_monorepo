@@ -53,8 +53,9 @@ public class EsimActivityUtil
     }
 
 
-    public static void processEsimInventoryAllocation(DelegateContext ctx, Map<String, String> eSimServiceParameters, ServiceRequest serviceRequest)
+    public static void processEsimInventoryAllocation(DelegateContext ctx, ServiceRequest serviceRequest)
     {
+        Map<String, String> eSimServiceParameters = serviceRequest.getInputDataParameters();
         validateESimServiceParameters(ctx.getOperationCode(), eSimServiceParameters);
         String eidValue = eSimServiceParameters.get(StringPoolExt.EID);
         String iccidValue = eSimServiceParameters.get(StringPoolExt.ICCID);
@@ -66,6 +67,7 @@ public class EsimActivityUtil
         {
             processExternalInventory(eidValue, ctx, eSimServiceParameters, serviceRequest);
         }
+        eSimServiceParameters.put(StringPoolExt.ESIM, StringPoolExt.ESIM_TRUE);
     }
 
 

@@ -251,10 +251,9 @@ public final class ServiceFacade
             // ServiceOptionsLocalServiceUtil.isServiceOptionAvailableToUser(serviceRequest.getServiceName(),
             // serviceRequest.getServiceOptionName(),
             // subscriber.getSubscriberIndex());
-            Map<String, String> serviceParameters = serviceRequest.getInputDataParameters();
-            if (isESimService(serviceParameters))
+            if (isESimService(serviceRequest))
             {
-                EsimActivityUtil.processEsimInventoryAllocation(ctx, serviceParameters, serviceRequest);
+                EsimActivityUtil.processEsimInventoryAllocation(ctx, serviceRequest);
             }
             ServicesTransactions serviceTransaction = ServicesTransactionsLocalServiceUtil.addServicesTransactions(subscriber, subscriberDetail,
                     serviceOption, serviceRequest.getInputDataParameters(), servicesTransactionIndex);
@@ -985,13 +984,13 @@ public final class ServiceFacade
                 paramDifference(originalAttributes, updatedChangedAttributes, serviceTransactionIndex);
             }
             boolean isESimSwitchRequest = false;
-            if (isESimService(serviceParameters))
+            if (isESimService(serviceRequest))
             {
                 isESimSwitchRequest = EsimActivityUtil.isESimSwitchRequest(servicesTransaction, serviceParameters);
                 if (isESimSwitchRequest)
                 {
                     validateEsimServiceCancellation(ctx, servicesTransaction);
-                    EsimActivityUtil.processEsimInventoryAllocation(ctx, serviceParameters, serviceRequest);
+                    EsimActivityUtil.processEsimInventoryAllocation(ctx, serviceRequest);
                 }
             }
             // Update Service
@@ -2301,13 +2300,18 @@ public final class ServiceFacade
     }
 
 
-    private boolean isESimService(Map<String, String> inputDataParameters)
+    private boolean isESimService(ServiceRequest serviceRequest)
     {
-        if (inputDataParameters != null && inputDataParameters.containsKey(StringPoolExt.ESIM))
+        try
         {
-            return Boolean.parseBoolean(inputDataParameters.get(StringPoolExt.ESIM));
+            ServiceParameters serviceParameter = ServiceParametersLocalServiceUtil.findParameterServiceAndServiceOptions(StringPoolExt.ESIM,
+                    (int) serviceRequest.getServiceIndex(), (int) serviceRequest.getServiceOptionIndex());
+            return Boolean.parseBoolean(serviceParameter.getDefaultValue());
         }
-        return false;
+        catch (SystemException e)
+        {
+            return false;
+        }
     }
 
 
