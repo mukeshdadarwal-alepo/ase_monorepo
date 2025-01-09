@@ -354,8 +354,10 @@
 				 var rowOut='';
 				if(data.statusCode==0 && data.additional){
 					var obj=data.additional;
-					var keys=Object.keys(data.additional);
-					const isEsimService = Object.keys(obj).some(key => key.toLowerCase() === 'esim' && obj[key].toLowerCase() === 'true');
+					const isEsimService = Object.keys(obj).some(key => key.toLowerCase() === 'esim' && obj[key] === 'TRUE');
+					delete obj.ESIM;
+					var keys=Object.keys(obj);
+					
 					if(isEsimService)
 					{
 						rowOut += '<tr>';
@@ -363,11 +365,9 @@
 						rowOut += '</tr>';
 					}
 					for(var index=0;index<keys.length;index++){
-						// Skip if the key is "ESIM" (case-insensitive)
-							if (keys[index].toLowerCase() === 'esim') continue;
-						 	rowOut += '<tr>';			
-						 	rowOut += '<td width="15%"><div class="pt-1"><label><liferay-ui:message key="'+keys[index]+'" /></label></div></td><td >' + obj[keys[index]] + '</td>';
-						 	rowOut += '</tr>';
+						rowOut += '<tr>';			
+						rowOut += '<td width="15%"><div class="pt-1"><label><liferay-ui:message key="'+keys[index]+'" /></label></div></td><td >' + obj[keys[index]] + '</td>';
+						rowOut += '</tr>';
 					}
 					if (isEsimService) {
 					<%
