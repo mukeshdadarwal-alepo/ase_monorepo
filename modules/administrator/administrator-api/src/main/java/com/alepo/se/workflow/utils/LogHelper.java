@@ -34,6 +34,7 @@ import java.util.stream.Collectors;
  */
 public class LogHelper
 {
+    private static final String MASK_VALUE = "*****";
 
     /**
      * Logs the current state of the DelegateContext to the provided logger instance. This
@@ -109,24 +110,64 @@ public class LogHelper
         if (keyparamMap != null)
         {
             contextMap = new ConcurrentSkipListMap<String, Object>(keyparamMap);
-            contextMap.computeIfPresent("password", (key, value) -> "*****");
-            contextMap.computeIfPresent("encryptedPassword", (key, value) -> "*****");
-            contextMap.computeIfPresent("pin", (key, value) -> "*****");
-            contextMap.computeIfPresent("oldObjectList", (key, value) -> {
-                List<Object> oldObjectList = (List<Object>) value;
-                List<Map> collect = oldObjectList.stream().filter(item -> (item instanceof BaseModel))
-                        .map(mapper -> ((BaseModel) mapper).getModelAttributes()).collect(Collectors.toList());
-                System.out.println("EMSRestImpl.post()");
-                return collect;
-            });
+
+            // Find and process case-insensitive matches
+            for (String key : contextMap.keySet()) {
+                if ("password".equalsIgnoreCase(key)) {
+                    contextMap.computeIfPresent(key, (k, v) -> MASK_VALUE);
+                }
+                if ("encryptedPassword".equalsIgnoreCase(key)) {
+                    contextMap.computeIfPresent(key, (k, v) -> MASK_VALUE);
+                }
+                if ("pin".equalsIgnoreCase(key)) {
+                    contextMap.computeIfPresent(key, (k, v) -> MASK_VALUE);
+                }
+                if ("confirmPassword".equalsIgnoreCase(key)) {
+                    contextMap.computeIfPresent(key, (k, v) -> MASK_VALUE);
+                }
+                if ("nasSecret".equalsIgnoreCase(key)) {
+                    contextMap.computeIfPresent(key, (k, v) -> MASK_VALUE);
+                }
+                if ("encryptedSecret".equalsIgnoreCase(key)) {
+                    contextMap.computeIfPresent(key, (k, v) -> MASK_VALUE);
+                }
+                if ("secret".equalsIgnoreCase(key)) {
+                    contextMap.computeIfPresent(key, (k, v) -> MASK_VALUE);
+                }
+                if ("oldObjectList".equalsIgnoreCase(key)) {
+                    contextMap.computeIfPresent(key, (k, v) -> {
+                        if (v instanceof List) {
+                            List<Object> oldObjectList = (List<Object>) v;
+                            List<Map> collect = oldObjectList.stream().filter(item -> (item instanceof BaseModel))
+                                    .map(mapper -> ((BaseModel) mapper).getModelAttributes()).collect(Collectors.toList());
+                            System.out.println("EMSRestImpl.post()");
+                            return collect;
+                        }
+                        return v;
+                    });
+                }
+            }
+
             // Converting the model object and hiding sensitive information
-            Map<String, Object> modelObjectMap = contextMap.entrySet().stream().filter(entry -> entry.getValue() instanceof BaseModel)
+            Map<String, Object> modelObjectMap = contextMap.entrySet().stream()
+                    .filter(entry -> entry.getValue() instanceof BaseModel)
                     .collect(Collectors.toMap(Map.Entry::getKey, e -> {
                         Map map = ((BaseModel) e.getValue()).getModelAttributes();
                         map.values().removeAll(Collections.singleton(StringPoolExt.EMPTY));
-                        map.computeIfPresent("password", (key, value) -> "*****");
-                        map.computeIfPresent("encryptedPassword", (key, value) -> "*****");
-                        map.computeIfPresent("pin", (key, value) -> "*****");
+
+                        // Process the model attributes
+                        for (Object mapKey : map.keySet()) {
+                            String keyStr = String.valueOf(mapKey);
+                            if ("password".equalsIgnoreCase(keyStr) ||
+                                "encryptedPassword".equalsIgnoreCase(keyStr) ||
+                                "pin".equalsIgnoreCase(keyStr) ||
+                                "confirmPassword".equalsIgnoreCase(keyStr) ||
+                                "nasSecret".equalsIgnoreCase(keyStr) ||
+                                "secret".equalsIgnoreCase(keyStr) ||
+                                "encryptedSecret".equalsIgnoreCase(keyStr)) {
+                                map.put(mapKey, MASK_VALUE);
+                            }
+                        }
                         return map;
                     }));
             contextMap.putAll(modelObjectMap);
