@@ -2306,7 +2306,7 @@ public final class ServiceFacade
         {
             ServiceParameters serviceParameter = ServiceParametersLocalServiceUtil.findParameterServiceAndServiceOptions(StringPoolExt.ESIM,
                     (int) serviceRequest.getServiceIndex(), (int) serviceRequest.getServiceOptionIndex());
-            return Boolean.parseBoolean(serviceParameter.getDefaultValue());
+            return serviceParameter.getDefaultValue().equals(StringPoolExt.ESIM_TRUE);
         }
         catch (SystemException e)
         {
