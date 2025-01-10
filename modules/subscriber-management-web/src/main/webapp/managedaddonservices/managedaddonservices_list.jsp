@@ -354,7 +354,7 @@
 				 var rowOut='';
 				if(data.statusCode==0 && data.additional){
 					var obj=data.additional;
-					const isEsimService = Object.keys(obj).some(key => key.toLowerCase() === 'esim' && obj[key] === 'TRUE');
+					const isEsimService = Object.keys(obj).some(key => key === 'ESIM' && obj[key] === 'TRUE');
 					delete obj.ESIM;
 					var keys=Object.keys(obj);
 					
