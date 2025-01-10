@@ -29,14 +29,14 @@ boolean onRemove = false, onUpdate = false;
 
 boolean isEsimSwitchRequest = false;
 
-boolean isEsimService = Boolean.parseBoolean(provisioningParam.get("ESIM"));
+boolean isEsimService = provisioningParam.get("ESIM").equals("TRUE");
 
 boolean isSubscriberActive = provisioningParam.get("SUBSCRIBERSTATE").equals("ACTIVE");
 
 try {
 	if (provisioningParam.get("PROVISIONING_HOOK").equalsIgnoreCase("Services.onRemoveCommand")) {
 		onRemove = true;	
-		isEsimService = Boolean.parseBoolean(provisioningParam.get("OLD_ESIM"));
+		isEsimService = provisioningParam.get("OLD_ESIM").equals("TRUE");
 	}
 		
 	if (!isEsimService) {
