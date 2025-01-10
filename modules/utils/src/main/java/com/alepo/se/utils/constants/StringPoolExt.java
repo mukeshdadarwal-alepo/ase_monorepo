@@ -101,4 +101,5 @@ public class StringPoolExt extends StringPool
     public static final String SELECT_CLAUSE = "SELECT_CLAUSE";
     public static final String WHERE_CLAUSE = "WHERE_CLAUSE";
     public static final String SIM_TYPE = "SIMType";
+    public static final String ESIM_TRUE = "TRUE";
 }
