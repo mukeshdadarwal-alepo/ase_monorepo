@@ -341,8 +341,7 @@ public class ServicesTransactionsImpl extends ServicesTransactionsBaseImpl
 
     public boolean isEsimService()
     {
-        String eSIMParamValue = getServiceParameterValue(StringPoolExt.ESIM);
-        return Boolean.parseBoolean(eSIMParamValue);
+        return getServiceParameterValue(StringPoolExt.ESIM).equals(StringPoolExt.ESIM_TRUE);
     }
 
 
