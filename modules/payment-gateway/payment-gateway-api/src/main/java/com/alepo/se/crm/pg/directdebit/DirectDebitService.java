@@ -25,8 +25,13 @@ public class DirectDebitService
     /** The _log. */
     private static Log logger = LogFactoryUtil.getLog(DirectDebitService.class);
     /** The thread count. */
-    private static int threadCount = GetterUtil.getInteger(ConfUtil.getInstance().getKeyValue("Invoicing", "InvoicingThread", ""), 5);
     private Date date;
+
+
+    private static int getThreadCount()
+    {
+        return GetterUtil.getInteger(ConfUtil.getInstance().getKeyValue("Invoicing", "InvoicingThread", ""), 5);
+    }
 
 
     private DirectDebitService()
@@ -57,7 +62,7 @@ public class DirectDebitService
             builder.append(StringPool.NEW_LINE + "Min Count :" + minCount + StringPool.NEW_LINE);
             builder.append("Max Count :" + maxCount + StringPool.NEW_LINE);
             builder.append("Per Thread Debit Transaction :" + perThreadTransaction + StringPool.NEW_LINE);
-            builder.append("Number Of Threads :" + threadCount);
+            builder.append("Number Of Threads :" + getThreadCount());
             logger.info(builder.toString());
             processDirectDebit(perThreadTransaction, minCount, maxCount);
         }
@@ -66,7 +71,7 @@ public class DirectDebitService
 
     private void processDirectDebit(long perThreadInvoices, long minCount, long maxCount)
     {
-        ExecutorService executor = Executors.newFixedThreadPool(threadCount, new DirectDebitThreadFactory());
+        ExecutorService executor = Executors.newFixedThreadPool(getThreadCount(), new DirectDebitThreadFactory());
         if (minCount > 0 && maxCount > 0)
         {
             for (long i = minCount; i <= maxCount; i += perThreadInvoices)
@@ -133,7 +138,7 @@ public class DirectDebitService
          */
         public DirectDebitThreadFactory()
         {
-            logger.info("Initialized DirectDebitThreadFactory Service with [" + threadCount + "] threads");
+            logger.info("Initialized DirectDebitThreadFactory Service with [" + getThreadCount() + "] threads");
         }
 
 
