@@ -66,7 +66,7 @@ public interface AuthFilter
         DelegateResponse delegateResponse = DelegateResponse.createResponse();
         delegateResponse.setStatusKey(StringPool.BLANK, errorKey);
         responseObject.put("errorMessage", delegateResponse.getStatusMessage());
-        responseObject.put("errorCode", delegateResponse.getStatusCode());
+        responseObject.put("errorCode", delegateResponse.getStatusCode().toString());
         return Response.status(401).entity(responseObject.toString()).build();
     }
 }
