@@ -29,7 +29,7 @@ public class BatchInvoiceGenerator
 {
 
     private static Log logger = LogFactoryUtil.getLog(BatchInvoiceGenerator.class);
-    private int threadCount = GetterUtil.getInteger(ConfUtil.getInstance().getKeyValue("Invoicing", "InvoicingThread", ""), 5);
+    private final int threadCount = GetterUtil.getInteger(ConfUtil.getInstance().getKeyValue("Invoicing", "InvoicingThread", ""), 5);
 
 
     private static int getThreadCount()
