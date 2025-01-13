@@ -2611,7 +2611,7 @@ JavaProcessor@|@com.alepo.se.administrator.processor.list.SqlTableConfigProcesso
 JavaProcessor@|@com.alepo.se.crm.subscriber.processor.ImportJSONProcessor@|@
 
 [GetBatchImportLogList]
-JavaProcessor@|@com.alepo.se.administrator.processor.list.SqlTableConfigProcessor@|@{"withoutWhereClause":"false","request":"screenName:b.importedBy:eq;","response":"b.batchImportLogIndex:batchImportLogIndex;b.importDate[d]:importDate;b.status:status;b.importedBy:importedBy;","query":"BATCHIMPORTLOGS.LIST","maxresultset":"5","orderby":"ASC"}
+JavaProcessor@|@com.alepo.se.administrator.processor.list.SqlTableConfigProcessor@|@{"withoutWhereClause":"false","request":"screenName:b.importedBy:eq;","response":"b.batchImportLogIndex:batchImportLogIndex;b.importDate[d]:importDate;b.status:status;b.importedBy:importedBy;","query":"BATCHIMPORTLOGS.LIST","maxresultset":"5","orderby":"DESC"}
 
 [GetBatchImportRecordList]
 JavaProcessor@|@com.alepo.se.administrator.processor.list.SqlTableConfigProcessor@|@{"withoutWhereClause":"false","request":"screenName:b.importedBy:eq;batchImportLogIndex:b.batchImportLogIndex:eq;","response":"BR.recordIndex:recordIndex;BR.errorCode:errorCode;BR.errorMessage:errorMessage;BR.recordData:recordData;","query":"BATCHIMPORTEDRECORDS.LIST","maxresultset":"5","orderby":"ASC"}
