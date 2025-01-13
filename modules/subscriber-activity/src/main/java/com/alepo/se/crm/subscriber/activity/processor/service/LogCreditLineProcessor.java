@@ -10,6 +10,7 @@ import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKey
 import com.alepo.se.crm.subscriber.model.BankInstances;
 import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.service.BankInstancesLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.CreditLineStatementLocalServiceUtil;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
@@ -83,13 +84,20 @@ public class LogCreditLineProcessor extends GenericEntityProcessor
         boolean isAllowUpfrontRecoveryFlag = false;
         boolean isMainWalletBalance = false;
         double balance = 0;
+        Subscriber subscriber = (Subscriber) ctx.getValue(Subscriber.class.getName());
+        try
+        {
+            isPrepaid = subscriber.isPrepaid();
+        }
+        catch (Exception e)
+        {
+            throw new AlepoCustomException(ctx.getOperationCode(), BasicErrorCodes.KEY_PRINTMESSAGE, e, e.getMessage());
+        }
         if (ctx.containsKey("bankName"))
         {
-            Subscriber subscriber = (Subscriber) ctx.getValue(Subscriber.class.getName());
             String bankName = GetterUtil.getString(String.valueOf(ctx.getValue("bankName")));
             try
             {
-                isPrepaid = subscriber.isPrepaid();
                 BankInstances bankInstance = BankInstancesLocalServiceUtil.getBankInstancesByBankTypeName(bankName, subscriber.getSubscriberIndex());
                 ctx.setValue("bankInstanceIndex", bankInstance.getBankInstanceIndex());
                 isAllowUpfrontRecoveryFlag = GetterUtil.getBoolean(
@@ -118,7 +126,7 @@ public class LogCreditLineProcessor extends GenericEntityProcessor
         {
             ctx.setValue("reset", true);
         }
-        if (!isAllowUpfrontRecoveryFlag && isPrepaid)
+        if (!isAllowUpfrontRecoveryFlag)
         {
             logger_.info("fee recovery will happen in next recharge");
             ctx.setValue("feeRecovered", false);
