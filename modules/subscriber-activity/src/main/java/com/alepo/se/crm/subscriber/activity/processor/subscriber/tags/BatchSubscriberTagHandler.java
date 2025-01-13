@@ -33,7 +33,12 @@ public class BatchSubscriberTagHandler
 {
 
     private static Log logger = LogFactoryUtil.getLog(BatchSubscriberTagHandler.class);
-    private static int threadCount = GetterUtil.getInteger(ConfUtil.getInstance().getKeyValue("Invoicing", "InvoicingThread", ""), 5);
+
+
+    private static int getThreadCount()
+    {
+        return GetterUtil.getInteger(ConfUtil.getInstance().getKeyValue("Invoicing", "InvoicingThread", ""), 5);
+    }
 
 
     /**
@@ -89,7 +94,7 @@ public class BatchSubscriberTagHandler
             builder.append(StringPool.NEW_LINE + "Min Count :" + minCount + StringPool.NEW_LINE);
             builder.append("Max Count :" + maxCount + StringPool.NEW_LINE);
             builder.append("Per Thread Updates :" + perThreadUpdates + StringPool.NEW_LINE);
-            builder.append("Number Of Threads :" + threadCount);
+            builder.append("Number Of Threads :" + getThreadCount());
             logger.info(builder.toString());
             updateSubscriberTags(context, tag, perThreadUpdates, minCount, maxCount);
         }
@@ -111,7 +116,7 @@ public class BatchSubscriberTagHandler
      */
     private void updateSubscriberTags(DelegateContext context, String tag, long perThreadUpdates, long minCount, long maxCount)
     {
-        ExecutorService executor = Executors.newFixedThreadPool(threadCount, new UpdateThreadFactory());
+        ExecutorService executor = Executors.newFixedThreadPool(getThreadCount(), new UpdateThreadFactory());
         if (minCount > 0 && maxCount > 0)
         {
             for (long i = minCount; i <= maxCount; i += perThreadUpdates)
@@ -238,7 +243,7 @@ public class BatchSubscriberTagHandler
          */
         public UpdateThreadFactory()
         {
-            logger.info("Initialized Provisioning ExecutorService with [" + threadCount + "] threads");
+            logger.info("Initialized Provisioning ExecutorService with [" + getThreadCount() + "] threads");
         }
 
 
