@@ -32,12 +32,12 @@ public class AsyncExecutor implements IExecutor
 {
 
     private static Log logger = LogFactoryUtil.getLog(AsyncExecutor.class);
-    private ExecutorService executor = Executors.newFixedThreadPool(getThreadCount(), new AsyncProvisioningThreadFactory());
+    private static ExecutorService executor = Executors.newFixedThreadPool(16, new AsyncProvisioningThreadFactory());
 
 
     private static int getThreadCount()
     {
-        return GetterUtil.getInteger(ConfUtil.getInstance().getKeyValue("Provision", "ProvisioningThread", "admin.conf"), 20);
+        return GetterUtil.getInteger(ConfUtil.getInstance().getKeyValue("Provision", "ProvisioningThread", "admin.conf"), 16);
     }
 
 
