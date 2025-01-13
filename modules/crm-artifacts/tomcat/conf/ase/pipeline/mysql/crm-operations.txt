@@ -927,6 +927,7 @@ JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.AllocatePaymentPr
 JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"entityClass":"com.alepo.se.crm.pc.model.PlanServiceOptions","command":"delete"}
 
 [updateInventoryItem][This operation is used to update inventory item.The invetoryItem Name is mandatory parameter.]
+JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@inventoryItem
 JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"entityClass":"com.alepo.se.crm.inventory.model.InventoryRepository","finderKeys":"inventoryItem","command":"update"}
 
 [GetTTSubCategoryList][This will provide the list of users who has done recharge multiple times on same date with same type of voucher]
