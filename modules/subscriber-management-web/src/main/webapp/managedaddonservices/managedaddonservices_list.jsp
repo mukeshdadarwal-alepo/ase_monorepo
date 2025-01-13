@@ -123,6 +123,7 @@
 	viewQRDetails.setParameter("CMD","viewqrdetails");
 	viewQRDetails.setParameter("subscriberIndex",userIndex);
 	viewQRDetails.setParameter("recId",userIndex);
+	viewQRDetails.setParameter("serviceTransactionIndex","SERVICE_TRANSACTION_INDEX");
 	
 		
 	SubscriberState currentState = users.getState();
@@ -361,7 +362,7 @@
 					if(isEsimService)
 					{
 						rowOut += '<tr>';
-						rowOut += '<td width="15%" ><div class="pt-1"><label><liferay-ui:message key="esim_activation" /></label></div></td><td><a class="viewQRClass" onclick="viewQRCode()"><liferay-ui:message key="esim_view_detail" /></a></td>';
+						rowOut += '<td width="15%" ><div class="pt-1"><label><liferay-ui:message key="esim_activation" /></label></div></td><td><a class="viewQRClass" onclick="viewQRCode(' +serviceTransactionIndex+ ')"><liferay-ui:message key="esim_view_detail" /></a></td>';
 						rowOut += '</tr>';
 					}
 					for(var index=0;index<keys.length;index++){
@@ -401,8 +402,9 @@
 		return sOut;
 	}
 
-	function viewQRCode(){
+	function viewQRCode(serviceTransactionIndex){
 		var url = '<%=viewQRDetails%>';
+		url=url.replace("SERVICE_TRANSACTION_INDEX", serviceTransactionIndex);
 		modalPopup('<liferay-ui:message key="ESIM_ACTIVATION_LINK"/>',url,"450","430");
 		return true;
 	}

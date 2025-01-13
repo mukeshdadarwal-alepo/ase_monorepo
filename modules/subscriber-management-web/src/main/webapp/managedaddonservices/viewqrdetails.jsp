@@ -11,9 +11,11 @@
     String finalQRCodeString = null;
     String base64QRCode = "";
     String seperator = "";
+    long serviceTransactionIndex = Long.parseLong(request.getParameter("serviceTransactionIndex"));
     try {
         Long subscriberIndex = Long.parseLong(request.getParameter("subscriberIndex"));
-        QrCode QRDetails = QrCodeLocalServiceUtil.getQrCodeBySubscriberIndex(subscriberIndex);
+        QrCode QRDetails = QrCodeLocalServiceUtil.getQrCodeBySubscriberAndEntity(subscriberIndex, ServicesTransactions.class.getName(),
+                serviceTransactionIndex);
 
         if (QRDetails != null) {
             finalQRCodeString = QRCodeHelper.createQRCode(QRDetails.getQrcodeString());
@@ -69,7 +71,8 @@
 
         var postData = {
             "CMD": "sendQrEmail",
-            "SUBSCRIBERINDEX": '<%=request.getParameter("subscriberIndex")%>'
+            "SUBSCRIBERINDEX": '<%=request.getParameter("subscriberIndex")%>',
+            "serviceTransactionIndex": '<%=String.valueOf(serviceTransactionIndex)%>'
         };
         $.ajax({
             type: "POST",
