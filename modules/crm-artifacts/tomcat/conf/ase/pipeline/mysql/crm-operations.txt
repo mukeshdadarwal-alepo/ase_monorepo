@@ -2966,6 +2966,7 @@ JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.qrcode.QRCodeProc
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.qrcode.QRCodeProcessor@|@getQrCodeDetails
 
 [getQrCodeDetails][This API returns the QR code details of a subscriber.]
+JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@serviceTransactionIndex
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.qrcode.QRCodeProcessor@|@getQrCodeDetails
 
