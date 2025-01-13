@@ -55,7 +55,6 @@ public class ConcurrentProcessorUtil implements Runnable
      * @AIGeneratedComment.
      */
     private static ConcurrentSkipListMap<Long, ParallelProcessThread> runningJobs = new ConcurrentSkipListMap<Long, ParallelProcessThread>();
-    private static int threadCount = GetterUtil.getInteger(ConfUtil.getInstance().getKeyValue("BulkOperation", "BulkOperationThreadCount", ""), 5);
 
 
     /**
@@ -128,6 +127,7 @@ public class ConcurrentProcessorUtil implements Runnable
      */
     public ConcurrentProcessorUtil(GenericPortlet genericPortlet, ActionRequest actionRequest, String[] pKeys) throws SystemException
     {
+        int threadCount = GetterUtil.getInteger(ConfUtil.getInstance().getKeyValue("BulkOperation", "BulkOperationThreadCount", ""), 5);
         BatchImportLogs importObj = BatchImportLogsLocalServiceUtil
                 .createBatchImportLogs(CounterLocalServiceUtil.increment(BatchImportLogs.class.getName()));
         String networkUUID = StringPool.BLANK;
