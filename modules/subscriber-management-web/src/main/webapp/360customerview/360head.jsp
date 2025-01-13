@@ -2,12 +2,21 @@
 <%@page import="com.alepo.se.crm.subscriber.enums.SubscriberState"%>
 <%@page import="com.alepo.se.crm.subscriber.service.UserDocumentsLocalServiceUtil" %>
 <%@page import="com.alepo.se.crm.subscriber.model.UserDocuments" %>
+<%@page import="com.liferay.portal.kernel.util.Base64" %>
 
 <%
 String dir="documents"+File.separator;
 request.setAttribute("dir", dir);
 
 	String recordId = (String) request.getParameter("recId");
+	if (recordId != null) {
+	    try {
+	        recordId = new String(Base64.decode(recordId));
+	    } catch (Exception e) {
+	        System.out.println("Error decoding recId: " + e.getMessage());
+	        // Keep original value if decoding fails
+	    }
+	}
 	Subscriber subscriberObj = SubscriberLocalServiceUtil.getSubscriber(Long.parseLong(recordId));
 	SubscriberState subCurrentState = subscriberObj.getState();
 	

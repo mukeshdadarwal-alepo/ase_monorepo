@@ -278,11 +278,14 @@ $(document).ready(function() {
 		pUsersURL.setParameter("CMD", "view");
 		String currentTime=String.valueOf(System.currentTimeMillis());
 	%>
+		// Base64 encode the parameters
+    	var encodedUserIndex = btoa(userIndex.toString());
+    	var encodedUserId = btoa(userId.toString());
 		var url = '<%=pUsersURL%>' + 
-					'&userIndex=' +  userIndex + 
+					'&userIndex=' +   encodeURIComponent(encodedUserIndex) + 
 					'&_' + '<%=pName%>' + 
-					'_recId=' + userIndex + 
-					'&userId=' + userId + 
+					'_recId=' + encodeURIComponent(encodedUserIndex) + 
+					'&userId=' + encodeURIComponent(encodedUserId) + 
 					'&refreshTime=<%=currentTime%>';
 		if(withoutAnchor != null){
 			return url;

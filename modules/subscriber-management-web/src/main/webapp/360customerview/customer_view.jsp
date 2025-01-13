@@ -2,12 +2,20 @@
 <%@page import="com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil" %>
 <%@page import="com.alepo.se.crm.subscriber.exception.NoSuchSubscriberException"%>
 <%@page import="com.liferay.portal.kernel.model.Layout"%>
+<%@page import="com.liferay.portal.kernel.util.Base64" %>
 
 <%
 	Log logger=LogFactoryUtil.getLog("customer_view.jsp");
 	String recId = (String) request.getParameter("recId");
 	boolean isViewHierarchyShown = false;
 	try{
+	    if (recId != null) {
+	        try {
+	            recId = new String(Base64.decode(recId));
+	        } catch (Exception e) {
+	            logger.error("Error decoding recId", e);
+	        }
+	    }
 		if(recId == null)
 		{
 			recId = (String) session.getAttribute("sessionRecId");
