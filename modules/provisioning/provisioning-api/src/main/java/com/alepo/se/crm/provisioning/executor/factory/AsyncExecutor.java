@@ -32,8 +32,13 @@ public class AsyncExecutor implements IExecutor
 {
 
     private static Log logger = LogFactoryUtil.getLog(AsyncExecutor.class);
-    private static int threadCount = GetterUtil.getInteger(ConfUtil.getInstance().getKeyValue("Provision", "ProvisioningThread", "admin.conf"), 20);
-    private static ExecutorService executor = Executors.newFixedThreadPool(threadCount, new AsyncProvisioningThreadFactory());
+    private ExecutorService executor = Executors.newFixedThreadPool(getThreadCount(), new AsyncProvisioningThreadFactory());
+
+
+    private static int getThreadCount()
+    {
+        return GetterUtil.getInteger(ConfUtil.getInstance().getKeyValue("Provision", "ProvisioningThread", "admin.conf"), 20);
+    }
 
 
     /**
@@ -91,7 +96,7 @@ public class AsyncExecutor implements IExecutor
          */
         public AsyncProvisioningThreadFactory()
         {
-            logger.info("Initialized Provisioning ExecutorService with [" + threadCount + "] threads");
+            logger.info("Initialized Provisioning ExecutorService with [" + getThreadCount() + "] threads");
         }
 
 
