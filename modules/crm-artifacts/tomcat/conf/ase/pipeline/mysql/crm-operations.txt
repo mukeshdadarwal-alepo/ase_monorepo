@@ -1541,6 +1541,7 @@ JavaProcessor@|@com.alepo.se.workflow.processor.base.SetResponseProcessor@|@subs
 
 [activateSubscriberService][This operation to purchase service from add subscription wizard]
 JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@subscriberId,serviceTransactionIndex
+JavaProcessor@|@com.alepo.se.workflow.processor.base.NumberCheckProcessor@|@serviceTransactionIndex
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.service.CheckProvisioningStatusProcessor@|@
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.service.ActivateServiceProcessor@|@
