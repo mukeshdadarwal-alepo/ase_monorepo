@@ -89,7 +89,7 @@ public class ServiceAccessPolicyAction implements LifecycleAction
         try
         {
             _log.info("ServiceAccessPolicyAction activated successfully initialized! ");
-            String webId = PropsUtil.get("company.default.web.id");
+            final String webId = PropsUtil.get("company.default.web.id");
             Company company = CompanyLocalServiceUtil.getCompanyByWebId(webId);
             SAPEntry sapEntry = _sapEntryLocalService.getSAPEntry(company.getCompanyId(), "SYSTEM_DEFAULT");
             String allowedServiceSignatures = sapEntry.getAllowedServiceSignatures();
