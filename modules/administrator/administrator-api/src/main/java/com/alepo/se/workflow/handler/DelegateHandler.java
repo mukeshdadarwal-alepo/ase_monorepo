@@ -27,6 +27,7 @@ import com.alepo.se.workflow.handler.listener.impl.audit.AuditTrailThreadLocal;
 import com.alepo.se.workflow.helper.PipelineImportHelper;
 import com.alepo.se.workflow.license.LicenseValidator;
 import com.alepo.se.workflow.pojo.PipelineOperationVO;
+import com.alepo.se.workflow.pojo.Subsystem;
 import com.alepo.se.workflow.service.PipelineWorkflowUtil;
 import com.alepo.se.workflow.service.executor.PipelineOperationExecutor;
 import com.alepo.se.workflow.utils.AjaxHelper;
@@ -52,8 +53,10 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Optional;
 import java.util.TreeMap;
+import java.util.UUID;
 
 import org.apache.commons.lang.StringUtils;
+import org.apache.log4j.MDC;
 import org.hibernate.exception.ConstraintViolationException;
 import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
@@ -499,8 +502,18 @@ public class DelegateHandler implements DelegateHandlerService
             DelegateHandlerThreadLocal.setObject(null);
             UserObjectThreadLocal.remove();
             AuditTrailThreadLocal.remove();
+            removeMDCvaluesFromContext();
         }
         return response;
+    }
+
+
+    private void removeMDCvaluesFromContext()
+    {
+        MDC.remove("subscriberIndex");
+        MDC.remove("subscriberId");
+        MDC.remove("RequestId");
+        MDC.remove("companyId");
     }
 
 
@@ -517,6 +530,7 @@ public class DelegateHandler implements DelegateHandlerService
     private void processContextBeforeExecutingRequest(String operation, DelegateContext ctx)
             throws PortalException, SystemException, AlepoCustomException
     {
+        putMDCValuesInContext(ctx);
         processBackwardCompatibility(ctx);
         // Setting operation event in context
         addOperationEventInContext(ctx);
@@ -532,6 +546,21 @@ public class DelegateHandler implements DelegateHandlerService
             createOperationLockRecord(ctx);
         // increment operation recurrence
         incrementRecurrence();
+    }
+
+
+    private void putMDCValuesInContext(DelegateContext ctx)
+    {
+        String subscriberIndex = ctx.getStringValue("subscriberIndex");
+        String subscriberId = ctx.getStringValue("subscriberId");
+        String requestId = StringUtils.isNotEmpty(ctx.getStringValue("transactionId"))
+                ? ctx.getStringValue("transactionId")
+                : MDC.get("RequestId") != null ? MDC.get("RequestId").toString() : UUID.randomUUID().toString();
+        MDC.put("subscriberIndex", subscriberIndex);
+        MDC.put("subscriberId", subscriberId);
+        MDC.put("RequestId", requestId);
+        MDC.put("instanceId", Subsystem.INSTANCE_ID);
+        MDC.put("companyId", CompanyThreadLocal.getCompanyId());
     }
 
 
