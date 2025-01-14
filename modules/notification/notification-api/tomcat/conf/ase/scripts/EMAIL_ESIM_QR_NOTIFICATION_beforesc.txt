@@ -1,5 +1,6 @@
 import com.alepo.se.crm.subscriber.model.QrCode;
 import com.alepo.se.crm.subscriber.model.SubscriberDetail;
+import com.alepo.se.crm.subscriber.model.ServicesTransactions;
 import com.alepo.se.crm.subscriber.activity.processor.qrcode.QRCodeHelper;
 import com.alepo.se.administrator.utils.QRCodeGenerator;
 import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
@@ -11,16 +12,20 @@ import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateHandlerThreadLocal;
 
 try
 {
-    String generatedQrString = null;
-    int subIndex = Integer.parseInt((String) resultMap.get("SUBSCRIBERINDEX"));
-    SubscriberDetail subscriber = SubscriberDetailLocalServiceUtil.getSubscriberDetail(subIndex);
-    QrCode qrCodeDataObj = QrCodeLocalServiceUtil.getQrCodeBySubscriberIndex(subIndex);
-    if (qrCodeDataObj != null)
+	DelegateContext context = DelegateHandlerThreadLocal.getThreadObect().getContext();
+    int subscriberIndex = Integer.parseInt((String) resultMap.get("SUBSCRIBERINDEX"));
+    long serviceTransactionIndex = Long.parseLong(context.getStringValue("serviceTransactionIndex"));
+    SubscriberDetail subscriber = SubscriberDetailLocalServiceUtil.getSubscriberDetail(subscriberIndex);
+    QrCode qrCode = QrCodeLocalServiceUtil.getQrCodeBySubscriberAndEntity(subscriberIndex, ServicesTransactions.class.getName(), serviceTransactionIndex);
+    
+    if (qrCode != null)
     {
-        JSONObject jsonObj = JSONFactoryUtil.createJSONObject(qrCodeDataObj.getQrcodeString());
+        JSONObject jsonObj = JSONFactoryUtil.createJSONObject(qrCode.getQrcodeString());
         Iterator<String> keysIterator = jsonObj.keys();
         while (keysIterator.hasNext())
         {
@@ -34,7 +39,7 @@ try
                 resultMap.put("activationCode", StringUtils.defaultString(jsonObj.getString(key)));
             }
         }
-        generatedQrString = QRCodeHelper.createQRCode(qrCodeDataObj.getQrcodeString());
+        String generatedQrString = QRCodeHelper.createQRCode(qrCode.getQrcodeString());
         QRCodeGenerator qrGenerator = new QRCodeGenerator(generatedQrString);
         ByteArrayOutputStream baos = qrGenerator.generateQRCodeBuffer(200, 200, "png");
         byte[] byteArray = qrGenerator.getQrByteArray(baos);
@@ -48,10 +53,10 @@ try
     }
     else
     {
-        logger.info("\n QR code data object found empty\n");
+        logger.info("\n QR code not found\n");
     }
 }
 catch (Exception e)
 {
-    logger.info(e);
+    logger.error(e);
 }
