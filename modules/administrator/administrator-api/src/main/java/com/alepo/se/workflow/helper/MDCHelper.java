@@ -150,8 +150,8 @@ public class MDCHelper
     }
 
 
-    public static String getCompanyId()
+    public static long getCompanyId()
     {
-        return GetterUtil.getString(MDC.get(COMPANY_ID), StringPool.BLANK);
+        return GetterUtil.getLong(MDC.get(COMPANY_ID), 0);
     }
 }

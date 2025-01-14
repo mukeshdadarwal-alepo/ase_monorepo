@@ -18,6 +18,7 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.ServiceWrapper;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
@@ -104,7 +105,10 @@ public class ActionLogServiceWrapper extends ActionLogLocalServiceWrapper
     @Override
     public ActionLog addActionLog(ActionLog actionLog)
     {
-        actionLog.setCompanyId(CompanyThreadLocal.getCompanyId());
+        if (GetterUtil.getLong(actionLog.getCompanyId(), 0) == 0)
+        {
+            actionLog.setCompanyId(CompanyThreadLocal.getCompanyId());
+        }
         return super.addActionLog(actionLog);
     }
 
