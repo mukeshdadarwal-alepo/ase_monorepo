@@ -143,7 +143,7 @@ public class SubscriberOperationsHistoryUtil implements Runnable
                 MDC.put("instanceId", Subsystem.INSTANCE_ID);
                 validateIpAddress();
                 UserObjectThreadLocal.setObject(this.userThreadObject);
-                writeOperationsHistory(operationsEvent.getCommandName(), ctx);
+                SubscriberOperationsHistoryUtil.writeOperationsHistory(operationsEvent.getCommandName(), ctx);
             }
         }
         finally
