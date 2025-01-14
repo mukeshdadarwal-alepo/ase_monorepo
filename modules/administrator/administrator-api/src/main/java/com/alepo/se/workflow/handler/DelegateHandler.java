@@ -24,7 +24,6 @@ import com.alepo.se.workflow.annotations.Loggable;
 import com.alepo.se.workflow.handler.listener.DelegatePostOperationListener;
 import com.alepo.se.workflow.handler.listener.DelegatePreOperationListener;
 import com.alepo.se.workflow.handler.listener.impl.audit.AuditTrailThreadLocal;
-import com.alepo.se.workflow.helper.MDCHelper;
 import com.alepo.se.workflow.helper.PipelineImportHelper;
 import com.alepo.se.workflow.license.LicenseValidator;
 import com.alepo.se.workflow.pojo.PipelineOperationVO;
@@ -500,7 +499,6 @@ public class DelegateHandler implements DelegateHandlerService
             DelegateHandlerThreadLocal.setObject(null);
             UserObjectThreadLocal.remove();
             AuditTrailThreadLocal.remove();
-            MDCHelper.removeMDCValuesFromContext();
         }
         return response;
     }
@@ -519,7 +517,6 @@ public class DelegateHandler implements DelegateHandlerService
     private void processContextBeforeExecutingRequest(String operation, DelegateContext ctx)
             throws PortalException, SystemException, AlepoCustomException
     {
-        MDCHelper.putMDCValuesInContext(ctx.getKeyparamMap());
         processBackwardCompatibility(ctx);
         // Setting operation event in context
         addOperationEventInContext(ctx);
