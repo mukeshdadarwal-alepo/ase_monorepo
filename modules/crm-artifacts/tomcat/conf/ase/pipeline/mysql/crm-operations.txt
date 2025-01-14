@@ -1552,7 +1552,7 @@ JavaProcessor@|@com.alepo.se.workflow.processor.base.TransactionCommitProcessor@
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.billing.BillingExecuteProcessor@|@purchaseService
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.AllocatePaymentProcessor@|@
 
-[blockSubscriberService][This operation to purchase service from add subscription wizard]
+[blockSubscriberService]
 JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@serviceTransactionIndex
 JavaProcessor@|@com.alepo.se.workflow.processor.base.NumberCheckProcessor@|@serviceTransactionIndex
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
