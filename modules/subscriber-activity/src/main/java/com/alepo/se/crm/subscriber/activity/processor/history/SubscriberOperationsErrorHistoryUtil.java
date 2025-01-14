@@ -19,6 +19,7 @@ import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.Date;
+import java.util.Optional;
 
 import org.apache.commons.lang.StringUtils;
 import org.apache.log4j.MDC;
@@ -62,6 +63,7 @@ public class SubscriberOperationsErrorHistoryUtil implements Runnable
     private String subscriberIndex;
     private String subscriberId;
     private String requestId;
+    private long companyId;
 
 
     /**
@@ -91,7 +93,7 @@ public class SubscriberOperationsErrorHistoryUtil implements Runnable
      * @AIGeneratedComment.
      */
     public SubscriberOperationsErrorHistoryUtil(DelegateContext context, DelegateResponse response, String requestId,
-            UserThreadObject userThreadObject)
+            UserThreadObject userThreadObject, long companyId)
     {
         this.ctx = context;
         this.response = response;
@@ -102,6 +104,7 @@ public class SubscriberOperationsErrorHistoryUtil implements Runnable
         this.subscriberId = subscriberId;
         this.requestId = requestId;
         this.userThreadObject = userThreadObject;
+        this.companyId = companyId;
     }
 
 
@@ -168,7 +171,7 @@ public class SubscriberOperationsErrorHistoryUtil implements Runnable
                 }
                 operationsErrorHistory.setTransactionID(transactionID);
                 operationsErrorHistory.setInstanceId(UIHelper.getNonNullStringValue(MDC.get("instanceId")));
-                operationsErrorHistory.setCompanyId(CompanyThreadLocal.getCompanyId());
+                operationsErrorHistory.setCompanyId(Optional.ofNullable(companyId).orElseGet(() -> CompanyThreadLocal.getCompanyId()));
                 OperationsErrorHistoryLocalServiceUtil.addOperationsErrorHistory(operationsErrorHistory);
                 logger_.debug("operationsErrorHistory : " + operationsErrorHistory);
             }
@@ -221,6 +224,7 @@ public class SubscriberOperationsErrorHistoryUtil implements Runnable
             MDC.put("subscriberId", subscriberId);
             MDC.put("RequestId", requestId);
             MDC.put("instanceId", Subsystem.INSTANCE_ID);
+            MDC.put("companyId", companyId);
             UserObjectThreadLocal.setObject(this.userThreadObject);
             // find out if we have to write operation history...
             writeErrorHistory(ctx, response);

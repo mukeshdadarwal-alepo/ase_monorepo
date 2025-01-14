@@ -7,6 +7,7 @@ import com.alepo.se.workflow.handler.DelegateHandler;
 import com.alepo.se.workflow.handler.DelegateHandlerService;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.handler.listener.DelegatePostOperationListener;
+import com.alepo.se.workflow.helper.MDCHelper;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
@@ -78,7 +79,7 @@ public class OperationErrorHistoryListener implements DelegatePostOperationListe
         {
             String requestId = UIHelper.getNonNullStringValue(MDC.get("RequestId"));
             SubscriberOperationsErrorHistoryUtil errorHistoryThread = new SubscriberOperationsErrorHistoryUtil(ctx, response, requestId,
-                    UserObjectThreadLocal.getObject());
+                    UserObjectThreadLocal.getObject(), MDCHelper.getCompanyId());
             executor.execute(errorHistoryThread);
         }
     }

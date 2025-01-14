@@ -32,6 +32,7 @@ import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.lang.reflect.Method;
@@ -78,8 +79,10 @@ public class SubscriberOperationsHistoryUtil implements Runnable
     private String subscriberIndex;
     private String subscriberId;
     private String requestId;
+    private long companyId;
     private static final String defaultIp = "0.0.0.0";
     private static final String localIP = "127.0.0.1";
+
 
     /**
      * Default constructor for SubscriberOperationsHistoryUtil. Initializes a new instance
@@ -108,13 +111,14 @@ public class SubscriberOperationsHistoryUtil implements Runnable
      * @AIGeneratedComment.
      */
     public SubscriberOperationsHistoryUtil(DelegateContext context, DelegateResponse delegateResponse, String requestId,
-            UserThreadObject userThreadObject)
+            UserThreadObject userThreadObject, long companyId)
     {
         this.ctx = context;
         this.userThreadObject = userThreadObject;
         this.subscriberIndex = context.getStringValue("subscriberIndex");
         this.subscriberId = context.getStringValue("subscriberId");
         this.requestId = requestId;
+        this.companyId = companyId;
     }
 
 
@@ -135,10 +139,11 @@ public class SubscriberOperationsHistoryUtil implements Runnable
                 MDC.put("subscriberIndex", subscriberIndex);
                 MDC.put("subscriberId", subscriberId);
                 MDC.put("RequestId", requestId);
+                MDC.put("companyId", String.valueOf(companyId));
                 MDC.put("instanceId", Subsystem.INSTANCE_ID);
                 validateIpAddress();
                 UserObjectThreadLocal.setObject(this.userThreadObject);
-                SubscriberOperationsHistoryUtil.writeOperationsHistory(operationsEvent.getCommandName(), ctx);
+                writeOperationsHistory(operationsEvent.getCommandName(), ctx);
             }
         }
         finally
@@ -148,6 +153,7 @@ public class SubscriberOperationsHistoryUtil implements Runnable
             this.userThreadObject = null;
             this.subscriberIndex = null;
             this.subscriberId = null;
+            this.companyId = 0;
             this.requestId = null;
             AuditTrailThreadLocal.getThreadObect().clearList();
         }
@@ -520,6 +526,8 @@ public class SubscriberOperationsHistoryUtil implements Runnable
                 try
                 {
                     operationsHistory.setTransactionID(transactionID);
+                    operationsHistory.setCompanyId(
+                            GetterUtil.getLong(UIHelper.getNonNullStringValue(MDC.get("companyId")), CompanyThreadLocal.getCompanyId()));
                     operationsHistory.setInstanceId(UIHelper.getNonNullStringValue(MDC.get("instanceId")));
                     OperationsHistoryLocalServiceUtil.addOperationsHistory(operationsHistory);
                 }
@@ -755,6 +763,8 @@ public class SubscriberOperationsHistoryUtil implements Runnable
                 ctx.setValue("transactionId", transactionID);
             }
             operationsHistory.setTransactionID(transactionID);
+            operationsHistory
+                    .setCompanyId(GetterUtil.getLong(UIHelper.getNonNullStringValue(MDC.get("companyId")), CompanyThreadLocal.getCompanyId()));
             operationsHistory.setChannelId(ctx.getUser().getScreenName());
             operationsHistory.setInstanceId(UIHelper.getNonNullStringValue(MDC.get("instanceId")));
             OperationsHistoryLocalServiceUtil.addOperationsHistory(operationsHistory);
