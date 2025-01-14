@@ -16,6 +16,7 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.ServiceWrapper;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
@@ -114,7 +115,10 @@ public class OperationsHistoryServiceWrapper extends OperationsHistoryLocalServi
     @Override
     public OperationsHistory addOperationsHistory(OperationsHistory operationsHistory)
     {
-        operationsHistory.setCompanyId(CompanyThreadLocal.getCompanyId());
+        if (GetterUtil.getLong(operationsHistory.getCompanyId(), 0) == 0)
+        {
+            operationsHistory.setCompanyId(CompanyThreadLocal.getCompanyId());
+        }
         return super.addOperationsHistory(operationsHistory);
     }
 
