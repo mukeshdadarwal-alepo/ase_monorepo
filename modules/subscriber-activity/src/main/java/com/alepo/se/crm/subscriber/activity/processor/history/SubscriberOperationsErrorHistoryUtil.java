@@ -224,7 +224,7 @@ public class SubscriberOperationsErrorHistoryUtil implements Runnable
             MDC.put("subscriberId", subscriberId);
             MDC.put("RequestId", requestId);
             MDC.put("instanceId", Subsystem.INSTANCE_ID);
-            MDC.put("companyId", String.valueOf(companyId));
+            MDC.put("companyId", Long.toString(companyId));
             UserObjectThreadLocal.setObject(this.userThreadObject);
             // find out if we have to write operation history...
             writeErrorHistory(ctx, response);

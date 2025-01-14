@@ -139,7 +139,7 @@ public class SubscriberOperationsHistoryUtil implements Runnable
                 MDC.put("subscriberIndex", subscriberIndex);
                 MDC.put("subscriberId", subscriberId);
                 MDC.put("RequestId", requestId);
-                MDC.put("companyId", String.valueOf(companyId));
+                MDC.put("companyId", Long.toString(companyId));
                 MDC.put("instanceId", Subsystem.INSTANCE_ID);
                 validateIpAddress();
                 UserObjectThreadLocal.setObject(this.userThreadObject);
