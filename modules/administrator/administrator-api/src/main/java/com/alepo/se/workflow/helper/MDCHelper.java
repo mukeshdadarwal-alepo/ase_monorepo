@@ -2,6 +2,7 @@ package com.alepo.se.workflow.helper;
 
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.liferay.petra.string.StringPool;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.Map;
@@ -31,6 +32,7 @@ public class MDCHelper
     public static String USER_INDEX = "userIndex";
     public static String USER_ID = "userId";
     public static String TRANSACTION_ID = "transactionId";
+    public static String COMPANY_ID = "companyId";
 
 
     /**
@@ -48,6 +50,7 @@ public class MDCHelper
         MDC.put(SUBSCRIBER_INDEX, subscriberIndex);
         MDC.put(SUBSCRIBER_ID, subscriberId);
         MDC.put(REQUEST_ID, getRequestId(context));
+        MDC.put(COMPANY_ID, CompanyThreadLocal.getCompanyId());
     }
 
 
@@ -97,6 +100,7 @@ public class MDCHelper
         MDC.remove(SUBSCRIBER_INDEX);
         MDC.remove(SUBSCRIBER_ID);
         MDC.remove(REQUEST_ID);
+        MDC.remove(COMPANY_ID);
     }
 
 
@@ -143,5 +147,11 @@ public class MDCHelper
     public static String getInstanceId()
     {
         return GetterUtil.getString(System.getenv("INSTANCE_ID"), StringPool.BLANK);
+    }
+
+
+    public static String getCompanyId()
+    {
+        return GetterUtil.getString(MDC.get(COMPANY_ID), StringPool.BLANK);
     }
 }
