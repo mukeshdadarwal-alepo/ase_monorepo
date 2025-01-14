@@ -50,7 +50,7 @@ public class MDCHelper
         MDC.put(SUBSCRIBER_INDEX, subscriberIndex);
         MDC.put(SUBSCRIBER_ID, subscriberId);
         MDC.put(REQUEST_ID, getRequestId(context));
-        MDC.put(COMPANY_ID, CompanyThreadLocal.getCompanyId());
+        MDC.put(COMPANY_ID, String.valueOf(CompanyThreadLocal.getCompanyId()));
     }
 
 
