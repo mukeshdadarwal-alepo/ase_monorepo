@@ -197,6 +197,7 @@ document.addEventListener('DOMContentLoaded', function() {
 		onSelect: function(selectedDate) {
 			if (selectedDate != "") {
 				const currentDate = new Date();
+                const $this = jQuery(this);
 				var hour = jQuery('.ui-datepicker .dateimepicker-hour :selected').val() || currentDate.getHours();
 				var minutes = jQuery('.ui-datepicker .dateimepicker-minuts :selected').val() || currentDate.getMinutes();
 				var seconds = jQuery('.ui-datepicker .dateimepicker-second :selected').val() || currentDate.getSeconds();
@@ -227,10 +228,16 @@ document.addEventListener('DOMContentLoaded', function() {
 				jQuery('.ui-datepicker .dateimepicker-minuts').val(minString);
 				jQuery('.ui-datepicker .dateimepicker-second').val(secondString);
 				var time = hourString + ":" + minString + ":" + secondString;
-				console.log('time ', time);
-				jQuery(this).val(selectedDate + " " + time);
+                var fullDateTime = selectedDate + " " + time;
+
+                // Update input value using proper jQuery method
+                $this.val(fullDateTime);
+                $this.attr('value', fullDateTime);
+
+                // Trigger change event to ensure value is registered
+                $this.trigger('change');
 			} else {
-				jQuery(this).val("");
+                jQuery(this).val("").attr('value', '');
 			}
 			//jQuery(this).focus();
 			jQuery(".dateTime").closest(".row").click();
@@ -238,12 +245,18 @@ document.addEventListener('DOMContentLoaded', function() {
 				jQuery(".dateTime").closest(".row").click();
 			}, 10);
 		},
+
 		onClose: function(selectedDate, inst) {
-			jQuery(".dateTime").closest(".row").click();
+			const $this = jQuery(this);
+			const $row = $this.closest(".row");
+
+			// Ensure datepicker closes and input loses focus
 			setTimeout(() => {
-				jQuery(".dateTime").closest(".row").click();
-			}, 1000);
-			jQuery(jQuery(".dateTime").closest(".row")).focus();
+				$this.datetimepicker('hide');  // Force close the datepicker
+				$this.blur();                  // Remove focus from input
+				$row.click();                  // Click on the row
+				jQuery('body').click();        // Click outside to ensure closure
+			}, 10);
 		}
 	});
 	//Following Is The Code For Go to Today Date
