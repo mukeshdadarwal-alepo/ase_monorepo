@@ -123,7 +123,12 @@ public class DeleteSubscriberSQLUtilImpl implements DeleteSubscriberSQLUtil
             // Delete from UserNotificationPreferences
             "DELETE FROM UserNotificationPreferences WHERE USERINDEX = '[USERINDEX]'",
             // Delete from recurringgifttransfer
-            "DELETE FROM recurringgifttransfer WHERE gifterSubscriberIndex = '[USERINDEX]' or gifteeSubscriberIndex = '[USERINDEX]'"));
+            "DELETE FROM recurringgifttransfer WHERE gifterSubscriberIndex = '[USERINDEX]' or gifteeSubscriberIndex = '[USERINDEX]'",
+            // Write QRCODEHISTORY
+            "INSERT INTO QRCODEHISTORY SELECT 0 AS QRCODEHISTORYINDEX, [SYSTEM_DATE] AS HISTORYDATE, QRCODE.* FROM QRCODE WHERE SUBSCRIBERINDEX = '[USERINDEX]'",
+            // Delete from QRCODE
+            "DELETE FROM QRCODE  WHERE SUBSCRIBERINDEX = '[USERINDEX]'"));
+
     private static final List<String> SQL_QUERIES_WITH_USERID = Collections.unmodifiableList(Arrays.asList(
             // Insert into MEDIATIONEDRHISTORY
             "INSERT INTO MEDIATIONEDRHISTORY SELECT [SYSTEM_DATE] AS HISTORYDATE, MEDIATIONEDR.* FROM MEDIATIONEDR WHERE SUBSCRIBERID = '[USERID]'",
