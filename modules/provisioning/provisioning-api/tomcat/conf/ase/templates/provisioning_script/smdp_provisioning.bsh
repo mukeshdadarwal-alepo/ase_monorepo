@@ -94,10 +94,9 @@ try {
 				DelegateResponse confirmOrderResponse = DelegateHandler.getInstance().process(confirmOrderContext);
 
 				if (confirmOrderResponse.getStatusCode() != 0) {
-					String errorMessage = (String) confirmOrderResponse.getKeyparamMap().get("errorMessage");
-					logger.error(errorMessage);
+					logger.error(confirmOrderResponse.getStatusMessage());
 					response.setStatusCode(confirmOrderResponse.getStatusCode());
-					response.setStatusMessage(errorMessage);
+					response.setStatusMessage(confirmOrderResponse.getStatusMessage());
 					logger.info("=========eSIM Provisioning: OUT===========================================================================");
 					return response;
 				}
@@ -121,9 +120,9 @@ try {
 
                 if (releaseProfileResponse.getStatusCode() != 0) {
 					String errorMessage = (String) releaseProfileResponse.getKeyparamMap().get("errorMessage");
-                    logger.error(errorMessage);
+                    logger.error(releaseProfileResponse.getStatusMessage());
                     response.setStatusCode(releaseProfileResponse.getStatusCode());
-                    response.setStatusMessage(errorMessage);
+                    response.setStatusMessage(releaseProfileResponse.getStatusMessage());
 					logger.info("=========eSIM Provisioning: OUT===========================================================================");
                     return response;
                 }
@@ -145,10 +144,9 @@ try {
 				DelegateResponse addQrResponse = DelegateHandler.getInstance().process(addQrContext);
 
 				if (addQrResponse.getStatusCode() != 0) {
-					String errorMessage = (String) addQrResponse.getKeyparamMap().get("errorMessage");
-					logger.error(errorMessage);
+					logger.error(addQrResponse.getStatusMessage());
 					response.setStatusCode(addQrResponse.getStatusCode());
-					response.setStatusMessage(errorMessage);
+					response.setStatusMessage(addQrResponse.getStatusMessage());
 					logger.info("=========eSIM Provisioning: OUT===========================================================================");
 					return response;
 				}
@@ -190,10 +188,9 @@ try {
 					}
 				}
 				else {
-					String errorMessage = (String) cancelOrderResponse.getKeyparamMap().get("errorMessage");
-					logger.error(errorMessage);
+					logger.error(cancelOrderResponse.getStatusMessage());
 					response.setStatusCode(cancelOrderResponse.getStatusCode());
-					response.setStatusMessage(errorMessage);
+					response.setStatusMessage(cancelOrderResponse.getStatusMessage());
 				}
 			}	
 		}
