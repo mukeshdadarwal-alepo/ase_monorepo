@@ -13,8 +13,6 @@ import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
-import com.liferay.portal.kernel.json.JSONFactoryUtil;
-import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.BaseModel;
@@ -22,9 +20,7 @@ import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
-import java.util.Arrays;
 import java.util.Date;
-import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
@@ -58,6 +54,7 @@ public class AuditTrailAsyncDBWriterThread implements Runnable
     private String subscriberIndex;
     private String subscriberId;
     private String requestId;
+    private long companyId;
 
 
     /**
@@ -77,7 +74,8 @@ public class AuditTrailAsyncDBWriterThread implements Runnable
      * @AIGeneratedComment.
      */
     public AuditTrailAsyncDBWriterThread(LinkedList<Map<Integer, Object>> list, String operation, String requestId, Map<String, String> contextMap,
-            UserThreadObject userThreadObject, List<String> defaultSkipTableNames, List<String> skipTableList, List<String> defaultSkipOperationName)
+            UserThreadObject userThreadObject, List<String> defaultSkipTableNames, List<String> skipTableList, List<String> defaultSkipOperationName,
+            long companyId)
     {
         this.actionLogList = list;
         this.operation = operation;
@@ -90,6 +88,7 @@ public class AuditTrailAsyncDBWriterThread implements Runnable
         this.defaultSkipTableNames = defaultSkipTableNames;
         this.skipTableList = skipTableList;
         this.defaultSkipOperationName = defaultSkipOperationName;
+        this.companyId = companyId;
     }
 
 
@@ -105,6 +104,7 @@ public class AuditTrailAsyncDBWriterThread implements Runnable
         MDCHelper.put("subscriberIndex", this.subscriberIndex);
         MDCHelper.put("subscriberId", this.subscriberId);
         MDCHelper.put("RequestId", this.requestId);
+        MDCHelper.put("companyId", String.valueOf(this.companyId));
         while (actionLogList != null && !actionLogList.isEmpty())
         {
             Map<Integer, Object> auditedObjectMap = actionLogList.poll();
@@ -123,6 +123,7 @@ public class AuditTrailAsyncDBWriterThread implements Runnable
         this.defaultSkipTableNames = null;
         this.skipTableList = null;
         this.defaultSkipOperationName = null;
+        this.companyId = 0;
     }
 
 
@@ -162,6 +163,7 @@ public class AuditTrailAsyncDBWriterThread implements Runnable
                 actionLog.setUserId(getUserThreadObject().getUser().getScreenName());
                 String reason = "[Operation=" + this.operation + "]";
                 actionLog.setComments(reason);
+                actionLog.setCompanyId(this.companyId);
                 ActionLogLocalServiceUtil.addActionLog(actionLog);
             }
         }

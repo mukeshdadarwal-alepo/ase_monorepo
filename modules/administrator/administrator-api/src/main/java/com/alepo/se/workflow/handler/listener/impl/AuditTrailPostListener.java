@@ -143,7 +143,7 @@ public class AuditTrailPostListener implements DelegatePostOperationListener
                 Map<String, String> keyparamMap = CommonUtils.convertObjectMapTOStringMap(ctx.getKeyparamMap());
                 Runnable thread = new AuditTrailAsyncDBWriterThread(new LinkedList<Map<Integer, Object>>(auditObjectList), operation,
                         MDCHelper.get("RequestId"), keyparamMap, UserObjectThreadLocal.getObject(), defaultSkipTableNames, skipTableList,
-                        defaultSkipOperationName);
+                        defaultSkipOperationName, MDCHelper.getCompanyId());
                 executor.execute(thread);
             }
             else
@@ -221,7 +221,7 @@ public class AuditTrailPostListener implements DelegatePostOperationListener
             LinkedList<Map<Integer, Object>> auditObjectList = threadObect.getList();
             Runnable thread = new AuditTrailAsyncDBWriterThread(new LinkedList<Map<Integer, Object>>(auditObjectList), operation,
                     MDCHelper.get("RequestId"), keyparamMap, UserObjectThreadLocal.getObject(), defaultSkipTableNames, skipTableList,
-                    defaultSkipOperationName);
+                    defaultSkipOperationName, MDCHelper.getCompanyId());
             executor.execute(thread);
             threadObect.clearList();
         }
