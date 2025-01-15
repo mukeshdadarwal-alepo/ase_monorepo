@@ -23,7 +23,7 @@
 		var url = '<%=actionURL%>' + '&' + '<portlet:namespace/>operationComment=' + $('[name=<portlet:namespace/>operationComment]').val()+ '&' + '<portlet:namespace/>deleteItem=' + '<%=recId%>';	
 		if (isEsimForceCancellation) {
             url += '&forceCancellationOfEsimService=true';
-            isEsimCancellation = false;
+            isEsimForceCancellation = false;
         }
 		var actionHTML ="";
 			$.ajax({

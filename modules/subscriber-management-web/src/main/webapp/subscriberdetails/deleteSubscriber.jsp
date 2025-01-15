@@ -46,7 +46,7 @@
 			var url = '<%=actionURL%>' + '&' + '<portlet:namespace/>operationComment=' + $('[name=<portlet:namespace/>operationComment]').val();
 			if (isEsimForceCancellation) {
             	url += '&forceCancellationOfEsimService=true';
-            	isEsimCancellation = false;
+            	isEsimForceCancellation = false;
         	}
 			var actionHTML ="";
 			$.ajax({
