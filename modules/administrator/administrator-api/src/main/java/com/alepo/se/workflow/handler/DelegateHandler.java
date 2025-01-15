@@ -265,7 +265,8 @@ public class DelegateHandler implements DelegateHandlerService
     public void addDelegates(PipelineOperationVO operationVO) throws Exception
     {
         PipelineOperationExecutor pipelineOperationExecutor = new PipelineOperationExecutor(operationVO);
-        delegateOperationMap.put(operationVO.getOperationName(), pipelineOperationExecutor);
+        delegateOperationMap.put(CompanyThreadLocal.getCompanyId() + StringPool.UNDERLINE + operationVO.getOperationName(),
+                pipelineOperationExecutor);
     }
 
 
@@ -281,7 +282,7 @@ public class DelegateHandler implements DelegateHandlerService
      */
     public void putDelegates(String operationName, PipelineOperationExecutor pipelineOperationExecutor)
     {
-        delegateOperationMap.put(operationName, pipelineOperationExecutor);
+        delegateOperationMap.put(CompanyThreadLocal.getCompanyId() + StringPool.UNDERLINE + operationName, pipelineOperationExecutor);
     }
 
 
@@ -295,9 +296,9 @@ public class DelegateHandler implements DelegateHandlerService
      */
     public void deleteDelegates(String operationName)
     {
-        if (delegateOperationMap.containsKey(operationName))
+        if (delegateOperationMap.containsKey(CompanyThreadLocal.getCompanyId() + StringPool.UNDERLINE + operationName))
         {
-            delegateOperationMap.remove(operationName);
+            delegateOperationMap.remove(CompanyThreadLocal.getCompanyId() + StringPool.UNDERLINE + operationName);
         }
     }
 
@@ -314,9 +315,9 @@ public class DelegateHandler implements DelegateHandlerService
      */
     public PipelineOperationExecutor getOperation(String operationName)
     {
-        if (delegateOperationMap.containsKey(operationName))
+        if (delegateOperationMap.containsKey(CompanyThreadLocal.getCompanyId() + StringPool.UNDERLINE + operationName))
         {
-            return delegateOperationMap.get(operationName);
+            return delegateOperationMap.get(CompanyThreadLocal.getCompanyId() + StringPool.UNDERLINE + operationName);
         }
         return null;
     }
@@ -432,7 +433,7 @@ public class DelegateHandler implements DelegateHandlerService
                 initializePipeline();
                 clusteredCacheManager.put(PipelineOperations.class.getName(), PipelineOperations.class.getName());
             }
-            if (delegateOperationMap.containsKey(operation))
+            if (delegateOperationMap.containsKey(CompanyThreadLocal.getCompanyId() + StringPool.UNDERLINE + operation))
             {
                 processContextBeforeExecutingRequest(operation, ctx);
                 response = executeOperationRequest(operation, ctx);
@@ -673,7 +674,8 @@ public class DelegateHandler implements DelegateHandlerService
     {
         DelegateResponse response = new DelegateResponse();
         TransactionCommitHandlerVO commitHandlerVO = new TransactionCommitHandlerVO();
-        PipelineOperationExecutor pipelineOperationExecutor = delegateOperationMap.get(operation);
+        PipelineOperationExecutor pipelineOperationExecutor = delegateOperationMap
+                .get(CompanyThreadLocal.getCompanyId() + StringPool.UNDERLINE + operation);
         DelegateThreadObject object = DelegateHandlerThreadLocal.getThreadObect();
         object.setContext(ctx);
         commitHandlerVO.setProcessorIterator(pipelineOperationExecutor.getProcesssors().iterator());
@@ -832,7 +834,7 @@ public class DelegateHandler implements DelegateHandlerService
      */
     public boolean isOperationSupported(String operationCode)
     {
-        return delegateOperationMap.containsKey(operationCode);
+        return delegateOperationMap.containsKey(CompanyThreadLocal.getCompanyId() + StringPool.UNDERLINE + operationCode);
     }
 
 
