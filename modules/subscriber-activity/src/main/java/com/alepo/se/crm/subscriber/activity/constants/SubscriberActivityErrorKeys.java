@@ -300,5 +300,6 @@ public interface SubscriberActivityErrorKeys extends BasicErrorCodes
     public static final String KEY_MANDATORY_SERVICE_PARAMETER_MISSING = "MANDATORY_SERVICE_PARAMETER_MISSING";
     public static final String KEY_PORT_STATUS_NOT_FOUND="PORT_STATUS_NOT_FOUND";
     public static final String KEY_SERVICE_NOT_ALLOWED_FOR_SWITCH="SERVICE_NOT_ALLOWED_FOR_SWITCH";
+    public static final String KEY_PASSWORD_LENGTH_EXCEEDED="PASSWORD_LENGTH_EXCEEDED";
 }
 
