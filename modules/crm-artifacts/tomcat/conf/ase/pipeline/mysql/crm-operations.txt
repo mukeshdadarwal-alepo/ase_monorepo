@@ -2843,6 +2843,7 @@ JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.billing.BillingEx
 
 [cancelInvoice][This operation is used to cancel the invoice for postpaid user.]
 JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@subscriberId,billIndex
+JavaProcessor@|@com.alepo.se.workflow.processor.base.NumberCheckProcessor@|@billIndex
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.billing.BillingExecuteProcessor@|@cancelinvoice
 
 [regenerateInvoice][This operation is used to cancel the existing invoice and create new invoice for postpaid user.]
