@@ -3,7 +3,6 @@ package com.alepo.se.crm.subscriber.activity.processor.esim;
 import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
-import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.administrator.utils.RestHttpClient;
 import com.alepo.se.crm.inventory.enums.InventoryState;
 import com.alepo.se.crm.inventory.model.InventoryRepository;
@@ -117,7 +116,6 @@ public class EsimActivationProcessor extends RequestProcessorAbstract
                     break;
                 case "confirmorder" :
                     apiURL = getApiUrl("confirmOrderApiURL");
-                    jsonRequestBody.put("releaseFlag", false);
                     jsonRequestBody.put("matchingId", StringPool.BLANK);
                     break;
                 case "releaseprofile" :
@@ -128,7 +126,6 @@ public class EsimActivationProcessor extends RequestProcessorAbstract
                     break;
                 case "cancelorder" :
                     apiURL = getApiUrl("cancelOrderApiURL");
-                    jsonRequestBody.put("finalProfileStatusIndicator", "Available");
                     break;
                 case "handledownloadprogressinfo" :
                     apiURL = getApiUrl("handleDownloadProgressInfoApiURL");
@@ -219,9 +216,7 @@ public class EsimActivationProcessor extends RequestProcessorAbstract
                 {
                     String errorMessage = responseBody.getJSONObject("header").getJSONObject("functionExecutionStatus")
                             .getJSONObject("statusCodeData").getString("message");
-                    errorMessage = "SM-DP+ request for " + smdpAPI + "failed with error message : " + errorMessage;
-                    response.setValue("errorMessage", errorMessage);
-                    response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_SMDP_REQUEST_FAILED);
+                    response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_SMDP_REQUEST_FAILED, smdpAPI, errorMessage);
                 }
             }
             catch (JSONException e)
@@ -232,8 +227,8 @@ public class EsimActivationProcessor extends RequestProcessorAbstract
         }
         else
         {
-            response.setValue("errorMessage", "Request failed for " + smdpAPI);
-            response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_SMDP_REQUEST_FAILED);
+            String errorMessage = extractErrorMessage(jsonResponse);
+            response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_SMDP_REQUEST_FAILED, smdpAPI, errorMessage);
         }
     }
 
@@ -357,5 +352,43 @@ public class EsimActivationProcessor extends RequestProcessorAbstract
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss'Z'");
         String formattedTimestamp = zonedDateTime.format(formatter);
         return formattedTimestamp;
+    }
+
+
+    private String extractErrorMessage(JSONObject jsonResponse)
+    {
+        try
+        {
+            if (jsonResponse.has("responseBody"))
+            {
+                String responseBody = jsonResponse.getString("responseBody");
+                if (StringUtils.isNotBlank(responseBody))
+                {
+                    JSONObject errorBody = JSONFactoryUtil.createJSONObject(responseBody);
+                    if (errorBody.has("message"))
+                    {
+                        return errorBody.getString("message");
+                    }
+                    if (errorBody.has("error"))
+                    {
+                        JSONObject error = errorBody.getJSONObject("error");
+                        if (error != null && error.has("message"))
+                        {
+                            return error.getString("message");
+                        }
+                        return errorBody.getString("error");
+                    }
+                    if (errorBody.has("errorMessage"))
+                    {
+                        return errorBody.getString("errorMessage");
+                    }
+                }
+            }
+        }
+        catch (JSONException e)
+        {
+            logger.error("Failed to extract error message from response: " + e.getMessage(), e);
+        }
+        return StringPool.BLANK;
     }
 }
