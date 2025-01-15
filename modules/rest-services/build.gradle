@@ -54,6 +54,7 @@ dependencies {
     compileInclude 'jakarta.xml.bind:jakarta.xml.bind-api:3.0.1'
 	compileOnly group: "javax.ws.rs", name: "javax.ws.rs-api", version: "2.0.1"
 	compileOnly 'commons-io:commons-io:2.8.0'
+    compileOnly 'commons-lang:commons-lang:2.6'
 }
 
 deploy.dependsOn(clean)
