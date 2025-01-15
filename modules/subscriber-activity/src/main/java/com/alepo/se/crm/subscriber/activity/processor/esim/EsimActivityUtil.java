@@ -99,9 +99,8 @@ public class EsimActivityUtil
         }
         else
         {
-            String errorMessage = (String) downloadOrderResponse.getKeyparamMap().get("errorMessage");
-            logger.error(errorMessage);
-            throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_ERROR_SMDP_DOWNLOAD_ORDER, errorMessage);
+            logger.error(downloadOrderResponse.getStatusMessage());
+            throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_ERROR_SMDP_DOWNLOAD_ORDER, downloadOrderResponse.getStatusMessage());
         }
     }
 
