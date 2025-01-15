@@ -1553,6 +1553,8 @@ JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.billing.BillingEx
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.AllocatePaymentProcessor@|@
 
 [blockSubscriberService]
+JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@serviceTransactionIndex
+JavaProcessor@|@com.alepo.se.workflow.processor.base.NumberCheckProcessor@|@serviceTransactionIndex
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.service.CheckProvisioningStatusProcessor@|@
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.ValidateSubscriberStateProcessor@|@BLOCKED
