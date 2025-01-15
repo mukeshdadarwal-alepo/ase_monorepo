@@ -16,6 +16,7 @@ import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -137,7 +138,7 @@ public class SubscriberTagThread extends Thread
         DelegateResponse response = DelegateResponse.createResponse();
         response.setStatusKey(PipelineOperationsConstants.DELETESUBSCRIBERTAGS, SubscriberActivityErrorKeys.KEY_SUCCESS);
         SubscriberOperationsHistoryUtil historyThread = new SubscriberOperationsHistoryUtil(context, response, requestId,
-                UserObjectThreadLocal.getObject());
+                UserObjectThreadLocal.getObject(), CompanyThreadLocal.getCompanyId());
         // Intentionally calling run method, no thread spwaning required.
         historyThread.run();
     }

@@ -10,6 +10,8 @@ import com.alepo.se.workflow.handler.listener.DelegatePostOperationListener;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
+import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -82,8 +84,9 @@ public class OperationHistoryListener implements DelegatePostOperationListener
         if (response.getStatusCode() == 0)
         {
             String requestId = UIHelper.getNonNullStringValue(MDC.get("RequestId"));
+            long companyId = GetterUtil.getLong(UIHelper.getNonNullStringValue(MDC.get("companyId")), CompanyThreadLocal.getCompanyId());
             SubscriberOperationsHistoryUtil historyThread = new SubscriberOperationsHistoryUtil(ctx, response, requestId,
-                    UserObjectThreadLocal.getObject());
+                    UserObjectThreadLocal.getObject(), companyId);
             executor.execute(historyThread);
             historyThread = null;
         }
