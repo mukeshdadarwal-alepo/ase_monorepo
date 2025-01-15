@@ -1,9 +1,5 @@
 <%@ include file="../init.jsp" %>
 
-<%
-    String finalizeParam = request.getParameter("finalize");
-    boolean isFinalize = "true".equals(finalizeParam);
-%>
 <script type="text/javascript">
 
     function proceedDetails(event) {
