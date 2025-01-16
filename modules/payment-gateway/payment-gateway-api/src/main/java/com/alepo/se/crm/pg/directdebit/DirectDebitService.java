@@ -26,17 +26,13 @@ public class DirectDebitService
     private static Log logger = LogFactoryUtil.getLog(DirectDebitService.class);
     /** The thread count. */
     private Date date;
-
-
-    private static int getThreadCount()
-    {
-        return GetterUtil.getInteger(ConfUtil.getInstance().getKeyValue("Invoicing", "InvoicingThread", ""), 5);
-    }
+    private int threadCount;
 
 
     private DirectDebitService()
     {
         date = new Date();
+        threadCount = GetterUtil.getInteger(ConfUtil.getInstance().getKeyValue("Invoicing", "InvoicingThread", ""), 5);
     }
 
 
@@ -62,7 +58,7 @@ public class DirectDebitService
             builder.append(StringPool.NEW_LINE + "Min Count :" + minCount + StringPool.NEW_LINE);
             builder.append("Max Count :" + maxCount + StringPool.NEW_LINE);
             builder.append("Per Thread Debit Transaction :" + perThreadTransaction + StringPool.NEW_LINE);
-            builder.append("Number Of Threads :" + getThreadCount());
+            builder.append("Number Of Threads :" + threadCount);
             logger.info(builder.toString());
             processDirectDebit(perThreadTransaction, minCount, maxCount);
         }
@@ -71,7 +67,7 @@ public class DirectDebitService
 
     private void processDirectDebit(long perThreadInvoices, long minCount, long maxCount)
     {
-        ExecutorService executor = Executors.newFixedThreadPool(getThreadCount(), new DirectDebitThreadFactory());
+        ExecutorService executor = Executors.newFixedThreadPool(threadCount, new DirectDebitThreadFactory());
         if (minCount > 0 && maxCount > 0)
         {
             for (long i = minCount; i <= maxCount; i += perThreadInvoices)
@@ -131,15 +127,6 @@ public class DirectDebitService
 
         /** The integer. */
         private final AtomicInteger integer = new AtomicInteger(1);
-
-
-        /**
-         * Instantiates a new invoice thread factory.
-         */
-        public DirectDebitThreadFactory()
-        {
-            logger.info("Initialized DirectDebitThreadFactory Service with [" + getThreadCount() + "] threads");
-        }
 
 
         /*
