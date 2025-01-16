@@ -34,7 +34,6 @@ public class OperationsHistoryAPIProcessor extends RequestProcessor
 {
 
     private static Log logger = LogFactoryUtil.getLog(OperationsHistoryAPIProcessor.class);
-    private static final DateTimeFormatter DATEFORMATTER = DateTimeFormatter.ofPattern(AjaxHelper.getGlobalDateFormat());
 
 
     /**
