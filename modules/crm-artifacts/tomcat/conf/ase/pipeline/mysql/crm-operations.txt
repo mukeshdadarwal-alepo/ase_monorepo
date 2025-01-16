@@ -779,7 +779,8 @@ JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"
 JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@name,accumulation,serviceUnitType,description
 JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"entityClass":"com.alepo.se.crm.rc.model.TieredTariffPolicy","generatePrimaryKey":"true","command":"add","uniqueCheckColumns":"name,ratingGroupidentifier,serviceIdentifier"}
 
-[changePassword][This oepration is used to update Subscriner password]
+[changePassword][This operation is used to update Subscriber password]
+JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@password,oldPassword
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.ChangePasswordProcessor@|@
 
