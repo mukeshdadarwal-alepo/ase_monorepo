@@ -514,21 +514,18 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
         {
             _logger.trace("UserServiceWrapper.updatePassword ");
             User user = UserLocalServiceUtil.getUser(userId);
-            boolean keycloakPasswordChanged = false;
-            try
-            {
-                KeycloakUtil.getInstance().changePassword(user, password1, false);
-                keycloakPasswordChanged = true;
+            if (KeycloakUtil.getInstance().isSSOEnabled()) {
+                try {
+                    KeycloakUtil.getInstance().changePassword(user, password1, passwordReset);
+                } catch (Exception e) {
+                    _logger.error("Failed to update password in Keycloak: " + e.getMessage());
+                    throw new PortalException("Failed to change password in Keycloak: " + e.getMessage());
+                }
             }
-            catch (Exception e)
-            {
-                _logger.error("Failed to change password in Keycloak", e);
-                throw new PortalException("Failed to change password in Keycloak: " + e.getMessage());
-            }
-            if (keycloakPasswordChanged)
-            {
-                user = super.updatePassword(userId, password1, password2, passwordReset);
-            }
+
+            // If Keycloak update succeeded or wasn't needed, update in local DB
+            user = super.updatePassword(userId, password1, password2, passwordReset);
+            _logger.debug("User password updated successfully");
             AuditTrailThreadObject threadObect = AuditTrailThreadLocal.getThreadObect();
             threadObect.add(Map.of(2, user));
             Map<String, String> dummyMap = new HashMap<String, String>();
