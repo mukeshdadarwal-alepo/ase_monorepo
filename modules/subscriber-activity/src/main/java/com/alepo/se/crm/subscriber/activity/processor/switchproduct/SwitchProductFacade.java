@@ -98,7 +98,7 @@ public class SwitchProductFacade
         try
         {
             Subscriber subscriber = (Subscriber) ctx.getValue(Subscriber.class.getName());
-            List<ServiceRequest> actualServiceRequestList = getActualServiceRequestList(ctx);
+            List<ServiceRequest> actualServiceRequestList = getActualServiceRequestList(ctx, subscriber);
             ctx.setValue("actualServiceRequestList", actualServiceRequestList);
             List<ServicesTransactions> serviceTransactionsList = ServicesTransactionsLocalServiceUtil
                     .getActiveServiceTransactionsOfSubscriber(subscriber.getSubscriberIndex(), subscriber.getProductIndex());
@@ -349,11 +349,12 @@ public class SwitchProductFacade
      * based on the current context.
      *
      * @param ctx The delegate context containing necessary data for processing.
+     * @param subscriber
      * @return An ArrayList of ServiceRequest objects that are to be processed.
      *
      * @AIGeneratedComment.
      */
-    private ArrayList<ServiceRequest> getActualServiceRequestList(DelegateContext ctx)
+    private ArrayList<ServiceRequest> getActualServiceRequestList(DelegateContext ctx, Subscriber subscriber)
             throws AlepoRollBackException, NoSuchServiceOptionsException, SystemException
     {
         ArrayList<ServiceRequest> serviceRequestsList = new ArrayList<ServiceRequest>();
@@ -363,7 +364,7 @@ public class SwitchProductFacade
         // in processContextAndValidate method
         for (ServiceRequest serviceRequest : serviceRequests)
         {
-            validateIfAllowedForSwitch(serviceRequest.getServiceIndex());
+            validateIfServiceAllowedInSwitchPlan(serviceRequest, subscriber);
             serviceRequest.log(logger_);
             serviceRequestsList.add(serviceRequest);
         }
@@ -675,12 +676,13 @@ public class SwitchProductFacade
     }
 
 
-    private void validateIfAllowedForSwitch(long serviceIndex)
+    private void validateIfServiceAllowedInSwitchPlan(ServiceRequest serviceRequest, Subscriber subscriber)
     {
-        boolean isSimType = TagsAndTokensLocalServiceUtil.isTagAndTokenExists(Services.class.getName(), serviceIndex, StringPoolExt.SIM_TYPE);
-        if (isSimType)
+        boolean isSimType = TagsAndTokensLocalServiceUtil.isTagAndTokenExists(Services.class.getName(), serviceRequest.getServiceIndex(),
+                StringPoolExt.SIM_TYPE);
+        if (isSimType && !subscriber.hasEsim())
         {
-            throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_SERVICE_NOT_ALLOWED_FOR_SWITCH);
+            throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_SERVICE_NOT_ALLOWED_FOR_SWITCH, serviceRequest.getServiceName());
         }
     }
 }
