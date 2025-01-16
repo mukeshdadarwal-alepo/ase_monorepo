@@ -93,7 +93,7 @@ public class ValidateGiftCreditProcessor extends ValidateSubscriberBalanceProces
         DelegateResponse response = DelegateResponse.createResponse();
         try
         {
-            response = ValidateGiftCreditProcessor.validateGifterGifteeBanksAndCheckGifterBalance(ctx);
+            response = validateGifterGifteeBanksAndCheckGifterBalance(ctx);
         }
         catch (NumberFormatException | SystemException | PortalException e)
         {
@@ -118,7 +118,7 @@ public class ValidateGiftCreditProcessor extends ValidateSubscriberBalanceProces
      *
      * @AIGeneratedComment.
      */
-    private static DelegateResponse validateGifterGifteeBanksAndCheckGifterBalance(DelegateContext ctx)
+    private DelegateResponse validateGifterGifteeBanksAndCheckGifterBalance(DelegateContext ctx)
             throws SystemException, NumberFormatException, PortalException, AlepoCustomException, AlepoRollBackException
     {
         String pcrfDataBank = ConfUtil.getInstance().getKeyValue("Misc", "PCRFDataBank", "Message.properties");
