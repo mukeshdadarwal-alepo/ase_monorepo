@@ -38,6 +38,7 @@ RUN addgroup -g 1000 alepo && \
     chown -R alepo:alepo /home/alepo && \
     # Install required package and clean cache in same layer
     apk add --no-cache ttf-dejavu && \
+    apk add --no-cache tzdata && \
     rm -rf /var/cache/apk/*
 
 # Copy only cleaned files from builder
