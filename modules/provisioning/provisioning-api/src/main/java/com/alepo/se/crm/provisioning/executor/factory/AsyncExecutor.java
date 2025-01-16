@@ -1,13 +1,11 @@
 package com.alepo.se.crm.provisioning.executor.factory;
 
 import com.alepo.crm.provisioning.client.threadlocal.TokenObjectThreadLocal;
-import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.crm.provisioning.custom.model.ProvisioningCommandVO;
 import com.alepo.se.crm.provisioning.custom.model.ProvisioningList;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
-import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -32,14 +30,12 @@ public class AsyncExecutor implements IExecutor
 {
 
     private static Log logger = LogFactoryUtil.getLog(AsyncExecutor.class);
-    //To-Do : Manage the thread pool effectively, or configure it in the system settings to align with multitenancy support requirements.
     private static ExecutorService executor = Executors.newFixedThreadPool(16, new AsyncProvisioningThreadFactory());
-
-
-    private static int getThreadCount()
-    {
-        return GetterUtil.getInteger(ConfUtil.getInstance().getKeyValue("Provision", "ProvisioningThread", "admin.conf"), 16);
-    }
+    // To-Do : Manage the thread pool effectively, or configure it in the system settings
+    // to align with multitenancy support requirements.
+    // private static int threadCount =
+    // GetterUtil.getInteger(ConfUtil.getInstance().getKeyValue("Provision",
+    // "ProvisioningThread", "admin.conf"), 20);
 
 
     /**
@@ -86,19 +82,6 @@ public class AsyncExecutor implements IExecutor
          * @AIGeneratedComment.
          */
         private final AtomicInteger integer = new AtomicInteger(1);
-
-
-        /**
-         * Constructor for AsyncProvisioningThreadFactory. Initializes a new instance of
-         * the thread factory used for creating threads for asynchronous provisioning
-         * tasks.
-         *
-         * @AIGeneratedComment.
-         */
-        public AsyncProvisioningThreadFactory()
-        {
-            logger.info("Initialized Provisioning ExecutorService with [" + getThreadCount() + "] threads");
-        }
 
 
         /**
