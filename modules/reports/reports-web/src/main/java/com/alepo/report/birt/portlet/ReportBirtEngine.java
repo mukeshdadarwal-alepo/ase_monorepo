@@ -41,7 +41,6 @@ public class ReportBirtEngine
     protected static final Log logger = LogFactoryUtil.getLog(ReportBirtEngine.class);
     private static Properties configProps = new Properties();
     private final static String configFile = "BirtConfig.properties";
-    Map<String, String> confMap = ConfUtil.getInstance().getKeyValues("[BirtReport]", "Message.properties");
 
 
     /** The key map. */
