@@ -29,13 +29,7 @@ public class BatchInvoiceGenerator
 {
 
     private static Log logger = LogFactoryUtil.getLog(BatchInvoiceGenerator.class);
-    private final int threadCount = GetterUtil.getInteger(ConfUtil.getInstance().getKeyValue("Invoicing", "InvoicingThread", ""), 5);
-
-
-    private static int getThreadCount()
-    {
-        return GetterUtil.getInteger(ConfUtil.getInstance().getKeyValue("Invoicing", "InvoicingThread", ""), 5);
-    }
+    private int threadCount;
 
 
     /**
@@ -47,6 +41,7 @@ public class BatchInvoiceGenerator
      */
     private BatchInvoiceGenerator()
     {
+        threadCount = GetterUtil.getInteger(ConfUtil.getInstance().getKeyValue("Invoicing", "InvoicingThread", ""), 5);
     }
 
 
@@ -197,17 +192,6 @@ public class BatchInvoiceGenerator
          * @AIGeneratedComment.
          */
         private final AtomicInteger integer = new AtomicInteger(1);
-
-
-        /**
-         * Constructor for the InvoiceThreadFactory which initializes a new instance.
-         *
-         * @AIGeneratedComment.
-         */
-        public InvoiceThreadFactory()
-        {
-            logger.info("Initialized Provisioning ExecutorService with [" + getThreadCount() + "] threads");
-        }
 
 
         /**
