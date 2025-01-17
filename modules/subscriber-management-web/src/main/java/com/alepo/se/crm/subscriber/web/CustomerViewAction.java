@@ -241,14 +241,20 @@ public class CustomerViewAction extends GenericPortlet
     public void renderSpecific(RenderRequest renderRequest, RenderResponse renderResponse) throws IOException, PortletException
     {
         String cmd = renderRequest.getParameter("CMD");
+        logger.info("Commmad is :" + cmd);
         if (cmd == null)
         {
             cmd = "view";
         }
         // setting user index as recId in session object for recently viewed 360 customer
         PortletSession session = renderRequest.getPortletSession();
-        String recId = decodeParameter(renderRequest, "recId");
-        String userId = decodeParameter(renderRequest, "userId");
+        String recId = renderRequest.getParameter("recId");
+        String userId = renderRequest.getParameter("userId");
+        if (cmd.equals("view"))
+        {
+            recId = decodeParameter(recId, "recId");
+            userId = decodeParameter(userId, "userId");
+        }
         if (recId == null)
         {
             try
@@ -433,11 +439,12 @@ public class CustomerViewAction extends GenericPortlet
     }
 
 
-    private String decodeParameter(RenderRequest request, String paramName)
+    private String decodeParameter(String encodedValue, String paramName)
     {
         try
         {
-            String encodedValue = request.getParameter(paramName);
+            logger.info("Decoding param :" + paramName);
+            logger.info("Decoding value :" + encodedValue);
             if (encodedValue != null)
             {
                 return new String(Base64.decode(encodedValue), StandardCharsets.UTF_8);
