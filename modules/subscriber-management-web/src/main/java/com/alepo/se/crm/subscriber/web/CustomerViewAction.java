@@ -74,7 +74,7 @@ public class CustomerViewAction extends GenericPortlet
     private static final SimpleDateFormat df = new SimpleDateFormat(ConfUtil.get("admin.date.format") + " " + ConfUtil.get("admin.time.format"));
     private static boolean isViewEnabled = GetterUtil
             .getBoolean(ConfUtil.getInstance().getKeyValue("ViewAllSubscriber", "ViewAllSubscriber", "Message.properties"));
-
+    private final static String CUSTOMER_360_JSP_PATH = "/360customerview/customer_view.jsp";
 
     /**
      * Processes a specific action request for a given entity and constructs a response.
@@ -241,6 +241,7 @@ public class CustomerViewAction extends GenericPortlet
     public void renderSpecific(RenderRequest renderRequest, RenderResponse renderResponse) throws IOException, PortletException
     {
         String cmd = renderRequest.getParameter("CMD");
+        String mvcPath = renderRequest.getParameter("mvcPath");
         if (cmd == null)
         {
             cmd = "view";
@@ -249,7 +250,7 @@ public class CustomerViewAction extends GenericPortlet
         PortletSession session = renderRequest.getPortletSession();
         String recId = renderRequest.getParameter("recId");
         String userId = renderRequest.getParameter("userId");
-        if (cmd.equals("view"))
+        if (cmd.equals("view") && mvcPath.equalsIgnoreCase(CUSTOMER_360_JSP_PATH))
         {
             recId = decodeParameter(recId, "recId");
             userId = decodeParameter(userId, "userId");

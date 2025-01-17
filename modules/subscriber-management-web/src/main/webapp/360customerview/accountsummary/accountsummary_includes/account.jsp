@@ -162,7 +162,9 @@
             userURL.setParameter("mvc_Path", "/360customerview/view.jsp");
             userURL.setParameter("CMD", "view");
             %>
-            var url = '<%=pURL%>'+ '&userIndex=' +  userIndex + '&_' + '<%=userpName%>' + '_recId=' + userIndex + '&userId=' + userId ;
+            var encodedUserIndex = base64EncodeUTF8(userIndex);
+			var encodedUserId = base64EncodeUTF8(userId);
+            var url = '<%=pURL%>'+ '&userIndex=' +  encodedUserIndex + '&_' + '<%=userpName%>' + '_recId=' + encodedUserIndex + '&userId=' + encodedUserId ;
             window.location=url;
     }
 
