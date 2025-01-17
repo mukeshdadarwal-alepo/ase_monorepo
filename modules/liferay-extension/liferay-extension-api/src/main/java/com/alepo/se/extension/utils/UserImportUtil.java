@@ -38,7 +38,6 @@ import com.liferay.portal.kernel.exception.UserScreenNameException;
 import com.liferay.portal.kernel.search.Indexer;
 import com.liferay.portal.kernel.search.IndexerRegistryUtil;
 
-
 /**
  * The UserImportUtil class, provides utilities for importing user data into the system.
  *
