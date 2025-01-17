@@ -35,6 +35,9 @@ import com.liferay.portal.kernel.exception.UserIdException;
 import com.liferay.portal.kernel.exception.UserPasswordException;
 import com.liferay.portal.kernel.exception.UserScreenNameException;
 
+import com.liferay.portal.kernel.search.Indexer;
+import com.liferay.portal.kernel.search.IndexerRegistryUtil;
+
 
 /**
  * The UserImportUtil class, provides utilities for importing user data into the system.
@@ -221,9 +224,22 @@ public class UserImportUtil
     protected Object[] addUser(Map<String, Object> dataMap, long creatorUser, long companyId)
             throws SystemException, AlepoCustomException, PortalException
     {
-        boolean userActiveFlag = SystemUserHelper.getBoolean(dataMap, "userActive");
-        User user = SystemUserHelper.addUser(dataMap, creatorUser, companyId, userActiveFlag);
-        return new Object[]{user, StringPool.BLANK};
+        // Store the current indexer
+        Indexer<?> indexer = IndexerRegistryUtil.getIndexer(User.class);
+        try {
+            // Unregister the indexer for User. 
+            if (indexer != null) {
+                IndexerRegistryUtil.unregister(User.class.getName());
+            }
+            boolean userActiveFlag = SystemUserHelper.getBoolean(dataMap, "userActive");
+            User user = SystemUserHelper.addUser(dataMap, creatorUser, companyId, userActiveFlag);
+            return new Object[]{user, StringPool.BLANK};
+        } finally {
+            // Re-register the indexer if it was previously registered
+            if (indexer != null) {
+                IndexerRegistryUtil.register(indexer);
+            }
+        }
     }
 
 
