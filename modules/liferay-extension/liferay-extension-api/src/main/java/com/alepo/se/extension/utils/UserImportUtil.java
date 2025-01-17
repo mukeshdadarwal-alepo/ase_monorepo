@@ -223,7 +223,13 @@ public class UserImportUtil
     protected Object[] addUser(Map<String, Object> dataMap, long creatorUser, long companyId)
             throws SystemException, AlepoCustomException, PortalException
     {
-        // Store the current indexer
+        /*
+         * Temporarily unregister the User indexer to prevent indexing during user creation.
+         * This is necessary to avoid Elasticsearch connectivity issues while creating system users.
+         * The indexer will be re-registered in the finally block to ensure normal indexing 
+         * resumes after user creation.
+         * * @AIGeneratedComment.
+         */
         final Indexer<?> indexer = IndexerRegistryUtil.getIndexer(User.class);
         try {
             // Unregister the indexer for User. 
