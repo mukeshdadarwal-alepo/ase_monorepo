@@ -56,7 +56,6 @@ public class ValidateGiftCreditProcessor extends ValidateSubscriberBalanceProces
 {
 
     protected final static Log logger = LogFactoryUtil.getLog(ValidateGiftCreditProcessor.class.getName());
-    private static final String pcrfDataBank = ConfUtil.getInstance().getKeyValue("Misc", "PCRFDataBank", "Message.properties");
     private static final int perTransaction = 1;
     private static final int daily = 2;
     private static final int monthly = 3;
@@ -94,7 +93,7 @@ public class ValidateGiftCreditProcessor extends ValidateSubscriberBalanceProces
         DelegateResponse response = DelegateResponse.createResponse();
         try
         {
-            response = ValidateGiftCreditProcessor.validateGifterGifteeBanksAndCheckGifterBalance(ctx);
+            response = validateGifterGifteeBanksAndCheckGifterBalance(ctx);
         }
         catch (NumberFormatException | SystemException | PortalException e)
         {
@@ -119,9 +118,10 @@ public class ValidateGiftCreditProcessor extends ValidateSubscriberBalanceProces
      *
      * @AIGeneratedComment.
      */
-    private static DelegateResponse validateGifterGifteeBanksAndCheckGifterBalance(DelegateContext ctx)
+    private DelegateResponse validateGifterGifteeBanksAndCheckGifterBalance(DelegateContext ctx)
             throws SystemException, NumberFormatException, PortalException, AlepoCustomException, AlepoRollBackException
     {
+        String pcrfDataBank = ConfUtil.getInstance().getKeyValue("Misc", "PCRFDataBank", "Message.properties");
         Subscriber subscriber = (Subscriber) ctx.getValue(Subscriber.class.getName());
         Subscriber gifteeSubscriber = null;
         String[] bankTypeToCredit = String.valueOf(ctx.getValue("bankTypeToCredit")).split(";;");

@@ -1,4 +1,5 @@
 package com.alepo.se.crm.subscriber.activity.processor.qrcode;
+
 import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.crm.provisioning.exception.NoSuchProvisioningTargetsException;
 import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
@@ -10,10 +11,14 @@ import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+
 import java.net.MalformedURLException;
 import java.net.URL;
 import java.util.Map;
+
 import org.apache.commons.lang.StringUtils;
+
+
 /**
  * Provides utility methods for creating and processing QR codes. This final class
  * includes static methods for generating QR code images and preparing data for QR code
@@ -25,8 +30,10 @@ import org.apache.commons.lang.StringUtils;
  */
 public final class QRCodeHelper
 {
+
     private static final Log logger = LogFactoryUtil.getLog(QRCodeHelper.class);
-    private static final Map<String, String> QRCodePolicyMap = ConfUtil.getInstance().getKeyValues("[QRCodePolicy]", "admin.conf");
+
+
     /**
      * Private constructor to prevent instantiation of this utility class. The
      * QRCodeHelper class contains only static methods and should not be instantiated.
@@ -36,6 +43,8 @@ public final class QRCodeHelper
     private QRCodeHelper()
     {
     }
+
+
     /**
      * Constructs the final string to be encoded into a QR code from a map of parameters.
      * This method takes a map with key-value pairs representing QR code data and
@@ -48,6 +57,7 @@ public final class QRCodeHelper
      */
     public static String getFinalStringForQRCode(Map<String, Object> paramMap)
     {
+        Map<String, String> QRCodePolicyMap = ConfUtil.getInstance().getKeyValues("[QRCodePolicy]", "admin.conf");
         String qrCodeKeys = QRCodePolicyMap.get("QRKeys");
         logger.info("Configured QRKeys : " + qrCodeKeys);
         JSONObject jsonObj = JSONFactoryUtil.createJSONObject();
@@ -85,6 +95,8 @@ public final class QRCodeHelper
         logger.info("Final QR Code object : " + jsonObj.toString());
         return jsonObj.toString();
     }
+
+
     /**
      * Generates a QR code image as a Base64 encoded string based on the provided QR code
      * data. The method takes a string representing QR code data and encodes it into a QR
@@ -99,6 +111,7 @@ public final class QRCodeHelper
      */
     public static String createQRCode(String qrCodeString) throws JSONException
     {
+        Map<String, String> QRCodePolicyMap = ConfUtil.getInstance().getKeyValues("[QRCodePolicy]", "admin.conf");
         JSONObject jsonObj = JSONFactoryUtil.createJSONObject(qrCodeString);
         String separator = QRCodePolicyMap.get("Separator");
         String qrString = QRCodePolicyMap.get("QRFormat");
@@ -118,4 +131,3 @@ public final class QRCodeHelper
         return qrString;
     }
 }
-

@@ -33,7 +33,7 @@ public class BatchSubscriberTagHandler
 {
 
     private static Log logger = LogFactoryUtil.getLog(BatchSubscriberTagHandler.class);
-    private static int threadCount = GetterUtil.getInteger(ConfUtil.getInstance().getKeyValue("Invoicing", "InvoicingThread", ""), 5);
+    private int threadCount;
 
 
     /**
@@ -45,6 +45,7 @@ public class BatchSubscriberTagHandler
      */
     private BatchSubscriberTagHandler()
     {
+        threadCount = GetterUtil.getInteger(ConfUtil.getInstance().getKeyValue("Invoicing", "InvoicingThread", ""), 5);
     }
 
 
@@ -228,18 +229,6 @@ public class BatchSubscriberTagHandler
          * @AIGeneratedComment.
          */
         private final AtomicInteger integer = new AtomicInteger(1);
-
-
-        /**
-         * Constructor for the UpdateThreadFactory class. Initializes a new instance of
-         * the factory used for creating threads.
-         *
-         * @AIGeneratedComment.
-         */
-        public UpdateThreadFactory()
-        {
-            logger.info("Initialized Provisioning ExecutorService with [" + threadCount + "] threads");
-        }
 
 
         /**

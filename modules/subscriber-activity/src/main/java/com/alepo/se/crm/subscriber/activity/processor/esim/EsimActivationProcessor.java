@@ -51,11 +51,11 @@ public class EsimActivationProcessor extends RequestProcessorAbstract
 {
 
     private static Log logger = LogFactoryUtil.getLog(EsimActivationProcessor.class);
-    static Map<String, String> esimConfig = ConfUtil.getConfiguration("admin", "", "esim");
+    Map<String, String> esimConfig = ConfUtil.getConfiguration("admin", "", "esim");
     ProvisioningTargets provisioningTarget = null;
     static String smdpServerURL = StringPool.BLANK;
     JSONObject jsonObject = JSONFactoryUtil.createJSONObject();
-    static String esimAPIKeys = esimConfig.get("esimAPIKeys");
+    String esimAPIKeys = esimConfig.get("esimAPIKeys");
 
 
     /**
@@ -91,7 +91,7 @@ public class EsimActivationProcessor extends RequestProcessorAbstract
         DelegateResponse response = getNewResponseObject();
         String configParameters = getConfigurationParamName();
         try
-        {            
+        {
             boolean isEsimLoggingEnable = GetterUtil.getBoolean(ConfUtil.getInstance().getKeyFromValue("admin", "esim", "enableEsimApisLogging"),
                     false);
             String apiURL = StringPool.BLANK;
