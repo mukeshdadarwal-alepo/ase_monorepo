@@ -632,7 +632,9 @@
 			pURL.setParameter("mvcPath", "/360customerview/customer_view.jsp");
 			pURL.setParameter("CMD", "view");
 			%>
-			var url = '<%=pURL%>'+ '&userIndex=' +  userIndex + '&_' + '<%=pName%>' + '_recId=' + userIndex + '&userId=' + userId ;
+			var encodedUserIndex = base64EncodeUTF8(userIndex);
+			var encodedUserId = base64EncodeUTF8(userId);
+			var url = '<%=pURL%>'+ '&userIndex=' +  encodedUserIndex + '&_' + '<%=pName%>' + '_recId=' + encodedUserIndex + '&userId=' + encodedUserId ;
 			window.location=url;
 	}
 	function createAdjustLink(bankInstanceId)

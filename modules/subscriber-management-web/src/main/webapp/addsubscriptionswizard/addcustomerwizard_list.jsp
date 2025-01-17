@@ -67,11 +67,13 @@
 		pUsersURL.setParameter("mvcPath", "/360customerview/customer_view.jsp");
 		pUsersURL.setParameter("CMD", "view");
 	%>
+		var encodedUserIndex = base64EncodeUTF8('<%=String.valueOf(subscriberIndex)%>');
+		var encodedUserId = base64EncodeUTF8('<%=subscriber.getSubscriberId()%>');
 		var url = '<%=pUsersURL%>' + 
-					'&userIndex=' +  <%=subscriberIndex%>  + 
+					'&userIndex=' +  encodedUserIndex  + 
 					'&_' + '<%=pName%>' + 
-					'_recId=' + <%=subscriberIndex%> + 
-					'&userId='+'<%=subscriber.getSubscriberId()%>'+  
+					'_recId=' + encodedUserIndex + 
+					'&userId='+ encodedUserId +  
 					'&refreshTime=<%=currentTime%>';
 					console.log("uds",url);
 		return url;
