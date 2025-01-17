@@ -5,7 +5,9 @@ import com.liferay.portal.kernel.events.LifecycleAction;
 import com.liferay.portal.kernel.events.LifecycleEvent;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
-import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
+import com.liferay.portal.kernel.model.Company;
+import com.liferay.portal.kernel.service.CompanyLocalServiceUtil;
+import com.liferay.portal.kernel.util.PropsUtil;
 import com.liferay.portal.security.service.access.policy.model.SAPEntry;
 import com.liferay.portal.security.service.access.policy.service.SAPEntryLocalService;
 import com.liferay.portal.security.service.access.policy.service.SAPEntryLocalServiceUtil;
@@ -50,6 +52,7 @@ public class ServiceAccessPolicyAction implements LifecycleAction
         if (_log.isInfoEnabled())
         {
             _log.info("activate");
+            updateSystemServiceAccessPolicies();
         }
     }
 
@@ -70,10 +73,25 @@ public class ServiceAccessPolicyAction implements LifecycleAction
     @Override
     public void processLifecycleEvent(LifecycleEvent lifecycleEvent) throws ActionException
     {
+    }
+
+    /**
+     * The method updateSystemDefaultServiceAccessPolicies, updates the System Default Service Access Policy 
+     * by adding new service signatures for user service and notification triggers to the existing allowed 
+     * services list. It retrieves the company's SAP entry, appends new signatures if they don't exist, 
+     * and updates the entry.
+     *
+     * @throws PortalException when company information cannot be retrieved or SAP entry update fails
+     * @see SAPEntry
+     * @AIGeneratedComment.
+     */
+    private void updateSystemServiceAccessPolicies(){
         try
         {
             _log.info("ServiceAccessPolicyAction activated successfully initialized! ");
-            SAPEntry sapEntry = _sapEntryLocalService.getSAPEntry(CompanyThreadLocal.getCompanyId(), "SYSTEM_DEFAULT");
+            final String webId = PropsUtil.get("company.default.web.id");
+            Company company = CompanyLocalServiceUtil.getCompanyByWebId(webId);
+            SAPEntry sapEntry = _sapEntryLocalService.getSAPEntry(company.getCompanyId(), "SYSTEM_DEFAULT");
             String allowedServiceSignatures = sapEntry.getAllowedServiceSignatures();
             List<String> newServiceSignatures = Arrays.asList("com.liferay.portal.kernel.service.UserService#getCurrentUser",
                     "com.alepo.se.notification.service.NotificationService#trigger"
