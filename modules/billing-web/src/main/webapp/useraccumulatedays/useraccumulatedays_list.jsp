@@ -18,7 +18,7 @@ pUsersURL.setParameter("CMD", "view");
 String currentTime = String.valueOf(System.currentTimeMillis());    
 %>
 
-<script type="text/javascript" src="<%=ctxPath%>/js/base64Utils.js?t=<%=timeStamp%>">
+<script type="text/javascript" src="<%=ctxPath%>/js/base64Utils.js?t=<%=currentTime%>">
 </script>
 <script type="text/javascript">
 	function renderURL(userId, userIndex) 
