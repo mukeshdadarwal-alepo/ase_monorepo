@@ -51,6 +51,20 @@ public final class FeeCategoryConstants
         {
             return name;
         }
+
+
+        public long getDefaultTypeIndex()
+        {
+            try
+            {
+                return getDefaultTypeIndexForFeeCategory(category);
+            }
+            catch (SystemException | PortalException e)
+            {
+                logger.error("Error occcured while fetching the Fees Type Index by category : " + category, e);
+            }
+            return 0;
+        }
     }
 
 
