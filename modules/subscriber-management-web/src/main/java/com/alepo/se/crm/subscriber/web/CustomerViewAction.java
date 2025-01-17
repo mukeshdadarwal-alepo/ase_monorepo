@@ -18,7 +18,6 @@ import com.alepo.se.crm.subscriber.pojo.SubscriptionDetails;
 import com.alepo.se.crm.subscriber.service.BankInstancesLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.extension.constants.RoleBasedAccessConstants;
-import com.alepo.se.taglib.util.LiferayExtensionHelper;
 import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
@@ -325,17 +324,13 @@ public class CustomerViewAction extends GenericPortlet
             renderRequest.setAttribute("sInfo", sDetails);
             renderRequest.setAttribute("billingInfo", billingInfo);
         }
-        if (customerPojo != null && customerPojo.getSubscriberDetail() != null)
+        // TODO: resolve mapping.findformward
+        if (customerPojo != null && customerPojo.getSubscriberDetail() != null
+                && checkIfValidAffiliate(renderRequest, customerPojo.getSubscriberDetail().getAffiliateIndex()))
         {
-            boolean isValidAccess = checkIfValidAffiliate(renderRequest, customerPojo.getSubscriberDetail().getAffiliateIndex());
-            if (!isValidAccess)
-            {
-                logger.warn("Invalid access attempt detected for subscriber: " + recId);
-                renderResponse.getWriter().write("Access Denied: You don't have permission to view this subscriber");
-                return;
-            }
-            super.renderSpecific(renderRequest, renderResponse);
+            // return mapping.findForward("ase.subscriberdetails.view");
         }
+        super.renderSpecific(renderRequest, renderResponse);
     }
 
 
@@ -355,18 +350,11 @@ public class CustomerViewAction extends GenericPortlet
         boolean validFlag = false;
         if (isViewEnabled)
         {
-            validFlag = true;
             return validFlag;
         }
         HttpServletRequest request = PortalUtil.getHttpServletRequest(renderRequest);
-        long affiliateIndex = LiferayExtensionHelper.getLoggedInAffiliateIndex();
-        String loggedUserIdName = LiferayExtensionHelper.getLoggedInUserScreenName();
-        if (loggedUserIdName.equals("master") && affiliateIndex == 0)
-        {
-            logger.debug("Logged in with master user");
-            validFlag = true;
-        }
-        if (affiliateIndex == (long) usersAffiliateIndex)
+        long affiliateIndex = GetterUtil.getLong(String.valueOf(request.getSession().getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX)));
+        if (affiliateIndex != (long) usersAffiliateIndex)
         {
             logger.debug("affiliateIndex : " + affiliateIndex);
             validFlag = true;
@@ -374,9 +362,9 @@ public class CustomerViewAction extends GenericPortlet
         try
         {
             Affiliates affiliates = AffiliatesLocalServiceUtil.getAffiliates(affiliateIndex);
-            if ((isViewEnabled && affiliates != null && affiliates.getPartnerType() != 3))
+            if ((affiliates != null && affiliates.getPartnerType() != 3))
             {
-                validFlag = true;
+                validFlag = false;
             }
         }
         catch (PortalException | SystemException e)
