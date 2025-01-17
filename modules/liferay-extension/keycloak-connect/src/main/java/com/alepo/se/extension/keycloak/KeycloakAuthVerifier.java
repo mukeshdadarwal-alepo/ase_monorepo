@@ -48,7 +48,7 @@ public class KeycloakAuthVerifier implements AuthVerifier
 
     private static final Log _log = LogFactoryUtil.getLog(KeycloakAuthVerifier.class);
     private static final String BEARER_PREFIX = "Bearer ";
-    private static final int DEFAULT_SCOPE_COUNT = 10;
+    private static final int DEFAULT_SCOPE_COUNT = 100;
     @Reference
     private UserLocalService _userLocalService;
     @Reference
