@@ -81,7 +81,7 @@ public class ScriptExecutor
      */
     private Long subscriberIndex;
     private static Map<String, ExecutionInstance> executors = new HashMap<String, ExecutionInstance>();
-    private static Map<String, String> provisionConfMap = ConfUtil.getInstance().getKeyValues("Provision", "");
+    private Map<String, String> provisionConfMap = ConfUtil.getInstance().getKeyValues("Provision", "");
     private boolean basicAuth = false;
     private int retryInterval = GetterUtil.getInteger(provisionConfMap.get("retryInterval"), 200);
     String scriptFilePath;
