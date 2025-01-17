@@ -6,11 +6,8 @@ import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessor;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
-import com.alepo.se.workflow.utils.AjaxHelper;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
-
-import java.time.format.DateTimeFormatter;
 
 import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
@@ -34,7 +31,6 @@ public class OperationsHistoryAPIProcessor extends RequestProcessor
 {
 
     private static Log logger = LogFactoryUtil.getLog(OperationsHistoryAPIProcessor.class);
-    private static final DateTimeFormatter DATEFORMATTER = DateTimeFormatter.ofPattern(AjaxHelper.GLOBAL_DATE_FORMAT);
 
 
     /**
