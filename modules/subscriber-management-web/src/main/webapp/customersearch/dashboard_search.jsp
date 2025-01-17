@@ -54,7 +54,8 @@ function createUserSearchURL(formId) {
             async: false,
             success: function(data) {
                 if (data.directRedirect == true) {
-                    directURL = directURL + '&_customerview_WAR_subscribermanagement_recId=' + data.userIndex;
+                	var encodedUserIndex = base64EncodeUTF8(data.userIndex);
+                    directURL = directURL + '&_customerview_WAR_subscribermanagement_recId=' + encodedUserIndex;
                     form_url = directURL;
                 }
             },

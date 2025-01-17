@@ -1,14 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
 <%@ include file="../init.jsp" %>
 <% 
 	long plidVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"customerview_WAR_subscribermanagement");
@@ -34,10 +23,6 @@
 	renderURLajx1.setParameter("AJAX_CMD", "setSession");
 	String checkBox1 = "<input type='checkbox' name='" + plns + "check' onClick='" + plns + "checkAll(this);'/>";
 	
-	renderURL.setParameter("mvcPath", "/360customerview/customer_view.jsp");
- 	renderURL.setParameter("recId", "recId_value");  
- 	renderURL.setParameter("CMD", "viewpage"); 
- 	
 	PortletURL renderURL3 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	renderURL3.setParameter("mvcPath", "/ase/home_action");
 	//renderURL3.setParameter("CMD","approve");
@@ -278,21 +263,21 @@ $(document).ready(function() {
 		pUsersURL.setParameter("CMD", "view");
 		String currentTime=String.valueOf(System.currentTimeMillis());
 	%>
-		// Base64 encode the parameters
-    	var encodedUserIndex = btoa(userIndex.toString());
-    	var encodedUserId = btoa(userId.toString());
+		var encodedUserIndex = base64EncodeUTF8(userIndex);
+		var encodedUserId = base64EncodeUTF8(userId);
+		
 		var url = '<%=pUsersURL%>' + 
-					'&userIndex=' +   encodeURIComponent(encodedUserIndex) + 
-					'&_' + '<%=pName%>' + 
-					'_recId=' + encodeURIComponent(encodedUserIndex) + 
-					'&userId=' + encodeURIComponent(encodedUserId) + 
-					'&refreshTime=<%=currentTime%>';
+        		'&userIndex=' + encodedUserIndex + 
+        		'&_' + '<%=pName%>' + 
+        		'_recId=' + encodedUserIndex +
+        		'&userId=' + encodedUserId + 
+        		'&refreshTime=<%=currentTime%>';
+        
 		if(withoutAnchor != null){
 			return url;
 		}			
 		return '<a href="' + url + '">' + userId + '</a>'
 	}
-
 	
 	function setSession(msg) {
 		jQuery.ajax({   

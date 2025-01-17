@@ -82,11 +82,13 @@
 		}
 		
 		function showUser(event, treeId, treeNode) {
+			var encodedUserIndex = base64EncodeUTF8(treeNode.userIndex);
+			var encodedUserId = base64EncodeUTF8(treeNode.id);
 			var url = '<%=viewUserURL%>' + 
-					'&userIndex=' +  treeNode.userIndex + 
+					'&userIndex=' +  encodedUserIndex + 
 					'&_' + "customerview_WAR_subscribermanagement" + 
-					'_recId=' + treeNode.userIndex + 
-					'&userId=' + treeNode.id + 
+					'_recId=' + encodedUserIndex + 
+					'&userId=' + encodedUserId + 
 					'&refreshTime=<%=millis%>';
 			parent.location.href = url;
 		}

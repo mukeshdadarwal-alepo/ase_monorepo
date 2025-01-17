@@ -3,19 +3,13 @@
 <%@page import="com.alepo.se.crm.subscriber.exception.NoSuchSubscriberException"%>
 <%@page import="com.liferay.portal.kernel.model.Layout"%>
 <%@page import="com.liferay.portal.kernel.util.Base64" %>
+<%@page import="java.nio.charset.StandardCharsets" %>
 
 <%
-	Log logger=LogFactoryUtil.getLog("customer_view.jsp");
-	String recId = (String) request.getParameter("recId");
-	boolean isViewHierarchyShown = false;
 	try{
-	    if (recId != null) {
-	        try {
-	            recId = new String(Base64.decode(recId));
-	        } catch (Exception e) {
-	            logger.error("Error decoding recId", e);
-	        }
-	    }
+	    Log logger=LogFactoryUtil.getLog("customer_view.jsp");
+		String recId = new String(Base64.decode(request.getParameter("recId")), StandardCharsets.UTF_8);
+		boolean isViewHierarchyShown = false;
 		if(recId == null)
 		{
 			recId = (String) session.getAttribute("sessionRecId");
@@ -253,6 +247,6 @@ jQuery(document).ready(function()
 
 <%}catch(Exception e){ %>
 
-<span class="response portlet-msg-error">Error Fetching User [User Index=<%=recId %>]</span>
+<span class="response portlet-msg-error">Error Fetching User</span>
 
 <%} %>

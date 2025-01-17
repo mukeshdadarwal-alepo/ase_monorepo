@@ -31,9 +31,9 @@ import com.liferay.portal.kernel.util.Base64;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
 import com.liferay.portal.kernel.util.PortalUtil;
-import com.liferay.portal.struts.model.ActionForward;
 
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
@@ -75,26 +75,6 @@ public class CustomerViewAction extends GenericPortlet
     private static boolean isViewEnabled = GetterUtil
             .getBoolean(ConfUtil.getInstance().getKeyValue("ViewAllSubscriber", "ViewAllSubscriber", "Message.properties"));
 
-    
-    /**
-     * Decodes a Base64 encoded string parameter from the request.
-     * 
-     * @param request The request containing the encoded parameter
-     * @param paramName The name of the parameter to decode
-     * @return The decoded string value, or null if not found
-     */
-    private String decodeParameter(RenderRequest request, String paramName) {
-        String encodedValue = request.getParameter(paramName);
-        if (encodedValue != null) {
-            try {
-                return new String(Base64.decode(encodedValue));
-            } catch (Exception e) {
-                logger.error("Error decoding parameter " + paramName, e);
-                return null;
-            }
-        }
-        return null;
-    }
 
     /**
      * Processes a specific action request for a given entity and constructs a response.
@@ -265,31 +245,16 @@ public class CustomerViewAction extends GenericPortlet
         {
             cmd = "view";
         }
-        
-        // Decode Base64 encoded parameters
-        String recId = null;
-        String encodedRecId = renderRequest.getParameter("recId");
-        if (encodedRecId != null) {
-            try {
-                recId = new String(Base64.decode(encodedRecId));
-            } catch (Exception e) {
-                logger.error("Error decoding recId: " + e.getMessage(), e);
-                recId = encodedRecId; // Fallback to encoded value if decoding fails
-            }
-        }
-        
         // setting user index as recId in session object for recently viewed 360 customer
         PortletSession session = renderRequest.getPortletSession();
+        String recId = decodeParameter(renderRequest, "recId");
+        String userId = decodeParameter(renderRequest, "userId");
         if (recId == null)
         {
             try
             {
-                String encodedUserId = renderRequest.getParameter("userId");
-                if(encodedUserId != null) {
-                    String subscriberId = new String(Base64.decode(encodedUserId));
-                    Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(subscriberId);
-                    recId = String.valueOf(subscriber.getSubscriberIndex());
-                }
+                Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(userId);
+                recId = String.valueOf(subscriber.getSubscriberIndex());
             }
             catch (NoSuchSubscriberException | SystemException e)
             {
@@ -326,14 +291,6 @@ public class CustomerViewAction extends GenericPortlet
             logger.debug("cmd: view, userIndex: " + userIndex);
             if (StringUtils.isEmpty(userIndex))
             {
-                String encodedUserId = renderRequest.getParameter("userId");
-                String userId = null;
-                try {
-                    userId = new String(Base64.decode(encodedUserId));
-                } catch (Exception e) {
-                    logger.error("Error decoding userId: " + e.getMessage(), e);
-                    userId = encodedUserId; // Fallback to encoded value
-                }
                 customerPojo = new CustomerViewPojo(userId);
             }
             else
@@ -348,14 +305,6 @@ public class CustomerViewAction extends GenericPortlet
             logger.debug("cmd: view, userIndex: " + userIndex);
             if (StringUtils.isEmpty(userIndex))
             {
-                String encodedUserId = renderRequest.getParameter("userId");
-                String userId = null;
-                try {
-                    userId = new String(Base64.decode(encodedUserId));
-                } catch (Exception e) {
-                    logger.error("Error decoding userId: " + e.getMessage(), e);
-                    userId = encodedUserId; // Fallback to encoded value
-                }
                 customerPojo = new CustomerViewPojo(userId);
             }
             else
@@ -378,7 +327,7 @@ public class CustomerViewAction extends GenericPortlet
         if (customerPojo != null && customerPojo.getSubscriberDetail() != null
                 && checkIfValidAffiliate(renderRequest, customerPojo.getSubscriberDetail().getAffiliateIndex()))
         {
-            // return mapping.findForward("ase.subscriberdetails.view"); 
+            // return mapping.findForward("ase.subscriberdetails.view");
         }
         super.renderSpecific(renderRequest, renderResponse);
     }
@@ -481,5 +430,23 @@ public class CustomerViewAction extends GenericPortlet
             logger.error(e);
         }
         return actionResponseClass;
+    }
+
+
+    private String decodeParameter(RenderRequest request, String paramName)
+    {
+        try
+        {
+            String encodedValue = request.getParameter(paramName);
+            if (encodedValue != null)
+            {
+                return new String(Base64.decode(encodedValue), StandardCharsets.UTF_8);
+            }
+        }
+        catch (Exception e)
+        {
+            logger.error("Error decoding parameter " + paramName, e);
+        }
+        return StringPool.BLANK;
     }
 }
