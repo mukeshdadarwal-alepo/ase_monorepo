@@ -17,7 +17,11 @@ import com.alepo.se.crm.pc.service.PlanLocalServiceUtil;
 import com.alepo.se.crm.reseller.model.AffiliateHierarchy;
 import com.alepo.se.crm.reseller.service.AffiliateHierarchyLocalServiceUtil;
 import com.alepo.se.crm.subscriber.constants.SubscriberManagementErrorKeys;
-import com.alepo.se.crm.subscriber.model.*;
+import com.alepo.se.crm.subscriber.model.FreezeRequests;
+import com.alepo.se.crm.subscriber.model.PortRequests;
+import com.alepo.se.crm.subscriber.model.Subscriber;
+import com.alepo.se.crm.subscriber.model.SubscriberDetail;
+import com.alepo.se.crm.subscriber.model.SubscriberRewardPoint;
 import com.alepo.se.crm.subscriber.service.FreezeRequestsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.PortRequestsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
@@ -351,27 +355,25 @@ public class GetSubscriberInfoProcessor extends RequestProcessorAbstract
     {
         try
         {
-            InventoryType iccidType = InventoryTypeLocalServiceUtil.getInventoryType("ICCID");
-            List<InventoryRepository> inventories = (List<InventoryRepository>) response.getKeyparamMap().get("userInventories");
-            boolean hasMatchingInventory = false;
-            for (InventoryRepository inventory : inventories)
+            response.setValue("hasEsim", StringPool.FALSE);
+            if (subscriber.hasEsim())
             {
-                if (inventory.getInventoryTypeIndex() == iccidType.getInventoryTypeIndex())
+                response.setValue("hasEsim", StringPool.TRUE);
+                InventoryType iccidType = InventoryTypeLocalServiceUtil.getInventoryType("ICCID");
+                List<InventoryRepository> inventories = (List<InventoryRepository>) response.getKeyparamMap().get("userInventories");
+                for (InventoryRepository inventory : inventories)
                 {
-                    hasMatchingInventory = true;
-                    response.setValue("hasEsim", StringPool.TRUE);
-                    response.setValue("esimProfileStatus", InventoryState.getInventoryStateName(inventory.getEsimStatus()));
+                    if (inventory.getInventoryTypeIndex() == iccidType.getInventoryTypeIndex())
+                    {
+                        response.setValue("esimProfileStatus", InventoryState.getInventoryStateName(inventory.getEsimStatus()));
+                        break;
+                    }
                 }
-            }
-            if (!hasMatchingInventory)
-            {
-                response.setValue("hasEsim", StringPool.FALSE);
             }
         }
         catch (SystemException | NoSuchInventoryTypeException e)
         {
             logger.error("Error checking eSIM association for subscriber: " + subscriber.getSubscriberId());
-            response.setValue("hasEsim", StringPool.FALSE);
         }
     }
 
