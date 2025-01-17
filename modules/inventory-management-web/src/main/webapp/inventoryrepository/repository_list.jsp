@@ -1,10 +1,3 @@
-
-
-
-
-
-
-
 <%@ page import="com.alepo.se.crm.inventory.model.InventoryRepository"%>
 <%@ page import="com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil"%>
 <%@ page import="com.alepo.se.workflow.utils.AjaxHelper"%>
@@ -12,6 +5,7 @@
 
 <%@ include file="../init.jsp" %>
 <%@ page import="java.io.File"%>
+
 <%
 long timeStamp=new Date().getTime();
 %>
@@ -103,6 +97,8 @@ long timeStamp=new Date().getTime();
     }
 %>
 <script type="text/javascript" src="<%=ctxPath%>/js/inventoryrepository.js?t=<%=timeStamp%>">
+</script>
+<script type="text/javascript" src="<%=ctxPath%>/js/base64Utils.js?t=<%=timeStamp%>">
 </script>
 <script type="text/javascript">
 
@@ -352,10 +348,12 @@ $(document).ready(function() {
 		pUsersURL.setParameter("CMD", "view");
 		String currentTime = String.valueOf(System.currentTimeMillis());
 		%>
+		var encodedUserIndex = base64EncodeUTF8(userIndex);
+		var encodedUserId = base64EncodeUTF8(userId);
 		var url = '<%=pUsersURL%>' + 
 					'&_customerview_WAR_subscribermanagement' + 
-					'_recId=' + userIndex + 
-					'&userId=' + userId + 
+					'_recId=' + encodedUserIndex + 
+					'&userId=' + encodedUserId + 
 					'&refreshTime=<%=currentTime%>';
 		return '<a href="' + url + '">' + userId + '</a>'
 	}
