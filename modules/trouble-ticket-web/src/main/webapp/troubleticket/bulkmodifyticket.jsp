@@ -1,6 +1,9 @@
 <%@ include file="../init.jsp" %>
 <%@ include file="../js/portlet_js.jsp" %>
 <%@page import="com.alepo.se.administrator.service.CustomQueryLocalServiceUtil"%>
+<%@page import="com.liferay.portal.kernel.util.Base64" %>
+<%@page import="java.nio.charset.StandardCharsets" %>
+
 <%
 	boolean fromUser360 = GetterUtil.getBoolean(GetterUtil.getString(request.getParameter("fromUser360")),false);
 	boolean fromAffiliate360 = GetterUtil.getBoolean(GetterUtil.getString(request.getParameter("fromAffiliate360")),false);
@@ -81,7 +84,8 @@
     pUsersURL.setWindowState(WindowState.NORMAL);
     pUsersURL.setParameter("mvcPath", "/360customerview/customer_view.jsp");
     pUsersURL.setParameter("CMD", "view");
-    pUsersURL.setParameter("recId", String.valueOf(userIndexFrom360));
+    String encodedRecId = Base64.encode(String.valueOf(userIndexFrom360).getBytes(StandardCharsets.UTF_8));
+    pUsersURL.setParameter("recId", encodedRecId);
     pUsersURL.setParameter("refreshTime", String.valueOf(System.currentTimeMillis()));
    
     String apName = "affiliates_WAR_resellermanagement";
