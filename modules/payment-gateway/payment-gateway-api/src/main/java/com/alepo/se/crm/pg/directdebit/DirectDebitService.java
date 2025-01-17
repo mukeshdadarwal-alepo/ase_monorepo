@@ -25,13 +25,14 @@ public class DirectDebitService
     /** The _log. */
     private static Log logger = LogFactoryUtil.getLog(DirectDebitService.class);
     /** The thread count. */
-    private static int threadCount = GetterUtil.getInteger(ConfUtil.getInstance().getKeyValue("Invoicing", "InvoicingThread", ""), 5);
     private Date date;
+    private int threadCount;
 
 
     private DirectDebitService()
     {
         date = new Date();
+        threadCount = GetterUtil.getInteger(ConfUtil.getInstance().getKeyValue("Invoicing", "InvoicingThread", ""), 5);
     }
 
 
@@ -126,15 +127,6 @@ public class DirectDebitService
 
         /** The integer. */
         private final AtomicInteger integer = new AtomicInteger(1);
-
-
-        /**
-         * Instantiates a new invoice thread factory.
-         */
-        public DirectDebitThreadFactory()
-        {
-            logger.info("Initialized DirectDebitThreadFactory Service with [" + threadCount + "] threads");
-        }
 
 
         /*
