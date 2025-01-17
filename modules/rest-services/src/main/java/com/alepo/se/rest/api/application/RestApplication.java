@@ -65,7 +65,6 @@ public class RestApplication extends Application
         Collections.<Object> singleton(this);
         Set<Object> singletons = new HashSet<Object>();
         singletons.add(new SecurityFilter());
-        singletons.add(new CustomExceptionMapper());
         singletons.add(this);
         singletons.add(new SubscriberResource(this._restLocalService));
         singletons.add(new GenericResource(this._restLocalService));
@@ -73,6 +72,7 @@ public class RestApplication extends Application
         singletons.add(new ResellerResource(this._restLocalService));
         singletons.add(new WhatsAppSubscriberResource(this._restLocalService));
         singletons.add(new SubscriptionResource(this._restLocalService));
+        singletons.add(new CustomExceptionMapper());
         singletons.add(new SessionClearingFilter());
         return singletons;
     }
