@@ -7,6 +7,7 @@ import com.liferay.portal.kernel.dao.orm.ORMException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.Company;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.util.PropsUtil;
 import com.liferay.portal.kernel.util.StringUtil;
 
@@ -134,6 +135,10 @@ public class CompanyDataInitializerUtil
             LOGGER.info("Seed data creating Query : " + insertQuery.toString());
             CustomQueryLocalServiceUtil.queryExecute(insertQuery.toString(), null);
             LOGGER.info("Completed data initialization for table: " + tableName);
+            if (tableName.equalsIgnoreCase("systemconfigurations"))
+            {
+                processUpdateSubsystemIndex();
+            }
         }
         catch (Exception e)
         {
@@ -146,6 +151,32 @@ public class CompanyDataInitializerUtil
                 LOGGER.error("Error initializing data for table " + tableName, e);
                 throw e;
             }
+        }
+    }
+
+
+    private static void processUpdateSubsystemIndex()
+    {
+        try
+        {
+            StringBuilder queryBuilder = new StringBuilder();
+            queryBuilder.append("UPDATE systemconfigurations sysConfig ");
+            queryBuilder.append("INNER JOIN subsystems newSubSys ");
+            queryBuilder.append("ON sysConfig.companyId = newSubSys.companyId ");
+            queryBuilder.append("AND sysConfig.SUBSYSTEMINDEX = (");
+            queryBuilder.append("SELECT SUBSYSTEMINDEX FROM subsystems seedSubSys ");
+            queryBuilder.append("WHERE seedSubSys.companyId = ").append(DEFAULT_COMPANY_ID).append(" ");
+            queryBuilder.append("AND seedSubSys.SUBSYSTEMID = newSubSys.SUBSYSTEMID LIMIT 1) ");
+            queryBuilder.append("SET sysConfig.SUBSYSTEMINDEX = newSubSys.SUBSYSTEMINDEX ");
+            queryBuilder.append("WHERE sysConfig.companyId = ").append(CompanyThreadLocal.getCompanyId());
+            String updateQuery = queryBuilder.toString();
+            LOGGER.info("Executing subsystem index update query : " + updateQuery);
+            CustomQueryLocalServiceUtil.queryExecute(updateQuery, null);
+            LOGGER.info("Successfully updated SUBSYSTEMINDEX in systemconfigurations table");
+        }
+        catch (Exception e)
+        {
+            LOGGER.error("Error updating SUBSYSTEMINDEX in systemconfigurations table: ", e);
         }
     }
 }
