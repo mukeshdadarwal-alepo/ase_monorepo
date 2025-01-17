@@ -1,10 +1,13 @@
 package com.alepo.se.rest.api.filter;
 
 import com.alepo.se.utils.constants.BasicErrorCodes;
+import com.liferay.portal.kernel.security.auth.PrincipalThreadLocal;
+import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.service.ServiceContextThreadLocal;
+import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.io.IOException;
 import java.util.List;
-import java.util.StringTokenizer;
 
 import javax.ws.rs.container.ContainerRequestContext;
 import javax.ws.rs.container.ContainerRequestFilter;
@@ -27,9 +30,7 @@ public class SecurityFilter implements ContainerRequestFilter
             requestContext.abortWith(AuthFilter.getAuthError(BasicErrorCodes.KEY_AUTHENTICATION_FAILURE));
             return;
         }
-        final StringTokenizer authHeaderToken = new StringTokenizer(authorization.get(0), " ");
-        String authScheme = authHeaderToken.nextToken();
-        AuthFilter authFilter = AuthFilterFactory.getInstance().getAuthFilter();
-        authFilter.authenticate(requestContext, authorization, authScheme);
+        ServiceContext serviceContext = ServiceContextThreadLocal.getServiceContext();
+        serviceContext.setUserId(GetterUtil.getLong(PrincipalThreadLocal.getName()));
     }
 }
