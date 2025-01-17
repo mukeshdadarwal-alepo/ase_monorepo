@@ -1042,4 +1042,29 @@ public class KeycloakImpl implements KeycloakService
             return null;
         }
     }
+
+
+    /**
+     * Verifies the authenticity and validity of a Keycloak access token
+     *
+     * @param tokenString The raw JWT token string to verify
+     * @return AccessToken The verified and parsed Keycloak access token object containing
+     *         user claims
+     * @throws AlepoCustomException if token verification fails due to: - Invalid token
+     *             signature - Expired token - Malformed token - Invalid issuer - Other
+     *             verification errors
+     */
+    @Override
+    public AccessToken verifyToken(String tokenString) throws AlepoCustomException
+    {
+        try
+        {
+            return RSATokenVerifier.verifyToken(tokenString, realmPublicKey, realmUrl, false, false);
+        }
+        catch (Exception e)
+        {
+            _log.error("Failed to authenticate: " + e.getMessage());
+            throw new AlepoCustomException(BasicErrorCodes.KEY_AUTHENTICATION_FAILURE);
+        }
+    }
 }
