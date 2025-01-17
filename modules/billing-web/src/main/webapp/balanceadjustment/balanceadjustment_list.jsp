@@ -10,6 +10,8 @@
     pUsersURL.setParameter("CMD", "view");
     String currentTime = String.valueOf(System.currentTimeMillis());
 %>
+<script type="text/javascript" src="<%=ctxPath%>/js/base64Utils.js?t=<%=currentTime%>">
+</script>
  <script type="text/javascript">
     function GLCodeName(index) {
         var map = new Object(); 
@@ -21,12 +23,14 @@
         return map[index];
     }
 
-    function renderURL(userId, userIndex) { 
+    function renderURL(userId, userIndex) {
+        var encodedUserIndex = base64EncodeUTF8(userIndex);
+		var encodedUserId = base64EncodeUTF8(userId);
         var url = '<%=pUsersURL%>' +
-            '&userIndex=' + userIndex +
+            '&userIndex=' + encodedUserIndex +
             '&_' + '<%=pName%>' +
-            '_recId=' + userIndex +
-            '&userId=' + userId +
+            '_recId=' + encodedUserIndex +
+            '&userId=' + encodedUserId +
             '&refreshTime=<%=currentTime%>';
             console.log("url is : " + url);
         return '<a href="' + url + '">' + userId + '</a>'
