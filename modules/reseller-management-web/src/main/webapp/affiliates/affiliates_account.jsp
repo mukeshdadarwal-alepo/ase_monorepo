@@ -1,10 +1,6 @@
 <%@page import="com.liferay.petra.string.StringPool"%>
 <%@include file="../init.jsp"%>
 <%@page import="com.alepo.se.administrator.service.CustomQueryLocalServiceUtil"%>
-<%@page import="com.liferay.portal.kernel.model.Company"%>
-<%@page import="com.liferay.portal.kernel.security.auth.CompanyThreadLocal"%>
-<%@page import="com.liferay.portal.kernel.service.CompanyLocalServiceUtil"%>
-
 <%
 	HttpServletRequest httpRequest = PortalUtil.getHttpServletRequest(renderRequest);
 	Affiliates affiliates = AffiliatesLocalServiceUtil.createAffiliates(0L);
@@ -152,15 +148,20 @@
 	}catch(Exception e){
 	    
 	}
-	String ispName = "";
+	String ispName;
 	String webId = company.getWebId();
 	if (webId != null) {
-	    String[] parts = webId.split("\\.");
-	    if (parts.length > 0) {
-	        ispName = parts[0]+"ISP";
-	    }else {
-	    	ispName=webId+"ISP";
+	    StringBuilder builder = new StringBuilder();
+	    int dotIndex = webId.indexOf('.');
+	    if (dotIndex > 0) {
+	        builder.append(webId, 0, dotIndex);
+	    } else {
+	        builder.append(webId);
 	    }
+	    builder.append("ISP");
+	    ispName = builder.toString();
+	} else {
+	    ispName = "rootISP";
 	}
 	Affiliates ispAffiliate = AffiliatesLocalServiceUtil.getAffiliates(ispName);
 	

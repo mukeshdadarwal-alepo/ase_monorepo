@@ -21,16 +21,21 @@
 	if (loggedInAffiliateIndex > 0) {	    
 	logger.info(loggedInAffiliateIndex);		
 	}		
-	String ispName = "";
+	String ispName;
 	String webId = company.getWebId();
 	if (webId != null) {
-	    String[] parts = webId.split("\\.");
-	    if (parts.length > 0) {
-	        ispName = parts[0]+"ISP";
-	    }else {
-	    	ispName=webId+"ISP";
+	    StringBuilder builder = new StringBuilder();
+	    int dotIndex = webId.indexOf('.');
+	    if (dotIndex > 0) {
+	        builder.append(webId, 0, dotIndex);
+	    } else {
+	        builder.append(webId);
 	    }
-	}	
+	    builder.append("ISP");
+	    ispName = builder.toString();
+	} else {
+	    ispName = "rootISP";
+	}
 	Affiliates ispAffiliate = AffiliatesLocalServiceUtil.getAffiliates(ispName);
 	AffiliateState[] values = AffiliateState.values();
 	for (AffiliateState affiliateStatus : values)
