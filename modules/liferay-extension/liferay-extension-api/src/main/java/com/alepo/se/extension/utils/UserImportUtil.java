@@ -224,7 +224,7 @@ public class UserImportUtil
             throws SystemException, AlepoCustomException, PortalException
     {
         // Store the current indexer
-        Indexer<?> indexer = IndexerRegistryUtil.getIndexer(User.class);
+        final Indexer<?> indexer = IndexerRegistryUtil.getIndexer(User.class);
         try {
             // Unregister the indexer for User. 
             if (indexer != null) {
