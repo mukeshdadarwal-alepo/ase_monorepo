@@ -27,6 +27,7 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
+import com.liferay.portal.kernel.util.Base64;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
 import com.liferay.portal.kernel.util.PortalUtil;
@@ -240,7 +241,6 @@ public class CustomerViewAction extends GenericPortlet
     public void renderSpecific(RenderRequest renderRequest, RenderResponse renderResponse) throws IOException, PortletException
     {
         String cmd = renderRequest.getParameter("CMD");
-        logger.info("Commmad is :" + cmd);
         if (cmd == null)
         {
             cmd = "view";
@@ -442,8 +442,6 @@ public class CustomerViewAction extends GenericPortlet
     {
         try
         {
-            logger.info("Decoding param :" + paramName);
-            logger.info("Decoding value :" + encodedValue);
             if (encodedValue != null)
             {
                 return new String(Base64.decode(encodedValue), StandardCharsets.UTF_8);
