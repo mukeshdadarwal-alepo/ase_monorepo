@@ -1250,7 +1250,8 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
             throws NoSuchInventoryRepositoryException, SystemException, AlepoRollBackException
     {
         DelegateContext ctx = DelegateHandlerThreadLocal.getThreadObect().getContext();
-        if (ctx != null && PipelineOperationsConstants.ADDSUBSCRIBER.equalsIgnoreCase(ctx.getOperationCode()))
+        //SER-12524 added check to skip in case of inventoryItem is blank
+        if (ctx != null && PipelineOperationsConstants.ADDSUBSCRIBER.equalsIgnoreCase(ctx.getOperationCode()) && StringUtils.isNotBlank(inventoryItem))
         {
             if (subscriberDetail.getAffiliateIndex() == 0)
             {
