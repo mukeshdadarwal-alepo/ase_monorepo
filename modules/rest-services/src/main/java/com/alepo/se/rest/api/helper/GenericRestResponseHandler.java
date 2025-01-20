@@ -161,19 +161,7 @@ public class GenericRestResponseHandler implements Filter
         }
         if (contentType != null && statusCode >= 400)
         {
-            if (contentType.contains("application/xml") || contentType.contains("text/xml"))
-            {
-                handleXmlResponse(content, statusCode);
-            }
-            else if (contentType.contains("application/json"))
-            {
-                handleJsonResponse(content, statusCode);
-            }
-            else
-            {
-                // Handle other content types
-                handleJsonResponse(content, statusCode);
-            }
+            handleJsonResponse(content, statusCode);
         }
         else
         {
@@ -217,39 +205,6 @@ public class GenericRestResponseHandler implements Filter
         catch (Exception e)
         {
             _log.error("Error processing JSON response: " + e.getMessage(), e);
-            handleErrorResponse(e);
-        }
-    }
-
-
-    private void handleXmlResponse(String content, int statusCode) throws IOException
-    {
-        try
-        {
-            if (statusCode >= 400)
-            {
-                String errorResponse = String.format("{\"errorCode\": \"%d\"," + "\"errorMessage\": \"%s\"," + "\"details\": \"%s\"}", statusCode,
-                        getErrorMessage(statusCode), content.replace("\"", "\\\"").replace("\n", " "));
-                _log.error("Error Response (XML converted to JSON) - Status " + statusCode + ": " + errorResponse);
-                // Convert XML error to JSON format and send
-                response.setStatus(statusCode);
-                response.setContentType("application/json");
-                response.setCharacterEncoding("UTF-8");
-                response.getWriter().write(errorResponse);
-            }
-            else
-            {
-                _log.info("Successful XML Response: " + content);
-                // Send original XML response
-                response.setStatus(statusCode);
-                response.setContentType("application/xml");
-                response.setCharacterEncoding("UTF-8");
-                response.getWriter().write(content);
-            }
-        }
-        catch (Exception e)
-        {
-            _log.error("Error processing XML response: " + e.getMessage(), e);
             handleErrorResponse(e);
         }
     }
