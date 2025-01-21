@@ -177,11 +177,11 @@ public class GenericRestResponseHandler implements Filter
             else if (statusCode == HttpServletResponse.SC_FORBIDDEN)
             {
                 statusCode = HttpServletResponse.SC_UNAUTHORIZED;
-                responseMessage = String.format("{\"errorCode\": \"%d\"," + "\"errorMessage\": \"%s\"}", statusCode, getErrorMessage(statusCode));
+                responseMessage = String.format("{\"errorCode\":\"%d\"," + "\"errorMessage\":\"%s\"}", statusCode, getErrorMessage(statusCode));
             }
             else if (statusCode >= 400)
             {
-                responseMessage = String.format("{\"errorCode\": \"%d\"," + "\"errorMessage\": \"%s\"}", statusCode, getErrorMessage(statusCode));
+                responseMessage = String.format("{\"errorCode\":\"%d\"," + "\"errorMessage\":\"%s\"}", statusCode, getErrorMessage(statusCode));
                 _log.debug("Error Response (JSON) - Status " + statusCode + ": " + responseMessage);
             }
             response.setStatus(statusCode);
