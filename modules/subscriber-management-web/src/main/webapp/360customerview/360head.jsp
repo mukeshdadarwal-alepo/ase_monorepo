@@ -19,6 +19,8 @@
 	downloadPhotoURL.setParameter("dir", dir+subscriberObj.getSubscriberId());
 	downloadPhotoURL.setParameter("downloadRequest", "downloadRequest");
 	UserDocuments userDocuments=UserDocumentsLocalServiceUtil.getSubscriberPic(subscriberObj.getSubscriberIndex());
+
+	long plidValUploadDocument=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"userdocuments_WAR_subscribermanagement");
 %>
 
 <script type="text/javascript">
@@ -31,7 +33,7 @@
         }
     });
 </script>
-<liferay-portlet:renderURL windowState="pop_up" varImpl="uploadPhoto">
+<liferay-portlet:renderURL windowState="pop_up" varImpl="uploadPhoto" plid="<%=plidValUploadDocument%>" portletName="userdocuments_WAR_subscribermanagement">
 				<portlet:param name="mvcPath" value="/userdocuments/userdocuments_form.jsp" />
 				<portlet:param name="recId" value="${cusPojo.subscriber.subscriberIndex}" />
 				<portlet:param name="from360" value="true" />
