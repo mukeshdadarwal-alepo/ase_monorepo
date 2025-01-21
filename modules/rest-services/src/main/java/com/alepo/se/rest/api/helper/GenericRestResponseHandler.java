@@ -154,10 +154,6 @@ public class GenericRestResponseHandler implements Filter
 
     private void processResponse(int statusCode, String contentType, String content) throws IOException
     {
-        if (statusCode == HttpServletResponse.SC_FORBIDDEN)
-        {
-            statusCode = HttpServletResponse.SC_UNAUTHORIZED;
-        }
         if (contentType != null && statusCode >= HttpServletResponse.SC_BAD_REQUEST)
         {
             handleJsonResponse(content, statusCode);
@@ -173,33 +169,25 @@ public class GenericRestResponseHandler implements Filter
     {
         try
         {
-            if (isValidJsonJackson(content) && !content.contains("Access denied"))
+            String responseMessage = content;
+            if (statusCode != HttpServletResponse.SC_FORBIDDEN && isValidJsonJackson(responseMessage))
             {
-                response.setStatus(statusCode);
-                response.setContentType("application/json");
-                response.setCharacterEncoding("UTF-8");
-                response.getWriter().write(content);
+                _log.debug("Validating Response " + statusCode);
+            }
+            else if (statusCode == HttpServletResponse.SC_FORBIDDEN)
+            {
+                statusCode = HttpServletResponse.SC_UNAUTHORIZED;
+                responseMessage = String.format("{\"errorCode\": \"%d\"," + "\"errorMessage\": \"%s\"}", statusCode, getErrorMessage(statusCode));
             }
             else if (statusCode >= 400)
             {
-                String errorResponse = String.format("{\"errorCode\": \"%d\"," + "\"errorMessage\": \"%s\"}", statusCode,
-                        getErrorMessage(statusCode));
-                _log.error("Error Response (JSON) - Status " + statusCode + ": " + errorResponse);
-                // Send error response
-                response.setStatus(statusCode);
-                response.setContentType("application/json");
-                response.setCharacterEncoding("UTF-8");
-                response.getWriter().write(errorResponse);
+                responseMessage = String.format("{\"errorCode\": \"%d\"," + "\"errorMessage\": \"%s\"}", statusCode, getErrorMessage(statusCode));
+                _log.debug("Error Response (JSON) - Status " + statusCode + ": " + responseMessage);
             }
-            else
-            {
-                _log.info("Successful JSON Response: " + content);
-                // Send original response
-                response.setStatus(statusCode);
-                response.setContentType("application/json");
-                response.setCharacterEncoding("UTF-8");
-                response.getWriter().write(content);
-            }
+            response.setStatus(statusCode);
+            response.setContentType("application/json");
+            response.setCharacterEncoding("UTF-8");
+            response.getWriter().write(responseMessage);
         }
         catch (Exception e)
         {
