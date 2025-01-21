@@ -154,12 +154,11 @@ public class GenericRestResponseHandler implements Filter
 
     private void processResponse(int statusCode, String contentType, String content) throws IOException
     {
-        if (_log.isInfoEnabled())
+        if (statusCode == HttpServletResponse.SC_FORBIDDEN)
         {
-            _log.info(String.format("Response - Status: %d, Content-Type: %s", statusCode, contentType));
-            _log.info("Response Content: " + content);
+            statusCode = HttpServletResponse.SC_UNAUTHORIZED;
         }
-        if (contentType != null && statusCode >= 400)
+        if (contentType != null && statusCode >= HttpServletResponse.SC_BAD_REQUEST)
         {
             handleJsonResponse(content, statusCode);
         }
@@ -174,7 +173,7 @@ public class GenericRestResponseHandler implements Filter
     {
         try
         {
-            if (isValidJsonJackson(content))
+            if (isValidJsonJackson(content) && !content.contains("Access denied"))
             {
                 response.setStatus(statusCode);
                 response.setContentType("application/json");
