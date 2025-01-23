@@ -26,7 +26,7 @@ import org.osgi.service.component.annotations.Component;
 
 @Component(
         immediate = true, property = {"dispatcher=REQUEST", "dispatcher=FORWARD", "servlet-context-name=", "servlet-filter-name=REST Response Filter",
-                "url-pattern=/o/rest-services/*","url-pattern=/o/aaa-ems/*"},
+                "url-pattern=/o/rest-services/*", "url-pattern=/o/aaa-ems/*"},
         service = Filter.class)
 public class GenericRestResponseHandler implements Filter
 {
