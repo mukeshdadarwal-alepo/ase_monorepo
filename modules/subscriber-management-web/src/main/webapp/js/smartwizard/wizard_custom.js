@@ -126,14 +126,17 @@ function hideView(obj) {
 }
 
 function getUser360User(userIndex, userId) {
-
+	
 	var customerViewBasePortletURL = "/group/admin/360view?p_p_id=customerview_WAR_subscribermanagement";
+	var encodedUserIndex = btoa(unescape(encodeURIComponent(userIndex)));
+	var encodedUserId = btoa(unescape(encodeURIComponent(userId)));
 	var customerViewURL = Liferay.Util.PortletURL.createRenderURL(customerViewBasePortletURL,{
 		  portletId: 'customerview_WAR_subscribermanagement',
 		  p_p_state: 'normal',
-		  recId: userIndex,
-		  userId: userId,
-		  userIndex: userIndex
+		  recId: encodedUserIndex,
+		  userId: encodedUserId,
+		  userIndex: encodedUserIndex,
+		  mvcPath:'/360customerview/customer_view.jsp'
 		});
 
 	return customerViewURL.toString();
