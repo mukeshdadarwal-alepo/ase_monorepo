@@ -95,10 +95,7 @@ public class ProvisioningLogsServiceWrapper extends ProvisioningLogsLocalService
     @Override
     public ProvisioningLogs addProvisioningLogs(ProvisioningLogs provisioningLogs) throws SystemException
     {
-        if (GetterUtil.getLong(provisioningLogs.getCompanyId(), 0) == 0)
-        {
-            provisioningLogs.setCompanyId(CompanyThreadLocal.getCompanyId());
-        }
+        provisioningLogs.setCompanyId(CompanyThreadLocal.getCompanyId());
         return super.addProvisioningLogs(provisioningLogs);
     }
 
