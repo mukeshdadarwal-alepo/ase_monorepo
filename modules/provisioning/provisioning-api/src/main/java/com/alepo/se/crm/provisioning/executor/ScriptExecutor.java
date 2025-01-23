@@ -167,7 +167,6 @@ public class ScriptExecutor
         }
         catch (PortalException ex)
         {
-            logger.error(ex.getMessage());
             logger.debug(ex);
             ProvisioningUtil.createProvisioningLog(provisioningCommandVO, statusCode, statusMessage, jobName, currentDate);
         }

@@ -916,7 +916,7 @@ public class ProvisioningUtil
             proLog.setLastProvisionedDate(lastProvisionedDate);
             proLog.setRetryCount(provisioningCommandVO.getRetryCount() + 1);
             proLog.setJobName(jobName);
-            ProvisioningLogsLocalServiceUtil.updateProvisioningLogs(proLog);
+            ProvisioningLogsLocalServiceUtil.updateProvisioningLogs(proLog, provisioningCommandVO.getCompanyId());
         }
     }
 

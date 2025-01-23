@@ -469,6 +469,12 @@ public class ProvisioningLogsLocalServiceUtil
     }
 
 
+    public static ProvisioningLogs updateProvisioningLogs(ProvisioningLogs provisioningLogs, long companyId)
+    {
+        return getService().updateProvisioningLogs(provisioningLogs, companyId);
+    }
+
+
     public static ProvisioningLogsLocalService getService()
     {
         return _service;

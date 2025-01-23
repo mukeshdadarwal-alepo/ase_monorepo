@@ -424,4 +424,7 @@ public interface ProvisioningLogsLocalService extends BaseLocalService, Persiste
      */
     @Indexable(type = IndexableType.REINDEX)
     public ProvisioningLogs updateProvisioningLogs(ProvisioningLogs provisioningLogs);
+
+
+    public ProvisioningLogs updateProvisioningLogs(ProvisioningLogs provisioningLogs, long companyId);
 }

@@ -499,6 +499,14 @@ public class ProvisioningLogsLocalServiceWrapper implements ProvisioningLogsLoca
 
 
     @Override
+    public com.alepo.se.crm.provisioning.model.ProvisioningLogs updateProvisioningLogs(
+            com.alepo.se.crm.provisioning.model.ProvisioningLogs provisioningLogs, long companyId)
+    {
+        return _provisioningLogsLocalService.updateProvisioningLogs(provisioningLogs, companyId);
+    }
+
+
+    @Override
     public ProvisioningLogsLocalService getWrappedService()
     {
         return _provisioningLogsLocalService;
