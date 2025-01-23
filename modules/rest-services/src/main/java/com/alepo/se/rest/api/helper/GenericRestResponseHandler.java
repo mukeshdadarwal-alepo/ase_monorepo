@@ -32,7 +32,6 @@ public class GenericRestResponseHandler implements Filter
 {
 
     private static final Log _log = LogFactoryUtil.getLog(GenericRestResponseHandler.class);
-    private HttpServletResponse response;
 
     // Define ResponseWrapper as inner class
     private static class ResponseWrapper extends HttpServletResponseWrapper
@@ -130,9 +129,8 @@ public class GenericRestResponseHandler implements Filter
     @Override
     public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain) throws IOException, ServletException
     {
-        this.response = (HttpServletResponse) response;
         // Create wrapper to capture response
-        ResponseWrapper responseWrapper = new ResponseWrapper(this.response);
+        ResponseWrapper responseWrapper = new ResponseWrapper((HttpServletResponse) response);
         try
         {
             // Continue filter chain
@@ -142,21 +140,22 @@ public class GenericRestResponseHandler implements Filter
             int statusCode = responseWrapper.getStatus();
             String contentType = responseWrapper.getContentType();
             // Process response
-            processResponse(statusCode, contentType, responseContent);
+            processResponse(statusCode, contentType, responseContent, (HttpServletResponse) response);
         }
         catch (Exception e)
         {
             _log.error("Error in REST Response Filter: " + e.getMessage(), e);
-            handleErrorResponse(e);
+            handleErrorResponse(e, (HttpServletResponse) response);
         }
+        response = null;
     }
 
 
-    private void processResponse(int statusCode, String contentType, String content) throws IOException
+    private void processResponse(int statusCode, String contentType, String content, HttpServletResponse response) throws IOException
     {
         if (contentType != null && statusCode >= HttpServletResponse.SC_BAD_REQUEST)
         {
-            handleJsonResponse(content, statusCode);
+            handleJsonResponse(content, statusCode, response);
         }
         else
         {
@@ -165,7 +164,7 @@ public class GenericRestResponseHandler implements Filter
     }
 
 
-    private void handleJsonResponse(String content, int statusCode) throws IOException
+    private void handleJsonResponse(String content, int statusCode, HttpServletResponse response) throws IOException
     {
         try
         {
@@ -192,7 +191,7 @@ public class GenericRestResponseHandler implements Filter
         catch (Exception e)
         {
             _log.error("Error processing JSON response: " + e.getMessage(), e);
-            handleErrorResponse(e);
+            handleErrorResponse(e, response);
         }
     }
 
@@ -253,7 +252,7 @@ public class GenericRestResponseHandler implements Filter
     }
 
 
-    private void handleErrorResponse(Exception e) throws IOException
+    private void handleErrorResponse(Exception e, HttpServletResponse response) throws IOException
     {
         response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
         response.setContentType("application/json");
