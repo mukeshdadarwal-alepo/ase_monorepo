@@ -908,15 +908,14 @@ public class ProvisioningUtil
                 logger.warn("Could not convert the provisioning parameter map to string: " + e.getMessage());
             }
             //
-            ProvisioningLogs proLog = ProvisioningLogsLocalServiceUtil.getProvisioningLogs(provisioningCommandVO.getProvisioningLogIndex(),
-                    provisioningCommandVO.getCompanyId());
+            ProvisioningLogs proLog = ProvisioningLogsLocalServiceUtil.getProvisioningLogs(provisioningCommandVO.getProvisioningLogIndex());
             proLog.setCommand(command);
             proLog.setErrorCode((int) statusCode);
             proLog.setErrorMessage(statusMessage.toUpperCase() + ", operationName: " + provisioningCommandVO.getOperationName());
             proLog.setLastProvisionedDate(lastProvisionedDate);
             proLog.setRetryCount(provisioningCommandVO.getRetryCount() + 1);
             proLog.setJobName(jobName);
-            ProvisioningLogsLocalServiceUtil.updateProvisioningLogs(proLog, provisioningCommandVO.getCompanyId());
+            ProvisioningLogsLocalServiceUtil.updateProvisioningLogs(proLog);
         }
     }
 

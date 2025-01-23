@@ -373,10 +373,6 @@ public interface ProvisioningLogsLocalService extends BaseLocalService, Persiste
             throws NoSuchProvisioningLogsException, PortalException, SystemException;
 
 
-    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-    public ProvisioningLogs getProvisioningLogs(long provisioningLogIndex, long companyId) throws PortalException;
-
-
     /**
      * Returns a range of all the provisioning logses.
      *
@@ -424,7 +420,4 @@ public interface ProvisioningLogsLocalService extends BaseLocalService, Persiste
      */
     @Indexable(type = IndexableType.REINDEX)
     public ProvisioningLogs updateProvisioningLogs(ProvisioningLogs provisioningLogs);
-
-
-    public ProvisioningLogs updateProvisioningLogs(ProvisioningLogs provisioningLogs, long companyId);
 }

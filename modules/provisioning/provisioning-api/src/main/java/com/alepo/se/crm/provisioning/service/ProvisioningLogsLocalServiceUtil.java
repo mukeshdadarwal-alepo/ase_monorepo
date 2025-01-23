@@ -408,12 +408,6 @@ public class ProvisioningLogsLocalServiceUtil
     }
 
 
-    public static ProvisioningLogs getProvisioningLogs(long provisioningLogIndex, long companyId) throws PortalException
-    {
-        return getService().getProvisioningLogs(provisioningLogIndex, companyId);
-    }
-
-
     /**
      * Returns a range of all the provisioning logses.
      *
@@ -466,12 +460,6 @@ public class ProvisioningLogsLocalServiceUtil
     public static ProvisioningLogs updateProvisioningLogs(ProvisioningLogs provisioningLogs)
     {
         return getService().updateProvisioningLogs(provisioningLogs);
-    }
-
-
-    public static ProvisioningLogs updateProvisioningLogs(ProvisioningLogs provisioningLogs, long companyId)
-    {
-        return getService().updateProvisioningLogs(provisioningLogs, companyId);
     }
 
 

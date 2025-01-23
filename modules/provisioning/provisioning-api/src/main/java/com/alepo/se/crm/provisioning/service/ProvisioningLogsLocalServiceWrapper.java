@@ -431,14 +431,6 @@ public class ProvisioningLogsLocalServiceWrapper implements ProvisioningLogsLoca
     }
 
 
-    @Override
-    public com.alepo.se.crm.provisioning.model.ProvisioningLogs getProvisioningLogs(long provisioningLogIndex, long companyId)
-            throws com.liferay.portal.kernel.exception.PortalException
-    {
-        return _provisioningLogsLocalService.getProvisioningLogs(provisioningLogIndex, companyId);
-    }
-
-
     /**
      * Returns a range of all the provisioning logses.
      *
@@ -495,14 +487,6 @@ public class ProvisioningLogsLocalServiceWrapper implements ProvisioningLogsLoca
             com.alepo.se.crm.provisioning.model.ProvisioningLogs provisioningLogs)
     {
         return _provisioningLogsLocalService.updateProvisioningLogs(provisioningLogs);
-    }
-
-
-    @Override
-    public com.alepo.se.crm.provisioning.model.ProvisioningLogs updateProvisioningLogs(
-            com.alepo.se.crm.provisioning.model.ProvisioningLogs provisioningLogs, long companyId)
-    {
-        return _provisioningLogsLocalService.updateProvisioningLogs(provisioningLogs, companyId);
     }
 
 
