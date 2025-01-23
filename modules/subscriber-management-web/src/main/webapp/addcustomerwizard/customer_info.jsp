@@ -120,6 +120,7 @@
                         </alepo-core:div>
                         <alepo-core:div class="row">
                             <alepo-core:select name="salutation">
+                                        <option value=""><liferay-ui:message key="Select Salutation"/></option>
                                 <% 	for (String option : salutationOptions.keySet()) {	%>
                                         <option value="<%=option%>"><%=salutationOptions.get(option)%></option>
                                 <%	} %>

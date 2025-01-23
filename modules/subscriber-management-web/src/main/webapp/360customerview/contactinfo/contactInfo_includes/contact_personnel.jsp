@@ -188,6 +188,7 @@ function dobValidate()
                 <alepo-core:div class="col-md-3">
                     <alepo-core:div class="row" dependson="firstName">
                         <select name="<portlet:namespace/>salutation">
+                            <option value=""><liferay-ui:message key=""/></option>
                             <%
                                 for (String option : SalutationOptions.keySet())
                                     {
