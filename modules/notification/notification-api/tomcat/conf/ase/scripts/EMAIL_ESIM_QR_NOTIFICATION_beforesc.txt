@@ -34,7 +34,7 @@ try
             {
                 resultMap.put("smdpPlusAddress", StringUtils.defaultString(jsonObj.getString(key)));
             }
-            if (key.equals("Activation Code"))
+            if (key.equals("MatchingId"))
             {
                 resultMap.put("activationCode", StringUtils.defaultString(jsonObj.getString(key)));
             }
