@@ -2987,4 +2987,22 @@
     <changeSet author='ruhi.sharma' id='03January2025_10:45:30_tag'>
         <tagDatabase tag='12.3.3_03January2025_10:45:30' />
     </changeSet>
+    <changeSet author='shubham.mahajan' id='23Jan2025_16:50:00'>
+        <comment>SER-12614 : Setting default value as 0 to column esimStatus in table inventoryrepository</comment>
+        <sql>
+            <![CDATA[
+            	ALTER TABLE inventoryrepository CHANGE COLUMN esimStatus esimStatus INT(11) NULL DEFAULT 0 ;
+            ]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                	ALTER TABLE inventoryrepository CHANGE COLUMN esimStatus esimStatus INT(11) NULL DEFAULT NULL ;
+                ]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='23Jan2025_16:50:00_tag'>
+        <tagDatabase tag='12.3.3_23Jan2025_16:50:00' />
+    </changeSet>
 </databaseChangeLog>
