@@ -27,6 +27,8 @@ import org.osgi.service.component.annotations.Component;
 @Component(property = "model.class.name=com.alepo.se.crm.provisioning.model.ProvisioningLogs", service = AopService.class)
 public class ProvisioningLogsLocalServiceImpl extends ProvisioningLogsLocalServiceBaseImpl
 {
+
+    private static final String COMPANY_MISMATCH_MESSAGE = "ProvisioningLogs entity does not belong to the current company";
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -36,6 +38,7 @@ public class ProvisioningLogsLocalServiceImpl extends ProvisioningLogsLocalServi
      * <code>com.alepo.se.crm.provisioning.service.ProvisioningLogsLocalServiceUtil</code>
      * .
      */
+
 
     /**
      * Acquires a provisioning log entry based on the provisioningTransactionId and the
@@ -160,5 +163,25 @@ public class ProvisioningLogsLocalServiceImpl extends ProvisioningLogsLocalServi
     public void deleteProvisioningLogs(long provisioningLogIndex, long dateOfProvisioning) throws SystemException, PortalException
     {
         provisioningLogsLocalService.deleteProvisioningLogs(provisioningLogIndex);
+    }
+
+
+    public ProvisioningLogs updateProvisioningLogs(ProvisioningLogs provisioningLogs, long companyId)
+    {
+        if (provisioningLogs.getCompanyId() == 0)
+        {
+            provisioningLogs.setCompanyId(CompanyThreadLocal.getCompanyId());
+        }
+        else if (provisioningLogs.getCompanyId() != companyId)
+        {
+            throw new SystemException(COMPANY_MISMATCH_MESSAGE);
+        }
+        return super.updateProvisioningLogs(provisioningLogs);
+    }
+
+
+    public ProvisioningLogs getProvisioningLogs(long provisioningLogIndex, long companyId) throws PortalException
+    {
+        return provisioningLogsPersistence.findByProvisioningIndexAndCompanyId(provisioningLogIndex, companyId);
     }
 }

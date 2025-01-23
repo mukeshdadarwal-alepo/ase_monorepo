@@ -150,6 +150,7 @@ public class ScriptExecutor
             if (provisioningCommandVO.getProvisioningParameterMap().entrySet().stream().filter(map -> map.getValue().startsWith("@@TO_BE_REPLACED:"))
                     .count() > 0)
             {
+                logger.info("updating the ProvisioningLog on script run ");
                 ProvisioningUtil.updateProvisioningLog(provisioningCommandVO, 9999, statusMessage, null, this.currentDate);
                 throw new SystemException(statusMessage);
             }
@@ -167,6 +168,8 @@ public class ScriptExecutor
         }
         catch (PortalException ex)
         {
+            logger.error(ex.getMessage());
+            logger.debug(ex);
             ProvisioningUtil.createProvisioningLog(provisioningCommandVO, statusCode, statusMessage, jobName, currentDate);
         }
         catch (SystemException ex)

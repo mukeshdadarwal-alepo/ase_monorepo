@@ -1634,6 +1634,204 @@ public class ProvisioningLogsPersistenceImpl extends BasePersistenceImpl<Provisi
     private static final String _FINDER_COLUMN_PROVISIONINGINDEXANDDATE_DATEOFPROVISIONING_1 = "provisioningLogs.dateOfProvisioning IS NULL AND ";
     private static final String _FINDER_COLUMN_PROVISIONINGINDEXANDDATE_DATEOFPROVISIONING_2 = "provisioningLogs.dateOfProvisioning = ? AND ";
     private static final String _FINDER_COLUMN_PROVISIONINGINDEXANDDATE_COMPANYID_2 = "provisioningLogs.companyId = ?";
+    private FinderPath _finderPathFetchByProvisioningIndexAndCompanyId;
+    private FinderPath _finderPathCountByProvisioningIndexAndCompanyId;
+
+
+    /**
+     * Returns the provisioning logs where provisioningLogIndex = &#63; and companyId =
+     * &#63; or throws a <code>NoSuchProvisioningLogsException</code> if it could not be
+     * found.
+     *
+     * @param provisioningLogIndex the provisioning log index
+     * @param companyId the company ID
+     * @return the matching provisioning logs
+     * @throws NoSuchProvisioningLogsException if a matching provisioning logs could not
+     *             be found
+     */
+    @Override
+    public ProvisioningLogs findByProvisioningIndexAndCompanyId(long provisioningLogIndex, long companyId) throws NoSuchProvisioningLogsException
+    {
+        ProvisioningLogs provisioningLogs = fetchByProvisioningIndexAndCompanyId(provisioningLogIndex, companyId);
+        if (provisioningLogs == null)
+        {
+            StringBundler sb = new StringBundler(6);
+            sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+            sb.append("provisioningLogIndex=");
+            sb.append(provisioningLogIndex);
+            sb.append(", companyId=");
+            sb.append(companyId);
+            sb.append("}");
+            if (_log.isDebugEnabled())
+            {
+                _log.debug(sb.toString());
+            }
+            throw new NoSuchProvisioningLogsException(sb.toString());
+        }
+        return provisioningLogs;
+    }
+
+
+    /**
+     * Returns the provisioning logs where provisioningLogIndex = &#63; and companyId =
+     * &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
+     *
+     * @param provisioningLogIndex the provisioning log index
+     * @param companyId the company ID
+     * @return the matching provisioning logs, or <code>null</code> if a matching
+     *         provisioning logs could not be found
+     */
+    @Override
+    public ProvisioningLogs fetchByProvisioningIndexAndCompanyId(long provisioningLogIndex, long companyId)
+    {
+        return fetchByProvisioningIndexAndCompanyId(provisioningLogIndex, companyId, true);
+    }
+
+
+    /**
+     * Returns the provisioning logs where provisioningLogIndex = &#63; and companyId =
+     * &#63; or returns <code>null</code> if it could not be found, optionally using the
+     * finder cache.
+     *
+     * @param provisioningLogIndex the provisioning log index
+     * @param companyId the company ID
+     * @param useFinderCache whether to use the finder cache
+     * @return the matching provisioning logs, or <code>null</code> if a matching
+     *         provisioning logs could not be found
+     */
+    @Override
+    public ProvisioningLogs fetchByProvisioningIndexAndCompanyId(long provisioningLogIndex, long companyId, boolean useFinderCache)
+    {
+        Object[] finderArgs = null;
+        if (useFinderCache)
+        {
+            finderArgs = new Object[]{provisioningLogIndex, companyId};
+        }
+        Object result = null;
+        if (useFinderCache)
+        {
+            result = dummyFinderCache.getResult(_finderPathFetchByProvisioningIndexAndCompanyId, finderArgs);
+        }
+        if (result instanceof ProvisioningLogs)
+        {
+            ProvisioningLogs provisioningLogs = (ProvisioningLogs) result;
+            if ((provisioningLogIndex != provisioningLogs.getProvisioningLogIndex()) || (companyId != provisioningLogs.getCompanyId()))
+            {
+                result = null;
+            }
+        }
+        if (result == null)
+        {
+            StringBundler sb = new StringBundler(4);
+            sb.append(_SQL_SELECT_PROVISIONINGLOGS_WHERE);
+            sb.append(_FINDER_COLUMN_PROVISIONINGINDEXANDCOMPANYID_PROVISIONINGLOGINDEX_2);
+            sb.append(_FINDER_COLUMN_PROVISIONINGINDEXANDCOMPANYID_COMPANYID_2);
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(provisioningLogIndex);
+                queryPos.add(companyId);
+                List<ProvisioningLogs> list = query.list();
+                if (list.isEmpty())
+                {
+                    if (useFinderCache)
+                    {
+                        dummyFinderCache.putResult(_finderPathFetchByProvisioningIndexAndCompanyId, finderArgs, list);
+                    }
+                }
+                else
+                {
+                    ProvisioningLogs provisioningLogs = list.get(0);
+                    result = provisioningLogs;
+                    cacheResult(provisioningLogs);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        if (result instanceof List<?>)
+        {
+            return null;
+        }
+        else
+        {
+            return (ProvisioningLogs) result;
+        }
+    }
+
+
+    /**
+     * Removes the provisioning logs where provisioningLogIndex = &#63; and companyId =
+     * &#63; from the database.
+     *
+     * @param provisioningLogIndex the provisioning log index
+     * @param companyId the company ID
+     * @return the provisioning logs that was removed
+     */
+    @Override
+    public ProvisioningLogs removeByProvisioningIndexAndCompanyId(long provisioningLogIndex, long companyId) throws NoSuchProvisioningLogsException
+    {
+        ProvisioningLogs provisioningLogs = findByProvisioningIndexAndCompanyId(provisioningLogIndex, companyId);
+        return remove(provisioningLogs);
+    }
+
+
+    /**
+     * Returns the number of provisioning logses where provisioningLogIndex = &#63; and
+     * companyId = &#63;.
+     *
+     * @param provisioningLogIndex the provisioning log index
+     * @param companyId the company ID
+     * @return the number of matching provisioning logses
+     */
+    @Override
+    public int countByProvisioningIndexAndCompanyId(long provisioningLogIndex, long companyId)
+    {
+        FinderPath finderPath = _finderPathCountByProvisioningIndexAndCompanyId;
+        Object[] finderArgs = new Object[]{provisioningLogIndex, companyId};
+        Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
+        if (count == null)
+        {
+            StringBundler sb = new StringBundler(3);
+            sb.append(_SQL_COUNT_PROVISIONINGLOGS_WHERE);
+            sb.append(_FINDER_COLUMN_PROVISIONINGINDEXANDCOMPANYID_PROVISIONINGLOGINDEX_2);
+            sb.append(_FINDER_COLUMN_PROVISIONINGINDEXANDCOMPANYID_COMPANYID_2);
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(provisioningLogIndex);
+                queryPos.add(companyId);
+                count = (Long) query.uniqueResult();
+                dummyFinderCache.putResult(finderPath, finderArgs, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+    private static final String _FINDER_COLUMN_PROVISIONINGINDEXANDCOMPANYID_PROVISIONINGLOGINDEX_2 = "provisioningLogs.provisioningLogIndex = ? AND ";
+    private static final String _FINDER_COLUMN_PROVISIONINGINDEXANDCOMPANYID_COMPANYID_2 = "provisioningLogs.companyId = ?";
     private FinderPath _finderPathWithPaginationFindByCompanyId;
     private FinderPath _finderPathWithoutPaginationFindByCompanyId;
     private FinderPath _finderPathCountByCompanyId;
@@ -2152,6 +2350,8 @@ public class ProvisioningLogsPersistenceImpl extends BasePersistenceImpl<Provisi
         dummyFinderCache.putResult(_finderPathFetchByProvisioningIndexAndDate,
                 new Object[]{provisioningLogs.getProvisioningLogIndex(), provisioningLogs.getDateOfProvisioning(), provisioningLogs.getCompanyId()},
                 provisioningLogs);
+        dummyFinderCache.putResult(_finderPathFetchByProvisioningIndexAndCompanyId,
+                new Object[]{provisioningLogs.getProvisioningLogIndex(), provisioningLogs.getCompanyId()}, provisioningLogs);
     }
 
 
@@ -2242,6 +2442,9 @@ public class ProvisioningLogsPersistenceImpl extends BasePersistenceImpl<Provisi
                 provisioningLogsModelImpl.getCompanyId()};
         dummyFinderCache.putResult(_finderPathCountByProvisioningIndexAndDate, args, Long.valueOf(1));
         dummyFinderCache.putResult(_finderPathFetchByProvisioningIndexAndDate, args, provisioningLogsModelImpl);
+        args = new Object[]{provisioningLogsModelImpl.getProvisioningLogIndex(), provisioningLogsModelImpl.getCompanyId()};
+        dummyFinderCache.putResult(_finderPathCountByProvisioningIndexAndCompanyId, args, Long.valueOf(1));
+        dummyFinderCache.putResult(_finderPathFetchByProvisioningIndexAndCompanyId, args, provisioningLogsModelImpl);
     }
 
 
@@ -2734,6 +2937,11 @@ public class ProvisioningLogsPersistenceImpl extends BasePersistenceImpl<Provisi
         _finderPathCountByProvisioningIndexAndDate = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByProvisioningIndexAndDate",
                 new String[]{Long.class.getName(), Date.class.getName(), Long.class.getName()},
                 new String[]{"provisioningLogIndex", "dateOfProvisioning", "companyId"}, false);
+        _finderPathFetchByProvisioningIndexAndCompanyId = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchByProvisioningIndexAndCompanyId",
+                new String[]{Long.class.getName(), Long.class.getName()}, new String[]{"provisioningLogIndex", "companyId"}, true);
+        _finderPathCountByProvisioningIndexAndCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
+                "countByProvisioningIndexAndCompanyId", new String[]{Long.class.getName(), Long.class.getName()},
+                new String[]{"provisioningLogIndex", "companyId"}, false);
         _finderPathWithPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByCompanyId",
                 new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
                 new String[]{"companyId"}, true);

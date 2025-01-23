@@ -408,6 +408,12 @@ public class ProvisioningLogsLocalServiceUtil
     }
 
 
+    public static ProvisioningLogs getProvisioningLogs(long provisioningLogIndex, long companyId) throws PortalException
+    {
+        return getService().getProvisioningLogs(provisioningLogIndex, companyId);
+    }
+
+
     /**
      * Returns a range of all the provisioning logses.
      *

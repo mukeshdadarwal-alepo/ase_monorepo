@@ -57,6 +57,10 @@
 			<finder-column name="dateOfProvisioning" />
 			<finder-column name="companyId" />
 		</finder>
+		<finder name="ProvisioningIndexAndCompanyId" return-type="ProvisioningLogs" unique="true">
+			<finder-column name="provisioningLogIndex" />
+			<finder-column name="companyId" />
+		</finder>
 		<!-- Add finder for companyId -->
         <finder name="CompanyId" return-type="Collection">
             <finder-column name="companyId" />

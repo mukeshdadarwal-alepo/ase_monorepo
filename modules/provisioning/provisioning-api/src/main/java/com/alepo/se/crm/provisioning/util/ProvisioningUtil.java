@@ -866,6 +866,7 @@ public class ProvisioningUtil
         proLog.setProvisioningTargetIndex(provisioningCommandVO.getProvisioningTargetIndex());
         proLog.setOperationName(provisioningCommandVO.getOperationName());
         proLog.setJobName(jobName);
+        proLog.setCompanyId(provisioningCommandVO.getCompanyId());
         ProvisioningLogsLocalServiceUtil.addProvisioningLogs(proLog);
         //
         provisioningCommandVO.setProvisioningLogIndex(proLog.getProvisioningLogIndex());
@@ -907,7 +908,8 @@ public class ProvisioningUtil
                 logger.warn("Could not convert the provisioning parameter map to string: " + e.getMessage());
             }
             //
-            ProvisioningLogs proLog = ProvisioningLogsLocalServiceUtil.getProvisioningLogs(provisioningCommandVO.getProvisioningLogIndex());
+            ProvisioningLogs proLog = ProvisioningLogsLocalServiceUtil.getProvisioningLogs(provisioningCommandVO.getProvisioningLogIndex(),
+                    provisioningCommandVO.getCompanyId());
             proLog.setCommand(command);
             proLog.setErrorCode((int) statusCode);
             proLog.setErrorMessage(statusMessage.toUpperCase() + ", operationName: " + provisioningCommandVO.getOperationName());
