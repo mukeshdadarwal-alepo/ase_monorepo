@@ -29,6 +29,7 @@ import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.language.LanguageUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.io.File;
@@ -132,6 +133,11 @@ public class ScriptExecutor
      */
     public void executeProvisioning(ProvisioningCommandVO provisioningCommandVO)
     {
+        logger.debug("CompanyID : " + CompanyThreadLocal.getCompanyId());
+        if (CompanyThreadLocal.getCompanyId() == 0)
+        {
+            CompanyThreadLocal.setCompanyId(provisioningCommandVO.getCompanyId());
+        }
         if (provisioningCommandVO.isSkipProvisioning())
         {
             // Provisioning can be skipped in case of serviceOptionChange for
