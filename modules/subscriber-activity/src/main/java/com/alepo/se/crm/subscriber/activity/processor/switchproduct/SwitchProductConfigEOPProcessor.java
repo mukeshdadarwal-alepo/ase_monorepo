@@ -3,7 +3,6 @@ package com.alepo.se.crm.subscriber.activity.processor.switchproduct;
 import static com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys.KEY_FAILED_TO_CANCEL_SERVICE;
 import static com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys.KEY_SUCCESS;
 
-
 import java.util.Date;
 import java.util.List;
 
@@ -38,6 +37,7 @@ import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 
+
 @Component(service = RequestProcessorAbstract.class)
 public class SwitchProductConfigEOPProcessor extends RequestProcessor
 {
@@ -51,6 +51,7 @@ public class SwitchProductConfigEOPProcessor extends RequestProcessor
     private SubscriberDetail subscriberDetail;
     private long eopRequestIndex;
     private long destinationPlanIndex;
+
 
     public SwitchProductConfigEOPProcessor() throws AlepoCustomException
     {
@@ -103,6 +104,7 @@ public class SwitchProductConfigEOPProcessor extends RequestProcessor
         return response;
     }
 
+
     private boolean isSwitchProductEopAlreadyScheduled(long subscriberIndex)
     {
         try
@@ -119,7 +121,8 @@ public class SwitchProductConfigEOPProcessor extends RequestProcessor
             return false; // Assume not scheduled in case of error
         }
     }
-    
+
+
     private void isSwitchProductEopAlreadyScheduledThenRevoke(long subscriberIndex)
     {
         try
@@ -245,12 +248,11 @@ public class SwitchProductConfigEOPProcessor extends RequestProcessor
                 SwitchProductConfigEOPDetails switchPlanEop = SwitchProductConfigEOPDetailsLocalServiceUtil
                         .createSwitchProductConfigEOPDetails(subscriber, subscriberDetail, serviceOption, serviceRequest.getInputDataParameters());
                 // Process deposit amount
-                String waiverDepositAmount = ServiceFacade.getInstance(ctx.getOperationCode())
-                        .getWaiverDepositAmount(null, serviceRequest, ctx);
+                String waiverDepositAmount = ServiceFacade.getInstance(ctx.getOperationCode()).getWaiverDepositAmount(null, serviceRequest, ctx);
                 String depositObjString = ctx.getStringValue("depositObjectString");
                 long contractIndex = ctx.containsKey("contractIndex") ? GetterUtil.getLong(String.valueOf(ctx.getValue("contractIndex"))) : 0;
                 SwitchProductConfigEOPDetailsLocalServiceUtil.processSwitchProductDepositAmount(switchPlanEop, serviceOption, waiverDepositAmount,
-                        contractIndex,depositObjString);
+                        contractIndex, depositObjString);
                 // Set additional details and persist
                 switchPlanEop.setPlanChangeRequestIndex(eopRequestIndex);
                 switchPlanEop.setCommandState(SwitchProductConfigEOPConstants.CommandType.PURCHASE.getState());

@@ -1,7 +1,5 @@
 package com.alepo.se.crm.subscriber.activity.processor.utils;
 
-
-
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -19,14 +17,20 @@ import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
+
 public final class SubscriberConfigEOPUtil
 {
+
     private static final Log LOGGER = LogFactoryUtil.getLog(SubscriberConfigEOPUtil.class);
     private static SubscriberConfigEOPUtil instance = null;
+
+
     private SubscriberConfigEOPUtil()
     {
         LOGGER.debug("SubscriberConfigEOPUtil instance created");
     }
+
+
     public static SubscriberConfigEOPUtil getInstance()
     {
         if (instance == null)
@@ -41,6 +45,8 @@ public final class SubscriberConfigEOPUtil
         }
         return instance;
     }
+
+
     public boolean isCancelEopConfiguredForServiceTransaction(long subscriberIndex, long serviceTransactionIndex)
             throws PortalException, SystemException
     {
@@ -53,14 +59,20 @@ public final class SubscriberConfigEOPUtil
                 : "No Cancel Service EOP configuration found for serviceTransactionIndex: " + serviceTransactionIndex);
         return isConfigured;
     }
+
+
     public Set<Long> getCancelEopServiceTransactions(long subscriberIndex) throws PortalException, SystemException
     {
         return getEopTransactions(subscriberIndex, SwitchProductConfigEOPConstants.cancelOperationType);
     }
+
+
     public boolean isSwitchProductEopConfiguredForSubscriber(long subscriberIndex) throws PortalException, SystemException
     {
         return !getEopConfigs(subscriberIndex, SwitchProductConfigEOPConstants.switchProductOperationType).isEmpty();
     }
+
+
     public boolean hasScheduledEopCancellationForExistingService(long subscriberIndex, int currentServiceIndex, int newServiceOptionIndex)
             throws PortalException, SystemException
     {
@@ -68,18 +80,24 @@ public final class SubscriberConfigEOPUtil
         Set<Integer> scheduledCancellationOptions = getEopServiceOptionIndexes(subscriberIndex, SwitchProductConfigEOPConstants.cancelOperationType);
         return scheduledCancellationServices.contains(currentServiceIndex) && !scheduledCancellationOptions.contains(newServiceOptionIndex);
     }
+
+
     public boolean hasScheduledEopCancellationForExistingService(String subscriberId, int currentServiceIndex, int newServiceOptionIndex)
             throws PortalException, SystemException
     {
         long subscriberIndex = getSubscriberIndex(subscriberId);
         return hasScheduledEopCancellationForExistingService(subscriberIndex, currentServiceIndex, newServiceOptionIndex);
     }
+
+
     public int getScheduledEopServiceOptionIndex(String subscriberId, int serviceIndex, int inputServiceOptionIndex)
             throws PortalException, SystemException
     {
         long subscriberIndex = getSubscriberIndex(subscriberId);
         return getScheduledEopServiceOptionIndex(subscriberIndex, serviceIndex, inputServiceOptionIndex);
     }
+
+
     public int getScheduledEopServiceOptionIndex(long subscriberIndex, int serviceIndex, int inputServiceOptionIndex)
             throws PortalException, SystemException
     {
@@ -124,6 +142,8 @@ public final class SubscriberConfigEOPUtil
         LOGGER.info("No matching scheduled EOP found. Returning 0.");
         return 0;
     }
+
+
     private Set<Long> getEopTransactions(long subscriberIndex, String operationType) throws PortalException, SystemException
     {
         LOGGER.debug("Getting all " + operationType + " transactions for subscriberIndex: " + subscriberIndex);
@@ -147,14 +167,20 @@ public final class SubscriberConfigEOPUtil
         LOGGER.debug("Found " + transactions.size() + " " + operationType + " transactions for subscriberIndex: " + subscriberIndex);
         return transactions;
     }
+
+
     private Set<Integer> getEopServiceIndexes(long subscriberIndex, String operationType) throws PortalException, SystemException
     {
         return getEopIndexes(subscriberIndex, operationType, SwitchProductConfigEOPDetails::getServiceIndex);
     }
+
+
     private Set<Integer> getEopServiceOptionIndexes(long subscriberIndex, String operationType) throws PortalException, SystemException
     {
         return getEopIndexes(subscriberIndex, operationType, SwitchProductConfigEOPDetails::getServiceOptionIndex);
     }
+
+
     private Set<Integer> getEopIndexes(long subscriberIndex, String operationType,
             java.util.function.Function<SwitchProductConfigEOPDetails, Integer> indexExtractor) throws PortalException, SystemException
     {
@@ -179,10 +205,14 @@ public final class SubscriberConfigEOPUtil
         LOGGER.debug("Found " + indexes.size() + " " + operationType + " indexes for subscriberIndex: " + subscriberIndex);
         return indexes;
     }
+
+
     private List<SwitchProductConfigEOP> getEopConfigs(long subscriberIndex, String operationType) throws PortalException, SystemException
     {
         return SwitchProductConfigEOPLocalServiceUtil.getSwitchProductConfigEOPsByUserIndexAndOperationType(subscriberIndex, operationType);
     }
+
+
     private long getSubscriberIndex(String subscriberId) throws PortalException, SystemException
     {
         return SubscriberLocalServiceUtil.getSubscriber(subscriberId).getSubscriberIndex();

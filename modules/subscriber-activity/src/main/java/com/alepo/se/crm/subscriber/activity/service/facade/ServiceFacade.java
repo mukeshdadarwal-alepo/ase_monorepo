@@ -652,12 +652,16 @@ public final class ServiceFacade
         // Retrieve deposit service options fees list
         List<ServiceOptionsFees> depositServiceOptionsFeesList = new ArrayList<>();
         String serviceNameKey = serviceRequest.getServiceName().concat("_serviceOptionIndex");
-        if(serviceTransaction == null){
-            if(ctx.containsKey(serviceNameKey)){
-                 depositServiceOptionsFeesList = ServiceOptionsFeesLocalServiceUtil.findByServiceOptionAndFeeCategory(
+        if (serviceTransaction == null)
+        {
+            if (ctx.containsKey(serviceNameKey))
+            {
+                depositServiceOptionsFeesList = ServiceOptionsFeesLocalServiceUtil.findByServiceOptionAndFeeCategory(
                         Long.parseLong(ctx.getStringValue(serviceNameKey)), FeeCategoryConstants.FeeCategory.DEPOSIT_FEE.getCategory());
             }
-        }else{
+        }
+        else
+        {
             depositServiceOptionsFeesList = ServiceOptionsFeesLocalServiceUtil.findByServiceOptionAndFeeCategory(
                     serviceTransaction.getServiceOptionIndex(), FeeCategoryConstants.FeeCategory.DEPOSIT_FEE.getCategory());
             logger.info("Fetching deposit service options fees for service option index: " + serviceTransaction.getServiceOptionIndex());
@@ -707,19 +711,20 @@ public final class ServiceFacade
             }
         }
         // Set deposit fee details to the service transaction
-        if (serviceTransaction!=null) {
+        if (serviceTransaction != null)
+        {
             serviceTransaction.setDeposit(depositFeeArray.toString());
-        } else {
+        }
+        else
+        {
             ctx.setValue("depositObjectString", depositFeeArray.toString());
         }
-
         // If no deposit waiver fees are applicable, return an empty string
         if (depositWaiverFeeArray.length() == 0)
         {
             logger.info("No deposit waiver fees found.");
             return "";
         }
-
         logger.debug("Deposit Waiver fees processed successfully.");
         // Return deposit waiver fees as a JSON string
         return depositWaiverFeeArray.toString();
@@ -1284,7 +1289,8 @@ public final class ServiceFacade
      *
      * @AIGeneratedComment.
      */
-    public void processForCancelOldService(DelegateContext ctx) throws AlepoRollBackException, SystemException, NumberFormatException, PortalException, AlepoCustomException
+    public void processForCancelOldService(DelegateContext ctx)
+            throws AlepoRollBackException, SystemException, NumberFormatException, PortalException, AlepoCustomException
     {
         List<ServiceRequest> serviceRequests = ServiceRequestUtil.processContextAndValidate(ctx);
         // there is will be one service to purchase one time
@@ -1407,7 +1413,8 @@ public final class ServiceFacade
             throw new AlepoRollBackException(delegateResponse);
         }
     }
-    
+
+
     /**
      * Revokes any scheduled End of Period (EOP) service cancellation for the given
      * service transaction. This ensures that no lingering cancellation requests remain
@@ -1425,7 +1432,6 @@ public final class ServiceFacade
     }
 
 
-
     /**
      * Cancels the specified service transaction immediately, without waiting for the end
      * of the period. This method handles the necessary updates to the service transaction
@@ -1437,7 +1443,7 @@ public final class ServiceFacade
      * @AIGeneratedComment.
      */
     public void cancelService(ServicesTransactions serviceTransaction, Date requestDateTime)
-            throws PortalException, SystemException, AlepoRollBackException,AlepoCustomException
+            throws PortalException, SystemException, AlepoRollBackException, AlepoCustomException
     {
         ServicesTransactionsLocalServiceUtil.cancelServiceTransaction(serviceTransaction, serviceTransaction.fetchSubscriber(),
                 serviceTransaction.fetchServiceOption(), requestDateTime);
@@ -1993,7 +1999,6 @@ public final class ServiceFacade
                 }
                 catch (AlepoCustomException e)
                 {
-                    
                 }
                 response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_SUCCESS);
             }

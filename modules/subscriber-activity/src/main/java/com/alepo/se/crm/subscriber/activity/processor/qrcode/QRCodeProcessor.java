@@ -1,4 +1,5 @@
 package com.alepo.se.crm.subscriber.activity.processor.qrcode;
+
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.crm.subscriber.model.QrCode;
@@ -27,6 +28,8 @@ import java.util.Iterator;
 import java.util.Map;
 import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
+
+
 /**
  * Handles the processing of QR code-related requests such as creation, update, deletion,
  * and retrieval. This class extends RequestProcessorAbstract to implement the specific
@@ -39,8 +42,11 @@ import org.osgi.service.component.annotations.Component;
 @Component(service = RequestProcessorAbstract.class)
 public class QRCodeProcessor extends RequestProcessorAbstract
 {
+
     private static Log logger = LogFactoryUtil.getLog(QRCodeProcessor.class);
     private Long subscriberIndex = 0l;
+
+
     /**
      * Constructs a new QRCodeProcessor with the specified configuration parameter.
      *
@@ -55,6 +61,8 @@ public class QRCodeProcessor extends RequestProcessorAbstract
     {
         super(configurationParam, false);
     }
+
+
     /**
      * Processes the incoming request for QR code operations based on the delegate
      * context. This method acts as an entry point for QR code creation, update, deletion,
@@ -94,6 +102,8 @@ public class QRCodeProcessor extends RequestProcessorAbstract
         }
         return delegateResponse;
     }
+
+
     /**
      * Deletes the QR code specified in the delegate context and updates the delegate
      * response.
@@ -126,6 +136,8 @@ public class QRCodeProcessor extends RequestProcessorAbstract
             logger.info("Error Occured : " + e.getMessage());
         }
     }
+
+
     /**
      * Retrieves the details of a QR code based on the delegate context and updates the
      * delegate response.
@@ -163,6 +175,8 @@ public class QRCodeProcessor extends RequestProcessorAbstract
         }
         return delegateResponse;
     }
+
+
     /**
      * Adds a new QR code based on the delegate context and updates the delegate response.
      *
@@ -214,6 +228,8 @@ public class QRCodeProcessor extends RequestProcessorAbstract
         }
         return delegateResponse;
     }
+
+
     /**
      * Retrieves an existing QR code associated with the given subscriber index.
      *
@@ -228,6 +244,8 @@ public class QRCodeProcessor extends RequestProcessorAbstract
     {
         return QrCodeLocalServiceUtil.getQrCodeBySubscriberIndex(subscriberIndex);
     }
+
+
     /**
      * Updates the QR code information based on the context and response provided.
      *
@@ -266,6 +284,8 @@ public class QRCodeProcessor extends RequestProcessorAbstract
             logger.info("Error Occured : " + e.getMessage());
         }
     }
+
+
     /**
      * Adds the provided QR code to the history log.
      *
@@ -299,4 +319,3 @@ public class QRCodeProcessor extends RequestProcessorAbstract
         }
     }
 }
-

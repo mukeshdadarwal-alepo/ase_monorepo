@@ -109,8 +109,8 @@ public class RenewSubscriberExecutor implements Callable<List<String>>
         logger.debug("Fetched user bank " + transactionList.size());
         List<Long> serviceOptionsList = new ArrayList<>();
         List<Object> carryRewardPoint = new ArrayList<>();
-        String queryForCarryRewardPoint = "select sum(TRANSACTIONVALUE) from rewardpointsstatement where companyId=${CompanyId} and EXPIRYDATE>=STR_TO_DATE('" + billingDate
-                + "','%Y-%m-%d %H:%i:%s') and SUBSCRIBERINDEX=" + userIndex;
+        String queryForCarryRewardPoint = "select sum(TRANSACTIONVALUE) from rewardpointsstatement where companyId=${CompanyId} and EXPIRYDATE>=STR_TO_DATE('"
+                + billingDate + "','%Y-%m-%d %H:%i:%s') and SUBSCRIBERINDEX=" + userIndex;
         logger.info("query to excecute :" + queryForCarryRewardPoint);
         carryRewardPoint = CustomQueryLocalServiceUtil.queryResultSet(queryForCarryRewardPoint, 0, 1);
         Long rewardPointsCarry = CollectionUtils.isNotEmpty(carryRewardPoint)
@@ -204,9 +204,11 @@ public class RenewSubscriberExecutor implements Callable<List<String>>
                         serviceOptionsList.add(Long.parseLong(String.valueOf(transaction[1])));
                     }
                 }
-                RolloverPolicies policy = RolloverPolicyUtility.getInstance().fetchRolloverPolicy(Long.parseLong(String.valueOf(transaction[1])),Long.parseLong(String.valueOf(transaction[12])));
-                if (!policy.isCarryForwardAcrossCycles()) {
-                    rollOveredBalance=0d;
+                RolloverPolicies policy = RolloverPolicyUtility.getInstance().fetchRolloverPolicy(Long.parseLong(String.valueOf(transaction[1])),
+                        Long.parseLong(String.valueOf(transaction[12])));
+                if (!policy.isCarryForwardAcrossCycles())
+                {
+                    rollOveredBalance = 0d;
                 }
                 double balance = Double.valueOf(String.valueOf(transaction[11]));
                 String bankStatement = "UPDATE BANKINSTANCES SET VALIDITYDATE='" + dateFormat.format(endDate) + "',PREVIOUSBALANCE="

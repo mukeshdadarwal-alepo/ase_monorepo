@@ -1,4 +1,5 @@
 package com.alepo.se.crm.subscriber.activity.processor.esim;
+
 import com.alepo.se.crm.subscriber.exception.NoSuchSMDPRequestLogsException;
 import com.alepo.se.crm.subscriber.model.SMDPRequestLogs;
 import com.alepo.se.crm.subscriber.service.SMDPRequestLogsLocalServiceUtil;
@@ -8,6 +9,8 @@ import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.util.GetterUtil;
 import java.util.Date;
 import java.util.UUID;
+
+
 /**
  * Handles the processing of activity logs for eSIM-related operations.
  *
@@ -20,6 +23,7 @@ import java.util.UUID;
  */
 public class EsimActivityLogProcessor
 {
+
     /**
      * Initializes an activity log entry for an eSIM-related action with the request
      * details and API name. This static method is used to create a log entry at the start
@@ -55,6 +59,8 @@ public class EsimActivityLogProcessor
             e.printStackTrace();
         }
     }
+
+
     /**
      * Updates the eSIM API response in the given delegate context with the provided JSON
      * response object. This static method is typically used to log or manipulate the API
@@ -80,4 +86,3 @@ public class EsimActivityLogProcessor
         }
     }
 }
-

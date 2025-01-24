@@ -134,7 +134,8 @@ public class RevokeRequestEOPProcessor extends RequestProcessorAbstract
         if (context == null || context.getValue("subscriberIndex") == null)
         {
             logger_.error("Invalid context or missing subscriberIndex");
-            throw new AlepoCustomException(SubscriberActivityErrorKeys.KEY_INVALID_OPERATION, "Invalid input for cancelling scheduled product switch.");
+            throw new AlepoCustomException(SubscriberActivityErrorKeys.KEY_INVALID_OPERATION,
+                    "Invalid input for cancelling scheduled product switch.");
         }
         long subscriberIndex = GetterUtil.getLong(String.valueOf(context.getValue("subscriberIndex")));
         try
@@ -167,12 +168,14 @@ public class RevokeRequestEOPProcessor extends RequestProcessorAbstract
         if (scheduledSwitches == null || scheduledSwitches.isEmpty())
         {
             logger_.warn("No scheduled product switch found for subscriber " + subscriberIndex);
-            throw new AlepoCustomException(SubscriberActivityErrorKeys.KEY_INVALID_OPERATION, "No scheduled product switch found for the subscriber.");
+            throw new AlepoCustomException(SubscriberActivityErrorKeys.KEY_INVALID_OPERATION,
+                    "No scheduled product switch found for the subscriber.");
         }
         if (scheduledSwitches.size() > 1)
         {
             logger_.warn("Multiple (" + scheduledSwitches.size() + ") scheduled product switches found for subscriber " + subscriberIndex);
-            throw new AlepoCustomException(SubscriberActivityErrorKeys.KEY_INVALID_OPERATION, "Multiple scheduled product switches found for the subscriber.");
+            throw new AlepoCustomException(SubscriberActivityErrorKeys.KEY_INVALID_OPERATION,
+                    "Multiple scheduled product switches found for the subscriber.");
         }
     }
 

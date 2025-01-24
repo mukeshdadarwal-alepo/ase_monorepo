@@ -1,6 +1,5 @@
 package com.alepo.se.crm.subscriber.activity.service.facade;
 
-
 import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.ExecutorService;
@@ -26,6 +25,7 @@ public final class PostSwitchPlanConfigEOPRequests
     private static final int THREAD_POOL_SIZE = Runtime.getRuntime().availableProcessors();
     private final ExecutorService executorService;
     boolean isServiceRequestedForCancelation;
+
 
     private PostSwitchPlanConfigEOPRequests(boolean isRequestForCancelation)
     {
