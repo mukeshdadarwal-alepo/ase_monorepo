@@ -154,4 +154,10 @@ public class MDCHelper
     {
         return GetterUtil.getLong(MDC.get(COMPANY_ID), 0);
     }
+
+
+    public static void remove(String key)
+    {
+        MDC.remove(key);
+    }
 }
