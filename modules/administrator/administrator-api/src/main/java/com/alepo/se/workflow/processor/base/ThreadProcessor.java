@@ -9,6 +9,7 @@ import com.alepo.se.workflow.handler.DelegateFactory;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.helper.MDCHelper;
 import com.liferay.petra.string.StringPool;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import org.osgi.service.component.annotations.Component;
@@ -70,7 +71,7 @@ public class ThreadProcessor extends RequestProcessorAbstract
     {
         DelegateResponse response = new DelegateResponse();
         response.setStatusKey(operation, KEY_SUCCESS);
-        Thread task = new Thread(new SubTask(this.delay_, this.processor_, ctx, MDCHelper.get("RequestId"), MDCHelper.getCompanyId(),
+        Thread task = new Thread(new SubTask(this.delay_, this.processor_, ctx, MDCHelper.get("RequestId"), CompanyThreadLocal.getCompanyId(),
                 UserObjectThreadLocal.getObject()), Thread.currentThread().getName() + " - ExecutorThread");
         task.start();
         return response;
