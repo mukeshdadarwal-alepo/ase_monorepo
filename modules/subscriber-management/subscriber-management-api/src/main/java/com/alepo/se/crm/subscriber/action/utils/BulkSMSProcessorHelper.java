@@ -17,6 +17,7 @@ import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.PortalUtil;
 
@@ -51,6 +52,7 @@ public class BulkSMSProcessorHelper extends SQLTableAjaxProcessor implements Run
     private Log logger = LogFactoryUtil.getLog(BulkSMSProcessorHelper.class);
     private ActionRequest req;
     private HttpSession session;
+    private long companyId;
 
 
     /**
@@ -67,12 +69,13 @@ public class BulkSMSProcessorHelper extends SQLTableAjaxProcessor implements Run
      *
      * @AIGeneratedComment.
      */
-    public BulkSMSProcessorHelper(ActionRequest req, String propertyFile, boolean blockMode, HttpSession session) throws Exception
+    public BulkSMSProcessorHelper(ActionRequest req, String propertyFile, boolean blockMode, HttpSession session, long companyId) throws Exception
     {
         super();
         this.req = req;
         this.session = session;
         logger.debug("Bulk SMS Processing Helper Created");
+        this.companyId = companyId;
     }
 
 
@@ -85,6 +88,7 @@ public class BulkSMSProcessorHelper extends SQLTableAjaxProcessor implements Run
     @Override
     public void run()
     {
+        CompanyThreadLocal.setCompanyId(this.companyId);
         logger.debug("Bulk SMS Processing Helper Started");
         String eventName = ConfUtil.getInstance().getKeyValue("NotificationService", "EventBulkSMS", "admin.conf");
         logger.debug("Value of Event Name for sendBulkSMS from Properties file: " + eventName);
