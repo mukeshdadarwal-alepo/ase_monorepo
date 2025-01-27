@@ -3,6 +3,7 @@ package com.alepo.se.crm.provisioning.executor.factory;
 import com.alepo.crm.provisioning.client.threadlocal.TokenObjectThreadLocal;
 import com.alepo.se.crm.provisioning.custom.model.ProvisioningCommandVO;
 import com.alepo.se.crm.provisioning.custom.model.ProvisioningList;
+import com.alepo.se.workflow.helper.MDCHelper;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
@@ -11,8 +12,6 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.atomic.AtomicInteger;
-
-import org.apache.log4j.MDC;
 
 
 /**
@@ -53,7 +52,7 @@ public class AsyncExecutor implements IExecutor
     {
         try
         {
-            String requestId = UIHelper.getNonNullStringValue(MDC.get("RequestId"));
+            String requestId = UIHelper.getNonNullStringValue(MDCHelper.get("RequestId"));
             AsyncProvisioningThreadExecutor execturorThread = new AsyncProvisioningThreadExecutor(commandList, requestId,
                     TokenObjectThreadLocal.getObject());
             executor.execute(execturorThread);

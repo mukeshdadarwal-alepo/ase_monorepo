@@ -10,6 +10,7 @@ import com.alepo.se.crm.provisioning.service.ProvisioningTargetsLocalServiceUtil
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.helper.MDCHelper;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.SystemException;
@@ -20,8 +21,6 @@ import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
-
-import org.apache.log4j.MDC;
 
 
 /**
@@ -147,7 +146,7 @@ public class FFMRestCallFacade
         {
             if (jsonParameter.equalsIgnoreCase("transactionId") && !ctx.containsKey(jsonParameter))
             {
-                ctx.setValue(jsonParameter, UIHelper.getNonNullStringValue(MDC.get("RequestId")));
+                ctx.setValue(jsonParameter, UIHelper.getNonNullStringValue(MDCHelper.get("RequestId")));
             }
             if (ctx.containsKey(jsonParameter))
             {

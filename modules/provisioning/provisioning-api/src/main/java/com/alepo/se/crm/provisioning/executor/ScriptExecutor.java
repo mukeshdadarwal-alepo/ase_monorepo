@@ -22,6 +22,7 @@ import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.ServicesTransactionsUpdateHistoryLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.workflow.helper.MDCHelper;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.PortalException;
@@ -46,7 +47,6 @@ import java.util.Map.Entry;
 import java.util.stream.Collectors;
 
 import org.apache.commons.io.FileUtils;
-import org.apache.log4j.MDC;
 import org.codehaus.groovy.control.CompilationFailedException;
 
 import groovy.lang.GroovyShell;
@@ -257,9 +257,9 @@ public class ScriptExecutor
      */
     private SoapResponse executeScript(ProvisioningCommandVO provisioningCommandVO)
     {
-        // MDC.get("RequestId") value is nullified after script call so keeping in
+        // MDCHelper.get("RequestId") value is nullified after script call so keeping in
         // temporary variable to reset it after script call.
-        String requestId = UIHelper.getNonNullStringValue(MDC.get("RequestId"));
+        String requestId = UIHelper.getNonNullStringValue(MDCHelper.get("RequestId"));
         long startTime = System.currentTimeMillis();
         SoapResponse soapResponse = new SoapResponse(9001, "Status Not Set");
         try
@@ -271,7 +271,7 @@ public class ScriptExecutor
             Object[] arguments = new Object[]{soapResponse, getTargetServerURL(), getTargetServerUser(), getTargetServerPassword(),
                     getOperationName(), getBasicAuth(), getSubscriberIndex(), arguments_, provisioningCommandVO.getProvisioningParameterMap()};
             soapResponse = (SoapResponse) executionScript.invokeMethod("execute", arguments);
-            MDC.put("RequestId", requestId);
+            MDCHelper.put("RequestId", requestId);
         }
         catch (IOException | RuntimeException e)
         {
@@ -312,7 +312,7 @@ public class ScriptExecutor
                         || key.contains("USER_NAI") || key.contains("USERNAI"));
             });
             provisioningVO.getProvisioningParameterMap().put("hasSubscriptionIdentifier", String.valueOf(hasSubscriptionIdentifier));
-            provisioningVO.getProvisioningParameterMap().put("provisioningLogIdentifier", UIHelper.getNonNullStringValue(MDC.get("RequestId")));
+            provisioningVO.getProvisioningParameterMap().put("provisioningLogIdentifier", UIHelper.getNonNullStringValue(MDCHelper.get("RequestId")));
             provisioningVO.getProvisioningParameterMap().put("transactionId", provisioningVO.getProvisioningTransactionID());
             provisioningVO.getProvisioningParameterMap().put("provisioningTransactionID", provisioningVO.getProvisioningTransactionID());
             if (!util.shouldPreParseTransformServiceParameter())
