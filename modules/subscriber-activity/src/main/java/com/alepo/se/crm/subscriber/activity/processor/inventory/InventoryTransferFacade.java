@@ -374,7 +374,7 @@ public class InventoryTransferFacade
                 inventoryTransferTaskExecutor.shutdownNow();
                 throw new AlepoCustomException(context.getOperationCode(), inventoryTransferTaskData.getErrorMessageKey());
             }
-            InventoryTransferTask inventoryTransferTask = new InventoryTransferTask(inventoryIndex);
+            InventoryTransferTask inventoryTransferTask = new InventoryTransferTask(inventoryIndex, CompanyThreadLocal.getCompanyId());
             inventoryTransferTaskExecutor.execute(inventoryTransferTask);
         }
         try
