@@ -58,6 +58,7 @@ public class SubscriberTagThread extends Thread
     private AtomicInteger subscribersUpdated = new AtomicInteger(0);
     private static final Log logger = LogFactoryUtil.getLog(SubscriberTagThread.class);
     DelegateContext context;
+    private long companyId;
 
 
     /**
@@ -70,12 +71,13 @@ public class SubscriberTagThread extends Thread
      *
      * @AIGeneratedComment.
      */
-    public SubscriberTagThread(String tag, long startIndex, long endIndex, DelegateContext context)
+    public SubscriberTagThread(String tag, long startIndex, long endIndex, DelegateContext context, long companyId)
     {
         this.startIndex = startIndex;
         this.endIndex = endIndex;
         this.tag = tag;
         this.context = context;
+        this.companyId = companyId;
     }
 
 
@@ -93,6 +95,7 @@ public class SubscriberTagThread extends Thread
     {
         try
         {
+            CompanyThreadLocal.setCompanyId(this.companyId);
             long startTime = System.currentTimeMillis();
             List<SubscriberDetail> SubscriberDetailList = getSubscriberDetails();
             for (SubscriberDetail subscriberDetail : SubscriberDetailList)
@@ -120,6 +123,15 @@ public class SubscriberTagThread extends Thread
         catch (SystemException e)
         {
             logger.error(e);
+        }
+        finally
+        {
+            this.startIndex = 0;
+            this.endIndex = 0;
+            this.tag = null;
+            this.context = null;
+            this.companyId = 0;
+            CompanyThreadLocal.setCompanyId(0L);
         }
     }
 

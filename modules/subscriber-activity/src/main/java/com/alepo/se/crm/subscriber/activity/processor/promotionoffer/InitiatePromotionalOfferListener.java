@@ -9,6 +9,7 @@ import com.alepo.se.workflow.handler.listener.DelegatePostOperationListener;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.alepo.se.crm.subscriber.activity.processor.promotionoffer.InitiatePromotionalOfferProcessor;
 
 import java.util.concurrent.ExecutorService;
@@ -87,7 +88,7 @@ public class InitiatePromotionalOfferListener implements DelegatePostOperationLi
             logger.info("Calling InitiatePromotionalOfferListener");
             String requestId = UIHelper.getNonNullStringValue(MDC.get("RequestId"));
             InitiatePromotionalOfferProcessor initPromoOffer = new InitiatePromotionalOfferProcessor(ctx, response, requestId,
-                    UserObjectThreadLocal.getObject());
+                    UserObjectThreadLocal.getObject(), CompanyThreadLocal.getCompanyId());
             executor.execute(initPromoOffer);
         }
     }

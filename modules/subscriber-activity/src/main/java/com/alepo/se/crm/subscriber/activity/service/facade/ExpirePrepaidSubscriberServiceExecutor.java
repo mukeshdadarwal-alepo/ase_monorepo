@@ -16,6 +16,7 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.Date;
 import java.util.List;
@@ -44,6 +45,7 @@ public class ExpirePrepaidSubscriberServiceExecutor implements Runnable
     private int limit;
     private int offset;
     private String queryId;
+    private long companyId;
 
 
     /**
@@ -60,12 +62,13 @@ public class ExpirePrepaidSubscriberServiceExecutor implements Runnable
      *
      * @AIGeneratedComment.
      */
-    public ExpirePrepaidSubscriberServiceExecutor(int startIndex, int endIndex, Date schedulerRunOn, String queryId)
+    public ExpirePrepaidSubscriberServiceExecutor(int startIndex, int endIndex, Date schedulerRunOn, String queryId, long companyId)
     {
         this.offset = startIndex;
         this.limit = endIndex;
         this.queryId = queryId;
         this.schedulerRunOn = schedulerRunOn;
+        this.companyId = companyId;
     }
 
 
@@ -102,6 +105,7 @@ public class ExpirePrepaidSubscriberServiceExecutor implements Runnable
     {
         try
         {
+            CompanyThreadLocal.setCompanyId(this.companyId);
             List<Object[]> extractedList = getExpireServicesList();
             logger.trace("extracted list for qualified records" + extractedList.size());
             for (Object[] objects : extractedList)
@@ -124,6 +128,15 @@ public class ExpirePrepaidSubscriberServiceExecutor implements Runnable
         catch (Exception e)
         {
             logger.error("erorr in expireing subscriber service " + e.getMessage());
+        }
+        finally
+        {
+            this.offset = 0;
+            this.limit = 0;
+            this.queryId = null;
+            this.schedulerRunOn = null;
+            this.companyId = 0;
+            CompanyThreadLocal.setCompanyId(0L);
         }
     }
 

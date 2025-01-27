@@ -20,6 +20,7 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -49,6 +50,7 @@ public final class UpdatePostpaidSubscriberServices implements Runnable
     private long planIndex;
     private Log logger = LogFactoryUtil.getLog(this.getClass());
     private ExecutorService executor;
+    private long companyId;
 
 
     /**
@@ -65,6 +67,7 @@ public final class UpdatePostpaidSubscriberServices implements Runnable
     {
         this.isRateCutterRequest = isRateCutterRequest;
         this.executor = Executors.newWorkStealingPool(noOfthreads);
+        this.companyId = CompanyThreadLocal.getCompanyId();
     }
 
 
@@ -77,10 +80,11 @@ public final class UpdatePostpaidSubscriberServices implements Runnable
      *
      * @AIGeneratedComment.
      */
-    private UpdatePostpaidSubscriberServices(long userIndex, long planIndex)
+    private UpdatePostpaidSubscriberServices(long userIndex, long planIndex, long companyId)
     {
         this.userIndex = userIndex;
         this.planIndex = planIndex;
+        this.companyId = companyId;
     }
 
 
@@ -117,7 +121,7 @@ public final class UpdatePostpaidSubscriberServices implements Runnable
         subscribersList.parallelStream().forEach(perUserArray -> {
             long userIndex = Long.parseLong(String.valueOf(perUserArray[0]));
             long planIndex = Long.parseLong(String.valueOf(perUserArray[1]));
-            this.executor.execute(new UpdatePostpaidSubscriberServices(userIndex, planIndex));
+            this.executor.execute(new UpdatePostpaidSubscriberServices(userIndex, planIndex, CompanyThreadLocal.getCompanyId()));
         });
     }
 
@@ -163,6 +167,7 @@ public final class UpdatePostpaidSubscriberServices implements Runnable
     {
         try
         {
+            CompanyThreadLocal.setCompanyId(this.companyId);
             logger.debug("Processing user with userIndex, planindex:" + this.userIndex + ", " + this.planIndex);
             List<ServicesTransactions> servicesTxnsList = getTransactions();
             Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(this.userIndex);

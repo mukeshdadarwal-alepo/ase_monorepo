@@ -211,7 +211,7 @@ public final class GenerateRenewServiceRecords
                     String expreQueryPerUser = SqlQueriesUtil.getInstance().getQuery("SERVICESEXPIRE_LIST");
                     extractedList.parallelStream().forEach(objArray -> {
                         executor.execute(new ExpireServiceExecutor(objArray[0], objArray[1], alepoRest, provisioningTarget, ffmJobDefiniation,
-                                billigEndDate, expreQueryPerUser));
+                                billigEndDate, expreQueryPerUser, CompanyThreadLocal.getCompanyId()));
                     });
                 }
             }
@@ -318,7 +318,8 @@ public final class GenerateRenewServiceRecords
             }
             logger.debug("Total records fetched " + extractedList.size() + " fetching time is " + elapsedSeconds + " seconds.");
             extractedList.parallelStream().forEach(objArray -> {
-                executor.execute(new FinalizedSubscriberEOPExecutor(objArray, alepoRest, provisioningTarget, ffmJobDefiniation));
+                executor.execute(new FinalizedSubscriberEOPExecutor(objArray, alepoRest, provisioningTarget, ffmJobDefiniation,
+                        CompanyThreadLocal.getCompanyId()));
             });
         }
         catch (SystemException exception)

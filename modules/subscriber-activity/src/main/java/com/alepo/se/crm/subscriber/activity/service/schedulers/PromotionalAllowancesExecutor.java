@@ -8,6 +8,7 @@ import com.alepo.se.workflow.handler.DelegateContext;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
@@ -53,6 +54,7 @@ public class PromotionalAllowancesExecutor implements Runnable
     private Map<String, JSONArray> promotionalServiceOpts;
     private String instancesQuery;
     private OperationsEvent event;
+    private long companyId;
 
 
     /**
@@ -70,12 +72,13 @@ public class PromotionalAllowancesExecutor implements Runnable
      * @AIGeneratedComment.
      */
     public PromotionalAllowancesExecutor(String instancesQuery, OperationsEvent event, Object userToProcess,
-            Map<String, JSONArray> promotionalServiceOpts)
+            Map<String, JSONArray> promotionalServiceOpts, long companyId)
     {
         this.instancesQuery = instancesQuery;
         this.event = event;
         this.userToProcess = userToProcess;
         this.promotionalServiceOpts = promotionalServiceOpts;
+        this.companyId = companyId;
     }
 
 
@@ -92,6 +95,7 @@ public class PromotionalAllowancesExecutor implements Runnable
     {
         try
         {
+            CompanyThreadLocal.setCompanyId(this.companyId);
             Object[] userItems = (Object[]) this.userToProcess;
             Date txnStartDate = getDate(userItems[2]);
             Map<String, JSONObject> allowances = new HashMap<String, JSONObject>();
@@ -135,6 +139,15 @@ public class PromotionalAllowancesExecutor implements Runnable
         catch (Exception e)
         {
             logger.trace(e);
+        }
+        finally
+        {
+            this.instancesQuery = null;
+            this.event = null;
+            this.userToProcess = null;
+            this.promotionalServiceOpts = null;
+            this.companyId = 0;
+            CompanyThreadLocal.setCompanyId(0L);
         }
     }
 
