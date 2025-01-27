@@ -364,7 +364,7 @@ public class ProvisioningExecuteProcessor extends RequestProcessorAbstract
                 .collect(Collectors.toMap(key -> ((String) key.getValue()).trim(), valueKey -> {
                     String value = ((String) valueKey.getKey()).replace("keyfield", "valuefield");
                     String finalValue = (String) context.getValue(value);
-                    System.out.println(" finalValue : " + finalValue);
+                    logger.info(" finalValue : " + finalValue);
                     return finalValue;
                 }));
         return requestMap;
