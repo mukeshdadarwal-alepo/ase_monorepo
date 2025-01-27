@@ -8,6 +8,7 @@ import com.alepo.se.crm.provisioning.helper.ProvisioningHelper;
 import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
 import com.alepo.se.crm.provisioning.service.ProvisioningTargetsLocalServiceUtil;
 import com.alepo.se.utils.billing.BillingHelper;
+import com.alepo.se.workflow.helper.MDCHelper;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.SystemException;
@@ -74,8 +75,8 @@ public final class GenerateRenewServiceRecords
             executor = Executors.newFixedThreadPool(numberOfThrads);
             channelId = UserLocalServiceUtil.getDefaultUser(CompanyThreadLocal.getCompanyId()).getScreenName();
             renewBanksOperationsEventIndex = OperationsEventLocalServiceUtil.getOperationsEvent("RenewServiceBank").getOperationsEventIndex();
-            MDC.put("RequestId", UUID.randomUUID().toString());
-            MDC.put("subscriberId", SchedulerName);
+            MDCHelper.put("RequestId", UUID.randomUUID().toString());
+            MDCHelper.put("subscriberId", SchedulerName);
         }
         catch (Exception e)
         {
@@ -224,8 +225,7 @@ public final class GenerateRenewServiceRecords
         finally
         {
             executor.shutdown();
-            MDC.remove("RequestId");
-            MDC.remove("subscriberId");
+            MDCHelper.removeMDCValuesFromContext();
         }
     }
 
