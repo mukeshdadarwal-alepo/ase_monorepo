@@ -13,6 +13,7 @@ import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.model.UserGroupRole;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.ServiceContext;
 import com.liferay.portal.kernel.service.ServiceWrapper;
 import com.liferay.portal.kernel.service.UserLocalService;
@@ -139,7 +140,7 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
             Map<String, String> dummyMap = new HashMap<String, String>();
             List<String> dummyList = new ArrayList<>();
             Runnable thread = new AuditTrailAsyncDBWriterThread(threadObect.getList(), "addUser", MDCHelper.get("RequestId"), dummyMap,
-                    UserObjectThreadLocal.getObject(), dummyList, dummyList, dummyList, MDCHelper.getCompanyId());
+                    UserObjectThreadLocal.getObject(), dummyList, dummyList, dummyList, CompanyThreadLocal.getCompanyId());
             executor.execute(thread);
             return user;
         }
@@ -212,7 +213,7 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
             Map<String, String> dummyMap = new HashMap<String, String>();
             List<String> dummyList = new ArrayList<>();
             Runnable thread = new AuditTrailAsyncDBWriterThread(threadObect.getList(), "addUser", MDCHelper.get("RequestId"), dummyMap,
-                    UserObjectThreadLocal.getObject(), dummyList, dummyList, dummyList, MDCHelper.getCompanyId());
+                    UserObjectThreadLocal.getObject(), dummyList, dummyList, dummyList, CompanyThreadLocal.getCompanyId());
             executor.execute(thread);
             return user;
         }
@@ -250,7 +251,7 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
             Map<String, String> dummyMap = new HashMap<String, String>();
             List<String> dummyList = new ArrayList<>();
             Runnable thread = new AuditTrailAsyncDBWriterThread(threadObect.getList(), "addUser", MDCHelper.get("RequestId"), dummyMap,
-                    UserObjectThreadLocal.getObject(), dummyList, dummyList, dummyList, MDCHelper.getCompanyId());
+                    UserObjectThreadLocal.getObject(), dummyList, dummyList, dummyList, CompanyThreadLocal.getCompanyId());
             executor.execute(thread);
             return user;
         }
@@ -320,7 +321,7 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
             Map<String, String> dummyMap = new HashMap<String, String>();
             List<String> dummyList = new ArrayList<>();
             Runnable thread = new AuditTrailAsyncDBWriterThread(threadObect.getList(), "addUserWithWorkflow", MDCHelper.get("RequestId"), dummyMap,
-                    UserObjectThreadLocal.getObject(), dummyList, dummyList, dummyList, MDCHelper.getCompanyId());
+                    UserObjectThreadLocal.getObject(), dummyList, dummyList, dummyList, CompanyThreadLocal.getCompanyId());
             executor.execute(thread);
             return user;
         }
@@ -400,7 +401,7 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
             Map<String, String> dummyMap = new HashMap<String, String>();
             List<String> dummyList = new ArrayList<>();
             Runnable thread = new AuditTrailAsyncDBWriterThread(threadObect.getList(), "updateUser", MDCHelper.get("RequestId"), dummyMap,
-                    UserObjectThreadLocal.getObject(), dummyList, dummyList, dummyList, MDCHelper.getCompanyId());
+                    UserObjectThreadLocal.getObject(), dummyList, dummyList, dummyList, CompanyThreadLocal.getCompanyId());
             executor.execute(thread);
             return user;
         }
@@ -483,7 +484,7 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
             Map<String, String> dummyMap = new HashMap<String, String>();
             List<String> dummyList = new ArrayList<>();
             Runnable thread = new AuditTrailAsyncDBWriterThread(threadObect.getList(), "updateUser", MDCHelper.get("RequestId"), dummyMap,
-                    UserObjectThreadLocal.getObject(), dummyList, dummyList, dummyList, MDCHelper.getCompanyId());
+                    UserObjectThreadLocal.getObject(), dummyList, dummyList, dummyList, CompanyThreadLocal.getCompanyId());
             executor.execute(thread);
             return user;
         }
@@ -522,7 +523,7 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
             Map<String, String> dummyMap = new HashMap<String, String>();
             List<String> dummyList = new ArrayList<>();
             Runnable thread = new AuditTrailAsyncDBWriterThread(threadObect.getList(), "updatePassword", MDCHelper.get("RequestId"), dummyMap,
-                    UserObjectThreadLocal.getObject(), dummyList, dummyList, dummyList, MDCHelper.getCompanyId());
+                    UserObjectThreadLocal.getObject(), dummyList, dummyList, dummyList, CompanyThreadLocal.getCompanyId());
             executor.execute(thread);
             return user;
         }
@@ -547,7 +548,7 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
             Map<String, String> dummyMap = new HashMap<String, String>();
             List<String> dummyList = new ArrayList<>();
             Runnable thread = new AuditTrailAsyncDBWriterThread(threadObect.getList(), "deleteUser", MDCHelper.get("RequestId"), dummyMap,
-                    UserObjectThreadLocal.getObject(), dummyList, dummyList, dummyList, MDCHelper.getCompanyId());
+                    UserObjectThreadLocal.getObject(), dummyList, dummyList, dummyList, CompanyThreadLocal.getCompanyId());
             executor.execute(thread);
             return user;
         }
@@ -572,7 +573,7 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
             Map<String, String> dummyMap = new HashMap<String, String>();
             List<String> dummyList = new ArrayList<>();
             Runnable thread = new AuditTrailAsyncDBWriterThread(threadObect.getList(), "deleteUser", MDCHelper.get("RequestId"), dummyMap,
-                    UserObjectThreadLocal.getObject(), dummyList, dummyList, dummyList, MDCHelper.getCompanyId());
+                    UserObjectThreadLocal.getObject(), dummyList, dummyList, dummyList, CompanyThreadLocal.getCompanyId());
             executor.execute(thread);
             return user;
         }
@@ -597,7 +598,7 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
             Map<String, String> dummyMap = new HashMap<String, String>();
             List<String> dummyList = new ArrayList<>();
             Runnable thread = new AuditTrailAsyncDBWriterThread(threadObect.getList(), "updateStatus", MDCHelper.get("RequestId"), dummyMap,
-                    UserObjectThreadLocal.getObject(), dummyList, dummyList, dummyList, MDCHelper.getCompanyId());
+                    UserObjectThreadLocal.getObject(), dummyList, dummyList, dummyList, CompanyThreadLocal.getCompanyId());
             executor.execute(thread);
             return user;
         }
