@@ -42,6 +42,21 @@
     String inventoryStateName = InventoryState.getInventoryStateName(inventoryRepository.getEsimStatus()).getFormattedName();
     String inventoryTypeCategory = inventoryCategories.get(Integer.toString(inventoryType.getCategory())).split(":")[0];
     request.setAttribute("inventoryTypeCategory", inventoryTypeCategory);
+    String ServiceProviderName;
+    String webId = company.getWebId();
+	if (webId != null) {
+	    StringBuilder builder = new StringBuilder();
+	    int dotIndex = webId.indexOf('.');
+	    if (dotIndex > 0) {
+	        builder.append(webId, 0, dotIndex);
+	    } else {
+	        builder.append(webId);
+	    }
+	    builder.append("ISP");
+	    ServiceProviderName = builder.toString();
+	} else {
+		ServiceProviderName = "rootISP";
+	}
 %>
 <script type="text/javascript">
     jQuery(document).ready(function() {
@@ -730,6 +745,6 @@
 
     function resetInventoryForm() {
         resetForm('alepo-inventory-fm');
-        $("[name=_inventoryrepository_WAR_inventorymanagement_location]").val('<%=PropsUtil.get("ServiceProviderName")%>');
+        $("[name=_inventoryrepository_WAR_inventorymanagement_location]").val('<%=ServiceProviderName%>');
     }
 </script>
