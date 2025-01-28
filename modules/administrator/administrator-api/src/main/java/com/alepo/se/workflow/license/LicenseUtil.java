@@ -1,5 +1,6 @@
 package com.alepo.se.workflow.license;
 
+import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.utils.CommonUtils;
 import com.alepo.se.administrator.utils.DateUtil;
 import com.liferay.portal.kernel.language.LanguageUtil;
@@ -50,7 +51,7 @@ public class LicenseUtil
         try
         {
             Long days = 0L;
-            SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy");
+            SimpleDateFormat dateFormat = new SimpleDateFormat(ConfUtil.get("admin.date.format"));
             Date expirationDate = LicenseValidator.getInstance().getExpirationDate();
             logger.trace("expirationDate: " + expirationDate);
             String newExpiryDateString = dateFormat.format(calaculateDate(expirationDate));
