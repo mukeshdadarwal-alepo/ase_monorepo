@@ -71,7 +71,7 @@ if(SERVICESTATE.equalsIgnoreCase("-1") && (SUBSCRIBERSTATE.equalsIgnoreCase("ACT
 	logger.info("JOB_NAME : " + JOB_NAME);
 	logger.info("In script file addUser ===================");
 	ffmClient.addParameter("definition",JOB_NAME);
-	restResponse = ffmClient.post(targetServerURL);
+	restResponse = ffmClient.postFFM(targetServerURL,null);
 	logger.info("FFM SUBSCRIBERID ===================::"+SUBSCRIBERID);
 	response.setStatusCode(-1);
 	response.setStatusMessage("PROVISIONING PENDING");
@@ -97,7 +97,7 @@ else if(("blockSubscriberService".equalsIgnoreCase(operationName)) || ("unblockS
 	
 	logger.info("JOB_NAME : " + JOB_NAME);
 	ffmClient.addParameter("definition",JOB_NAME);
-	restResponse = ffmClient.post(targetServerURL);
+	restResponse = ffmClient.postFFM(targetServerURL,null);
 	logger.info("FFM SUBSCRIBERID ===================::"+SUBSCRIBERID);
 	response.setStatusCode(-1);
 	response.setStatusMessage("PROVISIONING PENDING");
