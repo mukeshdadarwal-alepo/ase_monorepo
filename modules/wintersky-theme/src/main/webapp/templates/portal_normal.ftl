@@ -88,6 +88,14 @@
 		updateTheme(isDarkTheme);
 		});
     });
+
+	Liferay.on('endNavigate', function(event) {
+		const marqueeElement = document.querySelector('.license_expiration_message');
+		if (marqueeElement) {
+			marqueeElement.stop();
+			marqueeElement.start();
+		}
+	});
 </script>
 
 <div class="d-flex flex-column min-vh-100">
