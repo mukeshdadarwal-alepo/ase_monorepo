@@ -17,6 +17,7 @@ import com.alepo.se.crm.pc.service.ServiceOptionsLocalServiceUtil;
 import com.alepo.se.crm.pc.service.ServiceParametersLocalServiceUtil;
 import com.alepo.se.crm.pc.service.ServicesLocalServiceUtil;
 import com.alepo.se.crm.pc.service.TagsAndTokensLocalServiceUtil;
+import com.alepo.se.crm.subscriber.exception.NoSuchSubscriberException;
 import com.alepo.se.crm.subscriber.model.ServicesTransactions;
 import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
@@ -220,7 +221,7 @@ public class ServiceConfigurationPostProcessor extends RequestProcessorAbstract
             if (ctx.containsKey("rowMap"))
             {
                 Map<String, String>[] maps = (Map<String, String>[]) ctx.getValue("rowMap");
-                boolean isFilterSimTypeServices = Boolean.parseBoolean(ctx.getStringValue("filterSimTypeServices"));
+                boolean isFilterSimTypeServices = isFilterSimTypeServices(ctx);
                 if (isFilterSimTypeServices)
                 {
                     maps = filterSimTypeServices(maps);
@@ -400,6 +401,28 @@ public class ServiceConfigurationPostProcessor extends RequestProcessorAbstract
         response.setValue("rowMap", mapObj.toArray(new Map[mapObj.size()]));
         response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_SUCCESS);
         return response;
+    }
+
+
+    private boolean isFilterSimTypeServices(DelegateContext ctx)
+    {
+        boolean filterSimTypeServices = Boolean.parseBoolean(ctx.getStringValue("filterSimTypeServices"));
+        if (filterSimTypeServices)
+        {
+            if (ctx.containsKey("subscriberId"))
+            {
+                try
+                {
+                    Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(ctx.getStringValue("subscriberId"));
+                    return !subscriber.hasEsim();
+                }
+                catch (NoSuchSubscriberException | SystemException e)
+                {
+                    logger_.error("Subscriber does not exist");
+                }
+            }
+        }
+        return false;
     }
 
 
