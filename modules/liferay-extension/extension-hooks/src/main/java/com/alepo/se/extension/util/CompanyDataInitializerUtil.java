@@ -143,6 +143,10 @@ public class CompanyDataInitializerUtil
             {
                 processUpdateProvisioningTargetIndex();
             }
+            else if (tableName.equalsIgnoreCase("event"))
+            {
+                updateEventTypeReferences();
+            }
         }
         catch (Exception e)
         {
@@ -206,6 +210,36 @@ public class CompanyDataInitializerUtil
         catch (Exception e)
         {
             LOGGER.error("Error updating PROVISIONINGTARGETINDEX in provisioningtargetparameters table: ", e);
+        }
+    }
+
+
+    private static void updateEventTypeReferences()
+    {
+        try
+        {
+            StringBuilder queryBuilder = new StringBuilder();
+            queryBuilder.append("UPDATE event e ");
+            queryBuilder.append("INNER JOIN eventtype newEventType ");
+            queryBuilder.append("ON e.companyId = newEventType.companyId ");
+            queryBuilder.append("AND e.EVENTTYPE = (");
+            queryBuilder.append("    SELECT et.EVENTTYPEID ");
+            queryBuilder.append("    FROM eventtype et ");
+            queryBuilder.append("    WHERE et.companyId = ").append(DEFAULT_COMPANY_ID).append(" ");
+            queryBuilder.append("    AND et.TYPENAME = newEventType.TYPENAME ");
+            queryBuilder.append("    AND et.CLASSNAME = newEventType.CLASSNAME ");
+            queryBuilder.append("    LIMIT 1");
+            queryBuilder.append(") ");
+            queryBuilder.append("SET e.EVENTTYPE = newEventType.EVENTTYPEID ");
+            queryBuilder.append("WHERE e.companyId = ").append(CompanyThreadLocal.getCompanyId());
+            String updateQuery = queryBuilder.toString();
+            LOGGER.info("Executing event type reference update query: " + updateQuery);
+            CustomQueryLocalServiceUtil.queryExecute(updateQuery, null);
+            LOGGER.info("Successfully updated EVENTTYPE references in event table");
+        }
+        catch (Exception e)
+        {
+            LOGGER.error("Error updating EVENTTYPE references in event table: ", e);
         }
     }
 }
