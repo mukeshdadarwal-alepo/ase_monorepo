@@ -139,6 +139,10 @@ public class CompanyDataInitializerUtil
             {
                 processUpdateSubsystemIndex();
             }
+            else if (tableName.equalsIgnoreCase("provisioningtargetparameters"))
+            {
+                processUpdateProvisioningTargetIndex();
+            }
         }
         catch (Exception e)
         {
@@ -177,6 +181,31 @@ public class CompanyDataInitializerUtil
         catch (Exception e)
         {
             LOGGER.error("Error updating SUBSYSTEMINDEX in systemconfigurations table: ", e);
+        }
+    }
+
+
+    private static void processUpdateProvisioningTargetIndex()
+    {
+        try
+        {
+            StringBuilder queryBuilder = new StringBuilder();
+            queryBuilder.append("UPDATE provisioningtargetparameters p ");
+            queryBuilder.append("INNER JOIN provisioningtargets origTarget ");
+            queryBuilder.append("    ON origTarget.PROVISIONINGTARGETINDEX = p.PROVISIONINGTARGETINDEX ");
+            queryBuilder.append("INNER JOIN provisioningtargets newTarget ");
+            queryBuilder.append("    ON newTarget.PROVISIONINGTARGETNAME = origTarget.PROVISIONINGTARGETNAME ");
+            queryBuilder.append("    AND newTarget.companyId = ").append(CompanyThreadLocal.getCompanyId()).append(" ");
+            queryBuilder.append("SET p.PROVISIONINGTARGETINDEX = newTarget.PROVISIONINGTARGETINDEX ");
+            queryBuilder.append("WHERE p.companyId = ").append(CompanyThreadLocal.getCompanyId());
+            String updateQuery = queryBuilder.toString();
+            LOGGER.info("Executing provisioning target index update query : " + updateQuery);
+            CustomQueryLocalServiceUtil.queryExecute(updateQuery, null);
+            LOGGER.info("Successfully updated PROVISIONINGTARGETINDEX in provisioningtargetparameters table");
+        }
+        catch (Exception e)
+        {
+            LOGGER.error("Error updating PROVISIONINGTARGETINDEX in provisioningtargetparameters table: ", e);
         }
     }
 }
