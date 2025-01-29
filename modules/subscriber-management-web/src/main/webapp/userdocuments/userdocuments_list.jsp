@@ -219,7 +219,9 @@
         </rowGroupingJS>
         
         <actionHTML>
-        	<alepo-core:button id="add-button" class="add-button float-right" iconClass="fa-solid fa-plus btn-icon mr-1" languageKey="Add" onclick="addDocuments();" dependson="add"></alepo-core:button>
+        	<%if(isFromCust360){%>
+        	 	<alepo-core:button id="add-button" class="add-button float-right" iconClass="fa-solid fa-plus btn-icon mr-1" languageKey="Add" onclick="addDocuments();" dependson="add"></alepo-core:button>
+        	<%}%>
             <alepo-core:span dependson="deletecheckbox">
                 <alepo-core:button id="oTableUserDocuments_delete-button"  iconClass="fa-regular fa-trash-can btn-icon" languageKey="USERDOCUMENTS_DELETE" class="delete-button float-right" onClick="deleteuserDocument();" style="display: none;" />
             </alepo-core:span>
