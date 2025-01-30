@@ -110,7 +110,7 @@ public class EsimActivityUtil
     {
         ctx.setValue("EID", eidValue);
         // Pass operator specific profileType
-        ctx.setValue("profileType", StringPool.BLANK);
+        ctx.setValue("profileType", getProfileType(ctx));
         DelegateResponse downloadOrderResponse = DelegateHandler.getInstance().process(ctx, PipelineOperationsConstants.ESIMDOWNLOADORDER);
         if (downloadOrderResponse.getStatusCode() == 0)
         {
@@ -127,8 +127,21 @@ public class EsimActivityUtil
         }
         else
         {
-            throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_ERROR_DURING_INVENTORY_ALLOCATION);
+            logger.error(downloadOrderResponse.getStatusMessage());
+            throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_ERROR_SMDP_DOWNLOAD_ORDER, downloadOrderResponse.getStatusMessage());
         }
+    }
+
+
+    private static String getProfileType(DelegateContext ctx)
+    {
+        Map<String, String> userCategoryMap = ConfUtil.getConfiguration("admin", StringPool.BLANK, "UserCategory");
+        String userCategory = userCategoryMap.get(ctx.getStringValue("userCategory"));
+        if (StringUtils.isBlank(userCategory))
+        {
+            throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_MANDATORY_PROFILE_TYPE_MISSING);
+        }
+        return userCategory;
     }
 
 
