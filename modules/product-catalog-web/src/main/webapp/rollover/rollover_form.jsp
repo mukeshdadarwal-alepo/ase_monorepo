@@ -44,7 +44,47 @@
 		makeAjaxSubmit('alepo-rollover-fm', false, true);
 		initAll();
 	});
-	
+
+	function handleBankCategoryInputGroups() {
+		const bankCategory = $('#bankcategory');
+
+		function toggleInputGroups() {
+			const selectedText = bankCategory.find('option:selected').text();
+			const isSMSorMMS = selectedText.includes('SMS') || selectedText.includes('MMS');
+			if (isSMSorMMS) {
+				$('#maxbanklimit').closest('.input-group').removeClass('input-group');
+				$('#maxbanklimit').siblings('.input-group-prepend').hide();
+
+				$('#rolloveramount').closest('.input-group').removeClass('input-group');
+				$('#rolloveramount').siblings('.input-group-prepend').hide();
+
+				// Remove styles and prepend-left class
+				$('#maxbanklimit, #rolloveramount')
+						.removeAttr('style')
+						.removeClass('prepend-left');
+			} else {
+				$('#maxbanklimit').closest('.row').addClass('input-group');
+				$('#maxbanklimit').siblings('.input-group-prepend').show();
+
+				$('#rolloveramount').closest('.row').addClass('input-group');
+				$('#rolloveramount').siblings('.input-group-prepend').show();
+
+				$('#maxbanklimit, #rolloveramount')
+						.css({
+							'border-radius': '',
+							'width': ''
+						})
+						.addClass('prepend-left');
+			}
+		}
+		toggleInputGroups();
+		bankCategory.on('change', toggleInputGroups);
+	}
+
+	$(document).ready(function() {
+		handleBankCategoryInputGroups();
+	});
+
 	function initAll() {
 		populateBankCategoryDropdown();
 		showHideFields();
