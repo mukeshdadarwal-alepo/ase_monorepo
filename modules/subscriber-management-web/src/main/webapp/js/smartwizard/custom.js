@@ -350,12 +350,24 @@ $(document).ready(function () {
                 $('#smartwizard').smartWizard("unsetState", [currentStepIdx], 'error');
             }
         }else if (stepDirection == 'backward') {
-            // Remove error state from the step we're leaving when moving backwards
-            $('#smartwizard').smartWizard("unsetState", [currentStepIdx], 'error');
+            // Check if moving from step 3 to step 2
+            if (currentStepIndex == 2 && nextStepIdx <= 1) {
+                let form = document.getElementById('releaseId');
+                if (form) {
+                    var isValid = $('#releaseId').valid();
+                    if (!isValid) {
+                        $('#smartwizard').smartWizard("setState", [currentStepIdx], 'error');
+                        $("#smartwizard").smartWizard('fixHeight');
+                        return false;
+                    }
+                    $('#smartwizard').smartWizard("unsetState", [currentStepIdx], 'error');
+                }
+            }
         }
 
         // Update current step index
         currentStepIndex = nextStepIdx;
+        return true;
     });
 
     // Step show event
