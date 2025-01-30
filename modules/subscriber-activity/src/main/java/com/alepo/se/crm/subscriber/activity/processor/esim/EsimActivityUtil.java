@@ -17,6 +17,7 @@ import com.alepo.se.crm.pc.service.ServiceParametersLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.crm.subscriber.activity.processor.history.SubscriberOperationsHistoryUtil;
 import com.alepo.se.crm.subscriber.model.ServicesTransactions;
+import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.pojo.ServiceRequest;
 import com.alepo.se.utils.PipelineOperationsConstants;
 import com.alepo.se.utils.constants.StringPoolExt;
@@ -135,8 +136,8 @@ public class EsimActivityUtil
 
     private static String getProfileType(DelegateContext ctx)
     {
-        Map<String, String> userCategoryMap = ConfUtil.getConfiguration("admin", StringPool.BLANK, "UserCategory");
-        String userCategory = userCategoryMap.get(ctx.getStringValue("userCategory"));
+        SubscriberDetail subscriberDetail = (SubscriberDetail) ctx.getValue(SubscriberDetail.class.getName());
+        String userCategory = subscriberDetail.getUserCategoryName();
         if (StringUtils.isBlank(userCategory))
         {
             throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_MANDATORY_PROFILE_TYPE_MISSING);
