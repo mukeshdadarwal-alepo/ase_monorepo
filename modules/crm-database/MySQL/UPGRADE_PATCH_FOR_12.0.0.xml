@@ -2115,7 +2115,6 @@
 		<comment>SER-11499 :- SER-10737 : As an operator I want CRM to expose an API that will in turn call SMDP+ download order API</comment>
 		<sql>
 			<![CDATA[			
-				INSERT INTO provisioningtargets (PROVISIONINGTARGETINDEX, PROVISIONINGTARGETNAME, PROVISIONINGTARGETLABEL, DESCRIPTION, EXECUTIONORDER, WEBSERVICEENDPOINT, WEBSERVICEENDPOINTUSER, WEBSERVICEENDPOINTPASSWORD, PASSWORDENCRYPTIONMETHOD, ASYNC, BASICAUTH, ACTIVE, DATEFORMAT) VALUES (13,'SMDP Server','SMDP Server','SMDP Server API configuration',13,'http://172.16.110.84:5000/gsma/rsp2/es2plus','admin@alepo.com','admin',7,0,1,0,'yyyyMMdd HH:mm:ss');
 				INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate) VALUES ('releaseProfileApiURL','/releaseProfile','text',1,'esim','set path of SMDP server release order API url','',0,'0');
 				INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate) VALUES ('profileInfoApiURL','/getProfileInfo','text',1,'esim','set path of SMDP server getProfileInfo API url','',0,'0');
 				INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate) VALUES ('downloadOrderApiURL','/downloadOrder','text',1,'esim','set path of SMDP server download order API url','',0,'0');
@@ -2127,7 +2126,6 @@
 		<rollback>
 			<sql><![CDATA[
 				delete from systemconfigurations where CONFIGGROUP='esim';
-				delete from provisioningtargets where PROVISIONINGTARGETNAME = 'SMDP Server';	
 			]]>
 			</sql>
 		</rollback>
@@ -2911,24 +2909,6 @@
     <changeSet author='shubham.mahajan' id='23Dec2024_14:30:00_tag'>
         <tagDatabase tag='12.3.3_23Dec2024_14:30:00' />
     </changeSet>
-	<changeSet author='shubham.mahajan' id='27Dec2024_11:00:00'>
-        <comment>SER-12504 : Added new Provisioning Target for Port-In Agent to which Port-In request details would be sent</comment>
-        <sql>
-            <![CDATA[
-            	INSERT INTO provisioningtargets (PROVISIONINGTARGETINDEX, PROVISIONINGTARGETNAME, PROVISIONINGTARGETLABEL, DESCRIPTION, EXECUTIONORDER, WEBSERVICEENDPOINT, WEBSERVICEENDPOINTUSER, WEBSERVICEENDPOINTPASSWORD, PASSWORDENCRYPTIONMETHOD, ASYNC, BASICAUTH, ACTIVE) VALUES (14, 'PortInAgent', 'PortInAgent', 'Port-In Agent', '14', 'http://172.16.110.84:5000/sendPortInRequestDetails', 'external', '6cb7ac42f50ee6c88a38a44cb2c90c63', '7', '0', '1', '0');
-            ]]>
-        </sql>
-        <rollback>
-            <sql>
-                <![CDATA[
-                	delete from provisioningtargets where PROVISIONINGTARGETNAME = 'PortInAgent';
-                ]]>
-            </sql>
-        </rollback>
-    </changeSet>
-    <changeSet author='shubham.mahajan' id='27Dec2024_11:00:00_tag'>
-        <tagDatabase tag='12.3.3_27Dec2024_11:00:00' />
-    </changeSet>
 	<changeSet author='ruhi.sharma' id='27December2024_14:45:00'>
         <comment>SER-12496 : As a CSR agent, I shall be able to view the port-in requests in the system</comment>
         <sql>
@@ -3005,4 +2985,86 @@
     <changeSet author='shubham.mahajan' id='23Jan2025_16:50:00_tag'>
         <tagDatabase tag='12.3.3_23Jan2025_16:50:00' />
     </changeSet>
+    <changeSet author='shubham.mahajan' id='28Jan2025_12:00:00'>
+		<comment>SER-12504 : Added new trigger to reset PROVISIONINGTARGETINDEX before insertion so that it can be auto-incremented</comment>
+		<sql endDelimiter="GO" stripComments="true">
+			<![CDATA[
+				GO 
+				CREATE TRIGGER TRG_PROVISIONINGTARGETS_RESET_INDEX_BEFORE_INSERT
+				BEFORE INSERT ON PROVISIONINGTARGETS FOR EACH ROW
+				BEGIN
+					IF @DISABLE_TRIGGERS IS NULL THEN
+						IF NEW.PROVISIONINGTARGETINDEX > 0 THEN 
+							SET NEW.PROVISIONINGTARGETINDEX=0;
+						END IF;
+					END IF;
+				END;
+				GO
+			]]>
+		</sql>
+		<rollback>
+			<sql>
+				<![CDATA[
+					DROP TRIGGER IF EXISTS TRG_PROVISIONINGTARGETS_RESET_INDEX_BEFORE_INSERT;
+				]]>
+			</sql>
+		</rollback>
+	</changeSet>
+    <changeSet author='shubham.mahajan' id='28Jan2025_12:00:00_tag'>
+        <tagDatabase tag='12.3.3_28Jan2025_12:00:00' />
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='28Jan2025_12:05:00'>
+        <comment>SER-12504 : Setting column 'PROVISIONINGTARGETINDEX' to auto increment in table provisioningtargets</comment>
+        <sql>
+            <![CDATA[
+            	ALTER TABLE provisioningtargets MODIFY PROVISIONINGTARGETINDEX int(11) NOT NULL AUTO_INCREMENT;
+            ]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                	ALTER TABLE provisioningtargets MODIFY PROVISIONINGTARGETINDEX int(11) NOT NULL;
+                ]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='28Jan2025_12:05:00_tag'>
+        <tagDatabase tag='12.3.3_28Jan2025_12:05:00' />
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='28Jan2025_12:10:00'>
+        <comment>SER-10737 : Added new Provisioning Target for SM-DP+ server to activate eSIM</comment>
+        <sql>
+            <![CDATA[
+            	INSERT INTO provisioningtargets (PROVISIONINGTARGETNAME, PROVISIONINGTARGETLABEL, DESCRIPTION, EXECUTIONORDER, WEBSERVICEENDPOINT, WEBSERVICEENDPOINTUSER, WEBSERVICEENDPOINTPASSWORD, PASSWORDENCRYPTIONMETHOD, ASYNC, BASICAUTH, ACTIVE) VALUES ('SMDP Server', 'SMDP Server', 'SMDP Server API configuration', '11', '${smdp.endpoint}/gsma/rsp2/es2plus', '${smdp.username}', '${smdp.password}', '7', '0', '1', '0');
+            ]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                	delete from provisioningtargets where PROVISIONINGTARGETNAME = 'SMDP Server';
+                ]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='28Jan2025_12:10:00_tag'>
+        <tagDatabase tag='12.3.3_28Jan2025_12:10:00' />
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='28Jan2025_12:20:00'>
+        <comment>SER-12504 : Added new Provisioning Target for Port-In Agent to which Port-In request details would be sent</comment>
+        <sql>
+            <![CDATA[
+            	INSERT INTO provisioningtargets (PROVISIONINGTARGETNAME, PROVISIONINGTARGETLABEL, DESCRIPTION, EXECUTIONORDER, WEBSERVICEENDPOINT, WEBSERVICEENDPOINTUSER, WEBSERVICEENDPOINTPASSWORD, PASSWORDENCRYPTIONMETHOD, ASYNC, BASICAUTH, ACTIVE) VALUES ('PortInAgent', 'PortInAgent', 'Port-In Agent', '12', '${portInAgent.endpoint}', '${portInAgent.username}', '${portInAgent.password}', '7', '0', '1', '0');
+            ]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                	delete from provisioningtargets where PROVISIONINGTARGETNAME = 'PortInAgent';
+                ]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='28Jan2025_12:20:00_tag'>
+        <tagDatabase tag='12.3.3_28Jan2025_12:20:00' />
+    </changeSet> 
 </databaseChangeLog>
