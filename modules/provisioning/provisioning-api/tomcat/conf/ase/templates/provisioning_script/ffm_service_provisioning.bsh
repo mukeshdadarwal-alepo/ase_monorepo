@@ -60,6 +60,7 @@ if(SERVICESTATE.equalsIgnoreCase("-1") && SUBSCRIBERSTATE.equalsIgnoreCase("ACTI
 	String parameterMapping=ProvisioningTargetParametersLocalServiceUtil.getParameterMappingByProvisioningTargetAndServiceParameter("FFM",servicesTransaction.fetchServiceOption().getServiceOptionIndex());
 	ffmClient.addParameter("parameterMapping",parameterMapping);
 	ffmClient.addParameter("inventoryTypes",inventoryTypes);
+	ffmClient.addParameter("SERVICETRANSACTIONINDEX",SERVICE_TRANSACTION_INDEX);
 	ffmClient.addParameter("subscriptionIdentifierIndex",String.valueOf(servicesTransaction.getSubscriptionIdentifierIndex()));
 	ffmClient.addParameter("requiredTokens",servicesTransaction.fetchServiceOption().getRequiredTokens());
 	ffmClient.addParameter("SUBSCRIPTIONTYPE",String.valueOf(servicesTransaction.fetchSubscriptionType()));
@@ -100,6 +101,7 @@ else if(("blockSubscriberService".equalsIgnoreCase(operationName)) || ("unblockS
 		JOB_NAME="unblockSubscriberService";
 	}
 	logger.info("JOB_NAME : " + JOB_NAME);
+	ffmClient.addParameter("SERVICETRANSACTIONINDEX",SERVICE_TRANSACTION_INDEX);
 	ffmClient.addParameter("definition",JOB_NAME);
 	restResponse = ffmClient.postFFM(targetServerURL,null);
 	logger.info("FFM USER ID ===================::"+SUBSCRIBERID);
