@@ -2985,34 +2985,6 @@
     <changeSet author='shubham.mahajan' id='23Jan2025_16:50:00_tag'>
         <tagDatabase tag='12.3.3_23Jan2025_16:50:00' />
     </changeSet>
-    <changeSet author='shubham.mahajan' id='28Jan2025_12:00:00'>
-		<comment>SER-12504 : Added new trigger to reset PROVISIONINGTARGETINDEX before insertion so that it can be auto-incremented</comment>
-		<sql endDelimiter="GO" stripComments="true">
-			<![CDATA[
-				GO 
-				CREATE TRIGGER TRG_PROVISIONINGTARGETS_RESET_INDEX_BEFORE_INSERT
-				BEFORE INSERT ON PROVISIONINGTARGETS FOR EACH ROW
-				BEGIN
-					IF @DISABLE_TRIGGERS IS NULL THEN
-						IF NEW.PROVISIONINGTARGETINDEX > 0 THEN 
-							SET NEW.PROVISIONINGTARGETINDEX=0;
-						END IF;
-					END IF;
-				END;
-				GO
-			]]>
-		</sql>
-		<rollback>
-			<sql>
-				<![CDATA[
-					DROP TRIGGER IF EXISTS TRG_PROVISIONINGTARGETS_RESET_INDEX_BEFORE_INSERT;
-				]]>
-			</sql>
-		</rollback>
-	</changeSet>
-    <changeSet author='shubham.mahajan' id='28Jan2025_12:00:00_tag'>
-        <tagDatabase tag='12.3.3_28Jan2025_12:00:00' />
-    </changeSet>
     <changeSet author='shubham.mahajan' id='28Jan2025_12:05:00'>
         <comment>SER-12504 : Setting column 'PROVISIONINGTARGETINDEX' to auto increment in table provisioningtargets</comment>
         <sql>
