@@ -104,7 +104,7 @@ document.querySelector('[name="<portlet:namespace/>dataFile"]').addEventListener
     // Validate mime type
     const validMimeType = "text/plain";
     if (!file.type.match(validMimeType)) {
-        showError('<liferay-ui:message key="INVALID_FILE_TYPE_TEXT" />');
+        showError('<liferay-ui:message key="INVALID_FILE_FORMAT" />');
         e.target.value = ''; // Clear the file input
         return;
     }
@@ -120,10 +120,10 @@ document.querySelector('[name="<portlet:namespace/>dataFile"]').addEventListener
     reader.onload = function(e) {
         const content = e.target.result;
         const firstLine = content.split('\n')[0].trim();
-        const regex = /^\s*@\s*(?:[^\s@]+\s*@\s*)(?:\|\s*@\s*[^\s@]+\s*@\s*)*$/;
+        const regex = /^@[^@]+@(?:\|@[^@]+@)*$/;
 
         if (!regex.test(firstLine)) {
-            showError('<liferay-ui:message key="INVALID_FILE_FORMAT" />');
+            showError('<liferay-ui:message key="INVALID_FILE_HEADER_TYPE" />');
             document.getElementById('import-button').disabled = true;
         } else {
             // Remove error label if exists
