@@ -115,7 +115,7 @@
                     <alepo-core:div class="col-md-6 pb-2">
                         <alepo-core:div class="row">
                             <label>
-                               <label>&nbsp;<alepo-core:message key="SALUTATION" dependson="salutation"/></label>
+                               <alepo-core:message key="SALUTATION" dependson="salutation"/>
                             </label>
                         </alepo-core:div>
                         <alepo-core:div class="row">
