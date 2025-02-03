@@ -60,7 +60,7 @@ select {
 					<label><liferay-ui:message key="SMPP_PORT"/> <font color="red">*</font></label>
 				</div>
 				<div class="row">
-					<input type="text" class="required noSpecialChar" name="<portlet:namespace/>port"  size="20" />
+					<input type="text" class="required noSpecialChar number" name="<portlet:namespace/>port"  size="20" />
 				</div>
 			</div>
 			<div class="col-md-6 pb-2" >
