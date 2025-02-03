@@ -45,15 +45,15 @@ PortletURL renderBackURL = renderResponse.createRenderURL();
 				{ "width": "25%" }
 			],
 			"drawCallback": function() {
-				jQuery(".dataTables_paginate.paging_numbers").addClass("btn-group btn-group-toggle");
-				jQuery(".paginate_button").removeClass("paginate_button");
-				jQuery(".current").addClass("btn btn-sm btn-primary");
+				$(".dataTables_paginate.paging_numbers").addClass("btn-group btn-group-toggle");
+				$(".paginate_button").removeClass("paginate_button");
+				$(".current").addClass("btn btn-sm btn-primary");
 			}
 		});
 
-		jQuery(".dataTables_paginate.paging_numbers").addClass("btn-group btn-group-toggle");
-		jQuery(".paginate_button").removeClass("paginate_button");
-		jQuery(".current").addClass("btn btn-sm btn-primary");
+		$(".dataTables_paginate.paging_numbers").addClass("btn-group btn-group-toggle");
+		$(".paginate_button").removeClass("paginate_button");
+		$(".current").addClass("btn btn-sm btn-primary");
 	});
 	function checkCheckbox()
 	{
