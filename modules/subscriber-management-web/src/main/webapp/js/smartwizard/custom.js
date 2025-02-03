@@ -355,7 +355,6 @@ $(document).ready(function () {
    });
 
     // Step show event
-    // Step show event
     var enableAdd = false;
     $("#smartwizard").on("showStep", function (e, anchorObject, stepIndex, stepDirection, stepPosition) {
 
