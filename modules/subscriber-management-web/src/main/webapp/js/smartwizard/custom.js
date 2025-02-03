@@ -332,41 +332,42 @@ $(document).ready(function () {
         }
     });
 
-    // Leave step event is used for validating the forms
-    $("#smartwizard").on("leaveStep", function (e, anchorObject, currentStepIdx, nextStepIdx, stepDirection) {
-		// Validate only on forward movement
+   // Leave step event is used for validating the forms
+   $("#smartwizard").on("leaveStep", function (e, anchorObject, currentStepIdx, nextStepIdx, stepDirection) {
 
-        if (stepDirection == 'forward') {
-            //	
-            let form = document.getElementById('releaseId');
-            if (form) {
-                var isValid = $('#releaseId').valid();
-                if (!isValid) {
-                    //form.classList.add('was-validated');
-                    $('#smartwizard').smartWizard("setState", [currentStepIdx], 'error');
-                    $("#smartwizard").smartWizard('fixHeight');
-                    return false;
-                }
-                $('#smartwizard').smartWizard("unsetState", [currentStepIdx], 'error');
-            }
-        }else if (stepDirection == 'backward') {
-            // Remove error state from the step we're leaving when moving backwards
-            $('#smartwizard').smartWizard("unsetState", [currentStepIdx], 'error');
-        }
+       // Always validate current step before leaving, regardless of direction
+       let form = document.getElementById('releaseId');
+       if (form) {
+           var isValid = $('#releaseId').valid();
 
-        // Update current step index
-        currentStepIndex = nextStepIdx;
-    });
+           if (!isValid) {
+               $('#smartwizard').smartWizard("setState", [currentStepIdx], 'error');
+               $("#smartwizard").smartWizard('fixHeight');
+               return false;
+           }
+
+           $('#smartwizard').smartWizard("unsetState", [currentStepIdx], 'error');
+       }
+
+       // Update current step index
+       currentStepIndex = nextStepIdx;
+       return true;
+   });
 
     // Step show event
-    var enableAdd=false;
+    // Step show event
+    var enableAdd = false;
     $("#smartwizard").on("showStep", function (e, anchorObject, stepIndex, stepDirection, stepPosition) {
-    	$(".sw-btn-prev").removeClass('d-none');
+
+        // Log additional wizard state
+        let stepInfo = $('#smartwizard').smartWizard("getStepInfo");
+
+        $(".sw-btn-prev").removeClass('d-none');
         $(".sw-btn-next").removeClass('d-none');
-        $(".finishbtn").removeClass('d-none');
+        $(".finishbtn").addClass('d-none'); // Hide by default
+
         if (stepPosition === 'first') {
             $(".sw-btn-prev").addClass('d-none');
-            $(".finishbtn").addClass('d-none');
         } else if (stepPosition === 'last') {
             $(".sw-btn-next").addClass('d-none');
         } else {
@@ -375,24 +376,17 @@ $(document).ready(function () {
         }
 
         // Get step info from Smart Wizard
-        let stepInfo = $('#smartwizard').smartWizard("getStepInfo");
         $("#sw-current-step").text(stepInfo.currentStep + 1);
         $("#sw-total-step").text(stepInfo.totalSteps);
-        if (stepIndex == 1) {
-        	$(".finishbtn").addClass('d-none');
-        }
+
+        // Only show Add button on step 3 and above
         if (stepIndex >= 2) {
             $(".finishbtn").removeClass('d-none');
             showConfirm();
-            enableAdd=true;
-        } else if(enableAdd) {
-        	$(".finishbtn").removeClass('d-none');
-    	}
-        else{
-            $(".finishbtn").addClass('d-none');
+            enableAdd = true;
         }
 
-        // Focus first name
+        // Focus first name on step 1
         if (stepIndex == 1) {
             setTimeout(() => {
                 $('#first-name').focus();
