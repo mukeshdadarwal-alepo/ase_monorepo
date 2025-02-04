@@ -2,6 +2,7 @@ package com.alepo.crm.provisioning.rest.client;
 
 import com.alepo.crm.provisioning.client.threadlocal.TokenObjectThreadLocal;
 import com.alepo.websevice.generic.KeyParam;
+import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.json.JSONArray;
 import com.liferay.portal.kernel.json.JSONException;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
@@ -132,7 +133,9 @@ public class AlepoRESTClient
             }
             else
             {
-                String accessToken = TokenObjectThreadLocal.getObject().getAccessTokenResponse();
+                String accessToken = TokenObjectThreadLocal.getObject() != null
+                        ? TokenObjectThreadLocal.getObject().getAccessTokenResponse()
+                        : StringPool.BLANK;
                 if (StringUtils.isEmpty(accessToken))
                 {
                     accessToken = getBearerToken();
