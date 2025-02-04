@@ -201,24 +201,15 @@ document.addEventListener('DOMContentLoaded', function() {
 				var hour = jQuery('.ui-datepicker .dateimepicker-hour :selected').val() || currentDate.getHours();
 				var minutes = jQuery('.ui-datepicker .dateimepicker-minuts :selected').val() || currentDate.getMinutes();
 				var seconds = jQuery('.ui-datepicker .dateimepicker-second :selected').val() || currentDate.getSeconds();
-				
-				console.log('before hour', hour);
-				console.log('before minutes', minutes);
-				console.log('before seconds', seconds);
 
 				var clickedElement = event.target;
 				var dataHandlerValue = clickedElement.getAttribute('data-handler');
-				console.log('dataHandlerValue ', dataHandlerValue);
 				
 				if (dataHandlerValue && dataHandlerValue === 'today') {
 				  hour = currentDate.getHours();
 				  minutes = currentDate.getMinutes();
 				  seconds = currentDate.getSeconds();
 				}
-				
-				console.log('hour', hour);
-				console.log('minutes', minutes);
-				console.log('seconds', seconds);
 				
 				var hourString = hour.toString().padStart(2, '0');
 				var minString = minutes.toString().padStart(2, '0');
