@@ -32,7 +32,7 @@
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	entityClass="<%=ProvisioningTargets.class.getName()%>" 		
 	addVisible="true" 
-	aaSorting="[[ 3, 'asc' ]]"
+	aaSorting="[]"
 	hiddenColumnsIndex="1,8"
 	deleteKeyColumnIndex="1"
 	addMvcPath="/provisioningtargets/provisioningtargets_form.jsp"
