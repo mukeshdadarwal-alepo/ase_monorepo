@@ -44,7 +44,7 @@
 	request.setAttribute("actionURL", actionURL);
 %>
 <script type="text/javascript">
-	var $errorLabel = '<label generated="true" class="error" style="display: inline;"><br>Duplicate value</label>';
+	var $errorLabel = '<label generated="true" class="error px-3" style="display: inline;"><br>Duplicate value</label>';
 	var rowNumber = parseInt('<%= (tempParameterIndex + 1) %>');
 	function addParameterRow()
 	{
@@ -136,7 +136,7 @@
 	    $('.manualCheck').remove();
 	    $('[name=targetparametername]').each(function() {
 	        if ($(this).val() == "") {
-	            $(this).after('<label generated="true" class="error manualCheck" style="display: inline;"><br>This field is required.</label>');
+	            $(this).after('<label generated="true" class="error px-3 manualCheck"><br>This field is required.</label>');
 	            returnVal = false;
 	        }
 	    });
@@ -146,6 +146,9 @@
 <style>
  #targetParameterTable{
  border-bottom: 1px solid #111 !important;
+ }
+ #add-button{
+ border-radius: 15px !important;
  }
 </style>
 <alepo-core:div class="card">
@@ -269,7 +272,7 @@
 			                    <alepo-core:message key="TARGET_SYSTEM_PARAMETER" /></label>
 			                </legend>
 			                <alepo-core:div>
-								<button type="button" onclick="addParameterRow();" class="add-button float-right"><i class="fa-solid fa-plus btn-icon"></i> <alepo-core:message key='ADD' /></button>
+								<button type="button" id="add-button" onclick="addParameterRow();" class="add-button float-right btn btn-primary"><i class="fa-solid fa-plus btn-icon"></i> <alepo-core:message key='ADD' /></button>
 			                </alepo-core:div>
 			                <br>
 			                <table border="1" id="targetParameterTable">
