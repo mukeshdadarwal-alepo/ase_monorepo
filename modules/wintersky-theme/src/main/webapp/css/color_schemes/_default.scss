@@ -89,7 +89,7 @@ body {
   box-shadow: 0px 3px 6px var(--alepo-color100);
 }
 
-.aleposewrapper .actions .btn-primary:not(.alert-btn):not(.dropdown-item),
+.aleposewrapper  .btn-primary:not(.alert-btn):not(.dropdown-item),
 .notificationwrapper .actions .btn-primary:not(.alert-btn):not(.dropdown-item),
 .login-container .actions .btn-primary:not(.alert-btn):not(.dropdown-item),
 .alepo-card-footer .btn-primary:not(.alert-btn):not(.dropdown-item),
@@ -532,11 +532,11 @@ body {
 // Tabs related code ends here //
 
 .mulsel-ht-70 {
-    height: 70px !important;
+    min-height: 70px;
 }
 
 .mulsel-ht-130 {
-    height: 130px !important;
+    min-height: 130px;
 }
 
 .aleposewrapper td.dt-control , .notificationwrapper td.dt-control {
@@ -4355,4 +4355,11 @@ body.guest-site.signed-out .flex-fill {
 
 .aleposewrapper label {
   cursor: auto !important;
+}
+
+.radio-text {
+    top: -1px;
+    display: inline-block;
+    transform: translateY(-6px);
+    padding-left: 5px;
 }
