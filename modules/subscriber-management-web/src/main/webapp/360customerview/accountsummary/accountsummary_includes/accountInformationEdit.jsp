@@ -1,8 +1,8 @@
 <jsp:directive.include file="../../../init.jsp"/>
 <%@page import="java.text.SimpleDateFormat"%>
-<%@page import="com.alepo.se.workflow.utils.DateParserHelper"%>;
-<%@page import="com.alepo.se.administrator.conf.ConfUtil"%>;
-<%@page import="com.alepo.se.utils.constants.StringPoolExt"%>;
+<%@page import="com.alepo.se.workflow.utils.DateParserHelper"%>
+<%@page import="com.alepo.se.administrator.conf.ConfUtil"%>
+<%@page import="com.alepo.se.utils.constants.StringPoolExt"%>
 <% if(request.getParameter("conditional")!=null && request.getParameter("conditional").equals("true") ){ %>
 	<style>
 		.cDisplay{
@@ -31,7 +31,7 @@
 %>
 <script type="text/javascript">
 	var userId = $("#accountInfoEdit-fm #subscriberId").val();
-	
+
 	jQuery(document).ready(function() {
 		$("select[multiple]").multiSelect({ oneOrMoreSelected: '*',showTooltip:true });
 		makeAjaxSubmit('accountInfoEdit-fm', false, true);
@@ -44,13 +44,13 @@
 		$('[name=lockout]', '#accountInfoEdit-fm').val('false');
 		$('[name=lockoutTime]', '#accountInfoEdit-fm').val('<%=AjaxHelper.formatDate(subscriber.getLockoutTime())%>');
 		$('[name=lockoutCount]', '#accountInfoEdit-fm').val('<%=subscriber.getLockoutCount()%>');
-		 		
+
 	}else{
 		$('[name=lockout]', '#accountInfoEdit-fm').val('true');
 		$('[name=lockoutTime]', '#accountInfoEdit-fm').val('');
 		$('[name=lockoutCount]', '#accountInfoEdit-fm').val('0');
 	}
-	 
+
 	}
 </script>
 
@@ -70,21 +70,21 @@
 					<alepo-core:message key="SELFCARE_NOT_LOCKED"/>
 				<%}%>
             </alepo-core:div>
-         </alepo-core:div>	
+         </alepo-core:div>
          <alepo-core:div class="col-md-6 pb-2 cDisplay" dependson="hotlineStatus" id="hotlineStatus">
             <alepo-core:div class="row">
                <label><alepo-core:message key="HOTLINE_STATUS"/></label>
             </alepo-core:div>
             <alepo-core:div class="row">
                <select name="hotlineStatus" class="hotlineStatus" >
-				<%	
+				<%
 					String hotlineStatus=String.valueOf(subscriber.getHotLineStatus());
 					System.out.println("hotlineStatus from subscriber is:----"+hotlineStatus);
 					%>
 					<option value="<%=hotlineStatus %>">--Select--</option>
 					<%
 				   	Map<String, String> objMapHotlineStatus = ConfUtil.getConfiguration("admin","","DunnedStatus");
-						if(null!=objMapHotlineStatus){				                
+						if(null!=objMapHotlineStatus){
 				        for(String val:objMapHotlineStatus.keySet())
 				        {
 					%>
@@ -108,13 +108,13 @@
 						<%
 						    String discountPolicyIndex = "";
 							if(subscriber.getDiscountPolicyIndex() != null){
-								discountPolicyIndex = subscriber.getDiscountPolicyIndex();	
+								discountPolicyIndex = subscriber.getDiscountPolicyIndex();
 							}
 							List<DiscountPolicies> discountPoliciesList = DiscountPoliciesLocalServiceUtil.getDiscountPolicieses(0, DiscountPoliciesLocalServiceUtil.getDiscountPoliciesesCount());
 						    System.out.println("discountPoliciesList------------" + discountPoliciesList);
 						    for (DiscountPolicies rowObj : discountPoliciesList)
 						    {
-								
+
 						        String name = rowObj.getDiscountPolicyName();
 						        Long index = rowObj.getDiscountPolicyIndex();
 						        Date currentDate = new Date();
@@ -197,7 +197,7 @@
       </alepo-core:div>
       <div class="actions alepo-card-footer mx-2">
          <alepo-core:submit id="update-button" class="submitbutton" languageKey='UPDATE' iconClass="fa-solid fa-floppy-disk btn-icon"/>
-		 <alepo-core:button class="cancel-button"  languageKey="CANCEL" onClick="Liferay.Popup.close(this);" iconClass="fa-solid fa-xmark btn-outline-icon"/> 
+		 <alepo-core:button class="cancel-button"  languageKey="CANCEL" onClick="Liferay.Popup.close(this);" iconClass="fa-solid fa-xmark btn-outline-icon"/>
       </div>
    </form>
 </div>
