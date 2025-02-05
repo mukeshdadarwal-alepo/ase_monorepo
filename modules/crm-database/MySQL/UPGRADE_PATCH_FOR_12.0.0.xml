@@ -3057,4 +3057,26 @@
     <changeSet author='ruhi.sharma' id='05February2024_14:45:30_tag'>
         <tagDatabase tag='12.3.3_05February2024_14:45:30' />
     </changeSet>
+	<changeSet author='adarsh.kotian' id='05February2024_15:45:00'>
+        <comment>SER-12805 : Unable to Add Template on Export Data page</comment>
+        <sql>
+            <![CDATA[
+				ALTER TABLE `exporttemplate`  ADD COLUMN  OUTPUTFORMAT INT(11)  DEFAULT 0;
+				ALTER TABLE `exporttemplate`  ADD COLUMN  QUERYTYPE INT(11)  DEFAULT 0;
+				ALTER TABLE `exporttemplate`  ADD COLUMN  QUERYID VARCHAR(255)  DEFAULT NULL;
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					ALTER TABLE `exporttemplate`  DROP COLUMN  QUERYTYPE;
+					ALTER TABLE `exporttemplate`  DROP COLUMN  OUTPUTFORMAT;
+					ALTER TABLE `exporttemplate`  DROP COLUMN  QUERYID;
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='adarsh.kotian' id='05February2024_15:45:00_tag'>
+        <tagDatabase tag='12.3.3_05February2024_15:45:00' />
+    </changeSet>
 </databaseChangeLog>
