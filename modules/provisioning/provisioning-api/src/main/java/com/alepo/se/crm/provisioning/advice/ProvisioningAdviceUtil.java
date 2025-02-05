@@ -17,6 +17,7 @@ import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.utils.PipelineOperationsConstants;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandlerThreadLocal;
+import com.alepo.se.workflow.helper.MDCHelper;
 import com.alepo.se.workflow.pojo.Subsystem;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.PortalException;
@@ -34,7 +35,6 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.MDC;
 
 
 /**
@@ -222,12 +222,12 @@ public class ProvisioningAdviceUtil
             return;
         }
         //
-        MDC.put("instanceId", Subsystem.INSTANCE_ID + StringPool.DASH + provisioningTargets.getProvisioningTargetName());
+        MDCHelper.put("instanceId", Subsystem.INSTANCE_ID + StringPool.DASH + provisioningTargets.getProvisioningTargetName());
         logger.debug("Provisioing command queueing : " + servicesTransactions);
         ProvisioningCommandProducer.getInstance(servicesTransactions.getUserIndex(), servicesTransactions.getServiceTransactionIndex(), entityMap,
                 provisioningCommand, provisioningTargets).queueCommand(serviceParametersList);
         logger.debug("Provisioing command queued successfully for serviceTransaction. " + provisioningTargets.getProvisioningTargetName());
-        MDC.put("instanceId", Subsystem.INSTANCE_ID);
+        MDCHelper.put("instanceId", Subsystem.INSTANCE_ID);
     }
 
 

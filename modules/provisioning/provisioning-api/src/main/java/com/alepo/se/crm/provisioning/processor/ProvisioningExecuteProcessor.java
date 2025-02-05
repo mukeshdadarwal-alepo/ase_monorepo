@@ -28,6 +28,7 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.text.ParseException;
@@ -363,7 +364,7 @@ public class ProvisioningExecuteProcessor extends RequestProcessorAbstract
                 .collect(Collectors.toMap(key -> ((String) key.getValue()).trim(), valueKey -> {
                     String value = ((String) valueKey.getKey()).replace("keyfield", "valuefield");
                     String finalValue = (String) context.getValue(value);
-                    System.out.println(" finalValue : " + finalValue);
+                    logger.info(" finalValue : " + finalValue);
                     return finalValue;
                 }));
         return requestMap;
@@ -470,9 +471,11 @@ public class ProvisioningExecuteProcessor extends RequestProcessorAbstract
     private ProvisioningCommandVO createProvisioningCommandVOForRetry(ProvisioningTargets provisioningTarget, ProvisioningLogs provisioningLog,
             Map<String, String> provisioningParameterMap, String scriptFilePath)
     {
+        long companyId = CompanyThreadLocal.getCompanyId();
+        logger.info("creating Provisioning CommandVO For Retry For CompanyId " + companyId);
         ProvisioningCommandVO provisioningCommandVO = new ProvisioningCommandVO(provisioningLog.getUserIndex(), provisioningLog.getCommandName(),
                 provisioningLog.getServiceTransactionIndex(), provisioningLog.getOperationName(), provisioningLog.getProvisioningTargetIndex(),
-                provisioningTarget.getProvisioningTargetName());
+                provisioningTarget.getProvisioningTargetName(), companyId);
         provisioningCommandVO.setAsync(provisioningTarget.getAsync());
         // TODO:CRM - to be tested
         provisioningCommandVO.setBasicAuth(provisioningTarget.getBasicAuth());
@@ -486,6 +489,7 @@ public class ProvisioningExecuteProcessor extends RequestProcessorAbstract
         provisioningCommandVO.setRetryCount(provisioningLog.getRetryCount());
         // Need to create provisioningParameterMap
         provisioningCommandVO.setProvisioningParameterMap(provisioningParameterMap);
+        provisioningCommandVO.setCompanyId(companyId);
         return provisioningCommandVO;
     }
 }

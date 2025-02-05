@@ -6,6 +6,7 @@ import com.alepo.se.crm.provisioning.custom.model.ProvisioningCommandVO;
 import com.alepo.se.crm.provisioning.custom.model.ProvisioningList;
 import com.alepo.se.crm.provisioning.executor.ScriptExecutor;
 import com.alepo.se.utils.user.UserThreadObject;
+import com.alepo.se.workflow.helper.MDCHelper;
 import com.alepo.se.workflow.pojo.Subsystem;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.log.Log;
@@ -67,7 +68,7 @@ public class AsyncProvisioningThreadExecutor implements Runnable
     {
         try
         {
-            MDC.put("RequestId", requestId);
+            MDCHelper.put("RequestId", requestId);
             TokenObjectThreadLocal.setObject(this.tokenThreadObject);
             while (!commandList.isEmpty())
             {
@@ -75,12 +76,12 @@ public class AsyncProvisioningThreadExecutor implements Runnable
                 try
                 {
                     provisioningCommandVO = commandList.poll();
-                    MDC.put("subscriberIndex", provisioningCommandVO.getSubscriberIndex());
-                    MDC.put("instanceId", Subsystem.INSTANCE_ID + StringPool.DASH + provisioningCommandVO.getProvisioningTargetName());
+                    MDCHelper.put("subscriberIndex", Long.toString(provisioningCommandVO.getSubscriberIndex()));
+                    MDCHelper.put("instanceId", Subsystem.INSTANCE_ID + StringPool.DASH + provisioningCommandVO.getProvisioningTargetName());
                     logger.debug("Triggering script for command, provisioningCommandVO :" + provisioningCommandVO);
                     ScriptExecutor.getInstance(provisioningCommandVO.getScriptFilePath()).executeProvisioning(provisioningCommandVO);
-                    MDC.remove("instanceId");
-                    MDC.remove("subscriberIndex");
+                    MDCHelper.remove("instanceId");
+                    MDCHelper.remove("subscriberIndex");
                 }
                 catch (RuntimeException e)
                 {
@@ -94,7 +95,7 @@ public class AsyncProvisioningThreadExecutor implements Runnable
         }
         finally
         {
-            MDC.remove("RequestId");
+            MDCHelper.removeMDCValuesFromContext();
             requestId = null;
             commandList = null;
             tokenThreadObject = null;

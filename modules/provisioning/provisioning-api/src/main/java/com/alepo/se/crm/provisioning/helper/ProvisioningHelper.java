@@ -64,8 +64,8 @@ public class ProvisioningHelper
             String targetParamMapQuery = "select ptp.TARGETPARAMETERINDEX,ptp.TARGETPARAMETERNAME "
                     + " from provisioningtargetparameters ptp, parametermapping  pm,serviceparameters sp  "
                     + " where sp.companyId=pm.companyId and pm.companyId=ptp.companyId and ptp.TARGETPARAMETERINDEX=pm.TARGETPARAMETERINDEX and sp.serviceParameterIndex=pm.serviceParameterIndex "
-                    + " and sp.companyId=${CompanyId} and sp.SERVICEOPTIONINDEX=0  and sp.SERVICEINDEX=" + serviceIndex + " and ptp.provisioningTargetIndex="
-                    + provisioningTargets.getProvisioningTargetIndex();
+                    + " and sp.companyId=${CompanyId} and sp.SERVICEOPTIONINDEX=0  and sp.SERVICEINDEX=" + serviceIndex
+                    + " and ptp.provisioningTargetIndex=" + provisioningTargets.getProvisioningTargetIndex();
             logger.trace("Query for getting param map:" + targetParamMapQuery);
             List<Object> paramMappingList = CustomQueryLocalServiceUtil.queryResultSet(targetParamMapQuery, 1000);
             logger.trace("paramMappingList size" + paramMappingList);
