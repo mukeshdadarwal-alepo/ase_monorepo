@@ -199,11 +199,15 @@ public class DelegateHandler implements DelegateHandlerService
      */
     public static DelegateHandler getInstance()
     {
-        if (delegateHandlerSingleTon == null || delegateHandlerSingleTon.delegateOperationMap.isEmpty())
+        if (delegateHandlerSingleTon == null || delegateHandlerSingleTon.delegateOperationMap.isEmpty()
+                || !delegateHandlerSingleTon.delegateOperationMap.keySet().stream()
+                        .anyMatch(key -> key.startsWith(CompanyThreadLocal.getCompanyId() + StringPool.UNDERLINE)))
         {
             synchronized (DelegateHandler.class)
             {
-                if (delegateHandlerSingleTon == null || delegateHandlerSingleTon.delegateOperationMap.isEmpty())
+                if (delegateHandlerSingleTon == null || delegateHandlerSingleTon.delegateOperationMap.isEmpty()
+                        || !delegateHandlerSingleTon.delegateOperationMap.keySet().stream()
+                                .anyMatch(key -> key.startsWith(CompanyThreadLocal.getCompanyId() + StringPool.UNDERLINE)))
                 {
                     delegateHandlerSingleTon.initializePipeline();
                 }
