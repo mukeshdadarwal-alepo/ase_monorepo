@@ -51,7 +51,7 @@ public class BankInstancesImpl extends BankInstancesBaseImpl
      *
      * @AIGeneratedComment.
      */
-    protected DecimalFormat df = new DecimalFormat(constantsMap.get("currencyFormat"));
+    protected DecimalFormat df = new DecimalFormat(constantsMap.get("UICurrencyFormat"));
     protected String currencySymbol = constantsMap.get("CurrencySymbol");
 
 
