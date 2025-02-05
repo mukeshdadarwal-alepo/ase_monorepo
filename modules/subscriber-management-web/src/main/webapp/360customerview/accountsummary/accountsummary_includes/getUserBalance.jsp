@@ -24,7 +24,7 @@
 		Subscriber subscriber=SubscriberLocalServiceUtil.getSubscriber(userId);
         double userTotalBalance = subscriber.getUserPaymentBalance();
         BillingPolicy billingPolicy=BillingPolicyLocalServiceUtil.getBillingPolicy(subscriber.getBillingPolicyIndex());
-        DecimalFormat df = new DecimalFormat(constantsMap.get("currencyFormat"));
+        DecimalFormat df = new DecimalFormat(constantsMap.get("UICurrencyFormat"));
         totalBalance = df.format(userTotalBalance);
         usersTotalBalance = currencySymbol + " " + totalBalance + "/"+billingPolicy.getMaxPaymentDebt();
         

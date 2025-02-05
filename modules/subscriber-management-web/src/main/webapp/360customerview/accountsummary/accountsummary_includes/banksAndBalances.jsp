@@ -138,7 +138,7 @@
     if (!externalChargingEnable)
     {
 		double userTotalBalance = subscriber.getUserPaymentBalance();// + SubscriberLocalServiceImpl.getBankCost(subscriber.getSubscriberIndex());
-	    DecimalFormat df = new DecimalFormat(currencySymbolMap.get(currencySymbolMap.get("currencyFormat")));
+	    DecimalFormat df = new DecimalFormat(currencySymbolMap.get(currencySymbolMap.get("UICurrencyFormat")));
 	    totalBalance = df.format(userTotalBalance);
 	    userstotalbalance = currencySymbol + " " + totalBalance + "/" + maxPaymentDebt;
     }
