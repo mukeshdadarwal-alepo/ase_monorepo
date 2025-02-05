@@ -189,7 +189,7 @@
 					<alepo-core:div dependson="exportCustomerAccount_branchCode" class="row">
 						<label><liferay-ui:message key="BRANCH_CODE" /></label>
 					</alepo-core:div>	
-					<alepo-core:div class="row px-0">
+					<alepo-core:div class="row">
 						<alepo-core:div class="col-md-6 px-0">	
 							<alepo-core:select id="CF4" name="CF4">
 								<option value="eq">Is</option>
@@ -198,7 +198,7 @@
 								<option value="like">Contains</option>
 							</alepo-core:select> 
 						</alepo-core:div>
-						<alepo-core:div class="col-md-6 px-4">
+						<alepo-core:div class="col-md-6 pr-4">
 							<input class="search CF4" type="text" size="16" name="table.blogs.CF4" searchCondition="CF4">
 						</alepo-core:div>
 					</alepo-core:div>
@@ -260,10 +260,8 @@
 			</alepo-core:div>
 		</alepo-core:div>	
 		<div class="actions alepo-card-footer mx-2">
-			<button id="export-button" class="reset-button" type="submit" onclick="callSearch();"><i class="fa-solid fa-file-export btn-outline-icon"></i><liferay-ui:message key="EXPORT_BUTTON"/>
-			</button>
-			<button class="reset-button" type="button" onclick="resetForm('exportCustomerAccount');"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><liferay-ui:message key="RESET"/>
-			</button>
+			<button type="submit" id="export-button" class="btn btn-primary" onclick="callSearch();"><i class="fa-solid fa-file-export btn-icon"></i><liferay-ui:message key="EXPORT"/></button>
+			<button class="reset-button" type="button" onclick="resetForm('exportCustomerAccount');"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i><liferay-ui:message key="RESET"/></button>
 		</div>
 	</form>
 </div>
