@@ -251,9 +251,9 @@ function renderStringUrl(){
 				        </alepo-core:div>
 
 						<alepo-core:div class="col-md-6 pb" dependson="inclusive">
-								<alepo-core:div class="row">
-									<label><alepo-core:message key="TAX_INCLUSIVE" dependson="inclusive" /></label>    
+								<alepo-core:div class="row px-1">
 									<alepo-core:check name="inclusive" dependson="inclusive" checked="${taxTypes.inclusive}" id="inclusive"/>
+									<label><alepo-core:message key="TAX_INCLUSIVE" dependson="inclusive" /></label>
 								</alepo-core:div>         
 						</alepo-core:div>
 						
@@ -275,7 +275,7 @@ function renderStringUrl(){
 								              <alepo-core:message key="TAX_RATE" dependson="taxOneRate" />
 								            </label>
 								          </alepo-core:div>
-								          <div class="input-group col-md-6 pb-2 mb-3 pr-4">
+								          <div class="input-group col-md-6 pb-2  pr-4">
                                                 <div class="input-group-prepend">
                                                   <span class="input-group-text input-group-left">(%)</span>
                                                 </div>
@@ -288,7 +288,7 @@ function renderStringUrl(){
 								              <alepo-core:message key="TAX_RATE" dependson="taxOneRate" />
 								            </label>
 								          </alepo-core:div>
-								          <div class="input-group col-md-6 pb-2 mb-3 pr-4">
+								          <div class="input-group col-md-6 pb-2  pr-4">
                                               <div class="input-group-prepend">
                                                 <span class="input-group-text input-group-left">(%)</span>
                                               </div>
@@ -360,8 +360,8 @@ function renderStringUrl(){
 								          <alepo-core:message key="TAX_APPLY_STATE" />
 								        </label>
 								      </alepo-core:div>
-								      <alepo-core:div class="col-md-6 pb-2">
-								        <alepo-core:check name="taxOneApplyState" dependson="taxOneApplyState" checked="${taxTypes.taxOneApplyState}" id="taxOneApplyState"/>
+								      <alepo-core:div class="col-md-6 pb-2 px-3">
+								        <alepo-core:check name="taxOneApplyState" class="px-3" dependson="taxOneApplyState" checked="${taxTypes.taxOneApplyState}" id="taxOneApplyState"/>
 								      </alepo-core:div>
 							</alepo-core:div>
 					</alepo-core:div>
@@ -383,7 +383,7 @@ function renderStringUrl(){
 													<alepo-core:message key="TAX_RATE" dependson="taxTwoRate" />
 												</label>
 											</alepo-core:div>
-											<div class="input-group col-md-6 pb-2 mb-3 pr-4">
+											<div class="input-group col-md-6 pb-2  pr-4">
                                               <div class="input-group-prepend">
                                                 <span class="input-group-text input-group-left">(%)</span>
                                               </div>
@@ -396,7 +396,7 @@ function renderStringUrl(){
 													<alepo-core:message key="TAX_RATE" dependson="taxTwoRate" />
 												</label>
 											</alepo-core:div>
-											<div class="input-group col-md-6 pb-2 mb-3 pr-4">
+											<div class="input-group col-md-6 pb-2  pr-4">
                                               <div class="input-group-prepend">
                                                 <span class="input-group-text input-group-left">(%)</span>
                                               </div>
@@ -468,7 +468,7 @@ function renderStringUrl(){
 											<alepo-core:message key="TAX_APPLY_STATE" />
 										</label>
 									</alepo-core:div>
-									<alepo-core:div class="col-md-6 pb-2">
+									<alepo-core:div class="col-md-6 pb-2 px-3">
 										<alepo-core:check name="taxTwoApplyState" dependson="taxTwoApplyState" checked="${taxTypes.taxTwoApplyState}" id="taxTwoApplyState"/>
 									</alepo-core:div>
 								</alepo-core:div>
@@ -491,7 +491,7 @@ function renderStringUrl(){
 							                        <alepo-core:message key="TAX_RATE" dependson="taxThreeRate" />
 							                    </label>
 							                </alepo-core:div>
-							                <div class="input-group col-md-6 pb-2 mb-3 pr-4">
+							                <div class="input-group col-md-6 pb-2  pr-4">
                                               <div class="input-group-prepend">
                                                 <span class="input-group-text input-group-left">(%)</span>
                                               </div>
@@ -504,7 +504,7 @@ function renderStringUrl(){
 							                        <alepo-core:message key="TAX_RATE" dependson="taxThreeRate" />
 							                    </label>
 							                </alepo-core:div>
-							                <div class="input-group col-md-6 pb-2 mb-3 pr-4">
+							                <div class="input-group col-md-6 pb-2  pr-4">
                                               <div class="input-group-prepend">
                                                 <span class="input-group-text input-group-left">(%)</span>
                                               </div>
@@ -576,7 +576,7 @@ function renderStringUrl(){
 							                <alepo-core:message key="TAX_APPLY_STATE" />
 							            </label>
 							        </alepo-core:div>
-							        <alepo-core:div class="col-md-6 pb-2">
+							        <alepo-core:div class="col-md-6 pb-2 px-3">
 							            <alepo-core:check name="taxThreeApplyState" dependson="taxThreeApplyState" checked="${taxTypes.taxThreeApplyState}" id="taxThreeApplyState" />
 							        </alepo-core:div>
 							    </alepo-core:div>
@@ -598,7 +598,7 @@ function renderStringUrl(){
 												<alepo-core:message key="TAX_RATE" dependson="taxFourRate" />
 											</label>
 										</alepo-core:div>
-										<div class="input-group col-md-6 pb-2 mb-3 pr-4">
+										<div class="input-group col-md-6 pb-2  pr-4">
                                           <div class="input-group-prepend">
                                             <span class="input-group-text input-group-left">(%)</span>
                                           </div>
@@ -612,7 +612,7 @@ function renderStringUrl(){
 												<alepo-core:message key="TAX_RATE" dependson="taxFourRate" />
 											</label>
 										</alepo-core:div>
-										<div class="input-group col-md-6 pb-2 mb-3 pr-4">
+										<div class="input-group col-md-6 pb-2  pr-4">
                                             <div class="input-group-prepend">
                                                 <span class="input-group-text input-group-left">(%)</span>
                                             </div>
@@ -686,7 +686,7 @@ function renderStringUrl(){
 										<alepo-core:message key="TAX_APPLY_STATE" />
 									</label>
 								</alepo-core:div>
-								<alepo-core:div class="col-md-6 pb-2">
+								<alepo-core:div class="col-md-6 pb-2 px-3">
 									<alepo-core:check name="taxFourApplyState" dependson="taxFourApplyState" checked="${extended.taxFourApplyState}" id="taxFourApplyState"/>
 								</alepo-core:div>
 							</alepo-core:div>
@@ -707,7 +707,7 @@ function renderStringUrl(){
 												<alepo-core:message key="TAX_RATE" dependson="taxFiveRate" />
 											</label>
 										</alepo-core:div>
-										<div class="input-group col-md-6 pb-2 mb-3 pr-4">
+										<div class="input-group col-md-6 pb-2  pr-4">
                                            <div class="input-group-prepend">
                                                <span class="input-group-text input-group-left">(%)</span>
                                            </div>
@@ -720,7 +720,7 @@ function renderStringUrl(){
 												<alepo-core:message key="TAX_RATE" dependson="taxFiveRate" />
 											</label>
 										</alepo-core:div>
-										<div class="input-group col-md-6 pb-2 mb-3 pr-4">
+										<div class="input-group col-md-6 pb-2  pr-4">
                                             <div class="input-group-prepend">
                                                 <span class="input-group-text input-group-left">(%)</span>
                                             </div>
@@ -794,7 +794,7 @@ function renderStringUrl(){
 										<alepo-core:message key="TAX_APPLY_STATE" />
 									</label>
 								</alepo-core:div>
-								<alepo-core:div class="col-md-6 pb-2">
+								<alepo-core:div class="col-md-6 pb-2 px-3">
 									<alepo-core:check name="taxFiveApplyState" dependson="taxFiveApplyState" checked="${extended.taxFiveApplyState}" id="taxFiveApplyState"/>
 								</alepo-core:div>
 							</alepo-core:div>
@@ -816,7 +816,7 @@ function renderStringUrl(){
 												<alepo-core:message key="TAX_RATE" dependson="taxSixRate" />
 											</label>
 										</alepo-core:div>
-										<div class="input-group col-md-6 pb-2 mb-3 pr-4">
+										<div class="input-group col-md-6 pb-2  pr-4">
                                             <div class="input-group-prepend">
                                                 <span class="input-group-text input-group-left">(%)</span>
                                             </div>
@@ -829,7 +829,7 @@ function renderStringUrl(){
 												<alepo-core:message key="TAX_RATE" dependson="taxSixRate" />
 											</label>
 										</alepo-core:div>
-										<div class="input-group col-md-6 pb-2 mb-3 pr-4">
+										<div class="input-group col-md-6 pb-2  pr-4">
                                            <div class="input-group-prepend">
                                                <span class="input-group-text input-group-left">(%)</span>
                                            </div>
@@ -902,7 +902,7 @@ function renderStringUrl(){
 										<alepo-core:message key="TAX_APPLY_STATE" />
 									</label>
 								</alepo-core:div>
-								<alepo-core:div class="col-md-6 pb-2">
+								<alepo-core:div class="col-md-6 pb-2 px-3">
 									<alepo-core:check name="taxSixApplyState" dependson="taxSixApplyState" checked="${extended.taxSixApplyState}" id="taxSixApplyState"/>
 								</alepo-core:div>
 							</alepo-core:div>
@@ -926,7 +926,7 @@ function renderStringUrl(){
 												<alepo-core:message key="TAX_RATE" dependson="taxSevenRate" />
 											</label>
 										</alepo-core:div>
-										<div class="input-group col-md-6 pb-2 mb-3">
+										<div class="input-group col-md-6 pb-2 ">
                                           <div class="input-group-prepend">
                                             <span class="input-group-text input-group-left">(%)</span>
                                           </div>
@@ -939,7 +939,7 @@ function renderStringUrl(){
 												<alepo-core:message key="TAX_RATE" dependson="taxSevenRate" />
 											</label>
 										</alepo-core:div>
-										<div class="input-group col-md-6 pb-2 mb-3">
+										<div class="input-group col-md-6 pb-2 ">
                                             <div class="input-group-prepend">
                                               <span class="input-group-text input-group-left">(%)</span>
                                             </div>
@@ -1013,7 +1013,7 @@ function renderStringUrl(){
 										<alepo-core:message key="TAX_APPLY_STATE" />
 									</label>
 								</alepo-core:div>
-								<alepo-core:div class="col-md-6 pb-2">
+								<alepo-core:div class="col-md-6 pb-2 px-3">
 									<alepo-core:check name="taxSevenApplyState" dependson="taxSevenApplyState" checked="${extended.taxSevenApplyState}" id="taxSevenApplyState"/>
 								</alepo-core:div>
 							</alepo-core:div>
@@ -1035,7 +1035,7 @@ function renderStringUrl(){
 												<alepo-core:message key="TAX_RATE" dependson="taxEightRate" />
 											</label>
 										</alepo-core:div>
-										<div class="input-group col-md-6 pb-2 mb-3 pr-4">
+										<div class="input-group col-md-6 pb-2  pr-4">
                                           <div class="input-group-prepend">
                                             <span class="input-group-text input-group-left">(%)</span>
                                           </div>
@@ -1048,7 +1048,7 @@ function renderStringUrl(){
 												<alepo-core:message key="TAX_RATE" dependson="taxEightRate" />
 											</label>
 										</alepo-core:div>
-										<div class="input-group col-md-6 pb-2 mb-3 pr-4">
+										<div class="input-group col-md-6 pb-2  pr-4">
                                           <div class="input-group-prepend">
                                             <span class="input-group-text input-group-left">(%)</span>
                                           </div>
@@ -1121,7 +1121,7 @@ function renderStringUrl(){
 										<alepo-core:message key="TAX_APPLY_STATE" />
 									</label>
 								</alepo-core:div>
-								<alepo-core:div class="col-md-6 pb-2">
+								<alepo-core:div class="col-md-6 pb-2 px-3">
 									<alepo-core:check name="taxEightApplyState" dependson="taxEightApplyState" checked="${extended.taxEightApplyState}" id="taxEightApplyState"/>
 								</alepo-core:div>
 						</alepo-core:div></alepo-core:div>
@@ -1142,7 +1142,7 @@ function renderStringUrl(){
 											<alepo-core:message key="TAX_RATE" dependson="taxNineRate" />
 										</label>
 									</alepo-core:div>
-									<div class="input-group col-md-6 pb-2 mb-3 pr-4">
+									<div class="input-group col-md-6 pb-2  pr-4">
                                       <div class="input-group-prepend">
                                         <span class="input-group-text input-group-left">(%)</span>
                                       </div>
@@ -1155,7 +1155,7 @@ function renderStringUrl(){
 											<alepo-core:message key="TAX_RATE" dependson="taxNineRate" />
 										</label>
 									</alepo-core:div>
-									<div class="input-group col-md-6 pb-2 mb-3 pr-4">
+									<div class="input-group col-md-6 pb-2  pr-4">
                                       <div class="input-group-prepend">
                                         <span class="input-group-text input-group-left">(%)</span>
                                       </div>
@@ -1228,7 +1228,7 @@ function renderStringUrl(){
 									<alepo-core:message key="TAX_APPLY_STATE" />
 								</label>
 							</alepo-core:div>
-							<alepo-core:div class="col-md-6 pb-2">
+							<alepo-core:div class="col-md-6 pb-2 px-3">
 								<alepo-core:check name="taxNineApplyState" dependson="taxNineApplyState" checked="${extended.taxNineApplyState}" id="taxNineApplyState"/>
 							</alepo-core:div>
 						</alepo-core:div>
@@ -1251,7 +1251,7 @@ function renderStringUrl(){
 											<alepo-core:message key="TAX_RATE" dependson="taxTenRate" />
 										</label>
 									</alepo-core:div>
-									<div class="input-group col-md-6 pb-2 mb-3 pr-4">
+									<div class="input-group col-md-6 pb-2  pr-4">
                                       <div class="input-group-prepend">
                                         <span class="input-group-text input-group-left">(%)</span>
                                       </div>
@@ -1264,7 +1264,7 @@ function renderStringUrl(){
 											<alepo-core:message key="TAX_RATE" dependson="taxTenRate" />
 										</label>
 									</alepo-core:div>
-									<div class="input-group col-md-6 pb-2 mb-3 pr-4">
+									<div class="input-group col-md-6 pb-2  pr-4">
                                       <div class="input-group-prepend">
                                         <span class="input-group-text input-group-left">(%)</span>
                                       </div>
@@ -1338,7 +1338,7 @@ function renderStringUrl(){
 									<alepo-core:message key="TAX_APPLY_STATE" />
 								</label>
 							</alepo-core:div>
-							<alepo-core:div class="col-md-6 pb-2">
+							<alepo-core:div class="col-md-6 pb-2 px-3">
 								<alepo-core:check name="taxTenApplyState" dependson="taxTenApplyState" checked="${extended.taxTenApplyState}" id="taxTenApplyState"/>
 							</alepo-core:div>
 						</alepo-core:div>
