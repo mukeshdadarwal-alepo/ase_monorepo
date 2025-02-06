@@ -6,6 +6,7 @@ import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.ArrayList;
@@ -112,7 +113,7 @@ public class BatchInvoiceGenerator
         {
             for (long i = minCount; i <= maxCount; i += perThreadInvoices)
             {
-                executor.execute(new InvoiceGeneratorThread(i, ((i - 1) + perThreadInvoices)));
+                executor.execute(new InvoiceGeneratorThread(i, ((i - 1) + perThreadInvoices), CompanyThreadLocal.getCompanyId()));
             }
         }
         executor.shutdown();
