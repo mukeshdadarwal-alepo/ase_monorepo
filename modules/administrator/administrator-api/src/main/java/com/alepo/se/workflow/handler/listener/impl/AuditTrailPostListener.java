@@ -14,6 +14,7 @@ import com.alepo.se.workflow.handler.listener.impl.audit.AuditTrailThreadObject;
 import com.alepo.se.workflow.helper.MDCHelper;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.ArrayList;
@@ -143,7 +144,7 @@ public class AuditTrailPostListener implements DelegatePostOperationListener
                 Map<String, String> keyparamMap = CommonUtils.convertObjectMapTOStringMap(ctx.getKeyparamMap());
                 Runnable thread = new AuditTrailAsyncDBWriterThread(new LinkedList<Map<Integer, Object>>(auditObjectList), operation,
                         MDCHelper.get("RequestId"), keyparamMap, UserObjectThreadLocal.getObject(), defaultSkipTableNames, skipTableList,
-                        defaultSkipOperationName, MDCHelper.getCompanyId());
+                        defaultSkipOperationName, CompanyThreadLocal.getCompanyId());
                 executor.execute(thread);
             }
             else
@@ -221,7 +222,7 @@ public class AuditTrailPostListener implements DelegatePostOperationListener
             LinkedList<Map<Integer, Object>> auditObjectList = threadObect.getList();
             Runnable thread = new AuditTrailAsyncDBWriterThread(new LinkedList<Map<Integer, Object>>(auditObjectList), operation,
                     MDCHelper.get("RequestId"), keyparamMap, UserObjectThreadLocal.getObject(), defaultSkipTableNames, skipTableList,
-                    defaultSkipOperationName, MDCHelper.getCompanyId());
+                    defaultSkipOperationName, CompanyThreadLocal.getCompanyId());
             executor.execute(thread);
             threadObect.clearList();
         }

@@ -16,6 +16,7 @@ import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.BaseModel;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.lang.reflect.InvocationTargetException;
@@ -101,29 +102,37 @@ public class AuditTrailAsyncDBWriterThread implements Runnable
     @Override
     public void run()
     {
-        MDCHelper.put("subscriberIndex", this.subscriberIndex);
-        MDCHelper.put("subscriberId", this.subscriberId);
-        MDCHelper.put("RequestId", this.requestId);
-        MDCHelper.put("companyId", String.valueOf(this.companyId));
-        while (actionLogList != null && !actionLogList.isEmpty())
+        try
         {
-            Map<Integer, Object> auditedObjectMap = actionLogList.poll();
-            for (Entry<Integer, Object> entry : auditedObjectMap.entrySet())
+            MDCHelper.put("subscriberIndex", this.subscriberIndex);
+            MDCHelper.put("subscriberId", this.subscriberId);
+            MDCHelper.put("RequestId", this.requestId);
+            MDCHelper.put("companyId", String.valueOf(this.companyId));
+            CompanyThreadLocal.setCompanyId(this.companyId);
+            while (actionLogList != null && !actionLogList.isEmpty())
             {
-                addActionLog(entry.getKey(), entry.getValue());
+                Map<Integer, Object> auditedObjectMap = actionLogList.poll();
+                for (Entry<Integer, Object> entry : auditedObjectMap.entrySet())
+                {
+                    addActionLog(entry.getKey(), entry.getValue());
+                }
             }
         }
-        // cleaning up resources
-        this.actionLogList = null;
-        this.operation = null;
-        this.subscriberIndex = null;
-        this.subscriberId = null;
-        this.requestId = null;
-        this.userThreadObject = null;
-        this.defaultSkipTableNames = null;
-        this.skipTableList = null;
-        this.defaultSkipOperationName = null;
-        this.companyId = 0;
+        finally
+        {
+            MDCHelper.removeMDCValuesFromContext();
+            this.actionLogList = null;
+            this.operation = null;
+            this.subscriberIndex = null;
+            this.subscriberId = null;
+            this.requestId = null;
+            this.userThreadObject = null;
+            this.defaultSkipTableNames = null;
+            this.skipTableList = null;
+            this.defaultSkipOperationName = null;
+            this.companyId = 0;
+            CompanyThreadLocal.setCompanyId(0L);
+        }
     }
 
 
