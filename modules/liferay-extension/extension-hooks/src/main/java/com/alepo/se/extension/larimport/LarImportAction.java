@@ -19,7 +19,6 @@ import com.liferay.portal.kernel.security.auth.PrincipalThreadLocal;
 import com.liferay.portal.kernel.security.permission.PermissionChecker;
 import com.liferay.portal.kernel.security.permission.PermissionCheckerFactoryUtil;
 import com.liferay.portal.kernel.security.permission.PermissionThreadLocal;
-import com.liferay.portal.kernel.service.CompanyLocalServiceUtil;
 import com.liferay.portal.kernel.service.GroupLocalService;
 import com.liferay.portal.kernel.service.GroupLocalServiceUtil;
 import com.liferay.portal.kernel.service.GroupServiceUtil;
@@ -104,6 +103,66 @@ public class LarImportAction
     static final String ALEPO_DEFAULT_GROUP_NAME = "admin";
 
 
+    public void processLarImport(Company company)
+    {
+        boolean isDefaultTenant = company.getWebId().equalsIgnoreCase(PropsUtil.get(PropsKeys.COMPANY_DEFAULT_WEB_ID));
+        String guestLar = null;
+        String adminLar = null;
+        if (isDefaultTenant)
+        {
+            guestLar = PropsUtil.get("default.group.Guest.private.layouts.lar");
+            adminLar = PropsUtil.get("default.group.admin.private.layouts.lar");
+        }
+        else
+        {
+            guestLar = System.getProperty("catalina.home") + File.separator + "conf" + File.separator + "ase" + File.separator + "menu"
+                    + File.separator + "tenant" + File.separator + "GuestSite.lar";
+            adminLar = System.getProperty("catalina.home") + File.separator + "conf" + File.separator + "ase" + File.separator + "menu"
+                    + File.separator + "tenant" + File.separator + "AdminSite.lar";
+        }
+        processGuestLarImport(guestLar, company, isDefaultTenant);
+        processAdminLarImport(adminLar, company, isDefaultTenant);
+    }
+
+
+    private void processGuestLarImport(String guestLar, Company company, boolean isDefaultTenant)
+    {
+        String importCheckPath = System.getProperty("catalina.home") + File.separator + "conf" + File.separator + "ase" + File.separator
+                + company.getCompanyId() + File.separator + "menu" + File.separator + "imported" + File.separator + "GuestSite.lar";
+        File importCheckDir = new File(importCheckPath);
+        File guestLarFile = new File(guestLar);
+        if (guestLarFile.exists() && !importCheckDir.exists())
+        {
+            _logger.info("Lar file found for 'Guest' Site, importing - " + guestLar);
+            processGuestFile(guestLarFile, company, isDefaultTenant);
+            _logger.info("Guest LAR import completed and marked as imported in " + importCheckPath);
+        }
+        else
+        {
+            _logger.info("Guest LAR already imported for company " + company.getCompanyId() + ", skipping import");
+        }
+    }
+
+
+    private void processAdminLarImport(String adminLar, Company company, boolean isDefaultTenant)
+    {
+        String importCheckPath = System.getProperty("catalina.home") + File.separator + "conf" + File.separator + "ase" + File.separator
+                + company.getCompanyId() + File.separator + "menu" + File.separator + "imported" + File.separator + "AdminSite.lar";
+        File importCheckDir = new File(importCheckPath);
+        File adminLarFile = new File(adminLar);
+        if (adminLarFile.exists() && !importCheckDir.exists())
+        {
+            _logger.info("Lar file found for 'Admin' Site, importing - " + adminLar);
+            processAdminFile(adminLarFile, company, isDefaultTenant);
+            _logger.info("Admin LAR import completed and marked as imported in " + importCheckPath);
+        }
+        else
+        {
+            _logger.info("Admin LAR already imported for company " + company.getCompanyId() + ", skipping import");
+        }
+    }
+
+
     /**
      * Processes the guest LAR file by initiating its import. This method is responsible
      * for handling the guest LAR file, including any necessary preparations and the
@@ -114,7 +173,7 @@ public class LarImportAction
      *
      * @AIGeneratedComment.
      */
-    public void processGuestFile(File larFile)
+    public void processGuestFile(File larFile, Company company, boolean isDefaultTenant)
     {
         Thread thread = new Thread(() -> {
             try
@@ -126,8 +185,9 @@ public class LarImportAction
                 _logger.error("Error in processing guest file: " + e.getMessage());
             }
             _logger.info("Calling importGuestFile ");
-            importGuestFile(larFile);
+            importGuestFile(larFile, company, isDefaultTenant);
         });
+        thread.setName("Guest-Lar-Import-" + company.getCompanyId());
         thread.start();
     }
 
@@ -142,20 +202,20 @@ public class LarImportAction
      *
      * @AIGeneratedComment.
      */
-    public void importGuestFile(File larFile)
+    public void importGuestFile(File larFile, Company company, boolean isDefaultTenant)
     {
         try
         {
             List<Group> groupList = groupLocalService.getGroups(0, GroupLocalServiceUtil.getGroupsCount()).stream()
-                    .filter(grp -> "Guest".equalsIgnoreCase(grp.getGroupKey())).collect(Collectors.toList());
+                    .filter(grp -> "Guest".equalsIgnoreCase(grp.getGroupKey()) && grp.getCompanyId() == company.getCompanyId())
+                    .collect(Collectors.toList());
             _logger.info("Guest site found " + groupList.size());
             if (groupList.size() > 0)
             {
                 Group group = groupList.get(0);
-                Company company = CompanyLocalServiceUtil.getCompanyByWebId(PropsUtil.get(PropsKeys.COMPANY_DEFAULT_WEB_ID));
                 User user = UserLocalServiceUtil.fetchUserByScreenName(company.getCompanyId(), PropsUtil.get(PropsKeys.DEFAULT_ADMIN_SCREEN_NAME));
                 setPermissionChecker(user);
-                importGuestCommunityLar(user, group, larFile);
+                importGuestCommunityLar(user, group, larFile, company, isDefaultTenant);
             }
         }
         catch (Exception e)
@@ -204,7 +264,7 @@ public class LarImportAction
      *
      * @AIGeneratedComment.
      */
-    private void importGuestCommunityLar(User user, Group group, File larFile)
+    private void importGuestCommunityLar(User user, Group group, File larFile, Company company, boolean isDefaultTenant)
     {
         try
         {
@@ -256,9 +316,7 @@ public class LarImportAction
             group.setManualMembership(false);
             GroupLocalServiceUtil.updateGroup(group);
             _logger.info("Guest site update successfully! " + group.getGroupKey());
-            _logger.info("Moving guest lar file to imported location !");
-            File destination = new File(larFile.getParent() + File.separator + "imported" + File.separator + larFile.getName());
-            FileUtil.move(larFile, destination);
+            moveFile(larFile, company, isDefaultTenant);
         }
         catch (PortalException e)
         {
@@ -276,7 +334,7 @@ public class LarImportAction
      *
      * @AIGeneratedComment.
      */
-    public void processAdminFile(File adminLarFile)
+    public void processAdminFile(File adminLarFile, Company company, boolean isDefaultTenant)
     {
         Thread thread = new Thread(() -> {
             try
@@ -288,8 +346,9 @@ public class LarImportAction
                 _logger.error("Error in processing admin file: " + e.getMessage());
             }
             _logger.info("Calling importAdminFile ");
-            importAdminFile(adminLarFile);
+            importAdminFile(adminLarFile, company, isDefaultTenant);
         });
+        thread.setName("Admin-Lar-Import-" + company.getCompanyId());
         thread.start();
     }
 
@@ -311,8 +370,10 @@ public class LarImportAction
         try
         {
             List<Group> adminGroupList = groupLocalService.getGroups(0, GroupLocalServiceUtil.getGroupsCount());
-            List<Group> groupList = adminGroupList.stream().filter(_group -> _group.getGroupKey().equalsIgnoreCase(ALEPO_DEFAULT_GROUP_NAME))
+            List<Group> groupList = adminGroupList.stream()
+                    .filter(_group -> _group.getGroupKey().equalsIgnoreCase(ALEPO_DEFAULT_GROUP_NAME) && _group.getCompanyId() == user.getCompanyId())
                     .collect(Collectors.toList());
+            _logger.info(" group List  :: " + groupList.toString());
             if (groupList.size() == 0)
             {
                 Map<Locale, String> nameMap = new HashMap<Locale, String>();
@@ -346,17 +407,16 @@ public class LarImportAction
      *
      * @AIGeneratedComment.
      */
-    private void importAdminFile(File adminLarFile)
+    private void importAdminFile(File adminLarFile, Company company, boolean isDefaultTenant)
     {
         try
         {
-            Company company = CompanyLocalServiceUtil.getCompanyByWebId(PropsUtil.get(PropsKeys.COMPANY_DEFAULT_WEB_ID));
             User user = UserLocalServiceUtil.fetchUserByScreenName(company.getCompanyId(), PropsUtil.get(PropsKeys.DEFAULT_ADMIN_SCREEN_NAME));
             setPermissionChecker(user);
             _logger.info("Creating site admin");
             Group group = createSiteGroup(user);
             _logger.info("Admin site created successfully!");
-            importAdminCommunityLar(user, group, adminLarFile);
+            importAdminCommunityLar(user, group, adminLarFile, company, isDefaultTenant);
         }
         catch (Exception e)
         {
@@ -378,7 +438,7 @@ public class LarImportAction
      *
      * @AIGeneratedComment.
      */
-    private void importAdminCommunityLar(User user, Group group, File larFile)
+    private void importAdminCommunityLar(User user, Group group, File larFile, Company company, boolean isDefaultTenant)
     {
         try
         {
@@ -433,13 +493,54 @@ public class LarImportAction
             group.setManualMembership(false);
             GroupLocalServiceUtil.updateGroup(group);
             _logger.info("Admin site update successfully! " + group.getGroupKey());
-            _logger.info("Moving admin lar file to imported location !");
-            File destination = new File(larFile.getParent() + File.separator + "imported" + File.separator + larFile.getName());
-            FileUtil.move(larFile, destination);
+            moveFile(larFile, company, isDefaultTenant);
         }
         catch (PortalException e)
         {
             _logger.error("Failed to import Lar file for group :" + group.getGroupKey() + " with reason" + e.getMessage());
+        }
+    }
+
+
+    private void moveFile(File larFile, Company company, boolean isDefaultTenant)
+    {
+        _logger.info("Moving lar file to imported location !");
+        try
+        {
+            File destination;
+            if (isDefaultTenant)
+            {
+                destination = new File(larFile.getParent() + File.separator + "imported" + File.separator + larFile.getName());
+            }
+            else
+            {
+                String companyImportPath = System.getProperty("catalina.home") + File.separator + "conf" + File.separator + "ase" + File.separator
+                        + company.getCompanyId() + File.separator + "menu" + File.separator + "imported";
+                destination = new File(companyImportPath + File.separator + larFile.getName());
+            }
+            if (!destination.getParentFile().exists())
+            {
+                boolean dirCreated = destination.getParentFile().mkdirs();
+                if (!dirCreated)
+                {
+                    _logger.error("Failed to create destination directory: " + destination.getParentFile().getPath());
+                    return;
+                }
+            }
+            if (isDefaultTenant)
+            {
+                FileUtil.move(larFile, destination);
+                _logger.info("Successfully moved LAR file to: " + destination.getPath());
+            }
+            else
+            {
+                FileUtil.copyFile(larFile, destination);
+                _logger.info("Successfully copied LAR file to: " + destination.getPath());
+            }
+        }
+        catch (Exception e)
+        {
+            _logger.error("Error processing LAR file: " + larFile.getName(), e);
         }
     }
 }

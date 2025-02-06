@@ -5,11 +5,15 @@ import com.liferay.portal.kernel.events.LifecycleAction;
 import com.liferay.portal.kernel.events.LifecycleEvent;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.model.Company;
 import com.liferay.portal.kernel.module.framework.ModuleServiceLifecycle;
+import com.liferay.portal.kernel.service.CompanyLocalServiceUtil;
 import com.liferay.portal.kernel.service.GroupLocalService;
+import com.liferay.portal.kernel.util.PropsKeys;
 import com.liferay.portal.kernel.util.PropsUtil;
 
 import java.io.File;
+import java.util.List;
 
 import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
@@ -60,29 +64,11 @@ public class LarImportStartupAction implements LifecycleAction
     public void activate()
     {
         boolean allInitialized = _portalInitialized != null && larImportAction != null && groupLocalService != null;
-        _logger.info("LarImportStartupAction activated successfully allInitialized: " + allInitialized);
-        String guestLar = PropsUtil.get("default.group.Guest.private.layouts.lar");
-        File guestLarFile = new File(guestLar);
-        if (guestLarFile.exists())
+        _logger.info("LarImportStartupAction activated successfully Initialized: " + allInitialized);
+        List<Company> companies = CompanyLocalServiceUtil.getCompanies();
+        for (Company company : companies)
         {
-            _logger.info("Lar file found for 'Guest' Site, importing - " + guestLar);
-            larImportAction.processGuestFile(guestLarFile);
-        }
-        else
-        {
-            _logger.info("Guest lar file not found, skip proceesing file!");
-        }
-        //
-        String adminLar = PropsUtil.get("default.group.admin.private.layouts.lar");
-        File adminLarFile = new File(adminLar);
-        if (adminLarFile.exists())
-        {
-            _logger.info("Lar file found 'Admin' Site, importing - " + adminLar);
-            larImportAction.processAdminFile(adminLarFile);
-        }
-        else
-        {
-            _logger.info("Admin lar file not found, skip proceesing file!");
+            larImportAction.processLarImport(company);
         }
     }
 
