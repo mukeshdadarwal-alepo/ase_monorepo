@@ -64,8 +64,8 @@ Liferay.on('allPortletsReady', function() {
 	jQuery('.aleposewrapper .search-button').addClass('btn').addClass('btn-primary');
 	jQuery('.aleposewrapper #delete-button').addClass('btn').addClass('btn-primary');
 	jQuery('.aleposewrapper .delete-button').addClass('btn').addClass('btn-primary');
-	jQuery('.aleposewrapper .export-button').addClass('btn').addClass('btn-outline-primary');
-	jQuery('.aleposewrapper .show-search').addClass('btn').removeClass('btn-outline-primary');
+	jQuery('.aleposewrapper .export-button').addClass('btn').addClass('btn-primary');
+	jQuery('.aleposewrapper .show-search').addClass('btn').removeClass('btn-primary');
 	jQuery('.aleposewrapper #refresh-button').addClass('btn').addClass('btn-outline-secondary');
 	jQuery('.aleposewrapper .refresh-button').addClass('btn').addClass('btn-outline-secondary');
 	jQuery('.aleposewrapper #view-button').addClass('btn').addClass('btn-outline-secondary');

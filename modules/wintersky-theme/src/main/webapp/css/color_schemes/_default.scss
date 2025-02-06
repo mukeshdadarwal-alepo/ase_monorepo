@@ -321,7 +321,7 @@ body {
 .notificationwrapper .btn-outline-danger:not(.alert-btn):not(.dropdown-item):focus, .notificationwrapper .btn-outline-danger:not(.alert-btn):not(.dropdown-item).focus ,
 .login-container .btn-outline-danger:not(.alert-btn):not(.dropdown-item):focus, .login-container .btn-outline-danger:not(.alert-btn):not(.dropdown-item).focus ,
  .button-holder .btn-outline-danger:not(.alert-btn):not(.dropdown-item):focus, .button-holder .btn-outline-danger:not(.alert-btn):not(.dropdown-item).focus ,{
-  color: var(--alepo-btn-outline-primary-hover-color);
+  color: var(--alepo-color0);
   border-color: var(--alepo-btn-outline-primary-hover-border-color);
   background-color: var( --alepo-btn-outline-primary-hover-background-color);
 }
@@ -3264,11 +3264,13 @@ padding-right: 10px !important;
   color: var(--alepo-color500);
 }
 
-.btn.btn-outline-secondary:hover {
+.btn.btn-outline-secondary:hover,
+.btn.btn-outline-secondary:active{
   .btn-outline-icon {
     color: var(--alepo-color0);
   }
 }
+
 
 .moon {
   .btn-icon,
@@ -3784,7 +3786,8 @@ border-bottom: none !important;
 .textWrap{
     text-wrap: nowrap !important;
 }
-.btn.btn-outline-danger:hover
+.btn.btn-outline-danger:hover,
+.btn.btn-outline-danger:active
 {
   .btn-outline-icon {
       color: var(--alepo-color0);
