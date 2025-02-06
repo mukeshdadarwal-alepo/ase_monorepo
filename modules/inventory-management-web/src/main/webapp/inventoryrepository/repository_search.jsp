@@ -11,6 +11,21 @@ Map<String,String> categories =  ConfUtil.getConfiguration("admin", "", "Invento
 Map<String,String> subcategories =  ConfUtil.getConfiguration("admin", "", "InventorySubCategories");
 Map<String,String> states =  ConfUtil.getConfiguration("admin", "", "InventoryStatus");
 logger.info("states >>"+states.size());
+String serviceProviderName;
+String webId = company.getWebId();
+if (webId != null) {
+    StringBuilder builder = new StringBuilder();
+    int dotIndex = webId.indexOf('.');
+    if (dotIndex > 0) {
+        builder.append(webId, 0, dotIndex);
+    } else {
+        builder.append(webId);
+    }
+    builder.append("ISP");
+    serviceProviderName = builder.toString();
+} else {
+	serviceProviderName = "rootISP";
+}
 %>
 
 
@@ -281,8 +296,8 @@ optionMap['<%=key%>'] = optionArray;
 									</div>
 									<select id="location" class="search" name="table.inventoryrepository.location" searchCondition="locationCheck">
 										<option value="">All</option>
-										<option value="<%=PropsUtil.get(" ServiceProviderName ")%>">
-											<%=PropsUtil.get("ServiceProviderName")%>
+										<option value="<%=serviceProviderName%>">
+											<%=serviceProviderName%>
 										</option>
 										<%List<Object> affiliateList = AffiliatesLocalServiceUtil.dynamicQuery(AffiliatesLocalServiceUtil.dynamicQuery()
 										                                .setProjection(ProjectionFactoryUtil.projectionList().add(ProjectionFactoryUtil.groupProperty("partnerType"))
