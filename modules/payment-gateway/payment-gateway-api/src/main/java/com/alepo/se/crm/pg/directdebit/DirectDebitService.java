@@ -7,6 +7,7 @@ import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.ArrayList;
@@ -72,7 +73,7 @@ public class DirectDebitService
         {
             for (long i = minCount; i <= maxCount; i += perThreadInvoices)
             {
-                executor.execute(new DirectDebitThread(i, ((i - 1) + perThreadInvoices), date));
+                executor.execute(new DirectDebitThread(i, ((i - 1) + perThreadInvoices), date, CompanyThreadLocal.getCompanyId()));
             }
         }
         executor.shutdown();
