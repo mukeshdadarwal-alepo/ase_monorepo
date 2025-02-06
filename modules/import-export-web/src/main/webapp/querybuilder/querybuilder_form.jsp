@@ -524,188 +524,176 @@ function onSuccessExecute(data){
 			</div>
 			<div class="col-md-6 pb-2">
                 <div class="row">
-                    <label><liferay-ui:message key="CHOOSE_OUTPUT_FORMAT"/></label>               
-                    <input type="radio" name="<portlet:namespace/>outputFormat" value="0" checked="checked"/> csv&nbsp;
-                    <input type="radio" name="<portlet:namespace/>outputFormat" value="1" /> txt
+                    <label><liferay-ui:message key="CHOOSE_OUTPUT_FORMAT"/></label>
+                    <input type="radio" name="<portlet:namespace/>outputFormat" value="0" checked="checked"/>&nbsp;&nbsp;csv&nbsp;
+                    <input type="radio" name="<portlet:namespace/>outputFormat" value="1" />&nbsp;&nbsp;txt
                 </div>
             </div>
             <div class="col-md-6 pb-2">
                 <div class="row">
                     <label><liferay-ui:message key="CHOOSE_QUERY_TYPE"/></label>
-                    <input type="radio" name="<portlet:namespace/>queryType" id="radioButtonAlwaysSend" value="0" checked="checked"/> Build query&nbsp;
-                    <input type="radio" name="<portlet:namespace/>queryType" id="radioButtonWithCondition" value="1" /> Custom query
+                    <input type="radio" name="<portlet:namespace/>queryType" id="radioButtonAlwaysSend" value="0" checked="checked"/>&nbsp;&nbsp;Build query&nbsp;
+                    <input type="radio" name="<portlet:namespace/>queryType" id="radioButtonWithCondition" value="1" />&nbsp;&nbsp;Custom query
                 </div>
             </div>
 			<fieldset style="width: 96%" id="handleBuildQuery">
 				<legend><liferay-ui:message key="BUILD_QUERY"/></legend>
-					<div id="showQueryBuilder" class="row px-4">	
-						<div class="col-md-3 pb-2">
-							<div class="row">
-								<label><liferay-ui:message key="LIST_OF_TABLES"/></label>
-							</div>
-							<div class="row">
-								<select id="table-list" name="<portlet:namespace/>tplTables" size="8" style="width: 265px;height: 150px;" multiple="multiple">
-									<option value="">Select Table</option>
-									<%
+					<!-- Query Builder Section -->
+                    <div id="showQueryBuilder" class="container-fluid px-0">
+                        <div class="row">
+                            <!-- Tables Selection -->
+                            <div class="col-12 col-md-6 col-lg-3 mb-3">
+                                <div class="form-group">
+                                    <label><liferay-ui:message key="LIST_OF_TABLES"/></label>
+                                    <select id="table-list" name="<portlet:namespace/>tplTables" class="form-control" size="8" multiple="multiple">
+                                        <option value="" disabled selected>Select Table</option>
+                                        <%
 										for (Iterator iterator = tableName.iterator(); iterator.hasNext();)
 										{
-											String tableNameValue = (String) iterator.next();
-									%>
-										<option value="<%=tableNameValue%>"><%=tableNameValue%></option>
-									<%
-										}
-									%>
-								</select>
-							</div>
-						</div>	
-						<div class="col-md-3 pb-2">
-							<div class="row">
-								<label><liferay-ui:message key="LIST_OF_FIELDS"/></label>
-							</div>
-							<div class="row">
-								<select id="fieldList" name="<portlet:namespace/>fieldList" size="8" style="width: 265px;height: 150px;" multiple="multiple">
-								</select>
-							</div>
-						</div>
-						<div class="col-md-2 pb-2">
-							<input type="hidden" name="defaultValue" id="defaultValue"/><input type="hidden" name="dataTypes" id="dataTypes"/><br/><br/><br/>
-							<input type="button" value="&nbsp;&nbsp;&nbsp;&nbsp;<liferay-ui:message key="ADD_SELECTED" />&nbsp;&nbsp;&gt;&gt;&nbsp;" class="btn btn-outline-secondary" id="btn-add" to="<portlet:namespace/>selectedFields" from="<portlet:namespace/>fieldList"><br/><br/>
-							<input type="button" value="&lt;&lt;&nbsp;<liferay-ui:message key="REMOVE_DATA" />" class="btn btn-outline-secondary" id="btn-remove" to="<portlet:namespace/>selectedFields" from="<portlet:namespace/>fieldList">
-						</div>
-						<div class="col-md-3 pb-2 pr-0">
-							<div class="row">
-								<b><liferay-ui:message key="SELECTED_FIELDS"/></b>
-							</div>
-							<div class="row">
-								<select id="selectedFields" name="<portlet:namespace/>selectedFields" size="8" style="width: 265px;height: 150px;" multiple="multiple">
-								</select>
-							</div>
-						</div>
-						<div class="col-md-1 px-0">
-								<br/>
-								<br/>
-								<br/>
-								<i class="btn-up fa-regular fa-circle-up iconssize" to="<portlet:namespace/>selectedFields"></i>
-								<br/>
-								<br/>
-								<i class="btn-down fa-regular fa-circle-down iconssize" to="<portlet:namespace/>selectedFields"></i>
-							</div>
-						<div class="col-md-12 pb-2">
-							<div class="row">
-								<label><liferay-ui:message key="WHERE_CLAUSE"/></label>
-							</div>
-							<div class="row">
-								<textarea name="<portlet:namespace/>whereClause" id="whereclause" style="width: 100%; height: 65px;" >1=1</textarea>
-							</div>
-						</div>
-						<div class="col-md-12 pb-2 px-0">
-							<input type="button" class="btn btn-outline-secondary" id="and" value=<liferay-ui:message key="AND" /> name="and"/>
-							<input type="button" class="btn btn-outline-secondary" id="or" value=<liferay-ui:message key="OR" /> name="or"/>
-							<input type="button" class="btn btn-outline-secondary" id="openbrace" value="(" name="openbrace"/>
-							<input type="button" class="btn btn-outline-secondary" id="closebrace" value=")" name="closebrace"/>
-							<input type="button" class="reset-button btn btn-outline-secondary" id="clear" value=<liferay-ui:message key="CLEAR" /> name="clear"/>
-						</div>
-						<div class="col-md-12 pb-2 px-0"  id="showColumns" style="display: none;">
-							<div class="row">
-							<div class="col-md-3">
-								<select name="<portlet:namespace/>leftColumnList" id="leftColumnList">
-								<option></option>
-								</select>
-							</div>
-							<div class="col-md-3">
-								<select name="<portlet:namespace/>columnConditon" id="columnConditon" disabled="disabled">
-								<option value="" SELECTED="selected">
-									Choose Condition
-								</option>
-								<option value="like">
-									Contains
-								</option>
-								<option value="lessthan">
-									Less Than
-								</option>
-								<option value="lessthanequal">
-									Less Than Equal
-								</option>
-								<option value="equals">
-									Equals
-								</option>
-								<option value="notequals">
-									Not Equals
-								</option>
-								<option value="greaterthan">
-									Greater Than
-								</option>
-								<option value="greaterthanequal">
-									Greater Than Equal
-								</option>
-								<option value="isnull">
-									Is Null
-								</option>
-								<option value="isnotnull">
-									Is not Null
-								</option>
-							</select>
-							</div>
-							<div class="col-md-3">
-								<select name="<portlet:namespace/>rightColumnList" id="rightColumnList">
-								<option></option>
-							</select>
-							</div>
-							<div class="col-md-3">
-								<button type="button" id="addColumnsToClause" class="btn btn-outline-secondary" name="addColumnsToClause"><i class="fa-solid fa-plus btn-outline-icon"></i> <liferay-ui:message key="ADD"/></button>
-							</div>
-							</div>
-						</div>
-						<div class="col-md-12 pb-2 px-0">
-							<div class="row">
-							<div class="col-md-3">
-								<select name="<portlet:namespace/>columnList" id="columnList">
-									<option></option>
-								</select>
-							</div>
-							<div class="col-md-3">
-								<select name="<portlet:namespace/>conditon" id="condition" disabled="disabled">
-								<option value="" SELECTED="selected">
-									Choose Condition
-								</option>
-								<option value="like">
-									Contains
-								</option>
-								<option value="lessthan">
-									Less Than
-								</option>
-								<option value="lessthanequal">
-									Less Than Equal
-								</option>
-								<option value="equals">
-									Equals
-								</option>
-								<option value="notequals">
-									Not Equals
-								</option>
-								<option value="greaterthan">
-									Greater Than
-								</option>
-								<option value="greaterthanequal">
-									Greater Than Equal
-								</option>
-								<option value="isnull">
-									Is Null
-								</option>
-								<option value="isnotnull">
-									Is not Null
-								</option>
-							</select>
-							</div>
-							<div class="col-md-3">
-								<input type="text" id="value" name="<portlet:namespace/>value" disabled="disabled"/>
-							</div>
-							<div class="col-md-3">
-								<button type="button" class="btn btn-outline-secondary" id="addToClause" name="addToClause"><i class="fa-solid fa-plus btn-outline-icon"></i> <liferay-ui:message key="ADD"/></button>
-							</div>
-							</div>
-						</div>
-					</div>
+                                                String tableNameValue = (String) iterator.next();
+                                        %>
+                                            <option value="<%=tableNameValue%>"><%=tableNameValue%></option>
+                                        <%
+                                            }
+                                        %>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Fields Selection -->
+                            <div class="col-12 col-md-6 col-lg-3 mb-3">
+                                <div class="form-group">
+                                    <label><liferay-ui:message key="LIST_OF_FIELDS"/></label>
+                                    <select id="fieldList" name="<portlet:namespace/>fieldList" class="form-control" size="8" multiple="multiple">
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Control Buttons -->
+                            <div class="col-12 col-md-12 col-lg-2 mb-3 d-flex flex-lg-column justify-content-center align-items-center">
+                                <input type="hidden" name="defaultValue" id="defaultValue"/>
+                                <input type="hidden" name="dataTypes" id="dataTypes"/>
+                                <div class="btn-group-vertical">
+                                    <input type="button" value="&nbsp;&nbsp;&nbsp;&nbsp;<liferay-ui:message key="ADD_SELECTED" />&gt;&gt;&nbsp;" class="btn btn-outline-secondary mb-2" id="btn-add" to="<portlet:namespace/>selectedFields" from="<portlet:namespace/>fieldList">
+                                    <input type="button" value="&lt;&lt; <liferay-ui:message key="REMOVE_DATA" />" class="btn btn-outline-secondary" id="btn-remove" to="<portlet:namespace/>selectedFields" from="<portlet:namespace/>fieldList">
+                                </div>
+                            </div>
+
+                            <!-- Selected Fields -->
+                            <div class="col-12 col-md-6 col-lg-3 mb-3">
+                                <div class="form-group">
+                                    <label><b><liferay-ui:message key="SELECTED_FIELDS"/></b></label>
+                                    <div class="d-flex">
+                                        <select id="selectedFields" name="<portlet:namespace/>selectedFields" class="form-control" size="8" multiple="multiple">
+                                        </select>
+                                        <div class="d-flex flex-column justify-content-center ml-2">
+                                            <i class="btn-up fa-regular fa-circle-up gray-icon iconssize mb-2" to="<portlet:namespace/>selectedFields"></i>
+                                            <i class="btn-down fa-regular fa-circle-down gray-icon iconssize" to="<portlet:namespace/>selectedFields"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Where Clause Section -->
+                        <div class="row mt-3">
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label><liferay-ui:message key="WHERE_CLAUSE"/></label>
+                                    <textarea name="<portlet:namespace/>whereClause" id="whereclause" class="form-control">1=1</textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Clause Buttons -->
+                        <div class="row mt-2">
+                            <div class="col-12">
+                                <div class="btn-group">
+                                    <button type="button" class="btn btn-outline-secondary" id="and"><liferay-ui:message key="AND" /></button>
+                                    <button type="button" class="btn btn-outline-secondary" id="or"><liferay-ui:message key="OR" /></button>
+                                    <button type="button" class="btn btn-outline-secondary" id="openbrace">(</button>
+                                    <button type="button" class="btn btn-outline-secondary" id="closebrace">)</button>
+                                    <button type="button" class="btn btn-outline-secondary" id="clear"><liferay-ui:message key="CLEAR" /></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Column Conditions Section -->
+                        <div id="showColumns" class="row mt-3" style="display: none;">
+                            <div class="col-12">
+                                <div class="row">
+                                    <div class="col-12 col-md-4 mb-2">
+                                        <select name="<portlet:namespace/>leftColumnList" id="leftColumnList" class="form-control">
+                                            <option></option>
+                                        </select>
+                                    </div>
+                                    <div class="col-12 col-md-4 mb-2">
+                                        <select name="<portlet:namespace/>columnConditon" id="columnConditon" class="form-control" disabled="disabled">
+                                            <option value="" selected="selected">Choose Condition</option>
+                                            <option value="like">Contains</option>
+                                            <option value="lessthan">Less Than</option>
+                                            <option value="lessthanequal">Less Than Equal</option>
+                                            <option value="equals">Equals</option>
+                                            <option value="notequals">Not Equals</option>
+                                            <option value="greaterthan">Greater Than</option>
+                                            <option value="greaterthanequal">Greater Than Equal</option>
+                                            <option value="isnull">Is Null</option>
+                                            <option value="isnotnull">Is not Null</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-12 col-md-4 mb-2">
+                                        <div class="input-group">
+                                            <select name="<portlet:namespace/>rightColumnList" id="rightColumnList" class="form-control">
+                                                <option></option>
+                                            </select>
+                                            <div class="input-group-append">
+                                                <button type="button" id="addColumnsToClause" class="btn btn-outline-secondary">
+                                                    <i class="fa-solid fa-plus btn-outline-icon"></i> <liferay-ui:message key="ADD"/>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Value Conditions Section -->
+                        <div class="row mt-3">
+                            <div class="col-12">
+                                <div class="row">
+                                    <div class="col-12 col-md-4 mb-2">
+                                        <select name="<portlet:namespace/>columnList" id="columnList" class="form-control">
+                                            <option></option>
+                                        </select>
+                                    </div>
+                                    <div class="col-12 col-md-4 mb-2">
+                                        <select name="<portlet:namespace/>conditon" id="condition" class="form-control" disabled="disabled">
+                                            <option value="" selected="selected">Choose Condition</option>
+                                            <option value="like">Contains</option>
+                                            <option value="lessthan">Less Than</option>
+                                            <option value="lessthanequal">Less Than Equal</option>
+                                            <option value="equals">Equals</option>
+                                            <option value="notequals">Not Equals</option>
+                                            <option value="greaterthan">Greater Than</option>
+                                            <option value="greaterthanequal">Greater Than Equal</option>
+                                            <option value="isnull">Is Null</option>
+                                            <option value="isnotnull">Is not Null</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-12 col-md-4 mb-2">
+                                        <div class="input-group">
+                                            <input type="text" id="value" name="<portlet:namespace/>value" class="form-control" disabled="disabled"/>
+                                            <div class="input-group-append">
+                                                <button type="button" class="btn btn-outline-secondary" id="addToClause">
+                                                    <i class="fa-solid fa-plus btn-outline-icon"></i> <liferay-ui:message key="ADD"/>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
 			</fieldset>
 		</div>	
 		<fieldset style="width: 96%" id="handleCustomQuery">
@@ -755,3 +743,39 @@ function onSuccessExecute(data){
 	</div>
 </form>
 </div>
+
+<style>
+/* Custom styles for select boxes */
+select[multiple] {
+    height: 200px !important;
+}
+
+/* Adjust icon sizes */
+.iconssize {
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+/* Ensure consistent button spacing */
+.btn-group-vertical > .btn {
+    margin-bottom: 0.5rem;
+}
+
+/* Textarea height */
+#whereclause {
+    min-height: 65px;
+}
+
+/* Responsive adjustments for smaller screens */
+@media (max-width: 768px) {
+    .btn-group {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .btn-group > .btn {
+        flex: 1 1 auto;
+        margin: 2px;
+    }
+}
+</style>
