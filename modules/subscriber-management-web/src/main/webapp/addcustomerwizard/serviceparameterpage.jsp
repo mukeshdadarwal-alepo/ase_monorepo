@@ -68,13 +68,13 @@
 		function renderURLInv(parameter, serviceOptionIndex, appendCounterId, inventoryTypeIndex,serviceOptionElementName)
 		{
 			var affName = $("[name=<portlet:namespace/>affiliateIndex] option:selected" ).text();
-			var url = '<%=inventoryListURL%>' + 
+			var url = '<%=inventoryListURL%>' +
 						'&inventoryTypeIndex=' + inventoryTypeIndex +
-						'&parameter=' + parameter + 
-						'&serviceOptionIndex=' + serviceOptionIndex + 
-						'&counter=' + appendCounterId+ 
+						'&parameter=' + parameter +
+						'&serviceOptionIndex=' + serviceOptionIndex +
+						'&counter=' + appendCounterId+
 						'&serviceOptionElementName='+serviceOptionElementName;
-			
+
 			if(affName != "") {
 				modalPopup('<liferay-ui:message key="INVENTORY"/>', url+"&fromAddUserAffiliateName="+affName ,'900','540');
 			} else {
@@ -300,3 +300,19 @@
         <% } %>
     </div>
 </div>
+<style>
+    .search-input-container input {
+        padding-right: 40px !important; /* Create space for the icon */
+        width: 100% !important;
+    }
+    .search-input-container .search-icon-button {
+        position: absolute !important;
+        top: 50% !important;
+        transform: translateY(-50%) !important;
+        background: none !important;
+        border: none !important;
+        padding: 8px !important;
+        cursor: pointer !important;
+        min-width: 36px !important; /* Ensure minimum clickable area */
+    }
+</style>
