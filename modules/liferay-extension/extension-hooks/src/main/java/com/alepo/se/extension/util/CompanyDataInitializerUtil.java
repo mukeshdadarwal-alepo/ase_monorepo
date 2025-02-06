@@ -139,6 +139,14 @@ public class CompanyDataInitializerUtil
             {
                 processUpdateSubsystemIndex();
             }
+            else if (tableName.equalsIgnoreCase("provisioningtargetparameters"))
+            {
+                processUpdateProvisioningTargetIndex();
+            }
+            else if (tableName.equalsIgnoreCase("event"))
+            {
+                updateEventTypeReferences();
+            }
         }
         catch (Exception e)
         {
@@ -177,6 +185,61 @@ public class CompanyDataInitializerUtil
         catch (Exception e)
         {
             LOGGER.error("Error updating SUBSYSTEMINDEX in systemconfigurations table: ", e);
+        }
+    }
+
+
+    private static void processUpdateProvisioningTargetIndex()
+    {
+        try
+        {
+            StringBuilder queryBuilder = new StringBuilder();
+            queryBuilder.append("UPDATE provisioningtargetparameters p ");
+            queryBuilder.append("INNER JOIN provisioningtargets origTarget ");
+            queryBuilder.append("    ON origTarget.PROVISIONINGTARGETINDEX = p.PROVISIONINGTARGETINDEX ");
+            queryBuilder.append("INNER JOIN provisioningtargets newTarget ");
+            queryBuilder.append("    ON newTarget.PROVISIONINGTARGETNAME = origTarget.PROVISIONINGTARGETNAME ");
+            queryBuilder.append("    AND newTarget.companyId = ").append(CompanyThreadLocal.getCompanyId()).append(" ");
+            queryBuilder.append("SET p.PROVISIONINGTARGETINDEX = newTarget.PROVISIONINGTARGETINDEX ");
+            queryBuilder.append("WHERE p.companyId = ").append(CompanyThreadLocal.getCompanyId());
+            String updateQuery = queryBuilder.toString();
+            LOGGER.info("Executing provisioning target index update query : " + updateQuery);
+            CustomQueryLocalServiceUtil.queryExecute(updateQuery, null);
+            LOGGER.info("Successfully updated PROVISIONINGTARGETINDEX in provisioningtargetparameters table");
+        }
+        catch (Exception e)
+        {
+            LOGGER.error("Error updating PROVISIONINGTARGETINDEX in provisioningtargetparameters table: ", e);
+        }
+    }
+
+
+    private static void updateEventTypeReferences()
+    {
+        try
+        {
+            StringBuilder queryBuilder = new StringBuilder();
+            queryBuilder.append("UPDATE event e ");
+            queryBuilder.append("INNER JOIN eventtype newEventType ");
+            queryBuilder.append("ON e.companyId = newEventType.companyId ");
+            queryBuilder.append("AND e.EVENTTYPE = (");
+            queryBuilder.append("    SELECT et.EVENTTYPEID ");
+            queryBuilder.append("    FROM eventtype et ");
+            queryBuilder.append("    WHERE et.companyId = ").append(DEFAULT_COMPANY_ID).append(" ");
+            queryBuilder.append("    AND et.TYPENAME = newEventType.TYPENAME ");
+            queryBuilder.append("    AND et.CLASSNAME = newEventType.CLASSNAME ");
+            queryBuilder.append("    LIMIT 1");
+            queryBuilder.append(") ");
+            queryBuilder.append("SET e.EVENTTYPE = newEventType.EVENTTYPEID ");
+            queryBuilder.append("WHERE e.companyId = ").append(CompanyThreadLocal.getCompanyId());
+            String updateQuery = queryBuilder.toString();
+            LOGGER.info("Executing event type reference update query: " + updateQuery);
+            CustomQueryLocalServiceUtil.queryExecute(updateQuery, null);
+            LOGGER.info("Successfully updated EVENTTYPE references in event table");
+        }
+        catch (Exception e)
+        {
+            LOGGER.error("Error updating EVENTTYPE references in event table: ", e);
         }
     }
 }
