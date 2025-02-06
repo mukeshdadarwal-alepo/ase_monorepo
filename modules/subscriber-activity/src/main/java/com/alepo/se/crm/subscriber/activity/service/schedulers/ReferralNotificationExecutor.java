@@ -19,6 +19,7 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.List;
 
@@ -47,6 +48,7 @@ public class ReferralNotificationExecutor implements Runnable
     private final String REFERRAL_REFERRED_LIST_QUERY_ID = "REFERRAL_REFERRED_AMOUNT.LIST";
     private final Log LOGGER = LogFactoryUtil.getLog(this.getClass());
     private int offset, limit;
+    private long companyId;
 
 
     /**
@@ -59,11 +61,12 @@ public class ReferralNotificationExecutor implements Runnable
      *
      * @AIGeneratedComment.
      */
-    public ReferralNotificationExecutor(int startIndex, int endIndex)
+    public ReferralNotificationExecutor(int startIndex, int endIndex, long companyId)
     {
         super();
         this.offset = startIndex;
         this.limit = endIndex;
+        this.companyId = companyId;
     }
 
 
@@ -77,7 +80,18 @@ public class ReferralNotificationExecutor implements Runnable
     @Override
     public void run()
     {
-        fetchSubscribersForReferralNotification();
+        try
+        {
+            CompanyThreadLocal.setCompanyId(this.companyId);
+            fetchSubscribersForReferralNotification();
+        }
+        finally
+        {
+            this.offset = 0;
+            this.limit = 0;
+            this.companyId = 0;
+            CompanyThreadLocal.setCompanyId(0L);
+        }
     }
 
 

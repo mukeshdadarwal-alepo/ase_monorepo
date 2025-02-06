@@ -10,6 +10,7 @@ import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import org.osgi.service.component.annotations.Component;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -75,7 +76,7 @@ public class ReauthorizeOnlineSession extends RequestProcessorAbstract
         DelegateResponse response = new DelegateResponse();
         try
         {
-            ReauthorizeSessionAsync execturorThread = new ReauthorizeSessionAsync(ctx);
+            ReauthorizeSessionAsync execturorThread = new ReauthorizeSessionAsync(ctx, CompanyThreadLocal.getCompanyId());
             executor.execute(execturorThread);
             response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_SUCCESS);
         }
@@ -173,6 +174,7 @@ public class ReauthorizeOnlineSession extends RequestProcessorAbstract
     {
 
         DelegateContext ctx;
+        private long companyId;
 
 
         /**
@@ -185,9 +187,10 @@ public class ReauthorizeOnlineSession extends RequestProcessorAbstract
          *
          * @AIGeneratedComment.
          */
-        public ReauthorizeSessionAsync(DelegateContext ctx)
+        public ReauthorizeSessionAsync(DelegateContext ctx, long companyId)
         {
             this.ctx = ctx;
+            this.companyId = companyId;
         }
 
 
@@ -203,12 +206,19 @@ public class ReauthorizeOnlineSession extends RequestProcessorAbstract
         {
             try
             {
+                CompanyThreadLocal.setCompanyId(this.companyId);
                 ReauthorizeOnlineSession session = new ReauthorizeOnlineSession();
                 session.processAuthorization(ctx);
             }
             catch (Exception e)
             {
                 logger.error("Failed to process requthorization request" + e.getMessage());
+            }
+            finally
+            {
+                this.ctx = null;
+                this.companyId = 0;
+                CompanyThreadLocal.setCompanyId(0L);
             }
         }
     }

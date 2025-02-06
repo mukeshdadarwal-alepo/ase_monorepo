@@ -6,13 +6,13 @@ import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.utils.PipelineOperationsConstants;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandlerThreadLocal;
+import com.alepo.se.workflow.helper.MDCHelper;
 import com.alepo.se.workflow.pojo.Subsystem;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
-
-import org.apache.log4j.MDC;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 
 /**
@@ -32,6 +32,7 @@ public class SubscriberPostOperationsUtil implements Runnable
 
     private DelegateContext ctx;
     private static Log logger_ = LogFactoryUtil.getLog(SubscriberPostOperationsUtil.class);
+    private long companyId;
 
 
     /**
@@ -44,15 +45,17 @@ public class SubscriberPostOperationsUtil implements Runnable
      *
      * @AIGeneratedComment.
      */
-    public SubscriberPostOperationsUtil(DelegateContext context, String requestId)
+    public SubscriberPostOperationsUtil(DelegateContext context, String requestId, long companyId)
     {
         this.ctx = context;
         String subscriberIndex = context.getStringValue("subscriberIndex");
         String subscriberId = context.getStringValue("subscriberId");
-        MDC.put("subscriberIndex", subscriberIndex);
-        MDC.put("subscriberId", subscriberId);
-        MDC.put("RequestId", requestId);
-        MDC.put("instanceId", Subsystem.INSTANCE_ID);
+        MDCHelper.put("subscriberIndex", subscriberIndex);
+        MDCHelper.put("subscriberId", subscriberId);
+        MDCHelper.put("RequestId", requestId);
+        MDCHelper.put("instanceId", Subsystem.INSTANCE_ID);
+        MDCHelper.put("companyId", Long.toString(companyId));
+        this.companyId = companyId;
     }
 
 
@@ -66,16 +69,25 @@ public class SubscriberPostOperationsUtil implements Runnable
     @Override
     public void run()
     {
-        boolean isAddSub = PipelineOperationsConstants.ADDSUBSCRIBER.equalsIgnoreCase(ctx.getOperationCode());
-        boolean isUpdateSub = PipelineOperationsConstants.UPDATEPERSONALDETAILS.equalsIgnoreCase(ctx.getOperationCode())
-                || PipelineOperationsConstants.UPDATESUBSCRIBERTAGS.equalsIgnoreCase(ctx.getOperationCode());
-        if (isAddSub)
+        try
         {
-            validateReferralCount();
+            CompanyThreadLocal.setCompanyId(companyId);
+            boolean isAddSub = PipelineOperationsConstants.ADDSUBSCRIBER.equalsIgnoreCase(ctx.getOperationCode());
+            boolean isUpdateSub = PipelineOperationsConstants.UPDATEPERSONALDETAILS.equalsIgnoreCase(ctx.getOperationCode())
+                    || PipelineOperationsConstants.UPDATESUBSCRIBERTAGS.equalsIgnoreCase(ctx.getOperationCode());
+            if (isAddSub)
+            {
+                validateReferralCount();
+            }
+            if (isAddSub || isUpdateSub)
+            {
+                updateSubscriberGlobalTags();
+            }
         }
-        if (isAddSub || isUpdateSub)
+        finally
         {
-            updateSubscriberGlobalTags();
+            CompanyThreadLocal.setCompanyId(0L);
+            this.ctx = null;
         }
     }
 

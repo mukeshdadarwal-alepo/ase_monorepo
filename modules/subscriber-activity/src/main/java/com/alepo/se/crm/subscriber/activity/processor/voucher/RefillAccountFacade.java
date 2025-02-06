@@ -11,6 +11,7 @@ import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKey
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.helper.ContextHelperUtil;
+import com.alepo.se.workflow.helper.MDCHelper;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.SystemException;
@@ -24,7 +25,6 @@ import java.util.Map.Entry;
 import java.util.Set;
 
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.MDC;
 import org.json.JSONException;
 
 
@@ -321,9 +321,8 @@ public class RefillAccountFacade
         restClient.addParameter("actor", ContextHelperUtil.getActor());
         restClient.addParameter("customerIp", ContextHelperUtil.getActorIP());
         restClient.addParameter("subsystem", ContextHelperUtil.getSubsystem());
-        restClient.addParameter("rechargeContextId ", UIHelper.getNonNullStringValue(MDC.get("RequestId")));
-        restClient.addParameter("transactionId  ", UIHelper.getNonNullStringValue(MDC.get("RequestId")));
-        logger_.info("######################*****************##########" + ctx.getKeyparamMap());
+        restClient.addParameter("rechargeContextId ", UIHelper.getNonNullStringValue(MDCHelper.get("RequestId")));
+        restClient.addParameter("transactionId  ", UIHelper.getNonNullStringValue(MDCHelper.get("RequestId")));
     }
 
 

@@ -8,6 +8,7 @@ import com.alepo.se.crm.provisioning.helper.ProvisioningHelper;
 import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
 import com.alepo.se.crm.provisioning.service.ProvisioningTargetsLocalServiceUtil;
 import com.alepo.se.utils.billing.BillingHelper;
+import com.alepo.se.workflow.helper.MDCHelper;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.SystemException;
@@ -74,8 +75,8 @@ public final class GenerateRenewServiceRecords
             executor = Executors.newFixedThreadPool(numberOfThrads);
             channelId = UserLocalServiceUtil.getDefaultUser(CompanyThreadLocal.getCompanyId()).getScreenName();
             renewBanksOperationsEventIndex = OperationsEventLocalServiceUtil.getOperationsEvent("RenewServiceBank").getOperationsEventIndex();
-            MDC.put("RequestId", UUID.randomUUID().toString());
-            MDC.put("subscriberId", SchedulerName);
+            MDCHelper.put("RequestId", UUID.randomUUID().toString());
+            MDCHelper.put("subscriberId", SchedulerName);
         }
         catch (Exception e)
         {
@@ -173,7 +174,7 @@ public final class GenerateRenewServiceRecords
             else
             {
                 Long sourceIP = CommonUtils.getInstance().convertStringIntoInt(InetAddress.getLocalHost().getHostAddress());
-                Long companyId=CompanyThreadLocal.getCompanyId();
+                Long companyId = CompanyThreadLocal.getCompanyId();
                 String billigEndDate = getBillingDate(numberOFDayInAdvance);
                 List<Object[]> extractedList = getData(queryId, ffmJobDefiniation, limit, billigEndDate);
                 logger.debug("Total records " + extractedList.size());
@@ -196,7 +197,8 @@ public final class GenerateRenewServiceRecords
                             String operationHistoryInsert = "INSERT INTO OPERATIONSHISTORY (USERINDEX, OPERATIONSEVENTINDEX, EVENTDATE, COMMENTS, SOURCE, OPERATORID, SOURCEIP,CHANNELID,companyId) VALUES ('"
                                     + String.valueOf(objArray[0]) + "', '" + renewBanksOperationsEventIndex + "', '"
                                     + (new SimpleDateFormat("yyyy-MM-dd HH:mm:ss")).format(new Date())
-                                    + "', 'Renew Subscriber Banks', 'Bulk update', 'System', '" + sourceIP + "','" + channelId + "', '" + companyId + "')";
+                                    + "', 'Renew Subscriber Banks', 'Bulk update', 'System', '" + sourceIP + "','" + channelId + "', '" + companyId
+                                    + "')";
                             CustomQueryLocalServiceUtil.queryExecute(operationHistoryInsert, null);
                         }
                         catch (Exception e)
@@ -210,7 +212,7 @@ public final class GenerateRenewServiceRecords
                     String expreQueryPerUser = SqlQueriesUtil.getInstance().getQuery("SERVICESEXPIRE_LIST");
                     extractedList.parallelStream().forEach(objArray -> {
                         executor.execute(new ExpireServiceExecutor(objArray[0], objArray[1], alepoRest, provisioningTarget, ffmJobDefiniation,
-                                billigEndDate, expreQueryPerUser));
+                                billigEndDate, expreQueryPerUser, CompanyThreadLocal.getCompanyId()));
                     });
                 }
             }
@@ -223,8 +225,7 @@ public final class GenerateRenewServiceRecords
         finally
         {
             executor.shutdown();
-            MDC.remove("RequestId");
-            MDC.remove("subscriberId");
+            MDCHelper.removeMDCValuesFromContext();
         }
     }
 
@@ -317,7 +318,8 @@ public final class GenerateRenewServiceRecords
             }
             logger.debug("Total records fetched " + extractedList.size() + " fetching time is " + elapsedSeconds + " seconds.");
             extractedList.parallelStream().forEach(objArray -> {
-                executor.execute(new FinalizedSubscriberEOPExecutor(objArray, alepoRest, provisioningTarget, ffmJobDefiniation));
+                executor.execute(new FinalizedSubscriberEOPExecutor(objArray, alepoRest, provisioningTarget, ffmJobDefiniation,
+                        CompanyThreadLocal.getCompanyId()));
             });
         }
         catch (SystemException exception)

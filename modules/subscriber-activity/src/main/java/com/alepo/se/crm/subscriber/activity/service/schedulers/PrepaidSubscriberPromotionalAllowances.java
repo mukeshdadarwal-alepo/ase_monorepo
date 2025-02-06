@@ -9,6 +9,7 @@ import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.Collections;
@@ -158,7 +159,8 @@ public final class PrepaidSubscriberPromotionalAllowances
             List<Object> usersList = fetchUsersToProcess(startLimit, batchSize);
             for (Object user : usersList)
             {
-                this.executor.execute(new PromotionalAllowancesExecutor(instancesQuery, event, user, serviceOptNameAndBanksMap));
+                this.executor.execute(
+                        new PromotionalAllowancesExecutor(instancesQuery, event, user, serviceOptNameAndBanksMap, CompanyThreadLocal.getCompanyId()));
             }
         }
         this.executor.shutdown();

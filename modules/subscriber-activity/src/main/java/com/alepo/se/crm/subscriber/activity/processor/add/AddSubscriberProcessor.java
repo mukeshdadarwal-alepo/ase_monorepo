@@ -57,7 +57,9 @@ import org.osgi.service.component.annotations.Component;
 @Component(service = RequestProcessorAbstract.class)
 public class AddSubscriberProcessor extends RequestProcessorAbstract
 {
+
     private static final Pattern SERVICE_PATTERN = Pattern.compile("service_([^=]+)=([^,}]+)");
+
 
     /**
      * Constructor for AddSubscriberProcessor. It initializes the processor with necessary

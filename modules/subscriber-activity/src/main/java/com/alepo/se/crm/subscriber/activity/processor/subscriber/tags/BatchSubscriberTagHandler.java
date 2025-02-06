@@ -8,6 +8,7 @@ import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.User;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.ArrayList;
@@ -118,7 +119,7 @@ public class BatchSubscriberTagHandler
             for (long i = minCount; i <= maxCount; i += perThreadUpdates)
             {
                 DelegateContext deepCopyContext = cloneContext(context);
-                executor.execute(new SubscriberTagThread(tag, i, ((i - 1) + perThreadUpdates), deepCopyContext));
+                executor.execute(new SubscriberTagThread(tag, i, ((i - 1) + perThreadUpdates), deepCopyContext, CompanyThreadLocal.getCompanyId()));
             }
         }
         executor.shutdown();

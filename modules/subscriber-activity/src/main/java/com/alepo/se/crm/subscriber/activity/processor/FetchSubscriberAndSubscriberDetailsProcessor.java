@@ -82,7 +82,8 @@ public class FetchSubscriberAndSubscriberDetailsProcessor extends RequestProcess
                     subscriber = subscriberObject.get(0);
                 }
                 ctx.setValue("subscriberIndex", String.valueOf(subscriber.getSubscriberIndex()));
-                String subscriberDetailsQuery = "select * from userdetails where companyId=${CompanyId} and userindex=" + subscriber.getSubscriberIndex();
+                String subscriberDetailsQuery = "select * from userdetails where companyId=${CompanyId} and userindex="
+                        + subscriber.getSubscriberIndex();
                 classMap.put("subscriberDetail", SubscriberDetailImpl.class);
                 classMap.remove("subscriber");
                 List<SubscriberDetail> subscriberDetailsObject = (List) CustomQueryLocalServiceUtil.queryResultSet(subscriberDetailsQuery, null,

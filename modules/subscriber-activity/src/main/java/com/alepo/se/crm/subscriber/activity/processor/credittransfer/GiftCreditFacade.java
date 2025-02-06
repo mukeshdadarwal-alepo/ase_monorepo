@@ -20,6 +20,7 @@ import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriptionIdentifierLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.helper.MDCHelper;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.PortalException;
@@ -35,7 +36,6 @@ import com.liferay.portal.kernel.util.GetterUtil;
 import java.util.List;
 
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.MDC;
 
 
 /**
@@ -245,7 +245,7 @@ public class GiftCreditFacade
         jsonObject.put("gifteeSubscriberId", ctx.getValue("gifteeSubscriberId"));
         jsonObject.put("gifterSubscriberId", ctx.getValue("subscriberId"));
         jsonObject.put("transferFee", transferFee);
-        jsonObject.put("transactionId", UIHelper.getNonNullStringValue(MDC.get("RequestId")));
+        jsonObject.put("transactionId", UIHelper.getNonNullStringValue(MDCHelper.get("RequestId")));
         if (StringUtils.isNotBlank(ConfUtil.getInstance().getKeyValue("GiftDataPass", "validityDays", "Message.properties")))
         {
             jsonObject.put("validity", (validity * 86400));
@@ -309,7 +309,7 @@ public class GiftCreditFacade
         jsonObject.put("transferFee", transferFee);
         jsonObject.put("gifteeSubscriberId", ctx.getValue("gifteeSubscriberId"));
         jsonObject.put("gifterSubscriberId", ctx.getValue("subscriberId"));
-        jsonObject.put("transactionId", UIHelper.getNonNullStringValue(MDC.get("RequestId")));
+        jsonObject.put("transactionId", UIHelper.getNonNullStringValue(MDCHelper.get("RequestId")));
         putServiceIdentifiersInJsonObject(ctx, jsonObject);
         logger_.debug("ocsBankList : " + jsonObject.toString());
         //
@@ -362,7 +362,7 @@ public class GiftCreditFacade
         jsonObject.put("gifterSubscriberId", ctx.getValue("subscriberId"));
         jsonObject.put("giftToken", "CRMTOKEN");
         jsonObject.put("transferFee", transferFee);
-        jsonObject.put("transactionId", UIHelper.getNonNullStringValue(MDC.get("RequestId")));
+        jsonObject.put("transactionId", UIHelper.getNonNullStringValue(MDCHelper.get("RequestId")));
         logger_.debug("AccumulatorsList : " + jsonObject.toString());
         return jsonObject;
     }

@@ -11,13 +11,13 @@ import com.alepo.se.workflow.helper.MDCHelper;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.atomic.AtomicInteger;
 
-import org.apache.log4j.MDC;
 import org.osgi.framework.BundleContext;
 import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
@@ -77,9 +77,9 @@ public class OperationErrorHistoryListener implements DelegatePostOperationListe
     {
         if (response != null && response.getStatusCode() != null && response.getStatusCode() != 0)
         {
-            String requestId = UIHelper.getNonNullStringValue(MDC.get("RequestId"));
+            String requestId = UIHelper.getNonNullStringValue(MDCHelper.get("RequestId"));
             SubscriberOperationsErrorHistoryUtil errorHistoryThread = new SubscriberOperationsErrorHistoryUtil(ctx, response, requestId,
-                    UserObjectThreadLocal.getObject(), MDCHelper.getCompanyId());
+                    UserObjectThreadLocal.getObject(), CompanyThreadLocal.getCompanyId());
             executor.execute(errorHistoryThread);
         }
     }

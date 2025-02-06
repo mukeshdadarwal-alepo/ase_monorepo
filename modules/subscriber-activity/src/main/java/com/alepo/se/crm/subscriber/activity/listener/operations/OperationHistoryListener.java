@@ -7,18 +7,17 @@ import com.alepo.se.workflow.handler.DelegateHandler;
 import com.alepo.se.workflow.handler.DelegateHandlerService;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.handler.listener.DelegatePostOperationListener;
+import com.alepo.se.workflow.helper.MDCHelper;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
-import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.atomic.AtomicInteger;
 
-import org.apache.log4j.MDC;
 import org.osgi.framework.BundleContext;
 import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
@@ -83,10 +82,9 @@ public class OperationHistoryListener implements DelegatePostOperationListener
     {
         if (response.getStatusCode() == 0)
         {
-            String requestId = UIHelper.getNonNullStringValue(MDC.get("RequestId"));
-            long companyId = GetterUtil.getLong(UIHelper.getNonNullStringValue(MDC.get("companyId")), CompanyThreadLocal.getCompanyId());
+            String requestId = UIHelper.getNonNullStringValue(MDCHelper.get("RequestId"));
             SubscriberOperationsHistoryUtil historyThread = new SubscriberOperationsHistoryUtil(ctx, response, requestId,
-                    UserObjectThreadLocal.getObject(), companyId);
+                    UserObjectThreadLocal.getObject(), CompanyThreadLocal.getCompanyId());
             executor.execute(historyThread);
             historyThread = null;
         }

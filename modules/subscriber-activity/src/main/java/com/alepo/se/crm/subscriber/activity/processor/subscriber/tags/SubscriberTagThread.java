@@ -11,6 +11,7 @@ import com.alepo.se.utils.user.UserObjectThreadLocal;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandlerThreadLocal;
 import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.helper.MDCHelper;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.portal.kernel.exception.SystemException;
@@ -25,8 +26,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Collectors;
-
-import org.apache.log4j.MDC;
 
 
 /**
@@ -58,6 +57,7 @@ public class SubscriberTagThread extends Thread
     private AtomicInteger subscribersUpdated = new AtomicInteger(0);
     private static final Log logger = LogFactoryUtil.getLog(SubscriberTagThread.class);
     DelegateContext context;
+    private long companyId;
 
 
     /**
@@ -70,12 +70,13 @@ public class SubscriberTagThread extends Thread
      *
      * @AIGeneratedComment.
      */
-    public SubscriberTagThread(String tag, long startIndex, long endIndex, DelegateContext context)
+    public SubscriberTagThread(String tag, long startIndex, long endIndex, DelegateContext context, long companyId)
     {
         this.startIndex = startIndex;
         this.endIndex = endIndex;
         this.tag = tag;
         this.context = context;
+        this.companyId = companyId;
     }
 
 
@@ -93,6 +94,7 @@ public class SubscriberTagThread extends Thread
     {
         try
         {
+            CompanyThreadLocal.setCompanyId(this.companyId);
             long startTime = System.currentTimeMillis();
             List<SubscriberDetail> SubscriberDetailList = getSubscriberDetails();
             for (SubscriberDetail subscriberDetail : SubscriberDetailList)
@@ -121,6 +123,15 @@ public class SubscriberTagThread extends Thread
         {
             logger.error(e);
         }
+        finally
+        {
+            this.startIndex = 0;
+            this.endIndex = 0;
+            this.tag = null;
+            this.context = null;
+            this.companyId = 0;
+            CompanyThreadLocal.setCompanyId(0L);
+        }
     }
 
 
@@ -134,7 +145,7 @@ public class SubscriberTagThread extends Thread
      */
     private void writeOpertionhistory()
     {
-        String requestId = UIHelper.getNonNullStringValue(MDC.get("RequestId"));
+        String requestId = UIHelper.getNonNullStringValue(MDCHelper.get("RequestId"));
         DelegateResponse response = DelegateResponse.createResponse();
         response.setStatusKey(PipelineOperationsConstants.DELETESUBSCRIBERTAGS, SubscriberActivityErrorKeys.KEY_SUCCESS);
         SubscriberOperationsHistoryUtil historyThread = new SubscriberOperationsHistoryUtil(context, response, requestId,

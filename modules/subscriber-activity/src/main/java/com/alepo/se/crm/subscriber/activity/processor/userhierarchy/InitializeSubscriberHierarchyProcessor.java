@@ -16,6 +16,7 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.List;
@@ -126,7 +127,7 @@ public class InitializeSubscriberHierarchyProcessor extends RequestProcessorAbst
         {
             for (int i = 0; i < maxCount; i += THREAD_COUNT)
             {
-                executor.execute(new InitializeSubscriberHierarchyExecutor(i, THREAD_COUNT));
+                executor.execute(new InitializeSubscriberHierarchyExecutor(i, THREAD_COUNT, CompanyThreadLocal.getCompanyId()));
             }
         }
         executor.shutdown();

@@ -304,7 +304,7 @@ public class ValidateAndDebitAffiliateBalance extends RequestProcessorAbstract
         {
             logger_.error(e.getMessage());
         }
-        if(!ctx.containsKey("subscriberId"))
+        if (!ctx.containsKey("subscriberId"))
         {
             throw new AlepoRollBackException(BasicErrorCodes.KEY_MANDATORY_PARAMETER_MISSING, "(subscriberId)");
         }
@@ -335,10 +335,10 @@ public class ValidateAndDebitAffiliateBalance extends RequestProcessorAbstract
             ctx.setValue("transactionType", "Debit");
             if (!ctx.containsKey("operationComment") && !StringUtils.isNotBlank(ctx.getStringValue("operationComment")))
             {
-            	
                 String message = LanguageUtil.get(LocaleUtil.getDefault(), BillingErrorKeys.KEY_PAYMENT_REVERSED_AGAINST_PAYMENTNO) + paymentNumber;
-                if(ctx.containsKey("Comment") && StringUtils.isNotBlank("Comment")){
-                	message = message +'.' +" "+ctx.getStringValue("Comment");
+                if (ctx.containsKey("Comment") && StringUtils.isNotBlank("Comment"))
+                {
+                    message = message + '.' + " " + ctx.getStringValue("Comment");
                 }
                 ctx.setValue("operationComment", message);
                 ctx.setValue("description", message);
@@ -372,35 +372,32 @@ public class ValidateAndDebitAffiliateBalance extends RequestProcessorAbstract
         }
     }
 
-    private void validatePaymentReversalLimits(DelegateContext ctx) throws AlepoRollBackException {
+
+    private void validatePaymentReversalLimits(DelegateContext ctx) throws AlepoRollBackException
+    {
         long subscriberIndex = GetterUtil.getLong(ctx.getValue("subscriberIndex"));
-        Map<String,String> paymentReversalConfig = ConfUtil.getConfiguration("admin","","payment_reversal");
+        Map<String, String> paymentReversalConfig = ConfUtil.getConfiguration("admin", "", "payment_reversal");
         Calendar calendar = Calendar.getInstance();
         calendar.set(Calendar.HOUR_OF_DAY, 0);
         calendar.set(Calendar.MINUTE, 0);
         calendar.set(Calendar.SECOND, 0);
         calendar.set(Calendar.MILLISECOND, 0);
         Date startDate = calendar.getTime();
-
         calendar.set(Calendar.HOUR_OF_DAY, 23);
         calendar.set(Calendar.MINUTE, 59);
         calendar.set(Calendar.SECOND, 59);
         calendar.set(Calendar.MILLISECOND, 999);
         Date endDate = calendar.getTime();
-
-        DynamicQuery dynamicQuery = PaymentsLocalServiceUtil.dynamicQuery()
-                .add(PropertyFactoryUtil.forName("userIndex").eq(subscriberIndex))
-                .add(PropertyFactoryUtil.forName("createDate").ge(startDate))
-                .add(PropertyFactoryUtil.forName("createDate").le(endDate))
+        DynamicQuery dynamicQuery = PaymentsLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("userIndex").eq(subscriberIndex))
+                .add(PropertyFactoryUtil.forName("createDate").ge(startDate)).add(PropertyFactoryUtil.forName("createDate").le(endDate))
                 .add(PropertyFactoryUtil.forName("reversalPaymentNumber").ne(0L));
-
         List<Object> queryResults = PaymentsLocalServiceUtil.dynamicQuery(dynamicQuery);
-
         String customQuery = StringPool.BLANK;
         int paymentNumberIndex = Integer.parseInt(ctx.getStringValue("reversePaymentNumber"));
         customQuery = "SELECT CREATEDATE FROM payments WHERE companyId=${CompanyId} and PAYMENTNUMBER =" + paymentNumberIndex;
         List<Object> items = CustomQueryLocalServiceUtil.queryResultSet(customQuery, 0, 10000);
-        for(Object obj: items) {
+        for (Object obj : items)
+        {
             Date originalPaymentDate = (Date) obj;
             int reversalWindowDays = Integer.parseInt(paymentReversalConfig.get("Reversal_Time_Window"));
             Calendar calendarReversal = Calendar.getInstance();
@@ -408,30 +405,33 @@ public class ValidateAndDebitAffiliateBalance extends RequestProcessorAbstract
             calendarReversal.add(Calendar.DAY_OF_MONTH, reversalWindowDays);
             Date reversalEndDate = calendarReversal.getTime();
             Date currentDate = new Date();
-            if (currentDate.after(reversalEndDate)) {
+            if (currentDate.after(reversalEndDate))
+            {
                 throw new AlepoRollBackException(BillingErrorKeys.KEY_PAYMENT_REVERSAL_TIME_WINDOW_RESTRICTION);
             }
         }
-
-        if (queryResults.size() >= Integer.parseInt(paymentReversalConfig.get("Daily_Limit"))) {
+        if (queryResults.size() >= Integer.parseInt(paymentReversalConfig.get("Daily_Limit")))
+        {
             throw new AlepoRollBackException(BillingErrorKeys.KEY_PAYMENT_REVERSAL_DAILY_COUNT_LIMIT);
         }
-
         float reversalAmount = GetterUtil.getFloat(ctx.getStringValue("Amount"), 0.0f);
-        if (reversalAmount > Float.parseFloat(paymentReversalConfig.get("Per_Transaction_Limit"))) {
+        if (reversalAmount > Float.parseFloat(paymentReversalConfig.get("Per_Transaction_Limit")))
+        {
             throw new AlepoRollBackException(BillingErrorKeys.KEY_PAYMENT_REVERSAL_PER_TRANSACTION_LIMIT);
         }
-
         float totalDailyReversalAmount = 0.0f;
-        for (Object result : queryResults) {
+        for (Object result : queryResults)
+        {
             float amount = Math.abs(GetterUtil.getFloat(((Payments) result).getAmount(), 0.0f));
             totalDailyReversalAmount += amount;
         }
         totalDailyReversalAmount += reversalAmount;
-        if (totalDailyReversalAmount > Float.parseFloat(paymentReversalConfig.get("Daily_Amount_Limit"))) {
+        if (totalDailyReversalAmount > Float.parseFloat(paymentReversalConfig.get("Daily_Amount_Limit")))
+        {
             throw new AlepoRollBackException(BillingErrorKeys.KEY_PAYMENT_REVERSAL_DAILY_AMOUNT_LIMIT);
         }
     }
+
 
     /**
      * Retrieves the affiliate information from the provided DelegateContext.

@@ -6,17 +6,17 @@ import com.alepo.se.workflow.handler.DelegateHandler;
 import com.alepo.se.workflow.handler.DelegateHandlerService;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.handler.listener.DelegatePostOperationListener;
+import com.alepo.se.workflow.helper.MDCHelper;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
-import com.alepo.se.crm.subscriber.activity.processor.promotionoffer.InitiatePromotionalOfferProcessor;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.atomic.AtomicInteger;
 
-import org.apache.log4j.MDC;
 import org.osgi.framework.BundleContext;
 import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
@@ -85,9 +85,9 @@ public class InitiatePromotionalOfferListener implements DelegatePostOperationLi
                 && ("addSubscriber".equals(operation) || "SwitchProduct".equals(operation) || "purchaseService".equals(operation)))
         {
             logger.info("Calling InitiatePromotionalOfferListener");
-            String requestId = UIHelper.getNonNullStringValue(MDC.get("RequestId"));
+            String requestId = UIHelper.getNonNullStringValue(MDCHelper.get("RequestId"));
             InitiatePromotionalOfferProcessor initPromoOffer = new InitiatePromotionalOfferProcessor(ctx, response, requestId,
-                    UserObjectThreadLocal.getObject());
+                    UserObjectThreadLocal.getObject(), CompanyThreadLocal.getCompanyId());
             executor.execute(initPromoOffer);
         }
     }
