@@ -300,7 +300,7 @@ public class ProcessSmsAction extends GenericPortlet
         {
             if (type.equals("user"))
             {
-                BulkSMSProcessorHelper helper = new BulkSMSProcessorHelper(req, propertyFile, false, session);
+                BulkSMSProcessorHelper helper = new BulkSMSProcessorHelper(req, propertyFile, false, session, CompanyThreadLocal.getCompanyId());
                 dataSize = helper.getUserBulkSMSCount();
             }
             else if (type.equals("mobile"))

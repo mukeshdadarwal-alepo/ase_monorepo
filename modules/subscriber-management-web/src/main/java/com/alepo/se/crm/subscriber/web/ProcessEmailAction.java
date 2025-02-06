@@ -300,7 +300,7 @@ public class ProcessEmailAction extends GenericPortlet
                 return new ActionResponseClass(2, "" + dataSize);
             }
         }
-        new Thread(new BulkEmailProcessorHelper(req, propertyFile, false, session)).start();
+        new Thread(new BulkEmailProcessorHelper(req, propertyFile, false, session, CompanyThreadLocal.getCompanyId())).start();
         return new ActionResponseClass(0, "Email Send Request is Queued for Processing");
     }
 }
