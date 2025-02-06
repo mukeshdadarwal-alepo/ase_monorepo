@@ -67,6 +67,7 @@ public class InventoryRepoHistoryAdvice
         InventoryRepository inventoryRepository = (InventoryRepository) jp.getArgs()[0];
         String username = getUsername();
         String subscriberId;
+        long companyId = CompanyThreadLocal.getCompanyId();
         if (DelegateHandlerThreadLocal.getThreadObect().getContext() != null)
         {
             subscriberId = (String) DelegateHandlerThreadLocal.getThreadObect().getContext().getValue("subscriberId");
@@ -93,6 +94,7 @@ public class InventoryRepoHistoryAdvice
                 {
                     try
                     {
+                        CompanyThreadLocal.setCompanyId(companyId);
                         Integer oldStatus = (Integer) oldData[0];
                         String oldLocation = String.valueOf(oldData[1]);
                         String oldUserIndex = String.valueOf(oldData[2]);
@@ -258,7 +260,8 @@ public class InventoryRepoHistoryAdvice
     {
         try
         {
-            String query = "Select Status,Location, UserIndex from inventoryrepository where companyId=${CompanyId} and inventoryRepositoryIndex=" + inventoryRepositoryIndex;
+            String query = "Select Status,Location, UserIndex from inventoryrepository where companyId=${CompanyId} and inventoryRepositoryIndex="
+                    + inventoryRepositoryIndex;
             logger.debug("Query to fetch status and location " + query);
             List<Object[]> status = (List) CustomQueryLocalServiceUtil.queryResultSet(query, null, null, null, 1);
             if (status.size() == 1)

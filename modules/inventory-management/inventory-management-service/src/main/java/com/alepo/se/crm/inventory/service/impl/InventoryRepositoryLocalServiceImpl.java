@@ -275,7 +275,8 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
      */
     private void checkForDepletionAlert(InventoryRepository inventoryRepository)
     {
-        Thread depletionThread = new Thread(new InventoryDepletionThread(inventoryRepository, ContextHelperUtil.getOpereationCode()));
+        Thread depletionThread = new Thread(
+                new InventoryDepletionThread(inventoryRepository, ContextHelperUtil.getOpereationCode(), CompanyThreadLocal.getCompanyId()));
         logger.debug("Spawning depletionThread for operatoe level depletion alert!");
         depletionThread.start();
     }
