@@ -158,6 +158,9 @@
  #targetParameterTable label.error,
  #targetParameterTable label.manualCheck {
 	 position: absolute;
+	 bottom: 0;
+	 left: 10px;
+	 margin: 0;
  }
 
  #targetParameterTable input {
