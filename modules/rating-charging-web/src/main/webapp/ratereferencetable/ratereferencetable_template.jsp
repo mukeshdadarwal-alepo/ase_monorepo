@@ -51,4 +51,4 @@
 	</div>
 	
 
-	<input type="button" class="cancel-button mt-2 mr-2 float-right" value="<liferay-ui:message key="CANCEL" />" onclick="Liferay.Popup.close(this)" />
+	<button type="button" class="cancel-button mt-2 mr-2 float-right" onclick="Liferay.Popup.close(this);"><i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key="CANCEL"/></button>
