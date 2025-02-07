@@ -220,8 +220,7 @@ public class LarImportAction
         }
         catch (Exception e)
         {
-            _logger.error("Failed to import guest Lar with reason" + e.getMessage());
-            _logger.debug("Failed to import guest Lar with reason", e);
+            _logger.error("Failed to import guest Lar with reason", e);
         }
     }
 
@@ -248,7 +247,7 @@ public class LarImportAction
         }
         catch (Exception exception)
         {
-            _logger.debug(" error while setting Permission Checker : ", exception);
+            _logger.error(" error while setting Permission Checker : ", exception);
             throw new RuntimeException(exception);
         }
     }
