@@ -4,7 +4,14 @@ import com.alepo.se.workflow.helper.PipelineImportHelper;
 import com.liferay.portal.kernel.events.ActionException;
 import com.liferay.portal.kernel.events.LifecycleAction;
 import com.liferay.portal.kernel.events.LifecycleEvent;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.model.Company;
 import com.liferay.portal.kernel.module.framework.ModuleServiceLifecycle;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
+import com.liferay.portal.kernel.service.CompanyLocalServiceUtil;
+
+import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Reference;
 
@@ -25,6 +32,7 @@ import org.osgi.service.component.annotations.Reference;
 public class PipelineWorkflowImportAction implements LifecycleAction
 {
 
+    private static final Log _logger = LogFactoryUtil.getLog(PipelineWorkflowImportAction.class);
     //
     @Reference(target = ModuleServiceLifecycle.PORTAL_INITIALIZED)
     private ModuleServiceLifecycle _portalInitialized;
@@ -34,6 +42,22 @@ public class PipelineWorkflowImportAction implements LifecycleAction
     // Liferay lifecycle service
     @Reference(target = ModuleServiceLifecycle.SYSTEM_CHECK)
     private ModuleServiceLifecycle _systmeCheckInitialized;
+
+
+    /**
+     * Activates the component or service that this class represents. This method is
+     * typically called to transition the component from an inactive or initial state to
+     * an active state, ready to process requests or perform its primary functions.
+     *
+     * @AIGeneratedComment.
+     */
+    @Activate
+    public void activate()
+    {
+        _logger.info("PipelineWorkflowImportAction activated");
+        PipelineImportHelper helper = new PipelineImportHelper();
+        helper.processStartUpPipelineImport();
+    }
 
 
     /**
@@ -51,7 +75,6 @@ public class PipelineWorkflowImportAction implements LifecycleAction
     @Override
     public void processLifecycleEvent(LifecycleEvent lifecycleEvent) throws ActionException
     {
-        PipelineImportHelper helper = new PipelineImportHelper();
-        helper.importPipeline();
+        _logger.info("PipelineWorkflowImportAction LifecycleEvent called successfully !");
     }
 }
