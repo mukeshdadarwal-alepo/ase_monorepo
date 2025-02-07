@@ -852,6 +852,11 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
                 {
                     selectedServiceParameterForMultipleTransactions = serviceParameter;
                     selectedInputDataForMultipleTransactions = inputData;
+                    if (isNewTransaction && !selectedInputDataForMultipleTransactions.isEmpty() && null != selectedServiceParameterForMultipleTransactions)
+                    {
+                        createMultipleServiceTransaction(selectedInputDataForMultipleTransactions, servicesTransaction, servicesTransactionIndex,
+                                selectedServiceParameterForMultipleTransactions);
+                    }
                 }
             }
         }
