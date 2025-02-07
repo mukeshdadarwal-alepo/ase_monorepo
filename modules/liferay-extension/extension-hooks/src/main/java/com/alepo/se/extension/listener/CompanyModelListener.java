@@ -2,6 +2,7 @@ package com.alepo.se.extension.listener;
 
 import com.alepo.se.extension.larimport.LarImportAction;
 import com.alepo.se.extension.util.CompanyDataInitializerUtil;
+import com.alepo.se.extension.utils.SystemUserImportHelper;
 import com.alepo.se.workflow.helper.PipelineImportHelper;
 import com.liferay.portal.kernel.exception.ModelListenerException;
 import com.liferay.portal.kernel.log.Log;
@@ -36,6 +37,7 @@ public class CompanyModelListener extends BaseModelListener<Company>
             startAsyncPipelineImport(company);
             // Start async LAR import
             startAsyncLarImport(company);
+            processSystemUserImport(company);
         }
         catch (Exception e)
         {
@@ -45,12 +47,20 @@ public class CompanyModelListener extends BaseModelListener<Company>
     }
 
 
+    public void processSystemUserImport(Company company)
+    {
+        LOGGER.info("Importing the System User for Company : " + company.getWebId());
+        SystemUserImportHelper systemUserImportHelper = new SystemUserImportHelper();
+        systemUserImportHelper.processSystemUserImport(company);
+    }
+
+
     private void startAsyncPipelineImport(Company company)
     {
         Thread pipelineThread = new Thread(() -> {
             try
             {
-             // Wait for 2 minutes to allow internal dependencies to be created
+                // Wait for 2 minutes to allow internal dependencies to be created
                 Thread.sleep(120000);
                 LOGGER.info("Starting async pipeline import for company: " + company.getWebId());
                 CompanyThreadLocal.setCompanyId(company.getCompanyId());
@@ -73,7 +83,7 @@ public class CompanyModelListener extends BaseModelListener<Company>
         Thread larThread = new Thread(() -> {
             try
             {
-             // Wait for 2 minutes to allow internal dependencies to be created
+                // Wait for 2 minutes to allow internal dependencies to be created
                 Thread.sleep(120000);
                 LOGGER.info("Starting async LAR import for company: " + company.getWebId());
                 larImportAction.processLarImport(company);
