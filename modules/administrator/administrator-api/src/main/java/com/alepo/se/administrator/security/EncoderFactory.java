@@ -91,6 +91,10 @@ public class EncoderFactory
             {
                 secAlgo = new Crypt_Algo(objectType);
             }
+            else if (encryptionType.equals(EncoderAlgoIntf.AES_256_CBC_ALGO))
+            {
+                secAlgo = new AES_Algo(objectType);
+            }
         }
         catch (Exception e)
         {
