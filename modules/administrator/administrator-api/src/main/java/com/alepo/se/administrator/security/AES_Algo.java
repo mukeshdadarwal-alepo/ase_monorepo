@@ -25,6 +25,8 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
  * CBC mode, allowing for secure encryption and decryption of strings. This class is 
  * typically used for protecting sensitive information like passwords or personal data.
  *
+ * @AIGeneratedComment.
+ *
  * @author aditi.sardeshpande
  */
 public class AES_Algo extends EncoderAlgo
@@ -55,6 +57,8 @@ public class AES_Algo extends EncoderAlgo
      *            algorithm.
      * @throws Exception If there is an error during the initialization of the encryption
      *             parameters.
+     *
+     * @AIGeneratedComment.
      */
     public AES_Algo(String objectType) throws Exception
     {
@@ -70,6 +74,8 @@ public class AES_Algo extends EncoderAlgo
      *
      * @param plainText The original text that needs to be encrypted.
      * @return The encrypted string representation of the plaintext in hexadecimal format.
+     *
+     * @AIGeneratedComment.
      */
     public String encrypt(String plainText)
     {
@@ -100,6 +106,8 @@ public class AES_Algo extends EncoderAlgo
      * @param encryptedString The string that was previously encrypted and is to be
      *            decrypted.
      * @return The decrypted plaintext string.
+     *
+     * @AIGeneratedComment.
      */
     public String decrypt(String encryptedString)
     {
