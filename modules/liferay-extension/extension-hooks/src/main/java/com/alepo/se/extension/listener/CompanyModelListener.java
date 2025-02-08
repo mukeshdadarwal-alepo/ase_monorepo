@@ -5,14 +5,27 @@ import com.alepo.se.extension.util.CompanyDataInitializerUtil;
 import com.alepo.se.extension.utils.SystemUserImportHelper;
 import com.alepo.se.workflow.helper.PipelineImportHelper;
 import com.liferay.portal.kernel.exception.ModelListenerException;
+import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.BaseModelListener;
 import com.liferay.portal.kernel.model.Company;
 import com.liferay.portal.kernel.model.ModelListener;
+import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
+import com.liferay.portal.kernel.service.CompanyLocalServiceUtil;
+import com.liferay.portal.kernel.service.UserLocalServiceUtil;
+import com.liferay.portal.kernel.util.PropsKeys;
+import com.liferay.portal.kernel.util.PropsUtil;
 
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
+
+import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
+import org.osgi.service.component.annotations.Deactivate;
 import org.osgi.service.component.annotations.Reference;
 
 
@@ -21,8 +34,27 @@ public class CompanyModelListener extends BaseModelListener<Company>
 {
 
     private static final Log LOGGER = LogFactoryUtil.getLog(CompanyModelListener.class);
+    private static final int RETRY_INTERVAL = 10000;
+    private static final int MAX_RETRIES = 60;
+    private ExecutorService executorService;
     @Reference
     private LarImportAction larImportAction;
+
+
+    @Activate
+    protected void activate()
+    {
+        executorService = Executors.newCachedThreadPool();
+        LOGGER.info("CompanyModelListener activated");
+    }
+
+
+    @Deactivate
+    protected void deactivate()
+    {
+        shutdownExecutorService();
+        LOGGER.info("CompanyModelListener deactivated");
+    }
 
 
     @Override
@@ -33,11 +65,7 @@ public class CompanyModelListener extends BaseModelListener<Company>
         try
         {
             CompanyDataInitializerUtil.initializeCompanyData(company);
-            // Start pipeline import asynchronously
-            startAsyncPipelineImport(company);
-            // Start async LAR import
-            startAsyncLarImport(company);
-            processSystemUserImport(company);
+            startAsyncCompanyValidation(company);
         }
         catch (Exception e)
         {
@@ -47,54 +75,163 @@ public class CompanyModelListener extends BaseModelListener<Company>
     }
 
 
-    public void processSystemUserImport(Company company)
+    private void startAsyncCompanyValidation(Company company)
     {
-        LOGGER.info("Importing the System User for Company : " + company.getWebId());
-        SystemUserImportHelper systemUserImportHelper = new SystemUserImportHelper();
-        systemUserImportHelper.processSystemUserImport(company);
-    }
-
-
-    private void startAsyncPipelineImport(Company company)
-    {
-        Thread pipelineThread = new Thread(() -> {
+        executorService.submit(() -> {
             try
             {
-                // Wait for 2 minutes to allow internal dependencies to be created
-                Thread.sleep(120000);
-                LOGGER.info("Starting async pipeline import for company: " + company.getWebId());
-                CompanyThreadLocal.setCompanyId(company.getCompanyId());
-                PipelineImportHelper pipelineImportHelper = new PipelineImportHelper();
-                pipelineImportHelper.importPipeline();
-                LOGGER.info("Completed async pipeline import for company: " + company.getWebId());
+                long companyId = waitForDependencies(company);
+                if (companyId > 0)
+                {
+                    LOGGER.info("Company creation validated for WebId: " + company.getWebId());
+                    CompanyThreadLocal.setCompanyId(companyId);
+                    startImportProcesses(company);
+                }
             }
             catch (Exception e)
             {
-                LOGGER.error("Error during pipeline import for company: " + company.getWebId(), e);
+                LOGGER.error("Error in company validation for WebId: " + company.getWebId(), e);
             }
         });
-        pipelineThread.setName("Pipeline-Import-Thread-" + company.getCompanyId());
-        pipelineThread.start();
     }
 
 
-    private void startAsyncLarImport(Company company)
+    private long waitForDependencies(Company company)
     {
-        Thread larThread = new Thread(() -> {
+        AtomicBoolean isInterrupted = new AtomicBoolean(false);
+        int retryCount = 0;
+        long companyId = 0;
+        while (!isInterrupted.get() && retryCount < MAX_RETRIES)
+        {
             try
             {
-                // Wait for 2 minutes to allow internal dependencies to be created
-                Thread.sleep(120000);
-                LOGGER.info("Starting async LAR import for company: " + company.getWebId());
-                larImportAction.processLarImport(company);
-                LOGGER.info("Completed async LAR import for company: " + company.getWebId());
+                companyId = getCompanyId(company.getWebId());
+                if (companyId > 0)
+                {
+                    long userId = getUserId(companyId);
+                    if (userId > 0)
+                    {
+                        return companyId;
+                    }
+                    LOGGER.debug("Waiting for admin group creation for companyId: " + companyId);
+                }
+                Thread.sleep(RETRY_INTERVAL);
+                retryCount++;
             }
-            catch (Exception e)
+            catch (InterruptedException e)
             {
-                LOGGER.error("Error during LAR import for company: " + company.getWebId(), e);
+                Thread.currentThread().interrupt();
+                isInterrupted.set(true);
+                LOGGER.error("Thread interrupted while waiting for dependencies", e);
             }
-        });
-        larThread.setName("LAR-Import-Thread-" + company.getCompanyId());
-        larThread.start();
+        }
+        if (retryCount >= MAX_RETRIES)
+        {
+            LOGGER.error("Timeout waiting for dependencies after " + MAX_RETRIES + " retries for WebId: " + company.getWebId());
+        }
+        return 0;
+    }
+
+
+    private void startImportProcesses(Company company)
+    {
+        executorService.submit(() -> processSystemUserImport(company));
+        executorService.submit(() -> startPipelineImport(company));
+        executorService.submit(() -> startLarImport(company));
+    }
+
+
+    private long getCompanyId(String webId)
+    {
+        try
+        {
+            return CompanyLocalServiceUtil.getCompanyByWebId(webId).getCompanyId();
+        }
+        catch (PortalException e)
+        {
+            LOGGER.debug("Company not found for webId: " + webId);
+            return 0;
+        }
+    }
+
+
+    private long getUserId(long companyId)
+    {
+        User user = UserLocalServiceUtil.fetchUserByScreenName(companyId, PropsUtil.get(PropsKeys.DEFAULT_ADMIN_SCREEN_NAME));
+        if (user != null)
+        {
+            return user.getUserId();
+        }
+        else
+        {
+            return 0L;
+        }
+    }
+
+
+    private void processSystemUserImport(Company company)
+    {
+        try
+        {
+            LOGGER.info("Starting system user import for WebId: " + company.getWebId());
+            new SystemUserImportHelper().processSystemUserImport(company);
+            LOGGER.info("Completed system user import for WebId: " + company.getWebId());
+        }
+        catch (Exception e)
+        {
+            LOGGER.error("Error during system user import for WebId: " + company.getWebId(), e);
+        }
+    }
+
+
+    private void startPipelineImport(Company company)
+    {
+        try
+        {
+            LOGGER.info("Starting pipeline import for WebId: " + company.getWebId());
+            CompanyThreadLocal.setCompanyId(company.getCompanyId());
+            new PipelineImportHelper().importPipeline();
+            LOGGER.info("Completed pipeline import for WebId: " + company.getWebId());
+        }
+        catch (Exception e)
+        {
+            LOGGER.error("Error during pipeline import for WebId: " + company.getWebId(), e);
+        }
+    }
+
+
+    private void startLarImport(Company company)
+    {
+        try
+        {
+            LOGGER.info("Starting LAR import for WebId: " + company.getWebId());
+            larImportAction.processLarImport(company);
+            LOGGER.info("Completed LAR import for WebId: " + company.getWebId());
+        }
+        catch (Exception e)
+        {
+            LOGGER.error("Error during LAR import for WebId: " + company.getWebId(), e);
+        }
+    }
+
+
+    private void shutdownExecutorService()
+    {
+        if (executorService != null)
+        {
+            executorService.shutdown();
+            try
+            {
+                if (!executorService.awaitTermination(60, TimeUnit.SECONDS))
+                {
+                    executorService.shutdownNow();
+                }
+            }
+            catch (InterruptedException e)
+            {
+                Thread.currentThread().interrupt();
+                executorService.shutdownNow();
+            }
+        }
     }
 }
