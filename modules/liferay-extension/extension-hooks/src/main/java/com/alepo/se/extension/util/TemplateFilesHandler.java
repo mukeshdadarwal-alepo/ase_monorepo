@@ -42,6 +42,12 @@ public class TemplateFilesHandler
         String destinationLocation = System.getProperty("catalina.base") + File.separator + "conf" + File.separator + "ase" + File.separator
                 + company.getCompanyId() + File.separator + "templates" + File.separator + "imported";
         File sourceDir = new File(sourceLocation);
+        File importedDir = new File(destinationLocation);
+        if (importedDir.exists() && importedDir.isDirectory())
+        {
+            logger.debug("Templates have already been imported for company with Web ID:" + company.getWebId());
+            return;
+        }
         if (!sourceDir.exists() || !sourceDir.isDirectory())
         {
             logger.warn("Template source directory does not exist: " + sourceLocation);
