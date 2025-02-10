@@ -86,6 +86,23 @@ public class SystemUserImportHelper
     }
 
 
+    public ActionResponseClass importSystemUser(String fileLocation)
+    {
+        try
+        {
+            Company company = CompanyLocalServiceUtil.getCompanyById(CompanyThreadLocal.getCompanyId());
+            boolean isDefaultTenant = company.getWebId().equalsIgnoreCase(PropsUtil.get(PropsKeys.COMPANY_DEFAULT_WEB_ID));
+            File importFile = new File(fileLocation);
+            return importSystemUser(importFile, company, isDefaultTenant);
+        }
+        catch (Exception e)
+        {
+            logger.error(e.getMessage());
+            return new ActionResponseClass(99999, "Import Failed " + e.getMessage());
+        }
+    }
+
+
     /**
      * Imports system users from a specified file location into the system. This method
      * reads the file, validates the data format, and creates system user records. It
