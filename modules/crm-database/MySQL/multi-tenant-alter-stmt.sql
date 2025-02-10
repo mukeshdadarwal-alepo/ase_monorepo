@@ -946,6 +946,8 @@ ALTER TABLE systemuserextended ADD COLUMN companyId INT NOT NULL DEFAULT 0 COMME
 CREATE INDEX IX_SYSTEMUSEREXTENDED_COMPANYID ON systemuserextended(companyId);
 ALTER TABLE systemuserextended DROP INDEX USERID_UNIQUE;
 ALTER TABLE systemuserextended ADD UNIQUE INDEX UQ_SYSTEMUSEREXTENDED_USERID_COMPANY (USERID, companyId);
+ALTER TABLE systemuserextended DROP INDEX UQ_systemuserextended_mobile;
+ALTER TABLE systemuserextended ADD UNIQUE KEY UQ_systemuserextended_mobile_company (MOBILE, companyId);
 
 -- 205. ticketattachments
 ALTER TABLE ticketattachments ADD COLUMN companyId INT NOT NULL DEFAULT 0 COMMENT 'Company ID for multi-tenancy';
