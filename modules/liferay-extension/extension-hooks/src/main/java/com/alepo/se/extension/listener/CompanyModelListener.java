@@ -2,6 +2,7 @@ package com.alepo.se.extension.listener;
 
 import com.alepo.se.extension.larimport.LarImportAction;
 import com.alepo.se.extension.util.CompanyDataInitializerUtil;
+import com.alepo.se.extension.util.TemplateFilesHandler;
 import com.alepo.se.extension.utils.SystemUserImportHelper;
 import com.alepo.se.workflow.helper.PipelineImportHelper;
 import com.liferay.portal.kernel.exception.ModelListenerException;
@@ -136,6 +137,10 @@ public class CompanyModelListener extends BaseModelListener<Company>
     private void startImportProcesses(Company company)
     {
         executorService.submit(() -> processSystemUserImport(company));
+        // Add template processing
+        executorService.submit(() -> {
+            new TemplateFilesHandler().processTemplateFiles(company);
+        });
         executorService.submit(() -> startPipelineImport(company));
         executorService.submit(() -> startLarImport(company));
     }
