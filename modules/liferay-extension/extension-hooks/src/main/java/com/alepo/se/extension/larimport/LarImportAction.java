@@ -173,7 +173,7 @@ public class LarImportAction
      *
      * @AIGeneratedComment.
      */
-    public void processGuestFile(File larFile, Company company, boolean isDefaultTenant)
+    private void processGuestFile(File larFile, Company company, boolean isDefaultTenant)
     {
         Thread thread = new Thread(() -> {
             try
@@ -202,7 +202,7 @@ public class LarImportAction
      *
      * @AIGeneratedComment.
      */
-    public void importGuestFile(File larFile, Company company, boolean isDefaultTenant)
+    private void importGuestFile(File larFile, Company company, boolean isDefaultTenant)
     {
         try
         {
@@ -220,7 +220,7 @@ public class LarImportAction
         }
         catch (Exception e)
         {
-            _logger.error("Failed to import guest Lar with reason" + e.getMessage());
+            _logger.error("Failed to import guest Lar with reason", e);
         }
     }
 
@@ -247,6 +247,7 @@ public class LarImportAction
         }
         catch (Exception exception)
         {
+            _logger.error(" error while setting Permission Checker : ", exception);
             throw new RuntimeException(exception);
         }
     }
@@ -334,7 +335,7 @@ public class LarImportAction
      *
      * @AIGeneratedComment.
      */
-    public void processAdminFile(File adminLarFile, Company company, boolean isDefaultTenant)
+    private void processAdminFile(File adminLarFile, Company company, boolean isDefaultTenant)
     {
         Thread thread = new Thread(() -> {
             try
@@ -420,7 +421,7 @@ public class LarImportAction
         }
         catch (Exception e)
         {
-            _logger.error("Failed to import Lar with reason" + e.getMessage());
+            _logger.error("Failed to import Lar with reason : " + e.getMessage());
         }
     }
 
