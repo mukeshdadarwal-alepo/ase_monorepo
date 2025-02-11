@@ -21,7 +21,7 @@ for(EventType et: eventType) {
   templatePath.append(renderResponse.createResourceURL()+"&");
   templatePath.append("iDisplayLength=1&");
   templatePath.append("modelClass="+Event.class.getName()+"&");    
-  templatePath.append("sColumns=EVENTNAME%2CEVENTTYPE%2CSENTFROM%2CSUBJECT%2CAFTERSC%2CBEFORESC%2CCONTENTS%2Ccustom1%2Ccustom2%2Ccustom3%2Ccustom4%2CISUPDATABLEBYCUSTOMER%2CDISPLAYNAME%2CEVENTCATEGORY&");    
+  templatePath.append("sColumns=EVENTNAME%2CEVENTTYPE%2CSENTFROM%2CSUBJECT%2CAFTERSC%2CBEFORESC%2CCONTENTS%2Ccustom1%2Ccustom2%2Ccustom3%2Ccustom4%2CISUPDATABLEBYCUSTOMER%2CDISPLAYNAME%2CEVENTCATEGORY%2CEVENTINDEX&");    
   templatePath.append("appFilter=eventname:");
   
   
@@ -88,6 +88,7 @@ var titleLength = '';
 				jQuery("input[name=<portlet:namespace/>custom1]").val(json.aaData[0][7]);
 				jQuery("input[name=<portlet:namespace/>custom2]").val(json.aaData[0][8]);
 				jQuery("input[name=<portlet:namespace/>custom3]").val(json.aaData[0][9]);
+				jQuery("input[name=<portlet:namespace/>eventindex]").val(json.aaData[0][14]);
 				
 				validateNitificationPreferences(json);			   
 				if(json.aaData[0][1] == 17 && json.aaData[0][10] != null)
