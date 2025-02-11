@@ -15,12 +15,15 @@ import com.alepo.se.notification.model.Event;
 import com.alepo.se.notification.model.EventModel;
 import com.alepo.se.notification.model.EventSoap;
 
+import com.liferay.expando.kernel.model.ExpandoBridge;
+import com.liferay.expando.kernel.util.ExpandoBridgeFactoryUtil;
 import com.liferay.petra.string.StringBundler;
 import com.liferay.portal.kernel.bean.AutoEscapeBeanHandler;
 import com.liferay.portal.kernel.json.JSON;
 import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
+import com.liferay.portal.kernel.service.ServiceContext;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
@@ -66,13 +69,15 @@ public class EventModelImpl extends BaseModelImpl<Event> implements EventModel
      * model instance should use the <code>Event</code> interface instead.
      */
     public static final String TABLE_NAME = "event";
-    public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"eventname", Types.VARCHAR}, {"eventtype", Types.INTEGER},
-            {"subject", Types.VARCHAR}, {"contents", Types.VARCHAR}, {"sentfrom", Types.VARCHAR}, {"beforesc", Types.VARCHAR},
-            {"aftersc", Types.VARCHAR}, {"custom1", Types.VARCHAR}, {"custom2", Types.VARCHAR}, {"custom3", Types.VARCHAR},
-            {"custom4", Types.VARCHAR}, {"isUpdatableByCustomer", Types.BOOLEAN}, {"displayName", Types.VARCHAR}, {"eventCategory", Types.INTEGER}};
+    public static final Object[][] TABLE_COLUMNS = {{"eventIndex", Types.BIGINT}, {"companyId", Types.BIGINT}, {"eventname", Types.VARCHAR},
+            {"eventtype", Types.INTEGER}, {"subject", Types.VARCHAR}, {"contents", Types.VARCHAR}, {"sentfrom", Types.VARCHAR},
+            {"beforesc", Types.VARCHAR}, {"aftersc", Types.VARCHAR}, {"custom1", Types.VARCHAR}, {"custom2", Types.VARCHAR},
+            {"custom3", Types.VARCHAR}, {"custom4", Types.VARCHAR}, {"isUpdatableByCustomer", Types.BOOLEAN}, {"displayName", Types.VARCHAR},
+            {"eventCategory", Types.INTEGER}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
+        TABLE_COLUMNS_MAP.put("eventIndex", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("companyId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("eventname", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("eventtype", Types.INTEGER);
@@ -89,10 +94,10 @@ public class EventModelImpl extends BaseModelImpl<Event> implements EventModel
         TABLE_COLUMNS_MAP.put("displayName", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("eventCategory", Types.INTEGER);
     }
-    public static final String TABLE_SQL_CREATE = "create table event (companyId LONG,eventname VARCHAR(75) not null primary key,eventtype INTEGER,subject VARCHAR(75) null,contents VARCHAR(75) null,sentfrom VARCHAR(75) null,beforesc VARCHAR(75) null,aftersc VARCHAR(75) null,custom1 VARCHAR(75) null,custom2 VARCHAR(75) null,custom3 VARCHAR(75) null,custom4 VARCHAR(75) null,isUpdatableByCustomer BOOLEAN,displayName VARCHAR(75) null,eventCategory INTEGER)";
+    public static final String TABLE_SQL_CREATE = "create table event (eventIndex LONG not null primary key,companyId LONG,eventname VARCHAR(75) null,eventtype INTEGER,subject VARCHAR(75) null,contents VARCHAR(75) null,sentfrom VARCHAR(75) null,beforesc VARCHAR(75) null,aftersc VARCHAR(75) null,custom1 VARCHAR(75) null,custom2 VARCHAR(75) null,custom3 VARCHAR(75) null,custom4 VARCHAR(75) null,isUpdatableByCustomer BOOLEAN,displayName VARCHAR(75) null,eventCategory INTEGER)";
     public static final String TABLE_SQL_DROP = "drop table event";
-    public static final String ORDER_BY_JPQL = " ORDER BY event.eventname ASC";
-    public static final String ORDER_BY_SQL = " ORDER BY event.eventname ASC";
+    public static final String ORDER_BY_JPQL = " ORDER BY event.eventIndex ASC";
+    public static final String ORDER_BY_SQL = " ORDER BY event.eventIndex ASC";
     public static final String DATA_SOURCE = "liferayDataSource";
     public static final String SESSION_FACTORY = "liferaySessionFactory";
     public static final String TX_MANAGER = "liferayTransactionManager";
@@ -106,6 +111,11 @@ public class EventModelImpl extends BaseModelImpl<Event> implements EventModel
      */
     @Deprecated
     public static final long EVENTNAME_COLUMN_BITMASK = 2L;
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+     */
+    @Deprecated
+    public static final long EVENTINDEX_COLUMN_BITMASK = 4L;
 
 
     /**
@@ -141,6 +151,7 @@ public class EventModelImpl extends BaseModelImpl<Event> implements EventModel
             return null;
         }
         Event model = new EventImpl();
+        model.setEventIndex(soapModel.getEventIndex());
         model.setCompanyId(soapModel.getCompanyId());
         model.setEventname(soapModel.getEventname());
         model.setEventtype(soapModel.getEventtype());
@@ -189,30 +200,30 @@ public class EventModelImpl extends BaseModelImpl<Event> implements EventModel
 
 
     @Override
-    public String getPrimaryKey()
+    public long getPrimaryKey()
     {
-        return _eventname;
+        return _eventIndex;
     }
 
 
     @Override
-    public void setPrimaryKey(String primaryKey)
+    public void setPrimaryKey(long primaryKey)
     {
-        setEventname(primaryKey);
+        setEventIndex(primaryKey);
     }
 
 
     @Override
     public Serializable getPrimaryKeyObj()
     {
-        return _eventname;
+        return _eventIndex;
     }
 
 
     @Override
     public void setPrimaryKeyObj(Serializable primaryKeyObj)
     {
-        setPrimaryKey((String) primaryKeyObj);
+        setPrimaryKey(((Long) primaryKeyObj).longValue());
     }
 
 
@@ -302,6 +313,8 @@ public class EventModelImpl extends BaseModelImpl<Event> implements EventModel
     {
         Map<String, Function<Event, Object>> attributeGetterFunctions = new LinkedHashMap<String, Function<Event, Object>>();
         Map<String, BiConsumer<Event, ?>> attributeSetterBiConsumers = new LinkedHashMap<String, BiConsumer<Event, ?>>();
+        attributeGetterFunctions.put("eventIndex", Event::getEventIndex);
+        attributeSetterBiConsumers.put("eventIndex", (BiConsumer<Event, Long>) Event::setEventIndex);
         attributeGetterFunctions.put("companyId", Event::getCompanyId);
         attributeSetterBiConsumers.put("companyId", (BiConsumer<Event, Long>) Event::setCompanyId);
         attributeGetterFunctions.put("eventname", Event::getEventname);
@@ -334,6 +347,25 @@ public class EventModelImpl extends BaseModelImpl<Event> implements EventModel
         attributeSetterBiConsumers.put("eventCategory", (BiConsumer<Event, Integer>) Event::setEventCategory);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
+    }
+
+
+    @JSON
+    @Override
+    public long getEventIndex()
+    {
+        return _eventIndex;
+    }
+
+
+    @Override
+    public void setEventIndex(long eventIndex)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _eventIndex = eventIndex;
     }
 
 
@@ -390,6 +422,17 @@ public class EventModelImpl extends BaseModelImpl<Event> implements EventModel
             _setColumnOriginalValues();
         }
         _eventname = eventname;
+    }
+
+
+    /**
+     * @deprecated As of Athanasius (7.3.x), replaced by
+     *             {@link #getColumnOriginalValue(String)}
+     */
+    @Deprecated
+    public String getOriginalEventname()
+    {
+        return getColumnOriginalValue("eventname");
     }
 
 
@@ -740,6 +783,21 @@ public class EventModelImpl extends BaseModelImpl<Event> implements EventModel
 
 
     @Override
+    public ExpandoBridge getExpandoBridge()
+    {
+        return ExpandoBridgeFactoryUtil.getExpandoBridge(getCompanyId(), Event.class.getName(), getPrimaryKey());
+    }
+
+
+    @Override
+    public void setExpandoBridgeAttributes(ServiceContext serviceContext)
+    {
+        ExpandoBridge expandoBridge = getExpandoBridge();
+        expandoBridge.setAttributes(serviceContext);
+    }
+
+
+    @Override
     public Event toEscapedModel()
     {
         if (_escapedModel == null)
@@ -755,6 +813,7 @@ public class EventModelImpl extends BaseModelImpl<Event> implements EventModel
     public Object clone()
     {
         EventImpl eventImpl = new EventImpl();
+        eventImpl.setEventIndex(getEventIndex());
         eventImpl.setCompanyId(getCompanyId());
         eventImpl.setEventname(getEventname());
         eventImpl.setEventtype(getEventtype());
@@ -778,8 +837,19 @@ public class EventModelImpl extends BaseModelImpl<Event> implements EventModel
     @Override
     public int compareTo(Event event)
     {
-        String primaryKey = event.getPrimaryKey();
-        return getPrimaryKey().compareTo(primaryKey);
+        long primaryKey = event.getPrimaryKey();
+        if (getPrimaryKey() < primaryKey)
+        {
+            return -1;
+        }
+        else if (getPrimaryKey() > primaryKey)
+        {
+            return 1;
+        }
+        else
+        {
+            return 0;
+        }
     }
 
 
@@ -795,8 +865,8 @@ public class EventModelImpl extends BaseModelImpl<Event> implements EventModel
             return false;
         }
         Event event = (Event) object;
-        String primaryKey = event.getPrimaryKey();
-        if (getPrimaryKey().equals(primaryKey))
+        long primaryKey = event.getPrimaryKey();
+        if (getPrimaryKey() == primaryKey)
         {
             return true;
         }
@@ -810,7 +880,7 @@ public class EventModelImpl extends BaseModelImpl<Event> implements EventModel
     @Override
     public int hashCode()
     {
-        return getPrimaryKey().hashCode();
+        return (int) getPrimaryKey();
     }
 
 
@@ -848,6 +918,7 @@ public class EventModelImpl extends BaseModelImpl<Event> implements EventModel
     public CacheModel<Event> toCacheModel()
     {
         EventCacheModel eventCacheModel = new EventCacheModel();
+        eventCacheModel.eventIndex = getEventIndex();
         eventCacheModel.companyId = getCompanyId();
         eventCacheModel.eventname = getEventname();
         String eventname = eventCacheModel.eventname;
@@ -974,6 +1045,7 @@ public class EventModelImpl extends BaseModelImpl<Event> implements EventModel
         private static final Function<InvocationHandler, Event> _escapedModelProxyProviderFunction = _getProxyProviderFunction();
     }
 
+    private long _eventIndex;
     private long _companyId;
     private String _eventname;
     private int _eventtype;
@@ -1019,6 +1091,7 @@ public class EventModelImpl extends BaseModelImpl<Event> implements EventModel
     private void _setColumnOriginalValues()
     {
         _columnOriginalValues = new HashMap<String, Object>();
+        _columnOriginalValues.put("eventIndex", _eventIndex);
         _columnOriginalValues.put("companyId", _companyId);
         _columnOriginalValues.put("eventname", _eventname);
         _columnOriginalValues.put("eventtype", _eventtype);
@@ -1048,21 +1121,22 @@ public class EventModelImpl extends BaseModelImpl<Event> implements EventModel
     static
     {
         Map<String, Long> columnBitmasks = new HashMap<>();
-        columnBitmasks.put("companyId", 1L);
-        columnBitmasks.put("eventname", 2L);
-        columnBitmasks.put("eventtype", 4L);
-        columnBitmasks.put("subject", 8L);
-        columnBitmasks.put("contents", 16L);
-        columnBitmasks.put("sentfrom", 32L);
-        columnBitmasks.put("beforesc", 64L);
-        columnBitmasks.put("aftersc", 128L);
-        columnBitmasks.put("custom1", 256L);
-        columnBitmasks.put("custom2", 512L);
-        columnBitmasks.put("custom3", 1024L);
-        columnBitmasks.put("custom4", 2048L);
-        columnBitmasks.put("isUpdatableByCustomer", 4096L);
-        columnBitmasks.put("displayName", 8192L);
-        columnBitmasks.put("eventCategory", 16384L);
+        columnBitmasks.put("eventIndex", 1L);
+        columnBitmasks.put("companyId", 2L);
+        columnBitmasks.put("eventname", 4L);
+        columnBitmasks.put("eventtype", 8L);
+        columnBitmasks.put("subject", 16L);
+        columnBitmasks.put("contents", 32L);
+        columnBitmasks.put("sentfrom", 64L);
+        columnBitmasks.put("beforesc", 128L);
+        columnBitmasks.put("aftersc", 256L);
+        columnBitmasks.put("custom1", 512L);
+        columnBitmasks.put("custom2", 1024L);
+        columnBitmasks.put("custom3", 2048L);
+        columnBitmasks.put("custom4", 4096L);
+        columnBitmasks.put("isUpdatableByCustomer", 8192L);
+        columnBitmasks.put("displayName", 16384L);
+        columnBitmasks.put("eventCategory", 32768L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

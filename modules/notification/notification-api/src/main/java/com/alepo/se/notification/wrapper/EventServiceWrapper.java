@@ -90,33 +90,21 @@ public class EventServiceWrapper extends EventLocalServiceWrapper
 
 
     @Override
-    public Event createEvent(String eventname)
+    public Event createEvent(long eventIndex)
     {
-        Event event = super.createEvent(eventname);
+        Event event = super.createEvent(eventIndex);
         event.setCompanyId(CompanyThreadLocal.getCompanyId());
         return event;
     }
 
 
     @Override
-    public Event fetchEvent(String eventname)
+    public Event fetchEvent(long eventIndex)
     {
-        Event event = super.fetchEvent(eventname);
+        Event event = super.fetchEvent(eventIndex);
         if (event != null && event.getCompanyId() != CompanyThreadLocal.getCompanyId())
         {
             return null;
-        }
-        return event;
-    }
-
-
-    @Override
-    public Event getEvent(String eventname) throws PortalException
-    {
-        Event event = super.getEvent(eventname);
-        if (event.getCompanyId() != CompanyThreadLocal.getCompanyId())
-        {
-            throw new PortalException("Event does not exist for current company");
         }
         return event;
     }

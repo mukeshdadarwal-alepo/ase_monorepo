@@ -66,12 +66,12 @@ public class EventLocalServiceUtil
     /**
      * Creates a new event with the primary key. Does not add the event to the database.
      *
-     * @param eventname the primary key for the new event
+     * @param eventIndex the primary key for the new event
      * @return the new event
      */
-    public static Event createEvent(String eventname)
+    public static Event createEvent(long eventIndex)
     {
-        return getService().createEvent(eventname);
+        return getService().createEvent(eventIndex);
     }
 
 
@@ -112,13 +112,13 @@ public class EventLocalServiceUtil
      * implementation logic may require the additional parameters defined there.
      * </p>
      *
-     * @param eventname the primary key of the event
+     * @param eventIndex the primary key of the event
      * @return the event that was removed
      * @throws PortalException if a event with the primary key could not be found
      */
-    public static Event deleteEvent(String eventname) throws PortalException
+    public static Event deleteEvent(long eventIndex) throws PortalException
     {
-        return getService().deleteEvent(eventname);
+        return getService().deleteEvent(eventIndex);
     }
 
 
@@ -235,22 +235,34 @@ public class EventLocalServiceUtil
     }
 
 
-    public static Event fetchEvent(String eventname)
+    public static Event fetchEvent(long eventIndex)
     {
-        return getService().fetchEvent(eventname);
+        return getService().fetchEvent(eventIndex);
+    }
+
+
+    public static com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery getActionableDynamicQuery()
+    {
+        return getService().getActionableDynamicQuery();
     }
 
 
     /**
      * Returns the event with the primary key.
      *
-     * @param eventname the primary key of the event
+     * @param eventIndex the primary key of the event
      * @return the event
      * @throws PortalException if a event with the primary key could not be found
      */
-    public static Event getEvent(String eventname) throws PortalException
+    public static Event getEvent(long eventIndex) throws PortalException
     {
-        return getService().getEvent(eventname);
+        return getService().getEvent(eventIndex);
+    }
+
+
+    public static Event getEvent(String eventName) throws PortalException
+    {
+        return getService().getEvent(eventName);
     }
 
 
@@ -287,6 +299,12 @@ public class EventLocalServiceUtil
     public static int getEventsCount()
     {
         return getService().getEventsCount();
+    }
+
+
+    public static com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery getIndexableActionableDynamicQuery()
+    {
+        return getService().getIndexableActionableDynamicQuery();
     }
 
 

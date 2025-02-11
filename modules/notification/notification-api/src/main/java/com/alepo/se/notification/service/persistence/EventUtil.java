@@ -137,6 +137,221 @@ public class EventUtil
 
 
     /**
+     * Returns all the events where eventname = &#63; and companyId = &#63;.
+     *
+     * @param eventname the eventname
+     * @param companyId the company ID
+     * @return the matching events
+     */
+    public static List<Event> findByEventNameAndCompanyId(String eventname, long companyId)
+    {
+        return getPersistence().findByEventNameAndCompanyId(eventname, companyId);
+    }
+
+
+    /**
+     * Returns a range of all the events where eventname = &#63; and companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>EventModelImpl</code>.
+     * </p>
+     *
+     * @param eventname the eventname
+     * @param companyId the company ID
+     * @param start the lower bound of the range of events
+     * @param end the upper bound of the range of events (not inclusive)
+     * @return the range of matching events
+     */
+    public static List<Event> findByEventNameAndCompanyId(String eventname, long companyId, int start, int end)
+    {
+        return getPersistence().findByEventNameAndCompanyId(eventname, companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the events where eventname = &#63; and companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>EventModelImpl</code>.
+     * </p>
+     *
+     * @param eventname the eventname
+     * @param companyId the company ID
+     * @param start the lower bound of the range of events
+     * @param end the upper bound of the range of events (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching events
+     */
+    public static List<Event> findByEventNameAndCompanyId(String eventname, long companyId, int start, int end,
+            OrderByComparator<Event> orderByComparator)
+    {
+        return getPersistence().findByEventNameAndCompanyId(eventname, companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the events where eventname = &#63; and companyId =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>EventModelImpl</code>.
+     * </p>
+     *
+     * @param eventname the eventname
+     * @param companyId the company ID
+     * @param start the lower bound of the range of events
+     * @param end the upper bound of the range of events (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching events
+     */
+    public static List<Event> findByEventNameAndCompanyId(String eventname, long companyId, int start, int end,
+            OrderByComparator<Event> orderByComparator, boolean useFinderCache)
+    {
+        return getPersistence().findByEventNameAndCompanyId(eventname, companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first event in the ordered set where eventname = &#63; and companyId =
+     * &#63;.
+     *
+     * @param eventname the eventname
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching event
+     * @throws NoSuchEventException if a matching event could not be found
+     */
+    public static Event findByEventNameAndCompanyId_First(String eventname, long companyId, OrderByComparator<Event> orderByComparator)
+            throws com.alepo.se.notification.exception.NoSuchEventException
+    {
+        return getPersistence().findByEventNameAndCompanyId_First(eventname, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first event in the ordered set where eventname = &#63; and companyId =
+     * &#63;.
+     *
+     * @param eventname the eventname
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching event, or <code>null</code> if a matching event could
+     *         not be found
+     */
+    public static Event fetchByEventNameAndCompanyId_First(String eventname, long companyId, OrderByComparator<Event> orderByComparator)
+    {
+        return getPersistence().fetchByEventNameAndCompanyId_First(eventname, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last event in the ordered set where eventname = &#63; and companyId =
+     * &#63;.
+     *
+     * @param eventname the eventname
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching event
+     * @throws NoSuchEventException if a matching event could not be found
+     */
+    public static Event findByEventNameAndCompanyId_Last(String eventname, long companyId, OrderByComparator<Event> orderByComparator)
+            throws com.alepo.se.notification.exception.NoSuchEventException
+    {
+        return getPersistence().findByEventNameAndCompanyId_Last(eventname, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last event in the ordered set where eventname = &#63; and companyId =
+     * &#63;.
+     *
+     * @param eventname the eventname
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching event, or <code>null</code> if a matching event could not
+     *         be found
+     */
+    public static Event fetchByEventNameAndCompanyId_Last(String eventname, long companyId, OrderByComparator<Event> orderByComparator)
+    {
+        return getPersistence().fetchByEventNameAndCompanyId_Last(eventname, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the events before and after the current event in the ordered set where
+     * eventname = &#63; and companyId = &#63;.
+     *
+     * @param eventIndex the primary key of the current event
+     * @param eventname the eventname
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next event
+     * @throws NoSuchEventException if a event with the primary key could not be found
+     */
+    public static Event[] findByEventNameAndCompanyId_PrevAndNext(long eventIndex, String eventname, long companyId,
+            OrderByComparator<Event> orderByComparator) throws com.alepo.se.notification.exception.NoSuchEventException
+    {
+        return getPersistence().findByEventNameAndCompanyId_PrevAndNext(eventIndex, eventname, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the events where eventname = &#63; and companyId = &#63; from the
+     * database.
+     *
+     * @param eventname the eventname
+     * @param companyId the company ID
+     */
+    public static void removeByEventNameAndCompanyId(String eventname, long companyId)
+    {
+        getPersistence().removeByEventNameAndCompanyId(eventname, companyId);
+    }
+
+
+    /**
+     * Returns the number of events where eventname = &#63; and companyId = &#63;.
+     *
+     * @param eventname the eventname
+     * @param companyId the company ID
+     * @return the number of matching events
+     */
+    public static int countByEventNameAndCompanyId(String eventname, long companyId)
+    {
+        return getPersistence().countByEventNameAndCompanyId(eventname, companyId);
+    }
+
+
+    /**
      * Returns all the events where companyId = &#63;.
      *
      * @param companyId the company ID
@@ -294,17 +509,17 @@ public class EventUtil
      * Returns the events before and after the current event in the ordered set where
      * companyId = &#63;.
      *
-     * @param eventname the primary key of the current event
+     * @param eventIndex the primary key of the current event
      * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next event
      * @throws NoSuchEventException if a event with the primary key could not be found
      */
-    public static Event[] findByCompanyId_PrevAndNext(String eventname, long companyId, OrderByComparator<Event> orderByComparator)
+    public static Event[] findByCompanyId_PrevAndNext(long eventIndex, long companyId, OrderByComparator<Event> orderByComparator)
             throws com.alepo.se.notification.exception.NoSuchEventException
     {
-        return getPersistence().findByCompanyId_PrevAndNext(eventname, companyId, orderByComparator);
+        return getPersistence().findByCompanyId_PrevAndNext(eventIndex, companyId, orderByComparator);
     }
 
 
@@ -356,12 +571,12 @@ public class EventUtil
     /**
      * Creates a new event with the primary key. Does not add the event to the database.
      *
-     * @param eventname the primary key for the new event
+     * @param eventIndex the primary key for the new event
      * @return the new event
      */
-    public static Event create(String eventname)
+    public static Event create(long eventIndex)
     {
-        return getPersistence().create(eventname);
+        return getPersistence().create(eventIndex);
     }
 
 
@@ -369,13 +584,13 @@ public class EventUtil
      * Removes the event with the primary key from the database. Also notifies the
      * appropriate model listeners.
      *
-     * @param eventname the primary key of the event
+     * @param eventIndex the primary key of the event
      * @return the event that was removed
      * @throws NoSuchEventException if a event with the primary key could not be found
      */
-    public static Event remove(String eventname) throws com.alepo.se.notification.exception.NoSuchEventException
+    public static Event remove(long eventIndex) throws com.alepo.se.notification.exception.NoSuchEventException
     {
-        return getPersistence().remove(eventname);
+        return getPersistence().remove(eventIndex);
     }
 
 
@@ -389,13 +604,13 @@ public class EventUtil
      * Returns the event with the primary key or throws a
      * <code>NoSuchEventException</code> if it could not be found.
      *
-     * @param eventname the primary key of the event
+     * @param eventIndex the primary key of the event
      * @return the event
      * @throws NoSuchEventException if a event with the primary key could not be found
      */
-    public static Event findByPrimaryKey(String eventname) throws com.alepo.se.notification.exception.NoSuchEventException
+    public static Event findByPrimaryKey(long eventIndex) throws com.alepo.se.notification.exception.NoSuchEventException
     {
-        return getPersistence().findByPrimaryKey(eventname);
+        return getPersistence().findByPrimaryKey(eventIndex);
     }
 
 
@@ -403,13 +618,13 @@ public class EventUtil
      * Returns the event with the primary key or returns <code>null</code> if it could not
      * be found.
      *
-     * @param eventname the primary key of the event
+     * @param eventIndex the primary key of the event
      * @return the event, or <code>null</code> if a event with the primary key could not
      *         be found
      */
-    public static Event fetchByPrimaryKey(String eventname)
+    public static Event fetchByPrimaryKey(long eventIndex)
     {
-        return getPersistence().fetchByPrimaryKey(eventname);
+        return getPersistence().fetchByPrimaryKey(eventIndex);
     }
 
 

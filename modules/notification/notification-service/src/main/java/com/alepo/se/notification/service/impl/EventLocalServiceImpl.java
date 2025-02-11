@@ -15,6 +15,8 @@ import com.alepo.se.notification.model.Event;
 import com.alepo.se.notification.service.base.EventLocalServiceBaseImpl;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.aop.AopService;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.Optional;
 
@@ -63,5 +65,16 @@ public class EventLocalServiceImpl extends EventLocalServiceBaseImpl
     {
         event.setDisplayName(Optional.ofNullable(event.getDisplayName()).filter(displayName -> !displayName.isBlank()).orElse(StringPool.SPACE));
         return super.updateEvent(event);
+    }
+
+
+    public Event getEvent(String eventName) throws PortalException
+    {
+        Event event = (Event) eventPersistence.findByEventNameAndCompanyId(eventName, CompanyThreadLocal.getCompanyId());
+        if (event == null)
+        {
+            throw new PortalException("Event does not exist for current company");
+        }
+        return event;
     }
 }

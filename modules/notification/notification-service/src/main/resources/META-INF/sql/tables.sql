@@ -34,8 +34,9 @@ create table emailrule (
 );
 
 create table event (
+	eventIndex LONG not null primary key,
 	companyId LONG,
-	eventname VARCHAR(75) not null primary key,
+	eventname VARCHAR(75) null,
 	eventtype INTEGER,
 	subject VARCHAR(75) null,
 	contents VARCHAR(75) null,

@@ -10,8 +10,9 @@
 		<!-- Skipping to add company id as this is a dummy entity for exposing the soap webservice -->
 	</entity>
 	<entity name="Event" table="event" local-service="true" cache-enabled="false">
+		<column name="eventIndex" type="long" primary="true"/>
 		<column name="companyId" type="long"/>
-		<column name="eventname" type="String" primary="true" db-name="eventname" />
+		<column name="eventname" type="String"/>
 		<column name="eventtype" type="int" />
 		<column name="subject" type="String" />
 		<column name="contents" type="String" />
@@ -25,6 +26,10 @@
 		<column name="isUpdatableByCustomer" type="boolean" />
 		<column name="displayName" type="String" />
 		<column name="eventCategory" type="int" />
+		 <finder name="EventNameAndCompanyId" return-type="Collection">
+            <finder-column name="eventname" />
+            <finder-column name="companyId" />
+        </finder>
 		<!-- Add finder for companyId -->
         <finder name="CompanyId" return-type="Collection">
             <finder-column name="companyId" />
