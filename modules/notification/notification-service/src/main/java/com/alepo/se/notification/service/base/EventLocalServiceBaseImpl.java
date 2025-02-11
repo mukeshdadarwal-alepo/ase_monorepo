@@ -30,8 +30,11 @@ import com.liferay.portal.kernel.dao.db.DB;
 import com.liferay.portal.kernel.dao.db.DBManagerUtil;
 import com.liferay.portal.kernel.dao.jdbc.SqlUpdate;
 import com.liferay.portal.kernel.dao.jdbc.SqlUpdateFactoryUtil;
+import com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery;
+import com.liferay.portal.kernel.dao.orm.DefaultActionableDynamicQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
+import com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery;
 import com.liferay.portal.kernel.dao.orm.Projection;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
@@ -105,14 +108,14 @@ public abstract class EventLocalServiceBaseImpl extends BaseLocalServiceImpl imp
     /**
      * Creates a new event with the primary key. Does not add the event to the database.
      *
-     * @param eventname the primary key for the new event
+     * @param eventIndex the primary key for the new event
      * @return the new event
      */
     @Override
     @Transactional(enabled = false)
-    public Event createEvent(String eventname)
+    public Event createEvent(long eventIndex)
     {
-        return eventPersistence.create(eventname);
+        return eventPersistence.create(eventIndex);
     }
 
 
@@ -126,15 +129,15 @@ public abstract class EventLocalServiceBaseImpl extends BaseLocalServiceImpl imp
      * implementation logic may require the additional parameters defined there.
      * </p>
      *
-     * @param eventname the primary key of the event
+     * @param eventIndex the primary key of the event
      * @return the event that was removed
      * @throws PortalException if a event with the primary key could not be found
      */
     @Indexable(type = IndexableType.DELETE)
     @Override
-    public Event deleteEvent(String eventname) throws PortalException
+    public Event deleteEvent(long eventIndex) throws PortalException
     {
-        return eventPersistence.remove(eventname);
+        return eventPersistence.remove(eventIndex);
     }
 
 
@@ -271,23 +274,56 @@ public abstract class EventLocalServiceBaseImpl extends BaseLocalServiceImpl imp
 
 
     @Override
-    public Event fetchEvent(String eventname)
+    public Event fetchEvent(long eventIndex)
     {
-        return eventPersistence.fetchByPrimaryKey(eventname);
+        return eventPersistence.fetchByPrimaryKey(eventIndex);
     }
 
 
     /**
      * Returns the event with the primary key.
      *
-     * @param eventname the primary key of the event
+     * @param eventIndex the primary key of the event
      * @return the event
      * @throws PortalException if a event with the primary key could not be found
      */
     @Override
-    public Event getEvent(String eventname) throws PortalException
+    public Event getEvent(long eventIndex) throws PortalException
     {
-        return eventPersistence.findByPrimaryKey(eventname);
+        return eventPersistence.findByPrimaryKey(eventIndex);
+    }
+
+
+    @Override
+    public ActionableDynamicQuery getActionableDynamicQuery()
+    {
+        ActionableDynamicQuery actionableDynamicQuery = new DefaultActionableDynamicQuery();
+        actionableDynamicQuery.setBaseLocalService(eventLocalService);
+        actionableDynamicQuery.setClassLoader(getClassLoader());
+        actionableDynamicQuery.setModelClass(Event.class);
+        actionableDynamicQuery.setPrimaryKeyPropertyName("eventIndex");
+        return actionableDynamicQuery;
+    }
+
+
+    @Override
+    public IndexableActionableDynamicQuery getIndexableActionableDynamicQuery()
+    {
+        IndexableActionableDynamicQuery indexableActionableDynamicQuery = new IndexableActionableDynamicQuery();
+        indexableActionableDynamicQuery.setBaseLocalService(eventLocalService);
+        indexableActionableDynamicQuery.setClassLoader(getClassLoader());
+        indexableActionableDynamicQuery.setModelClass(Event.class);
+        indexableActionableDynamicQuery.setPrimaryKeyPropertyName("eventIndex");
+        return indexableActionableDynamicQuery;
+    }
+
+
+    protected void initActionableDynamicQuery(ActionableDynamicQuery actionableDynamicQuery)
+    {
+        actionableDynamicQuery.setBaseLocalService(eventLocalService);
+        actionableDynamicQuery.setClassLoader(getClassLoader());
+        actionableDynamicQuery.setModelClass(Event.class);
+        actionableDynamicQuery.setPrimaryKeyPropertyName("eventIndex");
     }
 
 
@@ -297,7 +333,7 @@ public abstract class EventLocalServiceBaseImpl extends BaseLocalServiceImpl imp
     @Override
     public PersistedModel createPersistedModel(Serializable primaryKeyObj) throws PortalException
     {
-        return eventPersistence.create((String) primaryKeyObj);
+        return eventPersistence.create(((Long) primaryKeyObj).longValue());
     }
 
 

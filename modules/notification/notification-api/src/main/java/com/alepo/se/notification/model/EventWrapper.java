@@ -40,6 +40,7 @@ public class EventWrapper extends BaseModelWrapper<Event> implements Event, Mode
     public Map<String, Object> getModelAttributes()
     {
         Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("eventIndex", getEventIndex());
         attributes.put("companyId", getCompanyId());
         attributes.put("eventname", getEventname());
         attributes.put("eventtype", getEventtype());
@@ -62,6 +63,11 @@ public class EventWrapper extends BaseModelWrapper<Event> implements Event, Mode
     @Override
     public void setModelAttributes(Map<String, Object> attributes)
     {
+        Long eventIndex = (Long) attributes.get("eventIndex");
+        if (eventIndex != null)
+        {
+            setEventIndex(eventIndex);
+        }
         Long companyId = (Long) attributes.get("companyId");
         if (companyId != null)
         {
@@ -261,6 +267,18 @@ public class EventWrapper extends BaseModelWrapper<Event> implements Event, Mode
 
 
     /**
+     * Returns the event index of this event.
+     *
+     * @return the event index of this event
+     */
+    @Override
+    public long getEventIndex()
+    {
+        return model.getEventIndex();
+    }
+
+
+    /**
      * Returns the eventname of this event.
      *
      * @return the eventname of this event
@@ -302,7 +320,7 @@ public class EventWrapper extends BaseModelWrapper<Event> implements Event, Mode
      * @return the primary key of this event
      */
     @Override
-    public String getPrimaryKey()
+    public long getPrimaryKey()
     {
         return model.getPrimaryKey();
     }
@@ -473,6 +491,18 @@ public class EventWrapper extends BaseModelWrapper<Event> implements Event, Mode
 
 
     /**
+     * Sets the event index of this event.
+     *
+     * @param eventIndex the event index of this event
+     */
+    @Override
+    public void setEventIndex(long eventIndex)
+    {
+        model.setEventIndex(eventIndex);
+    }
+
+
+    /**
      * Sets the eventname of this event.
      *
      * @param eventname the eventname of this event
@@ -514,7 +544,7 @@ public class EventWrapper extends BaseModelWrapper<Event> implements Event, Mode
      * @param primaryKey the primary key of this event
      */
     @Override
-    public void setPrimaryKey(String primaryKey)
+    public void setPrimaryKey(long primaryKey)
     {
         model.setPrimaryKey(primaryKey);
     }

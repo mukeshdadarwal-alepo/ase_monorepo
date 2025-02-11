@@ -52,13 +52,13 @@ public class EventLocalServiceWrapper implements EventLocalService, ServiceWrapp
     /**
      * Creates a new event with the primary key. Does not add the event to the database.
      *
-     * @param eventname the primary key for the new event
+     * @param eventIndex the primary key for the new event
      * @return the new event
      */
     @Override
-    public com.alepo.se.notification.model.Event createEvent(String eventname)
+    public com.alepo.se.notification.model.Event createEvent(long eventIndex)
     {
-        return _eventLocalService.createEvent(eventname);
+        return _eventLocalService.createEvent(eventIndex);
     }
 
 
@@ -102,14 +102,14 @@ public class EventLocalServiceWrapper implements EventLocalService, ServiceWrapp
      * implementation logic may require the additional parameters defined there.
      * </p>
      *
-     * @param eventname the primary key of the event
+     * @param eventIndex the primary key of the event
      * @return the event that was removed
      * @throws PortalException if a event with the primary key could not be found
      */
     @Override
-    public com.alepo.se.notification.model.Event deleteEvent(String eventname) throws com.liferay.portal.kernel.exception.PortalException
+    public com.alepo.se.notification.model.Event deleteEvent(long eventIndex) throws com.liferay.portal.kernel.exception.PortalException
     {
-        return _eventLocalService.deleteEvent(eventname);
+        return _eventLocalService.deleteEvent(eventIndex);
     }
 
 
@@ -238,23 +238,37 @@ public class EventLocalServiceWrapper implements EventLocalService, ServiceWrapp
 
 
     @Override
-    public com.alepo.se.notification.model.Event fetchEvent(String eventname)
+    public com.alepo.se.notification.model.Event fetchEvent(long eventIndex)
     {
-        return _eventLocalService.fetchEvent(eventname);
+        return _eventLocalService.fetchEvent(eventIndex);
+    }
+
+
+    @Override
+    public com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery getActionableDynamicQuery()
+    {
+        return _eventLocalService.getActionableDynamicQuery();
     }
 
 
     /**
      * Returns the event with the primary key.
      *
-     * @param eventname the primary key of the event
+     * @param eventIndex the primary key of the event
      * @return the event
      * @throws PortalException if a event with the primary key could not be found
      */
     @Override
-    public com.alepo.se.notification.model.Event getEvent(String eventname) throws com.liferay.portal.kernel.exception.PortalException
+    public com.alepo.se.notification.model.Event getEvent(long eventIndex) throws com.liferay.portal.kernel.exception.PortalException
     {
-        return _eventLocalService.getEvent(eventname);
+        return _eventLocalService.getEvent(eventIndex);
+    }
+
+
+    @Override
+    public com.alepo.se.notification.model.Event getEvent(String eventName) throws com.liferay.portal.kernel.exception.PortalException
+    {
+        return _eventLocalService.getEvent(eventName);
     }
 
 
@@ -293,6 +307,13 @@ public class EventLocalServiceWrapper implements EventLocalService, ServiceWrapp
     public int getEventsCount()
     {
         return _eventLocalService.getEventsCount();
+    }
+
+
+    @Override
+    public com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery getIndexableActionableDynamicQuery()
+    {
+        return _eventLocalService.getIndexableActionableDynamicQuery();
     }
 
 

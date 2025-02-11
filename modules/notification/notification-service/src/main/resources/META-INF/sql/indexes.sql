@@ -5,6 +5,7 @@ create index IX_68287B04 on emailRuleTransactionLog (companyId);
 create index IX_6AD38B0A on emailrule (companyId);
 
 create index IX_94FE2048 on event (companyId);
+create index IX_BF14D253 on event (eventname[$COLUMN_LENGTH:75$], companyId);
 
 create index IX_32A75C4E on eventtype (companyId);
 

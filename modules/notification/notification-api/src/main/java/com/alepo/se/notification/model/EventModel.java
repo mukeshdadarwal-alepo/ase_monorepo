@@ -49,7 +49,7 @@ public interface EventModel extends BaseModel<Event>, ShardedModel
      *
      * @return the primary key of this event
      */
-    public String getPrimaryKey();
+    public long getPrimaryKey();
 
 
     /**
@@ -57,7 +57,23 @@ public interface EventModel extends BaseModel<Event>, ShardedModel
      *
      * @param primaryKey the primary key of this event
      */
-    public void setPrimaryKey(String primaryKey);
+    public void setPrimaryKey(long primaryKey);
+
+
+    /**
+     * Returns the event index of this event.
+     *
+     * @return the event index of this event
+     */
+    public long getEventIndex();
+
+
+    /**
+     * Sets the event index of this event.
+     *
+     * @param eventIndex the event index of this event
+     */
+    public void setEventIndex(long eventIndex);
 
 
     /**
