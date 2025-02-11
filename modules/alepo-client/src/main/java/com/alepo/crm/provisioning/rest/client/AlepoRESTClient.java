@@ -129,12 +129,12 @@ public class AlepoRESTClient
     {
         try
         {
-            this.companyId = CompanyThreadLocal.getCompanyId();
-            if (GetterUtil.getLong(this.companyId, 0) == 0)
+            companyId = CompanyThreadLocal.getCompanyId();
+            if (companyId == 0)
             {
                 throw new Exception("Invalid company ID. Company ID cannot be 0.");
             }
-            this.domainName = CompanyLocalServiceUtil.getCompany(this.companyId).getMx();
+            domainName = CompanyLocalServiceUtil.getCompany(this.companyId).getMx();
             keyParamsMap = new HashMap<String, String>();
             client = HttpClient.newBuilder().version(HttpClient.Version.HTTP_1_1).connectTimeout(Duration.ofMillis(timeout)).build();
             if ("Basic".equalsIgnoreCase(authType))
@@ -307,6 +307,7 @@ public class AlepoRESTClient
             HttpRequest request = addOrganizationHeaders(HttpRequest.newBuilder()).header("Authorization", authorizationHeader)
                     .header("Content-Type", MediaType.APPLICATION_FORM_URLENCODED).header("Accept", MediaType.APPLICATION_JSON).uri(uri).GET()
                     .build();
+            logRequestHeaders(request);
             HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
             RestResponse restResponse = new RestResponse(response);
             logOutPut(restResponse);
@@ -1646,6 +1647,18 @@ public class AlepoRESTClient
     {
         logger.debug("Adding multi-tenancy headers - Company ID: " + companyId + ", Domain: " + domainName);
         return builder.header(COMPANY_ID_HEADER, Long.toString(companyId)).header(COMPANY_DOMAIN_HEADER, domainName);
+    }
+
+
+    private void logRequestHeaders(HttpRequest request)
+    {
+        if (logger.isDebugEnabled())
+        {
+            logger.debug("\nFinal Request Headers being sent:");
+            request.headers().map().forEach((key, values) -> {
+                logger.debug("  " + key + ": " + String.join(", ", values));
+            });
+        }
     }
 
 
