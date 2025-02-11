@@ -132,7 +132,6 @@ public class AlepoRESTClient
             this.companyId = CompanyThreadLocal.getCompanyId();
             if (GetterUtil.getLong(this.companyId, 0) == 0)
             {
-                logger.error("Invalid company ID detected: " + this.companyId);
                 throw new Exception("Invalid company ID. Company ID cannot be 0.");
             }
             this.domainName = CompanyLocalServiceUtil.getCompany(this.companyId).getMx();
@@ -308,7 +307,6 @@ public class AlepoRESTClient
             HttpRequest request = addOrganizationHeaders(HttpRequest.newBuilder()).header("Authorization", authorizationHeader)
                     .header("Content-Type", MediaType.APPLICATION_FORM_URLENCODED).header("Accept", MediaType.APPLICATION_JSON).uri(uri).GET()
                     .build();
-            logRequestHeaders(request);
             HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
             RestResponse restResponse = new RestResponse(response);
             logOutPut(restResponse);
@@ -348,7 +346,6 @@ public class AlepoRESTClient
             HttpRequest request = addOrganizationHeaders(HttpRequest.newBuilder(new URI(url))).version(HttpClient.Version.HTTP_1_1)
                     .header("Authorization", authorizationHeader).header("Content-Type", MediaType.APPLICATION_FORM_URLENCODED)
                     .header("Accept", MediaType.APPLICATION_JSON).PUT(buildFormData()).build();
-            logRequestHeaders(request);
             CompletableFuture<HttpResponse<String>> responseFuture = client.sendAsync(request, HttpResponse.BodyHandlers.ofString());
             HttpResponse<String> response = responseFuture.get(10, TimeUnit.SECONDS);
             logger.debug("AlepoRESRTClient.put() .clientResponse : " + response);
@@ -390,7 +387,6 @@ public class AlepoRESTClient
             HttpRequest request = addOrganizationHeaders(HttpRequest.newBuilder(new URI(url))).version(HttpClient.Version.HTTP_1_1)
                     .header("Authorization", authorizationHeader).header("Content-Type", MediaType.APPLICATION_FORM_URLENCODED)
                     .header("Accept", MediaType.APPLICATION_JSON).DELETE().build();
-            logRequestHeaders(request);
             HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
             RestResponse restResponse = new RestResponse(response);
             logOutPut(restResponse);
@@ -431,7 +427,6 @@ public class AlepoRESTClient
             HttpRequest request = addOrganizationHeaders(HttpRequest.newBuilder(new URI(url))).version(HttpClient.Version.HTTP_1_1)
                     .header("Authorization", authorizationHeader).header("Content-Type", MediaType.APPLICATION_FORM_URLENCODED)
                     .header("Accept", MediaType.APPLICATION_JSON).POST(buildFormData()).build();
-            logRequestHeaders(request);
             CompletableFuture<HttpResponse<String>> responseFuture = client.sendAsync(request, HttpResponse.BodyHandlers.ofString());
             HttpResponse<String> response = responseFuture.get(10, TimeUnit.SECONDS);
             logger.debug("AlepoRESRTClient.put() .clientResponse : " + response);
@@ -475,7 +470,6 @@ public class AlepoRESTClient
             HttpRequest request = addOrganizationHeaders(HttpRequest.newBuilder(new URI(url))).version(HttpClient.Version.HTTP_1_1)
                     .header("Authorization", authorizationHeader).header("Content-Type", MediaType.APPLICATION_FORM_URLENCODED)
                     .header("Accept", MediaType.APPLICATION_JSON).POST(createFileBody(Path.of(fileToUpload.getAbsolutePath()))).build();
-            logRequestHeaders(request);
             HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
             RestResponse restResponse = new RestResponse(response);
             logOutPut(restResponse);
@@ -1571,7 +1565,6 @@ public class AlepoRESTClient
             HttpRequest request = addOrganizationHeaders(HttpRequest.newBuilder(new URI(url))).version(HttpClient.Version.HTTP_1_1)
                     .header("Authorization", authorizationHeader).header("Content-Type", MediaType.APPLICATION_JSON)
                     .header("Accept", MediaType.APPLICATION_JSON).POST(HttpRequest.BodyPublishers.ofString(jsonObject.toString())).build();
-            logRequestHeaders(request);
             HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
             RestResponse restResponse = new RestResponse(response);
             logOutPut(restResponse);
@@ -1612,9 +1605,7 @@ public class AlepoRESTClient
             HttpRequest request = addOrganizationHeaders(HttpRequest.newBuilder(new URI(url))).version(HttpClient.Version.HTTP_1_1)
                     .header("Authorization", authorizationHeader).header("Content-Type", MediaType.APPLICATION_JSON)
                     .header("Accept", MediaType.APPLICATION_JSON).POST(HttpRequest.BodyPublishers.ofString(jsonObject.toString())).build();
-            logRequestHeaders(request);
             HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
-            logRequestHeaders(request);
             RestResponse restResponse = new RestResponse(response);
             logOutPut(restResponse);
             return response.body();
@@ -1655,15 +1646,6 @@ public class AlepoRESTClient
     {
         logger.debug("Adding multi-tenancy headers - Company ID: " + companyId + ", Domain: " + domainName);
         return builder.header(COMPANY_ID_HEADER, Long.toString(companyId)).header(COMPANY_DOMAIN_HEADER, domainName);
-    }
-
-
-    private void logRequestHeaders(HttpRequest request)
-    {
-        logger.debug("\nFinal Request Headers being sent:");
-        request.headers().map().forEach((key, values) -> {
-            logger.debug("  " + key + ": " + String.join(", ", values));
-        });
     }
 
 
