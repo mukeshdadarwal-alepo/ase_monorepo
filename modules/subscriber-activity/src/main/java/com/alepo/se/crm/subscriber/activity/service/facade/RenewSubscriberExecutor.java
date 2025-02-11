@@ -183,10 +183,11 @@ public class RenewSubscriberExecutor implements Callable<List<String>>
                             }
                             RewardPointsStatement rewardPointsStatement = RewardPointsStatementLocalServiceUtil
                                     .createRewardPointsStatement(CounterLocalServiceUtil.increment(RewardPointsStatement.class.getName()));
+                            Long operationEventIndex = fetchOperationEventIndex("RenewServiceBank");
                             rewardPointsStatement.setSubscriberIndex(Long.parseLong(String.valueOf(transaction[3])));
                             rewardPointsStatement.setTransactionValue(serviceOptions.getRewardPointsOnRenewal());
                             rewardPointsStatement.setTransactionType("Earned");
-                            rewardPointsStatement.setOperationsEventIndex(215l);
+                            rewardPointsStatement.setOperationsEventIndex(operationEventIndex);
                             rewardPointsStatement.setTransactionDate(new Date());
                             rewardPointsStatement.setExpiryDate(DateUtil.calculateRewordPointExpireDate(new Date()));
                             rewardPointsStatement.setPerformedBy(LiferayExtensionHelper.getLoggedInUserScreenName());
@@ -351,6 +352,35 @@ public class RenewSubscriberExecutor implements Callable<List<String>>
         {
             logger.error("Error in fetching Transactions " + e.getMessage());
             return Collections.emptyList();
+        }
+    }
+
+    /**
+     * Retrieves the operation event index for a given operation code from the operation
+     * event table.
+     *
+     * This method queries the database to fetch the corresponding operation event index
+     * for the specified command name. It handles the database query and performs
+     * necessary error checking and logging.
+     *
+     * @param operationCode The operation code to look up (e.g., "RenewServiceBank")
+     * @return The operation event index if found, 0L otherwise
+     *
+     * @AIGeneratedComment.
+     */
+    private Long fetchOperationEventIndex(String operationCode) {
+        try {
+            String query = "SELECT OPERATIONSEVENTINDEX FROM operationsevent WHERE COMMANDNAME = '" + operationCode + "'";
+            List<Object> result = CustomQueryLocalServiceUtil.queryResultSet(query, 0, 1);
+
+            if (CollectionUtils.isNotEmpty(result) && result.get(0) != null) {
+                return Long.parseLong(String.valueOf(result.get(0)));
+            }
+            logger.warn("Operation event index not found for command name: " + operationCode);
+            return 0L;
+        } catch (SystemException e) {
+            logger.error("Error fetching operation event index for command name " + operationCode + ": " + e.getMessage());
+            return 0L;
         }
     }
 }
