@@ -112,10 +112,14 @@
                                     <alepo-core:message key="MIN_TRANSACTION_VALUE"  /><font color="red">*</font>
                                 </label>
                             </alepo-core:div>
-                            <alepo-core:div class="row">
-                                 <input type="text" onchange="validateNum(this);" class="required" value="<%=recordId != 0L ? creditTransferLimits.getMinTransactionValue():""%>" name="minTransactionValue" />
-								 <div style="display:inline" class="mt-2" id="unitsmin"></div>
-                            </alepo-core:div>
+							<alepo-core:div class="row">
+								<alepo-core:div class="form-group search-field-group input-group my-0 pb-2">
+									<alepo-core:input type="text" onchange="validateNum(this);" class="required prepend-right" value="<%=recordId != 0L ? creditTransferLimits.getMinTransactionValue():""%>" name="minTransactionValue"></alepo-core:input>
+									<div class="input-group-append">
+										<span class="input-group-text input-group-right my-0 mr-4" class="mt-2" id="unitsmin"></span>
+									</div>
+								</alepo-core:div>
+							</alepo-core:div>
                         </alepo-core:div>
 						
 						<alepo-core:div dependson="creditTransferLimitMaxTransaction" class="col-md-6 pb-2">
@@ -124,10 +128,14 @@
                                     <alepo-core:message key="MAX_TRANSACTION_VALUE"  /><font color="red">*</font>
                                 </label>
                             </alepo-core:div>
-                            <alepo-core:div class="row">
-                                 <input type="text" onchange="validateNum(this);" class="required" value="<%=recordId != 0L ?creditTransferLimits.getMaxTransactionValue():""%>" name="maxTransactionValue" />
-								 <div style="display:inline" class="mt-2" id="unitsmax"></div>
-                            </alepo-core:div>
+							<alepo-core:div class="row">
+								<alepo-core:div class="form-group search-field-group input-group my-0 pb-2">
+									<alepo-core:input type="text" onchange="validateNum(this);" class="required prepend-right" value="<%=recordId != 0L ?creditTransferLimits.getMaxTransactionValue():""%>" name="maxTransactionValue" ></alepo-core:input>
+									<div class="input-group-append">
+										<span class="input-group-text input-group-right my-0 mr-4" class="mt-2" id="unitsmax"></span>
+									</div>
+								</alepo-core:div>
+							</alepo-core:div>
                         </alepo-core:div>
                     </alepo-core:div>
                 </alepo-core:div>
