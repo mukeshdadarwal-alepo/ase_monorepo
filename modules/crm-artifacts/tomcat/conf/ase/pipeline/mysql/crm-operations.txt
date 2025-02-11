@@ -1817,6 +1817,7 @@ JavaProcessor@|@com.alepo.se.administrator.processor.list.SqlTableConfigProcesso
 
 [addTroubleTicket][This operation will be responsible for creating trouble tickets from CRM portal]
 JavaProcessor@|@com.alepo.se.workflow.processor.base.DefaultValueProcessor@|@{"isMbr":1,"masterTicketId":0}
+JavaProcessor@|@com.alepo.se.crm.tt.processor.TroubleTicketAssignSystemUser@|@
 JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"entityClass":"com.alepo.se.crm.tt.model.TroubleTickets","command":"add","generatePrimaryKey":"true"}
 JavaProcessor@|@com.alepo.se.crm.tt.processor.InvokeTroubleTicktetProvisioningProcessor@|@{"externalSystem":"FFM","file":"ffm_troubleticket_provisioning.bsh","commandName":"addTicket","subCategory":"Device Request,Hardware Replacement"}
 JavaProcessor@|@com.alepo.se.workflow.processor.base.SetResponseProcessor@|@[com.alepo.se.crm.tt.model.TroubleTickets]troubleTicketIndex
