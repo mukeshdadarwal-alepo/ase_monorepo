@@ -356,30 +356,39 @@ public class RenewSubscriberExecutor implements Callable<List<String>>
     }
 
     /**
-     * Retrieves the operation event index for a given operation code from the operation
+     * Retrieves the operation event index for a given command name from the operation
      * event table.
      *
      * This method queries the database to fetch the corresponding operation event index
      * for the specified command name. It handles the database query and performs
      * necessary error checking and logging.
      *
-     * @param operationCode The operation code to look up (e.g., "RenewServiceBank")
+     * @param commandName The command name to look up (e.g., "RenewServiceBank")
      * @return The operation event index if found, 0L otherwise
      *
      * @AIGeneratedComment.
      */
-    private Long fetchOperationEventIndex(String operationCode) {
+    private Long fetchOperationEventIndex(String commandName) {
+        if (StringUtils.isBlank(commandName)) {
+            logger.warn("Command name cannot be null or empty");
+            return 0L;
+        }
+
         try {
-            String query = "SELECT OPERATIONSEVENTINDEX FROM operationsevent WHERE COMMANDNAME = '" + operationCode + "'";
-            List<Object> result = CustomQueryLocalServiceUtil.queryResultSet(query, 0, 1);
+            // Use parameter binding for secure query
+            String query = "SELECT OPERATIONSEVENTINDEX FROM operationsevent WHERE COMMANDNAME = ?";
+            String[] filters = new String[]{commandName};  // Convert to array for the API
+
+            List<Object> result = CustomQueryLocalServiceUtil.queryResultSet(query, filters, null, null);
 
             if (CollectionUtils.isNotEmpty(result) && result.get(0) != null) {
                 return Long.parseLong(String.valueOf(result.get(0)));
             }
-            logger.warn("Operation event index not found for command name: " + operationCode);
+
+            logger.warn("Operation event index not found for command name: " + commandName);
             return 0L;
         } catch (SystemException e) {
-            logger.error("Error fetching operation event index for command name " + operationCode + ": " + e.getMessage());
+            logger.error("Error fetching operation event index for command name " + commandName + ": " + e.getMessage());
             return 0L;
         }
     }
