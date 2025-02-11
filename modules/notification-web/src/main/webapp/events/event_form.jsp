@@ -3,7 +3,7 @@
 <%@page import="java.util.Optional" %>
 <%@page import="com.alepo.se.notification.model.EventType" %>
 <%@page import="com.alepo.se.notification.service.EventTypeLocalServiceUtil" %>
-<%	
+<%
 	//added ajax specific code
 	String strutsActionPath = "/notify/event_action";
 	actionURL.setParameter("mvcPath", "/events/event_view.jsp");
@@ -15,18 +15,13 @@
 	String[] eventTypesSupported = GetterUtil.getString(SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin","NotificationPreferences","eventTypesSupported"), "") .split(",");
 	String enableNotificationPreferences=SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin","NotificationPreferences","EnableNotificationPreferences");
 	long eventId = 0;
-	try {
-	    List<EventType> types = EventTypeLocalServiceUtil.getEventTypes(0, EventTypeLocalServiceUtil.getEventTypesCount());
-	    Optional<EventType> emailType = types.stream()
-	        .filter(e -> "email".equalsIgnoreCase(e.getTypename()))
-	        .findFirst();
-	    
-	    if (emailType.isPresent()) {
-	        eventId = emailType.get().getEventtypeid();
-	    }
-	} catch (Exception e) {
-	    // Log error if you have a logger configured
-	    System.err.println("Error finding email event type: " + e.getMessage());
+	List<EventType> types = EventTypeLocalServiceUtil.getEventTypes(0,
+			EventTypeLocalServiceUtil.getEventTypesCount());
+	Optional<EventType> emailType = types.stream().filter(e -> "email".equalsIgnoreCase(e.getTypename()))
+			.findFirst();
+
+	if (emailType.isPresent()) {
+		eventId = emailType.get().getEventtypeid();
 	}
 %>
 <script type="text/javascript">
