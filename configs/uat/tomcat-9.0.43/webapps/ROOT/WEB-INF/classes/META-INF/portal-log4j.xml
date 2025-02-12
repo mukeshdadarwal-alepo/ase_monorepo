@@ -3,79 +3,54 @@
 <Configuration strict="true">
 	<Appenders>
 		<Appender name="CONSOLE" type="Console">
-		<Layout type="PatternLayout" pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} %-5p [%t - $${env:INSTANCE_ID} - %X{RequestId} - %X{subscriberId} - %X{subscriberIndex}][%c{1}:%L] %m%n"/>
-		</Appender>
+            <Layout pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} %-5p [%t - $${env:INSTANCE_ID} - %X{RequestId} - %X{subscriberId} - %X{subscriberIndex}][%c{1}:%L] %replace{%replace{%replace{%replace{%replace{%replace{%replace{%replace{%replace{%replace{%replace{%replace{%m}{(?i)&quot;password&quot;\s*:\s*&quot;[^&quot;]*&quot;}{&quot;password&quot;:&quot;*****&quot;}}{(?i)&quot;secret&quot;\s*:\s*&quot;[^&quot;]*&quot;}{&quot;secret&quot;:&quot;*****&quot;}}{(?i)&quot;confirmpassword&quot;\s*:\s*&quot;[^&quot;]*&quot;}{&quot;confirmpassword&quot;:&quot;*****&quot;}}{(?i)&quot;encryptedsecret&quot;\s*:\s*&quot;[^&quot;]*&quot;}{&quot;encryptedsecret&quot;:&quot;*****&quot;}}{(?i)&quot;nassecret&quot;\s*:\s*&quot;[^&quot;]*&quot;}{&quot;nassecret&quot;:&quot;*****&quot;}}{(?i)&quot;encryptedpassword&quot;\s*:\s*&quot;[^&quot;]*&quot;}{&quot;encryptedpassword&quot;:&quot;*****&quot;}}{(?i)password\s*=\s*[^\s,;]+}{password=*****}}{(?i)secret\s*=\s*[^\s,;]+}{secret=*****}}{(?i)confirmpassword\s*=\s*[^\s,;]+}{confirmpassword=*****}}{(?i)encryptedsecret\s*=\s*[^\s,;]+}{encryptedsecret=*****}}{(?i)nassecret\s*=\s*[^\s,;]+}{nassecret=*****}}{(?i)encryptedpassword\s*=\s*[^\s,;]+}{encryptedpassword=*****}}%n" type="PatternLayout" />
+        </Appender>
 
-		<RollingFile name="OUT_FILE_APPENDER" fileName="${sys:catalina.base}/logs/out.log" filePattern="${sys:catalina.base}/logs/out-%d{yyyy-MM-dd-HH-mm-ss}-%i.log.gz">
-			<Layout type="PatternLayout" pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} %-5p [%t - $${env:INSTANCE_ID} - %X{RequestId} - %X{subscriberId} - %X{subscriberIndex}][%c{1}:%L] %m%n"/>
-            <Policies>
-                <SizeBasedTriggeringPolicy size="100MB"/>
-            </Policies>
-            <DefaultRolloverStrategy max="50"/>
-        </RollingFile>
-		<Async name="OUT_ASYNC_APPENDER" includeLocation="true" bufferSize="4098">
-		  <AppenderRef ref="OUT_FILE_APPENDER"/>
-		</Async>
-		
-		<RollingFile name="ASE_FILE_APPENDER" fileName="${sys:catalina.base}/logs/ase.log" 
-                     filePattern="${sys:catalina.base}/logs/ase-%d{yyyy-MM-dd-HH-mm-ss}-%i.log.gz">
-            <Layout type="PatternLayout" pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} %-5p [%t - $${env:INSTANCE_ID} - %X{RequestId} - %X{subscriberId} - %X{subscriberIndex}][%c{1}:%L] %m%n"/>
-            <Policies>
-                <SizeBasedTriggeringPolicy size="100MB"/>
-            </Policies>
-            <DefaultRolloverStrategy max="50"/>
-        </RollingFile>
-		<Async name="ASE_ASYNC_APPENDER" includeLocation="true" bufferSize="4098">
-		  <AppenderRef ref="ASE_FILE_APPENDER"/>
-		</Async>
-		
-        <RollingFile name="NOTIFICATION_FILE_APPENDER" fileName="${sys:catalina.base}/logs/notification.log" 
-                     filePattern="${sys:catalina.base}/logs/notification-%d{yyyy-MM-dd-HH-mm-ss}-%i.log.gz">
-            <Layout type="PatternLayout" pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} %-5p [%t - $${env:INSTANCE_ID} - %X{RequestId} - %X{subscriberId} - %X{subscriberIndex}][%c{1}:%L] %m%n"/>
-            <Policies>
-                <SizeBasedTriggeringPolicy size="100MB"/>
-            </Policies>
-            <DefaultRolloverStrategy max="50"/>
-        </RollingFile>
-		<Async name="NOTIFICATION_ASYNC_APPENDER" includeLocation="true" bufferSize="4098">
-		  <AppenderRef ref="NOTIFICATION_FILE_APPENDER"/>
-		</Async>
-		
-		<RollingFile name="PERFORMANCE_FILE_APPENDER" fileName="${sys:catalina.base}/logs/performance.log" filePattern="${sys:catalina.base}/logs/performance-%d{yyyy-MM-dd-HH-mm-ss}-%i.log.gz">
-            <Layout type="PatternLayout" pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} %-5p [%t - $${env:INSTANCE_ID} - %X{RequestId} - %X{subscriberId} - %X{subscriberIndex}][%c{1}:%L] %m%n"/>
-            <Policies>
-                <SizeBasedTriggeringPolicy size="100MB"/>
-            </Policies>
-            <DefaultRolloverStrategy max="50"/>
-        </RollingFile>
-		<Async name="PERFORMANCE_ASYNC_APPENDER" includeLocation="true" bufferSize="4098">
-		  <AppenderRef ref="PERFORMANCE_FILE_APPENDER"/>
-		</Async>
-		
-        <RollingFile name="WEBSERVICE_FILE_APPENDER" fileName="${sys:catalina.base}/logs/webesrvice.log" filePattern="${sys:catalina.base}/logs/webesrvice-%d{yyyy-MM-dd-HH-mm-ss}-%i.log.gz">
-            <Layout type="PatternLayout" pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} %-5p [%t - $${env:INSTANCE_ID} - %X{RequestId} - %X{subscriberId} - %X{subscriberIndex}][%c{1}:%L] %m%n"/>
-            <Policies>
-                <SizeBasedTriggeringPolicy size="100MB"/>
-            </Policies>
-            <DefaultRolloverStrategy max="50"/>
-        </RollingFile>
-		<Async name="WEBSERVICE_ASYNC_APPENDER" includeLocation="true" bufferSize="4098">
-		  <AppenderRef ref="WEBSERVICE_FILE_APPENDER"/>
-		</Async>
-		
-		<RollingFile name="PROVISIONING_FILE_APPENDER" fileName="${sys:catalina.base}/logs/provisioning.log" filePattern="${sys:catalina.base}/logs/provisioning-%d{yyyy-MM-dd-HH-mm-ss}-%i.log.gz">
-            <Layout type="PatternLayout" pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} %-5p [%t - $${env:INSTANCE_ID} - %X{RequestId} - %X{subscriberId} - %X{subscriberIndex}][%c{1}:%L] %m%n"/>
-            <Policies>
-                <SizeBasedTriggeringPolicy size="100MB"/>
-            </Policies>
-            <DefaultRolloverStrategy max="50"/>
-        </RollingFile>
-		<Async name="PROVISIONING_ASYNC_APPENDER" includeLocation="true" bufferSize="4098">
-		  <AppenderRef ref="PROVISIONING_FILE_APPENDER"/>
-		</Async>
+        <Appender name="OUT_FILE_APPENDER" filePattern="$${sys:catalina.base}/logs/out.%d{yyyy-MM-dd}.log" ignoreExceptions="false" type="RollingFile">
+            <Layout pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} %-5p [%t - $${env:INSTANCE_ID} - %X{RequestId} - %X{subscriberId} - %X{subscriberIndex}][%c{1}:%L] %replace{%replace{%replace{%replace{%replace{%replace{%replace{%replace{%replace{%replace{%replace{%replace{%m}{(?i)&quot;password&quot;\s*:\s*&quot;[^&quot;]*&quot;}{&quot;password&quot;:&quot;*****&quot;}}{(?i)&quot;secret&quot;\s*:\s*&quot;[^&quot;]*&quot;}{&quot;secret&quot;:&quot;*****&quot;}}{(?i)&quot;confirmpassword&quot;\s*:\s*&quot;[^&quot;]*&quot;}{&quot;confirmpassword&quot;:&quot;*****&quot;}}{(?i)&quot;encryptedsecret&quot;\s*:\s*&quot;[^&quot;]*&quot;}{&quot;encryptedsecret&quot;:&quot;*****&quot;}}{(?i)&quot;nassecret&quot;\s*:\s*&quot;[^&quot;]*&quot;}{&quot;nassecret&quot;:&quot;*****&quot;}}{(?i)&quot;encryptedpassword&quot;\s*:\s*&quot;[^&quot;]*&quot;}{&quot;encryptedpassword&quot;:&quot;*****&quot;}}{(?i)password\s*=\s*[^\s,;]+}{password=*****}}{(?i)secret\s*=\s*[^\s,;]+}{secret=*****}}{(?i)confirmpassword\s*=\s*[^\s,;]+}{confirmpassword=*****}}{(?i)encryptedsecret\s*=\s*[^\s,;]+}{encryptedsecret=*****}}{(?i)nassecret\s*=\s*[^\s,;]+}{nassecret=*****}}{(?i)encryptedpassword\s*=\s*[^\s,;]+}{encryptedpassword=*****}}%n" type="PatternLayout" />
+            <TimeBasedTriggeringPolicy />
+            <DirectWriteRolloverStrategy />
+        </Appender>
+        <Async name="OUT_ASYNC_APPENDER" includeLocation="true" bufferSize="4098">
+          <AppenderRef ref="OUT_FILE_APPENDER"/>
+        </Async>
 
-	</Appenders>
+        <Appender name="ASE_FILE_APPENDER" filePattern="$${sys:catalina.base}/logs/ase.%d{yyyy-MM-dd}.log" ignoreExceptions="false" type="RollingFile">
+            <Layout pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} %-5p [%t - $${env:INSTANCE_ID} - %X{RequestId} - %X{subscriberId} - %X{subscriberIndex}][%c{1}:%L] %replace{%replace{%replace{%replace{%replace{%replace{%replace{%replace{%replace{%replace{%replace{%replace{%m}{(?i)&quot;password&quot;\s*:\s*&quot;[^&quot;]*&quot;}{&quot;password&quot;:&quot;*****&quot;}}{(?i)&quot;secret&quot;\s*:\s*&quot;[^&quot;]*&quot;}{&quot;secret&quot;:&quot;*****&quot;}}{(?i)&quot;confirmpassword&quot;\s*:\s*&quot;[^&quot;]*&quot;}{&quot;confirmpassword&quot;:&quot;*****&quot;}}{(?i)&quot;encryptedsecret&quot;\s*:\s*&quot;[^&quot;]*&quot;}{&quot;encryptedsecret&quot;:&quot;*****&quot;}}{(?i)&quot;nassecret&quot;\s*:\s*&quot;[^&quot;]*&quot;}{&quot;nassecret&quot;:&quot;*****&quot;}}{(?i)&quot;encryptedpassword&quot;\s*:\s*&quot;[^&quot;]*&quot;}{&quot;encryptedpassword&quot;:&quot;*****&quot;}}{(?i)password\s*=\s*[^\s,;]+}{password=*****}}{(?i)secret\s*=\s*[^\s,;]+}{secret=*****}}{(?i)confirmpassword\s*=\s*[^\s,;]+}{confirmpassword=*****}}{(?i)encryptedsecret\s*=\s*[^\s,;]+}{encryptedsecret=*****}}{(?i)nassecret\s*=\s*[^\s,;]+}{nassecret=*****}}{(?i)encryptedpassword\s*=\s*[^\s,;]+}{encryptedpassword=*****}}%n" type="PatternLayout" />
+            <TimeBasedTriggeringPolicy />
+            <DirectWriteRolloverStrategy />
+        </Appender>
+        <Async name="ASE_ASYNC_APPENDER" includeLocation="true" bufferSize="4098">
+          <AppenderRef ref="ASE_FILE_APPENDER"/>
+        </Async>
 
+        <Appender name="NOTIFICATION_FILE_APPENDER" filePattern="$${sys:catalina.base}/logs/notification.%d{yyyy-MM-dd}.log" ignoreExceptions="false" type="RollingFile">
+            <Layout pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} %-5p [%t - $${env:INSTANCE_ID} - %X{RequestId} - %X{subscriberId} - %X{subscriberIndex}][%c{1}:%L] %replace{%replace{%replace{%replace{%replace{%replace{%replace{%replace{%replace{%replace{%replace{%replace{%m}{(?i)&quot;password&quot;\s*:\s*&quot;[^&quot;]*&quot;}{&quot;password&quot;:&quot;*****&quot;}}{(?i)&quot;secret&quot;\s*:\s*&quot;[^&quot;]*&quot;}{&quot;secret&quot;:&quot;*****&quot;}}{(?i)&quot;confirmpassword&quot;\s*:\s*&quot;[^&quot;]*&quot;}{&quot;confirmpassword&quot;:&quot;*****&quot;}}{(?i)&quot;encryptedsecret&quot;\s*:\s*&quot;[^&quot;]*&quot;}{&quot;encryptedsecret&quot;:&quot;*****&quot;}}{(?i)&quot;nassecret&quot;\s*:\s*&quot;[^&quot;]*&quot;}{&quot;nassecret&quot;:&quot;*****&quot;}}{(?i)&quot;encryptedpassword&quot;\s*:\s*&quot;[^&quot;]*&quot;}{&quot;encryptedpassword&quot;:&quot;*****&quot;}}{(?i)password\s*=\s*[^\s,;]+}{password=*****}}{(?i)secret\s*=\s*[^\s,;]+}{secret=*****}}{(?i)confirmpassword\s*=\s*[^\s,;]+}{confirmpassword=*****}}{(?i)encryptedsecret\s*=\s*[^\s,;]+}{encryptedsecret=*****}}{(?i)nassecret\s*=\s*[^\s,;]+}{nassecret=*****}}{(?i)encryptedpassword\s*=\s*[^\s,;]+}{encryptedpassword=*****}}%n" type="PatternLayout" />
+            <TimeBasedTriggeringPolicy />
+            <DirectWriteRolloverStrategy />
+        </Appender>
+        <Async name="NOTIFICATION_ASYNC_APPENDER" includeLocation="true" bufferSize="4098">
+          <AppenderRef ref="NOTIFICATION_FILE_APPENDER"/>
+        </Async>
+
+        <Appender name="PERFORMANCE_FILE_APPENDER" filePattern="$${sys:catalina.base}/logs/performance.%d{yyyy-MM-dd}.log" ignoreExceptions="false" type="RollingFile">
+            <Layout pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} %-5p [%t - $${env:INSTANCE_ID} - %X{RequestId} - %X{subscriberId} - %X{subscriberIndex}][%c{1}:%L] %replace{%replace{%replace{%replace{%replace{%replace{%replace{%replace{%replace{%replace{%replace{%replace{%m}{(?i)&quot;password&quot;\s*:\s*&quot;[^&quot;]*&quot;}{&quot;password&quot;:&quot;*****&quot;}}{(?i)&quot;secret&quot;\s*:\s*&quot;[^&quot;]*&quot;}{&quot;secret&quot;:&quot;*****&quot;}}{(?i)&quot;confirmpassword&quot;\s*:\s*&quot;[^&quot;]*&quot;}{&quot;confirmpassword&quot;:&quot;*****&quot;}}{(?i)&quot;encryptedsecret&quot;\s*:\s*&quot;[^&quot;]*&quot;}{&quot;encryptedsecret&quot;:&quot;*****&quot;}}{(?i)&quot;nassecret&quot;\s*:\s*&quot;[^&quot;]*&quot;}{&quot;nassecret&quot;:&quot;*****&quot;}}{(?i)&quot;encryptedpassword&quot;\s*:\s*&quot;[^&quot;]*&quot;}{&quot;encryptedpassword&quot;:&quot;*****&quot;}}{(?i)password\s*=\s*[^\s,;]+}{password=*****}}{(?i)secret\s*=\s*[^\s,;]+}{secret=*****}}{(?i)confirmpassword\s*=\s*[^\s,;]+}{confirmpassword=*****}}{(?i)encryptedsecret\s*=\s*[^\s,;]+}{encryptedsecret=*****}}{(?i)nassecret\s*=\s*[^\s,;]+}{nassecret=*****}}{(?i)encryptedpassword\s*=\s*[^\s,;]+}{encryptedpassword=*****}}%n" type="PatternLayout" />
+            <TimeBasedTriggeringPolicy />
+            <DirectWriteRolloverStrategy />
+        </Appender>
+        <Async name="PERFORMANCE_ASYNC_APPENDER" includeLocation="true" bufferSize="4098">
+          <AppenderRef ref="PERFORMANCE_FILE_APPENDER"/>
+        </Async>
+
+       <Appender name="WEBSERVICE_FILE_APPENDER" filePattern="$${sys:catalina.base}/logs/webesrvice.%d{yyyy-MM-dd}.log" ignoreExceptions="false" type="RollingFile">
+            <Layout pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} %-5p [%t - $${env:INSTANCE_ID} - %X{RequestId} - %X{subscriberId} - %X{subscriberIndex}][%c{1}:%L] %replace{%replace{%replace{%replace{%replace{%replace{%replace{%replace{%replace{%replace{%replace{%replace{%m}{(?i)&quot;password&quot;\s*:\s*&quot;[^&quot;]*&quot;}{&quot;password&quot;:&quot;*****&quot;}}{(?i)&quot;secret&quot;\s*:\s*&quot;[^&quot;]*&quot;}{&quot;secret&quot;:&quot;*****&quot;}}{(?i)&quot;confirmpassword&quot;\s*:\s*&quot;[^&quot;]*&quot;}{&quot;confirmpassword&quot;:&quot;*****&quot;}}{(?i)&quot;encryptedsecret&quot;\s*:\s*&quot;[^&quot;]*&quot;}{&quot;encryptedsecret&quot;:&quot;*****&quot;}}{(?i)&quot;nassecret&quot;\s*:\s*&quot;[^&quot;]*&quot;}{&quot;nassecret&quot;:&quot;*****&quot;}}{(?i)&quot;encryptedpassword&quot;\s*:\s*&quot;[^&quot;]*&quot;}{&quot;encryptedpassword&quot;:&quot;*****&quot;}}{(?i)password\s*=\s*[^\s,;]+}{password=*****}}{(?i)secret\s*=\s*[^\s,;]+}{secret=*****}}{(?i)confirmpassword\s*=\s*[^\s,;]+}{confirmpassword=*****}}{(?i)encryptedsecret\s*=\s*[^\s,;]+}{encryptedsecret=*****}}{(?i)nassecret\s*=\s*[^\s,;]+}{nassecret=*****}}{(?i)encryptedpassword\s*=\s*[^\s,;]+}{encryptedpassword=*****}}%n" type="PatternLayout" />
+            <TimeBasedTriggeringPolicy />
+            <DirectWriteRolloverStrategy />
+        </Appender>
+        <Async name="WEBSERVICE_ASYNC_APPENDER" includeLocation="true" bufferSize="4098">
+          <AppenderRef ref="WEBSERVICE_FILE_APPENDER"/>
+        </Async>
+    </Appenders>
 	<Loggers>
 		<Logger level="WARN" name="aQute.bnd.osgi" />
 
