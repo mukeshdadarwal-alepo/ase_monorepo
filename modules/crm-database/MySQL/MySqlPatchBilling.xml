@@ -62,10 +62,6 @@
     <addNotNullConstraint tableName="TestBillsSectionsHistory" columnName="BILLINDEX" columnDataType="BIGINT"/>
 
     <!-- Related tables -->
-    <modifyDataType tableName="ManualBilling" columnName="MANUALBILLINGINDEX" newDataType="BIGINT"/>
-    <addAutoIncrement tableName="ManualBilling" columnName="MANUALBILLINGINDEX" columnDataType="BIGINT"/>
-    <addNotNullConstraint tableName="ManualBilling" columnName="MANUALBILLINGINDEX" columnDataType="BIGINT"/>
-
     <modifyDataType tableName="paymentallocation" columnName="BILLINDEX" newDataType="BIGINT"/>
     <addNotNullConstraint tableName="paymentallocation" columnName="BILLINDEX" columnDataType="BIGINT"/>
 
@@ -106,10 +102,6 @@
         <modifyDataType tableName="TestBillsSectionsHistory" columnName="BILLINDEX" newDataType="BIGINT"/>
         <addAutoIncrement tableName="TestBillsSectionsHistory" columnName="BILLINDEX" columnDataType="BIGINT"/>
 
-        <dropNotNullConstraint tableName="ManualBilling" columnName="MANUALBILLINGINDEX" columnDataType="BIGINT"/>
-        <modifyDataType tableName="ManualBilling" columnName="MANUALBILLINGINDEX" newDataType="BIGINT"/>
-        <addAutoIncrement tableName="ManualBilling" columnName="MANUALBILLINGINDEX" columnDataType="BIGINT"/>
-
         <dropNotNullConstraint tableName="paymentallocation" columnName="BILLINDEX" columnDataType="BIGINT"/>
         <modifyDataType tableName="paymentallocation" columnName="BILLINDEX" newDataType="BIGINT"/>
         <addAutoIncrement tableName="paymentallocation" columnName="BILLINDEX" columnDataType="BIGINT"/>
@@ -121,6 +113,16 @@
     </rollback>
 </changeSet>
 
+<changeSet id="modify-manualbilling-autoincrement" author="mangesh.sawant" dbms="mysql,mariadb">
+    <sql>
+        ALTER TABLE ManualBilling MODIFY MANUALBILLINGINDEX BIGINT NOT NULL AUTO_INCREMENT;
+        ALTER TABLE Users ALTER USERPAYMENTBALANCE SET DEFAULT 0.0;
+    </sql>
+    <rollback>
+        ALTER TABLE ManualBilling MODIFY MANUALBILLINGINDEX INT(11) NOT NULL AUTO_INCREMENT;
+        ALTER TABLE Users ALTER USERPAYMENTBALANCE SET DEFAULT NULL;
+    </rollback>
+</changeSet>
 
 <!-- Company bill ranges table creation -->
 <changeSet id="create-company-bill-ranges" author="your_name">
