@@ -204,6 +204,7 @@ function validateTheDates()
 		var availableFromDate=$("#startDate").val();
 		var availableToDate=$("#endDate").val();
 		var currentDate= new Date();
+        currentDate.setHours(0, 0, 0, 0);
 		if(availableFromDate!=null && availableFromDate!= '')
 		{
 			var fromDate = new Date(availableFromDate);
