@@ -4,7 +4,6 @@ import com.alepo.se.crm.subscriber.activity.billing.utils.BillUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
-import com.liferay.portal.kernel.service.CompanyLocalServiceUtil;
 import com.liferay.portal.kernel.util.DateUtil;
 
 import java.util.ArrayList;
