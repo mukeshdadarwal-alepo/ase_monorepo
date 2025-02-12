@@ -215,8 +215,8 @@
 						  </alepo-core:div>
 						</alepo-core:div>
 
-                        <alepo-core:div class="col-md-6 pb-4 pt-4" dependson="isSaleable" >
-							<alepo-core:div class="row">
+                        <alepo-core:div class="col-md-6 pb-4 pt-4 mt-1" dependson="isSaleable" >
+							<alepo-core:div class="row px-1">
 							<alepo-core:check  id="isSaleable" dependson="isSaleable"  checked="${inventoryType.isSaleable eq true}" name="isSaleable" />
 								<alepo-core:span class="isSaleable ml-2">
 									<label><alepo-core:message key="isSaleable" dependson="isSaleable"/></label>
@@ -246,8 +246,8 @@
                                 </alepo-core:div>
                             </alepo-core:div>
 							<%if(isShowable("isAutoAccept")){%>
-							<alepo-core:div class="col-md-6 pb-4 pt-4"  >
-                                <alepo-core:div class="row">
+							<alepo-core:div class="col-md-6 pb-4 pt-4 mt-1"  >
+                                <alepo-core:div class="row px-1">
                                 <alepo-core:check  id="isAutoAccept" dependson="isAutoAccept"  checked="${inventoryType.isAutoAccept eq true}" name="isAutoAccept" />
                                     <label class="ml-2">
                                         <alepo-core:message key="inventorytype_isAutoAccept" />
@@ -380,13 +380,13 @@
                                
                        <alepo-core:div class="row px-4 taglib-search-iterator">
                                     <alepo-core:div class="col-md-6 pb-2" id="moreInventory">
-		                               <alepo-core:div class="row">
+		                               <alepo-core:div class="row px-1">
 		                                    <a href="#" onclick="jQuery('#moreInventory').css('display', 'none');jQuery('#moreInventoryLabel').css('display', '');jQuery('.inventoryMeta').show(); return false;">
 		                                        <alepo-core:message key="MORE_INVENTORY_META_DATA_LABELS" />
 		                                    </a>
 		                                </alepo-core:div>
 		                            </alepo-core:div>
-                            		<alepo-core:div class="row" id="moreInventoryLabel" style="display: none;">
+                            		<alepo-core:div class="row px-3 pb-2" id="moreInventoryLabel" style="display: none;">
 		                                    <a href="#" onclick="jQuery('#moreInventory').css('display', '');jQuery('#moreInventoryLabel').css('display', 'none');jQuery('.inventoryMeta').hide();;return false;">
 		                                        <alepo-core:message key="HIDE_INVENTORY_META_DATA_LABELS" />
 		                                    </a>
