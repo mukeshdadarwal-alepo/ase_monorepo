@@ -77,12 +77,12 @@ public class ImportFileProcessor implements Runnable
      *
      * @AIGeneratedComment.
      */
-    public ImportFileProcessor(BatchImportData data, UserThreadObject userThreadObject, long compnayId)
+    public ImportFileProcessor(BatchImportData data, UserThreadObject userThreadObject, long companyId)
     {
         this.importData = data;
         importExecutor = Executors.newFixedThreadPool(importData.getNumberOfThreads());
         this.userThreadObject = userThreadObject;
-        this.companyId = compnayId;
+        this.companyId = companyId;
     }
 
 
