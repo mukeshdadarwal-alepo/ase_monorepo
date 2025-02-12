@@ -1816,6 +1816,7 @@ JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@
 JavaProcessor@|@com.alepo.se.administrator.processor.list.SqlTableConfigProcessor@|@{"withoutWhereClause":"false","request":"mobile:subscriberdetails.mobile:eq;","response":"subscribers.userId:subscriberId;","query":"select [SELECT_CLAUSE] from users subscribers join userdetails subscriberdetails on subscribers.userindex = subscriberdetails.userindex where 1=1 [WHERE_CLAUSE]","maxresultset":"","orderby":"ASC"}
 
 [addTroubleTicket][This operation will be responsible for creating trouble tickets from CRM portal]
+JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@subscriberIndex,problemDescription,synopsis,severity,status,priority,ttcategoryindex,ttsubcategoryindex
 JavaProcessor@|@com.alepo.se.workflow.processor.base.DefaultValueProcessor@|@{"isMbr":1,"masterTicketId":0}
 JavaProcessor@|@com.alepo.se.crm.tt.processor.TroubleTicketAssignSystemUser@|@
 JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"entityClass":"com.alepo.se.crm.tt.model.TroubleTickets","command":"add","generatePrimaryKey":"true"}
