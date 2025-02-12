@@ -61,23 +61,15 @@ public abstract class AbstractBillingExecutor implements BillingExecutor
      */
     protected String[] addCompanyParameters(String[] existingParams)
     {
-        try
+        long companyId = CompanyThreadLocal.getCompanyId();
+        if (companyId == 0)
         {
-            long companyId = CompanyThreadLocal.getCompanyId();
-            if (companyId == 0)
-            {
-                logger.warn("Invalid company ID (0). Returning original parameters.");
-                return existingParams;
-            }
-            String[] extendedParams = Arrays.copyOf(existingParams, existingParams.length + 1);
-            extendedParams[existingParams.length] = "/x-company-id=" + companyId;
-            return extendedParams;
-        }
-        catch (Exception e)
-        {
-            logger.error("Failed to add company parameters: " + e.getMessage(), e);
+            logger.warn("Invalid company ID (0). Returning original parameters.");
             return existingParams;
         }
+        String[] extendedParams = Arrays.copyOf(existingParams, existingParams.length + 1);
+        extendedParams[existingParams.length] = "/x-company-id=" + companyId;
+        return extendedParams;
     }
 
 
