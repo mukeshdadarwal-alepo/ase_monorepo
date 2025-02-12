@@ -65,12 +65,14 @@ public class TroubleTicketAssignSystemUser extends RequestProcessorAbstract
         DelegateResponse delegateResponse = new DelegateResponse();
         delegateResponse.setStatusKey(ctx.getOperationCode(), TroubleTicketErrorKeys.KEY_SUCCESS);
         String existingTicketOwner = ctx.getStringValue("ticketOwner");
+        String assignedAffiliateIndex = ctx.getStringValue("assignedAffiliateIndex");
         // Only set ticketOwner if it's null or blank
-        if (existingTicketOwner == null || existingTicketOwner.trim().isEmpty())
+        if (existingTicketOwner == null || existingTicketOwner.isBlank())
         {
             long userIndex = UserObjectThreadLocal.getObject().getUser().getUserId();
             ctx.setValue("ticketOwner", userIndex);
-            if (ctx.containsKey("affiliateIndex") && ctx.getStringValue("affiliateIndex") != null)
+            if (ctx.containsKey("affiliateIndex") &&
+                    (assignedAffiliateIndex == null || assignedAffiliateIndex.isBlank()))
             {
                 ctx.setValue("assignedAffiliateIndex", Long.parseLong(ctx.getStringValue("affiliateIndex")));
             }
