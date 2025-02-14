@@ -1,0 +1,422 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-2.0.xsd">
+
+<!-- System action history primary key modification -->
+    <changeSet id="modify-systemactionhistory-pk" author="mangesh.sawant">
+    <preConditions onFail="MARK_RAN">
+        <tableExists tableName="systemactionhistory"/>
+        <primaryKeyExists tableName="systemactionhistory"/>
+    </preConditions>
+
+    <dropPrimaryKey tableName="systemactionhistory"/>
+    <addPrimaryKey tableName="systemactionhistory" 
+                  columnNames="ACTIONTYPE, ACTIONDATE, companyId"/>
+
+    <rollback>
+        <dropPrimaryKey tableName="systemactionhistory"/>
+        <addPrimaryKey tableName="systemactionhistory" 
+                      columnNames="ACTIONTYPE, ACTIONDATE"/>
+    </rollback>
+    </changeSet>
+<!-- Initial setup for bill index range management -->
+<changeSet id="modify-bill-index-columns" author="mangesh.sawant">
+    <preConditions onFail="MARK_RAN">
+        <tableExists tableName="Bills"/>
+        <tableExists tableName="BillsSections"/>
+        <tableExists tableName="BillsHistory"/>
+        <tableExists tableName="BillsSectionsHistory"/>
+        <tableExists tableName="TestBills"/>
+        <tableExists tableName="TestBillsSections"/>
+        <tableExists tableName="TestBillsHistory"/>
+        <tableExists tableName="TestBillsSectionsHistory"/>
+        <tableExists tableName="ManualBilling"/>
+        <tableExists tableName="paymentallocation"/>
+        <tableExists tableName="ProvisioningTransactions"/>
+    </preConditions>
+    <comment>Modifying BILLINDEX columns across all relevant tables</comment>
+
+    <!-- Main tables -->
+    <modifyDataType tableName="Bills" columnName="BILLINDEX" newDataType="BIGINT"/>
+    <addNotNullConstraint tableName="Bills" columnName="BILLINDEX" columnDataType="BIGINT"/>
+
+    <modifyDataType tableName="BillsSections" columnName="BILLINDEX" newDataType="BIGINT"/>
+    <addNotNullConstraint tableName="BillsSections" columnName="BILLINDEX" columnDataType="BIGINT"/>
+
+    <modifyDataType tableName="BillsHistory" columnName="BILLINDEX" newDataType="BIGINT"/>
+    <addNotNullConstraint tableName="BillsHistory" columnName="BILLINDEX" columnDataType="BIGINT"/>
+
+    <modifyDataType tableName="BillsSectionsHistory" columnName="BILLINDEX" newDataType="BIGINT"/>
+    <addNotNullConstraint tableName="BillsSectionsHistory" columnName="BILLINDEX" columnDataType="BIGINT"/>
+
+    <!-- Test tables -->
+    <modifyDataType tableName="TestBills" columnName="BILLINDEX" newDataType="BIGINT"/>
+    <addNotNullConstraint tableName="TestBills" columnName="BILLINDEX" columnDataType="BIGINT"/>
+
+    <modifyDataType tableName="TestBillsSections" columnName="BILLINDEX" newDataType="BIGINT"/>
+    <addNotNullConstraint tableName="TestBillsSections" columnName="BILLINDEX" columnDataType="BIGINT"/>
+
+    <modifyDataType tableName="TestBillsHistory" columnName="BILLINDEX" newDataType="BIGINT"/>
+    <addNotNullConstraint tableName="TestBillsHistory" columnName="BILLINDEX" columnDataType="BIGINT"/>
+
+    <modifyDataType tableName="TestBillsSectionsHistory" columnName="BILLINDEX" newDataType="BIGINT"/>
+    <addNotNullConstraint tableName="TestBillsSectionsHistory" columnName="BILLINDEX" columnDataType="BIGINT"/>
+
+    <!-- Related tables -->
+    <modifyDataType tableName="paymentallocation" columnName="BILLINDEX" newDataType="BIGINT"/>
+    <addNotNullConstraint tableName="paymentallocation" columnName="BILLINDEX" columnDataType="BIGINT"/>
+
+    <modifyDataType tableName="ProvisioningTransactions" columnName="BILLINDEX" newDataType="BIGINT"/>
+    <addDefaultValue tableName="ProvisioningTransactions" columnName="BILLINDEX" defaultValue="0"/>
+    <addNotNullConstraint tableName="ProvisioningTransactions" columnName="BILLINDEX" columnDataType="BIGINT"/>
+
+    <rollback>
+        <dropNotNullConstraint tableName="Bills" columnName="BILLINDEX" columnDataType="BIGINT"/>
+        <modifyDataType tableName="Bills" columnName="BILLINDEX" newDataType="BIGINT"/>
+        <addAutoIncrement tableName="Bills" columnName="BILLINDEX" columnDataType="BIGINT"/>
+
+        <dropNotNullConstraint tableName="BillsSections" columnName="BILLINDEX" columnDataType="BIGINT"/>
+        <modifyDataType tableName="BillsSections" columnName="BILLINDEX" newDataType="BIGINT"/>
+        <addAutoIncrement tableName="BillsSections" columnName="BILLINDEX" columnDataType="BIGINT"/>
+
+        <dropNotNullConstraint tableName="BillsHistory" columnName="BILLINDEX" columnDataType="BIGINT"/>
+        <modifyDataType tableName="BillsHistory" columnName="BILLINDEX" newDataType="BIGINT"/>
+        <addAutoIncrement tableName="BillsHistory" columnName="BILLINDEX" columnDataType="BIGINT"/>
+
+        <dropNotNullConstraint tableName="BillsSectionsHistory" columnName="BILLINDEX" columnDataType="BIGINT"/>
+        <modifyDataType tableName="BillsSectionsHistory" columnName="BILLINDEX" newDataType="BIGINT"/>
+        <addAutoIncrement tableName="BillsSectionsHistory" columnName="BILLINDEX" columnDataType="BIGINT"/>
+
+        <dropNotNullConstraint tableName="TestBills" columnName="BILLINDEX" columnDataType="BIGINT"/>
+        <modifyDataType tableName="TestBills" columnName="BILLINDEX" newDataType="BIGINT"/>
+        <addAutoIncrement tableName="TestBills" columnName="BILLINDEX" columnDataType="BIGINT"/>
+
+        <dropNotNullConstraint tableName="TestBillsSections" columnName="BILLINDEX" columnDataType="BIGINT"/>
+        <modifyDataType tableName="TestBillsSections" columnName="BILLINDEX" newDataType="BIGINT"/>
+        <addAutoIncrement tableName="TestBillsSections" columnName="BILLINDEX" columnDataType="BIGINT"/>
+
+        <dropNotNullConstraint tableName="TestBillsHistory" columnName="BILLINDEX" columnDataType="BIGINT"/>
+        <modifyDataType tableName="TestBillsHistory" columnName="BILLINDEX" newDataType="BIGINT"/>
+        <addAutoIncrement tableName="TestBillsHistory" columnName="BILLINDEX" columnDataType="BIGINT"/>
+
+        <dropNotNullConstraint tableName="TestBillsSectionsHistory" columnName="BILLINDEX" columnDataType="BIGINT"/>
+        <modifyDataType tableName="TestBillsSectionsHistory" columnName="BILLINDEX" newDataType="BIGINT"/>
+        <addAutoIncrement tableName="TestBillsSectionsHistory" columnName="BILLINDEX" columnDataType="BIGINT"/>
+
+        <dropNotNullConstraint tableName="paymentallocation" columnName="BILLINDEX" columnDataType="BIGINT"/>
+        <modifyDataType tableName="paymentallocation" columnName="BILLINDEX" newDataType="BIGINT"/>
+        <addAutoIncrement tableName="paymentallocation" columnName="BILLINDEX" columnDataType="BIGINT"/>
+
+        <dropDefaultValue tableName="ProvisioningTransactions" columnName="BILLINDEX"/>
+        <dropNotNullConstraint tableName="ProvisioningTransactions" columnName="BILLINDEX" columnDataType="BIGINT"/>
+        <modifyDataType tableName="ProvisioningTransactions" columnName="BILLINDEX" newDataType="BIGINT"/>
+        <addAutoIncrement tableName="ProvisioningTransactions" columnName="BILLINDEX" columnDataType="BIGINT"/>
+    </rollback>
+</changeSet>
+
+<changeSet id="modify-manualbilling-autoincrement" author="mangesh.sawant" dbms="mysql,mariadb">
+    <sql>
+        ALTER TABLE ManualBilling MODIFY MANUALBILLINGINDEX BIGINT NOT NULL AUTO_INCREMENT;
+        ALTER TABLE Users ALTER USERPAYMENTBALANCE SET DEFAULT 0.0;
+    </sql>
+    <rollback>
+        ALTER TABLE ManualBilling MODIFY MANUALBILLINGINDEX INT(11) NOT NULL AUTO_INCREMENT;
+        ALTER TABLE Users ALTER USERPAYMENTBALANCE SET DEFAULT NULL;
+    </rollback>
+</changeSet>
+
+<!-- Company bill ranges table creation -->
+<changeSet id="create-company-bill-ranges" author="your_name">
+    <preConditions onFail="MARK_RAN">
+        <not>
+            <tableExists tableName="CompanyBillRanges"/>
+        </not>
+    </preConditions>
+
+    <createTable tableName="CompanyBillRanges">
+        <column name="companyId" type="INT">
+            <constraints primaryKey="true" nullable="false"/>
+        </column>
+        <column name="startRange" type="BIGINT">
+            <constraints nullable="false"/>
+        </column>
+        <column name="nextBillIndex" type="BIGINT">
+            <constraints nullable="false"/>
+        </column>
+        <column name="nextTestBillIndex" type="BIGINT" defaultValueNumeric="0">
+            <constraints nullable="false"/>
+        </column>
+        <column name="endRange" type="BIGINT">
+            <constraints nullable="false"/>
+        </column>
+    </createTable>
+
+    <!-- MySQL check constraints -->
+    <sql><![CDATA[
+        ALTER TABLE CompanyBillRanges 
+        ADD CONSTRAINT valid_range CHECK (startRange < endRange)
+    ]]></sql>
+
+    <sql><![CDATA[
+        ALTER TABLE CompanyBillRanges
+        ADD CONSTRAINT valid_next_bill CHECK (nextBillIndex >= startRange AND nextBillIndex <= endRange)
+    ]]></sql>
+
+    <sql><![CDATA[
+        ALTER TABLE CompanyBillRanges
+        ADD CONSTRAINT valid_next_test_bill CHECK (nextTestBillIndex >= startRange AND nextTestBillIndex <= endRange)
+    ]]></sql>
+
+    <createIndex tableName="CompanyBillRanges" indexName="idx_company_range">
+        <column name="companyId"/>
+        <column name="nextBillIndex"/>
+    </createIndex>
+
+    <rollback>
+        <dropIndex tableName="CompanyBillRanges" indexName="idx_company_range"/>
+        <sql><![CDATA[
+            ALTER TABLE CompanyBillRanges
+            DROP CONSTRAINT valid_range
+        ]]></sql>
+        <sql><![CDATA[
+            ALTER TABLE CompanyBillRanges
+            DROP CONSTRAINT valid_next_bill
+        ]]></sql>
+        <sql><![CDATA[
+            ALTER TABLE CompanyBillRanges
+            DROP CONSTRAINT valid_next_test_bill
+        ]]></sql>
+        <dropTable tableName="CompanyBillRanges"/>
+    </rollback>
+</changeSet>
+
+<!-- Stored procedures -->
+<!-- Stored procedure -->
+<changeSet id="create-ps-get-next-bill-index-procedure" author="mangesh.sawant" runOnChange="true">
+    <preConditions onFail="MARK_RAN">
+        <dbms type="mysql"/>
+    </preConditions>
+
+    <sql><![CDATA[
+        DROP PROCEDURE IF EXISTS ps_get_next_bill_index;
+    ]]></sql>
+
+    <sql splitStatements="false"><![CDATA[
+        CREATE PROCEDURE ps_get_next_bill_index(
+            IN p_companyId INT,
+            OUT p_nextBillIndex BIGINT,
+            IN p_max_retries INT
+        )
+        BEGIN
+            DECLARE current_next BIGINT;
+            DECLARE range_end BIGINT;
+            DECLARE retry_count INT DEFAULT 0;
+            DECLARE success BOOLEAN DEFAULT FALSE;
+            
+            IF p_max_retries IS NULL THEN
+                SET p_max_retries = 3;
+            END IF;
+            
+            retry_loop: LOOP
+                SELECT nextBillIndex, endRange 
+                INTO current_next, range_end
+                FROM CompanyBillRanges 
+                WHERE companyId = p_companyId 
+                FOR UPDATE SKIP LOCKED;
+                
+                IF current_next IS NOT NULL THEN
+                    SET success := TRUE;
+                    LEAVE retry_loop;
+                END IF;
+                
+                SET retry_count := retry_count + 1;
+                IF retry_count >= p_max_retries THEN
+                    LEAVE retry_loop;
+                END IF;
+                
+                DO SLEEP(0.1);
+            END LOOP;
+            
+            IF NOT success THEN
+                SIGNAL SQLSTATE '45000' 
+                SET MESSAGE_TEXT = 'Company ID not found in ranges table after retries';
+            END IF;
+            
+            IF current_next > range_end THEN
+                SIGNAL SQLSTATE '45000' 
+                SET MESSAGE_TEXT = 'Bill index range exhausted for company';
+            END IF;
+            
+            SET p_nextBillIndex = current_next;
+            
+            UPDATE CompanyBillRanges 
+            SET nextBillIndex = current_next + 1 
+            WHERE companyId = p_companyId
+            AND nextBillIndex = current_next;
+            
+            IF ROW_COUNT() = 0 THEN
+                SIGNAL SQLSTATE '45000' 
+                SET MESSAGE_TEXT = 'Concurrent update detected, please retry';
+            END IF;
+        END;
+    ]]></sql>
+
+    <rollback>
+        <sql><![CDATA[DROP PROCEDURE IF EXISTS ps_get_next_bill_index]]></sql>
+    </rollback>
+</changeSet>
+
+<!-- Test bill index stored procedure -->
+<!-- Test bill index stored procedure -->
+<changeSet id="create-ps-get-next-test-bill-index-procedure" author="mangesh.sawant" runOnChange="true">
+    <preConditions onFail="MARK_RAN">
+        <dbms type="mysql"/>
+    </preConditions>
+
+    <sql><![CDATA[
+        DROP PROCEDURE IF EXISTS ps_get_next_test_bill_index;
+    ]]></sql>
+
+    <sql splitStatements="false"><![CDATA[
+        CREATE PROCEDURE ps_get_next_test_bill_index(
+            IN p_companyId INT,
+            OUT p_nextTestBillIndex BIGINT,
+            IN p_max_retries INT
+        )
+        BEGIN
+            DECLARE current_next BIGINT;
+            DECLARE range_end BIGINT;
+            DECLARE retry_count INT DEFAULT 0;
+            DECLARE success BOOLEAN DEFAULT FALSE;
+            
+            IF p_max_retries IS NULL THEN
+                SET p_max_retries = 3;
+            END IF;
+            
+            retry_loop: LOOP
+                SELECT nextTestBillIndex, endRange 
+                INTO current_next, range_end
+                FROM CompanyBillRanges 
+                WHERE companyId = p_companyId 
+                FOR UPDATE SKIP LOCKED;
+                
+                IF current_next IS NOT NULL THEN
+                    SET success := TRUE;
+                    LEAVE retry_loop;
+                END IF;
+                
+                SET retry_count := retry_count + 1;
+                IF retry_count >= p_max_retries THEN
+                    LEAVE retry_loop;
+                END IF;
+                
+                DO SLEEP(0.1);
+            END LOOP;
+            
+            IF NOT success THEN
+                SIGNAL SQLSTATE '45000' 
+                SET MESSAGE_TEXT = 'Company ID not found in ranges table after retries';
+            END IF;
+            
+            IF current_next > range_end THEN
+                SIGNAL SQLSTATE '45000' 
+                SET MESSAGE_TEXT = 'Test bill index range exhausted for company';
+            END IF;
+            
+            SET p_nextTestBillIndex = current_next;
+            
+            UPDATE CompanyBillRanges 
+            SET nextTestBillIndex = current_next + 1 
+            WHERE companyId = p_companyId
+            AND nextTestBillIndex = current_next;
+            
+            IF ROW_COUNT() = 0 THEN
+                SIGNAL SQLSTATE '45000' 
+                SET MESSAGE_TEXT = 'Concurrent update detected, please retry';
+            END IF;
+        END;
+    ]]></sql>
+
+    <rollback>
+        <sql><![CDATA[DROP PROCEDURE IF EXISTS ps_get_next_test_bill_index]]></sql>
+    </rollback>
+</changeSet>
+
+<!-- Triggers -->
+<!-- Bill index triggers -->
+<changeSet id="create-bill-index-triggers" author="mangesh.sawant" runOnChange="true">
+    <preConditions onFail="MARK_RAN">
+        <dbms type="mysql"/>
+    </preConditions>
+
+    <sql><![CDATA[
+        DROP TRIGGER IF EXISTS TRIGGER_BEFORE_BILLS_INSERT;
+        DROP TRIGGER IF EXISTS TRIGGER_BEFORE_TESTBILLS_INSERT;
+    ]]></sql>
+
+    <sql splitStatements="false"><![CDATA[
+        CREATE TRIGGER TRIGGER_BEFORE_BILLS_INSERT 
+        BEFORE INSERT ON Bills
+        FOR EACH ROW
+        BEGIN
+            DECLARE next_bill_index BIGINT;
+            CALL ps_get_next_bill_index(NEW.companyId, next_bill_index, NULL);
+            SET NEW.BILLINDEX = next_bill_index;
+        END;
+    ]]></sql>
+
+    <sql splitStatements="false"><![CDATA[
+        CREATE TRIGGER TRIGGER_BEFORE_TESTBILLS_INSERT 
+        BEFORE INSERT ON TestBills
+        FOR EACH ROW
+        BEGIN
+            DECLARE next_test_bill_index BIGINT;
+            CALL ps_get_next_test_bill_index(NEW.companyId, next_test_bill_index, NULL);
+            SET NEW.BILLINDEX = next_test_bill_index;
+        END;
+    ]]></sql>
+
+    <rollback>
+        <sql><![CDATA[
+            DROP TRIGGER IF EXISTS TRIGGER_BEFORE_BILLS_INSERT;
+            DROP TRIGGER IF EXISTS TRIGGER_BEFORE_TESTBILLS_INSERT;
+        ]]></sql>
+    </rollback>
+</changeSet>
+
+<!-- Warning trigger -->
+<!-- Warning trigger -->
+<changeSet id="create-company-bill-warning-trigger" author="mangesh.sawant" runOnChange="true">
+    <preConditions onFail="MARK_RAN">
+        <dbms type="mysql"/>
+    </preConditions>
+
+    <sql splitStatements="false"><![CDATA[
+        CREATE TRIGGER TR_CompanyBillRanges_Warning
+        AFTER UPDATE ON CompanyBillRanges
+        FOR EACH ROW
+        BEGIN
+            DECLARE warning_threshold DECIMAL(5,2) DEFAULT 90.00;
+            DECLARE bill_usage_percentage DECIMAL(5,2);
+            DECLARE test_bill_usage_percentage DECIMAL(5,2);
+            
+            SET bill_usage_percentage = ((NEW.nextBillIndex - NEW.startRange) / (NEW.endRange - NEW.startRange + 1)) * 100;
+            SET test_bill_usage_percentage = ((NEW.nextTestBillIndex - NEW.startRange) / (NEW.endRange - NEW.startRange + 1)) * 100;
+            
+            IF bill_usage_percentage >= warning_threshold THEN
+                SIGNAL SQLSTATE '45000'
+                SET MESSAGE_TEXT = 'Warning: Company bill range usage exceeds 90%';
+            END IF;
+            
+            IF test_bill_usage_percentage >= warning_threshold THEN
+                SIGNAL SQLSTATE '45000'
+                SET MESSAGE_TEXT = 'Warning: Company test bill range usage exceeds 90%';
+            END IF;
+        END;
+    ]]></sql>
+
+    <rollback>
+        <sql><![CDATA[DROP TRIGGER IF EXISTS TR_CompanyBillRanges_Warning]]></sql>
+    </rollback>
+</changeSet>
+	
+</databaseChangeLog>
