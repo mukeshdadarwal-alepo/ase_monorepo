@@ -11,6 +11,7 @@ import com.alepo.se.workflow.handler.DelegateHandler;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.io.BufferedReader;
 import java.io.DataInputStream;
@@ -62,6 +63,7 @@ public class ImportFileProcessor implements Runnable
     private static final String END_IP = "EndIp";
     private static final String IP = "Ip";
     private static final String DEFAULT_GATEWAY = "DefaultGateway";
+    private long companyId;
 
 
     /**
@@ -75,11 +77,12 @@ public class ImportFileProcessor implements Runnable
      *
      * @AIGeneratedComment.
      */
-    public ImportFileProcessor(BatchImportData data, UserThreadObject userThreadObject)
+    public ImportFileProcessor(BatchImportData data, UserThreadObject userThreadObject, long companyId)
     {
         this.importData = data;
         importExecutor = Executors.newFixedThreadPool(importData.getNumberOfThreads());
         this.userThreadObject = userThreadObject;
+        this.companyId = companyId;
     }
 
 
@@ -108,6 +111,7 @@ public class ImportFileProcessor implements Runnable
      */
     public void run()
     {
+        CompanyThreadLocal.setCompanyId(companyId);
         statusReporter_ = new StatusReporter(importData);
         String keyToOverride[] = importData.getOverrideValue() != null && StringUtils.isNotEmpty(importData.getOverrideValue())
                 ? importData.getOverrideValue().split(":")
