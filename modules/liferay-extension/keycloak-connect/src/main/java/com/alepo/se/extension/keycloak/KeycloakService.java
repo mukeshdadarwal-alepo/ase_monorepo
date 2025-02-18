@@ -83,5 +83,5 @@ public interface KeycloakService
     boolean createRealm(String realmName, boolean enabled);
 
 
-    boolean createRealmWithImportedConfig(String newRealmName, String sourceRealmName);
+    boolean createRealmWithImportedConfig(String newRealmName);
 }
