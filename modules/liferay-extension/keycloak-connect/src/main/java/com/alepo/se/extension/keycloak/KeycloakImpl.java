@@ -1157,12 +1157,10 @@ public class KeycloakImpl implements KeycloakService
             String accessToken = keycloak.tokenManager().getAccessTokenString();
             HttpRequest request = HttpRequest.newBuilder(new URI(url)).header("Accept", "application/json").header("Content-Type", "application/json")
                     .header("Authorization", "Bearer " + accessToken).POST(HttpRequest.BodyPublishers.noBody()).build();
-            _log.info("Sending partial export request to Keycloak...");
             java.net.http.HttpResponse<String> response = client.send(request, BodyHandlers.ofString());
             if (response.statusCode() == 200)
             {
                 responseObj = JSONFactoryUtil.createJSONObject(response.body());
-                _log.info("Successfully parsed export response to JSON");
             }
             else
             {
@@ -1194,13 +1192,10 @@ public class KeycloakImpl implements KeycloakService
             importConfig.put("ifResourceExists", "OVERWRITE");
             importConfig.put("importClients", true);
             importConfig.put("importIdentityProviders", true);
-            _log.info("Import request body: " + importConfig.toString());
             java.net.http.HttpClient client = java.net.http.HttpClient.newBuilder().version(java.net.http.HttpClient.Version.HTTP_1_1).build();
             String accessToken = keycloak.tokenManager().getAccessTokenString();
-            _log.info("Access token obtained: " + accessToken.substring(0, 10) + "...");
             HttpRequest request = HttpRequest.newBuilder(new URI(url)).header("Accept", "application/json").header("Content-Type", "application/json")
                     .header("Authorization", "Bearer " + accessToken).POST(HttpRequest.BodyPublishers.ofString(importConfig.toString())).build();
-            _log.info("Sending import request...");
             java.net.http.HttpResponse<String> response = client.send(request, BodyHandlers.ofString());
             if (response.statusCode() == 200 || response.statusCode() == 204)
             {
@@ -1210,7 +1205,6 @@ public class KeycloakImpl implements KeycloakService
             else
             {
                 _log.error("Import failed with status code: " + response.statusCode());
-                _log.error("Import error response: " + response.body());
                 return false;
             }
         }
