@@ -1,13 +1,8 @@
 package com.alepo.se.administrator.security;
 
-import java.io.UnsupportedEncodingException;
-import java.nio.charset.Charset;
-import java.security.InvalidAlgorithmParameterException;
-import java.security.InvalidKeyException;
+import java.util.Arrays;
 
-import javax.crypto.BadPaddingException;
 import javax.crypto.Cipher;
-import javax.crypto.IllegalBlockSizeException;
 import javax.crypto.SecretKey;
 import javax.crypto.spec.IvParameterSpec;
 import javax.crypto.spec.SecretKeySpec;
@@ -15,6 +10,7 @@ import javax.crypto.spec.SecretKeySpec;
 import org.apache.commons.codec.binary.Hex;
 import org.apache.commons.lang.StringUtils;
 
+import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 /**
@@ -29,29 +25,25 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
  *
  * @author aditi.sardeshpande
  */
-public class AES_Algo extends EncoderAlgo
-{
-    private static final String UNICODE_FORMAT = "UTF-8";
-    private static final byte[] ENCRYPTION_KEY = {
-        (byte)0xf1, (byte)0xda, (byte)0xa8, (byte)0xe8,
-        (byte)0x83, (byte)0xe0, (byte)0xf2, (byte)0xd7,
-        (byte)0x4d, (byte)0x59, (byte)0x58, (byte)0x5d,
-        (byte)0xfb, (byte)0x87, (byte)0xe7, (byte)0xb2,
-        (byte)0xba, (byte)0x8a, (byte)0xaa, (byte)0xe9,
-        (byte)0x0e, (byte)0xce, (byte)0x83, (byte)0x15,
-        (byte)0xef, (byte)0x4c, (byte)0x73, (byte)0x4c,
-        (byte)0x0b, (byte)0x25, (byte)0x74, (byte)0x3c
-    };
-    
-    private static final byte[] ZERO_IV = new byte[16];
-    private final Cipher cipher;
-    private final SecretKey key;
-    private final IvParameterSpec ivSpec;
+public class AES_Algo extends EncoderAlgo {
+	private static final Log _log = LogFactoryUtil.getLog(AES_Algo.class);
+	private static final String UNICODE_FORMAT = "UTF-8";
+	private static final byte[] FIXED_KEY = { 0x61, 0x6c, 0x65, 0x70, 0x6f, 0x32, 0x30, 0x32, 0x35, 0x41, 0x45, 0x53,
+			0x32, 0x43, 0x42, 0x43 };
 
-    /**
-     * Constructor for the AES_Algo class, initializes the encryption algorithm with a
-     * specific object type. It sets up the necessary parameters for the AES encryption 
-     * operations.
+	private Cipher cipher;
+	private SecretKey secretKey;
+	private IvParameterSpec ivSpec;
+	private byte[] key; // 32 bytes for AES-256
+	private byte[] iv; // 16 bytes for IV
+	private static final int KEY_SIZE = 32;
+	private static final int IV_SIZE = 16;
+
+
+	/**
+     * Constructor for the AES_Algo class, initializes the encryption algorithm with
+     * with XOR-based key generation. It sets up the necessary parameters for the AES 
+     * encryption operations.
      *
      * @param objectType The type of object that determines the configuration of the AES
      *            algorithm.
@@ -60,72 +52,121 @@ public class AES_Algo extends EncoderAlgo
      *
      * @AIGeneratedComment.
      */
-    public AES_Algo(String objectType) throws Exception
-    {
-        key = new SecretKeySpec(ENCRYPTION_KEY, "AES");
-        ivSpec = new IvParameterSpec(ZERO_IV);
-        cipher = Cipher.getInstance("AES/CBC/PKCS5Padding");
-    }
+	public AES_Algo(String objectType) {
+		try {
+			String userKey = getUserDefinedKey(objectType);
+			_log.debug("Initializing with user key: " + userKey);
 
-    /**
-     * Encrypts a plaintext string and returns the encrypted result. This method applies
-     * the AES encryption algorithm using the encryption key to transform the plaintext
-     * into an encrypted format.
-     *
-     * @param plainText The original text that needs to be encrypted.
-     * @return The encrypted string representation of the plaintext in hexadecimal format.
-     *
-     * @AIGeneratedComment.
-     */
-    public String encrypt(String plainText)
-    {
-        if (StringUtils.isBlank(plainText))
-        {
-            return "";
-        }
-        try
-        {
-            cipher.init(Cipher.ENCRYPT_MODE, key, ivSpec);
-            byte[] utf8 = plainText.getBytes(UNICODE_FORMAT);
-            byte[] ciphertext = cipher.doFinal(utf8);
-            return new String(Hex.encodeHex(ciphertext));
-        }
-        catch (UnsupportedEncodingException | InvalidKeyException | InvalidAlgorithmParameterException |
-               IllegalBlockSizeException | BadPaddingException e)
-        {
-            LogFactoryUtil.getLog(AES_Algo.class).error(e.getMessage());
-            return null;
-        }
-    }
+			initializeKeyAndIV(userKey);
 
-    /**
-     * Decrypts an encrypted string and returns the original plaintext. This method uses
-     * the encryption key and the AES algorithm to convert the encrypted string back to
-     * its original form.
-     *
-     * @param encryptedString The string that was previously encrypted and is to be
-     *            decrypted.
-     * @return The decrypted plaintext string.
-     *
-     * @AIGeneratedComment.
-     */
-    public String decrypt(String encryptedString)
-    {
-        if (StringUtils.isBlank(encryptedString))
-        {
-            return "";
-        }
-        try
-        {
-            cipher.init(Cipher.DECRYPT_MODE, key, ivSpec);
-            byte[] cleartext = Hex.decodeHex(encryptedString.toCharArray());
-            byte[] plainText = cipher.doFinal(cleartext);
-            return new String(plainText, Charset.defaultCharset());
-        }
-        catch (Exception e)
-        {
-            LogFactoryUtil.getLog(AES_Algo.class).error(e.getMessage());
-            return null;
-        }
-    }
+			if (key != null) {
+				secretKey = new SecretKeySpec(key, "AES");
+				ivSpec = new IvParameterSpec(iv);
+				cipher = Cipher.getInstance("AES/CBC/PKCS5Padding");
+			} else {
+				_log.error("Failed to generate AES encryption key");
+			}
+		} catch (Exception e) {
+			_log.error("Failed to initialize AES encryption", e);
+		}
+	}
+
+	/**
+	 * Initializes the encryption key and IV using XOR-based key generation
+	 *
+	 * @param The userdefined password key
+	 *
+	 * @AIGeneratedComment.
+	 */
+	private void initializeKeyAndIV(String userKey) {
+		try {
+			// Initialize key array (32 bytes) and IV array (16 bytes)
+			key = new byte[KEY_SIZE];
+			iv = new byte[IV_SIZE];
+
+			// Convert user key directly to bytes using UTF-8
+			byte[] keyBytes = userKey.getBytes(UNICODE_FORMAT);
+
+			// Copy fixed part to first half of the key
+			System.arraycopy(FIXED_KEY, 0, key, 0, IV_SIZE);
+
+			// Process user key for second half
+			byte[] tempKey = new byte[IV_SIZE];
+			if (keyBytes.length > 0) {
+				// If key is shorter than 16 bytes, repeat it
+				for (int i = 0; i < IV_SIZE; i++) {
+					tempKey[i] = keyBytes[i % keyBytes.length];
+				}
+			} else {
+				// If no key provided, fill with spaces
+				Arrays.fill(tempKey, (byte) 0x20);
+			}
+
+			// XOR with fixed key for second half of final key
+			for (int i = 0; i < IV_SIZE; i++) {
+				key[IV_SIZE + i] = (byte) (tempKey[i] ^ FIXED_KEY[i]);
+			}
+
+			// Initialize IV to zeros
+			Arrays.fill(iv, (byte) 0);
+
+			// Secure cleanup of temporary buffers
+			Arrays.fill(keyBytes, (byte) 0);
+			Arrays.fill(tempKey, (byte) 0);
+		} catch (Exception e) {
+			_log.error("Failed to initialize key and IV: " + e.getMessage(), e);
+		}
+	}
+
+	/**
+	 * Encrypts a plaintext string and returns the encrypted result. This method
+	 * applies the AES encryption algorithm using the encryption key to transform
+	 * the plaintext into an encrypted format.
+	 *
+	 * @param plainText The original text that needs to be encrypted.
+	 * @return The encrypted string representation of the plaintext in hexadecimal
+	 *         format.
+	 *
+	 * @AIGeneratedComment.
+	 */
+	public String encrypt(String plainText) {
+		if (StringUtils.isBlank(plainText) || secretKey == null || cipher == null) {
+			return "";
+		}
+		try {
+			cipher.init(Cipher.ENCRYPT_MODE, secretKey, ivSpec);
+			byte[] utf8 = plainText.getBytes(UNICODE_FORMAT);
+			byte[] ciphertext = cipher.doFinal(utf8);
+			return new String(Hex.encodeHex(ciphertext));
+		} catch (Exception e) {
+			_log.error("Encryption failed: " + e.getMessage(), e);
+			return null;
+		}
+	}
+
+	/**
+	 * Decrypts an encrypted string and returns the original plaintext. This method
+	 * uses the encryption key and the AES algorithm to convert the encrypted string
+	 * back to its original form.
+	 *
+	 * @param encryptedString The string that was previously encrypted and is to be
+	 *                        decrypted.
+	 * @return The decrypted plaintext string.
+	 *
+	 * @AIGeneratedComment.
+	 */
+	public String decrypt(String encryptedString) {
+		if (StringUtils.isBlank(encryptedString) || secretKey == null || cipher == null) {
+			return "";
+		}
+		try {
+			cipher.init(Cipher.DECRYPT_MODE, secretKey, ivSpec);
+			byte[] cleartext = Hex.decodeHex(encryptedString.toCharArray());
+			byte[] plainText = cipher.doFinal(cleartext);
+			return new String(plainText, UNICODE_FORMAT);
+		} catch (Exception e) {
+			_log.error("Decryption failed: " + e.getMessage(), e);
+			return null;
+		}
+	}
 }
