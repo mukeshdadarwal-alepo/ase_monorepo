@@ -13,9 +13,11 @@ import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.model.Company;
 import com.liferay.portal.kernel.model.Role;
 import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
+import com.liferay.portal.kernel.service.CompanyLocalServiceUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.PropsUtil;
 import com.liferay.portal.security.sso.openid.connect.OpenIdConnectProvider;
@@ -60,6 +62,7 @@ import org.keycloak.admin.client.resource.UserResource;
 import org.keycloak.common.VerificationException;
 import org.keycloak.representations.AccessToken;
 import org.keycloak.representations.idm.CredentialRepresentation;
+import org.keycloak.representations.idm.RealmRepresentation;
 import org.keycloak.representations.idm.RoleRepresentation;
 import org.keycloak.representations.idm.UserRepresentation;
 import org.osgi.service.component.annotations.Activate;
@@ -699,6 +702,19 @@ public class KeycloakImpl implements KeycloakService
         {
             try
             {
+                _log.info("Adding Keycloak role - Company ID: " + CompanyThreadLocal.getCompanyId());
+                Company company = waitForCompany(CompanyThreadLocal.getCompanyId());
+                if (company == null)
+                {
+                    _log.error("Unable to retrieve company");
+                    return;
+                }
+                String realm = company.getVirtualHostname().split("\\.")[0].toLowerCase();
+                if (!validateAndCreateRealm(realm))
+                {
+                    _log.error("Could not ensure realm exists: " + realm);
+                    return;
+                }
                 RealmResource realmResource = getKeycloak().realm(clientRealm);
                 RoleRepresentation roleRepresentation = new RoleRepresentation();
                 roleRepresentation.setClientRole(true);
@@ -713,6 +729,61 @@ public class KeycloakImpl implements KeycloakService
                 _log.trace(ex);
             }
         }
+    }
+
+
+    private boolean validateAndCreateRealm(String realmName)
+    {
+        try
+        {
+            if (getKeycloak() == null)
+            {
+                _log.error("Keycloak not initialized");
+                return false;
+            }
+            try
+            {
+                getKeycloak().realm(realmName).toRepresentation();
+                return true;
+            }
+            catch (javax.ws.rs.NotFoundException e)
+            {
+                _log.info("Realm " + realmName + " not found, creating...");
+                return createRealmWithImportedConfig(realmName, "alepo");
+            }
+        }
+        catch (Exception e)
+        {
+            _log.error("Error checking/creating realm: " + e.getMessage(), e);
+            return false;
+        }
+    }
+
+
+    private Company waitForCompany(long companyId)
+    {
+        if (companyId <= 0)
+            return null;
+        for (int i = 0; i < 12; i++)
+        {
+            try
+            {
+                Company company = CompanyLocalServiceUtil.getCompany(companyId);
+                if (company != null)
+                    return company;
+                Thread.sleep(5000);
+            }
+            catch (InterruptedException e)
+            {
+                Thread.currentThread().interrupt();
+                return null;
+            }
+            catch (Exception e)
+            {
+                _log.debug("Retrying company fetch, attempt: " + (i + 1));
+            }
+        }
+        return null;
     }
 
 
@@ -732,7 +803,8 @@ public class KeycloakImpl implements KeycloakService
         try
         {
             List<Object> affiliateindexList_ = CustomQueryLocalServiceUtil.queryResultSet(
-                    "Select affiliateName from affiliates where companyId=${CompanyId} and affiliateIndex=\'" + String.valueOf(affiliateIndex) + "\'", null, null, null, 1);
+                    "Select affiliateName from affiliates where companyId=${CompanyId} and affiliateIndex=\'" + String.valueOf(affiliateIndex) + "\'",
+                    null, null, null, 1);
             if (affiliateindexList_ != null && !affiliateindexList_.isEmpty())
             {
                 return String.valueOf(affiliateindexList_.get(0));
@@ -1043,6 +1115,153 @@ public class KeycloakImpl implements KeycloakService
         catch (NoSuchAlgorithmException e)
         {
             return null;
+        }
+    }
+
+
+    @Override
+    public boolean createRealm(String realmName, boolean enabled)
+    {
+        if (isSSOEnabled)
+        {
+            RealmRepresentation realm = new RealmRepresentation();
+            realm.setRealm(realmName);
+            realm.setEnabled(enabled);
+            realm.setDisplayName(realmName);
+            realm.setRegistrationAllowed(false);
+            realm.setRegistrationEmailAsUsername(false);
+            realm.setRememberMe(true);
+            realm.setVerifyEmail(false);
+            getKeycloak().realms().create(realm);
+            _log.info("Successfully created realm: " + realmName);
+            return true;
+        }
+        return false;
+    }
+
+
+    public JSONObject exportRealmPartial(String realmName) throws AlepoCustomException
+    {
+        _log.info("Starting partial export for realm: " + realmName);
+        JSONObject responseObj = null;
+        try
+        {
+            String url = serverURL + "/admin/realms/" + realmName + "/partial-export" + "?exportClients=true";
+            java.net.http.HttpClient client = java.net.http.HttpClient.newBuilder().version(java.net.http.HttpClient.Version.HTTP_1_1).build();
+            String accessToken = keycloak.tokenManager().getAccessTokenString();
+            HttpRequest request = HttpRequest.newBuilder(new URI(url)).header("Accept", "application/json").header("Content-Type", "application/json")
+                    .header("Authorization", "Bearer " + accessToken).POST(HttpRequest.BodyPublishers.noBody()).build();
+            _log.info("Sending partial export request to Keycloak...");
+            java.net.http.HttpResponse<String> response = client.send(request, BodyHandlers.ofString());
+            if (response.statusCode() == 200)
+            {
+                responseObj = JSONFactoryUtil.createJSONObject(response.body());
+                _log.info("Successfully parsed export response to JSON");
+            }
+            else
+            {
+                String errorBody = response.body();
+                _log.error("Export failed. Status: " + response.statusCode() + ", Response: " + errorBody);
+                responseObj = JSONFactoryUtil.createJSONObject(errorBody);
+                throw new AlepoCustomException(BasicErrorCodes.KEY_AUTHENTICATION_FAILURE);
+            }
+        }
+        catch (Exception e)
+        {
+            _log.error("Failed to export realm config: " + e.getMessage(), e);
+            throw new AlepoCustomException(BasicErrorCodes.KEY_AUTHENTICATION_FAILURE);
+        }
+        return responseObj;
+    }
+
+
+    /**
+     * Imports realm configuration using partial import API
+     */
+    public boolean importRealmPartial(String realmName, JSONObject config) throws AlepoCustomException
+    {
+        _log.info("Starting partial import for realm: " + realmName);
+        try
+        {
+            String url = serverURL + "/admin/realms/" + realmName + "/partialImport";
+            JSONObject importConfig = config;
+            importConfig.put("ifResourceExists", "OVERWRITE");
+            importConfig.put("importClients", true);
+            importConfig.put("importIdentityProviders", true);
+            _log.info("Import request body: " + importConfig.toString());
+            java.net.http.HttpClient client = java.net.http.HttpClient.newBuilder().version(java.net.http.HttpClient.Version.HTTP_1_1).build();
+            String accessToken = keycloak.tokenManager().getAccessTokenString();
+            _log.info("Access token obtained: " + accessToken.substring(0, 10) + "...");
+            HttpRequest request = HttpRequest.newBuilder(new URI(url)).header("Accept", "application/json").header("Content-Type", "application/json")
+                    .header("Authorization", "Bearer " + accessToken).POST(HttpRequest.BodyPublishers.ofString(importConfig.toString())).build();
+            _log.info("Sending import request...");
+            java.net.http.HttpResponse<String> response = client.send(request, BodyHandlers.ofString());
+            if (response.statusCode() == 200 || response.statusCode() == 204)
+            {
+                _log.info("Import completed successfully");
+                return true;
+            }
+            else
+            {
+                _log.error("Import failed with status code: " + response.statusCode());
+                _log.error("Import error response: " + response.body());
+                return false;
+            }
+        }
+        catch (Exception e)
+        {
+            _log.error("Error during import: " + e.getMessage(), e);
+            throw new AlepoCustomException(BasicErrorCodes.KEY_AUTHENTICATION_FAILURE);
+        }
+    }
+
+
+    /**
+     * Creates a new realm and imports configuration from source realm using partial
+     * import
+     */
+    @Override
+    public boolean createRealmWithImportedConfig(String newRealmName, String sourceRealmName)
+    {
+        if (sourceRealmName.isBlank())
+        {
+            sourceRealmName = "alepo";
+        }
+        _log.info("Starting realm creation with import from " + sourceRealmName + " to " + newRealmName);
+        if (!isSSOEnabled)
+        {
+            _log.info("SSO is not enabled, skipping realm creation");
+            return false;
+        }
+        try
+        {
+            _log.info("Creating new realm: " + newRealmName);
+            if (!createRealm(newRealmName, true))
+            {
+                _log.error("Failed to create base realm: " + newRealmName);
+                return false;
+            }
+            JSONObject sourceConfig = exportRealmPartial(sourceRealmName);
+            if (sourceConfig == null)
+            {
+                _log.error("Failed to export configuration from source realm: " + sourceRealmName);
+                return false;
+            }
+            boolean importResult = importRealmPartial(newRealmName, sourceConfig);
+            if (importResult)
+            {
+                _log.info("Successfully completed realm creation and configuration import");
+            }
+            else
+            {
+                _log.error("Failed to import configuration to new realm");
+            }
+            return importResult;
+        }
+        catch (Exception e)
+        {
+            _log.error("Error during realm creation with import: " + e.getMessage());
+            return false;
         }
     }
 }
