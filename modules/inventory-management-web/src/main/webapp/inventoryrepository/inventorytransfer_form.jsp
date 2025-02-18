@@ -211,14 +211,10 @@
 .align-top{
 	vertical-align:top;
 }
-
-.form-padding-top {
-        padding-top: 50px;
-    }
 </style>
 
-
-	<form id="alepo-inventorytransfer-fm" class="form-padding-top" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">
+<alepo-core:div class="card">
+	<form id="alepo-inventorytransfer-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">
 		<liferay-ui:error exception="<%= AlepoRollBackException.class %>" message="policynotdefined" />
 
 		<div class="alepo-card-body">
@@ -296,7 +292,7 @@
 						<label class="float-right" ><alepo-core:message key="COMMENT" dependson="comment"/></label>
 					</alepo-core:div>
 					<alepo-core:div  class="row">
-						<textarea id="comment" name="<portlet:namespace/>comment" class="required" maxchars="1024" size="300"/></textarea>
+						<input type="text" id="comment" name="<portlet:namespace/>comment" class="required" maxchars="1024" size="300"/>
 					</alepo-core:div>
 				</alepo-core:div>
 			</div>
@@ -316,3 +312,4 @@
 			<input type="hidden" value ="${item}" name="inventoryIndex" />
 		</c:forEach>
 	</form>
+</alepo-core:div>

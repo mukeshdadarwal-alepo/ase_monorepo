@@ -126,7 +126,7 @@ function transferInventory(url,plns)
 	
 	url = url + "&isDifferentAutoAccept=" + isDifferentAutoAccept;
 	console.log(url);
-	modalPopup('Transfer Inventory', url, '800','530',"transferInventoryPopup");
+	modalPopup('Transfer Inventory', url, '800','450',"transferInventoryPopup");
 }
 
 function checkAllInventory(obj) 

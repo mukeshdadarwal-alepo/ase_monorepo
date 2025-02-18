@@ -23,7 +23,6 @@
 
 
 <alepo-core:div class="card">
-  <div class="card">
     <form id="alepo-inventory-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">
       <h4 class="alepo-card-header generic-text-color">
         <alepo-core:message key="INVENTORY_REPOSITORY_INFORMATION" />
@@ -36,15 +35,15 @@
                 <alepo-core:message key="INVENTORY_REPOSITORY_INVENTORY_ITEM" dependson="inventoryItem" />
               </label>
             </alepo-core:div>
-            <alepo-core:div class="row">
+            <alepo-core:div class="row pb-2">
               <alepo-core:input name="inventoryItem" maxlength="50" class="" />
             </alepo-core:div>
-            <alepo-core:div class="row">
+            <alepo-core:div class="row pt-2">
               <label>
                 <alepo-core:message key="INVENTORY_REPOSITORY_INVENTORY_TYPE_INDEX" dependson="inventoryTypeIndex" />
               </label>
             </alepo-core:div>
-            <alepo-core:div class="row">
+            <alepo-core:div class="row pb-2">
               <alepo-core:select name="inventoryTypeIndex" class="inventoryTypeIndex">
                 <c:forEach items="${inventoryTypeList}" var="inventoryType">
                   <option value="${inventoryType.inventoryTypeIndex}">${inventoryType.inventoryTypeName}</option>
@@ -58,7 +57,7 @@
                 <alepo-core:message key="INVENTORY_REPOSITORY_STATUS_TO" />
               </label>
             </alepo-core:div>
-            <alepo-core:div class="row">
+            <alepo-core:div class="row pb-2">
               <alepo-core:select name="status" class="">
                 <c:forEach items="${states}" var="statesEntry">
                   <c:if test="${(statesEntry.key =='0')  || (statesEntry.key =='2') ||(statesEntry.key=='3')}">
@@ -67,12 +66,12 @@
                 </c:forEach>
               </alepo-core:select>
             </alepo-core:div>
-            <alepo-core:div class="row">
+            <alepo-core:div class="row pt-2">
               <label>
                 <alepo-core:message key="INVENTORY_REPOSITORY_QUARANTINE_PERIOD_DAYS" />
               </label>
             </alepo-core:div>
-            <alepo-core:div class="row">
+            <alepo-core:div class="row pb-2">
               <alepo-core:input name="quarantinePeriod" maxlength="11" min="0" class="number" />
             </alepo-core:div>
           </alepo-core:div>
@@ -82,7 +81,7 @@
                 <alepo-core:message key="COST" />
               </label>
             </alepo-core:div>
-            <alepo-core:div class="row" dependson="cost">
+            <alepo-core:div class="row pb-2" dependson="cost">
               <alepo-core:input name="cost" min="0" max="9999999999" class="number" value="" />
             </alepo-core:div>
             <alepo-core:div class="row pt-2">
@@ -90,7 +89,7 @@
                 <alepo-core:message key="INVENTORY_REPOSITORY_LOCATION" />
               </label>
             </alepo-core:div>
-            <alepo-core:div class="row">
+            <alepo-core:div class="row pb-2">
               <alepo-core:input readonly="readonly" name="location" value='<%=locationName%>' />
             </alepo-core:div>
           </alepo-core:div>
@@ -100,15 +99,15 @@
                 <alepo-core:message key="INVENTORY_REPOSITORY_BATCH_NUMBER" />
               </label>
             </alepo-core:div>
-            <alepo-core:div class="row" dependson="batchNumber">
+            <alepo-core:div class="row pb-2" dependson="batchNumber">
               <alepo-core:input name="batchNumber" maxlength="32" class="" />
             </alepo-core:div>
-            <alepo-core:div class="row" dependson="serailNumber">
+            <alepo-core:div class="row pt-2" dependson="serailNumber">
               <label>
                 <alepo-core:message key="INVENTORY_REPOSITORY_SERIAL_NO" />
               </label>
             </alepo-core:div>
-            <alepo-core:div class="row" dependson="serailNumber">
+            <alepo-core:div class="row pb-2" dependson="serailNumber">
               <alepo-core:input name="serialNumber" maxlength="32" class="" />
             </alepo-core:div>
           </alepo-core:div>
@@ -120,16 +119,10 @@
               </label>
               <b>None</b>
             </alepo-core:div>
-            <alepo-core:div class="row">
-              &nbsp;
-            </alepo-core:div>
-            <alepo-core:div class="row">
-              &nbsp;
-            </alepo-core:div>
           </alepo-core:div>
           <alepo-core:div class="col-md-6 pb-2">
-            <alepo-core:div class="row" >
-                <alepo-core:div class="col-md-6 d-flex" dependson="totalCapacity">
+            <alepo-core:div class="row pt-2" >
+                <alepo-core:div class="col-md-6 px-0 d-flex" dependson="totalCapacity">
                     <label>
                         <alepo-core:message key="INVENTORY_REPOSITORY_TOTALCAPACITY" />
                     </label>
@@ -149,11 +142,10 @@
         </div>
         <div class="row px-2 taglib-search-iterator">
           <alepo-core:div class="col-md-6 pb-2">
-            <alepo-core:div class="row">
-             <legend>
+            <alepo-core:div class="row px-3 pb-1">
+             <label>
                 <alepo-core:message key="PARAMETER_INFORMATION" />
-              </legend>
-              <hr />
+              </label>
             </alepo-core:div>
           </alepo-core:div>
         </div>
@@ -268,13 +260,13 @@
         </div>
         <div class="row px-4 taglib-search-iterator">
           <alepo-core:div class="col-md-6 pb-2" id="moreInventory">
-            <alepo-core:div class="row">
+            <alepo-core:div class="row px-1">
               <a href="#" onclick="jQuery('#moreInventory').css('display', 'none');jQuery('#moreInventoryLabel').css('display', '');jQuery('.invent').show(); return false;">
                 <alepo-core:message key="SHOW_MORE_PARAMETER" />
               </a>
             </alepo-core:div>
           </alepo-core:div>
-          <alepo-core:div class="row" id="moreInventoryLabel" style="display: none;">
+          <alepo-core:div class="row px-3 pb-1" id="moreInventoryLabel" style="display: none;">
            <a href="#" onclick="jQuery('#moreInventory').css('display', '');jQuery('#moreInventoryLabel').css('display', 'none');jQuery('.invent').hide();;return false;">
                 <alepo-core:message key="HIDE_MORE_PARAMETER" />
               </a>
@@ -551,19 +543,15 @@
 
 
 
-          </div> 
-          <hr />
-          <br />
- 
+          </div>
         </div>
-                      <alepo-core:div class="actions alepo-card-footer mx-2">
+          <alepo-core:div class="actions alepo-card-footer mx-2">
                 <alepo-core:submit id="save-button" languageKey="SAVE" dependson="save" iconClass="fa-solid fa-floppy-disk btn-icon" />
                 <alepo-core:button id="reset-button" languageKey="RESET" iconClass="fa-solid fa-arrows-rotate btn-outline-icon" />
                 <alepo-core:button id="cancel-button" onclick="cancelPage()" iconClass="fa-solid fa-xmark btn-outline-icon" languageKey="CANCEL" />
-              </alepo-core:div>
+          </alepo-core:div>
         
     </form>
-  </div>
 </alepo-core:div>
 
 <script type="text/javascript">

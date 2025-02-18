@@ -257,18 +257,18 @@ var  autoAcceptSet = new Set();
   color:#da1414 !important;
 }
 </style>
-	<div id="quantityBasedInventoryTransferView">
+	<div id="quantityBasedInventoryTransferView" class="pt-3">
 		<div class="card">
 		   <form id="quantityBasedInventoryTransfer">
 			  <div class="alepo-card-body">
-				 <div class=" px-4 taglib-search-iterator">
+				 <div class="taglib-search-iterator">
 						
 						  <div id="transferCriteriaTable" class=" px-4 taglib-search-iterator">
-							 <div  class="pb-2 row row_identifier filterRow searchForm">
+							 <div  class="pb-2 row row_identifier filterRow searchForm pt-3">
 								<div class="col-md-2 ">
-								   <span>
+								   <label class="ml-1">
 									  <liferay-ui:message key="INVENTORY_TYPE" />
-								   </span>
+								   </label>
 								   <font color="red">*</font><br/>
 								   <select onchange="getAvailableInventories(identifier)" class="inventorytypeNameSelect required form-control" id="inventorytypename_identifier">
 									  <option value="">Please Select</option>
@@ -282,9 +282,9 @@ var  autoAcceptSet = new Set();
 								</div>
 								
 								<div class="col-md-2  ">
-								   <span>
+								   <label class="ml-1">
 									  <liferay-ui:message key="Batch" />
-								   </span>
+								   </label>
 								   <br/>
 								   <input type="text" class="modalInput form-control" placeholder="Batch No" onchange="getAvailableInventories(identifier)" id="BatchNo_identifier">													
 								</div>
@@ -292,10 +292,10 @@ var  autoAcceptSet = new Set();
 							
 
 								<div class="col-md-3  ">
-									<span>
+									<label>
 										<liferay-ui:message key="SerialNumber" />
-									</span>
-									<div class="row ">
+									</label>
+									<div class="row px-3 ">
 										<input style="width: 45%;" class="form-control" type="number" placeholder="From"	onchange="getAvailableInventories(identifier)" id="SerialNumberFrom_identifier">						
 									<input style="width: 45%;" class="form-control" type="number" placeholder="To" onchange="getAvailableInventories(identifier)" id="SerialNumberTo_identifier" >
 									</div>
@@ -306,19 +306,19 @@ var  autoAcceptSet = new Set();
 								<input type="hidden" id="isAutoAccept_identifier" value="" >
 							
 								<div class="col-md-2">
-								   <span>
+								   <label>
 									  <liferay-ui:message key="Available Quantity" />
-								   </span>
+								   </label>
 							        <br/>
-								   <div class="mt-2" id="AvailableQuantity_identifier">0</div>
+								   <div class="mt-2 ml-1" id="AvailableQuantity_identifier">0</div>
 								</div>
 								
 								<div class="col-md-2  ">
-								   <span>
+								   <label>
 									  <liferay-ui:message key="Transfer Quantity" />
-								   </span>
+								   </label>
 								   <font color="red">*</font><br/>
-								   <input class="required form-control" type="number" onchange="validateQuantity(identifier)" placeholder="Quantity"	value="" id="TransferQuantity_identifier">
+								   <input class="required form-control ml-1" type="number" onchange="validateQuantity(identifier)" placeholder="Quantity"	value="" id="TransferQuantity_identifier">
 								</div>
 							
 								<div class="col-md-1 " >
