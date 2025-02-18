@@ -6,13 +6,9 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.model.Role;
 import com.liferay.portal.kernel.model.User;
-import com.liferay.portal.kernel.util.File;
-
-import java.util.Map;
 
 import org.keycloak.admin.client.Keycloak;
 import org.keycloak.common.VerificationException;
-import org.keycloak.representations.idm.RealmRepresentation;
 
 
 /**
