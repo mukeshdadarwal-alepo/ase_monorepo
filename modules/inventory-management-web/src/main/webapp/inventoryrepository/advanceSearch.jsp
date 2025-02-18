@@ -8,8 +8,8 @@
 				</label>
 				<br>
 				<div class="form-group search-field-group input-group" style="padding-bottom: 0.5em;">
-					<div class="input-group-prepend">
-						<select id="inputData1" style="width: 125px;">
+					<div class="input-group-prepend search-padding">
+						<select id="inputData1"  class="search-width prepend-right">
 							<option value="eq">Is</option>
 							<option value="sw">StartsWith</option>
 							<option value="ew">EndsWith</option>
@@ -26,8 +26,8 @@
 				</label>
 				<br>
 				<div class="form-group search-field-group input-group" style="padding-bottom: 0.5em;">
-					<div class="input-group-prepend">
-						<select id="inputData2" style="width: 125px;">
+					<div class="input-group-prepend search-padding">
+						<select id="inputData2"  class="search-width prepend-right">
 							<option value="eq">Is</option>
 							<option value="sw">StartsWith</option>
 							<option value="ew">EndsWith</option>
@@ -44,8 +44,8 @@
 				</label>
 				<br>
 				<div class="form-group search-field-group input-group" style="padding-bottom: 0.5em;">
-					<div class="input-group-prepend">
-						<select id="inputData3" style="width: 125px;">
+					<div class="input-group-prepend search-padding">
+						<select id="inputData3"  class="search-width prepend-right">
 							<option value="eq">Is</option>
 							<option value="sw">StartsWith</option>
 							<option value="ew">EndsWith</option>
@@ -64,8 +64,8 @@
 				</label>
 				<br>
 				<div class="form-group search-field-group input-group" style="padding-bottom: 0.5em;">
-					<div class="input-group-prepend">
-						<select id="inputData4" style="width: 125px;">
+					<div class="input-group-prepend search-padding">
+						<select id="inputData4"  class="search-width prepend-right">
 							<option value="eq">Is</option>
 							<option value="sw">StartsWith</option>
 							<option value="ew">EndsWith</option>
@@ -82,8 +82,8 @@
 				</label>
 				<br>
 				<div class="form-group search-field-group input-group" style="padding-bottom: 0.5em;">
-					<div class="input-group-prepend">
-						<select id="inputData5" style="width: 125px;">
+					<div class="input-group-prepend search-padding">
+						<select id="inputData5"  class="search-width prepend-right">
 							<option value="eq">Is</option>
 							<option value="sw">StartsWith</option>
 							<option value="ew">EndsWith</option>
@@ -100,8 +100,8 @@
 				</label>
 				<br>
 				<div class="form-group search-field-group input-group" style="padding-bottom: 0.5em;">
-					<div class="input-group-prepend">
-						<select id="inputData6" style="width: 125px;">
+					<div class="input-group-prepend search-padding">
+						<select id="inputData6"  class="search-width prepend-right">
 							<option value="eq">Is</option>
 							<option value="sw">StartsWith</option>
 							<option value="ew">EndsWith</option>
@@ -120,8 +120,8 @@
 				</label>
 				<br>
 				<div class="form-group search-field-group input-group" style="padding-bottom: 0.5em;">
-					<div class="input-group-prepend">
-						<select id="inputData7" style="width: 125px;">
+					<div class="input-group-prepend search-padding">
+						<select id="inputData7"  class="search-width prepend-right">
 							<option value="eq">Is</option>
 							<option value="sw">StartsWith</option>
 							<option value="ew">EndsWith</option>
@@ -138,8 +138,8 @@
 				</label>
 				<br>
 				<div class="form-group search-field-group input-group" style="padding-bottom: 0.5em;">
-					<div class="input-group-prepend">
-						<select id="inputData8" style="width: 125px;">
+					<div class="input-group-prepend search-padding">
+						<select id="inputData8"  class="search-width prepend-right">
 							<option value="eq">Is</option>
 							<option value="sw">StartsWith</option>
 							<option value="ew">EndsWith</option>
@@ -156,8 +156,8 @@
 				</label>
 				<br>
 				<div class="form-group search-field-group input-group" style="padding-bottom: 0.5em;">
-					<div class="input-group-prepend">
-						<select id="inputData9" style="width: 125px;">
+					<div class="input-group-prepend search-padding">
+						<select id="inputData9"  class="search-width prepend-right">
 							<option value="eq">Is</option>
 							<option value="sw">StartsWith</option>
 							<option value="ew">EndsWith</option>
@@ -176,8 +176,8 @@
 				</label>
 				<br>
 				<div class="form-group search-field-group input-group" style="padding-bottom: 0.5em;">
-					<div class="input-group-prepend">
-						<select id="inputData10" style="width: 125px;">
+					<div class="input-group-prepend search-padding">
+						<select id="inputData10"  class="search-width prepend-right">
 							<option value="eq">Is</option>
 							<option value="sw">StartsWith</option>
 							<option value="ew">EndsWith</option>
@@ -194,8 +194,8 @@
 				</label>
 				<br>
 				<div class="form-group search-field-group input-group" style="padding-bottom: 0.5em;">
-					<div class="input-group-prepend">
-						<select id="inputData11" style="width: 125px;">
+					<div class="input-group-prepend search-padding">
+						<select id="inputData11"  class="search-width prepend-right">
 							<option value="eq">Is</option>
 							<option value="sw">StartsWith</option>
 							<option value="ew">EndsWith</option>
@@ -212,8 +212,8 @@
 				</label>
 				<br>
 				<div class="form-group search-field-group input-group" style="padding-bottom: 0.5em;">
-					<div class="input-group-prepend">
-						<select id="inputData12" style="width: 125px;">
+					<div class="input-group-prepend search-padding">
+						<select id="inputData12"  class="search-width prepend-right">
 							<option value="eq">Is</option>
 							<option value="sw">StartsWith</option>
 							<option value="ew">EndsWith</option>
@@ -232,8 +232,8 @@
 				</label>
 				<br>
 				<div class="form-group search-field-group input-group" style="padding-bottom: 0.5em;">
-					<div class="input-group-prepend">
-						<select id="inputData13" style="width: 125px;">
+					<div class="input-group-prepend search-padding">
+						<select id="inputData13"  class="search-width prepend-right">
 							<option value="eq">Is</option>
 							<option value="sw">StartsWith</option>
 							<option value="ew">EndsWith</option>
@@ -250,8 +250,8 @@
 				</label>
 				<br>
 				<div class="form-group search-field-group input-group" style="padding-bottom: 0.5em;">
-					<div class="input-group-prepend">
-						<select id="inputData14" style="width: 125px;">
+					<div class="input-group-prepend search-padding">
+						<select id="inputData14"  class="search-width prepend-right">
 							<option value="eq">Is</option>
 							<option value="sw">StartsWith</option>
 							<option value="ew">EndsWith</option>
@@ -268,8 +268,8 @@
 				</label>
 				<br>
 				<div class="form-group search-field-group input-group" style="padding-bottom: 0.5em;">
-					<div class="input-group-prepend">
-						<select id="inputData15" style="width: 125px;">
+					<div class="input-group-prepend search-padding">
+						<select id="inputData15"  class="search-width prepend-right">
 							<option value="eq">Is</option>
 							<option value="sw">StartsWith</option>
 							<option value="ew">EndsWith</option>
@@ -288,8 +288,8 @@
 				</label>
 				<br>
 				<div class="form-group search-field-group input-group" style="padding-bottom: 0.5em;">
-					<div class="input-group-prepend">
-						<select id="inputData16" style="width: 125px;">
+					<div class="input-group-prepend search-padding">
+						<select id="inputData16"  class="search-width prepend-right">
 							<option value="eq">Is</option>
 							<option value="sw">StartsWith</option>
 							<option value="ew">EndsWith</option>
@@ -306,8 +306,8 @@
 				</label>
 				<br>
 				<div class="form-group search-field-group input-group" style="padding-bottom: 0.5em;">
-					<div class="input-group-prepend">
-						<select id="inputData17" style="width: 125px;">
+					<div class="input-group-prepend search-padding">
+						<select id="inputData17"  class="search-width prepend-right">
 							<option value="eq">Is</option>
 							<option value="sw">StartsWith</option>
 							<option value="ew">EndsWith</option>
@@ -324,8 +324,8 @@
 				</label>
 				<br>
 				<div class="form-group search-field-group input-group" style="padding-bottom: 0.5em;">
-					<div class="input-group-prepend">
-						<select id="inputData18" style="width: 125px;">
+					<div class="input-group-prepend search-padding">
+						<select id="inputData18"  class="search-width prepend-right">
 							<option value="eq">Is</option>
 							<option value="sw">StartsWith</option>
 							<option value="ew">EndsWith</option>
@@ -344,8 +344,8 @@
 				</label>
 				<br>
 				<div class="form-group search-field-group input-group" style="padding-bottom: 0.5em;">
-					<div class="input-group-prepend">
-						<select id="inputData19" style="width: 125px;">
+					<div class="input-group-prepend search-padding">
+						<select id="inputData19"  class="search-width prepend-right">
 							<option value="eq">Is</option>
 							<option value="sw">StartsWith</option>
 							<option value="ew">EndsWith</option>
@@ -362,8 +362,8 @@
 				</label>
 				<br>
 				<div class="form-group search-field-group input-group" style="padding-bottom: 0.5em;">
-					<div class="input-group-prepend">
-						<select id="inputData20" style="width: 125px;">
+					<div class="input-group-prepend search-padding">
+						<select id="inputData20"  class="search-width prepend-right">
 							<option value="eq">Is</option>
 							<option value="sw">StartsWith</option>
 							<option value="ew">EndsWith</option>
@@ -380,8 +380,8 @@
 				</label>
 				<br>
 				<div class="form-group search-field-group input-group" style="padding-bottom: 0.5em;">
-					<div class="input-group-prepend">
-						<select id="inputData21" style="width: 125px;">
+					<div class="input-group-prepend search-padding">
+						<select id="inputData21"  class="search-width prepend-right">
 							<option value="eq">Is</option>
 							<option value="sw">StartsWith</option>
 							<option value="ew">EndsWith</option>
@@ -400,8 +400,8 @@
 				</label>
 				<br>
 				<div class="form-group search-field-group input-group" style="padding-bottom: 0.5em;">
-					<div class="input-group-prepend">
-						<select id="inputData22" style="width: 125px;">
+					<div class="input-group-prepend search-padding">
+						<select id="inputData22"  class="search-width prepend-right">
 							<option value="eq">Is</option>
 							<option value="sw">StartsWith</option>
 							<option value="ew">EndsWith</option>
@@ -418,8 +418,8 @@
 				</label>
 				<br>
 				<div class="form-group search-field-group input-group" style="padding-bottom: 0.5em;">
-					<div class="input-group-prepend">
-						<select id="inputData23" style="width: 125px;">
+					<div class="input-group-prepend search-padding">
+						<select id="inputData23"  class="search-width prepend-right">
 							<option value="eq">Is</option>
 							<option value="sw">StartsWith</option>
 							<option value="ew">EndsWith</option>
@@ -436,8 +436,8 @@
 				</label>
 				<br>
 				<div class="form-group search-field-group input-group" style="padding-bottom: 0.5em;">
-					<div class="input-group-prepend">
-						<select id="inputData24" style="width: 125px;">
+					<div class="input-group-prepend search-padding">
+						<select id="inputData24"  class="search-width prepend-right">
 							<option value="eq">Is</option>
 							<option value="sw">StartsWith</option>
 							<option value="ew">EndsWith</option>
@@ -456,8 +456,8 @@
 				</label>
 				<br>
 				<div class="form-group search-field-group input-group" style="padding-bottom: 0.5em;">
-					<div class="input-group-prepend">
-						<select id="inputData25" style="width: 125px;">
+					<div class="input-group-prepend search-padding">
+						<select id="inputData25"  class="search-width prepend-right">
 							<option value="eq">Is</option>
 							<option value="sw">StartsWith</option>
 							<option value="ew">EndsWith</option>
@@ -474,8 +474,8 @@
 				</label>
 				<br>
 				<div class="form-group search-field-group input-group" style="padding-bottom: 0.5em;">
-					<div class="input-group-prepend">
-						<select id="inputData26" style="width: 125px;">
+					<div class="input-group-prepend search-padding">
+						<select id="inputData26"  class="search-width prepend-right">
 							<option value="eq">Is</option>
 							<option value="sw">StartsWith</option>
 							<option value="ew">EndsWith</option>
@@ -492,8 +492,8 @@
 				</label>
 				<br>
 				<div class="form-group search-field-group input-group" style="padding-bottom: 0.5em;">
-					<div class="input-group-prepend">
-						<select id="inputData27" style="width: 125px;">
+					<div class="input-group-prepend search-padding">
+						<select id="inputData27"  class="search-width prepend-right">
 							<option value="eq">Is</option>
 							<option value="sw">StartsWith</option>
 							<option value="ew">EndsWith</option>
@@ -512,8 +512,8 @@
 				</label>
 				<br>
 				<div class="form-group search-field-group input-group" style="padding-bottom: 0.5em;">
-					<div class="input-group-prepend">
-						<select id="inputData28" style="width: 125px;">
+					<div class="input-group-prepend search-padding">
+						<select id="inputData28"  class="search-width prepend-right">
 							<option value="eq">Is</option>
 							<option value="sw">StartsWith</option>
 							<option value="ew">EndsWith</option>
@@ -530,8 +530,8 @@
 				</label>
 				<br>
 				<div class="form-group search-field-group input-group" style="padding-bottom: 0.5em;">
-					<div class="input-group-prepend">
-						<select id="inputData29" style="width: 125px;">
+					<div class="input-group-prepend search-padding">
+						<select id="inputData29"  class="search-width prepend-right">
 							<option value="eq">Is</option>
 							<option value="sw">StartsWith</option>
 							<option value="ew">EndsWith</option>
@@ -540,6 +540,15 @@
 					</div>
 					<input class="search" type="text" maxlength="50" name="table.inventoryrepository.inputData29" size="25" searchCondition="inputData29"
 					/>
+				</div>
+			</alepo-core:div>
+			<alepo-core:div class="col-md-4 pb-2">
+				<label>
+					<liferay-ui:message key="ADVANCESEARCH_inputData30" />
+				</label>
+				<br>
+				<div class="form-group search-field-group input-group" style="padding-bottom: 0.5em;">
+					<input class="toDate search sqlDate inp-bdr-rad form-control dateTime" type="text" readonly="" name="table.inventoryrepository.inputData30" size="25" searchCondition="inputData30"/>
 				</div>
 			</alepo-core:div>
 		</alepo-core:div>

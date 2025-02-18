@@ -103,7 +103,7 @@ optionMap['<%=key%>'] = optionArray;
 			 data-target="#collapse-oTableInventory-Acc-searchtab" aria-expanded="false">
 				<a class="accordion-toggle generic-text-color collapsed" data-toggle="collapse" data-parent="#accordion" href="#collapse-oTableInventory-Acc-searchtab"
 				 aria-expanded="false">
-					<liferay-ui:message key="Filters" />
+					<liferay-ui:message key="SEARCH" />
 				</a>
 			</div>
 			<div id="collapse-oTableInventory-Acc-searchtab" class="collapse" data-parent="#alepo-search-accordion-oTableInventory-Acc-searchtab"
@@ -117,8 +117,8 @@ optionMap['<%=key%>'] = optionArray;
 								</label>
 								<br />
 								<div class="form-group search-field-group input-group " style="padding-bottom: 0.5em;">
-									<div class="input-group-prepend">
-										<select id="inventoryItemCheck" style="width: 125px;">
+									<div class="input-group-prepend  search-padding">
+										<select id="inventoryItemCheck" class="prepend-right search-width">
 											<option value="eq">Is</option>
 											<option value="sw">StartsWith</option>
 											<option value="ew">EndsWith</option>
@@ -137,8 +137,8 @@ optionMap['<%=key%>'] = optionArray;
 								</label>
 								<br />
 								<div class="form-group search-field-group input-group " style="padding-bottom: 0.5em;">
-									<div class="input-group-prepend">
-										<select id="userId" style="width: 125px;">
+									<div class="input-group-prepend  search-padding">
+										<select id="userId" class="prepend-right search-width">
 											<option value="eq">Is</option>
 											<option value="sw">StartsWith</option>
 											<option value="ew">EndsWith</option>
@@ -155,8 +155,8 @@ optionMap['<%=key%>'] = optionArray;
 								</label>
 								<br />
 								<div class="form-group search-field-group input-group " style="padding-bottom: 0.5em;">
-									<div class="input-group-prepend">
-										<select id="batchNumberCheck" style="width: 125px;">
+									<div class="input-group-prepend  search-padding">
+										<select id="batchNumberCheck" class="prepend-right search-width">
 											<option value="eq">Is</option>
 											<option value="sw">StartsWith</option>
 											<option value="ew">EndsWith</option>
@@ -177,8 +177,8 @@ optionMap['<%=key%>'] = optionArray;
 								</label>
 								<br />
 								<div class="form-group search-field-group input-group " style="padding-bottom: 0.5em;">
-									<div class="input-group-prepend">
-										<select id="quarantineCheck" style="width: 125px;">
+									<div class="input-group-prepend  search-padding">
+										<select id="quarantineCheck" class="prepend-right search-width">
 											<option value="eq">Is</option>
 										</select>
 									</div>
@@ -193,8 +193,8 @@ optionMap['<%=key%>'] = optionArray;
 								</label>
 								<br />
 								<div class="form-group search-field-group input-group " style="padding-bottom: 0.5em;">
-									<div class="input-group-prepend">
-										<select id="statusCheck" style="width: 125px;">
+									<div class="input-group-prepend  search-padding">
+										<select id="statusCheck" class="prepend-right search-width">
 											<option value="eq">Is</option>
 											<option value="ne">Is Not</option>
 										</select>
@@ -221,8 +221,8 @@ optionMap['<%=key%>'] = optionArray;
 								</label>
 								<br />
 								<div class="form-group search-field-group input-group " style="padding-bottom: 0.5em;">
-									<div class="input-group-prepend">
-										<select  style="width: 125px;display: none;" id="InventoryTypeCheck">
+									<div class="input-group-prepend  search-padding">
+										<select  style="display: none;" id="InventoryTypeCheck" class="prepend-right search-width">
 											<option value="in">Is</option>
 										</select>
 									</div>
@@ -246,8 +246,8 @@ optionMap['<%=key%>'] = optionArray;
 								</label>
 								<br />
 								<div class="form-group search-field-group input-group " style="padding-bottom: 0.5em;">
-									<div class="input-group-prepend">
-										<select id="inventoryTypeCategory" style="width: 125px;">
+									<div class="input-group-prepend  search-padding">
+										<select id="inventoryTypeCategory" class="prepend-right search-width">
 											<option value="eq">Is</option>
 											<option value="ne">Not</option>
 										</select>
@@ -270,8 +270,8 @@ optionMap['<%=key%>'] = optionArray;
 								</label>
 								<br />
 								<div class="form-group search-field-group input-group " style="padding-bottom: 0.5em;">
-									<div class="input-group-prepend">
-										<select id="inventoryTypeSubCategory" style="width: 125px;">
+									<div class="input-group-prepend  search-padding">
+										<select id="inventoryTypeSubCategory" class="prepend-right search-width">
 											<option value="eq">Is</option>
 											<option value="sw">StartsWith</option>
 											<option value="ew">EndsWith</option>
@@ -290,8 +290,8 @@ optionMap['<%=key%>'] = optionArray;
 								</label>
 								<br />
 								<div class="form-group search-field-group input-group " style="padding-bottom: 0.5em;">
-									<div class="input-group-prepend">
-										<select id="locationCheck" style="width: 125px;">
+									<div class="input-group-prepend  search-padding">
+										<select id="locationCheck" class="prepend-right search-width">
 											<option value="eq">Is</option>
 											<option value="ne">Is Not</option>
 										</select>
@@ -334,8 +334,8 @@ optionMap['<%=key%>'] = optionArray;
 								</label>
 								<br>
 								<div class="form-group search-field-group input-group " style="padding-bottom: 0.5em;">
-									<div class="input-group-prepend">
-										<select id="inventoryRangeCheck">
+									<div class="input-group-prepend  search-padding">
+										<select id="inventoryRangeCheck" class="prepend-right select-width">
 											<option value="ge">Greater Than Equals</option>
 										</select>
 									</div>
@@ -348,8 +348,8 @@ optionMap['<%=key%>'] = optionArray;
 								</label>
 								<br>
 								<div class="form-group search-field-group input-group " style="padding-bottom: 0.5em;">
-									<div class="input-group-prepend">
-										<select id="inventoryRangeCheck1">
+									<div class="input-group-prepend  search-padding">
+										<select id="inventoryRangeCheck1" class="prepend-right search-width">
 											<option value="le">Less Than Equals</option>
 										</select>
 									</div>
@@ -373,7 +373,7 @@ optionMap['<%=key%>'] = optionArray;
 								</label>
 								<br>
 								<div class="form-group search-date-group input-group">
-									<select id="startDateFromCheck" style="display: none;" class="form-control">
+									<select id="startDateFromCheck" style="display: none;" class="form-control select-width">
 										<option value="ge">Greater Than Equals</option>
 									</select>
 									<input type="text" class="fromDate search sqlDate inp-bdr-rad form-control dateTime" readonly="" name="table.inventoryrepository.dateofuse"
@@ -386,7 +386,7 @@ optionMap['<%=key%>'] = optionArray;
 								</label>
 								<br>
 								<div class="form-group search-date-group input-group">
-									<select id="startDateToCheck" style="display: none;" class="form-control">
+									<select id="startDateToCheck" style="display: none;" class="form-control search-width">
 										<option value="le">Less Than Equals</option>
 									</select>
 									<input type="text" class="toDate search sqlDate inp-bdr-rad form-control dateTime" readonly="" name="table.inventoryrepository.dateofuse"
@@ -398,9 +398,11 @@ optionMap['<%=key%>'] = optionArray;
 					</alepo-core:div>
 
 					<br />
-					<a id="advancedSearchOptionsLink" class=" col-md-12 pb-2 alepo-theme-color" href="#" onclick="more(this);">
-						<h4><liferay-ui:message key="SHOW_ADVANCED_SEARCH" /></h4>
-					</a>
+					<div class="col-md-12 px-4">
+						<a id="advancedSearchOptionsLink" class="alepo-theme-color" href="#" onclick="more(this);">
+							<h8><liferay-ui:message key="SHOW_ADVANCED_SEARCH" /></h8>
+						</a>
+					</div>
 					<br />
 					<div id="showAdvancedSearch" style="display: none;">
 						<jsp:include page="advanceSearch.jsp"></jsp:include>
