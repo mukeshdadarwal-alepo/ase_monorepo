@@ -466,16 +466,6 @@ $(document).ready(function() {
 				table.inventoryrepository.inputdata8,
 				table.inventoryrepository.inputdata9,
 				table.inventoryrepository.inputdata10,
-				table.inventorytype.inputdatalabel1,
-				table.inventorytype.inputdatalabel2,
-				table.inventorytype.inputdatalabel3,
-				table.inventorytype.inputdatalabel4,
-				table.inventorytype.inputdatalabel5,
-				table.inventorytype.inputdatalabel6,
-				table.inventorytype.inputdatalabel7,
-				table.inventorytype.inputdatalabel8,
-				table.inventorytype.inputdatalabel9,
-				table.inventorytype.inputdatalabel10,
 				table.inventoryrepository.inputdata11,
 				table.inventoryrepository.inputdata12,
 				table.inventoryrepository.inputdata13,
@@ -486,16 +476,6 @@ $(document).ready(function() {
 				table.inventoryrepository.inputdata18,
 				table.inventoryrepository.inputdata19,
 				table.inventoryrepository.inputdata20,
-				table.inventorytype.inputdatalabel11,
-				table.inventorytype.inputdatalabel12,
-				table.inventorytype.inputdatalabel13,
-				table.inventorytype.inputdatalabel14,
-				table.inventorytype.inputdatalabel15,
-				table.inventorytype.inputdatalabel16,
-				table.inventorytype.inputdatalabel17,
-				table.inventorytype.inputdatalabel18,
-				table.inventorytype.inputdatalabel19,
-				table.inventorytype.inputdatalabel20,
 				table.inventoryrepository.inputdata21,
 				table.inventoryrepository.inputdata22,
 				table.inventoryrepository.inputdata23,
@@ -506,16 +486,6 @@ $(document).ready(function() {
 				table.inventoryrepository.inputdata28,
 				table.inventoryrepository.inputdata29,
 				table.inventoryrepository.inputdata30,
-				table.inventorytype.inputdatalabel21,
-				table.inventorytype.inputdatalabel22,
-				table.inventorytype.inputdatalabel23,
-				table.inventorytype.inputdatalabel24,
-				table.inventorytype.inputdatalabel25,
-				table.inventorytype.inputdatalabel26,
-				table.inventorytype.inputdatalabel27,
-				table.inventorytype.inputdatalabel28,
-				table.inventorytype.inputdatalabel29,
-				table.inventorytype.inputdatalabel30,
 				table.inventorytype.quarantineperiod@typeqp,
 				[d]table.inventoryrepository.createDate,
 				table.inventoryrepository.cost,
@@ -526,13 +496,13 @@ $(document).ready(function() {
 				[d]table.inventoryrepository.releasedate,
 				table.inventorytype.isAutoAccept,
 				history,
-				null" 
+				null"
 		queryId="inventoryrepository.list"
 		processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 		entityClass="<%=InventoryRepository.class.getName()%>"
 		languageKeyPrefix="INVENTORY_REPOSITORY"
 		sortedColumnIndex="1,2" 
-		hiddenColumnsIndex="5,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73" 
+		hiddenColumnsIndex="5,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43"
 		deleteVisible="false" 
 		linkColumnIndex="1"
 	    deleteKeyColumnIndex="1"
@@ -562,22 +532,22 @@ $(document).ready(function() {
     	</fnrender>
     	
 
-		<fnrender columnIndex="72">
+		<fnrender columnIndex="42">
         	return toDateTimeFormat(row['createDate']);
     	</fnrender>
-		<fnrender columnIndex="73">
+		<fnrender columnIndex="43">
 		    return currencyFormater(row['cost'],'<%=currencyPattern%>');
 		</fnrender>
-		<fnrender columnIndex="76">
+		<fnrender columnIndex="46">
 		   return row['availableCapacity'];
 		</fnrender>
-		<fnrender columnIndex="78">
+		<fnrender columnIndex="48">
         	return toDateTimeFormat(row['releasedate']);
     	</fnrender>
-		<fnrender columnIndex="79">
+		<fnrender columnIndex="49">
         	return capitalize(row['isAutoAccept']);
     	</fnrender>
-		<fnrender columnIndex="80">
+		<fnrender columnIndex="50">
         	return '<a href="javascript:;;" onclick="return historyPopup('+row['inventoryrepositoryindex']+')">History</a>';
     	</fnrender>
     	
