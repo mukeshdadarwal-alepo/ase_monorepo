@@ -280,7 +280,7 @@
                 %>
                     <div class="search-input-container width80">
                         <input  type="<%=validation.contains("mask")?"password":"text" %>" <%=displayType==3?"readonly":"" %>
-                                maxlength="50" value="<%=stiValue%>"
+                                value="<%=stiValue%>"
                                 name="parameterValue_<%=serviceOptionElementName+"_"+serviceParameter.getParameterName()%>"
                                 id="outputDataId<%=serviceOptionElementName+"_"+serviceParameter.getParameterName()%>"
                                 class='<%=validation.replaceAll(","," ") +" "+regexClass %> form-control'/>
