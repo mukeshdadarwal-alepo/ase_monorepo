@@ -3079,4 +3079,22 @@
     <changeSet author='adarsh.kotian' id='05February2024_15:45:00_tag'>
         <tagDatabase tag='12.3.3_05February2024_15:45:00' />
     </changeSet>
+	<changeSet author='ruhi.sharma' id='21Feb2024_11:45:30'>
+       <comment>CRM12.3 | Plans with AFFILIATEINDEX 0 in affiliateplans table are not visible on MPOS while onboarding | CRMUP-12788</comment>
+       <sql>
+           <![CDATA[
+   			UPDATE sqlquery SET SQLQUERY = 'SELECT [SELECT_CLAUSE] FROM plans join billingpolicies on plans.BILLINGPOLICYINDEX=billingpolicies.BILLINGPOLICYINDEX join locationplanmappings on plans.planIndex= locationplanmappings.planIndex join affiliatePlans on plans.planIndex=affiliatePlans.planIndex  WHERE 1=1 and plans.active=1  and (plans.startDate is null or plans.endDate is null or  now() between plans.startDate AND plans.endDate) or affiliateplans.affiliateIndex=0  [WHERE_CLAUSE] ORDER BY plans.PLANNAME [ORDERBY_CLAUSE]' WHERE (QUERYID = 'products.list');
+   		]]>
+       </sql>
+       <rollback>
+           <sql>
+               <![CDATA[
+   				UPDATE sqlquery SET SQLQUERY = 'SELECT [SELECT_CLAUSE] FROM plans join billingpolicies on plans.BILLINGPOLICYINDEX=billingpolicies.BILLINGPOLICYINDEX join locationplanmappings on plans.planIndex= locationplanmappings.planIndex join affiliatePlans on plans.planIndex=affiliatePlans.planIndex  WHERE 1=1 and plans.active=1  and (plans.startDate is null or plans.endDate is null or  now() between plans.startDate AND plans.endDate) [WHERE_CLAUSE] ORDER BY plans.PLANNAME [ORDERBY_CLAUSE]' WHERE (QUERYID = 'products.list');
+   			]]>
+           </sql>
+       </rollback>
+   </changeSet>
+   <changeSet author='ruhi.sharma' id='21Feb2024_11:45:30_tag'>
+       <tagDatabase tag='12.3.3_21Feb2024_11:45:30' />
+   </changeSet>
 </databaseChangeLog>
