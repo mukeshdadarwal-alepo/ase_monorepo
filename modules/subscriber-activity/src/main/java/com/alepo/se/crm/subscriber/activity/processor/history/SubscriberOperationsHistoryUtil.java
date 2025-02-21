@@ -638,6 +638,7 @@ public class SubscriberOperationsHistoryUtil implements Runnable
                 .split(",");
         List<String> operationCommands = Arrays.asList(systemConfigurationValues);
         String remoteIp = getRemoteIp();
+        Subscriber subscriber = (Subscriber) ctx.getValue(Subscriber.class.getName());
         if (!StringUtils.isEmpty(remoteIp))
         {
             logger_.debug("Operation initiated from source IP :" + remoteIp);
@@ -673,22 +674,24 @@ public class SubscriberOperationsHistoryUtil implements Runnable
         }
         else if (ctx.getUser().getScreenName().equalsIgnoreCase(DelegateContext.WSRC_SUBSYSTEM))
         {
-            operationsHistory.setOperatorID(String.valueOf(ctx.getValue("userId")));
+            if (StringUtils.isNotBlank(ctx.getStringValue("userId"))){
+                operationsHistory.setOperatorID(String.valueOf(ctx.getValue("userId")));
+            }
             operationsHistory.setSource(StringPoolExt.SOURCE_WSRC);
-        }
-        else
-        {
-            operationsHistory.setOperatorID(ctx.getUser().getScreenName());
-        }
-        Subscriber subscriber = (Subscriber) ctx.getValue(Subscriber.class.getName());
-        if (subscriber != null && !subscriber.fetchWalletBanks().isEmpty())
-        {
-            ctx.setValue("MAINWALLETBALANCE", String.valueOf(subscriber.fetchWalletBalance()));
         }
         else if (operationsHistory.getSource().equalsIgnoreCase(StringPoolExt.SOURCE_WSRC) && operationsHistory.getOperatorID() == null
                 && subscriber != null)
         {
             operationsHistory.setOperatorID(subscriber.getSubscriberId());
+        }
+        else
+        {
+            operationsHistory.setOperatorID(ctx.getUser().getScreenName());
+        }
+
+        if (subscriber != null && !subscriber.fetchWalletBanks().isEmpty())
+        {
+            ctx.setValue("MAINWALLETBALANCE", String.valueOf(subscriber.fetchWalletBalance()));
         }
         Object newObject = ctx.getValue("newObject");
         Object oldObject = ctx.getValue("oldObject");
