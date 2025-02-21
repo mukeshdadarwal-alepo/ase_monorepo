@@ -674,18 +674,20 @@ public class SubscriberOperationsHistoryUtil implements Runnable
         }
         else if (ctx.getUser().getScreenName().equalsIgnoreCase(DelegateContext.WSRC_SUBSYSTEM))
         {
-            if (StringUtils.isNotBlank(ctx.getStringValue("userId"))){
-                operationsHistory.setOperatorID(String.valueOf(ctx.getValue("userId")));
-            }
             operationsHistory.setSource(StringPoolExt.SOURCE_WSRC);
-        }
-        else if (operationsHistory.getSource().equalsIgnoreCase(StringPoolExt.SOURCE_WSRC) && operationsHistory.getOperatorID() == null
-                && subscriber != null)
-        {
-            operationsHistory.setOperatorID(subscriber.getSubscriberId());
+            if (StringUtils.isNotBlank(ctx.getStringValue("userId"))){
+                operationsHistory.setOperatorID(ctx.getStringValue("userId"));
+            }
+            else if (StringUtils.isNotBlank(ctx.getStringValue("subscriberId")))
+            {
+                operationsHistory.setOperatorID(ctx.getStringValue("subscriberId"));
+            }
+            else if(subscriber != null)
+            {
+                operationsHistory.setOperatorID(subscriber.getSubscriberId());
+            }
         }
         else
-        {
             operationsHistory.setOperatorID(ctx.getUser().getScreenName());
         }
 
