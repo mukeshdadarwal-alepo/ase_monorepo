@@ -688,6 +688,7 @@ public class SubscriberOperationsHistoryUtil implements Runnable
             }
         }
         else
+        {
             operationsHistory.setOperatorID(ctx.getUser().getScreenName());
         }
 
