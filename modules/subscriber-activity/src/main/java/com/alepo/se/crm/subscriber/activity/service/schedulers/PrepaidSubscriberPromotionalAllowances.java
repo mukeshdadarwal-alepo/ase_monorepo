@@ -188,7 +188,7 @@ public final class PrepaidSubscriberPromotionalAllowances
             String queryToExecute = usersCountQuery + promotionalServiceOpts + " )";
             logger.debug("Query To Execute : " + queryToExecute);
             List<Object> count = CustomQueryLocalServiceUtil.queryResultSet(queryToExecute, 1);
-            return count.isEmpty() ? 0 : GetterUtil.getInteger(String.valueOf(count));
+            return count.isEmpty() ? 0 : GetterUtil.getInteger(String.valueOf(count.get(0)));
         }
         catch (SystemException e)
         {
