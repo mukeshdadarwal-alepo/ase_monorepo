@@ -14,12 +14,13 @@ import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 /**
- * The AES_Algo class extends the EncoderAlgo class and provides AES-256-CBC encryption 
- * and decryption functionalities.
+ * The AES_Algo class extends the EncoderAlgo class and provides AES-256-CBC
+ * encryption and decryption functionalities.
  *
- * It encapsulates the logic for the Advanced Encryption Standard (AES) algorithm with
- * CBC mode, allowing for secure encryption and decryption of strings. This class is 
- * typically used for protecting sensitive information like passwords or personal data.
+ * It encapsulates the logic for the Advanced Encryption Standard (AES)
+ * algorithm with CBC mode, allowing for secure encryption and decryption of
+ * strings. This class is typically used for protecting sensitive information
+ * like passwords or personal data.
  *
  * @AIGeneratedComment.
  *
@@ -39,19 +40,18 @@ public class AES_Algo extends EncoderAlgo {
 	private static final int KEY_SIZE = 32;
 	private static final int IV_SIZE = 16;
 
-
 	/**
-     * Constructor for the AES_Algo class, initializes the encryption algorithm with
-     * with XOR-based key generation. It sets up the necessary parameters for the AES 
-     * encryption operations.
-     *
-     * @param objectType The type of object that determines the configuration of the AES
-     *            algorithm.
-     * @throws Exception If there is an error during the initialization of the encryption
-     *             parameters.
-     *
-     * @AIGeneratedComment.
-     */
+	 * Constructor for the AES_Algo class, initializes the encryption algorithm with
+	 * with XOR-based key generation. It sets up the necessary parameters for the
+	 * AES encryption operations.
+	 *
+	 * @param objectType The type of object that determines the configuration of the
+	 *                   AES algorithm.
+	 * @throws Exception If there is an error during the initialization of the
+	 *                   encryption parameters.
+	 *
+	 * @AIGeneratedComment.
+	 */
 	public AES_Algo(String objectType) {
 		try {
 			String userKey = getUserDefinedKey(objectType);
@@ -59,10 +59,10 @@ public class AES_Algo extends EncoderAlgo {
 
 			initializeKeyAndIV(userKey);
 
-			if (key != null) {
-				secretKey = new SecretKeySpec(key, "AES");
-				ivSpec = new IvParameterSpec(iv);
-				cipher = Cipher.getInstance("AES/CBC/PKCS5Padding");
+			if (this.key != null) {
+				this.secretKey = new SecretKeySpec(this.key, "AES");
+				this.ivSpec = new IvParameterSpec(this.iv);
+				this.cipher = Cipher.getInstance("AES/CBC/PKCS5Padding");
 			} else {
 				_log.error("Failed to generate AES encryption key");
 			}
@@ -81,14 +81,14 @@ public class AES_Algo extends EncoderAlgo {
 	private void initializeKeyAndIV(String userKey) {
 		try {
 			// Initialize key array (32 bytes) and IV array (16 bytes)
-			key = new byte[KEY_SIZE];
-			iv = new byte[IV_SIZE];
+			this.key = new byte[KEY_SIZE];
+			this.iv = new byte[IV_SIZE];
 
 			// Convert user key directly to bytes using UTF-8
 			byte[] keyBytes = userKey.getBytes(UNICODE_FORMAT);
 
 			// Copy fixed part to first half of the key
-			System.arraycopy(FIXED_KEY, 0, key, 0, IV_SIZE);
+			System.arraycopy(FIXED_KEY, 0, this.key, 0, IV_SIZE);
 
 			// Process user key for second half
 			byte[] tempKey = new byte[IV_SIZE];
@@ -104,11 +104,11 @@ public class AES_Algo extends EncoderAlgo {
 
 			// XOR with fixed key for second half of final key
 			for (int i = 0; i < IV_SIZE; i++) {
-				key[IV_SIZE + i] = (byte) (tempKey[i] ^ FIXED_KEY[i]);
+				this.key[IV_SIZE + i] = (byte) (tempKey[i] ^ FIXED_KEY[i]);
 			}
 
 			// Initialize IV to zeros
-			Arrays.fill(iv, (byte) 0);
+			Arrays.fill(this.iv, (byte) 0);
 
 			// Secure cleanup of temporary buffers
 			Arrays.fill(keyBytes, (byte) 0);
@@ -130,13 +130,13 @@ public class AES_Algo extends EncoderAlgo {
 	 * @AIGeneratedComment.
 	 */
 	public String encrypt(String plainText) {
-		if (StringUtils.isBlank(plainText) || secretKey == null || cipher == null) {
+		if (StringUtils.isBlank(plainText) || this.secretKey == null || this.cipher == null) {
 			return "";
 		}
 		try {
-			cipher.init(Cipher.ENCRYPT_MODE, secretKey, ivSpec);
+			this.cipher.init(Cipher.ENCRYPT_MODE, this.secretKey, this.ivSpec);
 			byte[] utf8 = plainText.getBytes(UNICODE_FORMAT);
-			byte[] ciphertext = cipher.doFinal(utf8);
+			byte[] ciphertext = this.cipher.doFinal(utf8);
 			return new String(Hex.encodeHex(ciphertext));
 		} catch (Exception e) {
 			_log.error("Encryption failed: " + e.getMessage(), e);
@@ -156,13 +156,13 @@ public class AES_Algo extends EncoderAlgo {
 	 * @AIGeneratedComment.
 	 */
 	public String decrypt(String encryptedString) {
-		if (StringUtils.isBlank(encryptedString) || secretKey == null || cipher == null) {
+		if (StringUtils.isBlank(encryptedString) || this.secretKey == null || this.cipher == null) {
 			return "";
 		}
 		try {
-			cipher.init(Cipher.DECRYPT_MODE, secretKey, ivSpec);
+			this.cipher.init(Cipher.DECRYPT_MODE, this.secretKey, this.ivSpec);
 			byte[] cleartext = Hex.decodeHex(encryptedString.toCharArray());
-			byte[] plainText = cipher.doFinal(cleartext);
+			byte[] plainText = this.cipher.doFinal(cleartext);
 			return new String(plainText, UNICODE_FORMAT);
 		} catch (Exception e) {
 			_log.error("Decryption failed: " + e.getMessage(), e);
