@@ -26,7 +26,7 @@ import java.util.Map;
 public class RestClientCache
 {
 
-    private static final String targetConstant = "ApplicationGateWay";
+    private static final String targetConstant = "FFM";
     /**
      * A static map that serves as the cache for storing AlepoRESTClient instances. The
      * map keys are strings that uniquely identify each REST client, and the values are
