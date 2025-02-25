@@ -139,6 +139,10 @@
 	addSubscriptionsURLwizard.setParameter("subscriberIndex",String.valueOf(subscriberIndex));
 
 	actionURL2.setParameter("mvcPath", "/360customerview/view.jsp");
+	
+	PortletURL getEsimProfileStatusUrl = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
+	        themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
+	getEsimProfileStatusUrl.setParameter("CMD", "getEsimProfileStatus");
 %>
 
 <script type="text/javascript">
@@ -371,19 +375,19 @@
 						rowOut += '</tr>';
 					}
 					if (isEsimService) {
-					<%
-					try {
-						InventoryType inventoryType = InventoryTypeLocalServiceUtil.getInventoryType("ICCID");
-   						int inventoryTypeIndex = (int) inventoryType.getInventoryTypeIndex();
-						InventoryRepository inventory = InventoryRepositoryLocalServiceUtil.getInventoryRepositoryBySubscriberAndInventory(Long.parseLong(userIndex),inventoryTypeIndex);
-						String esimProfileStatus= InventoryState.getInventoryStateName(inventory.getEsimStatus()).getFormattedName();
-						%>
-						rowOut += '<tr>';
-						rowOut += '<td width="15%" ><div class="pt-1"><label><liferay-ui:message key="ESIM_INVENTORY_REPOSITORY_STATUS_FROM" /></label></div></td><td ><%=esimProfileStatus%></td>';
-						rowOut += '</tr>';
-					<%}catch(Exception e){
-
-					} %>}
+						const getEsimProfileStatusUrl = '<%=getEsimProfileStatusUrl%>';
+						const requestData = {
+								"iccid":obj.ICCID
+						};
+						processAjaxPostRequest(getEsimProfileStatusUrl, requestData, function(error, response){
+							if(response.statusCode==0 && response.additional){
+								const esimProfileStatus = response.additional.esimProfileStatus;
+								rowOut += '<tr>';
+								rowOut += '<td width="15%" ><div class="pt-1"><label><liferay-ui:message key="ESIM_INVENTORY_REPOSITORY_STATUS_FROM" /></label></div></td><td >'+esimProfileStatus+'</td>';
+								rowOut += '</tr>';
+							}
+						}, true)
+					}
 				}
 				else
 				{
