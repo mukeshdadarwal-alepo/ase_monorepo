@@ -1399,14 +1399,15 @@ function padZeros(num) {
 }
 
 
-function processAjaxPostRequest(restAPIURL,postData, callBackFunction)
+function processAjaxPostRequest(restAPIURL,postData, callBackFunction, isSync)
 {
-	
+
 	$.ajax({
 		"dataType": 'json',
 		"type" : 'post',
 		"url" : restAPIURL,
 		'data' : postData,
+		'async': (isSync === true) ? false : true,
 		success: function(data)
 		{
 		   callBackFunction(null,data);	
