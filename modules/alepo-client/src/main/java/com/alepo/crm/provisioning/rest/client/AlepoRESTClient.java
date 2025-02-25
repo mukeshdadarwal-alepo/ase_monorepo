@@ -134,7 +134,7 @@ public class AlepoRESTClient
             {
                 throw new Exception("Invalid company ID. Company ID cannot be 0.");
             }
-            domainName = CompanyLocalServiceUtil.getCompany(this.companyId).getMx();
+            domainName = CompanyLocalServiceUtil.getCompany(this.companyId).getVirtualHostname();
             keyParamsMap = new HashMap<String, String>();
             client = HttpClient.newBuilder().version(HttpClient.Version.HTTP_1_1).connectTimeout(Duration.ofMillis(timeout)).build();
             if ("Basic".equalsIgnoreCase(authType))
