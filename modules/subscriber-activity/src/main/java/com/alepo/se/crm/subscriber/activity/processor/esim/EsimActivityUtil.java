@@ -86,6 +86,12 @@ public class EsimActivityUtil
         else
         {
             inventory = validateAndRetrieveInventory(eidValue, iccidValue, ctx);
+            String imsiValue = eSimServiceParameters.get(StringPoolExt.IMSI);
+            if (StringUtils.isBlank(imsiValue))
+            {
+                imsiValue = getIMSIFromBundledInventory(inventory, serviceRequest);
+                eSimServiceParameters.put(StringPoolExt.IMSI, imsiValue);
+            }
         }
         ctx.setValue("EID", eidValue);
         ctx.setValue("ICCID", inventory.getInventoryItem());
@@ -151,7 +157,7 @@ public class EsimActivityUtil
         ServiceParameters serviceParameter = ServiceParametersLocalServiceUtil.findParameterServiceAndServiceOptions(StringPoolExt.IMSI,
                 (int) serviceRequest.getServiceIndex(), (int) serviceRequest.getServiceOptionIndex());
         String defaultValue = serviceParameter.getDefaultValue();
-        // defaultValue will be like <INV:IMSI:InputData1>
+        // defaultValue will be like <INV:ICCID:InputData1>
         defaultValue = defaultValue.replace("<", "");
         defaultValue = defaultValue.replace(">", "");
         String[] array = defaultValue.split(":");
