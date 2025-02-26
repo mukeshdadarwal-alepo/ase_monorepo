@@ -14,7 +14,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Base64;
 
 import org.json.JSONObject;
-
+import java.net.URLEncoder;
 /**
  * OktaUtil - Utility class for Okta operations
  * 
@@ -63,12 +63,13 @@ public class OktaUtil {
      * @throws AlepoCustomException If token validation fails
      */
     public JSONObject verifyToken(String token) throws AlepoCustomException {
+		HttpURLConnection conn = null;
         try {
             // Form the introspection endpoint URL
             String introspectUrl = issuerUrl + "/v1/introspect";
             
             URL url = new URL(introspectUrl);
-            HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+            conn = (HttpURLConnection) url.openConnection();
             conn.setRequestMethod("POST");
             
             // Set basic auth header with client credentials
@@ -81,11 +82,12 @@ public class OktaUtil {
             conn.setDoOutput(true);
             
             // Send request with token to introspect
-            String postData = "token=" + token + "&token_type_hint=access_token";
-            try (OutputStream os = conn.getOutputStream()) {
-                byte[] input = postData.getBytes(StandardCharsets.UTF_8);
-                os.write(input, 0, input.length);
-            }
+			String postData = String.format("token=%s&token_type_hint=access_token",
+					URLEncoder.encode(token, StandardCharsets.UTF_8.toString()));
+			try (OutputStream os = conn.getOutputStream()) {
+				byte[] input = postData.getBytes(StandardCharsets.UTF_8);
+				os.write(input, 0, input.length);
+			}
             
             // Get response
             int responseCode = conn.getResponseCode();
@@ -117,48 +119,13 @@ public class OktaUtil {
             _log.error("Error validating Okta token", e);
             throw new AlepoCustomException("Error validating Okta token: " + e.getMessage());
         }
-    }
-    
-    /**
-     * Get user info using an access token
-     * 
-     * @param token The access token to use for the user info request
-     * @return A JSONObject containing user information
-     * @throws AlepoCustomException If the user info request fails
-     */
-    public JSONObject getUserInfo(String token) throws AlepoCustomException {
-        try {
-            // Form the userinfo endpoint URL
-            String userInfoUrl = issuerUrl + "/v1/userinfo";
-            
-            URL url = new URL(userInfoUrl);
-            HttpURLConnection conn = (HttpURLConnection) url.openConnection();
-            conn.setRequestMethod("GET");
-            
-            // Set bearer token
-            conn.setRequestProperty("Authorization", "Bearer " + token);
-            
-            // Get response
-            int responseCode = conn.getResponseCode();
-            if (responseCode != 200) {
-                _log.error("Okta userinfo failed with status code: " + responseCode);
-                throw new AlepoCustomException("Failed to get user info: HTTP error code " + responseCode);
+        finally
+        {
+            if (conn != null)
+            {
+                // Close the connection
+            	conn.disconnect();
             }
-            
-            // Parse response
-            StringBuilder response = new StringBuilder();
-            try (BufferedReader br = new BufferedReader(new InputStreamReader(conn.getInputStream(), StandardCharsets.UTF_8))) {
-                String responseLine;
-                while ((responseLine = br.readLine()) != null) {
-                    response.append(responseLine);
-                }
-            }
-            
-            return new JSONObject(response.toString());
-        } 
-        catch (Exception e) {
-            _log.error("Error getting user info from Okta", e);
-            throw new AlepoCustomException("Error getting user info: " + e.getMessage());
         }
     }
 }

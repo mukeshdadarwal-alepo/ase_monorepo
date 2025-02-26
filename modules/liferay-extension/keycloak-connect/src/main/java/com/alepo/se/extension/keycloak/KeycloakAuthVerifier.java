@@ -166,18 +166,18 @@ public class KeycloakAuthVerifier implements AuthVerifier
             AccessToken accessToken = new AccessToken();
 
             // Map Okta token fields to Keycloak AccessToken fields
-            if (tokenInfo.has("sub")) {
+            if (tokenInfo.has("sub") && !tokenInfo.getString("sub").isEmpty()) {
                 accessToken.setSubject(tokenInfo.getString("sub"));
             }
 
-            if (tokenInfo.has("username")) {
+            if (tokenInfo.has("username") && !tokenInfo.getString("username").isEmpty()) {
                 accessToken.setPreferredUsername(tokenInfo.getString("username"));
-            } else if (tokenInfo.has("sub")) {
+            } else if (tokenInfo.has("sub") && !tokenInfo.getString("sub").isEmpty()) {
                 // If no username is available, use the subject as fallback
                 accessToken.setPreferredUsername(tokenInfo.getString("sub"));
             }
 
-            if (tokenInfo.has("client_id")) {
+            if (tokenInfo.has("client_id") && !tokenInfo.getString("client_id").isEmpty()) {
                 // For issued for (client_id)
                 accessToken.issuedFor = tokenInfo.getString("client_id");
             } else {
@@ -185,11 +185,11 @@ public class KeycloakAuthVerifier implements AuthVerifier
                 accessToken.issuedFor = PropsUtil.get(PROP_OKTA_CLIENT_ID);
             }
 
-            if (tokenInfo.has("exp")) {
+            if (tokenInfo.has("exp") && !tokenInfo.isNull("exp")) {
                 accessToken.expiration(tokenInfo.getInt("exp"));
             }
 
-            if (tokenInfo.has("iat")) {
+            if (tokenInfo.has("iat") && !tokenInfo.isNull("iat")) {
                 accessToken.issuedAt(tokenInfo.getInt("iat"));
             }
 
