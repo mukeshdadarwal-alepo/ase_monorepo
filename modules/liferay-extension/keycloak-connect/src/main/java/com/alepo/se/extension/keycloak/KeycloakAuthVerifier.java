@@ -52,6 +52,9 @@ public class KeycloakAuthVerifier implements AuthVerifier
     private static final Log _log = LogFactoryUtil.getLog(KeycloakAuthVerifier.class);
     private static final String BEARER_PREFIX = "Bearer ";
     private static final int DEFAULT_SCOPE_COUNT = 100;
+    public static final String PROP_OKTA_PROVIDER_NAME = "alepo.okta.providerName";
+    public static final String PROP_OKTA_SSO_ENABLED = "alepo.okta.sso.enabled";
+    public static final String PROP_OKTA_CLIENT_ID = "alepo.okta.openIdConnectClientId";
     @Reference
     private UserLocalService _userLocalService;
     @Reference
@@ -89,7 +92,7 @@ public class KeycloakAuthVerifier implements AuthVerifier
             }
 
             // Check if we should use Okta or Keycloak
-            boolean useOkta = Boolean.parseBoolean(PropsUtil.get("alepo.okta.sso.enabled"));
+            boolean useOkta = Boolean.parseBoolean(PropsUtil.get(PROP_OKTA_SSO_ENABLED));
 
             AccessToken tokenInfo;
             if (useOkta) {
@@ -179,7 +182,7 @@ public class KeycloakAuthVerifier implements AuthVerifier
                 accessToken.issuedFor = tokenInfo.getString("client_id");
             } else {
                 // If client_id is not available, use the configured client ID
-                accessToken.issuedFor = PropsUtil.get("alepo.okta.openIdConnectClientId");
+                accessToken.issuedFor = PropsUtil.get(PROP_OKTA_CLIENT_ID);
             }
 
             if (tokenInfo.has("exp")) {

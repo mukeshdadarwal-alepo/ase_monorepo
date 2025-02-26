@@ -30,11 +30,15 @@ public class OktaUtil {
     private String clientId;
     private String clientSecret;
     
+    public static final String PROP_OKTA_ISSUER_URL = "alepo.okta.issuerURL";
+    public static final String PROP_OKTA_CLIENT_ID = "alepo.okta.openIdConnectClientId";
+    public static final String PROP_OKTA_CLIENT_SECRET = "alepo.okta.openIdConnectClientSecret";
+
     private OktaUtil() {
         // Load configuration from portal-ext.properties
-        this.issuerUrl = PropsUtil.get("alepo.okta.issuerURL");
-        this.clientId = PropsUtil.get("alepo.okta.openIdConnectClientId");
-        this.clientSecret = PropsUtil.get("alepo.okta.openIdConnectClientSecret");
+        this.issuerUrl = PropsUtil.get(PROP_OKTA_ISSUER_URL);
+        this.clientId = PropsUtil.get(PROP_OKTA_CLIENT_ID);
+        this.clientSecret = PropsUtil.get(PROP_OKTA_CLIENT_SECRET);
         
         _log.info("OktaUtil initialized with issuer URL: " + issuerUrl);
     }
