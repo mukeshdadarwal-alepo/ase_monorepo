@@ -64,7 +64,7 @@
             modalPopup('<liferay-ui:message key="ESIM_SWITCH_SERVICES"/>', '<%=esimURL%>','500','280','esimPopup');
         }
         else{
-            showErrorAlert($('#' + formId), data.statusText);
+            showErrorAlert('', data.statusText);
         }
     }
 
