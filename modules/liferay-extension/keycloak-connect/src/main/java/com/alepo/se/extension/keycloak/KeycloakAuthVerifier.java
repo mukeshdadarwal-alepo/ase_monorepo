@@ -1,6 +1,7 @@
 package com.alepo.se.extension.keycloak;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.extension.okta.OktaUtil;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.oauth2.provider.model.OAuth2Application;
 import com.liferay.oauth2.provider.model.OAuth2Authorization;
@@ -19,6 +20,7 @@ import com.liferay.portal.kernel.security.auth.verifier.AuthVerifier;
 import com.liferay.portal.kernel.security.auth.verifier.AuthVerifierResult;
 import com.liferay.portal.kernel.service.UserLocalService;
 import com.liferay.portal.kernel.util.Portal;
+import com.liferay.portal.kernel.util.PropsUtil;
 
 import java.util.Collection;
 import java.util.Date;
@@ -27,16 +29,17 @@ import java.util.Properties;
 
 import javax.servlet.http.HttpServletRequest;
 
+import org.json.JSONObject;
 import org.keycloak.representations.AccessToken;
 import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Reference;
 
 
 /**
- * KeycloakAuthVerifier - Custom authentication verifier for Keycloak integration
+ * KeycloakAuthVerifier - Custom authentication verifier for Keycloak and Okta integration
  * 
  * This class implements Liferay's AuthVerifier interface to handle authentication using
- * Keycloak-issued bearer tokens. It validates tokens, creates/updates OAuth2
+ * Keycloak or Okta-issued bearer tokens. It validates tokens, creates/updates OAuth2
  * authorizations, and manages scope grants.
  */
 @Component(
@@ -84,21 +87,33 @@ public class KeycloakAuthVerifier implements AuthVerifier
             {
                 return authVerifierResult;
             }
-            AccessToken tokenInfo = validateKeycloakToken(token);
+
+            // Check if we should use Okta or Keycloak
+            boolean useOkta = Boolean.parseBoolean(PropsUtil.get("alepo.okta.sso.enabled"));
+
+            AccessToken tokenInfo;
+            if (useOkta) {
+                tokenInfo = validateOktaToken(token);
+            } else {
+                tokenInfo = validateKeycloakToken(token);
+            }
+
             if (tokenInfo == null)
             {
                 return authVerifierResult;
             }
+
             User user = findUser(tokenInfo.getPreferredUsername());
             if (user == null || user.getUserId() <= 0)
             {
                 return authVerifierResult;
             }
+
             setupSuccessfulAuthentication(authVerifierResult, user, token, tokenInfo);
         }
         catch (Exception e)
         {
-            _log.error("Error during Keycloak token verification", e);
+            _log.error("Error during token verification", e);
         }
         return authVerifierResult;
     }
@@ -126,6 +141,60 @@ public class KeycloakAuthVerifier implements AuthVerifier
     private AccessToken validateKeycloakToken(String token) throws AlepoCustomException
     {
         return KeycloakUtil.getInstance().verifyToken(token);
+    }
+
+    /**
+     * Validates the Okta token using introspect API and converts to Keycloak's AccessToken format
+     *
+     * @throws AlepoCustomException
+     */
+    private AccessToken validateOktaToken(String token) throws AlepoCustomException
+    {
+        try {
+            // Validate token with Okta
+            JSONObject tokenInfo = OktaUtil.getInstance().verifyToken(token);
+
+            if (!tokenInfo.optBoolean("active", false)) {
+                _log.warn("Okta token is inactive or invalid");
+                return null;
+            }
+
+            // Create a Keycloak AccessToken object to maintain compatibility
+            AccessToken accessToken = new AccessToken();
+
+            // Map Okta token fields to Keycloak AccessToken fields
+            if (tokenInfo.has("sub")) {
+                accessToken.setSubject(tokenInfo.getString("sub"));
+            }
+
+            if (tokenInfo.has("username")) {
+                accessToken.setPreferredUsername(tokenInfo.getString("username"));
+            } else if (tokenInfo.has("sub")) {
+                // If no username is available, use the subject as fallback
+                accessToken.setPreferredUsername(tokenInfo.getString("sub"));
+            }
+
+            if (tokenInfo.has("client_id")) {
+                // For issued for (client_id)
+                accessToken.issuedFor = tokenInfo.getString("client_id");
+            } else {
+                // If client_id is not available, use the configured client ID
+                accessToken.issuedFor = PropsUtil.get("alepo.okta.openIdConnectClientId");
+            }
+
+            if (tokenInfo.has("exp")) {
+                accessToken.expiration(tokenInfo.getInt("exp"));
+            }
+
+            if (tokenInfo.has("iat")) {
+                accessToken.issuedAt(tokenInfo.getInt("iat"));
+            }
+
+            return accessToken;
+        } catch (Exception e) {
+            _log.error("Error validating Okta token", e);
+            throw new AlepoCustomException("Error validating Okta token: " + e.getMessage());
+        }
     }
 
 
