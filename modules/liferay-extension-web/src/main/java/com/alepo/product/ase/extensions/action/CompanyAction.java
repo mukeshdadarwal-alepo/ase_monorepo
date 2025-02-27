@@ -168,7 +168,7 @@ public class CompanyAction extends GenericCRUDPortlet
         catch (Exception ex)
         {
             logger.error("Failed to update company: " + ex.getMessage(), ex);
-            throw ex;
+            throw new AlepoCustomException("updateTenant", LiferayExtensionErrorKeys.KEY_FAILED_TO_UPDATE_TENANT, webId);
         }
     }
 
