@@ -83,6 +83,24 @@
                     "select count(sessionId) from Sessions where companyId=${CompanyId} and parentSessionId=''", null, null, null);
             totalCount = String.valueOf(obj1.get(0));
         }
+        else if (filter_clause.equalsIgnoreCase("totalTenants"))
+        {
+            List<Object> obj1 = CustomQueryLocalServiceUtil.queryResultSet(
+                    "select count(companyId) from company", null, null, null);
+            totalCount = String.valueOf(obj1.get(0));
+        }
+        else if (filter_clause.equalsIgnoreCase("totalActiveTenants"))
+        {
+            List<Object> obj1 = CustomQueryLocalServiceUtil.queryResultSet(
+                    "select count(companyId) from company where active_=1", null, null, null);
+            totalCount = String.valueOf(obj1.get(0));
+        }
+        else if (filter_clause.equalsIgnoreCase("totalAffiliatesForAllTenants"))
+        {
+            List<Object> affObj = CustomQueryLocalServiceUtil.queryResultSet("SELECT count(affiliateIndex) FROM affiliates", null, null, null);
+            long affCount = Long.parseLong(String.valueOf(affObj.get(0)));
+            totalCount = String.valueOf(affCount);
+        }
     }
     catch (Throwable t)
     {
