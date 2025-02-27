@@ -74,4 +74,10 @@ public interface KeycloakService
 
 
     JSONObject getAuthTokenObject(String username, String password) throws AlepoCustomException;
+
+
+    boolean createRealm(String realmName, boolean enabled);
+
+
+    boolean createRealmWithImportedConfig(String newRealmName);
 }
