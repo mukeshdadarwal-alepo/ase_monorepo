@@ -128,6 +128,15 @@
 		<header-portlet-css>/css/main.css</header-portlet-css>
 		<css-class-wrapper>tenantinformation aleposewrapper</css-class-wrapper>
     </portlet>
+	<portlet>
+        <portlet-name>tenantbarchart</portlet-name>
+        <instanceable>false</instanceable>
+		<requires-namespaced-parameters>false</requires-namespaced-parameters>
+		<configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction
+		</configuration-action-class>
+		<header-portlet-css>/css/main.css</header-portlet-css>
+		<css-class-wrapper>tenantbarchart aleposewrapper</css-class-wrapper>
+    </portlet>
 	<role-mapper>
 		<role-name>administrator</role-name>
 		<role-link>Administrator</role-link>
