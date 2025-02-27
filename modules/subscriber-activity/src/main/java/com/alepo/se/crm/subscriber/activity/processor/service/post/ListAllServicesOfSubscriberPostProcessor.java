@@ -11,8 +11,10 @@ import com.alepo.se.crm.pc.service.TagsAndTokensLocalServiceUtil;
 import com.alepo.se.crm.subscriber.enums.ServiceState;
 import com.alepo.se.crm.subscriber.model.ServicesTransactions;
 import com.alepo.se.crm.subscriber.model.Subscriber;
+import com.alepo.se.crm.subscriber.model.SubscriptionIdentifier;
 import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.SubscriptionIdentifierLocalServiceUtil;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
@@ -118,6 +120,7 @@ public class ListAllServicesOfSubscriberPostProcessor extends RequestProcessorAb
                     addServiceParameters(tempMap, userId, serviceOptions);
                 }
                 addAlreadyPurchasedParameters(tempMap, serviceName, serviceOptions, serviceTransactionIndex);
+                addServiceIdentifier(tempMap, serviceTransactionIndex);
             }
             catch (SystemException | PortalException e)
             {
@@ -130,6 +133,56 @@ public class ListAllServicesOfSubscriberPostProcessor extends RequestProcessorAb
         response.setValue("rowMap", responseMap.toArray(new Map[responseMap.size()]));
         response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_SUCCESS);
         return response;
+    }
+
+    /**
+     * Adds the service identifier to the response map for a specific service transaction.
+     * The service identifier is retrieved from the subscription identifier table and
+     * formatted as "IDENTIFIERVALUE-IDENTIFIERKEY".
+     *
+     * @param tempMap The map where service identifier is to be added.
+     * @param serviceTransactionIndex The index of the service transaction.
+     */
+    private void addServiceIdentifier(Map<String, String> tempMap, long serviceTransactionIndex)
+    {
+        try
+        {
+            ServicesTransactions servicesTransactions = ServicesTransactionsLocalServiceUtil.getServicesTransactions(serviceTransactionIndex);
+            long subscriptionIdentifierIndex = servicesTransactions.getSubscriptionIdentifierIndex();
+
+            if (subscriptionIdentifierIndex > 0)
+            {
+                SubscriptionIdentifier subscriptionIdentifier = SubscriptionIdentifierLocalServiceUtil.getSubscriptionIdentifier(subscriptionIdentifierIndex);
+                if (subscriptionIdentifier != null)
+                {
+                    String identifierValue = subscriptionIdentifier.getIdentifierValue();
+                    String identifierKey = subscriptionIdentifier.getIdentifierKey();
+
+                    if (!StringUtils.isEmpty(identifierValue) && !StringUtils.isEmpty(identifierKey))
+                    {
+                        tempMap.put("serviceIdentifier", identifierValue + "-" + identifierKey);
+                        logger.debug("Added service identifier [" + identifierValue + "-" + identifierKey + "] for service transaction " +
+                                serviceTransactionIndex);
+                    }
+                    else
+                    {
+                        logger.debug("Identifier value or key is empty for subscription identifier index " + subscriptionIdentifierIndex);
+                    }
+                }
+                else
+                {
+                    logger.debug("No subscription identifier found for index " + subscriptionIdentifierIndex);
+                }
+            }
+            else
+            {
+                logger.debug("No subscription identifier index found for service transaction " + serviceTransactionIndex);
+            }
+        }
+        catch (SystemException | PortalException e)
+        {
+            logger.error("Error while adding the service identifier for service transaction index " + serviceTransactionIndex + " : " + e.getMessage());
+        }
     }
 
 
