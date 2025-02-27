@@ -9,5 +9,6 @@
 		<portlet id="imposerestriction" />
 		<portlet id="usergroup" />
 		<portlet id="applicationrole" />
+		<portlet id="tenant" />
 	</category>
 </display>
