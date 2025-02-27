@@ -287,8 +287,7 @@ public class QRCodeProcessor extends RequestProcessorAbstract
     {
         try
         {
-            QrCodeHistory qrCodeHistory = QrCodeHistoryLocalServiceUtil
-                    .createQrCodeHistory(CounterLocalServiceUtil.increment(QrCodeHistory.class.getName()));
+            QrCodeHistory qrCodeHistory = QrCodeHistoryLocalServiceUtil.createQrCodeHistory(0L);
             qrCodeHistory.setHistoryDate(new Date());
             qrCodeHistory.setQrCodeIndex(qrCode.getQrCodeIndex());
             qrCodeHistory.setGenerateDate(qrCode.getGenerateDate());

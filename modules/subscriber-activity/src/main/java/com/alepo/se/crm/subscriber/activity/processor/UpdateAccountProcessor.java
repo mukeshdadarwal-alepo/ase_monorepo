@@ -4,7 +4,9 @@ import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.model.SubscriberDetail;
+import com.alepo.se.crm.subscriber.model.SubscriberHierarchy;
 import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.SubscriberHierarchyLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.utils.PipelineOperationsConstants;
 import com.alepo.se.utils.constants.BasicErrorCodes;
@@ -233,8 +235,32 @@ public class UpdateAccountProcessor extends RequestProcessorAbstract
     private SubscriberDetail processParentSubscriber(DelegateContext ctx)
     {
         SubscriberDetail parentSubscriberDetail = getChildSubscriberDetails(ctx.getStringValue(SUBSCRIBER_ID));
-        parentSubscriberDetail.setIsMbr(true);
+        if (!parentSubscriberDetail.isIsMbr() && (parentSubscriberDetail.getMbrUserIndex() == 0))
+        {
+            parentSubscriberDetail.setIsMbr(true);
+        }
+        SubscriberHierarchy subscriberHierarchy = SubscriberHierarchyLocalServiceUtil.findBySubscriberIndex(parentSubscriberDetail.getUserIndex());
+        if (subscriberHierarchy == null)
+        {
+            LOGGER.info("No record found for parent user in subscriber hierarchy, creating new record for parent");
+            createSubscriberHierarchyForParent(parentSubscriberDetail, ctx.getStringValue(SUBSCRIBER_ID));
+        }
         return parentSubscriberDetail;
+    }
+
+
+    private void createSubscriberHierarchyForParent(SubscriberDetail parentSubscriberDetail, String subscriberId)
+    {
+        SubscriberHierarchy subscriberHierarchy = SubscriberHierarchyLocalServiceUtil
+                .createSubscriberHierarchy(parentSubscriberDetail.getUserIndex());
+        subscriberHierarchy.setSubscriberId(subscriberId);
+        subscriberHierarchy.setSubscriberName(parentSubscriberDetail.getFirstName() + " " + parentSubscriberDetail.getLastName());
+        subscriberHierarchy.setParentSubscriberIndex(parentSubscriberDetail.getMbrUserIndex());
+        subscriberHierarchy.setIsRoot(parentSubscriberDetail.getIsMbr() ? 1 : 0);
+        subscriberHierarchy.setIsParent(0);
+        subscriberHierarchy.setRootUserIndex(0);
+        subscriberHierarchy.setLevel(0);
+        SubscriberHierarchyLocalServiceUtil.addSubscriberHierarchy(subscriberHierarchy);
     }
 
 
