@@ -1,0 +1,210 @@
+<%@ include file="../init.jsp"%>
+<%@page import="com.liferay.portal.kernel.model.Company"%>
+<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
+<%@page import="com.liferay.portal.kernel.util.ParamUtil"%>
+<%@page import="javax.portlet.PortletURL"%>
+<%@page import="com.liferay.portal.kernel.portlet.PortletURLFactoryUtil"%>
+<%@page import="javax.portlet.PortletRequest"%>
+<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
+<%@page import="com.liferay.portal.kernel.service.CompanyLocalServiceUtil"%>
+
+<%
+    actionURL.setParameter("ENTITY", Company.class.getName());
+    long recId = ParamUtil.getLong(request, "recId", 0);
+    request.setAttribute("recordId", recId);
+    
+    PortletURL cancelURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(),
+            themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+    cancelURL.setParameter("mvcPath", "/tenant/tenant_list.jsp");
+    cancelURL.setWindowState(LiferayWindowState.NORMAL);
+    cancelURL.setParameter("CMD", "view");
+    
+    PortletURL editURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(),
+            themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+    editURL.setParameter("mvcPath", "/tenant/tenant_form.jsp");
+    editURL.setParameter("CMD", "form");
+    editURL.setParameter("recId", "recId_value");
+    
+    Company currentCompany = null;
+    boolean companyExists = true;
+    
+    if (recId == 0) {
+        actionURL.setParameter("CMD", "AddTenant");
+        currentCompany = CompanyLocalServiceUtil.createCompany(0);
+        currentCompany.setActive(true);
+        currentCompany.setMaxUsers(0);
+    } else {
+        actionURL.setParameter("CMD", "editTenant");
+        actionURL.setParameter("OPERATION", "edit");
+        actionURL.setParameter("companyId", recId + "");
+        try {
+            currentCompany = CompanyLocalServiceUtil.getCompany(recId);
+        } catch (Exception ex) {
+            // Handle exception if company not found
+            companyExists = false;
+            currentCompany = CompanyLocalServiceUtil.createCompany(0);
+            %>
+            <script>
+                alert("Tenant not found!");
+                window.location = '<%=cancelURL%>';
+            </script>
+            <%
+        }
+    }
+    
+    // Set company object in request attributes
+    request.setAttribute("currentCompany", currentCompany);
+    request.setAttribute("actionURL", actionURL);
+    request.setAttribute("ctxPath", ctxPath);
+%>
+
+<script type="text/javascript">    
+jQuery(document).ready(function() {
+    var recordId = "${recordId}";
+    if (recordId != 0) {
+        makeAjaxSubmit('alepo-tenant-fm', false, true);
+    } else {
+        makeAjaxSubmit('alepo-tenant-fm', true, true);
+    }
+});
+
+function getEditUrl(pKey) {
+    var url = "<%=editURL%>";
+    url = url.replace('recId_value', pKey);
+    window.location = url;
+}
+
+function onSuccessExecute(data) {
+    if (data.entity == null) {
+        // Do nothing
+    } else {
+        getEditUrl(data.entity.companyId);
+    }
+}
+
+function navigateToListPage() {
+    location.href='<%=cancelURL.toString()%>';
+}
+</script>
+
+<div class="card">
+    <div id="tenantForm">    
+        <form id="alepo-tenant-fm" name="fm" action="${actionURL}" method="POST">
+            <h4 class="alepo-card-header generic-text-color">
+                <alepo-core:message key="TENANT_INFORMATION"/>
+            </h4>
+            <div class="alepo-card-body border-bottom card-border-color">
+                <div class="row px-4 taglib-search-iterator">
+
+                   <c:if test="${recordId != 0}">
+                        <alepo-core:div dependson="companyId" class="col-md-6 pb-2">
+                            <div class="row">
+                                <alepo-core:span class="companyId">
+                                    <label><alepo-core:message key="INSTANCE_ID" dependson="companyId"/></label>
+                                </alepo-core:span>
+                            </div>
+                            <div class="row">
+                                <alepo-core:input name="displayCompanyId" maxchars="20" size="39" value="${currentCompany.companyId}" disabled="true" />
+                                <input type="hidden" name="companyId" value="${recordId}" class="required"/>
+                            </div>
+                        </alepo-core:div>
+                    </c:if>
+                
+                    <alepo-core:div dependson="webId" class="col-md-6 pb-2">
+                        <div class="row">
+                            <alepo-core:span class="webId">
+                                <label><alepo-core:message key="WEB_ID" dependson="webId"/><font color="red">*</font></label>
+                            </alepo-core:span>
+                        </div>
+                        <div class="row">
+                            <c:choose>
+                                <c:when test="${recordId!=0}">
+                                    <alepo-core:input name="webId" maxchars="75" size="39" value="${currentCompany.webId}" class="required" disabled="true" />
+                                </c:when>
+                                <c:otherwise>
+                                    <alepo-core:input name="webId" maxchars="75" size="39" class="required" />
+                                </c:otherwise>
+                            </c:choose>
+                        </div>
+                    </alepo-core:div>
+                    
+                    <alepo-core:div dependson="virtualHost" class="col-md-6 pb-2">
+                        <div class="row">
+                            <alepo-core:span class="virtualHost">
+                                <label><alepo-core:message key="VIRTUAL_HOST" dependson="virtualHost"/><font color="red">*</font></label>
+                            </alepo-core:span>
+                        </div>
+                        <div class="row">
+                            <c:choose>
+                                <c:when test="${recordId!=0}">
+                                    <alepo-core:input name="virtualHost" maxchars="100" size="39" value="${currentCompany.virtualHostname}" class="required" />
+                                </c:when>
+                                <c:otherwise>
+                                    <alepo-core:input name="virtualHost" maxchars="100" size="39" class="required" />
+                                </c:otherwise>
+                            </c:choose>
+                        </div>
+                    </alepo-core:div>
+                    
+                    <alepo-core:div dependson="mx" class="col-md-6 pb-2">
+                        <div class="row">
+                            <alepo-core:span class="mx">
+                                <label><alepo-core:message key="MAIL_DOMAIN" dependson="mx"/><font color="red">*</font></label>
+                            </alepo-core:span>
+                        </div>
+                        <div class="row">
+                            <c:choose>
+                                <c:when test="${recordId!=0}">
+                                    <alepo-core:input name="mx" maxchars="100" size="39" value="${currentCompany.mx}" class="required" />
+                                </c:when>
+                                <c:otherwise>
+                                    <alepo-core:input name="mx" maxchars="100" size="39" class="required" />
+                                </c:otherwise>
+                            </c:choose>
+                        </div>
+                    </alepo-core:div>
+                    
+                    <alepo-core:div dependson="maxUsers" class="col-md-6 pb-2">
+                        <div class="row">
+                            <alepo-core:span class="maxUsers">
+                                <label><alepo-core:message key="MAX_USERS" dependson="maxUsers"/></label>
+                            </alepo-core:span>
+                        </div>
+                        <div class="row">
+                            <c:choose>
+                                <c:when test="${recordId!=0}">
+                                    <alepo-core:input name="maxUsers" maxchars="10" size="39" value="${currentCompany.maxUsers}" />
+                                </c:when>
+                                <c:otherwise>
+                                    <alepo-core:input name="maxUsers" maxchars="10" size="39" value="0" />
+                                </c:otherwise>
+                            </c:choose>
+                        </div>
+                    </alepo-core:div>
+                    
+                    <c:if test="${recordId==0}">
+                        <input type="hidden" value="1" name="active_" />
+                    </c:if>
+                    
+                    <alepo-core:div dependson="active_" class="col-md-6 pt-4">
+                        <div class="row">
+                            <alepo-core:span class="activeLabel">
+                                <alepo-core:check id="active_" dependson="active_" checked="${currentCompany.active}" name="active_" />
+                                <label for="active_"><alepo-core:message key="ACTIVE" dependson="active_"/></label>&nbsp;&nbsp;
+                            </alepo-core:span>
+                        </div>
+                    </alepo-core:div>
+                </div>
+            </div>
+            <div class="actions alepo-card-footer mx-2">
+                <%if(recId == 0L){ %>
+                    <alepo-core:submit id="save-button" class="submitbutton" languageKey='SAVE' dependson="save" iconClass="fa-solid fa-floppy-disk btn-icon"/>
+                    <button type="button" id="reset-button" onclick="resetForm('alepo-tenant-fm')"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <alepo-core:message key="RESET" /></button>
+                <%}else{ %>
+                    <alepo-core:submit id="update-button" class="submitbutton" languageKey='UPDATE' dependson="update" iconClass="fa-solid fa-floppy-disk btn-icon"/>
+                <%} %>                
+                <alepo-core:button class="cancel-button" languageKey="CANCEL" onclick="navigateToListPage()" iconClass="fa-solid fa-xmark btn-outline-icon"/>
+            </div>
+        </form>
+    </div>
+</div>
