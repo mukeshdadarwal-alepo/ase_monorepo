@@ -794,4 +794,6 @@ UPDATE sqlquery SET SQLQUERY = 'select SELECT_CLAUSE from (select pt.provisionin
 
 INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, EXPORTENABLED) VALUES ('COMPANY.LIST', 'SELECT SELECT_CLAUSE FROM COMPANY WHERE WHERE_CLAUSE', 'ALL', 'This query is used to fetch all the companies', '0');
 
+INSERT INTO sqlquery (QUERYID, SQLQUERY, DESCRIPTION, EXPORTENABLED) VALUES ("TENANT_FORMAT_SETTINGS", "SELECT CONFIGVALUE FROM systemconfigurations WHERE ((CONFIGGROUP = 'Constants' AND CONFIGKEY = 'currencyFormat') OR (CONFIGGROUP = 'Misc' AND (CONFIGKEY = 'admin.date.format' OR CONFIGKEY = 'admin.time.format'))) AND WHERE_CLAUSE", "This query is used to fetch tenant Specific currency and date formate", "0");
+
 set FOREIGN_KEY_CHECKS = 1;
