@@ -225,7 +225,7 @@ function navigateToListPage() {
                     <c:if test="${recordId != 0}">
                         <div class="col-12">
                             <hr class="mt-3 mb-3">
-                            <h5 class="generic-text-color mb-3">Format Settings</h5>
+                            <h4 class="alepo-card-header generic-text-color"><alepo-core:message key="TENANT_FORMAT_SETTING"/></h4>
                         </div>
                         
                         <alepo-core:div dependson="dateFormat" class="col-md-6 pb-2">
