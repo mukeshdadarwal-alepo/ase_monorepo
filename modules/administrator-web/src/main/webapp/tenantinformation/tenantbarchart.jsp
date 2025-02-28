@@ -23,7 +23,7 @@
     <div class="row">
         <div class="col-12">
             <div class="data-card" style="background: white;">
-                <div class="card-title p-2">
+                <div class="card-title" style="color: #000000; font-weight: bold;">
                     <liferay-ui:message key="TENANT_DISTRIBUTION_CHART" />
                 </div>
                 <div class="card-body p-3">
