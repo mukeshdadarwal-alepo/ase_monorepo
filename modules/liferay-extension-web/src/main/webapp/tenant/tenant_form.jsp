@@ -78,14 +78,34 @@ jQuery(document).ready(function() {
 function getEditUrl(pKey) {
     var url = "<%=editURL%>";
     url = url.replace('recId_value', pKey);
-    window.location = url;
+    return url;
 }
 
 function onSuccessExecute(data) {
     if (data.entity == null) {
     } else {
-        getEditUrl(data.entity.companyId);
+        var entityId = data.entity.companyId;
+        var cmd = '${param.CMD}';
+        
+        if (cmd === 'form' || cmd === 'edit') {
+            showSuccessMessage(data.message);
+        } else {
+            window.location = getEditUrl(entityId);
+        }
     }
+}
+
+function showSuccessMessage(message) {
+    var successDiv = jQuery('<div class="alert alert-success" role="alert" style="position: fixed; top: 80px; right: 20px; z-index: 9999; padding: 15px; border-radius: 4px; box-shadow: 0 4px 8px rgba(0,0,0,0.2);">' + 
+                           '<i class="fa fa-check-circle" style="margin-right: 10px;"></i>' + 
+                           message +
+                           '</div>');
+    jQuery('body').append(successDiv);
+    setTimeout(function() {
+        successDiv.fadeOut(500, function() {
+            successDiv.remove();
+        });
+    }, 3000);
 }
 
 function navigateToListPage() {
