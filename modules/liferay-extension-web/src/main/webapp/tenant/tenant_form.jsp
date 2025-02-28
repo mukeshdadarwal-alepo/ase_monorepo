@@ -7,6 +7,9 @@
 <%@page import="javax.portlet.PortletRequest"%>
 <%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
 <%@page import="com.liferay.portal.kernel.service.CompanyLocalServiceUtil"%>
+<%@page import="com.liferay.portal.kernel.security.auth.CompanyThreadLocal"%>
+<%@page import="java.util.*"%>
+<%@page import="com.alepo.se.administrator.service.CustomQueryLocalServiceUtil"%>
 
 <%
     actionURL.setParameter("ENTITY", Company.class.getName());
@@ -39,8 +42,13 @@
         actionURL.setParameter("companyId", recId + "");
         try {
             currentCompany = CompanyLocalServiceUtil.getCompany(recId);
+            String queryStr = SqlQueriesUtil.getInstance().getQuery("TENANT_FORMAT_SETTINGS");
+            queryStr = queryStr.replace("WHERE_CLAUSE", "companyId="+recId);
+            List<Object> affObj = CustomQueryLocalServiceUtil.queryResultSet(queryStr, null, null, null);
+            request.setAttribute("dateFormat", (String)affObj.get(0));
+            request.setAttribute("timeFormat", (String)affObj.get(1));
+            request.setAttribute("currencyFormat", (String)affObj.get(2));
         } catch (Exception ex) {
-            // Handle exception if company not found
             companyExists = false;
             currentCompany = CompanyLocalServiceUtil.createCompany(0);
             %>
@@ -52,7 +60,6 @@
         }
     }
     
-    // Set company object in request attributes
     request.setAttribute("currentCompany", currentCompany);
     request.setAttribute("actionURL", actionURL);
     request.setAttribute("ctxPath", ctxPath);
@@ -76,7 +83,6 @@ function getEditUrl(pKey) {
 
 function onSuccessExecute(data) {
     if (data.entity == null) {
-        // Do nothing
     } else {
         getEditUrl(data.entity.companyId);
     }
@@ -194,6 +200,47 @@ function navigateToListPage() {
                             </alepo-core:span>
                         </div>
                     </alepo-core:div>
+                    
+                    <!-- Format fields that are only visible in edit mode -->
+                    <c:if test="${recordId != 0}">
+                        <div class="col-12">
+                            <hr class="mt-3 mb-3">
+                            <h5 class="generic-text-color mb-3">Format Settings</h5>
+                        </div>
+                        
+                        <alepo-core:div dependson="dateFormat" class="col-md-6 pb-2">
+                            <div class="row">
+                                <alepo-core:span class="dateFormat">
+                                    <label><alepo-core:message key="DATE_FORMAT" dependson="dateFormat"/><font color="red">*</font></label>
+                                </alepo-core:span>
+                            </div>
+                            <div class="row">
+                                <alepo-core:input name="dateFormat" maxchars="20" size="39" value="${dateFormat}" class="required" />
+                            </div>
+                        </alepo-core:div>
+                        
+                        <alepo-core:div dependson="timeFormat" class="col-md-6 pb-2">
+                            <div class="row">
+                                <alepo-core:span class="timeFormat">
+                                    <label><alepo-core:message key="TIME_FORMAT" dependson="timeFormat"/><font color="red">*</font></label>
+                                </alepo-core:span>
+                            </div>
+                            <div class="row">
+                                <alepo-core:input name="timeFormat" maxchars="20" size="39" value="${timeFormat}" class="required" />
+                            </div>
+                        </alepo-core:div>
+                        
+                        <alepo-core:div dependson="currencyFormat" class="col-md-6 pb-2">
+                            <div class="row">
+                                <alepo-core:span class="currencyFormat">
+                                    <label><alepo-core:message key="CURRENCY_FORMAT" dependson="currencyFormat"/><font color="red">*</font></label>
+                                </alepo-core:span>
+                            </div>
+                            <div class="row">
+                                <alepo-core:input name="currencyFormat" maxchars="20" size="39" value="${currencyFormat}" class="required" />
+                            </div>
+                        </alepo-core:div>
+                    </c:if>
                 </div>
             </div>
             <div class="actions alepo-card-footer mx-2">
