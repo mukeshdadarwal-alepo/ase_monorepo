@@ -1342,16 +1342,17 @@ public final class ServiceFacade
 
     public void handleEsimPostCancelOrUpdate(DelegateContext ctx, ServicesTransactions serviceTransaction)
     {
-        boolean isBlockICCID = Boolean.parseBoolean((String) ctx.getValue("isBlockICCID"));
-        boolean isPurchaseOperation = Boolean.parseBoolean((String) ctx.getValue("isPurchaseRequest"));
+        boolean isBlockICCID = Boolean.parseBoolean(ctx.getStringValue("isBlockICCID"));
+        boolean isPurchaseOperation = Boolean.parseBoolean(ctx.getStringValue("isPurchaseRequest"));
         if (isBlockICCID)
         {
-            blockICCID((String) ctx.getValue("iccidToBlock"));
+            blockICCID(ctx.getStringValue("iccidToBlock"));
         }
         else if (isPurchaseOperation)
         {
-            InventoryRepository inventory = InventoryRepositoryLocalServiceUtil.getInventoryRepository((String) ctx.getValue("ICCID"));
-            EsimActivityUtil.processESimCancelOrder((String) ctx.getValue("EID"), (String) ctx.getValue("ICCID"), ctx, inventory, true);
+            InventoryRepository inventory = InventoryRepositoryLocalServiceUtil.getInventoryRepository(ctx.getStringValue("ICCID"));
+            EsimActivityUtil.processESimCancelOrder(ctx.getStringValue("EID"), ctx.getStringValue("ICCID"), ctx.getStringValue("subscriberIndex"),
+                    inventory, true);
         }
     }
 
