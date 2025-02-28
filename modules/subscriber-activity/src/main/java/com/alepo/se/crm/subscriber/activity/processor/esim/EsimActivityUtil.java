@@ -100,8 +100,6 @@ public class EsimActivityUtil
         {
             inventory.setEsimStatus(InventoryState.LINKED.getIntValue());
             InventoryRepositoryLocalServiceUtil.updateInventoryRepository(inventory);
-            // TODO: Explicit operations history logging is required, check whether
-            // history can be logged implicity
             logOperationsHistory(ctx);
         }
         else
@@ -278,7 +276,7 @@ public class EsimActivityUtil
         {
             if (!isLocalInventoryFlow())
             {
-                processESimCancelOrder(eidValue, iccidValue, ctx, null, false);
+                processESimCancelOrder(eidValue, iccidValue, ctx.getStringValue("subscriberIndex"), null, false);
             }
             throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_INVENTORY_IS_UNAVAILABLE, iccidValue);
         }
@@ -302,15 +300,17 @@ public class EsimActivityUtil
     }
 
 
-    public static DelegateResponse processESimCancelOrder(String eid, String iccid, DelegateContext ctx, InventoryRepository inventory,
+    public static DelegateResponse processESimCancelOrder(String eid, String iccid, String subscriberIndex, InventoryRepository inventory,
             boolean isUpdateInventory)
     {
-        DelegateResponse cancelOrderResponse = new DelegateResponse();
         logger.info("Processing eSimCancelOrder operation with ICCID: " + iccid);
-        ctx.setValue("eid", eid);
-        ctx.setValue("iccid", iccid);
-        ctx.setValue("finalProfileStatusIndicator", StringPoolExt.AVAILABLE);
-        cancelOrderResponse = DelegateHandler.getInstance().process(ctx, PipelineOperationsConstants.ESIMCANCELORDER);
+        DelegateContext cancelOrderCtx = new DelegateContext();
+        cancelOrderCtx.setValue("eid", eid);
+        cancelOrderCtx.setValue("iccid", iccid);
+        cancelOrderCtx.setValue("finalProfileStatusIndicator", StringPoolExt.AVAILABLE);
+        cancelOrderCtx.setValue("subscriberIndex", subscriberIndex);
+        cancelOrderCtx.setOperationCode(PipelineOperationsConstants.ESIMCANCELORDER);
+        DelegateResponse cancelOrderResponse = DelegateHandler.getInstance().process(cancelOrderCtx);
         if (isUpdateInventory && cancelOrderResponse.getStatusCode() == 0)
         {
             inventory.setEsimStatus(InventoryState.AVAILABLE.getIntValue());
