@@ -86,26 +86,11 @@ function onSuccessExecute(data) {
     } else {
         var entityId = data.entity.companyId;
         var cmd = '${param.CMD}';
-        
         if (cmd === 'form' || cmd === 'edit') {
-            showSuccessMessage(data.message);
         } else {
             window.location = getEditUrl(entityId);
         }
     }
-}
-
-function showSuccessMessage(message) {
-    var successDiv = jQuery('<div class="alert alert-success" role="alert" style="position: fixed; top: 80px; right: 20px; z-index: 9999; padding: 15px; border-radius: 4px; box-shadow: 0 4px 8px rgba(0,0,0,0.2);">' + 
-                           '<i class="fa fa-check-circle" style="margin-right: 10px;"></i>' + 
-                           message +
-                           '</div>');
-    jQuery('body').append(successDiv);
-    setTimeout(function() {
-        successDiv.fadeOut(500, function() {
-            successDiv.remove();
-        });
-    }, 3000);
 }
 
 function navigateToListPage() {
@@ -223,11 +208,6 @@ function navigateToListPage() {
                     
                     <!-- Format fields that are only visible in edit mode -->
                     <c:if test="${recordId != 0}">
-                        <div class="col-12">
-                            <hr class="mt-3 mb-3">
-                            <h4 class="alepo-card-header generic-text-color"><alepo-core:message key="TENANT_FORMAT_SETTING"/></h4>
-                        </div>
-                        
                         <alepo-core:div dependson="dateFormat" class="col-md-6 pb-2">
                             <div class="row">
                                 <alepo-core:span class="dateFormat">
