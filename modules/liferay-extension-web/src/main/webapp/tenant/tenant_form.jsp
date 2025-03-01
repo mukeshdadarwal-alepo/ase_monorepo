@@ -11,6 +11,104 @@
 <%@page import="java.util.*"%>
 <%@page import="com.alepo.se.administrator.service.CustomQueryLocalServiceUtil"%>
 
+<style>
+    .loading-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.3); /* Lighter background opacity */
+        z-index: 9999;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        display: none;
+        backdrop-filter: blur(2px); /* Reduced blur */
+    }
+    
+    .loading-message {
+        background-color: white;
+        padding: 30px;
+        border-radius: 8px;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.4);
+        text-align: center;
+        min-width: 300px;
+        animation: fade-in 0.3s ease-out;
+    }
+    
+    @keyframes fade-in {
+        from { opacity: 0; transform: translateY(-20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .loading-spinner {
+        display: inline-block;
+        position: relative;
+        width: 60px;
+        height: 60px;
+        margin-bottom: 15px;
+    }
+    
+    .loading-spinner div {
+        position: absolute;
+        top: 27px;
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        background: #007bff;
+        animation-timing-function: cubic-bezier(0, 1, 1, 0);
+    }
+    
+    .loading-spinner div:nth-child(1) {
+        left: 6px;
+        animation: loading-spinner1 0.6s infinite;
+    }
+    
+    .loading-spinner div:nth-child(2) {
+        left: 6px;
+        animation: loading-spinner2 0.6s infinite;
+    }
+    
+    .loading-spinner div:nth-child(3) {
+        left: 26px;
+        animation: loading-spinner2 0.6s infinite;
+    }
+    
+    .loading-spinner div:nth-child(4) {
+        left: 45px;
+        animation: loading-spinner3 0.6s infinite;
+    }
+    
+    @keyframes loading-spinner1 {
+        0% { transform: scale(0); }
+        100% { transform: scale(1); }
+    }
+    
+    @keyframes loading-spinner2 {
+        0% { transform: translate(0, 0); }
+        100% { transform: translate(19px, 0); }
+    }
+    
+    @keyframes loading-spinner3 {
+        0% { transform: scale(1); }
+        100% { transform: scale(0); }
+    }
+    
+    .loading-text {
+        font-size: 16px;
+        font-weight: 500;
+        color: #333;
+        margin-bottom: 0;
+    }
+    
+    .loading-subtext {
+        font-size: 14px;
+        color: #666;
+        margin-top: 8px;
+    }
+</style>
+
 <%
     actionURL.setParameter("ENTITY", Company.class.getName());
     long recId = ParamUtil.getLong(request, "recId", 0);
@@ -65,6 +163,20 @@
     request.setAttribute("ctxPath", ctxPath);
 %>
 
+<%-- Loading overlay HTML with Alepo elements --%>
+<alepo-core:div id="loadingOverlay" class="loading-overlay">
+    <alepo-core:div class="loading-message">
+        <alepo-core:div class="loading-spinner">
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+        </alepo-core:div>
+        <p class="loading-text">Please wait while your company data is being generated</p>
+        <p class="loading-subtext">This may take a few moments...</p>
+    </alepo-core:div>
+</alepo-core:div>
+
 <script type="text/javascript">    
 jQuery(document).ready(function() {
     var recordId = "${recordId}";
@@ -72,8 +184,21 @@ jQuery(document).ready(function() {
         makeAjaxSubmit('alepo-tenant-fm', false, true);
     } else {
         makeAjaxSubmit('alepo-tenant-fm', true, true);
+        
+        // Only add loading overlay for save button
+        jQuery('#save-button').on('click', function() {
+            showLoadingOverlay();
+        });
     }
 });
+
+function showLoadingOverlay() {
+    document.getElementById('loadingOverlay').style.display = 'flex';
+}
+
+function hideLoadingOverlay() {
+    document.getElementById('loadingOverlay').style.display = 'none';
+}
 
 function getEditUrl(pKey) {
     var url = "<%=editURL%>";
@@ -82,6 +207,9 @@ function getEditUrl(pKey) {
 }
 
 function onSuccessExecute(data) {
+    // Hide loading overlay if it's visible
+    hideLoadingOverlay();
+    
     if (data.entity == null) {
     } else {
         var entityId = data.entity.companyId;
@@ -245,10 +373,10 @@ function navigateToListPage() {
             </div>
             <div class="actions alepo-card-footer mx-2">
                 <%if(recId == 0L){ %>
-                    <alepo-core:submit id="save-button" class="submitbutton" languageKey='SAVE' dependson="save" iconClass="fa-solid fa-floppy-disk btn-icon"/>
+                    <alepo-core:submit id="save-button" languageKey='SAVE' dependson="save" iconClass="fa-solid fa-floppy-disk btn-icon"/>
                     <button type="button" id="reset-button" onclick="resetForm('alepo-tenant-fm')"><i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <alepo-core:message key="RESET" /></button>
                 <%}else{ %>
-                    <alepo-core:submit id="update-button" class="submitbutton" languageKey='UPDATE' dependson="update" iconClass="fa-solid fa-floppy-disk btn-icon"/>
+                    <alepo-core:submit id="update-button" languageKey='UPDATE' dependson="update" iconClass="fa-solid fa-floppy-disk btn-icon"/>
                 <%} %>                
                 <alepo-core:button class="cancel-button" languageKey="CANCEL" onclick="navigateToListPage()" iconClass="fa-solid fa-xmark btn-outline-icon"/>
             </div>
