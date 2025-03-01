@@ -8,5 +8,6 @@ Import-Package: !com.google.crypto.*,\
 	!org.cryptomator.*,\
 	!org.joda.time.*,\
 	!org.opensaml.*,\
+	!com.google.errorprone.annotations,\
 	*
 -fixupmessages: "Classes found in the wrong directory"; restrict:=error; is:=warning	
