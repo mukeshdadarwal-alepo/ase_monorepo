@@ -8,6 +8,7 @@ import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.json.JSONArray;
 import com.liferay.portal.kernel.json.JSONException;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
@@ -1217,8 +1218,123 @@ public class KeycloakImpl implements KeycloakService
 
 
     /**
-     * Creates a new realm and imports configuration from source realm using partial
-     * import
+     * Updates the Identity Provider configuration after realm import. This method
+     * modifies the "crm-keycloak-oidc" provider with realm-specific settings. It replaces
+     * "alepo" with the new realm name in URLs and updates client secret if a new one is
+     * generated.
+     * 
+     * @param realmName The name of the realm containing the Identity Provider
+     * @return boolean True if update was successful, false otherwise
+     */
+    public boolean updateCrmKeycloakIdentityProvider(String realmName)
+    {
+        if (isSSOEnabled)
+        {
+            try
+            {
+                final String IDP_ALIAS = "crm-keycloak-oidc";
+                _log.info("Updating Identity Provider: " + IDP_ALIAS + " in realm: " + realmName);
+                org.keycloak.representations.idm.IdentityProviderRepresentation idp = getKeycloak().realm(realmName).identityProviders()
+                        .get(IDP_ALIAS).toRepresentation();
+                Map<String, String> config = idp.getConfig();
+                String existingAuthorizationUrl = config.get("authorizationUrl");
+                String existingTokenUrl = config.get("tokenUrl");
+                String existingLogoutUrl = config.get("logoutUrl");
+                _log.debug("existingAuthorizationUrl " + existingAuthorizationUrl);
+                _log.debug("existingTokenUrl " + existingTokenUrl);
+                String newAuthorizationUrl = existingAuthorizationUrl.replace(SOURCE_REALM, realmName);
+                String newTokenUrl = existingTokenUrl.replace(SOURCE_REALM, realmName);
+                String newLogoutUrl = existingLogoutUrl != null ? existingLogoutUrl.replace(SOURCE_REALM, realmName) : null;
+                _log.debug("newAuthorizationUrl " + newAuthorizationUrl);
+                _log.debug("newTokenUrl " + newTokenUrl);
+                config.put("authorizationUrl", newAuthorizationUrl);
+                config.put("tokenUrl", newTokenUrl);
+                if (newLogoutUrl != null)
+                {
+                    config.put("logoutUrl", newLogoutUrl);
+                }
+                idp.setConfig(config);
+                getKeycloak().realm(realmName).identityProviders().get(IDP_ALIAS).update(idp);
+                _log.info("Successfully updated Identity Provider URLs: " + IDP_ALIAS);
+                String newSecret = generateCrmClientSecret(realmName);
+                if (newSecret != null)
+                {
+                    _log.info("Updating Identity Provider with new client secret");
+                    idp = getKeycloak().realm(realmName).identityProviders().get(IDP_ALIAS).toRepresentation();
+                    config = idp.getConfig();
+                    config.put("clientSecret", newSecret);
+                    idp.setConfig(config);
+                    getKeycloak().realm(realmName).identityProviders().get(IDP_ALIAS).update(idp);
+                    _log.info("Successfully updated Identity Provider client secret: " + IDP_ALIAS);
+                }
+                return true;
+            }
+            catch (Exception e)
+            {
+                _log.error("Error updating Identity Provider: " + e.getMessage());
+                _log.trace(e);
+                return false;
+            }
+        }
+        return false;
+    }
+
+
+    /**
+     * Generates a new client secret for the CRM client if it's confidential. This method
+     * does not modify the client's access type, but only generates a new secret if the
+     * client is already set to confidential.
+     * 
+     * @param realmName The name of the realm containing the client
+     * @return String The new client secret, or null if the client is not confidential or
+     *         an error occurs
+     */
+    private String generateCrmClientSecret(String realmName)
+    {
+        try
+        {
+            final String CLIENT_ID = "CRM";
+            _log.info("Checking client configuration for: " + CLIENT_ID + " in realm: " + realmName);
+            List<org.keycloak.representations.idm.ClientRepresentation> clients = getKeycloak().realm(realmName).clients().findByClientId(CLIENT_ID);
+            if (clients.isEmpty())
+            {
+                _log.error("Client not found: " + CLIENT_ID);
+                return null;
+            }
+            String internalClientId = clients.get(0).getId();
+            org.keycloak.representations.idm.ClientRepresentation clientRep = getKeycloak().realm(realmName).clients().get(internalClientId)
+                    .toRepresentation();
+            boolean isConfidential = !clientRep.isPublicClient() && !clientRep.isBearerOnly();
+            if (isConfidential)
+            {
+                _log.info("Client " + CLIENT_ID + " is confidential, generating new secret");
+                org.keycloak.representations.idm.CredentialRepresentation credentialRep = getKeycloak().realm(realmName).clients()
+                        .get(internalClientId).generateNewSecret();
+                String newSecret = credentialRep.getValue();
+                _log.info("New client secret generated successfully for client: " + CLIENT_ID);
+                return newSecret;
+            }
+            else
+            {
+                _log.info("Client " + CLIENT_ID + " is not confidential, skipping secret generation");
+                return null;
+            }
+        }
+        catch (Exception e)
+        {
+            _log.error("Error generating client secret: " + e.getMessage());
+            _log.trace(e);
+            return null;
+        }
+    }
+
+
+    /**
+     * Updates the createRealmWithImportedConfig method to focus on updating the Identity
+     * Provider after realm creation and import.
+     * 
+     * @param newRealmName The name of the new realm
+     * @return boolean True if realm creation and configuration succeeded, false otherwise
      */
     @Override
     public boolean createRealmWithImportedConfig(String newRealmName)
@@ -1244,20 +1360,161 @@ public class KeycloakImpl implements KeycloakService
                 return false;
             }
             boolean importResult = importRealmPartial(newRealmName, sourceConfig);
-            if (importResult)
-            {
-                _log.info("Successfully completed realm creation and configuration import");
-            }
-            else
+            if (!importResult)
             {
                 _log.error("Failed to import configuration to new realm");
+                return false;
             }
-            return importResult;
+            _log.info("Successfully completed realm creation and configuration import");
+            boolean idpUpdateResult = updateCrmKeycloakIdentityProvider(newRealmName);
+            if (!idpUpdateResult)
+            {
+                _log.warn("Failed to update Identity Provider configuration, but continuing");
+            }
+            return true;
         }
         catch (Exception e)
         {
             _log.error("Error during realm creation with import: " + e.getMessage());
+            _log.trace(e);
             return false;
+        }
+    }
+
+
+    /**
+     * Retrieves the client secret for a specified client using direct HTTP calls.
+     * 
+     * @param realmName The name of the realm containing the client
+     * @param clientId The client ID of the client
+     * @return String The current client secret, or null if not found or an error occurs
+     */
+    @Override
+    public String getClientSecret(String realmName, String clientId)
+    {
+        if (!isSSOEnabled)
+        {
+            return null;
+        }
+        try
+        {
+            _log.info("Retrieving client secret for: " + clientId + " in realm: " + realmName);
+            String accessToken = null;
+            try
+            {
+                accessToken = keycloak.tokenManager().getAccessTokenString();
+            }
+            catch (Exception e)
+            {
+                _log.error("Error getting access token: " + e.getMessage());
+                return null;
+            }
+            if (accessToken == null)
+            {
+                _log.error("Failed to get access token for Keycloak admin API");
+                return null;
+            }
+            String clientUUID = findClientUUID(realmName, clientId, accessToken);
+            if (clientUUID == null)
+            {
+                return null;
+            }
+            return fetchClientSecret(realmName, clientId, clientUUID, accessToken);
+        }
+        catch (Exception e)
+        {
+            _log.error("Error retrieving client secret: " + e.getMessage());
+            _log.trace(e);
+            return null;
+        }
+    }
+
+
+    /**
+     * Finds a client's internal ID using the clientId.
+     *
+     * @param realmName The realm name
+     * @param clientId The client ID to find
+     * @param accessToken The access token for authentication
+     * @return The internal client ID or null if not found
+     */
+    private String findClientUUID(String realmName, String clientId, String accessToken)
+    {
+        try
+        {
+            java.net.http.HttpClient httpClient = java.net.http.HttpClient.newBuilder().version(java.net.http.HttpClient.Version.HTTP_1_1).build();
+            HttpRequest request = HttpRequest.newBuilder(new URI(serverURL + "/admin/realms/" + realmName + "/clients"))
+                    .header("Accept", "application/json").header("Authorization", "Bearer " + accessToken).GET().build();
+            java.net.http.HttpResponse<String> response = httpClient.send(request, BodyHandlers.ofString());
+            if (response.statusCode() != 200)
+            {
+                _log.error("Failed to get clients. Status: " + response.statusCode() + ", Response: " + response.body());
+                return null;
+            }
+            JSONArray clientsArray = JSONFactoryUtil.createJSONArray(response.body());
+            for (int i = 0; i < clientsArray.length(); i++)
+            {
+                JSONObject clientObj = clientsArray.getJSONObject(i);
+                if (clientId.equals(clientObj.getString("clientId")))
+                {
+                    boolean isPublicClient = clientObj.getBoolean("publicClient");
+                    boolean isBearerOnly = clientObj.has("bearerOnly") && clientObj.getBoolean("bearerOnly");
+                    if (isPublicClient || isBearerOnly)
+                    {
+                        _log.info("Client " + clientId + " is not confidential, no secret available");
+                        return null;
+                    }
+                    return clientObj.getString("id");
+                }
+            }
+            _log.error("Client not found: " + clientId);
+            return null;
+        }
+        catch (Exception e)
+        {
+            _log.error("Error getting client ID: " + e.getMessage());
+            _log.trace(e);
+            return null;
+        }
+    }
+
+
+    /**
+     * Fetches the client secret using the client's internal ID.
+     *
+     * @param realmName The realm name
+     * @param clientId The client ID (for logging purposes)
+     * @param internalClientId The client's internal ID
+     * @param accessToken The access token for authentication
+     * @return The client secret or null if retrieval fails
+     */
+    private String fetchClientSecret(String realmName, String clientId, String internalClientId, String accessToken)
+    {
+        try
+        {
+            java.net.http.HttpClient httpClient = java.net.http.HttpClient.newBuilder().version(java.net.http.HttpClient.Version.HTTP_1_1).build();
+            HttpRequest request = HttpRequest
+                    .newBuilder(new URI(serverURL + "/admin/realms/" + realmName + "/clients/" + internalClientId + "/client-secret"))
+                    .header("Accept", "application/json").header("Authorization", "Bearer " + accessToken).GET().build();
+            java.net.http.HttpResponse<String> response = httpClient.send(request, BodyHandlers.ofString());
+            if (response.statusCode() == 200)
+            {
+                JSONObject secretObj = JSONFactoryUtil.createJSONObject(response.body());
+                String secret = secretObj.getString("value");
+                _log.info("Successfully retrieved client secret for: " + clientId);
+                return secret;
+            }
+            else
+            {
+                _log.error("Failed to get client secret. Status: " + response.statusCode() + ", Response: " + response.body());
+                return null;
+            }
+        }
+        catch (Exception e)
+        {
+            _log.error("Error getting client secret: " + e.getMessage());
+            _log.trace(e);
+            return null;
         }
     }
 }

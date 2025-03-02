@@ -80,4 +80,7 @@ public interface KeycloakService
 
 
     boolean createRealmWithImportedConfig(String newRealmName);
+
+
+    String getClientSecret(String realmName, String clientId);
 }
