@@ -12,6 +12,7 @@ import com.alepo.se.administrator.utils.ActionResponseClass;
 import com.alepo.se.extension.constants.LiferayExtensionErrorKeys;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
+import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.language.LanguageUtil;
@@ -22,8 +23,10 @@ import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.CompanyLocalServiceUtil;
 import com.liferay.portal.kernel.transaction.Isolation;
 import com.liferay.portal.kernel.transaction.Transactional;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
 import com.liferay.portal.kernel.util.PortalUtil;
+import com.liferay.portal.kernel.util.PropsUtil;
 import com.liferay.portal.kernel.util.Validator;
 
 import java.util.HashMap;
@@ -114,8 +117,10 @@ public class CompanyAction extends GenericCRUDPortlet
             {
                 throw new AlepoCustomException("addTenant", LiferayExtensionErrorKeys.KEY_FAILED_TO_ADD_TENANT, webId);
             }
-            Company company = CompanyLocalServiceUtil.addCompany(CounterLocalServiceUtil.increment(Company.class.getName()), webId,
-                    ParamUtil.getString(req, "virtualHost"), ParamUtil.getString(req, "mx"), false, ParamUtil.getInteger(req, "maxUsers"),
+            Company company = CompanyLocalServiceUtil.addCompany(
+                    GetterUtil.getLong(PropsUtil.get("counter.initial.value.com.liferay.portal.kernel.model.Company"), 0)
+                            + CounterLocalServiceUtil.increment(Company.class.getName()),
+                    webId, ParamUtil.getString(req, "virtualHost"), ParamUtil.getString(req, "mx"), false, ParamUtil.getInteger(req, "maxUsers"),
                     ParamUtil.getBoolean(req, "active_"));
             logger.info("Successfully created new company: " + webId);
             return new ActionResponseClass(0, "Tenant Added Successfully", company);
