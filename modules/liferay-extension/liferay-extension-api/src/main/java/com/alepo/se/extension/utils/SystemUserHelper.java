@@ -15,6 +15,7 @@ import com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.Address;
+import com.liferay.portal.kernel.model.Company;
 import com.liferay.portal.kernel.model.Contact;
 import com.liferay.portal.kernel.model.Country;
 import com.liferay.portal.kernel.model.EmailAddress;
@@ -28,6 +29,7 @@ import com.liferay.portal.kernel.model.UserGroupRole;
 import com.liferay.portal.kernel.model.Website;
 import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.AddressLocalServiceUtil;
+import com.liferay.portal.kernel.service.CompanyLocalServiceUtil;
 import com.liferay.portal.kernel.service.CountryServiceUtil;
 import com.liferay.portal.kernel.service.GroupLocalServiceUtil;
 import com.liferay.portal.kernel.service.ListTypeServiceUtil;
@@ -745,14 +747,16 @@ public class SystemUserHelper
             throws PortalException, AlepoCustomException
     {
         logger.debug("addUser(");
+        Company company = CompanyLocalServiceUtil.getCompany(companyId);
         boolean sendEmail = true;
         boolean autoScreenName = false;
         boolean male = true;
-        //
         String password1 = getString(dataMap, "password", "password");
         String password2 = password1;
         String screenName = getString(dataMap, "screenName");
-        String emailAddress = getString(dataMap, "email");
+        String emailAddress = getString(dataMap, "email").contains("@")
+                ? getString(dataMap, "email").substring(0, getString(dataMap, "email").indexOf('@') + 1) + company.getMx()
+                : getString(dataMap, "email");
         String languageId = getString(dataMap, "language");
         String timeZoneId = TimeZoneUtil.getDefault().getID();
         String firstName = getString(dataMap, "firstName");
