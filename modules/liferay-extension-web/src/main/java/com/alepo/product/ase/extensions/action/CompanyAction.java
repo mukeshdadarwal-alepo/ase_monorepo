@@ -118,7 +118,7 @@ public class CompanyAction extends GenericCRUDPortlet
                 throw new AlepoCustomException("addTenant", LiferayExtensionErrorKeys.KEY_FAILED_TO_ADD_TENANT, webId);
             }
             Company company = CompanyLocalServiceUtil.addCompany(
-                    GetterUtil.getLong(PropsUtil.get("counter.initial.value.com.liferay.portal.kernel.model.Company"), 0)
+                    GetterUtil.getLong(PropsUtil.get("alepo.counter.initial.value.com.liferay.portal.kernel.model.Company"), 0)
                             + CounterLocalServiceUtil.increment(Company.class.getName()),
                     webId, ParamUtil.getString(req, "virtualHost"), ParamUtil.getString(req, "mx"), false, ParamUtil.getInteger(req, "maxUsers"),
                     ParamUtil.getBoolean(req, "active_"));
