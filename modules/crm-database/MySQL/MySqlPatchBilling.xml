@@ -189,11 +189,10 @@
     </rollback>
 </changeSet>
 
-<!-- Stored procedures -->
 <!-- Stored procedure -->
 <changeSet id="create-ps-get-next-bill-index-procedure" author="mangesh.sawant" runOnChange="true">
     <preConditions onFail="MARK_RAN">
-        <dbms type="mysql"/>
+        <dbms type="mysql,mariadb"/>
     </preConditions>
 
     <sql><![CDATA[
@@ -203,59 +202,189 @@
     <sql splitStatements="false"><![CDATA[
         CREATE PROCEDURE ps_get_next_bill_index(
             IN p_companyId INT,
-            OUT p_nextBillIndex BIGINT,
-            IN p_max_retries INT
+            OUT p_nextBillIndex BIGINT
         )
         BEGIN
-            DECLARE current_next BIGINT;
-            DECLARE range_end BIGINT;
-            DECLARE retry_count INT DEFAULT 0;
-            DECLARE success BOOLEAN DEFAULT FALSE;
+            DECLARE initialIndex BIGINT;
+            DECLARE nextId BIGINT;
             
-            IF p_max_retries IS NULL THEN
-                SET p_max_retries = 3;
+            -- Get company-specific bill index range
+            SELECT startRange INTO initialIndex
+            FROM CompanyBillRanges
+            WHERE companyId = p_companyId;
+            
+            -- Ensure company exists
+            IF initialIndex IS NULL THEN
+                SIGNAL SQLSTATE '45000'
+                SET MESSAGE_TEXT = 'Company ID not found in CompanyBillRanges';
             END IF;
             
-            retry_loop: LOOP
-                SELECT nextBillIndex, endRange 
-                INTO current_next, range_end
-                FROM CompanyBillRanges 
-                WHERE companyId = p_companyId 
-                FOR UPDATE SKIP LOCKED;
-                
-                IF current_next IS NOT NULL THEN
-                    SET success := TRUE;
-                    LEAVE retry_loop;
-                END IF;
-                
-                SET retry_count := retry_count + 1;
-                IF retry_count >= p_max_retries THEN
-                    LEAVE retry_loop;
-                END IF;
-                
-                DO SLEEP(0.1);
-            END LOOP;
+            -- Use CASE statement with company ID
+            CASE p_companyId
+                WHEN 1000 THEN
+                    INSERT INTO BillIndexGenerator_1000 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1001 THEN
+                    INSERT INTO BillIndexGenerator_1001 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1002 THEN
+                    INSERT INTO BillIndexGenerator_1002 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1003 THEN
+                    INSERT INTO BillIndexGenerator_1003 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1004 THEN
+                    INSERT INTO BillIndexGenerator_1004 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1005 THEN
+                    INSERT INTO BillIndexGenerator_1005 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1006 THEN
+                    INSERT INTO BillIndexGenerator_1006 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1007 THEN
+                    INSERT INTO BillIndexGenerator_1007 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1008 THEN
+                    INSERT INTO BillIndexGenerator_1008 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1009 THEN
+                    INSERT INTO BillIndexGenerator_1009 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1010 THEN
+                    INSERT INTO BillIndexGenerator_1010 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1011 THEN
+                    INSERT INTO BillIndexGenerator_1011 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1012 THEN
+                    INSERT INTO BillIndexGenerator_1012 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1013 THEN
+                    INSERT INTO BillIndexGenerator_1013 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1014 THEN
+                    INSERT INTO BillIndexGenerator_1014 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1015 THEN
+                    INSERT INTO BillIndexGenerator_1015 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1016 THEN
+                    INSERT INTO BillIndexGenerator_1016 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1017 THEN
+                    INSERT INTO BillIndexGenerator_1017 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1018 THEN
+                    INSERT INTO BillIndexGenerator_1018 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1019 THEN
+                    INSERT INTO BillIndexGenerator_1019 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1020 THEN
+                    INSERT INTO BillIndexGenerator_1020 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1021 THEN
+                    INSERT INTO BillIndexGenerator_1021 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1022 THEN
+                    INSERT INTO BillIndexGenerator_1022 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1023 THEN
+                    INSERT INTO BillIndexGenerator_1023 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1024 THEN
+                    INSERT INTO BillIndexGenerator_1024 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1025 THEN
+                    INSERT INTO BillIndexGenerator_1025 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1026 THEN
+                    INSERT INTO BillIndexGenerator_1026 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1027 THEN
+                    INSERT INTO BillIndexGenerator_1027 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1028 THEN
+                    INSERT INTO BillIndexGenerator_1028 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1029 THEN
+                    INSERT INTO BillIndexGenerator_1029 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1030 THEN
+                    INSERT INTO BillIndexGenerator_1030 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1031 THEN
+                    INSERT INTO BillIndexGenerator_1031 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1032 THEN
+                    INSERT INTO BillIndexGenerator_1032 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1033 THEN
+                    INSERT INTO BillIndexGenerator_1033 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1034 THEN
+                    INSERT INTO BillIndexGenerator_1034 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1035 THEN
+                    INSERT INTO BillIndexGenerator_1035 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1036 THEN
+                    INSERT INTO BillIndexGenerator_1036 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1037 THEN
+                    INSERT INTO BillIndexGenerator_1037 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1038 THEN
+                    INSERT INTO BillIndexGenerator_1038 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1039 THEN
+                    INSERT INTO BillIndexGenerator_1039 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1040 THEN
+                    INSERT INTO BillIndexGenerator_1040 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1041 THEN
+                    INSERT INTO BillIndexGenerator_1041 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1042 THEN
+                    INSERT INTO BillIndexGenerator_1042 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1043 THEN
+                    INSERT INTO BillIndexGenerator_1043 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1044 THEN
+                    INSERT INTO BillIndexGenerator_1044 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1045 THEN
+                    INSERT INTO BillIndexGenerator_1045 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1046 THEN
+                    INSERT INTO BillIndexGenerator_1046 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1047 THEN
+                    INSERT INTO BillIndexGenerator_1047 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1048 THEN
+                    INSERT INTO BillIndexGenerator_1048 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1049 THEN
+                    INSERT INTO BillIndexGenerator_1049 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1050 THEN
+                    INSERT INTO BillIndexGenerator_1050 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                ELSE
+                    SIGNAL SQLSTATE '45000'
+                    SET MESSAGE_TEXT = 'No sequence table for this company ID';
+            END CASE;
             
-            IF NOT success THEN
-                SIGNAL SQLSTATE '45000' 
-                SET MESSAGE_TEXT = 'Company ID not found in ranges table after retries';
-            END IF;
+            SET p_nextBillIndex = initialIndex + nextId;
             
-            IF current_next > range_end THEN
-                SIGNAL SQLSTATE '45000' 
-                SET MESSAGE_TEXT = 'Bill index range exhausted for company';
-            END IF;
-            
-            SET p_nextBillIndex = current_next;
-            
-            UPDATE CompanyBillRanges 
-            SET nextBillIndex = current_next + 1 
-            WHERE companyId = p_companyId
-            AND nextBillIndex = current_next;
-            
-            IF ROW_COUNT() = 0 THEN
-                SIGNAL SQLSTATE '45000' 
-                SET MESSAGE_TEXT = 'Concurrent update detected, please retry';
+            -- Ensure allocation remains within allowed range
+            IF p_nextBillIndex >= (SELECT endRange FROM CompanyBillRanges WHERE companyId = p_companyId) THEN
+                SIGNAL SQLSTATE '45000'
+                SET MESSAGE_TEXT = 'Bill index allocation failed: Range Exhausted';
             END IF;
         END;
     ]]></sql>
@@ -265,11 +394,166 @@
     </rollback>
 </changeSet>
 
-<!-- Test bill index stored procedure -->
+<!-- Bill index trigger -->
+<changeSet id="create-updated-bill-index-trigger" author="mangesh.sawant" runOnChange="true">
+    <preConditions onFail="MARK_RAN">
+        <dbms type="mysql,mariadb"/>
+    </preConditions>
+
+    <sql><![CDATA[
+        DROP TRIGGER IF EXISTS TRIGGER_BEFORE_BILLS_INSERT;
+    ]]></sql>
+
+    <sql splitStatements="false"><![CDATA[
+        CREATE TRIGGER TRIGGER_BEFORE_BILLS_INSERT 
+        BEFORE INSERT ON Bills
+        FOR EACH ROW
+        BEGIN
+            DECLARE next_bill_index BIGINT DEFAULT NULL;
+            
+            -- Get the next bill index for this company
+            CALL ps_get_next_bill_index(NEW.companyId, next_bill_index);
+            
+            -- Ensure a valid index was allocated
+            IF next_bill_index IS NULL THEN
+                SIGNAL SQLSTATE '45000'
+                SET MESSAGE_TEXT = 'Failed to allocate BILLINDEX';
+            END IF;
+            
+            -- Assign the generated bill index
+            SET NEW.BILLINDEX = next_bill_index;
+        END;
+    ]]></sql>
+
+    <rollback>
+        <sql><![CDATA[
+            DROP TRIGGER IF EXISTS TRIGGER_BEFORE_BILLS_INSERT;
+        ]]></sql>
+    </rollback>
+</changeSet>
+
+<!-- Generator tables for bill indices -->
+<changeSet id="create-bill-index-generator-tables" author="mangesh.sawant">
+    <preConditions onFail="MARK_RAN">
+        <not>
+            <tableExists tableName="BillIndexGenerator_1"/>
+        </not>
+    </preConditions>
+
+    <!-- Create generator tables for regular bills -->
+    <sql><![CDATA[
+        CREATE TABLE BillIndexGenerator_1 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE BillIndexGenerator_2 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE BillIndexGenerator_3 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE BillIndexGenerator_4 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE BillIndexGenerator_5 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE BillIndexGenerator_6 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE BillIndexGenerator_7 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE BillIndexGenerator_8 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE BillIndexGenerator_9 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE BillIndexGenerator_10 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE BillIndexGenerator_11 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE BillIndexGenerator_12 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE BillIndexGenerator_13 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE BillIndexGenerator_14 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE BillIndexGenerator_15 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE BillIndexGenerator_16 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE BillIndexGenerator_17 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE BillIndexGenerator_18 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE BillIndexGenerator_19 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE BillIndexGenerator_20 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE BillIndexGenerator_21 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE BillIndexGenerator_22 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE BillIndexGenerator_23 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE BillIndexGenerator_24 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE BillIndexGenerator_25 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE BillIndexGenerator_26 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE BillIndexGenerator_27 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE BillIndexGenerator_28 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE BillIndexGenerator_29 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE BillIndexGenerator_30 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE BillIndexGenerator_31 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE BillIndexGenerator_32 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE BillIndexGenerator_33 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE BillIndexGenerator_34 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE BillIndexGenerator_35 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE BillIndexGenerator_36 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE BillIndexGenerator_37 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE BillIndexGenerator_38 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE BillIndexGenerator_39 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE BillIndexGenerator_40 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE BillIndexGenerator_41 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE BillIndexGenerator_42 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE BillIndexGenerator_43 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE BillIndexGenerator_44 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE BillIndexGenerator_45 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE BillIndexGenerator_46 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE BillIndexGenerator_47 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE BillIndexGenerator_48 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE BillIndexGenerator_49 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE BillIndexGenerator_50 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+    ]]></sql>
+
+    <rollback>
+        <sql><![CDATA[
+            DROP TABLE IF EXISTS BillIndexGenerator_1;
+            DROP TABLE IF EXISTS BillIndexGenerator_2;
+            DROP TABLE IF EXISTS BillIndexGenerator_3;
+            DROP TABLE IF EXISTS BillIndexGenerator_4;
+            DROP TABLE IF EXISTS BillIndexGenerator_5;
+            DROP TABLE IF EXISTS BillIndexGenerator_6;
+            DROP TABLE IF EXISTS BillIndexGenerator_7;
+            DROP TABLE IF EXISTS BillIndexGenerator_8;
+            DROP TABLE IF EXISTS BillIndexGenerator_9;
+            DROP TABLE IF EXISTS BillIndexGenerator_10;
+            DROP TABLE IF EXISTS BillIndexGenerator_11;
+            DROP TABLE IF EXISTS BillIndexGenerator_12;
+            DROP TABLE IF EXISTS BillIndexGenerator_13;
+            DROP TABLE IF EXISTS BillIndexGenerator_14;
+            DROP TABLE IF EXISTS BillIndexGenerator_15;
+            DROP TABLE IF EXISTS BillIndexGenerator_16;
+            DROP TABLE IF EXISTS BillIndexGenerator_17;
+            DROP TABLE IF EXISTS BillIndexGenerator_18;
+            DROP TABLE IF EXISTS BillIndexGenerator_19;
+            DROP TABLE IF EXISTS BillIndexGenerator_20;
+            DROP TABLE IF EXISTS BillIndexGenerator_21;
+            DROP TABLE IF EXISTS BillIndexGenerator_22;
+            DROP TABLE IF EXISTS BillIndexGenerator_23;
+            DROP TABLE IF EXISTS BillIndexGenerator_24;
+            DROP TABLE IF EXISTS BillIndexGenerator_25;
+            DROP TABLE IF EXISTS BillIndexGenerator_26;
+            DROP TABLE IF EXISTS BillIndexGenerator_27;
+            DROP TABLE IF EXISTS BillIndexGenerator_28;
+            DROP TABLE IF EXISTS BillIndexGenerator_29;
+            DROP TABLE IF EXISTS BillIndexGenerator_30;
+            DROP TABLE IF EXISTS BillIndexGenerator_31;
+            DROP TABLE IF EXISTS BillIndexGenerator_32;
+            DROP TABLE IF EXISTS BillIndexGenerator_33;
+            DROP TABLE IF EXISTS BillIndexGenerator_34;
+            DROP TABLE IF EXISTS BillIndexGenerator_35;
+            DROP TABLE IF EXISTS BillIndexGenerator_36;
+            DROP TABLE IF EXISTS BillIndexGenerator_37;
+            DROP TABLE IF EXISTS BillIndexGenerator_38;
+            DROP TABLE IF EXISTS BillIndexGenerator_39;
+            DROP TABLE IF EXISTS BillIndexGenerator_40;
+            DROP TABLE IF EXISTS BillIndexGenerator_41;
+            DROP TABLE IF EXISTS BillIndexGenerator_42;
+            DROP TABLE IF EXISTS BillIndexGenerator_43;
+            DROP TABLE IF EXISTS BillIndexGenerator_44;
+            DROP TABLE IF EXISTS BillIndexGenerator_45;
+            DROP TABLE IF EXISTS BillIndexGenerator_46;
+            DROP TABLE IF EXISTS BillIndexGenerator_47;
+            DROP TABLE IF EXISTS BillIndexGenerator_48;
+            DROP TABLE IF EXISTS BillIndexGenerator_49;
+            DROP TABLE IF EXISTS BillIndexGenerator_50;
+        ]]></sql>
+    </rollback>
+</changeSet>
+
 <!-- Test bill index stored procedure -->
 <changeSet id="create-ps-get-next-test-bill-index-procedure" author="mangesh.sawant" runOnChange="true">
     <preConditions onFail="MARK_RAN">
-        <dbms type="mysql"/>
+        <dbms type="mysql,mariadb"/>
     </preConditions>
 
     <sql><![CDATA[
@@ -279,59 +563,189 @@
     <sql splitStatements="false"><![CDATA[
         CREATE PROCEDURE ps_get_next_test_bill_index(
             IN p_companyId INT,
-            OUT p_nextTestBillIndex BIGINT,
-            IN p_max_retries INT
+            OUT p_nextTestBillIndex BIGINT
         )
         BEGIN
-            DECLARE current_next BIGINT;
-            DECLARE range_end BIGINT;
-            DECLARE retry_count INT DEFAULT 0;
-            DECLARE success BOOLEAN DEFAULT FALSE;
+            DECLARE initialIndex BIGINT;
+            DECLARE nextId BIGINT;
             
-            IF p_max_retries IS NULL THEN
-                SET p_max_retries = 3;
+            -- Get company-specific bill index range
+            SELECT startRange INTO initialIndex
+            FROM CompanyBillRanges
+            WHERE companyId = p_companyId;
+            
+            -- Ensure company exists
+            IF initialIndex IS NULL THEN
+                SIGNAL SQLSTATE '45000'
+                SET MESSAGE_TEXT = 'Company ID not found in CompanyBillRanges';
             END IF;
             
-            retry_loop: LOOP
-                SELECT nextTestBillIndex, endRange 
-                INTO current_next, range_end
-                FROM CompanyBillRanges 
-                WHERE companyId = p_companyId 
-                FOR UPDATE SKIP LOCKED;
-                
-                IF current_next IS NOT NULL THEN
-                    SET success := TRUE;
-                    LEAVE retry_loop;
-                END IF;
-                
-                SET retry_count := retry_count + 1;
-                IF retry_count >= p_max_retries THEN
-                    LEAVE retry_loop;
-                END IF;
-                
-                DO SLEEP(0.1);
-            END LOOP;
+            -- Use CASE statement with company ID
+            CASE p_companyId
+                WHEN 1000 THEN
+                    INSERT INTO TestBillIndexGenerator_1000 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1001 THEN
+                    INSERT INTO TestBillIndexGenerator_1001 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1002 THEN
+                    INSERT INTO TestBillIndexGenerator_1002 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1003 THEN
+                    INSERT INTO TestBillIndexGenerator_1003 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1004 THEN
+                    INSERT INTO TestBillIndexGenerator_1004 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1005 THEN
+                    INSERT INTO TestBillIndexGenerator_1005 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1006 THEN
+                    INSERT INTO TestBillIndexGenerator_1006 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1007 THEN
+                    INSERT INTO TestBillIndexGenerator_1007 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1008 THEN
+                    INSERT INTO TestBillIndexGenerator_1008 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1009 THEN
+                    INSERT INTO TestBillIndexGenerator_1009 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1010 THEN
+                    INSERT INTO TestBillIndexGenerator_1010 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1011 THEN
+                    INSERT INTO TestBillIndexGenerator_1011 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1012 THEN
+                    INSERT INTO TestBillIndexGenerator_1012 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1013 THEN
+                    INSERT INTO TestBillIndexGenerator_1013 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1014 THEN
+                    INSERT INTO TestBillIndexGenerator_1014 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1015 THEN
+                    INSERT INTO TestBillIndexGenerator_1015 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1016 THEN
+                    INSERT INTO TestBillIndexGenerator_1016 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1017 THEN
+                    INSERT INTO TestBillIndexGenerator_1017 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1018 THEN
+                    INSERT INTO TestBillIndexGenerator_1018 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1019 THEN
+                    INSERT INTO TestBillIndexGenerator_1019 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1020 THEN
+                    INSERT INTO TestBillIndexGenerator_1020 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1021 THEN
+                    INSERT INTO TestBillIndexGenerator_1021 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1022 THEN
+                    INSERT INTO TestBillIndexGenerator_1022 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1023 THEN
+                    INSERT INTO TestBillIndexGenerator_1023 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1024 THEN
+                    INSERT INTO TestBillIndexGenerator_1024 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1025 THEN
+                    INSERT INTO TestBillIndexGenerator_1025 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1026 THEN
+                    INSERT INTO TestBillIndexGenerator_1026 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1027 THEN
+                    INSERT INTO TestBillIndexGenerator_1027 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1028 THEN
+                    INSERT INTO TestBillIndexGenerator_1028 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1029 THEN
+                    INSERT INTO TestBillIndexGenerator_1029 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1030 THEN
+                    INSERT INTO TestBillIndexGenerator_1030 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1031 THEN
+                    INSERT INTO TestBillIndexGenerator_1031 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1032 THEN
+                    INSERT INTO TestBillIndexGenerator_1032 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1033 THEN
+                    INSERT INTO TestBillIndexGenerator_1033 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1034 THEN
+                    INSERT INTO TestBillIndexGenerator_1034 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1035 THEN
+                    INSERT INTO TestBillIndexGenerator_1035 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1036 THEN
+                    INSERT INTO TestBillIndexGenerator_1036 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1037 THEN
+                    INSERT INTO TestBillIndexGenerator_1037 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1038 THEN
+                    INSERT INTO TestBillIndexGenerator_1038 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1039 THEN
+                    INSERT INTO TestBillIndexGenerator_1039 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1040 THEN
+                    INSERT INTO TestBillIndexGenerator_1040 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1041 THEN
+                    INSERT INTO TestBillIndexGenerator_1041 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1042 THEN
+                    INSERT INTO TestBillIndexGenerator_1042 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1043 THEN
+                    INSERT INTO TestBillIndexGenerator_1043 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1044 THEN
+                    INSERT INTO TestBillIndexGenerator_1044 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1045 THEN
+                    INSERT INTO TestBillIndexGenerator_1045 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1046 THEN
+                    INSERT INTO TestBillIndexGenerator_1046 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1047 THEN
+                    INSERT INTO TestBillIndexGenerator_1047 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1048 THEN
+                    INSERT INTO TestBillIndexGenerator_1048 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1049 THEN
+                    INSERT INTO TestBillIndexGenerator_1049 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                WHEN 1050 THEN
+                    INSERT INTO TestBillIndexGenerator_1050 VALUES ();
+                    SET nextId = LAST_INSERT_ID();
+                ELSE
+                    SIGNAL SQLSTATE '45000'
+                    SET MESSAGE_TEXT = 'No sequence table for this company ID';
+            END CASE;
             
-            IF NOT success THEN
-                SIGNAL SQLSTATE '45000' 
-                SET MESSAGE_TEXT = 'Company ID not found in ranges table after retries';
-            END IF;
+            SET p_nextTestBillIndex = initialIndex + nextId;
             
-            IF current_next > range_end THEN
-                SIGNAL SQLSTATE '45000' 
-                SET MESSAGE_TEXT = 'Test bill index range exhausted for company';
-            END IF;
-            
-            SET p_nextTestBillIndex = current_next;
-            
-            UPDATE CompanyBillRanges 
-            SET nextTestBillIndex = current_next + 1 
-            WHERE companyId = p_companyId
-            AND nextTestBillIndex = current_next;
-            
-            IF ROW_COUNT() = 0 THEN
-                SIGNAL SQLSTATE '45000' 
-                SET MESSAGE_TEXT = 'Concurrent update detected, please retry';
+            -- Ensure allocation remains within allowed range
+            IF p_nextTestBillIndex >= (SELECT endRange FROM CompanyBillRanges WHERE companyId = p_companyId) THEN
+                SIGNAL SQLSTATE '45000'
+                SET MESSAGE_TEXT = 'Test bill index allocation failed: Range Exhausted';
             END IF;
         END;
     ]]></sql>
@@ -341,27 +755,14 @@
     </rollback>
 </changeSet>
 
-<!-- Triggers -->
-<!-- Bill index triggers -->
-<changeSet id="create-bill-index-triggers" author="mangesh.sawant" runOnChange="true">
+<!-- Updated TestBill index trigger -->
+<changeSet id="create-updated-test-bill-index-trigger" author="mangesh.sawant" runOnChange="true">
     <preConditions onFail="MARK_RAN">
-        <dbms type="mysql"/>
+        <dbms type="mysql,mariadb"/>
     </preConditions>
 
     <sql><![CDATA[
-        DROP TRIGGER IF EXISTS TRIGGER_BEFORE_BILLS_INSERT;
         DROP TRIGGER IF EXISTS TRIGGER_BEFORE_TESTBILLS_INSERT;
-    ]]></sql>
-
-    <sql splitStatements="false"><![CDATA[
-        CREATE TRIGGER TRIGGER_BEFORE_BILLS_INSERT 
-        BEFORE INSERT ON Bills
-        FOR EACH ROW
-        BEGIN
-            DECLARE next_bill_index BIGINT;
-            CALL ps_get_next_bill_index(NEW.companyId, next_bill_index, NULL);
-            SET NEW.BILLINDEX = next_bill_index;
-        END;
     ]]></sql>
 
     <sql splitStatements="false"><![CDATA[
@@ -369,53 +770,146 @@
         BEFORE INSERT ON TestBills
         FOR EACH ROW
         BEGIN
-            DECLARE next_test_bill_index BIGINT;
-            CALL ps_get_next_test_bill_index(NEW.companyId, next_test_bill_index, NULL);
+            DECLARE next_test_bill_index BIGINT DEFAULT NULL;
+            
+            -- Get the next test bill index for this company
+            CALL ps_get_next_test_bill_index(NEW.companyId, next_test_bill_index);
+            
+            -- Ensure a valid index was allocated
+            IF next_test_bill_index IS NULL THEN
+                SIGNAL SQLSTATE '45000'
+                SET MESSAGE_TEXT = 'Failed to allocate BILLINDEX for test bill';
+            END IF;
+            
+            -- Assign the generated bill index
             SET NEW.BILLINDEX = next_test_bill_index;
         END;
     ]]></sql>
 
     <rollback>
         <sql><![CDATA[
-            DROP TRIGGER IF EXISTS TRIGGER_BEFORE_BILLS_INSERT;
             DROP TRIGGER IF EXISTS TRIGGER_BEFORE_TESTBILLS_INSERT;
         ]]></sql>
     </rollback>
 </changeSet>
 
-<!-- Warning trigger -->
-<!-- Warning trigger -->
-<changeSet id="create-company-bill-warning-trigger" author="mangesh.sawant" runOnChange="true">
+<!-- Generator tables for test bill indices -->
+<changeSet id="create-test-bill-index-generator-tables" author="mangesh.sawant">
     <preConditions onFail="MARK_RAN">
-        <dbms type="mysql"/>
+        <not>
+            <tableExists tableName="TestBillIndexGenerator_1000"/>
+        </not>
     </preConditions>
 
-    <sql splitStatements="false"><![CDATA[
-        CREATE TRIGGER TR_CompanyBillRanges_Warning
-        AFTER UPDATE ON CompanyBillRanges
-        FOR EACH ROW
-        BEGIN
-            DECLARE warning_threshold DECIMAL(5,2) DEFAULT 90.00;
-            DECLARE bill_usage_percentage DECIMAL(5,2);
-            DECLARE test_bill_usage_percentage DECIMAL(5,2);
-            
-            SET bill_usage_percentage = ((NEW.nextBillIndex - NEW.startRange) / (NEW.endRange - NEW.startRange + 1)) * 100;
-            SET test_bill_usage_percentage = ((NEW.nextTestBillIndex - NEW.startRange) / (NEW.endRange - NEW.startRange + 1)) * 100;
-            
-            IF bill_usage_percentage >= warning_threshold THEN
-                SIGNAL SQLSTATE '45000'
-                SET MESSAGE_TEXT = 'Warning: Company bill range usage exceeds 90%';
-            END IF;
-            
-            IF test_bill_usage_percentage >= warning_threshold THEN
-                SIGNAL SQLSTATE '45000'
-                SET MESSAGE_TEXT = 'Warning: Company test bill range usage exceeds 90%';
-            END IF;
-        END;
+    <!-- Create generator tables for test bills -->
+    <sql><![CDATA[
+        CREATE TABLE TestBillIndexGenerator_1000 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE TestBillIndexGenerator_1001 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE TestBillIndexGenerator_1002 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE TestBillIndexGenerator_1003 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE TestBillIndexGenerator_1004 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE TestBillIndexGenerator_1005 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE TestBillIndexGenerator_1006 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE TestBillIndexGenerator_1007 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE TestBillIndexGenerator_1008 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE TestBillIndexGenerator_1009 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE TestBillIndexGenerator_1010 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE TestBillIndexGenerator_1011 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE TestBillIndexGenerator_1012 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE TestBillIndexGenerator_1013 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE TestBillIndexGenerator_1014 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE TestBillIndexGenerator_1015 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE TestBillIndexGenerator_1016 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE TestBillIndexGenerator_1017 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE TestBillIndexGenerator_1018 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE TestBillIndexGenerator_1019 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE TestBillIndexGenerator_1020 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE TestBillIndexGenerator_1021 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE TestBillIndexGenerator_1022 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE TestBillIndexGenerator_1023 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE TestBillIndexGenerator_1024 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE TestBillIndexGenerator_1025 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE TestBillIndexGenerator_1026 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE TestBillIndexGenerator_1027 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE TestBillIndexGenerator_1028 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE TestBillIndexGenerator_1029 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE TestBillIndexGenerator_1030 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE TestBillIndexGenerator_1031 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE TestBillIndexGenerator_1032 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE TestBillIndexGenerator_1033 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE TestBillIndexGenerator_1034 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE TestBillIndexGenerator_1035 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE TestBillIndexGenerator_1036 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE TestBillIndexGenerator_1037 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE TestBillIndexGenerator_1038 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE TestBillIndexGenerator_1039 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE TestBillIndexGenerator_1040 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE TestBillIndexGenerator_1041 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE TestBillIndexGenerator_1042 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE TestBillIndexGenerator_1043 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE TestBillIndexGenerator_1044 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE TestBillIndexGenerator_1045 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE TestBillIndexGenerator_1046 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE TestBillIndexGenerator_1047 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE TestBillIndexGenerator_1048 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE TestBillIndexGenerator_1049 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
+        CREATE TABLE TestBillIndexGenerator_1050 (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY);
     ]]></sql>
 
     <rollback>
-        <sql><![CDATA[DROP TRIGGER IF EXISTS TR_CompanyBillRanges_Warning]]></sql>
+        <sql><![CDATA[
+            DROP TABLE IF EXISTS TestBillIndexGenerator_1000;
+            DROP TABLE IF EXISTS TestBillIndexGenerator_1001;
+            DROP TABLE IF EXISTS TestBillIndexGenerator_1002;
+            DROP TABLE IF EXISTS TestBillIndexGenerator_1003;
+            DROP TABLE IF EXISTS TestBillIndexGenerator_1004;
+            DROP TABLE IF EXISTS TestBillIndexGenerator_1005;
+            DROP TABLE IF EXISTS TestBillIndexGenerator_1006;
+            DROP TABLE IF EXISTS TestBillIndexGenerator_1007;
+            DROP TABLE IF EXISTS TestBillIndexGenerator_1008;
+            DROP TABLE IF EXISTS TestBillIndexGenerator_1009;
+            DROP TABLE IF EXISTS TestBillIndexGenerator_1010;
+            DROP TABLE IF EXISTS TestBillIndexGenerator_1011;
+            DROP TABLE IF EXISTS TestBillIndexGenerator_1012;
+            DROP TABLE IF EXISTS TestBillIndexGenerator_1013;
+            DROP TABLE IF EXISTS TestBillIndexGenerator_1014;
+            DROP TABLE IF EXISTS TestBillIndexGenerator_1015;
+            DROP TABLE IF EXISTS TestBillIndexGenerator_1016;
+            DROP TABLE IF EXISTS TestBillIndexGenerator_1017;
+            DROP TABLE IF EXISTS TestBillIndexGenerator_1018;
+            DROP TABLE IF EXISTS TestBillIndexGenerator_1019;
+            DROP TABLE IF EXISTS TestBillIndexGenerator_1020;
+            DROP TABLE IF EXISTS TestBillIndexGenerator_1021;
+            DROP TABLE IF EXISTS TestBillIndexGenerator_1022;
+            DROP TABLE IF EXISTS TestBillIndexGenerator_1023;
+            DROP TABLE IF EXISTS TestBillIndexGenerator_1024;
+            DROP TABLE IF EXISTS TestBillIndexGenerator_1025;
+            DROP TABLE IF EXISTS TestBillIndexGenerator_1026;
+            DROP TABLE IF EXISTS TestBillIndexGenerator_1027;
+            DROP TABLE IF EXISTS TestBillIndexGenerator_1028;
+            DROP TABLE IF EXISTS TestBillIndexGenerator_1029;
+            DROP TABLE IF EXISTS TestBillIndexGenerator_1030;
+            DROP TABLE IF EXISTS TestBillIndexGenerator_1031;
+            DROP TABLE IF EXISTS TestBillIndexGenerator_1032;
+            DROP TABLE IF EXISTS TestBillIndexGenerator_1033;
+            DROP TABLE IF EXISTS TestBillIndexGenerator_1034;
+            DROP TABLE IF EXISTS TestBillIndexGenerator_1035;
+            DROP TABLE IF EXISTS TestBillIndexGenerator_1036;
+            DROP TABLE IF EXISTS TestBillIndexGenerator_1037;
+            DROP TABLE IF EXISTS TestBillIndexGenerator_1038;
+            DROP TABLE IF EXISTS TestBillIndexGenerator_1039;
+            DROP TABLE IF EXISTS TestBillIndexGenerator_1040;
+            DROP TABLE IF EXISTS TestBillIndexGenerator_1041;
+            DROP TABLE IF EXISTS TestBillIndexGenerator_1042;
+            DROP TABLE IF EXISTS TestBillIndexGenerator_1043;
+            DROP TABLE IF EXISTS TestBillIndexGenerator_1044;
+            DROP TABLE IF EXISTS TestBillIndexGenerator_1045;
+            DROP TABLE IF EXISTS TestBillIndexGenerator_1046;
+            DROP TABLE IF EXISTS TestBillIndexGenerator_1047;
+            DROP TABLE IF EXISTS TestBillIndexGenerator_1048;
+            DROP TABLE IF EXISTS TestBillIndexGenerator_1049;
+            DROP TABLE IF EXISTS TestBillIndexGenerator_1050;
+        ]]></sql>
     </rollback>
 </changeSet>
 	
