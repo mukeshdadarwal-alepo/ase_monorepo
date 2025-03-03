@@ -104,6 +104,7 @@ public class KeycloakImpl implements KeycloakService
     public OpenIdConnectProviderRegistry openIdConnectProviderRegistry;
     boolean isKeycloakSSOEnabled = false;
     private final String SOURCE_REALM = "alepo";
+    private final String CLIENT_ID = "CRM";
 
 
     /**
@@ -1226,7 +1227,7 @@ public class KeycloakImpl implements KeycloakService
      * @param realmName The name of the realm containing the Identity Provider
      * @return boolean True if update was successful, false otherwise
      */
-    public boolean updateCrmKeycloakIdentityProvider(String realmName)
+    private boolean updateCrmKeycloakIdentityProvider(String realmName)
     {
         if (isSSOEnabled)
         {
@@ -1240,33 +1241,23 @@ public class KeycloakImpl implements KeycloakService
                 String existingAuthorizationUrl = config.get("authorizationUrl");
                 String existingTokenUrl = config.get("tokenUrl");
                 String existingLogoutUrl = config.get("logoutUrl");
-                _log.debug("existingAuthorizationUrl " + existingAuthorizationUrl);
-                _log.debug("existingTokenUrl " + existingTokenUrl);
                 String newAuthorizationUrl = existingAuthorizationUrl.replace(SOURCE_REALM, realmName);
                 String newTokenUrl = existingTokenUrl.replace(SOURCE_REALM, realmName);
                 String newLogoutUrl = existingLogoutUrl != null ? existingLogoutUrl.replace(SOURCE_REALM, realmName) : null;
-                _log.debug("newAuthorizationUrl " + newAuthorizationUrl);
-                _log.debug("newTokenUrl " + newTokenUrl);
                 config.put("authorizationUrl", newAuthorizationUrl);
                 config.put("tokenUrl", newTokenUrl);
                 if (newLogoutUrl != null)
                 {
                     config.put("logoutUrl", newLogoutUrl);
                 }
-                idp.setConfig(config);
-                getKeycloak().realm(realmName).identityProviders().get(IDP_ALIAS).update(idp);
-                _log.info("Successfully updated Identity Provider URLs: " + IDP_ALIAS);
                 String newSecret = generateCrmClientSecret(realmName);
                 if (newSecret != null)
                 {
-                    _log.info("Updating Identity Provider with new client secret");
-                    idp = getKeycloak().realm(realmName).identityProviders().get(IDP_ALIAS).toRepresentation();
-                    config = idp.getConfig();
                     config.put("clientSecret", newSecret);
-                    idp.setConfig(config);
-                    getKeycloak().realm(realmName).identityProviders().get(IDP_ALIAS).update(idp);
                     _log.info("Successfully updated Identity Provider client secret: " + IDP_ALIAS);
                 }
+                idp.setConfig(config);
+                getKeycloak().realm(realmName).identityProviders().get(IDP_ALIAS).update(idp);
                 return true;
             }
             catch (Exception e)
@@ -1293,7 +1284,6 @@ public class KeycloakImpl implements KeycloakService
     {
         try
         {
-            final String CLIENT_ID = "CRM";
             _log.info("Checking client configuration for: " + CLIENT_ID + " in realm: " + realmName);
             List<org.keycloak.representations.idm.ClientRepresentation> clients = getKeycloak().realm(realmName).clients().findByClientId(CLIENT_ID);
             if (clients.isEmpty())
@@ -1307,7 +1297,7 @@ public class KeycloakImpl implements KeycloakService
             boolean isConfidential = !clientRep.isPublicClient() && !clientRep.isBearerOnly();
             if (isConfidential)
             {
-                _log.info("Client " + CLIENT_ID + " is confidential, generating new secret");
+                _log.info("Client " + CLIENT_ID + " is confidential, generating secret");
                 org.keycloak.representations.idm.CredentialRepresentation credentialRep = getKeycloak().realm(realmName).clients()
                         .get(internalClientId).generateNewSecret();
                 String newSecret = credentialRep.getValue();
