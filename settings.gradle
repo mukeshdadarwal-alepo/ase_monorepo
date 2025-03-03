@@ -3,8 +3,8 @@ import com.liferay.gradle.plugins.wsdd.builder.WSDDBuilderPlugin
 
 buildscript {
 	dependencies {
-		classpath group: "biz.aQute.bnd", name: "biz.aQute.bnd", version: "5.2.0"
-		classpath(group: "com.liferay", name: "com.liferay.gradle.plugins.workspace", version: "3.4.8") {
+		classpath group: "biz.aQute.bnd", name: "biz.aQute.bnd", version: "6.4.0"
+		classpath(group: "com.liferay", name: "com.liferay.gradle.plugins.workspace", version: "10.1.7") {
 			exclude group: "biz.aQute.bnd", module: "biz.aQute.bnd"
 		}
 		classpath group: "net.saliman", name: "gradle-properties-plugin", version: "1.4.6"
