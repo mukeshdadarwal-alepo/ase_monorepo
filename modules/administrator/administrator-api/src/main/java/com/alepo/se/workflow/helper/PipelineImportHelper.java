@@ -82,7 +82,7 @@ public class PipelineImportHelper
             {
                 while (activeImports.get() >= MAX_CONCURRENT_IMPORTS)
                 {
-                    Thread.sleep(10000);
+                    Thread.sleep(5000);
                 }
                 _log.info("Starting pipeline import for company: " + company.getWebId());
                 activeImports.incrementAndGet();
@@ -152,6 +152,35 @@ public class PipelineImportHelper
             {
                 onComplete.run();
             }
+        }
+    }
+
+
+    public void processImportPipeline(long companyId)
+    {
+        _log.info("Processing pipeline import for company: " + companyId);
+        try
+        {
+            Thread thread = new Thread(() -> {
+                try
+                {
+                    CompanyThreadLocal.setCompanyId(companyId);
+                    _log.info("Starting pipeline import process");
+                    PipelineImportHelper helper = new PipelineImportHelper();
+                    helper.importPipeline();
+                    _log.info("Pipeline import process completed successfully");
+                }
+                catch (Exception e)
+                {
+                    _log.error("Error during pipeline import process for company: " + companyId, e);
+                }
+            });
+            thread.setName("Pipeline-Import-Thread-" + companyId);
+            thread.start();
+        }
+        catch (Exception e)
+        {
+            _log.error("Failed to start pipeline import process for company: " + companyId, e);
         }
     }
 
