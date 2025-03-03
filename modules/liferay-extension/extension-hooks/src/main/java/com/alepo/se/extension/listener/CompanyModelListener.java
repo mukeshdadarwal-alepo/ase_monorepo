@@ -15,6 +15,7 @@ import com.liferay.portal.kernel.model.ModelListener;
 import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.CompanyLocalServiceUtil;
+import com.liferay.portal.kernel.service.ResourceLocalService;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 import com.liferay.portal.kernel.util.PropsKeys;
 import com.liferay.portal.kernel.util.PropsUtil;
@@ -40,6 +41,8 @@ public class CompanyModelListener extends BaseModelListener<Company>
     private ExecutorService executorService;
     @Reference
     private LarImportAction larImportAction;
+    @Reference
+    private ResourceLocalService resourceLocalService;
 
 
     @Activate
@@ -65,6 +68,7 @@ public class CompanyModelListener extends BaseModelListener<Company>
         LOGGER.info("Starting company initialization process for WebId: " + webId);
         try
         {
+            resourceLocalService.addResources(company.getCompanyId(), 0, 0, Company.class.getName(), company.getCompanyId(), false, false, false);
             CompanyDataInitializerUtil.initializeCompanyData(company);
             startAsyncCompanyValidation(company);
         }
