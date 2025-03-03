@@ -62,7 +62,6 @@ public class SystemUserImportAction implements LifecycleAction
     public void activate()
     {
         _log.info("activate  _systemUserExtendedLocalService" + _systemUserExtendedLocalService);
-        processSystemUserImport();
     }
 
 
@@ -80,7 +79,8 @@ public class SystemUserImportAction implements LifecycleAction
     @Override
     public void processLifecycleEvent(LifecycleEvent lifecycleEvent) throws ActionException
     {
-        _log.trace("processLifecycleEvent of the SystemUserImportAction");
+        _log.info("processLifecycleEvent of the SystemUserImportAction");
+        processSystemUserImport();
     }
 
 

@@ -15,7 +15,6 @@ import com.liferay.portal.kernel.model.ModelListener;
 import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.CompanyLocalServiceUtil;
-import com.liferay.portal.kernel.service.ResourceLocalService;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 import com.liferay.portal.kernel.util.PropsKeys;
 import com.liferay.portal.kernel.util.PropsUtil;
@@ -41,8 +40,6 @@ public class CompanyModelListener extends BaseModelListener<Company>
     private ExecutorService executorService;
     @Reference
     private LarImportAction larImportAction;
-    @Reference
-    private ResourceLocalService resourceLocalService;
 
 
     @Activate
@@ -68,9 +65,11 @@ public class CompanyModelListener extends BaseModelListener<Company>
         LOGGER.info("Starting company initialization process for WebId: " + webId);
         try
         {
-            resourceLocalService.addResources(company.getCompanyId(), 0, 0, Company.class.getName(), company.getCompanyId(), false, false, false);
             CompanyDataInitializerUtil.initializeCompanyData(company);
-            startAsyncCompanyValidation(company);
+            if (!company.getWebId().equalsIgnoreCase(PropsUtil.get(PropsKeys.COMPANY_DEFAULT_WEB_ID)))
+            {
+                startDataImportProcess(company);
+            }
         }
         catch (Exception e)
         {
@@ -80,7 +79,7 @@ public class CompanyModelListener extends BaseModelListener<Company>
     }
 
 
-    private void startAsyncCompanyValidation(Company company)
+    private void startDataImportProcess(Company company)
     {
         executorService.submit(() -> {
             try
@@ -141,7 +140,6 @@ public class CompanyModelListener extends BaseModelListener<Company>
     private void startImportProcesses(Company company)
     {
         executorService.submit(() -> processSystemUserImport(company));
-        // Add template processing
         executorService.submit(() -> {
             new TemplateFilesHandler().processTemplateFiles(company);
         });
@@ -199,7 +197,7 @@ public class CompanyModelListener extends BaseModelListener<Company>
         {
             LOGGER.info("Starting pipeline import for WebId: " + company.getWebId());
             CompanyThreadLocal.setCompanyId(company.getCompanyId());
-            new PipelineImportHelper().importPipeline();
+            new PipelineImportHelper().processImportPipeline(company.getCompanyId());
             LOGGER.info("Completed pipeline import for WebId: " + company.getWebId());
         }
         catch (Exception e)

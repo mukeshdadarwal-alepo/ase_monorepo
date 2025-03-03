@@ -127,8 +127,9 @@ public class LarImportAction
 
     private void processGuestLarImport(String guestLar, Company company, boolean isDefaultTenant)
     {
-        String importCheckPath = System.getProperty("catalina.home") + File.separator + "conf" + File.separator + "ase" + File.separator
-                + company.getCompanyId() + File.separator + "menu" + File.separator + "imported" + File.separator + "GuestSite.lar";
+        String basePath = System.getProperty("catalina.home") + File.separator + "conf" + File.separator + "ase";
+        String importCheckPath = basePath + File.separator + (isDefaultTenant ? "menu" : company.getCompanyId() + File.separator + "menu")
+                + File.separator + "imported" + File.separator + "GuestSite.lar";
         File importCheckDir = new File(importCheckPath);
         File guestLarFile = new File(guestLar);
         if (guestLarFile.exists() && !importCheckDir.exists())
@@ -146,8 +147,9 @@ public class LarImportAction
 
     private void processAdminLarImport(String adminLar, Company company, boolean isDefaultTenant)
     {
-        String importCheckPath = System.getProperty("catalina.home") + File.separator + "conf" + File.separator + "ase" + File.separator
-                + company.getCompanyId() + File.separator + "menu" + File.separator + "imported" + File.separator + "AdminSite.lar";
+        String basePath = System.getProperty("catalina.home") + File.separator + "conf" + File.separator + "ase";
+        String importCheckPath = basePath + File.separator + (isDefaultTenant ? "menu" : company.getCompanyId() + File.separator + "menu")
+                + File.separator + "imported" + File.separator + "AdminSite.lar";
         File importCheckDir = new File(importCheckPath);
         File adminLarFile = new File(adminLar);
         if (adminLarFile.exists() && !importCheckDir.exists())
@@ -220,7 +222,7 @@ public class LarImportAction
         }
         catch (Exception e)
         {
-            _logger.error("Failed to import guest Lar with reason", e);
+            _logger.error("Failed to import guest Lar with reason" + e.getMessage());
         }
     }
 
