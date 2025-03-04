@@ -20,7 +20,7 @@ import org.keycloak.representations.AccessToken;
  * 
  * @author aditi.sardeshpande
  */
-public class AuthProviderFactory {
+public final class AuthProviderFactory {
 
 	private static final Log _log = LogFactoryUtil.getLog(AuthProviderFactory.class);
 	private static final String PROP_SSO_ENABLED = "alepo.sso.enabled";
