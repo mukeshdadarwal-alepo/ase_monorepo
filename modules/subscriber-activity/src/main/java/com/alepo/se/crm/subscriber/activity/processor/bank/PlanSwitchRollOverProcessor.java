@@ -177,7 +177,7 @@ public class PlanSwitchRollOverProcessor extends RequestProcessorAbstract
      * @AIGeneratedComment.
      */
     @SuppressWarnings("unchecked")
-        private long restoreBankForActiveServiceInSourcePlan(BankInstances newBankInstances, DelegateContext ctx,
+    private long restoreBankForActiveServiceInSourcePlan(BankInstances newBankInstances, DelegateContext ctx,
             Map<Long, List<BankInstances>> oldBankInstances)
     {
         Map<Long, Boolean> bankWithOneActiveServiceMap = ctx.getValue("bankWithOneActiveServiceMap") == null
