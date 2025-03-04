@@ -551,6 +551,18 @@ public class KeycloakImpl implements KeycloakService
                 Map<String, List<String>> attributes = new HashMap<>();
                 attributes.put("affiliateId", Collections.singletonList(getAffiliateName(extendedUser.getAffiliateIndex())));
                 attributes.put("liferayUserId", Arrays.asList(String.valueOf(userObj.getUserId())));
+                attributes.put("companyId", Collections.singletonList(String.valueOf(userObj.getCompanyId())));
+                try
+                {
+                    Company company = CompanyLocalServiceUtil.getCompany(userObj.getCompanyId());
+                    String virtualHost = company.getVirtualHostname();
+                    attributes.put("domainName", Collections.singletonList(virtualHost != null ? virtualHost : ""));
+                }
+                catch (PortalException e)
+                {
+                    _log.error("Error getting company virtualhost: " + e.getMessage());
+                    attributes.put("domainName", Collections.singletonList(""));
+                }
                 user.setAttributes(attributes);
                 user.setEnabled(true);
                 String locationHeader;
