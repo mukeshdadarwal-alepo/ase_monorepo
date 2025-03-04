@@ -1328,6 +1328,9 @@ public final class ServiceFacade
                 finally
                 {
                     ctx.setOperationCode(operationName);
+                    // Context in thread local is changed in case of eSIM to Physical SIM
+                    // switch, so resetting context in thread local
+                    DelegateHandlerThreadLocal.getThreadObect().setContext(ctx);
                     logger.info("operation Name:" + operationName);
                 }
                 ctx.setValue("canceledServicesTransactionIndex", String.valueOf(canceledServicesTransactionIndex));
