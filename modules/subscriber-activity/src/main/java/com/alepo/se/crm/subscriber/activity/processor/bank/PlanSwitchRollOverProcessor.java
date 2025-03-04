@@ -54,7 +54,7 @@ public class PlanSwitchRollOverProcessor extends RequestProcessorAbstract
     /**
      * Constructor for PlanSwitchRollOverProcessor. Initializes a new instance of the
      * processor used for handling plan switch rollovers.
-     * 
+     *
      * @throws AlepoCustomException If an error occurs during the initialization of the
      *             processor.
      *
@@ -177,7 +177,7 @@ public class PlanSwitchRollOverProcessor extends RequestProcessorAbstract
      * @AIGeneratedComment.
      */
     @SuppressWarnings("unchecked")
-    private long restoreBankForActiveServiceInSourcePlan(BankInstances newBankInstances, DelegateContext ctx,
+        private long restoreBankForActiveServiceInSourcePlan(BankInstances newBankInstances, DelegateContext ctx,
             Map<Long, List<BankInstances>> oldBankInstances)
     {
         Map<Long, Boolean> bankWithOneActiveServiceMap = ctx.getValue("bankWithOneActiveServiceMap") == null
@@ -193,6 +193,14 @@ public class PlanSwitchRollOverProcessor extends RequestProcessorAbstract
             logger_.debug("newBankInstances after restoring balance from old service -- " + newBankInstances);
             // setting the bank instance index to reset balance to 0 after billing
             ctx.setValue("resetBankInstanceBalance", newBankInstances.getBankInstanceIndex());
+            try {
+                if (newBankInstances.isMainWallet()) {
+                    BankInstancesLocalServiceUtil.updateBankInstances(newBankInstances);
+                }
+            }catch(PortalException e)
+            {
+                logger_.error("Unable to update the bank instance. Error: " + e.getMessage());
+            }
             if (ctx.getOperationCode().equalsIgnoreCase(PipelineOperationsConstants.SWITCHPRODUCTENDOFPERIOD))
             {
                 boolean needToUpdate = false;
