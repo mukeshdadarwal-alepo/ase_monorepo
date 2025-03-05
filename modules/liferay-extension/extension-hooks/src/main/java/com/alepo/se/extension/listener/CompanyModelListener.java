@@ -5,6 +5,10 @@ import com.alepo.se.extension.util.CompanyDataInitializerUtil;
 import com.alepo.se.extension.util.TemplateFilesHandler;
 import com.alepo.se.extension.utils.SystemUserImportHelper;
 import com.alepo.se.workflow.helper.PipelineImportHelper;
+import com.alepo.se.workflow.utils.UIHelper;
+import com.liferay.portal.kernel.cache.CacheRegistryUtil;
+import com.liferay.portal.kernel.dao.orm.EntityCacheUtil;
+import com.liferay.portal.kernel.dao.orm.FinderCacheUtil;
 import com.liferay.portal.kernel.exception.ModelListenerException;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.log.Log;
@@ -18,7 +22,10 @@ import com.liferay.portal.kernel.service.CompanyLocalServiceUtil;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 import com.liferay.portal.kernel.util.PropsKeys;
 import com.liferay.portal.kernel.util.PropsUtil;
+import com.liferay.portal.kernel.webcache.WebCachePoolUtil;
 
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
@@ -68,6 +75,7 @@ public class CompanyModelListener extends BaseModelListener<Company>
             CompanyDataInitializerUtil.initializeCompanyData(company);
             if (!company.getWebId().equalsIgnoreCase(PropsUtil.get(PropsKeys.COMPANY_DEFAULT_WEB_ID)))
             {
+                clearCache();
                 startDataImportProcess(company);
             }
         }
@@ -75,6 +83,40 @@ public class CompanyModelListener extends BaseModelListener<Company>
         {
             LOGGER.error("Failed to initialize company data for WebId: " + webId, e);
             throw new ModelListenerException(e);
+        }
+    }
+
+
+    private void clearCache()
+    {
+        CacheRegistryUtil.clear();
+        WebCachePoolUtil.clear();
+        EntityCacheUtil.clearCache();
+        FinderCacheUtil.clearCache();
+        String[] customCacheEntities = PropsUtil.getArray("alepo.custom.cache.impl");
+        for (String entityName : customCacheEntities)
+        {
+            clearCustomMapCache(entityName);
+        }
+    }
+
+
+    private void clearCustomMapCache(String entityName)
+    {
+        try
+        {
+            Class entityClass = Class.forName(entityName);
+            EntityCacheUtil.clearCache(entityClass);
+            FinderCacheUtil.clearCache(entityClass);
+            LOGGER.debug(" Processing request for entity..." + entityName);
+            Class entityLocalServiceUtil = UIHelper.returnEntityUTIL(entityClass);
+            Method method = entityLocalServiceUtil.getMethod("clearCache");
+            method.invoke(null);
+            LOGGER.debug(" Processed request to clear cache " + entityName);
+        }
+        catch (ClassNotFoundException | NoSuchMethodException | IllegalAccessException | InvocationTargetException e)
+        {
+            LOGGER.error("EntityLocalServiceUtil not found with name, " + entityName + "LocalServiceImpl");
         }
     }
 
