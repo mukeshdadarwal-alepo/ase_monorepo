@@ -595,12 +595,52 @@ public class KeycloakImpl implements KeycloakService
                 }
                 userResource.roles().realmLevel().add(rolesAssigned);
                 _log.debug("Keycloak call executed successfully - User Added - ScreenName: " + userObj.getScreenName());
+                _log.info("User " + userObj.getScreenName() + " is in the special users list, assigning client roles");
+                assignAllClientRolesToUser(userObj, realm, userId);
             }
             catch (Exception ex)
             {
                 _log.error("Error while adding keycloak user :" + ex.getMessage());
                 _log.trace(ex);
             }
+        }
+    }
+
+
+    /**
+     * Assigns all client roles from all clients to a specific user.
+     * 
+     * @param userObj The user object
+     * @param realm The realm name
+     * @param keycloakUserId The Keycloak user ID
+     */
+    private void assignAllClientRolesToUser(User userObj, String realm, String keycloakUserId)
+    {
+        try
+        {
+            UserResource userResource = getKeycloak().realm(realm).users().get(keycloakUserId);
+            List<org.keycloak.representations.idm.ClientRepresentation> allClients = getKeycloak().realm(realm).clients().findAll();
+            int totalRolesAssigned = 0;
+            for (org.keycloak.representations.idm.ClientRepresentation client : allClients)
+            {
+                String clientId = client.getClientId();
+                String internalClientId = client.getId();
+                List<RoleRepresentation> allClientRoles = getKeycloak().realm(realm).clients().get(internalClientId).roles().list();
+                if (allClientRoles.isEmpty())
+                {
+                    _log.debug("No roles found for client: " + clientId + ", skipping");
+                    continue;
+                }
+                userResource.roles().clientLevel(internalClientId).add(allClientRoles);
+                totalRolesAssigned += allClientRoles.size();
+                _log.info("Assigned " + allClientRoles.size() + " roles from client " + clientId + " to user " + userObj.getScreenName());
+            }
+            _log.info("Total of " + totalRolesAssigned + " client roles assigned to user " + userObj.getScreenName() + " across all clients");
+        }
+        catch (Exception ex)
+        {
+            _log.error("Error assigning client roles to user " + userObj.getScreenName() + ": " + ex.getMessage());
+            _log.trace(ex);
         }
     }
 
@@ -715,25 +755,34 @@ public class KeycloakImpl implements KeycloakService
     @Override
     public void addKeycloakRole(String roleName, String description)
     {
-        if (isSSOEnabled)
+        if (!isSSOEnabled)
         {
+            return;
+        }
+        try
+        {
+            String realm = getRealmName();
+            RealmResource realmResource = getKeycloak().realm(realm);
             try
             {
-                String realm = getRealmName();
-                _log.info("Adding Keycloak role: " + roleName + " for realm " + realm);
-                RealmResource realmResource = getKeycloak().realm(realm);
+                realmResource.roles().get(roleName).toRepresentation();
+                _log.info("Role already exists: " + roleName);
+            }
+            catch (javax.ws.rs.NotFoundException nfe)
+            {
+                _log.info("Adding new Keycloak role: " + roleName + " for realm " + realm);
                 RoleRepresentation roleRepresentation = new RoleRepresentation();
                 roleRepresentation.setClientRole(true);
                 roleRepresentation.setName(roleName);
-                roleRepresentation.setDescription(roleName);
+                roleRepresentation.setDescription(description);
                 realmResource.roles().create(roleRepresentation);
-                _log.debug("Keycloak call executed successfully - Role Added ");
+                _log.debug("Keycloak call executed successfully - Role Added");
             }
-            catch (Exception ex)
-            {
-                _log.error("Error while adding keycloak role, It seems role already exist on keycloak. " + ex.getMessage());
-                _log.trace(ex);
-            }
+        }
+        catch (Exception ex)
+        {
+            _log.error("Error while checking/adding keycloak role: " + roleName + ", Error: " + ex.getMessage());
+            _log.trace(ex);
         }
     }
 
@@ -1166,7 +1215,7 @@ public class KeycloakImpl implements KeycloakService
         JSONObject responseObj = null;
         try
         {
-            String url = serverURL + "/admin/realms/" + realmName + "/partial-export" + "?exportClients=true";
+            String url = serverURL + "/admin/realms/" + realmName + "/partial-export" + "?exportClients=true&exportGroupsAndRoles=true";
             java.net.http.HttpClient client = java.net.http.HttpClient.newBuilder().version(java.net.http.HttpClient.Version.HTTP_1_1).build();
             String accessToken = keycloak.tokenManager().getAccessTokenString();
             HttpRequest request = HttpRequest.newBuilder(new URI(url)).header("Accept", "application/json").header("Content-Type", "application/json")
@@ -1206,6 +1255,7 @@ public class KeycloakImpl implements KeycloakService
             importConfig.put("ifResourceExists", "OVERWRITE");
             importConfig.put("importClients", true);
             importConfig.put("importIdentityProviders", true);
+            importConfig.put("importGroupsAndRoles", true);
             java.net.http.HttpClient client = java.net.http.HttpClient.newBuilder().version(java.net.http.HttpClient.Version.HTTP_1_1).build();
             String accessToken = keycloak.tokenManager().getAccessTokenString();
             HttpRequest request = HttpRequest.newBuilder(new URI(url)).header("Accept", "application/json").header("Content-Type", "application/json")
