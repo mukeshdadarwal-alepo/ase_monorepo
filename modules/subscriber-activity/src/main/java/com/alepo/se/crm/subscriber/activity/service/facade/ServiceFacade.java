@@ -1297,7 +1297,6 @@ public final class ServiceFacade
                 StringJoiner canceledServicesTransactionIndex = new StringJoiner(",");
                 String operationName = ctx.getOperationCode();
                 ctx.setValue("optionSwitch", "0");
-                ctx.setValue("isFromPurchaseService","true");
                 try
                 {
                     if (servicesTransactionList != null && !servicesTransactionList.isEmpty()
@@ -1314,6 +1313,7 @@ public final class ServiceFacade
                         // request of same service and different service option
                         ctx.setValue("skipResettingIdentifier", "true");
                         ctx.setValue("optionSwitch", "1");
+                        ctx.setValue("isFromPurchaseService","true");
                     }
                     for (ServicesTransactions servicesTransactions : servicesTransactionList)
                     {
