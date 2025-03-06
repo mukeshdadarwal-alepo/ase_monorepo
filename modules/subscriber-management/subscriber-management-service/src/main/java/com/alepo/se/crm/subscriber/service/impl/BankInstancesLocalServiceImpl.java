@@ -1328,7 +1328,7 @@ public class BankInstancesLocalServiceImpl extends BankInstancesLocalServiceBase
             CanceledBankInstancesThreadLocal.addBankInstancesItem(bankInstance, GetterUtil.getLong(bankInstance.getCrmSystemId()));
             logger_.debug("BankInstance in cancel bank : " + bankInstance);
             logger_.debug("BankInstance cancel flags bankWithOnseActive:" + bankWithOnseActive + " isMainWallet : " + !bankInstance.isMainWallet());
-            if(bankInstance.isMainWallet() && context.containsKey("isFromPurchaseService")){
+            if (bankInstance.isMainWallet() && context.containsKey("isFromPurchaseService")){
               logger_.info("This is main wallet and operation is purchase service so balance will not get reset");
             }
             else {
