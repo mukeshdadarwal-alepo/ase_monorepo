@@ -807,7 +807,6 @@ JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"
 
 [cancelService][This operation is used to update rate plan period of rate plan.]
 JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@serviceTransactionIndex
-JavaProcessor@|@com.alepo.se.workflow.processor.base.NumberCheckProcessor@|@serviceTransactionIndex
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.ValidateSubscriberStateProcessor@|@UNAPPROVED,EXPIRED,INACTIVE,FINALIZED,NOT_STARTED,BLOCKED
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.service.cancel.CancelServiceProcessor@|@
