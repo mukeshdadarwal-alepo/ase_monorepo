@@ -47,7 +47,14 @@ public class KeycloakAuthProvider implements AuthProvider {
         }
         
         String providerType = GetterUtil.getString(PropsUtil.get(PROP_SSO_PROVIDER), StringPool.BLANK).toLowerCase();
-        return StringUtil.equals(providerType, AuthProviderFactory.PROVIDER_KEYCLOAK) 
-                || (!StringUtil.equals(providerType, AuthProviderFactory.PROVIDER_OKTA));
+        return StringUtil.equals(providerType, AuthProviderFactory.PROVIDER_KEYCLOAK);
+    }
+
+    @Override
+    public String getLogoutEndpoint(String authEndpointUrl) {
+        // Keycloak logout endpoint is created by replacing "/auth" with "/logout"
+        String logoutEndpoint = StringUtil.replaceLast(authEndpointUrl, "/auth", "/logout");
+        _log.debug("Generated Keycloak logout endpoint: " + logoutEndpoint);
+        return logoutEndpoint;
     }
 }

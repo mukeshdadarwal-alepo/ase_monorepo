@@ -81,12 +81,6 @@ public class SSOLoginFilter implements Filter
         // Read from unified SSO configuration
         isSSOEnabled = GetterUtil.getBoolean(PropsUtil.get(PROP_SSO_ENABLED), false);
         providerName = GetterUtil.getString(PropsUtil.get(PROP_SSO_PROVIDER_NAME), StringPool.BLANK);
-
-        if (isSSOEnabled) {
-            _log.info("SSO is enabled with provider name: " + providerName);
-        } else {
-            _log.info("SSO is disabled");
-        }
     }
 
     /**

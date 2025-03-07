@@ -71,13 +71,4 @@ public final class AuthProviderFactory {
 			return new KeycloakAuthProvider();
 		}
 	}
-
-	/**
-	 * Checks if SSO is enabled in the configuration
-	 * 
-	 * @return true if SSO is enabled, false otherwise
-	 */
-	public boolean isSsoEnabled() {
-		return GetterUtil.getBoolean(PropsUtil.get(PROP_SSO_ENABLED), false);
-	}
 }

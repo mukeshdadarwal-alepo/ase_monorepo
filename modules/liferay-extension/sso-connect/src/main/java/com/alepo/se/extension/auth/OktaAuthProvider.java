@@ -93,4 +93,13 @@ public class OktaAuthProvider implements AuthProvider {
 		String providerType = GetterUtil.getString(PropsUtil.get(PROP_SSO_PROVIDER), StringPool.BLANK).toLowerCase();
 		return StringUtil.equals(providerType, AuthProviderFactory.PROVIDER_OKTA);
 	}
+
+    @Override
+    public String getLogoutEndpoint(String authEndpointUrl) {
+        // Okta global logout endpoint is at /login/signout rather than the OAuth endpoints
+        String baseOktaUrl = authEndpointUrl.substring(0, authEndpointUrl.indexOf("/oauth2"));
+        String logoutEndpoint = baseOktaUrl + "/login/signout";
+        _log.debug("Generated Okta logout endpoint: " + logoutEndpoint);
+        return logoutEndpoint;
+    }
 }

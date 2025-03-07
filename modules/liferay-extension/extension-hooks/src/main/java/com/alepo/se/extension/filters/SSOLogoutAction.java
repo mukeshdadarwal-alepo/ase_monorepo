@@ -31,7 +31,8 @@ import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Reference;
 
-
+import com.alepo.se.extension.auth.AuthProvider;
+import com.alepo.se.extension.auth.AuthProviderFactory;
 /**
  * The SSOLogoutAction class, responsible for handling logout actions within an
  * SSO environment (Keycloak or Okta).
@@ -75,12 +76,6 @@ public class SSOLogoutAction implements LifecycleAction
         isSSOEnabled = GetterUtil.getBoolean(PropsUtil.get(PROP_SSO_ENABLED), false);
         providerName = GetterUtil.getString(PropsUtil.get(PROP_SSO_PROVIDER_NAME), StringPool.BLANK);
         providerType = GetterUtil.getString(PropsUtil.get(PROP_SSO_PROVIDER), StringPool.BLANK).toLowerCase();
- 
-        if (isSSOEnabled) {
-            _log.info("SSO is enabled with provider name: " + providerName + ", type: " + providerType);
-        } else {
-            _log.info("SSO is disabled");
-        }
     }
 
     @SuppressWarnings("unchecked")
@@ -105,6 +100,9 @@ public class SSOLogoutAction implements LifecycleAction
             HttpServletResponse response = lifecycleEvent.getResponse();
             _log.trace("SSOLogoutAction: " + request.getRequestURI());
 
+            // Get appropriate auth provider using factory
+            AuthProvider authProvider = AuthProviderFactory.getInstance().getAuthProvider();
+
             Collection<String> openIdConnectProviderNames = openIdConnectProviderRegistry
                     .getOpenIdConnectProviderNames(CompanyThreadLocal.getCompanyId());
 
@@ -119,15 +117,8 @@ public class SSOLogoutAction implements LifecycleAction
                 Object authEndpoint = oidcJsonObject.get("authorization_endpoint");
                 String authEndpointUrl = authEndpoint.toString();
 
-                // Different logout URL construction based on provider type
-                String logoutEndpoint;
-                if ("okta".equalsIgnoreCase(providerType)) {
-                    // Okta specific logout endpoint
-                    logoutEndpoint = authEndpointUrl.substring(0, authEndpointUrl.lastIndexOf("/oauth2")) + "/v1/logout";
-                } else {
-                    // Default Keycloak-style logout endpoint
-                    logoutEndpoint = StringUtil.replaceLast(authEndpointUrl, "/auth", "/logout");
-                }
+                // Get logout endpoint from the auth provider
+                String logoutEndpoint = authProvider.getLogoutEndpoint(authEndpointUrl);
  
                 String redirectUri = getRedirectUrl(request);
                 String logoutUrl = logoutEndpoint + "?redirect_uri=" + redirectUri;

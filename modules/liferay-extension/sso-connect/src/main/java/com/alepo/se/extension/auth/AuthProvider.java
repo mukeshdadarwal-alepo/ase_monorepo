@@ -33,4 +33,12 @@ public interface AuthProvider {
 	 * @return boolean indicating if provider is enabled
 	 */
 	boolean isEnabled();
+
+	/**
+     * Gets the logout endpoint URL for this provider
+     *
+     * @param authEndpointUrl The authorization endpoint URL from the OIDC metadata
+     * @return String containing the appropriate logout URL for this provider
+     */
+    String getLogoutEndpoint(String authEndpointUrl);
 }
