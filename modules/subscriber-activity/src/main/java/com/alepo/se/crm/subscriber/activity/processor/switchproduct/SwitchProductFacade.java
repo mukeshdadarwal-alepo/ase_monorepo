@@ -556,7 +556,7 @@ public class SwitchProductFacade
                     // Re-allocating banks with
                     ServiceBankFacade.getInstance().allocatedServiceBank(servicesTransactions, serviceOptions);
                 }
-                else if (servicesTransactions.fetchServiceOption().isPerpetual())
+                else
                 {
                     ServicesTransactionsLocalServiceUtil.updateServicesTransactions(servicesTransactions);
                 }
