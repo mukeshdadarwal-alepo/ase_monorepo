@@ -596,7 +596,10 @@ public class KeycloakImpl implements KeycloakService
                 userResource.roles().realmLevel().add(rolesAssigned);
                 _log.debug("Keycloak call executed successfully - User Added - ScreenName: " + userObj.getScreenName());
                 _log.info("User " + userObj.getScreenName() + " is in the special users list, assigning client roles");
-                assignAllClientRolesToUser(userObj, realm, userId);
+                if (PropsUtil.get("default.admin.screen.name").equals(userObj.getScreenName()))
+                {
+                    assignAllClientRolesToUser(userObj, realm, userId);
+                }
             }
             catch (Exception ex)
             {
