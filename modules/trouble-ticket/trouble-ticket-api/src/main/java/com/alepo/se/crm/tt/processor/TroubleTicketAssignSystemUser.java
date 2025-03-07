@@ -2,10 +2,15 @@ package com.alepo.se.crm.tt.processor;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.crm.tt.constants.TroubleTicketErrorKeys;
+import com.alepo.se.crm.tt.model.TroubleTicketSubcategory;
+import com.alepo.se.crm.tt.service.TroubleTicketSubcategoryLocalServiceUtil;
+import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.utils.user.UserObjectThreadLocal;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import com.liferay.portal.kernel.exception.PortalException;
+
 import org.osgi.service.component.annotations.Component;
 
 
@@ -66,16 +71,34 @@ public class TroubleTicketAssignSystemUser extends RequestProcessorAbstract
         delegateResponse.setStatusKey(ctx.getOperationCode(), TroubleTicketErrorKeys.KEY_SUCCESS);
         String existingTicketOwner = ctx.getStringValue("ticketOwner");
         String assignedAffiliateIndex = ctx.getStringValue("assignedAffiliateIndex");
+        String subCategoryIndex = ctx.getStringValue("ttsubcategoryindex");
+        long categoryIndex = Long.parseLong(subCategoryIndex);
         // Only set ticketOwner if it's null or blank
         if (existingTicketOwner == null || existingTicketOwner.isBlank())
         {
             long userIndex = UserObjectThreadLocal.getObject().getUser().getUserId();
             ctx.setValue("ticketOwner", userIndex);
-            if (ctx.containsKey("affiliateIndex") &&
-                    (assignedAffiliateIndex == null || assignedAffiliateIndex.isBlank()))
+            if (ctx.containsKey("affiliateIndex") && (assignedAffiliateIndex == null || assignedAffiliateIndex.isBlank()))
             {
                 ctx.setValue("assignedAffiliateIndex", Long.parseLong(ctx.getStringValue("affiliateIndex")));
             }
+        }
+        try
+        {
+            TroubleTicketSubcategory ttSubCategory = TroubleTicketSubcategoryLocalServiceUtil.getTroubleTicketSubcategory(categoryIndex);
+            if (!ctx.containsKey("priority"))
+            {
+                ctx.setValue("priority", ttSubCategory.getTtSubcategoryPriority());
+            }
+            if (!ctx.containsKey("severity"))
+            {
+                ctx.setValue("severity", ttSubCategory.getTtSubcategorySeverity());
+            }
+        }
+        catch (PortalException e)
+        {
+            logger_.error(e);
+            delegateResponse.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_UNKNOWN_ERROR);
         }
         return delegateResponse;
     }
