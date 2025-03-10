@@ -3079,4 +3079,22 @@
     <changeSet author='adarsh.kotian' id='05February2024_15:45:00_tag'>
         <tagDatabase tag='12.3.3_05February2024_15:45:00' />
     </changeSet>
+	<changeSet author='ruhi.sharma' id='10March2025_14:30:00'>
+        <comment>CRMUP-12963 : On Gifting operation, Adjust bank operation failed JDBC batch update while inserting data into userbanklog table</comment>
+        <sql>
+            <![CDATA[
+				UPDATE systemconfigurations SET CONFIGVALUE = 'debitAccount,adjustBank' WHERE (CONFIGKEY = 'LockOperationNames') AND (CONFIGGROUP = 'Misc') AND (SUBSYSTEMINDEX = '1');
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					UPDATE systemconfigurations SET CONFIGVALUE = 'debitAccount' WHERE (CONFIGKEY = 'LockOperationNames') AND (CONFIGGROUP = 'Misc') AND (SUBSYSTEMINDEX = '1');
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='ruhi.sharma' id='10March2025_14:30:00_tag'>
+        <tagDatabase tag='12.3.3_10March2025_14:30:00' />
+    </changeSet>
 </databaseChangeLog>
