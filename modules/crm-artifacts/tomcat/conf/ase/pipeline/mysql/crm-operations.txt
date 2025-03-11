@@ -2994,3 +2994,6 @@ JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.switchproduct.eop
 [authenticateReseller]
 JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@username,password
 JavaProcessor@|@com.alepo.se.crm.reseller.processor.AffiliateAuthenticatorProcessor@|@
+
+[tenantOnboardNotification]
+JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@tenantNotificationParam|TENANT_ONBOARD_EMAIL|true|true
