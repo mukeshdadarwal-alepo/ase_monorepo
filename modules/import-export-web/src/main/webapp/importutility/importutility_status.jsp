@@ -125,7 +125,6 @@ function pushfunction(form, data){
    sDom = '<\"alptabletop\"l>r<\"alptablewrapper\"t>ip<\"alptablebottom\">'	   	
    languageKeyPrefix="BATCHIMPORTROWS"
    addUpdateWithPopup="false"
-   aaSorting="[[ 0, 'desc' ]]"	
    addVisible="false"
    beforecallbackfunction="pushfunction"
    entityClass="<%=BatchImportedRecords.class.getName() %>"
@@ -133,8 +132,8 @@ function pushfunction(form, data){
    processorClass="<%=DataTableAjaxProcessor.class.getName()%>"
    queryId="importlogs.recordslist"
    hiddenColumnsIndex="0"
-   sortedColumnIndex="1"
-   aaSorting="[[1,'asc']]">
+   sortedColumnIndex="0"
+   aaSorting="[[0,'asc']]">
    <fnrender columnIndex="2">
       return row['ErrorCode'];
    </fnrender>
