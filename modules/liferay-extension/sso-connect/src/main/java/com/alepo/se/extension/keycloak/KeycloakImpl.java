@@ -98,8 +98,18 @@ public class KeycloakImpl implements KeycloakService
     @SuppressWarnings("rawtypes")
     @Reference
     public OpenIdConnectProviderRegistry openIdConnectProviderRegistry;
-    boolean isKeycloakSSOEnabled = false;
-
+    
+    // Updated property keys for common configuration
+    private static final String PROP_SSO_ENABLED = "alepo.sso.enabled";
+    private static final String PROP_SSO_PROVIDER = "alepo.sso.provider";
+    private static final String PROP_SSO_ISSUER_URL = "alepo.sso.issuerURL";
+    private static final String PROP_SSO_CLIENT_ID = "alepo.sso.openIdConnectClientId";
+    private static final String PROP_SSO_CLIENT_SECRET = "alepo.sso.openIdConnectClientSecret";
+    private static final String PROP_SSO_PROVIDER_NAME = "alepo.sso.providerName";
+    private static final String PROP_SSO_ADMIN_USER = "alepo.sso.adminstrator.user";
+    private static final String PROP_SSO_ADMIN_PASSWORD = "alepo.sso.adminstrator.password";
+    
+    private static final String PROVIDER_KEYCLOAK = "keycloak";
 
     /**
      * Retrieves the OpenId Connect Provider Registry that is being used by the Keycloak
@@ -133,9 +143,17 @@ public class KeycloakImpl implements KeycloakService
     public void activate(Map<String, Object> properties)
     {
         _log.info("KeycloakImpl initialized!");
-        isKeycloakSSOEnabled = GetterUtil.getBoolean(PropsUtil.get("alepo.keycloak.sso.enabled"), false);
+        boolean ssoEnabled = GetterUtil.getBoolean(PropsUtil.get(PROP_SSO_ENABLED), false);
+        
+        if (ssoEnabled) {
+            String provider = PropsUtil.get(PROP_SSO_PROVIDER).toLowerCase();
+            isSSOEnabled = PROVIDER_KEYCLOAK.equals(provider);
+        } else {
+            // Explicitly set to false if SSO is disabled
+            isSSOEnabled = false;
+            _log.info("SSO is disabled. Keycloak service will not be active.");
+        }
     }
-
 
     /**
      * Checks if Single Sign-On (SSO) is enabled for the application. This method returns
@@ -173,7 +191,7 @@ public class KeycloakImpl implements KeycloakService
                     // .grantType(OAuth2Constants.PASSWORD) //
                     .clientId(masterClientId) //
                     // .clientSecret(clientSecret) //
-                    .username(GetterUtil.get(PropsUtil.get("alepo.keycloak.adminstrator.user"), StringPool.BLANK)) //
+                    .username(GetterUtil.get(PropsUtil.get(PROP_SSO_ADMIN_USER), StringPool.BLANK)) //
                     .password(getDecryptedPassword()) //
                     .build();
             _log.info("Keycloak SSO is enabled, client initialized successfully!");
@@ -194,7 +212,7 @@ public class KeycloakImpl implements KeycloakService
     {
         try
         {
-            String enykcPassword = GetterUtil.get(PropsUtil.get("alepo.keycloak.adminstrator.password"), StringPool.BLANK);
+            String enykcPassword = GetterUtil.get(PropsUtil.get(PROP_SSO_ADMIN_PASSWORD), StringPool.BLANK);
             return EncryptDecrypt.getInstance().decryptedText(enykcPassword, true);
         }
         catch (Exception e)
@@ -219,8 +237,13 @@ public class KeycloakImpl implements KeycloakService
         OpenIdConnectProvider findOpenIdConnectProvider;
         try
         {
+            // Check if SSO is enabled with Keycloak provider
+            boolean ssoEnabled = GetterUtil.getBoolean(PropsUtil.get(PROP_SSO_ENABLED), false);
+            String provider = PropsUtil.get(PROP_SSO_PROVIDER).toLowerCase();
+            
             // Get OpenId Providers
-            if (isKeycloakSSOEnabled && openIdConnectProviderNames != null && !openIdConnectProviderNames.isEmpty())
+            if (ssoEnabled && PROVIDER_KEYCLOAK.equals(provider) && 
+                openIdConnectProviderNames != null && !openIdConnectProviderNames.isEmpty())
             {
                 isSSOEnabled = true;
                 findOpenIdConnectProvider = openIdConnectProviderRegistry.findOpenIdConnectProvider(CompanyThreadLocal.getCompanyId(),

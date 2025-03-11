@@ -1,5 +1,6 @@
 package com.alepo.se.extension.filters;
 
+import com.liferay.petra.string.StringPool;
 import com.liferay.portal.configuration.metatype.bnd.util.ConfigurableUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
@@ -33,12 +34,12 @@ import org.osgi.service.component.annotations.Reference;
 
 
 @Component(
-        immediate = true, property = {"servlet-context-name=", "servlet-filter-name=Keycloak Login Filter", "url-pattern=/c/portal/login",
+        immediate = true, property = {"servlet-context-name=", "servlet-filter-name=SSO Login Filter", "url-pattern=/c/portal/login",
                 "url-pattern=/web/guest/home"},
         service = Filter.class)
 /**
- * The KeycloakLoginFilter class is responsible for intercepting HTTP requests and
- * performing authentication and authorization checks using Keycloak, an open-source
+ * The SSOLoginFilter class is responsible for intercepting HTTP requests and
+ * performing authentication and authorization checks using either Keycloak or Okta,
  * identity and access management solution. It implements the Filter interface to provide
  * integration with Java web applications.
  *
@@ -51,11 +52,15 @@ import org.osgi.service.component.annotations.Reference;
  * 
  * @author jitendra.jaware
  */
-public class KeycloakLoginFilter implements Filter
+public class SSOLoginFilter implements Filter
 {
+    // Configuration properties
+    private static final String PROP_SSO_ENABLED = "alepo.sso.enabled";
+    private static final String PROP_SSO_PROVIDER = "alepo.sso.provider";
+    private static final String PROP_SSO_PROVIDER_NAME = "alepo.sso.providerName";
 
-    boolean isKeycloakSSOEnabled = false;
-
+    private boolean isSSOEnabled = false;
+    private String providerName = "";
 
     /**
      * Activates or reconfigures the filter with a new set of properties. This method is
@@ -70,11 +75,13 @@ public class KeycloakLoginFilter implements Filter
     @Activate
     public void activate(Map<String, Object> properties)
     {
-        _log.info("activate");
+        _log.info("SSOLoginFilter activated");
         openIdConnectConfiguration = ConfigurableUtil.createConfigurable(OpenIdConnectConfiguration.class, properties);
-        isKeycloakSSOEnabled = GetterUtil.getBoolean(PropsUtil.get("alepo.keycloak.sso.enabled"), false);
-    }
 
+        // Read from unified SSO configuration
+        isSSOEnabled = GetterUtil.getBoolean(PropsUtil.get(PROP_SSO_ENABLED), false);
+        providerName = GetterUtil.getString(PropsUtil.get(PROP_SSO_PROVIDER_NAME), StringPool.BLANK);
+    }
 
     /**
      * Initializes the filter with the given filter configuration. This method is called
@@ -125,10 +132,11 @@ public class KeycloakLoginFilter implements Filter
         {
             Collection<String> openIdConnectProviderNames = openIdConnectProviderRegistry
                     .getOpenIdConnectProviderNames(CompanyThreadLocal.getCompanyId());
-            // Get OpenId Providers
-            if (isKeycloakSSOEnabled && openIdConnectProviderNames != null && !openIdConnectProviderNames.isEmpty())
+
+            // Only intercept if SSO is enabled and providers are configured
+            if (isSSOEnabled && openIdConnectProviderNames != null && !openIdConnectProviderNames.isEmpty())
             {
-                _log.trace("KeycloakLoginFilter: " + ((HttpServletRequest) servletRequest).getRequestURI());
+                _log.trace("SSOLoginFilter: " + ((HttpServletRequest) servletRequest).getRequestURI());
                 HttpServletRequest request = (HttpServletRequest) servletRequest;
                 HttpServletResponse response = (HttpServletResponse) servletResponse;
                 Set<Entry<String, String[]>> entrySet = servletRequest.getParameterMap().entrySet();
@@ -146,6 +154,7 @@ public class KeycloakLoginFilter implements Filter
             }
             else
             {
+                // SSO not enabled or no providers available, continue with filter chain
                 filterChain.doFilter(servletRequest, servletResponse);
                 return;
             }
@@ -154,7 +163,7 @@ public class KeycloakLoginFilter implements Filter
         {
             // Just chaining the filter in case of exception
             filterChain.doFilter(servletRequest, servletResponse);
-            _log.error("Error in KeycloakLoginFilter: " + e.getMessage(), e);
+            _log.error("Error in SSOLoginFilter: " + e.getMessage(), e);
         }
     }
 
@@ -179,6 +188,6 @@ public class KeycloakLoginFilter implements Filter
     @Reference
     private OpenIdConnectServiceHandler openIdConnectServiceHandler;
     private volatile OpenIdConnectConfiguration openIdConnectConfiguration;
-    //
-    private static final Log _log = LogFactoryUtil.getLog(KeycloakLoginFilter.class);
+
+    private static final Log _log = LogFactoryUtil.getLog(SSOLoginFilter.class);
 }
