@@ -54,8 +54,8 @@ public class AlepoTemplateContextContributor implements TemplateContextContribut
     private ModuleServiceLifecycle _systmeCheckInitialized;
     @Reference
     SystemConfigurationsLocalService systemConfigurationsLocalService;
-    private static final String DEFAULT_COLOR_SCHEME = "'crimson': {'50': '#fff0f1','100': '#ffe2e4','200': '#ffc9cf','300': '#ff9da9','400': '#ff667b','500': '#ff3152','600': '#f00e3c','700': '#e10538','800': '#aa0732','900': '#910a31','950': '#520016'}";
-
+    private static final String DEFAULT_COLOR_SCHEME = "'bay-of-many': {'50': '#eff6ff','100': '#dbebfe','200': '#c0ddfd','300': '#94c8fc','400': '#62a9f8','500': '#3d87f4','600': '#2769e9','700': '#1f54d6','800': '#2045ad','900': '#1f3d88','950': '#182753'}";
+    
     @Reference
     private DLAppLocalService dlAppLocalService;
 
