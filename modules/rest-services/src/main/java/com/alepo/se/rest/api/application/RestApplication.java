@@ -31,7 +31,7 @@ import org.osgi.service.jaxrs.whiteboard.JaxrsWhiteboardConstants;
  * @author jitendra.jaware
  */
 @Component(
-        property = {"auth.verifier.KeycloakAuthVerifier.urls.includes=/*", JaxrsWhiteboardConstants.JAX_RS_APPLICATION_BASE + "=/rest-services",
+        property = {"auth.verifier.SSOAuthVerifier.urls.includes=/*", JaxrsWhiteboardConstants.JAX_RS_APPLICATION_BASE + "=/rest-services",
                 JaxrsWhiteboardConstants.JAX_RS_NAME + "=RestServices",
                 JaxrsWhiteboardConstants.JAX_RS_MEDIA_TYPE + "=application/xml," + "application/json, " + "application/x-www-form-urlencoded,"
                         + MediaType.MULTIPART_FORM_DATA},
