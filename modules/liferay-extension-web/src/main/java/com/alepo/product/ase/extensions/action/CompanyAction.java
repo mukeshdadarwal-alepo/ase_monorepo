@@ -10,10 +10,13 @@ import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.administrator.service.persistence.SystemConfigurationsPK;
 import com.alepo.se.administrator.utils.ActionResponseClass;
 import com.alepo.se.extension.constants.LiferayExtensionErrorKeys;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateHandler;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.expando.kernel.model.ExpandoBridge;
 import com.liferay.expando.kernel.model.ExpandoColumnConstants;
+import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.language.LanguageUtil;
@@ -134,6 +137,7 @@ public class CompanyAction extends GenericCRUDPortlet
             String currencyFormat = ParamUtil.getString(req, "currencyFormat");
             UpdateFormatSettings(company.getCompanyId(), dateFormat, timeFormat, currencyFormat);
             addCustomFields(company, req);
+            sendTenantCreationNotification(company, req);
             logger.info("Successfully created new company: " + webId);
             return new ActionResponseClass(0, "Tenant Added Successfully", company);
         }
@@ -178,6 +182,21 @@ public class CompanyAction extends GenericCRUDPortlet
             logger.error("Failed to update company: " + ex.getMessage(), ex);
             throw new AlepoCustomException("updateTenant", LiferayExtensionErrorKeys.KEY_FAILED_TO_UPDATE_TENANT, webId);
         }
+    }
+
+
+    public void sendTenantCreationNotification(Company company, ActionRequest req)
+    {
+        DelegateContext ctx = new DelegateContext();
+        ctx.setValue("UserName", ParamUtil.getString(req, "contactName", ""));
+        ctx.setValue("TenantName", company.getWebId());
+        ctx.setValue("Email", ParamUtil.getString(req, "primaryEmail", ""));
+        ctx.setValue("LoginLink", company.getVirtualHostname() + StringPool.COLON + 8080);
+        ctx.setValue("LoginUser", GetterUtil.getString(PropsUtil.get("default.admin.screen.name"), StringPool.BLANK));
+        ctx.setValue("Password", GetterUtil.getString(PropsUtil.get("default.admin.password"), StringPool.BLANK));
+        ctx.setValue("CompanyName", "Alepo Technologies Pvt. Ltd.");
+        ctx.setOperationCode("tenantOnboardNotification");
+        DelegateHandler.getInstance().process(ctx);
     }
 
 
