@@ -26,7 +26,7 @@
 		<column name="isUpdatableByCustomer" type="boolean" />
 		<column name="displayName" type="String" />
 		<column name="eventCategory" type="int" />
-		 <finder name="EventNameAndCompanyId" return-type="Collection">
+		 <finder name="EventNameAndCompanyId" return-type="Event">
             <finder-column name="eventname" />
             <finder-column name="companyId" />
         </finder>
