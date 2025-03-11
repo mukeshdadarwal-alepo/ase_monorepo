@@ -11,7 +11,6 @@
 
 <alepo-datatable:datatable tableIdentifier="oTableTenant"
     datatableColumns="
-        checkBox,
         table.company.companyId,
         table.company.webId,
         table.company.mx,
@@ -29,16 +28,16 @@
     languageKeyPrefix="TENANT"
     processorClass="<%=DataTableAjaxProcessor.class.getName()%>"
     entityClass="<%=Company.class.getName()%>" 
-    hiddenColumnsIndex="1,5,8"
-    sortedColumnIndex="2" 
+    hiddenColumnsIndex="0,3,4,7"
+    sortedColumnIndex="1" 
     addVisible="true"
-    linkColumnIndex="2"
+    linkColumnIndex="1"
     addMvcPath="/tenant/tenant_form.jsp?renderAjaxForm=false"
     updateMvcPath="/tenant/tenant_form.jsp?renderAjaxForm=false"
-    aaSorting="[[ 2, 'asc' ]]" 
-    deleteKeyColumnIndex="1"
+    aaSorting="[[ 1, 'asc' ]]" 
+    deleteKeyColumnIndex="0"
     deleteCMD="deleteTenants" 
-    deleteVisible="true" 
+    deleteVisible="false" 
     showUpdateLink="true"
     addUpdateWithPopup="false">
     
@@ -49,7 +48,7 @@
         =All,0=No,1=Yes
     </searchColumnValues>
     
-    <fnrender columnIndex="6">
+    <fnrender columnIndex="5">
         return row['active_'] == '1'?'Yes':'No';
     </fnrender>
     
