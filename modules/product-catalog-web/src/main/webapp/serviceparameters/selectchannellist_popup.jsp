@@ -813,32 +813,38 @@ function setMultipleChannels() {
                 selectedChannelCount >= numberOfRows && !hasUncheckedBoxes);
         }
 
-		function deselectChannel(channelId){
-			var rmChannelIcon = channelId.replaceAll(' ','').toLowerCase();
-			$("#channelIcon_"+rmChannelIcon).css('display','none');
-			var rmChanneId ="channelsName_"+rmChannelIcon;
-			if(document.getElementById(rmChanneId)){
-				var removeChannelId = document.getElementById(rmChanneId).checked = false;
-			}
-			for(i=0;i<selectedData.length;i++){
-				if(selectedData[i] == channelId){
-					selectedData.splice(i,1);
-				}
-			}
-			if(channels != undefined)
-			{
-			  channels=channels.split(",");
-			for(var i=0 ; i< channels.length ; i++)
-			{
-			  if(channels[i] == channelId)
-			  {
-				channels.splice(i, 1);
-			  }
-			}
-			 channels=channels.join(",");
+		function deselectChannel(channelId) {
+		    var rmChannelIcon = channelId.replaceAll(' ', '').toLowerCase();
+		    var iconElement = document.getElementById("channelIcon_" + rmChannelIcon);
+		    if (iconElement) {
+		        iconElement.style.display = 'none';
 		    }
-
-			selectedChannelPopups();
+		    
+		    var rmChanneId = "channelsName_" + rmChannelIcon;
+		    var checkboxElement = document.getElementById(rmChanneId);
+		    if (checkboxElement) {
+		        checkboxElement.checked = false;
+		    }
+		    
+		    for (var i = 0; i < selectedData.length; i++) {
+		        if (selectedData[i] == channelId) {
+		            selectedData.splice(i, 1);
+		            break;
+		        }
+		    }
+		    
+		    if (channels !== undefined) {
+		        channels = channels.split(",");
+		        for (var i = 0; i < channels.length; i++) {
+		            if (channels[i] == channelId) {
+		                channels.splice(i, 1);
+		                break;
+		            }
+		        }
+		        channels = channels.join(",");
+		    }
+		    
+		    selectedChannelPopups();
 		}
 
             function preSelectedChannelsList() {
