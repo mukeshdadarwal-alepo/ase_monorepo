@@ -70,11 +70,6 @@ public class EventLocalServiceImpl extends EventLocalServiceBaseImpl
 
     public Event getEvent(String eventName) throws PortalException
     {
-        Event event = (Event) eventPersistence.findByEventNameAndCompanyId(eventName, CompanyThreadLocal.getCompanyId());
-        if (event == null)
-        {
-            throw new PortalException("Event does not exist for current company");
-        }
-        return event;
+        return eventPersistence.findByEventNameAndCompanyId(eventName, CompanyThreadLocal.getCompanyId());
     }
 }

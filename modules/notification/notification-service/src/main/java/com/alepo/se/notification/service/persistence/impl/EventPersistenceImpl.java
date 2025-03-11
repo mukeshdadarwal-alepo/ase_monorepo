@@ -39,11 +39,13 @@ import com.liferay.portal.kernel.service.persistence.impl.BasePersistenceImpl;
 import com.liferay.portal.kernel.util.HashMapDictionary;
 import com.liferay.portal.kernel.util.OrderByComparator;
 import com.liferay.portal.kernel.util.ProxyUtil;
+import com.liferay.portal.kernel.util.StringUtil;
 
 import java.io.Serializable;
 
 import java.lang.reflect.InvocationHandler;
 
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -87,153 +89,93 @@ public class EventPersistenceImpl extends BasePersistenceImpl<Event> implements 
     private FinderPath _finderPathWithPaginationFindAll;
     private FinderPath _finderPathWithoutPaginationFindAll;
     private FinderPath _finderPathCountAll;
-    private FinderPath _finderPathWithPaginationFindByEventNameAndCompanyId;
-    private FinderPath _finderPathWithoutPaginationFindByEventNameAndCompanyId;
+    private FinderPath _finderPathFetchByEventNameAndCompanyId;
     private FinderPath _finderPathCountByEventNameAndCompanyId;
 
 
     /**
-     * Returns all the events where eventname = &#63; and companyId = &#63;.
+     * Returns the event where eventname = &#63; and companyId = &#63; or throws a
+     * <code>NoSuchEventException</code> if it could not be found.
      *
      * @param eventname the eventname
      * @param companyId the company ID
-     * @return the matching events
+     * @return the matching event
+     * @throws NoSuchEventException if a matching event could not be found
      */
     @Override
-    public List<Event> findByEventNameAndCompanyId(String eventname, long companyId)
+    public Event findByEventNameAndCompanyId(String eventname, long companyId) throws NoSuchEventException
     {
-        return findByEventNameAndCompanyId(eventname, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        Event event = fetchByEventNameAndCompanyId(eventname, companyId);
+        if (event == null)
+        {
+            StringBundler sb = new StringBundler(6);
+            sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+            sb.append("eventname=");
+            sb.append(eventname);
+            sb.append(", companyId=");
+            sb.append(companyId);
+            sb.append("}");
+            if (_log.isDebugEnabled())
+            {
+                _log.debug(sb.toString());
+            }
+            throw new NoSuchEventException(sb.toString());
+        }
+        return event;
     }
 
 
     /**
-     * Returns a range of all the events where eventname = &#63; and companyId = &#63;.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from <code>EventModelImpl</code>.
-     * </p>
+     * Returns the event where eventname = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found. Uses the finder cache.
      *
      * @param eventname the eventname
      * @param companyId the company ID
-     * @param start the lower bound of the range of events
-     * @param end the upper bound of the range of events (not inclusive)
-     * @return the range of matching events
+     * @return the matching event, or <code>null</code> if a matching event could not be
+     *         found
      */
     @Override
-    public List<Event> findByEventNameAndCompanyId(String eventname, long companyId, int start, int end)
+    public Event fetchByEventNameAndCompanyId(String eventname, long companyId)
     {
-        return findByEventNameAndCompanyId(eventname, companyId, start, end, null);
+        return fetchByEventNameAndCompanyId(eventname, companyId, true);
     }
 
 
     /**
-     * Returns an ordered range of all the events where eventname = &#63; and companyId =
-     * &#63;.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from <code>EventModelImpl</code>.
-     * </p>
+     * Returns the event where eventname = &#63; and companyId = &#63; or returns
+     * <code>null</code> if it could not be found, optionally using the finder cache.
      *
      * @param eventname the eventname
      * @param companyId the company ID
-     * @param start the lower bound of the range of events
-     * @param end the upper bound of the range of events (not inclusive)
-     * @param orderByComparator the comparator to order the results by (optionally
-     *            <code>null</code>)
-     * @return the ordered range of matching events
-     */
-    @Override
-    public List<Event> findByEventNameAndCompanyId(String eventname, long companyId, int start, int end, OrderByComparator<Event> orderByComparator)
-    {
-        return findByEventNameAndCompanyId(eventname, companyId, start, end, orderByComparator, true);
-    }
-
-
-    /**
-     * Returns an ordered range of all the events where eventname = &#63; and companyId =
-     * &#63;.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from <code>EventModelImpl</code>.
-     * </p>
-     *
-     * @param eventname the eventname
-     * @param companyId the company ID
-     * @param start the lower bound of the range of events
-     * @param end the upper bound of the range of events (not inclusive)
-     * @param orderByComparator the comparator to order the results by (optionally
-     *            <code>null</code>)
      * @param useFinderCache whether to use the finder cache
-     * @return the ordered range of matching events
+     * @return the matching event, or <code>null</code> if a matching event could not be
+     *         found
      */
     @Override
-    public List<Event> findByEventNameAndCompanyId(String eventname, long companyId, int start, int end, OrderByComparator<Event> orderByComparator,
-            boolean useFinderCache)
+    public Event fetchByEventNameAndCompanyId(String eventname, long companyId, boolean useFinderCache)
     {
         eventname = Objects.toString(eventname, "");
-        FinderPath finderPath = null;
         Object[] finderArgs = null;
-        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
-        {
-            if (useFinderCache)
-            {
-                finderPath = _finderPathWithoutPaginationFindByEventNameAndCompanyId;
-                finderArgs = new Object[]{eventname, companyId};
-            }
-        }
-        else if (useFinderCache)
-        {
-            finderPath = _finderPathWithPaginationFindByEventNameAndCompanyId;
-            finderArgs = new Object[]{eventname, companyId, start, end, orderByComparator};
-        }
-        List<Event> list = null;
         if (useFinderCache)
         {
-            list = (List<Event>) dummyFinderCache.getResult(finderPath, finderArgs);
-            if ((list != null) && !list.isEmpty())
+            finderArgs = new Object[]{eventname, companyId};
+        }
+        Object result = null;
+        if (useFinderCache)
+        {
+            result = dummyFinderCache.getResult(_finderPathFetchByEventNameAndCompanyId, finderArgs);
+        }
+        if (result instanceof Event)
+        {
+            Event event = (Event) result;
+            if (!Objects.equals(eventname, event.getEventname()) || (companyId != event.getCompanyId()))
             {
-                for (Event event : list)
-                {
-                    if (!eventname.equals(event.getEventname()) || (companyId != event.getCompanyId()))
-                    {
-                        list = null;
-                        break;
-                    }
-                }
+                result = null;
             }
         }
-        if (list == null)
+        if (result == null)
         {
-            StringBundler sb = null;
-            if (orderByComparator != null)
-            {
-                sb = new StringBundler(4 + (orderByComparator.getOrderByFields().length * 2));
-            }
-            else
-            {
-                sb = new StringBundler(4);
-            }
+            StringBundler sb = new StringBundler(4);
             sb.append(_SQL_SELECT_EVENT_WHERE);
             boolean bindEventname = false;
             if (eventname.isEmpty())
@@ -246,14 +188,6 @@ public class EventPersistenceImpl extends BasePersistenceImpl<Event> implements 
                 sb.append(_FINDER_COLUMN_EVENTNAMEANDCOMPANYID_EVENTNAME_2);
             }
             sb.append(_FINDER_COLUMN_EVENTNAMEANDCOMPANYID_COMPANYID_2);
-            if (orderByComparator != null)
-            {
-                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
-            }
-            else
-            {
-                sb.append(EventModelImpl.ORDER_BY_JPQL);
-            }
             String sql = sb.toString();
             Session session = null;
             try
@@ -266,11 +200,33 @@ public class EventPersistenceImpl extends BasePersistenceImpl<Event> implements 
                     queryPos.add(eventname);
                 }
                 queryPos.add(companyId);
-                list = (List<Event>) QueryUtil.list(query, getDialect(), start, end);
-                cacheResult(list);
-                if (useFinderCache)
+                List<Event> list = query.list();
+                if (list.isEmpty())
                 {
-                    dummyFinderCache.putResult(finderPath, finderArgs, list);
+                    if (useFinderCache)
+                    {
+                        dummyFinderCache.putResult(_finderPathFetchByEventNameAndCompanyId, finderArgs, list);
+                    }
+                }
+                else
+                {
+                    if (list.size() > 1)
+                    {
+                        Collections.sort(list, Collections.reverseOrder());
+                        if (_log.isWarnEnabled())
+                        {
+                            if (!useFinderCache)
+                            {
+                                finderArgs = new Object[]{eventname, companyId};
+                            }
+                            _log.warn("EventPersistenceImpl.fetchByEventNameAndCompanyId(String, long, boolean) with parameters ("
+                                    + StringUtil.merge(finderArgs)
+                                    + ") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
+                        }
+                    }
+                    Event event = list.get(0);
+                    result = event;
+                    cacheResult(event);
                 }
             }
             catch (Exception exception)
@@ -282,298 +238,29 @@ public class EventPersistenceImpl extends BasePersistenceImpl<Event> implements 
                 closeSession(session);
             }
         }
-        return list;
-    }
-
-
-    /**
-     * Returns the first event in the ordered set where eventname = &#63; and companyId =
-     * &#63;.
-     *
-     * @param eventname the eventname
-     * @param companyId the company ID
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the first matching event
-     * @throws NoSuchEventException if a matching event could not be found
-     */
-    @Override
-    public Event findByEventNameAndCompanyId_First(String eventname, long companyId, OrderByComparator<Event> orderByComparator)
-            throws NoSuchEventException
-    {
-        Event event = fetchByEventNameAndCompanyId_First(eventname, companyId, orderByComparator);
-        if (event != null)
-        {
-            return event;
-        }
-        StringBundler sb = new StringBundler(6);
-        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
-        sb.append("eventname=");
-        sb.append(eventname);
-        sb.append(", companyId=");
-        sb.append(companyId);
-        sb.append("}");
-        throw new NoSuchEventException(sb.toString());
-    }
-
-
-    /**
-     * Returns the first event in the ordered set where eventname = &#63; and companyId =
-     * &#63;.
-     *
-     * @param eventname the eventname
-     * @param companyId the company ID
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the first matching event, or <code>null</code> if a matching event could
-     *         not be found
-     */
-    @Override
-    public Event fetchByEventNameAndCompanyId_First(String eventname, long companyId, OrderByComparator<Event> orderByComparator)
-    {
-        List<Event> list = findByEventNameAndCompanyId(eventname, companyId, 0, 1, orderByComparator);
-        if (!list.isEmpty())
-        {
-            return list.get(0);
-        }
-        return null;
-    }
-
-
-    /**
-     * Returns the last event in the ordered set where eventname = &#63; and companyId =
-     * &#63;.
-     *
-     * @param eventname the eventname
-     * @param companyId the company ID
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the last matching event
-     * @throws NoSuchEventException if a matching event could not be found
-     */
-    @Override
-    public Event findByEventNameAndCompanyId_Last(String eventname, long companyId, OrderByComparator<Event> orderByComparator)
-            throws NoSuchEventException
-    {
-        Event event = fetchByEventNameAndCompanyId_Last(eventname, companyId, orderByComparator);
-        if (event != null)
-        {
-            return event;
-        }
-        StringBundler sb = new StringBundler(6);
-        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
-        sb.append("eventname=");
-        sb.append(eventname);
-        sb.append(", companyId=");
-        sb.append(companyId);
-        sb.append("}");
-        throw new NoSuchEventException(sb.toString());
-    }
-
-
-    /**
-     * Returns the last event in the ordered set where eventname = &#63; and companyId =
-     * &#63;.
-     *
-     * @param eventname the eventname
-     * @param companyId the company ID
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the last matching event, or <code>null</code> if a matching event could not
-     *         be found
-     */
-    @Override
-    public Event fetchByEventNameAndCompanyId_Last(String eventname, long companyId, OrderByComparator<Event> orderByComparator)
-    {
-        int count = countByEventNameAndCompanyId(eventname, companyId);
-        if (count == 0)
+        if (result instanceof List<?>)
         {
             return null;
         }
-        List<Event> list = findByEventNameAndCompanyId(eventname, companyId, count - 1, count, orderByComparator);
-        if (!list.isEmpty())
-        {
-            return list.get(0);
-        }
-        return null;
-    }
-
-
-    /**
-     * Returns the events before and after the current event in the ordered set where
-     * eventname = &#63; and companyId = &#63;.
-     *
-     * @param eventIndex the primary key of the current event
-     * @param eventname the eventname
-     * @param companyId the company ID
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the previous, current, and next event
-     * @throws NoSuchEventException if a event with the primary key could not be found
-     */
-    @Override
-    public Event[] findByEventNameAndCompanyId_PrevAndNext(long eventIndex, String eventname, long companyId,
-            OrderByComparator<Event> orderByComparator) throws NoSuchEventException
-    {
-        eventname = Objects.toString(eventname, "");
-        Event event = findByPrimaryKey(eventIndex);
-        Session session = null;
-        try
-        {
-            session = openSession();
-            Event[] array = new EventImpl[3];
-            array[0] = getByEventNameAndCompanyId_PrevAndNext(session, event, eventname, companyId, orderByComparator, true);
-            array[1] = event;
-            array[2] = getByEventNameAndCompanyId_PrevAndNext(session, event, eventname, companyId, orderByComparator, false);
-            return array;
-        }
-        catch (Exception exception)
-        {
-            throw processException(exception);
-        }
-        finally
-        {
-            closeSession(session);
-        }
-    }
-
-
-    protected Event getByEventNameAndCompanyId_PrevAndNext(Session session, Event event, String eventname, long companyId,
-            OrderByComparator<Event> orderByComparator, boolean previous)
-    {
-        StringBundler sb = null;
-        if (orderByComparator != null)
-        {
-            sb = new StringBundler(
-                    5 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
-        }
         else
         {
-            sb = new StringBundler(4);
-        }
-        sb.append(_SQL_SELECT_EVENT_WHERE);
-        boolean bindEventname = false;
-        if (eventname.isEmpty())
-        {
-            sb.append(_FINDER_COLUMN_EVENTNAMEANDCOMPANYID_EVENTNAME_3);
-        }
-        else
-        {
-            bindEventname = true;
-            sb.append(_FINDER_COLUMN_EVENTNAMEANDCOMPANYID_EVENTNAME_2);
-        }
-        sb.append(_FINDER_COLUMN_EVENTNAMEANDCOMPANYID_COMPANYID_2);
-        if (orderByComparator != null)
-        {
-            String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
-            if (orderByConditionFields.length > 0)
-            {
-                sb.append(WHERE_AND);
-            }
-            for (int i = 0; i < orderByConditionFields.length; i++)
-            {
-                sb.append(_ORDER_BY_ENTITY_ALIAS);
-                sb.append(orderByConditionFields[i]);
-                if ((i + 1) < orderByConditionFields.length)
-                {
-                    if (orderByComparator.isAscending() ^ previous)
-                    {
-                        sb.append(WHERE_GREATER_THAN_HAS_NEXT);
-                    }
-                    else
-                    {
-                        sb.append(WHERE_LESSER_THAN_HAS_NEXT);
-                    }
-                }
-                else
-                {
-                    if (orderByComparator.isAscending() ^ previous)
-                    {
-                        sb.append(WHERE_GREATER_THAN);
-                    }
-                    else
-                    {
-                        sb.append(WHERE_LESSER_THAN);
-                    }
-                }
-            }
-            sb.append(ORDER_BY_CLAUSE);
-            String[] orderByFields = orderByComparator.getOrderByFields();
-            for (int i = 0; i < orderByFields.length; i++)
-            {
-                sb.append(_ORDER_BY_ENTITY_ALIAS);
-                sb.append(orderByFields[i]);
-                if ((i + 1) < orderByFields.length)
-                {
-                    if (orderByComparator.isAscending() ^ previous)
-                    {
-                        sb.append(ORDER_BY_ASC_HAS_NEXT);
-                    }
-                    else
-                    {
-                        sb.append(ORDER_BY_DESC_HAS_NEXT);
-                    }
-                }
-                else
-                {
-                    if (orderByComparator.isAscending() ^ previous)
-                    {
-                        sb.append(ORDER_BY_ASC);
-                    }
-                    else
-                    {
-                        sb.append(ORDER_BY_DESC);
-                    }
-                }
-            }
-        }
-        else
-        {
-            sb.append(EventModelImpl.ORDER_BY_JPQL);
-        }
-        String sql = sb.toString();
-        Query query = session.createQuery(sql);
-        query.setFirstResult(0);
-        query.setMaxResults(2);
-        QueryPos queryPos = QueryPos.getInstance(query);
-        if (bindEventname)
-        {
-            queryPos.add(eventname);
-        }
-        queryPos.add(companyId);
-        if (orderByComparator != null)
-        {
-            for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(event))
-            {
-                queryPos.add(orderByConditionValue);
-            }
-        }
-        List<Event> list = query.list();
-        if (list.size() == 2)
-        {
-            return list.get(1);
-        }
-        else
-        {
-            return null;
+            return (Event) result;
         }
     }
 
 
     /**
-     * Removes all the events where eventname = &#63; and companyId = &#63; from the
-     * database.
+     * Removes the event where eventname = &#63; and companyId = &#63; from the database.
      *
      * @param eventname the eventname
      * @param companyId the company ID
+     * @return the event that was removed
      */
     @Override
-    public void removeByEventNameAndCompanyId(String eventname, long companyId)
+    public Event removeByEventNameAndCompanyId(String eventname, long companyId) throws NoSuchEventException
     {
-        for (Event event : findByEventNameAndCompanyId(eventname, companyId, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
-        {
-            remove(event);
-        }
+        Event event = findByEventNameAndCompanyId(eventname, companyId);
+        return remove(event);
     }
 
 
@@ -1133,6 +820,7 @@ public class EventPersistenceImpl extends BasePersistenceImpl<Event> implements 
     public void cacheResult(Event event)
     {
         dummyEntityCache.putResult(EventImpl.class, event.getPrimaryKey(), event);
+        dummyFinderCache.putResult(_finderPathFetchByEventNameAndCompanyId, new Object[]{event.getEventname(), event.getCompanyId()}, event);
     }
 
 
@@ -1203,6 +891,14 @@ public class EventPersistenceImpl extends BasePersistenceImpl<Event> implements 
         {
             dummyEntityCache.removeResult(EventImpl.class, primaryKey);
         }
+    }
+
+
+    protected void cacheUniqueFindersCache(EventModelImpl eventModelImpl)
+    {
+        Object[] args = new Object[]{eventModelImpl.getEventname(), eventModelImpl.getCompanyId()};
+        dummyFinderCache.putResult(_finderPathCountByEventNameAndCompanyId, args, Long.valueOf(1));
+        dummyFinderCache.putResult(_finderPathFetchByEventNameAndCompanyId, args, eventModelImpl);
     }
 
 
@@ -1348,6 +1044,7 @@ public class EventPersistenceImpl extends BasePersistenceImpl<Event> implements 
             closeSession(session);
         }
         dummyEntityCache.putResult(EventImpl.class, eventModelImpl, false, true);
+        cacheUniqueFindersCache(eventModelImpl);
         if (isNew)
         {
             event.setNew(false);
@@ -1648,13 +1345,8 @@ public class EventPersistenceImpl extends BasePersistenceImpl<Event> implements 
         _finderPathWithoutPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0], new String[0],
                 true);
         _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
-        _finderPathWithPaginationFindByEventNameAndCompanyId = new FinderPath(
-                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByEventNameAndCompanyId", new String[]{String.class.getName(), Long.class.getName(),
-                        Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"eventname", "companyId"}, true);
-        _finderPathWithoutPaginationFindByEventNameAndCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
-                "findByEventNameAndCompanyId", new String[]{String.class.getName(), Long.class.getName()}, new String[]{"eventname", "companyId"},
-                true);
+        _finderPathFetchByEventNameAndCompanyId = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchByEventNameAndCompanyId",
+                new String[]{String.class.getName(), Long.class.getName()}, new String[]{"eventname", "companyId"}, true);
         _finderPathCountByEventNameAndCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByEventNameAndCompanyId",
                 new String[]{String.class.getName(), Long.class.getName()}, new String[]{"eventname", "companyId"}, false);
         _finderPathWithPaginationFindByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByCompanyId",
