@@ -215,7 +215,6 @@
 													<div class="search-input-container">
                                                         <input type="<%=keyValueMap.get("validation").contains("mask") ? "password" : "text"%>"
                                                                <%=displayType.equals("3") ? "readonly" : ""%>
-                                                               maxlength="<%=keyValueMap.get("maxLength")%>"
                                                                id="outputDataId<%=counter%>"
                                                                name="<portlet:namespace/>serviceTransactionColumn<%=parameterName%>"
                                                                value="<%=stiValue%>"
@@ -247,6 +246,20 @@
 .custom-icon
 {
  margin-right:38rem !important;
+}
+.search-input-container input {
+ padding-right: 40px !important; /* Create space for the icon */
+ width: 100% !important;
+}
+.search-input-container .search-icon-button {
+ position: absolute !important;
+ top: 50% !important;
+ transform: translateY(-50%) !important;
+ background: none !important;
+ border: none !important;
+ padding: 8px !important;
+ cursor: pointer !important;
+ min-width: 36px !important; /* Ensure minimum clickable area */
 }
 </style>
 
