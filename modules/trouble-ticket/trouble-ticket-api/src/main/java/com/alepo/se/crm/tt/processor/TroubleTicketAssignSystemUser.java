@@ -2,7 +2,9 @@ package com.alepo.se.crm.tt.processor;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.crm.tt.constants.TroubleTicketErrorKeys;
+import com.alepo.se.crm.tt.model.TTSubcategoryDept;
 import com.alepo.se.crm.tt.model.TroubleTicketSubcategory;
+import com.alepo.se.crm.tt.service.TTSubcategoryDeptLocalServiceUtil;
 import com.alepo.se.crm.tt.service.TroubleTicketSubcategoryLocalServiceUtil;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.utils.user.UserObjectThreadLocal;
@@ -10,6 +12,8 @@ import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.liferay.portal.kernel.exception.PortalException;
+
+import java.util.List;
 
 import org.osgi.service.component.annotations.Component;
 
@@ -73,19 +77,24 @@ public class TroubleTicketAssignSystemUser extends RequestProcessorAbstract
         String assignedAffiliateIndex = ctx.getStringValue("assignedAffiliateIndex");
         String subCategoryIndex = ctx.getStringValue("ttsubcategoryindex");
         long categoryIndex = Long.parseLong(subCategoryIndex);
+        String ticketCategory = ctx.getStringValue("ttcategoryindex");
+        long ticketCategoryIndex = Long.parseLong(ticketCategory);
         // Only set ticketOwner if it's null or blank
         if (existingTicketOwner == null || existingTicketOwner.isBlank())
         {
             long userIndex = UserObjectThreadLocal.getObject().getUser().getUserId();
             ctx.setValue("ticketOwner", userIndex);
-            if (ctx.containsKey("affiliateIndex") && (assignedAffiliateIndex == null || assignedAffiliateIndex.isBlank()))
-            {
-                ctx.setValue("assignedAffiliateIndex", Long.parseLong(ctx.getStringValue("affiliateIndex")));
-            }
         }
         try
         {
             TroubleTicketSubcategory ttSubCategory = TroubleTicketSubcategoryLocalServiceUtil.getTroubleTicketSubcategory(categoryIndex);
+            if (!ctx.containsKey("assignedAffiliateIndex"))
+            {
+                List<TTSubcategoryDept> departments = TTSubcategoryDeptLocalServiceUtil.findByCategoryDepartment(ticketCategoryIndex);
+                TTSubcategoryDept firstDepartment = departments.get(0);
+                ctx.setValue("userGroupIndex", firstDepartment.getTtUserGroupIndex());
+                logger_.debug("Department: " + firstDepartment.getTtUserGroupIndex());
+            }
             if (!ctx.containsKey("priority"))
             {
                 ctx.setValue("priority", ttSubCategory.getTtSubcategoryPriority());
