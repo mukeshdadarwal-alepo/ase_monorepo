@@ -12,15 +12,19 @@ import com.alepo.se.administrator.utils.ActionResponseClass;
 import com.alepo.se.extension.constants.LiferayExtensionErrorKeys;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
-import com.liferay.petra.string.StringPool;
+import com.liferay.expando.kernel.model.ExpandoBridge;
+import com.liferay.expando.kernel.model.ExpandoColumnConstants;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.language.LanguageUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.Company;
+import com.liferay.portal.kernel.model.Organization;
 import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.CompanyLocalServiceUtil;
+import com.liferay.portal.kernel.service.OrganizationLocalServiceUtil;
+import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 import com.liferay.portal.kernel.transaction.Isolation;
 import com.liferay.portal.kernel.transaction.Transactional;
 import com.liferay.portal.kernel.util.GetterUtil;
@@ -29,6 +33,7 @@ import com.liferay.portal.kernel.util.PortalUtil;
 import com.liferay.portal.kernel.util.PropsUtil;
 import com.liferay.portal.kernel.util.Validator;
 
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -58,6 +63,8 @@ public class CompanyAction extends GenericCRUDPortlet
     private static final String CURRENCY_FORMAT_KEY = "currencyFormat";
     private static final String MISC_GROUP = "Misc";
     private static final String CONSTANTS_GROUP = "Constants";
+    private static final List<String> CUSTOM_FIELDS = Arrays.asList("primaryEmail", "contactName", "street", "city", "zipCode", "countryId",
+            "regionId", "phone", "fax");
 
 
     /**
@@ -80,7 +87,7 @@ public class CompanyAction extends GenericCRUDPortlet
         String cmd = ParamUtil.getString(req, "CMD", "");
         try
         {
-            if (cmd.equalsIgnoreCase("AddTenant"))
+            if (cmd.equalsIgnoreCase("addTenant"))
             {
                 return createCompany(req);
             }
@@ -122,6 +129,11 @@ public class CompanyAction extends GenericCRUDPortlet
                             + CounterLocalServiceUtil.increment(Company.class.getName()),
                     webId, ParamUtil.getString(req, "virtualHost"), ParamUtil.getString(req, "mx"), false, ParamUtil.getInteger(req, "maxUsers"),
                     ParamUtil.getBoolean(req, "active_"));
+            String dateFormat = ParamUtil.getString(req, "dateFormat");
+            String timeFormat = ParamUtil.getString(req, "timeFormat");
+            String currencyFormat = ParamUtil.getString(req, "currencyFormat");
+            UpdateFormatSettings(company.getCompanyId(), dateFormat, timeFormat, currencyFormat);
+            addCustomFields(company, req);
             logger.info("Successfully created new company: " + webId);
             return new ActionResponseClass(0, "Tenant Added Successfully", company);
         }
@@ -156,22 +168,71 @@ public class CompanyAction extends GenericCRUDPortlet
             String timeFormat = ParamUtil.getString(req, "timeFormat");
             String currencyFormat = ParamUtil.getString(req, "currencyFormat");
             Company company = CompanyLocalServiceUtil.getCompany(companyId);
-            boolean companyChanged = updateCompanyProperties(company, virtualHost, mx, maxUsers, active);
-            boolean formatChanged = checkAndUpdateFormatSettings(companyId, dateFormat, timeFormat, currencyFormat);
-            if (companyChanged || formatChanged)
-            {
-                return new ActionResponseClass(0, "Tenant Updated Successfully", company);
-            }
-            else
-            {
-                logger.info("No changes detected for company: " + company.getWebId());
-                return new ActionResponseClass(0, "No changes made to tenant", company);
-            }
+            updateCompanyProperties(company, virtualHost, mx, maxUsers, active);
+            UpdateFormatSettings(companyId, dateFormat, timeFormat, currencyFormat);
+            updateCustomFields(company, req);
+            return new ActionResponseClass(0, "Tenant Updated Successfully", company);
         }
         catch (Exception ex)
         {
             logger.error("Failed to update company: " + ex.getMessage(), ex);
             throw new AlepoCustomException("updateTenant", LiferayExtensionErrorKeys.KEY_FAILED_TO_UPDATE_TENANT, webId);
+        }
+    }
+
+
+    /**
+     * Adds custom fields to a newly created company's organization.
+     * 
+     * @param company The company for which to add custom fields
+     * @param req The action request containing the custom field values
+     * @throws Exception If an error occurs while creating the organization or setting
+     *             custom fields
+     */
+    private void addCustomFields(Company company, ActionRequest req) throws Exception
+    {
+        try
+        {
+            long companyId = company.getCompanyId();
+            long defaultUserId = UserLocalServiceUtil.getDefaultUserId(companyId);
+            String organizationName = company.getWebId();
+            Organization organization = OrganizationLocalServiceUtil.addOrganization(defaultUserId, 0, organizationName, false);
+            ExpandoBridge expandoBridge = organization.getExpandoBridge();
+            for (String fieldName : CUSTOM_FIELDS)
+            {
+                expandoBridge.addAttribute(fieldName, ExpandoColumnConstants.STRING, ParamUtil.getString(req, fieldName, ""));
+            }
+            logger.info("Created organization " + organization.getOrganizationId() + " with custom fields for company: " + company.getWebId());
+        }
+        catch (Exception e)
+        {
+            logger.error("Failed to add custom fields for company " + company.getWebId() + ": " + e.getMessage(), e);
+            throw e;
+        }
+    }
+
+
+    /**
+     * Updates custom fields for an existing company's organization.
+     * 
+     * @param company The company for which to update custom fields
+     * @param req The action request containing the updated custom field values
+     * @return true if any custom field was updated, false otherwise
+     */
+    private void updateCustomFields(Company company, ActionRequest req)
+    {
+        try
+        {
+            Organization organization = OrganizationLocalServiceUtil.getOrganization(company.getCompanyId(), company.getWebId());
+            ExpandoBridge expandoBridge = organization.getExpandoBridge();
+            for (String fieldName : CUSTOM_FIELDS)
+            {
+                expandoBridge.setAttribute(fieldName, ParamUtil.getString(req, fieldName, ""), false);
+            }
+        }
+        catch (Exception e)
+        {
+            logger.error("Failed to update custom fields for company " + company.getWebId() + ": " + e.getMessage(), e);
         }
     }
 
@@ -187,35 +248,26 @@ public class CompanyAction extends GenericCRUDPortlet
      * @return true if any property was updated, false otherwise
      * @throws Exception If an error occurs during the update
      */
-    private boolean updateCompanyProperties(Company company, String virtualHost, String mx, int maxUsers, boolean active) throws Exception
+    private void updateCompanyProperties(Company company, String virtualHost, String mx, int maxUsers, boolean active) throws Exception
     {
-        boolean hasChanges = false;
         if (!company.getVirtualHostname().equals(virtualHost))
         {
             company.setVirtualHostname(virtualHost);
-            hasChanges = true;
         }
         if (!company.getMx().equals(mx))
         {
             company.setMx(mx);
-            hasChanges = true;
         }
         if (company.getMaxUsers() != maxUsers)
         {
             company.setMaxUsers(maxUsers);
-            hasChanges = true;
         }
         if (company.isActive() != active)
         {
             company.setActive(active);
-            hasChanges = true;
         }
-        if (hasChanges)
-        {
-            CompanyLocalServiceUtil.updateCompany(company);
-            logger.info("Successfully updated company: " + company.getWebId());
-        }
-        return hasChanges;
+        CompanyLocalServiceUtil.updateCompany(company);
+        logger.info("Successfully updated company: " + company.getWebId());
     }
 
 
@@ -229,43 +281,36 @@ public class CompanyAction extends GenericCRUDPortlet
      * @param newCurrencyFormat The new currency format.
      * @return true if any format settings were updated, false otherwise.
      */
-    private boolean checkAndUpdateFormatSettings(long companyId, String newDateFormat, String newTimeFormat, String newCurrencyFormat)
+    private void UpdateFormatSettings(long companyId, String newDateFormat, String newTimeFormat, String newCurrencyFormat)
     {
         if (Validator.isNull(newDateFormat) || Validator.isNull(newTimeFormat) || Validator.isNull(newCurrencyFormat))
         {
             logger.warn("Skipping format update - one or more format values is null or empty");
-            return false;
         }
         long originalCompanyId = CompanyThreadLocal.getCompanyId();
         try
         {
             Map<String, String> currentFormats = getCurrentFormatSettings(companyId);
             CompanyThreadLocal.setCompanyId(companyId);
-            boolean hasChanges = false;
             String currentDateFormat = currentFormats.getOrDefault("dateFormat", "");
             if (!newDateFormat.equals(currentDateFormat))
             {
                 updateSystemConfiguration(MISC_GROUP, DATE_FORMAT_KEY, newDateFormat);
-                hasChanges = true;
             }
             String currentTimeFormat = currentFormats.getOrDefault("timeFormat", "");
             if (!newTimeFormat.equals(currentTimeFormat))
             {
                 updateSystemConfiguration(MISC_GROUP, TIME_FORMAT_KEY, newTimeFormat);
-                hasChanges = true;
             }
             String currentCurrencyFormat = currentFormats.getOrDefault("currencyFormat", "");
             if (!newCurrencyFormat.equals(currentCurrencyFormat))
             {
                 updateSystemConfiguration(CONSTANTS_GROUP, CURRENCY_FORMAT_KEY, newCurrencyFormat);
-                hasChanges = true;
             }
-            return hasChanges;
         }
         catch (Exception ex)
         {
             logger.error("Error checking/updating format settings: " + ex.getMessage(), ex);
-            return false;
         }
         finally
         {
