@@ -6,6 +6,7 @@ import com.alepo.se.crm.provisioning.model.ProvisioningTargetParameters;
 import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
 import com.alepo.se.crm.provisioning.service.ProvisioningTargetParametersLocalServiceUtil;
 import com.alepo.se.crm.provisioning.service.base.ProvisioningTargetsLocalServiceBaseImpl;
+import com.liferay.petra.string.StringPool;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
@@ -203,15 +204,16 @@ public class ProvisioningTargetsLocalServiceImpl extends ProvisioningTargetsLoca
      */
     public ProvisioningTargets getProvisioningTargets(String provisioningTargetsName) throws SystemException, NoSuchProvisioningTargetsException
     {
-        if (PROVISIONING_TARGETS_CACHE.isEmpty() || !PROVISIONING_TARGETS_CACHE.containsKey(provisioningTargetsName))
+        String cacheKey = CompanyThreadLocal.getCompanyId() + StringPool.UNDERLINE + provisioningTargetsName;
+        if (PROVISIONING_TARGETS_CACHE.isEmpty() || !PROVISIONING_TARGETS_CACHE.containsKey(cacheKey))
         {
             synchronized (PROVISIONING_TARGETS_CACHE)
             {
-                PROVISIONING_TARGETS_CACHE.put(provisioningTargetsName,
+                PROVISIONING_TARGETS_CACHE.put(cacheKey,
                         provisioningTargetsPersistence.findByprovisioningTargetName(provisioningTargetsName, CompanyThreadLocal.getCompanyId()));
             }
         }
-        return PROVISIONING_TARGETS_CACHE.get(provisioningTargetsName);
+        return PROVISIONING_TARGETS_CACHE.get(cacheKey);
     }
 
 
