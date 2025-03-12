@@ -45,26 +45,30 @@
 <div class="container-fluid px-0">
     <div class="user-profile-card mb-3">
         <div class="row px-4">
-            <div class="col-6" id="header_profile_pic" dependson="profile_pic">
-                <div class="row">
+            <div class="col-8" id="header_profile_pic" dependson="profile_pic">
+                <div class="row align-items-center">
                     <div class="px-0 col-auto">
-                    	
                         <%if(null!=userDocuments){ %>
                             <img onClick="modalPopup('<liferay-ui:message key="UPLOAD_PIC" />', '${uploadPhoto}&CMD=uploadPhoto');" src="<%= downloadPhotoURL%>&fileName=${cusPojo.profilePicDocument.filePathForBrowserDisplay}" class="profile-pic"/>
                         <%}else { %>
-                        	<a href="javascript: void(0);">	<i class="fa-solid fa-circle-user profile-pic p-2 ml-2" onClick="modalPopup('<liferay-ui:message key="UPLOAD_PIC" />', '${uploadPhoto}&CMD=uploadPhoto');"></i></a>
+                            <a href="javascript: void(0);">	<i class="fa-solid fa-circle-user profile-pic" onClick="modalPopup('<liferay-ui:message key="UPLOAD_PIC" />', '${uploadPhoto}&CMD=uploadPhoto');"></i></a>
                         <%} %>
                     </div>
-                    <div class="col-md-10 row">
-                        <div class="col-auto profile-name"><label>${cusPojo.subscriberDetail.firstName} ${cusPojo.subscriberDetail.lastName}</label></div>
-                        <div class="col-auto profile-number">${cusPojo.subscriberDetail.mobile}</div>
-                        <div class="col-auto profile-email"><a href="javascript:;;" onClick="modalPopup('<liferay-ui:message key="Send Email" />', '${sendMailUrl}&CMD=sendemail','800','800');">${cusPojo.subscriberDetail.email}</a></div>
+                    <div class="col d-flex flex-nowrap">
+                            <div class="profile-name text-truncate mr-2">
+                                <label title="${cusPojo.subscriberDetail.firstName} ${cusPojo.subscriberDetail.lastName}">${cusPojo.subscriberDetail.firstName} ${cusPojo.subscriberDetail.lastName}</label>
+                            </div>
+                            <div class="profile-number mr-2">
+                                ${cusPojo.subscriberDetail.mobile}
+                            </div>
+                            <div class="profile-email text-truncate">
+                                <a href="javascript:;;" onClick="modalPopup('<liferay-ui:message key="Send Email" />', '${sendMailUrl}&CMD=sendemail','800','800');" title="${cusPojo.subscriberDetail.email}">${cusPojo.subscriberDetail.email}</a>
+                            </div>
                     </div>
                 </div>
             </div>
-            <div class="col-6 row d-flex justify-content-end">
-                <alepo-core:div class="col-5">
-                </alepo-core:div>
+            <div class="col-4 row d-flex justify-content-end">
+
                 <alepo-core:div class="col d-flex flex-column align-items-center profile-btn" id="reload-account-summary">
                     <div class="row profile-icon"><i class="fa-solid fa-arrow-rotate-right icon-color"></i></div>
                     <div class="row profile-text"><liferay-ui:message key="REFRESH"/></div>
