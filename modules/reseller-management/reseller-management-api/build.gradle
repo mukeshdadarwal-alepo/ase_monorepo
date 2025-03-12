@@ -42,7 +42,7 @@ dependencies {
 	compileOnly project(":modules:rating-charging:rating-charging-api")
 	compileOnly project(":modules:billing:billing-api")
 	compileOnly project(":modules:liferay-extension:liferay-extension-api")
-	compileOnly project(":modules:liferay-extension:keycloak-connect")
+	compileOnly project(":modules:liferay-extension:sso-connect")
 	compileOnly group: "com.liferay.portal", name: "release.portal.api"
 	compileOnly group: "com.liferay.portal", name: "com.liferay.portal.impl"
 	compileOnly group: "com.liferay.portal", name: "com.liferay.portal.kernel"
