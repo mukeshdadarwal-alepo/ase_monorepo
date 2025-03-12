@@ -27,6 +27,7 @@ import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
+import org.json.JSONObject;
 
 import java.util.Map;
 
@@ -250,4 +251,31 @@ public interface RestService
         delegateResponse.setStatusKey(operationName, "INVALID_PARAMETER_NAME", queryParams.entrySet().stream().findFirst().get().getKey());
         return RestConverter.createRestResponse(delegateResponse);
     }
+
+	/**
+	 * Handle POST requests with JSON payload
+	 *
+	 * @param operation The operation name
+	 * @param jsonInput The JSON input as a string
+	 * @return RestResponse containing the processed response
+	 */
+	public default RestResponse post(String operation, String jsonInput) {
+		DelegateResponse delegateResponse = new DelegateResponse();
+		try {
+			// Parse the JSON input
+			JSONObject jsonObject = new JSONObject(jsonInput);
+
+			// Convert JSON to DelegateContext
+			DelegateContext context = RestConverter.convertJsonToDelegateContext(operation, jsonObject);
+
+			// Process the context
+			delegateResponse = this.getDelegateHandlerService().process(context);
+		} catch (AlepoCustomException ae) {
+			delegateResponse.setStatus(ae);
+		} catch (Exception e) {
+			delegateResponse.setStatusKey(operation, BasicErrorCodes.KEY_INVALID_JSON_RECEIVED);
+
+		}
+		return RestConverter.createRestResponse(delegateResponse);
+	}
 }
