@@ -275,7 +275,7 @@ public class RestConverter
 	public static DelegateContext convertJsonToDelegateContext(String operation, org.json.JSONObject jsonObject)
 			throws AlepoCustomException {
 		try {
-			Map<String, Object> keyparamMap = new HashMap<>();
+			final Map<String, Object> keyparamMap = new HashMap<>();
 			// Extract all properties from the JSON object and put them in the map
 			Iterator<String> keys = jsonObject.keys();
 			while (keys.hasNext()) {
