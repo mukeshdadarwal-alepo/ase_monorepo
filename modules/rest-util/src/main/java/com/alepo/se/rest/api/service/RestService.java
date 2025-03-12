@@ -273,7 +273,7 @@ public interface RestService
 		} catch (AlepoCustomException ae) {
 			delegateResponse.setStatus(ae);
 		} catch (Exception e) {
-			 _logger.debug("Error in processing request " + e.getMessage());
+			 _logger.error("Error in processing request " + e.getMessage());
 			delegateResponse.setStatusKey(operation, BasicErrorCodes.KEY_INVALID_JSON_RECEIVED);
 		}
 		return RestConverter.createRestResponse(delegateResponse);
