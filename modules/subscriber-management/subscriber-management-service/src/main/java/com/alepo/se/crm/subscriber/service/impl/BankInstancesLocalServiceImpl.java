@@ -504,8 +504,12 @@ public class BankInstancesLocalServiceImpl extends BankInstancesLocalServiceBase
             DelegateContext ctx = DelegateHandlerThreadLocal.getThreadObect().getContext();
             String operationComment = GetterUtil.getString(String.valueOf(ctx.getValue("operationComment")), "");
             subscriberBank.setBalance(updatedBalance);
-            UserBankLogLocalServiceUtil.addUserBankLog(subscriberBank.getCrmSystemId(), transactionValue, subscriberBank.getBankTypeIndex(),
+            try{
+                UserBankLogLocalServiceUtil.addUserBankLog(subscriberBank.getCrmSystemId(), transactionValue, subscriberBank.getBankTypeIndex(),
                     transactionType, operationComment);
+            }catch(Exception e){
+                logger_.error("Error while adding user bank log"+ e.getMessage());
+            }
             BankInstancesLocalServiceUtil.updateBankInstances(subscriberBank);
             return subscriberBank;
         }
