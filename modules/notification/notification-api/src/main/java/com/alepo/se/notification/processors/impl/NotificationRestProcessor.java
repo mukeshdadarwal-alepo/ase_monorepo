@@ -3,26 +3,22 @@ package com.alepo.se.notification.processors.impl;
 import com.alepo.notification.processors.vo.DataItem;
 import com.alepo.notification.processors.vo.TriggerRequest;
 import com.alepo.notification.processors.vo.TriggerResponse;
-import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.notification.service.NotificationServiceUtil;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
-import com.liferay.portal.kernel.json.JSONFactoryUtil;
-import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
-import com.liferay.portal.kernel.util.StringUtil;
-import com.liferay.portal.kernel.util.Validator;
-
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
-
+import java.util.Set;
 import org.osgi.service.component.annotations.Component;
 
 /**
@@ -48,25 +44,27 @@ import org.osgi.service.component.annotations.Component;
 @Component(service = RequestProcessorAbstract.class)
 public class NotificationRestProcessor extends RequestProcessorAbstract {
 	String eventName_;
+	private static final Log _log = LogFactoryUtil.getLog(NotificationRestProcessor.class);
+	private static final Set<String> STANDARD_PARAMETERS = new HashSet<>(
+			Arrays.asList("eventName", "isSync", "priority", "timeToLive"));
+	private static final int DEFAULT_PRIORITY = 4;
+	private static final long DEFAULT_TIME_TO_LIVE = 0;
 
 	public NotificationRestProcessor(String configParam) throws Exception {
 		super(configParam, false);
 		eventName_ = configParam;
-
 	}
-
-	private static final Log _log = LogFactoryUtil.getLog(NotificationRestProcessor.class);
 
 	@Override
 	public DelegateResponse process(DelegateContext context) {
 		_log.info("Processing notification trigger request");
-
 		DelegateResponse response = DelegateResponse.createResponse();
-
+		String operationName = "notificationTrigger";
 		try {
 			// Get the required parameters from context
 			String eventName = GetterUtil.getString(context.getValue("eventName"));
-			_log.info("Processing notification trigger request eventName" + eventName);
+			_log.info("Processing notification trigger request eventName =" + eventName);
+
 			// Map eventName to notificationType
 			String notificationType = eventName;
 
@@ -79,7 +77,6 @@ public class NotificationRestProcessor extends RequestProcessorAbstract {
 			// Prepare the request array (the service accepts an array of requests)
 			TriggerRequest[] requests = new TriggerRequest[1];
 			requests[0] = triggerRequest;
-
 			// Trigger the notification
 			TriggerResponse[] triggerResponses = NotificationServiceUtil.trigger(requests);
 			for (TriggerResponse responseObj : triggerResponses) {
@@ -88,15 +85,14 @@ public class NotificationRestProcessor extends RequestProcessorAbstract {
 				context.setValue("statusCode", responseObj.getStatusCode());
 				context.setValue("statusMessage", responseObj.getStatusMessage());
 			}
-			response.setStatusKey(operation, BasicErrorCodes.KEY_SUCCESS);
+			response.setStatusKey(operationName, BasicErrorCodes.KEY_SUCCESS);
 		} catch (Exception e) {
-			_log.error("Unexpected error processing notification request: " + e.getMessage());
+			_log.error("Unexpected error processing notification request :" + e.getMessage());
+			response.setStatusKey(operationName, BasicErrorCodes.KEY_INTERNAL_ERROR_IN_PROCESSING_REQUEST);
 		}
-
 		return response;
 	}
 
-	
 	/**
 	 * Extracts additional parameters from the context
 	 * 
@@ -106,24 +102,18 @@ public class NotificationRestProcessor extends RequestProcessorAbstract {
 	private Map<String, String> extractParameters(DelegateContext context) {
 		Map<String, String> parameters = new HashMap<>();
 
-		// Process isSync parameter specifically for the sample request format
 		Boolean isSync = GetterUtil.getBoolean(context.getValue("isSync"));
 		parameters.put("isSync", isSync.toString());
-
 		// Also include any other parameters in the context that aren't standard
 		// parameters
 		Map<String, Object> allParams = context.getKeyparamMap();
 		for (Map.Entry<String, Object> entry : allParams.entrySet()) {
 			String key = entry.getKey();
-
 			// Skip standard parameters
-			if (!"eventName".equals(key) && !"UserName".equals(key) && !"isSync".equals(key) && !"priority".equals(key)
-					&& !"timeToLive".equals(key)) {
-
+			if (!STANDARD_PARAMETERS.contains(key)) {
 				parameters.put(key, String.valueOf(entry.getValue()));
 			}
 		}
-
 		return parameters;
 	}
 
@@ -135,12 +125,9 @@ public class NotificationRestProcessor extends RequestProcessorAbstract {
 	 * @return Populated TriggerRequest object
 	 */
 	private TriggerRequest createTriggerRequest(String eventName, Map<String, String> parameters) {
-
 		TriggerRequest request = new TriggerRequest();
-
 		// Set the event name
 		request.setEventName(eventName);
-
 		// Set sync flag if provided in parameters
 		if (parameters.containsKey("isSync")) {
 			request.setSync(Boolean.parseBoolean(parameters.get("isSync")));
@@ -148,19 +135,19 @@ public class NotificationRestProcessor extends RequestProcessorAbstract {
 			parameters.remove("isSync");
 		}
 
-		// Set priority if provided in parameters, otherwise use default value of 4
-		int priority = 4;
+		// Set priority if provided in parameters, otherwise use default value
+		int priority = DEFAULT_PRIORITY;
 		if (parameters.containsKey("priority")) {
-			priority = GetterUtil.getInteger(parameters.get("priority"), 4);
+			priority = GetterUtil.getInteger(parameters.get("priority"), DEFAULT_PRIORITY);
 			// Remove it from parameters to avoid duplication
 			parameters.remove("priority");
 		}
 		request.setPriority(priority);
 
-		// Set timeToLive if provided in parameters, otherwise use default value of 0
-		long timeToLive = 0;
+		// Set timeToLive if provided in parameters, otherwise use default value
+		long timeToLive = DEFAULT_TIME_TO_LIVE;
 		if (parameters.containsKey("timeToLive")) {
-			timeToLive = GetterUtil.getLong(parameters.get("timeToLive"), 0);
+			timeToLive = GetterUtil.getLong(parameters.get("timeToLive"), DEFAULT_TIME_TO_LIVE);
 			// Remove it from parameters to avoid duplication
 			parameters.remove("timeToLive");
 		}
@@ -168,7 +155,6 @@ public class NotificationRestProcessor extends RequestProcessorAbstract {
 
 		// Create DataItem array for all parameters
 		List<DataItem> dataItemList = new ArrayList<>();
-
 		// Add all additional parameters as DataItems
 		for (Map.Entry<String, String> entry : parameters.entrySet()) {
 			DataItem paramItem = new DataItem();
@@ -176,16 +162,16 @@ public class NotificationRestProcessor extends RequestProcessorAbstract {
 			paramItem.setValue(entry.getValue());
 			dataItemList.add(paramItem);
 		}
-
 		// Set the DataItems array
 		if (!dataItemList.isEmpty()) {
 			request.setDataItems(dataItemList.toArray(new DataItem[0]));
 		}
-
 		return request;
 	}
 
+	@Override
 	protected DelegateResponse processRequest(DelegateContext ctx) {
+		// TODO Auto-generated method stub
 		return null;
 	}
 }
