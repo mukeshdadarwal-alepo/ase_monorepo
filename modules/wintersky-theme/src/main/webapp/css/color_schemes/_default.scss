@@ -2331,13 +2331,21 @@ table.dataTable.no-footer {
  }
 .profile-name{
     text-align: left;
-    padding-top: 18px;
+    padding: 10px 4px 10px 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 300px;
     label{
             color: var(--alepo-color1000);
             text-align: left;
             font-size: 18px !important;
-            display: flex;
+            display: block;
             justify-content: left;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            width: 100%;
     }
      &:hover {
         background-color: var(--alepo-white50) !important;
@@ -2350,7 +2358,7 @@ table.dataTable.no-footer {
 
 .profile-number {
         font-size: 12px !important;
-        padding-top: 23px;
+        padding: 16px 4px 16px 4px;
         font-weight: 500;
         color: var(--alepo-color1000);
         display: flex;
@@ -2365,7 +2373,8 @@ table.dataTable.no-footer {
 }
 
 .profile-email{
-    padding-top: 22px;
+    padding: 15px 4px 15px 4px;
+    max-width: 200px;
     a{
         font-size: 12px;
     }
