@@ -294,7 +294,7 @@ public class RestConverter
 
 			logger_.debug("Converted JSON to keyparamMap with " + keyparamMap.size() + " entries");
 			return convertContextToDelegateContextFromMap(operation, keyparamMap);
-		} catch (Exception e) {
+		} catch (AlepoCustomException e) {
 			logger_.error("Error converting JSON to DelegateContext: " + e.getMessage());
 			throw new AlepoCustomException(operation, BasicErrorCodes.KEY_INVALID_JSON_RECEIVED);
 		}
