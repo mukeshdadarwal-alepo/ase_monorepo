@@ -137,6 +137,7 @@
 </style>
 
 <%
+	Log logger=LogFactoryUtil.getLog(ActionLog.class);
     actionURL.setParameter("ENTITY", Company.class.getName());
     long recId = ParamUtil.getLong(request, "recId", 0);
     request.setAttribute("recordId", recId);
@@ -185,7 +186,7 @@
             formatSettings.put("currencyFormat", (String)dbFormatSettings.get(2));
         }
     } catch (Exception ex) {
-        System.out.println("Could not retrieve format settings: " + ex.getMessage());
+    	logger.info("Could not retrieve format settings: " + ex.getMessage());
     }
     
     Set<Locale> supportedLocales = LanguageUtil.getSupportedLocales();
@@ -205,14 +206,18 @@
             currentCompany = CompanyLocalServiceUtil.getCompany(recId);
             User defaultuser = UserLocalServiceUtil.getUserByScreenName(recId, GetterUtil.getString(PropsUtil.get("default.admin.screen.name"), "master"));
             formatSettings.put("selectedLanguage", defaultuser.getLanguageId());
-            Organization organization = OrganizationLocalServiceUtil.getOrganization(currentCompany.getCompanyId(), currentCompany.getWebId());
-            if (organization != null) {
-            	for (String field : contactInfo.keySet()) {
-            		String value = GetterUtil.getString(
-                    organization.getExpandoBridge().getAttribute(field, false), "");
-                    contactInfo.put(field, value);
-                 }
-             }
+           try {
+	            Organization organization = OrganizationLocalServiceUtil.getOrganization(currentCompany.getCompanyId(), currentCompany.getWebId());
+	            if (organization != null) {
+	            	for (String field : contactInfo.keySet()) {
+	            		String value = GetterUtil.getString(
+	                    organization.getExpandoBridge().getAttribute(field, false), "");
+	                    contactInfo.put(field, value);
+	                 }
+	             }
+           } catch (Exception ex) {
+        	   logger.info("Error occured while retrieve organization : " + ex.getMessage());
+           }
             
         } catch (Exception ex) {
             companyExists = false;
