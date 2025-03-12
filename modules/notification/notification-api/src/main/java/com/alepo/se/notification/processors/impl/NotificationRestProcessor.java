@@ -42,7 +42,7 @@ import org.osgi.service.component.annotations.Component;
  * @author aditi.sardeshpande
  */
 @Component(service = RequestProcessorAbstract.class)
-public class NotificationRestProcessor extends RequestProcessorAbstract {
+public abstract class NotificationRestProcessor extends RequestProcessorAbstract {
 	String eventName_;
 	private static final Log _log = LogFactoryUtil.getLog(NotificationRestProcessor.class);
 	private static final Set<String> STANDARD_PARAMETERS = new HashSet<>(
@@ -167,11 +167,5 @@ public class NotificationRestProcessor extends RequestProcessorAbstract {
 			request.setDataItems(dataItemList.toArray(new DataItem[0]));
 		}
 		return request;
-	}
-
-	@Override
-	protected DelegateResponse processRequest(DelegateContext ctx) {
-		// TODO Auto-generated method stub
-		return null;
 	}
 }
