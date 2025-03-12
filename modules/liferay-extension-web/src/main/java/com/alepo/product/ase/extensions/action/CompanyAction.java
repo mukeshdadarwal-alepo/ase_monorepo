@@ -241,7 +241,7 @@ public class CompanyAction extends GenericCRUDPortlet
      * @throws Exception If an error occurs while creating the organization or setting
      *             custom fields
      */
-    private void addCustomFields(Company company, ActionRequest req) throws Exception
+    private void addCustomFields(Company company, ActionRequest req)
     {
         try
         {
@@ -259,7 +259,6 @@ public class CompanyAction extends GenericCRUDPortlet
         catch (Exception e)
         {
             logger.error("Failed to add custom fields for company " + company.getWebId() + ": " + e.getMessage(), e);
-            throw e;
         }
     }
 
@@ -285,6 +284,7 @@ public class CompanyAction extends GenericCRUDPortlet
         catch (Exception e)
         {
             logger.error("Failed to update custom fields for company " + company.getWebId() + ": " + e.getMessage(), e);
+            addCustomFields(company, req);
         }
     }
 
