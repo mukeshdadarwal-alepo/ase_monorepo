@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.Company;
 import com.liferay.portal.kernel.model.Organization;
+import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.CompanyLocalServiceUtil;
 import com.liferay.portal.kernel.service.OrganizationLocalServiceUtil;
@@ -33,6 +34,7 @@ import com.liferay.portal.kernel.transaction.Transactional;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
 import com.liferay.portal.kernel.util.PortalUtil;
+import com.liferay.portal.kernel.util.PropsKeys;
 import com.liferay.portal.kernel.util.PropsUtil;
 import com.liferay.portal.kernel.util.Validator;
 
@@ -41,6 +43,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.concurrent.CompletableFuture;
 
 import javax.portlet.ActionRequest;
 import javax.portlet.PortletURL;
@@ -66,8 +69,8 @@ public class CompanyAction extends GenericCRUDPortlet
     private static final String CURRENCY_FORMAT_KEY = "currencyFormat";
     private static final String MISC_GROUP = "Misc";
     private static final String CONSTANTS_GROUP = "Constants";
-    private static final List<String> CUSTOM_FIELDS = Arrays.asList("primaryEmail", "contactName", "street", "city", "zipCode", "countryId",
-            "regionId", "phone", "fax");
+    private static final List<String> CUSTOM_FIELDS = Arrays.asList("primaryEmail", "contactName", "addressLine1", "addressLine2", "city", "zipCode",
+            "countryId", "regionId", "phone");
 
 
     /**
@@ -137,6 +140,7 @@ public class CompanyAction extends GenericCRUDPortlet
             String currencyFormat = ParamUtil.getString(req, "currencyFormat");
             UpdateFormatSettings(company.getCompanyId(), dateFormat, timeFormat, currencyFormat);
             addCustomFields(company, req);
+            updateLanguage(company.getCompanyId(), ParamUtil.getString(req, "selectedLanguage", "en_US"));
             sendTenantCreationNotification(company, req);
             logger.info("Successfully created new company: " + webId);
             return new ActionResponseClass(0, "Tenant Added Successfully", company);
@@ -175,6 +179,7 @@ public class CompanyAction extends GenericCRUDPortlet
             updateCompanyProperties(company, virtualHost, mx, maxUsers, active);
             UpdateFormatSettings(companyId, dateFormat, timeFormat, currencyFormat);
             updateCustomFields(company, req);
+            updateLanguage(companyId, ParamUtil.getString(req, "selectedLanguage", "en_US"));
             return new ActionResponseClass(0, "Tenant Updated Successfully", company);
         }
         catch (Exception ex)
@@ -185,18 +190,46 @@ public class CompanyAction extends GenericCRUDPortlet
     }
 
 
+    private void updateLanguage(long companyId, String languageId)
+    {
+        try
+        {
+            User user = UserLocalServiceUtil.getUserByScreenName(companyId,
+                    GetterUtil.getString(PropsUtil.get("default.admin.screen.name"), StringPool.BLANK));
+            user.setLanguageId(languageId);
+            UserLocalServiceUtil.updateUser(user);
+        }
+        catch (PortalException e)
+        {
+            logger.error("Error occured while setting the language" + e.getMessage());
+        }
+    }
+
+
     public void sendTenantCreationNotification(Company company, ActionRequest req)
     {
-        DelegateContext ctx = new DelegateContext();
-        ctx.setValue("UserName", ParamUtil.getString(req, "contactName", ""));
-        ctx.setValue("TenantName", company.getWebId());
-        ctx.setValue("Email", ParamUtil.getString(req, "primaryEmail", ""));
-        ctx.setValue("LoginLink", company.getVirtualHostname() + StringPool.COLON + 8080);
-        ctx.setValue("LoginUser", GetterUtil.getString(PropsUtil.get("default.admin.screen.name"), StringPool.BLANK));
-        ctx.setValue("Password", GetterUtil.getString(PropsUtil.get("default.admin.password"), StringPool.BLANK));
-        ctx.setValue("CompanyName", "Alepo Technologies Pvt. Ltd.");
-        ctx.setOperationCode("tenantOnboardNotification");
-        DelegateHandler.getInstance().process(ctx);
+        new Thread(() -> {
+            try
+            {
+                logger.info("Initiate send Tenant Creation Notification ");
+                CompanyThreadLocal
+                        .setCompanyId(CompanyLocalServiceUtil.getCompanyByWebId(PropsUtil.get(PropsKeys.COMPANY_DEFAULT_WEB_ID)).getCompanyId());
+                DelegateContext ctx = new DelegateContext();
+                ctx.setValue("UserName", ParamUtil.getString(req, "contactName", ""));
+                ctx.setValue("TenantName", company.getWebId());
+                ctx.setValue("Email", ParamUtil.getString(req, "primaryEmail", ""));
+                ctx.setValue("LoginLink", company.getVirtualHostname() + StringPool.COLON + 8080);
+                ctx.setValue("LoginUser", GetterUtil.getString(PropsUtil.get("default.admin.screen.name"), StringPool.BLANK));
+                ctx.setValue("Password", GetterUtil.getString(PropsUtil.get("default.admin.password"), StringPool.BLANK));
+                ctx.setValue("CompanyName", "Alepo Technologies Pvt. Ltd.");
+                ctx.setOperationCode("tenantOnboardNotification");
+                DelegateHandler.getInstance().process(ctx);
+            }
+            catch (Exception e)
+            {
+                logger.error("Error in tenant notification thread", e);
+            }
+        }).start();
     }
 
 

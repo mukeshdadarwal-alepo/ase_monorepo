@@ -12,6 +12,10 @@
 <%@page import="com.alepo.se.administrator.service.CustomQueryLocalServiceUtil"%>
 <%@page import="com.liferay.portal.kernel.model.Organization"%>
 <%@page import="com.liferay.portal.kernel.service.OrganizationLocalServiceUtil"%>
+<%@page import="com.liferay.portal.kernel.language.LanguageUtil"%>
+<%@page import="com.liferay.portal.kernel.model.User"%>
+<%@page import="com.liferay.portal.kernel.service.UserLocalServiceUtil"%>
+<%@page import="com.liferay.portal.kernel.util.PropsUtil"%>
 
 <style>
     /* Loading overlay styles */
@@ -133,12 +137,10 @@
 </style>
 
 <%
-    // Initialize variables
     actionURL.setParameter("ENTITY", Company.class.getName());
     long recId = ParamUtil.getLong(request, "recId", 0);
     request.setAttribute("recordId", recId);
     
-    // Setup URLs
     PortletURL cancelURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(),
             themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
     cancelURL.setParameter("mvcPath", "/tenant/tenant_list.jsp");
@@ -151,45 +153,43 @@
     editURL.setParameter("CMD", "form");
     editURL.setParameter("recId", "recId_value");
     
-    // Company and custom field variables
     Company currentCompany = null;
     boolean companyExists = true;
     
-    // Contact fields
-    String contactName = "";
-    String primaryEmail = "";
-    String phone = "";
-    String fax = "";
+    Map<String, String> contactInfo = new HashMap<>();
+    contactInfo.put("contactName", "");
+    contactInfo.put("primaryEmail", "");
+    contactInfo.put("phone", "");
+    contactInfo.put("addressLine1", "");
+    contactInfo.put("addressLine2", "");
+    contactInfo.put("city", "");
+    contactInfo.put("zipCode", "");
+    contactInfo.put("regionId", "");
+    contactInfo.put("countryId", "");
     
-    // Address fields
-    String street = "";
-    String city = "";
-    String zipCode = "";
-    String regionId = ""; // Changed from state to regionId
-    String countryId = ""; // Changed from country to countryId
-    
-    // Format settings
-    String dateFormat = "";
-    String timeFormat = "";
-    String currencyFormat = "";
-    
-    String queryStr = SqlQueriesUtil.getInstance().getQuery("TENANT_FORMAT_SETTINGS");
-    queryStr = queryStr.replace("WHERE_CLAUSE", "companyId=" + recId);
+    Map<String, String> formatSettings = new HashMap<>();
+    formatSettings.put("dateFormat", "");
+    formatSettings.put("timeFormat", "");
+    formatSettings.put("currencyFormat", "");
+    formatSettings.put("selectedLanguage", "en_US");
+    formatSettings.put("selectedCurrency", "USD");
     
     try {
-        List<Object> formatSettings = CustomQueryLocalServiceUtil.queryResultSet(queryStr, null, null, null);
-        if (formatSettings != null && !formatSettings.isEmpty()) {
-            dateFormat = (String)formatSettings.get(0);
-            timeFormat = (String)formatSettings.get(1);
-            currencyFormat = (String)formatSettings.get(2);
-            
-            request.setAttribute("dateFormat", dateFormat);
-            request.setAttribute("timeFormat", timeFormat);
-            request.setAttribute("currencyFormat", currencyFormat);
+        String queryStr = SqlQueriesUtil.getInstance().getQuery("TENANT_FORMAT_SETTINGS");
+        queryStr = queryStr.replace("WHERE_CLAUSE", "companyId=" + recId);
+        
+        List<Object> dbFormatSettings = CustomQueryLocalServiceUtil.queryResultSet(queryStr, null, null, null);
+        if (dbFormatSettings != null && !dbFormatSettings.isEmpty()) {
+            formatSettings.put("dateFormat", (String)dbFormatSettings.get(0));
+            formatSettings.put("timeFormat", (String)dbFormatSettings.get(1));
+            formatSettings.put("currencyFormat", (String)dbFormatSettings.get(2));
         }
     } catch (Exception ex) {
         System.out.println("Could not retrieve format settings: " + ex.getMessage());
     }
+    
+    Set<Locale> supportedLocales = LanguageUtil.getSupportedLocales();
+    request.setAttribute("supportedLocales", supportedLocales);
     
     if (recId == 0) {
         actionURL.setParameter("CMD", "addTenant");
@@ -200,27 +200,19 @@
         actionURL.setParameter("CMD", "editTenant");
         actionURL.setParameter("OPERATION", "edit");
         actionURL.setParameter("companyId", String.valueOf(recId));
+        
         try {
             currentCompany = CompanyLocalServiceUtil.getCompany(recId);
-            
-            try {
-                Organization organization = OrganizationLocalServiceUtil.getOrganization(
-                    currentCompany.getCompanyId(), currentCompany.getWebId());
-                    
-                if (organization != null) {
-                    contactName = GetterUtil.getString(organization.getExpandoBridge().getAttribute("contactName", false), "");
-                    primaryEmail = GetterUtil.getString(organization.getExpandoBridge().getAttribute("primaryEmail", false), "");
-                    phone = GetterUtil.getString(organization.getExpandoBridge().getAttribute("phone", false), "");
-                    fax = GetterUtil.getString(organization.getExpandoBridge().getAttribute("fax", false), "");
-                    street = GetterUtil.getString(organization.getExpandoBridge().getAttribute("street", false), "");
-                    city = GetterUtil.getString(organization.getExpandoBridge().getAttribute("city", false), "");
-                    zipCode = GetterUtil.getString(organization.getExpandoBridge().getAttribute("zipCode", false), "");
-                    regionId = GetterUtil.getString(organization.getExpandoBridge().getAttribute("regionId", false), "");
-                    countryId = GetterUtil.getString(organization.getExpandoBridge().getAttribute("countryId", false), "");
-                }
-            } catch (Exception ex) {
-                System.out.println("Could not retrieve custom fields: " + ex.getMessage());
-            }
+            User defaultuser = UserLocalServiceUtil.getUserByScreenName(recId, GetterUtil.getString(PropsUtil.get("default.admin.screen.name"), "master"));
+            formatSettings.put("selectedLanguage", defaultuser.getLanguageId());
+            Organization organization = OrganizationLocalServiceUtil.getOrganization(currentCompany.getCompanyId(), currentCompany.getWebId());
+            if (organization != null) {
+            	for (String field : contactInfo.keySet()) {
+            		String value = GetterUtil.getString(
+                    organization.getExpandoBridge().getAttribute(field, false), "");
+                    contactInfo.put(field, value);
+                 }
+             }
             
         } catch (Exception ex) {
             companyExists = false;
@@ -234,26 +226,18 @@
         }
     }
     
-    // Set all attributes
     request.setAttribute("currentCompany", currentCompany);
     request.setAttribute("actionURL", actionURL);
     request.setAttribute("ctxPath", ctxPath);
     
-    // Set contact attributes
-    request.setAttribute("contactName", contactName);
-    request.setAttribute("primaryEmail", primaryEmail);
-    request.setAttribute("phone", phone);
-    request.setAttribute("fax", fax);
+    for (Map.Entry<String, String> entry : formatSettings.entrySet()) {
+        request.setAttribute(entry.getKey(), entry.getValue());
+    }
     
-    // Set address attributes
-    request.setAttribute("street", street);
-    request.setAttribute("city", city);
-    request.setAttribute("zipCode", zipCode);
-    request.setAttribute("regionId", regionId);
-    request.setAttribute("countryId", countryId);
+    for (Map.Entry<String, String> entry : contactInfo.entrySet()) {
+        request.setAttribute(entry.getKey(), entry.getValue());
+    }
 %>
-
-<%-- Loading overlay HTML with Alepo elements --%>
 <alepo-core:div id="loadingOverlay" class="loading-overlay">
     <alepo-core:div class="loading-message">
         <alepo-core:div class="loading-spinner">
@@ -347,7 +331,20 @@
                         </div>
                     </alepo-core:div>
                     
-                    <alepo-core:div dependson="maxUsers" class="col-md-6 pb-2">
+                     <c:if test="${recordId==0}">
+                        <input type="hidden" value="1" name="active_" />
+                    </c:if>
+                    
+                    <alepo-core:div dependson="active_" class="col-md-6 pt-3">
+                        <div class="row">
+                            <alepo-core:span class="activeLabel">
+                                <alepo-core:check id="active_" dependson="active_" checked="${currentCompany.active}" name="active_" />
+                                <label for="active_" class="ml-2"><alepo-core:message key="ACTIVE" dependson="active_"/></label>&nbsp;&nbsp;
+                            </alepo-core:span>
+                        </div>
+                    </alepo-core:div>
+                    
+                    <alepo-core:div dependson="maxUsers" class="col-md-6 pb-2" style="display:none;">
                         <div class="row">
                             <alepo-core:span class="maxUsers">
                                 <label class="field-label"><alepo-core:message key="MAX_USERS" dependson="maxUsers"/></label>
@@ -364,30 +361,15 @@
                             </c:choose>
                         </div>
                     </alepo-core:div>
-                    
-                    <c:if test="${recordId==0}">
-                        <input type="hidden" value="1" name="active_" />
-                    </c:if>
-                    
-                    <alepo-core:div dependson="active_" class="col-md-6 pt-3">
-                        <div class="row">
-                            <alepo-core:span class="activeLabel">
-                                <alepo-core:check id="active_" dependson="active_" checked="${currentCompany.active}" name="active_" />
-                                <label for="active_" class="ml-2"><alepo-core:message key="ACTIVE" dependson="active_"/></label>&nbsp;&nbsp;
-                            </alepo-core:span>
-                        </div>
-                    </alepo-core:div>
                 </div>
             </div>
             
-            <!-- Default Format Settings Section -->
             <h4 class="alepo-card-header generic-text-color mt-4">
                 <alepo-core:message key="DEFAULT_FORMAT_SETTINGS"/>
             </h4>
             <div class="alepo-card-body border-bottom card-border-color">
                 <div class="row px-4 taglib-search-iterator">
-                    <!-- Date Format field -->
-                    <alepo-core:div dependson="dateFormat" class="col-md-4 pb-2">
+                    <alepo-core:div dependson="dateFormat" class="col-md-6 pb-2">
                         <div class="row">
                             <alepo-core:span class="dateFormat">
                                 <label class="field-label"><alepo-core:message key="DATE_FORMAT" dependson="dateFormat"/><font color="red">*</font></label>
@@ -398,8 +380,7 @@
                         </div>
                     </alepo-core:div>
                     
-                    <!-- Time Format field -->
-                    <alepo-core:div dependson="timeFormat" class="col-md-4 pb-2">
+                    <alepo-core:div dependson="timeFormat" class="col-md-6 pb-2">
                         <div class="row">
                             <alepo-core:span class="timeFormat">
                                 <label class="field-label"><alepo-core:message key="TIME_FORMAT" dependson="timeFormat"/><font color="red">*</font></label>
@@ -410,8 +391,7 @@
                         </div>
                     </alepo-core:div>
                     
-                    <!-- Currency Format field -->
-                    <alepo-core:div dependson="currencyFormat" class="col-md-4 pb-2">
+                    <alepo-core:div dependson="currencyFormat" class="col-md-6 pb-2">
                         <div class="row">
                             <alepo-core:span class="currencyFormat">
                                 <label class="field-label"><alepo-core:message key="CURRENCY_FORMAT" dependson="currencyFormat"/><font color="red">*</font></label>
@@ -421,17 +401,59 @@
                             <alepo-core:input name="currencyFormat" maxchars="20" class="form-control required" value="${currencyFormat}" />
                         </div>
                     </alepo-core:div>
+                    
+                    <alepo-core:div dependson="selectedLanguage" class="col-md-6 pb-2">
+                        <div class="row">
+                            <alepo-core:span class="selectedLanguage">
+                                <label class="field-label"><alepo-core:message key="LANGUAGE" dependson="selectedLanguage"/><font color="red">*</font></label>
+                            </alepo-core:span>
+                        </div>
+                        <div class="row">
+                            <select name="selectedLanguage" id="selectedLanguage" class="form-control required">
+                                <c:forEach items="${supportedLocales}" var="locale">
+                                    <option value="${locale}" <c:if test="${locale.toString() eq selectedLanguage}">selected</c:if>>
+                                        ${locale.getDisplayName(themeDisplay.getLocale())}
+                                    </option>
+                                </c:forEach>
+                            </select>
+                        </div>
+                    </alepo-core:div>
+                    
+                    <alepo-core:div dependson="selectedCurrency" class="col-md-6 pb-2">
+                        <div class="row">
+                            <alepo-core:span class="selectedCurrency">
+                                <label class="field-label"><alepo-core:message key="CURRENCY" dependson="selectedCurrency"/><font color="red">*</font></label>
+                            </alepo-core:span>
+                        </div>
+                        <div class="row">
+                            <select name="selectedCurrency" id="selectedCurrency" class="form-control required">
+                                <option value="USD" <c:if test="${selectedCurrency eq 'USD'}">selected</c:if>>United States - USD</option>
+                                <option value="EUR" <c:if test="${selectedCurrency eq 'EUR'}">selected</c:if>>European Union - EUR</option>
+                                <option value="GBP" <c:if test="${selectedCurrency eq 'GBP'}">selected</c:if>>United Kingdom - GBP</option>
+                                <option value="JPY" <c:if test="${selectedCurrency eq 'JPY'}">selected</c:if>>Japan - JPY</option>
+                                <option value="AUD" <c:if test="${selectedCurrency eq 'AUD'}">selected</c:if>>Australia - AUD</option>
+                                <option value="CAD" <c:if test="${selectedCurrency eq 'CAD'}">selected</c:if>>Canada - CAD</option>
+                                <option value="CHF" <c:if test="${selectedCurrency eq 'CHF'}">selected</c:if>>Switzerland - CHF</option>
+                                <option value="CNY" <c:if test="${selectedCurrency eq 'CNY'}">selected</c:if>>China - CNY</option>
+                                <option value="HKD" <c:if test="${selectedCurrency eq 'HKD'}">selected</c:if>>Hong Kong - HKD</option>
+                                <option value="NZD" <c:if test="${selectedCurrency eq 'NZD'}">selected</c:if>>New Zealand - NZD</option>
+                                <option value="SEK" <c:if test="${selectedCurrency eq 'SEK'}">selected</c:if>>Sweden - SEK</option>
+                                <option value="KRW" <c:if test="${selectedCurrency eq 'KRW'}">selected</c:if>>South Korea - KRW</option>
+                                <option value="SGD" <c:if test="${selectedCurrency eq 'SGD'}">selected</c:if>>Singapore - SGD</option>
+                                <option value="NOK" <c:if test="${selectedCurrency eq 'NOK'}">selected</c:if>>Norway - NOK</option>
+                                <option value="MXN" <c:if test="${selectedCurrency eq 'MXN'}">selected</c:if>>Mexico - MXN</option>
+                                <option value="INR" <c:if test="${selectedCurrency eq 'INR'}">selected</c:if>>India - INR</option>
+                            </select>
+                        </div>
+                    </alepo-core:div>
                 </div>
             </div>
             
-
-            <!-- Contact Information Section -->
             <h4 class="alepo-card-header generic-text-color mt-4">
                 <alepo-core:message key="CONTACT_INFORMATION"/>
             </h4>
             <div class="alepo-card-body border-bottom card-border-color">
                 <div class="row px-4 taglib-search-iterator">
-                    <!-- Primary Contact Name field -->
                     <alepo-core:div dependson="contactName" class="col-md-6 pb-2">
                         <div class="row">
                             <alepo-core:span class="contactName">
@@ -443,7 +465,6 @@
                         </div>
                     </alepo-core:div>
                     
-                    <!-- Primary Email field -->
                     <alepo-core:div dependson="primaryEmail" class="col-md-6 pb-2">
                         <div class="row">
                             <alepo-core:span class="primaryEmail">
@@ -455,7 +476,6 @@
                         </div>
                     </alepo-core:div>
                     
-                    <!-- Phone field -->
                     <alepo-core:div dependson="phone" class="col-md-6 pb-2">
                         <div class="row">
                             <alepo-core:span class="phone">
@@ -467,31 +487,28 @@
                         </div>
                     </alepo-core:div>
                     
-                    <!-- Fax field -->
-                    <alepo-core:div dependson="fax" class="col-md-6 pb-2">
+                    <alepo-core:div dependson="addressLine1" class="col-md-6 pb-2">
                         <div class="row">
-                            <alepo-core:span class="fax">
-                                <label class="field-label"><alepo-core:message key="FAX" dependson="fax"/></label>
+                            <alepo-core:span class="addressLine1">
+                                <label class="field-label"><alepo-core:message key="ADDRESS_LINE_1" dependson="addressLine1"/></label>
                             </alepo-core:span>
                         </div>
                         <div class="row">
-                            <alepo-core:input name="fax" maxchars="20" class="form-control" value="${fax}" />
+                            <alepo-core:textarea name="addressLine1" rows="2" class="form-control">${addressLine1}</alepo-core:textarea>
                         </div>
                     </alepo-core:div>
                     
-                    <!-- Street field -->
-                    <alepo-core:div dependson="street" class="col-md-6 pb-2">
+                    <alepo-core:div dependson="addressLine2" class="col-md-6 pb-2">
                         <div class="row">
-                            <alepo-core:span class="street">
-                                <label class="field-label"><alepo-core:message key="STREET" dependson="street"/></label>
+                            <alepo-core:span class="addressLine2">
+                                <label class="field-label"><alepo-core:message key="ADDRESS_LINE_2" dependson="addressLine2"/></label>
                             </alepo-core:span>
                         </div>
                         <div class="row">
-                            <alepo-core:textarea name="street" rows="2" class="form-control">${street}</alepo-core:textarea>
+                            <alepo-core:textarea name="addressLine2" rows="2" class="form-control">${addressLine2}</alepo-core:textarea>
                         </div>
                     </alepo-core:div>
                     
-                    <!-- City field -->
                     <alepo-core:div dependson="city" class="col-md-6 pb-2">
                         <div class="row">
                             <alepo-core:span class="city">
@@ -503,7 +520,6 @@
                         </div>
                     </alepo-core:div>
                     
-                    <!-- Zip/Postal Code field -->
                     <alepo-core:div dependson="zipCode" class="col-md-6 pb-2">
                         <div class="row">
                             <alepo-core:span class="zipCode">
@@ -515,7 +531,6 @@
                         </div>
                     </alepo-core:div>
                     
-                    <!-- Country field -->
                     <alepo-core:div dependson="countryId" class="col-md-6 pb-2">
                         <div class="row">
                             <alepo-core:span class="countryId">
@@ -530,7 +545,6 @@
                         </div>
                     </alepo-core:div>
                     
-                    <!-- State field -->
                     <alepo-core:div dependson="regionId" class="col-md-6 pb-2">
                         <div class="row">
                             <alepo-core:span class="regionId">
@@ -547,52 +561,45 @@
                 </div>
             </div>
             
-            <!-- Form Actions -->
             <div class="actions alepo-card-footer mx-2">
-                <%if(recId == 0L){ %>
-                    <alepo-core:submit id="save-button" languageKey='SAVE' dependson="save" iconClass="fa-solid fa-floppy-disk btn-icon"/>
-                    <button type="button" id="reset-button" onclick="resetForm('alepo-tenant-fm')">
-                        <i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> 
-                        <alepo-core:message key="RESET" />
-                    </button>
-                <%}else{ %>
-                    <alepo-core:submit id="update-button" languageKey='UPDATE' dependson="update" iconClass="fa-solid fa-floppy-disk btn-icon"/>
-                <%} %>                
+                <c:choose>
+                    <c:when test="${recordId == 0}">
+                        <alepo-core:submit id="save-button" languageKey='CREATE_TENANT' dependson="save" iconClass="fa-solid fa-floppy-disk btn-icon"/>
+                        <button type="button" id="reset-button" onclick="resetForm('alepo-tenant-fm')">
+                            <i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> 
+                            <alepo-core:message key="RESET" />
+                        </button>
+                    </c:when>
+                    <c:otherwise>
+                        <alepo-core:submit id="update-button" languageKey='UPDATE' dependson="update" iconClass="fa-solid fa-floppy-disk btn-icon"/>
+                    </c:otherwise>
+                </c:choose>
                 <alepo-core:button class="cancel-button" languageKey="CANCEL" onclick="navigateToListPage()" iconClass="fa-solid fa-xmark btn-outline-icon"/>
             </div>
         </form>
     </div>
 </div>
 
-<script type="text/javascript">    
-jQuery(document).ready(function() {
-    var recordId = "${recordId}";
-    if (recordId != 0) {
-        makeAjaxSubmit('alepo-tenant-fm', false, true);
-    } else {
-        makeAjaxSubmit('alepo-tenant-fm', true, true);
-        
-        // Only add loading overlay for save button
-        jQuery('#save-button').on('click', function() {
-            showLoadingOverlay();
-        });
-        
-        // Auto-populate fields based on Web ID
-        jQuery('#webId').on('input', function() {
-            var webId = jQuery(this).val();
-            if(webId) {
-                jQuery('#virtualHost').val(webId + '.alepo.com');
-                jQuery('#mx').val(webId + '.com');
-            } else {
-                jQuery('#virtualHost').val('');
-                jQuery('#mx').val('');
-            }
-        });
-    }
+<script type="text/javascript">
+(function($) {
+    $(document).ready(function() {
+        initFormBehavior();
+        initCountryRegionSelects();
+        bindEventListeners();
+        hideLoadingOverlay();
+    });
     
-    // Initialize country and state dynamic select
-    new Liferay.DynamicSelect(
-        [
+    function initFormBehavior() {
+        var recordId = "${recordId}";
+        if (recordId != 0) {
+            makeAjaxSubmit('alepo-tenant-fm', false, true);
+        } else {
+            makeAjaxSubmit('alepo-tenant-fm', true, true);
+        }
+    }
+   
+    function initCountryRegionSelects() {
+        new Liferay.DynamicSelect([
             {
                 select: "<portlet:namespace/>country",
                 selectId: "countryId",
@@ -607,55 +614,59 @@ jQuery(document).ready(function() {
                 selectVal: "${regionId}",
                 selectData: Liferay.Address.getRegions
             }
-        ]
-    );
+        ]);
+    }
     
-    // Update hidden field values when dropdowns change
-    $('#<portlet:namespace/>country').change(function() {
-        var countryId = $(this).val();
-        $('#hiddenCountryId').val(countryId);
-        
-        if(countryId) {
-            setState(countryId);
-        } else {
-            $('#<portlet:namespace/>state').empty().append('<option value=""></option>');
-            $('#hiddenRegionId').val('');
+    function bindEventListeners() {
+        if ("${recordId}" == "0") {
+            $('#webId').on('input', function() {
+                var webId = $(this).val();
+                if(webId) {
+                    $('#virtualHost').val(webId + '.alepo.com');
+                    $('#mx').val(webId + '.com');
+                } else {
+                    $('#virtualHost').val('');
+                    $('#mx').val('');
+                }
+            });
         }
-    });
-    
-    $('#<portlet:namespace/>state').change(function() {
-        var regionId = $(this).val();
-        $('#hiddenRegionId').val(regionId);
-    });
-});
+        
+        $('#<portlet:namespace/>country').change(function() {
+            var countryId = $(this).val();
+            $('#hiddenCountryId').val(countryId);
+            
+            if(countryId) {
+                setState(countryId);
+            } else {
+                $('#<portlet:namespace/>state').empty().append('<option value=""></option>');
+                $('#hiddenRegionId').val('');
+            }
+        });
+        
+        $('#<portlet:namespace/>state').change(function() {
+            var regionId = $(this).val();
+            $('#hiddenRegionId').val(regionId);
+        });
+        
+        $('#selectedCurrency').change(function() {
+            updateCurrencyFormat($(this).val());
+        });
+        
+        jQuery('#save-button').on('click', function() {
+            if (jQuery('#alepo-tenant-fm').valid()) {
+                showLoadingOverlay();
+            }
+        });
+    }
+})(jQuery);
 
-function showLoadingOverlay() {
-    document.getElementById('loadingOverlay').style.display = 'flex';
-}
-
-function hideLoadingOverlay() {
-    document.getElementById('loadingOverlay').style.display = 'none';
+function updateCurrencyFormat(currency) {
+    $('input[name="currencyFormat"]').val('#,##0.00');
 }
 
 function getEditUrl(pKey) {
     var url = "<%=editURL%>";
-    url = url.replace('recId_value', pKey);
-    return url;
-}
-
-function onSuccessExecute(data) {
-    // Hide loading overlay if it's visible
-    hideLoadingOverlay();
-    
-    if (data.entity == null) {
-    } else {
-        var entityId = data.entity.companyId;
-        var cmd = '${param.CMD}';
-        if (cmd === 'form' || cmd === 'edit') {
-        } else {
-            window.location = getEditUrl(entityId);
-        }
-    }
+    return url.replace('recId_value', pKey);
 }
 
 function navigateToListPage() {
@@ -664,26 +675,18 @@ function navigateToListPage() {
 
 function resetForm(formId) {
     document.getElementById(formId).reset();
-    // Re-trigger the Web ID handler to clear dependent fields
     jQuery('#webId').trigger('input');
-    // Reset country and region fields
     $('#hiddenCountryId').val('');
     $('#hiddenRegionId').val('');
+    updateCurrencyFormat('USD');
 }
 
-// Function to set state options based on selected country
 function setState(countryId) {
     Liferay.Address.getRegions(
         function(stateTable) {
             var $stateSelect = $('#<portlet:namespace/>state');
+            $stateSelect.empty().append('<option value=""></option>');
 
-            // Clear existing options
-            $stateSelect.empty();
-
-            // Add the default empty option
-            $stateSelect.append('<option value=""></option>');
-
-            // Add each state as an option
             stateTable.forEach(function(state) {
                 $stateSelect.append(
                     $('<option></option>')
@@ -692,7 +695,6 @@ function setState(countryId) {
                 );
             });
             
-            // If we have a regionId value saved, select it
             var savedRegionId = $('#hiddenRegionId').val();
             if (savedRegionId) {
                 $stateSelect.val(savedRegionId);
@@ -700,4 +702,28 @@ function setState(countryId) {
         },
         countryId);
 }
+
+
+function onSuccessExecute(data) {
+    hideLoadingOverlay();
+    
+    if (data && data.statusText && data.statusText.includes("Added") && data.entity) {
+        var companyId = data.entity.CompanyId;
+        
+        if (companyId) {
+        	setTimeout(function() {
+                window.location = getEditUrl(companyId);
+            }, 3000); 
+        }
+    }
+}
+
+function showLoadingOverlay() {
+    jQuery('#loadingOverlay').css('display', 'flex');
+}
+
+function hideLoadingOverlay() {
+    jQuery('#loadingOverlay').css('display', 'none');
+}
+
 </script>
