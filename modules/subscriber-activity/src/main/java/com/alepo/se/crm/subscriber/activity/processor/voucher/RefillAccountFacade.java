@@ -9,6 +9,7 @@ import com.alepo.se.crm.provisioning.service.ProvisioningTargetsLocalServiceUtil
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.helper.ContextHelperUtil;
 import com.alepo.se.workflow.helper.MDCHelper;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.petra.string.StringPool;
@@ -320,6 +321,9 @@ public class RefillAccountFacade
             jsonObject.put("rechargeContextId", UIHelper.getNonNullStringValue(MDCHelper.get("RequestId")));
             jsonObject.put("definition", "RechargeJob");
             jsonObject.put("offerId", ctx.getStringValue("offerId"));
+            jsonObject.put("actor", ContextHelperUtil.getActor());
+            jsonObject.put("customerIp", ContextHelperUtil.getActorIP());
+            jsonObject.put("subsystem", ContextHelperUtil.getSubsystem());
         }
         catch (JSONException e)
         {
