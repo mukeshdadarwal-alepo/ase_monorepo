@@ -1,4 +1,6 @@
 [postAmount][This operation is used for user post payment.]
+JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@paymentMethod,amount
+JavaProcessor@|@com.alepo.se.workflow.processor.base.NumberCheckProcessor@|@paymentMethod:POSITIVE,amount
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.ValidateAndDebitAffiliateBalance@|@Active,Inactive
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.SubscriberActivityProcessor@|@
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.ApprovePaymentPendingProcessor@|@
