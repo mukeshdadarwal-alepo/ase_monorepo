@@ -302,4 +302,5 @@ public interface SubscriberActivityErrorKeys extends BasicErrorCodes
     public static final String KEY_SERVICE_NOT_ALLOWED_FOR_SWITCH = "SERVICE_NOT_ALLOWED_FOR_SWITCH";
     public static final String KEY_PASSWORD_LENGTH_EXCEEDED = "PASSWORD_LENGTH_EXCEEDED";
     public static final String KEY_MANDATORY_PROFILE_TYPE_MISSING = "MANDATORY_PROFILE_TYPE_MISSING";
+    public static final String KEY_PAYMENT_METHOD_DOES_NOT_EXIST = "PAYMENT_METHOD_DOES_NOT_EXIST";
 }
