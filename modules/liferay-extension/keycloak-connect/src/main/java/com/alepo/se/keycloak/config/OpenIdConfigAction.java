@@ -41,16 +41,7 @@ public class OpenIdConfigAction implements LifecycleAction
     @Activate
     protected void activate()
     {
-        List<Company> companies = CompanyLocalServiceUtil.getCompanies();
-        boolean isKeycloakEnabled = GetterUtil.getBoolean(PropsUtil.get(KEYCLOAK_ENABLED_PROPERTY), false);
-        if (isKeycloakEnabled)
-        {
-            //configureOpenIdConnect(companies);
-        }
-        else
-        {
-            //removeOpenIdConnect(companies);
-        }
+        LOGGER.info("OpenIdConfigAction activated");
     }
 
 
@@ -109,7 +100,15 @@ public class OpenIdConfigAction implements LifecycleAction
     @Override
     public void processLifecycleEvent(LifecycleEvent lifecycleEvent) throws ActionException
     {
-        // TODO Auto-generated method stub
-        
+        List<Company> companies = CompanyLocalServiceUtil.getCompanies();
+        boolean isKeycloakEnabled = GetterUtil.getBoolean(PropsUtil.get(KEYCLOAK_ENABLED_PROPERTY), false);
+        if (isKeycloakEnabled)
+        {
+            configureOpenIdConnect(companies);
+        }
+        else
+        {
+            removeOpenIdConnect(companies);
+        }
     }
 }
