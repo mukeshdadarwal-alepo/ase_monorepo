@@ -2,6 +2,7 @@ package com.alepo.se.extension.keycloak;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
+import com.alepo.se.automation.api.OpenIdConfigHelper;
 import com.alepo.se.extension.model.SystemUserExtended;
 import com.alepo.se.security.EncryptDecrypt;
 import com.alepo.se.utils.constants.BasicErrorCodes;
@@ -20,6 +21,7 @@ import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.CompanyLocalServiceUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
+import com.liferay.portal.kernel.util.PropsKeys;
 import com.liferay.portal.kernel.util.PropsUtil;
 import com.liferay.portal.security.sso.openid.connect.OpenIdConnectProvider;
 import com.liferay.portal.security.sso.openid.connect.OpenIdConnectProviderRegistry;
@@ -104,7 +106,8 @@ public class KeycloakImpl implements KeycloakService
     public OpenIdConnectProviderRegistry openIdConnectProviderRegistry;
     boolean isKeycloakSSOEnabled = false;
     private final String SOURCE_REALM = "alepo";
-    private final String CLIENT_ID = "CRM";
+    @Reference
+    private OpenIdConfigHelper openIdConfigHelper;
 
 
     /**
@@ -595,55 +598,12 @@ public class KeycloakImpl implements KeycloakService
                 }
                 userResource.roles().realmLevel().add(rolesAssigned);
                 _log.debug("Keycloak call executed successfully - User Added - ScreenName: " + userObj.getScreenName());
-                _log.info("User " + userObj.getScreenName() + " is in the special users list, assigning client roles");
-                if (PropsUtil.get("default.admin.screen.name").equals(userObj.getScreenName()))
-                {
-                    assignAllClientRolesToUser(userObj, realm, userId);
-                }
             }
             catch (Exception ex)
             {
                 _log.error("Error while adding keycloak user :" + ex.getMessage());
                 _log.trace(ex);
             }
-        }
-    }
-
-
-    /**
-     * Assigns all client roles from all clients to a specific user.
-     * 
-     * @param userObj The user object
-     * @param realm The realm name
-     * @param keycloakUserId The Keycloak user ID
-     */
-    private void assignAllClientRolesToUser(User userObj, String realm, String keycloakUserId)
-    {
-        try
-        {
-            UserResource userResource = getKeycloak().realm(realm).users().get(keycloakUserId);
-            List<org.keycloak.representations.idm.ClientRepresentation> allClients = getKeycloak().realm(realm).clients().findAll();
-            int totalRolesAssigned = 0;
-            for (org.keycloak.representations.idm.ClientRepresentation client : allClients)
-            {
-                String clientId = client.getClientId();
-                String internalClientId = client.getId();
-                List<RoleRepresentation> allClientRoles = getKeycloak().realm(realm).clients().get(internalClientId).roles().list();
-                if (allClientRoles.isEmpty())
-                {
-                    _log.debug("No roles found for client: " + clientId + ", skipping");
-                    continue;
-                }
-                userResource.roles().clientLevel(internalClientId).add(allClientRoles);
-                totalRolesAssigned += allClientRoles.size();
-                _log.info("Assigned " + allClientRoles.size() + " roles from client " + clientId + " to user " + userObj.getScreenName());
-            }
-            _log.info("Total of " + totalRolesAssigned + " client roles assigned to user " + userObj.getScreenName() + " across all clients");
-        }
-        catch (Exception ex)
-        {
-            _log.error("Error assigning client roles to user " + userObj.getScreenName() + ": " + ex.getMessage());
-            _log.trace(ex);
         }
     }
 
@@ -794,68 +754,21 @@ public class KeycloakImpl implements KeycloakService
     {
         try
         {
-            Company company = waitForCompany(CompanyThreadLocal.getCompanyId());
+            Company company = CompanyLocalServiceUtil.getCompany(CompanyThreadLocal.getCompanyId());
             if (company == null)
             {
                 _log.error("Unable to retrieve company");
                 return StringPool.BLANK;
             }
-            String realm = company.getWebId().equalsIgnoreCase("alepo.com")
+            return company.getWebId().equalsIgnoreCase(PropsUtil.get(PropsKeys.COMPANY_DEFAULT_WEB_ID))
                     ? SOURCE_REALM
                     : company.getVirtualHostname().split("\\.")[0].toLowerCase();
-            return validateAndCreateRealm(realm) ? realm : StringPool.BLANK;
         }
         catch (Exception e)
         {
             _log.error("Error getting realm name: " + e.getMessage());
             return StringPool.BLANK;
         }
-    }
-
-
-    private boolean validateAndCreateRealm(String realmName)
-    {
-        try
-        {
-            getKeycloak().realm(realmName).toRepresentation();
-            return true;
-        }
-        catch (javax.ws.rs.NotFoundException e)
-        {
-            return createRealmWithImportedConfig(realmName);
-        }
-        catch (Exception e)
-        {
-            _log.error("Error validating realm: " + realmName, e);
-            return false;
-        }
-    }
-
-
-    private Company waitForCompany(long companyId)
-    {
-        if (companyId <= 0)
-            return null;
-        for (int i = 0; i < 12; i++)
-        {
-            try
-            {
-                Company company = CompanyLocalServiceUtil.getCompany(companyId);
-                if (company != null)
-                    return company;
-                Thread.sleep(5000);
-            }
-            catch (InterruptedException e)
-            {
-                Thread.currentThread().interrupt();
-                return null;
-            }
-            catch (Exception e)
-            {
-                _log.debug("Retrying company fetch, attempt: " + (i + 1));
-            }
-        }
-        return null;
     }
 
 
@@ -1191,28 +1104,7 @@ public class KeycloakImpl implements KeycloakService
     }
 
 
-    @Override
-    public boolean createRealm(String realmName, boolean enabled)
-    {
-        if (isSSOEnabled)
-        {
-            RealmRepresentation realm = new RealmRepresentation();
-            realm.setRealm(realmName);
-            realm.setEnabled(enabled);
-            realm.setDisplayName(realmName);
-            realm.setRegistrationAllowed(false);
-            realm.setRegistrationEmailAsUsername(false);
-            realm.setRememberMe(true);
-            realm.setVerifyEmail(false);
-            getKeycloak().realms().create(realm);
-            _log.info("Successfully created realm: " + realmName);
-            return true;
-        }
-        return false;
-    }
-
-
-    public JSONObject exportRealmPartial(String realmName) throws AlepoCustomException
+    public JSONObject exportSourceRealm(String realmName) throws AlepoCustomException
     {
         _log.info("Starting partial export for realm: " + realmName);
         JSONObject responseObj = null;
@@ -1248,13 +1140,18 @@ public class KeycloakImpl implements KeycloakService
     /**
      * Imports realm configuration using partial import API
      */
-    public boolean importRealmPartial(String realmName, JSONObject config) throws AlepoCustomException
+    private void importDefaultDataToRealm(String realmName) throws AlepoCustomException
     {
         _log.info("Starting partial import for realm: " + realmName);
         try
         {
             String url = serverURL + "/admin/realms/" + realmName + "/partialImport";
-            JSONObject importConfig = config;
+            JSONObject importConfig = exportSourceRealm(SOURCE_REALM);
+            if (importConfig == null)
+            {
+                _log.error("Failed to export configuration from source realm: " + SOURCE_REALM);
+                return;
+            }
             importConfig.put("ifResourceExists", "OVERWRITE");
             importConfig.put("importClients", true);
             importConfig.put("importIdentityProviders", true);
@@ -1267,12 +1164,10 @@ public class KeycloakImpl implements KeycloakService
             if (response.statusCode() == 200 || response.statusCode() == 204)
             {
                 _log.info("Import completed successfully");
-                return true;
             }
             else
             {
                 _log.error("Import failed with status code: " + response.statusCode());
-                return false;
             }
         }
         catch (Exception e)
@@ -1292,47 +1187,43 @@ public class KeycloakImpl implements KeycloakService
      * @param realmName The name of the realm containing the Identity Provider
      * @return boolean True if update was successful, false otherwise
      */
-    private boolean updateCrmKeycloakIdentityProvider(String realmName)
+    private boolean updateKeycloakIdentityProvider(String realmName)
     {
-        if (isSSOEnabled)
+        try
         {
-            try
+            String identityProvider = GetterUtil.getString(PropsUtil.get("alepo.keycloak.providerName"), StringPool.BLANK);;
+            _log.info("Updating Identity Provider: " + identityProvider + " in realm: " + realmName);
+            org.keycloak.representations.idm.IdentityProviderRepresentation idp = getKeycloak().realm(realmName).identityProviders()
+                    .get(identityProvider).toRepresentation();
+            Map<String, String> config = idp.getConfig();
+            String existingAuthorizationUrl = config.get("authorizationUrl");
+            String existingTokenUrl = config.get("tokenUrl");
+            String existingLogoutUrl = config.get("logoutUrl");
+            String newAuthorizationUrl = existingAuthorizationUrl.replace(SOURCE_REALM, realmName);
+            String newTokenUrl = existingTokenUrl.replace(SOURCE_REALM, realmName);
+            String newLogoutUrl = existingLogoutUrl != null ? existingLogoutUrl.replace(SOURCE_REALM, realmName) : null;
+            config.put("authorizationUrl", newAuthorizationUrl);
+            config.put("tokenUrl", newTokenUrl);
+            if (newLogoutUrl != null)
             {
-                final String IDP_ALIAS = "crm-keycloak-oidc";
-                _log.info("Updating Identity Provider: " + IDP_ALIAS + " in realm: " + realmName);
-                org.keycloak.representations.idm.IdentityProviderRepresentation idp = getKeycloak().realm(realmName).identityProviders()
-                        .get(IDP_ALIAS).toRepresentation();
-                Map<String, String> config = idp.getConfig();
-                String existingAuthorizationUrl = config.get("authorizationUrl");
-                String existingTokenUrl = config.get("tokenUrl");
-                String existingLogoutUrl = config.get("logoutUrl");
-                String newAuthorizationUrl = existingAuthorizationUrl.replace(SOURCE_REALM, realmName);
-                String newTokenUrl = existingTokenUrl.replace(SOURCE_REALM, realmName);
-                String newLogoutUrl = existingLogoutUrl != null ? existingLogoutUrl.replace(SOURCE_REALM, realmName) : null;
-                config.put("authorizationUrl", newAuthorizationUrl);
-                config.put("tokenUrl", newTokenUrl);
-                if (newLogoutUrl != null)
-                {
-                    config.put("logoutUrl", newLogoutUrl);
-                }
-                String newSecret = generateCrmClientSecret(realmName);
-                if (newSecret != null)
-                {
-                    config.put("clientSecret", newSecret);
-                    _log.info("Successfully updated Identity Provider client secret: " + IDP_ALIAS);
-                }
-                idp.setConfig(config);
-                getKeycloak().realm(realmName).identityProviders().get(IDP_ALIAS).update(idp);
-                return true;
+                config.put("logoutUrl", newLogoutUrl);
             }
-            catch (Exception e)
+            String newSecret = generateClientSecret(realmName);
+            if (newSecret != null)
             {
-                _log.error("Error updating Identity Provider: " + e.getMessage());
-                _log.trace(e);
-                return false;
+                config.put("clientSecret", newSecret);
+                _log.info("Successfully updated Identity Provider client secret: " + identityProvider);
             }
+            idp.setConfig(config);
+            getKeycloak().realm(realmName).identityProviders().get(identityProvider).update(idp);
+            return true;
         }
-        return false;
+        catch (Exception e)
+        {
+            _log.error("Error updating Identity Provider: " + e.getMessage());
+            _log.trace(e);
+            return false;
+        }
     }
 
 
@@ -1345,15 +1236,16 @@ public class KeycloakImpl implements KeycloakService
      * @return String The new client secret, or null if the client is not confidential or
      *         an error occurs
      */
-    private String generateCrmClientSecret(String realmName)
+    private String generateClientSecret(String realmName)
     {
         try
         {
-            _log.info("Checking client configuration for: " + CLIENT_ID + " in realm: " + realmName);
-            List<org.keycloak.representations.idm.ClientRepresentation> clients = getKeycloak().realm(realmName).clients().findByClientId(CLIENT_ID);
+            String clientId = GetterUtil.getString(PropsUtil.get("alepo.keycloak.openIdConnectClientId"), StringPool.BLANK);
+            _log.info("Checking client configuration for: " + clientId + " in realm: " + realmName);
+            List<org.keycloak.representations.idm.ClientRepresentation> clients = getKeycloak().realm(realmName).clients().findByClientId(clientId);
             if (clients.isEmpty())
             {
-                _log.error("Client not found: " + CLIENT_ID);
+                _log.error("Client not found: " + clientId);
                 return null;
             }
             String internalClientId = clients.get(0).getId();
@@ -1362,16 +1254,16 @@ public class KeycloakImpl implements KeycloakService
             boolean isConfidential = !clientRep.isPublicClient() && !clientRep.isBearerOnly();
             if (isConfidential)
             {
-                _log.info("Client " + CLIENT_ID + " is confidential, generating secret");
+                _log.info("Client " + clientId + " is confidential, generating secret");
                 org.keycloak.representations.idm.CredentialRepresentation credentialRep = getKeycloak().realm(realmName).clients()
                         .get(internalClientId).generateNewSecret();
                 String newSecret = credentialRep.getValue();
-                _log.info("New client secret generated successfully for client: " + CLIENT_ID);
+                _log.info("New client secret generated successfully for client: " + clientId);
                 return newSecret;
             }
             else
             {
-                _log.info("Client " + CLIENT_ID + " is not confidential, skipping secret generation");
+                _log.info("Client " + clientId + " is not confidential, skipping secret generation");
                 return null;
             }
         }
@@ -1385,43 +1277,32 @@ public class KeycloakImpl implements KeycloakService
 
 
     /**
-     * Updates the createRealmWithImportedConfig method to focus on updating the Identity
-     * Provider after realm creation and import.
+     * Updates the createRealm method to focus on updating the Identity Provider after
+     * realm creation and import.
      * 
      * @param newRealmName The name of the new realm
      * @return boolean True if realm creation and configuration succeeded, false otherwise
      */
     @Override
-    public boolean createRealmWithImportedConfig(String newRealmName)
+    public boolean createRealm(String realmName)
     {
-        _log.info("Starting realm creation with import from " + SOURCE_REALM + " to " + newRealmName);
-        if (!isSSOEnabled)
-        {
-            _log.info("SSO is not enabled, skipping realm creation");
-            return false;
-        }
+        _log.info("Starting realm creation with import from " + SOURCE_REALM + " to " + realmName);
         try
         {
-            _log.info("Creating new realm: " + newRealmName);
-            if (!createRealm(newRealmName, true))
-            {
-                _log.error("Failed to create base realm: " + newRealmName);
-                return false;
-            }
-            JSONObject sourceConfig = exportRealmPartial(SOURCE_REALM);
-            if (sourceConfig == null)
-            {
-                _log.error("Failed to export configuration from source realm: " + SOURCE_REALM);
-                return false;
-            }
-            boolean importResult = importRealmPartial(newRealmName, sourceConfig);
-            if (!importResult)
-            {
-                _log.error("Failed to import configuration to new realm");
-                return false;
-            }
+            _log.info("Creating new realm: " + realmName);
+            RealmRepresentation realm = new RealmRepresentation();
+            realm.setRealm(realmName);
+            realm.setEnabled(true);
+            realm.setDisplayName(realmName);
+            realm.setRegistrationAllowed(false);
+            realm.setRegistrationEmailAsUsername(false);
+            realm.setRememberMe(true);
+            realm.setVerifyEmail(false);
+            getKeycloak().realms().create(realm);
+            _log.info("Successfully created realm: " + realmName);
+            importDefaultDataToRealm(realmName);
             _log.info("Successfully completed realm creation and configuration import");
-            boolean idpUpdateResult = updateCrmKeycloakIdentityProvider(newRealmName);
+            boolean idpUpdateResult = updateKeycloakIdentityProvider(realmName);
             if (!idpUpdateResult)
             {
                 _log.warn("Failed to update Identity Provider configuration, but continuing");
@@ -1445,30 +1326,13 @@ public class KeycloakImpl implements KeycloakService
      * @return String The current client secret, or null if not found or an error occurs
      */
     @Override
-    public String getClientSecret(String realmName, String clientId)
+    public String getClientSecret(String realmName)
     {
-        if (!isSSOEnabled)
-        {
-            return null;
-        }
         try
         {
+            String clientId = GetterUtil.getString(PropsUtil.get("alepo.keycloak.openIdConnectClientId"), StringPool.BLANK);
             _log.info("Retrieving client secret for: " + clientId + " in realm: " + realmName);
-            String accessToken = null;
-            try
-            {
-                accessToken = keycloak.tokenManager().getAccessTokenString();
-            }
-            catch (Exception e)
-            {
-                _log.error("Error getting access token: " + e.getMessage());
-                return null;
-            }
-            if (accessToken == null)
-            {
-                _log.error("Failed to get access token for Keycloak admin API");
-                return null;
-            }
+            String accessToken = keycloak.tokenManager().getAccessTokenString();
             String clientUUID = findClientUUID(realmName, clientId, accessToken);
             if (clientUUID == null)
             {
