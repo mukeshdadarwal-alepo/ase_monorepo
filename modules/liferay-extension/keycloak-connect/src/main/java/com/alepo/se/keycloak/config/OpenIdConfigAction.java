@@ -14,6 +14,7 @@ import com.liferay.portal.kernel.util.PropsKeys;
 import com.liferay.portal.kernel.util.PropsUtil;
 
 import java.util.List;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
@@ -34,6 +35,7 @@ public class OpenIdConfigAction implements LifecycleAction
     private static final Log LOGGER = LogFactoryUtil.getLog(OpenIdConfigAction.class);
     private static final String KEYCLOAK_ENABLED_PROPERTY = "alepo.keycloak.sso.enabled";
     private static final String DEFAULT_REALM = "alepo";
+    private static final AtomicBoolean EXECUTED = new AtomicBoolean(false);
     @Reference
     private OpenIdConfigHelper openIdConfigHelper;
 
@@ -93,22 +95,30 @@ public class OpenIdConfigAction implements LifecycleAction
         {
             return DEFAULT_REALM;
         }
-        return company.getVirtualHostname().split("\\.")[0].toLowerCase();
+        return company.getWebId().toLowerCase();
     }
 
 
     @Override
     public void processLifecycleEvent(LifecycleEvent lifecycleEvent) throws ActionException
     {
-        List<Company> companies = CompanyLocalServiceUtil.getCompanies();
-        boolean isKeycloakEnabled = GetterUtil.getBoolean(PropsUtil.get(KEYCLOAK_ENABLED_PROPERTY), false);
-        if (isKeycloakEnabled)
+        if (EXECUTED.compareAndSet(false, true))
         {
-            configureOpenIdConnect(companies);
+            LOGGER.info("Processing OpenID Connect configuration for the first time");
+            List<Company> companies = CompanyLocalServiceUtil.getCompanies();
+            boolean isKeycloakEnabled = GetterUtil.getBoolean(PropsUtil.get(KEYCLOAK_ENABLED_PROPERTY), false);
+            if (isKeycloakEnabled)
+            {
+                configureOpenIdConnect(companies);
+            }
+            else
+            {
+                removeOpenIdConnect(companies);
+            }
         }
         else
         {
-            removeOpenIdConnect(companies);
+            LOGGER.info("OpenIdConfigAction already executed, skipping redundant execution");
         }
     }
 }
