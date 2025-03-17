@@ -544,8 +544,16 @@ public class KeycloakImpl implements KeycloakService
                 _log.info("Adding Keycloak user: " + userObj.getScreenName() + " for realm " + realm);
                 CredentialRepresentation credential = new CredentialRepresentation();
                 credential.setType(CredentialRepresentation.PASSWORD);
-                credential.setValue(password1);
-                credential.setTemporary(false);
+                if (userObj.getScreenName().equalsIgnoreCase(PropsUtil.get(PropsKeys.DEFAULT_ADMIN_SCREEN_NAME)))
+                {
+                    credential.setValue(PropsUtil.get(PropsKeys.DEFAULT_ADMIN_PASSWORD));
+                    credential.setTemporary(true);
+                }
+                else
+                {
+                    credential.setValue(password1);
+                    credential.setTemporary(false);
+                }
                 UserRepresentation user = new UserRepresentation();
                 user.setUsername(userObj.getScreenName());
                 user.setFirstName(userObj.getFirstName());
