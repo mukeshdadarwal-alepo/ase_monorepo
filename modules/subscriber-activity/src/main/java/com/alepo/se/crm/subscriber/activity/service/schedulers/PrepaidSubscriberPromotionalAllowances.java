@@ -5,6 +5,8 @@ import com.alepo.se.administrator.model.OperationsEvent;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.administrator.service.OperationsEventLocalServiceUtil;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
+import com.alepo.se.utils.user.UserObjectThreadLocal;
+import com.alepo.se.utils.user.UserThreadObject;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
@@ -151,6 +153,7 @@ public final class PrepaidSubscriberPromotionalAllowances
      */
     public void provideAllowances()
     {
+        UserThreadObject userThreadObject = UserObjectThreadLocal.getObject();
         int usersCount = fetchUsersToProcessCount();
         logger.debug("usersToProcess :" + usersCount);
         for (int startLimit = 0; startLimit < usersCount; startLimit += batchSize)
@@ -158,7 +161,7 @@ public final class PrepaidSubscriberPromotionalAllowances
             List<Object> usersList = fetchUsersToProcess(startLimit, batchSize);
             for (Object user : usersList)
             {
-                this.executor.execute(new PromotionalAllowancesExecutor(instancesQuery, event, user, serviceOptNameAndBanksMap));
+                this.executor.execute(new PromotionalAllowancesExecutor(instancesQuery, event, user, serviceOptNameAndBanksMap, userThreadObject));
             }
         }
         this.executor.shutdown();
