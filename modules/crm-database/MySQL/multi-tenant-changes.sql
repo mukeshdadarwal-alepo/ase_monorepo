@@ -27,7 +27,7 @@ ALTER TABLE smppconfigurations MODIFY RECID bigint(20) NOT NULL AUTO_INCREMENT C
 
 ALTER TABLE subsystems MODIFY SUBSYSTEMINDEX int(11) NOT NULL AUTO_INCREMENT;
 
-INSERT INTO event (EVENTNAME, EVENTTYPE, SENTFROM, SUBJECT, CUSTOM1, CONTENTS, isUpdatableByCustomer, displayname, eventCategory) VALUES ('TENANT_ONBOARD_EMAIL', '1', 'admin@alepo.com', 'New Tenant Onboarded – [TenantName]', '[Email]', '<p>Dear [UserName],<br /><br />Welcome aboard! Your tenant [TenantName] has been successfully set up.<br /><br />Login Details:<br />URL: [LoginLink]<br />Username: [LoginUser]<br />Password: [Password]<br /><br />Please log in and update your password at your earliest convenience.<br /><br />For any assistance, contact support.<br /><br />Best Regards,<br />[CompanyName]</p>', '0', 'TENANT_ONBOARD_EMAIL', '0');
+INSERT INTO event (EVENTNAME, EVENTTYPE, SENTFROM, SUBJECT, CUSTOM1, CONTENTS, isUpdatableByCustomer, displayname, eventCategory) VALUES ('TENANT_ONBOARD_EMAIL', '1', 'admin@alepo.com', 'New Tenant Onboarded - [TenantName]', '[Email]', 'Dear [UserName], \n\nWelcome on-board ! \n\nYour tenant [TenantName] has been successfully set up. \n\nLogin Details: \nURL: [LoginLink] \nUsername: [LoginUser] \nPassword: [Password] \n\nPlease log in and update your password at your earliest convenience. For any assistance, contact support. \nBest Regards, \n[CompanyName]', '0', 'TENANT_ONBOARD_EMAIL', '0');
 
 INSERT INTO operationsevent(COMMANDNAME,DISPLAYEVENTNAME,FIELDSUPDATED,ENTITYCLASS,ALLOWINSERT,ROLLBACKSUPPORTED,OPERATIONHISTORYSUPPORTED,RELATIVE) VALUES ('tenantOnboardNotification', 'tenantOnboardNotification', '', 'com.alepo.se.notification.model.EventType', '0', '0', '1', '0');
 
