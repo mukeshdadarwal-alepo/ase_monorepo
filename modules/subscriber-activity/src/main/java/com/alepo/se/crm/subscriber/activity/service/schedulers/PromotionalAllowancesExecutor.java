@@ -4,6 +4,7 @@ import com.alepo.se.administrator.model.OperationsEvent;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.processor.history.SubscriberOperationsHistoryUtil;
 import com.alepo.se.utils.user.UserObjectThreadLocal;
+import com.alepo.se.utils.user.UserThreadObject;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.log.Log;
@@ -53,6 +54,7 @@ public class PromotionalAllowancesExecutor implements Runnable
     private Map<String, JSONArray> promotionalServiceOpts;
     private String instancesQuery;
     private OperationsEvent event;
+    private final UserThreadObject userThreadObject;
 
 
     /**
@@ -66,16 +68,18 @@ public class PromotionalAllowancesExecutor implements Runnable
      * @param userToProcess The specific user object to be processed.
      * @param promotionalServiceOpts The options and configurations for promotional
      *            services.
+     * @param userThreadObject
      *
      * @AIGeneratedComment.
      */
     public PromotionalAllowancesExecutor(String instancesQuery, OperationsEvent event, Object userToProcess,
-            Map<String, JSONArray> promotionalServiceOpts)
+            Map<String, JSONArray> promotionalServiceOpts, UserThreadObject userThreadObject)
     {
         this.instancesQuery = instancesQuery;
         this.event = event;
         this.userToProcess = userToProcess;
         this.promotionalServiceOpts = promotionalServiceOpts;
+        this.userThreadObject = userThreadObject;
     }
 
 
@@ -219,13 +223,21 @@ public class PromotionalAllowancesExecutor implements Runnable
      */
     private void writeOperationsHistory(SortedMap<String, Object> changedAttributes, SortedMap<String, Object> originalAttributes, Object userIndex)
     {
-        DelegateContext ctx = new DelegateContext();
-        ctx.setValue("changedAttributes", changedAttributes);
-        ctx.setValue("originalAttributes", originalAttributes);
-        ctx.setUser(UserObjectThreadLocal.getObject().getUser());
-        ctx.setValue("subscriberIndex", String.valueOf(userIndex));
-        if (event != null && event.isOperationHistorySupported() && !changedAttributes.isEmpty())
-            SubscriberOperationsHistoryUtil.writeOperationsHistory(event.getCommandName(), event, ctx);
+        try
+        {
+            UserObjectThreadLocal.setObject(userThreadObject);
+            DelegateContext ctx = new DelegateContext();
+            ctx.setValue("changedAttributes", changedAttributes);
+            ctx.setValue("originalAttributes", originalAttributes);
+            ctx.setUser(userThreadObject.getUser());
+            ctx.setValue("subscriberIndex", String.valueOf(userIndex));
+            if (event != null && event.isOperationHistorySupported() && !changedAttributes.isEmpty())
+                SubscriberOperationsHistoryUtil.writeOperationsHistory(event.getCommandName(), event, ctx);
+        }
+        finally
+        {
+            UserObjectThreadLocal.remove();
+        }
     }
 
 
