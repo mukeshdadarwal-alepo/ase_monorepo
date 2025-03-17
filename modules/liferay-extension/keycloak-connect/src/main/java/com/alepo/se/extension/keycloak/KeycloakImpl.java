@@ -522,6 +522,44 @@ public class KeycloakImpl implements KeycloakService
 
 
     /**
+     * Assigns all available client roles from all Keycloak clients to a specific user.
+     * 
+     * @param userObj The Liferay User object
+     * @param realm The Keycloak realm name
+     * @param keycloakUserId The Keycloak user ID
+     */
+    private void updateKeycloakUserWithAllClientRoles(User userObj, String realm, String keycloakUserId)
+    {
+        try
+        {
+            UserResource userResource = getKeycloak().realm(realm).users().get(keycloakUserId);
+            List<org.keycloak.representations.idm.ClientRepresentation> allClients = getKeycloak().realm(realm).clients().findAll();
+            int totalRolesAssigned = 0;
+            for (org.keycloak.representations.idm.ClientRepresentation client : allClients)
+            {
+                String clientId = client.getClientId();
+                String internalClientId = client.getId();
+                List<RoleRepresentation> allClientRoles = getKeycloak().realm(realm).clients().get(internalClientId).roles().list();
+                if (allClientRoles.isEmpty())
+                {
+                    _log.debug("No roles found for client: " + clientId + ", skipping");
+                    continue;
+                }
+                userResource.roles().clientLevel(internalClientId).add(allClientRoles);
+                totalRolesAssigned += allClientRoles.size();
+                _log.info("Assigned " + allClientRoles.size() + " roles from client " + clientId + " to user " + userObj.getScreenName());
+            }
+            _log.info("Total of " + totalRolesAssigned + " client roles assigned to user " + userObj.getScreenName() + " across all clients");
+        }
+        catch (Exception ex)
+        {
+            _log.error("Error assigning client roles to user " + userObj.getScreenName() + ": " + ex.getMessage());
+            _log.trace(ex);
+        }
+    }
+
+
+    /**
      * Creates a new user in Keycloak with the given details and assigns the user to the
      * specified roles. This method is essential for keeping the user information in sync
      * between the application's user management system and Keycloak.
@@ -541,11 +579,20 @@ public class KeycloakImpl implements KeycloakService
             try
             {
                 String realm = getRealmName();
+                String adminUserName = PropsUtil.get(PropsKeys.DEFAULT_ADMIN_SCREEN_NAME);
                 _log.info("Adding Keycloak user: " + userObj.getScreenName() + " for realm " + realm);
                 CredentialRepresentation credential = new CredentialRepresentation();
                 credential.setType(CredentialRepresentation.PASSWORD);
-                credential.setValue(password1);
-                credential.setTemporary(false);
+                if (userObj.getScreenName().equalsIgnoreCase(adminUserName))
+                {
+                    credential.setValue(PropsUtil.get(PropsKeys.DEFAULT_ADMIN_PASSWORD));
+                    credential.setTemporary(true);
+                }
+                else
+                {
+                    credential.setValue(password1);
+                    credential.setTemporary(false);
+                }
                 UserRepresentation user = new UserRepresentation();
                 user.setUsername(userObj.getScreenName());
                 user.setFirstName(userObj.getFirstName());
@@ -598,6 +645,10 @@ public class KeycloakImpl implements KeycloakService
                 }
                 userResource.roles().realmLevel().add(rolesAssigned);
                 _log.debug("Keycloak call executed successfully - User Added - ScreenName: " + userObj.getScreenName());
+                if (userObj.getScreenName().equalsIgnoreCase(adminUserName))
+                {
+                    updateKeycloakUserWithAllClientRoles(userObj, realm, userId);
+                }
             }
             catch (Exception ex)
             {
