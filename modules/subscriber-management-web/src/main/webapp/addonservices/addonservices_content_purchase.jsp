@@ -344,10 +344,24 @@ try {
         },
 
         showChannels: function(packageName, appendCounterId, serviceOptionIndex, userIndex) {
-            var channelNames = parent.$('#service-renderer #outputDataId' + appendCounterId).val();
-			var url='<%=channelListURL.toString()%>&packageName='+packageName+'&counter=' + appendCounterId+'&previousChannel=' + channelNames+'&serviceOptionIndex='+serviceOptionIndex+'&userIndex='+userIndex;
-            var popupWindowTitle='Select Channel';
-            modalPopup(popupWindowTitle, url,700, 500,'listsPopup');
+            var channelNames = $('#outputDataId' + appendCounterId).val() || "";
+            if (!channelNames) {
+                // Try alternative selector if the first one doesn't work
+                channelNames = parent.$('#service-renderer #outputDataId' + appendCounterId).val() || "";
+            }
+            var encodedPackageName = encodeURIComponent(packageName);
+            var encodedChannelNames = encodeURIComponent(channelNames);
+            var encodedCounter = encodeURIComponent(appendCounterId);
+            var encodedServiceOptionIndex = encodeURIComponent(serviceOptionIndex);
+            var encodedUserIndex = encodeURIComponent(userIndex);
+            var url = '<%=channelListURL.toString()%>' + 
+                      '&packageName=' + encodedPackageName + 
+                      '&counter=' + encodedCounter + 
+                      '&previousChannel=' + encodedChannelNames + 
+                      '&serviceOptionIndex=' + encodedServiceOptionIndex + 
+                      '&userIndex=' + encodedUserIndex;
+            console.log("Opening channel selector with previously selected: " + channelNames);
+            modalPopup('Select Channel', url, 700, 500, 'listsPopup');
         },
 
         viewDetailsChannelList: function(packageName) {
