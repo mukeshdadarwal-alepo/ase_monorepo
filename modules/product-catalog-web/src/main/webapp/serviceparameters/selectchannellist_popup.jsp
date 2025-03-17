@@ -1,5 +1,4 @@
-
-<%@ include file="../init.jsp" %>
+z<%@ include file="../init.jsp" %>
 <%@page import="com.alepo.se.crm.subscriber.model.ServicesTransactions"%>
 <%@page import="com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil"%>
 
@@ -170,11 +169,23 @@ function setMultipleChannels() {
         selectedChannelsDepositFee = 0.0;
 
         let channelList = null;
+        const previousChannels = '<%=previousChannels %>';
 
-        // Calculate total fees
-        for (let i = 0; i < selectedData.length; i++) {
-            calculateFees(selectedData[i]);
-            channelList = channelList ? channelList + "," + selectedData[i] : selectedData[i];
+        // If no channels are selected in this session but we had previous selections, keep them
+        if (selectedData.length === 0 && previousChannels && previousChannels.trim() !== '') {
+            channelList = previousChannels;
+            
+            // Recalculate fees based on previous selection
+            const prevChannelArray = previousChannels.split(',').filter(ch => ch.trim() !== '');
+            for (let i = 0; i < prevChannelArray.length; i++) {
+                calculateFees(prevChannelArray[i]);
+            }
+        } else if (selectedData.length > 0) {
+            // Calculate total fees for newly selected channels
+            for (let i = 0; i < selectedData.length; i++) {
+                calculateFees(selectedData[i]);
+                channelList = channelList ? channelList + "," + selectedData[i] : selectedData[i];
+            }
         }
 
         const parentWindow = Liferay.Util.getOpener();
@@ -184,7 +195,7 @@ function setMultipleChannels() {
         }
 
         try {
-            // Update channel list
+            // Update channel list in parent window
             if (channelList) {
                 parentWindow.jQuery('#outputDataId<%=counter%>').val(channelList);
             } else {
@@ -194,7 +205,7 @@ function setMultipleChannels() {
             // Update fees
             setCalculatedFees();
 
-            // Close popups using parent window reference
+            // Close popup
             try {
                 if (typeof closePopup === 'function') {
                     closePopup("listsPopup");
@@ -204,7 +215,6 @@ function setMultipleChannels() {
             } catch (closeError) {
                 console.error("Error closing popup:", closeError);
             }
-
         } catch (e) {
             console.error("Error updating parent window:", e);
             console.error(e.stack);
@@ -215,6 +225,87 @@ function setMultipleChannels() {
     }
 }
 
+// modify the selectedChannelPopups function to handle empty selectedData properly
+function selectedChannelPopups() {
+    try {
+        var previousFeesArray = JSON.parse(localStorage.getItem("previousFees")) || [];
+        selectedChannelCount = 0;
+        var items = $("[name=selectChannel]");
+        var selectedChannelName = null;
+        var addChannel = "";
+        var preChannelSelected = '<%=previousChannels %>';
+
+        // Initialize selectedData with previous channels if it's empty
+        if (selectedData.length === 0 && preChannelSelected && preChannelSelected.trim() !== '') {
+            var temp = preChannelSelected.split(",").filter(Boolean);
+            selectedData = [...temp];
+
+            // Populate feesArray with previous data if available
+            for (var i = 0; i < temp.length; i++) {
+                var prechannelName = temp[i];
+                if (!feesArray.some(item => item.name === prechannelName)) {
+                    feesArray.push({
+                        "name": prechannelName,
+                        "periodFees": 0,
+                        "setupFees": 0,
+                        "depositFees": 0
+                    });
+                }
+            }
+        }
+
+        // Process current selections
+        for (var i = 0; i < items.length; i++) {
+            if (items[i].checked) {
+                selectedChannelName = items[i].value;
+                if (!selectedData.includes(selectedChannelName)) {
+                    selectedData.push(selectedChannelName);
+
+                    var sChannelId = selectedChannelName.replace(/[^a-zA-Z0-9]/g, '');
+                    var periodFee = getFeeValue(selectedChannelName, 'Period');
+                    var setupFee = getFeeValue(selectedChannelName, 'Setup');
+                    var depositFee = getFeeValue(selectedChannelName, 'Deposit');
+
+                    if (!feesArray.some(ele => ele.name === selectedChannelName)) {
+                        feesArray.push({
+                            "name": selectedChannelName,
+                            "periodFees": periodFee,
+                            "setupFees": setupFee,
+                            "depositFees": depositFee
+                        });
+                    }
+                }
+            }
+            if (!items[i].checked && selectedData.includes(items[i].value)) {
+                const index = selectedData.indexOf(items[i].value);
+                if (index > -1) {
+                    selectedData.splice(index, 1);
+                }
+            }
+        }
+
+        // Update UI with selected channels
+        if (selectedData.length > 0) {
+            for (var i = 0; i < selectedData.length; i++) {
+                selectedChannelCount++;
+                var channelId = selectedData[i].replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
+                addChannel += '<td class="channelIcon" id="channelIcon_' + channelId + '">' +
+                    selectedData[i] + '<span onclick="deselectChannel(\'' + selectedData[i] + '\')" ' +
+                    'style="cursor:pointer">&nbsp;&nbsp;&nbsp;x</span></td>';
+            }
+            $("#sChannelsPopups").html(addChannel);
+            $("#count").html('<span style="font-weight:600"><liferay-ui:message key="selected_channels" />&nbsp;(' + selectedChannelCount + ')</span>');
+        } else {
+            $("#sChannelsPopups").empty();
+            $(".channelIcon").css('display', 'none');
+            $("#count").html('<span style="font-weight:600"><liferay-ui:message key="selected_channels" />&nbsp;(0)</span>');
+        }
+
+        updateAllChannelCheckboxState();
+    } catch (error) {
+        console.error("Error in selectedChannelPopups:", error);
+    }
+}
 
 	function setAllChannels()
 	{
