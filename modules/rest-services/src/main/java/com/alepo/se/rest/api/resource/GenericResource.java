@@ -10,7 +10,6 @@ import com.alepo.se.rest.api.util.RestUtil;
 import com.alepo.se.utils.PipelineOperationsConstants;
 import com.alepo.se.utils.user.UserObjectThreadLocal;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
 import com.liferay.portal.kernel.json.JSONArray;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
@@ -409,6 +408,7 @@ public class GenericResource extends RestResource
         }
     }
 
+
     /**
      * Perform operation where JSON Response is required.
      *
@@ -421,7 +421,8 @@ public class GenericResource extends RestResource
     @Path("getJSON/GetSubscriberEOPRequestDetails")
     @Produces(MediaType.APPLICATION_JSON)
     @Consumes({"application/xml", "application/json", "application/x-www-form-urlencoded"})
-    public Response getResponsesInJSON(@HeaderParam("Authorization") String authHeader, @Context UriInfo ui, @Context HttpServletRequest httpServletRequest)
+    public Response getResponsesInJSON(@HeaderParam("Authorization") String authHeader, @Context UriInfo ui,
+            @Context HttpServletRequest httpServletRequest)
     {
         MultivaluedMap<String, String> formParams = ui.getQueryParameters();
         formParams.add("operation", PipelineOperationsConstants.GETSUBSCRIBEREOPREQUESTDETAILS);
@@ -451,6 +452,7 @@ public class GenericResource extends RestResource
         }
     }
 
+
     /**
      * Perform operation where JSON Response is required in case of cancel, generate and
      * regenerate invoice.
@@ -472,14 +474,15 @@ public class GenericResource extends RestResource
         JSONObject jsonResponse = JSONFactoryUtil.createJSONObject();
         try
         {
+            if (StringUtils.isNotEmpty(subscriberId))
+            {
+                formParams.add("subscriberId", subscriberId);
+            }
             if ("cancelInvoice".equals(operationName))
             {
-                if (StringUtils.isNotEmpty(subscriberId)){
-                    formParams.add("subscriberId", subscriberId);
-                }
                 if (StringUtils.isNotEmpty(billIndex))
                 {
-                    formParams.add("billIndex",billIndex);
+                    formParams.add("billIndex", billIndex);
                 }
             }
             else if ("generateInvoice".equals(operationName) || "regenerateInvoice".equals(operationName))
@@ -487,7 +490,6 @@ public class GenericResource extends RestResource
                 formParams.add("invoiceData", invoiceData);
             }
             RestResponse restResponse = this.getRestLocalService().get(operationName, formParams);
-
             if (!Objects.isNull(restResponse.getKeyParam()))
             {
                 String operationname = operationName.toLowerCase();
