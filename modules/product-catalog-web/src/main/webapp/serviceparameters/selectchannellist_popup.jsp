@@ -1,4 +1,4 @@
-z<%@ include file="../init.jsp" %>
+<%@ include file="../init.jsp" %>
 <%@page import="com.alepo.se.crm.subscriber.model.ServicesTransactions"%>
 <%@page import="com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil"%>
 
