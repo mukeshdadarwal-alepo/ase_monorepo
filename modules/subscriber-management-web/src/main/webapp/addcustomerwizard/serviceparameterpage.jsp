@@ -93,17 +93,23 @@
 			var popupWindowTitle='CUG List';
 			modalPopup(popupWindowTitle,url, '700','600');
 		}
+		
 		function showChannels(packageName, appendCounterId, serviceOptionIndex) {
 		    var channelNames = jQuery('#outputDataId' + appendCounterId).val() || "";
 		    var encodedPackageName = encodeURIComponent(packageName);
 		    var encodedChannelNames = encodeURIComponent(channelNames);
 		    var encodedCounter = encodeURIComponent(appendCounterId);
 		    var encodedServiceOptionIndex = encodeURIComponent(serviceOptionIndex);
+		    
+		    // Store the current channel value as a data attribute on the element
+		    jQuery('#outputDataId' + appendCounterId).attr('data-previous-selection', channelNames);
+		    
 		    var url = '<%=channelListURL.toString()%>' + 
 		              '&packageName=' + encodedPackageName + 
 		              '&counter=' + encodedCounter + 
 		              '&previousChannel=' + encodedChannelNames + 
-		              '&serviceOptionIndex=' + encodedServiceOptionIndex;		    
+		              '&serviceOptionIndex=' + encodedServiceOptionIndex;
+		              
 		    console.log("Opening channel selector with previously selected: " + channelNames);
 		    modalPopup('Select Channel', url, '790', '600');
 		}
