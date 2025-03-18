@@ -401,7 +401,11 @@ public class ValidateAndDebitAffiliateBalance extends RequestProcessorAbstract
 
     private void validatePaymentMethod(DelegateContext ctx)
     {
-        if (StringUtils.isNotBlank(ctx.getStringValue("paymentMethod")))
+        if (StringUtils.isBlank(ctx.getStringValue("paymentMethod")))
+        {
+            throw new AlepoRollBackException(BasicErrorCodes.KEY_MANDATORY_PARAMETER_MISSING, "paymentMethod");
+        }
+        else
         {
             String paymentMethod = ctx.getStringValue("paymentMethod");
             if (!NumberUtils.isDigits(paymentMethod))
