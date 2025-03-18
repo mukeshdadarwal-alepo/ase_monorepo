@@ -26,6 +26,8 @@ import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
@@ -259,4 +261,42 @@ public class RestConverter
             return user.getFullName();
         }
     }
+
+	/**
+	 * Converts a JSON input string to a DelegateContext
+	 *
+	 * @param operation  The operation name
+	 * @param jsonObject The JSON object containing parameters
+	 * @return DelegateContext with the operation and parameters set
+	 * @throws AlepoCustomException If there's an error during conversion
+	 *
+	 * @author aditi.sardeshpande
+	 */
+	public static DelegateContext convertJsonToDelegateContext(String operation, org.json.JSONObject jsonObject)
+			throws AlepoCustomException {
+		try {
+			final Map<String, Object> keyparamMap = new HashMap<>();
+			// Extract all properties from the JSON object and put them in the map
+			Iterator<String> keys = jsonObject.keys();
+			while (keys.hasNext()) {
+				String key = keys.next();
+				Object value = jsonObject.opt(key);
+
+				// Handle different types of JSON values
+				if (value instanceof org.json.JSONObject || value instanceof org.json.JSONArray) {
+					// For nested objects and arrays, convert to string representation
+					keyparamMap.put(key, value.toString());
+				} else {
+					// For primitive types, add directly
+					keyparamMap.put(key, value);
+				}
+			}
+
+			logger_.debug("Converted JSON to keyparamMap with " + keyparamMap.size() + " entries");
+			return convertContextToDelegateContextFromMap(operation, keyparamMap);
+		} catch (AlepoCustomException e) {
+			logger_.error("Error converting JSON to DelegateContext: " + e.getMessage());
+			throw new AlepoCustomException(operation, BasicErrorCodes.KEY_INVALID_JSON_RECEIVED);
+		}
+	}
 }
