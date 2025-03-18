@@ -237,17 +237,8 @@ public class RestResponse
          * EMSRestConverter.mapErrorKeyToErrorCode -- once this change is done there is no
          * need of customized EMSRestConvertor
          */
-        if (successStatusCodes.contains(GetterUtil.getLong(getErrorCode(), -1)))
-        {
-            repObjKeyParam.put("errorCode", "");
-            repObjKeyParam.put("errorMessage", "");
-        }
-        else
-        {
-            repObjKeyParam.put("errorCode", getErrorCode());
-            repObjKeyParam.put("errorMessage", getErrorMessage());
-        }
-
+        repObjKeyParam.put("errorCode", getErrorCode());
+        repObjKeyParam.put("errorMessage", getErrorMessage());
         String arrayResponseKey = "response";
         if (getKeyParam() != null && getKeyParam().keySet().contains("listName"))
         {
