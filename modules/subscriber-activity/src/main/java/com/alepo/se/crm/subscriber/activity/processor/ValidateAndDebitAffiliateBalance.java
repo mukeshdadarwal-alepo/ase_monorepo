@@ -308,20 +308,72 @@ public class ValidateAndDebitAffiliateBalance extends RequestProcessorAbstract
         {
             throw new AlepoRollBackException(BasicErrorCodes.KEY_MANDATORY_PARAMETER_MISSING, "(subscriberId)");
         }
-        if (!ctx.containsKey("transactionType") && (!ctx.containsKey("amount") || !ctx.containsKey("invoiceNumber")))
+        validateAmountAndInvoiceNumber(ctx);
+        validateTransactionType(ctx);
+        validatePaymentReversal(ctx);
+        validatePaymentMethod(ctx);
+        DelegateResponse response = SubscriberUtil.addSubscriberInContext(ctx);
+        if (response.getStatusCode() != 0l)
         {
-            throw new AlepoRollBackException(BasicErrorCodes.KEY_MANDATORY_PARAMETER_MISSING, "(amount,transactionType)");
+            throw new AlepoRollBackException(response);
         }
-        if (!ctx.getStringValue("transactionType").equalsIgnoreCase("Debit")
-                && !ctx.getStringValue("transactionType").toString().equalsIgnoreCase("Credit"))
+        Subscriber subscriber = (Subscriber) ctx.getValue(Subscriber.class.getName());
+        boolean isAffiliate = subscriber.getIsAffiliate();
+        if (!paymentResponsible && !isAffiliate)
         {
-            throw new AlepoRollBackException(BasicErrorCodes.KEY_INVALID_VALUE, ctx.getValue("transactionType").toString(), "transactionType");
+            response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_PAYMENT_RESPONSIBLE_NOT_PERMITTED,
+                    LanguageUtil.get(LocaleUtil.getDefault(), SubscriberActivityErrorKeys.KEY_PAYMENT_RESPONSIBLE_NOT_PERMITTED_MESSAGE));
+            throw new AlepoRollBackException(response);
         }
-        if (ctx.containsKey("invoiceNumber") && StringUtils.isNotBlank(ctx.getStringValue("invoiceNumber")) && ctx.containsKey("amount")
-                && NumberUtils.isDigits(ctx.getStringValue("amount")))
+        if (ctx.containsKey("invoiceNumber") && StringUtils.isNotBlank(ctx.getStringValue("invoiceNumber")))
+        {
+            Bills bills = BillsLocalServiceUtil.getBills(Long.parseLong(ctx.getStringValue("invoiceNumber")));
+            int status = bills.getStatus();
+            if (!ctx.containsKey("settleCancelledInvoice") && status == 0)
+            {
+                throw new AlepoRollBackException(BillingErrorKeys.KEY_PAYMENT_AGAINST_CANCEL_INVOICE);
+            }
+        }
+    }
+
+
+    private void validateAmountAndInvoiceNumber(DelegateContext ctx)
+    {
+        if (!ctx.containsKey("amount") && !ctx.containsKey("invoiceNumber"))
+        {
+            throw new AlepoRollBackException(BasicErrorCodes.KEY_MANDATORY_PARAMETER_MISSING, "amount or invoiceNumber");
+        }
+        else if (ctx.containsKey("invoiceNumber") && ctx.containsKey("amount"))
         {
             throw new AlepoRollBackException(BillingErrorKeys.KEY_PASS_ONLY_AMOUNT_OR_INVOICENUMBER);
         }
+        else if (ctx.containsKey("amount") && !NumberUtils.isNumber(ctx.getStringValue("amount")))
+        {
+            throw new AlepoRollBackException(BasicErrorCodes.KEY_INVALID_VALUE, ctx.getStringValue("amount"), "amount");
+        }
+        else if (ctx.containsKey("invoiceNumber") && !NumberUtils.isDigits(ctx.getStringValue("invoiceNumber")))
+        {
+            throw new AlepoRollBackException(BasicErrorCodes.KEY_INVALID_VALUE, ctx.getStringValue("invoiceNumber"), "invoiceNumber");
+        }
+    }
+
+
+    private void validateTransactionType(DelegateContext ctx)
+    {
+        if (StringUtils.isBlank(ctx.getStringValue("transactionType")))
+        {
+            throw new AlepoRollBackException(BasicErrorCodes.KEY_MANDATORY_PARAMETER_MISSING, "transactionType");
+        }
+        else if (!ctx.getStringValue("transactionType").equalsIgnoreCase("Debit")
+                && !ctx.getStringValue("transactionType").toString().equalsIgnoreCase("Credit"))
+        {
+            throw new AlepoRollBackException(BasicErrorCodes.KEY_INVALID_VALUE, ctx.getStringValue("transactionType"), "transactionType");
+        }
+    }
+
+
+    private void validatePaymentReversal(DelegateContext ctx)
+    {
         if (ctx.containsKey("reversePaymentNumber") && StringUtils.isNotBlank(ctx.getStringValue("reversePaymentNumber")))
         {
             validatePaymentReversalLimits(ctx);
@@ -344,6 +396,11 @@ public class ValidateAndDebitAffiliateBalance extends RequestProcessorAbstract
                 ctx.setValue("description", message);
             }
         }
+    }
+
+
+    private void validatePaymentMethod(DelegateContext ctx)
+    {
         if (StringUtils.isNotBlank(ctx.getStringValue("paymentMethod")))
         {
             String paymentMethod = ctx.getStringValue("paymentMethod");
@@ -357,31 +414,9 @@ public class ValidateAndDebitAffiliateBalance extends RequestProcessorAbstract
                 throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_PAYMENT_METHOD_DOES_NOT_EXIST, ctx.getStringValue("paymentMethod"));
             }
         }
-        if (ctx.getStringValue("PaymentMethod").equalsIgnoreCase("10") && ctx.containsKey("reversePaymentNumber"))
+        if (ctx.getStringValue("paymentMethod").equalsIgnoreCase("10") && ctx.containsKey("reversePaymentNumber"))
         {
             throw new AlepoRollBackException(BillingErrorKeys.KEY_PAYMENT_REVERSE_AGAINST_INVALID_PAYMENT_METHOD);
-        }
-        DelegateResponse response = SubscriberUtil.addSubscriberInContext(ctx);
-        if (response.getStatusCode() != 0l)
-        {
-            throw new AlepoRollBackException(response);
-        }
-        Subscriber subscriber = (Subscriber) ctx.getValue(Subscriber.class.getName());
-        boolean isAffiliate = subscriber.getIsAffiliate();
-        if (!paymentResponsible && !isAffiliate)
-        {
-            response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_PAYMENT_RESPONSIBLE_NOT_PERMITTED,
-                    LanguageUtil.get(LocaleUtil.getDefault(), SubscriberActivityErrorKeys.KEY_PAYMENT_RESPONSIBLE_NOT_PERMITTED_MESSAGE));
-            throw new AlepoRollBackException(response);
-        }
-        if (ctx.containsKey("invoiceNumber") && StringUtils.isNotBlank(ctx.getStringValue("invoiceNumber")))
-        {
-            Bills bills = BillsLocalServiceUtil.getBills(Long.parseLong(ctx.getStringValue("invoiceNumber")));
-            int status = bills.getStatus();
-            if (!ctx.containsKey("settleCancelledInvoice") && status == 0)
-            {
-                throw new AlepoRollBackException(BillingErrorKeys.KEY_PAYMENT_AGAINST_CANCEL_INVOICE);
-            }
         }
     }
 
