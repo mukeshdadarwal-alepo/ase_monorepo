@@ -344,10 +344,18 @@ public class ValidateAndDebitAffiliateBalance extends RequestProcessorAbstract
                 ctx.setValue("description", message);
             }
         }
-        Map<String, String> paymentMethodsMap = ConfUtil.getInstance().getKeyValues("paymentmethods", StringPool.BLANK);
-        if (!(paymentMethodsMap.containsKey(ctx.getStringValue("paymentMethod"))))
+        if (StringUtils.isNotBlank(ctx.getStringValue("paymentMethod")))
         {
-            throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_PAYMENT_METHOD_DOES_NOT_EXIST, ctx.getStringValue("paymentMethod"));
+            String paymentMethod = ctx.getStringValue("paymentMethod");
+            if (!NumberUtils.isDigits(paymentMethod))
+            {
+                throw new AlepoRollBackException(BasicErrorCodes.KEY_INVALID_VALUE, paymentMethod, "paymentMethod");
+            }
+            Map<String, String> paymentMethodsMap = ConfUtil.getInstance().getKeyValues("paymentmethods", StringPool.BLANK);
+            if (!paymentMethodsMap.containsKey(paymentMethod))
+            {
+                throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_PAYMENT_METHOD_DOES_NOT_EXIST, ctx.getStringValue("paymentMethod"));
+            }
         }
         if (ctx.getStringValue("PaymentMethod").equalsIgnoreCase("10") && ctx.containsKey("reversePaymentNumber"))
         {
