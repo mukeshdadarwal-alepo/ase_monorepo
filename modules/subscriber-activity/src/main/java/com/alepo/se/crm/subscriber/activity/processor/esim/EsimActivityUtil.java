@@ -295,7 +295,7 @@ public class EsimActivityUtil
         }
         catch (NoSuchOperationsEventException | SystemException e)
         {
-            logger.error("Failed to log operations history for " + e.getMessage());
+            logger.error("Failed to log operations history: " + e.getMessage());
         }
     }
 
