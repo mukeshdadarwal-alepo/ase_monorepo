@@ -174,7 +174,8 @@ try {
 			}
 			else {
 				logger.info("Processing eSimCancelOrder operation...");
-				DelegateResponse cancelOrderResponse = EsimActivityUtil.processESimCancelOrder(OLD_EID, OLD_ICCID, String.valueOf(subscriberIndex), inventory, true);
+				DelegateResponse cancelOrderResponse = EsimActivityUtil.processESimCancelOrder(OLD_EID, OLD_ICCID, String.valueOf(subscriberIndex), 
+					inventory, true, false);
 				if (cancelOrderResponse.getStatusCode() == 0) {
 					logger.info("eSimCancelOrder operation is successful");
 					response.setStatusCode(0);
