@@ -1,6 +1,8 @@
 <%@ include file="../init.jsp" %>
 <%@page import="com.alepo.se.crm.subscriber.model.ServicesTransactions"%>
 <%@page import="com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil"%>
+<%@page import="java.util.ArrayList"%>
+<%@page import="java.util.List"%>
 
 <head>
 	<meta http-equiv="X-UA-Compatible" content="IE=8">
@@ -23,6 +25,20 @@
     previousChannels = (previousChannels == null || previousChannels.equals("null") || previousChannels.equals("undefined") || previousChannels.trim().isEmpty()) ? "" : previousChannels.trim();
 	String serviceOptionIndex=request.getParameter("serviceOptionIndex");
 	String tableName = (String)request.getAttribute("referenceTableName");
+	int totalChannelCount = 0;
+	try {
+	    List countResult = CustomQueryLocalServiceUtil.queryResultSet("select count(*) from " + tableName + " where 1=1", 1);
+	    if (countResult != null && !countResult.isEmpty()) {
+	        Object countObj = countResult.get(0);
+	        countObj = (countObj instanceof Object[]) ? ((Object[])countObj)[0] : countObj;
+	        totalChannelCount = (countObj instanceof Number) ? ((Number)countObj).intValue() : 
+	                           (countObj != null ? Integer.parseInt(countObj.toString()) : 0);
+	    }
+	    
+	    logger.info("Total channel count from database: " + totalChannelCount);
+	} catch (Exception e) {
+	    logger.error("Error getting total channel count: " + e.getMessage(), e);
+	}
     logger.debug("loginuserid : "+sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEUSERID));
 	List<String[]> feesColumnsInfo  = (List<String[]>)request.getAttribute("feesColumnsInfo");
 	List<String> additionalFeesHeaderColumns  = (List<String>)request.getAttribute("additionalFeesHeaderColumns");
@@ -457,6 +473,7 @@ function getRawFeeAmount(elementId) {
     }
 
 	function loadDataTable() {
+		var totalChannelCount = <%= totalChannelCount %>;
          oTablepcChannels = jQuery('#pcChannelTable').dataTable({
             "bProcessing": true,
             "bServerSide": true,
@@ -511,6 +528,10 @@ function getRawFeeAmount(elementId) {
             "sPaginationType": "numbers",
 			"sDom": 'lCTrRtip',
 			"bAutoWidth": false,
+			"fnInfoCallback": function(oSettings, iStart, iEnd, iMax, iTotal, sPre) {
+	            // Use our stored total count instead of what the server returns
+	            return "Showing " + iStart + " to " + iEnd + " of " + totalChannelCount + " entries";
+	        },
             "aaSorting": [[0, "asc"]],
             "aoColumnDefs": [{
                 "sName": "image",
