@@ -83,6 +83,7 @@ import org.osgi.service.component.annotations.Reference;
 public class KeycloakImpl implements KeycloakService
 {
 
+    private boolean isKeycloakConfigInitialized = false;
     private String masterRealm = "master";
     private String masterClientId = "admin-cli";
     private String clientRealm;
@@ -98,7 +99,6 @@ public class KeycloakImpl implements KeycloakService
     @SuppressWarnings("rawtypes")
     @Reference
     public OpenIdConnectProviderRegistry openIdConnectProviderRegistry;
-    
     // Updated property keys for common configuration
     private static final String PROP_SSO_ENABLED = "alepo.sso.enabled";
     private static final String PROP_SSO_PROVIDER = "alepo.sso.provider";
@@ -108,8 +108,8 @@ public class KeycloakImpl implements KeycloakService
     private static final String PROP_SSO_PROVIDER_NAME = "alepo.sso.providerName";
     private static final String PROP_SSO_ADMIN_USER = "alepo.sso.adminstrator.user";
     private static final String PROP_SSO_ADMIN_PASSWORD = "alepo.sso.adminstrator.password";
-    
     private static final String PROVIDER_KEYCLOAK = "keycloak";
+
 
     /**
      * Retrieves the OpenId Connect Provider Registry that is being used by the Keycloak
@@ -144,16 +144,19 @@ public class KeycloakImpl implements KeycloakService
     {
         _log.info("KeycloakImpl initialized!");
         boolean ssoEnabled = GetterUtil.getBoolean(PropsUtil.get(PROP_SSO_ENABLED), false);
-        
-        if (ssoEnabled) {
+        if (ssoEnabled)
+        {
             String provider = PropsUtil.get(PROP_SSO_PROVIDER).toLowerCase();
             isSSOEnabled = PROVIDER_KEYCLOAK.equals(provider);
-        } else {
+        }
+        else
+        {
             // Explicitly set to false if SSO is disabled
             isSSOEnabled = false;
             _log.info("SSO is disabled. Keycloak service will not be active.");
         }
     }
+
 
     /**
      * Checks if Single Sign-On (SSO) is enabled for the application. This method returns
@@ -181,7 +184,8 @@ public class KeycloakImpl implements KeycloakService
      */
     private void initializeKeycloakClient()
     {
-        if (isSSOEnabled)
+        _log.debug("In initializeKeycloakClient  isKeycloakConfigInitialized :" + isKeycloakConfigInitialized + ", serverURL: " + serverURL);
+        if (isSSOEnabled && isKeycloakConfigInitialized)
         {
             KeycloakBuilder resteasyClientBuilder = KeycloakBuilder.builder()
                     .resteasyClient(new ResteasyClientBuilder().connectionPoolSize(10).build());
@@ -240,17 +244,15 @@ public class KeycloakImpl implements KeycloakService
             // Check if SSO is enabled with Keycloak provider
             boolean ssoEnabled = GetterUtil.getBoolean(PropsUtil.get(PROP_SSO_ENABLED), false);
             String provider = PropsUtil.get(PROP_SSO_PROVIDER).toLowerCase();
-            
             // Get OpenId Providers
-            if (ssoEnabled && PROVIDER_KEYCLOAK.equals(provider) && 
-                openIdConnectProviderNames != null && !openIdConnectProviderNames.isEmpty())
+            if (ssoEnabled && PROVIDER_KEYCLOAK.equals(provider) && openIdConnectProviderNames != null && !openIdConnectProviderNames.isEmpty())
             {
                 isSSOEnabled = true;
                 findOpenIdConnectProvider = openIdConnectProviderRegistry.findOpenIdConnectProvider(CompanyThreadLocal.getCompanyId(),
                         openIdConnectProviderNames.iterator().next());
                 JSONObject providerMetadataJSON = JSONFactoryUtil.createJSONObject(findOpenIdConnectProvider.getOIDCProviderMetadata().toString());
                 String issuerURL = providerMetadataJSON.get("issuer").toString();
-                _log.info(" issuerURL " + issuerURL);
+                _log.debug(" issuerURL " + issuerURL);
                 clientId = findOpenIdConnectProvider.getClientId();
                 clientRealm = issuerURL.substring(issuerURL.lastIndexOf('/') + 1);
                 serverURL = issuerURL.substring(0, issuerURL.lastIndexOf("auth") + 4);
@@ -261,6 +263,7 @@ public class KeycloakImpl implements KeycloakService
                 _log.debug("Keycloak clientId :" + clientId + ", clientRealm" + clientRealm + " serverURL :" + serverURL + " realmUrl: " + realmUrl);
                 _log.trace("Keycloak publicKey fetched : " + realmPublicKey);
                 _log.info("Keycloak client configuration read successfully!");
+                isKeycloakConfigInitialized = true;
             }
         }
         catch (ProviderException | JSONException e)
@@ -297,7 +300,7 @@ public class KeycloakImpl implements KeycloakService
     @Override
     public void deleteUser(User userObj)
     {
-        if (isSSOEnabled)
+        if (isSSOEnabled && isKeycloakConfigInitialized)
         {
             try
             {
@@ -408,7 +411,7 @@ public class KeycloakImpl implements KeycloakService
     @Override
     public void updateKeycloakUser(User userObj, SystemUserExtended extendedUser)
     {
-        if (isSSOEnabled)
+        if (isSSOEnabled && isKeycloakConfigInitialized)
         {
             try
             {
@@ -458,7 +461,7 @@ public class KeycloakImpl implements KeycloakService
     @Override
     public void updateUserStatus(User userObj, boolean status)
     {
-        if (isSSOEnabled)
+        if (isSSOEnabled && isKeycloakConfigInitialized)
         {
             try
             {
@@ -494,7 +497,7 @@ public class KeycloakImpl implements KeycloakService
      */
     public void updateKeycloakUserRoleForOtherClient(User userObj, String ClientName, String roleNames)
     {
-        if (isSSOEnabled)
+        if (isSSOEnabled && isKeycloakConfigInitialized)
         {
             try
             {
@@ -547,7 +550,9 @@ public class KeycloakImpl implements KeycloakService
     @Override
     public void addKeycloakUser(User userObj, String password1, SystemUserExtended extendedUser)
     {
-        if (isSSOEnabled)
+        _log.debug("Keycloak call initiated addKeycloakUser, isSSOEnabled: " + isSSOEnabled + " isKeycloakConfigInitialized:"
+                + isKeycloakConfigInitialized);
+        if (isSSOEnabled && isKeycloakConfigInitialized)
         {
             try
             {
@@ -617,7 +622,7 @@ public class KeycloakImpl implements KeycloakService
     @Override
     public void updateKeycloakUserRole(User userObj)
     {
-        if (isSSOEnabled)
+        if (isSSOEnabled && isKeycloakConfigInitialized)
         {
             try
             {
@@ -650,7 +655,7 @@ public class KeycloakImpl implements KeycloakService
      */
     private void updateKeycloakUserRole(User userObj, UserResource keycloakUserResource)
     {
-        if (isSSOEnabled)
+        if (isSSOEnabled && isKeycloakConfigInitialized)
         {
             try
             {
@@ -715,7 +720,9 @@ public class KeycloakImpl implements KeycloakService
     @Override
     public void addKeycloakRole(String roleName, String description)
     {
-        if (isSSOEnabled)
+        _log.debug("Keycloak call initiated for addKeycloakRole , isSSOEnabled: " + isSSOEnabled + " isKeycloakConfigInitialized: "
+                + isKeycloakConfigInitialized);
+        if (isSSOEnabled && isKeycloakConfigInitialized)
         {
             try
             {
@@ -844,7 +851,7 @@ public class KeycloakImpl implements KeycloakService
     @Override
     public void deleteRole(Role role)
     {
-        if (isSSOEnabled)
+        if (isSSOEnabled && isKeycloakConfigInitialized)
         {
             getKeycloak().realm(getClientRealm()).roles().deleteRole(role.getName());
         }
