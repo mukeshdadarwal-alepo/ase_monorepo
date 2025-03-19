@@ -271,6 +271,39 @@ function getRawFeeAmount(elementId) {
 	jQuery(document).ready(function() 
 	{
  		createAndAddTabs();
+ 		// Custom pagination plugin for DataTables
+	 	$.fn.dataTableExt.oPagination.numbers = {
+	 	    "fnInit": function(oSettings, nPaging, fnCallbackDraw) {
+	 	        $(nPaging).addClass('paging_numbers btn-group btn-group-toggle');
+	 	        $(nPaging).append('<span></span>');
+	 	        // Add event listeners for page navigation
+	 	        $('span', nPaging).on('click', 'a', function(e) {
+	 	            e.preventDefault();
+	 	            var iPage = parseInt($(this).attr('data-dt-idx'));
+	 	            if (oSettings.oApi._fnPageChange(oSettings, iPage)) {
+	 	                fnCallbackDraw(oSettings);
+	 	            }
+	 	        });
+	 	    },
+	 	    "fnUpdate": function(oSettings, fnCallbackDraw) {
+	 	        var span = $('span', oSettings.aanFeatures.p);
+	 	        span.empty();
+	 	        // Get total records and calculate pages
+	 	        var totalRecords = <%= totalChannelCount %>;
+	 	        var pageLength = oSettings._iDisplayLength;
+	 	        var totalPages = Math.ceil(totalRecords / pageLength);
+	 	        // Current page
+	 	        var iCurrentPage = Math.ceil(oSettings._iDisplayStart / oSettings._iDisplayLength) + 1;
+	 	        // Create ALL page buttons at once
+	 	        for (var i = 0; i < totalPages; i++) {
+	 	            var page = i + 1;
+	 	            var buttonClass = page === iCurrentPage ? 
+	 	                'current btn btn-sm btn-primary' : 'btn btn-outline-primary btn-sm';
+	 	            span.append('<a class="' + buttonClass + '" ' + 'aria-controls="' + oSettings.sTableId + '" ' + 'data-dt-idx="' + i + '" ' + 'tabindex="0">' + page + '</a>');
+	 	        }
+	 	    }
+	 	};
+
         loadChannelImages().then(function() {
 
             loadDataTable();
