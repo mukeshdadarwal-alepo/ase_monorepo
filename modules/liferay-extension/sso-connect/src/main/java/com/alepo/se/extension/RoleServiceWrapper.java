@@ -16,8 +16,12 @@ import com.liferay.portal.kernel.service.ServiceWrapper;
 
 import java.util.Locale;
 import java.util.Map;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
+import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
+import org.osgi.service.component.annotations.Deactivate;
 import org.osgi.service.component.annotations.Reference;
 
 
@@ -34,6 +38,38 @@ import org.osgi.service.component.annotations.Reference;
 public class RoleServiceWrapper extends RoleLocalServiceWrapper
 {
 
+    // Thread pool for Keycloak operations
+    private ExecutorService keycloakThreadPool;
+    public Log _logger = LogFactoryUtil.getLog(this.getClass());
+
+
+    /**
+     * Initializes the component, setting up the thread pool for Keycloak operations.
+     */
+    @Activate
+    protected void activate()
+    {
+        // Create a fixed-size thread pool for Keycloak operations
+        keycloakThreadPool = Executors.newFixedThreadPool(5);
+        _logger.info("Keycloak thread pool initialized");
+    }
+
+
+    /**
+     * Cleans up resources when the component is deactivated.
+     */
+    @Deactivate
+    protected void deactivate()
+    {
+        // Shutdown the thread pool when the component is deactivated
+        if (keycloakThreadPool != null && !keycloakThreadPool.isShutdown())
+        {
+            keycloakThreadPool.shutdown();
+            _logger.info("Keycloak thread pool shutdown");
+        }
+    }
+
+
     /**
      * Sets the RoleLocalService instance to be used by this wrapper. This method is
      * typically used for setting the service through dependency injection.
@@ -48,8 +84,6 @@ public class RoleServiceWrapper extends RoleLocalServiceWrapper
         setWrappedService(roleLocalService);
     }
 
-    public Log _logger = LogFactoryUtil.getLog(this.getClass());
-
 
     /**
      * Default constructor for the RoleServiceWrapper class. Initializes a new instance of
@@ -60,6 +94,41 @@ public class RoleServiceWrapper extends RoleLocalServiceWrapper
     public RoleServiceWrapper()
     {
         super(null);
+    }
+
+
+    /**
+     * Submits a Keycloak operation to the thread pool.
+     * 
+     * @param task The runnable task to be executed by the thread pool
+     */
+    private void executeKeycloakOperation(Runnable task)
+    {
+        if (keycloakThreadPool != null && !keycloakThreadPool.isShutdown())
+        {
+            keycloakThreadPool.submit(() -> {
+                try
+                {
+                    task.run();
+                }
+                catch (Exception e)
+                {
+                    _logger.error("Error executing Keycloak operation", e);
+                }
+            });
+        }
+        else
+        {
+            _logger.warn("Keycloak thread pool is not available. Executing operation in the current thread.");
+            try
+            {
+                task.run();
+            }
+            catch (Exception e)
+            {
+                _logger.error("Error executing Keycloak operation", e);
+            }
+        }
     }
 
 
@@ -92,7 +161,9 @@ public class RoleServiceWrapper extends RoleLocalServiceWrapper
         try
         {
             role = super.addRole(userId, className, classPK, name, titleMap, descriptionMap, type, subtype, serviceContext);
-            KeycloakUtil.getInstance().addKeycloakRole(name, getDescription(descriptionMap, serviceContext));
+            final String finalName = name;
+            final String finalDescription = getDescription(descriptionMap, serviceContext);
+            executeKeycloakOperation(() -> KeycloakUtil.getInstance().addKeycloakRole(finalName, finalDescription));
         }
         catch (PortalException e)
         {
@@ -132,6 +203,7 @@ public class RoleServiceWrapper extends RoleLocalServiceWrapper
         }
         catch (Exception e)
         {
+            _logger.error("Error getting description", e);
         }
         return description;
     }
@@ -151,7 +223,9 @@ public class RoleServiceWrapper extends RoleLocalServiceWrapper
         try
         {
             role = super.addRole(role);
-            KeycloakUtil.getInstance().addKeycloakRole(role.getName(), role.getDescription());
+            final String roleName = role.getName();
+            final String roleDescription = role.getDescription();
+            executeKeycloakOperation(() -> KeycloakUtil.getInstance().addKeycloakRole(roleName, roleDescription));
         }
         catch (RuntimeException e)
         {
@@ -186,7 +260,9 @@ public class RoleServiceWrapper extends RoleLocalServiceWrapper
         try
         {
             role = super.updateRole(roleId, name, titleMap, descriptionMap, subtype, serviceContext);
-            KeycloakUtil.getInstance().addKeycloakRole(role.getName(), role.getDescription());
+            final String roleName = role.getName();
+            final String roleDescription = role.getDescription();
+            executeKeycloakOperation(() -> KeycloakUtil.getInstance().addKeycloakRole(roleName, roleDescription));
         }
         catch (RuntimeException e)
         {
@@ -211,7 +287,9 @@ public class RoleServiceWrapper extends RoleLocalServiceWrapper
         try
         {
             role = super.updateRole(role);
-            KeycloakUtil.getInstance().addKeycloakRole(role.getName(), role.getDescription());
+            final String roleName = role.getName();
+            final String roleDescription = role.getDescription();
+            executeKeycloakOperation(() -> KeycloakUtil.getInstance().addKeycloakRole(roleName, roleDescription));
         }
         catch (RuntimeException e)
         {
@@ -235,10 +313,21 @@ public class RoleServiceWrapper extends RoleLocalServiceWrapper
         try
         {
             role = super.deleteRole(role);
-            KeycloakUtil.getInstance().deleteRole(role);
+            final Role finalRole = role;
+            executeKeycloakOperation(() -> {
+                try
+                {
+                    KeycloakUtil.getInstance().deleteRole(finalRole);
+                }
+                catch (Exception e)
+                {
+                    _logger.error("Error deleting Keycloak role", e);
+                }
+            });
         }
         catch (PortalException e)
         {
+            _logger.error("Error deleting role", e);
         }
         return role;
     }

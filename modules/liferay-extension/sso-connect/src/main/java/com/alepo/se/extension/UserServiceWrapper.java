@@ -132,7 +132,8 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
             //
             SystemUserExtended extendedUser = SystemUserExtendedLocalServiceUtil.createSystemUserExtended(user.getUserId());
             SystemUserExtendedLocalServiceUtil.addSystemUserExtended(extendedUser);
-            //
+            // This call is added here to rollback the user addition, if keycloak is
+            // enabled and user is not successfully provisioned to keycloak
             KeycloakUtil.getInstance().addKeycloakUser(user, password1, extendedUser);
             // update last login date for users to prevet the update user during API calls
             user.setLastLoginDate(new Date());
@@ -207,7 +208,8 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
             //
             SystemUserExtended extendedUser = SystemUserExtendedLocalServiceUtil.createSystemUserExtended(user.getUserId());
             SystemUserExtendedLocalServiceUtil.addSystemUserExtended(extendedUser);
-            //
+            // This call is added here to rollback the user addition, if keycloak is
+            // enabled and user is not successfully provisioned to keycloak
             KeycloakUtil.getInstance().addKeycloakUser(user, password1, extendedUser);
             // update last login date for users to prevet the update user during API calls
             user.setLastLoginDate(new Date());
@@ -249,7 +251,8 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
             //
             SystemUserExtended extendedUser = SystemUserExtendedLocalServiceUtil.createSystemUserExtended(user.getUserId());
             SystemUserExtendedLocalServiceUtil.addSystemUserExtended(extendedUser);
-            //
+            // This call is added here to rollback the user addition, if keycloak is
+            // enabled and user is not successfully provisioned to keycloak
             KeycloakUtil.getInstance().addKeycloakUser(user, user.getPassword(), extendedUser);
             //
             AuditTrailThreadObject threadObect = AuditTrailThreadLocal.getThreadObect();
@@ -319,7 +322,8 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
             //
             SystemUserExtended extendedUser = SystemUserExtendedLocalServiceUtil.createSystemUserExtended(user.getUserId());
             SystemUserExtendedLocalServiceUtil.addSystemUserExtended(extendedUser);
-            //
+            // This call is added here to rollback the user addition, if keycloak is
+            // enabled and user is not successfully provisioned to keycloak
             KeycloakUtil.getInstance().addKeycloakUser(user, user.getPassword(), extendedUser);
             //
             AuditTrailThreadObject threadObect = AuditTrailThreadLocal.getThreadObect();
