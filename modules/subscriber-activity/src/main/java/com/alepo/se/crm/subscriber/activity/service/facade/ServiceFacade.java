@@ -1356,7 +1356,7 @@ public final class ServiceFacade
         {
             InventoryRepository inventory = InventoryRepositoryLocalServiceUtil.getInventoryRepository(ctx.getStringValue("ICCID"));
             EsimActivityUtil.processESimCancelOrder(ctx.getStringValue("EID"), ctx.getStringValue("ICCID"), ctx.getStringValue("subscriberIndex"),
-                    inventory, true);
+                    inventory, true, true);
         }
     }
 

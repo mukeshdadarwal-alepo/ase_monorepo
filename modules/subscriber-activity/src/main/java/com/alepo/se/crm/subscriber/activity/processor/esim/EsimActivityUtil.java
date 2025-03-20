@@ -100,7 +100,7 @@ public class EsimActivityUtil
         {
             inventory.setEsimStatus(InventoryState.LINKED.getIntValue());
             InventoryRepositoryLocalServiceUtil.updateInventoryRepository(inventory);
-            logOperationsHistory(ctx);
+            logOperationsHistory(ctx, PipelineOperationsConstants.ESIMDOWNLOADORDER);
         }
         else
         {
@@ -128,7 +128,7 @@ public class EsimActivityUtil
             String imsiValue = getIMSIFromBundledInventory(inventory, serviceRequest);
             eSimServiceParameters.put(StringPoolExt.ICCID, iccidValue);
             eSimServiceParameters.put(StringPoolExt.IMSI, imsiValue);
-            logOperationsHistory(ctx);
+            logOperationsHistory(ctx, PipelineOperationsConstants.ESIMDOWNLOADORDER);
         }
         else
         {
@@ -276,18 +276,18 @@ public class EsimActivityUtil
         {
             if (!isLocalInventoryFlow())
             {
-                processESimCancelOrder(eidValue, iccidValue, ctx.getStringValue("subscriberIndex"), null, false);
+                processESimCancelOrder(eidValue, iccidValue, ctx.getStringValue("subscriberIndex"), null, false, true);
             }
             throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_INVENTORY_IS_UNAVAILABLE, iccidValue);
         }
     }
 
 
-    private static void logOperationsHistory(DelegateContext ctx)
+    private static void logOperationsHistory(DelegateContext ctx, String operation)
     {
         try
         {
-            OperationsEvent event = OperationsEventLocalServiceUtil.getOperationsEvent(PipelineOperationsConstants.ESIMDOWNLOADORDER);
+            OperationsEvent event = OperationsEventLocalServiceUtil.getOperationsEvent(operation);
             if (event != null && event.isOperationHistorySupported())
             {
                 SubscriberOperationsHistoryUtil.writeOperationsHistory(event.getCommandName(), event, ctx);
@@ -295,13 +295,13 @@ public class EsimActivityUtil
         }
         catch (NoSuchOperationsEventException | SystemException e)
         {
-            logger.error("Failed to log operations history for eSimDownloadOrder : " + e.getMessage());
+            logger.error("Failed to log operations history: " + e.getMessage());
         }
     }
 
 
     public static DelegateResponse processESimCancelOrder(String eid, String iccid, String subscriberIndex, InventoryRepository inventory,
-            boolean isUpdateInventory)
+            boolean isUpdateInventory, boolean isLogOperationsHistory)
     {
         logger.info("Processing eSimCancelOrder operation with ICCID: " + iccid);
         DelegateContext cancelOrderCtx = new DelegateContext();
@@ -316,6 +316,10 @@ public class EsimActivityUtil
             inventory.setEsimStatus(InventoryState.AVAILABLE.getIntValue());
             InventoryRepositoryLocalServiceUtil.updateInventoryRepository(inventory);
             logger.info("eSim Profile status for ICCID " + iccid + " is updated to Available");
+        }
+        if (isLogOperationsHistory)
+        {
+            logOperationsHistory(cancelOrderCtx, PipelineOperationsConstants.ESIMCANCELORDER);
         }
         return cancelOrderResponse;
     }
