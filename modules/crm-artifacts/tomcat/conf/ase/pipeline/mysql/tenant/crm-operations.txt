@@ -2994,3 +2994,13 @@ JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.switchproduct.eop
 [authenticateReseller]
 JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@username,password
 JavaProcessor@|@com.alepo.se.crm.reseller.processor.AffiliateAuthenticatorProcessor@|@
+
+[addProvisioningScript][This operation is used to add Provisioning Script]
+JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@scriptName
+JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"entityClass":"com.alepo.se.crm.provisioning.model.ProvisioningScript","generatePrimaryKey":"true","command":"add","uniqueCheckColumns":"scriptName"}
+ 
+[updateProvisioningScript][This operation is used to update Provisioning Script]
+JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"entityClass":"com.alepo.se.crm.provisioning.model.ProvisioningScript","command":"update","uniqueCheckColumns":"scriptName"}
+ 
+[deleteProvisioningScripts][This operation is delete Provisioning Scripts]
+JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"entityClass":"com.alepo.se.crm.provisioning.model.ProvisioningScript","command":"delete"}
