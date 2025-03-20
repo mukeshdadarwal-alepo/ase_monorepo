@@ -33,14 +33,7 @@ INSERT INTO operationsevent(COMMANDNAME,DISPLAYEVENTNAME,FIELDSUPDATED,ENTITYCLA
 
 INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,DISABLED,WhoCanUpdate) VALUES ('tenantNotificationParam', 'Email,UserName,TenantName,LoginLink,LoginUser,Password,CompanyName', 'text', '1', 'PipelineConfig', 'Notification params used to send the notification to the user on new tenant onboarding', '0', '0');
 
-CREATE TABLE ProvisioningScript (
-    ScriptIndex INT(11) NOT NULL AUTO_INCREMENT PRIMARY KEY COMMENT 'Unique identifier and ordering index for the provisioning script',
-    scriptName VARCHAR(255) COMMENT 'Descriptive name of the provisioning script for identification and reference',
-    scriptContent TEXT COMMENT 'The Groovy script code/content to be executed during provisioning',
-    createDate DATETIME COMMENT 'Date and time when the provisioning script was initially created',
-    modifiedDate DATETIME COMMENT 'Date and time when the provisioning script was last modified',
-    companyId INT NOT NULL DEFAULT 0 COMMENT 'Company ID for multi-tenancy, identifies which Liferay instance the script belongs to'
-);
+CREATE TABLE ProvisioningScript (scriptIndex INT(11) NOT NULL AUTO_INCREMENT PRIMARY KEY COMMENT 'Unique identifier and ordering index for the provisioning script',scriptName VARCHAR(255) COMMENT 'Descriptive name of the provisioning script for identification and reference',scriptContent TEXT COMMENT 'The Groovy script code/content to be executed during provisioning',createDate DATETIME COMMENT 'Date and time when the provisioning script was initially created',modifiedDate DATETIME COMMENT 'Date and time when the provisioning script was last modified',companyId INT NOT NULL DEFAULT 0 COMMENT 'Company ID for multi-tenancy, identifies which Liferay instance the script belongs to');
 CREATE INDEX IX_PROVISIONINGSCRIPT_COMPANYID ON ProvisioningScript(companyId);
 CREATE INDEX IX_PROVISIONINGSCRIPT_NAME ON ProvisioningScript(scriptName);
 CREATE UNIQUE INDEX UQ_PROVISIONINGSCRIPT_NAME_COMPANY ON ProvisioningScript(scriptName, companyId);
