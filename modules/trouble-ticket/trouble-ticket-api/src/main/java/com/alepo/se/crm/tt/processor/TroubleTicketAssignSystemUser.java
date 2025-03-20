@@ -79,12 +79,6 @@ public class TroubleTicketAssignSystemUser extends RequestProcessorAbstract
         long categoryIndex = Long.parseLong(subCategoryIndex);
         String ticketCategory = ctx.getStringValue("ttcategoryindex");
         long ticketCategoryIndex = Long.parseLong(ticketCategory);
-        // Only set ticketOwner if it's null or blank
-        if (existingTicketOwner == null || existingTicketOwner.isBlank())
-        {
-            long userIndex = UserObjectThreadLocal.getObject().getUser().getUserId();
-            ctx.setValue("ticketOwner", userIndex);
-        }
         try
         {
             TroubleTicketSubcategory ttSubCategory = TroubleTicketSubcategoryLocalServiceUtil.getTroubleTicketSubcategory(categoryIndex);
