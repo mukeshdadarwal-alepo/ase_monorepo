@@ -81,7 +81,9 @@ public class AuditTrailPreAction implements LifecycleAction
             String currentURL = PortalUtil.getCurrentURL(lifecycleEvent.getRequest());
             currentURL = currentURL.startsWith("/ar") ? currentURL.replaceFirst("/ar", "") : currentURL;
             currentURL = currentURL.startsWith("/en") ? currentURL.replaceFirst("/en", "") : currentURL;
-            if (themeDisplay.isSignedIn() && (currentURL.startsWith("/web/guest/home") || currentURL.equalsIgnoreCase("/"))
+            _log.info("currentURL:" + currentURL);
+            if (themeDisplay.isSignedIn()
+                    && (currentURL.startsWith("/web/guest/home") || currentURL.equalsIgnoreCase("/") || currentURL.startsWith("/home"))
                     && themeDisplay.getSiteGroupName().equalsIgnoreCase(themeDisplay.getCompany().getName()))
             {
                 lifecycleEvent.getResponse().sendRedirect("/group/admin");
