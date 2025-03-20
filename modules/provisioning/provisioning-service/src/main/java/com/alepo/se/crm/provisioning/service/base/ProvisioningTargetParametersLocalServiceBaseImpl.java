@@ -18,6 +18,7 @@ import com.alepo.se.crm.provisioning.service.persistence.CorrelationIdsPersisten
 import com.alepo.se.crm.provisioning.service.persistence.ExternalTransactionLogPersistence;
 import com.alepo.se.crm.provisioning.service.persistence.ProvisioningLogsPersistence;
 import com.alepo.se.crm.provisioning.service.persistence.ProvisioningRetryLogsPersistence;
+import com.alepo.se.crm.provisioning.service.persistence.ProvisioningScriptPersistence;
 import com.alepo.se.crm.provisioning.service.persistence.ProvisioningTargetParametersPersistence;
 import com.alepo.se.crm.provisioning.service.persistence.ProvisioningTargetsPersistence;
 
@@ -529,6 +530,8 @@ public abstract class ProvisioningTargetParametersLocalServiceBaseImpl extends B
     protected ProvisioningLogsPersistence provisioningLogsPersistence;
     @Reference
     protected ProvisioningRetryLogsPersistence provisioningRetryLogsPersistence;
+    @Reference
+    protected ProvisioningScriptPersistence provisioningScriptPersistence;
     protected ProvisioningTargetParametersLocalService provisioningTargetParametersLocalService;
     @Reference
     protected ProvisioningTargetParametersPersistence provisioningTargetParametersPersistence;
