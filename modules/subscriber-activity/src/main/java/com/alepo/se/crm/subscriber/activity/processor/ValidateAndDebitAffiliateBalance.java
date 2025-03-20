@@ -368,7 +368,7 @@ public class ValidateAndDebitAffiliateBalance extends RequestProcessorAbstract
             throw new AlepoRollBackException(BasicErrorCodes.KEY_MANDATORY_PARAMETER_MISSING, "transactionType");
         }
         else if (StringUtils.isNotBlank(ctx.getStringValue("transactionType")) && !ctx.getStringValue("transactionType").equalsIgnoreCase("Debit")
-                && !ctx.getStringValue("transactionType").toString().equalsIgnoreCase("Credit"))
+                && !ctx.getStringValue("transactionType").equalsIgnoreCase("Credit"))
         {
             throw new AlepoRollBackException(BasicErrorCodes.KEY_INVALID_VALUE, ctx.getStringValue("transactionType"), "transactionType");
         }
