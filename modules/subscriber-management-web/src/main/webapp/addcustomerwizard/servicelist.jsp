@@ -189,13 +189,13 @@
     cugListURL.setWindowState(LiferayWindowState.POP_UP);
     cugListURL.setParameter("mvcPath","/cug/cug_form.jsp");
     cugListURL.setParameter("showAddButton","false");
-
-    String pChannelName = "services_WAR_productcatalogweb";
-    long plidchannelsVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"services_WAR_productcatalogweb");
-    PortletURL channelListURL = PortletURLFactoryUtil.create(request, pChannelName, plidchannelsVal, PortletRequest.RENDER_PHASE);
-    channelListURL.setWindowState(LiferayWindowState.POP_UP);
-    channelListURL.setParameter("mvcPath", "/serviceparameters/selectchannellist_popup.jsp");
-    channelListURL.setParameter("CMD","selectchannellist");
+   
+    String pChannelName = "services_WAR_productcatalog";
+	long plidchannelsVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true, pChannelName);
+	PortletURL channelListURL = PortletURLFactoryUtil.create(request, pChannelName, plidchannelsVal, PortletRequest.RENDER_PHASE);
+	channelListURL.setWindowState(LiferayWindowState.POP_UP);
+	channelListURL.setParameter("mvcPath","/serviceparameters/selectchannellist_popup.jsp");
+	channelListURL.setParameter("CMD","selectchannellist");
 
     PortletURL packageListURL = PortletURLFactoryUtil.create(request, pChannelName, plidchannelsVal, PortletRequest.RENDER_PHASE);
     packageListURL.setWindowState(LiferayWindowState.POP_UP);
@@ -352,19 +352,31 @@
         modalPopup(popupWindowTitle,url);
     }
 
-    function openPackageLISTPopup(packageName,eleID,serviceOptionIndex)
-    {
-        var channelNames = jQuery('#outputDataId'+eleID).val();
-        var url='<%=channelListURL.toString()%>&packageName='+packageName+'&counter=' + eleID+'&previousChannel='+ channelNames+'&serviceOptionIndex='+serviceOptionIndex;
-        var popupWindowTitle='Package List';
-        modalPopup(popupWindowTitle,url);
+    function openPackageLISTPopup(packageName, eleID, serviceOptionIndex) {
+        var channelNames = jQuery('#outputDataId' + eleID).val() || "";
+        var encodedPackageName = encodeURIComponent(packageName);
+        var encodedChannelNames = encodeURIComponent(channelNames);
+        var encodedCounter = encodeURIComponent(eleID);
+        var encodedServiceOptionIndex = encodeURIComponent(serviceOptionIndex);
+        
+        // Store the current channel value as a data attribute on the element
+        jQuery('#outputDataId' + eleID).attr('data-previous-selection', channelNames);
+        
+        var url = '<%=channelListURL.toString()%>' + 
+                  '&packageName=' + encodedPackageName + 
+                  '&counter=' + encodedCounter + 
+                  '&previousChannel=' + encodedChannelNames + 
+                  '&serviceOptionIndex=' + encodedServiceOptionIndex;
+                  
+        console.log("Opening package selector with previously selected: " + channelNames);
+        modalPopup('Package List', url, '790', '600');
     }
 
     function viewDetailsChannelListPopUp(packageName)
     {
         var url='<%=packageListURL.toString()%>&packageName='+packageName;
         var popupWindowTitle='Item List';
-        modalPopup(popupWindowTitle,url);
+        modalPopup(popupWindowTitle,url,'790','600');
     }
 
     function setService(serviceIndex)
@@ -567,7 +579,9 @@
                             <td><%=temp[0] %></td>
                             <td><%=temp[1] %>
                                 <%if(!isContainsAlacarteTag && serviceParametersMap.containsKey(temp[0]) && StringUtils.isNotBlank(serviceParametersMap.get(temp[0]))){ %>
-                                <input type="button" class="button" value="Show" onclick="viewDetailsChannelListPopUp('<%=serviceParametersMap.get(temp[0])%>');">
+									<button type="button" class="search-icon-button" onclick="viewDetailsChannelListPopUp('<%=serviceParametersMap.get(temp[0])%>');">
+		                                <i class="fa-solid fa-list-ul gray-icon"></i>
+		                            </button>
                                 <%}%>
                             </td>
                         </tr>
@@ -760,14 +774,20 @@
                                 <input size="25" maxlength="<%= Integer.parseInt(keyValueMap.get("maxLength"))%>" id='outputDataId<%=appendCounterId%>' readonly='readonly' type='text' name="parameterValue_<%=serviceOptionIndex%><%=keyValueMap.get("parameterName")%>" value="<%=keyValueMap.get("defaultValue")%>" class="<%=keyValueMap.get("validation")%>" />
                             </td>
                             <td>
+                            <div class="search-input-container">
                                 <input type="hidden" id="externalProcessor" value="<%=externalProcessor%>"/>
                                 <% if(isContainsAlacarteTag){%>
-                                <input class="search-button" type="button" id="inventoryid<%=serviceOptionIndex%>" onclick="openPackageLISTPopup('<%=packageName%>','<%=appendCounterId %>','<%=serviceOptionIndex%>')" optionval='<%=serviceName+"-"+keyValueMap.get("parameterName") %>'/>
+                                <button type="button" class="search-icon-button" id="inventoryid<%=serviceOptionIndex%>" onclick="openPackageLISTPopup('<%=packageName%>','<%=appendCounterId %>','<%=serviceOptionIndex%>')" optionval='<%=serviceName+"-"+keyValueMap.get("parameterName") %>'>
+                                	<i class="fa-solid fa-magnifying-glass gray-icon"></i>
+                                </button>
                                 <% }
                                 else
                                 {%>
-                                <input type="button" class="button" value="Show" onclick="viewDetailsChannelListPopUp('<%=packageName%>');">
+                                	<button type="button" class="search-icon-button" onclick="viewDetailsChannelListPopUp('<%=packageName%>');">
+		                                <i class="fa-solid fa-list-ul gray-icon"></i>
+		                        	</button>
                                 <%}%>
+                             </div>   
                             </td>
                         </tr>
                         <%	}
@@ -1176,7 +1196,9 @@
                                 <td><%=temp[0] %></td>
                                 <td><%=temp[1] %>
                                     <%if(!isContainsAlacarteTag && serviceParametersMap.containsKey(temp[0]) && StringUtils.isNotBlank(serviceParametersMap.get(temp[0]))){ %>
-                                    <input type="button" class="button" value="Show" onclick="viewDetailsChannelListPopUp('<%=serviceParametersMap.get(temp[0])%>');">
+                                   		<button type="button" class="search-icon-button" onclick="viewDetailsChannelListPopUp('<%=serviceParametersMap.get(temp[0])%>');">
+		                                	<i class="fa-solid fa-list-ul gray-icon"></i>
+		                            	</button>
                                     <%}%>
                                 </td>
                             </tr>
@@ -1353,14 +1375,18 @@
                                     <input size="25" maxlength="<%= Integer.parseInt(keyValueMap.get("maxLength"))%>" id='outputDataId<%=appendCounterId%>' readonly='readonly' type='text' name="parameterValue_<%=serviceOptionIndex%><%=keyValueMap.get("parameterName")%>" value="<%=keyValueMap.get("defaultValue")%>" class="<%=keyValueMap.get("validation")%>" />
                                 </td>
                                 <td>
+                                <div class="search-input-container">
                                     <input type="hidden" id="externalProcessor" value="<%=externalProcessor%>"/>
                                     <%	if(isContainsAlacarteTag){ %>
-                                    <input class="search-button" type="button" id="inventoryid<%=serviceOptionIndex%>" onclick="openPackageLISTPopup('<%=packageName%>','<%=appendCounterId %>','<%=serviceOptionIndex%>')" optionval='<%=serviceName+"-"+keyValueMap.get("parameterName") %>'/>
+                                    <button type="button" class="search-icon-button" id="inventoryid<%=serviceOptionIndex%>" onclick="openPackageLISTPopup('<%=packageName%>','<%=appendCounterId %>','<%=serviceOptionIndex%>')" optionval='<%=serviceName+"-"+keyValueMap.get("parameterName") %>'>
+		                                <i class="fa-solid fa-magnifying-glass gray-icon"></i>
+		                            </button>
                                     <%}else { %>
-                                    <input type="button" class="button" value="Show" onclick="viewDetailsChannelListPopUp('<%=packageName%>');">
-
+									<button type="button" class="search-icon-button" onclick="viewDetailsChannelListPopUp('<%=packageName%>');">
+		                                <i class="fa-solid fa-list-ul gray-icon"></i>
+		                       		 </button>
                                     <%} %>
-
+								</div>
                                 </td>
                             </tr>
                             <%		}
