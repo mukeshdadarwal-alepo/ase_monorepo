@@ -2,5 +2,6 @@
     <category name="PROVISIONING">
         <portlet id="provisioninglogs"/>
         <portlet id="provisioningtargets"/>
+        <portlet id="provisioningscript"/>
     </category>
 </display>
