@@ -42,7 +42,7 @@ import org.osgi.service.component.annotations.Component;
  * @author aditi.sardeshpande
  */
 @Component(service = RequestProcessorAbstract.class)
-public abstract class NotificationRestProcessor extends RequestProcessorAbstract {
+public class NotificationRestProcessor extends RequestProcessorAbstract {
 	String eventName_;
 	private static final Log _log = LogFactoryUtil.getLog(NotificationRestProcessor.class);
 	private static final Set<String> STANDARD_PARAMETERS = new HashSet<>(
@@ -56,7 +56,7 @@ public abstract class NotificationRestProcessor extends RequestProcessorAbstract
 	}
 
 	@Override
-	public DelegateResponse process(DelegateContext context) {
+	protected DelegateResponse processRequest(DelegateContext context) {
 		_log.info("Processing notification trigger request");
 		DelegateResponse response = DelegateResponse.createResponse();
 		String operationName = "notificationTrigger";
