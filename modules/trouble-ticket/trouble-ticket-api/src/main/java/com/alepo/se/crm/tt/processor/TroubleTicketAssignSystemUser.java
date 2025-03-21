@@ -75,12 +75,16 @@ public class TroubleTicketAssignSystemUser extends RequestProcessorAbstract
         delegateResponse.setStatusKey(ctx.getOperationCode(), TroubleTicketErrorKeys.KEY_SUCCESS);
         String existingTicketOwner = ctx.getStringValue("ticketOwner");
         String assignedAffiliateIndex = ctx.getStringValue("assignedAffiliateIndex");
+        String raiseForAffiliateIndex = ctx.getStringValue("raiseForAffiliateIndex");
         String subCategoryIndex = ctx.getStringValue("ttsubcategoryindex");
         long categoryIndex = Long.parseLong(subCategoryIndex);
         String ticketCategory = ctx.getStringValue("ttcategoryindex");
         long ticketCategoryIndex = Long.parseLong(ticketCategory);
         try
         {
+            if (ctx.containsKey("raiseForAffiliateIndex")) {
+                ctx.setValue("affiliateIndex", raiseForAffiliateIndex);
+            }
             TroubleTicketSubcategory ttSubCategory = TroubleTicketSubcategoryLocalServiceUtil.getTroubleTicketSubcategory(categoryIndex);
             if (!ctx.containsKey("assignedAffiliateIndex"))
             {
