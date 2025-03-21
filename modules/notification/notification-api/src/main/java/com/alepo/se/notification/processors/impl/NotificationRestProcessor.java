@@ -58,24 +58,16 @@ public class NotificationRestProcessor extends RequestProcessorAbstract {
 	@Override
 	protected DelegateResponse processRequest(DelegateContext context) {
 		_log.info("Processing notification trigger request");
-		DelegateResponse response = getNewResponseObject();
+		DelegateResponse response = DelegateResponse.createResponse();
 		String operationName = "notificationTrigger";
 		try {
-			// Get the event name from context
-			String eventName = null;
-			if (eventName_.contains("ctx.")) {
-				eventName = GetterUtil.getString(String.valueOf(context.getValue(eventName_.replace("ctx.", ""), eventName_.replace("ctx.", ""))));
-			} else {
-				eventName = eventName_;
-			}
-			
-			if (eventName == null || eventName.isEmpty()) {
-				response.setStatusKey(operation, BasicErrorCodes.KEY_MANDATORY_PARAMETER_MISSING, "eventName");
-				return response;
-			}    
 			// Get the required parameters from context
-			String notificationType = GetterUtil.getString(context.getValue("eventName"), eventName);
-			_log.info("Processing notification trigger request eventName =" + notificationType);	
+			String eventName = GetterUtil.getString(context.getValue("eventName"));
+			_log.info("Processing notification trigger request eventName =" + eventName);
+
+			// Map eventName to notificationType
+			String notificationType = eventName;
+
 			// Extract any additional parameters for the notification
 			Map<String, String> parameters = extractParameters(context);
 
