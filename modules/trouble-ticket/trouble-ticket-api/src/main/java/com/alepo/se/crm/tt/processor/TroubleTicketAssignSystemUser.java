@@ -83,7 +83,7 @@ public class TroubleTicketAssignSystemUser extends RequestProcessorAbstract
         try
         {
             if (ctx.containsKey("raiseForAffiliateIndex")) {
-                ctx.setValue("affiliateIndex", ctx.getValue("raiseForAffiliateIndex"));
+                ctx.setValue("affiliateIndex", raiseForAffiliateIndex);
             }
             TroubleTicketSubcategory ttSubCategory = TroubleTicketSubcategoryLocalServiceUtil.getTroubleTicketSubcategory(categoryIndex);
             if (!ctx.containsKey("assignedAffiliateIndex"))
