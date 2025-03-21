@@ -42,7 +42,7 @@ import org.osgi.service.component.annotations.Component;
  * @author aditi.sardeshpande
  */
 @Component(service = RequestProcessorAbstract.class)
-public abstract class NotificationRestProcessor extends RequestProcessorAbstract {
+public class NotificationRestProcessor extends RequestProcessorAbstract {
 	String eventName_;
 	private static final Log _log = LogFactoryUtil.getLog(NotificationRestProcessor.class);
 	private static final Set<String> STANDARD_PARAMETERS = new HashSet<>(
@@ -56,18 +56,26 @@ public abstract class NotificationRestProcessor extends RequestProcessorAbstract
 	}
 
 	@Override
-	public DelegateResponse process(DelegateContext context) {
+	protected DelegateResponse processRequest(DelegateContext context) {
 		_log.info("Processing notification trigger request");
-		DelegateResponse response = DelegateResponse.createResponse();
+		DelegateResponse response = getNewResponseObject();
 		String operationName = "notificationTrigger";
 		try {
+			// Get the event name from context
+			String eventName = null;
+			if (eventName_.contains("ctx.")) {
+				eventName = GetterUtil.getString(String.valueOf(context.getValue(eventName_.replace("ctx.", ""), eventName_.replace("ctx.", ""))));
+			} else {
+				eventName = eventName_;
+			}
+			
+			if (eventName == null || eventName.isEmpty()) {
+				response.setStatusKey(operation, BasicErrorCodes.KEY_MANDATORY_PARAMETER_MISSING, "eventName");
+				return response;
+			}    
 			// Get the required parameters from context
-			String eventName = GetterUtil.getString(context.getValue("eventName"));
-			_log.info("Processing notification trigger request eventName =" + eventName);
-
-			// Map eventName to notificationType
-			String notificationType = eventName;
-
+			String notificationType = GetterUtil.getString(context.getValue("eventName"), eventName);
+			_log.info("Processing notification trigger request eventName =" + notificationType);	
 			// Extract any additional parameters for the notification
 			Map<String, String> parameters = extractParameters(context);
 
