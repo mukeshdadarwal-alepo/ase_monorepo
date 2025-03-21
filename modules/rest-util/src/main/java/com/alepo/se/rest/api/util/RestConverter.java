@@ -223,6 +223,9 @@ public class RestConverter
             context.setUser(user);
             context.setPerformedBy(user.getUserId());
             context.setSource(getSource(user));
+            if (keyparamMap.containsKey("affiliateIndex")) {
+                context.setValue("raiseForAffiliateIndex", keyparamMap.get("affiliateIndex"));
+            }
             long affiliateIndex = SystemUserExtendedLocalServiceUtil.getSystemUserExtended(user.getUserId()).getAffiliateIndex();
             if (affiliateIndex != 0)
             {
