@@ -47,6 +47,15 @@
 		<field name="errorMessage" type="String" />
 		<field name="errorCode" type="String" />
 	</model>
+	<model name="com.alepo.se.crm.provisioning.model.ProvisioningScripts">
+		<field name="companyId" type="long" />
+		<field name="scriptIndex" type="long" />
+		<field name="scriptName" type="String" />
+		<field name="scriptContent" type="String" />
+		<field name="createDate" type="Date" />
+		<field name="modifiedDate" type="Date" />
+		<field name="provisioningTargetIndex" type="long" />
+	</model>
 	<model name="com.alepo.se.crm.provisioning.model.ProvisioningTargetParameters">
 		<field name="companyId" type="long" />
 		<field name="targetParameterIndex" type="long" />
