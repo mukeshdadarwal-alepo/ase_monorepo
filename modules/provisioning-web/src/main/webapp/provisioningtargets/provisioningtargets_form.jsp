@@ -42,6 +42,7 @@
 	}
 	request.setAttribute("provisioningTargets", provisioningTargets);
 	request.setAttribute("actionURL", actionURL);
+	request.setAttribute("provisioningTargetIndex", provisioningTargetIndex);
 %>
 <script type="text/javascript">
 	var $errorLabel = '<label generated="true" class="error" style="display: inline;"><br>Duplicate value</label>';
@@ -262,6 +263,19 @@
 			        </alepo-core:div>
 			    </alepo-core:div>
 
+				<%if(provisioningTargetIndex > 0){ %>
+					<alepo-core:div class="col-md-12 pb-2">
+					    <alepo-core:div class="row">
+					        <fieldset style="width:100%">
+					            <legend><label>
+					                <alepo-core:message key="PROVISIONING_SCRIPTS" /></label>
+					            </legend>
+					            <jsp:include page="/provisioningscript/provisioningscript_list.jsp"/>
+					        </fieldset>
+					    </alepo-core:div>
+					</alepo-core:div>
+				<%} %>
+				
 				<alepo-core:div class="col-md-12 pb-2">
 			    	<alepo-core:div class="row">
 			            <fieldset  style="width:100%">

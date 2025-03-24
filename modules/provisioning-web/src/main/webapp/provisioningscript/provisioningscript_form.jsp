@@ -4,16 +4,18 @@
     actionURL.setParameter("CMD", ParamUtil.getString(request, "CMD", "addProvisioningScript"));
     String backURL = ParamUtil.getString(request, "backURL", renderURL.toString());
     
-    ProvisioningScript provisioningScript = null;
+    ProvisioningScripts provisioningScript = null;
     long scriptIndex = ParamUtil.getLong(request, "recId", 0);
     
     if (scriptIndex > 0) {
         actionURL.setParameter("CMD", "updateProvisioningScript");
-        provisioningScript = ProvisioningScriptLocalServiceUtil.getProvisioningScript(scriptIndex);
+        provisioningScript = ProvisioningScriptsLocalServiceUtil.getProvisioningScripts(scriptIndex);
     } else {
         actionURL.setParameter("CMD", "addProvisioningScript");
-        provisioningScript = ProvisioningScriptLocalServiceUtil.createProvisioningScript(0);
+        provisioningScript = ProvisioningScriptsLocalServiceUtil.createProvisioningScripts(0);
     }
+    
+    long provisioningTargetIdx=GetterUtil.getLong(request.getAttribute("provisioningTargetIndex"),0);
     
     request.setAttribute("actionURL", actionURL);
     request.setAttribute("provisioningScript", provisioningScript);
@@ -42,7 +44,7 @@
             <h4 class="alepo-card-header generic-text-color">
                 <alepo-core:message key="PROVISIONINGSCRIPT_FORM"/>
             </h4>
-            
+            <%=provisioningTargetIdx %>
             <div class="alepo-card-body border-bottom card-border-color taglib-search-iterator">
                 <div class="row">
                     <alepo-core:div dependson="scriptName" class="col-md-6 pb-2">
@@ -63,6 +65,18 @@
                             </c:choose>
                         </div>
                     </alepo-core:div>
+                    
+                    <alepo-core:div dependson="provisioningTargetIndex" class="col-md-6 pb-2" >
+                        <div class="row">
+                            <alepo-core:span class="provisioningTargetIndex">
+                                <label><alepo-core:message key="PROVISIONINGSCRIPT_provisioningTargetIndex" dependson="provisioningTargetIndex"/></label>
+                            </alepo-core:span>
+                        </div>
+                        <div class="row">
+                            <alepo-core:input name="provisioningTargetIndex" value="<%=provisioningTargetIdx%>" />
+                        </div>
+                    </alepo-core:div>
+                    
                    </div>
                    
                    <div class="row">
