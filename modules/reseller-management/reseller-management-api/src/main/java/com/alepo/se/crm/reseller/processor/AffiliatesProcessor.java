@@ -11,7 +11,6 @@ import com.alepo.se.crm.reseller.service.AffiliateHierarchyLocalServiceUtil;
 import com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil;
 import com.alepo.se.crm.reseller.vo.AffiliateSubscriber;
 import com.alepo.se.crm.reseller.vo.AffiliateSubscriberDetail;
-import com.alepo.se.extension.constants.LiferayExtensionErrorKeys;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
@@ -52,7 +51,6 @@ public class AffiliatesProcessor extends GenericEntityProcessor
 {
 
     private static Log logger = LogFactoryUtil.getLog(AffiliatesProcessor.class);
-
 
     /**
      * Constructs a new AffiliatesProcessor with the specified configuration parameter.
@@ -442,7 +440,6 @@ public class AffiliatesProcessor extends GenericEntityProcessor
             throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.KEY_FAIL_TO_ADD_AFFILIATE, e);
         }
     }
-
 
     /**
      * Validates an email address using regex pattern matching.
