@@ -25,9 +25,16 @@
 		var actionHTML;	  
 	   $('#postquickPayment').ajaxForm({		 
 		dataType: 'json',
-			beforeSubmit: function(){
+			beforeSubmit: function(arr, $form, options) {
 				$('.response').remove();   			
 				if($('#postquickPayment').valid() && checkCurrency(true)){
+					// Get field to remove based on payment type
+					const fieldToRemove = $('#billsSelect').val() == 0 ? 'invoiceNumber' : 'amount';
+        			// Find and remove the field from the array
+        			const index = arr.findIndex(item => item.name === fieldToRemove);
+        			if(index !== -1) {
+            			arr.splice(index, 1);
+        			}
 					actionHTML = $('#postquickPayment').find('.actions').html();
 					$('#postquickPayment').find('.actions').html('<span class="processing"><i class="fa fa-spinner fa-spin"></i></span>');
 					return true;
