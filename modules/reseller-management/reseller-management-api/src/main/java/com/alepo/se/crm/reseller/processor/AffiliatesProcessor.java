@@ -119,7 +119,7 @@ public class AffiliatesProcessor extends GenericEntityProcessor
                 if (affiliateName != null && affiliateName.contains(" "))
                 {
                     throw new AlepoCustomException(ctx.getOperationCode(), BasicErrorCodes.KEY_INVALID_VALUE, ctx.getStringValue("affiliateName"),
-                            "affilateName" + ": Affilite Name cannot contains spaces. ");
+                            "affilateName" + ": Affilite name cannot contains spaces. ");
                 }
             }
             // Email validation - check email format if exists
