@@ -2,6 +2,8 @@
 <%@page import="org.json.JSONObject"%>
 <%@page import="com.alepo.se.crm.provisioning.model.ProvisioningTargets" %>
 <%@page import="com.alepo.se.crm.provisioning.service.ProvisioningTargetsLocalServiceUtil" %>
+<%@page import="com.alepo.se.crm.provisioning.model.ProvisioningScript" %>
+<%@page import="com.alepo.se.crm.provisioning.service.ProvisioningScriptLocalServiceUtil" %>
 
 <div class="content-tab">
 <%
@@ -96,36 +98,41 @@ function cloneTheService(){
 
 }
 function convertCommand(){
-		checkUserLoggedStatus(); //checking login status before proceeding
-	    $(".serviceName").val($.trim($(".serviceName").val()));	
-		var onAddCommand="";
-		for(var i=0;i<document.getElementsByName("<portlet:namespace/>onAddCommandInput").length;i++){
-				onAddCommand+=document.getElementsByName("<portlet:namespace/>onAddCommandInput")[i].value+":"+document.getElementsByName("<portlet:namespace/>onAddCommandText")[i].value+" #";
-		}
-		onAddCommand=onAddCommand.trim().substr(0, onAddCommand.length - 1);
-		$("textarea[name='<portlet:namespace/>onAddCommand']").val(onAddCommand);
-		
-		var onRemoveCommand="";
-		for(var i=0;i<document.getElementsByName("<portlet:namespace/>onRemoveCommandInput").length;i++){
-				onRemoveCommand+=document.getElementsByName("<portlet:namespace/>onRemoveCommandInput")[i].value+":"+document.getElementsByName("<portlet:namespace/>onRemoveCommandText")[i].value+" #";
-		}
-		onRemoveCommand=onRemoveCommand.trim().substr(0, onRemoveCommand.length - 1);
-		$("textarea[name='<portlet:namespace/>onRemoveCommand']").val(onRemoveCommand);
-		
-		var onUpdateCommand="";
-		for(var i=0;i<document.getElementsByName("<portlet:namespace/>onUpdateCommandInput").length;i++){
-				onUpdateCommand+=document.getElementsByName("<portlet:namespace/>onUpdateCommandInput")[i].value+":"+document.getElementsByName("<portlet:namespace/>onUpdateCommandText")[i].value+" #";
-		}
-		onUpdateCommand=onUpdateCommand.trim().substr(0, onUpdateCommand.length - 1);
-		$("textarea[name='<portlet:namespace/>onUpdateCommand']").val(onUpdateCommand);
-		
-		if($(".serviceDisplayName").val() == "" || $(".serviceDisplayName").val() == null){
-			$(".serviceDisplayName").val($(".serviceName").val());
-		}
-		
-		return true;
-	}
-	function cloneServices()
+    checkUserLoggedStatus(); //checking login status before proceeding
+    $(".serviceName").val($.trim($(".serviceName").val()));    
+    
+    var onAddCommand="";
+    for(var i=0;i<document.getElementsByName("<portlet:namespace/>onAddCommandInput").length;i++){
+        var dropdownValue = document.getElementsByName("scriptDropdown")[i].value;
+        onAddCommand+=document.getElementsByName("<portlet:namespace/>onAddCommandInput")[i].value+":" + dropdownValue + " #";
+    }
+    onAddCommand=onAddCommand.trim().substr(0, onAddCommand.length - 1);
+    $("textarea[name='<portlet:namespace/>onAddCommand']").val(onAddCommand);
+    
+    var onRemoveCommand="";
+    for(var i=0;i<document.getElementsByName("<portlet:namespace/>onRemoveCommandInput").length;i++){
+        var dropdownValue = document.getElementsByName("removeScriptDropdown")[i].value;
+        onRemoveCommand+=document.getElementsByName("<portlet:namespace/>onRemoveCommandInput")[i].value+":" + dropdownValue + " #";
+    }
+    onRemoveCommand=onRemoveCommand.trim().substr(0, onRemoveCommand.length - 1);
+    $("textarea[name='<portlet:namespace/>onRemoveCommand']").val(onRemoveCommand);
+    
+    var onUpdateCommand="";
+    for(var i=0;i<document.getElementsByName("<portlet:namespace/>onUpdateCommandInput").length;i++){
+        var dropdownValue = document.getElementsByName("updateScriptDropdown")[i].value;
+        onUpdateCommand+=document.getElementsByName("<portlet:namespace/>onUpdateCommandInput")[i].value+":" + dropdownValue + " #";
+    }
+    onUpdateCommand=onUpdateCommand.trim().substr(0, onUpdateCommand.length - 1);
+    $("textarea[name='<portlet:namespace/>onUpdateCommand']").val(onUpdateCommand);
+    
+    if($(".serviceDisplayName").val() == "" || $(".serviceDisplayName").val() == null){
+        $(".serviceDisplayName").val($(".serviceName").val());
+    }
+    
+    return true;
+}
+
+function cloneServices()
 	{
 	 modalPopup('<liferay-ui:message key="CLONE" />', '<%=cloneURL%>', 440, 230);
 	}
@@ -225,7 +232,16 @@ function convertCommand(){
 													 <alepo-core:div class="col-md-2"><%=provisioningTargets.getProvisioningTargetName() %></alepo-core:div>
 													 <alepo-core:div class="col-md-10 <%=provisioningTargets.getProvisioningTargetName() %>">
 														<input type="hidden" name="<portlet:namespace/>onAddCommandInput" value="<%=provisioningTargets.getProvisioningTargetName()%>"/> 
-														<alepo-core:textarea name="onAddCommandText" size="100"  maxchars="1000"><%=services.getAddCommmandByTarget(provisioningTargets.getProvisioningTargetName()) %> </alepo-core:textarea>
+														<select name="scriptDropdown" class="form-control">
+														    <option value="">Select a script</option>
+														    <% 
+														    List<ProvisioningScript> scriptsList = ProvisioningScriptLocalServiceUtil.getProvisioningScripts(0, ProvisioningScriptLocalServiceUtil.getProvisioningScriptsCount());
+														    for(ProvisioningScript script : scriptsList) { 
+														        String currentCommand = services.getAddCommmandByTarget(provisioningTargets.getProvisioningTargetName()).trim();
+														    %>
+														        <option value="<%= script.getScriptName() %>" <%= script.getScriptName().equals(currentCommand) ? "selected" : "" %>><%= script.getScriptName() %></option>
+														    <% } %>
+														</select>
 													  </alepo-core:div>
 												</alepo-core:div>
 									<%}%>
@@ -249,7 +265,16 @@ function convertCommand(){
 						                <alepo-core:div class="col-md-2"><%=provisioningTargets.getProvisioningTargetName() %></alepo-core:div>
 						                <alepo-core:div class="col-md-10 <%=provisioningTargets.getProvisioningTargetName() %>">
 						                    <input type="hidden" name="<portlet:namespace/>onRemoveCommandInput" value="<%=provisioningTargets.getProvisioningTargetName()%>"/>
-						                    <alepo-core:textarea name="onRemoveCommandText" size="100" maxchars="1000"><%=services.getRemoveCommmandByTarget(provisioningTargets.getProvisioningTargetName()) %></alepo-core:textarea>
+						                    <select name="removeScriptDropdown" class="form-control">
+											    <option value="">Select a script</option>
+											    <% 
+											    List<ProvisioningScript> scriptsList = ProvisioningScriptLocalServiceUtil.getProvisioningScripts(0, ProvisioningScriptLocalServiceUtil.getProvisioningScriptsCount());
+											    for(ProvisioningScript script : scriptsList) { 
+											        String currentCommand = services.getRemoveCommmandByTarget(provisioningTargets.getProvisioningTargetName()).trim();
+											    %>
+											        <option value="<%= script.getScriptName() %>" <%= script.getScriptName().equals(currentCommand) ? "selected" : "" %>><%= script.getScriptName() %></option>
+											    <% } %>
+											</select>
 						                </alepo-core:div>
 						            </alepo-core:div>
 						            <%}%>
@@ -273,7 +298,16 @@ function convertCommand(){
 						                <alepo-core:div class="col-md-2"><%=provisioningTargets.getProvisioningTargetName() %></alepo-core:div>
 						                <alepo-core:div class="col-md-10 <%=provisioningTargets.getProvisioningTargetName() %>">
 						                    <input type="hidden" name="<portlet:namespace/>onUpdateCommandInput" value="<%=provisioningTargets.getProvisioningTargetName()%>"/>
-						                    <alepo-core:textarea name="onUpdateCommandText" size="100" maxchars="1000"><%=services.getUpdateCommmandByTarget(provisioningTargets.getProvisioningTargetName()) %></alepo-core:textarea>
+						                    <select name="updateScriptDropdown" class="form-control">
+											    <option value="">Select a script</option>
+											    <% 
+											    List<ProvisioningScript> scriptsList = ProvisioningScriptLocalServiceUtil.getProvisioningScripts(0, ProvisioningScriptLocalServiceUtil.getProvisioningScriptsCount());
+											    for(ProvisioningScript script : scriptsList) { 
+											        String currentCommand = services.getUpdateCommmandByTarget(provisioningTargets.getProvisioningTargetName()).trim();
+											    %>
+											        <option value="<%= script.getScriptName() %>" <%= script.getScriptName().equals(currentCommand) ? "selected" : "" %>><%= script.getScriptName() %></option>
+											    <% } %>
+											</select>
 						                </alepo-core:div>
 						            </alepo-core:div>
 						            <%}%>
