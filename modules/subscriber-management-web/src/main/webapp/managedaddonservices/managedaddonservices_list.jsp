@@ -472,7 +472,9 @@
 	showUpdateLink="false">
 	<actionHTML> 
 	<%if(isShowable("purchaseService")){ %>
-		<alepo-core:button class="btn btn-primary" dependson="purchaseService" languageKey="PURCHASE_SERVICE" onclick="return goToAddSubscriptionsURLwizard();"></alepo-core:button>
+		<button type='button' name="purchaseService" dependson="purchaseService" class="btn btn-primary" onclick="return goToAddSubscriptionsURLwizard();">	
+			<i class="fa-solid fa-cart-shopping btn-icon" style="float: none !important;"></i><liferay-ui:message key="PURCHASE_SERVICE" />
+		</button>
 	<%} %>
 		<%if(StringUtils.isNotEmpty(identifierIndex)){ %>
 			<button type='button' name='cancelSubscription' class="cancel-button" onclick="return cancelSubscriptions('<%=identifierIndex %>','<%=subscriptionType %>');">
