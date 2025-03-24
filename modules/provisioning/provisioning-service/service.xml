@@ -147,4 +147,22 @@
             <finder-column name="companyId" />
         </finder>
 	</entity>
+	
+	<entity name="ProvisioningScripts" table="ProvisioningScripts" local-service="true" cache-enabled="true">
+		<column name="companyId" type="long" />
+		<column name="scriptIndex" type="long" primary="true"/>
+		<column name="scriptName" type="String"/>
+		<column name="scriptContent" type="String"/>
+		<column name="createDate" type="Date"/>
+		<column name="modifiedDate" type="Date"/>
+		<column name="provisioningTargetIndex" type="long"/>
+		<finder name="ScriptName" return-type="ProvisioningScript" unique="true">
+			<finder-column name="scriptName" />
+			<finder-column name="companyId" />
+		</finder>
+		<finder name="CompanyId" return-type="Collection">
+			<finder-column name="companyId" />
+		</finder>
+	</entity>
+	
 </service-builder>

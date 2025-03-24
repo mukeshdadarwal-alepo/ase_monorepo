@@ -4,6 +4,9 @@ create index IX_A0EF9F24 on ProvisioningLogs (userIndex, ServiceTransactionIndex
 
 create index IX_375E54F8 on ProvisioningRetryLogs (companyId);
 
+create index IX_675BFF47 on ProvisioningScripts (companyId);
+create unique index IX_5783439D on ProvisioningScripts (scriptName[$COLUMN_LENGTH:75$], companyId);
+
 create index IX_E5DFC61A on ProvisioningTargetParameters (companyId);
 create index IX_55A76D32 on ProvisioningTargetParameters (provisioningTargetIndex, companyId);
 

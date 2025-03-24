@@ -28,6 +28,16 @@ create table ProvisioningRetryLogs (
 	ErrorCode VARCHAR(75) null
 );
 
+create table ProvisioningScripts (
+	companyId LONG,
+	scriptIndex LONG not null primary key,
+	scriptName VARCHAR(75) null,
+	scriptContent VARCHAR(75) null,
+	createDate DATE null,
+	modifiedDate DATE null,
+	provisioningTargetIndex LONG
+);
+
 create table ProvisioningTargetParameters (
 	companyId LONG,
 	targetParameterIndex LONG not null primary key,
