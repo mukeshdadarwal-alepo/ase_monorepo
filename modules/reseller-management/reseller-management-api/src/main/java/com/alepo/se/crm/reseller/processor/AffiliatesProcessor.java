@@ -11,6 +11,7 @@ import com.alepo.se.crm.reseller.service.AffiliateHierarchyLocalServiceUtil;
 import com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil;
 import com.alepo.se.crm.reseller.vo.AffiliateSubscriber;
 import com.alepo.se.crm.reseller.vo.AffiliateSubscriberDetail;
+import com.alepo.se.extension.constants.LiferayExtensionErrorKeys;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
@@ -51,6 +52,7 @@ public class AffiliatesProcessor extends GenericEntityProcessor
 {
 
     private static Log logger = LogFactoryUtil.getLog(AffiliatesProcessor.class);
+
 
     /**
      * Constructs a new AffiliatesProcessor with the specified configuration parameter.
@@ -110,6 +112,67 @@ public class AffiliatesProcessor extends GenericEntityProcessor
                 else
                 {
                     throw new AlepoCustomException(ctx.getOperationCode(), BasicErrorCodes.KEY_MANDATORY_PARAMETER_MISSING, "countryName,stateName");
+                }
+            }
+            // Affiliate Name- space is not allowed
+            if (ctx.containsKey("affiliateName"))
+            {
+                String affiliateName = ctx.getStringValue("affiliateName");
+                if (affiliateName != null && affiliateName.contains(" "))
+                {
+                    throw new AlepoCustomException(ctx.getOperationCode(), BasicErrorCodes.KEY_INVALID_VALUE, ctx.getStringValue("affiliateName"),
+                            "affilateName" + ": Affilite Name cannot contains spaces. ");
+                }
+            }
+            // Email validation - check email format if exists
+            if (ctx.containsKey("email"))
+            {
+                String email = ctx.getStringValue("email");
+                if (email != null && !email.isEmpty() && !isValidEmail(email))
+                {
+                    response.setStatusKey(operation, BasicErrorCodes.KEY_INVALID_VALUE, email, "email");
+                    throw new AlepoCustomException(ctx.getOperationCode(), BasicErrorCodes.KEY_INVALID_VALUE, email, "email");
+                }
+            }
+            // Validate commission percentage (should be a valid double value)
+            if (ctx.containsKey("commission"))
+            {
+                try
+                {
+                    double commission = Double.parseDouble(ctx.getStringValue("commission"));
+                    if (commission < 0.0 || commission > 100.0)
+                    {
+                        response.setStatusKey(operation, BasicErrorCodes.KEY_INVALID_VALUE, ctx.getStringValue("commission"), "commission");
+                        throw new AlepoCustomException(ctx.getOperationCode(), BasicErrorCodes.KEY_INVALID_VALUE, ctx.getStringValue("commission"),
+                                "commission");
+                    }
+                }
+                catch (NumberFormatException e)
+                {
+                    response.setStatusKey(operation, BasicErrorCodes.KEY_INVALID_VALUE, ctx.getStringValue("commission"), "commission");
+                    throw new AlepoCustomException(ctx.getOperationCode(), BasicErrorCodes.KEY_INVALID_VALUE, ctx.getStringValue("commission"),
+                            "commission");
+                }
+            }
+            // Validate noOfChildAllowed (should not be negative)
+            if (ctx.containsKey("noOfChildAllowed"))
+            {
+                try
+                {
+                    int noOfChildAllowed = Integer.parseInt(ctx.getStringValue("noOfChildAllowed"));
+                    if (noOfChildAllowed < 0)
+                    {
+                        response.setStatusKey(operation, BasicErrorCodes.KEY_INVALID_VALUE, ctx.getStringValue("noOfChildAllowed"),
+                                "noOfChildAllowed");
+                        throw new AlepoCustomException(ctx.getOperationCode(), BasicErrorCodes.KEY_INVALID_VALUE,
+                                ctx.getStringValue("noOfChildAllowed"), "noOfChildAllowed");
+                    }
+                }
+                catch (NumberFormatException e)
+                {
+                    response.setStatusKey(operation, BasicErrorCodes.KEY_INVALID_VALUE, ctx.getStringValue("noOfChildAllowed"), "noOfChildAllowed");
+                    throw new AlepoCustomException(ctx.getOperationCode(), BasicErrorCodes.KEY_INVALID_VALUE, ctx.getStringValue("noOfChildAllowed"),
+                            "noOfChildAllowed");
                 }
             }
             validateAffiliateSubType(ctx, ctx.getStringValue("partnerType"));
@@ -378,5 +441,22 @@ public class AffiliatesProcessor extends GenericEntityProcessor
         {
             throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.KEY_FAIL_TO_ADD_AFFILIATE, e);
         }
+    }
+
+
+    /**
+     * Validates an email address using regex pattern matching.
+     * 
+     * @param email The email address to validate
+     * @return true if the email is valid, false otherwise
+     */
+    private boolean isValidEmail(String email)
+    {
+        if (email == null || email.isEmpty())
+        {
+            return false;
+        }
+        String emailRegex = "^[a-zA-Z0-9_+&*-]+(?:\\.[a-zA-Z0-9_+&*-]+)*@(?:[a-zA-Z0-9-]+\\.)+[a-zA-Z]{2,7}$";
+        return email.matches(emailRegex);
     }
 }
