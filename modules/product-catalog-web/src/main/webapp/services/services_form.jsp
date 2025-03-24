@@ -1,8 +1,6 @@
 <%@include file="../init.jsp" %>
 <%@page import="com.alepo.se.crm.provisioning.model.ProvisioningTargets" %>
 <%@page import="com.alepo.se.crm.provisioning.service.ProvisioningTargetsLocalServiceUtil" %>
-<%@page import="com.alepo.se.crm.provisioning.model.ProvisioningScript" %>
-<%@page import="com.alepo.se.crm.provisioning.service.ProvisioningScriptLocalServiceUtil" %>
 
 <div class="content-tab">
 <%
@@ -117,31 +115,29 @@
 		});
     });
 		
-    function convertCommand()
+   
+	function convertCommand()
 	{
 		checkUserLoggedStatus(); //checking login status before proceeding
 		$(".serviceName").val($.trim($(".serviceName").val()));		
-		
 		var onAddCommand="";
 		for(var i=0;i<document.getElementsByName("onAddCommandInput").length;i++){
-			var dropdownValue = document.getElementsByName("scriptDropdown")[i].value;
-			onAddCommand+=document.getElementsByName("onAddCommandInput")[i].value+":" + dropdownValue + " #";
+				onAddCommand+=document.getElementsByName("onAddCommandInput")[i].value+":"+document.getElementsByName("<portlet:namespace/>onAddCommandText")[i].value+" #";
 		}
 		onAddCommand=onAddCommand.trim().substr(0, onAddCommand.length - 1);
 		$("textarea[name='<portlet:namespace/>onAddCommand']").val(onAddCommand);
 		
 		var onRemoveCommand="";
 		for(var i=0;i<document.getElementsByName("onRemoveCommandInput").length;i++){
-			var dropdownValue = document.getElementsByName("removeScriptDropdown")[i] ? document.getElementsByName("removeScriptDropdown")[i].value : "";
-			onRemoveCommand+=document.getElementsByName("onRemoveCommandInput")[i].value+":" + dropdownValue + " #";
+				onRemoveCommand+=document.getElementsByName("onRemoveCommandInput")[i].value+":"+document.getElementsByName("<portlet:namespace/>onRemoveCommandText")[i].value+" #";
 		}
 		onRemoveCommand=onRemoveCommand.trim().substr(0, onRemoveCommand.length - 1);
 		$("textarea[name='<portlet:namespace/>onRemoveCommand']").val(onRemoveCommand);
 		
+		
 		var onUpdateCommand="";
 		for(var i=0;i<document.getElementsByName("onUpdateCommandInput").length;i++){
-			var dropdownValue = document.getElementsByName("updateScriptDropdown")[i] ? document.getElementsByName("updateScriptDropdown")[i].value : "";
-			onUpdateCommand+=document.getElementsByName("onUpdateCommandInput")[i].value+":" + dropdownValue + " #";
+				onUpdateCommand+=document.getElementsByName("onUpdateCommandInput")[i].value+":"+document.getElementsByName("<portlet:namespace/>onUpdateCommandText")[i].value+" #";
 		}
 		onUpdateCommand=onUpdateCommand.trim().substr(0, onUpdateCommand.length - 1);
 		$("textarea[name='<portlet:namespace/>onUpdateCommand']").val(onUpdateCommand);
@@ -152,18 +148,22 @@
 		
 		return true;
 	}
-
-    function Close()
+	
+	function Close()
    	{
 		location.href="<%=renderURL.toString()%>";
    	}
+	
 </script>
+
+
 <alepo-core:div class="card">
 	<form id="alepo-services-fm" name="fm" action="<%=createURL%>" method="POST">	
 		<input type="hidden" name="serviceIndex" id="serviceIndex" value="" />	
 		<h4 class="alepo-card-header generic-text-color"> <alepo-core:message key="GENERAL_INFORMATION"/></h4>
 			<alepo-core:div class="alepo-card-body border-bottom card-border-color">
 			<div class="colapse-section">
+		
 					<alepo-core:div class="row px-4 taglib-search-iterator" >
 					        <alepo-core:div class="col-md-6 pb-2" dependson="serviceName">
 					            <alepo-core:div class="row">
@@ -188,6 +188,7 @@
 					                    <alepo-core:textarea name="description" class="" id="description" maxchars="720" ></alepo-core:textarea>
 					            </alepo-core:div>
 					        </alepo-core:div>
+					        
 					        <alepo-core:div class="col-md-6 pb-2"  dependson="serviceType">
 					            <alepo-core:div class="row">
 					                    <label><alepo-core:message key="SERVICES_SERVICE_TYPE" dependson="serviceType" /></label>
@@ -211,6 +212,7 @@
 										   <% for (Map.Entry<String, String> entry : subscriptionType.entrySet()) {%>
 
                                               <option value="<%=entry.getKey() %>" ><%=entry.getValue()%></option>
+                                                   
                                             <%} %>
                                         </alepo-core:select>
 									</alepo-core:div>
@@ -226,6 +228,7 @@
 					</alepo-core:div>
 					<fieldset>
 					<legend><label><alepo-core:message key="SERVICES_PROVISIONING" /></label></legend><br/>
+					
 					<div class="colapse-section">
 					<%if(provisioningTargetsList.size()>0){ %>
 						<alepo-core:div class="taglib-search-iterator">
@@ -233,29 +236,20 @@
 								<alepo-core:div class="col-md-2 pb-2">
 									<label><alepo-core:message key="SERVICES_ON_ADD_COMMAND" dependson="onAddCommand"/></label>
 								</alepo-core:div>
-									<alepo-core:div class="col-md-10 pb-2">
-									    <% for (Object object : provisioningTargetsList) {
-									        ProvisioningTargets provisioningTargets = (ProvisioningTargets) object;
-									    %>
-									    <alepo-core:div class="row">
-									        <alepo-core:div class="col-md-2"><%= provisioningTargets.getProvisioningTargetName() %></alepo-core:div>
-									        <alepo-core:div class="col-md-10">
-									            <input type="hidden" name="onAddCommandInput" value="<%= provisioningTargets.getProvisioningTargetName() %>"/>
-									            
-									            <select name="scriptDropdown" class="form-control">
-									                <option value="">Select a script</option>
-									                <% 
-									                List<ProvisioningScript> scriptsList = ProvisioningScriptLocalServiceUtil.getProvisioningScripts(0, ProvisioningScriptLocalServiceUtil.getProvisioningScriptsCount());
-									                for(ProvisioningScript script : scriptsList) { 
-									                %>
-									                    <option value="<%= script.getScriptName() %>"><%= script.getScriptName() %></option>
-									                <% } %>
-									            </select>
-									        </alepo-core:div>
-									    </alepo-core:div>
-									    <% } %>
-									    <alepo-core:textarea style="display: none;" maxchars="1000" name="onAddCommand"></alepo-core:textarea>
+								<alepo-core:div class="col-md-10 pb-2">
+									<% for (Object object : provisioningTargetsList) {
+										ProvisioningTargets provisioningTargets = (ProvisioningTargets) object;
+									%>
+									<alepo-core:div class="row">
+										<alepo-core:div class="col-md-2"><%= provisioningTargets.getProvisioningTargetName() %></alepo-core:div>
+										<alepo-core:div class="col-md-10">
+											<input type="hidden" name="onAddCommandInput" value="<%= provisioningTargets.getProvisioningTargetName() %>"/>
+											<alepo-core:textarea name="onAddCommandText" size="100" maxchars="1000"></alepo-core:textarea>
+										</alepo-core:div>
 									</alepo-core:div>
+									<% } %>
+								<alepo-core:textarea style="display: none;" maxchars="1000" name="onAddCommand"></alepo-core:textarea>
+								</alepo-core:div>
 							</alepo-core:div>
 							<alepo-core:div class="row px-4">
 								<alepo-core:div class="col-md-12">
@@ -274,15 +268,7 @@
 										<alepo-core:div class="col-md-2"><%= provisioningTargets.getProvisioningTargetName() %></alepo-core:div>
 										<alepo-core:div class="col-md-10">
 											<input type="hidden" name="onRemoveCommandInput" value="<%= provisioningTargets.getProvisioningTargetName() %>"/>
-									        <select name="removeScriptDropdown" class="form-control">
-									            <option value="">Select a script</option>
-									            <% 
-									            List<ProvisioningScript> scriptsList = ProvisioningScriptLocalServiceUtil.getProvisioningScripts(0, ProvisioningScriptLocalServiceUtil.getProvisioningScriptsCount());
-									            for(ProvisioningScript script : scriptsList) { 
-									            %>
-									                <option value="<%= script.getScriptName() %>"><%= script.getScriptName() %></option>
-									            <% } %>
-									        </select>
+											<alepo-core:textarea name="onRemoveCommandText" size="100" maxchars="1000"></alepo-core:textarea>
 										</alepo-core:div>
 									</alepo-core:div>
 									<% } %>
@@ -306,16 +292,7 @@
 										<alepo-core:div class="col-md-2"><%= provisioningTargets.getProvisioningTargetName() %></alepo-core:div>
 										<alepo-core:div class="col-md-10">
 											<input type="hidden" name="onUpdateCommandInput" value="<%= provisioningTargets.getProvisioningTargetName() %>"/>
-											<!-- Dropdown for update command -->
-									        <select name="updateScriptDropdown" class="form-control">
-									            <option value="">Select a script</option>
-									            <% 
-									            List<ProvisioningScript> scriptsList = ProvisioningScriptLocalServiceUtil.getProvisioningScripts(0, ProvisioningScriptLocalServiceUtil.getProvisioningScriptsCount());
-									            for(ProvisioningScript script : scriptsList) { 
-									            %>
-									                <option value="<%= script.getScriptName() %>"><%= script.getScriptName() %></option>
-									            <% } %>
-									        </select>
+											<alepo-core:textarea name="onUpdateCommandText" size="100" maxchars="1000"></alepo-core:textarea>
 										</alepo-core:div>
 									</alepo-core:div>
 									<% } %>
@@ -323,6 +300,7 @@
 								</alepo-core:div>
 							</alepo-core:div>
 						</alepo-core:div>
+													
 					<%}else{%>
 				    	<div><br><label><alepo-core:message key="NO_PROVISIONING_TARGET_DEFINED"/></label><br></div>
 				    <%} %>
@@ -338,4 +316,5 @@
 			</alepo-core:div>
 	</form>
 </alepo-core:div>
+
 </div>
