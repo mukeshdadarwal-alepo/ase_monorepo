@@ -6,7 +6,6 @@
 	<import class="com.alepo.se.crm.provisioning.model.ExternalTransactionLog" />
 	<import class="com.alepo.se.crm.provisioning.model.ProvisioningLogs" />
 	<import class="com.alepo.se.crm.provisioning.model.ProvisioningRetryLogs" />
-	<import class="com.alepo.se.crm.provisioning.model.ProvisioningScript" />
 	<import class="com.alepo.se.crm.provisioning.model.ProvisioningTargetParameters" />
 	<import class="com.alepo.se.crm.provisioning.model.ProvisioningTargets" />
 	<class name="com.alepo.se.crm.provisioning.model.impl.CorrelationIdsImpl" table="correlationids">
@@ -62,16 +61,6 @@
 		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="retriedByUser" type="com.liferay.portal.dao.orm.hibernate.LongType" />
 		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="ErrorMessage" name="errorMessage" type="com.liferay.portal.dao.orm.hibernate.StringType" />
 		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="ErrorCode" name="errorCode" type="com.liferay.portal.dao.orm.hibernate.StringType" />
-	</class>
-	<class name="com.alepo.se.crm.provisioning.model.impl.ProvisioningScriptImpl" table="ProvisioningScript">
-		<id access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="scriptIndex" type="long">
-			<generator class="assigned" />
-		</id>
-		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="companyId" type="com.liferay.portal.dao.orm.hibernate.LongType" />
-		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="scriptName" type="com.liferay.portal.dao.orm.hibernate.StringType" />
-		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="scriptContent" type="com.liferay.portal.dao.orm.hibernate.StringType" />
-		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="createDate" type="org.hibernate.type.TimestampType" />
-		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="modifiedDate" type="org.hibernate.type.TimestampType" />
 	</class>
 	<class name="com.alepo.se.crm.provisioning.model.impl.ProvisioningTargetParametersImpl" table="ProvisioningTargetParameters">
 		<id access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="targetParameterIndex" type="long">
