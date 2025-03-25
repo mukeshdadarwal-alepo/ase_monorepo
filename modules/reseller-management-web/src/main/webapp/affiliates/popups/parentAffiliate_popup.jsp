@@ -28,7 +28,7 @@
 			   appFilter.add("table.affiliates.affiliateIndex:com.alepo.se.crm.reseller.processor.AffiliateHierarchyCollaborator@extractChilds@"+loggedInAffiliateIndex+":customFilter$in");
 			   pushVariables ="appFilter="+appFilter;			
 		    }						
-			String affiliateQuery = "select SELECT_CLAUSE from affiliates join affiliatehierarchy affiliatehierarchy on affiliatehierarchy.affiliateIndex= affiliates.affiliateIndex where affiliates.accountstatus=0 and  affiliatehierarchy.noofchildallowed > 0 and WHERE_CLAUSE" ;	
+			String affiliateQuery = "select SELECT_CLAUSE from affiliates join affiliatehierarchy affiliatehierarchy on affiliatehierarchy.affiliateIndex= affiliates.affiliateIndex and  affiliatehierarchy.companyId=affiliates.companyId where affiliates.companyId=${CompanyId} and affiliates.accountstatus=0 and  affiliatehierarchy.noofchildallowed > 0 and WHERE_CLAUSE" ;	
 						
 %>
 <script type="text/javascript">
