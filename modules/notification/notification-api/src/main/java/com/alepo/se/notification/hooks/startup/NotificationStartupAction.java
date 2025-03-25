@@ -25,7 +25,7 @@ import org.osgi.service.component.annotations.Reference;
  *
  * @author jitendra.jaware
  */
-@Component(immediate = true, property = {"key=application.startup.events", "service.ranking:Integer=1000"}, service = LifecycleAction.class)
+@Component(immediate = true, property = {"key=application.startup.events", "service.ranking:Integer=0"}, service = LifecycleAction.class)
 public class NotificationStartupAction implements LifecycleAction
 {
 
