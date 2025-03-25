@@ -218,7 +218,7 @@ public class CompanyAction extends GenericCRUDPortlet
                 ctx.setValue("UserName", ParamUtil.getString(req, "contactName", ""));
                 ctx.setValue("TenantName", company.getWebId());
                 ctx.setValue("Email", ParamUtil.getString(req, "primaryEmail", ""));
-                ctx.setValue("LoginLink", company.getVirtualHostname() + StringPool.COLON + 8080);
+                ctx.setValue("LoginLink", company.getVirtualHostname() + StringPool.COLON + PortalUtil.getPortalServerPort(false));
                 ctx.setValue("LoginUser", GetterUtil.getString(PropsUtil.get("default.admin.screen.name"), StringPool.BLANK));
                 ctx.setValue("Password", GetterUtil.getString(PropsUtil.get("default.admin.password"), StringPool.BLANK));
                 ctx.setValue("CompanyName", "Alepo Technologies Pvt. Ltd.");
