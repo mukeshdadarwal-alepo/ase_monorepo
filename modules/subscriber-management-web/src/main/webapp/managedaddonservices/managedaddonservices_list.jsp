@@ -472,13 +472,18 @@
 	showUpdateLink="false">
 	<actionHTML> 
 	<%if(isShowable("purchaseService")){ %>
-		<alepo-core:button class="btn btn-primary" dependson="purchaseService" languageKey="PURCHASE_SERVICE" onclick="return goToAddSubscriptionsURLwizard();"></alepo-core:button>
+		<button type='button' name="purchaseService" dependson="purchaseService" class="btn btn-primary" onclick="return goToAddSubscriptionsURLwizard();">	
+			<i class="fa-solid fa-cart-shopping btn-icon" style="float: none !important;"></i><liferay-ui:message key="PURCHASE_SERVICE" />
+		</button>
 	<%} %>
 		<%if(StringUtils.isNotEmpty(identifierIndex)){ %>
-			<button type='button' name='cancelSubscription' class="cancel-button" onclick="return cancelSubscriptions('<%=identifierIndex %>','<%=subscriptionType %>');"><i class="ml-2 pt-1 fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL_SUBSCRIPTION" />
+			<button type='button' name='cancelSubscription' class="cancel-button" onclick="return cancelSubscriptions('<%=identifierIndex %>','<%=subscriptionType %>');">
+			    <i class="fa-solid fa-xmark btn-outline-icon" style="float: none !important;"></i><liferay-ui:message key="CANCEL_SUBSCRIPTION" />
 			</button>
-			<button type='button' name='updateSubscription' class="update-button" onclick="return updateSubscriptions('<%=identifierIndex %>','<%=subscriptionType%>')"><i class="ml-2 pt-1 fa-solid fa-floppy-disk btn-icon"></i><liferay-ui:message key="UPDATE_SUBSCRIPTION" />
-			</button>		
+			
+			<button type='button' name='updateSubscription' class="update-button" onclick="return updateSubscriptions('<%=identifierIndex %>','<%=subscriptionType%>')">
+			    <i class="fa-solid fa-floppy-disk btn-icon" style="float: none !important;"></i><liferay-ui:message key="UPDATE_SUBSCRIPTION" />
+			</button>	
 		 <%} %>																
 	  </actionHTML>
 	  
