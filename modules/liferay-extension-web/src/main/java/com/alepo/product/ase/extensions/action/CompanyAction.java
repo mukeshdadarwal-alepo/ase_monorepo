@@ -10,6 +10,7 @@ import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.administrator.service.persistence.SystemConfigurationsPK;
 import com.alepo.se.administrator.utils.ActionResponseClass;
 import com.alepo.se.extension.constants.LiferayExtensionErrorKeys;
+import com.alepo.se.taglib.util.LiferayExtensionHelper;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandler;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
@@ -208,6 +209,7 @@ public class CompanyAction extends GenericCRUDPortlet
 
     public void sendTenantCreationNotification(Company company, ActionRequest req)
     {
+        long loggedInUserId = LiferayExtensionHelper.getLoggedInUserId();
         new Thread(() -> {
             try
             {
@@ -221,7 +223,9 @@ public class CompanyAction extends GenericCRUDPortlet
                 ctx.setValue("LoginLink", company.getVirtualHostname() + StringPool.COLON + PortalUtil.getPortalServerPort(false));
                 ctx.setValue("LoginUser", GetterUtil.getString(PropsUtil.get("default.admin.screen.name"), StringPool.BLANK));
                 ctx.setValue("Password", GetterUtil.getString(PropsUtil.get("default.admin.password"), StringPool.BLANK));
-                ctx.setValue("CompanyName", "Alepo Technologies Pvt. Ltd.");
+                User loggedInUser = UserLocalServiceUtil.getUser(loggedInUserId);
+                ctx.setValue("longgedUserName", loggedInUser.getFirstName() + StringPool.SPACE + loggedInUser.getLastName());
+                ctx.setValue("longgedUserEmail", loggedInUser.getEmailAddress());
                 ctx.setOperationCode("tenantOnboardNotification");
                 DelegateHandler.getInstance().process(ctx);
             }
