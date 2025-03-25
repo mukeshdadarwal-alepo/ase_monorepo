@@ -1,18 +1,31 @@
 <%@ include file="../init.jsp"%>
+<%@page import="java.util.*"%>
 <%@page import="com.liferay.portal.kernel.model.Company"%>
+<%@page import="com.liferay.portal.kernel.service.CompanyLocalServiceUtil"%>
+
 <%
-    PortletURL editURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(),
-            themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-    editURL.setParameter("mvcPath", "/tenant/tenant_form.jsp");
-    editURL.setParameter("CMD", "form");
-    editURL.setParameter("recId", "recId_value");
-    cleanResourceURL.setParameter("BLOCK_MODE", "true");
+	Map<Long, String> virtualHostMap = new HashMap<>();
+	for (Company companyItem : CompanyLocalServiceUtil.getCompanies()) {
+		virtualHostMap.put(companyItem.getCompanyId(), companyItem.getVirtualHostname());
+	}
 %>
+
+<script>
+    var virtualHosts = {};
+    <% for (Map.Entry<Long, String> entry : virtualHostMap.entrySet()) { %>
+    	virtualHosts[<%= entry.getKey() %>] = "<%= entry.getValue() %>";
+    <% } %>
+    
+    function getVirtualHostName(companyId) {
+        return virtualHosts[companyId] || "";
+    }
+</script>
 
 <alepo-datatable:datatable tableIdentifier="oTableTenant"
     datatableColumns="
         table.company.companyId,
         table.company.webId,
+        Host,
         table.company.mx,
         table.company.homeURL,
         table.company.accountId,
@@ -28,7 +41,7 @@
     languageKeyPrefix="TENANT"
     processorClass="<%=DataTableAjaxProcessor.class.getName()%>"
     entityClass="<%=Company.class.getName()%>" 
-    hiddenColumnsIndex="0,3,4,7"
+    hiddenColumnsIndex="0,4,5,7,8"
     sortedColumnIndex="1" 
     addVisible="true"
     linkColumnIndex="1"
@@ -48,8 +61,12 @@
         =All,0=No,1=Yes
     </searchColumnValues>
     
-    <fnrender columnIndex="5">
+    <fnrender columnIndex="2"> 
+		   return getVirtualHostName(row['companyId']);
+	</fnrender>
+	
+    <fnrender columnIndex="6">
         return row['active_'] == '1'?'Yes':'No';
     </fnrender>
-    
+	
 </alepo-datatable:datatable>
