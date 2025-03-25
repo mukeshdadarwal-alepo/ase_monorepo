@@ -2997,10 +2997,10 @@ JavaProcessor@|@com.alepo.se.crm.reseller.processor.AffiliateAuthenticatorProces
 
 [addProvisioningScript][This operation is used to add Provisioning Script]
 JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@scriptName
-JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"entityClass":"com.alepo.se.crm.provisioning.model.ProvisioningScript","generatePrimaryKey":"true","command":"add","uniqueCheckColumns":"scriptName"}
+JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"entityClass":"com.alepo.se.crm.provisioning.model.ProvisioningScripts","generatePrimaryKey":"true","command":"add","uniqueCheckColumns":"scriptName"}
  
 [updateProvisioningScript][This operation is used to update Provisioning Script]
-JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"entityClass":"com.alepo.se.crm.provisioning.model.ProvisioningScript","command":"update","uniqueCheckColumns":"scriptName"}
+JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"entityClass":"com.alepo.se.crm.provisioning.model.ProvisioningScripts","command":"update","uniqueCheckColumns":"scriptName"}
  
 [deleteProvisioningScripts][This operation is delete Provisioning Scripts]
-JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"entityClass":"com.alepo.se.crm.provisioning.model.ProvisioningScript","command":"delete"}
+JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"entityClass":"com.alepo.se.crm.provisioning.model.ProvisioningScripts","command":"delete"}
