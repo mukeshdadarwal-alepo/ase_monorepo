@@ -106,6 +106,7 @@ public class KeycloakImpl implements KeycloakService
     public OpenIdConnectProviderRegistry openIdConnectProviderRegistry;
     boolean isKeycloakSSOEnabled = false;
     private final String SOURCE_REALM = "alepo";
+    private final String SOURCE_THEME = "alepo-se-theme";
     @Reference
     private OpenIdConfigHelper openIdConfigHelper;
 
@@ -1354,6 +1355,12 @@ public class KeycloakImpl implements KeycloakService
             importDefaultDataToRealm(realmName);
             _log.info("Successfully completed realm creation and configuration import");
             boolean idpUpdateResult = updateKeycloakIdentityProvider(realmName);
+            _log.info("Setting theme for realm: " + realmName + " to: "+SOURCE_THEME);
+            RealmResource realmResource = getKeycloak().realm(realmName);
+            RealmRepresentation realmRepresentation = realmResource.toRepresentation();
+            realmRepresentation.setLoginTheme(SOURCE_THEME);
+            realmResource.update(realmRepresentation);
+            _log.info("Successfully set theme for realm: " + realmName);
             if (!idpUpdateResult)
             {
                 _log.warn("Failed to update Identity Provider configuration, but continuing");
