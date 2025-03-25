@@ -8,4 +8,6 @@ resultMap.put("Email", context.getValue("Email"));
 resultMap.put("LoginLink", context.getValue("LoginLink"));
 resultMap.put("LoginUser", context.getValue("LoginUser"));
 resultMap.put("Password", context.getValue("Password"));
-resultMap.put("CompanyName", context.getValue("CompanyName"));
+resultMap.put("CompanyName", "Alepo Technologies Pvt. Ltd.");
+resultMap.put("longgedUserName", context.getValue("longgedUserName"));
+resultMap.put("longgedUserEmail", context.getValue("longgedUserEmail"));
