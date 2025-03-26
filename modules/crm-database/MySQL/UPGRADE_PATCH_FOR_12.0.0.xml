@@ -3115,4 +3115,34 @@
     <changeSet author='ruhi.sharma' id='18March2025_14:45:00_tag'>
         <tagDatabase tag='12.3.3_18March2025_14:45:00' />
     </changeSet>
+	<changeSet author='ruhi.sharma' id='26Mar2025_10:30:00'>
+        <comment>SER-12963: On Gifting operation, Adjust bank operation failed JDBC batch update while inserting data into userbanklog table</comment>
+        <sql endDelimiter="GO" stripComments="true">
+            <![CDATA[
+                DROP TRIGGER IF EXISTS TRIGGER_USERBANKLOG 
+                GO
+                
+                CREATE TRIGGER TRIGGER_USERBANKLOG
+                BEFORE INSERT ON USERBANKLOG FOR EACH ROW
+                BEGIN
+                IF @DISABLE_TRIGGERS IS NULL THEN
+                        IF NEW.USERBANKLOGINDEX > 0 THEN
+                                SET NEW.USERBANKLOGINDEX=0;
+                        END IF;
+                END IF;
+                END
+                GO
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					DROP TRIGGER IF EXISTS TRIGGER_USERBANKLOG;
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='ruhi.sharma' id='26Mar2025_10:30:00_tag'>
+        <tagDatabase tag='12.3.3_26Mar2025_10:30:00' />
+    </changeSet>
 </databaseChangeLog>
