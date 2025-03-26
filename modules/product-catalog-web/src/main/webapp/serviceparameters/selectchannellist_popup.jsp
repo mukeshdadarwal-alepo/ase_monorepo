@@ -174,13 +174,9 @@ function getRawFeeAmount(elementId) {
 	    }
 	}
 		
-	// Only modify the closing mechanism in the setMultipleChannels function
-	// This keeps all your existing code intact and only changes how the popup is closed
-
 	function setMultipleChannels() {
 	    try {
-	        localStorage.setItem("previousFees", JSON.stringify(feesArray));
-
+	        localStorage.setItem("previousFees", JSON.stringify(feesArray));	
 	        // Reset fees
 	        selectedChannelsPeriodFee = 0.0;
 	        selectedChannelsSetupFee = 0.0;
