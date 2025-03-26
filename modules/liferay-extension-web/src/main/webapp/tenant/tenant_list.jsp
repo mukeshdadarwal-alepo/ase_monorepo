@@ -41,7 +41,7 @@
     languageKeyPrefix="TENANT"
     processorClass="<%=DataTableAjaxProcessor.class.getName()%>"
     entityClass="<%=Company.class.getName()%>" 
-    hiddenColumnsIndex="0,4,5,7,8"
+    hiddenColumnsIndex="0,4,5,8"
     sortedColumnIndex="1" 
     addVisible="true"
     linkColumnIndex="1"
@@ -68,5 +68,9 @@
     <fnrender columnIndex="6">
         return row['active_'] == '1'?'Yes':'No';
     </fnrender>
+    
+    <fnrender columnIndex="7"> 
+		return row['maxUsers'] == '0'? 'Unlimited': row['maxUsers'];
+	</fnrender>
 	
 </alepo-datatable:datatable>

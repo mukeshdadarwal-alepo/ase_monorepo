@@ -141,7 +141,8 @@ public class CompanyAction extends GenericCRUDPortlet
             String currencyFormat = ParamUtil.getString(req, "currencyFormat");
             UpdateFormatSettings(company.getCompanyId(), dateFormat, timeFormat, currencyFormat);
             addCustomFields(company, req);
-            updateLanguage(company.getCompanyId(), ParamUtil.getString(req, "selectedLanguage", "en_US"));
+            updateLanguageAndTimeZone(company.getCompanyId(), ParamUtil.getString(req, "selectedLanguage", "en_US"),
+                    ParamUtil.getString(req, "timeZone", "IST"));
             sendTenantCreationNotification(company, req);
             logger.info("Successfully created new company: " + webId);
             return new ActionResponseClass(0, "Tenant Added Successfully", company);
@@ -180,7 +181,7 @@ public class CompanyAction extends GenericCRUDPortlet
             updateCompanyProperties(company, virtualHost, mx, maxUsers, active);
             UpdateFormatSettings(companyId, dateFormat, timeFormat, currencyFormat);
             updateCustomFields(company, req);
-            updateLanguage(companyId, ParamUtil.getString(req, "selectedLanguage", "en_US"));
+            updateLanguageAndTimeZone(companyId, ParamUtil.getString(req, "selectedLanguage", "en_US"), ParamUtil.getString(req, "timeZone", "IST"));
             return new ActionResponseClass(0, "Tenant Updated Successfully", company);
         }
         catch (Exception ex)
@@ -191,13 +192,14 @@ public class CompanyAction extends GenericCRUDPortlet
     }
 
 
-    private void updateLanguage(long companyId, String languageId)
+    private void updateLanguageAndTimeZone(long companyId, String languageId, String timeZoneId)
     {
         try
         {
             User user = UserLocalServiceUtil.getUserByScreenName(companyId,
                     GetterUtil.getString(PropsUtil.get("default.admin.screen.name"), StringPool.BLANK));
             user.setLanguageId(languageId);
+            user.setTimeZoneId(timeZoneId);
             UserLocalServiceUtil.updateUser(user);
         }
         catch (PortalException e)
