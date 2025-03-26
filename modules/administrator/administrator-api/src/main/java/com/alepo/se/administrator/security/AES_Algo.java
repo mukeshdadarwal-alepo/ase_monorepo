@@ -71,10 +71,16 @@ public class AES_Algo extends EncoderAlgo {
 		}
 	}
 
+	public void setKey(byte[] key) {
+		this.key = key;
+	}
+
+	public byte[] getKey() {
+		return key;
+	}
+
 	/**
 	 * Initializes the encryption key and IV using XOR-based key generation
-	 *
-	 * @param The userdefined password key
 	 *
 	 * @AIGeneratedComment.
 	 */
@@ -83,36 +89,9 @@ public class AES_Algo extends EncoderAlgo {
 			// Initialize key array (32 bytes) and IV array (16 bytes)
 			this.key = new byte[KEY_SIZE];
 			this.iv = new byte[IV_SIZE];
-
-			// Convert user key directly to bytes using UTF-8
-			byte[] keyBytes = userKey.getBytes(UNICODE_FORMAT);
-
-			// Copy fixed part to first half of the key
-			System.arraycopy(FIXED_KEY, 0, this.key, 0, IV_SIZE);
-
-			// Process user key for second half
-			byte[] tempKey = new byte[IV_SIZE];
-			if (keyBytes.length > 0) {
-				// If key is shorter than 16 bytes, repeat it
-				for (int i = 0; i < IV_SIZE; i++) {
-					tempKey[i] = keyBytes[i % keyBytes.length];
-				}
-			} else {
-				// If no key provided, fill with spaces
-				Arrays.fill(tempKey, (byte) 0x20);
-			}
-
-			// XOR with fixed key for second half of final key
-			for (int i = 0; i < IV_SIZE; i++) {
-				this.key[IV_SIZE + i] = (byte) (tempKey[i] ^ FIXED_KEY[i]);
-			}
-
-			// Initialize IV to zeros
-			Arrays.fill(this.iv, (byte) 0);
-
-			// Secure cleanup of temporary buffers
-			Arrays.fill(keyBytes, (byte) 0);
-			Arrays.fill(tempKey, (byte) 0);
+	
+			// Use the helper method to generate the key and IV
+			generateKeyAndIV(userKey, this.key, this.iv);
 		} catch (Exception e) {
 			_log.error("Failed to initialize key and IV: " + e.getMessage(), e);
 		}
@@ -141,6 +120,91 @@ public class AES_Algo extends EncoderAlgo {
 		} catch (Exception e) {
 			_log.error("Encryption failed: " + e.getMessage(), e);
 			return null;
+		}
+	}
+
+	/**
+	 * Encrypts a plaintext string using a custom key.
+	 * This method creates a temporary encryption context with the provided key.
+	 *
+	 * @param plainText The text to encrypt
+	 * @param customKeyString The custom key string to use
+	 * @return The encrypted string in hexadecimal format
+	 */
+	public String encrypt(String plainText, String customKeyString) {
+		if (StringUtils.isBlank(plainText) || customKeyString == null) {
+			return "";
+		}
+
+		try {
+			// Create temporary key and IV
+			byte[] tempKey = new byte[KEY_SIZE];
+			byte[] tempIV = new byte[IV_SIZE];
+			
+			// Use the existing key generation logic with our custom key
+			generateKeyAndIV(customKeyString, tempKey, tempIV);
+			
+			// Create temporary encryption components
+			SecretKey tempSecretKey = new SecretKeySpec(tempKey, "AES");
+			IvParameterSpec tempIvSpec = new IvParameterSpec(tempIV);
+			Cipher tempCipher = Cipher.getInstance("AES/CBC/PKCS5Padding");
+			
+			// Initialize cipher and encrypt
+			tempCipher.init(Cipher.ENCRYPT_MODE, tempSecretKey, tempIvSpec);
+			byte[] utf8 = plainText.getBytes(UNICODE_FORMAT);
+			byte[] ciphertext = tempCipher.doFinal(utf8);
+			
+			// Clean up sensitive data
+			Arrays.fill(tempKey, (byte) 0);
+			
+			return new String(Hex.encodeHex(ciphertext));
+		} catch (Exception e) {
+			_log.error("Encryption with custom key failed: " + e.getMessage(), e);
+			return null;
+		}
+	}
+
+	/**
+	 * Helper method that generates key and IV for a given user key.
+	 * Extracted from initializeKeyAndIV for reuse.
+	 * 
+	 * @param userKey The user key to process
+	 * @param keyBuffer The buffer to store the generated key (must be KEY_SIZE bytes)
+	 * @param ivBuffer The buffer to store the generated IV (must be IV_SIZE bytes)
+	 */
+	private void generateKeyAndIV(String userKey, byte[] keyBuffer, byte[] ivBuffer) {
+		try {
+			// Convert user key directly to bytes using UTF-8
+			byte[] keyBytes = userKey.getBytes(UNICODE_FORMAT);
+
+			// Copy fixed part to first half of the key
+			System.arraycopy(FIXED_KEY, 0, keyBuffer, 0, IV_SIZE);
+
+			// Process user key for second half
+			byte[] tempKey = new byte[IV_SIZE];
+			if (keyBytes.length > 0) {
+				// If key is shorter than 16 bytes, repeat it
+				for (int i = 0; i < IV_SIZE; i++) {
+					tempKey[i] = keyBytes[i % keyBytes.length];
+				}
+			} else {
+				// If no key provided, fill with spaces
+				Arrays.fill(tempKey, (byte) 0x20);
+			}
+
+			// XOR with fixed key for second half of final key
+			for (int i = 0; i < IV_SIZE; i++) {
+				keyBuffer[IV_SIZE + i] = (byte) (tempKey[i] ^ FIXED_KEY[i]);
+			}
+
+			// Initialize IV to zeros
+			Arrays.fill(ivBuffer, (byte) 0);
+
+			// Secure cleanup of temporary buffers
+			Arrays.fill(keyBytes, (byte) 0);
+			Arrays.fill(tempKey, (byte) 0);
+		} catch (Exception e) {
+			_log.error("Failed to generate key and IV: " + e.getMessage(), e);
 		}
 	}
 
