@@ -174,18 +174,21 @@ function getRawFeeAmount(elementId) {
 	    }
 	}
 		
+	// Only modify the closing mechanism in the setMultipleChannels function
+	// This keeps all your existing code intact and only changes how the popup is closed
+
 	function setMultipleChannels() {
 	    try {
 	        localStorage.setItem("previousFees", JSON.stringify(feesArray));
-	
+
 	        // Reset fees
 	        selectedChannelsPeriodFee = 0.0;
 	        selectedChannelsSetupFee = 0.0;
 	        selectedChannelsDepositFee = 0.0;
-	
+
 	        let channelList = null;
 	        const previousChannels = '<%=previousChannels %>';
-	
+
 	        // If no channels are selected in this session but we had previous selections, keep them
 	        if (selectedData.length === 0 && previousChannels && previousChannels.trim() !== '') {
 	            channelList = previousChannels;
@@ -202,13 +205,13 @@ function getRawFeeAmount(elementId) {
 	                channelList = channelList ? channelList + "," + selectedData[i] : selectedData[i];
 	            }
 	        }
-	
+
 	        const parentWindow = Liferay.Util.getOpener();
 	        if (!parentWindow) {
 	            console.error("Parent window not available");
 	            return;
 	        }
-	
+
 	        try {
 	            // Update channel list in parent window
 	            if (channelList) {
@@ -216,19 +219,23 @@ function getRawFeeAmount(elementId) {
 	            } else {
 	                parentWindow.jQuery('#outputDataId<%=counter%>').val('');
 	            }
-	
-	            // Update fees
 	            setCalculatedFees();
-	
-	            // Close popup
-	            try {
-	                if (typeof closePopup === 'function') {
-	                    closePopup("listsPopup");
-	                } else {
-	                    parentWindow.jQuery('.cancel-button').click();
+	            var currentDialog = Liferay.Util.getWindow();
+	            if (currentDialog && typeof currentDialog.hide === 'function') {
+	                currentDialog.hide();
+	            } else {
+	                try {
+	                    // Close only the current modal without affecting parent
+	                    jQuery(window.document).find('.modal').modal('hide');
+	                } catch (err) {
+	                    console.warn("Could not close modal with jQuery:", err);
 	                }
-	            } catch (closeError) {
-	                console.error("Error closing popup:", closeError);
+	            }
+	            // Prevent default action if this is triggered by a form submit
+	            if (event) {
+	                event.preventDefault && event.preventDefault();
+	                event.stopPropagation && event.stopPropagation();
+	                return false;
 	            }
 	        } catch (e) {
 	            console.error("Error updating parent window:", e);
