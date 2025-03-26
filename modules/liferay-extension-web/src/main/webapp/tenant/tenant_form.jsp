@@ -174,6 +174,7 @@
     formatSettings.put("currencyFormat", "");
     formatSettings.put("selectedLanguage", "en_US");
     formatSettings.put("selectedCurrency", "USD");
+    formatSettings.put("selectedTimeZone", "Pacific/Midway");
     
     try {
         String queryStr = SqlQueriesUtil.getInstance().getQuery("TENANT_FORMAT_SETTINGS");
@@ -206,6 +207,7 @@
             currentCompany = CompanyLocalServiceUtil.getCompany(recId);
             User defaultuser = UserLocalServiceUtil.getUserByScreenName(recId, GetterUtil.getString(PropsUtil.get("default.admin.screen.name"), "master"));
             formatSettings.put("selectedLanguage", defaultuser.getLanguageId());
+            formatSettings.put("selectedTimeZone", defaultuser.getTimeZoneId());
            try {
 	            Organization organization = OrganizationLocalServiceUtil.getOrganization(currentCompany.getCompanyId(), currentCompany.getWebId());
 	            if (organization != null) {
@@ -396,15 +398,15 @@
                         </div>
                     </alepo-core:div>
                     
-                    <alepo-core:div dependson="currencyFormat" class="col-md-6 pb-2">
+                    <alepo-core:div dependson="timeZone" class="col-md-6 pb-2">
                         <div class="row">
-                            <alepo-core:span class="currencyFormat">
-                                <label class="field-label"><alepo-core:message key="CURRENCY_FORMAT" dependson="currencyFormat"/><font color="red">*</font></label>
+                            <alepo-core:span class="timeZone">
+                                <label class="field-label"><alepo-core:message key="TIME_ZONE" dependson="timeZone"/><font color="red">*</font></label>
                             </alepo-core:span>
                         </div>
                         <div class="row">
-                            <alepo-core:input name="currencyFormat" maxchars="20" class="form-control required" value="${currencyFormat}" />
-                        </div>
+					        <liferay-ui:input-time-zone name="timeZone" cssClass="form-control required" value="${selectedTimeZone}"/>
+					    </div>
                     </alepo-core:div>
                     
                     <alepo-core:div dependson="selectedLanguage" class="col-md-6 pb-2">
@@ -451,6 +453,18 @@
                             </select>
                         </div>
                     </alepo-core:div>
+                    
+                    <alepo-core:div dependson="currencyFormat" class="col-md-6 pb-2">
+                        <div class="row">
+                            <alepo-core:span class="currencyFormat">
+                                <label class="field-label"><alepo-core:message key="CURRENCY_FORMAT" dependson="currencyFormat"/><font color="red">*</font></label>
+                            </alepo-core:span>
+                        </div>
+                        <div class="row">
+                            <alepo-core:input name="currencyFormat" maxchars="20" class="form-control required" value="${currencyFormat}" />
+                        </div>
+                    </alepo-core:div>
+                    
                 </div>
             </div>
             
@@ -462,11 +476,11 @@
                     <alepo-core:div dependson="contactName" class="col-md-6 pb-2">
                         <div class="row">
                             <alepo-core:span class="contactName">
-                                <label class="field-label"><alepo-core:message key="PRIMARY_CONTACT_NAME" dependson="contactName"/></label>
+                                <label class="field-label"><alepo-core:message key="PRIMARY_CONTACT_NAME" dependson="contactName"/><font color="red">*</font></label>
                             </alepo-core:span>
                         </div>
                         <div class="row">
-                            <alepo-core:input name="contactName" maxchars="100" class="form-control" value="${contactName}" />
+                            <alepo-core:input name="contactName" maxchars="100" class="form-control required" value="${contactName}" />
                         </div>
                     </alepo-core:div>
                     
@@ -488,7 +502,7 @@
                             </alepo-core:span>
                         </div>
                         <div class="row">
-                            <alepo-core:input name="phone" maxchars="20" class="form-control" value="${phone}" />
+                            <alepo-core:input name="phone" id="phoneInput" maxchars="17" class="form-control" value="${phone}" placeholder="+1 (xxx) xxx-xxxx" pattern="\+1 \([0-9]{3}\) [0-9]{3}-[0-9]{4}" />
                         </div>
                     </alepo-core:div>
                     
@@ -730,5 +744,6 @@ function showLoadingOverlay() {
 function hideLoadingOverlay() {
     jQuery('#loadingOverlay').css('display', 'none');
 }
+
 
 </script>
