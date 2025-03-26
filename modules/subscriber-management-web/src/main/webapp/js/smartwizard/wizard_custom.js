@@ -182,8 +182,8 @@ function onSuccessExecute(data) {
 	try {
 		$('.alert').remove();
         var successText=data.statusText;
-		$('#releaseId').trigger("reset");
 		$('#smartwizard').smartWizard("goToStep", 0, false);
+		$('#releaseId').trigger("reset");
 		var url = getUser360User(data.additional.subscriberIndex,data.additional.subscriberId);
 		showSubscriberAddedAlert('#releaseId', data.statusText, url,data.additional.subscriberId, data.additional.password);
 		$('#productName').val("");
