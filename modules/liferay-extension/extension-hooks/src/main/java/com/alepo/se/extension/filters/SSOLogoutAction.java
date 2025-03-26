@@ -20,12 +20,15 @@ import com.liferay.portal.security.sso.openid.connect.OpenIdConnectProvider;
 import com.liferay.portal.security.sso.openid.connect.OpenIdConnectProviderRegistry;
 import com.liferay.portal.security.sso.openid.connect.configuration.OpenIdConnectConfiguration;
 
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.util.Collection;
 import java.util.Map;
 
 import javax.portlet.PortletPreferences;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
 
 import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
@@ -45,13 +48,14 @@ import com.alepo.se.extension.auth.AuthProviderFactory;
  * 
  * @author jitendra.jaware
  */
-@Component(immediate = true, property = "key=logout.events.post", service = LifecycleAction.class)
+@Component(immediate = true, property = "key=logout.events.pre", service = LifecycleAction.class)
 public class SSOLogoutAction implements LifecycleAction
 {
     // Configuration properties
     private static final String PROP_SSO_ENABLED = "alepo.sso.enabled";
     private static final String PROP_SSO_PROVIDER = "alepo.sso.provider";
     private static final String PROP_SSO_PROVIDER_NAME = "alepo.sso.providerName";
+    private static final String PROVIDER_OKTA = "okta";
 
     private boolean isSSOEnabled = false;
     private String providerName = "";
@@ -116,13 +120,30 @@ public class SSOLogoutAction implements LifecycleAction
                 JSONObject oidcJsonObject = JSONFactoryUtil.createJSONObject(oidcJson);
                 Object authEndpoint = oidcJsonObject.get("authorization_endpoint");
                 String authEndpointUrl = authEndpoint.toString();
-
-                // Get logout endpoint from the auth provider
-                String logoutEndpoint = authProvider.getLogoutEndpoint(authEndpointUrl);
- 
-                String redirectUri = getRedirectUrl(request);
-                String logoutUrl = logoutEndpoint + "?redirect_uri=" + redirectUri;
-                response.sendRedirect(logoutUrl);
+				HttpSession httpSession = lifecycleEvent.getRequest().getSession(false);
+				// Get logout endpoint from the auth provider
+				String logoutEndpoint = authProvider.getLogoutEndpoint(authEndpointUrl, httpSession);
+				String redirectUri = getRedirectUrl(request);
+				String logoutUrl = "";
+				if (PROVIDER_OKTA.equals(providerType.toLowerCase())) {
+					if (logoutEndpoint.contains("?id_token_hint=")
+							&& logoutEndpoint.indexOf("?id_token_hint=") + 14 < logoutEndpoint.length()) {
+						// Okta with valid ID token hint
+						logoutUrl = logoutEndpoint + "&post_logout_redirect_uri="
+								+ URLEncoder.encode(redirectUri, StandardCharsets.UTF_8.toString());
+						_log.debug("Redirecting to Okta logout URL with ID token");
+					} else {
+						// For Okta without valid ID token, redirect to default page
+						_log.debug("No valid ID token available for Okta logout, redirecting to default page");
+						response.sendRedirect(redirectUri);
+						return;
+					}
+					response.sendRedirect(logoutUrl);
+				} else {
+					// For non-Okta providers
+					logoutUrl = logoutEndpoint + "?redirect_uri=" + redirectUri;
+					response.sendRedirect(logoutUrl);
+				}
             }
             else
             {

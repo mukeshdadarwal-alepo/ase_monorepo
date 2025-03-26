@@ -1,5 +1,8 @@
 package com.alepo.se.extension.okta;
 
+import com.alepo.crm.provisioning.rest.client.AlepoRESTClient;
+import com.alepo.crm.provisioning.rest.client.AlepoRestClientFactory;
+import com.alepo.crm.provisioning.rest.client.RestResponse;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
@@ -41,7 +44,7 @@ public class OktaUtil {
 	public static final String PROP_SSO_CLIENT_ID = "alepo.sso.openIdConnectClientId";
 	public static final String PROP_SSO_CLIENT_SECRET = "alepo.sso.openIdConnectClientSecret";
 
-	private OktaUtil() {
+	public OktaUtil() {
 		// Load configuration from portal-ext.properties using common SSO properties
 		this.issuerUrl = PropsUtil.get(PROP_SSO_ISSUER_URL);
 		this.clientId = PropsUtil.get(PROP_SSO_CLIENT_ID);
@@ -130,6 +133,58 @@ public class OktaUtil {
 				// Close the connection
 				conn.disconnect();
 			}
+		}
+	}
+
+	/**
+	 * Exchanges a refresh token for a new ID token by calling Okta's token endpoint
+	 *
+	 * @param refreshToken The refresh token to use for the exchange
+	 * @return The ID token string
+	 * @throws AlepoCustomException If the token exchange fails
+	 */
+	public String getIdTokenFromRefreshToken(String refreshToken) throws AlepoCustomException {
+		try {
+			// Form the token endpoint URL
+			String tokenUrl = issuerUrl + "/v1/token";
+			_log.debug("Calling Okta token endpoint: " + tokenUrl);
+
+			// Get REST client instance
+			AlepoRESTClient client = AlepoRestClientFactory.getInstance().getClient(clientId, clientSecret,
+					"OktaClient", "Basic");
+
+			// Set up request parameters
+			client.addParameter("grant_type", "refresh_token");
+			client.addParameter("refresh_token", refreshToken);
+			client.addParameter("scope", "openid");
+
+			// Make the POST request
+			RestResponse response = client.post(tokenUrl);
+
+			// Check response
+			if (response.getStatusCode() != 200) {
+				_log.error("Okta token exchange failed with status code: " + response.getStatusCode() + ", Response: "
+						+ response.getStatusMessage());
+				throw new AlepoCustomException(
+						"Failed to exchange refresh token: HTTP error code " + response.getStatusCode());
+			}
+
+			// Parse response - using Liferay JSONObject
+			com.liferay.portal.kernel.json.JSONObject tokenResponse = response.getResponseObject();
+
+			// Extract ID token
+			if (!tokenResponse.has("id_token")) {
+				_log.error("Okta token response does not contain an ID token");
+				throw new AlepoCustomException("ID token not found in token response.");
+			}
+
+			String idToken = tokenResponse.getString("id_token");
+			_log.debug("Successfully retrieved ID token from refresh token.");
+
+			return idToken;
+		} catch (Exception e) {
+			_log.error("Error exchanging refresh token for ID token", e);
+			throw new AlepoCustomException("Unable to get ID token for logout.");
 		}
 	}
 }
