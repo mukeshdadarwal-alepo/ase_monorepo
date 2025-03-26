@@ -210,7 +210,7 @@ public class CloneUserStateUtil
         Map<Long, BankInstances> mapOfOldBank = new HashMap<Long, BankInstances>();
         DynamicQuery bankInstanceQuery = BankInstancesLocalServiceUtil.dynamicQuery()
                 .add(RestrictionsFactoryUtil.eq("crmSystemId", String.valueOf(subscriber.getSubscriberIndex())))
-                .add(RestrictionsFactoryUtil.isNotNull("associatedServices")).add(RestrictionsFactoryUtil.ne("associatedServices", ""));
+                .add(RestrictionsFactoryUtil.sqlRestriction("associatedServices IS NOT NULL AND associatedServices != ''"));
         List<BankInstances> bankInstanceList = (List) BankInstancesLocalServiceUtil.dynamicQuery(bankInstanceQuery);
         for (BankInstances bankInstance : bankInstanceList)
         {

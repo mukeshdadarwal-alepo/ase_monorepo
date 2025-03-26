@@ -247,7 +247,7 @@ public class RollBackUtil
         Map<Long, BankInstances> oldBankInstanceMap = (Map) ctx.getValue("rollbackbankInstance");
         DynamicQuery queyTogetCurrentBank = BankInstancesLocalServiceUtil.dynamicQuery()
                 .add(RestrictionsFactoryUtil.eq("crmSystemId", String.valueOf(subscriberIndex)))
-                .add(RestrictionsFactoryUtil.isNotNull("associatedServices")).add(RestrictionsFactoryUtil.ne("associatedServices", ""));
+                .add(RestrictionsFactoryUtil.sqlRestriction("associatedServices IS NOT NULL AND associatedServices != ''"));
         List<BankInstances> currentBankinstance = (List) BankInstancesLocalServiceUtil.dynamicQuery(queyTogetCurrentBank);
         for (BankInstances bankInstance : currentBankinstance)
         {
