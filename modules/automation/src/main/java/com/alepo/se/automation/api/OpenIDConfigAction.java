@@ -192,7 +192,7 @@ public class OpenIDConfigAction implements LifecycleAction
             dictionary.put("openIdConnectClientSecret", openIdConnectClientSecret);
             dictionary.put("providerName", providerName);
             dictionary.put("issuerURL", issuerURL);
-            dictionary.put("scopes", "openid email profile");
+            dictionary.put("scopes", "openid email profile offline_access");
             dictionary.put("subjectTypes", new String[]{"public"});
             dictionary.put("tokenConnectionTimeout", 1000);
             dictionary.put("idTokenSigningAlgValues", new String[]{"RS256"});
