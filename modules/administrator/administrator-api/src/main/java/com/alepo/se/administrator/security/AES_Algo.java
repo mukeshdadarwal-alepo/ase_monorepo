@@ -124,12 +124,19 @@ public class AES_Algo extends EncoderAlgo {
 	}
 
 	/**
-	 * Encrypts a plaintext string using a custom key.
-	 * This method creates a temporary encryption context with the provided key.
-	 *
-	 * @param plainText The text to encrypt
-	 * @param customKeyString The custom key string to use
-	 * @return The encrypted string in hexadecimal format
+	 * Encrypts the provided plain text using AES/CBC/PKCS5Padding algorithm with a custom key.
+	 * This method generates a temporary key and initialization vector (IV) from the custom key string,
+	 * performs the encryption, and returns the result as a hexadecimal string.
+	 * 
+	 * The method handles null or blank input by returning an empty string. If encryption fails
+	 * for any reason, the error is logged and null is returned.
+	 * 
+	 * After encryption, the method securely clears the temporary key from memory.
+	 * 
+	 * @param plainText The text to be encrypted. If null or blank, an empty string is returned.
+	 * @param customKeyString The string used to generate the encryption key and IV. If null, an empty string is returned.
+	 * @return The encrypted text as a hexadecimal string, an empty string if input is invalid, or null if encryption fails.
+	 * @AIGeneratedComment
 	 */
 	public String encrypt(String plainText, String customKeyString) {
 		if (StringUtils.isBlank(plainText) || customKeyString == null) {
@@ -165,13 +172,23 @@ public class AES_Algo extends EncoderAlgo {
 	}
 
 	/**
-	 * Helper method that generates key and IV for a given user key.
-	 * Extracted from initializeKeyAndIV for reuse.
-	 * 
-	 * @param userKey The user key to process
-	 * @param keyBuffer The buffer to store the generated key (must be KEY_SIZE bytes)
-	 * @param ivBuffer The buffer to store the generated IV (must be IV_SIZE bytes)
-	 */
+	* Generates a secure encryption key and initialization vector (IV) based on a user-provided key string.
+	* The method creates a composite key by combining a fixed internal key with the user key,
+	* and initializes the IV buffer with zeros.
+	* 
+	* The key generation process works as follows:
+	* 1. First half of the key buffer is filled with the fixed key
+	* 2. Second half is derived by XORing a processed version of the user key with the fixed key
+	* 3. The IV buffer is initialized to all zeros
+	* 
+	* The method implements proper secure practices by clearing sensitive data from temporary buffers
+	* after use.
+	*
+	* @param userKey The user-provided key string used to customize the encryption key
+	* @param keyBuffer The pre-allocated buffer where the generated key will be stored
+	* @param ivBuffer The pre-allocated buffer where the initialization vector will be stored
+	* @AIGeneratedComment
+	*/
 	private void generateKeyAndIV(String userKey, byte[] keyBuffer, byte[] ivBuffer) {
 		try {
 			// Convert user key directly to bytes using UTF-8
