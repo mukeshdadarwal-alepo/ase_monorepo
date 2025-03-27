@@ -108,7 +108,7 @@ public class OIDCRoleMappingPostLoginAction implements LifecycleAction
         } catch (Exception e) {
             LOG.warn("Error retrieving refresh token from OIDC session: {}", e.getMessage());
         }
-        LOG.debug("OIDC Refresh token: {}", refreshToken);
+
         try
         {
             User user = _portal.getUser(lifecycleEvent.getRequest());
