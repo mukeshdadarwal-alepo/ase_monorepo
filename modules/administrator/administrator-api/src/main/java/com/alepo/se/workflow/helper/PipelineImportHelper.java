@@ -4,6 +4,7 @@ import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.model.PipelineOperations;
 import com.alepo.se.administrator.model.PipelineProcessors;
 import com.alepo.se.administrator.utils.ActionResponseClass;
+import com.alepo.se.utils.constants.AdminConstants;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.utils.io.FileUtils;
 import com.alepo.se.workflow.handler.DelegateHandler;
@@ -53,7 +54,6 @@ public class PipelineImportHelper
 {
 
     private static final Log _log = LogFactoryUtil.getLog(PipelineImportHelper.class);
-    String ASE_HOME;
 
 
     /**
@@ -65,7 +65,6 @@ public class PipelineImportHelper
      */
     public PipelineImportHelper()
     {
-        ASE_HOME = System.getProperty("catalina.base");
     }
 
 
@@ -200,29 +199,19 @@ public class PipelineImportHelper
             String exportFolder = getDBSpecificPipelineExportFolder();
             Company company = CompanyLocalServiceUtil.getCompany(CompanyThreadLocal.getCompanyId());
             boolean isDefaultTenant = company.getWebId().equalsIgnoreCase(PropsUtil.get(PropsKeys.COMPANY_DEFAULT_WEB_ID));
-            String dir = null;
-            String importedpipeline = null;
-            if (isDefaultTenant)
-            {
-                dir = ASE_HOME + File.separator + "conf" + File.separator + "ase" + File.separator + "pipeline" + File.separator + exportFolder;
-                importedpipeline = dir + File.separator + "importedpipeline";
-            }
-            else
-            {
-                dir = ASE_HOME + File.separator + "conf" + File.separator + "ase" + File.separator + "pipeline" + File.separator + exportFolder
-                        + File.separator + "tenant";
-                importedpipeline = ASE_HOME + File.separator + "conf" + File.separator + "ase" + File.separator + company.getCompanyId()
-                        + File.separator + "pipeline" + File.separator + exportFolder + File.separator + "importedpipeline";
-            }
+            String pipelineDirName = isDefaultTenant
+                    ? AdminConstants.ASE_FOLDER + File.separator + "pipeline" + File.separator + exportFolder
+                    : AdminConstants.ASE_FOLDER + File.separator + company.getCompanyId() + File.separator + "pipeline";
+            File pipelineDirectory = new File(pipelineDirName);
+            String importedpipeline = pipelineDirName + File.separator + "imported";
             File importedpipelineDir = new File(importedpipeline);
             boolean isCreated = importedpipelineDir.mkdirs();
             if (!isCreated)
             {
                 _log.warn("Import directory is not present , it will create" + importedpipelineDir.getAbsolutePath());
             }
-            _log.info("Searching pipeline files in folder :" + dir);
-            File directory = new File(dir);
-            File[] listFiles = directory.listFiles();
+            _log.info("Searching pipeline files in folder :" + pipelineDirName);
+            File[] listFiles = pipelineDirectory.listFiles();
             Arrays.sort(listFiles);
             for (File srcFile : listFiles)
             {
