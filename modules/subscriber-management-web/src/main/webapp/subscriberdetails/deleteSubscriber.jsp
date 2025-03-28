@@ -58,7 +58,17 @@
 					$('.response').remove();
 					if($('#deleteusers-customer-fm').valid()){
 						actionHTML = $('.actions').html();
-						showProgressAlert('#deleteusers-customer-fm');
+						var $button = $('#delete-button');
+                        $button.prop('disabled', true);
+                        // Find existing icon and replace with spinner
+                        var $icon = $button.find('i');
+                        if ($icon.length > 0) {
+                            $icon.data('original-class', $icon.attr('class'));
+                            $icon.attr('class', 'spin-icon fa fa-spinner fa-spin');
+                        } else {
+                            // If no icon exists, prepend spinner
+                            $button.prepend('<i class="spin-icon fa fa-spinner fa-spin"></i> ');
+                        }
 						return true;
 					}
 					return false;
