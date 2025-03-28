@@ -149,6 +149,12 @@ public class SSOLoginFilter implements Filter
                 String openIdConnectProviderName = openIdConnectProviderNames.iterator().next();
                 HttpSession session = request.getSession(false);
                 session.setAttribute("redirect_uri", "redirect_urixyz");
+                // Check if already authenticated in Liferay
+                if (request.getRemoteUser() != null) {
+                    _log.debug("User already authenticated, continuing filter chain");
+                    filterChain.doFilter(request, response);
+                    return;
+                }
                 // Request Provider's authentication
                 openIdConnectServiceHandler.requestAuthentication(openIdConnectProviderName, request, response);
             }
