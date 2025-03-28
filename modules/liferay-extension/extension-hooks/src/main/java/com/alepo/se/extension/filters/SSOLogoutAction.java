@@ -44,6 +44,11 @@ import com.alepo.se.extension.auth.AuthProviderFactory;
  * functionality. It is designed to interact with the SSO authentication system to
  * perform tasks such as redirecting users after logout and cleaning up session data.
  *
+ * This component is configured to trigger on 'logout.events.pre' rather than 'logout.events.post'
+ * because we need access to the user's session data before Liferay invalidates it during logout.
+ * The session object contains critical information (such as ID tokens) needed to properly
+ * redirect users to the SSO provider's logout endpoint.
+ *
  * @AIGeneratedComment.
  * 
  * @author jitendra.jaware
