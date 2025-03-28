@@ -192,7 +192,13 @@ public class OpenIDConfigAction implements LifecycleAction
             dictionary.put("openIdConnectClientSecret", openIdConnectClientSecret);
             dictionary.put("providerName", providerName);
             dictionary.put("issuerURL", issuerURL);
-            dictionary.put("scopes", "openid email profile");
+            /**
+             * Added "offline_access" scope to request refresh tokens from the OpenID provider.
+             * Without this scope, the authentication flow will not return refresh tokens,
+             * which are necessary for maintaining user sessions without requiring re-authentication
+             * when access tokens expire.
+             */
+            dictionary.put("scopes", "openid email profile offline_access");
             dictionary.put("subjectTypes", new String[]{"public"});
             dictionary.put("tokenConnectionTimeout", 1000);
             dictionary.put("idTokenSigningAlgValues", new String[]{"RS256"});
