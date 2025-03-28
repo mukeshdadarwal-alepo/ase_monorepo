@@ -129,8 +129,8 @@ public class CompanyModelListener extends BaseModelListener<Company>
 
     private void performAllImports(Company company)
     {
-        processSystemUserImport(company);
         processTemplateFiles(company);
+        processSystemUserImport(company);
         startPipelineImport(company);
         startLarImport(company);
     }

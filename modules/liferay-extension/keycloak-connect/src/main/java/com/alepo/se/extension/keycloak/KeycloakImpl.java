@@ -82,13 +82,14 @@ import org.osgi.service.component.annotations.Reference;
  * between the application and Keycloak.
  *
  * @AIGeneratedComment.
- * 
+ *
  * @author jitendra.jaware
  */
 @Component(immediate = true, property = {}, service = KeycloakService.class)
 public class KeycloakImpl implements KeycloakService
 {
 
+    private boolean isKeycloakConfigInitialized = false;
     private String masterRealm = "master";
     private String masterClientId = "admin-cli";
     private String clientRealm;
@@ -172,7 +173,8 @@ public class KeycloakImpl implements KeycloakService
      */
     private void initializeKeycloakClient()
     {
-        if (isSSOEnabled)
+        _log.info("isKeycloakConfigInitialized: " + isKeycloakConfigInitialized);
+        if (isSSOEnabled && isKeycloakConfigInitialized)
         {
             KeycloakBuilder resteasyClientBuilder = KeycloakBuilder.builder()
                     .resteasyClient(new ResteasyClientBuilder().connectionPoolSize(10).build());
@@ -247,6 +249,7 @@ public class KeycloakImpl implements KeycloakService
                 _log.debug("Keycloak clientId :" + clientId + ", clientRealm" + clientRealm + " serverURL :" + serverURL + " realmUrl: " + realmUrl);
                 _log.trace("Keycloak publicKey fetched : " + realmPublicKey);
                 _log.info("Keycloak client configuration read successfully!");
+                isKeycloakConfigInitialized = true;
             }
         }
         catch (ProviderException | JSONException e)
@@ -283,7 +286,7 @@ public class KeycloakImpl implements KeycloakService
     @Override
     public void deleteUser(User userObj)
     {
-        if (isSSOEnabled)
+        if (isSSOEnabled && isKeycloakConfigInitialized)
         {
             try
             {
@@ -320,7 +323,7 @@ public class KeycloakImpl implements KeycloakService
     @Override
     public void changePassword(User userObj, String newPassword, boolean passwordReset) throws PortalException
     {
-        if (isSSOEnabled)
+        if (isSSOEnabled && isKeycloakConfigInitialized)
         {
             String keycloakUserId = getKeycloakUserId(userObj);
             if (!keycloakUserId.isEmpty())
@@ -397,7 +400,7 @@ public class KeycloakImpl implements KeycloakService
     @Override
     public void updateKeycloakUser(User userObj, SystemUserExtended extendedUser)
     {
-        if (isSSOEnabled)
+        if (isSSOEnabled && isKeycloakConfigInitialized)
         {
             try
             {
@@ -447,7 +450,7 @@ public class KeycloakImpl implements KeycloakService
     @Override
     public void updateUserStatus(User userObj, boolean status)
     {
-        if (isSSOEnabled)
+        if (isSSOEnabled && isKeycloakConfigInitialized)
         {
             try
             {
@@ -483,7 +486,7 @@ public class KeycloakImpl implements KeycloakService
      */
     public void updateKeycloakUserRoleForOtherClient(User userObj, String ClientName, String roleNames)
     {
-        if (isSSOEnabled)
+        if (isSSOEnabled && isKeycloakConfigInitialized)
         {
             try
             {
@@ -523,7 +526,7 @@ public class KeycloakImpl implements KeycloakService
 
     /**
      * Assigns all available client roles from all Keycloak clients to a specific user.
-     * 
+     *
      * @param userObj The Liferay User object
      * @param realm The Keycloak realm name
      * @param keycloakUserId The Keycloak user ID
@@ -574,7 +577,7 @@ public class KeycloakImpl implements KeycloakService
     @Override
     public void addKeycloakUser(User userObj, String password1, SystemUserExtended extendedUser)
     {
-        if (isSSOEnabled)
+        if (isSSOEnabled && isKeycloakConfigInitialized)
         {
             try
             {
@@ -671,7 +674,7 @@ public class KeycloakImpl implements KeycloakService
     @Override
     public void updateKeycloakUserRole(User userObj)
     {
-        if (isSSOEnabled)
+        if (isSSOEnabled && isKeycloakConfigInitialized)
         {
             try
             {
@@ -704,7 +707,7 @@ public class KeycloakImpl implements KeycloakService
      */
     private void updateKeycloakUserRole(User userObj, UserResource keycloakUserResource)
     {
-        if (isSSOEnabled)
+        if (isSSOEnabled && isKeycloakConfigInitialized)
         {
             try
             {
@@ -932,7 +935,7 @@ public class KeycloakImpl implements KeycloakService
     @Override
     public void deleteRole(Role role)
     {
-        if (isSSOEnabled)
+        if (isSSOEnabled && isKeycloakConfigInitialized)
         {
             getKeycloak().realm(getRealmName()).roles().deleteRole(role.getName());
         }
@@ -1234,7 +1237,7 @@ public class KeycloakImpl implements KeycloakService
      * modifies the "crm-keycloak-oidc" provider with realm-specific settings. It replaces
      * "alepo" with the new realm name in URLs and updates client secret if a new one is
      * generated.
-     * 
+     *
      * @param realmName The name of the realm containing the Identity Provider
      * @return boolean True if update was successful, false otherwise
      */
@@ -1282,7 +1285,7 @@ public class KeycloakImpl implements KeycloakService
      * Generates a new client secret for the CRM client if it's confidential. This method
      * does not modify the client's access type, but only generates a new secret if the
      * client is already set to confidential.
-     * 
+     *
      * @param realmName The name of the realm containing the client
      * @return String The new client secret, or null if the client is not confidential or
      *         an error occurs
@@ -1330,7 +1333,7 @@ public class KeycloakImpl implements KeycloakService
     /**
      * Updates the createRealm method to focus on updating the Identity Provider after
      * realm creation and import.
-     * 
+     *
      * @param newRealmName The name of the new realm
      * @return boolean True if realm creation and configuration succeeded, false otherwise
      */
@@ -1371,7 +1374,7 @@ public class KeycloakImpl implements KeycloakService
 
     /**
      * Retrieves the client secret for a specified client using direct HTTP calls.
-     * 
+     *
      * @param realmName The name of the realm containing the client
      * @param clientId The client ID of the client
      * @return String The current client secret, or null if not found or an error occurs

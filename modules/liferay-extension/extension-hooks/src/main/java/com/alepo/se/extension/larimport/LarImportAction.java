@@ -1,5 +1,6 @@
 package com.alepo.se.extension.larimport;
 
+import com.alepo.se.utils.constants.AdminConstants;
 import com.liferay.exportimport.kernel.configuration.ExportImportConfigurationSettingsMapFactory;
 import com.liferay.exportimport.kernel.configuration.ExportImportConfigurationSettingsMapFactoryUtil;
 import com.liferay.exportimport.kernel.configuration.constants.ExportImportConfigurationConstants;
@@ -51,7 +52,7 @@ import org.osgi.service.component.annotations.Reference;
  * services to successfully complete the import process.
  *
  * @AIGeneratedComment.
- * 
+ *
  * @author jitendra.jaware
  */
 @Component(immediate = true, property = {"service.ranking:Integer=1"}, service = LarImportAction.class)
@@ -106,37 +107,23 @@ public class LarImportAction
     public void processLarImport(Company company)
     {
         boolean isDefaultTenant = company.getWebId().equalsIgnoreCase(PropsUtil.get(PropsKeys.COMPANY_DEFAULT_WEB_ID));
-        String guestLar = null;
-        String adminLar = null;
-        if (isDefaultTenant)
-        {
-            guestLar = PropsUtil.get("default.group.Guest.private.layouts.lar");
-            adminLar = PropsUtil.get("default.group.admin.private.layouts.lar");
-        }
-        else
-        {
-            guestLar = System.getProperty("catalina.home") + File.separator + "conf" + File.separator + "ase" + File.separator + "menu"
-                    + File.separator + "tenant" + File.separator + "GuestSite.lar";
-            adminLar = System.getProperty("catalina.home") + File.separator + "conf" + File.separator + "ase" + File.separator + "menu"
-                    + File.separator + "tenant" + File.separator + "AdminSite.lar";
-        }
-        processGuestLarImport(guestLar, company, isDefaultTenant);
-        processAdminLarImport(adminLar, company, isDefaultTenant);
+        String larBasePath = isDefaultTenant
+                ? AdminConstants.ASE_FOLDER + File.separator + "menu"
+                : AdminConstants.ASE_FOLDER + File.separator + company.getCompanyId() + File.separator + "menu";
+        processGuestLarImport(larBasePath, company);
+        processAdminLarImport(larBasePath, company);
     }
 
 
-    private void processGuestLarImport(String guestLar, Company company, boolean isDefaultTenant)
+    private void processGuestLarImport(String larBasePath, Company company)
     {
-        String basePath = System.getProperty("catalina.home") + File.separator + "conf" + File.separator + "ase";
-        String importCheckPath = basePath + File.separator + (isDefaultTenant ? "menu" : company.getCompanyId() + File.separator + "menu")
-                + File.separator + "imported" + File.separator + "GuestSite.lar";
-        File importCheckDir = new File(importCheckPath);
-        File guestLarFile = new File(guestLar);
-        if (guestLarFile.exists() && !importCheckDir.exists())
+        File guestLarFile = new File(larBasePath + File.separator + "GuestSite.lar");
+        File importedGuestLarFile = new File(guestLarFile.getParent() + File.separator + "imported" + File.separator + "GuestSite.lar");
+        if (guestLarFile.exists() && !importedGuestLarFile.exists())
         {
-            _logger.info("Lar file found for 'Guest' Site, importing - " + guestLar);
-            processGuestFile(guestLarFile, company, isDefaultTenant);
-            _logger.info("Guest LAR import completed and marked as imported in " + importCheckPath);
+            _logger.info("Lar file found for 'Guest' Site, importing - " + guestLarFile.getAbsolutePath());
+            processGuestFile(guestLarFile, company);
+            _logger.info("Guest LAR import completed and marked as imported in " + importedGuestLarFile.getAbsolutePath());
         }
         else
         {
@@ -145,18 +132,15 @@ public class LarImportAction
     }
 
 
-    private void processAdminLarImport(String adminLar, Company company, boolean isDefaultTenant)
+    private void processAdminLarImport(String larBasePath, Company company)
     {
-        String basePath = System.getProperty("catalina.home") + File.separator + "conf" + File.separator + "ase";
-        String importCheckPath = basePath + File.separator + (isDefaultTenant ? "menu" : company.getCompanyId() + File.separator + "menu")
-                + File.separator + "imported" + File.separator + "AdminSite.lar";
-        File importCheckDir = new File(importCheckPath);
-        File adminLarFile = new File(adminLar);
-        if (adminLarFile.exists() && !importCheckDir.exists())
+        File adminLarFile = new File(larBasePath + File.separator + "AdminSite.lar");
+        File importedAdminLarFile = new File(adminLarFile.getParent() + File.separator + "imported" + File.separator + "AdminSite.lar");
+        if (adminLarFile.exists() && !importedAdminLarFile.exists())
         {
-            _logger.info("Lar file found for 'Admin' Site, importing - " + adminLar);
-            processAdminFile(adminLarFile, company, isDefaultTenant);
-            _logger.info("Admin LAR import completed and marked as imported in " + importCheckPath);
+            _logger.info("Lar file found for 'Admin' Site, importing - " + adminLarFile.getAbsolutePath());
+            processAdminFile(adminLarFile, company);
+            _logger.info("Admin LAR import completed and marked as imported in " + importedAdminLarFile.getAbsolutePath());
         }
         else
         {
@@ -175,7 +159,7 @@ public class LarImportAction
      *
      * @AIGeneratedComment.
      */
-    private void processGuestFile(File larFile, Company company, boolean isDefaultTenant)
+    private void processGuestFile(File larFile, Company company)
     {
         Thread thread = new Thread(() -> {
             try
@@ -187,7 +171,7 @@ public class LarImportAction
                 _logger.error("Error in processing guest file: " + e.getMessage());
             }
             _logger.info("Calling importGuestFile ");
-            importGuestFile(larFile, company, isDefaultTenant);
+            importGuestFile(larFile, company);
         });
         thread.setName("Guest-Lar-Import-" + company.getCompanyId());
         thread.start();
@@ -204,7 +188,7 @@ public class LarImportAction
      *
      * @AIGeneratedComment.
      */
-    private void importGuestFile(File larFile, Company company, boolean isDefaultTenant)
+    private void importGuestFile(File larFile, Company company)
     {
         try
         {
@@ -217,7 +201,7 @@ public class LarImportAction
                 Group group = groupList.get(0);
                 User user = UserLocalServiceUtil.fetchUserByScreenName(company.getCompanyId(), PropsUtil.get(PropsKeys.DEFAULT_ADMIN_SCREEN_NAME));
                 setPermissionChecker(user);
-                importGuestCommunityLar(user, group, larFile, company, isDefaultTenant);
+                importGuestCommunityLar(user, group, larFile);
             }
         }
         catch (Exception e)
@@ -267,7 +251,7 @@ public class LarImportAction
      *
      * @AIGeneratedComment.
      */
-    private void importGuestCommunityLar(User user, Group group, File larFile, Company company, boolean isDefaultTenant)
+    private void importGuestCommunityLar(User user, Group group, File larFile)
     {
         try
         {
@@ -319,7 +303,7 @@ public class LarImportAction
             group.setManualMembership(false);
             GroupLocalServiceUtil.updateGroup(group);
             _logger.info("Guest site update successfully! " + group.getGroupKey());
-            moveFile(larFile, company, isDefaultTenant);
+            moveFile(larFile);
         }
         catch (PortalException e)
         {
@@ -337,11 +321,14 @@ public class LarImportAction
      *
      * @AIGeneratedComment.
      */
-    private void processAdminFile(File adminLarFile, Company company, boolean isDefaultTenant)
+    private void processAdminFile(File adminLarFile, Company company)
     {
         Thread thread = new Thread(() -> {
+            User user = UserLocalServiceUtil.fetchUserByScreenName(company.getCompanyId(), PropsUtil.get(PropsKeys.DEFAULT_ADMIN_SCREEN_NAME));
+            Group group = createAdminSite(user, adminLarFile, company);
             try
             {
+                _logger.info("Waiting for 1 mins.... ");
                 Thread.sleep(60000);
             }
             catch (InterruptedException e)
@@ -349,10 +336,28 @@ public class LarImportAction
                 _logger.error("Error in processing admin file: " + e.getMessage());
             }
             _logger.info("Calling importAdminFile ");
-            importAdminFile(adminLarFile, company, isDefaultTenant);
+            importAdminCommunityLar(user, group, adminLarFile);
         });
         thread.setName("Admin-Lar-Import-" + company.getCompanyId());
         thread.start();
+    }
+
+
+    private Group createAdminSite(User user, File adminLarFile, Company company)
+    {
+        try
+        {
+            setPermissionChecker(user);
+            _logger.info("Creating site admin");
+            Group group = createSiteGroup(user);
+            _logger.info("Admin site created successfully!");
+            return group;
+        }
+        catch (Exception e)
+        {
+            _logger.error("Failed to import Lar with reason : " + e.getMessage());
+        }
+        return null;
     }
 
 
@@ -402,33 +407,6 @@ public class LarImportAction
 
 
     /**
-     * Imports the administration-related LAR file. This method is specifically used to
-     * import administrative configurations and data from a given LAR file. It is a part
-     * of the setup process for administrative content within the LifeRay platform.
-     *
-     * @param adminLarFile The LAR file containing administrative data.
-     *
-     * @AIGeneratedComment.
-     */
-    private void importAdminFile(File adminLarFile, Company company, boolean isDefaultTenant)
-    {
-        try
-        {
-            User user = UserLocalServiceUtil.fetchUserByScreenName(company.getCompanyId(), PropsUtil.get(PropsKeys.DEFAULT_ADMIN_SCREEN_NAME));
-            setPermissionChecker(user);
-            _logger.info("Creating site admin");
-            Group group = createSiteGroup(user);
-            _logger.info("Admin site created successfully!");
-            importAdminCommunityLar(user, group, adminLarFile, company, isDefaultTenant);
-        }
-        catch (Exception e)
-        {
-            _logger.error("Failed to import Lar with reason : " + e.getMessage());
-        }
-    }
-
-
-    /**
      * Imports the LAR (LifeRay Archive) file for the admin community. This method is
      * responsible for taking the LAR file provided and importing it into the specified
      * group, which represents a community or site within the LifeRay platform. It is
@@ -441,7 +419,7 @@ public class LarImportAction
      *
      * @AIGeneratedComment.
      */
-    private void importAdminCommunityLar(User user, Group group, File larFile, Company company, boolean isDefaultTenant)
+    private void importAdminCommunityLar(User user, Group group, File larFile)
     {
         try
         {
@@ -496,7 +474,7 @@ public class LarImportAction
             group.setManualMembership(false);
             GroupLocalServiceUtil.updateGroup(group);
             _logger.info("Admin site update successfully! " + group.getGroupKey());
-            moveFile(larFile, company, isDefaultTenant);
+            moveFile(larFile);
         }
         catch (PortalException e)
         {
@@ -505,22 +483,12 @@ public class LarImportAction
     }
 
 
-    private void moveFile(File larFile, Company company, boolean isDefaultTenant)
+    private void moveFile(File larFile)
     {
         _logger.info("Moving lar file to imported location !");
         try
         {
-            File destination;
-            if (isDefaultTenant)
-            {
-                destination = new File(larFile.getParent() + File.separator + "imported" + File.separator + larFile.getName());
-            }
-            else
-            {
-                String companyImportPath = System.getProperty("catalina.home") + File.separator + "conf" + File.separator + "ase" + File.separator
-                        + company.getCompanyId() + File.separator + "menu" + File.separator + "imported";
-                destination = new File(companyImportPath + File.separator + larFile.getName());
-            }
+            File destination = new File(larFile.getParent() + File.separator + "imported" + File.separator + larFile.getName());
             if (!destination.getParentFile().exists())
             {
                 boolean dirCreated = destination.getParentFile().mkdirs();
@@ -530,16 +498,8 @@ public class LarImportAction
                     return;
                 }
             }
-            if (isDefaultTenant)
-            {
-                FileUtil.move(larFile, destination);
-                _logger.info("Successfully moved LAR file to: " + destination.getPath());
-            }
-            else
-            {
-                FileUtil.copyFile(larFile, destination);
-                _logger.info("Successfully copied LAR file to: " + destination.getPath());
-            }
+            FileUtil.move(larFile, destination);
+            _logger.info("Successfully moved LAR file to: " + destination.getPath());
         }
         catch (Exception e)
         {

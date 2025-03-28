@@ -5,7 +5,8 @@ Revision: HEAD
 Branch: main
 Export-Package: com.alepo.se.hooks.constants,\
 	com.alepo.se.extension.listener,\
-	com.alepo.se.extension.larimport
+	com.alepo.se.extension.larimport,\
+	com.alepo.se.extension.util
 -includeresource: @commons-httpclient-3.1.jar,@commons-codec-1.13.jar
 -sources: true
 -jsp: *.jsp,*.jspf
