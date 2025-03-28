@@ -9,10 +9,7 @@ import com.liferay.portal.kernel.model.Company;
 import com.liferay.portal.kernel.module.framework.ModuleServiceLifecycle;
 import com.liferay.portal.kernel.service.CompanyLocalServiceUtil;
 import com.liferay.portal.kernel.service.GroupLocalService;
-import com.liferay.portal.kernel.util.PropsKeys;
-import com.liferay.portal.kernel.util.PropsUtil;
 
-import java.io.File;
 import java.util.List;
 
 import org.osgi.service.component.annotations.Activate;
@@ -29,7 +26,7 @@ import org.osgi.service.component.annotations.Reference;
  * LAR imports when the application starts or when triggered by specific lifecycle events.
  *
  * @AIGeneratedComment.
- * 
+ *
  * @author jitendra.jaware
  */
 @Component(immediate = true, property = {"key=global.startup.events", "service.ranking:Integer=1"}, service = LifecycleAction.class)

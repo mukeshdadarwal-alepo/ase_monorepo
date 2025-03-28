@@ -2,6 +2,7 @@ package com.alepo.se.extension.utils;
 
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.administrator.utils.ActionResponseClass;
+import com.alepo.se.utils.constants.AdminConstants;
 import com.alepo.se.utils.io.FileUtils;
 import com.alepo.se.utils.pojo.LogWriterVO;
 import com.liferay.portal.kernel.exception.PortalException;
@@ -44,30 +45,17 @@ public class SystemUserImportHelper
     public void processSystemUserImport(Company company)
     {
         boolean isDefaultTenant = company.getWebId().equalsIgnoreCase(PropsUtil.get(PropsKeys.COMPANY_DEFAULT_WEB_ID));
-        String fileLocation = null;
-        String importedFileLocation = null;
-        if (isDefaultTenant)
-        {
-            fileLocation = System.getProperty("catalina.base") + File.separator + "conf" + File.separator + "ase" + File.separator + "TPL"
-                    + File.separator + "systemusers_ext.properties";
-            importedFileLocation = System.getProperty("catalina.base") + File.separator + "conf" + File.separator + "ase" + File.separator + "TPL"
-                    + File.separator + "imported" + File.separator + "systemusers_ext.properties";
-        }
-        else
-        {
-            fileLocation = System.getProperty("catalina.home") + File.separator + "conf" + File.separator + "ase" + File.separator + "TPL"
-                    + File.separator + "tenant" + File.separator + "systemusers_ext.properties";
-            importedFileLocation = System.getProperty("catalina.base") + File.separator + "conf" + File.separator + "ase" + File.separator
-                    + company.getCompanyId() + File.separator + "TPL" + File.separator + "imported" + File.separator + "systemusers_ext.properties";
-        }
+        String fileLocation = isDefaultTenant
+                ? AdminConstants.ASE_FOLDER + File.separator + "TPL" + File.separator + "systemusers_ext.properties"
+                : AdminConstants.ASE_FOLDER + File.separator + company.getCompanyId() + "TPL" + File.separator + "systemusers_ext.properties";
         File importFile = new File(fileLocation);
-        File importedFile = new File(importedFileLocation);
+        File importedFile = new File(importFile.getParent() + "imported" + File.separator + "systemusers_ext.properties");
         if (importFile.exists() && !importedFile.exists())
         {
             Thread thread = new Thread(() -> {
                 CompanyThreadLocal.setCompanyId(waitForDependencies(company));
                 logger.info("Calling import System User ");
-                importSystemUser(importFile, company, isDefaultTenant);
+                importSystemUser(importFile, company);
             });
             thread.setName("System-User-Import-" + company.getCompanyId());
             thread.start();
@@ -91,9 +79,8 @@ public class SystemUserImportHelper
         try
         {
             Company company = CompanyLocalServiceUtil.getCompanyById(CompanyThreadLocal.getCompanyId());
-            boolean isDefaultTenant = company.getWebId().equalsIgnoreCase(PropsUtil.get(PropsKeys.COMPANY_DEFAULT_WEB_ID));
             File importFile = new File(fileLocation);
-            return importSystemUser(importFile, company, isDefaultTenant);
+            return importSystemUser(importFile, company);
         }
         catch (Exception e)
         {
@@ -114,7 +101,7 @@ public class SystemUserImportHelper
      *
      * @AIGeneratedComment.
      */
-    public ActionResponseClass importSystemUser(File importFile, Company company, boolean isDefaultTenant)
+    public ActionResponseClass importSystemUser(File importFile, Company company)
     {
         logger.info("System User Import Started");
         try
@@ -184,7 +171,7 @@ public class SystemUserImportHelper
                         }
                     }
                 }
-                moveFile(importFile, company, isDefaultTenant);
+                moveFile(importFile);
                 if (returnCode != 0 && returnCode == dataSize)
                 {
                     logger.debug("Data successfully imported.");
@@ -230,22 +217,12 @@ public class SystemUserImportHelper
     }
 
 
-    private void moveFile(File importFile, Company company, boolean isDefaultTenant)
+    private void moveFile(File importFile)
     {
         logger.info("Moving System User Import file to imported location !");
         try
         {
-            File destination;
-            if (isDefaultTenant)
-            {
-                destination = new File(importFile.getParent() + File.separator + "imported" + File.separator + importFile.getName());
-            }
-            else
-            {
-                String suImportPath = System.getProperty("catalina.home") + File.separator + "conf" + File.separator + "ase" + File.separator
-                        + company.getCompanyId() + File.separator + "TPL" + File.separator + "imported";
-                destination = new File(suImportPath + File.separator + importFile.getName());
-            }
+            File destination = new File(importFile.getParent() + File.separator + "imported" + File.separator + importFile.getName());
             if (!destination.getParentFile().exists())
             {
                 boolean dirCreated = destination.getParentFile().mkdirs();
@@ -255,16 +232,8 @@ public class SystemUserImportHelper
                     return;
                 }
             }
-            if (isDefaultTenant)
-            {
-                FileUtil.move(importFile, destination);
-                logger.info("Successfully moved  System User Import file to: " + destination.getPath());
-            }
-            else
-            {
-                FileUtil.copyFile(importFile, destination);
-                logger.info("Successfully copied  System User Import file to: " + destination.getPath());
-            }
+            FileUtil.move(importFile, destination);
+            logger.info("Successfully moved  System User Import file to: " + destination.getPath());
         }
         catch (Exception e)
         {
