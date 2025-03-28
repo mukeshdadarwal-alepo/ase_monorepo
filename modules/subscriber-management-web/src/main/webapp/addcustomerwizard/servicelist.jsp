@@ -771,7 +771,7 @@
                                 :
                             </td>
                             <td width="50%">
-                                <input size="25" maxlength="<%= Integer.parseInt(keyValueMap.get("maxLength"))%>" id='outputDataId<%=appendCounterId%>' readonly='readonly' type='text' name="parameterValue_<%=serviceOptionIndex%><%=keyValueMap.get("parameterName")%>" value="<%=keyValueMap.get("defaultValue")%>" class="<%=keyValueMap.get("validation")%>" />
+                                <input size="25" id='outputDataId<%=appendCounterId%>' readonly='readonly' type='text' name="parameterValue_<%=serviceOptionIndex%><%=keyValueMap.get("parameterName")%>" value="<%=keyValueMap.get("defaultValue")%>" class="<%=keyValueMap.get("validation")%>" />
                             </td>
                             <td>
                             <div class="search-input-container">
@@ -970,6 +970,7 @@
                         <font color="#545454">*<%=setupFeeInstalmentPeriod%> installments of <%= currencyOptionList.get(getServiceOptionCurrency(serviceOptionIndex))%><%=decimalFormat.format(setupFeeInEachInstalmet)%> each will be charged</font>
                         <% 	}	%>
                         <tr>
+                         <td colspan="2">
                             <% 	if(isShowable("SetupFeeWaiverAmount") && feeAmount > 0) { %>
 
 
@@ -981,19 +982,16 @@
                             </td>
                             <%		}
                             } else { %>
-                            <td valign="top">
                                 <input placeholder="<liferay-ui:message key="WAIVER_AMOUNT"/>" id="<%=paramMap.get("serviceOptionName")%>_SetupFeeWaiverAmount_<%=feeName%>"
-                                       name="<%=serviceName%>_SetupFeeWaiverAmount_<%=feeName%>" class="width110 form-control SetupFeeWaiverAmount number" size="12px" oninput="validateDecimalInput(event)"
+                                       name="<%=serviceName%>_SetupFeeWaiverAmount_<%=feeName%>" class="width105 form-control SetupFeeWaiverAmount number" size="12px" oninput="validateDecimalInput(event)"
                                         <% if (getReadonly("SetupFeeWaiverAmount") != "") { %>
                                        readonly="readonly"
                                         <% } %>/>
                                 <input type="hidden" class="actualSetupAmount" value="<%=feeAmount%>">
                                 <input type="hidden" name="setupFeeWaiverAmount" value="<%=feeAmount%>">
-                            </td>
-                            <%		}
-
-
-                            }%>
+                            <%		}%>
+							</td>
+                           <% }%>
                         </tr>
                         <%}}%>
                     </table>
@@ -1021,6 +1019,7 @@
                             </td>
                         </tr>
                         <tr>
+                         <td colspan="2">
                             <% 	if(isShowable("DepositWaiverAmount") && feeAmount > 0) { %>
                             <% 	if(isServicePurchased) {
                                 if(StringUtils.isNotEmpty(alreadyPurchasedDepositWaiver) && alreadyPurchasedDepositWaiver!=null) {
@@ -1030,17 +1029,16 @@
                             </td>
                             <%		}
                             } else { %>
-                            <td valign="top">
                                 <input placeholder="<liferay-ui:message key="WAIVER_AMOUNT"/>" id="<%=serviceName%>_DepositWaiverAmount_<%=feeName%>"
-                                       name="<%=serviceName%>_DepositWaiverAmount_<%=feeName%>" class="width110 form-control waiverDepositAmount number" size="12px" oninput="validateDecimalInput(event)"
+                                       name="<%=serviceName%>_DepositWaiverAmount_<%=feeName%>" class="width105 form-control waiverDepositAmount number" size="12px" oninput="validateDecimalInput(event)"
                                         <% if (getReadonly("DepositWaiverAmount") != "") { %>
                                        readonly="readonly"
                                         <% } %>/>
                                 <input type="hidden" class="actualDepositAmount" value="<%=feeAmount%>">
                                 <input type="hidden" name="depositWaiverAmount" value="<%=feeAmount%>">
+                            <%		}%>
                             </td>
-                            <%		}
-                            } %>
+                           <% } %>
                         </tr>
                         <%}}%>
                     </table>
@@ -1343,7 +1341,7 @@
                                     :
                                 </td>
                                 <td width="50%">
-                                    <input size="25" maxlength="<%= Integer.parseInt(keyValueMap.get("maxLength"))%>" id='outputDataId<%=appendCounterId%>' readonly='readonly' type='text' name="parameterValue_<%=serviceOptionIndex%><%=keyValueMap.get("parameterName")%>" value="<%=keyValueMap.get("defaultValue")%>" class="<%=keyValueMap.get("validation")%>" />
+                                    <input size="25" id='outputDataId<%=appendCounterId%>' readonly='readonly' type='text' name="parameterValue_<%=serviceOptionIndex%><%=keyValueMap.get("parameterName")%>" value="<%=keyValueMap.get("defaultValue")%>" class="<%=keyValueMap.get("validation")%>" />
                                 </td>
                                 <td>
                                     <input type="hidden" id="externalProcessor" value="<%=externalProcessor%>"/>
@@ -1372,7 +1370,7 @@
                                     :
                                 </td>
                                 <td width="50%">
-                                    <input size="25" maxlength="<%= Integer.parseInt(keyValueMap.get("maxLength"))%>" id='outputDataId<%=appendCounterId%>' readonly='readonly' type='text' name="parameterValue_<%=serviceOptionIndex%><%=keyValueMap.get("parameterName")%>" value="<%=keyValueMap.get("defaultValue")%>" class="<%=keyValueMap.get("validation")%>" />
+                                    <input size="25"  id='outputDataId<%=appendCounterId%>' readonly='readonly' type='text' name="parameterValue_<%=serviceOptionIndex%><%=keyValueMap.get("parameterName")%>" value="<%=keyValueMap.get("defaultValue")%>" class="<%=keyValueMap.get("validation")%>" />
                                 </td>
                                 <td>
                                 <div class="search-input-container">
@@ -1546,10 +1544,10 @@
                             <font color="#545454">*<%=setupFeeInstalmentPeriod%> installments of <%= currencyOptionList.get(getServiceOptionCurrency(serviceOptionIndex))%><%=decimalFormat.format(setupFeeInEachInstalmet)%> each will be charged</font>
                             <% 	}	%>
                             <tr>
+                             <td colspan="2">
                                 <% 	if(isShowable("SetupFeeWaiverAmount") && feeAmount > 0) { %>
 
 
-                                <td></td>
                                 <% 	if(isServicePurchased) {
                                     if(StringUtils.isNotEmpty(alreadyPurchasedSetupWaiver) &&  alreadyPurchasedSetupWaiver!=null) {
                                 %>
@@ -1558,19 +1556,16 @@
                                 </td>
                                 <%		}
                                 } else { %>
-                                <td valign="top">
                                     <input placeholder="<liferay-ui:message key="WAIVER_AMOUNT"/>" id="<%=paramMap.get("serviceOptionName")%>_SetupFeeWaiverAmount_<%=feeName%>"
-                                           name="<%=serviceName%>_SetupFeeWaiverAmount_<%=feeName%>" class="width110 form-control SetupFeeWaiverAmount number" size="12px" oninput="validateDecimalInput(event)"
+                                           name="<%=serviceName%>_SetupFeeWaiverAmount_<%=feeName%>" class="width105 form-control SetupFeeWaiverAmount number" size="12px" oninput="validateDecimalInput(event)"
                                             <% if (getReadonly("SetupFeeWaiverAmount") != "") { %>
                                            readonly="readonly"
                                             <% } %>/>
                                     <input type="hidden" class="actualSetupAmount" value="<%=feeAmount%>">
                                     <input type="hidden" name="setupFeeWaiverAmount" value="<%=feeAmount%>">
-                                </td>
-                                <%		}
-
-
-                                }%>
+                                <%		} %>
+								</td>
+                                <%}%>
                             </tr>
                             <%}}%>
                         </table>
@@ -1597,8 +1592,8 @@
                                 </td>
                             </tr>
                             <tr>
+                             <td colspan="2">
                                 <% 	if(isShowable("DepositWaiverAmount") && feeAmount > 0) { %>
-                                <td></td>
                                 <% 	if(isServicePurchased) {
                                     if(StringUtils.isNotEmpty(alreadyPurchasedDepositWaiver) && alreadyPurchasedDepositWaiver!=null) {
                                 %>
@@ -1607,17 +1602,16 @@
                                 </td>
                                 <%		}
                                 } else { %>
-                                <td valign="top">
                                     <input placeholder="<liferay-ui:message key="WAIVER_AMOUNT"/>" id="<%=serviceName%>_DepositWaiverAmount_<%=feeName%>"
-                                           name="<%=serviceName%>_DepositWaiverAmount_<%=feeName%>" class="width110 form-control waiverDepositAmount number" size="12px" oninput="validateDecimalInput(event)"
+                                           name="<%=serviceName%>_DepositWaiverAmount_<%=feeName%>" class="width105 form-control waiverDepositAmount number" size="12px" oninput="validateDecimalInput(event)"
                                             <% if (getReadonly("DepositWaiverAmount") != "") { %>
                                            readonly="readonly"
                                             <% } %>/>
                                     <input type="hidden" class="actualDepositAmount" value="<%=feeAmount%>">
                                     <input type="hidden" name="depositWaiverAmount" value="<%=feeAmount%>">
+                                <%		}%>
                                 </td>
-                                <%		}
-                                } %>
+                                <%} %>
                             </tr>
                             <%}}%>
                         </table>
@@ -1683,3 +1677,25 @@
         // $(".stepContainer").height($(".stepContainer").find("div:not(:hidden)").height());
     });
 </script>
+<style>
+.width105{
+	width : 105 !important;
+}
+.search-input-container input {
+    padding-right: 40px !important; /* Create space for the icon */
+    width: 100% !important;
+}
+.search-input-container .search-icon-button {
+    position: absolute !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    background: white !important;
+    border: none !important;
+    padding: 8px !important;
+    cursor: pointer !important;
+    min-width: 36px !important; /* Ensure minimum clickable area */
+}
+.moon .search-input-container .search-icon-button{
+	background: var(--alepo-dark700) !important;
+}
+</style>
