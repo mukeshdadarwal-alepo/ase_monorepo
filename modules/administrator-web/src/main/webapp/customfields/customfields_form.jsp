@@ -1,3 +1,4 @@
+<%@page import="com.liferay.portal.kernel.security.auth.CompanyThreadLocal"%>
 <%@page import="com.liferay.petra.string.StringPool"%>
 <%@ page isELIgnored ="false" %>
 <%@ include file="../init.jsp"%>
