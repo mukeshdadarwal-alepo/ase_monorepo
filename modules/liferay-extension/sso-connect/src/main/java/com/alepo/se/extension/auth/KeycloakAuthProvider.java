@@ -9,6 +9,8 @@ import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.PropsUtil;
 import com.liferay.portal.kernel.util.StringUtil;
 
+import javax.servlet.http.HttpSession;
+
 import org.keycloak.representations.AccessToken;
 
 /**
@@ -51,7 +53,7 @@ public class KeycloakAuthProvider implements AuthProvider {
     }
 
     @Override
-    public String getLogoutEndpoint(String authEndpointUrl) {
+    public String getLogoutEndpoint(String authEndpointUrl, HttpSession httpSession) {
         // Keycloak logout endpoint is created by replacing "/auth" with "/logout"
         String logoutEndpoint = StringUtil.replaceLast(authEndpointUrl, "/auth", "/logout");
         _log.debug("Generated Keycloak logout endpoint: " + logoutEndpoint);

@@ -9,6 +9,8 @@ import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.PropsUtil;
 import com.liferay.portal.kernel.util.StringUtil;
 
+import javax.servlet.http.HttpSession;
+
 import org.json.JSONObject;
 import org.keycloak.representations.AccessToken;
 import com.alepo.se.utils.constants.BasicErrorCodes;
@@ -95,11 +97,46 @@ public class OktaAuthProvider implements AuthProvider {
 	}
 
     @Override
-    public String getLogoutEndpoint(String authEndpointUrl) {
-        // Okta global logout endpoint is at /login/signout rather than the OAuth endpoints
-        String baseOktaUrl = authEndpointUrl.substring(0, authEndpointUrl.indexOf("/oauth2"));
-        String logoutEndpoint = baseOktaUrl + "/login/signout";
-        _log.debug("Generated Okta logout endpoint: " + logoutEndpoint);
-        return logoutEndpoint;
-    }
+	public String getLogoutEndpoint(String authEndpointUrl, HttpSession httpSession) {
+		try {
+			// Generate the base logout endpoint
+			String logoutEndpoint = StringUtil.replaceLast(authEndpointUrl, "/authorize", "/logout");
+
+			// We'll return just the endpoint if no session is available
+			if (httpSession == null) {
+				return logoutEndpoint;
+			}
+
+			// Try to get refresh token from session
+			Object objRefreshToken = httpSession.getAttribute("refreshToken");
+			if (objRefreshToken != null && !objRefreshToken.toString().isEmpty()) {
+				String refreshToken = objRefreshToken.toString();
+				_log.debug("Found refresh token in session, attempting to get ID token");
+
+				try {
+					// Call OktaUtil to exchange refresh token for ID token
+					String idToken = OktaUtil.getInstance().getIdTokenFromRefreshToken(refreshToken);
+
+					if (idToken != null && !idToken.isEmpty()) {
+						_log.debug("Successfully retrieved ID token from refresh token");
+						// We'll just return the endpoint with the ID token as a parameter
+						// The actual URL with redirect URI will be built in SSOLogoutAction
+						return logoutEndpoint + "?id_token_hint=" + idToken;
+					}
+				} catch (Exception e) {
+					_log.warn("Error retrieving ID token from refresh token: " + e.getMessage());
+					// Continue and return just the endpoint
+				}
+			} else {
+				_log.debug("No refresh token found in session");
+			}
+
+			// Return just the endpoint if we couldn't get an ID token
+			return logoutEndpoint;
+		} catch (Exception e) {
+			_log.error("Error in getLogoutEndpoint: " + e.getMessage(), e);
+			// Fallback to basic endpoint construction
+			return StringUtil.replaceLast(authEndpointUrl, "/authorize", "/logout");
+		}
+	}
 }

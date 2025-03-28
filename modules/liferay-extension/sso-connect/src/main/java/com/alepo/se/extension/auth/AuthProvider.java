@@ -1,6 +1,9 @@
 package com.alepo.se.extension.auth;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+
+import javax.servlet.http.HttpSession;
+
 import org.keycloak.representations.AccessToken;
 
 /**
@@ -40,5 +43,5 @@ public interface AuthProvider {
      * @param authEndpointUrl The authorization endpoint URL from the OIDC metadata
      * @return String containing the appropriate logout URL for this provider
      */
-    String getLogoutEndpoint(String authEndpointUrl);
+    String getLogoutEndpoint(String authEndpointUrl, HttpSession httpSession);
 }
