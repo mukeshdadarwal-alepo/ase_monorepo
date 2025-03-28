@@ -1,0 +1,81 @@
+iimport com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
+import com.alepo.se.crm.provisioning.service.ProvisioningTargetParametersLocalServiceUtil;
+import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
+import com.alepo.se.crm.subscriber.model.ServicesTransactions;
+import com.alepo.se.workflow.handler.*;
+import com.alepo.se.crm.tt.service.TroubleTicketSubcategoryLocalServiceUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
+import com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil;
+import com.alepo.se.crm.reseller.model.Affiliates;
+import com.alepo.se.crm.tt.service.TroubleTicketsLocalServiceUtil;
+import com.alepo.se.crm.tt.model.TroubleTickets;
+import java.util.Map.Entry;
+
+def ffmClient = restFactory.getClient(targetServerUser, targetServerPassword, "FFM", "Basic");
+if(!basicAuth)
+{
+	ffmClient = restFactory.getClient(targetServerUser, targetServerPassword, "FFM");
+}
+
+def SERVICE_TRANSACTION_INDEX="";
+def raisedFor="Customer";
+def troubleTicketIndex=0l;
+def ttSubCategoryIndex=0l;
+def affiliateIndex=0;
+def JOB_NAME="CreateOMSWorkOrder";
+
+
+//added requestId for logging transactionId in log4j
+org.apache.log4j.MDC.put("RequestId",provisioningParam.get("transactionId"));
+logger.info("=============================================================="+provisioningParam.get("transactionId"));
+logger.info("Provisioning Script");
+
+SERVICE_TRANSACTION_INDEX = provisioningParam.get("serviceTransactionIndex");
+accountStatus = provisioningParam.get("ACCOUNTSTATUS");
+SUBSCRIBERID = provisioningParam.get("USERID");
+raisedFor = provisioningParam.get("RAISEDFOR");
+troubleTicketIndex = provisioningParam.get("TROUBLETICKETINDEX");
+ttSubCategoryIndex = provisioningParam.get("TTSUBCATEGORYINDEX");
+
+ffmClient.addAllParameter(provisioningParam);
+ffmClient.addParameter("transactionId",provisioningParam.get("transactionId"));
+ffmClient.addParameter("raisedFor", raisedFor);				
+ffmClient.addParameter("troubleTicketIndex", troubleTicketIndex);
+ffmClient.addParameter("subCategoryIndex",ttSubCategoryIndex);
+		
+logger.info("The provisioning is called for " + operationName);
+if("addTroubleTicket".equalsIgnoreCase(operationName) || "updateTroubleTicket".equalsIgnoreCase(operationName))
+{
+	logger.info("Ticket is raised for " + raisedFor + " with troubleTicketIndex " + troubleTicketIndex);
+	TroubleTickets ticketObj=TroubleTicketsLocalServiceUtil.getTroubleTickets(Long.valueOf(troubleTicketIndex));
+	if(raisedFor.equalsIgnoreCase("Customer"))
+	{
+		ffmClient.addParameter("raisedForIndex",String.valueOf(ticketObj.getSubscriberIndex()));
+	}
+	else
+	{
+		ffmClient.addParameter("raisedForIndex",String.valueOf(ticketObj.getAffiliateIndex()));
+	}
+	ffmClient.addParameter("subscriberId", SUBSCRIBERID); 
+	ffmClient.addParameter("additionalDetails",ticketObj.getAdditionalDetails());
+	ffmClient.addParameter("categoryIndex",String.valueOf(ticketObj.getTtCategoryIndex()));
+	ffmClient.addParameter("categoryName",ticketObj.getCategory());
+	String subCategoryName = ticketObj.getSubCategory();
+	ffmClient.addParameter("subCategoryName", subCategoryName);
+	ffmClient.addParameter("ORDERTYPE", subCategoryName);
+	//The following lines are removed because subscription type field is not required and 
+	//service transaction index may not always be available for the TT service order workflow
+	ffmClient.addParameter("orderId",String.valueOf(CounterLocalServiceUtil.increment("OMS.ORDERID", 1)));
+	logger.info("JOB_NAME : " + JOB_NAME);
+	ffmClient.addParameter("definition",JOB_NAME);
+	restResponse = ffmClient.post(targetServerURL);
+	logger.info("FFM restResponse ===================::"+restResponse);
+	response.setStatusCode(0);
+	response.setStatusMessage("PROVISIONING PENDING");
+}
+else
+{
+	response.setStatusCode(0);
+	response.setStatusMessage("Provisioning is skipped for the " + operationName + " operation");
+}
+	
