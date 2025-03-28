@@ -23,6 +23,11 @@ jQuery(document).ready(function() {
 			$('.activesession').hide();
 		}
 	});
+	$('#purgeDataForm').on('reset', function() {
+	    setTimeout(function() {
+	        $('[name=purgeToDate]').val('');
+	    }, 10);
+	});
 });
 </script>
 <div class="card">
