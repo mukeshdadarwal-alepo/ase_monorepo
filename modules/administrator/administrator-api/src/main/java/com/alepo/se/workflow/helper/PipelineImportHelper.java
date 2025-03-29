@@ -201,7 +201,8 @@ public class PipelineImportHelper
             boolean isDefaultTenant = company.getWebId().equalsIgnoreCase(PropsUtil.get(PropsKeys.COMPANY_DEFAULT_WEB_ID));
             String pipelineDirName = isDefaultTenant
                     ? AdminConstants.ASE_FOLDER + File.separator + "pipeline" + File.separator + exportFolder
-                    : AdminConstants.ASE_FOLDER + File.separator + company.getCompanyId() + File.separator + "pipeline";
+                    : AdminConstants.ASE_FOLDER + File.separator + company.getCompanyId() + File.separator + "pipeline" + File.separator
+                            + exportFolder;
             File pipelineDirectory = new File(pipelineDirName);
             String importedpipeline = pipelineDirName + File.separator + "imported";
             File importedpipelineDir = new File(importedpipeline);
