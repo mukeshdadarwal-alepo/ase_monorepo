@@ -20,7 +20,20 @@ cloneRepos(){
    if [ "${DELETE_FLAG^^}" == 'Y' ];
 	then
       echo "'modules' folder deletion is in progress, please wait"	
-      rm -rf ./modules
+      if [ -f "./modules/init.gradle" ]; then
+         # Create backup of init.gradle
+         cp ./modules/init.gradle ./init.gradle.bak
+         # Delete modules folder
+         rm -rf ./modules
+         # Recreate modules folder
+         mkdir -p ./modules
+         # Restore init.gradle
+         mv ./init.gradle.bak ./modules/init.gradle
+      else
+         # No init.gradle to preserve, just recreate the folder
+         rm -rf ./modules
+         mkdir -p ./modules
+      fi
       echo "Deletion completed, proceeding....."
 	else	
       echo "Exiting the clone module process"
