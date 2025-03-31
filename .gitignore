@@ -23,6 +23,8 @@
 /plugins-sdk/dist
 /plugins-sdk/lib
 test-results
+/modules
+/modules/**
 /ext
 configs/*/*/conf/ase/**
 !**/tomcat*/bin
