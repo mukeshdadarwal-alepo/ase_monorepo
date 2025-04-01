@@ -1,6 +1,6 @@
 Bundle-Name: Alepo Subscriber Activity
 Bundle-SymbolicName: com.alepo.se.crm.subscriber.activity
-Bundle-Version: 12.3.2
+Bundle-Version: 12.3.3
 Revision: HEAD
 Branch: main
 Export-Package: \
@@ -27,6 +27,7 @@ Export-Package: \
     com.alepo.se.crm.subscriber.activity.processor.chatbotlog,\
     com.alepo.se.crm.subscriber.activity.processor.credittransfer,\
     com.alepo.se.crm.subscriber.activity.processor.dunning,\
+    com.alepo.se.crm.subscriber.activity.processor.esim,\
     com.alepo.se.crm.subscriber.activity.processor.freeze,\
     com.alepo.se.crm.subscriber.activity.processor.history,\
     com.alepo.se.crm.subscriber.activity.processor.inventory,\
@@ -40,6 +41,7 @@ Export-Package: \
     com.alepo.se.crm.subscriber.activity.processor.paymentpromotion,\
     com.alepo.se.crm.subscriber.activity.processor.pin,\
     com.alepo.se.crm.subscriber.activity.processor.promotionoffer,\
+    com.alepo.se.crm.subscriber.activity.processor.qrcode,\
     com.alepo.se.crm.subscriber.activity.processor.refill,\
     com.alepo.se.crm.subscriber.activity.processor.service,\
     com.alepo.se.crm.subscriber.activity.processor.service.cancel,\
@@ -53,6 +55,7 @@ Export-Package: \
     com.alepo.se.crm.subscriber.activity.processor.utils,\
     com.alepo.se.crm.subscriber.activity.processor.vo,\
     com.alepo.se.crm.subscriber.activity.processor.voucher,\
+    com.alepo.se.crm.subscriber.activity.processor.sim.replace,\
     com.alepo.se.crm.subscriber.activity.service.facade,\
     com.alepo.se.crm.subscriber.activity.service.schedulers,\
     com.alepo.se.crm.subscriber.activity.wsrc.processor,\

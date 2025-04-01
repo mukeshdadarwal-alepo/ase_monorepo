@@ -3,29 +3,40 @@ package com.alepo.se.crm.subscriber.activity.processor;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.crm.pc.exception.NoSuchServiceOptionsException;
+import com.alepo.se.crm.pc.model.ServiceOptions;
+import com.alepo.se.crm.pc.model.ServiceParameters;
 import com.alepo.se.crm.pc.model.Services;
 import com.alepo.se.crm.pc.service.ServiceOptionsLocalServiceUtil;
+import com.alepo.se.crm.pc.service.ServiceParametersLocalServiceUtil;
 import com.alepo.se.crm.pc.service.ServicesLocalServiceUtil;
 import com.alepo.se.crm.subscriber.enums.SubscriberState;
+import com.alepo.se.crm.subscriber.model.ServicesTransactions;
 import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.model.SubscriberDetail;
+import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandler;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
+import com.alepo.se.workflow.utils.UIHelper;
+import com.liferay.portal.kernel.dao.orm.DynamicQuery;
+import com.liferay.portal.kernel.dao.orm.OrderFactoryUtil;
+import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
+import java.text.SimpleDateFormat;
 import java.time.LocalDateTime;
 import java.time.Month;
 import java.time.ZoneId;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
 
 import org.apache.commons.lang.StringUtils;
 
@@ -113,7 +124,6 @@ public class AutoTopUpProcessor
         }
         catch (Exception e)
         {
-            logger_.info("Error : " + e.getStackTrace());
             logger_.error("Error occurred: " + e.getMessage());
         }
     }
@@ -134,8 +144,8 @@ public class AutoTopUpProcessor
         Calendar calender = Calendar.getInstance();
         calender.setTime(subscriber.getNextUpcomingTopupDate());
         calender.setTime(updateTheNextAutoTopUpDate(calender.getTime(), subscriber.getFrequencyPeriod(), subscriber.getFrequency()));
-        String updatedDate = calender.get(Calendar.YEAR) + "/" + (calender.get(Calendar.MONTH) + 1) + "/" + calender.get(Calendar.DAY_OF_MONTH) + " "
-                + calender.get(Calendar.HOUR_OF_DAY) + ":" + calender.get(Calendar.MINUTE) + ":" + calender.get(Calendar.SECOND);
+        SimpleDateFormat dateFormat = new SimpleDateFormat("dd-MMM-yyyy HH:mm:ss");
+        String updatedDate = dateFormat.format(calender.getTime());
         logger_.info("  updatedDate  " + updatedDate);
         DelegateContext ctx = new DelegateContext();
         ctx.setOperationCode("updateSubscriberAdditionalInformation");
@@ -164,22 +174,56 @@ public class AutoTopUpProcessor
      */
     private void purchaseService(Subscriber subscriber) throws NoSuchServiceOptionsException, PortalException, SystemException
     {
-        DelegateContext ctx = new DelegateContext();
-        ctx.setOperationCode("purchaseService");
-        Services service = ServicesLocalServiceUtil.getServices(
-                (long) ServiceOptionsLocalServiceUtil.getServiceOptions(subscriber.getAutoTopAssociatedServiceOption()).getServiceIndex());
-        ctx.setValue("subscriberId", subscriber.getSubscriberId());
-        ctx.setValue("service_" + service.getServiceName(), subscriber.getAutoTopAssociatedServiceOption());
-        logger_.info("-------purchaseService------------");
-        DelegateResponse response = DelegateHandler.getInstance().process(ctx);
-        logger_.debug("Response:" + response.getStatusCode() + ">>" + response.getStatusMessage());
-        if (response.getStatusCode() == 0)
+        ServiceOptions serviceOption = ServiceOptionsLocalServiceUtil.getServiceOptions(subscriber.getAutoTopAssociatedServiceOption());
+        Services service = ServicesLocalServiceUtil.getServices((long) serviceOption.getServiceIndex());
+        DynamicQuery queryToGetOldTransaction = ServicesTransactionsLocalServiceUtil.dynamicQuery()
+                .add(PropertyFactoryUtil.forName("userIndex").eq(subscriber.getSubscriberIndex()))
+                .add(PropertyFactoryUtil.forName("serviceIndex").eq(serviceOption.getServiceIndex()))
+                .add(PropertyFactoryUtil.forName("serviceOptionIndex").eq((int) serviceOption.getServiceOptionIndex()))
+                .add(PropertyFactoryUtil.forName("planIndex").eq(subscriber.getProductIndex()))
+                .addOrder(OrderFactoryUtil.desc("serviceTransactionIndex"));
+        List<Object> listOfServiceTransactions = ServicesTransactionsLocalServiceUtil.dynamicQuery(queryToGetOldTransaction, 0, 1);
+        if (listOfServiceTransactions.size() > 0)
         {
-            sendAutoTopUpSuccessNotification(subscriber);
+            ServicesTransactions serviceTransaction = (ServicesTransactions) listOfServiceTransactions.get(0);
+            StringBuilder serviceParamsToPurchaseService = new StringBuilder();
+            Map<String, ServiceParameters> serviceParamMap = ServiceParametersLocalServiceUtil.getAllServiceParameter(serviceOption);
+            if (serviceParamMap != null)
+            {
+                for (Map.Entry<String, ServiceParameters> entry : serviceParamMap.entrySet())
+                {
+                    ServiceParameters serviceParameter = entry.getValue();
+                    if (serviceParameter.getStoreValueIn().contains("ServicesTransactions"))
+                    {
+                        String paramValue = (String) UIHelper.getValue(serviceTransaction, serviceParameter.getServiceTransactionColumn(), true);
+                        logger_.info("ServiceParameter: " + serviceParameter.getParameterName() + " value: " + paramValue);
+                        serviceParamsToPurchaseService.append(serviceParameter.getParameterName()).append("=").append(paramValue).append(";");
+                    }
+                }
+            }
+            DelegateContext ctx = new DelegateContext();
+            ctx.setOperationCode("purchaseService");
+            ctx.setValue("subscriberId", subscriber.getSubscriberId());
+            ctx.setValue("service_" + service.getServiceName(), serviceOption.getServiceOptionName());
+            if (StringUtils.isNotBlank(serviceParamsToPurchaseService.toString()))
+            {
+                ctx.setValue(service.getServiceName() + "_Parameters", serviceParamsToPurchaseService.toString());
+            }
+            logger_.info("-------purchaseService------------");
+            DelegateResponse response = DelegateHandler.getInstance().process(ctx);
+            logger_.debug("Response:" + response.getStatusCode() + ">>" + response.getStatusMessage());
+            if (response.getStatusCode() == 0)
+            {
+                sendAutoTopUpSuccessNotification(subscriber);
+            }
+            else
+            {
+                sendAutoTopUpFailureNotification(subscriber.getSubscriberIndex());
+            }
         }
         else
         {
-            sendAutoTopUpFailureNotification(subscriber.getSubscriberIndex());
+            logger_.error("No service transaction exists for serviceOption associated with AutoTop");
         }
     }
 
@@ -237,7 +281,6 @@ public class AutoTopUpProcessor
     {
         DelegateContext ctx = new DelegateContext();
         SubscriberDetail subscriberDetail = SubscriberDetailLocalServiceUtil.getSubscriberDetail(subscriber.getSubscriberIndex());
-        ServiceOptionsLocalServiceUtil.getServiceOptions(subscriber.getAutoTopAssociatedServiceOption()).getServiceOptionIndex();
         ctx.setValue("subscriberId", subscriber.getSubscriberId());
         ctx.setValue("username", subscriberDetail.getFirstName());
         ctx.setValue("addon", subscriber.getAutoTopAssociatedServiceOption());

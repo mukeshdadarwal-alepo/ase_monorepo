@@ -12,6 +12,7 @@ import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
@@ -81,6 +82,10 @@ public class ActivateServiceProcessor extends RequestProcessorAbstract
             // Get the serviceTransactionIndex from the context
             if (!ctx.containsKey("subscriptionIdentifierIndex") && ctx.containsKey("serviceTransactionIndex"))
             {
+                if (StringUtils.isBlank(ctx.getStringValue("serviceTransactionIndex")))
+                {
+                    throw new AlepoRollBackException(BasicErrorCodes.KEY_EMPTY_SERVICE_TRANSACTION_INDEX);
+                }
                 String serviceTransactionIndexes = ctx.getStringValue("serviceTransactionIndex");
                 long[] serviceTransactionIndexArray = Arrays.stream(serviceTransactionIndexes.split(",")).mapToLong(Long::parseLong).toArray();
                 int maxActivateServiceAllowed = Integer
@@ -128,6 +133,11 @@ public class ActivateServiceProcessor extends RequestProcessorAbstract
             response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_FAIL_TO_UPDATE_SERVICE, e.getMessage());
         }
         catch (SystemException e)
+        {
+            logger_.error(e);
+            response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_FAIL_TO_UPDATE_SERVICE, e.getMessage());
+        }
+        catch (Exception e)
         {
             logger_.error(e);
             response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_FAIL_TO_UPDATE_SERVICE, e.getMessage());

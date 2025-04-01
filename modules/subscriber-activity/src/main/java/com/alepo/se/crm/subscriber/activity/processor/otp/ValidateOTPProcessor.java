@@ -194,7 +194,7 @@ public class ValidateOTPProcessor extends RequestProcessorAbstract
         try
         {
             StringTokenizer tokenArray = new StringTokenizer(decryptedOTP);
-            if (tokenArray.countTokens() == 3)
+            if (tokenArray.countTokens() >= 3)
             {
                 String originalOTP = tokenArray.nextToken();
                 String timeStamp = tokenArray.nextToken();

@@ -18,10 +18,11 @@ import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
-import org.osgi.service.component.annotations.Component;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
+
+import org.osgi.service.component.annotations.Component;
 
 
 /**
@@ -101,7 +102,8 @@ public class SwitchProductProcessor extends RequestProcessorAbstract
             //
             SwitchProductFacade facade = new SwitchProductFacade(ctx.getOperationCode());
             DelegateResponse cancellableServiceResponse = facade.createContextToGetCancellableService(ctx);
-            if (cancellableServiceResponse.getStatusKey().equalsIgnoreCase(ProductCatalogErrorKeys.KEY_SERVICE_OPTION_NOT_ASSOCIATED_WITH_PLAN))
+            if (cancellableServiceResponse.getStatusKey().equalsIgnoreCase(ProductCatalogErrorKeys.KEY_SERVICE_OPTION_NOT_ASSOCIATED_WITH_PLAN)
+                    || cancellableServiceResponse.getStatusKey().equalsIgnoreCase(SubscriberActivityErrorKeys.KEY_SERVICE_NOT_ALLOWED_FOR_SWITCH))
             {
                 return cancellableServiceResponse;
             }
