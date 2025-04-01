@@ -166,7 +166,7 @@ System.out.println("mode---" + mode);
 				}
 			%>
 		</div>
-		<div class="col-sm-6 pb-2" >
+		<div class="col-sm-6 pb-2" style="display: none">
 			<div class="row">
 				<label><liferay-ui:message key="IPBINDINGTYPE"/></label>
 			</div>
@@ -225,50 +225,52 @@ System.out.println("mode---" + mode);
 				</select>
 			</div>
 			</div>
-			<div class="col-sm-6 pb-2" >
-				<div class="row">
-					<label><liferay-ui:message key="Send OTP Via"/></label>
+			<div class="col-sm-6 pb-2" style="display: none">
+				<div class="col-sm-6 pb-2" >
+					<div class="row">
+						<label><liferay-ui:message key="Send OTP Via"/></label>
+					</div>
+					<div class="row">
+						<select name="<portlet:namespace/>otpMethod"  class=""   >
+						<option value=""><liferay-ui:message key="SELECT"/></option>
+						<option value="SMS" <%=GetterUtil.getString(recordMapping.getOtpMethod()).equals("SMS")?"selected=selected":"" %>>SMS</option>
+						<option value="EMAIL" <%=GetterUtil.getString(recordMapping.getOtpMethod()).equals("EMAIL")?"selected=selected":"" %>>EMAIL</option>
+						<option value="BOTH" <%=GetterUtil.getString(recordMapping.getOtpMethod()).equals("BOTH")?"selected=selected":"" %>>BOTH </option>
+					</select>
+					</div>
 				</div>
-				<div class="row">
-					<select name="<portlet:namespace/>otpMethod"  class=""   >
-					<option value=""><liferay-ui:message key="SELECT"/></option>
-					<option value="SMS" <%=GetterUtil.getString(recordMapping.getOtpMethod()).equals("SMS")?"selected=selected":"" %>>SMS</option>
-					<option value="EMAIL" <%=GetterUtil.getString(recordMapping.getOtpMethod()).equals("EMAIL")?"selected=selected":"" %>>EMAIL</option>
-					<option value="BOTH" <%=GetterUtil.getString(recordMapping.getOtpMethod()).equals("BOTH")?"selected=selected":"" %>>BOTH </option>
-				</select>
+				<div class="col-sm-6 pb-2 ipstaticval" >
+					<div class="row">
+						<label><liferay-ui:message key="IPBINDINGSTATICIPS"/></label>
+					</div>
+					<div class="row ">
+						<textarea class=" RegularExpression" expression="^((((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\,?)*)-?)*$" name="<portlet:namespace/>staticIps" maxchars="500"><%=recordMapping.getStaticIps() %></textarea>
+					</div>
 				</div>
-			</div>
-			<div class="col-sm-6 pb-2 ipstaticval" >
-				<div class="row">
-					<label><liferay-ui:message key="IPBINDINGSTATICIPS"/></label>
+				<div class="col-sm-6 pb-2 ipfromval" >
+					<div class="row">
+						<label><liferay-ui:message key="IPBINDINGFROM"/></label>
+					</div>
+					<div class="row">
+						<input type="text" name="<portlet:namespace/>ipBindingFromField" value="<%=recordMapping.getIpBindingFrom()==0?"":CommonUtils.getInstance().convertIpToString(recordMapping.getIpBindingFrom()) %>" class=" ipAddress"  id="<portlet:namespace/>ipBindingFrom"   />
+						<input type="hidden" name="<portlet:namespace/>ipBindingFrom" value="" />
+					</div>
 				</div>
-				<div class="row ">
-					<textarea class=" RegularExpression" expression="^((((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\,?)*)-?)*$" name="<portlet:namespace/>staticIps" maxchars="500"><%=recordMapping.getStaticIps() %></textarea>
+				<div class="col-sm-6 pb-2 iptoval" >
+					<div class="row">
+						<label><liferay-ui:message key="IPBINDINGTO"/></label>
+					</div>
+					<div class="row">
+						<input type="text" class="ipAddress" name="<portlet:namespace/>ipBindingToIdField" value="<%=recordMapping.getIpBindingTo()==0?"":CommonUtils.getInstance().convertIpToString(recordMapping.getIpBindingTo()) %>" id="<portlet:namespace/>ipBindingTo"    />	 
+					<input type="hidden" name="<portlet:namespace/>ipBindingTo" value="" />
+					</div>
 				</div>
-			</div>
-			<div class="col-sm-6 pb-2 ipfromval" >
-				<div class="row">
-					<label><liferay-ui:message key="IPBINDINGFROM"/></label>
-				</div>
-				<div class="row">
-					<input type="text" name="<portlet:namespace/>ipBindingFromField" value="<%=recordMapping.getIpBindingFrom()==0?"":CommonUtils.getInstance().convertIpToString(recordMapping.getIpBindingFrom()) %>" class=" ipAddress"  id="<portlet:namespace/>ipBindingFrom"   />
-					<input type="hidden" name="<portlet:namespace/>ipBindingFrom" value="" />
-				</div>
-			</div>
-			<div class="col-sm-6 pb-2 iptoval" >
-				<div class="row">
-					<label><liferay-ui:message key="IPBINDINGTO"/></label>
-				</div>
-				<div class="row">
-					<input type="text" class="ipAddress" name="<portlet:namespace/>ipBindingToIdField" value="<%=recordMapping.getIpBindingTo()==0?"":CommonUtils.getInstance().convertIpToString(recordMapping.getIpBindingTo()) %>" id="<portlet:namespace/>ipBindingTo"    />	 
-				<input type="hidden" name="<portlet:namespace/>ipBindingTo" value="" />
-				</div>
-			</div>
-			<div class="col-sm-6 pb-2 pt-4" >
-				<div class="row">
-					<input type="hidden" name="<portlet:namespace/>otpEnabled" value="" />
-					<input type="checkbox" id="<portlet:namespace/>otpEnabled" value="true" <%=recordMapping.getOtpEnabled()?"checked=checked":"" %> class="checkboxField "/>
-					<label><liferay-ui:message key="OTP Enabled"/> </label>
+				<div class="col-sm-6 pb-2 pt-4" >
+					<div class="row">
+						<input type="hidden" name="<portlet:namespace/>otpEnabled" value="" />
+						<input type="checkbox" id="<portlet:namespace/>otpEnabled" value="true" <%=recordMapping.getOtpEnabled()?"checked=checked":"" %> class="checkboxField "/>
+						<label><liferay-ui:message key="OTP Enabled"/> </label>
+					</div>
 				</div>
 			</div>
 		</div>

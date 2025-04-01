@@ -430,7 +430,7 @@
 					<div style="clear:both"></div>
 				</div>
 			</div>
-			<div class="col-md-6 pb-2 myaccountHide">
+			<div class="col-md-6 pb-2 myaccountHide" style="display: none" >
 				<div class="row">
 					<label>
 						   <alepo-core:message key="OTPSETTINGS" />
@@ -452,7 +452,7 @@
 					<input type="hidden" name="<portlet:namespace/>otpOverrideGroup" value="<%=extendedUser.getOtpOverrideGroup()%>" />
 				</div>
 			</div>
-			<div class="col-md-6 pb-2">
+			<div class="col-md-6 pb-2" style="display: none" >
 				<div class="row">
 					<label>
 						   <alepo-core:message key="OTPMETHOD" />
@@ -466,7 +466,7 @@
 					</select>
 				</div>
 			</div>
-			<div class="col-md-6 pb-2 class="myaccountHide"">
+			<div class="col-md-6 pb-2 class="myaccountHide"" style="display: none" >
 				<div class="row">
 					<label>
 						<alepo-core:message key="IPBINDINGSETTINGS" />
@@ -487,13 +487,13 @@
 					<input type="hidden" name="<portlet:namespace/>ipBindingOverrideGroup" value="<%=extendedUser.getIpBindingOverrideGroup()%>" />
 				</div>
 			</div>
-			<div class="col-md-6 pb-2">
+			<div class="col-md-6 pb-2" style="display: none" >
 				<div class="row">
 					<label>
 						   <alepo-core:message key="IPBINDINGTYPE" />
 					</label>
 				</div>
-				<div class="row">
+				<div class="row" style="display: none">
 					<select  id="ipcriteria" name="<portlet:namespace/>ipBindingType" class=" ipbidningfield">
 						   <option value="STATICIP" <%=GetterUtil.getString( extendedUser.getIpBindingType()).equals("STATICIP")?"selected=selected":"" %>>
 							  <liferay-ui:message key="STATICIP" />
@@ -504,7 +504,7 @@
 					</select>
 				</div>
 			</div>
-			<div class="col-md-6 pb-2"  id="ipstaticval">
+			<div class="col-md-6 pb-2"  id="ipstaticval" style="display: none">
 				<div class="row">
 					<label>
 						   <alepo-core:message key="IPBINDINGSTATICIPS" />
@@ -515,7 +515,7 @@
 					<textarea class="RegularExpression ipbidningfield" id="systemUserStaticIp" expression="^((((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\,?)*)-?)*$" name="<portlet:namespace/>staticIps" maxchars="500"><%=extendedUser.getStaticIps() %> </textarea>
 				</div>
 			</div>
-			<div class="col-md-6 pb-2" id="ipfromval">
+			<div class="col-md-6 pb-2" id="ipfromval" style="display: none" >
 				<div class="row">
 					<label>
 						   <alepo-core:message key="IPBINDINGFROM" />
@@ -527,7 +527,7 @@
 					<input type="hidden" name="<portlet:namespace/>ipBindingFrom" value="" />
 				</div>
 			</div>
-			<div class="col-md-6 pb-2" id="iptoval">
+			<div class="col-md-6 pb-2" id="iptoval" style="display: none" >
 				<div class="row">
 					<label>
 						   <alepo-core:message key="IPBINDINGTO" />
@@ -822,7 +822,7 @@ function resetFormLater(){
 		    $("#ipBindingTo,#ipBindingFrom,#staticIps").html("");	
 			$("[name=<portlet:namespace/>ipBindingFrom],[name=<portlet:namespace/>ipBindingTo],[name=<portlet:namespace/>staticIps]").removeClass("required");	
 			if(val == 'STATICIP'){
-				$("#ipstaticval").show();
+				//$("#ipstaticval").show();
 				$("#iptoval").hide();
 				$("#ipfromval").hide();
 				if(enableDisabelFlag=='2'){
