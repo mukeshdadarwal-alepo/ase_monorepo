@@ -3145,4 +3145,22 @@
     <changeSet author='ruhi.sharma' id='26Mar2025_10:30:00_tag'>
         <tagDatabase tag='12.3.3_26Mar2025_10:30:00' />
     </changeSet>
+	<changeSet author='ruhi.sharma' id='01April2025_09:15:00'>
+        <comment>SER-13060 : Add active flag functionality to customer view tabs in Manage Customer 360 page</comment>
+        <sql>
+            <![CDATA[
+				ALTER TABLE customerviewtabs ADD COLUMN ACTIVE TINYINT(1) NOT NULL DEFAULT 1;
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					ALTER TABLE customerviewtabs DROP COLUMN ACTIVE;
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='ruhi.sharma' id='01April2025_09:15:00_tag'>
+        <tagDatabase tag='12.3.4_01April2025_09:15:00' />
+    </changeSet>
 </databaseChangeLog>
