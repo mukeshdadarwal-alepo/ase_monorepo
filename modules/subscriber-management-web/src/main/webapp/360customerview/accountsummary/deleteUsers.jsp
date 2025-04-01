@@ -10,12 +10,21 @@
 	String selectedUsers = (String) request.getParameter("selectedUsers");
 	int noOfChilds = ParamUtil.getInteger(request, "NOOFCHILDS");
 	
+	PortletURL esimURL=PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	esimURL.setWindowState(LiferayWindowState.POP_UP);
+	esimURL.setParameter("mvcPath", "/managedaddonservices/esimswitchservice.jsp");
+	
 %>
 <script>
-
+	var isEsimForceCancellation = false;
+	
 	function submitForm(){
 		var postData = {operationIdentifer:'processMultiple',processParamName:'deleteItem',overridePrimaryKeyWith:'subscriberIndex'};
 		var url = '<%=actionURL%>' + '&' + '<portlet:namespace/>operationComment=' + $('[name=<portlet:namespace/>operationComment]').val()+ '&' + '<portlet:namespace/>deleteItem=' + '<%=recId%>';	
+		if (isEsimForceCancellation) {
+            url += '&forceCancellationOfEsimService=true';
+            isEsimForceCancellation = false;
+        }
 		var actionHTML ="";
 			$.ajax({
 				url:  url,
@@ -39,26 +48,37 @@
 							parent.showSuccessAlert('#oTableCustomerDetails-list',data.statusText);
 							parent.callSearch();
 						}else{
-							parent.showSuccessAlert('#alepo-tabs',data.statusText);
+							parent.$('.subscriber-wrapper').html('<span class="response portlet-msg-success"> '+ data.statusText +' </span>');
 						}	
 						$('.cancel-button').click();				
 					}
 					else
 					{	
 						$('.actions').html(actionHTML);
-						showErrorAlert('#deleteusers-fm',data.statusText);
+						if (data.statusText.includes('<liferay-ui:message key="ESIM_SERVICE_CANCEL_NOT_ALLOWED"/>')){
+							modalPopup('<liferay-ui:message key="ESIM_SWITCH_SERVICES"/>', '<%=esimURL%>','500','310','esimPopup');
+						}
+						else{
+							showErrorAlert('#deleteusers-fm',data.statusText);
+						}
 					}
-					showProgressAlert('#deleteusers-fm');
+					resetProgressAlert('#deleteusers-fm');
 				},
 				error: function(data)
 				{
 					$('.actions').html(actionHTML);
 					showErrorAlert('#deleteusers-fm',"Unkown Error");
-					showProgressAlert('#deleteusers-fm');
+					resetProgressAlert('#deleteusers-fm');
 				}
 				
 			});
 		}
+	
+	function forceCancellationOfEsimService()
+	{
+		isEsimForceCancellation = true;
+		document.getElementById('delete-button').click();
+	}
 </script>
 <alepo-core:div class="container-fluid">
 <form id="deleteusers-fm" action="<%= actionURL %>" method="POST">

@@ -1,5 +1,12 @@
 <%@page import="java.text.DecimalFormat"%>
 <%@page import="com.liferay.portal.kernel.json.*"%>	
+<%@page import="com.alepo.se.crm.subscriber.activity.processor.utils.SubscriberConfigEOPUtil"%>
+<%@page import="com.alepo.se.crm.pc.service.ServiceOptionsLocalServiceUtil"%>
+<%@page import="com.liferay.portal.kernel.language.LanguageUtil"%>
+<%@page import="java.util.Locale"%>
+<%@page import="com.alepo.se.administrator.utils.CommonUtils"%>
+
+
 <%
 	DecimalFormat decimalFormat = new DecimalFormat("0.00");
 	double setupFeeInEachInstalmet = 0d;
@@ -7,22 +14,54 @@
 	int setupFeeInstallmentPeriod = 1;
 	Map<String, String> currencyOptionList = ConfUtil.getInstance().getKeyValues("[Supported_Currencies]",
 			"admin.conf");
+
+subscriberIndex = ParamUtil.getLong(request, "subscriberIndex", 0L);
+subscriberId = ParamUtil.getString(request, "subscriberId", "");
+int serviceNumber = ParamUtil.getInteger(request, "serviceIndex");
+int serviceOptionNumber = ParamUtil.getInteger(request, "serviceOptionIndex");
+SubscriberConfigEOPUtil eopUtil = SubscriberConfigEOPUtil.getInstance();
+boolean hasScheduledEopCancellation = false;
+int oldServiceOptionIndex = 0;
+String oldServiceOptionName = "";
+String existingEOPRequestMessage = LanguageUtil.get(CommonUtils.getUserLocale(), "EXISTING_OPTION_EOP_CANCELLATION_CONFLICT");
+try {
+    if (subscriberIndex > 0) {
+        hasScheduledEopCancellation = eopUtil.hasScheduledEopCancellationForExistingService(subscriberIndex, serviceNumber, serviceOptionNumber);
+        if (hasScheduledEopCancellation) {
+            oldServiceOptionIndex = eopUtil.getScheduledEopServiceOptionIndex(subscriberIndex, serviceNumber, serviceOptionNumber);
+        }
+    } else if (!subscriberId.isEmpty()) {
+        hasScheduledEopCancellation = eopUtil.hasScheduledEopCancellationForExistingService(subscriberId, serviceNumber, serviceOptionNumber);
+        if (hasScheduledEopCancellation) {
+            oldServiceOptionIndex = eopUtil.getScheduledEopServiceOptionIndex(subscriberId, serviceNumber, serviceOptionNumber);
+        }
+    }
+    if (oldServiceOptionIndex>0) {
+        oldServiceOptionName = ServiceOptionsLocalServiceUtil.getServiceOptions((long) oldServiceOptionIndex).getServiceOptionName();
+        existingEOPRequestMessage=existingEOPRequestMessage.replace("[{0}]",oldServiceOptionName);
+    }
+} catch (Exception e) {
+    logger.error("An error occurred while fetching the existing scheduled service EOP cancellation details for subscriber ID " + subscriberId + " and subscriber index " + subscriberIndex + ".", e);
+}
+
 %>
 <style>
+	@import "<%=ctxPath%>/css/css_wizard/smart_wizard.css";
+
 	#ServiceViewer table th,#ServiceViewer table td{
-		padding:4px;	
+		padding:4px;
 	}
-	
+
 	#ServiceViewer table tr.header{
 		font-weight:bold;
 		background:#eee;
-		border:#999 1px solid; 
+		border:#999 1px solid;
 	}
-	
+
 	#ServiceViewer table tr.header td,#ServiceViewer table tr.header th{
 		padding:6px;
 	}
-	
+
 	#ServiceViewer table{
 		border:#999 1px solid;
 	}
@@ -39,6 +78,13 @@
 <div class="container-fluid">
     <div class="">
         <input type="hidden" name="subscriberId" value="<%=subscriberId%>" />
+        	<%if (hasScheduledEopCancellation){%>
+				<div class="note-message">
+				  <label><%=existingEOPRequestMessage%></label>
+				</div>
+				<br/>
+			<% } %>
+		        
 <div id="Wrappertable-ServiceViewer">
 			<div id="ServiceViewer">
 				<div id="service-renderer alptablewrapper">
@@ -298,10 +344,22 @@
         },
 
         showChannels: function(packageName, appendCounterId, serviceOptionIndex, userIndex) {
-            var channelNames = $('#service-renderer #outputDataId' + appendCounterId).val();
-			var url='<%=channelListURL.toString()%>&packageName='+packageName+'&counter=' + appendCounterId+'&previousChannel=' + channelNames+'&serviceOptionIndex='+serviceOptionIndex+'&userIndex='+userIndex;
-            var popupWindowTitle='Select Channel';
-            modalPopup(popupWindowTitle, url,700, 500,'listsPopup');
+            var channelNames = $('#outputDataId' + appendCounterId).val() || "";
+            if (!channelNames) {
+                channelNames = parent.$('#service-renderer #outputDataId' + appendCounterId).val() || "";
+            }
+            var encodedPackageName = encodeURIComponent(packageName);
+            var encodedChannelNames = encodeURIComponent(channelNames);
+            var encodedCounter = encodeURIComponent(appendCounterId);
+            var encodedServiceOptionIndex = encodeURIComponent(serviceOptionIndex);
+            var encodedUserIndex = encodeURIComponent(userIndex);
+            var url = '<%=channelListURL.toString()%>' + 
+                      '&packageName=' + encodedPackageName + 
+                      '&counter=' + encodedCounter + 
+                      '&previousChannel=' + encodedChannelNames + 
+                      '&serviceOptionIndex=' + encodedServiceOptionIndex + 
+                      '&userIndex=' + encodedUserIndex;
+            modalPopup('Select Channel', url, 700, 500, 'listsPopup');
         },
 
         viewDetailsChannelList: function(packageName) {

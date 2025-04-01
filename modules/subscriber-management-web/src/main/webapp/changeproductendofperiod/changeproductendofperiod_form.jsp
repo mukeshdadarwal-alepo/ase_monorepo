@@ -1,6 +1,9 @@
 <%@ include file="../init.jsp" %>
 <%@page import="com.alepo.se.crm.billing.service.InstalmentChargeLocalServiceUtil"%>
 <%@page import="com.liferay.portal.kernel.util.DateUtil"%>
+<%@page import="com.alepo.se.crm.subscriber.service.SwitchProductConfigEOPLocalServiceUtil" %>
+<%@page import="com.alepo.se.crm.subscriber.activity.processor.utils.ServiceConfigEOPConversionUtil"%>
+
 
 <%
 	int SETUP_FEE_CHARGE_TYPE = 11;
@@ -10,13 +13,39 @@
 	if(sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) != null) { 
 		affIndex = String.valueOf(sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX));
 	} 
-
+	
 	String userIndex=request.getParameter("userIndex").toString();
 	Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(Long.parseLong(userIndex));
 	SubscriberDetail objUserDetails = SubscriberDetailLocalServiceUtil.getSubscriberDetail(Long.parseLong(userIndex));
 	String productIndex = String.valueOf(subscriber.getProductIndex());
 	
-	actionURL.setParameter("CMD", "switchProductEOP");
+	// Check for existing EOP configuration
+    List<SwitchProductConfigEOP> existingEOPConfig = SwitchProductConfigEOPLocalServiceUtil.getSwitchProductConfigEOPsByUserIndexAndOperationType(subscriber.getSubscriberIndex(), "SWITCHPRODUCT_EOP");
+    
+    // Check for existing Cancel Service EOP configuration
+    List<SwitchProductConfigEOP> existingCancelServiceEOPConfig = SwitchProductConfigEOPLocalServiceUtil.getSwitchProductConfigEOPsByUserIndexAndOperationType(subscriber.getSubscriberIndex(), "CANCELSERVICE_EOP");
+	
+   if (!existingCancelServiceEOPConfig.isEmpty()) {%>
+	   <alepo-core:div class="card">
+	    	<alepo-core:div class="col-md-12 pb-2">
+				<alepo-core:div class="row">
+					<label><liferay-ui:message key="CANCEL_SERVICE_EOP_CONFIGURED"/> </label>
+				</alepo-core:div>	
+			</alepo-core:div>
+			<alepo-core:div class="actions alepo-card-footer p-3 mx-2"> 
+                <alepo-core:button class="cancel-button" languageKey="CANCEL" iconClass="fa-solid fa-xmark btn-outline-icon" onclick="Liferay.Popup.close(this);"/>
+            </alepo-core:div>
+	    </alepo-core:div>
+	<%} else {
+            
+	PortletURL renderServices = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+    renderServices.setParameter("CMD", "servicelist");
+    renderServices.setParameter("mvcPath", "/addcustomerwizard/servicelist.jsp");
+    renderServices.setParameter("subscriberId", subscriber.getSubscriberId());
+    renderServices.setParameter("fromChangeProduct", "true");
+    renderServices.setWindowState(LiferayWindowState.POP_UP);	
+	
+	actionURL.setParameter("CMD", "SwitchProductConfigEOP");
 	actionURL.setParameter("subscriberIndex", userIndex);	
 		
 	Map<String, Object> responseMap = new HashMap<String, Object>();
@@ -44,26 +73,56 @@
 <script type="text/javascript">
 	var planMap = {};
 	var selectedProductType;
+	var eoprequest;
 	jQuery(document).ready(function() {
-		selectedProductType=$('#productIndex').val();
-		 $("#productIndex").change(function()
-	       {
- 				var productName=$(this).val();
- 				if(productName != "")
- 				{
- 					$('.productDescription').val(planMap[productName]);
-				}							
-	       });
 		makeAjaxSubmit('changeproduct-eop-fm', false, true);
+		selectedProductType=$('#productIndex').val();
+	    $("#productIndex").change(function() {  
+            var serviceViewer = document.getElementById('ServiceViewer');
+	        var productName = $(this).find("option:selected").text();
+	        var productIndex = $(this).val();
+	        if (productIndex != "") {            
+	            $.blockUI({ message: "<h2><img src='/o/wintersky-theme/images/ajax/loader-small.gif' /> Loading data, Please wait...</h2>" });
+	            $("#avptreepane").html($("#loadingdivcontent").html());
+	            $('.productDescription').html(planMap[productIndex]);
+	            if (eoprequest != null) {
+	                eoprequest.abort();
+	            }
+	            var ajaxUrl = '<%=renderServices%>&productName=' + encodeURIComponent(productName) + '&productIndex=' + productIndex + '&purchaseMode=1';
+	            eoprequest = $.ajax({
+	                url: ajaxUrl,
+	                type: 'GET',
+	                dataType: 'html',
+	                success: function(data) {    
+	                    $("#ServiceViewer").html(data);
+	                    $.unblockUI();
+	                    serviceViewer.style.minHeight = '12rem';
+	    	    	    serviceViewer.style.display = 'block';
+	                },      
+	                error: function(jqXHR, textStatus, errorThrown) {
+	                    $("#ServiceViewer").html("");
+	                    serviceViewer.style.display = 'none';
+	                }
+	            });
+	        }
+	        else{
+	        	serviceViewer.style.display = 'none';	
+	        }
+	    });
 	});
 	function onSuccessExecute(data){
 		$('.update-button').css('display','none');
 		$('#reload-account-summary').click();
 	}
-	
+		
 </script>
 <alepo-core:div class="container-fluid">
 <form id="changeproduct-eop-fm" name="<portlet:namespace/>fm"  action="<%= actionURL %>" method="POST">
+	<%if (!existingEOPConfig.isEmpty()){%>
+		<div class="note-message">
+			<liferay-ui:message key="REPLACE_EXISTING_SWITCH_EOP"/>
+		</div>
+	<%}%>
 	<alepo-core:div class="taglib-search-iterator row px-4" >
 		<%
 			    long planIndex = subscriber.getProductIndex();
@@ -120,7 +179,7 @@
 			 	</alepo-core:div>
 				<alepo-core:div class="row">
 					<select id="productIndex" class="required sort"  name="<portlet:namespace/>productIndex"> 
-					<option value=""></option>
+					<option value="">---Select---</option>
 					<%
 					for (int index = 0; (rowMap!=null && index < rowMap.length); index++)
 					{
@@ -136,7 +195,7 @@
 						        continue;
 						    }
 					%>			
-						<option value="<%=objMap.get("planIndex")%>"  <%= (objUserDetails.getNewPlanIndex()!=0 && (objUserDetails.getNewPlanIndex()== Integer.parseInt(objMap.get("planIndex")))) ?"selected":""  %> ><%=objMap.get("planName")%></option>
+						<option value="<%=objMap.get("planIndex")%>"  ><%=objMap.get("planName")%></option>
 					<%
 					}else if(affIndex == null){	
 							//logger.info("in else block");
@@ -144,7 +203,7 @@
 						        continue;
 						    }
 					%>
-						<option value="<%=objMap.get("planIndex")%>"  <%= (objUserDetails.getNewPlanIndex()!=0 && (objUserDetails.getNewPlanIndex()== Integer.parseInt(objMap.get("planIndex")))) ?"selected":""  %> ><%=objMap.get("planName")%></option>
+						<option value="<%=objMap.get("planIndex")%>"  ><%=objMap.get("planName")%></option>
 					<%}}%>
 				</select>
 			</alepo-core:div>
@@ -158,8 +217,15 @@
 			</alepo-core:div>
 		</alepo-core:div>
 
+		<div id="ruhiTag" class="col-md-12 pb-2 " >
+		<div class="row">
+		<div id="ServiceViewer">
+		</div>
+		</div>
+		</div>
+	
 		<alepo-core:div class="col-md-12 pb-2">
-			<alepo-core:div class="row"><label><liferay-ui:message key="Comments"/></label> 
+			<alepo-core:div class="row"><label><liferay-ui:message key="Comments"/><font color="red">*</font></label> 
 			</alepo-core:div>
 			<alepo-core:div class="row">
 				 <textarea id="operationComment" name="<portlet:namespace/>operationComment" maxchars="750" cols="50" rows="5" class="required"></textarea>
@@ -173,4 +239,42 @@
 		<alepo-core:button class="cancel-button" languageKey="CANCEL" iconClass="fa-solid fa-xmark btn-outline-icon" onclick="Liferay.Popup.close(this);"/>
 	</alepo-core:div>
 </form>
+
+<div id="loadingdivcontent" style="display:none;">
+	<div class="loadingdiv" style="text-align:center">
+		<img src="<%=ctxPath%>/images/loading.gif" />
+	</div>
+</div>
+
+<style type="text/css"> 
+	@import "<%=ctxPath%>/css/css_wizard/smart_wizard.css";   
+	#ServiceViewer{
+		
+	}
+    #ServiceViewer table th,#ServiceViewer table td{
+        padding:4px;    
+    }
+    #ServiceViewer table tr.header{
+        font-weight:bold;
+        background:#eee;
+        border:#999 1px solid; 
+    }
+    #ServiceViewer table tr.header td,#ServiceViewer table tr.header th{
+        padding:6px;
+    }
+    
+    #ServiceViewer table{
+        border:#999 1px solid;
+    }
+    }
+	#main-content{
+		position:unset !important;
+	}
+	.search-button{
+		background-color:transparent !important;
+	}
+	.aleposewrapper .crudform textarea, .aleposewrapper .crudform input[type="text"], .aleposewrapper .crudform input[type="password"], .aleposewrapper .crudform select, .notificationwrapper .crudform textarea, .notificationwrapper .crudform input[type="text"], .notificationwrapper .crudform input[type="password"], .notificationwrapper .crudform select {
+    width: 100% !important;
+</style>
 </alepo-core:div>
+<%}%>

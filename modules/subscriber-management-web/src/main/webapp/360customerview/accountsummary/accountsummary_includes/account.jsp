@@ -154,9 +154,18 @@
       });
     });
 
-    function getURL(subscriberId, subscriberIndex) {
-        var url = '${openPageUrl}&subscriberId=' + subscriberId + '&subscriberIndex=' + subscriberIndex + '&mvcPath=/360customerview/view.jsp';
-        window.location.href = url;
+    function getURL(userId, userIndex){
+        <%
+            String userpName = "customerview_WAR_subscribermanagement";
+            PortletURL userURL = renderResponse.createRenderURL();
+            userURL.setWindowState(WindowState.NORMAL);
+            userURL.setParameter("mvc_Path", "/360customerview/view.jsp");
+            userURL.setParameter("CMD", "view");
+            %>
+            var encodedUserIndex = base64EncodeUTF8(userIndex);
+			var encodedUserId = base64EncodeUTF8(userId);
+            var url = '<%=pURL%>'+ '&userIndex=' +  encodedUserIndex + '&_' + '<%=userpName%>' + '_recId=' + encodedUserIndex + '&userId=' + encodedUserId ;
+            window.location=url;
     }
 
     function openTab(tabIndex) {
@@ -196,9 +205,9 @@
 		    }else if($(this).parent().attr('class').indexOf('freeze')>-1){
 		    	confirmFreezeDialog("Freeze",400,375);
 		    }else if($(this).parent().attr('class').indexOf('finalizeUserEop')>-1){
-		    	modalPopup('<liferay-ui:message key="FINALISEUSER_EOP" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/finalizeUser.jsp&endPeriod=true',550,245);
+		    	modalPopup('<liferay-ui:message key="FINALISEUSER_EOP" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/finalizeUser.jsp&endPeriod=true',550,310);
 		    }else if($(this).parent().attr('class').indexOf('finalize')>-1){
-		    	modalPopup('<liferay-ui:message key="FINALISE_USER" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/finalizeUser.jsp',550,245);
+		    	modalPopup('<liferay-ui:message key="FINALISE_USER" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/finalizeUser.jsp',550,310);
 		    }else if($(this).parent().attr('class').indexOf('revokeSuspendDunning')>-1){
 		    	revokeSuspendDunningPopup();
 		    }else if($(this).parent().attr('class').indexOf('resumeDunning')>-1){
@@ -542,6 +551,7 @@
 						</c:if>
 					</div>
 				</alepo-core:div>
+				<div class="h-line"></div>
                 <alepo-core:div dependson="subscription">
 					<alepo-core:div class="row nowrap pb-2 mb-1" dependson="planName" id="block3_planName">
                         <div class="col-lg-6 col-md-6 col-xs-6 ">
@@ -559,20 +569,14 @@
                            </i>
                         </div>
                     </alepo-core:div>
-					<% if(subscriberDetail.getOnExpireAction()==1){ Plan plandetail=PlanLocalServiceUtil.getPlan(Long.parseLong(String.valueOf(subscriberDetail.getNewPlanIndex())));%>
-						<alepo-core:div class="row nowrap pb-2 mb-1" dependson="planChangeScheduled" id="block3_planScheduled">
-							<div class="col-lg-6 col-md-6 col-xs-6 ">
-								<label class="pull-text-right"><liferay-ui:message key="PLAN_CHANGE_SCHEDULED" /></label>
-							</div>
-							<div class="col-lg-6 col-md-6 col-xs-6  planChangeScheduled"> 
-									<%=subscriber.getExpiryDate()!=null?(dateFormat.format(subscriber.getExpiryDate())):" " %> 
-							</div>	
-						</alepo-core:div>
+					<% if(!recordList.isEmpty() && subscriberDetail.getNewPlanIndex()!=0)
+					{ 
+					    Plan plandetail=PlanLocalServiceUtil.getPlan(Long.parseLong(String.valueOf(subscriberDetail.getNewPlanIndex())));%>
 						<alepo-core:div class="row nowrap pb-2 mb-1" dependson="eopPlanName" id="block3_eopPlanName">
                             <div class="col-lg-6 col-md-6 col-xs-6 ">
                                <label class="pull-text-right"><liferay-ui:message key="NEW_PLAN_NAME" /></label>
                             </div>
-                            <div class="col-lg-6 col-md-6 col-xs-6 NewPlan">
+                            <div class="col-lg-6 col-md-6 col-xs-6 pb-2 NewPlan">
                                <%=plandetail.getPlanName() %>
                                <i class="fa-solid fa-circle-info gray-icon ml-1"
                                   data-toggle="popover"
@@ -583,15 +587,31 @@
                                   role="button">
                                </i>
 							<br>
-                               <a href="javascript: void(0);"
+							<a href="javascript: void(0);" 
+							   id="destPlan" 
+							   onClick="modalPopup('<liferay-ui:message key="DESTINATION_PLAN_DETAILS" />','<%=changePlanEOPInfo_URL%>',800,600);">
+							   <liferay-ui:message key="VIEW_DETAILS" />
+							</a>
+							</div>
+							
+							<alepo-core:div class="row nowrap pb-2 mb-1" dependson="planChangeScheduled" id="block3_planScheduled">
+								<div class="col-lg-6 col-md-6 col-xs-6 ">
+									<label class="pull-text-right px-2"><liferay-ui:message key="PLAN_CHANGE_SCHEDULED" /></label>
+								</div>
+								<div class="col-lg-6 col-md-6 col-xs-6  planChangeScheduled"> 
+										<%=subscriber.getExpiryDate()!=null?(dateFormat.format(subscriber.getExpiryDate())):" " %> 
+								
+								</br>
+								<a href="javascript: void(0);"
                                   id="revokeChangePlanEOP"
-                                  onClick="modalPopup('<liferay-ui:message key="REVOKE_CHANGE_PLAN_EOP" />', '<%=revokechangePlanEOP_URL%>', 430, 290);">
+                                  onClick="modalPopup('<liferay-ui:message key="REVOKE_CHANGE_PLAN_EOP" />', '<%=revokechangePlanEOP_URL%>', 450, 310);">
                                  <liferay-ui:message key="REVOKE_CHANGE_PLAN_EOP" />
-                               </a>
-                            </div>
+                               </a>	</div>
+							</alepo-core:div>
                         </alepo-core:div>
 					<%} %> 	
                 </alepo-core:div>
+                <div class="h-line"></div>
 			<%	if(subscriberState == SubscriberState.FREEZE) {	%>
 					<alepo-core:div class="row nowrap pb-2 mb-1" dependson="subscriberState" id="block1_endFreezeDate">
 						<div class="col-lg-6 col-md-6 col-xs-6">
@@ -770,12 +790,14 @@
                                     </c:otherwise>
                                     </c:choose>
                                 </div>
+                                <% if(isShowable("updateAffiliate")){ %>
                                 <alepo-core:div dependson="updateAffiliate" class="col" >
                                     <a href="javascript: void(0);"  class="changeAffiliate" onclick="modalPopup('<liferay-ui:message key="UPDATE_AFFILIATE_ID"/>',
                                     '${openPageUrl}&CMD=affiliateIdUpdate&conditional=true&toDisplay=affiliateIdUpdate&affiliateName=${cusPojo.subscriberDetail.affiliateName}&affiliateIndex=${cusPojo.subscriberDetail.affiliateIndex}&mvcPath=/360customerview/accountsummary/accountsummary_includes/affiliateUpdate.jsp', 400, 310);">
                                     <i id="block2_affiliateId_edit" class="fa-solid fa-pen-to-square gray-icon ml-1 mt-1"></i>
                                     </a>
                                 </alepo-core:div>
+                                <%} %>
                             </div>
                         </div>
                     </div>
@@ -842,7 +864,7 @@
                         <div class="col-lg-6 col-md-6 col-xs-6  addDataPass" dependson="addDataPass_edit">
                                 <c:choose>
                                     <c:when test="${_currentState ne 'FINALIZED'}">
-                                        <a href="javascript: void(0);" class="editHotlineStatus" onClick="modalPopup('<liferay-ui:message key="ADDDATAPASS" />', '${openPageUrl}&CMD=AddDataPass&mvcPath=/360customerview/accountsummary/accountsummary_includes/addDataPass.jsp', 500, 440);" >
+                                        <a href="javascript: void(0);" class="editHotlineStatus" onClick="modalPopup('<liferay-ui:message key="ADDDATAPASS" />', '${openPageUrl}&CMD=AddDataPass&mvcPath=/360customerview/accountsummary/accountsummary_includes/addDataPass.jsp', 420, 420);" >
                                         <i id="block1_edit_addDataPass" class="fa-solid fa-pen-to-square gray-icon ml-1 mt-1"></i>
                                         </a>
                                     </c:when>

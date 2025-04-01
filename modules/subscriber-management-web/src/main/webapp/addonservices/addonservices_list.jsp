@@ -23,6 +23,8 @@
     purchaseURL.setParameter("subscriberId",userId);
     purchaseURL.setParameter("serviceName","_SERVICENAME_");
     purchaseURL.setParameter("serviceOptionName","_SERVICEOPTIONNAME_");
+    purchaseURL.setParameter("serviceIndex","_SERVICEINDEX_");
+    purchaseURL.setParameter("serviceOptionIndex","_SERVICEOPTIONINDEX_");
     
     Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(Long.valueOf(subscriberIndex));
     SubscriberState currentState = subscriber.getState();
@@ -36,12 +38,14 @@
          subscriptionTypeMap.set('<%=entry.getKey()%>','<%=entry.getValue()%>');                                          
 	<%} %>
 
-	function addParamToURL(serviceName,serviceOptionName)
+	function addParamToURL(serviceIndex,serviceName,serviceOptionIndex,serviceOptionName)
 	{
 		var url='<%=purchaseURL.toString()%>';
 		url = url.replace("_SERVICENAME_",encodeURIComponent(serviceName));
 		url = url.replace("_SERVICEOPTIONNAME_",encodeURIComponent(serviceOptionName));
-		modalPopup('<liferay-ui:message key="Purchase Services" />',url,"900","470");
+		url = url.replace("_SERVICEINDEX_",encodeURIComponent(serviceIndex));
+		url = url.replace("_SERVICEOPTIONINDEX_",encodeURIComponent(serviceOptionIndex));
+		modalPopup('<liferay-ui:message key="Purchase Services" />',url,"1000","480");
 		return url;
 	}
 </script>
@@ -77,7 +81,7 @@
 	<fnrender columnIndex="9"> 
 		var actionString = "";       	
 		<%if(currentState != SubscriberState.FINALIZED){%>
-			actionString = "<a onclick=\"addParamToURL('"+row['ServiceName']+"','"+row['ServiceOptionName']+"');\"><liferay-ui:message key='PURCHASE' /></a>";
+			actionString = "<a onclick=\"addParamToURL('"+row['ServiceIndex']+"','"+row['ServiceName']+"','"+row['ServiceOptionIndex']+"','"+row['ServiceOptionName']+"');\"><liferay-ui:message key='PURCHASE' /></a>";
 		<%}%>
 		return actionString;
     </fnrender>	

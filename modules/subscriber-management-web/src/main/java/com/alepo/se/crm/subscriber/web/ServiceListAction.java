@@ -1,16 +1,19 @@
 package com.alepo.se.crm.subscriber.web;
 
-import com.alepo.se.administrator.portlet.GenericPortlet;
 import com.alepo.se.administrator.utils.ActionResponseClass;
+import com.alepo.se.crm.inventory.enums.InventoryState;
+import com.alepo.se.crm.inventory.model.InventoryRepository;
+import com.alepo.se.crm.inventory.service.InventoryRepositoryLocalServiceUtil;
 import com.alepo.se.crm.subscriber.action.utils.AvailableServiceUtil;
 import com.alepo.se.crm.subscriber.action.utils.ServiceUtil;
 import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.handler.DelegateContext;
-import com.liferay.petra.string.StringPool;
+import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.json.JSONFactoryUtil;
+import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.theme.ThemeDisplay;
 import com.liferay.portal.kernel.util.ParamUtil;
 import com.liferay.portal.kernel.util.WebKeys;
-import com.liferay.portal.struts.model.ActionForward;
 
 import java.io.IOException;
 import java.util.Map;
@@ -36,6 +39,9 @@ import javax.portlet.RenderResponse;
 public class ServiceListAction extends CustomerViewAction
 {
 
+    private static final long SUCCESS = 0;
+
+
     /**
      * Processes a specific action request and generates an appropriate response.
      *
@@ -59,10 +65,14 @@ public class ServiceListAction extends CustomerViewAction
     {
         DelegateContext ctx = super.createContext(actionRequest);
         String cmd = actionRequest.getParameter(StringPoolExt.CMD);
-        if ("purchaseService".equalsIgnoreCase(cmd))
+        if ("purchaseService".equalsIgnoreCase(cmd) || "updateSubscriberService".equalsIgnoreCase(cmd))
         {
             ServiceUtil.convertServiceParametersForUpdateOrPurchase(ctx);
             return super.processOperation(ctx);
+        }
+        else if ("getEsimProfileStatus".equalsIgnoreCase(cmd))
+        {
+            return getEsimProfileStatus(ctx);
         }
         else
         {
@@ -108,5 +118,25 @@ public class ServiceListAction extends CustomerViewAction
         {
             super.renderSpecific(renderRequest, renderResponse);
         }
+    }
+
+
+    private ActionResponseClass getEsimProfileStatus(DelegateContext ctx)
+    {
+        ActionResponseClass actionResponseClass = new ActionResponseClass();
+        try
+        {
+            InventoryRepository inventory = InventoryRepositoryLocalServiceUtil.getInventoryRepository(ctx.getStringValue("iccid"));
+            String esimProfileStatus = InventoryState.getInventoryStateName(inventory.getEsimStatus()).getFormattedName();
+            JSONObject jsonObject = JSONFactoryUtil.createJSONObject();
+            jsonObject.put("esimProfileStatus", esimProfileStatus);
+            actionResponseClass.setAdditionalAttributes(jsonObject);
+            actionResponseClass.setStatusCode(SUCCESS);
+        }
+        catch (SystemException ex)
+        {
+            logger.error("Failed to get eSIM profile status for ICCID " + ctx.getStringValue("iccid"));
+        }
+        return actionResponseClass;
     }
 }

@@ -19,10 +19,14 @@
 	
 	importStatusURL.setParameter("fromDeleteSubscriber", String.valueOf(true));
 	importStatusURL.setParameter("fromimport", String.valueOf(true));
-	  
+
+	PortletURL esimURL=PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	esimURL.setWindowState(LiferayWindowState.POP_UP);
+	esimURL.setParameter("mvcPath", "/managedaddonservices/esimswitchservice.jsp");  
 %>
 
 <script>
+	var isEsimForceCancellation = false;
 
 	function submitForm(){
 			var postData = {operationIdentifer:'processMultiple',processParamName:'deleteItem','deleteItem' : [],overridePrimaryKeyWith:'subscriberIndex'};
@@ -40,6 +44,10 @@
 			}
 			if(confirm("Are you sure you want to delete records?")) {
 			var url = '<%=actionURL%>' + '&' + '<portlet:namespace/>operationComment=' + $('[name=<portlet:namespace/>operationComment]').val();
+			if (isEsimForceCancellation) {
+            	url += '&forceCancellationOfEsimService=true';
+            	isEsimForceCancellation = false;
+        	}
 			var actionHTML ="";
 			$.ajax({
 				url:  url,
@@ -50,7 +58,17 @@
 					$('.response').remove();
 					if($('#deleteusers-customer-fm').valid()){
 						actionHTML = $('.actions').html();
-						showProgressAlert('#deleteusers-customer-fm');
+						var $button = $('#delete-button');
+                        $button.prop('disabled', true);
+                        // Find existing icon and replace with spinner
+                        var $icon = $button.find('i');
+                        if ($icon.length > 0) {
+                            $icon.data('original-class', $icon.attr('class'));
+                            $icon.attr('class', 'spin-icon fa fa-spinner fa-spin');
+                        } else {
+                            // If no icon exists, prepend spinner
+                            $button.prepend('<i class="spin-icon fa fa-spinner fa-spin"></i> ');
+                        }
 						return true;
 					}
 					return false;
@@ -75,18 +93,30 @@
 					else
 					{	
 						$('.actions').html(actionHTML);
-						showErrorAlert('#deleteusers-customer-fm',data.statusText);
+						if (data.statusText.includes('<liferay-ui:message key="ESIM_SERVICE_CANCEL_NOT_ALLOWED"/>')){
+							modalPopup('<liferay-ui:message key="ESIM_SWITCH_SERVICES"/>', '<%=esimURL%>','500','310','esimPopup');
+						}
+						else{
+							showErrorAlert('#deleteusers-customer-fm',data.statusText);
+						}
 					}
-					showProgressAlert('#deleteusers-customer-fm');
+					resetProgressAlert('#deleteusers-customer-fm');
 				},
 				error: function(data)
 				{
 					showErrorAlert('#deleteusers-customer-fm',"Unkown Error");
 					$('#deleteusers-customer-fm').find('.actions').html(actionHTML);
+					resetProgressAlert('#deleteusers-customer-fm');
 				}
 				
 			});
 		}
+	}
+
+	function forceCancellationOfEsimService()
+	{
+		isEsimForceCancellation = true;
+		document.getElementById('delete-button').click();
 	}
 </script>
 

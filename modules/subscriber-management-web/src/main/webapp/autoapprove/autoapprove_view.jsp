@@ -29,7 +29,7 @@
 <% if(request.getParameter("fromHome") != null && !request.getParameter("fromHome").equals("")) { %>
 	<input id="cancel-button" type="button" value="Cancel" onClick="Liferay.Popup.close(this)">
 <%} %>
-
+<link href="<%=ctxPath%>/css/custom.css" rel="stylesheet" type="text/css" />
 <script type="text/javascript">
 $(document).ready(function() {
 	$("select[multiple]").multiSelect({ oneOrMoreSelected: '*',showTooltip:true });
@@ -42,11 +42,13 @@ function renderURL(userId, userIndex){
 		pUsersURL.setParameter("CMD", "view");
 		String currentTime=String.valueOf(System.currentTimeMillis());
 		%>
+		var encodedUserIndex = base64EncodeUTF8(userIndex);
+		var encodedUserId = base64EncodeUTF8(userId);
 		var url = '<%=pUsersURL%>' + 
-					'&userIndex=' +  userIndex + 
+					'&userIndex=' +  encodedUserIndex + 
 					'&_' + '<%=pName%>' + 
-					'_recId=' + userIndex + 
-					'&userId=' + userId + 
+					'_recId=' + encodedUserIndex + 
+					'&userId=' + encodedUserId + 
 					'&refreshTime=<%=currentTime%>';
 		return '<a href="' + url + '">' + userId + '</a>'
 	}

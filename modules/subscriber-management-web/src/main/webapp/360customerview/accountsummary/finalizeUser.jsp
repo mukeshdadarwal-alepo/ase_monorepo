@@ -13,8 +13,8 @@
 	String endPeriod = request.getParameter("endPeriod");
 	String pName = "viewinvoice_WAR_billing";
 	long plidValInv=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,pName );
-	
-	
+
+
 
 	PortletURL finalizeUser = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 	//
@@ -35,12 +35,18 @@
 	viewInvoiceURL.setParameter("userType", "1");
 	viewInvoiceURL.setParameter("isFromCust360", "true");
 	viewInvoiceURL.setParameter("userIndex", recId);
+
+	PortletURL esimURL=PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	esimURL.setWindowState(LiferayWindowState.POP_UP);
+	esimURL.setParameter("mvcPath", "/managedaddonservices/esimswitchservice.jsp");
+	esimURL.setParameter("userId", subscriber.getSubscriberId());
 %>
 
 <script type="text/javascript">
-	 jQuery(document).ready(function() 
+
+	jQuery(document).ready(function()
 	 {
-		makeAjaxSubmit('alepo-finalizeUser-fm', true, true);
+		makeAjaxSubmit('alepo-finalizeUser-fm', true, true,false,false,false,false,true);
 	    var userIsMBR="<%=subscriberDetails.isIsMbr()%>"
    		if(userIsMBR)
    		{
@@ -78,7 +84,17 @@
 				$("#alepo-finalizeUser-fm").attr("action",'<%=URLForEndFoPeriodFinalized%>');
 	  	<%	} %>
  	});
- 	
+	 function onErrorExecute(data)
+	 {
+		 if (data.statusCode == 900100206){
+
+			 modalPopup('<liferay-ui:message key="ESIM_SWITCH_SERVICES"/>', '<%=esimURL%>','500','310','esimPopup');
+		 }
+		 else{
+			 showErrorAlert('', data.statusText);
+		 }
+	 }
+
 	function onSuccessExecute(data)
 	{
 	<%	if(endPeriod != null && endPeriod.equalsIgnoreCase("true")) { %>
@@ -99,6 +115,12 @@
 		$('.cancel-button').click();
 		modalPopup('<liferay-ui:message key="VIEW_INVOICES"/>', '<%=viewInvoiceURL%>');
 	}
+	function forceCancellationOfEsimService()
+	{
+		var actionForm = document.getElementById('alepo-finalizeUser-fm');
+		actionForm.action = actionForm.action + '&forceCancellationOfEsimService=true';
+		document.getElementById('update-button').click();
+	}
 </script>
 
 <alepo-core:div class="container-fluid">	
@@ -110,7 +132,7 @@
 			<alepo-core:tr> <alepo-core:td> <label><liferay-ui:message key="finalize.user.parent" /> </label></td> </tr>
 		<%} %> --%>
 			<alepo-core:div class="col-md-12 pb-2 px-4">
-				<alepo-core:div class="row">
+				<alepo-core:div class="row mt-1">
 					<label><liferay-ui:message key="finalize.user" /></label>
 				</alepo-core:div>
 				<alepo-core:div class="row">
@@ -128,7 +150,7 @@
 		
 		<alepo-core:div class="actions alepo-card-footer mx-2">
 			<alepo-core:submit id="update-button" class="submitbutton" iconClass="fa-solid fa-circle-check btn-icon" languageKey='FINALISE_USER'/>
-			<alepo-core:button class="cancel-button"  languageKey="CANCEL" iconClass="fa-solid  fa-xmark btn-outline-icon" onClick="Liferay.Popup.close(this);"/> 
+			<alepo-core:button class="cancel-button"  languageKey="CANCEL" iconClass="fa-solid  fa-xmark btn-outline-icon" onClick="Liferay.Popup.close(this);"/>
 		</alepo-core:div>
 	</form>
 </alepo-core:div>

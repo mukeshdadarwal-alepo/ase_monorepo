@@ -47,13 +47,7 @@
 		
 
 <script type="text/javascript">
-	jQuery(document).ready(function() {
-		makeAjaxSubmit('change-productnow-form', false, true);
-		$('.cancel-button').click(function(){
-			Liferay.Popup.close(this);
-		})
-	});
-	
+
 	jQuery.validator.addMethod("commonValidationMethod", function(value, element, params){
         var items = document.getElementsByClassName(params.waiverClass);
         for (var i = 0; i < items.length; i++) 
@@ -100,32 +94,6 @@
     });
 	
 });
-
-	
-	function onSuccessExecute(data){
-		$('.update-button').css('display','none');
-		$('#reload-account-summary').click();
-	}
-	
-	function finalizeconfirmation()
-	{
-		if(chkDestProductSelected())
-		{
-			var expDate = $("#expiryDateToDisplay").val();
-			var conf='';
-			if(expDate!="")
-			{ 
-				conf = confirm("Your current plan validity is upto "+expDate+". Please confirm if you still want to change the plan.");
-				return conf;
-			}
-			else
-			{
-				return true;
-			}
-			/*}*/
-		}	
-		return false;
-	}
 </script>
  
 
@@ -249,6 +217,11 @@ session.setAttribute("compulsoryServiceOptionmap", compulsoryServiceOptionmap);
 	var previousrequest;
  	$(document).ready(function()
     {
+		makeAjaxSubmit('change-productnow-form', false, true);
+		$('.cancel-button').click(function(){
+			Liferay.Popup.close(this);
+		});
+
 		$("select").change(function()
        	{
 			var productName=$("#productIndex option:selected").text();
@@ -271,6 +244,30 @@ session.setAttribute("compulsoryServiceOptionmap", compulsoryServiceOptionmap);
 			}
        });
      });
+	function onSuccessExecute(data){
+		$('.update-button').css('display','none');
+		$('#reload-account-summary').click();
+	}
+
+	function finalizeconfirmation()
+	{
+		if(chkDestProductSelected())
+		{
+			var expDate = $("#expiryDateToDisplay").val();
+			var conf='';
+			if(expDate!="")
+			{
+				conf = confirm("Your current plan validity is upto "+expDate+". Please confirm if you still want to change the plan.");
+				return conf;
+			}
+			else
+			{
+				return true;
+			}
+			/*}*/
+		}
+		return false;
+	}
 </script>
 <style type="text/css">	
 	#ServiceViewer table th,#ServiceViewer table td{

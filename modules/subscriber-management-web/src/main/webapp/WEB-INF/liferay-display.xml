@@ -24,8 +24,10 @@
         <portlet id="smsportlet"/>
         <portlet id="emailportlet"/>
         <portlet id="changeproductnow"/>
+        <portlet id="changeproducteop"/>
         <portlet id="addonservices"/>
         <portlet id="dashboardsearch"/>
+        <portlet id="portrequest"/>
     </category>
     <category name="TABLEAU">
 		<portlet id="tableauportlet" />
