@@ -26,6 +26,7 @@ public class StringPoolExt extends StringPool
     public static final String SOURCE_IMPORT = "Bulk Import";
     public static final String SOURCE_PREPAY_CARD = "Prepay Card";
     public static final String SOURCE_DATAPASS = "Datapass";
+    public static final String SMDP_SERVER = "SMDP Server";
     //
     public static final String CMD = "CMD";
     public static final String STRUTS_ACTION = "struts_action";
@@ -89,4 +90,16 @@ public class StringPoolExt extends StringPool
     public static final String APP_FILTER = "appFilter";
     public static final String OR = "or";
     public static final String EQUALS_TO = " = ";
+    public static final String ESIM = "ESIM";
+    public static final String EID = "EID";
+    public static final String ICCID = "ICCID";
+    public static final String MSISDN = "MSISDN";
+    public static final String IMSI = "IMSI";
+    public static final String PROFILE_TYPE = "profileType";
+    public static final String AVAILABLE = "Available";
+    public static final String BLOCKED = "Blocked";
+    public static final String SELECT_CLAUSE = "SELECT_CLAUSE";
+    public static final String WHERE_CLAUSE = "WHERE_CLAUSE";
+    public static final String SIM_TYPE = "SIMType";
+    public static final String ESIM_TRUE = "TRUE";
 }
