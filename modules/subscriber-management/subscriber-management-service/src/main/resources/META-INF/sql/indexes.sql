@@ -26,6 +26,13 @@ create index IX_851D3EBB on passwordhistory (subscriberIndex);
 
 create index IX_C1DF7955 on pinhistory (subscriberindex);
 
+create index IX_F66B39A4 on portrequests (NumberToPort[$COLUMN_LENGTH:75$]);
+create index IX_FF6FE382 on portrequests (SubscriberId[$COLUMN_LENGTH:75$]);
+
+create index IX_733102E2 on qrcode (SubscriberIndex, Entity[$COLUMN_LENGTH:75$], EntityIndex);
+
+create index IX_DE596DCE on qrcodehistory (SubscriberIndex);
+
 create index IX_22A70AF5 on recurringgifttransfer (GifterSubscriptionIdentifier[$COLUMN_LENGTH:75$]);
 create index IX_909FE58C on recurringgifttransfer (gifteeSubscriberIndex);
 create index IX_81C895C8 on recurringgifttransfer (gifteeSubscriptionIdentifier[$COLUMN_LENGTH:75$]);
@@ -43,6 +50,10 @@ create index IX_15A53457 on servicestransactions (userIndex, ServiceIndex, PlanI
 create index IX_B7F5964B on servicestransactions (userIndex, ServiceIndex, ServiceOptionIndex);
 create index IX_DFDA8247 on servicestransactions (userIndex, ServiceOptionIndex, State);
 
+create index IX_4909AEC0 on smdprequestlogs (subscriberid[$COLUMN_LENGTH:75$], apiName[$COLUMN_LENGTH:75$]);
+create index IX_9953B57C on smdprequestlogs (subscriberindex);
+create index IX_A1E1C8CB on smdprequestlogs (transactionid[$COLUMN_LENGTH:75$]);
+
 create index IX_39558440 on subscriberRewardPoints (expiryDate, expired);
 create index IX_728490E5 on subscriberRewardPoints (userIndex, expiryDate, rewardPoint);
 
@@ -53,6 +64,16 @@ create index IX_A060170C on subscriptionIdentifier (identifierValue[$COLUMN_LENG
 create index IX_E3EAD8CB on subscriptionIdentifier (subscriberIndex, identifierKey[$COLUMN_LENGTH:75$], identifierValue[$COLUMN_LENGTH:75$], subscriptionType[$COLUMN_LENGTH:75$]);
 create index IX_6774D403 on subscriptionIdentifier (subscriberIndex, identifierKey[$COLUMN_LENGTH:75$], subscriptionType[$COLUMN_LENGTH:75$]);
 create index IX_F2AFEB39 on subscriptionIdentifier (subscriberIndex, subscriptionType[$COLUMN_LENGTH:75$]);
+
+create index IX_7D908236 on switchproductconfigeop (EffectiveDate);
+create index IX_BE9061EA on switchproductconfigeop (PlanIndex);
+create index IX_51F1989 on switchproductconfigeop (UserIndex, OperationType[$COLUMN_LENGTH:75$]);
+
+create index IX_DCE57D2A on switchproductconfigeopdetails (PlanChangeRequestIndex, ServiceTransactionIndex);
+create index IX_2FB4951A on switchproductconfigeopdetails (ServiceTransactionIndex);
+create index IX_13D8C604 on switchproductconfigeopdetails (SubscriptionIdentifierIndex, State);
+create index IX_545868D2 on switchproductconfigeopdetails (UserIndex, CommandState);
+create index IX_868F7B01 on switchproductconfigeopdetails (UserIndex, ServiceTransactionIndex);
 
 create index IX_4B7F70AF on userNotificationPreferences (USERINDEX);
 

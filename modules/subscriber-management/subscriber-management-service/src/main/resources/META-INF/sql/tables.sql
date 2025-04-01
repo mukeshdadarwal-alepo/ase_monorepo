@@ -320,6 +320,79 @@ create table pinhistory (
 	updatedtimestamp DATE null
 );
 
+create table portrequests (
+	PortRequestId LONG not null primary key,
+	TransactionId VARCHAR(75) null,
+	PortDirection VARCHAR(75) null,
+	PortStatus INTEGER,
+	RequestedPortDate DATE null,
+	LastModifiedDate DATE null,
+	NumberToPort VARCHAR(75) null,
+	CustomerFirstname VARCHAR(75) null,
+	CustomerLastname VARCHAR(75) null,
+	SubscriberId VARCHAR(75) null,
+	CurrentProviderId VARCHAR(75) null,
+	CurrentProviderName VARCHAR(75) null,
+	AccountNumber VARCHAR(75) null,
+	Email VARCHAR(75) null,
+	ContactNumber VARCHAR(75) null,
+	ValidationPIN VARCHAR(75) null,
+	AddressLine1 VARCHAR(75) null,
+	AddressLine2 VARCHAR(75) null,
+	City VARCHAR(75) null,
+	State VARCHAR(75) null,
+	PostalCode VARCHAR(75) null,
+	Country LONG,
+	DeviceId VARCHAR(75) null,
+	CancelDependencies VARCHAR(75) null,
+	PreferredWindow VARCHAR(75) null,
+	DealerName VARCHAR(75) null,
+	DealerContact VARCHAR(75) null,
+	DealerContactNo VARCHAR(75) null,
+	RejectionReason VARCHAR(75) null,
+	CustomField1 VARCHAR(75) null,
+	CustomField2 VARCHAR(75) null,
+	CustomField3 VARCHAR(75) null,
+	CustomField4 VARCHAR(75) null,
+	CustomField5 VARCHAR(75) null,
+	CustomNumField1 DOUBLE,
+	CustomNumField2 DOUBLE,
+	CustomNumField3 DOUBLE,
+	CustomNumField4 DOUBLE,
+	CustomNumField5 DOUBLE,
+	CustomDateField1 DATE null,
+	CustomDateField2 DATE null,
+	CustomDateField3 DATE null,
+	CustomDateField4 DATE null,
+	CustomDateField5 DATE null
+);
+
+create table qrcode (
+	QrCodeIndex LONG not null primary key,
+	GenerateDate DATE null,
+	ExpiryDate DATE null,
+	SentTime DATE null,
+	Status INTEGER,
+	QrCodeString VARCHAR(75) null,
+	SubscriberIndex LONG,
+	Entity VARCHAR(75) null,
+	EntityIndex LONG
+);
+
+create table qrcodehistory (
+	QrCodeHistoryIndex LONG not null primary key,
+	HistoryDate DATE null,
+	QrCodeIndex LONG,
+	GenerateDate DATE null,
+	ExpiryDate DATE null,
+	SentTime DATE null,
+	Status INTEGER,
+	QrCodeString VARCHAR(75) null,
+	SubscriberIndex LONG,
+	Entity VARCHAR(75) null,
+	EntityIndex LONG
+);
+
 create table recurringgifttransfer (
 	recurringGiftTransferIndex LONG not null primary key,
 	GifterSubscriptionIdentifier VARCHAR(75) null,
@@ -503,6 +576,20 @@ create table servicestransupdatehistory (
 	LasthistoryIndex INTEGER
 );
 
+create table smdprequestlogs (
+	smdpRequestLogIndex LONG not null primary key,
+	subscriberid VARCHAR(75) null,
+	subscriberindex LONG,
+	operationname VARCHAR(75) null,
+	apiName VARCHAR(75) null,
+	timestamp DATE null,
+	transactionid VARCHAR(75) null,
+	status INTEGER,
+	request VARCHAR(75) null,
+	response VARCHAR(75) null,
+	retryCount INTEGER
+);
+
 create table subscriberRewardPoints (
 	rewardPointIndex LONG not null primary key,
 	userIndex LONG,
@@ -527,6 +614,79 @@ create table subscriptionIdentifier (
 	identifierKey VARCHAR(75) null,
 	identifierValue VARCHAR(75) null,
 	subscriptionType VARCHAR(75) null
+);
+
+create table switchproductconfigeop (
+	PlanChangeRequestIndex LONG not null primary key,
+	UserIndex LONG,
+	PlanIndex LONG,
+	CreateDate DATE null,
+	EffectiveDate DATE null,
+	OperationType VARCHAR(75) null
+);
+
+create table switchproductconfigeopdetails (
+	PlanChangeDetailsIndex LONG not null primary key,
+	PlanChangeRequestIndex LONG,
+	ServiceTransactionIndex LONG,
+	SubscriptionIndex INTEGER,
+	ServiceIndex INTEGER,
+	UserIndex LONG,
+	StartDate DATE null,
+	EndDate DATE null,
+	LastModify DATE null,
+	InputData1 VARCHAR(75) null,
+	InputData2 VARCHAR(75) null,
+	InputData3 VARCHAR(75) null,
+	InputData4 VARCHAR(75) null,
+	InputData5 VARCHAR(75) null,
+	InputData6 VARCHAR(75) null,
+	InputData7 VARCHAR(75) null,
+	InputData8 VARCHAR(75) null,
+	InputData9 VARCHAR(75) null,
+	InputData10 VARCHAR(75) null,
+	ProvisioningStatus INTEGER,
+	State INTEGER,
+	ServiceBillState INTEGER,
+	ServiceCycleCount INTEGER,
+	AlertsCount INTEGER,
+	ServiceOptionIndex INTEGER,
+	InputData11 VARCHAR(75) null,
+	InputData12 VARCHAR(75) null,
+	InputData13 VARCHAR(75) null,
+	InputData14 VARCHAR(75) null,
+	InputData15 VARCHAR(75) null,
+	InputData16 VARCHAR(75) null,
+	InputData17 VARCHAR(75) null,
+	InputData18 VARCHAR(75) null,
+	InputData19 VARCHAR(75) null,
+	InputData20 VARCHAR(75) null,
+	InputData21 VARCHAR(75) null,
+	InputData22 VARCHAR(75) null,
+	InputData23 VARCHAR(75) null,
+	InputData24 VARCHAR(75) null,
+	InputData25 VARCHAR(75) null,
+	InputData26 VARCHAR(75) null,
+	InputData27 VARCHAR(75) null,
+	InputData28 VARCHAR(75) null,
+	InputData29 VARCHAR(75) null,
+	InputData30 VARCHAR(75) null,
+	PlanIndex LONG,
+	ServiceTokens VARCHAR(75) null,
+	RatingTokens VARCHAR(75) null,
+	PriorityTokens VARCHAR(75) null,
+	SuspendDate DATE null,
+	BarringStatus INTEGER,
+	LastHistoryIndex LONG,
+	Deposit VARCHAR(75) null,
+	DepositWaiverAmount VARCHAR(75) null,
+	ProrateCoefficient DOUBLE,
+	SubscriptionIdentifierIndex LONG,
+	SetupFeeWaiverAmount VARCHAR(75) null,
+	Item VARCHAR(75) null,
+	RenewalOptions INTEGER,
+	BillingActionPerformed INTEGER,
+	CommandState INTEGER
 );
 
 create table userNotificationPreferences (

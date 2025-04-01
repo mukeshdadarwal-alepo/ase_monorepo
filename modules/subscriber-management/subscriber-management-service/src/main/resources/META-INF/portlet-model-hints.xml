@@ -242,6 +242,76 @@
 		<field name="pin" type="String" />
 		<field name="updatedTimeStamp" type="Date" />
 	</model>
+	<model name="com.alepo.se.crm.subscriber.model.PortRequests">
+		<field name="portRequestId" type="long" />
+		<field name="transactionId" type="String" />
+		<field name="portDirection" type="String" />
+		<field name="portStatus" type="int" />
+		<field name="requestedPortDate" type="Date" />
+		<field name="lastModifiedDate" type="Date" />
+		<field name="numberToPort" type="String" />
+		<field name="customerFirstname" type="String" />
+		<field name="customerLastname" type="String" />
+		<field name="subscriberId" type="String" />
+		<field name="currentProviderId" type="String" />
+		<field name="currentProviderName" type="String" />
+		<field name="accountNumber" type="String" />
+		<field name="email" type="String" />
+		<field name="contactNumber" type="String" />
+		<field name="validationPIN" type="String" />
+		<field name="addressLine1" type="String" />
+		<field name="addressLine2" type="String" />
+		<field name="city" type="String" />
+		<field name="state" type="String" />
+		<field name="postalCode" type="String" />
+		<field name="country" type="long" />
+		<field name="deviceId" type="String" />
+		<field name="cancelDependencies" type="String" />
+		<field name="preferredWindow" type="String" />
+		<field name="dealerName" type="String" />
+		<field name="dealerContact" type="String" />
+		<field name="dealerContactNo" type="String" />
+		<field name="rejectionReason" type="String" />
+		<field name="customField1" type="String" />
+		<field name="customField2" type="String" />
+		<field name="customField3" type="String" />
+		<field name="customField4" type="String" />
+		<field name="customField5" type="String" />
+		<field name="customNumField1" type="double" />
+		<field name="customNumField2" type="double" />
+		<field name="customNumField3" type="double" />
+		<field name="customNumField4" type="double" />
+		<field name="customNumField5" type="double" />
+		<field name="customDateField1" type="Date" />
+		<field name="customDateField2" type="Date" />
+		<field name="customDateField3" type="Date" />
+		<field name="customDateField4" type="Date" />
+		<field name="customDateField5" type="Date" />
+	</model>
+	<model name="com.alepo.se.crm.subscriber.model.QrCode">
+		<field name="qrCodeIndex" type="long" />
+		<field name="generateDate" type="Date" />
+		<field name="expiryDate" type="Date" />
+		<field name="sentTime" type="Date" />
+		<field name="status" type="int" />
+		<field name="qrcodeString" type="String" />
+		<field name="subscriberIndex" type="Long" />
+		<field name="entity" type="String" />
+		<field name="entityIndex" type="Long" />
+	</model>
+	<model name="com.alepo.se.crm.subscriber.model.QrCodeHistory">
+		<field name="qrCodeHistoryIndex" type="long" />
+		<field name="historyDate" type="Date" />
+		<field name="qrCodeIndex" type="long" />
+		<field name="generateDate" type="Date" />
+		<field name="expiryDate" type="Date" />
+		<field name="sentTime" type="Date" />
+		<field name="status" type="int" />
+		<field name="qrcodeString" type="String" />
+		<field name="subscriberIndex" type="Long" />
+		<field name="entity" type="String" />
+		<field name="entityIndex" type="Long" />
+	</model>
 	<model name="com.alepo.se.crm.subscriber.model.RecurringGiftTransfer">
 		<field name="recurringGiftTransferIndex" type="long" />
 		<field name="gifterSubscriptionIdentifier" type="String" />
@@ -440,6 +510,19 @@
 		<field name="serviceTransactionBankIndex" type="long" />
 		<field name="serviceTransactionIndex" type="Long" />
 		<field name="bankInstanceIndex" type="Long" />
+	</model>
+	<model name="com.alepo.se.crm.subscriber.model.SMDPRequestLogs">
+		<field name="smdpRequestLogIndex" type="long" />
+		<field name="subscriberId" type="String" />
+		<field name="subscriberIndex" type="long" />
+		<field name="operationName" type="String" />
+		<field name="apiName" type="String" />
+		<field name="timestamp" type="Date" />
+		<field name="transactionId" type="String" />
+		<field name="status" type="int" />
+		<field name="request" type="String" />
+		<field name="response" type="String" />
+		<field name="retryCount" type="int" />
 	</model>
 	<model name="com.alepo.se.crm.subscriber.model.Subscriber">
 		<field name="subscriberIndex" type="long" />
@@ -693,6 +776,77 @@
 		<field name="identifierKey" type="String" />
 		<field name="identifierValue" type="String" />
 		<field name="subscriptionType" type="String" />
+	</model>
+	<model name="com.alepo.se.crm.subscriber.model.SwitchProductConfigEOP">
+		<field name="planChangeRequestIndex" type="long" />
+		<field name="userIndex" type="long" />
+		<field name="planIndex" type="long" />
+		<field name="createDate" type="Date" />
+		<field name="effectiveDate" type="Date" />
+		<field name="operationType" type="String" />
+	</model>
+	<model name="com.alepo.se.crm.subscriber.model.SwitchProductConfigEOPDetails">
+		<field name="planChangeDetailsIndex" type="long" />
+		<field name="planChangeRequestIndex" type="long" />
+		<field name="serviceTransactionIndex" type="long" />
+		<field name="subscriptionIndex" type="int" />
+		<field name="serviceIndex" type="int" />
+		<field name="userIndex" type="long" />
+		<field name="startDate" type="Date" />
+		<field name="endDate" type="Date" />
+		<field name="lastModify" type="Date" />
+		<field name="inputData1" type="String" />
+		<field name="inputData2" type="String" />
+		<field name="inputData3" type="String" />
+		<field name="inputData4" type="String" />
+		<field name="inputData5" type="String" />
+		<field name="inputData6" type="String" />
+		<field name="inputData7" type="String" />
+		<field name="inputData8" type="String" />
+		<field name="inputData9" type="String" />
+		<field name="inputData10" type="String" />
+		<field name="provisioningStatus" type="int" />
+		<field name="state" type="int" />
+		<field name="serviceBillState" type="int" />
+		<field name="serviceCycleCount" type="int" />
+		<field name="alertsCount" type="int" />
+		<field name="serviceOptionIndex" type="int" />
+		<field name="inputData11" type="String" />
+		<field name="inputData12" type="String" />
+		<field name="inputData13" type="String" />
+		<field name="inputData14" type="String" />
+		<field name="inputData15" type="String" />
+		<field name="inputData16" type="String" />
+		<field name="inputData17" type="String" />
+		<field name="inputData18" type="String" />
+		<field name="inputData19" type="String" />
+		<field name="inputData20" type="String" />
+		<field name="inputData21" type="String" />
+		<field name="inputData22" type="String" />
+		<field name="inputData23" type="String" />
+		<field name="inputData24" type="String" />
+		<field name="inputData25" type="String" />
+		<field name="inputData26" type="String" />
+		<field name="inputData27" type="String" />
+		<field name="inputData28" type="String" />
+		<field name="inputData29" type="String" />
+		<field name="inputData30" type="String" />
+		<field name="planIndex" type="long" />
+		<field name="serviceTokens" type="String" />
+		<field name="ratingTokens" type="String" />
+		<field name="priorityTokens" type="String" />
+		<field name="suspendDate" type="Date" />
+		<field name="barringStatus" type="int" />
+		<field name="lastHistoryIndex" type="long" />
+		<field name="deposit" type="String" />
+		<field name="depositWaiverAmount" type="String" />
+		<field name="prorateCoefficient" type="Double" />
+		<field name="subscriptionIdentifierIndex" type="long" />
+		<field name="setupFeeWaiverAmount" type="String" />
+		<field name="item" type="String" />
+		<field name="renewalOptions" type="int" />
+		<field name="billingActionCode" type="int" />
+		<field name="commandState" type="int" />
 	</model>
 	<model name="com.alepo.se.crm.subscriber.model.UserBankLog">
 		<field name="userBanklogIndex" type="long" />

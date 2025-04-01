@@ -307,27 +307,41 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
      */
     private void setRenewalOptions(ServicesTransactions serviceTransaction, ServiceOptions serviceOption)
     {
+        int renewalOptionValue = determineRenewalOptionValue(serviceOption);
+        if (renewalOptionValue != 0)
+        {
+            serviceTransaction.setRenewalOptions(renewalOptionValue);
+            logger.info("Renewal option set to: " + renewalOptionValue);
+        }
+        else
+        {
+            logger.warn("No valid renewal option identified for the given service option");
+        }
+    }
+
+
+    public int determineRenewalOptionValue(ServiceOptions serviceOption)
+    {
         if (serviceOption.getExpiresAfterCycles() > 0)
         {
-            serviceTransaction.setRenewalOptions(RenewalOptions.EXPIRES_AFTER_N_CYCLE.getIntValue());
+            return RenewalOptions.EXPIRES_AFTER_N_CYCLE.getIntValue();
         }
         else if (serviceOption.isPerpetual())
         {
-            serviceTransaction.setRenewalOptions(RenewalOptions.PERPETUAL.getIntValue());
+            return RenewalOptions.PERPETUAL.getIntValue();
         }
         else if (serviceOption.getValidityDays() > 0 || serviceOption.getValidityHours() > 0)
         {
-            serviceTransaction.setRenewalOptions(RenewalOptions.FIX_VALIDITY.getIntValue());
+            return RenewalOptions.FIX_VALIDITY.getIntValue();
         }
-        else if (serviceOption.isAutoRenew() && serviceOption.getRecurringFeeCycle() == 1)
+        else if (serviceOption.isAutoRenew())
         {
-            serviceTransaction.setRenewalOptions(RenewalOptions.AUTO_RENEW_EVERY_CYCLE.getIntValue());
+            if (serviceOption.getRecurringFeeCycle() == 1)
+                return RenewalOptions.AUTO_RENEW_EVERY_CYCLE.getIntValue();
+            if (serviceOption.getRecurringFeeCycle() > 1)
+                return RenewalOptions.RENEW_FOR_RECURRING_CYCLE_MORE_THAN_ONE.getIntValue();
         }
-        else if (serviceOption.isAutoRenew() && serviceOption.getRecurringFeeCycle() > 1)
-        {
-            serviceTransaction.setRenewalOptions(RenewalOptions.RENEW_FOR_RECURRING_CYCLE_MORE_THAN_ONE.getIntValue());
-        }
-        logger.info("RenewalOption set to :" + serviceTransaction.getRenewalOptions());
+        return 0;
     }
 
 
@@ -838,6 +852,11 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
                 {
                     selectedServiceParameterForMultipleTransactions = serviceParameter;
                     selectedInputDataForMultipleTransactions = inputData;
+                    if (isNewTransaction && !selectedInputDataForMultipleTransactions.isEmpty() && null != selectedServiceParameterForMultipleTransactions)
+                    {
+                        createMultipleServiceTransaction(selectedInputDataForMultipleTransactions, servicesTransaction, servicesTransactionIndex,
+                                selectedServiceParameterForMultipleTransactions);
+                    }
                 }
             }
         }
@@ -925,7 +944,15 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
         if (StringUtils.isEmpty(inputData) && defaultValue != null && defaultValue.startsWith("<INV"))
         {
             logger.info("processing boundel Inventory" + inputData);
-            inputData = InventoryRepositoryLocalServiceUtil.procesBoundelInventory(defaultValue, subscriber.getSubscriberIndex());
+            String boundelInventory = InventoryRepositoryLocalServiceUtil.procesBoundelInventory(defaultValue, subscriber.getSubscriberIndex());
+
+            // Skip if boundelInventory is null or blank
+            if (StringUtils.isBlank(boundelInventory)) {
+                logger.debug("Skipping parameter as boundelInventory is null or blank for defaultValue: " + defaultValue);
+                return shouldCreateMultipleDependentTransactions;
+            }
+
+            inputData = boundelInventory;
             // Handle dependent inventory allocation for bundled items when the main
             // inventory is not yet allocated
             if (StringUtils.isEmpty(inputData))
@@ -1151,6 +1178,13 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
             SubscriberDetail subscriberDetail, String inputData)
             throws NumberFormatException, SystemException, PortalException, AlepoRollBackException
     {
+        if (inputData == null) {
+            if (GetterUtil.getString(parameter.getValidation()).equalsIgnoreCase("required")) {
+                throw new AlepoRollBackException(BasicErrorCodes.KEY_MANDATORY_PARAMETER_MISSING, parameter.getParameterName());
+            }
+            logger.info("Skipping inventory allocation as inputData is null");
+            return;
+        }
         try
         {
             logger.info("Allocating Inventory : " + inputData + " , to subscriber : " + subscriber.getSubscriberId());
@@ -1221,7 +1255,8 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
             throws NoSuchInventoryRepositoryException, SystemException, AlepoRollBackException
     {
         DelegateContext ctx = DelegateHandlerThreadLocal.getThreadObect().getContext();
-        if (ctx != null && PipelineOperationsConstants.ADDSUBSCRIBER.equalsIgnoreCase(ctx.getOperationCode()))
+        //SER-12524 added check to skip in case of inventoryItem is blank
+        if (ctx != null && PipelineOperationsConstants.ADDSUBSCRIBER.equalsIgnoreCase(ctx.getOperationCode()) && StringUtils.isNotBlank(inventoryItem))
         {
             if (subscriberDetail.getAffiliateIndex() == 0)
             {

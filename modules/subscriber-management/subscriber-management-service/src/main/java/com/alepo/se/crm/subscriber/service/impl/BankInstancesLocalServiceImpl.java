@@ -7,9 +7,11 @@ import com.alepo.se.crm.billing.exception.NoSuchUserAccumulateDaysException;
 import com.alepo.se.crm.billing.service.UserAccumulateDaysLocalServiceUtil;
 import com.alepo.se.crm.pc.constants.ServiceOptionType;
 import com.alepo.se.crm.pc.model.BillingPolicy;
+import com.alepo.se.crm.pc.model.RolloverPolicies;
 import com.alepo.se.crm.pc.model.ServiceAllowance;
 import com.alepo.se.crm.pc.model.ServiceOptions;
 import com.alepo.se.crm.pc.service.BillingPolicyLocalServiceUtil;
+import com.alepo.se.crm.pc.service.RolloverPoliciesLocalServiceUtil;
 import com.alepo.se.crm.pc.service.ServiceAllowanceLocalServiceUtil;
 import com.alepo.se.crm.pc.service.ServiceOptionsLocalServiceUtil;
 import com.alepo.se.crm.rc.exception.NoSuchBankTypesException;
@@ -502,8 +504,12 @@ public class BankInstancesLocalServiceImpl extends BankInstancesLocalServiceBase
             DelegateContext ctx = DelegateHandlerThreadLocal.getThreadObect().getContext();
             String operationComment = GetterUtil.getString(String.valueOf(ctx.getValue("operationComment")), "");
             subscriberBank.setBalance(updatedBalance);
-            UserBankLogLocalServiceUtil.addUserBankLog(subscriberBank.getCrmSystemId(), transactionValue, subscriberBank.getBankTypeIndex(),
+            try{
+                UserBankLogLocalServiceUtil.addUserBankLog(subscriberBank.getCrmSystemId(), transactionValue, subscriberBank.getBankTypeIndex(),
                     transactionType, operationComment);
+            }catch(Exception e){
+                logger_.error("Error while adding user bank log"+ e.getMessage());
+            }
             BankInstancesLocalServiceUtil.updateBankInstances(subscriberBank);
             return subscriberBank;
         }
@@ -694,6 +700,8 @@ public class BankInstancesLocalServiceImpl extends BankInstancesLocalServiceBase
         {
             logger_.info("Subscriber don't have allowance with bank type index " + bankTypeIndex
                     + " so creating new allowance from service allowance index " + serviceBank.getServiceAllowanceIndex());
+            DelegateContext ctx = DelegateHandlerThreadLocal.getThreadObect().getContext();
+            ctx.setValue("isAddBankInstances", "true");
             bankInstance = addBankInstances(serviceBank, subscriber, serviceEndDate, transaction);
         }
         else
@@ -1037,7 +1045,26 @@ public class BankInstancesLocalServiceImpl extends BankInstancesLocalServiceBase
         else
         {
             logger_.debug("Bank is Active.so data can be Accumulated/Rollovered");
-            bankInstance.setBalance(bankInstance.getBalance() + proratedBalance);
+            if (ctx.containsKey("transferRolloverBank"))
+            {
+                String policyIndexStr = (String) ctx.getValue("rolloverPolicyIndex");
+                logger_.debug("Rollover policy index:" + Long.parseLong(policyIndexStr));
+                RolloverPolicies rolloverPolicy = RolloverPoliciesLocalServiceUtil.getRolloverPolicies(Long.parseLong(policyIndexStr));
+                if (rolloverPolicy != null && !rolloverPolicy.isCarryForwardAcrossCycles())
+                {
+                    bankInstance.setBalance(proratedBalance);
+                    logger_.debug("As carry forward across cycle is true, removing rollover balance from previous month and assigning balance of last month"
+                            + proratedBalance);
+                }
+                else
+                {
+                    bankInstance.setBalance(bankInstance.getBalance() + proratedBalance);
+                }
+            }
+            else
+            {
+                bankInstance.setBalance(bankInstance.getBalance() + proratedBalance);
+            }
         }
     }
 
@@ -1305,7 +1332,12 @@ public class BankInstancesLocalServiceImpl extends BankInstancesLocalServiceBase
             CanceledBankInstancesThreadLocal.addBankInstancesItem(bankInstance, GetterUtil.getLong(bankInstance.getCrmSystemId()));
             logger_.debug("BankInstance in cancel bank : " + bankInstance);
             logger_.debug("BankInstance cancel flags bankWithOnseActive:" + bankWithOnseActive + " isMainWallet : " + !bankInstance.isMainWallet());
-            bankInstance.setBalance(0D);
+            if (bankInstance.isMainWallet() && context.containsKey("isFromPurchaseService")){
+              logger_.info("This is main wallet and operation is purchase service so balance will not get reset");
+            }
+            else {
+                bankInstance.setBalance(0D);
+            }
             bankInstance.setValidityDate(new Date());
             logger_.debug("Cancelling bank : " + bankInstance.getBankTypeIndex());
             if (bankInstance.getCreditLimit() > 0)
