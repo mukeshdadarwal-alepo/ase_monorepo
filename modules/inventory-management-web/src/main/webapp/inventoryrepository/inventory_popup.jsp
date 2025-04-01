@@ -368,18 +368,18 @@
 
 <alepo-datatable:datatable tableIdentifier="oTableInventoryPopup" 
 		datatableColumns="
-				table.inventoryrepositoryindex,
-				table.inventoryitem,
-				table.batchNumber,
-				table.location,
-				table.inputData1,
-				table.inputData2,
-				table.inputData3,
-				table.inputData4,
-				table.inputData5,
+				table.inventoryRepository.inventoryrepositoryindex,
+				table.inventoryRepository.inventoryitem,
+				table.inventoryRepository.batchNumber,
+				table.inventoryRepository.location,
+				table.inventoryRepository.inputData1,
+				table.inventoryRepository.inputData2,
+				table.inventoryRepository.inputData3,
+				table.inventoryRepository.inputData4,
+				table.inventoryRepository.inputData5,
 				table.inventoryType.inventoryTypeIndex,
 				null"
-		searchColumns="table.inventoryitem"
+		searchColumns="table.inventoryRepository.inventoryitem"
 		queryId="<%=queryId%>"
 		entityClass="<%=InventoryRepository.class.getName()%>"
 		processorClass="<%=DataTableAjaxProcessor.class.getName() %>"

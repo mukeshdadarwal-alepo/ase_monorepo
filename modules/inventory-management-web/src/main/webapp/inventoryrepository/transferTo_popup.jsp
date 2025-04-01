@@ -8,39 +8,53 @@
 			boolean allowoutsideHierarchy=GetterUtil.getBoolean(ParamUtil.getString(request, "allowoutsideHierarchy"));
 			boolean allowExternalToInternalTransfers=GetterUtil.getBoolean(ParamUtil.getString(request, "allowExternalToInternalTransfers"));
 			boolean allowTransfersUpwardsInHierarchy=GetterUtil.getBoolean(ParamUtil.getString(request, "allowTransfersUpwardsInHierarchy"));
-			
+			String rootParent=PropsUtil.get("ServiceProviderName");
 			StringJoiner appFilter = new StringJoiner(",");
-			appFilter.add("table.affiliates.ACCOUNTSTATUS:0");        
+			appFilter.add("table.affiliates.affiliateName:" + rootParent);
+			appFilter.add("table.affiliates.ACCOUNTSTATUS:0:OR");
+
         if(!"0".equals(affiliateIndex))
-		{			
-			appFilter.add("table.affiliates.affiliateIndex:"+affiliateIndex+":<>");		
-			if (!allowExternalToInternalTransfers)
-			{
-                int type = AffiliatesLocalServiceUtil.getAffiliates(Long.parseLong(affiliateIndex)).getPartnerType();
-                if (type == 3)
-                {
-                    appFilter.add("table.affiliates.PARTNERTYPE:3:=");
-                }
+		{
+        	int type = AffiliatesLocalServiceUtil.getAffiliates(GetterUtil.getLong(affiliateIndex)).getPartnerType();
+			StringJoiner partnerTypeFilter = new StringJoiner(",");
+			if (!allowExternalToInternalTransfers && type == 3) {
+				partnerTypeFilter.add("table.affiliates.PARTNERTYPE:3:=");
 			}
-	
+			appFilter.add("table.affiliates.affiliateIndex:"+affiliateIndex+":<>");
 			String className = "com.alepo.se.crm.reseller.processor.AffiliateHierarchyCollaborator";
-			if (allowoutsideHierarchy && !allowTransfersUpwardsInHierarchy)
-            {                
-                appFilter.add("table.affiliates.affiliateIndex:" + className + "@fetchChildAndSiblings@"+affiliateIndex+"&false:customFilter$in");        
-                
-            }
-            else if (!allowoutsideHierarchy && allowTransfersUpwardsInHierarchy)
-            {                
-                appFilter.add("table.affiliates.affiliateIndex:" + className +  "@fetchChildAndSiblings@"+affiliateIndex+ "&true:customFilter$not in");                
-            }
-            else if (!allowoutsideHierarchy && !allowTransfersUpwardsInHierarchy)
-            {                
-                appFilter.add("table.affiliates.affiliateIndex:" + className + "@fetchAllActiveChildsAndCoAff@"+affiliateIndex+":customFilter$in");        
-            }			
-		}			
-			
-			String affiliateQuery = "select SELECT_CLAUSE from affiliates where  WHERE_CLAUSE";	
-			String pushVariables ="appFilter="+appFilter;			
+			if (allowoutsideHierarchy && allowTransfersUpwardsInHierarchy && !allowExternalToInternalTransfers) {
+				appFilter.add("table.affiliates.affiliateIndex:" + className + "@fetchParentChildSiblings@" + affiliateIndex + ":customFilter$in");			}
+			// Condition 3: OH=1 UH=0 EI=1
+			else if (allowoutsideHierarchy && !allowTransfersUpwardsInHierarchy && allowExternalToInternalTransfers) {
+				appFilter.add("table.affiliates.affiliateIndex:" + className + "@fetchChildAndSiblings@" + affiliateIndex + "&false:customFilter$in");
+			}
+			// Condition 4: OH=0 UH=1 EI=1
+			else if (!allowoutsideHierarchy && allowTransfersUpwardsInHierarchy && allowExternalToInternalTransfers) {
+				appFilter.add("table.affiliates.affiliateIndex:" + className + "@fetchAllParentChildAffiliates@" + affiliateIndex + ":customFilter$in");
+			}
+			// Condition 5: OH=1 UH=0 EI=0
+			else if (allowoutsideHierarchy && !allowTransfersUpwardsInHierarchy && !allowExternalToInternalTransfers) {
+				appFilter.add("table.affiliates.affiliateIndex:" + className + "@fetchChildAndSiblings@" + affiliateIndex + "&false:customFilter$in");
+			}
+			// Condition 6: OH=0 UH=1 EI=0
+			else if (!allowoutsideHierarchy && allowTransfersUpwardsInHierarchy && !allowExternalToInternalTransfers) {
+				appFilter.add("table.affiliates.affiliateIndex:" + className + "@fetchAllParentChildAffiliates@" + affiliateIndex + ":customFilter$in");
+			}
+			// Condition 7: OH=0 UH=0 EI=1
+			else if (!allowoutsideHierarchy && !allowTransfersUpwardsInHierarchy && allowExternalToInternalTransfers) {
+				appFilter.add("table.affiliates.affiliateIndex:" + className + "@extractChilds@" + affiliateIndex + ":customFilter$in");
+			}
+			// Condition 8: OH=0 UH=0 EI=0
+			else if (!allowoutsideHierarchy && !allowTransfersUpwardsInHierarchy && !allowExternalToInternalTransfers) {
+				appFilter.add("table.affiliates.affiliateIndex:" + className + "@extractChilds@" + affiliateIndex + ":customFilter$in");
+			}
+			if (partnerTypeFilter.length() > 0) {
+				appFilter.add(partnerTypeFilter.toString());
+			}
+		}
+
+		String affiliateQuery = "select SELECT_CLAUSE from affiliates where  WHERE_CLAUSE";
+		String pushVariables ="appFilter="+appFilter;
 %>
 <script type="text/javascript">
 

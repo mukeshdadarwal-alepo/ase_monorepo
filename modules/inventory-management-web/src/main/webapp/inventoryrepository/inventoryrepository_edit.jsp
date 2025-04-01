@@ -2,6 +2,7 @@
 <%@page import="java.text.*" %>
 <%@page import="com.liferay.portal.kernel.util.DateUtil"%>
 <%@page import="com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil" %>
+<%@page import="com.alepo.se.crm.inventory.enums.InventoryState"%>
 <script type="text/javascript" src="<%=ctxPath%>/js/inventoryrepository.js?t=<%=new Date()%>"></script>
 
 <%
@@ -13,6 +14,8 @@
     actionURL.setParameter("CMD", "updateInventoryItem");
     actionURL.setParameter("recId", recId);
     InventoryRepository inventoryRepository = InventoryRepositoryLocalServiceUtil.getInventoryRepository(Long.parseLong(recId));
+    InventoryType inventoryType = InventoryTypeLocalServiceUtil.getInventoryType(Long.valueOf(inventoryRepository.getInventoryTypeIndex()));
+    Map<String, String> inventoryCategories = ConfUtil.getConfiguration("admin", "", "InventoryCategories");
     actionURL.setParameter("ENTITY",InventoryRepository.class.getName());
 
     PortletURL actionInvURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
@@ -20,7 +23,7 @@
 
     request.setAttribute("inventoryRepository",inventoryRepository);
     request.setAttribute("states", SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "InventoryStatus"));
-    request.setAttribute("inventoryType",InventoryTypeLocalServiceUtil.getInventoryType(Long.valueOf(inventoryRepository.getInventoryTypeIndex())));
+    request.setAttribute("inventoryType", inventoryType);
     DateFormat df = new SimpleDateFormat(ConfUtil.get("admin.date.format"));
     String releaseDate="";
     String dateOfUse="";
@@ -36,11 +39,18 @@
     }
 
     String statusFrom  = InventoryRepositoryLocalServiceUtil.getInventoryStatus(inventoryRepository.getInventoryItem());
+    String inventoryStateName = InventoryState.getInventoryStateName(inventoryRepository.getEsimStatus()).getFormattedName();
+    String inventoryTypeCategory = inventoryCategories.get(Integer.toString(inventoryType.getCategory())).split(":")[0];
+    request.setAttribute("inventoryTypeCategory", inventoryTypeCategory);
 %>
 <script type="text/javascript">
     jQuery(document).ready(function() {
         $(".invent").hide();
         makeAjaxSubmit("alepo-inventory-fm",false,false);
+        if(<%=!"eSIM".equals(inventoryTypeCategory)%>)
+        {
+        	$('.inventoryStatusFrom').addClass('mt-3');
+        }
     });
     function cancelPage(){
         location.href='<%=renderURL.toString()%>'
@@ -57,10 +67,8 @@
     }
 </script>
 <alepo-core:div class="card">
-
-    <div class="card">
-        <form id="alepo-inventory-fm" name="
-    <portlet:namespace/>fm" action="<%= actionURL %>" method="POST" onsubmit="validateStatusTo()">
+<div class="card">
+        <form id="alepo-inventory-fm" name="<portlet:namespace/>fm" action="<%= actionURL %>" method="POST" onsubmit="validateStatusTo()">
             <input type="hidden" name="<portlet:namespace/>userIndex" value="${inventoryRepository.userIndex !=null?inventoryRepository.userIndex:'' }"/>
             <input type="hidden" name="inventoryRepositoryIndex" value="${inventoryRepository.inventoryRepositoryIndex }"/>
 
@@ -80,12 +88,12 @@
                         </alepo-core:div>
 
 
-                        <alepo-core:div class="row">
+                        <alepo-core:div class="row pt-2">
                             <label>
                                 <alepo-core:message key="INVENTORY_REPOSITORY_STATUS_TO" />
                             </label>
                         </alepo-core:div>
-                        <alepo-core:div class="row">
+                        <alepo-core:div class="row px-1">
                             <c:choose>
                                 <c:when test="${inventoryRepository.status==0}">
                                     <alepo-core:select name="status" class="">
@@ -129,28 +137,39 @@
 
 
                     </alepo-core:div>
-                    <alepo-core:div class="col-md-6 pb-2" >
-                        <alepo-core:div class="row mt-4 pt-2">
-                            <label class="mr-4">
-                                <alepo-core:message key="INVENTORY_REPOSITORY_INVENTORY_TYPE_INDEX"  />
-                            </label> <b for="inventoryTypeIndex">
-                            <c:out value="${inventoryType.inventoryTypeName}"/>
-                        </b>
-                        </alepo-core:div>
+                    <alepo-core:div class="col-md-6 pt-3 pl-0" >
+                        <alepo-core:div class="row pt-2 mt-1">
+					        <alepo-core:div class="col-3">
+						        <label><liferay-ui:message key="INVENTORY_REPOSITORY_INVENTORY_TYPE_INDEX" /></label>
+					        </alepo-core:div>
+					        <alepo-core:div class="col-9">
+                                <c:out value="${inventoryType.inventoryTypeName}"/>
+					        </alepo-core:div>
+				        </alepo-core:div>
 
-                        <alepo-core:div class="row mt-2 pt-4">
-                            <label class="mr-4 pt-2">
-                                <alepo-core:message key="INVENTORY_REPOSITORY_STATUS_FROM" />
-                            </label>
-                            <span class="pt-2"><c:out  value="<%=statusFrom%>"></c:out></span>
-
-                        </alepo-core:div>
-
+                        <alepo-core:div class="row inventoryStatusFrom pt-2">
+					        <alepo-core:div class="col-3">
+						        <label><liferay-ui:message key="INVENTORY_REPOSITORY_STATUS_FROM" /></label>
+					        </alepo-core:div>
+					        <alepo-core:div class="col-9">
+                                <%=statusFrom%>
+					        </alepo-core:div>
+				        </alepo-core:div>
+                        
+                        <c:if test="${inventoryTypeCategory eq 'eSIM'}">
+                            <alepo-core:div class="row pt-3">
+					            <alepo-core:div class="col-3">
+						            <label><liferay-ui:message key="ESIM_INVENTORY_REPOSITORY_STATUS_FROM" /></label>
+					            </alepo-core:div>
+					            <alepo-core:div class="col-9">
+                                    <%=inventoryStateName%>
+					            </alepo-core:div>
+				            </alepo-core:div>
+                        </c:if>
                     </alepo-core:div>
-
-
+                    
                     <alepo-core:div class="col-md-6 pb-2">
-                        <alepo-core:div class="row" >
+                        <alepo-core:div class="row mt-2" >
                             <label>
                                 <alepo-core:message key="COST" />
                             </label>
@@ -158,7 +177,7 @@
                         <alepo-core:div class="row" >
                             <alepo-core:input name="cost" min="0" max="9999999999" class="number"  value="${inventoryRepository.cost}" />
                         </alepo-core:div>
-                        <alepo-core:div class="row pt-2">
+                        <alepo-core:div class="row pt-2 mt-2">
                             <label>
                                 <alepo-core:message key="INVENTORY_REPOSITORY_LOCATION" />
                             </label>
@@ -169,7 +188,7 @@
                     </alepo-core:div>
                     <alepo-core:div class="col-md-6 pb-2">
 
-                        <alepo-core:div class="row">
+                        <alepo-core:div class="row mt-2">
                             <label>
                                 <alepo-core:message key="INVENTORY_REPOSITORY_RELEASEDATE" />
                             </label>
@@ -181,7 +200,7 @@
                                               class=""
                             />
                         </alepo-core:div>
-                        <alepo-core:div class="row">
+                        <alepo-core:div class="row mt-3">
                             <label>
                                 <alepo-core:message key="INVENTORY_REPOSITORY_USEDATE" />
                             </label>
@@ -194,7 +213,7 @@
                         </alepo-core:div>
                     </alepo-core:div>
                     <alepo-core:div class="col-md-6 pb-2">
-                        <alepo-core:div class="row" >
+                        <alepo-core:div class="row mt-2" >
                             <label>
                                 <alepo-core:message key="INVENTORY_REPOSITORY_BATCH_NUMBER" />
                             </label>
@@ -202,7 +221,7 @@
                         <alepo-core:div class="row" >
                             <alepo-core:input name="batchNumber" maxlength="32" class="" value="${inventoryRepository.batchNumber}"/>
                         </alepo-core:div>
-                        <alepo-core:div class="row" >
+                        <alepo-core:div class="row pt-1 mt-2" >
                             <label>
                                 <alepo-core:message key="INVENTORY_REPOSITORY_SERIAL_NO" />
                             </label>
@@ -212,7 +231,7 @@
                         </alepo-core:div>
                     </alepo-core:div>
                     <alepo-core:div class="col-md-6 pb-2">
-                        <alepo-core:div class="row">
+                        <alepo-core:div class="row mt-2">
                             <label>
                                 <alepo-core:message key="INVENTORY_REPOSITORY_QUARANTINE_PERIOD_DAYS" />
                             </label>
@@ -220,28 +239,22 @@
                         <alepo-core:div class="row">
                             <alepo-core:input name="quarantinePeriod" value="${inventoryRepository.quarantinePeriod}"  maxlength="11" min="0" class="number" />
                         </alepo-core:div>
-                        <alepo-core:div class="row pt-4">
-                            <label class="mr-2 pt-2">
+                        <alepo-core:div class="row pt-4 mt-3">
+                            <div class="col-md-4 px-0"><label >
                                 <alepo-core:message key="INVENTORY_REPOSITORY_USER_INDEX" />
-                            </label>
-                            <span class="pt-2"><b><%=inventoryRepository.getUserIndex()==0?"None":SubscriberLocalServiceUtil.getSubscriber(inventoryRepository.getUserIndex()).getSubscriberId()%>
-                    </b></span>
+                            </label></div>
+                            <div class="col-md-6"><b><%=inventoryRepository.getUserIndex()==0?"None":SubscriberLocalServiceUtil.getSubscriber(inventoryRepository.getUserIndex()).getSubscriberId()%>
+                            </b></div>
                         </alepo-core:div>
-                        <div class="row">
-                            &nbsp;
-                        </div>
-                        <div class="row">
-                            &nbsp;
-                        </div>
-
-
                     </alepo-core:div>
-                    <alepo-core:div class="col-md-6 pb-2">
+                    <alepo-core:div class="col-md-6 pb-2 mt-2">
                         <alepo-core:div class="row" >
-                            <alepo-core:div class="col-md-6 d-flex px-0" dependson="totalCapacity">
+                            <alepo-core:div class="col-md-4 d-flex px-0" dependson="totalCapacity">
                                 <label>
                                     <alepo-core:message key="INVENTORY_REPOSITORY_TOTALCAPACITY" />
                                 </label>
+                            </alepo-core:div>
+                            <alepo-core:div class="col-md-6">
                                 <input type="hidden" name="totalCapacity" id="totalCapacity" />
                                 <span class="totalCapacity ml-4">${inventoryRepository.totalCapacity}</span>
                             </alepo-core:div>
@@ -249,13 +262,15 @@
                         </alepo-core:div>
                     </alepo-core:div>
 
-                    <alepo-core:div class="col-md-6 pb-2">
-                        <alepo-core:div class="row" >
+                    <alepo-core:div class="col-md-6 pb-2 mt-2">
+                        <alepo-core:div class="row px-0" >
 
-                            <alepo-core:div class="col-md-6 d-flex px-0" dependson="availableCapacity">
+                            <alepo-core:div class="col-md-4 d-flex px-0" dependson="availableCapacity">
                                 <label>
                                     <alepo-core:message key="INVENTORY_REPOSITORY_AVAILABLECAPACITY" />
                                 </label>
+                            </alepo-core:div>
+                            <alepo-core:div class="col-md-6">
                                 <input type="hidden" name="availableCapacity" id="availableCapacity" />
                                 <span class="availableCapacity ml-4">${inventoryRepository.availableCapacity - inventoryRepository.reservedCapacity}</span>
                             </alepo-core:div>
@@ -265,11 +280,10 @@
                 </div>
                 <div class="row px-2 taglib-search-iterator">
                     <alepo-core:div class="col-md-6 pb-2">
-                        <alepo-core:div class="row">
-                            <legend>
+                        <alepo-core:div class="row px-3 pb-1">
+                            <label>
                                 <alepo-core:message key="PARAMETER_INFORMATION" />
-                            </legend>
-                            <hr />
+                            </label>
                         </alepo-core:div>
                     </alepo-core:div>
                 </div>
@@ -384,13 +398,13 @@
                 </div>
                 <div class="row px-4 taglib-search-iterator">
                     <alepo-core:div class="col-md-6 pb-2" id="moreInventory">
-                        <alepo-core:div class="row">
+                        <alepo-core:div class="row px-1">
                             <a href="#" onclick="jQuery('#moreInventory').css('display', 'none');jQuery('#moreInventoryLabel').css('display', '');jQuery('.invent').show(); return false;">
                                 <alepo-core:message key="SHOW_MORE_PARAMETER" />
                             </a>
                         </alepo-core:div>
                     </alepo-core:div>
-                    <alepo-core:div class="row" id="moreInventoryLabel" style="display: none;">
+                    <alepo-core:div class="row px-3 pb-1" id="moreInventoryLabel" style="display: none;">
                         <a href="#" onclick="jQuery('#moreInventory').css('display', '');jQuery('#moreInventoryLabel').css('display', 'none');jQuery('.invent').hide();;return false;">
                             <alepo-core:message key="HIDE_MORE_PARAMETER" />
                         </a>
