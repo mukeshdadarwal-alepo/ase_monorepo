@@ -1,6 +1,6 @@
 Bundle-Name: reports-api
 Bundle-SymbolicName: com.alepo.report.birt.api
-Bundle-Version: 12.3.1
+Bundle-Version: 12.3.2
 Export-Package:\
 	com.alepo.report.birt.exception,\
 	com.alepo.report.birt.model,\
