@@ -1,6 +1,6 @@
 Bundle-Name: Alepo JMX Agent
 Bundle-SymbolicName: com.alepo.jmx
-Bundle-Version: 12.3.0
+Bundle-Version: 12.3.1
 Export-Package: com.alepo.jmx.api,\
 	com.alepo.jmx.beans,\
 	com.alepo.jmx.helper,\
