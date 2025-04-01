@@ -1,6 +1,6 @@
 Bundle-Name: Alepo Reseller Management API
 Bundle-SymbolicName: com.alepo.se.crm.reseller.api
-Bundle-Version: 12.3.2
+Bundle-Version: 12.3.3
 Revision: HEAD
 Branch: main
 Export-Package:\
