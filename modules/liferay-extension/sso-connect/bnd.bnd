@@ -1,6 +1,6 @@
 Bundle-Name: Alepo SSO Connect
 Bundle-SymbolicName: com.alepo.se.extension.sso
-Bundle-Version: 12.3.2
+Bundle-Version: 12.3.3
 Import-Package: !org.apache.avalon.*,\
 	!org.apache.http.*,\
 	!org.apache.log.*,\
