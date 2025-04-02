@@ -2,8 +2,10 @@ package com.alepo.crm.provisioning.rest.client;
 
 import com.alepo.crm.provisioning.client.threadlocal.TokenObjectThreadLocal;
 import com.alepo.websevice.generic.KeyParam;
+import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.json.JSONArray;
 import com.liferay.portal.kernel.json.JSONException;
+import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
@@ -131,7 +133,9 @@ public class AlepoRESTClient
             }
             else
             {
-                String accessToken = TokenObjectThreadLocal.getObject().getAccessTokenResponse();
+                String accessToken = TokenObjectThreadLocal.getObject() != null
+                        ? TokenObjectThreadLocal.getObject().getAccessTokenResponse()
+                        : StringPool.BLANK;
                 if (StringUtils.isEmpty(accessToken))
                 {
                     accessToken = getBearerToken();
@@ -477,6 +481,17 @@ public class AlepoRESTClient
             logger.error(e);
             return new RestResponse(9999, e.getMessage());
         }
+    }
+
+
+    private JSONObject buildJsonData()
+    {
+        JSONObject jsonObject = JSONFactoryUtil.createJSONObject();
+        for (Map.Entry<String, String> entry : keyParamsMap.entrySet())
+        {
+            jsonObject.put(entry.getKey(), entry.getValue());
+        }
+        return jsonObject;
     }
 
 
@@ -1549,6 +1564,10 @@ public class AlepoRESTClient
     {
         try
         {
+            if (null == jsonObject)
+            {
+                jsonObject = buildJsonData();
+            }
             logInput("CALLING POST OPERATION ON FFM : " + url);
             HttpRequest request = HttpRequest.newBuilder(new URI(url)).version(HttpClient.Version.HTTP_1_1)
                     .header("Authorization", authorizationHeader).header("Content-Type", MediaType.APPLICATION_JSON)
