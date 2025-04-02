@@ -1,3 +1,5 @@
+<%@page import="com.liferay.portal.kernel.log.LogFactoryUtil"%>
+<%@page import="com.liferay.portal.kernel.log.LogFactory"%>
 <%@page import="com.liferay.portal.kernel.security.auth.CompanyThreadLocal"%>
 <%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
 <%@page import="com.liferay.portal.kernel.util.PortalUtil"%>
@@ -95,11 +97,15 @@
                     "select count(companyId) from company where active_=1", null, null, null);
             totalCount = String.valueOf(obj1.get(0));
         }
-        else if (filter_clause.equalsIgnoreCase("totalAffiliatesForAllTenants"))
+        else if (filter_clause.equalsIgnoreCase("totalBilledAmountForAllTenants"))
         {
-            List<Object> affObj = CustomQueryLocalServiceUtil.queryResultSet("SELECT count(affiliateIndex) FROM affiliates", null, null, null);
-            long affCount = Long.parseLong(String.valueOf(affObj.get(0)));
-            totalCount = String.valueOf(affCount);
+            List<Object> amountObj = CustomQueryLocalServiceUtil.queryResultSet("SELECT SUM(TOTAL) FROM BILLS", null, null, null);
+            totalCount = (amountObj != null && !amountObj.isEmpty() && amountObj.get(0) != null) ? String.valueOf(amountObj.get(0)) : "0";
+        }
+        else if (filter_clause.equalsIgnoreCase("totalBilledAmountForTenant"))
+        {
+            List<Object> amountObj = CustomQueryLocalServiceUtil.queryResultSet("SELECT SUM(TOTAL) FROM BILLS WHERE COMPANYID = " + CompanyThreadLocal.getCompanyId() , null, null, null);
+            totalCount = (amountObj != null && !amountObj.isEmpty() && amountObj.get(0) != null) ? String.valueOf(amountObj.get(0)) : "0";
         }
     }
     catch (Throwable t)
