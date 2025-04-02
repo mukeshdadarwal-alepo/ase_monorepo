@@ -3211,10 +3211,8 @@
                 
                 UPDATE portletfieldstable SET CONTROLLKEY = 'hotlinestatus' 
                 WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_hotlineStatus';
-                
-                INSERT INTO portletfieldstable (PORTLETNAME, CONTROLLNAME, CONTROLLTYPE, CONTROLLKEY, MANDATORY, SYSTEMMANDATORY) 
-                VALUES ('customerview_WAR_subscribermanagement5231', 'userDetails_hotlinestatus', 'text', 'hotlinestatus', '0', '0');
-                
+
+		              
                 UPDATE portletfieldstable SET CONTROLLKEY = 'rewardpoints' 
                 WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_rewardPointStatement';
                 
