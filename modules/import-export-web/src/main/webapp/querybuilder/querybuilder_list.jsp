@@ -1,6 +1,7 @@
 <%@page import="com.alepo.se.batchjob.model.ExportTemplate"%>
 <%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
 <%@ include file="../init.jsp" %>
+<%@ page import="com.liferay.taglib.search.*"%>
 <%
 	String strutsPath = "/querybuilder/querybuilder_action";
 	//PortletURL editURL = renderResponse.createRenderURL();
@@ -55,8 +56,10 @@
 		table.exporttemplate.templateIndex,
 		table.exporttemplate.templateName,
 		table.exporttemplate.templateDescription,
-		table.exporttemplate.createdBy,
+		table.user_.screenName,
 		[d]table.exporttemplate.lastUpdatedOn"	
+	searchColumns="
+		table.exporttemplate.templateName"
 	languageKeyPrefix="QUERY_BUILDER"
 	addUpdateWithPopup="false"
 	aaSorting="[[ 4, 'desc' ],[ 5, 'asc' ]]"
@@ -67,7 +70,7 @@
 	processorClass="<%=DataTableAjaxProcessor.class.getName()%>"
 	addMvcPath="/querybuilder/querybuilder_form.jsp"
 	queryId="exportTemplate.list"
-	showUpdateLink = "true">			
+	showUpdateLink = "false">			
 	<fnrender columnIndex="2">
 		return '<a href="javascript: ;;" onclick="createURL(' + row['templateIndex'] + ');">' + row['templateName'] + '</a>';	
 	</fnrender>

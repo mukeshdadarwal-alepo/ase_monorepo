@@ -186,6 +186,7 @@ public class ImportUtilityAction extends GenericCRUDPortlet
             File sourceUploaded = uploadRequest.getFile("dataFile");
             String fileName = uploadRequest.getFileName("dataFile");
             String fileLocation = System.getProperty("catalina.base") + File.separator + "batchImports";
+            String postImportOperation = req.getParameter("postImportOperation");
             File importFolder = new File(fileLocation);
             if (!importFolder.exists())
             {
@@ -202,6 +203,7 @@ public class ImportUtilityAction extends GenericCRUDPortlet
             User user = PortalUtil.getUser(req);
             BatchImportData importData = (BatchImportData) UIHelper.getObject(req, BatchImportData.class);
             importData.setFileName(fileName);
+            importData.setPostImportOperation(postImportOperation);
             if (importData.getCommandName().split(",").length > 0)
             {
                 String names = importData.getCommandName().toString();
