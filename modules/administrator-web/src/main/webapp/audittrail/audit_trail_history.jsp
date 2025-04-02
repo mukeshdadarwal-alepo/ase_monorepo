@@ -36,10 +36,24 @@ PortletURL renderBackURL = renderResponse.createRenderURL();
 			"sPaginationType": "numbers",
 			"sDom": '<"alptabletop"l>rtip<"alptablebottom">',
 			"autoWidth": false,
-			"order": [[ 1, "asc" ]]
+			"order": [[ 1, "asc" ]],
+			"columns": [
+				{ "width": "20%" },
+				{ "width": "20%" },
+				{ "width": "20%" },
+				{ "width": "20%" },
+				{ "width": "25%" }
+			],
+			"drawCallback": function() {
+				$(".dataTables_paginate.paging_numbers").addClass("btn-group btn-group-toggle");
+				$(".paginate_button").removeClass("paginate_button");
+				$(".current").addClass("btn btn-sm btn-primary");
+			}
 		});
-		$(".dataTables_paginate paging_full_numbers").addClass("dbtn-group btn-group-toggle");
-		$(".paginate_button").addClass("btn btn-primary btn-sm");
+
+		$(".dataTables_paginate.paging_numbers").addClass("btn-group btn-group-toggle");
+		$(".paginate_button").removeClass("paginate_button");
+		$(".current").addClass("btn btn-sm btn-primary");
 	});
 	function checkCheckbox()
 	{
@@ -87,11 +101,11 @@ PortletURL renderBackURL = renderResponse.createRenderURL();
 		<table id="alepo-audittrail-table" class="display">
 			<thead>
 				<tr class="portlet-section-header results-header">
+					<th><liferay-ui:message key="REVISION_SELECTED"/></th>
 					<th><liferay-ui:message key="ACTION"/></th>
 					<th><liferay-ui:message key="USER_ID"/></th>
 					<th><liferay-ui:message key="TIME"/></th>
 					<th><liferay-ui:message key="IP_ADDRESS"/></th>
-					<th><liferay-ui:message key="REVISION_SELECTED"/></th>
 				</tr>
 			</thead>
 			<tbody>
@@ -104,11 +118,11 @@ PortletURL renderBackURL = renderResponse.createRenderURL();
 						auditIndex = auditTrailHistoryVO.getAuditLogIndex();
 				%>
 				<tr>
+					<td><%= checkBox2 %></td>
 					<td><%=auditTrailHistoryVO.getAction() %></td>
 					<td><%=auditTrailHistoryVO.getUserId() %></td>
 					<td><%=auditTrailHistoryVO.getAuditLogTime() %></td>
 					<td><%=auditTrailHistoryVO.getIpAddress() %></td>
-					<td><%= checkBox2 %></td>
 				</tr>
 				<%
 					}
