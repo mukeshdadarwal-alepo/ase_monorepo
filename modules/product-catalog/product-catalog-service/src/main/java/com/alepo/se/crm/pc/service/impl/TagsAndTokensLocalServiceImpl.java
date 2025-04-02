@@ -199,4 +199,11 @@ public class TagsAndTokensLocalServiceImpl extends TagsAndTokensLocalServiceBase
         tokenList = (List) CustomQueryLocalServiceUtil.queryResultSet(sqlRoleQuery, null, null, filterClause);
         return tokenList;
     }
+
+
+    public boolean isTagAndTokenExists(String entity, long entityIndex, String tagToken)
+    {
+        TagsAndTokens tagsAndToken = this.tagsAndTokensPersistence.fetchByEntityAndEntityIndexAndTagName(entity, entityIndex, tagToken);
+        return tagsAndToken != null;
+    }
 }

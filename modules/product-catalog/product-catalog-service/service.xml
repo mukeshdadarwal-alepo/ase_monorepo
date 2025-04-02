@@ -380,6 +380,11 @@
 		<finder return-type="Collection" name="TagsAndTokensByPlan">
 			<finder-column name="entityIndex" />
 		</finder>
+		<finder return-type="TagsAndTokens" name="EntityAndEntityIndexAndTagName">
+        	<finder-column name="entity" />
+        	<finder-column name="entityIndex" />
+        	<finder-column name="tagToken" />
+    	</finder>
 	</entity>
 	
 	<entity name="PlanServiceOptions" table="planserviceoptions" local-service="true" cache-enabled="true">
@@ -750,6 +755,7 @@
 		<column name="rolloverBank" type="long" db-name="rolloverbank"></column>
 		<column name="maxBankLimit" type="long" db-name="maxbanklimit"></column>
 		<column name="validFor" type="long" db-name="validfor"></column>
+		<column name="carryForwardAcrossCycles" type="boolean" db-name="carryforwardacrosscycles"></column>
 		<finder name="RolloverPoliciesName" return-type="RolloverPolicies">
 			<finder-column name="rolloverPolicyName" />
 		</finder>

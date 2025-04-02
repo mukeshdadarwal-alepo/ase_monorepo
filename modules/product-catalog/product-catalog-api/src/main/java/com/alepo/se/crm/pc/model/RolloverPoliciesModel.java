@@ -222,4 +222,30 @@ public interface RolloverPoliciesModel extends BaseModel<RolloverPolicies>
      * @param validFor the valid for of this rollover policies
      */
     public void setValidFor(long validFor);
+
+
+    /**
+     * Returns the carry forward across cycles of this rollover policies.
+     *
+     * @return the carry forward across cycles of this rollover policies
+     */
+    public boolean getCarryForwardAcrossCycles();
+
+
+    /**
+     * Returns <code>true</code> if this rollover policies is carry forward across cycles.
+     *
+     * @return <code>true</code> if this rollover policies is carry forward across cycles;
+     *         <code>false</code> otherwise
+     */
+    public boolean isCarryForwardAcrossCycles();
+
+
+    /**
+     * Sets whether this rollover policies is carry forward across cycles.
+     *
+     * @param carryForwardAcrossCycles the carry forward across cycles of this rollover
+     *            policies
+     */
+    public void setCarryForwardAcrossCycles(boolean carryForwardAcrossCycles);
 }

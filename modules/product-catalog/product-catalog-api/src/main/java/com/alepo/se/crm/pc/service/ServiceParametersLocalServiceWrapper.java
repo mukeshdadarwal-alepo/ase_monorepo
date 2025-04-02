@@ -339,8 +339,27 @@ public class ServiceParametersLocalServiceWrapper implements ServiceParametersLo
 
 
     /**
-     * Returns the merged list of service parameters for service & service option name.
-     * The service level service parameter will get overridden with service option level
+     * Retrieves a map of all service parameters associated with a given service option.
+     * This method throws a SystemException if it encounters issues during the retrieval
+     * process.
+     *
+     * @param serviceIndex the service index
+     * @param serviceOptionIndex the service option index
+     * @return A map of parameter names to ServiceParameters objects.
+     * @throws SystemException If retrieval of parameters fails due to a system
+     *             error. @AIGeneratedComment.
+     */
+    @Override
+    public java.util.Map<String, com.alepo.se.crm.pc.model.ServiceParameters> getAllServiceParameter(int serviceIndex, long serviceOptionIndex)
+            throws com.liferay.portal.kernel.exception.SystemException
+    {
+        return _serviceParametersLocalService.getAllServiceParameter(serviceIndex, serviceOptionIndex);
+    }
+
+
+    /**
+     * Returns the map of service parameters for service & service option name. The
+     * service level service parameter will get overridden with service option level
      * service parameter.
      *
      * @param serviceOption the service option

@@ -42,6 +42,7 @@ public class RolloverPoliciesSoap implements Serializable
         soapModel.setRolloverBank(model.getRolloverBank());
         soapModel.setMaxBankLimit(model.getMaxBankLimit());
         soapModel.setValidFor(model.getValidFor());
+        soapModel.setCarryForwardAcrossCycles(model.isCarryForwardAcrossCycles());
         return soapModel;
     }
 
@@ -223,6 +224,24 @@ public class RolloverPoliciesSoap implements Serializable
         _validFor = validFor;
     }
 
+
+    public boolean getCarryForwardAcrossCycles()
+    {
+        return _carryForwardAcrossCycles;
+    }
+
+
+    public boolean isCarryForwardAcrossCycles()
+    {
+        return _carryForwardAcrossCycles;
+    }
+
+
+    public void setCarryForwardAcrossCycles(boolean carryForwardAcrossCycles)
+    {
+        _carryForwardAcrossCycles = carryForwardAcrossCycles;
+    }
+
     private long _rolloverPolicyIndex;
     private String _rolloverPolicyName;
     private String _description;
@@ -233,4 +252,5 @@ public class RolloverPoliciesSoap implements Serializable
     private long _rolloverBank;
     private long _maxBankLimit;
     private long _validFor;
+    private boolean _carryForwardAcrossCycles;
 }
