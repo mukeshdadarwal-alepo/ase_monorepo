@@ -37,10 +37,9 @@ public class MDCHelper
      * Populates the MDC with values from the given context map. This is typically used to
      * initialize logging context at the start of a request's processing.
      *
-     * @param context The map containing key-value pairs to be added to the
-     *            MDC. 
- *
- * @AIGeneratedComment.
+     * @param context The map containing key-value pairs to be added to the MDC.
+     *
+     * @AIGeneratedComment.
      */
     public static void putMDCValuesInContext(Map<String, Object> context)
     {
@@ -58,10 +57,9 @@ public class MDCHelper
      *
      * @param context The map containing the context information from which to extract the
      *            request identifier.
-     * @return The request identifier if present in the context, otherwise
-     *         null. 
- *
- * @AIGeneratedComment.
+     * @return The request identifier if present in the context, otherwise null.
+     *
+     * @AIGeneratedComment.
      */
     public static String getRequestId(Map<String, Object> context)
     {
@@ -76,9 +74,9 @@ public class MDCHelper
      * and debugging purposes.
      *
      * @param context The DelegateContext from which to retrieve the request identifier.
-     * @return The request identifier if available, otherwise null. 
- *
- * @AIGeneratedComment.
+     * @return The request identifier if available, otherwise null.
+     *
+     * @AIGeneratedComment.
      */
     public static String getRequestId(DelegateContext context)
     {
@@ -91,8 +89,8 @@ public class MDCHelper
     /**
      * Clears all the values stored in the MDC. This method is typically called at the end
      * of a thread's execution to ensure that the context is clean for subsequent use.
- *
- * @AIGeneratedComment.
+     *
+     * @AIGeneratedComment.
      */
     public static void removeMDCValuesFromContext()
     {
@@ -107,10 +105,9 @@ public class MDCHelper
      * in the context, null is returned.
      *
      * @param string The key for the value to retrieve from the MDC.
-     * @return The value associated with the key, or null if the key is not
-     *         found. 
- *
- * @AIGeneratedComment.
+     * @return The value associated with the key, or null if the key is not found.
+     *
+     * @AIGeneratedComment.
      */
     public static String get(String string)
     {
@@ -124,9 +121,9 @@ public class MDCHelper
      * the lifetime of the current thread.
      *
      * @param key The key under which the value should be stored.
-     * @param value The value to store in the MDC. 
- *
- * @AIGeneratedComment.
+     * @param value The value to store in the MDC.
+     *
+     * @AIGeneratedComment.
      */
     public static void put(String key, String value)
     {
@@ -139,9 +136,9 @@ public class MDCHelper
      * Diagnostic Context). This identifier is typically used for logging and tracking
      * instances across different components of an application.
      *
-     * @return The unique identifier of the current instance. 
- *
- * @AIGeneratedComment.
+     * @return The unique identifier of the current instance.
+     *
+     * @AIGeneratedComment.
      */
     public static String getInstanceId()
     {

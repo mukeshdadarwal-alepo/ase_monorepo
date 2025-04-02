@@ -67,7 +67,7 @@ public class ActionLogModelImpl extends BaseModelImpl<ActionLog> implements Acti
     public static final String TABLE_NAME = "actionlog";
     public static final Object[][] TABLE_COLUMNS = {{"ActionLogIndex", Types.BIGINT}, {"ActionTime", Types.TIMESTAMP}, {"userId", Types.VARCHAR},
             {"operation", Types.INTEGER}, {"tableName", Types.VARCHAR}, {"recordId", Types.VARCHAR}, {"IPAddress", Types.BIGINT},
-            {"comments", Types.VARCHAR}, {"actionLogData", Types.VARCHAR}};
+            {"comments", Types.VARCHAR}, {"actionLogData", Types.VARCHAR}, {"Reason", Types.VARCHAR}, {"SourceIp", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
@@ -80,8 +80,10 @@ public class ActionLogModelImpl extends BaseModelImpl<ActionLog> implements Acti
         TABLE_COLUMNS_MAP.put("IPAddress", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("comments", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("actionLogData", Types.VARCHAR);
+        TABLE_COLUMNS_MAP.put("Reason", Types.VARCHAR);
+        TABLE_COLUMNS_MAP.put("SourceIp", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table actionlog (ActionLogIndex LONG not null primary key,ActionTime DATE null,userId VARCHAR(75) null,operation INTEGER,tableName VARCHAR(75) null,recordId VARCHAR(75) null,IPAddress LONG,comments VARCHAR(75) null,actionLogData VARCHAR(75) null)";
+    public static final String TABLE_SQL_CREATE = "create table actionlog (ActionLogIndex LONG not null primary key,ActionTime DATE null,userId VARCHAR(75) null,operation INTEGER,tableName VARCHAR(75) null,recordId VARCHAR(75) null,IPAddress LONG,comments VARCHAR(75) null,actionLogData VARCHAR(75) null,Reason VARCHAR(75) null,SourceIp VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table actionlog";
     public static final String ORDER_BY_JPQL = " ORDER BY actionLog.actionLogIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY actionlog.ActionLogIndex ASC";
@@ -250,6 +252,10 @@ public class ActionLogModelImpl extends BaseModelImpl<ActionLog> implements Acti
         attributeSetterBiConsumers.put("comments", (BiConsumer<ActionLog, String>) ActionLog::setComments);
         attributeGetterFunctions.put("actionLogData", ActionLog::getActionLogData);
         attributeSetterBiConsumers.put("actionLogData", (BiConsumer<ActionLog, String>) ActionLog::setActionLogData);
+        attributeGetterFunctions.put("reason", ActionLog::getReason);
+        attributeSetterBiConsumers.put("reason", (BiConsumer<ActionLog, String>) ActionLog::setReason);
+        attributeGetterFunctions.put("sourceIp", ActionLog::getSourceIp);
+        attributeSetterBiConsumers.put("sourceIp", (BiConsumer<ActionLog, String>) ActionLog::setSourceIp);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
     }
@@ -452,6 +458,56 @@ public class ActionLogModelImpl extends BaseModelImpl<ActionLog> implements Acti
     }
 
 
+    @Override
+    public String getReason()
+    {
+        if (_reason == null)
+        {
+            return "";
+        }
+        else
+        {
+            return _reason;
+        }
+    }
+
+
+    @Override
+    public void setReason(String reason)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _reason = reason;
+    }
+
+
+    @Override
+    public String getSourceIp()
+    {
+        if (_sourceIp == null)
+        {
+            return "";
+        }
+        else
+        {
+            return _sourceIp;
+        }
+    }
+
+
+    @Override
+    public void setSourceIp(String sourceIp)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _sourceIp = sourceIp;
+    }
+
+
     public long getColumnBitmask()
     {
         if (_columnBitmask > 0)
@@ -513,6 +569,8 @@ public class ActionLogModelImpl extends BaseModelImpl<ActionLog> implements Acti
         actionLogImpl.setIPAddress(getIPAddress());
         actionLogImpl.setComments(getComments());
         actionLogImpl.setActionLogData(getActionLogData());
+        actionLogImpl.setReason(getReason());
+        actionLogImpl.setSourceIp(getSourceIp());
         actionLogImpl.resetOriginalValues();
         return actionLogImpl;
     }
@@ -644,6 +702,18 @@ public class ActionLogModelImpl extends BaseModelImpl<ActionLog> implements Acti
         {
             actionLogCacheModel.actionLogData = null;
         }
+        actionLogCacheModel.reason = getReason();
+        String reason = actionLogCacheModel.reason;
+        if ((reason != null) && (reason.length() == 0))
+        {
+            actionLogCacheModel.reason = null;
+        }
+        actionLogCacheModel.sourceIp = getSourceIp();
+        String sourceIp = actionLogCacheModel.sourceIp;
+        if ((sourceIp != null) && (sourceIp.length() == 0))
+        {
+            actionLogCacheModel.sourceIp = null;
+        }
         return actionLogCacheModel;
     }
 
@@ -709,6 +779,8 @@ public class ActionLogModelImpl extends BaseModelImpl<ActionLog> implements Acti
     private long _IPAddress;
     private String _comments;
     private String _actionLogData;
+    private String _reason;
+    private String _sourceIp;
 
 
     public <T> T getColumnValue(String columnName)
@@ -749,6 +821,8 @@ public class ActionLogModelImpl extends BaseModelImpl<ActionLog> implements Acti
         _columnOriginalValues.put("IPAddress", _IPAddress);
         _columnOriginalValues.put("comments", _comments);
         _columnOriginalValues.put("actionLogData", _actionLogData);
+        _columnOriginalValues.put("Reason", _reason);
+        _columnOriginalValues.put("SourceIp", _sourceIp);
     }
 
     private static final Map<String, String> _attributeNames;
@@ -757,6 +831,8 @@ public class ActionLogModelImpl extends BaseModelImpl<ActionLog> implements Acti
         Map<String, String> attributeNames = new HashMap<>();
         attributeNames.put("ActionLogIndex", "actionLogIndex");
         attributeNames.put("ActionTime", "actionTime");
+        attributeNames.put("Reason", "reason");
+        attributeNames.put("SourceIp", "sourceIp");
         _attributeNames = Collections.unmodifiableMap(attributeNames);
     }
     private transient Map<String, Object> _columnOriginalValues;
@@ -780,6 +856,8 @@ public class ActionLogModelImpl extends BaseModelImpl<ActionLog> implements Acti
         columnBitmasks.put("IPAddress", 64L);
         columnBitmasks.put("comments", 128L);
         columnBitmasks.put("actionLogData", 256L);
+        columnBitmasks.put("Reason", 512L);
+        columnBitmasks.put("SourceIp", 1024L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

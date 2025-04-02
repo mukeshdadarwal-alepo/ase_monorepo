@@ -39,10 +39,9 @@ public class CustomerOperationRestrictionUtil
      * static method ensures that only one instance of the utility is used throughout the
      * application, following the singleton design pattern.
      *
-     * @return The singleton instance of
-     *         CustomerOperationRestrictionUtil. 
- *
- * @AIGeneratedComment.
+     * @return The singleton instance of CustomerOperationRestrictionUtil.
+     *
+     * @AIGeneratedComment.
      */
     public static CustomerOperationRestrictionUtil getInstances()
     {
@@ -58,10 +57,9 @@ public class CustomerOperationRestrictionUtil
      *
      * @param ctx The delegate context containing customer and operation information.
      * @param operationsEvent The event representing the operation being performed.
-     * @throws AlepoCustomException if the operation is not permitted for the
-     *             customer. 
- *
- * @AIGeneratedComment.
+     * @throws AlepoCustomException if the operation is not permitted for the customer.
+     *
+     * @AIGeneratedComment.
      */
     public void isAllowed(DelegateContext ctx, OperationsEvent operationsEvent) throws AlepoCustomException
     {
@@ -104,9 +102,9 @@ public class CustomerOperationRestrictionUtil
      * @param operationsEvent The event representing the operation being performed.
      * @param operationLimitObj The operation limits to check against.
      * @throws AlepoCustomException if the customer is not allowed to perform the
-     *             operation. 
- *
- * @AIGeneratedComment.
+     *             operation.
+     *
+     * @AIGeneratedComment.
      */
     private void isCustomerAllowedToPerformOperation(DelegateContext ctx, OperationsEvent operationsEvent, OperationLimits operationLimitObj)
             throws AlepoCustomException

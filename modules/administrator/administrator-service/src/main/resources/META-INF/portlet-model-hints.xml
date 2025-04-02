@@ -11,6 +11,8 @@
 		<field name="IPAddress" type="long" />
 		<field name="comments" type="String" />
 		<field name="actionLogData" type="String" />
+		<field name="reason" type="String" />
+		<field name="sourceIp" type="String" />
 	</model>
 	<model name="com.alepo.se.administrator.model.CustomFieldsEntity">
 		<field name="entityName" type="String" />
@@ -25,6 +27,7 @@
 		<field name="enabled" type="boolean" />
 		<field name="readonly" type="boolean" />
 		<field name="fieldLength" type="int" />
+		<field name="orderNumber" type="int" />
 	</model>
 	<model name="com.alepo.se.administrator.model.CustomQuery">
 		<field name="queryId" type="long" />
@@ -127,6 +130,7 @@
 		<field name="sqlquery" type="String" />
 		<field name="databasetype" type="String" />
 		<field name="description" type="String" />
+		<field name="exportEnabled" type="boolean" />
 	</model>
 	<model name="com.alepo.se.administrator.model.SubSystems">
 		<field name="subSystemIndex" type="long" />

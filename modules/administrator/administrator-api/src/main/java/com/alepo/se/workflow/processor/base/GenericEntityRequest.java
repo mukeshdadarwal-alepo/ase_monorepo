@@ -587,7 +587,7 @@ public abstract class GenericEntityRequest extends RequestProcessorAbstract
             Map<String, Method> methods = AjaxHelper.getGetterMethods(entity);
             Class<?> entityUtilClass = UIHelper.returnEntityUTIL(entity);
             Object objParameter = methods.get("primaryKey").invoke(entityImplObj);
-            if (objParameter != null)
+            if (objParameter != null && !(objParameter instanceof Number && ((Number) objParameter).longValue() == 0))
             {
                 logger_.debug("Primary key found in context : " + objParameter);
                 getMethod = entityUtilClass.getMethod("get" + entity.getSimpleName(), methods.get("primaryKey").getReturnType());

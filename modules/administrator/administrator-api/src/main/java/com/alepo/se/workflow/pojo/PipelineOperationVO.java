@@ -33,10 +33,9 @@ public class PipelineOperationVO
      * while the index represents its position within a sequence of operations.
      *
      * @param operationName2 The name of the pipeline operation.
-     * @param operationIndex2 The index of the pipeline operation within a
-     *            sequence. 
- *
- * @AIGeneratedComment.
+     * @param operationIndex2 The index of the pipeline operation within a sequence.
+     *
+     * @AIGeneratedComment.
      */
     public PipelineOperationVO(String operationName2, long operationIndex2)
     {
@@ -52,9 +51,9 @@ public class PipelineOperationVO
      * instance of PipelineOperationVO. It is typically used for logging, display
      * purposes, or when referencing the operation in a collection.
      *
-     * @return The name of the pipeline operation. 
- *
- * @AIGeneratedComment.
+     * @return The name of the pipeline operation.
+     *
+     * @AIGeneratedComment.
      */
     public String getOperationName()
     {
@@ -66,10 +65,9 @@ public class PipelineOperationVO
      * Retrieves the list of processors associated with this operation. Each processor in
      * the list is responsible for a specific task within the operation's workflow.
      *
-     * @return A LinkedList of PipelineProcessorVO objects representing the
-     *         processors. 
- *
- * @AIGeneratedComment.
+     * @return A LinkedList of PipelineProcessorVO objects representing the processors.
+     *
+     * @AIGeneratedComment.
      */
     public LinkedList<PipelineProcessorVO> getProcessors()
     {
@@ -81,9 +79,9 @@ public class PipelineOperationVO
      * Sets the name for this operation. The operation name is used to uniquely identify
      * and reference the operation within a system.
      *
-     * @param operationName The name of the operation. 
- *
- * @AIGeneratedComment.
+     * @param operationName The name of the operation.
+     *
+     * @AIGeneratedComment.
      */
     public void setOperationName(String operationName)
     {
@@ -96,9 +94,9 @@ public class PipelineOperationVO
      * executing tasks associated with the operation in a defined sequence.
      *
      * @param processors A LinkedList of PipelineProcessorVO objects representing the
-     *            sequence of processors. 
- *
- * @AIGeneratedComment.
+     *            sequence of processors.
+     *
+     * @AIGeneratedComment.
      */
     public void setProcessors(LinkedList<PipelineProcessorVO> processors)
     {
@@ -111,9 +109,9 @@ public class PipelineOperationVO
      * toString method and is used to give a textual snapshot of the object's current
      * state.
      *
-     * @return A string description of the object. 
- *
- * @AIGeneratedComment.
+     * @return A string description of the object.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public String toString()
@@ -127,10 +125,9 @@ public class PipelineOperationVO
      * Sets the index for this operation. The operation index specifies the position of
      * this operation within a sequence or process.
      *
-     * @param operationIndex The numerical index representing the order of the
-     *            operation. 
- *
- * @AIGeneratedComment.
+     * @param operationIndex The numerical index representing the order of the operation.
+     *
+     * @AIGeneratedComment.
      */
     public void setOperationIndex(long operationIndex)
     {
@@ -142,9 +139,9 @@ public class PipelineOperationVO
      * Retrieves the index of the operation. The operation index is used to determine the
      * order of operations within a sequence or process.
      *
-     * @return The index representing the order of this operation. 
- *
- * @AIGeneratedComment.
+     * @return The index representing the order of this operation.
+     *
+     * @AIGeneratedComment.
      */
     public long getOperationIndex()
     {
@@ -156,10 +153,9 @@ public class PipelineOperationVO
      * Sets the description for this operation. The description should provide a clear
      * understanding of the operation's purpose and functionality.
      *
-     * @param operationDescription A human-readable string describing the
-     *            operation. 
- *
- * @AIGeneratedComment.
+     * @param operationDescription A human-readable string describing the operation.
+     *
+     * @AIGeneratedComment.
      */
     public void setOperationDescription(String operationDescription)
     {
@@ -171,9 +167,9 @@ public class PipelineOperationVO
      * Gets the description of the operation. The operation description provides a
      * human-readable explanation of what the operation does.
      *
-     * @return A string containing the description of the operation. 
- *
- * @AIGeneratedComment.
+     * @return A string containing the description of the operation.
+     *
+     * @AIGeneratedComment.
      */
     public String getOperationDescription()
     {
@@ -185,9 +181,9 @@ public class PipelineOperationVO
      * Retrieves the field permission key associated with this operation. The field
      * permission key is a unique identifier used to check access permissions.
      *
-     * @return The field permission key. 
- *
- * @AIGeneratedComment.
+     * @return The field permission key.
+     *
+     * @AIGeneratedComment.
      */
     public String getFieldPermissionKey()
     {
@@ -199,10 +195,9 @@ public class PipelineOperationVO
      * Sets the field permission key for this operation. The field permission key is used
      * to determine the access permissions for the associated field.
      *
-     * @param fieldPermissionKey The key representing the field's
-     *            permissions. 
- *
- * @AIGeneratedComment.
+     * @param fieldPermissionKey The key representing the field's permissions.
+     *
+     * @AIGeneratedComment.
      */
     public void setFieldPermissionKey(String fieldPermissionKey)
     {

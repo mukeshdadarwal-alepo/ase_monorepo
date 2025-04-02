@@ -20,6 +20,7 @@ public interface EncoderAlgoIntf
     String DES_ALGO = "7";
     String MD5_ALGO = "1";
     String CRYPT_ALGO = "9";
+    String AES_256_CBC_ALGO = "10";
 
 
     String encrypt(String plainText) throws Exception;

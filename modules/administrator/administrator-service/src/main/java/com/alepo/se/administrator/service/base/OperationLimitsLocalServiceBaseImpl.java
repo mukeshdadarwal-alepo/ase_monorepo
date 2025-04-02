@@ -11,7 +11,6 @@
  */
 package com.alepo.se.administrator.service.base;
 
-import com.alepo.se.administrator.exception.*;
 import com.alepo.se.administrator.model.OperationLimits;
 import com.alepo.se.administrator.service.OperationLimitsLocalService;
 import com.alepo.se.administrator.service.OperationLimitsLocalServiceUtil;

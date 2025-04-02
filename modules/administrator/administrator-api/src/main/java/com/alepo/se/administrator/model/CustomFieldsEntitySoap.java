@@ -45,6 +45,7 @@ public class CustomFieldsEntitySoap implements Serializable
         soapModel.setEnabled(model.isEnabled());
         soapModel.setReadonly(model.isReadonly());
         soapModel.setFieldLength(model.getFieldLength());
+        soapModel.setOrderNumber(model.getOrderNumber());
         return soapModel;
     }
 
@@ -275,6 +276,18 @@ public class CustomFieldsEntitySoap implements Serializable
         _fieldLength = fieldLength;
     }
 
+
+    public int getOrderNumber()
+    {
+        return _orderNumber;
+    }
+
+
+    public void setOrderNumber(int orderNumber)
+    {
+        _orderNumber = orderNumber;
+    }
+
     private String _entityName;
     private String _fieldName;
     private String _fieldlabel;
@@ -287,4 +300,5 @@ public class CustomFieldsEntitySoap implements Serializable
     private boolean _enabled;
     private boolean _readonly;
     private int _fieldLength;
+    private int _orderNumber;
 }

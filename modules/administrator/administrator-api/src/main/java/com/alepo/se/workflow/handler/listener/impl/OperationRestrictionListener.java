@@ -43,9 +43,9 @@ public class OperationRestrictionListener implements DelegatePreOperationListene
      * services or listeners.
      *
      * @param bundleContext The BundleContext provided by the OSGi framework for
-     *            interacting with other components. 
- *
- * @AIGeneratedComment.
+     *            interacting with other components.
+     *
+     * @AIGeneratedComment.
      */
     @Activate
     protected void activate(BundleContext bundleContext)
@@ -74,9 +74,9 @@ public class OperationRestrictionListener implements DelegatePreOperationListene
      *
      * @param ctx The DelegateContext object containing relevant data for processing.
      * @throws AlepoCustomException If any business rule fails or an error occurs during
-     *             context processing. 
- *
- * @AIGeneratedComment.
+     *             context processing.
+     *
+     * @AIGeneratedComment.
      */
     @Override
     public void processContext(DelegateContext ctx) throws AlepoCustomException

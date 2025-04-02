@@ -39,6 +39,8 @@ public class ActionLogTable extends BaseTable<ActionLogTable>
     public final Column<ActionLogTable, Long> IPAddress = createColumn("IPAddress", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<ActionLogTable, String> comments = createColumn("comments", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
     public final Column<ActionLogTable, String> actionLogData = createColumn("actionLogData", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+    public final Column<ActionLogTable, String> reason = createColumn("Reason", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+    public final Column<ActionLogTable, String> sourceIp = createColumn("SourceIp", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 
 
     private ActionLogTable()

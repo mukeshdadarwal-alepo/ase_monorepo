@@ -18,8 +18,8 @@ public class KeyParamArray implements java.io.Serializable
     /**
      * Constructs a new, empty KeyParamArray instance. This default constructor
      * initializes the KeyParamArray with no KeyParams.
- *
- * @AIGeneratedComment.
+     *
+     * @AIGeneratedComment.
      */
     public KeyParamArray()
     {
@@ -31,10 +31,9 @@ public class KeyParamArray implements java.io.Serializable
      * objects. This constructor initializes the KeyParamArray with a predefined set of
      * KeyParams.
      *
-     * @param keyParam the array of KeyParam objects to initialize the
-     *            KeyParamArray. 
- *
- * @AIGeneratedComment.
+     * @param keyParam the array of KeyParam objects to initialize the KeyParamArray.
+     *
+     * @AIGeneratedComment.
      */
     public KeyParamArray(com.alepo.se.workflow.pojo.KeyParam[] keyParam)
     {
@@ -46,10 +45,9 @@ public class KeyParamArray implements java.io.Serializable
      * Retrieves the array of KeyParam objects from this KeyParamArray instance. This
      * method provides access to the internal array of KeyParams.
      *
-     * @return the array of KeyParam objects contained in this
-     *         KeyParamArray. 
- *
- * @AIGeneratedComment.
+     * @return the array of KeyParam objects contained in this KeyParamArray.
+     *
+     * @AIGeneratedComment.
      */
     public com.alepo.se.workflow.pojo.KeyParam[] getKeyParam()
     {
@@ -61,9 +59,9 @@ public class KeyParamArray implements java.io.Serializable
      * Sets the array of KeyParam objects for this KeyParamArray instance. This method
      * allows updating the internal array of KeyParams.
      *
-     * @param keyParam the array of KeyParam objects to set. 
- *
- * @AIGeneratedComment.
+     * @param keyParam the array of KeyParam objects to set.
+     *
+     * @AIGeneratedComment.
      */
     public void setKeyParam(com.alepo.se.workflow.pojo.KeyParam[] keyParam)
     {
@@ -81,9 +79,9 @@ public class KeyParamArray implements java.io.Serializable
      *
      * @param obj the object to be compared with this KeyParamArray instance.
      * @return true if the specified object is equal to this KeyParamArray, false
-     *         otherwise. 
- *
- * @AIGeneratedComment.
+     *         otherwise.
+     *
+     * @AIGeneratedComment.
      */
     public synchronized boolean equals(java.lang.Object obj)
     {
@@ -120,9 +118,9 @@ public class KeyParamArray implements java.io.Serializable
      * synchronized to make it thread-safe, ensuring that the hash code computation is
      * consistent even in a multi-threaded environment.
      *
-     * @return the computed hash code of the KeyParamArray object. 
- *
- * @AIGeneratedComment.
+     * @return the computed hash code of the KeyParamArray object.
+     *
+     * @AIGeneratedComment.
      */
     public synchronized int hashCode()
     {

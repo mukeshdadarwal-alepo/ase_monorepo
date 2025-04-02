@@ -163,6 +163,7 @@
 		<column name="sqlquery" type="String" />
 		<column name="databasetype" type="String" />
 		<column name="description" type="String" />
+		<column name="exportEnabled" type="boolean" />
 		<finder name="DatabaseType" return-type="Collection">
 			<finder-column name="databasetype" />
 		</finder>

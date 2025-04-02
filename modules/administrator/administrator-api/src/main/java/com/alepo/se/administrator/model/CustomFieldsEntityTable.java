@@ -41,6 +41,8 @@ public class CustomFieldsEntityTable extends BaseTable<CustomFieldsEntityTable>
     public final Column<CustomFieldsEntityTable, Boolean> readonly = createColumn("readonly", Boolean.class, Types.BOOLEAN, Column.FLAG_DEFAULT);
     public final Column<CustomFieldsEntityTable, Integer> fieldLength = createColumn("fieldLength", Integer.class, Types.INTEGER,
             Column.FLAG_DEFAULT);
+    public final Column<CustomFieldsEntityTable, Integer> orderNumber = createColumn("OrderNumber", Integer.class, Types.INTEGER,
+            Column.FLAG_DEFAULT);
 
 
     private CustomFieldsEntityTable()

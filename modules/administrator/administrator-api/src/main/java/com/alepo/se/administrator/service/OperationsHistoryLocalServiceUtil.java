@@ -48,17 +48,20 @@ public class OperationsHistoryLocalServiceUtil
      * code> and rerun ServiceBuilder to regenerate this class.
      */
     /**
-     * Adds the operation history.
+     * Adds a new OperationsHistory record to the system with the provided details. This
+     * method is responsible for creating an audit trail of operations performed by users,
+     * capturing essential information such as the operation's source, the operator's ID,
+     * and a summary of the update.
      *
-     * @param remoteIp the remote ip
-     * @param operationComment the operation comment
-     * @param source the source
-     * @param operatorId the operator id
-     * @param userIndex the user index
-     * @param updateSummary the update summary
-     * @param operationsEventIndex the operations event index
-     * @return the operations history
-     * @throws SystemException the system exception
+     * @param remoteIp The IP address from which the operation was performed.
+     * @param operationComment A comment describing the operation.
+     * @param source The source of the operation (e.g., API, frontend, etc.).
+     * @param operatorId The identifier of the operator who performed the operation.
+     * @param userIndex The index of the user on whom the operation was performed.
+     * @param updateSummary A summary of the update made by the operation.
+     * @param operationsEventIndex The index of the operations event.
+     * @throws SystemException If there is an error during the operation's processing.
+     * @return The newly created OperationsHistory object. @AIGeneratedComment.
      */
     public static OperationsHistory addOperationsHistory(long remoteIp, String operationComment, String source, String operatorId, long userIndex,
             String updateSummary, long operationsEventIndex) throws SystemException
@@ -273,6 +276,16 @@ public class OperationsHistoryLocalServiceUtil
     }
 
 
+    /**
+     * Retrieves the OperationsHistory record based on a given user index and operations
+     * event index. This method is typically used for audit purposes, allowing retrieval
+     * of specific user operations by their unique identifiers.
+     *
+     * @param userIndex The index of the user to whom the operation history belongs.
+     * @param operationsEventIndex The index of the operations event to retrieve.
+     * @return OperationsHistory object if found, or null if no matching record
+     *         exists. @AIGeneratedComment.
+     */
     public static OperationsHistory getByUserAndEventIndex(long userIndex, long operationsEventIndex)
     {
         return getService().getByUserAndEventIndex(userIndex, operationsEventIndex);

@@ -12,7 +12,6 @@
 package com.alepo.se.administrator.service;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
-import com.alepo.se.administrator.exception.*;
 import com.alepo.se.administrator.model.DataTableViewPreferences;
 import com.alepo.se.administrator.service.persistence.DataTableViewPreferencesPK;
 

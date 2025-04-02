@@ -21,9 +21,9 @@ public class AuditTrailThreadLocal
      * ThreadLocal variable.
      *
      * @return The AuditTrailThreadObject associated with the current thread, or null if
-     *         no object has been set. 
- *
- * @AIGeneratedComment.
+     *         no object has been set.
+     *
+     * @AIGeneratedComment.
      */
     public static AuditTrailThreadObject getThreadObect()
     {
@@ -40,8 +40,8 @@ public class AuditTrailThreadLocal
      * Removes the AuditTrailThreadObject associated with the current thread. This method
      * is typically called when the processing for the current thread is complete, to
      * clear the audit information and prevent memory leaks.
- *
- * @AIGeneratedComment.
+     *
+     * @AIGeneratedComment.
      */
     public static void remove()
     {
@@ -59,9 +59,9 @@ public class AuditTrailThreadLocal
      * thread.
      *
      * @param threadObject The AuditTrailThreadObject to be associated with the current
-     *            thread. 
- *
- * @AIGeneratedComment.
+     *            thread.
+     *
+     * @AIGeneratedComment.
      */
     public static void setObject(AuditTrailThreadObject threadObject)
     {
@@ -72,8 +72,8 @@ public class AuditTrailThreadLocal
      * ThreadLocal storage for AuditTrailThreadObject to keep track of audit information
      * specific to the current thread. This ensures that the audit trail is maintained
      * separately for each thread in a multi-threaded environment.
- *
- * @AIGeneratedComment.
+     *
+     * @AIGeneratedComment.
      */
     private static ThreadLocal<AuditTrailThreadObject> _threadLocal = new ThreadLocal<AuditTrailThreadObject>();
 }

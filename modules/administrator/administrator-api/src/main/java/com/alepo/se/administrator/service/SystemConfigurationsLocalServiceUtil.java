@@ -68,6 +68,13 @@ public class SystemConfigurationsLocalServiceUtil
     }
 
 
+    /**
+     * Clears the cache of system configurations. This method is intended to be used when
+     * system configurations have been updated and the cache needs to be refreshed to
+     * reflect the new settings.
+     *
+     * @AIGeneratedComment.
+     */
     public static void clearCache()
     {
         getService().clearCache();
@@ -259,11 +266,13 @@ public class SystemConfigurationsLocalServiceUtil
 
 
     /**
-     * Returns the system configuration value by key for "Misc" config group.
+     * Retrieves the value associated with the specified key from the system
+     * configurations. If the key does not exist, a SystemException is thrown.
      *
-     * @param key the key
-     * @return system configuration value
-     * @throws SystemException the system exception
+     * @param key The key for which the value is to be retrieved.
+     * @return The value associated with the key.
+     * @throws SystemException If the key does not exist or an error occurs while
+     *             retrieving the configuration. @AIGeneratedComment.
      */
     public static String get(String key) throws SystemException
     {
@@ -272,13 +281,16 @@ public class SystemConfigurationsLocalServiceUtil
 
 
     /**
-     * Returns the system configuration value by key for "Misc" config group. If key is
-     * null then returns the default value.
+     * Retrieves the value associated with the specified key from the system
+     * configurations. If the key is not found, the provided default value is returned
+     * instead.
      *
-     * @param key the key
-     * @param defaultValue the default value
-     * @return system configuration value
-     * @throws SystemException the system exception
+     * @param key The key for which the value is to be retrieved.
+     * @param defaultValue The default value to return if the key is not found.
+     * @return The value associated with the key, or the default value if the key is not
+     *         present.
+     * @throws SystemException If an error occurs while retrieving the
+     *             configuration. @AIGeneratedComment.
      */
     public static String get(String key, String defaultValue) throws SystemException
     {
@@ -293,12 +305,17 @@ public class SystemConfigurationsLocalServiceUtil
 
 
     /**
-     * Returns the map of system configuration key and value.
+     * Retrieves a map of configuration key-value pairs for a given subsystem ID and
+     * configuration group. This method is used to fetch all configurations within a
+     * specified scope without any tag-based filtering.
      *
-     * @param subSystemId the sub system id
-     * @param configGroup the config group
-     * @return subsystem Id
-     * @throws SystemException the system exception
+     * @param subSystemId The identifier for the subsystem whose configurations are to be
+     *            retrieved.
+     * @param configGroup The configuration group within the subsystem.
+     * @return A map containing all configurations within the specified group and
+     *         subsystem.
+     * @throws SystemException If an error occurs during the retrieval
+     *             process. @AIGeneratedComment.
      */
     public static Map<String, String> getConfiguration(String subSystemId, String configGroup) throws SystemException
     {
@@ -306,6 +323,20 @@ public class SystemConfigurationsLocalServiceUtil
     }
 
 
+    /**
+     * Retrieves a map of configuration key-value pairs for a given subsystem ID and
+     * configuration group, filtered by specified tags. This method allows for fetching
+     * configurations that match certain criteria, making it easier to manage
+     * configurations that are tagged for specific purposes or environments.
+     *
+     * @param subSystemId The identifier for the subsystem whose configurations are to be
+     *            retrieved.
+     * @param configGroup The configuration group within the subsystem.
+     * @param tags_input The tags used to filter the configurations.
+     * @return A map containing the filtered configurations.
+     * @throws SystemException If an error occurs during the retrieval
+     *             process. @AIGeneratedComment.
+     */
     public static Map<String, String> getConfiguration(String subSystemId, String configGroup, String tags_input) throws SystemException
     {
         return getService().getConfiguration(subSystemId, configGroup, tags_input);
@@ -390,13 +421,17 @@ public class SystemConfigurationsLocalServiceUtil
 
 
     /**
-     * Returns the system configuration value.
+     * Retrieves a specific configuration value identified by the subsystem ID,
+     * configuration group, and configuration key. This method is typically used to fetch
+     * fine-grained configuration settings that are scoped within a particular subsystem
+     * and group.
      *
-     * @param subSystemId the sub system id
-     * @param configGroup the config group
-     * @param configKey the config key
-     * @return system configuration value
-     * @throws SystemException the system exception
+     * @param subSystemId The identifier for the subsystem.
+     * @param configGroup The configuration group within the subsystem.
+     * @param configKey The key for the specific configuration value to retrieve.
+     * @return The configuration value as a string.
+     * @throws SystemException If an error occurs during retrieval or if the configuration
+     *             cannot be found. @AIGeneratedComment.
      */
     public static String getSystemConfigurationValue(String subSystemId, String configGroup, String configKey) throws SystemException
     {
@@ -424,6 +459,15 @@ public class SystemConfigurationsLocalServiceUtil
     }
 
 
+    /**
+     * Updates the global tags used by the system with the provided tags string. This
+     * method can be used to set system-wide tags that may be used for filtering or
+     * categorization purposes across various system components.
+     *
+     * @param tags A string containing the tags to be updated in the system.
+     * @throws SystemException If an error occurs during the update
+     *             process. @AIGeneratedComment.
+     */
     public static void updateSystemGlobalTags(String tags) throws SystemException
     {
         getService().updateSystemGlobalTags(tags);

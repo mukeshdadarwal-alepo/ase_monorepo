@@ -63,7 +63,7 @@ public class CustomFieldsEntityCacheModel implements CacheModel<CustomFieldsEnti
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(25);
+        StringBundler sb = new StringBundler(27);
         sb.append("{entityName=");
         sb.append(entityName);
         sb.append(", fieldName=");
@@ -88,6 +88,8 @@ public class CustomFieldsEntityCacheModel implements CacheModel<CustomFieldsEnti
         sb.append(readonly);
         sb.append(", fieldLength=");
         sb.append(fieldLength);
+        sb.append(", orderNumber=");
+        sb.append(orderNumber);
         sb.append("}");
         return sb.toString();
     }
@@ -158,6 +160,7 @@ public class CustomFieldsEntityCacheModel implements CacheModel<CustomFieldsEnti
         customFieldsEntityImpl.setEnabled(enabled);
         customFieldsEntityImpl.setReadonly(readonly);
         customFieldsEntityImpl.setFieldLength(fieldLength);
+        customFieldsEntityImpl.setOrderNumber(orderNumber);
         customFieldsEntityImpl.resetOriginalValues();
         return customFieldsEntityImpl;
     }
@@ -178,6 +181,7 @@ public class CustomFieldsEntityCacheModel implements CacheModel<CustomFieldsEnti
         enabled = objectInput.readBoolean();
         readonly = objectInput.readBoolean();
         fieldLength = objectInput.readInt();
+        orderNumber = objectInput.readInt();
         customFieldsEntityPK = new CustomFieldsEntityPK(entityName, fieldName);
     }
 
@@ -246,6 +250,7 @@ public class CustomFieldsEntityCacheModel implements CacheModel<CustomFieldsEnti
         objectOutput.writeBoolean(enabled);
         objectOutput.writeBoolean(readonly);
         objectOutput.writeInt(fieldLength);
+        objectOutput.writeInt(orderNumber);
     }
 
     public String entityName;
@@ -260,5 +265,6 @@ public class CustomFieldsEntityCacheModel implements CacheModel<CustomFieldsEnti
     public boolean enabled;
     public boolean readonly;
     public int fieldLength;
+    public int orderNumber;
     public transient CustomFieldsEntityPK customFieldsEntityPK;
 }

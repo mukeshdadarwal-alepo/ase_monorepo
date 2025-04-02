@@ -42,6 +42,9 @@ import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.PortalUtil;
 import com.liferay.portal.util.PropsValues;
+import org.osgi.service.component.annotations.ReferenceCardinality;
+import org.osgi.service.component.annotations.ReferencePolicy;
+import com.alepo.se.workflow.handler.listener.ActivationListener;
 
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -52,6 +55,7 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Optional;
 import java.util.TreeMap;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 import org.apache.commons.lang.StringUtils;
 import org.hibernate.exception.ConstraintViolationException;
@@ -71,7 +75,7 @@ import org.osgi.service.component.annotations.Reference;
  * within the system.
  *
  * @AIGeneratedComment.
- * 
+ *
  * @author jitendra.jaware
  */
 @Component(property = {"service.ranking:Integer=10"}, service = DelegateHandlerService.class)
@@ -119,6 +123,20 @@ public class DelegateHandler implements DelegateHandlerService
     private static final Map<String, String> BACKWORD_COMPATIBILITY_KEYMAPPING = new TreeMap<String, String>(String.CASE_INSENSITIVE_ORDER);
     //
     private static boolean PROCESS_BACKWARD_COMPATIBILITY = false;
+    private final List<ActivationListener> listeners = new CopyOnWriteArrayList<>();
+
+
+    @Reference(cardinality = ReferenceCardinality.MULTIPLE, policy = ReferencePolicy.DYNAMIC, unbind = "removeActivationListener")
+    public void addActivationListener(ActivationListener listener)
+    {
+        listeners.add(listener);
+    }
+
+
+    public void removeActivationListener(ActivationListener listener)
+    {
+        listeners.remove(listener);
+    }
 
 
     // Following dependancy is required for initializing the module and initializing
@@ -155,6 +173,10 @@ public class DelegateHandler implements DelegateHandlerService
     {
         _logger.info("DelegateHandler initialized!" + _transactionHandlerLocalService);
         DelegateHandler.getInstance();
+        for (ActivationListener listener : listeners)
+        {
+            listener.onActivation();
+        }
     }
 
 

@@ -11,7 +11,6 @@
  */
 package com.alepo.se.administrator.service.base;
 
-import com.alepo.se.administrator.exception.*;
 import com.alepo.se.administrator.model.TransactionHandler;
 import com.alepo.se.administrator.service.TransactionHandlerLocalService;
 import com.alepo.se.administrator.service.TransactionHandlerLocalServiceUtil;

@@ -296,4 +296,20 @@ public interface CustomFieldsEntityModel extends BaseModel<CustomFieldsEntity>
      * @param fieldLength the field length of this custom fields entity
      */
     public void setFieldLength(int fieldLength);
+
+
+    /**
+     * Returns the order number of this custom fields entity.
+     *
+     * @return the order number of this custom fields entity
+     */
+    public int getOrderNumber();
+
+
+    /**
+     * Sets the order number of this custom fields entity.
+     *
+     * @param orderNumber the order number of this custom fields entity
+     */
+    public void setOrderNumber(int orderNumber);
 }

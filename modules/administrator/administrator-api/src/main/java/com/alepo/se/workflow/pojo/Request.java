@@ -28,8 +28,8 @@ public class Request implements java.io.Serializable
      * Default constructor for the Request class. This constructor creates a blank request
      * with no initialization of parameters. It is typically used when the request
      * parameters will be set later through setter methods.
- *
- * @AIGeneratedComment.
+     *
+     * @AIGeneratedComment.
      */
     public Request()
     {
@@ -46,9 +46,9 @@ public class Request implements java.io.Serializable
      * @param salt The salt string used for security purposes.
      * @param sessionId The session identifier for the request.
      * @param subSystemId The identifier of the subsystem making the request.
-     * @param subSystemPassword The password for the subsystem. 
- *
- * @AIGeneratedComment.
+     * @param subSystemPassword The password for the subsystem.
+     *
+     * @AIGeneratedComment.
      */
     public Request(com.alepo.se.workflow.pojo.KeyParam[] keyParam, java.lang.String salt, java.lang.String sessionId, java.lang.String subSystemId,
             java.lang.String subSystemPassword)
@@ -66,10 +66,9 @@ public class Request implements java.io.Serializable
      * is used to access the parameters of a workflow process that are stored within this
      * request.
      *
-     * @return An array of KeyParam objects representing the parameters of the
-     *         request. 
- *
- * @AIGeneratedComment.
+     * @return An array of KeyParam objects representing the parameters of the request.
+     *
+     * @AIGeneratedComment.
      */
     public com.alepo.se.workflow.pojo.KeyParam[] getKeyParam()
     {
@@ -82,10 +81,9 @@ public class Request implements java.io.Serializable
      * populate the request with an array of KeyParam, which are key-value pairs
      * representing the parameters of a workflow process.
      *
-     * @param keyParam The array of KeyParam objects to be associated with this
-     *            request. 
- *
- * @AIGeneratedComment.
+     * @param keyParam The array of KeyParam objects to be associated with this request.
+     *
+     * @AIGeneratedComment.
      */
     public void setKeyParam(com.alepo.se.workflow.pojo.KeyParam[] keyParam)
     {
@@ -98,9 +96,9 @@ public class Request implements java.io.Serializable
      * access to the salt that is used to enhance security in hashing or encryption
      * processes.
      *
-     * @return The salt value used in security operations. 
- *
- * @AIGeneratedComment.
+     * @return The salt value used in security operations.
+     *
+     * @AIGeneratedComment.
      */
     public java.lang.String getSalt()
     {
@@ -112,10 +110,9 @@ public class Request implements java.io.Serializable
      * Sets the salt value used in cryptographic operations. This method is important for
      * enhancing security by providing a unique salt for hashing or encryption processes.
      *
-     * @param salt The new salt value to be used in security
-     *            operations. 
- *
- * @AIGeneratedComment.
+     * @param salt The new salt value to be used in security operations.
+     *
+     * @AIGeneratedComment.
      */
     public void setSalt(java.lang.String salt)
     {
@@ -128,9 +125,9 @@ public class Request implements java.io.Serializable
      * management, providing the ability to access the unique ID associated with the
      * current session.
      *
-     * @return The current session ID. 
- *
- * @AIGeneratedComment.
+     * @return The current session ID.
+     *
+     * @AIGeneratedComment.
      */
     public java.lang.String getSessionId()
     {
@@ -143,9 +140,9 @@ public class Request implements java.io.Serializable
      * session management, ensuring that a unique session ID is associated with the user
      * or subsystem.
      *
-     * @param sessionId The new session ID to be set. 
- *
- * @AIGeneratedComment.
+     * @param sessionId The new session ID to be set.
+     *
+     * @AIGeneratedComment.
      */
     public void setSessionId(java.lang.String sessionId)
     {
@@ -157,9 +154,9 @@ public class Request implements java.io.Serializable
      * Retrieves the identifier of the subsystem. This method is used to access the ID
      * that uniquely identifies the subsystem within the system.
      *
-     * @return The identifier of the subsystem. 
- *
- * @AIGeneratedComment.
+     * @return The identifier of the subsystem.
+     *
+     * @AIGeneratedComment.
      */
     public java.lang.String getSubSystemId()
     {
@@ -172,10 +169,9 @@ public class Request implements java.io.Serializable
      * unique ID to a subsystem, which can be used for tracking or identification
      * purposes.
      *
-     * @param subSystemId The new identifier to set for the
-     *            subsystem. 
- *
- * @AIGeneratedComment.
+     * @param subSystemId The new identifier to set for the subsystem.
+     *
+     * @AIGeneratedComment.
      */
     public void setSubSystemId(java.lang.String subSystemId)
     {
@@ -187,9 +183,9 @@ public class Request implements java.io.Serializable
      * Retrieves the password of the subsystem. This method is used to access the password
      * that is associated with the subsystem for authentication or security checks.
      *
-     * @return The password of the subsystem. 
- *
- * @AIGeneratedComment.
+     * @return The password of the subsystem.
+     *
+     * @AIGeneratedComment.
      */
     public java.lang.String getSubSystemPassword()
     {
@@ -201,10 +197,9 @@ public class Request implements java.io.Serializable
      * Sets the password for the subsystem. This method allows updating the password
      * associated with a subsystem, which is used for authentication or security purposes.
      *
-     * @param subSystemPassword The new password to set for the
-     *            subsystem. 
- *
- * @AIGeneratedComment.
+     * @param subSystemPassword The new password to set for the subsystem.
+     *
+     * @AIGeneratedComment.
      */
     public void setSubSystemPassword(java.lang.String subSystemPassword)
     {
@@ -221,10 +216,9 @@ public class Request implements java.io.Serializable
      * terms of their content.
      *
      * @param obj The object to be compared with this object.
-     * @return true if the specified object is equal to this object; false
-     *         otherwise. 
- *
- * @AIGeneratedComment.
+     * @return true if the specified object is equal to this object; false otherwise.
+     *
+     * @AIGeneratedComment.
      */
     public synchronized boolean equals(java.lang.Object obj)
     {
@@ -265,9 +259,9 @@ public class Request implements java.io.Serializable
      * synchronously to maintain consistency across multiple threads accessing the same
      * object. This method is typically used in hashing-based collections like HashMap.
      *
-     * @return The hash code value for this object. 
- *
- * @AIGeneratedComment.
+     * @return The hash code value for this object.
+     *
+     * @AIGeneratedComment.
      */
     public synchronized int hashCode()
     {

@@ -17,6 +17,7 @@ import com.liferay.portal.kernel.util.PortalUtil;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.text.DateFormat;
+import java.text.DecimalFormat;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -57,6 +58,14 @@ public final class UIHelper
 
     private static final String PROBLE_SETTING_THE_PROPERTY = "problem setting the property ";
     private static Log _log = LogFactoryUtil.getLog(UIHelper.class);
+    //
+    private static final List<String> EXCLUDED_METHODS = Arrays.asList("getAttributeGetterFunctions", "getAttributeSetterBiConsumers",
+            "getModelAttributes", "getModelClass", "getModelClassName", "getExpandoBridge", "getModelAttributes", "getPrimaryKeyObj", "getClass",
+            "getColumnOriginalValue", "getColumnValue", "getEnc", "getColumnBitmask");
+    //
+    private static final List<String> EXCLUDED_SETTER_METHODS = Arrays.asList("setAttributeGetterFunctions", "setAttributeSetterBiConsumers",
+            "setModelAttributes", "setModelClass", "setModelClassName", "setExpandoBridge", "setPrimaryKeyObj", "setClass", "setColumnOriginalValue",
+            "setColumnValue", "setEnc", "setColumnBitmask");
 
 
     /**
@@ -686,15 +695,15 @@ public final class UIHelper
      */
     public static Map<String, Method> getGetterMethodsFromObject(Object obj)
     {
-        Map<String, Method> methods = new TreeMap<String, Method>(String.CASE_INSENSITIVE_ORDER);
+        Map<String, Method> methods = new TreeMap<>(String.CASE_INSENSITIVE_ORDER);
         Method[] mth = obj.getClass().getMethods();
-        for (int i = 0; i < mth.length; i++)
-        {
-            String methodName = mth[i].getName();
-            if (skipGetterMethods(methodName))
+        for (Method method : mth)
+        {  // Using enhanced for loop for better readability
+            String methodName = method.getName();
+            if (isValidGetterMethod(methodName))
             {
                 String columnName = methodName.replaceFirst(StringPoolExt.GET, StringPool.BLANK).toUpperCase(Locale.getDefault());
-                methods.put(columnName, mth[i]);
+                methods.put(columnName, method);
             }
         }
         return methods;
@@ -721,7 +730,7 @@ public final class UIHelper
         for (int i = 0; i < mth.length; i++)
         {
             String methodName = mth[i].getName();
-            if (skipGetterMethods(methodName))
+            if (isValidGetterMethod(methodName))
             {
                 if (methodName.contains(methodNameNotContains))
                 {
@@ -796,6 +805,11 @@ public final class UIHelper
             if (returnType.equals(Date.class.getName()))
             {
                 returnVal = AjaxHelper.formatDate((Date) returnVal);
+            }
+            else if (returnType.equals("double") || returnType.equals(Double.class.getName()))
+            {
+                DecimalFormat formatter = new DecimalFormat("#.####");
+                returnVal = formatter.format(returnVal);
             }
             if (returnVal == null)
             {
@@ -917,7 +931,7 @@ public final class UIHelper
         JSONObject object = JSONFactoryUtil.createJSONObject();
         List<Object> entityList = new ArrayList<Object>((List) entity);
         JSONArray array = JSONFactoryUtil.createJSONArray();
-        String entityObjectName = null;
+        String entityObjectName = "items";
         for (Object entityObj : entityList)
         {
             if (entityObj instanceof String)
@@ -928,7 +942,15 @@ public final class UIHelper
             {
                 array.put(getEntityJSONObject(entityObj));
             }
-            entityObjectName = entityObj.getClass().getInterfaces()[0].getSimpleName();
+            Class<?>[] interfaces = entityObj.getClass().getInterfaces();
+            if (interfaces != null && interfaces.length > 0)
+            {
+                entityObjectName = interfaces[0].getSimpleName();
+            }
+            else
+            {
+                entityObjectName = entityObj.getClass().getSimpleName();
+            }
         }
         object.put(entityObjectName, array);
         return object;
@@ -1009,7 +1031,7 @@ public final class UIHelper
         for (Method m : methods)
         {
             String methodName = m.getName();
-            if (skipGetterMethods(methodName))
+            if (isValidGetterMethod(methodName))
             {
                 try
                 {
@@ -1262,14 +1284,30 @@ public final class UIHelper
      *
      * @AIGeneratedComment.
      */
+    @Deprecated
     public static boolean skipGetterMethods(String methodName)
     {
         List<String> excludedMethods = Arrays.asList("getAttributeGetterFunctions", "getAttributeSetterBiConsumers", "getModelAttributes",
                 "getModelClass", "getModelClassName", "getExpandoBridge", "getModelAttributes", "getPrimaryKeyObj", "getClass",
-                "getColumnOriginalValue", "getColumnValue");
-        List<String> excludedMethodsStartWith = Arrays.asList("getAttribute", "getColumn", "getEnc");
+                "getColumnOriginalValue", "getColumnValue", "getEnc");
+        List<String> excludedMethodsStartWith = Arrays.asList("getAttribute", "getColumn");
         return methodName.startsWith(StringPoolExt.GET) && excludedMethods.stream().noneMatch(methodName::equalsIgnoreCase)
                 && excludedMethodsStartWith.stream().noneMatch(methodName::startsWith);
+    }
+
+
+    public static boolean isValidGetterMethod(String methodName)
+    {
+        if (!methodName.startsWith(StringPoolExt.GET))
+        {
+            return false;
+        }
+        // Check if method name is in excluded list
+        if (EXCLUDED_METHODS.stream().anyMatch(methodName::equalsIgnoreCase))
+        {
+            return false;
+        }
+        return true;
     }
 
 
@@ -1283,6 +1321,7 @@ public final class UIHelper
      *
      * @AIGeneratedComment.
      */
+    @Deprecated
     public static boolean skipSetterMethods(String methodName)
     {
         List<String> excludedMethods = Arrays.asList("setAttributeGetterFunctions", "setAttributeSetterBiConsumers", "setModelAttributes",
@@ -1291,5 +1330,20 @@ public final class UIHelper
         List<String> excludedMethodsStartWith = Arrays.asList("setAttribute", "setColumn", "setEnc");
         return methodName.startsWith(StringPoolExt.SET) && excludedMethods.stream().noneMatch(methodName::equalsIgnoreCase)
                 && excludedMethodsStartWith.stream().noneMatch(methodName::startsWith);
+    }
+
+
+    public static boolean isValidSetterMethod(String methodName)
+    {
+        if (!methodName.startsWith(StringPoolExt.SET))
+        {
+            return false;
+        }
+        // Check if method name is in excluded list
+        if (EXCLUDED_SETTER_METHODS.stream().anyMatch(methodName::equalsIgnoreCase))
+        {
+            return false;
+        }
+        return true;
     }
 }

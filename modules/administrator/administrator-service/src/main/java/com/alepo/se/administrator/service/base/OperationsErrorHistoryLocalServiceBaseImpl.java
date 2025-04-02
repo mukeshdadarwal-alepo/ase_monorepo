@@ -11,7 +11,6 @@
  */
 package com.alepo.se.administrator.service.base;
 
-import com.alepo.se.administrator.exception.*;
 import com.alepo.se.administrator.model.OperationsErrorHistory;
 import com.alepo.se.administrator.service.OperationsErrorHistoryLocalService;
 import com.alepo.se.administrator.service.OperationsErrorHistoryLocalServiceUtil;

@@ -38,9 +38,9 @@ public class RoleLevelRestrictionUtil
      * application, which is a common pattern for utility classes that provide a stateless
      * set of functions or a cache of objects.
      *
-     * @return An instance of the RoleLevelRestrictionUtil class. 
- *
- * @AIGeneratedComment.
+     * @return An instance of the RoleLevelRestrictionUtil class.
+     *
+     * @AIGeneratedComment.
      */
     public static RoleLevelRestrictionUtil getInstances()
     {
@@ -58,10 +58,9 @@ public class RoleLevelRestrictionUtil
      *            operation.
      * @param operationsEvent The event that encapsulates the operation to be authorized.
      * @param roleId The unique identifier of the role to be checked for permission.
-     * @throws AlepoCustomException if the role is not allowed to perform the
-     *             operation. 
- *
- * @AIGeneratedComment.
+     * @throws AlepoCustomException if the role is not allowed to perform the operation.
+     *
+     * @AIGeneratedComment.
      */
     public void isAllowed(DelegateContext ctx, OperationsEvent operationsEvent, Long roleId) throws AlepoCustomException
     {
@@ -104,9 +103,9 @@ public class RoleLevelRestrictionUtil
      * @param ctx The delegate context containing user and role information.
      * @param operationsEvent The event that represents the operation being performed.
      * @param operationLimitObj The object containing the operation limits to be checked
-     *            against the role's permissions. 
- *
- * @AIGeneratedComment.
+     *            against the role's permissions.
+     *
+     * @AIGeneratedComment.
      */
     private void isRoleAllowedToPerformOperation(DelegateContext ctx, OperationsEvent operationsEvent, OperationLimits operationLimitObj)
             throws AlepoCustomException

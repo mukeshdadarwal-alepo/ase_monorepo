@@ -53,7 +53,7 @@ import org.springframework.util.LinkedCaseInsensitiveMap;
  * that are shared across different SQL table processors.
  *
  * @AIGeneratedComment.
- * 
+ *
  * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
@@ -529,7 +529,7 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
                 if (inputMap.containsKey(inputEntry.getKey()))
                 {
                     TableData columnData = inputEntry.getValue();
-                    if (columnData == null)
+                    if (columnData == null )
                     {
                         continue;
                     }
@@ -559,10 +559,14 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
                             {
                                 logger_.error("Database Type: " + DBManagerUtil.getDB().getDBType().getName() + " Not Supported");
                             }
+                            if(StringUtils.isEmpty(actualValue))
+                            {
+                                continue;
+                            }
                             whereClause.append(" AND ").append(columnName.replace("[d]", "")).append(" ")
                                     .append(AjaxHelper.getSQLOperator(columnCondition)).append(dateFunction);
                             filterParametersList.add(new SimpleDateFormat(AjaxHelper.DATABASE_DATE_FORMAT)
-                            .format(DateParserHelper.getInstance().parseDate(actualValue, columnCondition)));
+                                        .format(DateParserHelper.getInstance().parseDate(actualValue, columnCondition, inputEntry.getKey())));
                         }
                         else if (columnName.contains(IPSTRING))
                         {
@@ -841,7 +845,7 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
             }
             else if (key.contains("[b]"))
             {
-                return String.valueOf(GetterUtil.getBoolean(value));
+                return String.valueOf(GetterUtil.getBoolean(String.valueOf(value)));
             }
             else if (String.valueOf(value).startsWith("$"))
             {
@@ -961,8 +965,8 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
             Date endDate;
             try
             {
-                startDate = DateParserHelper.getInstance().parseDate(startDateString, StringPoolExt.GE);
-                endDate = DateParserHelper.getInstance().parseDate(endDateString, StringPoolExt.LE);
+                startDate = DateParserHelper.getInstance().parseDate(startDateString, StringPoolExt.GE, startDateColumn);
+                endDate = DateParserHelper.getInstance().parseDate(endDateString, StringPoolExt.LE, endDateColumn);
             }
             catch (AlepoCustomException e)
             {

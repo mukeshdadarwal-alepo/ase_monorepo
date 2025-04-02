@@ -45,6 +45,7 @@ import java.io.Serializable;
 
 import java.lang.reflect.InvocationHandler;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -617,6 +618,9 @@ public class CustomFieldsEntityPersistenceImpl extends BasePersistenceImpl<Custo
 
     public CustomFieldsEntityPersistenceImpl()
     {
+        Map<String, String> dbColumnNames = new HashMap<String, String>();
+        dbColumnNames.put("orderNumber", "OrderNumber");
+        setDBColumnNames(dbColumnNames);
         setModelClass(CustomFieldsEntity.class);
         setModelImplClass(CustomFieldsEntityImpl.class);
         setModelPKClass(CustomFieldsEntityPK.class);
@@ -1112,6 +1116,13 @@ public class CustomFieldsEntityPersistenceImpl extends BasePersistenceImpl<Custo
 
 
     @Override
+    public Set<String> getBadColumnNames()
+    {
+        return _badColumnNames;
+    }
+
+
+    @Override
     public Set<String> getCompoundPKColumnNames()
     {
         return _compoundPKColumnNames;
@@ -1212,6 +1223,7 @@ public class CustomFieldsEntityPersistenceImpl extends BasePersistenceImpl<Custo
     private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY = "No CustomFieldsEntity exists with the primary key ";
     private static final String _NO_SUCH_ENTITY_WITH_KEY = "No CustomFieldsEntity exists with the key {";
     private static final Log _log = LogFactoryUtil.getLog(CustomFieldsEntityPersistenceImpl.class);
+    private static final Set<String> _badColumnNames = SetUtil.fromArray(new String[]{"orderNumber"});
     private static final Set<String> _compoundPKColumnNames = SetUtil.fromArray(new String[]{"entityName", "fieldName"});
 
 

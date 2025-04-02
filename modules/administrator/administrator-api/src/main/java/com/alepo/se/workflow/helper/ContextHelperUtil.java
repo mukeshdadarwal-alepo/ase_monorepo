@@ -3,6 +3,7 @@ package com.alepo.se.workflow.helper;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.utils.constants.StringPoolExt;
+import com.alepo.se.utils.user.UserObjectThreadLocal;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandlerThreadLocal;
 import com.liferay.petra.string.StringPool;
@@ -219,7 +220,7 @@ public class ContextHelperUtil
     {
         try
         {
-            return GetterUtil.getString(user.getExpandoBridge().getAttribute("source"), StringPool.BLANK);
+            return GetterUtil.getString(user.getExpandoBridge().getAttribute("source"), user.getScreenName());
         }
         catch (Exception e)
         {
@@ -257,8 +258,8 @@ public class ContextHelperUtil
      */
     public static String getActorIP()
     {
-        // TODO: get client ip
-        return "";
+        String actorIp = UserObjectThreadLocal.getObject().getRemoteIp();
+        return StringUtils.isNotEmpty(actorIp) ? actorIp : StringPool.BLANK;
     }
 
 

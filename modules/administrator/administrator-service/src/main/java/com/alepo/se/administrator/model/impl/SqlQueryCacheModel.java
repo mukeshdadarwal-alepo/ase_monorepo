@@ -62,7 +62,7 @@ public class SqlQueryCacheModel implements CacheModel<SqlQuery>, Externalizable
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(11);
+        StringBundler sb = new StringBundler(13);
         sb.append("{sqlid=");
         sb.append(sqlid);
         sb.append(", queryid=");
@@ -73,6 +73,8 @@ public class SqlQueryCacheModel implements CacheModel<SqlQuery>, Externalizable
         sb.append(databasetype);
         sb.append(", description=");
         sb.append(description);
+        sb.append(", exportEnabled=");
+        sb.append(exportEnabled);
         sb.append("}");
         return sb.toString();
     }
@@ -115,6 +117,7 @@ public class SqlQueryCacheModel implements CacheModel<SqlQuery>, Externalizable
         {
             sqlQueryImpl.setDescription(description);
         }
+        sqlQueryImpl.setExportEnabled(exportEnabled);
         sqlQueryImpl.resetOriginalValues();
         return sqlQueryImpl;
     }
@@ -128,6 +131,7 @@ public class SqlQueryCacheModel implements CacheModel<SqlQuery>, Externalizable
         sqlquery = objectInput.readUTF();
         databasetype = objectInput.readUTF();
         description = objectInput.readUTF();
+        exportEnabled = objectInput.readBoolean();
     }
 
 
@@ -167,6 +171,7 @@ public class SqlQueryCacheModel implements CacheModel<SqlQuery>, Externalizable
         {
             objectOutput.writeUTF(description);
         }
+        objectOutput.writeBoolean(exportEnabled);
     }
 
     public long sqlid;
@@ -174,4 +179,5 @@ public class SqlQueryCacheModel implements CacheModel<SqlQuery>, Externalizable
     public String sqlquery;
     public String databasetype;
     public String description;
+    public boolean exportEnabled;
 }
