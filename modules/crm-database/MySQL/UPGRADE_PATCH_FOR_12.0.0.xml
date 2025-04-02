@@ -2070,4 +2070,1079 @@
 	<changeSet author="mayur.jaware" id="18Oct2024_17:00:00_tag">
 		<tagDatabase tag="12.3.2_18Oct2024_17:00:00" />
 	</changeSet>
+	<changeSet author="ruhi.sharma" id="17Oct2024_13:20:00">
+		<comment>SER-11968: As a customer, I want to be notified when my payment reversal has been processed</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO event (EVENTNAME, EVENTTYPE, SENTFROM, SUBJECT, CUSTOM1, CUSTOM2, CUSTOM3, CONTENTS, BEFORESC, AFTERSC, CUSTOM4, isUpdatableByCustomer, displayname, eventCategory) VALUES ('PAYMENT_REVERSAL_SMS_UPDATE', 17, '1234567890', '', '[MOBILE]', '', '', '<p>Dear [FIRSTNAME] [LASTNAME],</p><p>Your payment of [AMOUNT] has been successfully reversed.</p><p>Reversal ID: [REVERSALPAYMENTNUMBER]</p><p>Reason: [REMARK]</p><p>If you have any questions, feel free to contact us.</p>', '', '', '', 0, 'PAYMENT_REVERSAL_SMS_UPDATE', 0);
+				INSERT INTO event (EVENTNAME, EVENTTYPE, SENTFROM, SUBJECT, CUSTOM1, CUSTOM2, CUSTOM3, CONTENTS, BEFORESC, AFTERSC, CUSTOM4, isUpdatableByCustomer, displayname, eventCategory) VALUES ('PAYMENT_REVERSAL_EMAIL_UPDATE', 1, 'alepotechnologies@gmail.com', 'Payment Reversal Confirmation – ID: [REVERSALPAYMENTNUMBER]', '[EMAIL]', '', '', '<p>Dear [FIRSTNAME] [LASTNAME],</p><p>Your payment of [AMOUNT] has been successfully reversed on [CREATEDATE].</P><P>Reversal ID: [REVERSALPAYMENTNUMBER]</P><P>Reason: [REMARK]</P><P>If you have any questions, feel free to contact us.</p>', '', '', '', 0, 'PAYMENT_REVERSAL_EMAIL_UPDATE', 0);
+						]]>
+		</sql>
+		<rollback>
+			<sql>
+			<![CDATA[
+					 DELETE FROM event WHERE EVENTNAME = 'PAYMENT_REVERSAL_SMS_UPDATE';
+					 DELETE FROM event WHERE EVENTNAME = 'PAYMENT_REVERSAL_EMAIL_UPDATE';
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author="ruhi.sharma" id="17Oct2024_13:20:00_tag">
+		<tagDatabase tag="12.3.3_17Oct2024_13:20:00" />
+	</changeSet>
+	<changeSet author="ruhi.sharma" id="21Oct2024_10:15:00">
+    <comment>SER-11713: As a system administrator, I want to configure limits related to payment reversal in the system</comment>
+    <sql>
+        <![CDATA[
+            INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, LISTVALUE, DISABLED, WhoCanUpdate) VALUES ('Daily_Amount_Limit', '100', 'text', '1', 'Payment_Reversal', 'Daily amount limit for Payment Reversal', '', '0', '0');
+            INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, LISTVALUE, DISABLED, WhoCanUpdate) VALUES ('Daily_Limit', '3', 'text', '1', 'Payment_Reversal', 'Daily count limit for Payment Reversal', '', '0', '0');
+            INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, LISTVALUE, DISABLED, WhoCanUpdate) VALUES ('Per_Transaction_Limit', '50', 'text', '1', 'Payment_Reversal', 'Per transaction limit for payment reversal', '', '0', '0');
+            INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, LISTVALUE, DISABLED, WhoCanUpdate) VALUES ('Reversal_Time_Window', '30', 'text', '1', 'Payment_Reversal', 'Payment Reversal time limit configuration for required days', '', '0', '0');
+        ]]>
+    </sql>
+    <rollback>
+        <sql>
+            <![CDATA[
+                DELETE FROM systemconfigurations WHERE CONFIGKEY IN ('Daily_Amount_Limit', 'Daily_Limit', 'Per_Transaction_Limit', 'Reversal_Time_Window') AND CONFIGGROUP = 'Payment_Reversal';
+            ]]>
+        </sql>
+    </rollback>
+</changeSet>
+<changeSet author="ruhi.sharma" id="21Oct2024_10:15:00_tag">
+    <tagDatabase tag="12.3.3_21Oct2024_10:15:00" />
+</changeSet>
+	<changeSet author='lovish.kalra' id='22October2024_16:00:00'>
+		<comment>SER-11499 :- SER-10737 : As an operator I want CRM to expose an API that will in turn call SMDP+ download order API</comment>
+		<sql>
+			<![CDATA[			
+				INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate) VALUES ('releaseProfileApiURL','/releaseProfile','text',1,'esim','set path of SMDP server release order API url','',0,'0');
+				INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate) VALUES ('profileInfoApiURL','/getProfileInfo','text',1,'esim','set path of SMDP server getProfileInfo API url','',0,'0');
+				INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate) VALUES ('downloadOrderApiURL','/downloadOrder','text',1,'esim','set path of SMDP server download order API url','',0,'0');
+				INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate) VALUES ('confirmOrderApiURL','/confirmOrder','text',1,'esim','set path of SMDP server confirm order API url','',0,'0');
+				INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate) VALUES ('cancelOrderApiURL','/cancelOrder','text',1,'esim','set path of SMDP server cancel order API url','',0,'0');
+				INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate) VALUES ('handleDownloadProgressInfoApiURL','/handleDownloadProgressInfo','text',1,'esim','set path of SMDP server handleDownloadProgressInfo API url','',0,'0');
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				delete from systemconfigurations where CONFIGGROUP='esim';
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='22October2024_16:00:00_tag'>
+		<tagDatabase tag='12.3.3_22October2024_16:00:00' />
+	</changeSet>
+	<changeSet author='lovish.kalra' id='22October2024_16:05:00'>
+		<comment>SER-11499 :- SER-10731 : Track the previously done changes for the epic in the separate branch (development) for the P1 jiras as per the roadmap</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, LISTVALUE, DISABLED, WhoCanUpdate) VALUES ('8', 'eSIM:0', 1, 'InventoryCategories', 'Configured parameters for eSIM', '', 0, 'Authorized System User,SI');
+				INSERT INTO provisioningtargetparameters (TARGETPARAMETERNAME,PROVISIONINGTARGETINDEX,DESCRIPTION) VALUES  ('ICCID',13,'ICCID'), ('IMSI',13,'IMSI'),('EID',13,'EID'),('MSISDN',13,'MSISDN'), ('ESIM',13,'ESIM');
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				DELETE FROM systemconfigurations WHERE CONFIGKEY = '8' and CONFIGGROUP = 'InventoryCategories';
+				DELETE FROM provisioningtargetparameters where PROVISIONINGTARGETINDEX = 13;
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='22October2024_16:05:00_tag'>
+		<tagDatabase tag='12.3.3_22October2024_16:05:00' />
+	</changeSet>	
+	<changeSet author='lovish.kalra' id='22October2024_16:10:00'>
+		<comment>SER-11499 :- SER-10737 : As an operator I want CRM to expose an API that will in turn call SMDP download order API for reserving the eSIM inventories</comment>
+		<sql>
+			<![CDATA[
+				CREATE TABLE smdprequestlogs (smdpRequestLogIndex BIGINT PRIMARY KEY AUTO_INCREMENT,subscriberId VARCHAR(255),subscriberIndex BIGINT,operationName VARCHAR(255),apiName VARCHAR(255),timestamp DATETIME,transactionId VARCHAR(255),status INT,request VARCHAR(4000),response VARCHAR(4000),retryCount INT);
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				DROP TABLE smdprequestlogs;			
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='22October2024_16:10:00_tag'>
+		<tagDatabase tag='12.3.3_22October2024_16:10:00' />
+	</changeSet>
+	<changeSet author='lovish.kalra' id='22October2024_16:15:00'>
+		<comment>SER-11499 :- SER-10737 : As an operator I want CRM to expose an API that will in turn call SMDP download order API for reserving the eSIM inventories</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate) VALUES ('esimAPIKeys','iccid,profileType,eid,matchingId,releaseFlag,finalProfileStatusIndicator,notificationPointId,notificationPointStatus','text',1,'esim','set path of SMDP server release order API url','',0,'0');
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				DELETE FROM systemconfigurations WHERE CONFIGKEY = 'esimAPIKeys' and CONFIGGROUP = 'esim';	
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='22October2024_16:15:00_tag'>
+		<tagDatabase tag='12.3.3_22October2024_16:15:00' />
+	</changeSet>
+	<changeSet author='lovish.kalra' id='22October2024_16:20:00'>
+		<comment>SER-11499 :- SER-10347 : QR code generation from the input from context</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate) VALUES ('QRFormat', 'LPA:1$[SM-DP+Address]$[MatchingId]', 'text', '1', 'QRCodePolicy', 'QRFormat is the pattern in which the QR Code String will get generated.', '', '0', '0');
+				INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate) VALUES ('QRKeys', 'SM-DP+Address,MatchingId', 'text', '1', 'QRCodePolicy', 'only the configured keys in the QRKeys will be used in order to generate the QR Code String.', '', '0', '0');
+				INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate) VALUES ('Separator', '$', 'text', '1', 'QRCodePolicy', 'Separator is used to identify the key values from the QRCode format String', '', '0', '0');
+				CREATE TABLE qrcode (QRCODEINDEX int(11) NOT NULL AUTO_INCREMENT,GENERATEDATE datetime DEFAULT NULL,EXPIRYDATE datetime DEFAULT NULL,SENTTIME datetime DEFAULT NULL,STATUS smallint(6) NOT NULL,QRCODESTRING varchar(4098) DEFAULT NULL,SUBSCRIBERINDEX int(11) NOT NULL,ENTITY varchar(128) DEFAULT NULL,ENTITYINDEX int(11) DEFAULT NULL,PRIMARY KEY (QRCODEINDEX));
+				CREATE TABLE qrcodehistory (QRCODEHISTORYINDEX int(11) NOT NULL AUTO_INCREMENT,HISTORYDATE DATETIME NOT NULL,QRCODEINDEX int(11) NOT NULL ,GENERATEDATE datetime DEFAULT NULL,EXPIRYDATE datetime DEFAULT NULL,SENTTIME datetime DEFAULT NULL,STATUS smallint(6) NOT NULL,QRCODESTRING varchar(4098) DEFAULT NULL,SUBSCRIBERINDEX int(11) NOT NULL,ENTITY varchar(128) DEFAULT NULL,ENTITYINDEX int(11) DEFAULT NULL,PRIMARY KEY (QRCODEHISTORYINDEX));
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				DELETE FROM systemconfigurations WHERE CONFIGGROUP = 'QRCodePolicy';	
+				DROP TABLE qrcode;
+				DROP TABLE qrcodehistory;
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='22October2024_16:20:00_tag'>
+		<tagDatabase tag='12.3.3_22October2024_16:20:00' />
+	</changeSet>
+	<changeSet author='lovish.kalra' id='22October2024_16:25:00'>
+		<comment>SER-11499 :- SER-10294 : As a Product owner, I want CRM to consume DownloadOrder APIs to reserve the inventories in SMDP -- adding operations history for all apis</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO operationsevent (COMMANDNAME, DISPLAYEVENTNAME, FIELDSUPDATED, ENTITYCLASS, ALLOWINSERT, ROLLBACKSUPPORTED, OPERATIONHISTORYSUPPORTED, RELATIVE) VALUES
+				('eSimDownloadOrder', 'eSimDownloadOrder', 'subscriberId, subscriberIndex, Response Body', '', '0', '0', '1', '0'),
+				('eSimCancelOrder', 'eSimCancelOrder', 'subscriberId, subscriberIndex, Response Body', '', '0', '0', '1', '0'),
+				('eSimConfirmOrder', 'eSimConfirmOrder', 'subscriberId, subscriberIndex, Response Body', '', '0', '0', '1', '0'),
+				('eSimProfileInfo', 'eSimProfileInfo', 'subscriberId, subscriberIndex, Response Body', '', '0', '0', '1', '0'),
+				('eSimReleaseProfile', 'eSimReleaseProfile', 'subscriberId, subscriberIndex, Response Body', '', '0', '0', '1', '0'),
+				('eSimHandleDownloadProgressInfo', 'eSimHandleDownloadProgressInfo', 'subscriberId, subscriberIndex, Response Body', '', '0', '0', '1', '0');
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				DELETE FROM operationsevent WHERE COMMANDNAME IN ('eSimDownloadOrder', 'eSimCancelOrder', 'eSimConfirmOrder', 'eSimProfileInfo', 'eSimReleaseProfile', 'eSimHandleDownloadProgressInfo');			
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='22October2024_16:25:00_tag'>
+		<tagDatabase tag='12.3.3_22October2024_16:25:00' />
+	</changeSet>
+	<changeSet author='lovish.kalra' id='22October2024_16:30:00'>
+		<comment>SER-11499 :- SER-10347 : QR code generation from the input from context -- adding operations history for all the QR apis</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO operationsevent (COMMANDNAME, DISPLAYEVENTNAME, FIELDSUPDATED, ENTITYCLASS, ALLOWINSERT, ROLLBACKSUPPORTED, OPERATIONHISTORYSUPPORTED, RELATIVE) VALUES 
+				('addQrCode', 'addQrCode', 'subscriberId,subscriberIndex,QrCodeString', 'com.alepo.product.ase.model.QrCode', '0', '0', '1', '0'), 
+				('updateQrCode', 'updateQrCode', 'subscriberId,subscriberIndex,QrCodeString', 'com.alepo.product.ase.model.QrCode', '0', '0', '1', '0'), 
+				('getQrCodeDetails', 'getQrCodeDetails', 'subscriberId,subscriberIndex,QrCodeString', 'com.alepo.product.ase.model.QrCode', '0', '0', '1', '0');
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				DELETE FROM operationsevent WHERE COMMANDNAME IN ('addQrCode', 'updateQrCode', 'getQrCodeDetails');			
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='22October2024_16:30:00_tag'>
+		<tagDatabase tag='12.3.3_22October2024_16:30:00' />
+	</changeSet>
+	<changeSet author='lovish.kalra' id='22October2024_16:35:00'>
+		<comment>SER-11499 :- SER-10234 : As a operator, I want the CRM shall have an email notification that will send the eSIM activation details like QR code, activation code and SMDP plus address to the customer whenever the profile is released by SMDP plus</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate) VALUES ('qrCodeEventParams','firstName,lastName,activationCode,smdpPlusAddress,contentId','text',1,'PipelineConfig','QR code encoded string','0',0,'0');
+				INSERT INTO event (EVENTNAME,EVENTTYPE,SENTFROM,SUBJECT,CUSTOM1,CUSTOM2,CUSTOM3,CONTENTS,BEFORESC,AFTERSC,CUSTOM4,isUpdatableByCustomer,displayname,eventCategory) VALUES ('EMAIL_ESIM_QR_NOTIFICATION',1,'mail@alepo.com','Your eSIM Activation Details','[email]','','','<p data-renderer-start-pos=\"17628\">Dear [firstName] [lastName],</p>\n<p data-renderer-start-pos=\"17658\">We are delighted to inform you that your eSIM activation is now ready! As per your request, we have generated an eSIM profile for your device, and we are pleased to provide you with the details:</p>\n<p data-renderer-start-pos=\"17855\"><strong data-renderer-mark=\"true\">QR Code</strong></p>\n<p data-renderer-start-pos=\"17864\"><img [IMAGESOURCE]=\"cid:[contentId]\" alt=\"QR Code Image\" /></p>\n<p data-renderer-start-pos=\"17883\"><strong data-renderer-mark=\"true\">Activation Code: </strong>[activationCode]</p>\n<p data-renderer-start-pos=\"17957\"><strong data-renderer-mark=\"true\">SMDP+ Address:</strong> [smdpPlusAddress]</p>\n<p data-renderer-start-pos=\"18023\">To activate your eSIM profile and confirm the activation, please follow the steps below:</p>\n<ol class=\"ak-ol\" data-indent-level=\"1\">\n<li>\n<p data-renderer-start-pos=\"18115\">Ensure that your device is connected to the internet.</p>\n</li>\n<li>\n<p data-renderer-start-pos=\"18172\">Open the QR code scanning app on your device or use the built-in QR code scanner in your device\'s camera app.</p>\n</li>\n<li>\n<p data-renderer-start-pos=\"18285\">Scan the provided QR code using the scanning app or camera</p>\n</li>\n<li>\n<p data-renderer-start-pos=\"18347\">If you are unable to scan the QR code, you can manually enter the given details provided above</p>\n</li>\n<li>\n<p data-renderer-start-pos=\"18445\">Follow the on-screen instructions to complete the activation process.</p>\n</li>\n<li>\n<p data-renderer-start-pos=\"18518\">Once activated, you will be ready to enjoy the benefits of eSIM technology on our network.</p>\n</li>\n</ol>\n<p data-renderer-start-pos=\"18612\">If you encounter any issues during the activation process or have any questions, please contact the customer care.</p>','','','',0,'',0);
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				DELETE FROM systemconfigurations WHERE CONFIGKEY = 'qrCodeEventParams';
+				DELETE FROM event WHERE EVENTNAME = 'EMAIL_ESIM_QR_NOTIFICATION';
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='22October2024_16:35:00_tag'>
+		<tagDatabase tag='12.3.3_22October2024_16:35:00' />
+	</changeSet>
+	<changeSet author='lovish.kalra' id='22October2024_16:40:00'>
+		<comment>SER-11499 :- SER-10814 : As an operator I want the CRM to log the eSIM operations in the operation history of the customer</comment>
+		<sql>
+			<![CDATA[
+				UPDATE operationsevent SET fieldsupdated = "subscriberId, ResponseBody, RequestBody" WHERE commandname IN ('eSimDownloadOrder', 'eSimCancelOrder', 'eSimConfirmOrder', 'eSimProfileInfo', 'eSimReleaseProfile', 'eSimHandleDownloadProgressInfo');
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				UPDATE operationsevent SET fieldsupdated = "subscriberId, subscriberIndex, ResponseBody" WHERE commandname IN ('eSimDownloadOrder', 'eSimCancelOrder', 'eSimConfirmOrder', 'eSimProfileInfo', 'eSimReleaseProfile', 'eSimHandleDownloadProgressInfo');	
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='22October2024_16:40:00_tag'>
+		<tagDatabase tag='12.3.3_22October2024_16:40:00' />
+	</changeSet>
+	<changeSet author='lovish.kalra' id='22October2024_16:45:00'>
+		<comment>SER-11499 :- SER-11037 : eSIM, Selfcare Portal, on eSIM to SIM swap case the QR code should be deleted from the qrcode tables</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO operationsevent (COMMANDNAME, DISPLAYEVENTNAME, FIELDSUPDATED, ENTITYCLASS, ALLOWINSERT, ROLLBACKSUPPORTED, OPERATIONHISTORYSUPPORTED, RELATIVE) VALUES ('deleteQrCode', 'deleteQrCode', 'subscriberId,subscriberIndex,QrCodeString', 'com.alepo.product.ase.model.QrCode', '0', '0', '1', '0');
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				DELETE FROM operationsevent WHERE COMMANDNAME='deleteQrCode';		
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='22October2024_16:45:00_tag'>
+		<tagDatabase tag='12.3.3_22October2024_16:45:00' />
+	</changeSet>
+	<changeSet author='adarsh.kotian' id='23October2024_14:45:00'>
+        <comment>SER-11499 :- SER-10247 : As a Product owner, I want that there shall be a system parameter to enable QR code generation from SMDP+ or from Alepo SE</comment>
+        <sql>
+            <![CDATA[
+                INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate) VALUES ('enableLocalInventory','true','text',1,'eSim Configurations','Paramter for enabling local inventory or the external inventory in the system','',0,'0');
+                INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate) VALUES ('downloadOrder','/gsma/rsp2/es2plus/downloadOrder','text',1,'eSim Configurations','Network Url Path for the download Order API','',0,'0');
+            ]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                    DELETE FROM systemconfigurations WHERE CONFIGKEY = 'enableLocalInventory' and CONFIGGROUP = 'eSim Configurations';
+                    DELETE FROM systemconfigurations WHERE CONFIGKEY = 'downloadOrder' and CONFIGGROUP = 'eSim Configurations';
+                ]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='adarsh.kotian' id='23October2024_14:45:00_tag'>
+        <tagDatabase tag='12.3.3_23October2024_14:45:00' />
+    </changeSet>
+	<changeSet author='ruhi.sharma' id='23October2024_15:45:00'>
+       <comment>SER-11968: As a customer, I want to be notified when my payment reversal has been processed</comment>
+       <sql>
+           <![CDATA[
+   			INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate) VALUES ('paymentReversalParam','EMAIL,MOBILE,FIRSTNAME,LASTNAME,REVERSALPAYMENTNUMBER,REMARK,AMOUNT,CREATEDATE','text',1,'PipelineConfig','Notification params for payment reversal','',0,'0');
+   		]]>
+       </sql>
+       <rollback>
+           <sql>
+               <![CDATA[
+   				DELETE FROM systemconfigurations WHERE CONFIGKEY='paymentReversalParam' AND CONFIGGROUP='PipelineConfig';
+   			]]>
+           </sql>
+       </rollback>
+   </changeSet>
+   <changeSet author='ruhi.sharma' id='23October2024_15:45:00_tag'>
+       <tagDatabase tag='12.3.3_23October2024_15:45:00' />
+   </changeSet>
+   <changeSet author='rimjhim.agarwal' id='24October2024_13:30:00'>
+		<comment> SER-11673 : As a CSR agent, I want to view pending EOP service cancellation requests in the CRM 360 view</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION) VALUES('EOPPENDINGCANCELSERVICES.QUERY','SELECT SELECT_CLAUSE FROM switchproductconfigeop JOIN switchproductconfigeopdetails ON switchproductconfigeop.PlanChangeRequestIndex = switchproductconfigeopdetails.PlanChangeRequestIndex JOIN Services ON switchproductconfigeopdetails.ServiceIndex = services.ServiceIndex
+                JOIN ServiceOptions ON switchproductconfigeopdetails.ServiceOptionIndex = serviceoptions.ServiceOptionIndex JOIN  plans ON switchproductconfigeop.planindex = plans.planindex
+                WHERE  switchproductconfigeop.OperationType = "CANCELSERVICE_EOP" AND WHERE_CLAUSE','ALL','Query to Fetch EOP Pending Cancelled Services');
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				DELETE FROM sqlquery WHERE QUERYID='EOPPENDINGCANCELSERVICES.QUERY';		
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='rimjhim.agarwal' id='24October2024_13:30:00_tag'>
+		<tagDatabase tag='12.3.3_24October2024_13:30:00' />
+	</changeSet>
+	
+	<changeSet author='lovish.kalra' id='24October2024_14:00:00'>
+		<comment> SER-11618 : As a system administrator, I want a new EOP Change Table to store end-of-period plan change requests</comment>
+		<sql>
+			<![CDATA[
+				CREATE TABLE switchproductconfigeop (
+  					PlanChangeRequestIndex bigint(20) NOT NULL AUTO_INCREMENT COMMENT 'Primary key for the plan change request',
+  					UserIndex bigint(20) NOT NULL COMMENT 'Index of the user requesting the plan change',
+  					PlanIndex bigint(20) NOT NULL COMMENT 'Index of the new plan being switched to',
+  					CreateDate datetime DEFAULT NULL COMMENT 'Date when the plan change request was created',
+  					EffectiveDate datetime DEFAULT NULL COMMENT 'Date when the plan change is set to take effect',
+  					OperationType varchar(20) DEFAULT NULL COMMENT 'Type of operation for the plan change',
+  					PRIMARY KEY (PlanChangeRequestIndex),
+  					KEY IX_UserIndex (UserIndex),
+  					KEY IX_EffectiveDate (EffectiveDate)
+				) COMMENT 'Stores plan change requests for End of Period (EOP) switch product configurations';
+				
+				CREATE TABLE switchproductconfigeopdetails (
+  					PlanChangeDetailsIndex bigint(20) NOT NULL AUTO_INCREMENT,
+  					PlanChangeRequestIndex bigint(20) NOT NULL COMMENT 'Foreign key to SwitchProductConfigEOP table.',
+  					ServiceTransactionIndex bigint(20) NOT NULL COMMENT 'Index of the Switch Product Config EOP Details.',
+  					SubscriptionIndex int(11) DEFAULT NULL COMMENT 'Index of Subscription Record',
+  					ServiceIndex int(11) DEFAULT NULL COMMENT 'Index of the Service used by the user.',
+  					UserIndex bigint(20) NOT NULL COMMENT 'Index of the user associated with the service transaction.',
+  					StartDate datetime DEFAULT NULL COMMENT 'Date on which the user has purchased the Service.',
+  					EndDate datetime DEFAULT NULL COMMENT 'Date on which the user has cancelled the Service.',
+  					LastModify datetime DEFAULT NULL COMMENT 'Last modification date.',
+  					InputData1 varchar(512) DEFAULT NULL COMMENT 'A Parameter associated with the Service.',
+  					InputData2 varchar(512) DEFAULT NULL COMMENT 'A Parameter associated with the Service.',
+  					InputData3 varchar(512) DEFAULT NULL COMMENT 'A Parameter associated with the Service.',
+  					InputData4 varchar(512) DEFAULT NULL COMMENT 'A Parameter associated with the Service.',
+  					InputData5 varchar(512) DEFAULT NULL COMMENT 'A Parameter associated with the Service.',
+  					InputData6 varchar(512) DEFAULT NULL COMMENT 'A Parameter associated with the Service.',
+  					InputData7 varchar(512) DEFAULT NULL COMMENT 'A Parameter associated with the Service.',
+  					InputData8 varchar(512) DEFAULT NULL COMMENT 'A Parameter associated with the Service.',
+  					InputData9 varchar(512) DEFAULT NULL COMMENT 'A Parameter associated with the Service.',
+  					InputData10 varchar(512) DEFAULT NULL COMMENT 'A Parameter associated with the Service.',
+  					ProvisioningStatus int(11) DEFAULT 0 COMMENT 'If set to 1 or -1, purchase of the Service was successful, if set to 0, Service was not successfully purchased.',
+  					State int(11) DEFAULT -1 COMMENT 'State of the Service.',
+  					ServiceBillState int(11) DEFAULT 0 COMMENT 'Value is 1 when service state is 2 (cancelled) and service has been charged by billing. Value will be 0 service is cancelled but not billed.',
+  					ServiceCycleCount int(11) DEFAULT 0 COMMENT 'Count of the billing cycle for the Service.',
+  					AlertsCount int(11) DEFAULT 0 COMMENT 'Count of the email alert for the Service.',
+  					ServiceOptionIndex int(11) DEFAULT NULL COMMENT 'Index of the Service option.',
+  					InputData11 varchar(512) DEFAULT NULL COMMENT 'A Parameter associated with the Service.',
+  					InputData12 varchar(512) DEFAULT NULL COMMENT 'A Parameter associated with the Service.',
+  					InputData13 varchar(512) DEFAULT NULL COMMENT 'A Parameter associated with the Service.',
+  					InputData14 varchar(512) DEFAULT NULL COMMENT 'A Parameter associated with the Service.',
+  					InputData15 varchar(512) DEFAULT NULL COMMENT 'A Parameter associated with the Service.',
+  					InputData16 varchar(512) DEFAULT NULL COMMENT 'A Parameter associated with the Service.',
+  					InputData17 varchar(512) DEFAULT NULL COMMENT 'A Parameter associated with the Service.',
+  					InputData18 varchar(512) DEFAULT NULL COMMENT 'A Parameter associated with the Service.',
+  					InputData19 varchar(512) DEFAULT NULL COMMENT 'A Parameter associated with the Service.',
+  					InputData20 varchar(512) DEFAULT NULL COMMENT 'A Parameter associated with the Service.',
+  					InputData21 varchar(512) DEFAULT NULL COMMENT 'A Parameter associated with the Service.',
+  					InputData22 varchar(512) DEFAULT NULL COMMENT 'A Parameter associated with the Service.',
+  					InputData23 varchar(512) DEFAULT NULL COMMENT 'A Parameter associated with the Service.',
+  					InputData24 varchar(512) DEFAULT NULL COMMENT 'A Parameter associated with the Service.',
+  					InputData25 varchar(512) DEFAULT NULL COMMENT 'A Parameter associated with the Service.',
+					InputData26 varchar(512) DEFAULT NULL COMMENT 'A Parameter associated with the Service.',
+					InputData27 varchar(512) DEFAULT NULL COMMENT 'A Parameter associated with the Service.',
+					InputData28 varchar(512) DEFAULT NULL COMMENT 'A Parameter associated with the Service.',
+					InputData29 text DEFAULT NULL COMMENT 'A Parameter associated with the Service.',
+					InputData30 text DEFAULT NULL COMMENT 'A Parameter associated with the Service.',
+  					PlanIndex bigint(20) DEFAULT NULL COMMENT 'Index of the plan',
+  					ServiceTokens varchar(1024) DEFAULT NULL,
+  					RatingTokens text DEFAULT NULL,
+  					PriorityTokens text DEFAULT NULL,
+  					SuspendDate datetime DEFAULT NULL COMMENT 'The date of suspension of services transaction',
+  					BarringStatus tinyint(4) DEFAULT 0 COMMENT 'BARRING STATUS OF SERVICE',
+  					LastHistoryIndex bigint(20) DEFAULT NULL COMMENT 'last update history index',
+  					Deposit text DEFAULT NULL COMMENT 'Represents the deposit amount required during service registration.',
+  					DepositWaiverAmount text DEFAULT NULL COMMENT 'Stores the amount waived for the service deposit fee.',
+  					ProrateCoefficient decimal(10,6) DEFAULT '1.000000' COMMENT 'Value store by the Billing when prorate first period is true in accounttype i.e billing policy associate with users',
+  					SubscriptionIdentifierIndex bigint(20) DEFAULT 0 COMMENT 'SERVICE IDENTIFIER',
+  					SetupFeeWaiverAmount text DEFAULT NULL COMMENT 'Stores the amount waived for the service setup fee.',
+  					Item varchar(512) DEFAULT NULL COMMENT 'Purchased Item name ',
+  					RenewalOptions int(11) DEFAULT 1,
+  					BillingActionPerformed int(4) DEFAULT 0,
+  					CommandState int(11) DEFAULT 0 COMMENT 'State of the command (0: Purchase, 1: Cancel, 2: Carryforward)',
+  					PRIMARY KEY (PlanChangeDetailsIndex),
+  					KEY IX_UserIndex (UserIndex),
+  					CONSTRAINT FK_SwitchProductConfigEOPDetails_SwitchProductConfigEOP FOREIGN KEY (PlanChangeRequestIndex) REFERENCES switchproductconfigeop (PlanChangeRequestIndex)
+				) COMMENT 'Maintains record of all Switch Product Config EOP Details';
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				DROP TABLE switchproductconfigeopdetails;
+				DROP TABLE switchproductconfigeop;
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='24October2024_14:00:00_tag'>
+		<tagDatabase tag='12.3.3_24October2024_14:00:00' />
+	</changeSet>
+	
+	<changeSet author='lovish.kalra' id='24October2024_14:30:00'>
+		<comment> SER-8744 : Adding Operation Event to log OH for config, revoke, execution, fetch EOP </comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO OPERATIONSEVENT (COMMANDNAME, DISPLAYEVENTNAME, FIELDSUPDATED, ENTITYCLASS, ALLOWINSERT, ROLESLIMIT, ROLLBACKSUPPORTED, FIELDPERMISSIONKEY, OPERATIONHISTORYSUPPORTED, RELATIVE)
+				VALUES 
+				('SwitchProductConfigEOP', 'Schedule Plan Switch with Configurable Services (EOP)', 'planChangeRequestIndex,operationType,subscriberIndex', 'com.alepo.product.ase.model.SwitchProductConfigEOP', 0, NULL, 0, NULL, 1, 0),
+				('RevokeSwitchProductConfigEOP', 'Cancel Scheduled Plan Switch (EOP)', 'planChangeRequestIndex,operationType,subscriberIndex', 'com.alepo.product.ase.model.SwitchProductConfigEOP', 0, NULL, 0, NULL, 1, 0),
+				('SwitchProductConfigEndOfPeriod', 'Execute Scheduled Plan Switch with Service Updates', 'planChangeRequestIndex,operationType,subscriberIndex', 'com.alepo.product.ase.model.SwitchProductConfigEOP', 0, NULL, 0, NULL, 1, 0),
+				('GetSubscriberEOPRequestDetails', 'Retrieve Subscriber Scheduled EOP Details', 'planChangeRequestIndex,operationType,subscriberIndex', 'com.alepo.product.ase.model.SwitchProductConfigEOP', 0, NULL, 0, NULL, 1, 0);
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				DELETE FROM OPERATIONSEVENT WHERE COMMANDNAME IN ('SwitchProductConfigEOP', 'RevokeSwitchProductConfigEOP', 'SwitchProductConfigEndOfPeriod', 'GetSubscriberEOPRequestDetails');
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='24October2024_14:30:00_tag'>
+		<tagDatabase tag='12.3.3_24October2024_14:30:00' />
+	</changeSet>
+	
+	<changeSet author='lovish.kalra' id='24October2024_15:00:00'>
+		<comment> SER-8749 : Adding queries for the execution and the scheduler event </comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION) 
+				VALUES 
+				('GETUSERSFORCONFIGSWITCHPLAN.LIST','Select SwitchProductConfigEOP.UserIndex, SwitchProductConfigEOP.PlanChangeRequestIndex from SwitchProductConfigEOP where DATE_FORMAT(SwitchProductConfigEOP.EffectiveDate, ''%d/%m/%Y'') = DATE_FORMAT(NOW(), ''%d/%m/%Y'')','ALL','This query retrieves the UserIndex and PlanChangeRequestIndex for users scheduled for a plan switch on the current date'),
+				('SWITCHPLANCONFIGEOP_SUBSCRIBER.COUNT','Select count(SwitchProductConfigEOP.UserIndex) from SwitchProductConfigEOP where DATE_FORMAT(SwitchProductConfigEOP.EffectiveDate, ''%d/%m/%Y'') = DATE_FORMAT(NOW(), ''%d/%m/%Y'')','ALL','This query counts the number of subscribers scheduled for a plan switch on the current date');
+				
+				INSERT INTO event (EVENTNAME, EVENTTYPE, SENTFROM, SUBJECT, CUSTOM1, CUSTOM2, CUSTOM3, CONTENTS, BEFORESC, AFTERSC, CUSTOM4, isUpdatableByCustomer, displayname, eventCategory) VALUES ('SWITCHPLANCONFIGEOP', 19, '', '', '', '', '', '', '', '', '', 0, 'Switch_Plan_Config_EOP', 1);
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				DELETE FROM sqlquery WHERE queryid IN ('GETUSERSFORCONFIGSWITCHPLAN.LIST', 'SWITCHPLANCONFIGEOP_SUBSCRIBER.COUNT');
+				
+				DELETE FROM event WHERE EVENTNAME = 'SWITCHPLANCONFIGEOP';
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='24October2024_15:00:00_tag'>
+		<tagDatabase tag='12.3.3_24October2024_15:00:00' />
+	</changeSet>
+
+	<changeSet author='lovish.kalra' id='24October2024_15:30:00'>
+		<comment> SER-11594 : Adding the query for fetching the scheduled eop details of the subscriber </comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION) VALUES ('GetSubscriberEOPRequestDetails.List','Select [SELECT_CLAUSE] from SwitchProductConfigEOP summary inner join SwitchProductConfigEOPDetails details on summary.planchangerequestindex=details.planchangerequestindex where 1=1 [WHERE_CLAUSE]','ALL','This query retrieves detailed information about subscriber EOP (End of Period) request details by joining the SwitchProductConfigEOP and SwitchProductConfigEOPDetails tables');
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				DELETE FROM sqlquery WHERE QUERYID = 'GetSubscriberEOPRequestDetails.List';
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='24October2024_15:30:00_tag'>
+		<tagDatabase tag='12.3.3_24October2024_15:30:00' />
+	</changeSet>
+
+	<changeSet author='mayur.jaware' id='24October2024_16:00:00'>
+		<comment>SER-8746:As an operator I want that services selected at the time of change plan EOP shall be shown at customer 360</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION) 
+				VALUES 
+				('EOPPRODUCTDETAILS.QUERY', 'SELECT SELECT_CLAUSE FROM switchproductconfigeop switchproductconfigeop JOIN switchproductconfigeopdetails switchproductconfigeopdetails ON switchproductconfigeop.PlanChangeRequestIndex = switchproductconfigeopdetails.PlanChangeRequestIndex JOIN Services services ON switchproductconfigeopdetails.ServiceIndex = services.ServiceIndex JOIN ServiceOptions serviceoptions ON switchproductconfigeopdetails.ServiceOptionIndex = serviceoptions.ServiceOptionIndex WHERE WHERE_CLAUSE', 'ALL', 'This query retrieves product details for EOP (End of Period) configuration switches');
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				DELETE FROM sqlquery WHERE queryid = 'EOPPRODUCTDETAILS.QUERY';
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='mayur.jaware' id='24October2024_16:00:00_tag'>
+		<tagDatabase tag='12.3.3_24October2024_16:00:00' />
+	</changeSet>
+	
+	<changeSet author="lovish.kalra" id="24October2024_16:30:00">
+		<comment> SER-11681 : Adding Operation Event to log OH for schedule, revoke cancel service EOP </comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO OPERATIONSEVENT (COMMANDNAME, DISPLAYEVENTNAME, FIELDSUPDATED, ENTITYCLASS, ALLOWINSERT, ROLESLIMIT, ROLLBACKSUPPORTED, FIELDPERMISSIONKEY, OPERATIONHISTORYSUPPORTED, RELATIVE)
+				VALUES
+				('ScheduleCancelServiceEOP', 'Schedule Cancel Service (EOP)', 'planChangeRequestIndex,operationType,subscriberIndex,serviceTransactionIndex', 'com.alepo.product.ase.model.SwitchProductConfigEOP', 0, NULL, 0, NULL, 1, 0),
+				('RevokeCancelServiceEOP', 'Revoke Cancel Service (EOP)', 'planChangeRequestIndex,operationType,subscriberIndex,serviceTransactionIndex', 'com.alepo.product.ase.model.SwitchProductConfigEOP', 0, NULL, 0, NULL, 1, 0);
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				DELETE FROM OPERATIONSEVENT WHERE COMMANDNAME IN ('ScheduleCancelServiceEOP', 'RevokeCancelServiceEOP');
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author="lovish.kalra" id="24October2024_16:30:00_tag">
+		<tagDatabase tag="12.3.3_24October2024_16:30:00" />
+	</changeSet>
+	<changeSet author='ratnesh.sachan' id='24October2024_16:45:00'>
+        <comment>SER-11672:As a system administrator I want an automated scheduler to process EOP service cancellation requests at the appropriate time</comment>
+        <sql>
+            <![CDATA[
+				INSERT INTO event (EVENTNAME, EVENTTYPE, SENTFROM, SUBJECT, CUSTOM1, CUSTOM2, CUSTOM3, CONTENTS, BEFORESC, AFTERSC, CUSTOM4, isUpdatableByCustomer, displayname, eventCategory) VALUES ('CANCELEOPSERVICES', 19, '', '', '', '', '', '', '', '', '', 0, 'Cancel_EOP_SERVICES', 1);
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					DELETE FROM event WHERE EVENTNAME = 'CANCELEOPSERVICES';
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='ratnesh.sachan' id='24October2024_16:45:00_tag'>
+        <tagDatabase tag='12.3.3_24October2024_16:45:00' />
+    </changeSet>
+	<changeSet author='ratnesh.sachan' id='24October2024_17:00:00'>
+        <comment>SER-11672:Cancel service to process EOP service cancellation requests at the appropriate time</comment>
+        <sql>
+            <![CDATA[
+				INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION) 
+				VALUES 
+				('CANCEL_EOP_SERVICE_UPDATE', 'update servicesTransactions set state=2 where serviceTransactionindex=', 'ALL', 'This query update the services state to skip billing');
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					DELETE FROM sqlquery WHERE queryid = 'CANCEL_EOP_SERVICE_UPDATE';
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='ratnesh.sachan' id='24October2024_17:00:00_tag'>
+        <tagDatabase tag='12.3.3_24October2024_17:00:00' />
+    </changeSet>
+	<changeSet author='Adarsh.Kotian' id='05Nov2024_14:45:00'>
+        <comment>SER-12122 : List not loading : Unknown column 'sqlqueryim0_.exportEnabled' in 'field list'</comment>
+        <sql>
+            <![CDATA[
+                ALTER TABLE `sqlquery` ADD COLUMN EXPORTENABLED INT(11) DEFAULT 0;
+            ]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                    ALTER TABLE `sqlquery` DROP COLUMN EXPORTENABLED;
+                ]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='Adarsh.Kotian' id='05Nov2024_14:45:00_tag'>
+        <tagDatabase tag='12.3.3_05Nov2024_14:45:00' />
+    </changeSet>
+	<changeSet author='shubham.mahajan' id='06Nov2024_12:20:00'>
+        <comment>SER-12126 : Added new query PROVISIONINGSTATUS.COMMAND</comment>
+        <sql>
+            <![CDATA[
+                INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION) VALUES ('PROVISIONINGSTATUS.COMMAND', 'SELECT PROVISIONINGLOGS.ERRORCODE FROM PROVISIONINGLOGS JOIN SERVICESTRANSACTIONS ON PROVISIONINGLOGS.SERVICETRANSACTIONINDEX=SERVICESTRANSACTIONS.SERVICETRANSACTIONINDEX AND PROVISIONINGLOGS.USERINDEX=@USERINDEX@ ORDER BY DATEOFPROVISIONING DESC', 'ALL', 'This query gets error code from provisioning logs');
+            ]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                    DELETE FROM sqlquery WHERE queryid = 'PROVISIONINGSTATUS.COMMAND';
+                ]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='06Nov2024_12:20:00_tag'>
+        <tagDatabase tag='12.3.3_06Nov2024_12:20:00' />
+    </changeSet>
+	<changeSet author='mayur.jaware' id='11Nov2024_15:45:00'>
+        <comment>SER-10822:As an operator, I want to reserve an ICCID in SMDP+ for a new customer during the onboarding process from CRM</comment>
+        <sql>
+            <![CDATA[
+				ALTER TABLE InventoryRepository ADD COLUMN esimStatus int(11);
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					ALTER TABLE InventoryRepository DROP COLUMN esimStatus;
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='mayur.jaware' id='11Nov2024_15:45:00_tag'>
+        <tagDatabase tag='12.3.3_11Nov2024_15:45:00' />
+    </changeSet>
+    <changeSet author='rimjhim.agarwal' id='15Nov2024_18:16:00'>
+        <comment>SER-12141 : Deactivate bank is giving error</comment>
+        <sql>
+            <![CDATA[
+				UPDATE systemconfigurations SET CONFIGVALUE = 'DependencyWithServiceOptions,DependencyWithTieredTariff,DependencyWithRatePlan' WHERE (CONFIGKEY = 'banktypes') and (CONFIGGROUP = 'DependentCheckQueryIds');
+			]]>
+        </sql>
+        <rollback>
+            <sql><![CDATA[
+				UPDATE systemconfigurations SET CONFIGVALUE = 'DependencyWithDiscountPolicy,DependencyWithServiceOptions,DependencyWithTieredTariff,DependencyWithRatePlan' WHERE (CONFIGKEY = 'banktypes') and (CONFIGGROUP = 'DependentCheckQueryIds');
+			]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='rimjhim.agarwal' id='15Nov2024_18:16:00_tag'>
+        <tagDatabase tag='12.3.3_15Nov2024_18:16:00' />
+    </changeSet>
+	<changeSet author='ruhi.sharma' id='18Nov2024_14:45:00'>
+        <comment>SER-12116 : As an admin, I want to control whether rollover bank gets carried forward to subsequent billing cycles, So that I can prevent unlimited accumulation of data in the rollover bank based on business requirements.</comment>
+        <sql>
+            <![CDATA[
+                alter table rolloverpolicies add column carryforwardacrosscycles tinyint(1) default 1 after validfor;
+            ]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                    alter table rolloverpolicies drop column carryforwardacrosscycles;
+                ]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='ruhi.sharma' id='18Nov2024_14:45:00_tag'>
+        <tagDatabase tag='12.3.3_18Nov2024_14:45:00' />
+    </changeSet>
+	<changeSet author='shubham.mahajan' id='21Nov2024_12:20:00'>
+        <comment>SER-12127 : Corrected column name in dependency check query - TieredTariffPolicyDependentCheckWIthCUG</comment>
+        <sql>
+            <![CDATA[
+                UPDATE sqlquery SET SQLQUERY = 'SELECT CUGID FROM CUG WHERE CUGID = \'[name]\'' WHERE QUERYID = 'TieredTariffPolicyDependentCheckWIthCUG';
+            ]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                    UPDATE sqlquery SET SQLQUERY = 'SELECT CUGID FROM CUG WHERE name = \'[name]\'' WHERE QUERYID = 'TieredTariffPolicyDependentCheckWIthCUG';
+                ]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='21Nov2024_12:20:00_tag'>
+        <tagDatabase tag='12.3.3_21Nov2024_12:20:00' />
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='09Dec2024_10:10:00'>
+        <comment>SER-12356 : Added condition to check if eSIM profile status of inventory is in Available State for inventory allocation</comment>
+        <sql>
+            <![CDATA[
+                UPDATE sqlquery SET SQLQUERY = 'SELECT SELECT_CLAUSE FROM inventoryRepository,inventoryType WHERE dateOfUse is null AND inventoryRepository.status=0 AND inventoryRepository.esimStatus=0 AND (userIndex is null OR userIndex=0) AND (releasedate is null OR @APPLICATION_DATE@ > DATE_ADD(releasedate,INTERVAL (CASE WHEN inventoryRepository.quarantineperiod >0 THEN inventoryRepository.quarantineperiod ELSE COALESCE(inventoryType.quarantineperiod, 0) END) DAY)) AND inventoryType.inventorytypeindex = inventoryRepository.inventorytypeindex AND WHERE_CLAUSE' WHERE QUERYID = 'INVENTORY_ALLOCATION.LIST';
+                
+                UPDATE sqlquery SET SQLQUERY = 'SELECT SELECT_CLAUSE FROM inventoryRepository,inventoryType WHERE (((userIndex is null OR userIndex=0) AND inventoryRepository.status=0 AND inventoryRepository.esimStatus=0) OR ( userIndex = @userIndex@ and inventoryRepository.availableCapacity>0 and inventoryRepository.status in (0,1))) AND  (releasedate is null OR @APPLICATION_DATE@ > DATE_ADD(releasedate,INTERVAL (CASE WHEN inventoryRepository.quarantineperiod >0 THEN inventoryRepository.quarantineperiod ELSE COALESCE(inventoryType.quarantineperiod, 0) END) DAY)) AND inventoryType.inventorytypeindex = inventoryRepository.inventorytypeindex AND WHERE_CLAUSE' WHERE QUERYID = 'INVENTORY_ALLOCATION_SERVICES.LIST';
+            ]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                    UPDATE sqlquery SET SQLQUERY = 'SELECT SELECT_CLAUSE FROM inventoryRepository,inventoryType WHERE dateOfUse is null AND inventoryRepository.status=0 AND (userIndex is null OR userIndex=0) AND (releasedate is null OR @APPLICATION_DATE@ > DATE_ADD(releasedate,INTERVAL (CASE WHEN inventoryRepository.quarantineperiod >0 THEN inventoryRepository.quarantineperiod ELSE COALESCE(inventoryType.quarantineperiod, 0) END) DAY)) AND inventoryType.inventorytypeindex = inventoryRepository.inventorytypeindex AND WHERE_CLAUSE' WHERE QUERYID = 'INVENTORY_ALLOCATION.LIST';
+                    
+                    UPDATE sqlquery SET SQLQUERY = 'SELECT SELECT_CLAUSE FROM inventoryRepository,inventoryType WHERE (((userIndex is null OR userIndex=0) AND inventoryRepository.status=0) OR ( userIndex = @userIndex@ and inventoryRepository.availableCapacity>0 and inventoryRepository.status in (0,1))) AND  (releasedate is null OR @APPLICATION_DATE@ > DATE_ADD(releasedate,INTERVAL (CASE WHEN inventoryRepository.quarantineperiod >0 THEN inventoryRepository.quarantineperiod ELSE COALESCE(inventoryType.quarantineperiod, 0) END) DAY)) AND inventoryType.inventorytypeindex = inventoryRepository.inventorytypeindex AND WHERE_CLAUSE' WHERE QUERYID = 'INVENTORY_ALLOCATION_SERVICES.LIST';
+                ]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='09Dec2024_10:10:00_tag'>
+        <tagDatabase tag='12.3.3_09Dec2024_10:10:00' />
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='09Dec2024_20:10:00'>
+        <comment>SER-12356 : Removed this configuration as it is handled in config group 'esim'</comment>
+        <sql>
+            <![CDATA[
+            	DELETE FROM systemconfigurations WHERE (CONFIGKEY = 'downloadOrder') and (CONFIGGROUP = 'eSim Configurations');
+            ]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                	INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, LISTVALUE, DISABLED, WhoCanUpdate) VALUES ('downloadOrder', '/gsma/rsp2/es2plus/downloadOrder', 'text', '1', 'eSim Configurations', 'Network Url Path for the download Order API', '', '0', '0');
+                ]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='09Dec2024_20:10:00_tag'>
+        <tagDatabase tag='12.3.3_09Dec2024_20:10:00' />
+    </changeSet>
+    <changeSet author='rimjhim.agarwal' id='10Dec2024_13:03:00'>
+        <comment>SER-12290 :CRM 12.3.2 | getTroubletTicketList API is not returning trouble tickets which are created for customers as assigned to a specific affiliate</comment>
+        <sql>
+            <![CDATA[
+				UPDATE sqlquery SET SQLQUERY = "Select [SELECT_CLAUSE] from troubletickets LEFT JOIN USERGROUP ON (TROUBLETICKETS.USERGROUPINDEX = USERGROUP.USERGROUPID) LEFT JOIN troubleticketcategory ON (troubletickets.TTCATEGORYINDEX = troubleticketcategory.TTCATEGORYINDEX) LEFT JOIN users ON (users.userindex = troubletickets.userindex) LEFT JOIN TROUBLETICKETSUBCATEGORY ON TROUBLETICKETSUBCATEGORY.TTSUBCATEGORYINDEX = troubletickets.TTSUBCATEGORYINDEX LEFT JOIN SystemConfigurations s ON (s.subSystemIndex=1 AND s.configGroup = 'TTStatus' AND s.configkey = troubletickets.status) LEFT JOIN affiliates affiliates ON (affiliates.affiliateIndex=troubletickets.assignedaffiliateIndex) where 1=1 [WHERE_CLAUSE] order by troubletickets.createDate [ORDERBY_CLAUSE]" WHERE QUERYID = 'GETTROUBLETTICKETLIST';
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+				  UPDATE sqlquery SET SQLQUERY = "Select [SELECT_CLAUSE] from troubletickets LEFT JOIN USERGROUP ON (TROUBLETICKETS.USERGROUPINDEX = USERGROUP.USERGROUPID) LEFT JOIN troubleticketcategory ON (troubletickets.TTCATEGORYINDEX = troubleticketcategory.TTCATEGORYINDEX) LEFT JOIN users ON (users.userindex = troubletickets.userindex) LEFT JOIN TROUBLETICKETSUBCATEGORY ON TROUBLETICKETSUBCATEGORY.TTSUBCATEGORYINDEX = troubletickets.TTSUBCATEGORYINDEX LEFT JOIN SystemConfigurations s ON (s.subSystemIndex=1 AND s.configGroup = 'TTStatus' AND s.configkey = troubletickets.status) LEFT JOIN affiliates affiliates ON (affiliates.affiliateIndex=troubletickets.affiliateIndex) where 1=1 [WHERE_CLAUSE] order by troubletickets.createDate [ORDERBY_CLAUSE]" WHERE QUERYID = 'GETTROUBLETTICKETLIST';
+			    ]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='rimjhim.agarwal' id='10Dec2024_13:03:00_tag'>
+        <tagDatabase tag='12.3.3_10Dec2024_13:03:00' />
+    </changeSet>
+    <changeSet author='rimjhim.agarwal' id='15Dec2024_13:03:00'>
+        <comment>SER-12289:As an operator, I want the CRM to create the necessary database tables for number porting management So that the system can store and manage all porting-related data efficiently</comment>
+        <sql>
+            <![CDATA[
+              CREATE TABLE portRequests (PortRequestID BIGINT(20) PRIMARY KEY AUTO_INCREMENT NOT NULL,TransactionID VARCHAR(50) UNIQUE NOT NULL,PortDirection ENUM('IN', 'OUT'),PortStatus INT(11) NOT NULL,RequestedPortDate DATETIME,LastModifiedDate DATETIME,NumberToPort VARCHAR(50) UNIQUE NOT NULL,CustomerFirstname VARCHAR(512),CustomerLastname VARCHAR(512),SubscriberId varchar(256),CurrentProviderID VARCHAR(50),CurrentProviderName VARCHAR(512),AccountNumber VARCHAR(50),Email VARCHAR(512),ContactNumber VARCHAR(50),ValidationPIN VARCHAR(512),AddressLine1 VARCHAR(512),AddressLine2 VARCHAR(512),City VARCHAR(180),State VARCHAR(180),PostalCode VARCHAR(50),Country VARCHAR(50),DeviceID VARCHAR(50),CancelDependencies VARCHAR(512),PreferredWindow VARCHAR(512),DealerName VARCHAR(512),DealerContact VARCHAR(512),DealerContactNo VARCHAR(50),RejectionReason VARCHAR(512), CustomField1 VARCHAR(512),CustomField2 VARCHAR(512),CustomField3 VARCHAR(512),CustomField4 VARCHAR(512),CustomField5 VARCHAR(512),CustomNumfield1 DOUBLE(11,4),CustomNumfield2 DOUBLE(11,4),CustomNumfield3 DOUBLE(11,4),CustomNumfield4 DOUBLE(11,4),CustomNumfield5 DOUBLE(11,4),CustomDateField1 DATETIME,CustomDateField2 DATETIME,CustomDateField3 DATETIME,CustomDateField4 DATETIME,CustomDateField5 DATETIME,KEY SUBSCRIBER_ID_IDX (SubscriberId),KEY REQUESTED_PORT_DATE_IDX (RequestedPortDate),KEY PORT_STATUS_IDX (PortStatus));
+              INSERT INTO operationsevent (COMMANDNAME, DISPLAYEVENTNAME, FIELDSUPDATED, ENTITYCLASS, ALLOWINSERT, ROLLBACKSUPPORTED, OPERATIONHISTORYSUPPORTED, RELATIVE) VALUES ('addPortRequest', 'Adding Port Request', 'portRequestId, transactionId, portDirection, portStatus, requestedPortDate, lastModifiedDate, numberToPort, customerFirstname, customerLastname,subscriberId, currentProviderId, currentProviderName, accountNumber,email, contactNumber, validationPin, addressLine1, addressLine2, city, state, postalCode, country, deviceId, cancelDependencies, preferredWindow, dealerName, dealerContact, dealerContactNo, rejectionReason, customField1, customField2, customField3, customField4, customField5, customNumfield1, customNumfield2, customNumfield3, customNumfield4, customNumfield5, customDateField1, customDateField2, customDateField3, customDateField4, customDateField5', 'com.alepo.se.crm.subscriber.model.PortRequestsModel', '0', '0', '1', '0');
+              INSERT INTO operationsevent (COMMANDNAME, DISPLAYEVENTNAME, FIELDSUPDATED, ENTITYCLASS, ALLOWINSERT, ROLLBACKSUPPORTED, OPERATIONHISTORYSUPPORTED, RELATIVE) VALUES ('updatePortRequest', 'Updating Port request', 'portStatus,rejectionReason', 'com.alepo.se.crm.subscriber.model.PortRequestsModel', '0', '0', '1', '0');
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+				    DROP TABLE IF EXISTS portRequests;
+				    DELETE FROM operationsevent WHERE COMMANDNAME = 'addPortRequest';
+				    DELETE FROM operationsevent WHERE COMMANDNAME = 'updatePortRequest';
+			    ]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='rimjhim.agarwal' id='15Dec2024_13:03:00_tag'>
+        <tagDatabase tag='12.3.3_15Dec2024_13:03:00' />
+    </changeSet>
+    <changeSet author='rimjhim.agarwal' id='17Dec2024_15:03:00'>
+        <comment>SER-12297:As an operator, I want CRM to expose a get API that will retrieve port request details So that the porting request details can be retrieved by the external systems</comment>
+        <sql>
+            <![CDATA[
+              INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION) VALUES ('PortRequestsQuery', 'SELECT [SELECT_CLAUSE] FROM portRequests where 1=1 [WHERE_CLAUSE]', 'ALL', 'Fetches portRequest details');
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                  DELETE FROM sqlquery WHERE queryid = 'PortRequestsQuery';
+			    ]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='rimjhim.agarwal' id='17Dec2024_15:03:00_tag'>
+        <tagDatabase tag='12.3.3_17Dec2024_15:03:00' />
+    </changeSet>
+	<changeSet author='mayur.jaware' id='18Dec2024_12:55:00'>
+	    <comment>SER-12279:Add Tiered tariff is giving duplicate error.</comment>
+	    <sql endDelimiter="GO" stripComments="true">
+	        <![CDATA[
+	            GO
+				CREATE TRIGGER BEFORE_INSERT_TIEREDTARIFFPOLICY BEFORE INSERT ON tieredtariffpolicy
+				FOR EACH ROW
+				BEGIN
+					IF NEW.RATINGGROUPIDENTIFIER = 0 THEN
+						SET NEW.RATINGGROUPIDENTIFIER = NULL;
+					END IF;
+					IF NEW.SERVICEIDENTIFIER = 0 THEN
+						SET NEW.SERVICEIDENTIFIER = NULL;
+					END IF;
+				END
+	            GO
+				CREATE TRIGGER BEFORE_UPDATE_TIEREDTARIFFPOLICY BEFORE UPDATE ON tieredtariffpolicy
+				FOR EACH ROW
+				BEGIN
+					IF NEW.RATINGGROUPIDENTIFIER = 0 THEN
+						SET NEW.RATINGGROUPIDENTIFIER = NULL;
+					END IF;
+					IF NEW.SERVICEIDENTIFIER = 0 THEN
+						SET NEW.SERVICEIDENTIFIER = NULL;
+					END IF;
+				END
+	            GO
+	        ]]>
+	    </sql>
+	    <rollback>
+	        <sql>
+	            <![CDATA[
+	                DROP TRIGGER IF EXISTS BEFORE_INSERT_TIEREDTARIFFPOLICY;
+	                DROP TRIGGER IF EXISTS BEFORE_UPDATE_TIEREDTARIFFPOLICY;
+	            ]]>
+	        </sql>
+	    </rollback>
+	</changeSet>
+	<changeSet author='mayur.jaware' id='18Dec2024_12:55:00_tag'>
+	    <tagDatabase tag='12.3.3_18Dec2024_12:55:00' />
+	</changeSet>
+	<changeSet author='ratnesh.sachan' id='18December2024_15:45:30'>
+        <comment>SER-12051:Selfcare App Security fixes</comment>
+        <sql>
+            <![CDATA[
+				update systemconfigurations set configvalue='{"addSubscriber":"ADD","deleteSubscriber":"DELETE","updateAccountType":"UPDATE","updateSubscriberDetailAdditionalInformation":"UPDATE","getUserHierarchy":"GETHIERARCHY","loadChildSubscribers":"LOADCHILD","LinkSubscriber":"UPDATE","DeLinkSubscriber":"UPDATE"}' where configkey='CustomerHierarchySupportedOps';
+				INSERT INTO operationsevent (COMMANDNAME, DISPLAYEVENTNAME, FIELDSUPDATED, ENTITYCLASS, ALLOWINSERT, ROLLBACKSUPPORTED, OPERATIONHISTORYSUPPORTED, RELATIVE) VALUES ('LinkSubscriber', 'Link subscriber with child subscriber', 'mbrUserIndex,isMbr,PAYMENTRESPONSIBLE', 'com.alepo.se.crm.subscriber.model.SubscriberDetail', '0', '0', '1', '0');
+				INSERT INTO operationsevent (COMMANDNAME, DISPLAYEVENTNAME, FIELDSUPDATED, ENTITYCLASS, ALLOWINSERT, ROLLBACKSUPPORTED, OPERATIONHISTORYSUPPORTED, RELATIVE) VALUES ('DeLinkSubscriber', 'De Link child subscriber', '', '', '0', '0', '1', '0');
+				INSERT INTO operationsevent (COMMANDNAME, DISPLAYEVENTNAME, FIELDSUPDATED, ENTITYCLASS, ALLOWINSERT, ROLLBACKSUPPORTED, OPERATIONHISTORYSUPPORTED, RELATIVE) VALUES ('UpdateSelfcareStatus', 'update subscribers selfare access status', '', '', '0', '0', '1', '0');
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					update systemconfigurations set configvalue='{"addSubscriber":"ADD","deleteSubscriber":"DELETE","updateAccountType":"UPDATE","updateSubscriberDetailAdditionalInformation":"UPDATE","getUserHierarchy":"GETHIERARCHY","loadChildSubscribers":"LOADCHILD"}' where configkey='CustomerHierarchySupportedOps';
+					DELETE FROM operationsevent WHERE COMMANDNAME = 'LinkSubscriber';
+				    DELETE FROM operationsevent WHERE COMMANDNAME = 'DeLinkSubscriber';
+					DELETE FROM operationsevent WHERE COMMANDNAME = 'UpdateSelfcareStatus';
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='ratnesh.sachan' id='18December2024_15:45:30_tag'>
+        <tagDatabase tag='12.3.3_18December2024_15:45:30' />
+    </changeSet>
+	<changeSet author='shubham.mahajan' id='19Dec2024_15:36:00'>
+        <comment>SER-12346 : Added operation event for new operation replaceSim</comment>
+        <sql>
+            <![CDATA[
+            	INSERT INTO operationsevent (COMMANDNAME, DISPLAYEVENTNAME, ENTITYCLASS, ALLOWINSERT, ROLLBACKSUPPORTED, FIELDPERMISSIONKEY, OPERATIONHISTORYSUPPORTED, RELATIVE) VALUES ('replaceSim', 'Replace Sim', 'com.alepo.se.crm.subscriber.model.Subscriber', '0', '0', '', '1', '0');
+            ]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                	DELETE FROM operationsevent WHERE COMMANDNAME = 'replaceSim';
+                ]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='19Dec2024_15:36:00_tag'>
+        <tagDatabase tag='12.3.3_19Dec2024_15:36:00' />
+    </changeSet>
+	<changeSet author='shubham.mahajan' id='23Dec2024_14:30:00'>
+        <comment>SER-12436 : Added new columns in inventoryrepositoryhistory to maintain eSIM profile status change</comment>
+        <sql>
+            <![CDATA[
+            	ALTER TABLE inventoryrepositoryhistory ADD COLUMN oldEsimStatus INT(2) NULL AFTER newStatus, ADD COLUMN newEsimStatus INT(2) NULL AFTER oldEsimStatus;
+            ]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                	ALTER TABLE inventoryrepositoryhistory DROP COLUMN newEsimStatus, DROP COLUMN oldEsimStatus;
+                ]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='23Dec2024_14:30:00_tag'>
+        <tagDatabase tag='12.3.3_23Dec2024_14:30:00' />
+    </changeSet>
+	<changeSet author='ruhi.sharma' id='27December2024_14:45:00'>
+        <comment>SER-12496 : As a CSR agent, I shall be able to view the port-in requests in the system</comment>
+        <sql>
+            <![CDATA[
+				INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION) VALUES ('PORTREQUESTS.LIST', 'Select SELECT_CLAUSE From portrequests where WHERE_CLAUSE', 'ALL', 'List down the port in requests');
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					DELETE FROM sqlquery WHERE QUERYID = 'PORTREQUESTS.LIST';
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='ruhi.sharma' id='27December2024_14:45:00_tag'>
+        <tagDatabase tag='12.3.3_27December2024_14:45:00' />
+    </changeSet>
+	<changeSet author='ruhi.sharma' id='31December2024_15:45:00'>
+       <comment>CRMUP-12059 : Document upload feature not working from Selfcare</comment>
+       <sql>
+           <![CDATA[
+   			   INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, LISTVALUE, DISABLED, WhoCanUpdate) VALUES ('allowedFileContentLength', '51200', 'text', 2, 'UserDocuments', 'This configuration is used to define the allowed maximum file size to upload as a subscriber document. If the value is 51200 it does not check for file size.', '', 0, 'Authorized System User,SI');
+               INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, LISTVALUE, DISABLED, WhoCanUpdate) VALUES ('allowedFileExtensions', 'txt,png,jpg,jpeg,doc,docx,xls', 'text', 2, 'UserDocuments', 'This configuration is used to define comma separated list of file extensions supported for subscriber''s documents in the Alepo system.', '', 0, 'Authorized System User,SI');
+               INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, LISTVALUE, DISABLED, WhoCanUpdate) VALUES ('allowedImageExtensions', 'jpg,jpeg', 'text', 2, 'UserDocuments', 'This configuration is used to define the allowed image extensions to upload the subscriber document.', '', 0, 'Authorized System User,SI');
+   		]]>
+       </sql>
+       <rollback>
+           <sql>
+               <![CDATA[
+   				DELETE FROM systemconfigurations WHERE CONFIGKEY = 'allowedFileContentLength' AND CONFIGGROUP = 'UserDocuments' AND SUBSYSTEMINDEX = 2;
+                DELETE FROM systemconfigurations WHERE CONFIGKEY = 'allowedFileExtensions' AND CONFIGGROUP = 'UserDocuments' AND SUBSYSTEMINDEX = 2;
+                DELETE FROM systemconfigurations WHERE CONFIGKEY = 'allowedImageExtensions' AND CONFIGGROUP = 'UserDocuments' AND SUBSYSTEMINDEX = 2;
+   			]]>
+           </sql>
+       </rollback>
+   </changeSet>
+   <changeSet author='ruhi.sharma' id='31December2024_15:45:00_tag'>
+       <tagDatabase tag='12.3.3_31December2024_15:45:00' />
+   </changeSet>
+   <changeSet author='ruhi.sharma' id='03January2025_10:45:30'>
+        <comment>SER-12459: As an operator I want CRM to expose an API that will give the inventory and Inventory parameter mapping so that it is easier for the external system like selfcare to identify the inventory parameters associated with the inventory</comment>
+        <sql>
+            <![CDATA[
+                INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION) VALUES ('InventoryTypeParameter', 'SELECT [SELECT_CLAUSE] FROM inventorytype where 1=1 [WHERE_CLAUSE]', 'ALL', 'List all parameters with inventory type');
+            ]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                    DELETE FROM sqlquery WHERE QUERYID = 'InventoryTypeParameter';
+                ]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='ruhi.sharma' id='03January2025_10:45:30_tag'>
+        <tagDatabase tag='12.3.3_03January2025_10:45:30' />
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='23Jan2025_16:50:00'>
+        <comment>SER-12614 : Setting default value as 0 to column esimStatus in table inventoryrepository</comment>
+        <sql>
+            <![CDATA[
+            	ALTER TABLE inventoryrepository CHANGE COLUMN esimStatus esimStatus INT(11) NULL DEFAULT 0 ;
+            ]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                	ALTER TABLE inventoryrepository CHANGE COLUMN esimStatus esimStatus INT(11) NULL DEFAULT NULL ;
+                ]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='23Jan2025_16:50:00_tag'>
+        <tagDatabase tag='12.3.3_23Jan2025_16:50:00' />
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='28Jan2025_12:05:00'>
+        <comment>SER-12504 : Setting column 'PROVISIONINGTARGETINDEX' to auto increment in table provisioningtargets</comment>
+        <sql>
+            <![CDATA[
+            	ALTER TABLE provisioningtargets MODIFY PROVISIONINGTARGETINDEX int(11) NOT NULL AUTO_INCREMENT;
+            ]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                	ALTER TABLE provisioningtargets MODIFY PROVISIONINGTARGETINDEX int(11) NOT NULL;
+                ]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='28Jan2025_12:05:00_tag'>
+        <tagDatabase tag='12.3.3_28Jan2025_12:05:00' />
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='28Jan2025_12:10:00'>
+        <comment>SER-10737 : Added new Provisioning Target for SM-DP+ server to activate eSIM</comment>
+        <sql>
+            <![CDATA[
+            	INSERT INTO provisioningtargets (PROVISIONINGTARGETNAME, PROVISIONINGTARGETLABEL, DESCRIPTION, EXECUTIONORDER, WEBSERVICEENDPOINT, WEBSERVICEENDPOINTUSER, WEBSERVICEENDPOINTPASSWORD, PASSWORDENCRYPTIONMETHOD, ASYNC, BASICAUTH, ACTIVE) VALUES ('SMDP Server', 'SMDP Server', 'SMDP Server API configuration', '11', '${smdp.endpoint}/gsma/rsp2/es2plus', '${smdp.username}', '${smdp.password}', '7', '0', '1', '0');
+            ]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                	delete from provisioningtargets where PROVISIONINGTARGETNAME = 'SMDP Server';
+                ]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='28Jan2025_12:10:00_tag'>
+        <tagDatabase tag='12.3.3_28Jan2025_12:10:00' />
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='28Jan2025_12:20:00'>
+        <comment>SER-12504 : Added new Provisioning Target for Port-In Agent to which Port-In request details would be sent</comment>
+        <sql>
+            <![CDATA[
+            	INSERT INTO provisioningtargets (PROVISIONINGTARGETNAME, PROVISIONINGTARGETLABEL, DESCRIPTION, EXECUTIONORDER, WEBSERVICEENDPOINT, WEBSERVICEENDPOINTUSER, WEBSERVICEENDPOINTPASSWORD, PASSWORDENCRYPTIONMETHOD, ASYNC, BASICAUTH, ACTIVE) VALUES ('PortInAgent', 'PortInAgent', 'Port-In Agent', '12', '${portInAgent.endpoint}', '${portInAgent.username}', '${portInAgent.password}', '7', '0', '1', '0');
+            ]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                	delete from provisioningtargets where PROVISIONINGTARGETNAME = 'PortInAgent';
+                ]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='28Jan2025_12:20:00_tag'>
+        <tagDatabase tag='12.3.3_28Jan2025_12:20:00' />
+    </changeSet>
+	<changeSet author='ruhi.sharma' id='05February2024_14:45:30'>
+        <comment>SER-12560: The currency formatter separator in CRM needs to be set to a comma.</comment>
+        <sql>
+            <![CDATA[
+				INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, CONFIGGROUP, SUBSYSTEMINDEX, DESCRIPTION, DISABLED, WhoCanUpdate) VALUES ('UICurrencyFormat', '##,##,##0.00', 'Constants', '1','Configuration for setting comma seperated values as per international currency format',0,'0');
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					DELETE FROM systemconfigurations WHERE CONFIGKEY = 'UICurrencyFormat' AND CONFIGGROUP = 'Constants' AND SUBSYSTEMINDEX = '1';
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='ruhi.sharma' id='05February2024_14:45:30_tag'>
+        <tagDatabase tag='12.3.3_05February2024_14:45:30' />
+    </changeSet>
+	<changeSet author='adarsh.kotian' id='05February2024_15:45:00'>
+        <comment>SER-12805 : Unable to Add Template on Export Data page</comment>
+        <sql>
+            <![CDATA[
+				ALTER TABLE `exporttemplate`  ADD COLUMN  OUTPUTFORMAT INT(11)  DEFAULT 0;
+				ALTER TABLE `exporttemplate`  ADD COLUMN  QUERYTYPE INT(11)  DEFAULT 0;
+				ALTER TABLE `exporttemplate`  ADD COLUMN  QUERYID VARCHAR(255)  DEFAULT NULL;
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					ALTER TABLE `exporttemplate`  DROP COLUMN  QUERYTYPE;
+					ALTER TABLE `exporttemplate`  DROP COLUMN  OUTPUTFORMAT;
+					ALTER TABLE `exporttemplate`  DROP COLUMN  QUERYID;
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='adarsh.kotian' id='05February2024_15:45:00_tag'>
+        <tagDatabase tag='12.3.3_05February2024_15:45:00' />
+    </changeSet>
+	<changeSet author='ruhi.sharma' id='10March2025_14:30:00'>
+        <comment>CRMUP-12963 : On Gifting operation, Adjust bank operation failed JDBC batch update while inserting data into userbanklog table</comment>
+        <sql>
+            <![CDATA[
+				UPDATE systemconfigurations SET CONFIGVALUE = 'debitAccount,adjustBank' WHERE (CONFIGKEY = 'LockOperationNames') AND (CONFIGGROUP = 'Misc') AND (SUBSYSTEMINDEX = '1');
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					UPDATE systemconfigurations SET CONFIGVALUE = 'debitAccount' WHERE (CONFIGKEY = 'LockOperationNames') AND (CONFIGGROUP = 'Misc') AND (SUBSYSTEMINDEX = '1');
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='ruhi.sharma' id='10March2025_14:30:00_tag'>
+        <tagDatabase tag='12.3.3_10March2025_14:30:00' />
+    </changeSet>
+	<changeSet author='ruhi.sharma' id='18March2025_14:45:00'>
+        <comment>SER-12785 : Unable to see unassigned Trouble tickets on MPOS</comment>
+        <sql>
+            <![CDATA[
+				UPDATE sqlquery SET SQLQUERY = "Select [SELECT_CLAUSE] from troubletickets LEFT JOIN USERGROUP ON (TROUBLETICKETS.USERGROUPINDEX = USERGROUP.USERGROUPID) LEFT JOIN troubleticketcategory ON (troubletickets.TTCATEGORYINDEX = troubleticketcategory.TTCATEGORYINDEX) LEFT JOIN users ON (users.userindex = troubletickets.userindex) LEFT JOIN TROUBLETICKETSUBCATEGORY ON TROUBLETICKETSUBCATEGORY.TTSUBCATEGORYINDEX = troubletickets.TTSUBCATEGORYINDEX LEFT JOIN SystemConfigurations s ON (s.subSystemIndex=1 AND s.configGroup = 'TTStatus' AND s.configkey = troubletickets.status) LEFT JOIN affiliates affiliates ON (affiliates.affiliateIndex=troubletickets.affiliateIndex or affiliates.affiliateIndex=troubletickets.assignedaffiliateIndex) where 1=1 [WHERE_CLAUSE] order by troubletickets.createDate [ORDERBY_CLAUSE]" WHERE QUERYID = 'GETTROUBLETTICKETLIST';
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					UPDATE sqlquery SET SQLQUERY = "Select [SELECT_CLAUSE] from troubletickets LEFT JOIN USERGROUP ON (TROUBLETICKETS.USERGROUPINDEX = USERGROUP.USERGROUPID) LEFT JOIN troubleticketcategory ON (troubletickets.TTCATEGORYINDEX = troubleticketcategory.TTCATEGORYINDEX) LEFT JOIN users ON (users.userindex = troubletickets.userindex) LEFT JOIN TROUBLETICKETSUBCATEGORY ON TROUBLETICKETSUBCATEGORY.TTSUBCATEGORYINDEX = troubletickets.TTSUBCATEGORYINDEX LEFT JOIN SystemConfigurations s ON (s.subSystemIndex=1 AND s.configGroup = 'TTStatus' AND s.configkey = troubletickets.status) LEFT JOIN affiliates affiliates ON (affiliates.affiliateIndex=troubletickets.assignedaffiliateIndex) where 1=1 [WHERE_CLAUSE] order by troubletickets.createDate [ORDERBY_CLAUSE]" WHERE QUERYID = 'GETTROUBLETTICKETLIST';
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='ruhi.sharma' id='18March2025_14:45:00_tag'>
+        <tagDatabase tag='12.3.3_18March2025_14:45:00' />
+    </changeSet>
+	<changeSet author='ruhi.sharma' id='26Mar2025_10:30:00'>
+        <comment>SER-12963: On Gifting operation, Adjust bank operation failed JDBC batch update while inserting data into userbanklog table</comment>
+        <sql endDelimiter="GO" stripComments="true">
+            <![CDATA[
+                DROP TRIGGER IF EXISTS TRIGGER_USERBANKLOG 
+                GO
+                
+                CREATE TRIGGER TRIGGER_USERBANKLOG
+                BEFORE INSERT ON USERBANKLOG FOR EACH ROW
+                BEGIN
+                IF @DISABLE_TRIGGERS IS NULL THEN
+                        IF NEW.USERBANKLOGINDEX > 0 THEN
+                                SET NEW.USERBANKLOGINDEX=0;
+                        END IF;
+                END IF;
+                END
+                GO
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					DROP TRIGGER IF EXISTS TRIGGER_USERBANKLOG;
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='ruhi.sharma' id='26Mar2025_10:30:00_tag'>
+        <tagDatabase tag='12.3.3_26Mar2025_10:30:00' />
+    </changeSet>
 </databaseChangeLog>
