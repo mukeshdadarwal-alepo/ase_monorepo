@@ -54,6 +54,7 @@
 		<column name="totalCapacity" type="int" db-name="totalCapacity" />
 		<column name="availableCapacity" type="int" db-name="availableCapacity" />
 		<column name="reservedCapacity" type="int" db-name="reservedCapacity" />
+		<column name="esimStatus" type="int" db-name="esimStatus" />
 		<finder return-type="Collection" name="UserInventory">
 			<finder-column name="userIndex" />
 			<finder-column name="status" />
@@ -469,6 +470,8 @@
 		<column name="fromLocationType" type="String"/>
 		<column name="oldStatus" type="int"/>
 		<column name="newStatus" type="int"/>
+		<column name="oldEsimStatus" type="int"/>
+		<column name="newEsimStatus" type="int"/>
 		<column name="customField1" type="String" db-name="CustomField1" />
 		<column name="customField2" type="String" db-name="CustomField2" />
 		<column name="customField3" type="String" db-name="CustomField3" />

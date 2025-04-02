@@ -86,6 +86,7 @@ public class InventoryRepositoryTable extends BaseTable<InventoryRepositoryTable
             Column.FLAG_DEFAULT);
     public final Column<InventoryRepositoryTable, Integer> reservedCapacity = createColumn("reservedCapacity", Integer.class, Types.INTEGER,
             Column.FLAG_DEFAULT);
+    public final Column<InventoryRepositoryTable, Integer> esimStatus = createColumn("esimStatus", Integer.class, Types.INTEGER, Column.FLAG_DEFAULT);
 
 
     private InventoryRepositoryTable()
