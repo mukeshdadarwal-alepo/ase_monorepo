@@ -1,7 +1,7 @@
 <jsp:directive.include file="../init.jsp"/>
+<jsp:directive.include file="/compareDate/date_comparsion.jsp"/>
 <%@page import="com.liferay.portal.kernel.plugin.PluginPackage" %>
 <%@page import="com.liferay.portal.plugin.PluginPackageUtil" %>
-
 <%
 	Log logger=LogFactoryUtil.getLog(BillingPolicy.class.getName());
 	
@@ -162,13 +162,20 @@ max-height:110px !important;
 									for (DiscountPolicies rowObj : discountPoliciesList) {
 										String name = rowObj.getDiscountPolicyName();
 										Long index = rowObj.getDiscountPolicyIndex();
-								%>
-									<% if (discountIndex != null) { %>
-										<option value="<%=index.intValue()%>" <% if (discList.contains(index + "")) { %> selected="selected" <% } %> ><%=name%></option>
-									<% } else { %>
-										<option value="<%=index.intValue()%>"><%=name%></option>
-									<% } %>
-								<% } %>
+										Date startDate=rowObj.getStartDate();
+										Date endDate=rowObj.getEndDate();
+                                        boolean showActivePolicy = showActiveDiscountPolicy(startDate, endDate);
+                                       if (showActivePolicy) {
+                                       %>
+                                        <% if (discountIndex != null) { %>
+                                            <option value="<%=index.intValue()%>" <% if (discList.contains(index + "")) { %> selected="selected" <% } %> ><%=name%></option>
+                                        <% } else { %>
+                                            <option value="<%=index.intValue()%>"><%=name%></option>
+                                        <% } %>
+                                <%
+                                    }
+                                %>
+                                <% } %>
 							</select>
 					</alepo-core:div>
 					</alepo-core:div>

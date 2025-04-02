@@ -57,7 +57,7 @@
 		                </alepo-core:div>
 		                
 		                <alepo-core:div class="active col-md-6 pb-2 pt-1" dependson="active">
-		                    <alepo-core:div class="row">
+		                    <alepo-core:div class="row pt-3">
 		                    	<alepo-core:check id="active" name="active" checked="${oneTimeCharge.active}" />
 		                        <label><alepo-core:message key="ACTIVE" /></label>
 		                    </alepo-core:div>
@@ -80,7 +80,7 @@
 		                            <alepo-core:message key="chargepolicy_CHARGE" /><font color="red">*</font></label>
 		                        </label>
 		                    </alepo-core:div>
-		                    <div class="input-group row mb-3 pr-4">
+		                    <div class="input-group row pr-4">
                                     <div class="input-group-prepend">
                                       <span class="input-group-text input-group-left"><%=currencySymbol%></span>
                                     </div>

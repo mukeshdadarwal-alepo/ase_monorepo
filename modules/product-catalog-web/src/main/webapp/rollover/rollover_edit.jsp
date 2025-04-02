@@ -54,7 +54,47 @@
 		makeAjaxSubmit('alepo-rollover-fm', false, true);
 		initAll();
 	});
-	
+
+	function handleBankCategoryInputGroups() {
+		const bankCategory = $('#bankcategory');
+
+		function toggleInputGroups() {
+			const selectedText = bankCategory.find('option:selected').text();
+			const isSMSorMMS = selectedText.includes('SMS') || selectedText.includes('MMS');
+
+			if (isSMSorMMS) {
+				$('#maxbanklimit').closest('.input-group').removeClass('input-group');
+				$('#maxbanklimit').siblings('.input-group-prepend').hide();
+
+				$('#rolloveramount').closest('.input-group').removeClass('input-group');
+				$('#rolloveramount').siblings('.input-group-prepend').hide();
+
+				$('#maxbanklimit, #rolloveramount')
+						.removeAttr('style')
+						.removeClass('prepend-left');
+			} else {
+				$('#maxbanklimit').closest('.row').addClass('input-group');
+				$('#maxbanklimit').siblings('.input-group-prepend').show();
+
+				$('#rolloveramount').closest('.row').addClass('input-group');
+				$('#rolloveramount').siblings('.input-group-prepend').show();
+
+				$('#maxbanklimit, #rolloveramount')
+						.css({
+							'border-radius': '',
+							'width': ''
+						})
+						.addClass('prepend-left');
+			}
+		}
+		toggleInputGroups();
+		bankCategory.on('change', toggleInputGroups);
+	}
+
+	$(document).ready(function() {
+		handleBankCategoryInputGroups();
+	});
+
 	function initAll() {
 		populateBankCategoryDropdown();
 		showHideFields();
@@ -78,17 +118,20 @@
 		
 		$(".rolloverbank").hide();
 		$(".maxbanklimit").hide();
+        $(".carryforwardacrosscycles").hide();
 		$(".validfor").hide();
 		$(".startvalidityonrenewal").hide();
 		$(".startvalidityonexpiry").hide();		
 		$("#otherbankinstance").click(function () {
 			$(".rolloverbank").show();
 			$(".maxbanklimit").show();
+            $(".carryforwardacrosscycles").show();
 			$(".validfor").show();
 		});
 		$("#samebankinstance").click(function () {
 			$(".rolloverbank").hide();
 			$(".maxbanklimit").hide();
+			$(".carryforwardacrosscycles").hide();
 			$(".validfor").hide();
 			document.getElementById("maxbanklimit").value = "0";
 			document.getElementById("validfor").value = "00:00:00";
@@ -195,12 +238,14 @@
 			document.getElementById("otherbankinstance").checked = false;
 			$(".rolloverbank").hide();
 			$(".maxbanklimit").hide();
+			$(".carryforwardacrosscycles").hide();
 			$(".validfor").hide();
 		} else {
 			document.getElementById("samebankinstance").checked = false;
 			document.getElementById("otherbankinstance").checked = true;
 			$(".rolloverbank").show();
 			$(".maxbanklimit").show();
+			$(".carryforwardacrosscycles").show();
 			$(".validfor").show();
 		}
 		determineRolloverBankValue();
@@ -239,7 +284,13 @@
 	function back(){
 		location.href='<%=backURL.toString()%>';
 	}
-	
+
+	function carryforwardacrosscyclesUpdate() {
+		var checkbox = document.getElementById("carryforwardacrosscycles");
+		var hiddenInput = document.getElementById("hiddencarryforwardacrosscycles");
+		hiddenInput.value = checkbox.checked ? "true" : "false";
+	}
+
 	function onSuccessExecute(data){
 		oTableRolloverPolicy.draw(true);
 	}
@@ -284,7 +335,19 @@
 		                        </alepo-core:select>
 		                    </alepo-core:div>
 		                </alepo-core:div>
-						
+					
+						<alepo-core:div class="col-md-6 pb-2 pt-4" dependson="carryforwardacrosscycles">
+							<alepo-core:div class="row" dependson="carryforwardacrosscycles">
+								<alepo-core:div>
+										<input type="checkbox" id="carryforwardacrosscycles" class="carryforwardacrosscycles" <%=(rolloverPolicies.isCarryForwardAcrossCycles()== true)?"checked":"" %> onclick="carryforwardacrosscyclesUpdate()" />
+										<input type="hidden" name="_rollover_WAR_productcatalog_carryforwardacrosscycles" id="hiddencarryforwardacrosscycles" value="<%= rolloverPolicies.isCarryForwardAcrossCycles() ? "true" : "false" %>" />
+								</alepo-core:div>
+								<label class="carryforwardacrosscycles">
+									<alepo-core:message key="Accumulate_Rollover_Data_Across_Billing_Cycles" />
+								</label>
+							</alepo-core:div>
+						</alepo-core:div>
+
 						<alepo-core:div dependson="rolloverbank" class="rolloverbank col-md-6 pb-2">
 							<alepo-core:div class="row">
 								<label for="rolloverbank">

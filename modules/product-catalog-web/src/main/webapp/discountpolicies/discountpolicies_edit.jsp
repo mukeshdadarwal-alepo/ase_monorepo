@@ -28,6 +28,10 @@ postRequest.setWindowState(LiferayWindowState.NORMAL);
 	$(document).ready(function() 
 	{	
 		onChangeDiscountType("<%=discountPolicies.getType()%>");
+		if(<%=discountPolicies.isIgnoreInvoiceTotal()%>)
+		{
+			$('.percentDiscount','#alepo-discountpolicies-updatefm').hide();
+		}
 	});
 
 	jQuery(document).ready(function() 
@@ -53,8 +57,8 @@ postRequest.setWindowState(LiferayWindowState.NORMAL);
 	
 	$(function()
 			{
-			    $('#ignoreInvoiceTotal','#alepo-discountpolicies-updatefm').click(function() {
-			        if($('#ignoreInvoiceTotal','#alepo-discountpolicies-updatefm').is(':checked'))
+			    $('#ignoreInvoiceTotalValueEdit','#alepo-discountpolicies-updatefm').click(function() {
+			        if($('#ignoreInvoiceTotalValueEdit','#alepo-discountpolicies-updatefm').is(':checked'))
 			        {  
 						 $('.percentDiscount','#alepo-discountpolicies-updatefm').hide();
 			             $('#percentDiscount','#alepo-discountpolicies-updatefm').val("");
@@ -185,7 +189,7 @@ postRequest.setWindowState(LiferayWindowState.NORMAL);
 				
 				<alepo-core:div class="col-md-6 pb-2 ignoreInvoiceTotaledit" dependson="ignoreInvoiceTotal">
 						<alepo-core:div class="row pt-4">
-							<alepo-core:check id="ignoreInvoiceTotalvalueedit" value="${discountPolicies.ignoreInvoiceTotal==true}" name="ignoreInvoiceTotal" checked="${discountPolicies.ignoreInvoiceTotal==true}"/>
+							<alepo-core:check id="ignoreInvoiceTotalValueEdit" value="${discountPolicies.ignoreInvoiceTotal==true}" name="ignoreInvoiceTotal" checked="${discountPolicies.ignoreInvoiceTotal==true}"/>
 							<label><alepo-core:message key="IGNORE_INVOICE_TOTAL"/></label>
 						</alepo-core:div>
 				</alepo-core:div>

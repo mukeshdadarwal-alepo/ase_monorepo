@@ -53,14 +53,10 @@
     request.setAttribute("planList", activePlansList);
     
     String pcrfDataBank = ConfUtil.getInstance().getKeyValue("Misc", "PCRFDataBank", "Message.properties");
+	Map<String, String> constantsMap = ConfUtil.getInstance().getKeyValues("[Constants]", "rbs.conf");
+	String currencySymbol = constantsMap.get("CurrencySymbol");
     
 %>
-<style>
- #expireValue
- {
-  margin-right:40px !important;
- }
-</style>
 <alepo-core:div class="card">
 <form id="alepo-giftingpolicy-fm" name="<portlet:namespace/>fm"
 	action="<%=actionURL%>" method="POST">
@@ -193,7 +189,7 @@
 												<label><alepo-core:message key="CREDITTRANSFERPOLICY_chargeAmount" dependson="chargeAmount"/></label>
 											</alepo-core:span>
 										</alepo-core:div>
-										<alepo-core:div class="row py-0">
+										<alepo-core:div class="row pl-0 pr-3">
 											 <alepo-core:div class="form-group search-field-group input-group my-0 pb-2">
                                                 <div class="input-group-prepend py-0">
 												  <select id="chargeAmountType" name="chargeAmountType" class="search-condition-select form-control my-0 ml-0">
@@ -202,7 +198,11 @@
 												  <select>
 												  <label id="expireValue-error" class="error mt-0" for="expireValue"></label>
 												</div>
-												 <alepo-core:input id="expireValue" type="text" name="chargeAmount" class="form-control number notZero prepend-left my-0 ml-0" value="${creditTransferPolicy.chargeAmount}" ></alepo-core:input>
+												 <alepo-core:input id="expireValue" type="text" name="chargeAmount" class="form-control number notZero prepend-left prepend-right" value="${creditTransferPolicy.chargeAmount}" ></alepo-core:input>
+												 <div class="input-group-append">
+													 <span class="input-group-text input-group-right my-0 mr-4" name="chargeAmountUnit"><%=currencySymbol%></span>
+													 <input type="hidden" value="<%=currencySymbol%>" name="chargeAmountUnit"/>
+												 </div>
 											 </alepo-core:div>
 										</alepo-core:div>
 									</alepo-core:div>
@@ -276,9 +276,34 @@
 			makeAjaxSubmit('alepo-giftingpolicy-fm', false, true);
 		} else {
 			makeAjaxSubmit('alepo-giftingpolicy-fm', true, true);
-			
-			
-		}		
+		}
+		var currencySymbol = '<%=currencySymbol%>';
+
+		// Function to handle unit changes for both fields
+		function setupUnitChange(selectId, unitSpanName, defaultFlatUnit) {
+			$("#" + selectId).on("change", function() {
+				var selectedType = $(this).val();
+				var unitSpan = $("span[name='" + unitSpanName + "']");
+				var hiddenUnitInput = $("input[name='" + unitSpanName + "']");
+
+				if (selectedType === "1") { // Percentage selected
+					unitSpan.text("%");
+					hiddenUnitInput.val("%");
+				} else { // Flat selected
+					unitSpan.text(defaultFlatUnit);
+					hiddenUnitInput.val(defaultFlatUnit);
+				}
+			});
+
+			// Trigger initial state
+			$("#" + selectId).trigger("change");
+		}
+
+		// Setup Transfer Fee unit change with dynamic currency symbol
+		setupUnitChange("chargeAmountType", "chargeAmountUnit", currencySymbol);
+
+		// Setup Data Commission unit change
+		setupUnitChange("dataCommissionType", "dataCommissionUnit", "MB");
 			
 	});
 	

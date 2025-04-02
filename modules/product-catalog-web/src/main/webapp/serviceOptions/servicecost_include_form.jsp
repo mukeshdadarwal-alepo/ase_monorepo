@@ -93,6 +93,13 @@ function renewalPointOnExpiresAfterCycles(){
 };
 
 </script>
+<style>
+.serviceNameID
+{
+float: left;
+white-space: normal !important;
+}
+</style>
 
 <input type="hidden" name="<portlet:namespace/>serviceOptionIndex" id="serviceOptionIndex" value="<%=serviceOptions.getServiceOptionIndex() %>" />
 <input type="hidden"   name="currency"  id="currencySelected" value="USD"/>
@@ -113,7 +120,7 @@ function renewalPointOnExpiresAfterCycles(){
                </alepo-core:div>
                <alepo-core:div class="col-sm-6 pb-2">
                   <input id="serviceIndex" type="hidden" name="<portlet:namespace/>serviceIndex" value="<%=serviceIndex %>" />
-                  <label id="serviceNameId" class="" style="float: left"><%=serviceName %></label>
+                  <label id="serviceNameId" class="serviceNameID"><%=serviceName %></label>
                </alepo-core:div>
             </alepo-core:div>
             <alepo-core:div class="row px-4 pb-2" dependson="serviceOptionName">

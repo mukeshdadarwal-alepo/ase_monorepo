@@ -61,6 +61,10 @@ $("#reset-button").click(function(){
           $('.dollarPercentDiscount').hide();
           $('#percentDiscount').val("");
      }
+	 else
+	 {
+		 $('.dollarPercentDiscount').show();
+	 } 
  	}
  	
 	jQuery(document).ready(function() 

@@ -1,11 +1,6 @@
 
 <%@include file="../init.jsp" %>
-
-
-
-
-
-
+<jsp:directive.include file="/compareDate/date_comparsion.jsp"/>
 <%
 	Log logger = LogFactoryUtil.getLog("servicecost_fee.jsp");
 	Map<String, String> GLCodes = ConfUtil.getInstance().getKeyValues( "GLCode","Message.properties");
@@ -158,6 +153,13 @@
 	.col-width
 	{
 	 width : 30%;
+	}
+	#fixedFee{
+	vertical-align :bottom;
+	}
+	#formulateFee
+	{
+	 vertical-align :bottom;
 	}
 </style>
 <script src="${pageContext.request.contextPath}/js/service_helper.js?<%=new Date()%>"></script>
@@ -383,7 +385,7 @@
 	
 	function showTemplate(){
 	   	var referencetable = $('#itemList').val();
-	   	modalPopup('<liferay-ui:message key="REFERENCE_TEMPLATE"/>','<%=renderURL2%>&referencetable='+referencetable,400,400);
+	   	modalPopup('<liferay-ui:message key="REFERENCE_TEMPLATE"/>','<%=renderURL2%>&referencetable='+referencetable,510,380);
 	   	return false;
 	}
 		function alphabeticSort(a, b) {    
@@ -526,12 +528,20 @@
 										
 									String name = rowObj.getDiscountPolicyName();
 									Long index = rowObj.getDiscountPolicyIndex();
-									%>
-									<%if(discountIndex != null){ %>
-										<option value="<%=index.intValue()%>" <%if(discList.contains(index+"")){%> selected="selected" <%} %> ><%=name%></option>
-									<%}else{%>
-										<option value="<%=index.intValue()%>"><%=name%></option>
-									<%}} %>
+									Date startDate=rowObj.getStartDate();
+									Date endDate=rowObj.getEndDate();
+									boolean showActivePolicy = showActiveDiscountPolicy(startDate,endDate);
+									if (showActivePolicy) {
+                                    %>
+                                    <% if (discountIndex != null) { %>
+                                      <option value="<%=index.intValue()%>" <% if (discList.contains(index + "")) { %> selected="selected" <% } %> ><%=name%></option>
+                                    <% } else { %>
+                                      <option value="<%=index.intValue()%>"><%=name%></option>
+                                    <% } %>
+                                    <%
+                                     }
+                                     %>
+                                     <% } %>
 								</select>	
 						</alepo-core:div>		
 					</aalepo-core:div>
