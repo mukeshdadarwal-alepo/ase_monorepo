@@ -22,7 +22,7 @@ dependencies {
 	compileOnly project(":modules:reports:reports-api")
 	compileOnly 'commons-io:commons-io:2.8.0'
 	compileOnly 'commons-lang:commons-lang:2.6'
-	compileOnly project(":modules:liferay-extension:keycloak-connect")
+	compileOnly project(":modules:liferay-extension:sso-connect")
 	extraLibs fileTree("./libs") {include "*.jar"}
 	extraLibs fileTree("./src/main/resources/platform/lib/") {
         include "org.eclipse.datatools.connectivity.oda.consumer_3.4.101.201811012051.jar"
