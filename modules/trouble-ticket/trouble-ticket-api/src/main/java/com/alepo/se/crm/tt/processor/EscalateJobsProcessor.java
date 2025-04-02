@@ -18,6 +18,10 @@ import com.alepo.se.crm.tt.service.AppliedEscalationRuleLocalServiceUtil;
 import com.alepo.se.crm.tt.service.EscalationJobLocalServiceUtil;
 import com.alepo.se.crm.tt.service.TroubleTicketEscalationRuleLocalServiceUtil;
 import com.alepo.se.crm.tt.service.TroubleTicketsLocalServiceUtil;
+import com.alepo.se.workflow.handler.DelegateHandlerThreadLocal;
+import com.alepo.se.workflow.handler.DelegateThreadObject;
+import com.alepo.se.workflow.handler.DelegateContext;
+
 import com.alepo.se.extension.service.SystemUserExtendedLocalServiceUtil;
 import com.alepo.se.extension.service.UserGroupExtendedLocalServiceUtil;
 import com.alepo.se.notification.service.NotificationServiceUtil;
@@ -60,7 +64,6 @@ public final class EscalateJobsProcessor
 
     private static Log logger = LogFactoryUtil.getLog(EscalateJobsProcessor.class);
 
-
     /**
      * Private constructor for EscalateJobsProcessor. This constructor is private to
      * prevent instantiation from outside the class, enforcing the singleton pattern. It
@@ -101,6 +104,8 @@ public final class EscalateJobsProcessor
     {
         List<Object> listOfEscalationJob = null;
         listOfEscalationJob = getPendingEscalationJobsList();
+        DelegateThreadObject threadObj = DelegateHandlerThreadLocal.getThreadObect();
+        DelegateContext ctx = new DelegateContext();
         if (listOfEscalationJob == null || listOfEscalationJob.isEmpty())
         {
             logger.info("Current date pending escalation job request list is empty, skipping escalation batch operation.");
@@ -119,6 +124,11 @@ public final class EscalateJobsProcessor
                             .getTroubleTicketEscalationRule(escalationJob.getTroubleTicketEscalationRuleIndex());
                     TroubleTickets troubleTicketsDB = TroubleTicketsLocalServiceUtil.getTroubleTickets(escalationJob.getTroubleTicketIndex());
                     final TroubleTickets oldticketObj = (TroubleTickets) troubleTicketsDB.clone();
+                    if (threadObj.getContext() == null)
+                    {
+                        ctx.setValue("oldTTObject", oldticketObj);
+                        threadObj.setContext(ctx);
+                    }
                     if (troubleTicketsDB.getAssignedAffiliateIndex() > 0)
                     {
                         AffiliateHierarchy affiliateHierarchy = AffiliateHierarchyLocalServiceUtil
@@ -132,7 +142,10 @@ public final class EscalateJobsProcessor
                     setTicketOwner(troubleTicketsDB, rule);
                     troubleTicketsDB.setLastModify(new Date());
                     logger.info("ticket to update after escalation : " + troubleTicketsDB);
+                    ctx.setOperationCode("updateTroubleTicket");
                     TroubleTickets ticket = TroubleTicketsLocalServiceUtil.updateTroubleTickets(troubleTicketsDB);
+                    ctx.setValue("modifiedValues", ticket);
+                    threadObj.setContext(ctx);
                     logger.info("Ticket auto-assign to user successfull." + ticket);
                     addAppliedEscalationRules(ticket.getTroubleTicketIndex(), escalationJob.getTroubleTicketEscalationRuleIndex());
                     logger.info("Add escalation rule in Applied TT Escalation schema.");
@@ -276,7 +289,11 @@ public final class EscalateJobsProcessor
             if (null != parentAffiliate && parentAffiliate.getAssignTicketOnEscalationTo() == 0)
             {
                 logger.info(" Recursive call for parentAffiliate index " + parentAffiliate.getAffiliateIndex());
-                return getAffiliateToUpdateTroubleTicket(parentAffiliate.getAffiliateIndex());
+                long rootAffiliateIndex = parentAffiliate.getAffiliateIndex();
+                if (AffiliateHierarchyLocalServiceUtil.getAffiliateHierarchy(rootAffiliateIndex).getParentAffiliateIndex() != 0)
+                {
+                    return getAffiliateToUpdateTroubleTicket(parentAffiliate.getAffiliateIndex());
+                }
             }
         }
         catch (PortalException | SystemException e)
@@ -421,7 +438,11 @@ public final class EscalateJobsProcessor
             // the key comparison is not case-sensitive.
             // @AIGeneratedComment.
             Map<String, String> keyparamMap = new TreeMap<String, String>(String.CASE_INSENSITIVE_ORDER);
-            Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(troubleTicketsDB.getSubscriberIndex());
+            Subscriber subscriber = null;
+            if (troubleTicketsDB.getSubscriberIndex() != 0)
+            {
+                subscriber = SubscriberLocalServiceUtil.getSubscriber(troubleTicketsDB.getSubscriberIndex());
+            }
             if (null != subscriber)
             {
                 keyparamMap.put("userIndex", String.valueOf(subscriber.getSubscriberIndex()));
