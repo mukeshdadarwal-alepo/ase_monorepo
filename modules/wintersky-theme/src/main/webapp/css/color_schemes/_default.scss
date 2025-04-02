@@ -3001,6 +3001,43 @@ padding-right: 10px !important;
   }
 }
 
+/* total_revenue_icon */
+#total_revenue_icon {
+    rect {
+      fill: var(--alepo-color0);
+      opacity: 15%;
+      .moon & {
+        fill: var(--alepo-color1000);
+      }
+    }
+  }
+  
+  #total_revenue_icon {
+    #Ellipse_548,
+    #Ellipse_549,
+    #Ellipse_550,
+    #Ellipse_551,
+    #Ellipse_552 {
+      circle {
+        stroke: var(--alepo-color300);
+        .moon & {
+          stroke: var(--alepo-color700);
+        }
+      }
+    }
+    
+    #money_symbol {
+      #dollar_sign,
+      #dollar_curve_top {
+        stroke: var(--alepo-color300);
+        .moon & {
+          stroke: var(--alepo-color700);
+        }
+      }
+    }
+  }
+  
+
 #total_ustomers_icon {
   #Group_5100 {
     g,
