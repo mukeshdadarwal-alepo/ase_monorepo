@@ -5,6 +5,7 @@ import com.alepo.se.rest.api.filter.SessionClearingFilter;
 import com.alepo.se.rest.api.mapper.CustomExceptionMapper;
 import com.alepo.se.rest.api.resource.ApplicationResource;
 import com.alepo.se.rest.api.resource.GenericResource;
+import com.alepo.se.rest.api.resource.ResellerResource;
 import com.alepo.se.rest.api.resource.SubscriberResource;
 import com.alepo.se.rest.api.resource.SubscriptionResource;
 import com.alepo.se.rest.api.resource.WhatsAppSubscriberResource;
@@ -30,10 +31,10 @@ import org.osgi.service.jaxrs.whiteboard.JaxrsWhiteboardConstants;
  * @author jitendra.jaware
  */
 @Component(
-        property = {JaxrsWhiteboardConstants.JAX_RS_APPLICATION_BASE + "=/rest-services", JaxrsWhiteboardConstants.JAX_RS_NAME + "=RestServices",
+        property = {"auth.verifier.SSOAuthVerifier.urls.includes=/*", JaxrsWhiteboardConstants.JAX_RS_APPLICATION_BASE + "=/rest-services",
+                JaxrsWhiteboardConstants.JAX_RS_NAME + "=RestServices",
                 JaxrsWhiteboardConstants.JAX_RS_MEDIA_TYPE + "=application/xml," + "application/json, " + "application/x-www-form-urlencoded,"
-                        + MediaType.MULTIPART_FORM_DATA,
-                "auth.verifier.guest.allowed=true", "liferay.access.control.disable=true"},
+                        + MediaType.MULTIPART_FORM_DATA},
         configurationPid = "com.alepo.se.rest.api.config.RESTConfiguration", configurationPolicy = ConfigurationPolicy.OPTIONAL,
         service = Application.class)
 public class RestApplication extends Application
@@ -68,6 +69,7 @@ public class RestApplication extends Application
         singletons.add(new SubscriberResource(this._restLocalService));
         singletons.add(new GenericResource(this._restLocalService));
         singletons.add(new ApplicationResource(this._restLocalService));
+        singletons.add(new ResellerResource(this._restLocalService));
         singletons.add(new WhatsAppSubscriberResource(this._restLocalService));
         singletons.add(new SubscriptionResource(this._restLocalService));
         singletons.add(new CustomExceptionMapper());

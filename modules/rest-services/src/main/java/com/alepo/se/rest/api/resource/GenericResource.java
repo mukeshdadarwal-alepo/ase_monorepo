@@ -7,8 +7,10 @@ import com.alepo.se.rest.api.service.RestResource;
 import com.alepo.se.rest.api.service.RestService;
 import com.alepo.se.rest.api.util.RestConverter;
 import com.alepo.se.rest.api.util.RestUtil;
+import com.alepo.se.utils.PipelineOperationsConstants;
 import com.alepo.se.utils.user.UserObjectThreadLocal;
 import com.alepo.se.workflow.handler.DelegateResponse;
+import com.liferay.portal.kernel.json.JSONArray;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
@@ -18,6 +20,7 @@ import com.liferay.portal.kernel.upload.UploadServletRequest;
 import com.liferay.portal.kernel.util.FileUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.PortalUtil;
+import org.apache.commons.lang.StringUtils;
 
 import java.io.File;
 import java.io.InputStream;
@@ -407,6 +410,50 @@ public class GenericResource extends RestResource
 
 
     /**
+     * Perform operation where JSON Response is required.
+     *
+     * @param authHeader the auth header
+     * @param ui the ui context
+     * @param httpServletRequest the servlet request
+     * @return the response
+     */
+    @GET
+    @Path("getJSON/GetSubscriberEOPRequestDetails")
+    @Produces(MediaType.APPLICATION_JSON)
+    @Consumes({"application/xml", "application/json", "application/x-www-form-urlencoded"})
+    public Response getResponsesInJSON(@HeaderParam("Authorization") String authHeader, @Context UriInfo ui,
+            @Context HttpServletRequest httpServletRequest)
+    {
+        MultivaluedMap<String, String> formParams = ui.getQueryParameters();
+        formParams.add("operation", PipelineOperationsConstants.GETSUBSCRIBEREOPREQUESTDETAILS);
+        RestResponse response = this.getRestLocalService().get(PipelineOperationsConstants.GETSUBSCRIBEREOPREQUESTDETAILS, formParams);
+        JSONArray jsonArrayResponse = JSONFactoryUtil.createJSONArray();
+        try
+        {
+            if (!Objects.isNull(response.getKeyParam()))
+            {
+                jsonArrayResponse = JSONFactoryUtil.createJSONArray(response.getKeyParam().getString("eopRequestDetails"));
+            }
+            if (Integer.parseInt(response.getErrorCode()) == 0)
+            {
+                return javax.ws.rs.core.Response.status(200).entity(jsonArrayResponse.toString()).build();
+            }
+            else
+            {
+                jsonArrayResponse.put(
+                        JSONFactoryUtil.createJSONObject().put("errorCode", response.getErrorCode()).put("errorMessage", response.getErrorMessage()));
+                return javax.ws.rs.core.Response.status(400).entity(jsonArrayResponse.toString()).build();
+            }
+        }
+        catch (Exception e)
+        {
+            jsonArrayResponse.put(JSONFactoryUtil.createJSONObject().put("errorCode", 400).put("errorMessage", e.getMessage()));
+            return javax.ws.rs.core.Response.status(400).entity(jsonArrayResponse.toString()).build();
+        }
+    }
+
+
+    /**
      * Perform operation where JSON Response is required in case of cancel, generate and
      * regenerate invoice.
      *
@@ -424,19 +471,25 @@ public class GenericResource extends RestResource
             @Context HttpServletRequest httpServletRequest)
     {
         MultivaluedMap<String, String> formParams = new MultivaluedHashMap<>();
-        formParams.add("subscriberId", subscriberId);
-        if ("cancelInvoice".equals(operationName))
-        {
-            formParams.add("billIndex", billIndex);
-        }
-        else if ("generateInvoice".equals(operationName) || "regenerateInvoice".equals(operationName))
-        {
-            formParams.add("invoiceData", invoiceData);
-        }
-        RestResponse restResponse = this.getRestLocalService().get(operationName, formParams);
         JSONObject jsonResponse = JSONFactoryUtil.createJSONObject();
         try
         {
+            if (StringUtils.isNotEmpty(subscriberId))
+            {
+                formParams.add("subscriberId", subscriberId);
+            }
+            if ("cancelInvoice".equals(operationName))
+            {
+                if (StringUtils.isNotEmpty(billIndex))
+                {
+                    formParams.add("billIndex", billIndex);
+                }
+            }
+            else if ("generateInvoice".equals(operationName) || "regenerateInvoice".equals(operationName))
+            {
+                formParams.add("invoiceData", invoiceData);
+            }
+            RestResponse restResponse = this.getRestLocalService().get(operationName, formParams);
             if (!Objects.isNull(restResponse.getKeyParam()))
             {
                 String operationname = operationName.toLowerCase();
@@ -452,7 +505,7 @@ public class GenericResource extends RestResource
             else
             {
                 jsonResponse.put("errorCode", restResponse.getErrorCode());
-                jsonResponse.put("errorMessage", JSONFactoryUtil.createJSONObject(restResponse.getErrorMessage()));
+                jsonResponse.put("errorMessage", restResponse.getErrorMessage());
                 return javax.ws.rs.core.Response.status(400).entity(jsonResponse.toString()).build();
             }
         }
