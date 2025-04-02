@@ -2,3 +2,7 @@
 .sass-cache/
 build/
 target/
+bin/
+.settings
+.project
+.classpath
