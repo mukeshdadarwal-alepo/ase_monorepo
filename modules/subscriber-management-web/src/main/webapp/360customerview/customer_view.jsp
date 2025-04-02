@@ -94,7 +94,8 @@
 					Map<String,Integer> tabsMap = new HashMap<String,Integer>();
 					int tabindex=0;
 					for(CustomerViewTab tab :tabs){
-					    if(isShowable(tab.getTabName()) && isEDRMenuShowable(tab.getTabName()) && 
+					   		int activeFlag = tab.getActive() ? 1 : 0;
+					    	if(activeFlag == 1 && isShowable(tab.getTabName()) && isEDRMenuShowable(tab.getTabName()) && 
 								isServiceOrderMenuShowable(tab.getTabName()))
 					    	{
 						    	try{

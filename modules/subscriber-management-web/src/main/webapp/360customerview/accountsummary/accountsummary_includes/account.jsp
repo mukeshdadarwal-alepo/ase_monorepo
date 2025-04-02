@@ -662,7 +662,7 @@
 				</alepo-core:div>
 
 				<c:if test="${cusPojo.subscriberDetail.mbrUserIndex gt 0}">
-					<alepo-core:div class="row nowrap pb-2 mb-1" id="block1_paymentResponsible">
+					<alepo-core:div class="row nowrap pb-2 mb-1" id="block1_paymentResponsible" dependson="paymentResponsible" >
 						<div class="col-lg-6 col-md-6 col-xs-6 ">
 							<label class="pull-text-right"><liferay-ui:message key="PAYMENT_RESPONSIBLE"/></label>
 						</div>
@@ -691,7 +691,7 @@
                         <div class="col-lg-6 col-md-6 col-xs-6 ">
                             <label class="pull-text-right"><liferay-ui:message key="ENABLE_SELF_CARE_ACCESS" /></label>
                         </div>
-                        <div class="col-lg-6 col-md-6 col-xs-6  <portlet:namespace/>enableSelfCare">
+                        <div class="col-lg-6 col-md-6 col-xs-6  <portlet:namespace/>enableSelfCare" >
                             <c:choose>
                                 <c:when test="${cusPojo.subscriber.enableSelfCare}">
                                     <liferay-ui:message key="Enabled"/>
