@@ -1,7 +1,38 @@
-
+// Basic dropdown menu setup
 #navbar-wrapper .dropdown-menu {
     margin-top: 0;
+    overflow: unset;
+    max-height: calc(100vh - 60px);
+    background-color: var(--alepo-color0);
+    border: 1px solid var(--alepo-color0);
+    border-radius: 0px 0px 10px 10px;
+    transition: transform 0.2s ease-out;
+
+    &::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: var(--alepo-color0);
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: var(--alepo-color500);
+        border-radius: 3px;
+    }
+
+    &::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 20px;
+        pointer-events: none;
+    }
 }
+
+// Dropdown toggle arrow
 #navbar-wrapper .dropdown-menu .dropdown-toggle::after {
     vertical-align: middle;
     border-left: 4px solid;
@@ -14,13 +45,15 @@
     margin:0 20px;
     border-width: 0;
 }
-#navbar-wrapper .dropdown-menu{
-	overflow: unset;
-}
 @media (min-width: 768px) {
     #navbar-wrapper .dropdown-menu .dropdown .dropdown-menu {
-        margin:0;
+        margin: 0;
         border-width: 1px;
+
+        &.dropdown-menu-left {
+            right: 100%;
+            left: auto;
+        }
     }
 }
 
@@ -40,58 +73,71 @@
     margin-top: 0px;
 }
 
-
+// Selected state styling
 #navbar-wrapper {
-  .nav-item.selected {
-    background: var(--alepo-white50) !important;
-    border-bottom: 2.5px solid var(--alepo-color500);
-    span {
-      font-weight: 500 !important;
+    .nav-item.selected {
+        background: var(--alepo-white50) !important;
+        border-bottom: 2.5px solid var(--alepo-color500);
+
+        span {
+            font-weight: 500 !important;
+        }
+
+        .moon & {
+            background: var(--alepo-dark950) !important;
+        }
     }
 
-    .moon & {
-      background: var(--alepo-dark950) !important;
+    // Hover states
+    .navbar-nav > li.nav-item:hover {
+        background: var(--alepo-white50);
+
+        span {
+            font-weight: 500 !important;
+        }
+
+        .moon & {
+            background: var(--alepo-dark950);
+        }
     }
-  }
+
+    // Dropdown positioning and behavior
+    .dropdown-menu .dropdown {
+        position: relative;
+
+        &:hover > .dropdown-menu {
+            display: block;
+            top: 0;
+            transform: translateY(-10%);
+
+            &:first-child {
+                transform: none;
+            }
+        }
+    }
 }
-#navbar-wrapper .nav-item .dropdown-item{
+
+// Dropdown item styling
+#navbar-wrapper .nav-item .dropdown-item {
     padding-top: 10px !important;
     padding-bottom: 10px !important;
-}
-
-#navbar-wrapper {
-  .navbar-nav > li.nav-item:hover {
-    background: var(--alepo-white50);
-
-    span {
-      font-weight: 500 !important;
-    }
-
-    .moon & {
-      background: var(--alepo-dark950);
-    }
-  }
 }
 
 #navbar-wrapper .dropdown-item:focus {
     box-shadow:none !important;
 }
 
-#navbar-wrapper .dropdown-menu {
-    background-color: var(--alepo-color0);
-    border: 1px solid var(--alepo-color0);
-    border-radius: 0px 0px 10px 10px ;
-    
-    
-}
 #navbar-wrapper .dropdown-item {
     color:  var(--alepo-color1000);
 }
 
-#navbar-wrapper .dropdown-menu > li a:hover,#navbar-wrapper .dropdown-menu > li.show {
+#navbar-wrapper .dropdown-menu > li a:hover,
+#navbar-wrapper .dropdown-menu > li.show {
     background-color: var(--alepo-nav200) !important;
-    color:  var(--alepo-color1000);
+    color: var(--alepo-color1000);
 }
+
+// Navbar general styling
 #navbar-wrapper .navbar {
     padding: 0px !important;
 }
@@ -100,40 +146,137 @@
 	margin-bottom: 0px !important;
 }
 
-#navbar-wrapper .navbar-nav .nav-item,#navbar-wrapper .navbar-nav .nav-item .dropdown {
+#navbar-wrapper .navbar-nav .nav-item,
+#navbar-wrapper .navbar-nav .nav-item .dropdown {
     background: var(--alepo-color0);
-}
-
-.moon #navbar-wrapper .navbar-nav .nav-item,.moon #navbar-wrapper .navbar-nav .nav-item .dropdown {
-    background: var(--alepo-dark700);
 }
 
 #navbar-wrapper.navbar-classic.navbar-light {
     border-bottom: none !important;
-  }
-/**  Css for Navbar ends here */
+}
 
-@media (max-width: 991.98px) {
-    #navbar-wrapper .navbar-expand-lg .navbar-collapse .navbar-nav {
-        flex-direction: row;
+// Dark mode specific styles
+.moon #navbar-wrapper .navbar-nav .nav-item,
+.moon #navbar-wrapper .navbar-nav .nav-item .dropdown {
+    background: var(--alepo-dark700);
+}
+
+.moon #navbar-wrapper .dropdown-menu {
+    &::-webkit-scrollbar-track {
+        background: var(--alepo-dark700);
     }
-    #navbar-wrapper .navbar-expand-lg .navbar-collapse .navbar-nav .dropdown-menu {
-        position: absolute;
-    }
-    .systeminformation.aleposewrapper .container-md, .container-sm, .container {
-        max-width: 100%;
+
+    &::-webkit-scrollbar-thumb {
+        background: var(--alepo-dark600);
     }
 }
 
-
-.moon #navbar-wrapper .dropdown-menu > li a:hover,.moon #navbar-wrapper .dropdown-menu > li.show {
+.moon #navbar-wrapper .dropdown-menu > li a:hover,
+.moon #navbar-wrapper .dropdown-menu > li.show {
     background-color: var(--alepo-dark600) !important;
 }
 
-#navbar-wrapper .dropdown.navlevel{
+// Background colors
+#navbar-wrapper .dropdown.navlevel {
     background-color: var(--alepo-color0);
 }
 
 .dropdown-item {
     background-color: var(--alepo-color0);
+}
+
+.dropdown-item {
+    background-color: var(--alepo-color0);
+}
+
+
+// Responsive styles
+@media (max-width: 991.98px) {
+    #navbar-wrapper .navbar-expand-lg .navbar-collapse .navbar-nav {
+        flex-direction: row;
+    }
+
+    #navbar-wrapper .navbar-expand-lg .navbar-collapse .navbar-nav .dropdown-menu {
+        position: absolute;
+    }
+
+    .systeminformation.aleposewrapper .container-md,
+    .container-sm,
+    .container {
+        max-width: 100%;
+    }
+}
+
+#navbar-wrapper {
+  // Target specifically third-level dropdowns
+  .dropdown-menu .dropdown-menu .dropdown-menu {
+    max-height: calc(100vh - 150px); // Increased space buffer
+    overflow-y: auto;
+    position: absolute; // Ensure proper positioning
+    top: 0;            // Start from top
+    margin-bottom: 20px; // Add space at bottom
+
+    // When menu would go below viewport
+    &:not(:hover) {
+      // Check position and adjust upward if needed
+      top: 0;
+
+      // For very tall menus, keep them within viewport
+      &:hover {
+        max-height: calc(100vh - 100px);
+        bottom: auto;
+        top: auto;
+        transform: translateY(-50%);
+      }
+    }
+
+    // Scrollbar styling
+    &::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: var(--alepo-color0);
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: var(--alepo-color500);
+      border-radius: 3px;
+    }
+  }
+}
+
+#navbar-wrapper {
+  // Target specifically third-level dropdowns
+  .dropdown-menu .dropdown-menu .dropdown-menu {
+    max-height: calc(100vh - 265px); // Adjust based on your navbar height
+    overflow-y: auto;
+    position: absolute;
+    top: 0;
+
+    // Scrollbar styling
+    &::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: var(--alepo-color0);
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: var(--alepo-nav200);
+      border-radius: 3px;
+    }
+  }
+}
+
+// Dark mode scrollbar styles
+.moon #navbar-wrapper .dropdown-menu .dropdown-menu .dropdown-menu {
+  &::-webkit-scrollbar-track {
+    background: var(--alepo-dark400);
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: var(--alepo-dark500);
+  }
 }

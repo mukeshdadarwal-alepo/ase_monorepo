@@ -32,3 +32,8 @@
 {
     display: none;
 }
+
+.portlet-language .portlet-title-text,
+.portlet-language .portlet-header {
+    display: none !important;
+}
