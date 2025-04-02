@@ -27,7 +27,7 @@ List<Object> ticketHistoryList = CustomQueryLocalServiceUtil.queryResultSet(quer
 				else{
 				    comments = String.valueOf(ticketHistoryObj[1]);
 				}
-				if (!StringUtils.isEmpty(comments.trim())){
+				if (!StringUtils.isBlank(comments) && !"null".equals(comments)){
 					available = true;
 %>
 				<div class="col-md-12 pb-2" >
@@ -38,7 +38,7 @@ List<Object> ticketHistoryList = CustomQueryLocalServiceUtil.queryResultSet(quer
 						<hr class="line-seperator">
 					</div>
 					<div class="row">
-						<span style="word-break:break-all;"><%=comments %></span>
+						<span style="word-break:break-all;"><%=comments%></span>
 					</div>
 				</div>
 			<%}
