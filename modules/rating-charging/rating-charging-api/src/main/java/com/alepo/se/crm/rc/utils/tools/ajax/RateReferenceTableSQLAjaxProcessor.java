@@ -3,8 +3,6 @@ package com.alepo.se.crm.rc.utils.tools.ajax;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.datatable.list.DataTableAjaxProcessor;
 import com.alepo.se.administrator.datatable.list.DataTableRequest;
-import com.alepo.se.administrator.processor.list.SQLTableAjaxProcessor;
-import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
 
 import java.util.List;
