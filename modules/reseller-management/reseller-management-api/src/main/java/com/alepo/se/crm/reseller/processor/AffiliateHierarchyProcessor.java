@@ -3,11 +3,13 @@ package com.alepo.se.crm.reseller.processor;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
+import com.alepo.se.crm.reseller.constants.AffiliateState;
 import com.alepo.se.crm.reseller.constants.ResellerErrorCode;
 import com.alepo.se.crm.reseller.model.AffiliateHierarchy;
 import com.alepo.se.crm.reseller.model.Affiliates;
 import com.alepo.se.crm.reseller.service.AffiliateHierarchyLocalServiceUtil;
 import com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil;
+import com.alepo.se.taglib.util.LiferayExtensionHelper;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
@@ -19,7 +21,10 @@ import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 
+import java.util.Arrays;
 import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 import org.apache.commons.lang.StringUtils;
 
@@ -430,8 +435,8 @@ public class AffiliateHierarchyProcessor extends RequestProcessorAbstract
             if (parentAffiliateIndex > 0)
             {
                 parentAffiliateHierarchy = validateParent(parentAffiliateIndex);
-                Affiliates parentAffiliates=AffiliatesLocalServiceUtil.getAffiliates(parentAffiliateIndex);
-                if(parentAffiliates.getPartnerType() == 3 && affiliate.getPartnerType() == 1)
+                Affiliates parentAffiliates = AffiliatesLocalServiceUtil.getAffiliates(parentAffiliateIndex);
+                if (parentAffiliates.getPartnerType() == 3 && affiliate.getPartnerType() == 1)
                 {
                     throw new AlepoCustomException(operation, ResellerErrorCode.KEY_INTERNAL_AFFILIATE_CANNOT_BE_CHILD_OF_EXTERNAL_AFFILIATE);
                 }
@@ -476,11 +481,26 @@ public class AffiliateHierarchyProcessor extends RequestProcessorAbstract
      */
     private AffiliateHierarchy validateParent(long parentAffiliateIndex) throws PortalException, SystemException, AlepoCustomException
     {
+        Affiliates actualParentAffiliates = AffiliatesLocalServiceUtil.getAffiliates(parentAffiliateIndex);
+        if (actualParentAffiliates.getAccountStatus() != AffiliateState.Active.getIntValue())
+        {
+            throw new AlepoCustomException("createOrUpdateHierarchy", ResellerErrorCode.KEY_PARENT_AFFILIATE_NOT_IN_ACTIVE_STATE);
+        }
         AffiliateHierarchy parentAffiliateHierarchy = AffiliateHierarchyLocalServiceUtil.getAffiliateHierarchy(parentAffiliateIndex);
         int noOfImmediateChild = AffiliateHierarchyLocalServiceUtil.getImmediateChildAffiliate(parentAffiliateIndex).size();
         if (parentAffiliateHierarchy.getNoOfChildAllowed() == 0 || noOfImmediateChild >= parentAffiliateHierarchy.getNoOfChildAllowed())
         {
             throw new AlepoCustomException("createOrUpdateHierarchy", ResellerErrorCode.KEY_NO_OF_ALLOWED_CHILD_EXCEEDED);
+        }
+        long loggedInAffiliateIndex = LiferayExtensionHelper.getLoggedInAffiliateIndex();
+        if(loggedInAffiliateIndex > 0) {
+            String loggedInAffiliateheirarchyIndexs = AffiliateHierarchyCollaborator.extractChilds(String.valueOf(loggedInAffiliateIndex));
+            Set<Long> hierarchyAffiliates = Arrays.stream(loggedInAffiliateheirarchyIndexs.replaceAll("[()]", "").split(","))
+                    .filter(StringUtils::isNotBlank).map(String::trim).map(Long::parseLong).collect(Collectors.toSet());
+            if (!hierarchyAffiliates.contains(parentAffiliateIndex))
+            {
+                throw new AlepoCustomException("createOrUpdateHierarchy", ResellerErrorCode.KEY_PARENT_AFFILIATE_NOT_IN_VALID_HIERARCHY);
+            }
         }
         return parentAffiliateHierarchy;
     }
