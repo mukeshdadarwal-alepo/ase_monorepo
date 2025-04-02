@@ -33,7 +33,14 @@ import java.security.NoSuchAlgorithmException;
 import java.security.PublicKey;
 import java.security.spec.InvalidKeySpecException;
 import java.security.spec.X509EncodedKeySpec;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Base64;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 import javax.ws.rs.core.Response;
@@ -76,6 +83,7 @@ import org.osgi.service.component.annotations.Reference;
 public class KeycloakImpl implements KeycloakService
 {
 
+    private boolean isKeycloakConfigInitialized = false;
     private String masterRealm = "master";
     private String masterClientId = "admin-cli";
     private String clientRealm;
@@ -91,7 +99,16 @@ public class KeycloakImpl implements KeycloakService
     @SuppressWarnings("rawtypes")
     @Reference
     public OpenIdConnectProviderRegistry openIdConnectProviderRegistry;
-    boolean isKeycloakSSOEnabled = false;
+    // Updated property keys for common configuration
+    private static final String PROP_SSO_ENABLED = "alepo.sso.enabled";
+    private static final String PROP_SSO_PROVIDER = "alepo.sso.provider";
+    private static final String PROP_SSO_ISSUER_URL = "alepo.sso.issuerURL";
+    private static final String PROP_SSO_CLIENT_ID = "alepo.sso.openIdConnectClientId";
+    private static final String PROP_SSO_CLIENT_SECRET = "alepo.sso.openIdConnectClientSecret";
+    private static final String PROP_SSO_PROVIDER_NAME = "alepo.sso.providerName";
+    private static final String PROP_SSO_ADMIN_USER = "alepo.sso.adminstrator.user";
+    private static final String PROP_SSO_ADMIN_PASSWORD = "alepo.sso.adminstrator.password";
+    private static final String PROVIDER_KEYCLOAK = "keycloak";
 
 
     /**
@@ -126,7 +143,18 @@ public class KeycloakImpl implements KeycloakService
     public void activate(Map<String, Object> properties)
     {
         _log.info("KeycloakImpl initialized!");
-        isKeycloakSSOEnabled = GetterUtil.getBoolean(PropsUtil.get("alepo.keycloak.sso.enabled"), false);
+        boolean ssoEnabled = GetterUtil.getBoolean(PropsUtil.get(PROP_SSO_ENABLED), false);
+        if (ssoEnabled)
+        {
+            String provider = PropsUtil.get(PROP_SSO_PROVIDER).toLowerCase();
+            isSSOEnabled = PROVIDER_KEYCLOAK.equals(provider);
+        }
+        else
+        {
+            // Explicitly set to false if SSO is disabled
+            isSSOEnabled = false;
+            _log.info("SSO is disabled. Keycloak service will not be active.");
+        }
     }
 
 
@@ -156,7 +184,8 @@ public class KeycloakImpl implements KeycloakService
      */
     private void initializeKeycloakClient()
     {
-        if (isSSOEnabled)
+        _log.debug("In initializeKeycloakClient  isKeycloakConfigInitialized :" + isKeycloakConfigInitialized + ", serverURL: " + serverURL);
+        if (isSSOEnabled && isKeycloakConfigInitialized)
         {
             KeycloakBuilder resteasyClientBuilder = KeycloakBuilder.builder()
                     .resteasyClient(new ResteasyClientBuilder().connectionPoolSize(10).build());
@@ -166,7 +195,7 @@ public class KeycloakImpl implements KeycloakService
                     // .grantType(OAuth2Constants.PASSWORD) //
                     .clientId(masterClientId) //
                     // .clientSecret(clientSecret) //
-                    .username(GetterUtil.get(PropsUtil.get("alepo.keycloak.adminstrator.user"), StringPool.BLANK)) //
+                    .username(GetterUtil.get(PropsUtil.get(PROP_SSO_ADMIN_USER), StringPool.BLANK)) //
                     .password(getDecryptedPassword()) //
                     .build();
             _log.info("Keycloak SSO is enabled, client initialized successfully!");
@@ -187,7 +216,7 @@ public class KeycloakImpl implements KeycloakService
     {
         try
         {
-            String enykcPassword = GetterUtil.get(PropsUtil.get("alepo.keycloak.adminstrator.password"), StringPool.BLANK);
+            String enykcPassword = GetterUtil.get(PropsUtil.get(PROP_SSO_ADMIN_PASSWORD), StringPool.BLANK);
             return EncryptDecrypt.getInstance().decryptedText(enykcPassword, true);
         }
         catch (Exception e)
@@ -212,15 +241,18 @@ public class KeycloakImpl implements KeycloakService
         OpenIdConnectProvider findOpenIdConnectProvider;
         try
         {
+            // Check if SSO is enabled with Keycloak provider
+            boolean ssoEnabled = GetterUtil.getBoolean(PropsUtil.get(PROP_SSO_ENABLED), false);
+            String provider = PropsUtil.get(PROP_SSO_PROVIDER).toLowerCase();
             // Get OpenId Providers
-            if (isKeycloakSSOEnabled && openIdConnectProviderNames != null && !openIdConnectProviderNames.isEmpty())
+            if (ssoEnabled && PROVIDER_KEYCLOAK.equals(provider) && openIdConnectProviderNames != null && !openIdConnectProviderNames.isEmpty())
             {
                 isSSOEnabled = true;
                 findOpenIdConnectProvider = openIdConnectProviderRegistry.findOpenIdConnectProvider(CompanyThreadLocal.getCompanyId(),
                         openIdConnectProviderNames.iterator().next());
                 JSONObject providerMetadataJSON = JSONFactoryUtil.createJSONObject(findOpenIdConnectProvider.getOIDCProviderMetadata().toString());
                 String issuerURL = providerMetadataJSON.get("issuer").toString();
-                _log.info(" issuerURL " + issuerURL);
+                _log.debug(" issuerURL " + issuerURL);
                 clientId = findOpenIdConnectProvider.getClientId();
                 clientRealm = issuerURL.substring(issuerURL.lastIndexOf('/') + 1);
                 serverURL = issuerURL.substring(0, issuerURL.lastIndexOf("auth") + 4);
@@ -231,6 +263,7 @@ public class KeycloakImpl implements KeycloakService
                 _log.debug("Keycloak clientId :" + clientId + ", clientRealm" + clientRealm + " serverURL :" + serverURL + " realmUrl: " + realmUrl);
                 _log.trace("Keycloak publicKey fetched : " + realmPublicKey);
                 _log.info("Keycloak client configuration read successfully!");
+                isKeycloakConfigInitialized = true;
             }
         }
         catch (ProviderException | JSONException e)
@@ -267,7 +300,7 @@ public class KeycloakImpl implements KeycloakService
     @Override
     public void deleteUser(User userObj)
     {
-        if (isSSOEnabled)
+        if (isSSOEnabled && isKeycloakConfigInitialized)
         {
             try
             {
@@ -299,8 +332,7 @@ public class KeycloakImpl implements KeycloakService
      * @param passwordReset A boolean flag indicating whether the password is temporary
      *            and needs to be reset on next login.
      * @throws PortalException If there is an error changing the password, either locally
-     *             or in Keycloak.
-     * @AIGeneratedComment.            
+     *             or in Keycloak. @AIGeneratedComment.
      */
     @Override
     public void changePassword(User userObj, String newPassword, boolean passwordReset) throws PortalException
@@ -379,7 +411,7 @@ public class KeycloakImpl implements KeycloakService
     @Override
     public void updateKeycloakUser(User userObj, SystemUserExtended extendedUser)
     {
-        if (isSSOEnabled)
+        if (isSSOEnabled && isKeycloakConfigInitialized)
         {
             try
             {
@@ -429,7 +461,7 @@ public class KeycloakImpl implements KeycloakService
     @Override
     public void updateUserStatus(User userObj, boolean status)
     {
-        if (isSSOEnabled)
+        if (isSSOEnabled && isKeycloakConfigInitialized)
         {
             try
             {
@@ -465,7 +497,7 @@ public class KeycloakImpl implements KeycloakService
      */
     public void updateKeycloakUserRoleForOtherClient(User userObj, String ClientName, String roleNames)
     {
-        if (isSSOEnabled)
+        if (isSSOEnabled && isKeycloakConfigInitialized)
         {
             try
             {
@@ -518,7 +550,9 @@ public class KeycloakImpl implements KeycloakService
     @Override
     public void addKeycloakUser(User userObj, String password1, SystemUserExtended extendedUser)
     {
-        if (isSSOEnabled)
+        _log.debug("Keycloak call initiated addKeycloakUser, isSSOEnabled: " + isSSOEnabled + " isKeycloakConfigInitialized:"
+                + isKeycloakConfigInitialized);
+        if (isSSOEnabled && isKeycloakConfigInitialized)
         {
             try
             {
@@ -588,7 +622,7 @@ public class KeycloakImpl implements KeycloakService
     @Override
     public void updateKeycloakUserRole(User userObj)
     {
-        if (isSSOEnabled)
+        if (isSSOEnabled && isKeycloakConfigInitialized)
         {
             try
             {
@@ -621,7 +655,7 @@ public class KeycloakImpl implements KeycloakService
      */
     private void updateKeycloakUserRole(User userObj, UserResource keycloakUserResource)
     {
-        if (isSSOEnabled)
+        if (isSSOEnabled && isKeycloakConfigInitialized)
         {
             try
             {
@@ -686,7 +720,9 @@ public class KeycloakImpl implements KeycloakService
     @Override
     public void addKeycloakRole(String roleName, String description)
     {
-        if (isSSOEnabled)
+        _log.debug("Keycloak call initiated for addKeycloakRole , isSSOEnabled: " + isSSOEnabled + " isKeycloakConfigInitialized: "
+                + isKeycloakConfigInitialized);
+        if (isSSOEnabled && isKeycloakConfigInitialized)
         {
             try
             {
@@ -815,7 +851,7 @@ public class KeycloakImpl implements KeycloakService
     @Override
     public void deleteRole(Role role)
     {
-        if (isSSOEnabled)
+        if (isSSOEnabled && isKeycloakConfigInitialized)
         {
             getKeycloak().realm(getClientRealm()).roles().deleteRole(role.getName());
         }
@@ -871,6 +907,31 @@ public class KeycloakImpl implements KeycloakService
     public String directGrantAuth(String username, String password) throws AlepoCustomException
     {
         String accessToken = null;
+        JSONObject responseObj = getAuthTokenObject(username, password);
+        accessToken = responseObj.getString("access_token");
+        return accessToken;
+    }
+
+
+    /**
+     * Authenticates a user using password grant type OAuth2 flow and returns the
+     * authentication response. This method performs a direct authentication request to
+     * the authorization server using the provided credentials and returns the complete
+     * authentication response including access token and other details.
+     *
+     * @param username The user's username/email for authentication
+     * @param password The user's password for authentication
+     * @return JSONObject containing the authentication response with fields such as: -
+     *         access_token: The token used for authenticating subsequent requests -
+     *         token_type: Type of token (usually "Bearer") - expires_in: Token expiration
+     *         time in seconds - refresh_token: Token used to obtain new access tokens (if
+     *         provided)
+     * @throws AlepoCustomException if the authentication fails or if there is an error
+     *             during the process.
+     */
+    public JSONObject getAuthTokenObject(String username, String password) throws AlepoCustomException
+    {
+        JSONObject responseObj = null;
         try
         {
             String post_body = "grant_type=password&client_id=" + clientId + "&client_secret=" + clientSecret + "&username=" + username + "&password="
@@ -879,10 +940,9 @@ public class KeycloakImpl implements KeycloakService
             HttpRequest request1 = HttpRequest.newBuilder(new URI(tokenURL)).version(java.net.http.HttpClient.Version.HTTP_1_1)
                     .header("Content-Type", "application/x-www-form-urlencoded").POST(HttpRequest.BodyPublishers.ofString(post_body)).build();
             java.net.http.HttpResponse<String> response = client.send(request1, BodyHandlers.ofString());
-            System.out.println("response.statusCode : " + response.statusCode());
             if (response.statusCode() != 200)
             {
-                JSONObject responseObj = JSONFactoryUtil.createJSONObject(response.body());
+                responseObj = JSONFactoryUtil.createJSONObject(response.body());
                 if ("Account disabled".equalsIgnoreCase(responseObj.getString("error_description")))
                 {
                     throw new AlepoCustomException(BasicErrorCodes.KEY_AUTHENTICATION_FAILURE_INACTIVE_USER);
@@ -893,8 +953,7 @@ public class KeycloakImpl implements KeycloakService
             {
                 try
                 {
-                    JSONObject responseObj = JSONFactoryUtil.createJSONObject(response.body());
-                    accessToken = responseObj.getString("access_token");
+                    responseObj = JSONFactoryUtil.createJSONObject(response.body());
                 }
                 catch (JSONException e)
                 {
@@ -911,7 +970,7 @@ public class KeycloakImpl implements KeycloakService
             _log.debug("Failed to authenticate: " + e.getMessage());
             throw new AlepoCustomException(BasicErrorCodes.KEY_AUTHENTICATION_FAILURE);
         }
-        return accessToken;
+        return responseObj;
     }
 
 
@@ -1011,6 +1070,31 @@ public class KeycloakImpl implements KeycloakService
         catch (NoSuchAlgorithmException e)
         {
             return null;
+        }
+    }
+
+
+    /**
+     * Verifies the authenticity and validity of a Keycloak access token
+     *
+     * @param tokenString The raw JWT token string to verify
+     * @return AccessToken The verified and parsed Keycloak access token object containing
+     *         user claims
+     * @throws AlepoCustomException if token verification fails due to: - Invalid token
+     *             signature - Expired token - Malformed token - Invalid issuer - Other
+     *             verification errors
+     */
+    @Override
+    public AccessToken verifyToken(String tokenString) throws AlepoCustomException
+    {
+        try
+        {
+            return RSATokenVerifier.verifyToken(tokenString, realmPublicKey, realmUrl, false, false);
+        }
+        catch (Exception e)
+        {
+            _log.error("Failed to authenticate: " + e.getMessage());
+            throw new AlepoCustomException(BasicErrorCodes.KEY_AUTHENTICATION_FAILURE);
         }
     }
 }

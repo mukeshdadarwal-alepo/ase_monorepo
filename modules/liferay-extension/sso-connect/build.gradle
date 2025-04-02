@@ -24,6 +24,7 @@ dependencies {
 	compileInclude 'org.keycloak:keycloak-common:16.1.0'
 	compileInclude 'org.keycloak:keycloak-adapter-core:16.1.0'
 	compileInclude 'org.keycloak:keycloak-authz-client:16.1.0'
+	compileInclude group: 'org.json', name: 'json', version: '20210307'
 }
 jar {
     from {

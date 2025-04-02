@@ -3,11 +3,13 @@ package com.alepo.se.extension.keycloak;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.extension.model.SystemUserExtended;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.model.Role;
 import com.liferay.portal.kernel.model.User;
 
 import org.keycloak.admin.client.Keycloak;
 import org.keycloak.common.VerificationException;
+import org.keycloak.representations.AccessToken;
 
 
 /**
@@ -70,4 +72,10 @@ public interface KeycloakService
 
 
     String authenticateBearerToken(String tokenString) throws AlepoCustomException;
+
+
+    JSONObject getAuthTokenObject(String username, String password) throws AlepoCustomException;
+
+
+    AccessToken verifyToken(String tokenString) throws AlepoCustomException;
 }

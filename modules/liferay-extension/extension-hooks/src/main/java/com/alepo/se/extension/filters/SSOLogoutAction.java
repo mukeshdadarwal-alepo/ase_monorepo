@@ -1,5 +1,6 @@
 package com.alepo.se.extension.filters;
 
+import com.liferay.petra.string.StringPool;
 import com.liferay.portal.configuration.metatype.bnd.util.ConfigurableUtil;
 import com.liferay.portal.kernel.events.ActionException;
 import com.liferay.portal.kernel.events.LifecycleAction;
@@ -19,39 +20,54 @@ import com.liferay.portal.security.sso.openid.connect.OpenIdConnectProvider;
 import com.liferay.portal.security.sso.openid.connect.OpenIdConnectProviderRegistry;
 import com.liferay.portal.security.sso.openid.connect.configuration.OpenIdConnectConfiguration;
 
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.util.Collection;
 import java.util.Map;
 
 import javax.portlet.PortletPreferences;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
 
 import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Reference;
 
-
+import com.alepo.se.extension.auth.AuthProvider;
+import com.alepo.se.extension.auth.AuthProviderFactory;
 /**
- * The KeycloakLogoutAction class, responsible for handling logout actions within a
- * Keycloak environment.
+ * The SSOLogoutAction class, responsible for handling logout actions within an
+ * SSO environment (Keycloak or Okta).
  *
  * This class implements the LifecycleAction interface to provide custom logout
- * functionality. It is designed to interact with the Keycloak authentication system to
+ * functionality. It is designed to interact with the SSO authentication system to
  * perform tasks such as redirecting users after logout and cleaning up session data.
+ *
+ * This component is configured to trigger on 'logout.events.pre' rather than 'logout.events.post'
+ * because we need access to the user's session data before Liferay invalidates it during logout.
+ * The session object contains critical information (such as ID tokens) needed to properly
+ * redirect users to the SSO provider's logout endpoint.
  *
  * @AIGeneratedComment.
  * 
  * @author jitendra.jaware
  */
-@Component(immediate = true, property = "key=logout.events.post", service = LifecycleAction.class)
-public class KeycloakLogoutAction implements LifecycleAction
+@Component(immediate = true, property = "key=logout.events.pre", service = LifecycleAction.class)
+public class SSOLogoutAction implements LifecycleAction
 {
+    // Configuration properties
+    private static final String PROP_SSO_ENABLED = "alepo.sso.enabled";
+    private static final String PROP_SSO_PROVIDER = "alepo.sso.provider";
+    private static final String PROP_SSO_PROVIDER_NAME = "alepo.sso.providerName";
+    private static final String PROVIDER_OKTA = "okta";
 
-    boolean isKeycloakSSOEnabled = false;
-
+    private boolean isSSOEnabled = false;
+    private String providerName = "";
+    private String providerType = "";
 
     /**
-     * Activates the Keycloak logout action with the given configuration properties. This
+     * Activates the SSO logout action with the given configuration properties. This
      * method initializes the action with a set of properties that can dictate behavior
      * such as redirect URLs or session handling strategies.
      *
@@ -62,15 +78,18 @@ public class KeycloakLogoutAction implements LifecycleAction
     @Activate
     public void activate(Map<String, Object> properties)
     {
-        _log.info("activate");
+        _log.info("SSOLogoutAction activated");
         openIdConnectConfiguration = ConfigurableUtil.createConfigurable(OpenIdConnectConfiguration.class, properties);
-        isKeycloakSSOEnabled = GetterUtil.getBoolean(PropsUtil.get("alepo.keycloak.sso.enabled"), false);
-    }
 
+        // Read from unified SSO configuration
+        isSSOEnabled = GetterUtil.getBoolean(PropsUtil.get(PROP_SSO_ENABLED), false);
+        providerName = GetterUtil.getString(PropsUtil.get(PROP_SSO_PROVIDER_NAME), StringPool.BLANK);
+        providerType = GetterUtil.getString(PropsUtil.get(PROP_SSO_PROVIDER), StringPool.BLANK).toLowerCase();
+    }
 
     @SuppressWarnings("unchecked")
     /**
-     * Processes lifecycle events triggered by the Keycloak server. This method is called
+     * Processes lifecycle events triggered by the SSO server. This method is called
      * when certain events in the lifecycle of a user's session occur, such as login,
      * logout, or session expiration. It allows for custom actions to be executed in
      * response to these events.
@@ -88,10 +107,15 @@ public class KeycloakLogoutAction implements LifecycleAction
         {
             HttpServletRequest request = lifecycleEvent.getRequest();
             HttpServletResponse response = lifecycleEvent.getResponse();
-            _log.trace("KeycloakLoginFilter: " + request.getRequestURI());
+            _log.trace("SSOLogoutAction: " + request.getRequestURI());
+
+            // Get appropriate auth provider using factory
+            AuthProvider authProvider = AuthProviderFactory.getInstance().getAuthProvider();
+
             Collection<String> openIdConnectProviderNames = openIdConnectProviderRegistry
                     .getOpenIdConnectProviderNames(CompanyThreadLocal.getCompanyId());
-            if (isKeycloakSSOEnabled && openIdConnectProviderNames != null && !openIdConnectProviderNames.isEmpty())
+
+            if (isSSOEnabled && openIdConnectProviderNames != null && !openIdConnectProviderNames.isEmpty())
             {
                 String openIdConnectProviderName = openIdConnectProviderNames.iterator().next();
                 OpenIdConnectProvider openIdConnectProvider = openIdConnectProviderRegistry
@@ -101,10 +125,30 @@ public class KeycloakLogoutAction implements LifecycleAction
                 JSONObject oidcJsonObject = JSONFactoryUtil.createJSONObject(oidcJson);
                 Object authEndpoint = oidcJsonObject.get("authorization_endpoint");
                 String authEndpointUrl = authEndpoint.toString();
-                String logoutEndpoint = StringUtil.replaceLast(authEndpointUrl, "/auth", "/logout");
-                String redirectUri = getRedirectUrl(request);
-                String logoutUrl = logoutEndpoint + "?redirect_uri=" + redirectUri;
-                response.sendRedirect(logoutUrl);
+				HttpSession httpSession = lifecycleEvent.getRequest().getSession(false);
+				// Get logout endpoint from the auth provider
+				String logoutEndpoint = authProvider.getLogoutEndpoint(authEndpointUrl, httpSession);
+				String redirectUri = getRedirectUrl(request);
+				String logoutUrl = "";
+				if (PROVIDER_OKTA.equals(providerType.toLowerCase())) {
+					if (logoutEndpoint.contains("?id_token_hint=")
+							&& logoutEndpoint.indexOf("?id_token_hint=") + 14 < logoutEndpoint.length()) {
+						// Okta with valid ID token hint
+						logoutUrl = logoutEndpoint + "&post_logout_redirect_uri="
+								+ URLEncoder.encode(redirectUri, StandardCharsets.UTF_8.toString());
+						_log.debug("Redirecting to Okta logout URL with ID token");
+					} else {
+						// For Okta without valid ID token, redirect to default page
+						_log.debug("No valid ID token available for Okta logout, redirecting to default page");
+						response.sendRedirect(redirectUri);
+						return;
+					}
+					response.sendRedirect(logoutUrl);
+				} else {
+					// For non-Okta providers
+					logoutUrl = logoutEndpoint + "?redirect_uri=" + redirectUri;
+					response.sendRedirect(logoutUrl);
+				}
             }
             else
             {
@@ -114,13 +158,13 @@ public class KeycloakLogoutAction implements LifecycleAction
         }
         catch (Exception e)
         {
-            _log.error("Error in KeycloakLogoutAction: " + e.getMessage(), e);
+            _log.error("Error in SSOLogoutAction: " + e.getMessage(), e);
         }
     }
 
 
     /**
-     * Constructs the redirect URL after a user logs out from Keycloak. This method builds
+     * Constructs the redirect URL after a user logs out from the SSO provider. This method builds
      * the URL based on the request parameters or attributes that may specify a
      * post-logout destination.
      *
@@ -146,5 +190,6 @@ public class KeycloakLogoutAction implements LifecycleAction
     @Reference
     private OpenIdConnectProviderRegistry openIdConnectProviderRegistry;
     private volatile OpenIdConnectConfiguration openIdConnectConfiguration;
-    private static final Log _log = LogFactoryUtil.getLog(KeycloakLogoutAction.class);
+    
+    private static final Log _log = LogFactoryUtil.getLog(SSOLogoutAction.class);
 }

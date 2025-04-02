@@ -52,6 +52,7 @@ dependencies {
 	compile 'commons-codec:commons-codec:1.13'
 	compileOnly group: 'com.liferay', name: 'com.liferay.portal.security.sso.openid.connect.api'
 	compileOnly group: 'org.slf4j', name: 'slf4j-api'
+	compileOnly project(":modules:liferay-extension:sso-connect")
 }
 
 jacocoTestReport {

@@ -202,7 +202,7 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
                 || (prefString != null && !prefString.equals(StringPool.BLANK)))
         {
             out.append(String.format(
-                    "<div class=\"accordion\" id=\"alepo-search-accordion-%s\"><div class=\"card\"><div class=\"alepo-list-search alepo-card-header card-header\" data-toggle=\"collapse\" data-target=\"#collapse-%s\" aria-expanded=\"true\"><a class=\"accordion-toggle generic-text-color\" data-toggle=\"collapse\" data-parent=\"#accordion\" href=\"#collapse-%s\">%s</a></div><div id=\"collapse-%s\" class=\"collapse \" data-parent=\"#alepo-search-accordion-%s\"><div class=\"card-body\">",
+                    "<div class=\"accordion\" id=\"alepo-search-accordion-%s\"><div class=\"card\"><div class=\"alepo-list-search alepo-card-header card-header\" data-toggle=\"collapse\" data-target=\"#collapse-%s\" aria-expanded=\"false\"><a class=\"accordion-toggle collapsed generic-text-color\" data-toggle=\"collapse\" data-parent=\"#accordion\" aria-expanded=\"false\" href=\"#collapse-%s\" >%s</a></div><div id=\"collapse-%s\" class=\"collapse \" data-parent=\"#alepo-search-accordion-%s\"><div class=\"card-body\">",
                     AccordionId, AccordionId, AccordionId, getLanguageValue("SEARCH"), AccordionId, AccordionId));
             getSearchTableHTMLForm(out, prefString);
             out.append("</div></div></div></div>");
@@ -744,8 +744,34 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
         // Buttons can be added here, as per requirement in futture
         // out.append("'buttons': [ 'copy', 'excel', 'pdf', 'colvis'],");
         out.append("'buttons': [" +
-                "{extend:'excel', text:'<i class=\"fa-solid fa-file-excel gear-icon\"></i>', titleAttr:'Excel'}");
-        if (showSearchColumnPreferences() == true)
+        "{" +
+        "    extend: 'excel'," +
+        "    text: '<i class=\"fa-solid fa-file-excel gear-icon\"></i>'," +
+        "    action: function (e, dt, button, config) {" +
+        "        var datatb = this;" +
+        "        var oldStart = dt.settings()[0]._iDisplayStart;" +
+        "        var oldLength = dt.settings()[0]._iDisplayLength;" +
+        "        dt.one('preXhr', function (e, s, data) {" +
+        "            data.start = 0;" +
+        "            data.length = -1;" +
+        "            dt.one('preDraw', function (e, settings) {" +
+        "                if (button[0].className.indexOf('buttons-excel') >= 0) {" +
+        "                    $.fn.dataTable.ext.buttons.excelHtml5.action.call(datatb, e, dt, button, config);" +
+        "                }" +
+        "                dt.one('preXhr', function (e, s, data) {" +
+        "                    settings._iDisplayStart = oldStart;" +
+        "                    data.start = oldStart;" +
+        "                    data.length = oldLength;" +
+        "                });" +
+        "                setTimeout(dt.ajax.reload, 0);" +
+        "                return false;" +
+        "            });" +
+        "        });" +
+        "        dt.ajax.reload();" +
+        "    }," +
+        "    titleAttr: 'Excel'" +
+        "}");
+        if(showSearchColumnPreferences() == true)
         {
             out.append(
                     ",{extend:'colvis',text:'<i class=\"fa-solid fa-gear gear-icon\"></i>',titleAttr:'Columns', action: function ( e, dt, node, config ) {extendVisibility(e, dt, node, config, '"
@@ -930,10 +956,24 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
             }
             //
             out.append("} ");
-            out.append("function " + tableIdentifier
-                    + "_cancelPage(){ $(\"#search-list-panel\").show();$(\"#view-content-panel\").html(\"\");$(\"#view-content-panel\").hide();   "
-                    + tableIdentifier + ".draw(false);} ");
-            out.append("function showPageData(data){$(\"#search-list-panel\").hide(); $(\"#view-content-panel\").show();}");
+            out.append("$(document).ready(function() {" +
+                    "$('.alepo-list-search').on('shown.bs.collapse hidden.bs.collapse', function() {" +
+                    "    syncAccordionIcon();" +
+                    "});" +
+                    "syncAccordionIcon();" +
+                    "});");
+            out.append("function showPageData(data) {" +
+                    "$(\"#search-list-panel\").hide();" +
+                    "$(\"#view-content-panel\").show();" +
+                    "syncAccordionIcon();" +
+                    "}");
+            out.append("function " + tableIdentifier + "_cancelPage() {" +
+                    "$(\"#search-list-panel\").show();" +
+                    "$(\"#view-content-panel\").html(\"\");" +
+                    "$(\"#view-content-panel\").hide();" +
+                    tableIdentifier + ".draw(false);" +
+                    "syncAccordionIcon();" +
+                    "} ");
         }
         // with next page...
         out.append("</script>");

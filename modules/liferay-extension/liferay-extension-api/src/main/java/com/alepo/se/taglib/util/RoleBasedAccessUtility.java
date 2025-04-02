@@ -2,6 +2,7 @@ package com.alepo.se.taglib.util;
 
 import com.alepo.se.extension.model.RoleMapping;
 import com.alepo.se.extension.service.RoleMappingLocalServiceUtil;
+import com.alepo.se.workflow.pojo.Subsystem;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
@@ -502,5 +503,28 @@ public final class RoleBasedAccessUtility
                 return true;
         }
         return false;
+    }
+
+
+    public static boolean hasAllowedApiRole(long companyId, long userId)
+    {
+        boolean isUserHasAllowedApiRoles = false;
+        String[] allowedRoles = Subsystem.ALLOWED_API_ROLES_FOR_API.split(",");
+        for (String allowedRole : allowedRoles)
+        {
+            try
+            {
+                if (UserLocalServiceUtil.hasRoleUser(companyId, allowedRole, userId, true))
+                {
+                    isUserHasAllowedApiRoles = true;
+                    return isUserHasAllowedApiRoles;
+                }
+            }
+            catch (PortalException e)
+            {
+                logger.error("unable to validate role " + allowedRole);
+            }
+        }
+        return isUserHasAllowedApiRoles;
     }
 }
