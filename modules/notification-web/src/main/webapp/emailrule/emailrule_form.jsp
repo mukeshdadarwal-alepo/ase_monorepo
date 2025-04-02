@@ -165,7 +165,7 @@
 				data : {"ruleName" : ruleName_Value},
 				beforeSend: function(){
 					$(".response").remove();
-					$.blockUI({ message: '<h3><img src="/o/alepo-theme/images/ase/wait30trans.gif" /> Processing... </h3>' });
+					$.blockUI({ message: '<h3><i class="fa fa-spinner fa-spin"></i> Processing... </h3>' });
 					return true;
 				},
 				success: function(json) {
@@ -185,7 +185,7 @@
 				data : {"ruleName" : ruleName_Value},
 				beforeSend: function(){
 					$(".response").remove();
-					$.blockUI({ message: '<h3><img src="/o/alepo-theme/images/ase/wait30trans.gif" /> Processing... </h3>' });
+					$.blockUI({ message: '<h3><i class="fa fa-spinner fa-spin"></i> Processing... </h3>' });
 					return true;
 				},
 				success: function(json) {
