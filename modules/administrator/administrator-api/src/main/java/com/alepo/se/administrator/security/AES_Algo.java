@@ -90,7 +90,6 @@ public class AES_Algo extends EncoderAlgo {
 			this.key = new byte[KEY_SIZE];
 			this.iv = new byte[IV_SIZE];
 	
-			// Use the helper method to generate the key and IV
 			generateKeyAndIV(userKey, this.key, this.iv);
 		} catch (Exception e) {
 			_log.error("Failed to initialize key and IV: " + e.getMessage(), e);
