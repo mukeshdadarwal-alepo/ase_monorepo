@@ -733,7 +733,7 @@ function onSuccessExecute(data){
 			</div>
 		</fieldset>	
 	</div>
-	<div class="actions alepo-card-footer pt-3 mr-0 pr-4 pb-4">
+	<div class="actions alepo-card-footer mr-0 pr-4">
 		<button type="submit" id="save-button"><i class="fa-solid fa-floppy-disk btn-icon"></i><liferay-ui:message key="SAVE"/>
 		</button>
 		<button type="submit" id="export-button" class="btn btn-primary"><i class="fa-solid fa-file-export btn-icon"></i><liferay-ui:message key="EXPORT"/>

@@ -218,7 +218,7 @@ document.getElementById('import-button').disabled = true;
             </div>
           </div>
       </div>
-      <div class="actions alepo-card-footer p-3 mx-2">
+      <div class="actions alepo-card-footer mx-2">
       	<div id="importStatusDiv"></div>
         <button type="submit" class="btn btn-primary" id="import-button"> <i class="fa-solid fa-upload btn-icon"></i><liferay-ui:message key="UPLOAD_AND_IMPORT"/>
         </button>

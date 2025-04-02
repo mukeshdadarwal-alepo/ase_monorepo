@@ -72,7 +72,7 @@
 					</div>
 				</div>
 			</div>
-			<div class="actions alepo-card-footer p-3 mx-2">
+			<div class="actions alepo-card-footer  mx-2">
        		  	 <% if(batchImportStatusObj.getStatus() == 1 && !fromDeleteSubscriber){ %>
 					<button type="button" class="remove-button btn btn-danger" onclick="return cancelImport('<%=batchImportStatusObj.getBatchImportLogIndex() %>')" id="cancel_button_<%=batchImportStatusObj.getBatchImportLogIndex() %>"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="BATCHIMPORT_CANCELIMPORT" />
 					</button>
