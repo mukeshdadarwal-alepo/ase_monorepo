@@ -580,11 +580,11 @@
 					<alepo-core:div class="col-md-4 pb-2" dependson="fieldList">
 						<b><alepo-core:message key="RATEPLAN_BANKSTODEDUCT"/></b>
 						<br>
-						<select id="fieldList" name="<portlet:namespace/>fieldList" size="8" class="bankstodeduct mulsel-ht" style="width: 280px;" multiple="multiple">		
+						<select id="fieldList" name="<portlet:namespace/>fieldList" size="8" class="bankstodeduct mulsel-ht h100" style="width: 280px;" multiple="multiple">		
 						</select>
 					</alepo-core:div>
 					<alepo-core:div class="col-md-3 px-5 pt-3 actions">
-                     <button id="add-button" type="button" class="btn-add" to="<portlet:namespace/>banksToDeduct" from="<portlet:namespace/>fieldList">
+                     <button id="add-button" type="button" class="btn-add banksToDeduct" to="<portlet:namespace/>banksToDeduct" from="<portlet:namespace/>fieldList">
                      <i class="fa-solid fa-plus btn-icon"></i> <liferay-ui:message key="ADD_SELECTED" />
                      </button><br/>
                      <br/>
@@ -595,7 +595,7 @@
 					<alepo-core:div class="col-md-4 pb-2" dependson="banksToDeduct">
 						<b><alepo-core:message key="Selected Banks"/></b>
 						<br>
-						<select id="banksToDeduct" name="<portlet:namespace/>banksToDeduct" class="bankstodeductformRPP mulsel-ht" size="8" style="width: 280px;" multiple="multiple">
+						<select id="banksToDeduct" name="<portlet:namespace/>banksToDeduct" class="bankstodeductformRPP mulsel-ht h100" size="8" style="width: 280px;" multiple="multiple">
 						</select>
 					</alepo-core:div>
 					<alepo-core:div class="col-md-1 pt-2">

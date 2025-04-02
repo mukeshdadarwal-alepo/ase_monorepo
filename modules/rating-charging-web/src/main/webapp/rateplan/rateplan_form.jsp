@@ -343,11 +343,6 @@
         }
     });
 </script>
-<style>
-	.h100{
-		height: 100px !important;
-	}
-</style>
 
 <div class="card">	
        <form id="alepo-rateplan-fm" name="fm" action="${actionURL}" method="POST" >
@@ -411,9 +406,9 @@
                         </div>
                         <div class="row">
                             <alepo-core:select name="ratingMethod" class="ratingMethod" onchange="showRating('ratingMethod', 'banksToDeduct');">
-										<option value="0">None. No usage rating </option>
-										<option value="1">Timeband based rate </option>
-										<option value="2">Non Timeband based rate </option>
+										<option value="0"><alepo-core:message key="NO_USAGE_RATING" /></option>
+										<option value="1"><alepo-core:message key="TIMEBAND_BASE_RATE" /></option>
+										<option value="2"><alepo-core:message key="NON_TIMEBAND_BASE_RATE" /></option>
 							</alepo-core:select>
                         </div>
                     </alepo-core:div>
@@ -484,13 +479,13 @@
                             </select>
                         </div>
                     </alepo-core:div>
-                     <alepo-core:div  class="col-md-2 pb-2">
+                     <alepo-core:div  class="actions col-md-2 pb-2">
                         <div class="row pt-4">
                             <input type="hidden" name="defaultValue" id="defaultValue"/><input type="hidden" name="dataTypes" id="dataTypes"/><br/>
-							<input id="add-button" type="button" class="btn-add w-75" value="<liferay-ui:message key="ADD_SELECTED" />&nbsp;&gt;&gt;"  to="<portlet:namespace/>banksToDeduct" from="<portlet:namespace/>fieldList">
+							<button id="add-button"  type="button" class="btn-add banksToDeduct" to="<portlet:namespace/>banksToDeduct" from="<portlet:namespace/>fieldList"><i class="fa-solid fa-add btn-icon"></i><liferay-ui:message key="ADD_SELECTED" /></button><br>
                         </div>
                         <div class="row pt-4">
-                            <input  type="button" value="&lt;&lt;&nbsp;<liferay-ui:message key="REMOVE_DATA" />" class="btn-remove delete-button w-75" to="<portlet:namespace/>banksToDeduct" from="<portlet:namespace/>fieldList">
+                            <button id="button" type="button" class="btn-remove delete-button" to="<portlet:namespace/>banksToDeduct" from="<portlet:namespace/>fieldList"><i class="fa-solid fa-minus btn-icon"></i><liferay-ui:message key="REMOVE_DATA" /></button><br>
                         </div>
                     </alepo-core:div>
                     <alepo-core:div dependson="banksToDeduct" class="col-md-4 pb-2">

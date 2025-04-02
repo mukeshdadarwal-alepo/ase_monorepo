@@ -18,6 +18,15 @@
 jQuery(document).ready(function() 
 {
 	makeAjaxSubmit('alepo-ratereferenceimport-form', false, true);
+	$('#dataFile').on('change', function() {
+        const fileName = this.value.split('\\').pop();
+        $('#fileName1').text(fileName || '<liferay-ui:message key="NO_FILE_CHOSEN" />');
+    });
+
+    $('#dataFile1').on('change', function() {
+        const fileName = this.value.split('\\').pop();
+        $('#fileName2').text(fileName || '<liferay-ui:message key="NO_FILE_CHOSEN" />');
+    });
 });
 
 	function showTemplate(){
@@ -71,15 +80,31 @@ jQuery(document).ready(function()
 	function chkFile1()
 	{
 	    $('#dataFile1').click();
-		$('.importExistingTable').prop('disabled', false);
-		$('.importNewTable').prop('disabled', true);
+        $('.importExistingTable').prop('disabled', false);
+        $('.importNewTable').prop('disabled', true);
+        // Reset the other file input and its display
+        $('#dataFile').val('');
+        $('#fileName1').html('<liferay-ui:message key="NO_FILE_CHOSEN" />');
 	}
 
 	function chkFile2()
 	{
 	    $('#dataFile').click();
-		$('.importNewTable').prop('disabled', false);
-		$('.importExistingTable').prop('disabled', true);
+        $('.importNewTable').prop('disabled', false);
+        $('.importExistingTable').prop('disabled', true);
+        // Reset the other file input and its display
+        $('#dataFile1').val('');
+        $('#fileName2').html('<liferay-ui:message key="NO_FILE_CHOSEN" />');
+	}
+
+
+	function resetDataFile()
+	{
+	  $('#dataFile').val('');
+      $('#dataFile1').val('');
+      $('#fileName1').html('<liferay-ui:message key="NO_FILE_CHOSEN" />');
+      $('#fileName2').html('<liferay-ui:message key="NO_FILE_CHOSEN" />');
+      return true;
 	}
 </script>
 <alepo-core:div class="card">
@@ -120,7 +145,7 @@ jQuery(document).ready(function()
                        <button type="button" class="btn btn-primary chooseButton" onclick="chkFile2()" name="<portlet:namespace/>existingDataFile">
                        <i class="fa-solid fa-file btn-icon"></i><liferay-ui:message key="CHOOSE_FILE" />
                        </button>
-                       <span class="file-name" id="fileName"><liferay-ui:message key="NO_FILE_CHOSEN" /></span>
+                       <span class="file-name" id="fileName1"><liferay-ui:message key="NO_FILE_CHOSEN" /></span>
                        <div class="ml-3">
 					   <a href="#" onclick="return showTemplate();" class="importOperations" ><liferay-ui:message key="VIEW_TEMPLATE" /></a>
 					   </div>
@@ -156,7 +181,7 @@ jQuery(document).ready(function()
                        <button type="button" class="btn btn-primary chooseButton" onclick="chkFile1()" name="<portlet:namespace/>existingDataFile">
                        <i class="fa-solid fa-file btn-icon"></i><liferay-ui:message key="CHOOSE_FILE" />
                        </button>
-                       <span class="file-name" id="fileName"><liferay-ui:message key="NO_FILE_CHOSEN" /></span>
+                       <span class="file-name" id="fileName2"><liferay-ui:message key="NO_FILE_CHOSEN" /></span>
 				</alepo-core:div>
 			</alepo-core:div>
 		</alepo-core:div>
@@ -165,7 +190,7 @@ jQuery(document).ready(function()
 	
 	<alepo-core:div class="actions alepo-card-footer mx-2">
 		<alepo-core:submit id="import-records" class="save-button" languageKey='IMPORT_RECORDS' onclick="return createTableName()" dependson="import-records" iconClass="fa-solid fa-file-import btn-icon"/>
-		<button type="reset" class="reset-button">
+		<button type="reset" class="reset-button" onclick="return resetDataFile()">
           <i class="fa-solid fa-arrows-rotate btn-outline-icon"></i> <liferay-ui:message key="RESET"/>
         </button>
 	</alepo-core:div>

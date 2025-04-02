@@ -450,6 +450,7 @@
 		<input type="hidden" id="ratePlanIndex" name="ratePlanIndex" value ="${ratePlan.ratePlanIndex}"/>
 		<input type="hidden" id="ratePlanIndexForClone" name="ratePlanIndexForClone" value ="${ratePlan.ratePlanIndex}"/>
 		<input type="hidden" id="ratespecifiedasValue" name="<portlet:namespace/>ratespecifiedas" value="<%= ratePlanPeriod != null ? ratePlanPeriod.getRatespecifiedas() : 0 %>" />
+		<input type="hidden" id="ratePlanPeriodIndex" name="ratePlanPeriodIndex" value ="${ratePlanPeriod.ratePlanPeriodIndex}"/>
 		<div class="alepo-card-body border-bottom card-border-color">
 			<alepo-core:div class="row px-4">
 				<alepo-core:div class="col-md-6 pb-2" dependson="name">
@@ -496,9 +497,9 @@
 					</alepo-core:div>
 					<alepo-core:div class="row">
 						<alepo-core:select name="ratingMethod" class="ratingMethodEdit" onchange="showRating('ratingMethodEdit', 'banksToDeductEdit','ratePlanRatequeryAdd');">
-							<option value="0" <c:out value="${ratePlan.ratingMethod == 0 ? 'selected' : ''}" />>None. No usage rating </option>
-							<option value="1" <c:out value="${ratePlan.ratingMethod == 1 ? 'selected' : ''}" />>Timeband based rate </option>
-							<option value="2" <c:out value="${ratePlan.ratingMethod == 2 ? 'selected' : ''}" />>Non Timeband based rate </option>
+							<option value="0" <c:out value="${ratePlan.ratingMethod == 0 ? 'selected' : ''}" />><alepo-core:message key="NO_USAGE_RATING" /></option>
+							<option value="1" <c:out value="${ratePlan.ratingMethod == 1 ? 'selected' : ''}" />><alepo-core:message key="TIMEBAND_BASE_RATE" /></option>
+							<option value="2" <c:out value="${ratePlan.ratingMethod == 2 ? 'selected' : ''}" />><alepo-core:message key="NON_TIMEBAND_BASE_RATE" /></option>
 						</alepo-core:select>
 					</alepo-core:div>
 				</alepo-core:div>
@@ -607,7 +608,7 @@
 									</div>
 									
 									<div class="row">
-									<select id="fieldList" name="<portlet:namespace/>fieldList" size="8" class="banksToDeductEdit mulsel-ht" multiple="multiple">
+									<select id="fieldList" name="<portlet:namespace/>fieldList" size="8" class="banksToDeductEdit mulsel-ht h100" multiple="multiple">
 										<% String tempBankList = "";
 										   List<String> bankOptions = new ArrayList(); 
 										   if (ratePlanPeriod != null) {
@@ -635,20 +636,20 @@
 									</select>
 									</div>
 									</alepo-core:div>
-								<alepo-core:div  class="col-md-2 pb-2">	
+								<alepo-core:div  class=" actions col-md-2 pb-2">
 								 	<div class="row pt-4">
 										<input type="hidden" name="defaultValue" id="defaultValue"/><input type="hidden" name="dataTypes" id="dataTypes"/>
-										<input id="add-button" type="button" value="<liferay-ui:message key="ADD_SELECTED" />&nbsp;&gt;&gt;" class="btn-add" to="<portlet:namespace/>banksToDeduct" from="<portlet:namespace/>fieldList"><br/>
+										<button id="add-button" class="btn-add banksToDeduct w-50" to="<portlet:namespace/>banksToDeduct" from="<portlet:namespace/>fieldList"><i class="fa-solid fa-add btn-icon"></i><liferay-ui:message key="ADD_SELECTED" /></button><br>
 									</div>
 									<div class="row pt-4">
-										<input type="button" value="&lt;&lt;&nbsp;<liferay-ui:message key="REMOVE_DATA" />" class="btn-remove delete-button" to="<portlet:namespace/>banksToDeduct" from="<portlet:namespace/>fieldList">
+										<button id="button" class="btn-remove delete-button" to="<portlet:namespace/>banksToDeduct" from="<portlet:namespace/>fieldList"><i class="fa-solid fa-minus btn-icon"></i><liferay-ui:message key="REMOVE_DATA" /></button><br>
 									</div>	
 								
 								</alepo-core:div>
 								<alepo-core:div dependson="banksToDeduct" class="col-md-4 pb-2">
 									<label><liferay-ui:message key="SELECTED_BANK"/></label>
 									
-									<select id="banksToDeduct" name="<portlet:namespace/>banksToDeduct" class="banksToDeductEdit1 mulsel-ht" size="8" multiple="multiple">
+									<select id="banksToDeduct" name="<portlet:namespace/>banksToDeduct" class="banksToDeductEdit1 mulsel-ht h100" size="8" multiple="multiple">
 										<% String tempBankList = "";
 										   String[] selectdeBankOpeions = {}; 
 										   if (ratePlanPeriod != null) {
@@ -849,7 +850,7 @@
                                     <alepo-core:div class="mb-3">
                                         <div class="form-check d-flex">
                                             <input type="radio" name="restrictedaccess" class="form-check-input mt-2 rRuleRBUpdate" onclick="chkRuleID('rRuleRBUpdate', 'rIdRBUpdate', 'rRuleUpdate', 'rIdUpdate')" id="rRuleRB" />
-                                            <label class="pt-2" for="rRuleRB"><liferay-ui:message key="RATEPLAN_RESTRICTIONFILTERRULE" /></label>
+                                            <label class="pt-2" for="rRuleUpdate"><liferay-ui:message key="RATEPLAN_RESTRICTIONFILTERRULE" /></label>
                                         </div>
                                         <br>
                                         <textarea name="<portlet:namespace/>restrictionFilterRule" maxlength="4000" class="form-control rRuleUpdate" rows="3">
@@ -862,7 +863,7 @@
                                     <alepo-core:div class="mb-3">
                                         <div class="form-check d-flex">
                                             <input type="radio" name="restrictedaccess" class="form-check-input mt-2 rIdRBUpdate" onclick="chkRuleID('rRuleRBUpdate', 'rIdRBUpdate', 'rRuleUpdate', 'rIdUpdate')" id="rIdRB" />
-                                            <label class="pt-2" for="rIdRB"><liferay-ui:message key="RATEPLAN_RESTRICTIONFILTERID" /></label>
+                                            <label class="pt-2" for="rIdUpdate"><liferay-ui:message key="RATEPLAN_RESTRICTIONFILTERID" /></label>
                                         </div>
                                          <br>
                                         <input type="text" name="<portlet:namespace/>restrictionFilterID" value="${ratePlan.restrictionFilterID}" maxlength="255" class="form-control rIdUpdate">
