@@ -79,4 +79,28 @@
 		<field name="active" type="boolean" />
 		<field name="dateFormat" type="String" />
 	</model>
+	<model name="com.alepo.se.crm.provisioning.model.WebhookConfig">
+		<field name="webhookConfigId" type="long" />
+		<field name="companyId" type="long" />
+		<field name="createDate" type="Date" />
+		<field name="modifiedDate" type="Date" />
+		<field name="name" type="String" />
+		<field name="description" type="String" />
+		<field name="eventType" type="String" />
+		<field name="url" type="String" />
+		<field name="httpMethod" type="String" />
+		<field name="active" type="boolean" />
+		<field name="executionOrder" type="long" />
+		<field name="async" type="int" />
+	</model>
+	<model name="com.alepo.se.crm.provisioning.model.WebhookParameter">
+		<field name="webhookParameterId" type="long" />
+		<field name="companyId" type="long" />
+		<field name="createDate" type="Date" />
+		<field name="modifiedDate" type="Date" />
+		<field name="webhookConfigId" type="long" />
+		<field name="name" type="String" />
+		<field name="value" type="String" />
+		<field name="type" type="String" />
+	</model>
 </model-hints>

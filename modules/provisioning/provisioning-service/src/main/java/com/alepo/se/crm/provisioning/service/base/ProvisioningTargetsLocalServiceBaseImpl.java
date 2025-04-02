@@ -11,7 +11,6 @@
  */
 package com.alepo.se.crm.provisioning.service.base;
 
-import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
 import com.alepo.se.crm.provisioning.service.ProvisioningTargetsLocalService;
 import com.alepo.se.crm.provisioning.service.ProvisioningTargetsLocalServiceUtil;
@@ -22,6 +21,8 @@ import com.alepo.se.crm.provisioning.service.persistence.ProvisioningRetryLogsPe
 import com.alepo.se.crm.provisioning.service.persistence.ProvisioningScriptsPersistence;
 import com.alepo.se.crm.provisioning.service.persistence.ProvisioningTargetParametersPersistence;
 import com.alepo.se.crm.provisioning.service.persistence.ProvisioningTargetsPersistence;
+import com.alepo.se.crm.provisioning.service.persistence.WebhookConfigPersistence;
+import com.alepo.se.crm.provisioning.service.persistence.WebhookParameterPersistence;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.aop.AopService;
@@ -534,6 +535,10 @@ public abstract class ProvisioningTargetsLocalServiceBaseImpl extends BaseLocalS
     protected ProvisioningTargetsLocalService provisioningTargetsLocalService;
     @Reference
     protected ProvisioningTargetsPersistence provisioningTargetsPersistence;
+    @Reference
+    protected WebhookConfigPersistence webhookConfigPersistence;
+    @Reference
+    protected WebhookParameterPersistence webhookParameterPersistence;
     @Reference
     protected com.liferay.counter.kernel.service.CounterLocalService counterLocalService;
     @Reference
