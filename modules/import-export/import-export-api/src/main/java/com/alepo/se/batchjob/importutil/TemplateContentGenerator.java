@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.ClassName;
 import com.liferay.portal.kernel.service.ClassNameLocalServiceUtil;
+import com.alepo.se.administrator.conf.ConfUtil;
 
 
 /**
@@ -40,6 +41,15 @@ public class TemplateContentGenerator
 
     private static Log logger = LogFactoryUtil.getLog(TemplateContentGenerator.class);
     private static Map<String, Class<?>> entityClassMap_ = new HashMap<String, Class<?>>();
+    private static final int CSV_FORMAT = 0;
+    private static final int TXT_FORMAT = 1;
+    private static final String COMMA_DELIMITER = ",";
+    private static final String START_IP = "StartIp";
+    private static final String END_IP = "EndIp";
+    private static final String IP = "Ip";
+    private static final String DEFAULT_GATEWAY = "DefaultGateway";
+    public static final String ALEPO_MODEL_PATTERN = "com.alepo.se.%.model.%";
+    public static final String AAA_MODEL_PATTERN = "%aaa.ems.server.model%";
 
 
     /**
@@ -95,7 +105,9 @@ public class TemplateContentGenerator
         List<String> tablesList = new ArrayList<String>();
         try
         {
-            DynamicQuery dynamicQuery = ClassNameLocalServiceUtil.dynamicQuery().add(RestrictionsFactoryUtil.ilike("value", "com.alepo.se.%.model.%"))
+            DynamicQuery dynamicQuery = ClassNameLocalServiceUtil.dynamicQuery()
+                    .add(RestrictionsFactoryUtil.or(RestrictionsFactoryUtil.ilike("value", AAA_MODEL_PATTERN),
+                            RestrictionsFactoryUtil.ilike("value", ALEPO_MODEL_PATTERN)))
                     .setProjection(ProjectionFactoryUtil.property("value"));
             List<Object> entityList = (List) ClassNameLocalServiceUtil.dynamicQuery(dynamicQuery);
             for (Object entity : entityList)
@@ -312,7 +324,8 @@ public class TemplateContentGenerator
      *
      * @AIGeneratedComment.
      */
-    public static Map<String, String[]> parseInsertableData(String columnList, List<String> dataToInsert) throws AlepoCustomException
+    public static Map<String, String[]> parseInsertableData(String columnList, List<String> dataToInsert, int outputFormat)
+            throws AlepoCustomException
     {
         String[] columns = shredDataType(columnList, true).split("\\,", -1);
         // Initializes a new String array to hold the data values to be inserted, with the
@@ -325,10 +338,19 @@ public class TemplateContentGenerator
         // @AIGeneratedComment.
         Map<String, String[]> resultMap = new HashMap<String, String[]>();
         int j = 0;
+        String delimiter = ConfUtil.getInstance().getKeyValue("[ImportTemplates]", "Delimiter", "admin.conf");
         for (Iterator iterator = dataToInsert.iterator(); iterator.hasNext();)
         {
             String _data = (String) iterator.next();
-            String[] _columnData = _data.split("\\,", -1);
+            String[] _columnData = {};
+            if (outputFormat == TXT_FORMAT)
+            {
+                _columnData = _data.split("\\" + delimiter, -1);
+            }
+            else
+            {
+                _columnData = _data.split("\\" + COMMA_DELIMITER, -1);
+            }
             // Initializes a new StringBuilder instance to build a string for return
             // values.
             // @AIGeneratedComment.
@@ -432,7 +454,14 @@ public class TemplateContentGenerator
                 returnValuesString.append(_columnData[i]);
                 if (i != columns.length - 1)
                 {
-                    returnValuesString.append(",");
+                    if (outputFormat == TXT_FORMAT)
+                    {
+                        returnValuesString.append(delimiter);
+                    }
+                    else if (outputFormat == CSV_FORMAT)
+                    {
+                        returnValuesString.append(COMMA_DELIMITER);
+                    }
                 }
             }
             if (validBankRecordFlag)

@@ -12,7 +12,6 @@
 package com.alepo.se.batchjob.service;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
-import com.alepo.se.batchjob.exception.*;
 
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;

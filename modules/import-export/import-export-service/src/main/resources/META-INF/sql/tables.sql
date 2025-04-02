@@ -31,5 +31,8 @@ create table exporttemplate (
 	lastUpdatedOn DATE null,
 	tplTables VARCHAR(75) null,
 	selectedFields VARCHAR(75) null,
-	whereClause VARCHAR(75) null
+	whereClause VARCHAR(75) null,
+	outputFormat INTEGER,
+	queryType INTEGER,
+	queryId VARCHAR(75) null
 );

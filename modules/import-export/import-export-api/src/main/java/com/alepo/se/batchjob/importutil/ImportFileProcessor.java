@@ -1,10 +1,15 @@
 package com.alepo.se.batchjob.importutil;
 
-import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.administrator.utils.CommonUtils;
 import com.alepo.se.batchjob.importutil.vo.BatchImportData;
 import com.alepo.se.batchjob.model.BatchImportLogs;
 import com.alepo.se.batchjob.service.BatchImportLogsLocalServiceUtil;
 import com.alepo.se.utils.user.UserThreadObject;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateHandler;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
@@ -54,6 +59,10 @@ public class ImportFileProcessor implements Runnable
     ScheduledExecutorService statusExecutor = Executors.newSingleThreadScheduledExecutor();
     //
     UserThreadObject userThreadObject;
+    private static final String START_IP = "StartIp";
+    private static final String END_IP = "EndIp";
+    private static final String IP = "Ip";
+    private static final String DEFAULT_GATEWAY = "DefaultGateway";
 
 
     /**
@@ -108,6 +117,7 @@ public class ImportFileProcessor implements Runnable
         int overridePosition = -1;
         statusExecutor.scheduleAtFixedRate(statusReporter_, 10, 5, TimeUnit.SECONDS);
         logger_.info("Import Executor Initialized with [" + importData.getNumberOfThreads() + "] threads. Also statusExecutor Initialized");
+        List<Integer> ipColumnIndices = new ArrayList<>();
         try
         {
             BatchImportLogs batchImportLogObj = importData.getBatchImportLogObj();
@@ -121,6 +131,7 @@ public class ImportFileProcessor implements Runnable
                 boolean first = true;
                 BufferedReader br = new BufferedReader(new InputStreamReader(dataInputStream, Charset.defaultCharset()));
                 String line = null;
+                String delimiter = GetterUtil.getString(ConfUtil.getInstance().getKeyValue("[ImportTemplates]", "Delimiter", "admin.conf"),"|");
                 while ((line = br.readLine()) != null)
                 {
                     if (!isCancelled())
@@ -128,16 +139,23 @@ public class ImportFileProcessor implements Runnable
                         if (first)
                         {
                             first = false;
+                            int index = 0;
                             String[] columns = line.split("\\|", -1);
                             for (String str : columns)
                             {
                                 String item = str.replace("@", "").trim();
+                                if (START_IP.equalsIgnoreCase(item) || END_IP.equalsIgnoreCase(item) || IP.equalsIgnoreCase(item)
+                                        || DEFAULT_GATEWAY.equalsIgnoreCase(item))
+                                {
+                                    ipColumnIndices.add(index);
+                                }
                                 if (isOverrideAllowed && item.equals(keyToOverride[0]))
                                 {
                                     logger_.info("Import override match found at " + templateDataList_.size());
                                     overridePosition = templateDataList_.size();
                                 }
                                 templateDataList_.add(item);
+                                index++;
                             }
                             if (isOverrideAllowed && overridePosition == -1)
                             {
@@ -158,7 +176,7 @@ public class ImportFileProcessor implements Runnable
                                     line = line + "|" + keyToOverride[1];
                                 }
                             }
-                            String[] columns = line.split("\\|", -1);
+                            String[] columns = line.split("\\" + delimiter, -1);
                             if (isOverrideAllowed && overridePosition != -1)
                             {
                                 columns[overridePosition] = keyToOverride[1];
@@ -168,7 +186,14 @@ public class ImportFileProcessor implements Runnable
                             {
                                 if (templateDataList_.size() != columns.length)
                                 {
-                                    throw new AlepoCustomException("Template column size does not match with template data size.");
+                                    throw new Exception("Template column size does not match with template data size.");
+                                }
+                                if (!ipColumnIndices.isEmpty())
+                                {
+                                    for (Integer columnIndex : ipColumnIndices)
+                                    {
+                                        columns[columnIndex] = convertIpAddressToString(columns[columnIndex]);
+                                    }
                                 }
                                 Runnable execturorThread = new ImportExecutor(columns, importData.getCommandName(), this, this.userThreadObject);
                                 importExecutor.execute(execturorThread);
@@ -194,6 +219,7 @@ public class ImportFileProcessor implements Runnable
                 if (!isCancelled())
                 {
                     logger_.info("Import Process Completed. Shutting down the Service Executors");
+                    triggerPostImportOperation(importData);
                     statusReporter_.logStatus();
                     logImportStatus(2, "Import Process Completed.");
                 }
@@ -208,7 +234,7 @@ public class ImportFileProcessor implements Runnable
             else
             {
                 logger_.error("File [" + importData.getImportFile().getAbsolutePath() + "].. Does not exists");
-                throw new AlepoCustomException("File [" + importData.getImportFile().getAbsolutePath() + "].. Does not exists");
+                throw new Exception("File [" + importData.getImportFile().getAbsolutePath() + "].. Does not exists");
             }
         }
         catch (Exception e)
@@ -361,5 +387,66 @@ public class ImportFileProcessor implements Runnable
     public void logCurrentImportStatus()
     {
         statusReporter_.logStatus();
+    }
+
+
+    /**
+     * Triggers post-import operations specified in the BatchImportData object.
+     *
+     * This method initializes a DelegateContext, sets the command name, and processes
+     * each post-import operation listed in the import data. The operations are executed
+     * by the DelegateHandler, and any exceptions encountered during the process are
+     * logged.
+     *
+     * @param importData The data object containing details about the import, including
+     *            the command name and post-import operations. @AIGeneratedComment.
+     */
+    private void triggerPostImportOperation(BatchImportData importData)
+    {
+        try
+        {
+            DelegateContext ctx = new DelegateContext();
+            ctx.setValue("commandName", importData.getCommandName());
+            String postImportOperationsRaw = importData.getPostImportOperation();
+            if (postImportOperationsRaw != null && !postImportOperationsRaw.isEmpty())
+            {
+                String[] postImportOperations = postImportOperationsRaw.split(",");
+                for (String operation : postImportOperations)
+                {
+                    ctx.setOperationCode(operation);
+                    DelegateResponse response = DelegateHandler.getInstance().process(ctx);
+                }
+            }
+        }
+        catch (Exception e)
+        {
+            logger_.error("An error occurred during post-import operation: " + e.getMessage());
+        }
+    }
+
+
+    /**
+     * Converts the provided IP address string to its numerical representation.
+     *
+     * This method utilizes a utility method to convert the given IP address string into a
+     * numerical format. It catches any exceptions during the conversion process, logs an
+     * error message, and returns null if the conversion fails.
+     *
+     * @param ipAddress The IP address string to be converted.
+     * @return The numerical representation of the IP address as a string, or null if the
+     *         conversion fails. @AIGeneratedComment.
+     */
+    private String convertIpAddressToString(String ipAddress)
+    {
+        try
+        {
+            String convertedIpAddress = String.valueOf(CommonUtils.getInstance().convertStringIntoInt(ipAddress));
+            return convertedIpAddress;
+        }
+        catch (Exception e)
+        {
+            logger_.error("Failed to convert IP address to long: " + e.getMessage());
+            return null;
+        }
     }
 }

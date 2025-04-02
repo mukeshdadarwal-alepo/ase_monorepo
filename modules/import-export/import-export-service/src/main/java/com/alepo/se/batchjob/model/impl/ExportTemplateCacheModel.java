@@ -64,7 +64,7 @@ public class ExportTemplateCacheModel implements CacheModel<ExportTemplate>, Ext
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(19);
+        StringBundler sb = new StringBundler(25);
         sb.append("{templateIndex=");
         sb.append(templateIndex);
         sb.append(", templateName=");
@@ -83,6 +83,12 @@ public class ExportTemplateCacheModel implements CacheModel<ExportTemplate>, Ext
         sb.append(selectedFields);
         sb.append(", whereClause=");
         sb.append(whereClause);
+        sb.append(", outputFormat=");
+        sb.append(outputFormat);
+        sb.append(", queryType=");
+        sb.append(queryType);
+        sb.append(", queryId=");
+        sb.append(queryId);
         sb.append("}");
         return sb.toString();
     }
@@ -157,6 +163,16 @@ public class ExportTemplateCacheModel implements CacheModel<ExportTemplate>, Ext
         {
             exportTemplateImpl.setWhereClause(whereClause);
         }
+        exportTemplateImpl.setOutputFormat(outputFormat);
+        exportTemplateImpl.setQueryType(queryType);
+        if (queryId == null)
+        {
+            exportTemplateImpl.setQueryId("");
+        }
+        else
+        {
+            exportTemplateImpl.setQueryId(queryId);
+        }
         exportTemplateImpl.resetOriginalValues();
         return exportTemplateImpl;
     }
@@ -174,6 +190,9 @@ public class ExportTemplateCacheModel implements CacheModel<ExportTemplate>, Ext
         tplTables = objectInput.readUTF();
         selectedFields = objectInput.readUTF();
         whereClause = objectInput.readUTF();
+        outputFormat = objectInput.readInt();
+        queryType = objectInput.readInt();
+        queryId = objectInput.readUTF();
     }
 
 
@@ -238,6 +257,16 @@ public class ExportTemplateCacheModel implements CacheModel<ExportTemplate>, Ext
         {
             objectOutput.writeUTF(whereClause);
         }
+        objectOutput.writeInt(outputFormat);
+        objectOutput.writeInt(queryType);
+        if (queryId == null)
+        {
+            objectOutput.writeUTF("");
+        }
+        else
+        {
+            objectOutput.writeUTF(queryId);
+        }
     }
 
     public long templateIndex;
@@ -249,4 +278,7 @@ public class ExportTemplateCacheModel implements CacheModel<ExportTemplate>, Ext
     public String tplTables;
     public String selectedFields;
     public String whereClause;
+    public int outputFormat;
+    public int queryType;
+    public String queryId;
 }
