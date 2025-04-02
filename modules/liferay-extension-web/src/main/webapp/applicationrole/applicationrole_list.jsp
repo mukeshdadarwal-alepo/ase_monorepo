@@ -45,6 +45,26 @@ function getEditUrl(pKey)
 	return z;
 }
 
+function filterRoles(formId, data)
+{
+	var filteredRoleIDs;
+	$.ajax({
+		type: "GET",
+		url: '<%=ctxPath%>/applicationrole/applicationrole_filter.jsp',
+		dataType: 'json',
+		async:   false,
+		success: function(json)
+		{
+			filteredRoleIDs = json.roleIDs;
+		},
+		error: function(json)
+		{
+			filteredRoleIDs ='(0)'
+		}
+	});
+	data['appFilter']="table.a.roleId:"+filteredRoleIDs+":in";
+}
+
 </script>
 
 <alepo-datatable:datatable tableIdentifier="oTableApplicationRole"	
@@ -66,7 +86,8 @@ function getEditUrl(pKey)
 	aaSorting="[[ 1, 'asc' ]]"
 	deleteVisible="true" showUpdateLink="false" addUpdateWithPopup="true"	
 	deleteCMD ="deleteRole" 
-	popupWidthHeight = "720,350">
+	popupWidthHeight = "720,350"
+	beforecallbackfunction="filterRoles">
 	<fnrender columnIndex="2">
 		return '<a href="javascript: ;;" onclick=getEditUrl("'+row['roleid']+'") >'+row['name']+'</a>';
 	</fnrender>

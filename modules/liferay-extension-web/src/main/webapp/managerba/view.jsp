@@ -329,7 +329,7 @@ var oTableImportTemplates;
 				%>
 			
 		</table>
-		<div class="actions">
+		<div class="actions sticky-footer">
 			<input type="submit" class="save-button btn btn-outline-primary" value="<liferay-ui:message key="UPDATE" />" class="btn btn-outline-primary"
 				onclick="return checkmandatoryfields();">
 				<%if("ajax".equalsIgnoreCase(renderType)){%>
@@ -354,5 +354,12 @@ var oTableImportTemplates;
 }
 .managerba .portlet-body {
     overflow: hidden;
+}
+.sticky-footer {
+    position: sticky;
+    bottom: 0;
+    background-color: white;
+    padding: 10px;
+    z-index: 1;
 }
 </style>
