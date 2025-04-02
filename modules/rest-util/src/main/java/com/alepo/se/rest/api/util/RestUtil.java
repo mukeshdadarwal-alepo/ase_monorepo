@@ -45,8 +45,12 @@ public class RestUtil
         }
         return isRequiredKeyExist;
     }
-
-
+    /**
+     * Clears and invalidates the HTTP session associated with the given request. This
+     * method performs thorough cleanup of session-related data and contexts.
+     *
+     * @param httpServletRequest The HTTP servlet request object
+     */
     public static void clearAndInvalidateSession(HttpServletRequest httpServletRequest)
     {
         logger_.trace("trying to clear and invalidate the session ");
@@ -65,28 +69,5 @@ public class RestUtil
         {
             PortalSessionThreadLocal.setHttpSession(null);
         }
-    }
-
-
-    public static boolean hasAllowedApiRole(long companyId, long userId)
-    {
-        boolean isUserHasAllowedApiRoles = false;
-        String[] allowedRoles = Subsystem.ALLOWED_API_ROLES_FOR_API.split(",");
-        for (String allowedRole : allowedRoles)
-        {
-            try
-            {
-                if (UserLocalServiceUtil.hasRoleUser(companyId, allowedRole, userId, true))
-                {
-                    isUserHasAllowedApiRoles = true;
-                    return isUserHasAllowedApiRoles;
-                }
-            }
-            catch (PortalException e)
-            {
-                logger_.error("unable to validate role " + allowedRole);
-            }
-        }
-        return isUserHasAllowedApiRoles;
     }
 }
