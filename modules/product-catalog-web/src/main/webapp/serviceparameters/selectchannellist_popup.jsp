@@ -1139,7 +1139,7 @@ input[type="number"]{
                           <option value="ge">Greater Than Equals</option>
                         </select>
                         <input type="text" placeholder="From"
-                               class="form-control positiveNumber"
+                               class="form-control positiveNumber search-border-radius"
                                id="PeriodFeeFromInput"
                                pattern="[0-9]*(\.[0-9]+)?"
                                oninput="this.value = this.value.replace(/[^0-9.]/g, '')">
@@ -1156,7 +1156,7 @@ input[type="number"]{
                           <option value="le">Less Than Equals</option>
                         </select>
                         <input type="text" placeholder="To"
-                               class="form-control positiveNumber"
+                               class="form-control positiveNumber search-border-radius"
                                id="PeriodFeeToInput"
                                pattern="[0-9]*(\.[0-9]+)?"
                                oninput="this.value = this.value.replace(/[^0-9.]/g, '')">
