@@ -1,5 +1,7 @@
 package com.alepo.se.extension.listener;
 
+import com.alepo.se.extension.model.RoleMapping;
+import com.alepo.se.extension.service.RoleMappingLocalServiceUtil;
 import com.liferay.portal.kernel.exception.ModelListenerException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
@@ -22,7 +24,7 @@ import org.osgi.service.component.annotations.Component;
  * integrity, and perform additional processing associated with role management.
  *
  * @AIGeneratedComment.
- * 
+ *
  * @author jitendra.jaware
  */
 @Component(immediate = true, service = ModelListener.class)
@@ -59,6 +61,12 @@ public class RoleModelListener extends BaseModelListener<Role>
             else if (rolesList.contains(userRole.getName()))
             {
                 userRole.setSubtype("System Admin");
+            }
+            if (userRole.getName().equalsIgnoreCase("Billing Manager") || userRole.getName().equalsIgnoreCase("Ticket Owner")
+                    || userRole.getName().equalsIgnoreCase("Customer Service"))
+            {
+                RoleMapping roleMapping = RoleMappingLocalServiceUtil.getRoleMapping(userRole.getRoleId());
+                roleMapping.setParentRole("Tenant Admin");
             }
             logger_.debug("Setting subtype for RoleName :" + userRole.getName() + " Subtype :" + userRole.getSubtype());
         }

@@ -47,7 +47,8 @@ public class SystemUserImportHelper
         boolean isDefaultTenant = company.getWebId().equalsIgnoreCase(PropsUtil.get(PropsKeys.COMPANY_DEFAULT_WEB_ID));
         String fileLocation = isDefaultTenant
                 ? AdminConstants.ASE_FOLDER + File.separator + "TPL" + File.separator + "systemusers_ext.properties"
-                : AdminConstants.ASE_FOLDER + File.separator + company.getCompanyId() + "TPL" + File.separator + "systemusers_ext.properties";
+                : AdminConstants.ASE_FOLDER + File.separator + company.getCompanyId() + File.separator + "TPL" + File.separator
+                        + "systemusers_ext.properties";
         File importFile = new File(fileLocation);
         File importedFile = new File(importFile.getParent() + "imported" + File.separator + "systemusers_ext.properties");
         if (importFile.exists() && !importedFile.exists())
