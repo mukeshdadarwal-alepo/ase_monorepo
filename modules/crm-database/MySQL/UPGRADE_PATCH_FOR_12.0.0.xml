@@ -3163,4 +3163,194 @@
     <changeSet author='ruhi.sharma' id='01April2025_09:15:00_tag'>
         <tagDatabase tag='12.3.4_01April2025_09:15:00' />
     </changeSet>
+	<changeSet author='ruhi.sharma' id='02April2025_14:30:00'>
+        <comment>SER-13061 : Implement Role-Based Access (RBA) for all remaining fields and sections in Customer 360 of Manage Customer page</comment>
+        <sql>
+            <![CDATA[
+                INSERT INTO portletfieldstable (`PORTLETNAME`, `CONTROLLNAME`, `CONTROLLTYPE`, `CONTROLLKEY`, `MANDATORY`, `SYSTEMMANDATORY`) 
+                VALUES ('customerview_WAR_subscribermanagement5231', 'userDetails_subscriptionInformation', 'text', 'subscriptionInformation', '0', '0');
+                
+                INSERT INTO portletfieldstable (`PORTLETNAME`, `CONTROLLNAME`, `CONTROLLTYPE`, `CONTROLLKEY`, `MANDATORY`, `SYSTEMMANDATORY`) 
+                VALUES ('customerview_WAR_subscribermanagement5231', 'userDetails_contractInformation', 'text', 'contractInformation', '0', '0');
+                
+                INSERT INTO portletfieldstable (PORTLETNAME, CONTROLLNAME, CONTROLLTYPE, CONTROLLKEY, MANDATORY, SYSTEMMANDATORY) 
+                VALUES ('customerview_WAR_subscribermanagement5231', 'userDetails_freeze', 'text', 'freeze', '0', '0');
+                
+                INSERT INTO portletfieldstable (PORTLETNAME, CONTROLLNAME, CONTROLLTYPE, CONTROLLKEY, MANDATORY, SYSTEMMANDATORY) 
+                VALUES ('customerview_WAR_subscribermanagement5231', 'userDetails_postPayment', 'text', 'postPayment', '0', '0');
+                
+                INSERT INTO portletfieldstable (PORTLETNAME, CONTROLLNAME, CONTROLLTYPE, CONTROLLKEY, MANDATORY, SYSTEMMANDATORY) 
+                VALUES ('customerview_WAR_subscribermanagement5231', 'userDetails_manualRenew', 'text', 'manualRenew', '0', '0');
+                
+                INSERT INTO portletfieldstable (PORTLETNAME, CONTROLLNAME, CONTROLLTYPE, CONTROLLKEY, MANDATORY, SYSTEMMANDATORY) 
+                VALUES ('customerview_WAR_subscribermanagement5231', 'userDetails_rewardPointRedem', 'text', 'rewardPointRedem', '0', '0');
+                
+                INSERT INTO portletfieldstable (PORTLETNAME, CONTROLLNAME, CONTROLLTYPE, CONTROLLKEY, MANDATORY, SYSTEMMANDATORY) 
+                VALUES ('customerview_WAR_subscribermanagement5231', 'userDetails_provisioningStatus', 'text', 'provisioningStatus', '0', '0');
+                
+                INSERT INTO portletfieldstable (PORTLETNAME, CONTROLLNAME, CONTROLLTYPE, CONTROLLKEY, MANDATORY, SYSTEMMANDATORY) 
+                VALUES ('customerview_WAR_subscribermanagement5231', 'userDetails_subscription', 'text', 'subscription', '0', '0');
+                
+                INSERT INTO portletfieldstable (PORTLETNAME, CONTROLLNAME, CONTROLLTYPE, CONTROLLKEY, MANDATORY, SYSTEMMANDATORY) 
+                VALUES ('customerview_WAR_subscribermanagement5231', 'userDetails_eopPlanName', 'text', 'eopPlanName', '0', '0');
+                
+                INSERT INTO portletfieldstable (PORTLETNAME, CONTROLLNAME, CONTROLLTYPE, CONTROLLKEY, MANDATORY, SYSTEMMANDATORY) 
+                VALUES ('customerview_WAR_subscribermanagement5231', 'userDetails_planChangeScheduled', 'text', 'planChangeScheduled', '0', '0');
+                
+                INSERT INTO portletfieldstable (PORTLETNAME, CONTROLLNAME, CONTROLLTYPE, CONTROLLKEY, MANDATORY, SYSTEMMANDATORY) 
+                VALUES ('customerview_WAR_subscribermanagement5231', 'userDetails_paymentResponsible', 'text', 'paymentResponsible', '0', '0');
+                
+                UPDATE portletfieldstable SET CONTROLLKEY = 'startDate' 
+                WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_startDate' AND CONTROLLKEY = 'START_DATE';
+                
+                INSERT INTO portletfieldstable (PORTLETNAME, CONTROLLNAME, CONTROLLTYPE, CONTROLLKEY, MANDATORY, SYSTEMMANDATORY) 
+                VALUES ('customerview_WAR_subscribermanagement5231', 'userDetails_firstLogon', 'text', 'firstLogon', '0', '0');
+                
+                UPDATE portletfieldstable SET CONTROLLKEY = 'hotlinestatus' 
+                WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_hotlineStatus' AND CONTROLLKEY = 'HOTLINESTATUS';
+                
+                INSERT INTO portletfieldstable (PORTLETNAME, CONTROLLNAME, CONTROLLTYPE, CONTROLLKEY, MANDATORY, SYSTEMMANDATORY) 
+                VALUES ('customerview_WAR_subscribermanagement5231', 'userDetails_hotlinestatus', 'text', 'hotlinestatus', '0', '0');
+                
+                UPDATE portletfieldstable SET CONTROLLKEY = 'rewardpoints' 
+                WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_rewardPointStatement' AND CONTROLLKEY = 'REWARD_POINT_STATEMENT';
+                
+                UPDATE portletfieldstable SET CONTROLLKEY = 'addDataPass' 
+                WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_addDataPass' AND CONTROLLKEY = 'ADDDATAPASS';
+                
+                INSERT INTO portletfieldstable (PORTLETNAME, CONTROLLNAME, CONTROLLTYPE, CONTROLLKEY, MANDATORY, SYSTEMMANDATORY) 
+                VALUES ('customerview_WAR_subscribermanagement5231', 'userDetails_finaliseaccount', 'text', 'finaliseaccount', '0', '0');
+                
+                INSERT INTO portletfieldstable (PORTLETNAME, CONTROLLNAME, CONTROLLTYPE, CONTROLLKEY, MANDATORY, SYSTEMMANDATORY) 
+                VALUES ('customerview_WAR_subscribermanagement5231', 'userDetails_notificationPreference', 'text', 'notificationPreference', '0', '0');
+                
+                INSERT INTO portletfieldstable (PORTLETNAME, CONTROLLNAME, CONTROLLTYPE, CONTROLLKEY, MANDATORY, SYSTEMMANDATORY) 
+                VALUES ('customerview_WAR_subscribermanagement5231', 'userDetails_mainWalletBalance', 'text', 'mainWalletBalance', '0', '0');
+                
+                INSERT INTO portletfieldstable (PORTLETNAME, CONTROLLNAME, CONTROLLTYPE, CONTROLLKEY, MANDATORY, SYSTEMMANDATORY) 
+                VALUES ('customerview_WAR_subscribermanagement5231', 'userDetails_outstandingBalance', 'text', 'outstandingBalance', '0', '0');
+                
+                UPDATE portletfieldstable SET CONTROLLKEY = 'maxDebt' 
+                WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_maxDebt' AND CONTROLLKEY = 'MAX_DEBT';
+                
+                INSERT INTO portletfieldstable (PORTLETNAME, CONTROLLNAME, CONTROLLTYPE, CONTROLLKEY, MANDATORY, SYSTEMMANDATORY) 
+                VALUES ('customerview_WAR_subscribermanagement5231', 'userDetails_manualexpiration', 'text', 'manualexpiration', '0', '0');
+                
+                UPDATE portletfieldstable SET CONTROLLKEY = 'expiryDate' 
+                WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_expiryDate' AND CONTROLLKEY = 'EXPIRY_DATE';
+                
+                INSERT INTO portletfieldstable (PORTLETNAME, CONTROLLNAME, CONTROLLTYPE, CONTROLLKEY, MANDATORY, SYSTEMMANDATORY) 
+                VALUES ('customerview_WAR_subscribermanagement5231', 'userDetails_status', 'text', 'status', '0', '0');
+                
+                INSERT INTO portletfieldstable (PORTLETNAME, CONTROLLNAME, CONTROLLTYPE, CONTROLLKEY, MANDATORY, SYSTEMMANDATORY) 
+                VALUES ('customerview_WAR_subscribermanagement5231', 'userDetails_autoDataTopup', 'text', 'autoDataTopup', '0', '0');
+                
+                INSERT INTO portletfieldstable (PORTLETNAME, CONTROLLNAME, CONTROLLTYPE, CONTROLLKEY, MANDATORY, SYSTEMMANDATORY) 
+                VALUES ('customerview_WAR_subscribermanagement5231', 'userDetails_INVOICE_PREFERENCE', 'text', 'INVOICE_PREFERENCE', '0', '0');
+                
+                INSERT INTO portletfieldstable (PORTLETNAME, CONTROLLNAME, CONTROLLTYPE, CONTROLLKEY, MANDATORY, SYSTEMMANDATORY) 
+                VALUES ('customerview_WAR_subscribermanagement5231', 'userDetails_INVOICE_PREFERENCE', 'text', 'invoicePreference', '0', '0');
+                
+                INSERT INTO portletfieldstable (PORTLETNAME, CONTROLLNAME, CONTROLLTYPE, CONTROLLKEY, MANDATORY, SYSTEMMANDATORY) 
+                VALUES ('customerview_WAR_subscribermanagement5231', 'userDetails_contractName', 'text', 'contractName', '0', '0');
+                
+                INSERT INTO portletfieldstable (PORTLETNAME, CONTROLLNAME, CONTROLLTYPE, CONTROLLKEY, MANDATORY, SYSTEMMANDATORY) 
+                VALUES ('customerview_WAR_subscribermanagement5231', 'userDetails_contractDescription', 'text', 'contractDescription', '0', '0');
+                
+                INSERT INTO portletfieldstable (PORTLETNAME, CONTROLLNAME, CONTROLLTYPE, CONTROLLKEY, MANDATORY, SYSTEMMANDATORY) 
+                VALUES ('customerview_WAR_subscribermanagement5231', 'userDetails_contractTenure', 'text', 'contractTenure', '0', '0');
+                
+                INSERT INTO portletfieldstable (PORTLETNAME, CONTROLLNAME, CONTROLLTYPE, CONTROLLKEY, MANDATORY, SYSTEMMANDATORY) 
+                VALUES ('customerview_WAR_subscribermanagement5231', 'userDetails_contract', 'text', 'contract', '0', '0');
+                
+                INSERT INTO portletfieldstable (PORTLETNAME, CONTROLLNAME, CONTROLLTYPE, CONTROLLKEY, MANDATORY, SYSTEMMANDATORY) 
+                VALUES ('customerview_WAR_subscribermanagement5231', 'userDetails_timeSpentInContract', 'text', 'timeSpentInContract', '0', '0');
+                
+                INSERT INTO portletfieldstable (PORTLETNAME, CONTROLLNAME, CONTROLLTYPE, CONTROLLKEY, MANDATORY, SYSTEMMANDATORY) 
+                VALUES ('customerview_WAR_subscribermanagement5231', 'userDetails_subscriptionIdentifier', 'text', 'subscriptionIdentifier', '0', '0');
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                    DELETE FROM portletfieldstable WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_subscriptionInformation' AND CONTROLLKEY = 'subscriptionInformation';
+                    
+                    DELETE FROM portletfieldstable WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_contractInformation' AND CONTROLLKEY = 'contractInformation';
+                    
+                    DELETE FROM portletfieldstable WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_freeze' AND CONTROLLKEY = 'freeze';
+                    
+                    DELETE FROM portletfieldstable WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_postPayment' AND CONTROLLKEY = 'postPayment';
+                    
+                    DELETE FROM portletfieldstable WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_manualRenew' AND CONTROLLKEY = 'manualRenew';
+                    
+                    DELETE FROM portletfieldstable WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_rewardPointRedem' AND CONTROLLKEY = 'rewardPointRedem';
+                    
+                    DELETE FROM portletfieldstable WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_provisioningStatus' AND CONTROLLKEY = 'provisioningStatus';
+                    
+                    DELETE FROM portletfieldstable WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_subscription' AND CONTROLLKEY = 'subscription';
+                    
+                    DELETE FROM portletfieldstable WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_eopPlanName' AND CONTROLLKEY = 'eopPlanName';
+                    
+                    DELETE FROM portletfieldstable WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_planChangeScheduled' AND CONTROLLKEY = 'planChangeScheduled';
+                    
+                    DELETE FROM portletfieldstable WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_paymentResponsible' AND CONTROLLKEY = 'paymentResponsible';
+                    
+                    UPDATE portletfieldstable SET CONTROLLKEY = 'START_DATE' 
+                    WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_startDate' AND CONTROLLKEY = 'startDate';
+                    
+                    DELETE FROM portletfieldstable WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_firstLogon' AND CONTROLLKEY = 'firstLogon';
+                    
+                    UPDATE portletfieldstable SET CONTROLLKEY = 'HOTLINESTATUS' 
+                    WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_hotlineStatus' AND CONTROLLKEY = 'hotlinestatus';
+                    
+                    DELETE FROM portletfieldstable WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_hotlinestatus' AND CONTROLLKEY = 'hotlinestatus';
+                    
+                    UPDATE portletfieldstable SET CONTROLLKEY = 'REWARD_POINT_STATEMENT' 
+                    WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_rewardPointStatement' AND CONTROLLKEY = 'rewardpoints';
+                    
+                    UPDATE portletfieldstable SET CONTROLLKEY = 'ADDDATAPASS' 
+                    WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_addDataPass' AND CONTROLLKEY = 'addDataPass';
+                    
+                    DELETE FROM portletfieldstable WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_finaliseaccount' AND CONTROLLKEY = 'finaliseaccount';
+                    
+                    DELETE FROM portletfieldstable WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_notificationPreference' AND CONTROLLKEY = 'notificationPreference';
+                    
+                    DELETE FROM portletfieldstable WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_mainWalletBalance' AND CONTROLLKEY = 'mainWalletBalance';
+                    
+                    DELETE FROM portletfieldstable WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_outstandingBalance' AND CONTROLLKEY = 'outstandingBalance';
+                    
+                    UPDATE portletfieldstable SET CONTROLLKEY = 'MAX_DEBT' 
+                    WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_maxDebt' AND CONTROLLKEY = 'maxDebt';
+                    
+                    DELETE FROM portletfieldstable WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_manualexpiration' AND CONTROLLKEY = 'manualexpiration';
+                    
+                    UPDATE portletfieldstable SET CONTROLLKEY = 'EXPIRY_DATE' 
+                    WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_expiryDate' AND CONTROLLKEY = 'expiryDate';
+                    
+                    DELETE FROM portletfieldstable WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_status' AND CONTROLLKEY = 'status';
+                    
+                    DELETE FROM portletfieldstable WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_autoDataTopup' AND CONTROLLKEY = 'autoDataTopup';
+                    
+                    DELETE FROM portletfieldstable WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_INVOICE_PREFERENCE' AND CONTROLLKEY = 'INVOICE_PREFERENCE';
+                    
+                    DELETE FROM portletfieldstable WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_INVOICE_PREFERENCE' AND CONTROLLKEY = 'invoicePreference';
+                    
+                    DELETE FROM portletfieldstable WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_contractName' AND CONTROLLKEY = 'contractName';
+                    
+                    DELETE FROM portletfieldstable WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_contractDescription' AND CONTROLLKEY = 'contractDescription';
+                    
+                    DELETE FROM portletfieldstable WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_contractTenure' AND CONTROLLKEY = 'contractTenure';
+                    
+                    DELETE FROM portletfieldstable WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_contract' AND CONTROLLKEY = 'contract';
+                    
+                    DELETE FROM portletfieldstable WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_timeSpentInContract' AND CONTROLLKEY = 'timeSpentInContract';
+                    
+                    DELETE FROM portletfieldstable WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_subscriptionIdentifier' AND CONTROLLKEY = 'subscriptionIdentifier';
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='ruhi.sharma' id='02April2025_14:30:00_tag'>
+        <tagDatabase tag='12.3.4_02April2025_14:30:00' />
+    </changeSet>
 </databaseChangeLog>
