@@ -3269,6 +3269,9 @@
                 
                 INSERT INTO portletfieldstable (PORTLETNAME, CONTROLLNAME, CONTROLLTYPE, CONTROLLKEY, MANDATORY, SYSTEMMANDATORY) 
                 VALUES ('customerview_WAR_subscribermanagement5231', 'userDetails_subscriptionIdentifier', 'text', 'subscriptionIdentifier', '0', '0');
+			
+				INSERT INTO portletfieldstable (PORTLETNAME, CONTROLLNAME, CONTROLLTYPE, CONTROLLKEY, MANDATORY, SYSTEMMANDATORY) 
+                VALUES ('customerview_WAR_subscribermanagement5231', 'userDetails_comments', 'text', 'comments', '0', '0');
 			]]>
         </sql>
         <rollback>
@@ -3349,7 +3352,9 @@
                     DELETE FROM portletfieldstable WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_timeSpentInContract' AND CONTROLLKEY = 'timeSpentInContract';
                     
                     DELETE FROM portletfieldstable WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_subscriptionIdentifier' AND CONTROLLKEY = 'subscriptionIdentifier';
-				]]>
+				
+					DELETE FROM portletfieldstable WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_comments' AND CONTROLLKEY = 'comments';
+					]]>
             </sql>
         </rollback>
     </changeSet>
