@@ -227,31 +227,69 @@ function validateAndPopup(formId,title, url, _width=450, _height=630, dialogId){
 		modalPopup(title, url, _width,_height,dialogId);
 	}
 }
-function modalPopup(_title, _url, _width=450, _height=630, dialogId) {	
-	if(!dialogId){
-		dialogId =  'dialog-'+Liferay.ThemeDisplay.getPlid();
-	}
-	checkUserLoggedStatus();
-	Liferay.Util.openWindow(
-		{
-			dialog: {
-				cssClass: 'container-fluid-max-sm',
-				destroyOnHide: true,
-				centered: true,
-				//toolbars : false,
-				resizable : false,
-				modal : true,
-				height: _height,
-				width: _width
-			},
-			dialogIframe: {
-				bodyCssClass: 'custom-css-class'
-			},
-			id : dialogId,
-			title: Liferay.Language.get(""+_title),
-			uri: _url
-		}
-	);
+function modalPopup(_title, _url, _width=450, _height=630, dialogId) {
+    if(!dialogId){
+        dialogId = 'dialog-' + Liferay.ThemeDisplay.getPlid();
+    }
+    checkUserLoggedStatus();
+
+    Liferay.Util.openWindow({
+        dialog: {
+            cssClass: 'container-fluid-max-sm',
+            destroyOnHide: true,
+            centered: true,
+            resizable: false,
+            modal: true,
+            height: _height,
+            width: _width,
+            after: {
+                render: function(event) {
+                    const controlMenu = document.querySelector('.control-menu-container');
+                    if (controlMenu) {
+                        controlMenu.style.display = 'none';
+                    }
+                },
+                destroy: function(event) {
+                    restoreControlMenu();
+                }
+            }
+        },
+        dialogIframe: {
+            bodyCssClass: 'custom-css-class'
+        },
+        id: dialogId,
+        title: Liferay.Language.get(""+_title),
+        uri: _url
+    });
+}
+
+function restoreControlMenu() {
+    try {
+        const doc = parent.document || document;
+        const controlMenu = doc.querySelector('.control-menu-container');
+
+        if (controlMenu) {
+            controlMenu.style.position = '';
+            controlMenu.style.display = 'block';
+
+            // Reset any additional styles that might have been added
+            controlMenu.style.paddingRight = '';
+            controlMenu.style.marginTop = '';
+        }
+
+        // Clean up body
+        const body = doc.body;
+        body.classList.remove('modal-open');
+        body.style.paddingRight = '';
+
+        // Remove any lingering backdrop
+        const backdrop = doc.querySelector('.modal-backdrop');
+        if (backdrop) {
+            backdrop.remove();
+        }
+    } catch (e) {
+        console.error('Failed to restore control menu:', e);
+    }
 }
 /**
  * Following function is not required 
@@ -294,7 +332,7 @@ function closeForm(url) {
 	location.href=url;
 }
 
-function makeAjaxSubmit(formId, doFormReset, extendSuccessAction, onSuccessCallBack, onErrorCallBack, customMsgFlag ,buttonsToDisable) {
+function makeAjaxSubmit(formId, doFormReset, extendSuccessAction, onSuccessCallBack, onErrorCallBack, customMsgFlag ,buttonsToDisable, extendErrorAction) {
 	var actionHTML;
 	clearAlert();
 	jQuery('#' + formId).addClass('crudform error');
@@ -344,7 +382,14 @@ function makeAjaxSubmit(formId, doFormReset, extendSuccessAction, onSuccessCallB
 		    			resetForm(formId);
 		    		}
 				} else {
-					showErrorAlert($('#' + formId), data.statusText);
+					if(extendErrorAction)
+					{
+						onErrorExecute(data);
+					}
+					else
+					{
+						showErrorAlert($('#' + formId), data.statusText);
+					}
 				}
 				resetProgressAlert($('#' + formId));
 			}catch(err){
@@ -1354,14 +1399,15 @@ function padZeros(num) {
 }
 
 
-function processAjaxPostRequest(restAPIURL,postData, callBackFunction)
+function processAjaxPostRequest(restAPIURL,postData, callBackFunction, isSync)
 {
-	
+
 	$.ajax({
 		"dataType": 'json',
 		"type" : 'post',
 		"url" : restAPIURL,
 		'data' : postData,
+		'async': (isSync === true) ? false : true,
 		success: function(data)
 		{
 		   callBackFunction(null,data);	
@@ -1465,6 +1511,26 @@ function getQueryParameters() {
   
   return queryParams;
 }
+
+
+function syncAccordionIcon() {
+    $('.alepo-list-search').each(function() {
+        const accordionToggle = $(this).find('.accordion-toggle');
+        const collapseElement = $($(this).data('target'));
+
+        // Check if the collapse is actually shown
+        if (collapseElement.hasClass('show')) {
+            // Accordion is open
+            accordionToggle.removeClass('collapsed');
+            $(this).attr('aria-expanded', 'true');
+        } else {
+            // Accordion is closed
+            accordionToggle.addClass('collapsed');
+            $(this).attr('aria-expanded', 'false');
+        }
+    });
+}
+
 function removeFile()
  {
    $('#fileName').text('');

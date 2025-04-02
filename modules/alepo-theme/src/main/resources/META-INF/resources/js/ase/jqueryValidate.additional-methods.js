@@ -108,6 +108,11 @@ $.validator.addMethod( "accept", function( value, element, param ) {
 				if ( !file.type.match( regex ) ) {
 					return false;
 				}
+				
+				// Check for non-empty file
+				if (file.size === 0) {
+					return false; 
+				}
 			}
 		}
 	}
@@ -115,7 +120,7 @@ $.validator.addMethod( "accept", function( value, element, param ) {
 	// Either return true because we've validated each file, or because the
 	// browser does not support element.files and the FileList feature
 	return true;
-}, $.validator.format( "Please enter a value with a valid mimetype." ) );
+}, $.validator.format( "Please enter a value with a valid mimetype and non-empty content." ) );
 
 $.validator.addMethod( "alphanumeric", function( value, element ) {
 	return this.optional( element ) || /^\w+$/i.test( value );
@@ -1515,7 +1520,7 @@ $.validator.addMethod( "mobile", function( value, element ) {
 
 $.validator.addMethod( "ipAddress", function( value, element ) {
 	return this.optional( element ) || /^(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)$/i.test( value );
-}, "Invalid IP address." );
+}, "Please enter a valid IP v4 address." );
 
 $.validator.addMethod("notPastDate", function(value, element) {	
 	 if(value!=""){

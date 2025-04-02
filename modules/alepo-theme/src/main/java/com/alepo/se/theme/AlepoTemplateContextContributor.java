@@ -22,6 +22,7 @@ import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.WebKeys;
 import com.liferay.portal.util.PropsUtil;
 
+import java.net.URL;
 import java.text.SimpleDateFormat;
 import java.util.Arrays;
 import java.util.Date;
@@ -53,8 +54,8 @@ public class AlepoTemplateContextContributor implements TemplateContextContribut
     private ModuleServiceLifecycle _systmeCheckInitialized;
     @Reference
     SystemConfigurationsLocalService systemConfigurationsLocalService;
-    private static final String DEFAULT_COLOR_SCHEME = "'crimson': {'50': '#fff0f1','100': '#ffe2e4','200': '#ffc9cf','300': '#ff9da9','400': '#ff667b','500': '#ff3152','600': '#f00e3c','700': '#e10538','800': '#aa0732','900': '#910a31','950': '#520016'}";
-
+    private static final String DEFAULT_COLOR_SCHEME = "'bay-of-many': {'50': '#eff6ff','100': '#dbebfe','200': '#c0ddfd','300': '#94c8fc','400': '#62a9f8','500': '#3d87f4','600': '#2769e9','700': '#1f54d6','800': '#2045ad','900': '#1f3d88','950': '#182753'}";
+    
     @Reference
     private DLAppLocalService dlAppLocalService;
 
@@ -81,6 +82,8 @@ public class AlepoTemplateContextContributor implements TemplateContextContribut
         contextObjects.put("toastTimeProperty", getToastTimeProperty());
         contextObjects.put("logo_light_path", getLogoUrl(themeDisplay, "logo-light"));
         contextObjects.put("logo_dark_path", getLogoUrl(themeDisplay, "logo-dark"));
+        contextObjects.put("infographics_light_path", getInfographicsUrl(themeDisplay, "infographics-light"));
+        contextObjects.put("infographics_dark_path", getInfographicsUrl(themeDisplay, "infographics-dark"));
         boolean isDarkTheme = GetterUtil.getBoolean(
                 CookieKeys.getCookie(httpServletRequest, "darkTheme"), false);
 
@@ -131,7 +134,7 @@ public class AlepoTemplateContextContributor implements TemplateContextContribut
             return url;
         } catch (NoSuchFileEntryException e) {
             // This is an expected scenario when the file doesn't exist, so we'll log it as INFO
-            LOGGER.info("Logo not found in Document Library. Using default path.");
+            LOGGER.trace("Logo not found in Document Library. Using default path.");
         } catch (PortalException e) {
             LOGGER.warn("Unexpected error retrieving logo image from Document Library");
         }
@@ -160,6 +163,32 @@ public class AlepoTemplateContextContributor implements TemplateContextContribut
         }
     }
 
+    private String getInfographicsUrl(ThemeDisplay themeDisplay, String defaultFileName) {
+        String fileName = defaultFileName.replace(".svg", "");
+
+        LOGGER.trace("Getting infographics URL for fileName: " + fileName);
+
+        try {
+            // Try to get the file from Document Library
+            FileEntry fileEntry = dlAppLocalService.getFileEntry(
+                    themeDisplay.getScopeGroupId(),
+                    DLFolderConstants.DEFAULT_PARENT_FOLDER_ID,
+                    fileName
+            );
+
+            if (fileEntry != null) {
+                String url = "/documents/" + themeDisplay.getScopeGroupId() + "/" +
+                        fileEntry.getFolderId() + "/" + fileEntry.getTitle();
+                LOGGER.trace("Using Document Library URL: " + url);
+                return url;
+            }
+        } catch (Exception e) {
+            LOGGER.trace("File not found in Document Library, using theme fallback", e);
+        }
+
+        // If we get here, use theme fallback
+        return "/o/wintersky-theme/images/infographics/" + defaultFileName + ".svg";
+    }
 
     private Map<String, String> parseColorConfig(String colorConfig)
     {
