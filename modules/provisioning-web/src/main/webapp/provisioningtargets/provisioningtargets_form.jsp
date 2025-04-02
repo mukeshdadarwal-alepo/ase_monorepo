@@ -44,7 +44,7 @@
 	request.setAttribute("actionURL", actionURL);
 %>
 <script type="text/javascript">
-	var $errorLabel = '<label generated="true" class="error" style="display: inline;"><br>Duplicate value</label>';
+	var $errorLabel = '<label generated="true" class="error ml-3" style="display: inline;"><br>Duplicate value</label>';
 	var rowNumber = parseInt('<%= (tempParameterIndex + 1) %>');
 	function addParameterRow()
 	{
@@ -136,7 +136,7 @@
 	    $('.manualCheck').remove();
 	    $('[name=targetparametername]').each(function() {
 	        if ($(this).val() == "") {
-	            $(this).after('<label generated="true" class="error manualCheck" style="display: inline;"><br>Field is required.</label>');
+	            $(this).after('<label generated="true" class="error ml-3 pt-4 manualCheck"><br>This field is required.</label>');
 	            returnVal = false;
 	        }
 	    });
@@ -146,6 +146,25 @@
 <style>
  #targetParameterTable{
  border-bottom: 1px solid #111 !important;
+ }
+ #add-button{
+	 border-radius: 15px !important;
+ }
+ #targetParameterTable td {
+	 position: relative;
+	 height: 65px;
+ }
+
+ #targetParameterTable label.error,
+ #targetParameterTable label.manualCheck {
+	 position: absolute;
+	 bottom: 0;
+	 left: 10px;
+	 margin: 0;
+ }
+
+ #targetParameterTable input {
+	 margin-bottom: 10px;
  }
 </style>
 <alepo-core:div class="card">
@@ -202,7 +221,7 @@
 			    </alepo-core:div>
 			    
 			    <alepo-core:div class="col-md-6 pb-2" dependson="active">
-			        <alepo-core:div class="row" dependson="active">
+			        <alepo-core:div class="row px-1" dependson="active">
 			        	<alepo-core:check checked="${provisioningTargets.active eq true}" name="active" />
 			            <label>
 			                <alepo-core:message key="p_active" />
@@ -211,7 +230,7 @@
 			    </alepo-core:div>
 			    
 			    <alepo-core:div class="col-md-6 pb-2" dependson="async">
-			        <alepo-core:div class="row" dependson="async">
+			        <alepo-core:div class="row px-1" dependson="async">
 			        	<alepo-core:check checked="${provisioningTargets.async eq true}" name="async" />
 			            <label>
 			                <alepo-core:message key="p_async" />
@@ -232,7 +251,7 @@
 			    </alepo-core:div>
 			    
 			    <alepo-core:div class="col-md-6 pb-2" dependson="basicauth">
-			        <alepo-core:div class="row" dependson="basicauth">
+			        <alepo-core:div class="row px-1" dependson="basicauth">
 			        	<alepo-core:check checked="${provisioningTargets.basicAuth eq true}" name="basicauth" />
 			            <label>
 			                <alepo-core:message key="p_basicauth" />
@@ -269,7 +288,7 @@
 			                    <alepo-core:message key="TARGET_SYSTEM_PARAMETER" /></label>
 			                </legend>
 			                <alepo-core:div>
-								<button type="button" onclick="addParameterRow();" class="add-button float-right"><i class="fa-solid fa-plus btn-icon"></i> <alepo-core:message key='ADD' /></button>
+								<button type="button" id="add-button" onclick="addParameterRow();" class="add-button float-right btn btn-primary"><i class="fa-solid fa-plus btn-icon"></i> <alepo-core:message key='ADD' /></button>
 			                </alepo-core:div>
 			                <br>
 			                <table border="1" id="targetParameterTable">
