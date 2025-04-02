@@ -3167,6 +3167,9 @@
         <comment>SER-13061 : Implement Role-Based Access (RBA) for all remaining fields and sections in Customer 360 of Manage Customer page</comment>
         <sql>
             <![CDATA[
+				INSERT INTO `lportal`.`portletfieldstable` (`PORTLETNAME`, `CONTROLLNAME`, `CONTROLLTYPE`, `CONTROLLKEY`, `MANDATORY`, `SYSTEMMANDATORY`) 
+				VALUES ('customerview_WAR_subscribermanagement5231', 'userDetails_billingInformation', 'text', 'billingInformation', '0', '0');
+
                 INSERT INTO portletfieldstable (`PORTLETNAME`, `CONTROLLNAME`, `CONTROLLTYPE`, `CONTROLLKEY`, `MANDATORY`, `SYSTEMMANDATORY`) 
                 VALUES ('customerview_WAR_subscribermanagement5231', 'userDetails_subscriptionInformation', 'text', 'subscriptionInformation', '0', '0');
                 
@@ -3273,6 +3276,8 @@
         <rollback>
             <sql>
                 <![CDATA[
+					DELETE FROM portletfieldstable WHERE `PORTLETNAME` = 'customerview_WAR_subscribermanagement5231' AND `CONTROLLNAME` = 'userDetails_billingInformation' AND `CONTROLLKEY` = 'billingInformation';
+					
                     DELETE FROM portletfieldstable WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_subscriptionInformation' AND CONTROLLKEY = 'subscriptionInformation';
                     
                     DELETE FROM portletfieldstable WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_contractInformation' AND CONTROLLKEY = 'contractInformation';
