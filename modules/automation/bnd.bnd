@@ -1,6 +1,6 @@
 Bundle-Name: Alepo Configuration Automation
 Bundle-SymbolicName: com.alepo.se.automation
-Bundle-Version: 12.3.0
+Bundle-Version: 12.3.1
 Export-Package: com.alepo.se.automation.api
 Import-Package: !com.google.crypto.*,\
 	!net.shibboleth.utilities*,\
@@ -8,5 +8,6 @@ Import-Package: !com.google.crypto.*,\
 	!org.cryptomator.*,\
 	!org.joda.time.*,\
 	!org.opensaml.*,\
+	!com.google.errorprone.annotations,\
 	*
 -fixupmessages: "Classes found in the wrong directory"; restrict:=error; is:=warning	

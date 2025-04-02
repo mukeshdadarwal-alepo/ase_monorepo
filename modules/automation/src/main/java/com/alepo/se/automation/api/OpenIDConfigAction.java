@@ -33,10 +33,13 @@ import org.osgi.service.component.annotations.Reference;
 
 
 @Component(immediate = true, property = {"key=application.startup.events", "service.ranking:Integer=10"}, service = LifecycleAction.class)
-public class KeycloakConfigAction implements LifecycleAction
+public class OpenIDConfigAction implements LifecycleAction
 {
 
-    public static Log _logger = LogFactoryUtil.getLog(KeycloakConfigAction.class);
+    public static Log _logger = LogFactoryUtil.getLog(OpenIDConfigAction.class);
+    private static final String PROVIDER_KEYCLOAK = "keycloak";
+    private static final String PROVIDER_OKTA = "okta";
+    
     //
     @Reference(target = "(!(filter.visibility=*))")
     private ConfigurationModelRetriever _configurationModelRetriever;
@@ -48,15 +51,15 @@ public class KeycloakConfigAction implements LifecycleAction
     @Override
     public void processLifecycleEvent(LifecycleEvent lifecycleEvent) throws ActionException
     {
-        if (GetterUtil.getBoolean(PropsUtil.get("alepo.keycloak.sso.enabled"), false))
+        if (GetterUtil.getBoolean(PropsUtil.get("alepo.sso.enabled"), false))
         {
-            _logger.info("'alepo.keycloak.sso.enabled' is set to be true, will configure openID connect configuration ! ");
+            _logger.info("'alepo.sso.enabled' is set to be true, will configure openID connect configuration ! ");
             createOpenIDConnectConfiguration();
             _logger.info("createOpenIDConnectConfiguration called successfully !");
         }
         else
         {
-            _logger.info("'alepo.keycloak.sso.enabled' is set to be false, will delete existing openID connect configuration ! ");
+            _logger.info("'alepo.sso.enabled' is set to be false, will delete existing openID connect configuration ! ");
             deleteOpenIDConnectConfiguration();
             _logger.info("deleteOpenIDConnectConfiguration called successfully !");
         }
@@ -169,17 +172,19 @@ public class KeycloakConfigAction implements LifecycleAction
         try
         {
             //
-            String issuerURL = GetterUtil.getString(PropsUtil.get("alepo.keycloak.issuerURL"), StringPool.BLANK);
-            String openIdConnectClientId = GetterUtil.getString(PropsUtil.get("alepo.keycloak.openIdConnectClientId"), StringPool.BLANK);
-            String openIdConnectClientSecret = GetterUtil.getString(PropsUtil.get("alepo.keycloak.openIdConnectClientSecret"), StringPool.BLANK);
-            String providerName = GetterUtil.getString(PropsUtil.get("alepo.keycloak.providerName"), StringPool.BLANK);
-            if (issuerURL.isBlank() || openIdConnectClientId.isBlank() || openIdConnectClientId.isBlank() || providerName.isBlank())
+            String issuerURL = GetterUtil.getString(PropsUtil.get("alepo.sso.issuerURL"), StringPool.BLANK);
+            String openIdConnectClientId = GetterUtil.getString(PropsUtil.get("alepo.sso.openIdConnectClientId"), StringPool.BLANK);
+            String openIdConnectClientSecret = GetterUtil.getString(PropsUtil.get("alepo.sso.openIdConnectClientSecret"), StringPool.BLANK);
+            String providerName = GetterUtil.getString(PropsUtil.get("alepo.sso.providerName"), StringPool.BLANK);
+            String provider = GetterUtil.getString(PropsUtil.get("alepo.sso.provider"), StringPool.BLANK);
+            if (issuerURL.isBlank() || openIdConnectClientId.isBlank() || openIdConnectClientId.isBlank() || providerName.isBlank() || provider.isBlank())
             {
                 _logger.error("Please check the following configuration properties in portal-ext.properties");
-                _logger.error(" alepo.keycloak.issuerURL                 = " + issuerURL);
-                _logger.error(" alepo.keycloak.openIdConnectClientId     = " + openIdConnectClientId);
-                _logger.error(" alepo.keycloak.openIdConnectClientSecret = " + openIdConnectClientSecret);
-                _logger.error(" alepo.keycloak.providerName              = " + providerName);
+                _logger.error(" alepo.sso.issuerURL                 = " + issuerURL);
+                _logger.error(" alepo.sso.openIdConnectClientId     = " + openIdConnectClientId);
+                _logger.error(" alepo.sso.openIdConnectClientSecret = " + openIdConnectClientSecret);
+                _logger.error(" alepo.sso.providerName              = " + providerName);
+                _logger.error(" alepo.sso.provider              = " + provider);
                 throw new ProviderException("OpenId Connect provider information is not properly configured ! ");
             }
             //
@@ -187,16 +192,31 @@ public class KeycloakConfigAction implements LifecycleAction
             dictionary.put("openIdConnectClientSecret", openIdConnectClientSecret);
             dictionary.put("providerName", providerName);
             dictionary.put("issuerURL", issuerURL);
-            dictionary.put("authorizationEndPoint", issuerURL + "/protocol/openid-connect/auth");
-            dictionary.put("jwksURI", issuerURL + "/protocol/openid-connect/certs");
-            dictionary.put("tokenEndPoint", issuerURL + "/protocol/openid-connect/token");
-            dictionary.put("userInfoEndPoint", issuerURL + "/protocol/openid-connect/userinfo");
-            dictionary.put("scopes", "openid email profile");
+            /**
+             * Added "offline_access" scope to request refresh tokens from the OpenID provider.
+             * Without this scope, the authentication flow will not return refresh tokens,
+             * which are necessary for maintaining user sessions without requiring re-authentication
+             * when access tokens expire.
+             */
+            dictionary.put("scopes", "openid email profile offline_access");
             dictionary.put("subjectTypes", new String[]{"public"});
             dictionary.put("tokenConnectionTimeout", 1000);
             dictionary.put("idTokenSigningAlgValues", new String[]{"RS256"});
-            dictionary.put("discoveryEndPoint", "");
             dictionary.put("discoveryEndPointCacheInMillis", 360000);
+           
+			if (PROVIDER_KEYCLOAK.equals(provider.toLowerCase())) {
+				dictionary.put("authorizationEndPoint", issuerURL + "/protocol/openid-connect/auth");
+				dictionary.put("jwksURI", issuerURL + "/protocol/openid-connect/certs");
+				dictionary.put("tokenEndPoint", issuerURL + "/protocol/openid-connect/token");
+				dictionary.put("userInfoEndPoint", issuerURL + "/protocol/openid-connect/userinfo");
+				dictionary.put("discoveryEndPoint", "");
+			} else if (PROVIDER_OKTA.equals(provider.toLowerCase())) {
+				dictionary.put("authorizationEndPoint", issuerURL + "/oauth2/v1/authorize");
+		        dictionary.put("jwksURI", issuerURL + "/oauth2/v1/keys");
+		        dictionary.put("tokenEndPoint", issuerURL + "/oauth2/v1/token");
+		        dictionary.put("userInfoEndPoint", issuerURL + "/oauth2/v1/userinfo");
+		        dictionary.put("discoveryEndPoint", issuerURL + "/.well-known/openid-configuration");
+			}
         }
         catch (Exception e)
         {
