@@ -233,7 +233,7 @@
 		<div class="customer-card-body">
 			<alepo-core:div dependson="billingInformation">
 
-            <alepo-core:div class="row py-2 my-2" >
+            <alepo-core:div class="row py-2 my-2 px-4" >
                 <alepo-core:div class="col-6 col-lg-3 pb-2" id="block2_mainWalletBalance" dependson="mainWalletBalance" style="display: none;">
                     <alepo-core:div class="row pb-2 main-gray-text">
                         <liferay-ui:message key="MAIN_WALLET_BALANCE"/>
