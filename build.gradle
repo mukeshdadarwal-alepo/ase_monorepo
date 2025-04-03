@@ -115,3 +115,7 @@ if (project.hasProperty("skipCheck")) {
   gradle.startParameter.excludedTaskNames += "check"
   gradle.startParameter.excludedTaskNames += "sonarqube"
 }
+tasks.named('distBundleTar', Tar) {
+    compression = Compression.GZIP
+    archiveExtension.set("tar.gz")
+}
