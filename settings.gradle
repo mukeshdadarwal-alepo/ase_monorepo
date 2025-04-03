@@ -20,11 +20,3 @@ buildscript {
 apply plugin: "net.saliman.properties"
 
 apply plugin: "com.liferay.workspace"
-
-gradle.beforeProject {
-    project ->
-
-    project.plugins.withType(ServiceBuilderPlugin) {
-        project.apply plugin: WSDDBuilderPlugin
-    }
-}

@@ -105,15 +105,10 @@ task copyRootGitProperties(type: Copy) {
      into "build/dist"
 }
 
-task copyWSDD(type: Copy) {
-    from ('modules/generic-webservice/generic-webservice-service/build/libs') {
-    include '*wsdd*.jar'
-    }
-     into "build/dist/osgi/modules/"
-}
-distBundle.finalizedBy copyWSDD
 distBundle.dependsOn(copyDatabase)
+distBundleInitBundle.dependsOn(copyDatabase)
 distBundle.finalizedBy generateGitProperties
+distBundleTar.dependsOn copyRootGitProperties
 generateGitProperties.finalizedBy copyRootGitProperties
 
 if (project.hasProperty("skipCheck")) {
