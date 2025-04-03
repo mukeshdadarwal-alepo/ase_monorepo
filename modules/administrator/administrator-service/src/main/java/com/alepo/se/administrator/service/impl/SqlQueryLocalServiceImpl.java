@@ -1,15 +1,14 @@
 package com.alepo.se.administrator.service.impl;
 
-import com.alepo.se.administrator.service.persistence.SqlQueryUtil;
 import com.alepo.se.administrator.model.SqlQuery;
 import com.alepo.se.administrator.service.base.SqlQueryLocalServiceBaseImpl;
+import com.alepo.se.administrator.service.persistence.SqlQueryUtil;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.Company;
-import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.CompanyLocalServiceUtil;
 
 import java.util.ArrayList;
