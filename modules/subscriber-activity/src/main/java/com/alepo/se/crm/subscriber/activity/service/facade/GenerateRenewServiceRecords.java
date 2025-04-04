@@ -27,7 +27,6 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 
-import org.apache.log4j.MDC;
 import org.springframework.util.CollectionUtils;
 
 
@@ -188,7 +187,7 @@ public final class GenerateRenewServiceRecords
                                     Long.parseLong(String.valueOf(objArray[0])), Long.parseLong(String.valueOf(objArray[1])),
                                     Boolean.parseBoolean(String.valueOf(objArray[4])), Integer.parseInt(String.valueOf(objArray[5])),
                                     Integer.parseInt(String.valueOf(objArray[6])), Boolean.parseBoolean(String.valueOf(objArray[7])),
-                                    Integer.parseInt(String.valueOf(objArray[8])), billigEndDate);
+                                    Integer.parseInt(String.valueOf(objArray[8])), billigEndDate, companyId);
                             Future<List<String>> bankQuerys = executor.submit(bankRenewalExcuteor);
                             for (String query : bankQuerys.get())
                             {
@@ -212,14 +211,13 @@ public final class GenerateRenewServiceRecords
                     String expreQueryPerUser = SqlQueriesUtil.getInstance().getQuery("SERVICESEXPIRE_LIST");
                     extractedList.parallelStream().forEach(objArray -> {
                         executor.execute(new ExpireServiceExecutor(objArray[0], objArray[1], alepoRest, provisioningTarget, ffmJobDefiniation,
-                                billigEndDate, expreQueryPerUser, CompanyThreadLocal.getCompanyId()));
+                                billigEndDate, expreQueryPerUser, companyId));
                     });
                 }
             }
         }
         catch (Exception e1)
         {
-            e1.printStackTrace();
             logger.error(e1);
         }
         finally
@@ -303,6 +301,7 @@ public final class GenerateRenewServiceRecords
     {
         try
         {
+            Long companyId = CompanyThreadLocal.getCompanyId();
             String queryStr = SqlQueriesUtil.getInstance().getQuery(queryId);
             logger.debug("query to excecute " + queryStr + " offset = " + offset + " limit = " + maxResults);
             long tStart = System.currentTimeMillis();
@@ -318,8 +317,7 @@ public final class GenerateRenewServiceRecords
             }
             logger.debug("Total records fetched " + extractedList.size() + " fetching time is " + elapsedSeconds + " seconds.");
             extractedList.parallelStream().forEach(objArray -> {
-                executor.execute(new FinalizedSubscriberEOPExecutor(objArray, alepoRest, provisioningTarget, ffmJobDefiniation,
-                        CompanyThreadLocal.getCompanyId()));
+                executor.execute(new FinalizedSubscriberEOPExecutor(objArray, alepoRest, provisioningTarget, ffmJobDefiniation, companyId));
             });
         }
         catch (SystemException exception)

@@ -18,6 +18,7 @@ import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.text.DateFormat;
 import java.text.ParseException;
@@ -57,6 +58,7 @@ public class RenewSubscriberExecutor implements Callable<List<String>>
     int cyclesBeforeInvoicing;
     boolean billOnAnniversary;
     int cycleDate;
+    long companyId;
     DateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
     private Log logger = LogFactoryUtil.getLog(this.getClass());
 
@@ -78,7 +80,7 @@ public class RenewSubscriberExecutor implements Callable<List<String>>
      * @AIGeneratedComment.
      */
     public RenewSubscriberExecutor(String renewQuery, long userIndex, long billingIndex, boolean isBillInAdvance, int cycleDuration,
-            int cyclesBeforeInvoicing, boolean billOnAnniversary, int cycleDate, String billingDate)
+            int cyclesBeforeInvoicing, boolean billOnAnniversary, int cycleDate, String billingDate, long companyId)
     {
         this.renewQuery = renewQuery;
         this.userIndex = userIndex;
@@ -89,6 +91,7 @@ public class RenewSubscriberExecutor implements Callable<List<String>>
         this.cyclesBeforeInvoicing = cyclesBeforeInvoicing;
         this.billOnAnniversary = billOnAnniversary;
         this.cycleDate = cycleDate;
+        this.companyId = companyId;
     }
 
 
@@ -103,6 +106,7 @@ public class RenewSubscriberExecutor implements Callable<List<String>>
     @Override
     public List<String> call() throws Exception
     {
+        CompanyThreadLocal.setCompanyId(this.companyId);
         long startTime = System.currentTimeMillis();
         List<String> statments = new ArrayList<String>();
         List<Object[]> transactionList = getTransactions();
