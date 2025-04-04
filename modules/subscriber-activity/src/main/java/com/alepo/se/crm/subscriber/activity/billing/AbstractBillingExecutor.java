@@ -672,7 +672,7 @@ public abstract class AbstractBillingExecutor implements BillingExecutor
         runParams[6] = "/DiscountPolicyIndex=" + discountPolicyIndex;
         runParams[7] = "/ServiceTransIndices=" + serviceTransIndices;
         runParams[8] = "/items=" + items;
-        runParams[7] = "/ContractIndex=" + contractIndex;
+        runParams[9] = "/ContractIndex=" + contractIndex;
         return executeBilling(subscriberId, runParams);
     }
 
