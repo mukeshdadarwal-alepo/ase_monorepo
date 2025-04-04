@@ -10,5 +10,6 @@
 		<portlet id="usergroup" />
 		<portlet id="applicationrole" />
 		<portlet id="tenant" />
+		<portlet id="permissions" />
 	</category>
 </display>
