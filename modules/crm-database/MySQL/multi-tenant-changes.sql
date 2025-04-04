@@ -40,4 +40,48 @@ CREATE UNIQUE INDEX UQ_PROVISIONINGSCRIPT_NAME_COMPANY ON ProvisioningScripts(sc
 
 INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, EXPORTENABLED) VALUES ("PROVISIONINGSCRIPT.LIST", "Select SELECT_CLAUSE From ProvisioningScripts where companyId = ${CompanyId} AND WHERE_CLAUSE", "ALL", "This query is used to fetch tenant Specific Provisioning Script", "0");
 
+DELETE FROM customerviewtabs WHERE tabname IN ('USAGE','VIEW_EDR','CUSTOMER_INSIGHT','SCHEDULED_FREEZE','DUNNING_ACTIVITIES','VIEW_USER_HIERARCHY');
+UPDATE customfieldsentity SET enabled = 0 WHERE entityName = 'Subscriber' AND fieldname not IN ('CUSTOMFIELD1','CUSTOMFIELD2','CUSTOMFIELD3','CUSTOMFIELD4','CUSTOMFIELD5', 'CUSTOMNUMFIELD1','CUSTOMNUMFIELD2','CUSTOMNUMFIELD3','CUSTOMNUMFIELD4','CUSTOMNUMFIELD5');
+UPDATE customfieldsentity SET enabled = 0 WHERE entityName = 'SubscriberDetail' AND fieldname not IN ('CUSTOMINFO1','CUSTOMINFO2','CUSTOMINFO3','CUSTOMINFO4','CUSTOMINFO5');
+
+CREATE TABLE webhook_config (
+	webhookConfigId BIGINT(20) NOT NULL,
+	companyId BIGINT(20) NULL DEFAULT NULL,
+	createDate DATETIME NULL DEFAULT NULL COMMENT 'Users Start Date.',
+	modifiedDate DATETIME NULL DEFAULT NULL COMMENT 'Users Start Date.',
+	name VARCHAR(255) NULL DEFAULT NULL COLLATE 'latin1_swedish_ci',
+	description VARCHAR(255) NULL DEFAULT NULL COLLATE 'latin1_swedish_ci',
+	eventType VARCHAR(255) NULL DEFAULT NULL COLLATE 'latin1_swedish_ci',
+	url VARCHAR(255) NULL DEFAULT NULL COLLATE 'latin1_swedish_ci',
+	httpMethod VARCHAR(50) NULL DEFAULT NULL COLLATE 'latin1_swedish_ci',
+	active TINYINT(1) NULL DEFAULT NULL,
+	executionOrder BIGINT(20) NULL DEFAULT NULL,
+	async SMALLINT(6) NULL DEFAULT NULL,
+	PRIMARY KEY (webhookConfigId) USING BTREE,
+	UNIQUE INDEX uk_webhook_config (companyId,eventType, httpMethod, executionOrder) USING BTREE
+);
+
+CREATE TABLE webhook_parameter (
+    webhookParameterId BIGINT PRIMARY KEY,
+    -- Audit fields
+    companyId BIGINT,
+    createDate TIMESTAMP,
+    modifiedDate TIMESTAMP,
+    -- Foreign key
+    webhookConfigId BIGINT,
+    -- Other fields
+    name VARCHAR(255),
+    value VARCHAR(255),
+    type VARCHAR(50), -- header, query, body
+    -- Unique constraint
+    CONSTRAINT uk_webhook_parameter UNIQUE (companyId, webhookConfigId, name)
+);
+
+-- Index for finder methods (optional but recommended)
+CREATE INDEX idx_webhook_parameter_config_id ON webhook_parameter(webhookConfigId);
+CREATE INDEX idx_webhook_parameter_w_t ON webhook_parameter(webhookConfigId, type);
+
+INSERT INTO sqlquery (queryId, sqlquery, databasetype, description, exportenabled) VALUES ( 'WEBHOOKS.LIST', 'SELECT 1 FROM webhook_config P WHERE P.companyId = ${CompanyId} AND 1=1', 'ALL', NULL, 0);
+INSERT INTO sqlquery (queryId, sqlquery, databasetype, description, exportenabled) VALUES ( 'FIELDSTABLE.LIST', 'SELECT SELECT_CLAUSE From portletFieldsTable p Where p.companyId = ${CompanyId} AND WHERE_CLAUSE', 'ALL', 'TestDescription', 0);
+
 set FOREIGN_KEY_CHECKS = 1;
