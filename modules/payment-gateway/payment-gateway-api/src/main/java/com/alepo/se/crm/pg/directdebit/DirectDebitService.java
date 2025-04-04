@@ -68,12 +68,13 @@ public class DirectDebitService
 
     private void processDirectDebit(long perThreadInvoices, long minCount, long maxCount)
     {
+        long companyId = CompanyThreadLocal.getCompanyId();
         ExecutorService executor = Executors.newFixedThreadPool(threadCount, new DirectDebitThreadFactory());
         if (minCount > 0 && maxCount > 0)
         {
             for (long i = minCount; i <= maxCount; i += perThreadInvoices)
             {
-                executor.execute(new DirectDebitThread(i, ((i - 1) + perThreadInvoices), date, CompanyThreadLocal.getCompanyId()));
+                executor.execute(new DirectDebitThread(i, ((i - 1) + perThreadInvoices), date, companyId));
             }
         }
         executor.shutdown();
