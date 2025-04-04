@@ -6,6 +6,7 @@ import com.alepo.se.crm.pc.model.Services;
 import com.alepo.se.crm.pc.service.TagsAndTokensLocalServiceUtil;
 import com.alepo.se.crm.pc.service.base.ServicesLocalServiceBaseImpl;
 import com.alepo.se.workflow.helper.DependentCheckUtil;
+import com.liferay.petra.string.StringPool;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
@@ -69,14 +70,15 @@ public class ServicesLocalServiceImpl extends ServicesLocalServiceBaseImpl
      */
     public Services getServices(String serviceName) throws SystemException, NoSuchServicesException
     {
-        if (allServiceMap.isEmpty() || !allServiceMap.containsKey(serviceName))
+        String cacheKey = CompanyThreadLocal.getCompanyId() + StringPool.UNDERLINE + serviceName;
+        if (allServiceMap.isEmpty() || !allServiceMap.containsKey(cacheKey))
         {
             synchronized (allServiceMap)
             {
-                allServiceMap.put(serviceName, servicesPersistence.findByServiceName(serviceName, CompanyThreadLocal.getCompanyId()));
+                allServiceMap.put(cacheKey, servicesPersistence.findByServiceName(serviceName, CompanyThreadLocal.getCompanyId()));
             }
         }
-        return allServiceMap.get(serviceName);
+        return allServiceMap.get(cacheKey);
     }
 
 
