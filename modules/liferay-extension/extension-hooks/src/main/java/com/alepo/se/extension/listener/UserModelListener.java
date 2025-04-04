@@ -31,7 +31,9 @@ public class UserModelListener extends BaseModelListener<User>
             Company company = _companyLocalService.getCompany(user.getCompanyId());
             if (user.getScreenName().equalsIgnoreCase("master"))
             {
-                user.setFirstName(company.getName());
+                String companyName = company.getName();
+                String capitalizedName = companyName.substring(0, 1).toUpperCase() + companyName.substring(1);
+                user.setFirstName(capitalizedName);
                 user.setLastName("CSM Admin");
                 _userLocalService.updateUser(user);
                 logger_.info("User name update for the master user of the tenant!");
