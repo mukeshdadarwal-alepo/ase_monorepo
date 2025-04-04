@@ -70,32 +70,10 @@ public class ServiceAccessPolicyAction implements LifecycleAction
     @Override
     public void processLifecycleEvent(LifecycleEvent lifecycleEvent) throws ActionException
     {
-        try
-        {
-            _log.info("ServiceAccessPolicyAction activated successfully initialized! ");
-            SAPEntry sapEntry = _sapEntryLocalService.getSAPEntry(CompanyThreadLocal.getCompanyId(), "SYSTEM_DEFAULT");
-            String allowedServiceSignatures = sapEntry.getAllowedServiceSignatures();
-            List<String> newServiceSignatures = Arrays.asList("com.liferay.portal.kernel.service.UserService#getCurrentUser",
-                    "com.alepo.se.notification.service.NotificationService#trigger"
-            // Add more service signatures here as needed
-            );
-            for (String signature : newServiceSignatures)
-            {
-                if (!allowedServiceSignatures.contains(signature))
-                {
-                    allowedServiceSignatures += "\n" + signature;
-                }
-            }
-            sapEntry.setAllowedServiceSignatures(allowedServiceSignatures);
-            SAPEntryLocalServiceUtil.updateSAPEntry(sapEntry);
-        }
-        catch (PortalException e)
-        {
-            _log.warn("Error occurred while updating the SAP entry!" + e.getMessage());
-        }
+        _serviceAccessPolicyService.updateSAPEntry(CompanyThreadLocal.getCompanyId());
     }
 
     @Reference
-    private SAPEntryLocalService _sapEntryLocalService;
+    private ServiceAccessPolicyService _serviceAccessPolicyService;
     private static final Log _log = LogFactoryUtil.getLog(ServiceAccessPolicyAction.class);
 }
