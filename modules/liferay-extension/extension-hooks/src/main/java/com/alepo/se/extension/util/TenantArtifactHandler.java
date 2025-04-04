@@ -17,10 +17,10 @@ import java.io.IOException;
  * for different tenants during the onboarding process. Template processing is skipped for
  * the default tenant.
  */
-public class TemplateFilesHandler
+public class TenantArtifactHandler
 {
 
-    private static final Log logger = LogFactoryUtil.getLog(TemplateFilesHandler.class);
+    private static final Log logger = LogFactoryUtil.getLog(TenantArtifactHandler.class);
 
 
     /**
@@ -28,7 +28,7 @@ public class TemplateFilesHandler
      * 
      * @param company The company/tenant for which to process templates
      */
-    public void processTemplateFiles(Company company)
+    public void copyTenantArtifacts(Company company)
     {
         boolean isDefaultTenant = company.getWebId().equalsIgnoreCase(PropsUtil.get(PropsKeys.COMPANY_DEFAULT_WEB_ID));
         if (isDefaultTenant)

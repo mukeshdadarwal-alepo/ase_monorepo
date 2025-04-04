@@ -1344,6 +1344,14 @@ public class KeycloakImpl implements KeycloakService
         _log.info("Starting realm creation with import from " + SOURCE_REALM + " to " + realmName);
         try
         {
+            // Check if realm already exists
+            boolean realmExists = getKeycloak().realms().findAll().stream()
+                    .anyMatch(existingRealm -> existingRealm.getRealm().equalsIgnoreCase(realmName));
+            if (realmExists)
+            {
+                _log.info("Realm already exists: " + realmName);
+                return true;
+            }
             _log.info("Creating new realm: " + realmName);
             RealmRepresentation realm = new RealmRepresentation();
             realm.setRealm(realmName);
@@ -1358,7 +1366,7 @@ public class KeycloakImpl implements KeycloakService
             importDefaultDataToRealm(realmName);
             _log.info("Successfully completed realm creation and configuration import");
             boolean idpUpdateResult = updateKeycloakIdentityProvider(realmName);
-            _log.info("Setting theme for realm: " + realmName + " to: "+SOURCE_THEME);
+            _log.info("Setting theme for realm: " + realmName + " to: " + SOURCE_THEME);
             RealmResource realmResource = getKeycloak().realm(realmName);
             RealmRepresentation realmRepresentation = realmResource.toRepresentation();
             realmRepresentation.setLoginTheme(SOURCE_THEME);

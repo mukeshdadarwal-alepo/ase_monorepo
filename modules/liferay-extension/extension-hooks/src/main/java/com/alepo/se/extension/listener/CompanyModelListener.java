@@ -2,9 +2,10 @@ package com.alepo.se.extension.listener;
 
 import com.alepo.se.extension.larimport.LarImportAction;
 import com.alepo.se.extension.util.CompanyDataInitializerUtil;
-import com.alepo.se.extension.util.TemplateFilesHandler;
+import com.alepo.se.extension.util.TenantArtifactHandler;
 import com.alepo.se.extension.utils.DependencyUtil;
 import com.alepo.se.extension.utils.SystemUserImportHelper;
+import com.alepo.se.hooks.startup.ServiceAccessPolicyService;
 import com.alepo.se.workflow.helper.PipelineImportHelper;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.portal.kernel.cache.CacheRegistryUtil;
@@ -36,6 +37,8 @@ public class CompanyModelListener extends BaseModelListener<Company>
     private static final Log LOGGER = LogFactoryUtil.getLog(CompanyModelListener.class);
     @Reference
     private LarImportAction larImportAction;
+    @Reference
+    private ServiceAccessPolicyService _serviceAccessPolicyService;
 
 
     @Activate
@@ -129,10 +132,25 @@ public class CompanyModelListener extends BaseModelListener<Company>
 
     private void performAllImports(Company company)
     {
-        processTemplateFiles(company);
+        copyTenantArtifacts(company);
         processSystemUserImport(company);
         startPipelineImport(company);
         startLarImport(company);
+    }
+
+
+    private void copyTenantArtifacts(Company company)
+    {
+        try
+        {
+            LOGGER.info("Starting template files processing for WebId: " + company.getWebId());
+            new TenantArtifactHandler().copyTenantArtifacts(company);
+            LOGGER.info("Completed template files processing for WebId: " + company.getWebId());
+        }
+        catch (Exception e)
+        {
+            LOGGER.error("Error during template files processing for WebId: " + company.getWebId(), e);
+        }
     }
 
 
@@ -147,21 +165,6 @@ public class CompanyModelListener extends BaseModelListener<Company>
         catch (Exception e)
         {
             LOGGER.error("Error during system user import for WebId: " + company.getWebId(), e);
-        }
-    }
-
-
-    private void processTemplateFiles(Company company)
-    {
-        try
-        {
-            LOGGER.info("Starting template files processing for WebId: " + company.getWebId());
-            new TemplateFilesHandler().processTemplateFiles(company);
-            LOGGER.info("Completed template files processing for WebId: " + company.getWebId());
-        }
-        catch (Exception e)
-        {
-            LOGGER.error("Error during template files processing for WebId: " + company.getWebId(), e);
         }
     }
 

@@ -96,10 +96,9 @@ public class KeycloakConfigListener extends BaseModelListener<Company>
     private void configureRealmAndOpenId(Company company, String realmName)
     {
         LOGGER.info("Starting realm configuration for: " + realmName);
-        boolean isCreated = KeycloakUtil.getInstance().createRealm(realmName);
-        if (isCreated)
+        boolean isCreatedOrExists = KeycloakUtil.getInstance().createRealm(realmName);
+        if (isCreatedOrExists)
         {
-            LOGGER.info("Realm created successfully: " + realmName);
             Thread thread = new Thread(() -> {
                 LOGGER.info("configure OpenId Connection for Realm : " + realmName);
                 configureOpenIdConnection(company, realmName);
