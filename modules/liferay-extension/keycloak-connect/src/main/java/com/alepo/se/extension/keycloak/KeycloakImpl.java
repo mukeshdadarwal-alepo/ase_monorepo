@@ -1342,6 +1342,11 @@ public class KeycloakImpl implements KeycloakService
     public boolean createRealm(String realmName)
     {
         _log.info("Starting realm creation with import from " + SOURCE_REALM + " to " + realmName);
+        if (realmExists(realmName))
+        {
+            _log.info("Realm '" + realmName + "' already exists, skipping creation");
+            return true;
+        }
         try
         {
             _log.info("Creating new realm: " + realmName);
@@ -1358,7 +1363,7 @@ public class KeycloakImpl implements KeycloakService
             importDefaultDataToRealm(realmName);
             _log.info("Successfully completed realm creation and configuration import");
             boolean idpUpdateResult = updateKeycloakIdentityProvider(realmName);
-            _log.info("Setting theme for realm: " + realmName + " to: "+SOURCE_THEME);
+            _log.info("Setting theme for realm: " + realmName + " to: " + SOURCE_THEME);
             RealmResource realmResource = getKeycloak().realm(realmName);
             RealmRepresentation realmRepresentation = realmResource.toRepresentation();
             realmRepresentation.setLoginTheme(SOURCE_THEME);
@@ -1373,6 +1378,28 @@ public class KeycloakImpl implements KeycloakService
         catch (Exception e)
         {
             _log.error("Error during realm creation with import: " + e.getMessage());
+            _log.trace(e);
+            return false;
+        }
+    }
+
+
+    /**
+     * Checks if a realm with the given name already exists.
+     * 
+     * @param realmName The name of the realm to check
+     * @return true if the realm exists, false otherwise
+     */
+    private boolean realmExists(String realmName)
+    {
+        try
+        {
+            List<RealmRepresentation> realms = getKeycloak().realms().findAll();
+            return realms.stream().anyMatch(realm -> realm.getRealm().equals(realmName));
+        }
+        catch (Exception e)
+        {
+            _log.error("Error checking if realm exists: " + e.getMessage());
             _log.trace(e);
             return false;
         }

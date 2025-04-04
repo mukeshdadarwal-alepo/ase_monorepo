@@ -19,7 +19,6 @@ import com.liferay.portal.kernel.util.Validator;
 
 import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
-import org.osgi.service.component.annotations.Deactivate;
 import org.osgi.service.component.annotations.Reference;
 
 
@@ -41,13 +40,6 @@ public class KeycloakConfigListener extends BaseModelListener<Company>
     protected void activate()
     {
         LOGGER.info("KeycloakConfigListener activated with ExecutorService");
-    }
-
-
-    @Deactivate
-    protected void deactivate()
-    {
-        LOGGER.info("KeycloakConfigListener deactivated");
     }
 
 
@@ -96,8 +88,8 @@ public class KeycloakConfigListener extends BaseModelListener<Company>
     private void configureRealmAndOpenId(Company company, String realmName)
     {
         LOGGER.info("Starting realm configuration for: " + realmName);
-        boolean isCreated = KeycloakUtil.getInstance().createRealm(realmName);
-        if (isCreated)
+        boolean isCreatedOrExists = KeycloakUtil.getInstance().createRealm(realmName);
+        if (isCreatedOrExists)
         {
             LOGGER.info("Realm created successfully: " + realmName);
             Thread thread = new Thread(() -> {
@@ -121,23 +113,16 @@ public class KeycloakConfigListener extends BaseModelListener<Company>
      */
     private void configureOpenIdConnection(Company company, String realmName)
     {
-        try
+        LOGGER.info("Waiting for dependencies before setting up OpenID connection for realm: " + realmName);
+        long companyId = DependencyUtil.waitForDependencies(company);
+        if (companyId > 0)
         {
-            LOGGER.info("Waiting for dependencies before setting up OpenID connection for realm: " + realmName);
-            long companyId = DependencyUtil.waitForDependencies(company);
-            if (companyId > 0)
-            {
-                LOGGER.info("Dependencies ready, proceeding with OpenID connection setup for realm: " + realmName);
-                setOpenIdConnection(realmName, companyId);
-            }
-            else
-            {
-                LOGGER.error("Failed to verify dependencies for realm: " + realmName);
-            }
+            LOGGER.info("Dependencies ready, proceeding with OpenID connection setup for realm: " + realmName);
+            setOpenIdConnection(realmName, companyId);
         }
-        catch (Exception e)
+        else
         {
-            LOGGER.error("Error in async processing of OpenID connection for realm: " + realmName, e);
+            LOGGER.error("Failed to verify dependencies for realm: " + realmName);
         }
     }
 
@@ -152,7 +137,6 @@ public class KeycloakConfigListener extends BaseModelListener<Company>
     private void setOpenIdConnection(String realmName, long companyId)
     {
         LOGGER.info("Starting OpenID Connect configuration for realm: " + realmName);
-        Long orginalCompanyId = CompanyThreadLocal.getCompanyId();
         try
         {
             String secret = KeycloakUtil.getInstance().getClientSecret(realmName);
@@ -168,15 +152,7 @@ public class KeycloakConfigListener extends BaseModelListener<Company>
         }
         catch (PortalException e)
         {
-            LOGGER.error("Portal exception during OpenID Connect configuration for realm: " + realmName, e);
-        }
-        catch (Exception e)
-        {
-            LOGGER.error("Unexpected error during OpenID Connect configuration for realm: " + realmName, e);
-        }
-        finally
-        {
-            CompanyThreadLocal.setCompanyId(orginalCompanyId);
+            LOGGER.error("Error occured during OpenID Connect configuration for realm: " + realmName, e);
         }
     }
 }
