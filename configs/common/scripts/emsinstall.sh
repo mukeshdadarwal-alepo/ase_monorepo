@@ -332,8 +332,5 @@ configure
 echo  -en "Cleaning up add-on liferay plugins..\n"
 sh $LIFERAY_HOME/scripts/remove_commerce_bundle_and_clean_osgi_state.sh
 
-echo  -en "Clean up for Log4j vulnerabilities ..\n"
-sh $LIFERAY_HOME/scripts/remove_log4j_vulnerabilities.sh
-
 echo  -en "Installation completed successfully..\n"
 
