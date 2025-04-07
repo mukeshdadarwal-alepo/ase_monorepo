@@ -142,7 +142,7 @@ public class SystemConfigurationsLocalServiceImpl extends SystemConfigurationsLo
         Long companyId = CompanyThreadLocal.getCompanyId();
         final String configGroup_SystemId = new StringBuilder().append(companyId).append(StringPool.UNDERLINE).append(configGroup)
                 .append(StringPool.UNDERLINE).append(subSystemId).toString();
-        logger.debug("Key to find the systemConfigurations in the cache : " + configGroup_SystemId);
+        logger.trace("Key to find the systemConfigurations in the cache : " + configGroup_SystemId);
         // Checking if the SystemConfigurations cache is empty. If it empty then reloading
         // it with values from database.
         // reinitialize.
