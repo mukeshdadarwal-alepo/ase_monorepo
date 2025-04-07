@@ -110,13 +110,13 @@ public final class MauticSubscriberUpdateFacade
             String countString = String.valueOf(subscriberCount.get(0));
             logger.debug("Count :" + countString);
             Integer maxCount = Integer.valueOf(countString);
+            long companyId = CompanyThreadLocal.getCompanyId();
             ExecutorService executor = Executors.newFixedThreadPool(threadCount);
             if (maxCount > 0)
             {
                 for (int i = 0; i < maxCount; i += threadCount)
                 {
-                    executor.execute(new MauticUpdateSubscriberExecutor(ffmClient, provisioningTarget, mauticParam, i, threadCount,
-                            CompanyThreadLocal.getCompanyId()));
+                    executor.execute(new MauticUpdateSubscriberExecutor(ffmClient, provisioningTarget, mauticParam, i, threadCount, companyId));
                 }
             }
             executor.shutdown();
