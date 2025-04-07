@@ -375,7 +375,7 @@
             </alepo-core:div>
 
 
-            <div id="hiddenContent" class="hidden-content row px-4" style="display: none;">
+            <div id="hiddenContent" class="hidden-content row px-4" style="display: block;">
             <div class="qk-line"></div>
 			<alepo-core:div class="row nowrap pb-2 mb-1" dependson="manualexpiration" id="block2_manualexpiration">
 					<div class="col-lg-6 col-md-6 col-xs-6">
@@ -620,7 +620,7 @@
 			</alepo-core:div>
 			</div>
 			<div class="col-md-12 py-2 px-0">
-                <a href="#" id="moreDetailsLink">More Details</a>
+                <a href="#" id="moreDetailsLink">Less Details</a>
             </div>
 		</div>
 	</alepo-core:div>
