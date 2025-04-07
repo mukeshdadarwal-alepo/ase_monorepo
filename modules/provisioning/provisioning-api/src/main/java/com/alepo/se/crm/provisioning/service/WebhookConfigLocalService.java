@@ -11,6 +11,7 @@
  */
 package com.alepo.se.crm.provisioning.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.crm.provisioning.model.WebhookConfig;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
@@ -25,6 +26,7 @@ import com.liferay.portal.kernel.search.Indexable;
 import com.liferay.portal.kernel.search.IndexableType;
 import com.liferay.portal.kernel.service.BaseLocalService;
 import com.liferay.portal.kernel.service.PersistedModelLocalService;
+import com.liferay.portal.kernel.service.ServiceContext;
 import com.liferay.portal.kernel.transaction.Isolation;
 import com.liferay.portal.kernel.transaction.Propagation;
 import com.liferay.portal.kernel.transaction.Transactional;
@@ -61,6 +63,27 @@ public interface WebhookConfigLocalService extends BaseLocalService, PersistedMo
      * <code>org.osgi.util.tracker.ServiceTracker</code>. Use {@link
      * WebhookConfigLocalServiceUtil} if injection and service tracking are not available.
      */
+    /**
+     * Adds a new webhook configuration
+     *
+     * @param companyId the company ID
+     * @param name the name of the webhook
+     * @param description the description of the webhook
+     * @param eventType the event type that triggers the webhook
+     * @param url the URL to call when the webhook is triggered
+     * @param httpMethod the HTTP method to use (GET, POST, PUT, DELETE)
+     * @param active whether the webhook is active
+     * @param executionOrder the order in which to execute the webhook
+     * @param async whether to call the webhook asynchronously
+     * @param serviceContext the service context
+     * @return the new webhook configuration
+     * @throws PortalException if a portal exception occurred
+     * @throws AlepoCustomException
+     */
+    public WebhookConfig addWebhookConfig(long companyId, String name, String description, String eventType, String url, String httpMethod,
+            boolean active, long executionOrder, int async, ServiceContext serviceContext) throws AlepoCustomException, PortalException;
+
+
     /**
      * Adds the webhook config to the database. Also notifies the appropriate model
      * listeners.
@@ -231,8 +254,44 @@ public interface WebhookConfigLocalService extends BaseLocalService, PersistedMo
     public WebhookConfig fetchWebhookConfig(long webhookConfigId);
 
 
+    /**
+     * Returns the webhook configuration for the company, event type, HTTP method and
+     * execution order, or null if it could not be found.
+     *
+     * @param companyId the company ID
+     * @param eventType the event type
+     * @param httpMethod the HTTP method
+     * @param executionOrder the execution order
+     * @return the matching webhook configuration, or null if a matching webhook could not
+     *         be found
+     */
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public WebhookConfig fetchWebhookConfigByUniqueKey(long companyId, String eventType, String httpMethod, long executionOrder);
+
+
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public ActionableDynamicQuery getActionableDynamicQuery();
+
+
+    /**
+     * Returns all active webhook configurations for the company.
+     *
+     * @param companyId the company ID
+     * @return the matching webhook configurations
+     */
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public List<WebhookConfig> getActiveWebhookConfigs(long companyId);
+
+
+    /**
+     * Returns all webhook configurations for the company and event type that are active.
+     *
+     * @param companyId the company ID
+     * @param eventType the event type
+     * @return the matching webhook configurations
+     */
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public List<WebhookConfig> getActiveWebhookConfigsByEventType(long companyId, String eventType);
 
 
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
@@ -290,12 +349,89 @@ public interface WebhookConfigLocalService extends BaseLocalService, PersistedMo
 
 
     /**
+     * Returns all webhook configurations for the company.
+     *
+     * @param companyId the company ID
+     * @return the matching webhook configurations
+     */
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public List<WebhookConfig> getWebhookConfigsByCompanyId(long companyId);
+
+
+    /**
+     * Returns a range of all webhook configurations for the company.
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of webhook configurations
+     * @param end the upper bound of the range of webhook configurations (not inclusive)
+     * @return the range of matching webhook configurations
+     */
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public List<WebhookConfig> getWebhookConfigsByCompanyId(long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all webhook configurations for the company.
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of webhook configurations
+     * @param end the upper bound of the range of webhook configurations (not inclusive)
+     * @param orderByComparator the comparator to order the results by
+     * @return the ordered range of matching webhook configurations
+     */
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public List<WebhookConfig> getWebhookConfigsByCompanyId(long companyId, int start, int end, OrderByComparator<WebhookConfig> orderByComparator);
+
+
+    /**
+     * Returns all webhook configurations for the company and event type.
+     *
+     * @param companyId the company ID
+     * @param eventType the event type
+     * @return the matching webhook configurations
+     */
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public List<WebhookConfig> getWebhookConfigsByEventType(long companyId, String eventType);
+
+
+    /**
      * Returns the number of webhook configs.
      *
      * @return the number of webhook configs
      */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public int getWebhookConfigsCount();
+
+
+    /**
+     * Returns the number of webhook configurations for the company.
+     *
+     * @param companyId the company ID
+     * @return the number of matching webhook configurations
+     */
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public int getWebhookConfigsCountByCompanyId(long companyId);
+
+
+    /**
+     * Updates a webhook configuration
+     *
+     * @param webhookConfigId the primary key of the webhook configuration
+     * @param name the name of the webhook
+     * @param description the description of the webhook
+     * @param eventType the event type that triggers the webhook
+     * @param url the URL to call when the webhook is triggered
+     * @param httpMethod the HTTP method to use (GET, POST, PUT, DELETE)
+     * @param active whether the webhook is active
+     * @param executionOrder the order in which to execute the webhook
+     * @param async whether to call the webhook asynchronously
+     * @param serviceContext the service context
+     * @return the updated webhook configuration
+     * @throws PortalException if a portal exception occurred
+     * @throws AlepoCustomException
+     */
+    public WebhookConfig updateWebhookConfig(long webhookConfigId, String name, String description, String eventType, String url, String httpMethod,
+            boolean active, long executionOrder, int async, ServiceContext serviceContext) throws AlepoCustomException, PortalException;
 
 
     /**

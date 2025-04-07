@@ -31,6 +31,34 @@ public class WebhookConfigLocalServiceWrapper implements ServiceWrapper<WebhookC
 
 
     /**
+     * Adds a new webhook configuration
+     *
+     * @param companyId the company ID
+     * @param name the name of the webhook
+     * @param description the description of the webhook
+     * @param eventType the event type that triggers the webhook
+     * @param url the URL to call when the webhook is triggered
+     * @param httpMethod the HTTP method to use (GET, POST, PUT, DELETE)
+     * @param active whether the webhook is active
+     * @param executionOrder the order in which to execute the webhook
+     * @param async whether to call the webhook asynchronously
+     * @param serviceContext the service context
+     * @return the new webhook configuration
+     * @throws PortalException if a portal exception occurred
+     * @throws AlepoCustomException
+     */
+    @Override
+    public com.alepo.se.crm.provisioning.model.WebhookConfig addWebhookConfig(long companyId, String name, String description, String eventType,
+            String url, String httpMethod, boolean active, long executionOrder, int async,
+            com.liferay.portal.kernel.service.ServiceContext serviceContext)
+            throws com.alepo.se.administrator.custom.exception.AlepoCustomException, com.liferay.portal.kernel.exception.PortalException
+    {
+        return _webhookConfigLocalService.addWebhookConfig(companyId, name, description, eventType, url, httpMethod, active, executionOrder, async,
+                serviceContext);
+    }
+
+
+    /**
      * Adds the webhook config to the database. Also notifies the appropriate model
      * listeners.
      *
@@ -248,10 +276,56 @@ public class WebhookConfigLocalServiceWrapper implements ServiceWrapper<WebhookC
     }
 
 
+    /**
+     * Returns the webhook configuration for the company, event type, HTTP method and
+     * execution order, or null if it could not be found.
+     *
+     * @param companyId the company ID
+     * @param eventType the event type
+     * @param httpMethod the HTTP method
+     * @param executionOrder the execution order
+     * @return the matching webhook configuration, or null if a matching webhook could not
+     *         be found
+     */
+    @Override
+    public com.alepo.se.crm.provisioning.model.WebhookConfig fetchWebhookConfigByUniqueKey(long companyId, String eventType, String httpMethod,
+            long executionOrder)
+    {
+        return _webhookConfigLocalService.fetchWebhookConfigByUniqueKey(companyId, eventType, httpMethod, executionOrder);
+    }
+
+
     @Override
     public com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery getActionableDynamicQuery()
     {
         return _webhookConfigLocalService.getActionableDynamicQuery();
+    }
+
+
+    /**
+     * Returns all active webhook configurations for the company.
+     *
+     * @param companyId the company ID
+     * @return the matching webhook configurations
+     */
+    @Override
+    public java.util.List<com.alepo.se.crm.provisioning.model.WebhookConfig> getActiveWebhookConfigs(long companyId)
+    {
+        return _webhookConfigLocalService.getActiveWebhookConfigs(companyId);
+    }
+
+
+    /**
+     * Returns all webhook configurations for the company and event type that are active.
+     *
+     * @param companyId the company ID
+     * @param eventType the event type
+     * @return the matching webhook configurations
+     */
+    @Override
+    public java.util.List<com.alepo.se.crm.provisioning.model.WebhookConfig> getActiveWebhookConfigsByEventType(long companyId, String eventType)
+    {
+        return _webhookConfigLocalService.getActiveWebhookConfigsByEventType(companyId, eventType);
     }
 
 
@@ -327,6 +401,65 @@ public class WebhookConfigLocalServiceWrapper implements ServiceWrapper<WebhookC
 
 
     /**
+     * Returns all webhook configurations for the company.
+     *
+     * @param companyId the company ID
+     * @return the matching webhook configurations
+     */
+    @Override
+    public java.util.List<com.alepo.se.crm.provisioning.model.WebhookConfig> getWebhookConfigsByCompanyId(long companyId)
+    {
+        return _webhookConfigLocalService.getWebhookConfigsByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all webhook configurations for the company.
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of webhook configurations
+     * @param end the upper bound of the range of webhook configurations (not inclusive)
+     * @return the range of matching webhook configurations
+     */
+    @Override
+    public java.util.List<com.alepo.se.crm.provisioning.model.WebhookConfig> getWebhookConfigsByCompanyId(long companyId, int start, int end)
+    {
+        return _webhookConfigLocalService.getWebhookConfigsByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all webhook configurations for the company.
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of webhook configurations
+     * @param end the upper bound of the range of webhook configurations (not inclusive)
+     * @param orderByComparator the comparator to order the results by
+     * @return the ordered range of matching webhook configurations
+     */
+    @Override
+    public java.util.List<com.alepo.se.crm.provisioning.model.WebhookConfig> getWebhookConfigsByCompanyId(long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<com.alepo.se.crm.provisioning.model.WebhookConfig> orderByComparator)
+    {
+        return _webhookConfigLocalService.getWebhookConfigsByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns all webhook configurations for the company and event type.
+     *
+     * @param companyId the company ID
+     * @param eventType the event type
+     * @return the matching webhook configurations
+     */
+    @Override
+    public java.util.List<com.alepo.se.crm.provisioning.model.WebhookConfig> getWebhookConfigsByEventType(long companyId, String eventType)
+    {
+        return _webhookConfigLocalService.getWebhookConfigsByEventType(companyId, eventType);
+    }
+
+
+    /**
      * Returns the number of webhook configs.
      *
      * @return the number of webhook configs
@@ -335,6 +468,47 @@ public class WebhookConfigLocalServiceWrapper implements ServiceWrapper<WebhookC
     public int getWebhookConfigsCount()
     {
         return _webhookConfigLocalService.getWebhookConfigsCount();
+    }
+
+
+    /**
+     * Returns the number of webhook configurations for the company.
+     *
+     * @param companyId the company ID
+     * @return the number of matching webhook configurations
+     */
+    @Override
+    public int getWebhookConfigsCountByCompanyId(long companyId)
+    {
+        return _webhookConfigLocalService.getWebhookConfigsCountByCompanyId(companyId);
+    }
+
+
+    /**
+     * Updates a webhook configuration
+     *
+     * @param webhookConfigId the primary key of the webhook configuration
+     * @param name the name of the webhook
+     * @param description the description of the webhook
+     * @param eventType the event type that triggers the webhook
+     * @param url the URL to call when the webhook is triggered
+     * @param httpMethod the HTTP method to use (GET, POST, PUT, DELETE)
+     * @param active whether the webhook is active
+     * @param executionOrder the order in which to execute the webhook
+     * @param async whether to call the webhook asynchronously
+     * @param serviceContext the service context
+     * @return the updated webhook configuration
+     * @throws PortalException if a portal exception occurred
+     * @throws AlepoCustomException
+     */
+    @Override
+    public com.alepo.se.crm.provisioning.model.WebhookConfig updateWebhookConfig(long webhookConfigId, String name, String description,
+            String eventType, String url, String httpMethod, boolean active, long executionOrder, int async,
+            com.liferay.portal.kernel.service.ServiceContext serviceContext)
+            throws com.alepo.se.administrator.custom.exception.AlepoCustomException, com.liferay.portal.kernel.exception.PortalException
+    {
+        return _webhookConfigLocalService.updateWebhookConfig(webhookConfigId, name, description, eventType, url, httpMethod, active, executionOrder,
+                async, serviceContext);
     }
 
 

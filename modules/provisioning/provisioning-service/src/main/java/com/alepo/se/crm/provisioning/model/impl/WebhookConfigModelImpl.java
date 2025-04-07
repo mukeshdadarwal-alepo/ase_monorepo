@@ -69,7 +69,7 @@ public class WebhookConfigModelImpl extends BaseModelImpl<WebhookConfig> impleme
     public static final String TABLE_NAME = "webhook_config";
     public static final Object[][] TABLE_COLUMNS = {{"webhookConfigId", Types.BIGINT}, {"companyId", Types.BIGINT}, {"createDate", Types.TIMESTAMP},
             {"modifiedDate", Types.TIMESTAMP}, {"name", Types.VARCHAR}, {"description", Types.VARCHAR}, {"eventType", Types.VARCHAR},
-            {"url", Types.VARCHAR}, {"httpMethod", Types.VARCHAR}, {"active_", Types.BOOLEAN}, {"executionOrder", Types.BIGINT},
+            {"url", Types.VARCHAR}, {"httpMethod", Types.VARCHAR}, {"active", Types.BOOLEAN}, {"executionOrder", Types.BIGINT},
             {"async", Types.INTEGER}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
@@ -83,11 +83,11 @@ public class WebhookConfigModelImpl extends BaseModelImpl<WebhookConfig> impleme
         TABLE_COLUMNS_MAP.put("eventType", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("url", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("httpMethod", Types.VARCHAR);
-        TABLE_COLUMNS_MAP.put("active_", Types.BOOLEAN);
+        TABLE_COLUMNS_MAP.put("active", Types.BOOLEAN);
         TABLE_COLUMNS_MAP.put("executionOrder", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("async", Types.INTEGER);
     }
-    public static final String TABLE_SQL_CREATE = "create table webhook_config (webhookConfigId LONG not null primary key,companyId LONG,createDate DATE null,modifiedDate DATE null,name VARCHAR(75) null,description VARCHAR(75) null,eventType VARCHAR(75) null,url VARCHAR(75) null,httpMethod VARCHAR(75) null,active_ BOOLEAN,executionOrder LONG,async INTEGER)";
+    public static final String TABLE_SQL_CREATE = "create table webhook_config (webhookConfigId LONG not null primary key,companyId LONG,createDate DATE null,modifiedDate DATE null,name VARCHAR(75) null,description VARCHAR(75) null,eventType VARCHAR(75) null,url VARCHAR(75) null,httpMethod VARCHAR(75) null,active BOOLEAN,executionOrder LONG,async INTEGER)";
     public static final String TABLE_SQL_DROP = "drop table webhook_config";
     public static final String ORDER_BY_JPQL = " ORDER BY webhookConfig.executionOrder ASC";
     public static final String ORDER_BY_SQL = " ORDER BY webhook_config.executionOrder ASC";
@@ -556,7 +556,7 @@ public class WebhookConfigModelImpl extends BaseModelImpl<WebhookConfig> impleme
     @Deprecated
     public boolean getOriginalActive()
     {
-        return GetterUtil.getBoolean(this.<Boolean> getColumnOriginalValue("active_"));
+        return GetterUtil.getBoolean(this.<Boolean> getColumnOriginalValue("active"));
     }
 
 
@@ -892,7 +892,6 @@ public class WebhookConfigModelImpl extends BaseModelImpl<WebhookConfig> impleme
 
     public <T> T getColumnValue(String columnName)
     {
-        columnName = _attributeNames.getOrDefault(columnName, columnName);
         Function<WebhookConfig, Object> function = _attributeGetterFunctions.get(columnName);
         if (function == null)
         {
@@ -928,18 +927,11 @@ public class WebhookConfigModelImpl extends BaseModelImpl<WebhookConfig> impleme
         _columnOriginalValues.put("eventType", _eventType);
         _columnOriginalValues.put("url", _url);
         _columnOriginalValues.put("httpMethod", _httpMethod);
-        _columnOriginalValues.put("active_", _active);
+        _columnOriginalValues.put("active", _active);
         _columnOriginalValues.put("executionOrder", _executionOrder);
         _columnOriginalValues.put("async", _async);
     }
 
-    private static final Map<String, String> _attributeNames;
-    static
-    {
-        Map<String, String> attributeNames = new HashMap<>();
-        attributeNames.put("active_", "active");
-        _attributeNames = Collections.unmodifiableMap(attributeNames);
-    }
     private transient Map<String, Object> _columnOriginalValues;
 
 
@@ -961,7 +953,7 @@ public class WebhookConfigModelImpl extends BaseModelImpl<WebhookConfig> impleme
         columnBitmasks.put("eventType", 64L);
         columnBitmasks.put("url", 128L);
         columnBitmasks.put("httpMethod", 256L);
-        columnBitmasks.put("active_", 512L);
+        columnBitmasks.put("active", 512L);
         columnBitmasks.put("executionOrder", 1024L);
         columnBitmasks.put("async", 2048L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);

@@ -38,7 +38,7 @@ public class WebhookParameterTable extends BaseTable<WebhookParameterTable>
     public final Column<WebhookParameterTable, Long> webhookConfigId = createColumn("webhookConfigId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<WebhookParameterTable, String> name = createColumn("name", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
     public final Column<WebhookParameterTable, String> value = createColumn("value", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-    public final Column<WebhookParameterTable, String> type = createColumn("type_", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+    public final Column<WebhookParameterTable, String> type = createColumn("type", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 
 
     private WebhookParameterTable()

@@ -31,6 +31,28 @@ public class WebhookParameterLocalServiceWrapper implements ServiceWrapper<Webho
 
 
     /**
+     * Adds a new webhook parameter
+     *
+     * @param companyId the company ID
+     * @param webhookConfigId the webhook configuration ID
+     * @param name the parameter name
+     * @param value the parameter value
+     * @param type the parameter type (header, query, body)
+     * @param serviceContext the service context
+     * @return the new webhook parameter
+     * @throws PortalException if a portal exception occurred
+     * @throws AlepoCustomException
+     */
+    @Override
+    public com.alepo.se.crm.provisioning.model.WebhookParameter addWebhookParameter(long companyId, long webhookConfigId, String name, String value,
+            String type, com.liferay.portal.kernel.service.ServiceContext serviceContext)
+            throws com.alepo.se.administrator.custom.exception.AlepoCustomException, com.liferay.portal.kernel.exception.PortalException
+    {
+        return _webhookParameterLocalService.addWebhookParameter(companyId, webhookConfigId, name, value, type, serviceContext);
+    }
+
+
+    /**
      * Adds the webhook parameter to the database. Also notifies the appropriate model
      * listeners.
      *
@@ -73,6 +95,18 @@ public class WebhookParameterLocalServiceWrapper implements ServiceWrapper<Webho
     public com.alepo.se.crm.provisioning.model.WebhookParameter createWebhookParameter(long webhookParameterId)
     {
         return _webhookParameterLocalService.createWebhookParameter(webhookParameterId);
+    }
+
+
+    /**
+     * Deletes all parameters associated with a webhook configuration.
+     *
+     * @param webhookConfigId the webhook configuration ID
+     */
+    @Override
+    public void deleteParametersByWebhookConfigId(long webhookConfigId)
+    {
+        _webhookParameterLocalService.deleteParametersByWebhookConfigId(webhookConfigId);
     }
 
 
@@ -244,6 +278,22 @@ public class WebhookParameterLocalServiceWrapper implements ServiceWrapper<Webho
     }
 
 
+    /**
+     * Returns the webhook parameter with the specified name for a webhook configuration,
+     * or null if it could not be found.
+     *
+     * @param companyId the company ID
+     * @param webhookConfigId the webhook configuration ID
+     * @param name the parameter name
+     * @return the matching webhook parameter, or null if none could be found
+     */
+    @Override
+    public com.alepo.se.crm.provisioning.model.WebhookParameter fetchParameterByName(long companyId, long webhookConfigId, String name)
+    {
+        return _webhookParameterLocalService.fetchParameterByName(companyId, webhookConfigId, name);
+    }
+
+
     @Override
     public com.alepo.se.crm.provisioning.model.WebhookParameter fetchWebhookParameter(long webhookParameterId)
     {
@@ -274,6 +324,33 @@ public class WebhookParameterLocalServiceWrapper implements ServiceWrapper<Webho
     public String getOSGiServiceIdentifier()
     {
         return _webhookParameterLocalService.getOSGiServiceIdentifier();
+    }
+
+
+    /**
+     * Returns all parameters of a specific type for a webhook configuration.
+     *
+     * @param webhookConfigId the webhook configuration ID
+     * @param type the parameter type (header, query, body)
+     * @return the matching webhook parameters
+     */
+    @Override
+    public java.util.List<com.alepo.se.crm.provisioning.model.WebhookParameter> getParametersByType(long webhookConfigId, String type)
+    {
+        return _webhookParameterLocalService.getParametersByType(webhookConfigId, type);
+    }
+
+
+    /**
+     * Returns all parameters for a webhook configuration.
+     *
+     * @param webhookConfigId the webhook configuration ID
+     * @return the matching webhook parameters
+     */
+    @Override
+    public java.util.List<com.alepo.se.crm.provisioning.model.WebhookParameter> getParametersByWebhookConfigId(long webhookConfigId)
+    {
+        return _webhookParameterLocalService.getParametersByWebhookConfigId(webhookConfigId);
     }
 
 
@@ -343,6 +420,27 @@ public class WebhookParameterLocalServiceWrapper implements ServiceWrapper<Webho
 
 
     /**
+     * Updates a webhook parameter
+     *
+     * @param webhookParameterId the primary key of the webhook parameter
+     * @param name the parameter name
+     * @param value the parameter value
+     * @param type the parameter type (header, query, body)
+     * @param serviceContext the service context
+     * @return the updated webhook parameter
+     * @throws PortalException if a portal exception occurred
+     * @throws AlepoCustomException
+     */
+    @Override
+    public com.alepo.se.crm.provisioning.model.WebhookParameter updateWebhookParameter(long webhookParameterId, String name, String value,
+            String type, com.liferay.portal.kernel.service.ServiceContext serviceContext)
+            throws com.alepo.se.administrator.custom.exception.AlepoCustomException, com.liferay.portal.kernel.exception.PortalException
+    {
+        return _webhookParameterLocalService.updateWebhookParameter(webhookParameterId, name, value, type, serviceContext);
+    }
+
+
+    /**
      * Updates the webhook parameter in the database or adds it if it does not yet exist.
      * Also notifies the appropriate model listeners.
      *
@@ -360,6 +458,30 @@ public class WebhookParameterLocalServiceWrapper implements ServiceWrapper<Webho
             com.alepo.se.crm.provisioning.model.WebhookParameter webhookParameter)
     {
         return _webhookParameterLocalService.updateWebhookParameter(webhookParameter);
+    }
+
+
+    /**
+     * Batch adds or updates webhook parameters for a webhook configuration. Existing
+     * parameters not included in the input lists are deleted.
+     *
+     * @param companyId the company ID
+     * @param webhookConfigId the webhook configuration ID
+     * @param parameterIds the list of existing parameter IDs to update (or null for new)
+     * @param names the list of parameter names
+     * @param values the list of parameter values
+     * @param types the list of parameter types
+     * @param serviceContext the service context
+     * @return the list of webhook parameters
+     * @throws PortalException if a portal exception occurred
+     * @throws AlepoCustomException
+     */
+    @Override
+    public java.util.List<com.alepo.se.crm.provisioning.model.WebhookParameter> updateWebhookParameters(long companyId, long webhookConfigId,
+            long[] parameterIds, String[] names, String[] values, String[] types, com.liferay.portal.kernel.service.ServiceContext serviceContext)
+            throws com.alepo.se.administrator.custom.exception.AlepoCustomException, com.liferay.portal.kernel.exception.PortalException
+    {
+        return _webhookParameterLocalService.updateWebhookParameters(companyId, webhookConfigId, parameterIds, names, values, types, serviceContext);
     }
 
 

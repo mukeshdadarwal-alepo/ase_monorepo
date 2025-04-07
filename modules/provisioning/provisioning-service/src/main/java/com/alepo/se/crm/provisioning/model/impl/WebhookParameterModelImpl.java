@@ -75,7 +75,7 @@ public class WebhookParameterModelImpl extends BaseModelImpl<WebhookParameter> i
     public static final String TABLE_NAME = "webhook_parameter";
     public static final Object[][] TABLE_COLUMNS = {{"webhookParameterId", Types.BIGINT}, {"companyId", Types.BIGINT},
             {"createDate", Types.TIMESTAMP}, {"modifiedDate", Types.TIMESTAMP}, {"webhookConfigId", Types.BIGINT}, {"name", Types.VARCHAR},
-            {"value", Types.VARCHAR}, {"type_", Types.VARCHAR}};
+            {"value", Types.VARCHAR}, {"type", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
@@ -86,9 +86,9 @@ public class WebhookParameterModelImpl extends BaseModelImpl<WebhookParameter> i
         TABLE_COLUMNS_MAP.put("webhookConfigId", Types.BIGINT);
         TABLE_COLUMNS_MAP.put("name", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("value", Types.VARCHAR);
-        TABLE_COLUMNS_MAP.put("type_", Types.VARCHAR);
+        TABLE_COLUMNS_MAP.put("type", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table webhook_parameter (webhookParameterId LONG not null primary key,companyId LONG,createDate DATE null,modifiedDate DATE null,webhookConfigId LONG,name VARCHAR(75) null,value VARCHAR(75) null,type_ VARCHAR(75) null)";
+    public static final String TABLE_SQL_CREATE = "create table webhook_parameter (webhookParameterId LONG not null primary key,companyId LONG,createDate DATE null,modifiedDate DATE null,webhookConfigId LONG,name VARCHAR(75) null,value VARCHAR(75) null,type VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table webhook_parameter";
     public static final String ORDER_BY_JPQL = " ORDER BY webhookParameter.name ASC";
     public static final String ORDER_BY_SQL = " ORDER BY webhook_parameter.name ASC";
@@ -545,7 +545,7 @@ public class WebhookParameterModelImpl extends BaseModelImpl<WebhookParameter> i
     @Deprecated
     public String getOriginalType()
     {
-        return getColumnOriginalValue("type_");
+        return getColumnOriginalValue("type");
     }
 
 
@@ -801,7 +801,6 @@ public class WebhookParameterModelImpl extends BaseModelImpl<WebhookParameter> i
 
     public <T> T getColumnValue(String columnName)
     {
-        columnName = _attributeNames.getOrDefault(columnName, columnName);
         Function<WebhookParameter, Object> function = _attributeGetterFunctions.get(columnName);
         if (function == null)
         {
@@ -835,16 +834,9 @@ public class WebhookParameterModelImpl extends BaseModelImpl<WebhookParameter> i
         _columnOriginalValues.put("webhookConfigId", _webhookConfigId);
         _columnOriginalValues.put("name", _name);
         _columnOriginalValues.put("value", _value);
-        _columnOriginalValues.put("type_", _type);
+        _columnOriginalValues.put("type", _type);
     }
 
-    private static final Map<String, String> _attributeNames;
-    static
-    {
-        Map<String, String> attributeNames = new HashMap<>();
-        attributeNames.put("type_", "type");
-        _attributeNames = Collections.unmodifiableMap(attributeNames);
-    }
     private transient Map<String, Object> _columnOriginalValues;
 
 
@@ -864,7 +856,7 @@ public class WebhookParameterModelImpl extends BaseModelImpl<WebhookParameter> i
         columnBitmasks.put("webhookConfigId", 16L);
         columnBitmasks.put("name", 32L);
         columnBitmasks.put("value", 64L);
-        columnBitmasks.put("type_", 128L);
+        columnBitmasks.put("type", 128L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

@@ -11,6 +11,7 @@
  */
 package com.alepo.se.crm.provisioning.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.crm.provisioning.model.WebhookParameter;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
@@ -25,6 +26,7 @@ import com.liferay.portal.kernel.search.Indexable;
 import com.liferay.portal.kernel.search.IndexableType;
 import com.liferay.portal.kernel.service.BaseLocalService;
 import com.liferay.portal.kernel.service.PersistedModelLocalService;
+import com.liferay.portal.kernel.service.ServiceContext;
 import com.liferay.portal.kernel.transaction.Isolation;
 import com.liferay.portal.kernel.transaction.Propagation;
 import com.liferay.portal.kernel.transaction.Transactional;
@@ -63,6 +65,23 @@ public interface WebhookParameterLocalService extends BaseLocalService, Persiste
      * available.
      */
     /**
+     * Adds a new webhook parameter
+     *
+     * @param companyId the company ID
+     * @param webhookConfigId the webhook configuration ID
+     * @param name the parameter name
+     * @param value the parameter value
+     * @param type the parameter type (header, query, body)
+     * @param serviceContext the service context
+     * @return the new webhook parameter
+     * @throws PortalException if a portal exception occurred
+     * @throws AlepoCustomException
+     */
+    public WebhookParameter addWebhookParameter(long companyId, long webhookConfigId, String name, String value, String type,
+            ServiceContext serviceContext) throws AlepoCustomException, PortalException;
+
+
+    /**
      * Adds the webhook parameter to the database. Also notifies the appropriate model
      * listeners.
      *
@@ -94,6 +113,14 @@ public interface WebhookParameterLocalService extends BaseLocalService, Persiste
      */
     @Transactional(enabled = false)
     public WebhookParameter createWebhookParameter(long webhookParameterId);
+
+
+    /**
+     * Deletes all parameters associated with a webhook configuration.
+     *
+     * @param webhookConfigId the webhook configuration ID
+     */
+    public void deleteParametersByWebhookConfigId(long webhookConfigId);
 
 
     /**
@@ -229,6 +256,19 @@ public interface WebhookParameterLocalService extends BaseLocalService, Persiste
     public long dynamicQueryCount(DynamicQuery dynamicQuery, Projection projection);
 
 
+    /**
+     * Returns the webhook parameter with the specified name for a webhook configuration,
+     * or null if it could not be found.
+     *
+     * @param companyId the company ID
+     * @param webhookConfigId the webhook configuration ID
+     * @param name the parameter name
+     * @return the matching webhook parameter, or null if none could be found
+     */
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public WebhookParameter fetchParameterByName(long companyId, long webhookConfigId, String name);
+
+
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public WebhookParameter fetchWebhookParameter(long webhookParameterId);
 
@@ -247,6 +287,27 @@ public interface WebhookParameterLocalService extends BaseLocalService, Persiste
      * @return the OSGi service identifier
      */
     public String getOSGiServiceIdentifier();
+
+
+    /**
+     * Returns all parameters of a specific type for a webhook configuration.
+     *
+     * @param webhookConfigId the webhook configuration ID
+     * @param type the parameter type (header, query, body)
+     * @return the matching webhook parameters
+     */
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public List<WebhookParameter> getParametersByType(long webhookConfigId, String type);
+
+
+    /**
+     * Returns all parameters for a webhook configuration.
+     *
+     * @param webhookConfigId the webhook configuration ID
+     * @return the matching webhook parameters
+     */
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public List<WebhookParameter> getParametersByWebhookConfigId(long webhookConfigId);
 
 
     /**
@@ -302,6 +363,22 @@ public interface WebhookParameterLocalService extends BaseLocalService, Persiste
 
 
     /**
+     * Updates a webhook parameter
+     *
+     * @param webhookParameterId the primary key of the webhook parameter
+     * @param name the parameter name
+     * @param value the parameter value
+     * @param type the parameter type (header, query, body)
+     * @param serviceContext the service context
+     * @return the updated webhook parameter
+     * @throws PortalException if a portal exception occurred
+     * @throws AlepoCustomException
+     */
+    public WebhookParameter updateWebhookParameter(long webhookParameterId, String name, String value, String type, ServiceContext serviceContext)
+            throws AlepoCustomException, PortalException;
+
+
+    /**
      * Updates the webhook parameter in the database or adds it if it does not yet exist.
      * Also notifies the appropriate model listeners.
      *
@@ -316,4 +393,23 @@ public interface WebhookParameterLocalService extends BaseLocalService, Persiste
      */
     @Indexable(type = IndexableType.REINDEX)
     public WebhookParameter updateWebhookParameter(WebhookParameter webhookParameter);
+
+
+    /**
+     * Batch adds or updates webhook parameters for a webhook configuration. Existing
+     * parameters not included in the input lists are deleted.
+     *
+     * @param companyId the company ID
+     * @param webhookConfigId the webhook configuration ID
+     * @param parameterIds the list of existing parameter IDs to update (or null for new)
+     * @param names the list of parameter names
+     * @param values the list of parameter values
+     * @param types the list of parameter types
+     * @param serviceContext the service context
+     * @return the list of webhook parameters
+     * @throws PortalException if a portal exception occurred
+     * @throws AlepoCustomException
+     */
+    public List<WebhookParameter> updateWebhookParameters(long companyId, long webhookConfigId, long[] parameterIds, String[] names, String[] values,
+            String[] types, ServiceContext serviceContext) throws AlepoCustomException, PortalException;
 }

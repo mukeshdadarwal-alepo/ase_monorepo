@@ -16,7 +16,8 @@ Export-Package:\
 	com.alepo.se.crm.provisioning.listener.impl,\
 	com.alepo.se.crm.provisioning.processor,\
 	com.alepo.se.crm.provisioning.producer,\
-	com.alepo.se.crm.provisioning.util
+	com.alepo.se.crm.provisioning.util,\
+	com.alepo.se.crm.provisioning.webhook
 
 Import-Package:\
 	!com.thoughtworks.xstream.*,\

@@ -41,14 +41,12 @@ import com.liferay.portal.kernel.service.persistence.impl.BasePersistenceImpl;
 import com.liferay.portal.kernel.util.HashMapDictionary;
 import com.liferay.portal.kernel.util.OrderByComparator;
 import com.liferay.portal.kernel.util.ProxyUtil;
-import com.liferay.portal.kernel.util.SetUtil;
 
 import java.io.Serializable;
 
 import java.lang.reflect.InvocationHandler;
 
 import java.util.Date;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -1380,9 +1378,6 @@ public class WebhookParameterPersistenceImpl extends BasePersistenceImpl<Webhook
 
     public WebhookParameterPersistenceImpl()
     {
-        Map<String, String> dbColumnNames = new HashMap<String, String>();
-        dbColumnNames.put("type", "type_");
-        setDBColumnNames(dbColumnNames);
         setModelClass(WebhookParameter.class);
         setModelImplClass(WebhookParameterImpl.class);
         setModelPKClass(long.class);
@@ -1915,13 +1910,6 @@ public class WebhookParameterPersistenceImpl extends BasePersistenceImpl<Webhook
 
 
     @Override
-    public Set<String> getBadColumnNames()
-    {
-        return _badColumnNames;
-    }
-
-
-    @Override
     protected EntityCache getEntityCache()
     {
         return entityCache;
@@ -1972,11 +1960,11 @@ public class WebhookParameterPersistenceImpl extends BasePersistenceImpl<Webhook
         _finderPathWithPaginationFindByWCI_Type = new FinderPath(
                 FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByWCI_Type", new String[]{Long.class.getName(), String.class.getName(),
                         Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"webhookConfigId", "type_"}, true);
+                new String[]{"webhookConfigId", "type"}, true);
         _finderPathWithoutPaginationFindByWCI_Type = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByWCI_Type",
-                new String[]{Long.class.getName(), String.class.getName()}, new String[]{"webhookConfigId", "type_"}, true);
+                new String[]{Long.class.getName(), String.class.getName()}, new String[]{"webhookConfigId", "type"}, true);
         _finderPathCountByWCI_Type = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByWCI_Type",
-                new String[]{Long.class.getName(), String.class.getName()}, new String[]{"webhookConfigId", "type_"}, false);
+                new String[]{Long.class.getName(), String.class.getName()}, new String[]{"webhookConfigId", "type"}, false);
         _finderPathFetchByC_WCI_N = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchByC_WCI_N",
                 new String[]{Long.class.getName(), Long.class.getName(), String.class.getName()},
                 new String[]{"companyId", "webhookConfigId", "name"}, true);
@@ -2029,7 +2017,6 @@ public class WebhookParameterPersistenceImpl extends BasePersistenceImpl<Webhook
     private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY = "No WebhookParameter exists with the primary key ";
     private static final String _NO_SUCH_ENTITY_WITH_KEY = "No WebhookParameter exists with the key {";
     private static final Log _log = LogFactoryUtil.getLog(WebhookParameterPersistenceImpl.class);
-    private static final Set<String> _badColumnNames = SetUtil.fromArray(new String[]{"type"});
 
 
     @Override

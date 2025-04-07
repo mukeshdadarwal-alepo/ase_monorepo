@@ -41,14 +41,12 @@ import com.liferay.portal.kernel.service.persistence.impl.BasePersistenceImpl;
 import com.liferay.portal.kernel.util.HashMapDictionary;
 import com.liferay.portal.kernel.util.OrderByComparator;
 import com.liferay.portal.kernel.util.ProxyUtil;
-import com.liferay.portal.kernel.util.SetUtil;
 
 import java.io.Serializable;
 
 import java.lang.reflect.InvocationHandler;
 
 import java.util.Date;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -2503,9 +2501,6 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
 
     public WebhookConfigPersistenceImpl()
     {
-        Map<String, String> dbColumnNames = new HashMap<String, String>();
-        dbColumnNames.put("active", "active_");
-        setDBColumnNames(dbColumnNames);
         setModelClass(WebhookConfig.class);
         setModelImplClass(WebhookConfigImpl.class);
         setModelPKClass(long.class);
@@ -3038,13 +3033,6 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
 
 
     @Override
-    public Set<String> getBadColumnNames()
-    {
-        return _badColumnNames;
-    }
-
-
-    @Override
     protected EntityCache getEntityCache()
     {
         return entityCache;
@@ -3103,21 +3091,21 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
         _finderPathWithPaginationFindByC_A = new FinderPath(
                 FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByC_A", new String[]{Long.class.getName(), Boolean.class.getName(),
                         Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"companyId", "active_"}, true);
+                new String[]{"companyId", "active"}, true);
         _finderPathWithoutPaginationFindByC_A = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByC_A",
-                new String[]{Long.class.getName(), Boolean.class.getName()}, new String[]{"companyId", "active_"}, true);
+                new String[]{Long.class.getName(), Boolean.class.getName()}, new String[]{"companyId", "active"}, true);
         _finderPathCountByC_A = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByC_A",
-                new String[]{Long.class.getName(), Boolean.class.getName()}, new String[]{"companyId", "active_"}, false);
+                new String[]{Long.class.getName(), Boolean.class.getName()}, new String[]{"companyId", "active"}, false);
         _finderPathWithPaginationFindByC_ET_A = new FinderPath(
                 FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByC_ET_A", new String[]{Long.class.getName(), String.class.getName(),
                         Boolean.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"companyId", "eventType", "active_"}, true);
+                new String[]{"companyId", "eventType", "active"}, true);
         _finderPathWithoutPaginationFindByC_ET_A = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByC_ET_A",
-                new String[]{Long.class.getName(), String.class.getName(), Boolean.class.getName()},
-                new String[]{"companyId", "eventType", "active_"}, true);
+                new String[]{Long.class.getName(), String.class.getName(), Boolean.class.getName()}, new String[]{"companyId", "eventType", "active"},
+                true);
         _finderPathCountByC_ET_A = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByC_ET_A",
-                new String[]{Long.class.getName(), String.class.getName(), Boolean.class.getName()},
-                new String[]{"companyId", "eventType", "active_"}, false);
+                new String[]{Long.class.getName(), String.class.getName(), Boolean.class.getName()}, new String[]{"companyId", "eventType", "active"},
+                false);
         _finderPathFetchByC_ET_HM_EO = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchByC_ET_HM_EO",
                 new String[]{Long.class.getName(), String.class.getName(), String.class.getName(), Long.class.getName()},
                 new String[]{"companyId", "eventType", "httpMethod", "executionOrder"}, true);
@@ -3170,7 +3158,6 @@ public class WebhookConfigPersistenceImpl extends BasePersistenceImpl<WebhookCon
     private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY = "No WebhookConfig exists with the primary key ";
     private static final String _NO_SUCH_ENTITY_WITH_KEY = "No WebhookConfig exists with the key {";
     private static final Log _log = LogFactoryUtil.getLog(WebhookConfigPersistenceImpl.class);
-    private static final Set<String> _badColumnNames = SetUtil.fromArray(new String[]{"active"});
 
 
     @Override

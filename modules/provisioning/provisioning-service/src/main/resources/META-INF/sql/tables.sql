@@ -94,7 +94,7 @@ create table webhook_config (
 	eventType VARCHAR(75) null,
 	url VARCHAR(75) null,
 	httpMethod VARCHAR(75) null,
-	active_ BOOLEAN,
+	active BOOLEAN,
 	executionOrder LONG,
 	async INTEGER
 );
@@ -107,5 +107,5 @@ create table webhook_parameter (
 	webhookConfigId LONG,
 	name VARCHAR(75) null,
 	value VARCHAR(75) null,
-	type_ VARCHAR(75) null
+	type VARCHAR(75) null
 );

@@ -47,6 +47,31 @@ public class WebhookConfigLocalServiceUtil
      * code> and rerun ServiceBuilder to regenerate this class.
      */
     /**
+     * Adds a new webhook configuration
+     *
+     * @param companyId the company ID
+     * @param name the name of the webhook
+     * @param description the description of the webhook
+     * @param eventType the event type that triggers the webhook
+     * @param url the URL to call when the webhook is triggered
+     * @param httpMethod the HTTP method to use (GET, POST, PUT, DELETE)
+     * @param active whether the webhook is active
+     * @param executionOrder the order in which to execute the webhook
+     * @param async whether to call the webhook asynchronously
+     * @param serviceContext the service context
+     * @return the new webhook configuration
+     * @throws PortalException if a portal exception occurred
+     * @throws AlepoCustomException
+     */
+    public static WebhookConfig addWebhookConfig(long companyId, String name, String description, String eventType, String url, String httpMethod,
+            boolean active, long executionOrder, int async, com.liferay.portal.kernel.service.ServiceContext serviceContext)
+            throws com.alepo.se.administrator.custom.exception.AlepoCustomException, PortalException
+    {
+        return getService().addWebhookConfig(companyId, name, description, eventType, url, httpMethod, active, executionOrder, async, serviceContext);
+    }
+
+
+    /**
      * Adds the webhook config to the database. Also notifies the appropriate model
      * listeners.
      *
@@ -245,9 +270,51 @@ public class WebhookConfigLocalServiceUtil
     }
 
 
+    /**
+     * Returns the webhook configuration for the company, event type, HTTP method and
+     * execution order, or null if it could not be found.
+     *
+     * @param companyId the company ID
+     * @param eventType the event type
+     * @param httpMethod the HTTP method
+     * @param executionOrder the execution order
+     * @return the matching webhook configuration, or null if a matching webhook could not
+     *         be found
+     */
+    public static WebhookConfig fetchWebhookConfigByUniqueKey(long companyId, String eventType, String httpMethod, long executionOrder)
+    {
+        return getService().fetchWebhookConfigByUniqueKey(companyId, eventType, httpMethod, executionOrder);
+    }
+
+
     public static com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery getActionableDynamicQuery()
     {
         return getService().getActionableDynamicQuery();
+    }
+
+
+    /**
+     * Returns all active webhook configurations for the company.
+     *
+     * @param companyId the company ID
+     * @return the matching webhook configurations
+     */
+    public static List<WebhookConfig> getActiveWebhookConfigs(long companyId)
+    {
+        return getService().getActiveWebhookConfigs(companyId);
+    }
+
+
+    /**
+     * Returns all webhook configurations for the company and event type that are active.
+     *
+     * @param companyId the company ID
+     * @param eventType the event type
+     * @return the matching webhook configurations
+     */
+    public static List<WebhookConfig> getActiveWebhookConfigsByEventType(long companyId, String eventType)
+    {
+        return getService().getActiveWebhookConfigsByEventType(companyId, eventType);
     }
 
 
@@ -316,6 +383,61 @@ public class WebhookConfigLocalServiceUtil
 
 
     /**
+     * Returns all webhook configurations for the company.
+     *
+     * @param companyId the company ID
+     * @return the matching webhook configurations
+     */
+    public static List<WebhookConfig> getWebhookConfigsByCompanyId(long companyId)
+    {
+        return getService().getWebhookConfigsByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns a range of all webhook configurations for the company.
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of webhook configurations
+     * @param end the upper bound of the range of webhook configurations (not inclusive)
+     * @return the range of matching webhook configurations
+     */
+    public static List<WebhookConfig> getWebhookConfigsByCompanyId(long companyId, int start, int end)
+    {
+        return getService().getWebhookConfigsByCompanyId(companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all webhook configurations for the company.
+     *
+     * @param companyId the company ID
+     * @param start the lower bound of the range of webhook configurations
+     * @param end the upper bound of the range of webhook configurations (not inclusive)
+     * @param orderByComparator the comparator to order the results by
+     * @return the ordered range of matching webhook configurations
+     */
+    public static List<WebhookConfig> getWebhookConfigsByCompanyId(long companyId, int start, int end,
+            OrderByComparator<WebhookConfig> orderByComparator)
+    {
+        return getService().getWebhookConfigsByCompanyId(companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns all webhook configurations for the company and event type.
+     *
+     * @param companyId the company ID
+     * @param eventType the event type
+     * @return the matching webhook configurations
+     */
+    public static List<WebhookConfig> getWebhookConfigsByEventType(long companyId, String eventType)
+    {
+        return getService().getWebhookConfigsByEventType(companyId, eventType);
+    }
+
+
+    /**
      * Returns the number of webhook configs.
      *
      * @return the number of webhook configs
@@ -323,6 +445,44 @@ public class WebhookConfigLocalServiceUtil
     public static int getWebhookConfigsCount()
     {
         return getService().getWebhookConfigsCount();
+    }
+
+
+    /**
+     * Returns the number of webhook configurations for the company.
+     *
+     * @param companyId the company ID
+     * @return the number of matching webhook configurations
+     */
+    public static int getWebhookConfigsCountByCompanyId(long companyId)
+    {
+        return getService().getWebhookConfigsCountByCompanyId(companyId);
+    }
+
+
+    /**
+     * Updates a webhook configuration
+     *
+     * @param webhookConfigId the primary key of the webhook configuration
+     * @param name the name of the webhook
+     * @param description the description of the webhook
+     * @param eventType the event type that triggers the webhook
+     * @param url the URL to call when the webhook is triggered
+     * @param httpMethod the HTTP method to use (GET, POST, PUT, DELETE)
+     * @param active whether the webhook is active
+     * @param executionOrder the order in which to execute the webhook
+     * @param async whether to call the webhook asynchronously
+     * @param serviceContext the service context
+     * @return the updated webhook configuration
+     * @throws PortalException if a portal exception occurred
+     * @throws AlepoCustomException
+     */
+    public static WebhookConfig updateWebhookConfig(long webhookConfigId, String name, String description, String eventType, String url,
+            String httpMethod, boolean active, long executionOrder, int async, com.liferay.portal.kernel.service.ServiceContext serviceContext)
+            throws com.alepo.se.administrator.custom.exception.AlepoCustomException, PortalException
+    {
+        return getService().updateWebhookConfig(webhookConfigId, name, description, eventType, url, httpMethod, active, executionOrder, async,
+                serviceContext);
     }
 
 
