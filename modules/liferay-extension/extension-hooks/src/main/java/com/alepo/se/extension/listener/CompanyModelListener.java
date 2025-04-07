@@ -136,6 +136,7 @@ public class CompanyModelListener extends BaseModelListener<Company>
         processSystemUserImport(company);
         startPipelineImport(company);
         startLarImport(company);
+        _serviceAccessPolicyService.updateSAPEntry(company.getCompanyId());
     }
 
 
