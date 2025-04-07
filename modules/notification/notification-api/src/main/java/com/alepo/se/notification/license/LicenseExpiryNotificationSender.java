@@ -148,7 +148,7 @@ public final class LicenseExpiryNotificationSender implements Serializable
      */
     private boolean isValidTime()
     {
-        Date expirationDate = LicenseValidator.getInstance().getLicenseObject().getExpirationDate();
+        Date expirationDate = LicenseValidator.getInstance().getExpirationDate();
         Long days = calaculateExpirationDays(expirationDate);
         if (days > 30)
         {
@@ -181,7 +181,7 @@ public final class LicenseExpiryNotificationSender implements Serializable
     {
         String message = "";
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy");
-        Date expirationDate = LicenseValidator.getInstance().getLicenseObject().getExpirationDate();
+        Date expirationDate = LicenseValidator.getInstance().getExpirationDate();
         logger.trace("expirationDate: " + expirationDate);
         String newExpiryDateString = dateFormat.format(calaculateDate(expirationDate));
         String expirationDateString = dateFormat.format(expirationDate);
