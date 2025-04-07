@@ -68,7 +68,7 @@ public class RoleModelListener extends BaseModelListener<Role>
             if (role.getName().equalsIgnoreCase("Billing Manager") || role.getName().equalsIgnoreCase("Ticket Owner")
                     || role.getName().equalsIgnoreCase("Customer Service"))
             {
-                addOrUpdateRoleMapping(role.getName(), "Tenant Admin", role.getCompanyId());
+                addOrUpdateRoleMapping(role.getName(), "ISP Admin", role.getCompanyId());
             }
             _logger.debug("Setting subtype for RoleName :" + role.getName() + " Subtype :" + role.getSubtype());
         }
