@@ -1,0 +1,44 @@
+<jsp:directive.include file="../init.jsp" />
+<%
+    PortletURL addURL = renderURL;
+			addURL.setParameter("mvcPath", "/webhooks/webhooks_form.jsp");
+			addURL.setParameter("CMD", "form");
+%>
+<script type="text/javascript">
+	$().ready(function()
+	{
+	   $(".add-button").click(function()
+	   {
+	        var URL = "<%=addURL%>";
+			window.location = URL;
+		});
+	});
+</script>
+<alepo-datatable:datatable tableIdentifier="oTableWebhook"
+	datatableColumns="
+		checkbox,
+		table.p.webhookConfigId,
+		table.p.name,
+		table.p.description,
+		table.p.url,
+		table.p.active"
+	queryId="WEBHOOKS.LIST" deleteCMD="deleteWebhook"
+	languageKeyPrefix="WEBHOOK"
+	processorClass="<%=DataTableAjaxProcessor.class.getName()%>"
+	entityClass="<%=WebhookConfig.class.getName()%>"
+	addVisible="true" 
+	aaSorting="[[ 2, 'asc' ]]" 
+	hiddenColumnsIndex="1"
+	deleteKeyColumnIndex="1" addMvcPath="/webhooks/webhooks_form.jsp"
+	addUpdateWithPopup="false">
+	<fnrender columnIndex="2"> 
+		return '<a href="<%=addURL.toString()%>&webhookConfigId='+row['webhookConfigId']+'">'+row['name']+'</a>';
+	</fnrender>
+	<fnrender columnIndex="5">
+		if(data == '1') {
+			return 'Active';
+		} else {
+			return 'Inactive';
+		}
+	</fnrender>
+</alepo-datatable:datatable>

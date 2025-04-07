@@ -3,5 +3,6 @@
         <portlet id="provisioninglogs"/>
         <portlet id="provisioningtargets"/>
         <portlet id="provisioningscript"/>
+        <portlet id="webhooks"/>
     </category>
 </display>
