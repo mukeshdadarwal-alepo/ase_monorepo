@@ -11,6 +11,7 @@
  */
 package com.alepo.se.administrator.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.administrator.model.CustomQuery;
 import com.alepo.se.administrator.specs.QueryContext;
 
@@ -50,7 +51,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
 public interface CustomQueryLocalService extends BaseLocalService, PersistedModelLocalService
 {
 
