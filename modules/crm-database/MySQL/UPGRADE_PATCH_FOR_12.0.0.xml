@@ -2138,13 +2138,11 @@
 		<sql>
 			<![CDATA[
 				INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, LISTVALUE, DISABLED, WhoCanUpdate) VALUES ('8', 'eSIM:0', 1, 'InventoryCategories', 'Configured parameters for eSIM', '', 0, 'Authorized System User,SI');
-				INSERT INTO provisioningtargetparameters (TARGETPARAMETERNAME,PROVISIONINGTARGETINDEX,DESCRIPTION) VALUES  ('ICCID',13,'ICCID'), ('IMSI',13,'IMSI'),('EID',13,'EID'),('MSISDN',13,'MSISDN'), ('ESIM',13,'ESIM');
 			]]>
 		</sql>
 		<rollback>
 			<sql><![CDATA[
 				DELETE FROM systemconfigurations WHERE CONFIGKEY = '8' and CONFIGGROUP = 'InventoryCategories';
-				DELETE FROM provisioningtargetparameters where PROVISIONINGTARGETINDEX = 13;
 			]]>
 			</sql>
 		</rollback>
@@ -2985,35 +2983,19 @@
     <changeSet author='shubham.mahajan' id='23Jan2025_16:50:00_tag'>
         <tagDatabase tag='12.3.3_23Jan2025_16:50:00' />
     </changeSet>
-    <changeSet author='shubham.mahajan' id='28Jan2025_12:05:00'>
-        <comment>SER-12504 : Setting column 'PROVISIONINGTARGETINDEX' to auto increment in table provisioningtargets</comment>
-        <sql>
-            <![CDATA[
-            	ALTER TABLE provisioningtargets MODIFY PROVISIONINGTARGETINDEX int(11) NOT NULL AUTO_INCREMENT;
-            ]]>
-        </sql>
-        <rollback>
-            <sql>
-                <![CDATA[
-                	ALTER TABLE provisioningtargets MODIFY PROVISIONINGTARGETINDEX int(11) NOT NULL;
-                ]]>
-            </sql>
-        </rollback>
-    </changeSet>
-    <changeSet author='shubham.mahajan' id='28Jan2025_12:05:00_tag'>
-        <tagDatabase tag='12.3.3_28Jan2025_12:05:00' />
-    </changeSet>
     <changeSet author='shubham.mahajan' id='28Jan2025_12:10:00'>
         <comment>SER-10737 : Added new Provisioning Target for SM-DP+ server to activate eSIM</comment>
         <sql>
             <![CDATA[
-            	INSERT INTO provisioningtargets (PROVISIONINGTARGETNAME, PROVISIONINGTARGETLABEL, DESCRIPTION, EXECUTIONORDER, WEBSERVICEENDPOINT, WEBSERVICEENDPOINTUSER, WEBSERVICEENDPOINTPASSWORD, PASSWORDENCRYPTIONMETHOD, ASYNC, BASICAUTH, ACTIVE) VALUES ('SMDP Server', 'SMDP Server', 'SMDP Server API configuration', '11', '${smdp.endpoint}/gsma/rsp2/es2plus', '${smdp.username}', '${smdp.password}', '7', '0', '1', '0');
+            	INSERT INTO provisioningtargets (PROVISIONINGTARGETINDEX, PROVISIONINGTARGETNAME, PROVISIONINGTARGETLABEL, DESCRIPTION, EXECUTIONORDER, WEBSERVICEENDPOINT, WEBSERVICEENDPOINTUSER, WEBSERVICEENDPOINTPASSWORD, PASSWORDENCRYPTIONMETHOD, ASYNC, BASICAUTH, ACTIVE) VALUES (13, 'SMDP Server', 'SMDP Server', 'SMDP Server API configuration', '11', '${smdp.endpoint}/gsma/rsp2/es2plus', '${smdp.username}', '${smdp.password}', '7', '0', '1', '0');
+            	INSERT INTO provisioningtargetparameters (TARGETPARAMETERNAME,PROVISIONINGTARGETINDEX,DESCRIPTION) VALUES  ('ICCID',13,'ICCID'), ('IMSI',13,'IMSI'),('EID',13,'EID'),('MSISDN',13,'MSISDN'), ('ESIM',13,'ESIM');
             ]]>
         </sql>
         <rollback>
             <sql>
                 <![CDATA[
                 	delete from provisioningtargets where PROVISIONINGTARGETNAME = 'SMDP Server';
+                	DELETE FROM provisioningtargetparameters where PROVISIONINGTARGETINDEX = 13;
                 ]]>
             </sql>
         </rollback>
@@ -3025,7 +3007,7 @@
         <comment>SER-12504 : Added new Provisioning Target for Port-In Agent to which Port-In request details would be sent</comment>
         <sql>
             <![CDATA[
-            	INSERT INTO provisioningtargets (PROVISIONINGTARGETNAME, PROVISIONINGTARGETLABEL, DESCRIPTION, EXECUTIONORDER, WEBSERVICEENDPOINT, WEBSERVICEENDPOINTUSER, WEBSERVICEENDPOINTPASSWORD, PASSWORDENCRYPTIONMETHOD, ASYNC, BASICAUTH, ACTIVE) VALUES ('PortInAgent', 'PortInAgent', 'Port-In Agent', '12', '${portInAgent.endpoint}', '${portInAgent.username}', '${portInAgent.password}', '7', '0', '1', '0');
+            	INSERT INTO provisioningtargets (PROVISIONINGTARGETINDEX, PROVISIONINGTARGETNAME, PROVISIONINGTARGETLABEL, DESCRIPTION, EXECUTIONORDER, WEBSERVICEENDPOINT, WEBSERVICEENDPOINTUSER, WEBSERVICEENDPOINTPASSWORD, PASSWORDENCRYPTIONMETHOD, ASYNC, BASICAUTH, ACTIVE) VALUES (14, 'PortInAgent', 'PortInAgent', 'Port-In Agent', '12', '${portInAgent.endpoint}', '${portInAgent.username}', '${portInAgent.password}', '7', '0', '1', '0');
             ]]>
         </sql>
         <rollback>
