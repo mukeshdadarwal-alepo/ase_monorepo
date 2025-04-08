@@ -4,14 +4,12 @@
 <%@ include file="../init.jsp" %>
 
 <%
-	String currentURL = PortalUtil.getCurrentURL(request);
+    String currentURL = PortalUtil.getCurrentURL(request);
 
-	//Setup action URLs
-	PortletURL saveWebhookURL = renderResponse.createActionURL();
-	saveWebhookURL.setParameter(ActionRequest.ACTION_NAME, "saveWebhookConfig");
-	saveWebhookURL.setParameter("ENTITY", WebhookConfig.class.getName());
+    PortletURL saveWebhookURL = renderResponse.createActionURL();
+    saveWebhookURL.setParameter(ActionRequest.ACTION_NAME, "saveWebhookConfig");
+    saveWebhookURL.setParameter("ENTITY", WebhookConfig.class.getName());
 
-    // Get webhook configuration if editing
     long webhookConfigId = ParamUtil.getLong(request, "webhookConfigId", 0);
     request.setAttribute("webhookConfigId", webhookConfigId);
     WebhookConfig webhookConfig = null;
@@ -20,305 +18,307 @@
     if (webhookConfigId > 0) {
         webhookConfig = WebhookConfigLocalServiceUtil.getWebhookConfig(webhookConfigId);
         parameters = WebhookParameterLocalServiceUtil.getParametersByWebhookConfigId(webhookConfigId);
-        //
         saveWebhookURL.setParameter("CMD", "updateWebhook");
-        
     } else {
         webhookConfig = WebhookConfigLocalServiceUtil.createWebhookConfig(0);
         webhookConfig.setActive(true);
-
         saveWebhookURL.setParameter("CMD", "addWebhook");
         saveWebhookURL.setParameter("generatePrimaryKey", "true");
     }
-    
-    // Get event types for dropdown
     List<KeyValuePair> eventTypes = WebhookUtil.getEventTypes();
-    
-    // Get HTTP methods for dropdown
     List<String> httpMethods = Arrays.asList("GET", "POST", "PUT", "DELETE", "PATCH");
-    
-    
-    
-    
-    // Cancel URL returns to webhook listing
-    PortletURL cancelURL = renderResponse.createRenderURL();
-    cancelURL.setParameter("mvcPath", "/view.jsp");
+    request.setAttribute("webhookConfig", webhookConfig);
 %>
-<script type="text/javascript">	
 
+<script type="text/javascript">
 jQuery(document).ready(function() {
-	
-	var webhookConfigId = "${webhookConfigId}";
-	if (webhookConfigId != 0) {
-		makeAjaxSubmit('webhookConfig-general-fm', false, true);
-	} else {
-		makeAjaxSubmit('webhookConfig-general-fm', true, true);
-
-	}
+    var webhookConfigId = "${webhookConfigId}";
+    if (webhookConfigId != 0) {
+        makeAjaxSubmit('webhookConfig-general-fm', false, true);
+    } else {
+        makeAjaxSubmit('webhookConfig-general-fm', true, true);
+    }
 });
-	
 </script>
-<portlet:actionURL name="saveWebhookConfig" var="saveWebhookConfigURL">
-    <portlet:param name="redirect" value="<%= currentURL %>" />
-</portlet:actionURL>
 
-<div class="container-fluid container-fluid-max-xl">
-    <aui:form action="<%= saveWebhookConfigURL %>" method="post" name="webhookConfig-general-fm" onSubmit="return validateForm();">
-        <aui:input name="<%= Constants.CMD %>" type="hidden" 
-            value="<%= webhookConfigId > 0 ? Constants.UPDATE : Constants.ADD %>" />
-        <aui:input name="webhookConfigId" type="hidden" value="<%= webhookConfigId %>" />
-        
-        <div class="sheet sheet-lg">
-            <div class="sheet-header">
-                <h2 class="sheet-title">
-                    <c:choose>
-                        <c:when test="<%= webhookConfigId > 0 %>">
-                            <liferay-ui:message key="edit-webhook" />
-                        </c:when>
-                        <c:otherwise>
-                            <liferay-ui:message key="add-webhook" />
-                        </c:otherwise>
-                    </c:choose>
-                </h2>
-            </div>
+<alepo-core:div class="card">
+    <alepo-core:div class="card-body">
+        <form id="webhookConfig-general-fm" name="<portlet:namespace/>fm" action="${saveWebhookURL}" method="POST">
+            <input type="hidden" name="<%= Constants.CMD %>" 
+                value="<%= webhookConfigId > 0 ? Constants.UPDATE : Constants.ADD %>" />
+            <input type="hidden" name="webhookConfigId" value="<%= webhookConfigId %>" />
             
-            <div class="sheet-section">
-                <div class="row">
-                    <div class="col-md-6">
-                        <aui:input name="name" label="webhook-name" required="true" 
-                            value="<%= webhookConfig.getName() %>" />
-                    </div>
-                    <div class="col-md-6">
-                        <aui:input name="description" label="description"
-                            value="<%= webhookConfig.getDescription() %>" />
-                    </div>
-                </div>
+            <h4 class="alepo-card-header generic-text-color">
+                <c:choose>
+                    <c:when test="<%= webhookConfigId > 0 %>">
+                        <liferay-ui:message key="edit-webhook" />
+                    </c:when>
+                    <c:otherwise>
+                        <liferay-ui:message key="add-webhook" />
+                    </c:otherwise>
+                </c:choose>
+            </h4>
+            
+            <alepo-core:div class="row px-4 pt-3 taglib-search-iterator">
+                <alepo-core:div class="col-md-6 pb-2">
+                    <alepo-core:div class="row" dependson="webhookName">
+                        <label>
+                            <liferay-ui:message key="webhook-name" />
+                            <font color="red">*</font>
+                        </label>
+                    </alepo-core:div>
+                    <alepo-core:div class="row" dependson="webhookName">
+                        <alepo-core:input type="text" id="webhookName" size="35" name="name" class="required" value="<%= webhookConfig.getName() %>" />
+                    </alepo-core:div>
+                </alepo-core:div>
                 
-                <div class="row">
-                    <div class="col-md-6">
-                        <aui:select name="eventType" label="event-type" required="true">
-                            <aui:option value="" label="select-event-type" />
-                            <c:forEach items="<%= eventTypes %>" var="eventType">
-                                <aui:option value="${eventType.key}" 
-				                    selected="<%= webhookConfig.getEventType() != null && 
-				                        webhookConfig.getEventType().equals("subscriber.created") %>">
-				                    ${eventType.value}
-				                </aui:option>
-                            </c:forEach>
-                        </aui:select>
-                    </div>
-                    <div class="col-md-6">
-                        <aui:select name="httpMethod" label="http-method" required="true">
-                            <aui:option value="" label="select-http-method" />
-                            <c:forEach items="<%= httpMethods %>" var="method">
-                                <aui:option value="${method}" 
-				                    selected="<%= webhookConfig.getHttpMethod() != null && 
-				                        webhookConfig.getHttpMethod().equals("POST") %>">
-				                    ${method}
-				                </aui:option>
-                            </c:forEach>
-                        </aui:select>
-                    </div>
-                </div>
+                <alepo-core:div class="col-md-6 pb-2">
+                    <alepo-core:div class="row" dependson="description">
+                        <label>
+                            <liferay-ui:message key="description" />
+                        </label>
+                    </alepo-core:div>
+                    <alepo-core:div class="row" dependson="description">
+                        <alepo-core:input type="text" id="description" size="35" name="description" value="<%= webhookConfig.getDescription() %>" />
+                    </alepo-core:div>
+                </alepo-core:div>
                 
-                <div class="row">
-                    <div class="col-md-12">
-                        <aui:input name="url" label="webhook-url" required="true"
-                            value="<%= webhookConfig.getUrl() %>"
-                            placeholder="https://example.com/api/webhook" cssClass="form-control">
-                            <aui:validator name="url" />
-                        </aui:input>
-                    </div>
-                </div>
+                <alepo-core:div class="col-md-6 pb-2">
+				    <alepo-core:div class="row" dependson="eventType">
+				        <label class="field-label"><liferay-ui:message key="event-type" /><font color="red">*</font></label>
+				    </alepo-core:div>
+				    <alepo-core:div class="row" dependson="eventType">
+				        <select id="eventType" name="eventType" class="form-control required">
+				            <option value="" selected="selected"><liferay-ui:message key="select-event-type" /></option>
+				            <c:forEach items="<%= eventTypes %>" var="eventType">
+				                <option value="${eventType.key}" <c:if test="${eventType.key eq webhookConfig.eventType}">selected</c:if>>${eventType.value}</option>
+				            </c:forEach>
+				        </select>
+				    </alepo-core:div>
+				</alepo-core:div>
                 
-                <div class="row">
-                    <div class="col-md-6">
-                        <aui:input name="active" type="checkbox" label="active"
-                            checked="true" />
-                    </div>
-                </div>
+                <alepo-core:div class="col-md-6 pb-2">
+                    <alepo-core:div class="row" dependson="httpMethod">
+                        <label><liferay-ui:message key="http-method" /><font color="red">*</font></label>
+                    </alepo-core:div>
+                    <alepo-core:div class="row" dependson="httpMethod">
+                        <select id="httpMethod" name="httpMethod" class="form-control required">
+                             <option value="" selected="selected"><liferay-ui:message key="select-http-method" /></option>
+					            <c:forEach items="<%= httpMethods %>" var="method">
+					                <option value="${method}" <c:if test="${method eq webhookConfig.httpMethod}">selected</c:if>>${method}</option>
+					            </c:forEach>
+					        </select>
+                    </alepo-core:div>
+                </alepo-core:div>
+                
+                <alepo-core:div class="col-md-6 pb-2">
+                    <alepo-core:div class="row" dependson="webhookUrl">
+                        <label><liferay-ui:message key="webhook-url" /><font color="red">*</font></label>
+                    </alepo-core:div>
+                    <alepo-core:div class="row" dependson="webhookUrl">
+                        <alepo-core:input type="text" id="webhookUrl" size="35" name="url" class="required" value="${webhookConfig.url}" placeholder="https://example.com/api/webhook" />
+                    </alepo-core:div>
+                </alepo-core:div>
+                
+                <alepo-core:div class="col-md-6 pb-2 mt-4">
+                    <alepo-core:div class="row" dependson="active">
+                        <alepo-core:check id="active" name="active" checked="${webhookConfig.active}" />
+                        <label>
+                            <liferay-ui:message key="active" />
+                        </label>
+                    </alepo-core:div>
+                </alepo-core:div>
                 
                 <!-- HTTP Headers Section -->
-                <div class="sheet-subtitle mt-4">
-                    <div class="d-flex justify-content-between align-items-center">
-                        <h3><liferay-ui:message key="http-headers" /></h3>
-                        <div>
-                            <aui:button cssClass="btn-sm" iconClass="icon-plus" value="add-header" 
-                					onClick="addHeaderRow();" />
-           					XXX
-           					<clay:button icon="share" label="Share" />
-           					
-                					
-                        </div>
-                    </div>
-                </div>
-                
-                <div id="<portlet:namespace />headersContainer">
-                    <!-- Template row - hidden, used for adding new rows -->
-                    <div class="row header-row-template align-items-end mb-3" style="display: none;">
-                        <div class="col-md-5">
-                            <aui:input name="headerNames" label="header-name" placeholder="Header Name" 
-                                wrapperCssClass="mb-0" cssClass="header-name" />
-                        </div>
-                        <div class="col-md-5">
-                            <aui:input name="headerValues" label="header-value" placeholder="Header Value" 
-                                wrapperCssClass="mb-0" cssClass="header-value" />
-                        </div>
-                        <div class="col-md-2 d-flex justify-content-center">
-                            <aui:button cssClass="btn-sm btn-danger delete-row" iconClass="icon-times" 
-        							onClick="removeRow(this);" />
-                        </div>
-                    </div>
-                    
-                    <%
-                    // Display existing header parameters
-                    List<WebhookParameter> headers = parameters.stream()
-                        .filter(p -> "header".equals(p.getType()))
-                        .collect(Collectors.toList());
-                    
-                    if (headers.isEmpty()) {
-                        // Add a default Content-Type header for new webhooks
-                    %>
-                        <div class="row header-row align-items-end mb-3">
-                            <div class="col-md-5">
-                                <aui:input name="headerNames" label="header-name" value="Content-Type" 
-                                    wrapperCssClass="mb-0" cssClass="header-name" />
-                            </div>
-                            <div class="col-md-5">
-                                <aui:input name="headerValues" label="header-value" value="application/json" 
-                                    wrapperCssClass="mb-0" cssClass="header-value" />
-                            </div>
-                            <div class="col-md-2 d-flex justify-content-center">
-                                <aui:button cssClass="btn-sm btn-danger delete-row" icon="times" 
-                                    onClick="removeRow(this);" />
-                            </div>
-                        </div>
-                    <%
-                    } else {
-                        for (WebhookParameter header : headers) {
-                    %>
-                        <div class="row header-row align-items-end mb-3">
-                            <div class="col-md-5">
-                                <aui:input name="headerNames" label="header-name" value="<%= header.getName() %>" 
-                                    wrapperCssClass="mb-0" cssClass="header-name" />
-                            </div>
-                            <div class="col-md-5">
-                                <aui:input name="headerValues" label="header-value" value="<%= header.getValue() %>" 
-                                    wrapperCssClass="mb-0" cssClass="header-value" />
-                            </div>
-                            <div class="col-md-2 d-flex justify-content-center">
-                                <aui:button cssClass="btn-sm btn-danger delete-row" icon="times" 
-                                    onClick="removeRow(this);" />
-                            </div>
-                            <aui:input name="headerIds" type="hidden" value="<%= header.getWebhookParameterId() %>" />
-                        </div>
-                    <%
-                        }
-                    }
-                    %>
-                </div>
+                <alepo-core:div class="col-md-12 pb-2">
+                    <alepo-core:div class="row">
+                        <fieldset style="width:100%">
+                            <legend>
+                                <label><liferay-ui:message key="http-headers" /></label>
+                            </legend>
+                            <alepo-core:div>
+                                <button type="button" onclick="addHeaderRow();" class="add-button float-right"><i class="fa-solid fa-plus btn-icon"></i> <liferay-ui:message key="ADD" /></button>
+                            </alepo-core:div>
+                            <table id="headersTable" class="taglib-search-iterator" width="100%">
+                                <thead>
+                                    <tr class="portlet-section-header results-header">
+                                        <th width="35%" class="pl-4">
+                                            <label>
+                                                <liferay-ui:message key="header-name" />
+                                                <font color="red">*</font>
+                                            </label>
+                                        </th>
+                                        <th width="35%" class="pl-4">
+                                            <label>
+                                                <liferay-ui:message key="header-value" />
+                                            </label>
+                                        </th>
+                                        <th width="30%">&nbsp;</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="<portlet:namespace />headersContainer">
+                                    <!-- Template row - hidden, used for adding new rows -->
+                                    <tr class="header-row-template" style="display: none;">
+                                        <td align="center">
+                                            <input type="text" class="form-control header-name" name="headerNames" placeholder="Header Name" />
+                                        </td>
+                                        <td align="center">
+                                            <input type="text" class="form-control header-value" name="headerValues" placeholder="Header Value" />
+                                        </td>
+                                        <td align="center">
+                                            <button type="button" onclick="removeRow(this);" class="cancel-button"><i class="fa-regular fa-trash-can btn-outline-icon"></i><liferay-ui:message key="DELETE_HEADER" /></button>
+                                        </td>
+                                    </tr>
+                                    
+                                    <%
+                                    List<WebhookParameter> headers = parameters.stream().filter(p -> "header".equals(p.getType())).collect(Collectors.toList());
+                                    if (headers.isEmpty()) {
+                                    %>
+                                        <tr class="header-row">
+                                            <td align="center">
+                                                <input type="text" class="form-control header-name" name="headerNames" value="Content-Type" />
+                                            </td>
+                                            <td align="center">
+                                                <input type="text" class="form-control header-value" name="headerValues" value="application/json" />
+                                            </td>
+                                            <td align="center">
+                                                <button type="button" onclick="removeRow(this);" class="cancel-button"><i class="fa-regular fa-trash-can btn-outline-icon"></i><liferay-ui:message key="DELETE_HEADER"/></button>
+                                            </td>
+                                        </tr>
+                                    <%
+                                    } else {
+                                        for (WebhookParameter header : headers) {
+                                    %>
+                                        <tr class="header-row">
+                                            <td align="center">
+                                                <input type="text" class="form-control header-name" name="headerNames" value="<%= header.getName() %>" />
+                                            </td>
+                                            <td align="center">
+                                                <input type="text" class="form-control header-value" name="headerValues" value="<%= header.getValue() %>" />
+                                            </td>
+                                            <td align="center">
+                                                <button type="button" onclick="removeRow(this);" class="cancel-button"><i class="fa-regular fa-trash-can btn-outline-icon"></i><liferay-ui:message key="DELETE_HEADER" /></button>
+                                                <input type="hidden" name="headerIds" value="<%= header.getWebhookParameterId() %>" />
+                                            </td>
+                                        </tr>
+                                    <%
+                                        }
+                                    }
+                                    %>
+                                </tbody>
+                            </table>
+                        </fieldset>
+                    </alepo-core:div>
+                </alepo-core:div>
                 
                 <!-- Parameters Section -->
-                <div class="sheet-subtitle mt-4">
-                    <div class="d-flex justify-content-between align-items-center">
-                        <h3><liferay-ui:message key="parameters" /></h3>
-                        <div>
-                            <aui:button cssClass="btn-sm" iconClass="icon-plus" value="add-parameter" 
-                				onClick="addParameterRow();" />
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="alert alert-info">
-                    <strong><liferay-ui:message key="available-template-variables" />:</strong>
-                    <p class="text-muted mb-0">
-                        {{subscriber.subscriberId}}, {{subscriber.name}}, {{subscriber.email}}
-                    </p>
-                </div>
-                
-                <div id="<portlet:namespace />parametersContainer">
-                    <!-- Template row - hidden, used for adding new rows -->
-                    <div class="row parameter-row-template align-items-end mb-3" style="display: none;">
-                        <div class="col-md-5">
-                            <aui:input name="parameterNames" label="parameter-name" placeholder="Parameter Name" 
-                                wrapperCssClass="mb-0" cssClass="parameter-name" />
-                        </div>
-                        <div class="col-md-5">
-                            <aui:input name="parameterValues" label="parameter-value" placeholder="Parameter Value" 
-                                wrapperCssClass="mb-0" cssClass="parameter-value" />
-                        </div>
-                        <div class="col-md-2 d-flex justify-content-center">
-                            <aui:button cssClass="btn-sm btn-danger delete-row" iconClass="icon-times" 
-        							onClick="removeRow(this);" />
-                        </div>
-                    </div>
-                    
-                    <%
-                    // Display existing parameters
-                    List<WebhookParameter> bodyParams = parameters.stream()
-                        .filter(p -> "body".equals(p.getType()))
-                        .collect(Collectors.toList());
-                    
-                    if (bodyParams.isEmpty()) {
-                        // Add a default subscriberId parameter for new webhooks
-                    %>
-                        <div class="row parameter-row align-items-end mb-3">
-                            <div class="col-md-5">
-                                <aui:input name="parameterNames" label="parameter-name" value="subscriberId" 
-                                    wrapperCssClass="mb-0" cssClass="parameter-name" />
+                <alepo-core:div class="col-md-12 pb-2">
+                    <alepo-core:div class="row">
+                        <fieldset style="width:100%">
+                            <legend>
+                                <label><liferay-ui:message key="parameters" /></label>
+                            </legend>
+                            <alepo-core:div>
+                                <button type="button" onclick="addParameterRow();" class="add-button float-right"><i class="fa-solid fa-plus btn-icon"></i> <liferay-ui:message key="ADD" /></button>
+                            </alepo-core:div>
+                            <div class="alert alert-info">
+                                <strong><liferay-ui:message key="available-template-variables" />:</strong>
+                                <p class="text-muted mb-0">
+                                    {{subscriber.subscriberId}}, {{subscriber.name}}, {{subscriber.email}}
+                                </p>
                             </div>
-                            <div class="col-md-5">
-                                <aui:input name="parameterValues" label="parameter-value" value="{{subscriber.subscriberId}}" 
-                                    wrapperCssClass="mb-0" cssClass="parameter-value" />
-                            </div>
-                            <div class="col-md-2 d-flex justify-content-center">
-                                <aui:button cssClass="btn-sm btn-danger delete-row" icon="times" 
-                                    onClick="removeRow(this);" />
-                            </div>
-                        </div>
-                    <%
-                    } else {
-                        for (WebhookParameter param : bodyParams) {
-                    %>
-                        <div class="row parameter-row align-items-end mb-3">
-                            <div class="col-md-5">
-                                <aui:input name="parameterNames" label="parameter-name" value="<%= param.getName() %>" 
-                                    wrapperCssClass="mb-0" cssClass="parameter-name" />
-                            </div>
-                            <div class="col-md-5">
-                                <aui:input name="parameterValues" label="parameter-value" value="<%= param.getValue() %>" 
-                                    wrapperCssClass="mb-0" cssClass="parameter-value" />
-                            </div>
-                            <div class="col-md-2 d-flex justify-content-center">
-                                <aui:button cssClass="btn-sm btn-danger delete-row" icon="times" 
-                                    onClick="removeRow(this);" />
-                            </div>
-                            <aui:input name="parameterIds" type="hidden" value="<%= param.getWebhookParameterId() %>" />
-                        </div>
-                    <%
-                        }
-                    }
-                    %>
-                </div>
-            </div>
+                            <table id="parametersTable" class="taglib-search-iterator" width="100%">
+                                <thead>
+                                    <tr class="portlet-section-header results-header">
+                                        <th width="35%" class="pl-4">
+                                            <label>
+                                                <liferay-ui:message key="parameter-name" />
+                                                <font color="red">*</font>
+                                            </label>
+                                        </th>
+                                        <th width="35%" class="pl-4">
+                                            <label>
+                                                <liferay-ui:message key="parameter-value" />
+                                            </label>
+                                        </th>
+                                        <th width="30%">&nbsp;</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="<portlet:namespace />parametersContainer">
+                                    <!-- Template row - hidden, used for adding new rows -->
+                                    <tr class="parameter-row-template" style="display: none;">
+                                        <td align="center">
+                                            <input type="text" class="form-control parameter-name" name="parameterNames" placeholder="Parameter Name" />
+                                        </td>
+                                        <td align="center">
+                                            <input type="text" class="form-control parameter-value" name="parameterValues" placeholder="Parameter Value" />
+                                        </td>
+                                        <td align="center">
+                                            <button type="button" onclick="removeRow(this);" class="cancel-button"><i class="fa-regular fa-trash-can btn-outline-icon"></i><liferay-ui:message key="DELETE_PARAMETER"/></button>
+                                        </td>
+                                    </tr>
+                                    
+                                    <%
+                                    List<WebhookParameter> bodyParams = parameters.stream().filter(p -> "body".equals(p.getType())).collect(Collectors.toList());
+                                    if (bodyParams.isEmpty()) {
+                                    %>
+                                        <tr class="parameter-row">
+                                            <td align="center">
+                                                <input type="text" class="form-control parameter-name" name="parameterNames" value="subscriberId" />
+                                            </td>
+                                            <td align="center">
+                                                <input type="text" class="form-control parameter-value" name="parameterValues" value="{{subscriber.subscriberId}}" />
+                                            </td>
+                                            <td align="center">
+                                                <button type="button" onclick="removeRow(this);" class="cancel-button"><i class="fa-regular fa-trash-can btn-outline-icon"></i><liferay-ui:message key="DELETE_PARAMETER" /></button>
+                                            </td>
+                                        </tr>
+                                    <%
+                                    } else {
+                                        for (WebhookParameter param : bodyParams) {
+                                    %>
+                                        <tr class="parameter-row">
+                                            <td align="center">
+                                                <input type="text" class="form-control parameter-name" name="parameterNames" value="<%= param.getName() %>" />
+                                            </td>
+                                            <td align="center">
+                                                <input type="text" class="form-control parameter-value" name="parameterValues" value="<%= param.getValue() %>" />
+                                            </td>
+                                            <td align="center">
+                                                <button type="button" onclick="removeRow(this);" class="cancel-button"><i class="fa-regular fa-trash-can btn-outline-icon"></i><liferay-ui:message key="DELETE_PARAMETER" /></button>
+                                                <input type="hidden" name="parameterIds" value="<%= param.getWebhookParameterId() %>" />
+                                            </td>
+                                        </tr>
+                                    <%
+                                        }
+                                    }
+                                    %>
+                                </tbody>
+                            </table>
+                        </fieldset>
+                    </alepo-core:div>
+                </alepo-core:div>
+            </alepo-core:div>
             
-            <div class="sheet-footer">
-                <aui:button type="submit" value="save-webhook" cssClass="btn-primary" />
-                <aui:button type="cancel" href="<%= cancelURL.toString() %>" />
-            </div>
-        </div>
-    </aui:form>
-</div>
+            <alepo-core:div class="actions alepo-card-footer mx-2">
+                <% if (webhookConfigId == 0L) { %>
+                    <alepo-core:submit id="save-button" languageKey="SAVE" onclick="return validateForm();" dependson="save" iconClass="fa-solid fa-floppy-disk btn-icon" />
+                <% } else { %>
+                    <alepo-core:submit id="save-button" languageKey="UPDATE" onclick="return validateForm();" dependson="update" iconClass="fa-solid fa-floppy-disk btn-icon" />
+                <% } %>
+                 <button class="cancel-button" type="button" onClick="location.href='<%=renderURL.toString()%>'"><i class="fa-solid fa-xmark btn-outline-icon"></i><alepo-core:message key="CANCEL"/></button>
+            </alepo-core:div>
+        </form>
+    </alepo-core:div>
+</alepo-core:div>
 
-<aui:script>
+<script type="text/javascript">
     function validateForm() {
         var form = document.getElementById('<portlet:namespace />fm');
         
-        // Check if we have any headers
         var headerRows = document.querySelectorAll('.header-row');
         var valid = true;
         
-        // Validate headers
         headerRows.forEach(function(row) {
             var nameField = row.querySelector('.header-name');
             var valueField = row.querySelector('.header-value');
@@ -331,7 +331,6 @@ jQuery(document).ready(function() {
             }
         });
         
-        // Validate parameters
         var parameterRows = document.querySelectorAll('.parameter-row');
         parameterRows.forEach(function(row) {
             var nameField = row.querySelector('.parameter-name');
@@ -371,7 +370,7 @@ jQuery(document).ready(function() {
     }
     
     function removeRow(button) {
-        var row = button.closest('.row');
+        var row = button.closest('tr');
         row.parentNode.removeChild(row);
     }
-</aui:script>
+</script>
