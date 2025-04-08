@@ -5,10 +5,7 @@
 
 <%
     String currentURL = PortalUtil.getCurrentURL(request);
-
-    PortletURL saveWebhookURL = renderResponse.createActionURL();
-    saveWebhookURL.setParameter(ActionRequest.ACTION_NAME, "saveWebhookConfig");
-    saveWebhookURL.setParameter("ENTITY", WebhookConfig.class.getName());
+	actionURL.setParameter("ENTITY", WebhookConfig.class.getName());
 
     long webhookConfigId = ParamUtil.getLong(request, "webhookConfigId", 0);
     request.setAttribute("webhookConfigId", webhookConfigId);
@@ -18,16 +15,17 @@
     if (webhookConfigId > 0) {
         webhookConfig = WebhookConfigLocalServiceUtil.getWebhookConfig(webhookConfigId);
         parameters = WebhookParameterLocalServiceUtil.getParametersByWebhookConfigId(webhookConfigId);
-        saveWebhookURL.setParameter("CMD", "updateWebhook");
+        actionURL.setParameter("CMD", "updateWebhook");
     } else {
         webhookConfig = WebhookConfigLocalServiceUtil.createWebhookConfig(0);
         webhookConfig.setActive(true);
-        saveWebhookURL.setParameter("CMD", "addWebhook");
-        saveWebhookURL.setParameter("generatePrimaryKey", "true");
+        actionURL.setParameter("CMD", "addWebhook");
+        actionURL.setParameter("generatePrimaryKey", "true");
     }
     List<KeyValuePair> eventTypes = WebhookUtil.getEventTypes();
     List<String> httpMethods = Arrays.asList("GET", "POST", "PUT", "DELETE", "PATCH");
     request.setAttribute("webhookConfig", webhookConfig);
+    request.setAttribute("actionURL", actionURL);
 %>
 
 <script type="text/javascript">
@@ -39,11 +37,110 @@ jQuery(document).ready(function() {
         makeAjaxSubmit('webhookConfig-general-fm', true, true);
     }
 });
+
+function validateForm() {
+    var form = document.getElementById('<portlet:namespace />fm');
+    
+    var headerRows = document.querySelectorAll('.header-row');
+    var valid = true;
+    
+    headerRows.forEach(function(row) {
+        var nameField = row.querySelector('.header-name');
+        var valueField = row.querySelector('.header-value');
+        
+        if (!nameField.value.trim()) {
+            nameField.classList.add('field-error');
+            valid = false;
+        } else {
+            nameField.classList.remove('field-error');
+        }
+    });
+    
+    var parameterRows = document.querySelectorAll('.parameter-row');
+    parameterRows.forEach(function(row) {
+        var nameField = row.querySelector('.parameter-name');
+        var valueField = row.querySelector('.parameter-value');
+        
+        if (!nameField.value.trim()) {
+            nameField.classList.add('field-error');
+            valid = false;
+        } else {
+            nameField.classList.remove('field-error');
+        }
+    });
+    
+    console.log("Form validation result:", valid);
+    return valid;
+}
+
+function addHeaderRow() {
+    var template = document.querySelector('.header-row-template');
+    if (!template) {
+        console.error("Header row template not found");
+        return;
+    }
+    
+    var clone = template.cloneNode(true);
+    clone.classList.remove('header-row-template');
+    clone.classList.add('header-row');
+    clone.style.display = '';
+    
+    var headerContainer = document.getElementById('<portlet:namespace />headersContainer');
+    if (headerContainer) {
+        headerContainer.appendChild(clone);
+    } else {
+        console.error("Headers container not found");
+    }
+}
+
+function addParameterRow() {
+    var template = document.querySelector('.parameter-row-template');
+    if (!template) {
+        console.error("Parameter row template not found");
+        return;
+    }
+    
+    var clone = template.cloneNode(true);
+    clone.classList.remove('parameter-row-template');
+    clone.classList.add('parameter-row');
+    clone.style.display = '';
+    
+    var parameterContainer = document.getElementById('<portlet:namespace />parametersContainer');
+    if (parameterContainer) {
+        parameterContainer.appendChild(clone);
+    } else {
+        console.error("Parameters container not found");
+    }
+}
+
+function removeRow(button) {
+    if (!button) {
+        console.error("Button reference is missing");
+        return;
+    }
+    
+    var row = button.closest('tr');
+    if (row && row.parentNode) {
+        try {
+            row.parentNode.removeChild(row);
+        } catch (e) {
+            console.error("Error removing row:", e);
+            // Alternative approach for modern browsers
+            try {
+                row.remove();
+            } catch (e2) {
+                console.error("Alternative removal also failed:", e2);
+            }
+        }
+    } else {
+        console.error("Row or parent node not found");
+    }
+}
 </script>
 
 <alepo-core:div class="card">
     <alepo-core:div class="card-body">
-        <form id="webhookConfig-general-fm" name="<portlet:namespace/>fm" action="${saveWebhookURL}" method="POST">
+        <form id="webhookConfig-general-fm" name="<portlet:namespace/>fm" action="${actionURL}" method="POST">
             <input type="hidden" name="<%= Constants.CMD %>" 
                 value="<%= webhookConfigId > 0 ? Constants.UPDATE : Constants.ADD %>" />
             <input type="hidden" name="webhookConfigId" value="<%= webhookConfigId %>" />
@@ -311,66 +408,3 @@ jQuery(document).ready(function() {
         </form>
     </alepo-core:div>
 </alepo-core:div>
-
-<script type="text/javascript">
-    function validateForm() {
-        var form = document.getElementById('<portlet:namespace />fm');
-        
-        var headerRows = document.querySelectorAll('.header-row');
-        var valid = true;
-        
-        headerRows.forEach(function(row) {
-            var nameField = row.querySelector('.header-name');
-            var valueField = row.querySelector('.header-value');
-            
-            if (!nameField.value.trim()) {
-                nameField.classList.add('field-error');
-                valid = false;
-            } else {
-                nameField.classList.remove('field-error');
-            }
-        });
-        
-        var parameterRows = document.querySelectorAll('.parameter-row');
-        parameterRows.forEach(function(row) {
-            var nameField = row.querySelector('.parameter-name');
-            var valueField = row.querySelector('.parameter-value');
-            
-            if (!nameField.value.trim()) {
-                nameField.classList.add('field-error');
-                valid = false;
-            } else {
-                nameField.classList.remove('field-error');
-            }
-        });
-        
-        return valid;
-    }
-    
-    function addHeaderRow() {
-        var template = document.querySelector('.header-row-template');
-        var clone = template.cloneNode(true);
-        clone.classList.remove('header-row-template');
-        clone.classList.add('header-row');
-        clone.style.display = '';
-        
-        var headerContainer = document.getElementById('<portlet:namespace />headersContainer');
-        headerContainer.appendChild(clone);
-    }
-    
-    function addParameterRow() {
-        var template = document.querySelector('.parameter-row-template');
-        var clone = template.cloneNode(true);
-        clone.classList.remove('parameter-row-template');
-        clone.classList.add('parameter-row');
-        clone.style.display = '';
-        
-        var parameterContainer = document.getElementById('<portlet:namespace />parametersContainer');
-        parameterContainer.appendChild(clone);
-    }
-    
-    function removeRow(button) {
-        var row = button.closest('tr');
-        row.parentNode.removeChild(row);
-    }
-</script>
