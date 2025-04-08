@@ -14,7 +14,6 @@ COPY build/dist/. ${LIFERAY_HOME}/
 RUN set -ex && \
     # Execute cleanup scripts
     chmod +x ${LIFERAY_HOME}/scripts/*.sh && \
-    /bin/sh ${LIFERAY_HOME}/scripts/remove_log4j_vulnerabilities.sh && \
     /bin/sh ${LIFERAY_HOME}/scripts/remove_commerce_bundle_and_clean_osgi_state.sh && \
     # Remove unnecessary directories and files
     rm -rf ${LIFERAY_HOME}/logs/* && \
@@ -22,10 +21,10 @@ RUN set -ex && \
     rm -rf ${LIFERAY_HOME}/work/* && \
     rm -rf ${LIFERAY_HOME}/osgi/state/* && \
     # Clean Tomcat
-    rm -rf ${LIFERAY_HOME}/tomcat-9.0.43/webapps/docs && \
-    rm -rf ${LIFERAY_HOME}/tomcat-9.0.43/webapps/examples && \
-    rm -rf ${LIFERAY_HOME}/tomcat-9.0.43/webapps/host-manager && \
-    rm -rf ${LIFERAY_HOME}/tomcat-9.0.43/webapps/manager
+    rm -rf ${LIFERAY_HOME}/tomcat/webapps/docs && \
+    rm -rf ${LIFERAY_HOME}/tomcat/webapps/examples && \
+    rm -rf ${LIFERAY_HOME}/tomcat/webapps/host-manager && \
+    rm -rf ${LIFERAY_HOME}/tomcat/webapps/manager
 
 # Final stage
 FROM adoptopenjdk/openjdk11:jdk-11.0.18_10-alpine
@@ -50,4 +49,4 @@ WORKDIR ${LIFERAY_HOME}
 EXPOSE 8080
 
 # Define the entry point for the container
-CMD ["sh", "-c", "${LIFERAY_HOME}/tomcat-9.0.43/bin/startup.sh"]
+CMD ["sh", "-c", "${LIFERAY_HOME}/tomcat/bin/startup.sh"]

@@ -5,4 +5,4 @@ then
 	echo "Usage: sh encrypt.sh <PLAIN_TEXT>"
 	exit -1
 fi
-java -jar $EMS_HOME/lib/ext/alepo-db-security.jar encrypt $1
+java -jar $EMS_HOME/lib/alepo-db-security.jar encrypt $1

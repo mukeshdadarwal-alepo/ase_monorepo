@@ -7,7 +7,7 @@
 
 export DIST_HOME=/tmp/ase_dist_patch_`date +%Y%m%d_%H%M%S`
 export ADMIN_DIST_HOME=$DIST_HOME/ase
-export TOMCAT_DIR=tomcat-9.0.43
+export TOMCAT_DIR=tomcat
 
 #########################################
 ### MAIN

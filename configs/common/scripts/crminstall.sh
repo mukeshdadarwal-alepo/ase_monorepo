@@ -22,7 +22,7 @@ fi
 ####
 if [ -z "$ASE_HOME" ]; then
   echo "Make sure ASE_HOME environment variable is set to the Liferay's Tomcat intallation path."
-  echo "Example: /home/alepo/liferay/tomcat-9.0.43"
+  echo "Example: /home/alepo/liferay/tomcat"
   echo "Exiting .... Please set env variable"
   exit 1
 else
@@ -55,7 +55,7 @@ else
 fi
 ####
 
-TOMCAT_DIR_NAME=tomcat-9.0.43
+TOMCAT_DIR_NAME=tomcat
 echo "Installation temp dir is: $ADMIN_DIST_HOME"
 
 ###################################
@@ -369,9 +369,6 @@ configure_reporting_db
 ## Cleanup
 echo  -en "Cleaning up add-on liferay plugins..\n"
 sh $LIFERAY_HOME/scripts/remove_commerce_bundle_and_clean_osgi_state.sh
-
-echo  -en "Clean up for Log4j vulnerabilities ..\n"
-sh $LIFERAY_HOME/scripts/remove_log4j_vulnerabilities.sh
 
 echo  -en "Installation completed successfully..\n"
 
