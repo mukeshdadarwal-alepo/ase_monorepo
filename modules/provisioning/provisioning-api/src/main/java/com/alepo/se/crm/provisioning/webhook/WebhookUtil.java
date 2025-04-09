@@ -73,8 +73,6 @@ public class WebhookUtil
         eventTypes.add(new KeyValuePair("payment.success", "Payment Success"));
         eventTypes.add(new KeyValuePair("payment.failed", "Payment Failed"));
         eventTypes.add(new KeyValuePair("bill.generated", "Bill Generated"));
-        // Custom events
-        eventTypes.add(new KeyValuePair("custom.event", "Custom Event"));
         return eventTypes;
     }
 
