@@ -60,7 +60,7 @@ jQuery(document).ready(function() {
 			        continue;
 			    }
 	%>
-    	<div class="row px-4">
+    	<div class="row pl-4">
 			<div class="col-md-12 pb-2" <%=getDisplay("aaaServerName")%>>
 				<div class="row">
 					<label><liferay-ui:message key="<%=systemConfiguration.getConfigKey()%>"/></label>
