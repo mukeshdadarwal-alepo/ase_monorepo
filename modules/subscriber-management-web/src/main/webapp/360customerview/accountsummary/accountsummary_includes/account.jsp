@@ -750,7 +750,7 @@
                     </div>
                 </div>
                 
-                <alepo-core:div  dependson="hotlinestatus" id="hotlinestatus">
+                <!--<alepo-core:div  dependson="hotlinestatus" id="hotlinestatus">
 					<div class="row nowrap"  id="block1_hotlineStatus">
 		    			<div class="col-lg-6 col-md-6 col-xs-6  ">
 		    				<label class="pull-text-right"><liferay-ui:message key="HOTLINESTATUS" /></label>
@@ -763,15 +763,15 @@
 									<a href="javascript: void(0);"  class="editHotlineStatus" onClick="modalPopup('<liferay-ui:message key="HOTLINESTATUS" />', '${openPageUrl}&CMD=AccountInformationEdit&conditional=true&toDisplay=hotlineStatus&mvcPath=/360customerview/accountsummary/accountsummary_includes/accountInformationEdit.jsp', 400, 320);">
 										<i id="block1_edit_hotlineStatus" class="fa-solid fa-pen-to-square gray-icon ml-1 mt-1"></i>
 									</a>
-								</alepo-core:span>	
+								</alepo-core:span>
 								</c:when>
 							</c:choose>
 						</div>
 					</div>
-				</alepo-core:div>
+				</alepo-core:div> -->
                 
                 <div class="h-line"></div>
-                <alepo-core:div id="block2_affiliateId" dependson="updateAffiliateBlock">
+                <!--<alepo-core:div id="block2_affiliateId" dependson="updateAffiliateBlock">
                     <div class="row nowrap pb-2 mb-1"  id="block1_affiliateId">
                         <div class="col-lg-6 col-md-6 col-xs-6 pt-1 ">
                             <label class="pull-text-right"><liferay-ui:message key="AFFILIATE_ID"/></label>
@@ -797,7 +797,7 @@
                             </div>
                         </div>
                     </div>
-                </alepo-core:div>
+                </alepo-core:div> -->
 
                 <div class="row nowrap pb-2 mb-1" dependson="comments" id="block1_comments">
                     <div class="col-lg-6 col-md-6 col-xs-6">
@@ -852,7 +852,7 @@
                         </div>
                     </c:when>
                 </c:choose>
-                <alepo-core:div  dependson="addDataPass" id="block1_addDataPass">
+                <!--<alepo-core:div  dependson="addDataPass" id="block1_addDataPass">
                     <div class="row nowrap pb-2 mb-1 " dependson="addDataPass" id="block1_addDataPass">
                         <div class="col-lg-6 col-md-6 col-xs-6 ">
                             <label class="pull-text-right"><liferay-ui:message key="ADDDATAPASS" /></label>
@@ -867,7 +867,7 @@
                                 </c:choose>
                         </div>
                     </div>
-                </alepo-core:div>
+                </alepo-core:div> -->
 			<%	if(subscriberDetail.getOnExpireAction() == 2) { %>
 				<alepo-core:div class="row nowrap pb-2 mb-1"  dependson="finaliseaccount" id="block1_finalise_acc">
 					<div class="col-lg-6 col-md-6 col-xs-6 ">

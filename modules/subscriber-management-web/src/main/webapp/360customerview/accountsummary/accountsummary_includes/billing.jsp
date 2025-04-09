@@ -233,50 +233,8 @@
 		<div class="customer-card-body">
 			<alepo-core:div dependson="billingInformation">
 
-            <alepo-core:div class="row py-2 my-2 px-4" >
-                <alepo-core:div class="col-6 col-lg-3 pb-2" id="block2_mainWalletBalance" dependson="mainWalletBalance" style="display: none;">
-                    <alepo-core:div class="row pb-2 main-gray-text">
-                        <liferay-ui:message key="MAIN_WALLET_BALANCE"/>
-                    </alepo-core:div>
-                    <alepo-core:div class="row">
-                        <c:if test="${subscriberMainWalletBalance eq 0 || subscriberMainWalletBalance lt 0}">
-                        <span style="color:#980000;font-weight:bold" >
-                            <label for="mainWalletBalance" class="font-big">
-                                ${currencySymbol}<alepo-core:span currencyFormat="true" class="font-big currencyBreak" >${subscriberMainWalletBalance}</alepo-core:span>
-                            </label>
-                        </span>
-                    </c:if>
-                    <c:if test="${subscriberMainWalletBalance gt 0}">
-                        <span style="color:#31B404;font-weight:bold" >
-                            <label for="mainWalletBalance" class="font-big">
-                                ${currencySymbol}<alepo-core:span currencyFormat="true" class="font-big currencyBreak">${subscriberMainWalletBalance}</alepo-core:span>
-                            </label>
-                        </span>
-                    </c:if>
-                    </alepo-core:div>
-                </alepo-core:div>
-                <alepo-core:div class="col-6 col-lg-3 pb-2" id="block2_mainWalletBalance_PreferredCurrency" dependson="mainWalletBalance" style="display: none;">
-                    <alepo-core:div class="row pb-2 main-gray-text">
-                        <liferay-ui:message key="MAIN_WALLET_BALANCE"/>
-                    </alepo-core:div>
-                    <alepo-core:div class="row">
-                        <c:if test="${subscriberMainWalletBalance eq 0 || subscriberMainWalletBalance lt 0}">
-                        <span style="color:#980000;font-weight:bold">
-                            <label for="mainWalletBalance" class="font-big">
-                                ${preferredCurrencySymbol}<alepo-core:span currencyFormat="true"  class="font-big currencyBreak">${mainWalletBalanceBasedOnPreferredCurrency}</alepo-core:span>
-                            </label>
-                        </span>
-                    </c:if>
-                    <c:if test="${subscriberMainWalletBalance gt 0}">
-                        <span style="color:#31B404;font-weight:bold" >
-                            <label for="mainWalletBalance" class="font-big">
-                                ${preferredCurrencySymbol}<alepo-core:span currencyFormat="true"  class="font-big currencyBreak">${mainWalletBalanceBasedOnPreferredCurrency}</alepo-core:span>
-                            </label>
-                        </span>
-                    </c:if>
-                    </alepo-core:div>
-                </alepo-core:div>
-                <alepo-core:div class="col-6 col-lg-3 pb-2" id="block2_outstandingBalance" dependson="outstandingBalance">
+            <alepo-core:div class="row py-2 px-4 my-2" >
+                <alepo-core:div class="col-4 pb-2" id="block2_outstandingBalance" dependson="outstandingBalance">
                     <alepo-core:div class="row pb-2 main-gray-text">
                         <liferay-ui:message key="OUTSTANDING_BALANCE"/>
                     </alepo-core:div>
@@ -297,7 +255,54 @@
                         </c:if>
                     </alepo-core:div>
                 </alepo-core:div>
-                <alepo-core:div class="col-6 col-lg-3 pb-2" id="block2_outstandingBalance_PreferredCurrency" dependson="outstandingBalance" style="display: none;">
+
+                <alepo-core:div class="col-4 pb-2" id="block2_allowedOutstanding" dependson="maxDebt">
+                    <alepo-core:div class="row pb-2 main-gray-text">
+                        <liferay-ui:message key="MAX_DEBT" />
+                    </alepo-core:div>
+                    <alepo-core:div class="row">
+                        <label for="allowedOutstanding" class="font-big">${currencySymbol}<alepo-core:span currencyFormat="true"  class="font-big currencyBreak">${cusPojo.subscriber.maxDebt}</alepo-core:span></label>
+                        <%	if(isShowable("updateMaxDebt")) { %>
+                                <a href="javascript: void(0);" id="editAllowedOutstanding" onClick="modalPopup('<liferay-ui:message key="UPDATE_MAX_DEBT"/>', '${openPageUrl}&CMD=maxDebtEdit&mvcPath=/360customerview/accountsummary/accountsummary_includes/maxDebtEdit.jsp', 400, 300);">
+                                    <i id="block1_edit_maxDebt" class="fa-solid fa-pen-to-square gray-icon pt-1 ml-1 mt-1"></i>
+                                </a>
+                        <% 	} %>
+                    </alepo-core:div>
+                </alepo-core:div>
+
+                <alepo-core:div class="col-4 pb-2" id="block2_lastInvoiceAmount" dependson="lastInvoiceAmount">
+                    <alepo-core:div class="row pb-2 main-gray-text">
+                        <liferay-ui:message key="LAST_INVOICE_AMOUNT"/>
+                    </alepo-core:div>
+                    <alepo-core:div class="row">
+                        <label for="allowedOutstanding" class="font-big">${currencySymbol}<alepo-core:span currencyFormat="true"  class="font-big currencyBreak">${lastBillTotal}</alepo-core:span></label>
+                    </alepo-core:div>
+                </alepo-core:div>
+
+                <!-- Hidden elements with col-4 class instead of col-6 -->
+                <alepo-core:div class="col-4 pb-2" id="block2_mainWalletBalance" dependson="mainWalletBalance" style="display: none;">
+                    <alepo-core:div class="row pb-2 main-gray-text">
+                        <liferay-ui:message key="MAIN_WALLET_BALANCE"/>
+                    </alepo-core:div>
+                    <alepo-core:div class="row">
+                        <c:if test="${subscriberMainWalletBalance eq 0 || subscriberMainWalletBalance lt 0}">
+                        <span style="color:#980000;font-weight:bold" >
+                            <label for="mainWalletBalance" class="font-big">
+                                ${currencySymbol}<alepo-core:span currencyFormat="true" class="font-big currencyBreak" >${subscriberMainWalletBalance}</alepo-core:span>
+                            </label>
+                        </span>
+                    </c:if>
+                    <c:if test="${subscriberMainWalletBalance gt 0}">
+                        <span style="color:#31B404;font-weight:bold" >
+                            <label for="mainWalletBalance" class="font-big">
+                                ${currencySymbol}<alepo-core:span currencyFormat="true" class="font-big currencyBreak">${subscriberMainWalletBalance}</alepo-core:span>
+                            </label>
+                        </span>
+                    </c:if>
+                    </alepo-core:div>
+                </alepo-core:div>
+
+                <alepo-core:div class="col-4 pb-2" id="block2_outstandingBalance_PreferredCurrency" dependson="outstandingBalance" style="display: none;">
                     <alepo-core:div class="row pb-2 main-gray-text">
                         <liferay-ui:message key="OUTSTANDING_BALANCE"/>
                     </alepo-core:div>
@@ -318,20 +323,8 @@
                         </c:if>
                     </alepo-core:div>
                 </alepo-core:div>
-                <alepo-core:div class="col-6 col-lg-3 pb-2" id="block2_allowedOutstanding" dependson="maxDebt">
-                    <alepo-core:div class="row pb-2 main-gray-text">
-                        <liferay-ui:message key="MAX_DEBT" />
-                    </alepo-core:div>
-                    <alepo-core:div class="row">
-                        <label for="allowedOutstanding" class="font-big">${currencySymbol}<alepo-core:span currencyFormat="true"  class="font-big currencyBreak">${cusPojo.subscriber.maxDebt}</alepo-core:span></label>
-                        <%	if(isShowable("updateMaxDebt")) { %>
-                                <a href="javascript: void(0);" id="editAllowedOutstanding" onClick="modalPopup('<liferay-ui:message key="UPDATE_MAX_DEBT"/>', '${openPageUrl}&CMD=maxDebtEdit&mvcPath=/360customerview/accountsummary/accountsummary_includes/maxDebtEdit.jsp', 400, 300);">
-                                    <i id="block1_edit_maxDebt" class="fa-solid fa-pen-to-square gray-icon pt-1 ml-1 mt-1"></i>
-                                </a>
-                        <% 	} %>
-                    </alepo-core:div>
-                </alepo-core:div>
-                <alepo-core:div class="col-6 col-lg-3 pb-2" id="block2_allowedOutstanding_PreferredCurrency" dependson="maxDebt" style="display: none;">
+
+                <alepo-core:div class="col-4 pb-2" id="block2_allowedOutstanding_PreferredCurrency" dependson="maxDebt" style="display: none;">
                     <alepo-core:div class="row pb-2 main-gray-text">
                         <liferay-ui:message key="MAX_DEBT" />
                     </alepo-core:div>
@@ -344,20 +337,35 @@
                         <% 	} %>
                     </alepo-core:div>
                 </alepo-core:div>
-                <alepo-core:div class="col-6 col-lg-3 pb-2" id="block2_lastInvoiceAmount" dependson="lastInvoiceAmount">
-                    <alepo-core:div class="row pb-2 main-gray-text">
-                        <liferay-ui:message key="LAST_INVOICE_AMOUNT"/>
-                    </alepo-core:div>
-                    <alepo-core:div class="row">
-                        <label for="allowedOutstanding" class="font-big">${currencySymbol}<alepo-core:span currencyFormat="true"  class="font-big currencyBreak">${lastBillTotal}</alepo-core:span></label>
-                    </alepo-core:div>
-                </alepo-core:div>
-                <alepo-core:div class="col-6 col-lg-3 pb-2" id="block2_lastInvoiceAmount_PreferredCurrency" dependson="lastInvoiceAmount" style="display: none;">
+
+                <alepo-core:div class="col-4 pb-2" id="block2_lastInvoiceAmount_PreferredCurrency" dependson="lastInvoiceAmount" style="display: none;">
                     <alepo-core:div class="row pb-2 main-gray-text">
                         <liferay-ui:message key="LAST_INVOICE_AMOUNT"/>
                     </alepo-core:div>
                     <alepo-core:div class="row">
                         <label for="allowedOutstanding" class="font-big">${preferredCurrencySymbol}<alepo-core:span currencyFormat="true" class="font-big currencyBreak">${lastBillTotalBasedOnPreferredCurrency}</alepo-core:span></label>
+                    </alepo-core:div>
+                </alepo-core:div>
+
+                <alepo-core:div class="col-4 pb-2" id="block2_mainWalletBalance_PreferredCurrency" dependson="mainWalletBalance" style="display: none;">
+                    <alepo-core:div class="row pb-2 main-gray-text">
+                        <liferay-ui:message key="MAIN_WALLET_BALANCE"/>
+                    </alepo-core:div>
+                    <alepo-core:div class="row">
+                        <c:if test="${subscriberMainWalletBalance eq 0 || subscriberMainWalletBalance lt 0}">
+                        <span style="color:#980000;font-weight:bold">
+                            <label for="mainWalletBalance" class="font-big">
+                                ${preferredCurrencySymbol}<alepo-core:span currencyFormat="true"  class="font-big currencyBreak">${mainWalletBalanceBasedOnPreferredCurrency}</alepo-core:span>
+                            </label>
+                        </span>
+                    </c:if>
+                    <c:if test="${subscriberMainWalletBalance gt 0}">
+                        <span style="color:#31B404;font-weight:bold" >
+                            <label for="mainWalletBalance" class="font-big">
+                                ${preferredCurrencySymbol}<alepo-core:span currencyFormat="true"  class="font-big currencyBreak">${mainWalletBalanceBasedOnPreferredCurrency}</alepo-core:span>
+                            </label>
+                        </span>
+                    </c:if>
                     </alepo-core:div>
                 </alepo-core:div>
             </alepo-core:div>
@@ -619,24 +627,11 @@
 				</alepo-core:div>
 			</alepo-core:div>
 			</div>
-			<div class="col-md-12 py-2 px-0">
-                <a href="#" id="moreDetailsLink">Less Details</a>
-            </div>
 		</div>
 	</alepo-core:div>
 
 	<script type="text/javascript">
-	    document.getElementById('moreDetailsLink').addEventListener('click', function(event) {
-            event.preventDefault();
-            var content = document.getElementById('hiddenContent');
-            if (content.style.display === 'none' || content.style.display === '') {
-                content.style.display = 'block';
-                this.textContent = 'Less Details';
-            } else {
-                content.style.display = 'none';
-                this.textContent = 'More Details';
-            }
-        });
+	   
         jQuery(document).ready(function() {
             if('<%=subscriberObj.getPaymentType()%>' == 0) {
                 $("#paymentType").val(0);
