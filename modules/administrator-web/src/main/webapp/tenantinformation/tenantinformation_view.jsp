@@ -65,7 +65,7 @@
     				return true;
     			},
     			success: function(data) {
-    			    var FormattedTotalBilledAmountForAllTenants = formatNumberWithCommas(data.totalBilledAmountForAllTenants);
+    			    var FormattedTotalBilledAmountForAllTenants = formatNumberWithCommas(data.totalBilledAmountForAllTenants,2);
     				$('#totalBilledAmount').html('<label class="font-size-label">$' +
     												FormattedTotalBilledAmountForAllTenants +
     												'</label>');
@@ -102,15 +102,23 @@
 		return false;
 	}
 
-    function formatNumberWithCommas(number) {
-        if (isNaN(number) || number === undefined || number === null) {
-            return ''; 
-        }
-        if (number === 0) {
-            return '0'; 
-        }
-        return number.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-    }
+	function formatNumberWithCommas(number, decimalPlaces = 0) {
+	    if (isNaN(number) || number === undefined || number === null) {
+	        return ''; 
+	    }
+	    if (number === 0) {
+	        return '0' + (decimalPlaces > 0 ? '.' + '0'.repeat(decimalPlaces) : ''); 
+	    }
+	    
+	    let formattedNumber = decimalPlaces > 0 
+	        ? parseFloat(number).toFixed(decimalPlaces) 
+	        : number.toString();
+	    
+	    let parts = formattedNumber.split('.');
+	    
+	    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+	    return parts.join('.');
+	}
 </script>
 
 <div class="container-fluid">
