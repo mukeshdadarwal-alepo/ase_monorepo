@@ -98,13 +98,38 @@ if (isEdit) {
 }
 
 // Retrieve the role map from the request or create it if not present
-Map<Long, String> roleMap = new HashMap<Long, String>();
+Map<Long, String> allRolesMap = new HashMap<Long, String>();
+Map<Long, String> filteredRoleMap = new HashMap<Long, String>();
 try {
-    roleMap = RoleBasedAccessUtility.getInstance().getRoleMap();
+    allRolesMap = RoleBasedAccessUtility.getInstance().getRoleMap();
+    
+    // Filter roles based on subtype
+    for (Map.Entry<Long, String> entry : allRolesMap.entrySet()) {
+        try {
+            // Get the role object by its ID
+            com.liferay.portal.kernel.model.Role role = 
+                com.liferay.portal.kernel.service.RoleLocalServiceUtil.getRole(entry.getKey());
+            
+            // Check if the role's subtype matches our criteria
+            if (role.getSubtype() != null && 
+                (role.getSubtype().equalsIgnoreCase("Affiliate Admin") || 
+                 role.getSubtype().equalsIgnoreCase("System Admin"))) {
+                // Add the role to our filtered map
+                filteredRoleMap.put(entry.getKey(), entry.getValue());
+            }
+        } catch (Exception ex) {
+            // Skip this role if there's an error
+            System.out.println("Error checking role subtype for role ID: " + entry.getKey());
+            ex.printStackTrace();
+        }
+    }
 } catch (Exception e) {
     // Handle exception
     e.printStackTrace();
 }
+
+// Use the filtered role map instead of the complete role map
+Map<Long, String> roleMap = filteredRoleMap;
 
 // Set backURL to return to the list page
 PortletURL backURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
