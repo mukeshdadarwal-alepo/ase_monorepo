@@ -888,7 +888,7 @@ document.addEventListener('keydown', function(event) {
                     </alepo-core:div>
                 </alepo-core:div>
                 
-                <alepo-core:div class="col-md-6 pb-2 mt-4">
+                <alepo-core:div class="col-md-6 pb-2 mt-4 pl-4">
                     <alepo-core:div class="row" dependson="active">
                         <alepo-core:check id="active" name="active" checked="${webhookConfig.active}" />
                         <label>
