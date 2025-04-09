@@ -37,6 +37,7 @@ function isBankActive(row)
 	deleteKeyColumnIndex="1" 
 	addVisible="true"
 	linkColumnIndex="2"
+	aaSorting="[[ 1, 'asc']]"
 	addMvcPath="/banktypes/banktypes_form.jsp"
 	updateMvcPath="/banktypes/banktypes_form.jsp" 
 	deleteVisible="false" showUpdateLink="true" addUpdateWithPopup="false">
