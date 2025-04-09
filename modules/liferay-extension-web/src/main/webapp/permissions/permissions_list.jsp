@@ -9,20 +9,28 @@
 <%@ page import="java.util.Comparator" %>
 
 <%
+// For edit, now redirect to permissions_form.jsp instead of permissions_form.jsp
 renderURL.setParameter("CMD", "edit");
 renderURL.setParameter("mvcPath", "/permissions/permissions_form.jsp");
 renderURL.setParameter("ENTITY", "com.alepo.se.extension.model.PortletFieldsPermission");
+renderURL.setParameter("portletResource", request.getParameter("portletResource"));
 %>
 <script type="text/javascript">
-    function renderURL(id, portletName) { 
-        // Remove numeric suffix from portletName (like '5231' in 'customerview_WAR_subscribermanagement5231')
-        var cleanPortletName = portletName.replace(/\d+$/, '');
-        
-        var url = '<%=renderURL%>' +
-            '&portletResource=' + cleanPortletName +
-            '&recId=' + id;
-            console.log("url is : " + url);
-        return '<a href="' + url + '">' + portletName + '</a>'
+    function renderURL(id, portletName, controllKey) { 
+		var cleanPortletName = portletName.replace(/\d+$/, '');
+		
+		var url = '<%=renderURL%>' +
+			'&portletResource=' + encodeURIComponent(cleanPortletName) +
+			'&recId=' + id;
+		return '<a href="' + url + '">' + controllKey + '</a>'
+	}
+
+	function formatPortletName(portletName) {
+        return portletName.replace(/\d+$/, '');
+    }
+
+	function formatBooleanValue(value) {
+        return (value == 1) ? "Yes" : "No";
     }
     
     jQuery(document).ready(function() {
@@ -55,31 +63,44 @@ renderURL.setParameter("ENTITY", "com.alepo.se.extension.model.PortletFieldsPerm
 <alepo-datatable:datatable tableIdentifier="oTablePortletFieldsTable"	
     datatableColumns="
         table.p.id,
-        table.p.portletName,
+		table.p.controllKey,
         table.p.controllName,
         table.p.controllType,
-        table.p.controllKey,
+        table.p.portletName,
         table.p.mandatory,
-        table.p.systemMandatory"
+        table.p.systemMandatory,
+		table.p.hidden,
+		table.p.deployedon"
     searchColumns="
         portletDisplayName=Portlet Display Name,
         table.p.portletName=PortletName,
-        table.p.controllName,
         table.p.controllKey"
     queryId="fieldstable.list" 	
     languageKeyPrefix="PORTLET_FIELDS_TABLE"
     processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
     entityClass="<%=PortletFieldsPermission.class.getName()%>"
-    hiddenColumnsIndex="0,7"
-    sortedColumnIndex="1,2"
+    hiddenColumnsIndex="0,2"
+    sortedColumnIndex="1"
     sAjaxSource="<%=cleanResourceURL.toString() %>"
     addVisible="true"
-    addMvcPath="/permissions/permissions_addform.jsp"
+    addMvcPath="/permissions/permissions_form.jsp"
     deleteVisible="false" 
     showUpdateLink="false"
     addUpdateWithPopup="false">
     <fnrender columnIndex="1">
-        return renderURL(row['id'], row['portletName']);
+        return renderURL(row['id'], row['portletName'], row['controllKey']);
+    </fnrender>
+	<fnrender columnIndex="4">
+        return formatPortletName(row['portletName']);
+    </fnrender>
+	<fnrender columnIndex="5">
+        return formatBooleanValue(row['mandatory']);
+    </fnrender>
+    <fnrender columnIndex="6">
+        return formatBooleanValue(row['systemMandatory']);
+    </fnrender>
+	<fnrender columnIndex="7">
+        return formatBooleanValue(row['hidden']);
     </fnrender>
     <searchColumnValues columnName="portletDisplayName"><%
         out.print("All=All");
@@ -138,4 +159,7 @@ renderURL.setParameter("ENTITY", "com.alepo.se.extension.model.PortletFieldsPerm
     <searchColumnCriterias columnName="table.p.portletName">
         [hidden]sw=Starts With
     </searchColumnCriterias>
+	<searchColumnCriterias columnName="portletDisplayName">
+		[hidden]eq=Equals
+	</searchColumnCriterias>
 </alepo-datatable:datatable>
