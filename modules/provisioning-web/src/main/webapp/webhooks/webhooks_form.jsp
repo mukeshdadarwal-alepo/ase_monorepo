@@ -357,7 +357,6 @@ const schemaContent = {
 		    }
 		  };
 
-//Store example payloads by event type
 const examplePayloadsByEventType = {
   "subscriber.created": {
     "eventType": "subscriber.created",
@@ -611,10 +610,8 @@ jQuery(document).ready(function() {
     } else {
         makeAjaxSubmit('webhookConfig-general-fm', true, true);
     }
- // Add event listener to the event type dropdown
     const eventTypeSelect = document.getElementById('eventType');
     if (eventTypeSelect) {
-      // Update example content whenever event type changes
       eventTypeSelect.addEventListener('change', updateExampleContent);
     }
 });
@@ -740,79 +737,56 @@ function switchTab(tabName, event) {
 	    document.getElementById('exampleTabBtn').style.color = '#0078d7';
 	  }
 	  
-	  // Return false to ensure the event doesn't bubble up
 	  return false;
 	}
 	
-//Function to update example content based on selected event type
 function updateExampleContent() {
   const eventTypeSelect = document.getElementById('eventType');
   const selectedEventType = eventTypeSelect.value;
   
   if (!selectedEventType || selectedEventType === "") {
-    // Show message when no event is selected
     document.getElementById('exampleJsonContent').textContent = "Please select an Event Type to view the example payload.";
   } else if (examplePayloadsByEventType[selectedEventType]) {
-    // Update example content if valid event type selected
     document.getElementById('exampleJsonContent').textContent = JSON.stringify(examplePayloadsByEventType[selectedEventType], null, 2);
   } else {
-    // Fallback for unknown event types
     document.getElementById('exampleJsonContent').textContent = "No example available for the selected event type.";
   }
 }
 
-//Enhanced popup open function
 function openSchemaPopup() {
-  // Populate schema content
   document.getElementById('schemaContent').textContent = JSON.stringify(schemaContent, null, 2);
-  
-  // Update example content based on currently selected event type
   updateExampleContent();
-  
-  // Show popup and reset opacity
   const popup = document.getElementById('schemaPopup');
   popup.style.opacity = '1';
   popup.style.display = 'block';
-  
   document.body.style.overflow = 'hidden'; // Prevent background scrolling
-  
-  // Reset to schema tab by default
   switchTab('schema');
 }
 
-
-
-//Enhanced popup close function
 function closeSchemaPopup() {
-const popup = document.getElementById('schemaPopup');
-popup.style.opacity = '0';
-
-// Use setTimeout to hide the popup after the fade effect
-setTimeout(() => {
- popup.style.display = 'none';
-}, 200);
-
-document.body.style.overflow = 'auto'; // Restore background scrolling
+	const popup = document.getElementById('schemaPopup');
+	popup.style.opacity = '0';
+	setTimeout(() => {
+	 popup.style.display = 'none';
+	}, 200);
+	document.body.style.overflow = 'auto';
 }
 
-//Close popup when clicking outside of the content
 window.onclick = function(event) {
-const popup = document.getElementById('schemaPopup');
-if (event.target === popup) {
- closeSchemaPopup();
+	const popup = document.getElementById('schemaPopup');
+	if (event.target === popup) {
+	 closeSchemaPopup();
 }
 }
 
-//Add keyboard accessibility - close with Escape key
 document.addEventListener('keydown', function(event) {
-if (event.key === 'Escape') {
- const popup = document.getElementById('schemaPopup');
- if (popup.style.display === 'block') {
-   closeSchemaPopup();
- }
+	if (event.key === 'Escape') {
+	 const popup = document.getElementById('schemaPopup');
+	 if (popup.style.display === 'block') {
+	   closeSchemaPopup();
+	 }
 }
 });
-
 </script>
 
 <alepo-core:div class="card">
@@ -886,13 +860,15 @@ if (event.key === 'Escape') {
                 </alepo-core:div>
                 
                 <alepo-core:div class="col-md-6 pb-2">
-                    <alepo-core:div class="row" dependson="webhookUrl">
-                        <label><liferay-ui:message key="webhook-url" /><font color="red">*</font></label>
-                    </alepo-core:div>
-                    <alepo-core:div class="row" dependson="webhookUrl">
-                        <alepo-core:input type="text" id="webhookUrl" size="35" name="url" class="required" value="${webhookConfig.url}" placeholder="https://example.com/api/webhook" />
-                    </alepo-core:div>
-                </alepo-core:div>
+				    <alepo-core:div class="row" dependson="webhookUrl">
+				        <label><liferay-ui:message key="webhook-url" /><font color="red">*</font></label>
+				    </alepo-core:div>
+				    <alepo-core:div class="row" dependson="webhookUrl">
+				        <alepo-core:input type="text" id="webhookUrl" size="35" name="url" class="required" 
+				            value="<%= (webhookConfig.getUrl() != null && !webhookConfig.getUrl().isEmpty()) ? webhookConfig.getUrl() : "https://ems.alepo.com/api/webhook" %>" 
+				            placeholder="https://ems.alepo.com/api/webhook" />
+				    </alepo-core:div>
+				</alepo-core:div>
                 
                 <alepo-core:div class="col-md-6 pb-2">
                     <alepo-core:div class="row" dependson="secret">
@@ -936,8 +912,6 @@ if (event.key === 'Escape') {
 				    <a href="javascript:void(0);" onclick="openSchemaPopup(); return false;"><i class="fa fa-info-circle"></i> <liferay-ui:message key="Schema 1.0" /></a>
 				</alepo-core:div>
 				
-				<!-- Improved Schema Popup -->
-				<!-- Improved Schema Popup -->
 				<div id="schemaPopup" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background-color:rgba(0,0,0,0.5); z-index:9999; opacity:1; transition:opacity 0.2s;">
 				  <div class="popup-content" style="background-color: white; padding: 0; border-radius: 8px; width: 90%; max-width: 1000px; max-height: 90vh; margin: 5vh auto; box-shadow: 0 5px 15px rgba(0,0,0,0.3); display: flex; flex-direction: column; overflow: hidden;">
 				    
@@ -1024,21 +998,10 @@ if (event.key === 'Escape') {
                                     %>
                                         <tr class="header-row">
                                             <td align="center">
-                                                <input type="text" class="form-control header-name" name="headerNames" value="x-company-secret" />
-                                            </td>
-                                            <td align="center">
-                                                <input type="text" class="form-control header-value" name="headerValues" value="{secret}" />
-                                            </td>
-                                            <td align="center">
-                                                <button type="button" onclick="removeRow(this);" class="cancel-button"><i class="fa-regular fa-trash-can btn-outline-icon"></i><liferay-ui:message key="DELETE_HEADER"/></button>
-                                            </td>
-                                        </tr>
-                                        <tr class="header-row">
-                                            <td align="center">
                                                 <input type="text" class="form-control header-name" name="headerNames" value="Authorization" />
                                             </td>
                                             <td align="center">
-                                                <input type="text" class="form-control header-value" name="headerValues" value="Bearer eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICI4MVFwbDBFdFV3WGxUNlVkN1ozaWtlUFJ3dkRVUUVDMmJmUHJ3M1VET3BVIn0.eyJleHAiOjE3Mzk3OTk3OTAsImlhdCI6MTczOTc5OTQ5MCwianRpIjoiMjQ5OTc5MmUtZDBmNC00ZTJmLWI5MTktOGIxOTFlODFkNDRiIiwiaXNzIjoiaHR0cDovLzE3Mi4xNy4xMC4xNTc6ODA5MC9hdXRoL3JlYWxtcy9hbGVwbyIsImF1ZCI6ImFjY291bnQiLCJzdWIiOiJkMWE4NGM4Ny03MTcwLTQ5ZjktYWY1YS0yMWFhYTQ1ZDIzYzQiLCJ0eXAiOiJCZWFyZXIiLCJhenAiOiJDUk0iLCJzZXNzaW9uX3N0YXRlIjoiYjY2YzRjNjctZDliZS00ODVmLThlNWMtZjQ3ZmJkOTdkYThkIiwiYWNyIjoiMSIsInJlYWxtX2FjY2VzcyI6eyJyb2xlcyI6WyJBZG1pbmlzdHJhdG9yIiwib2ZmbGluZV9hY2Nlc3MiLCJBUEkiLCJkZWZhdWx0LXJvbGVzLWFsZXBvIiwidW1hX2F1dGhvcml6YXRpb24iXX0sInJlc291cmNlX2FjY2VzcyI6eyJhY2NvdW50Ijp7InJvbGVzIjpbIm1hbmFnZS1hY2NvdW50IiwibWFuYWdlLWFjY291bnQtbGlua3MiLCJ2aWV3LXByb2ZpbGUiXX19LCJzY29wZSI6InByb2ZpbGUgZW1haWwiLCJzaWQiOiJiNjZjNGM2Ny1kOWJlLTQ4NWYtOGU1Yy1mNDdmYmQ5N2RhOGQiLCJjb21wYW55SWQiOiIzMTIzNCIsImVtYWlsX3ZlcmlmaWVkIjpmYWxzZSwiZG9tYWluTmFtZSI6InNhc2t0ZWwiLCJuYW1lIjoiQWxlcG8gQWRtaW4iLCJwcmVmZXJyZWRfdXNlcm5hbWUiOiJtYXN0ZXIiLCJnaXZlbl9uYW1lIjoiQWxlcG8iLCJmYW1pbHlfbmFtZSI6IkFkbWluIiwiZW1haWwiOiJhZG1pbkBhbGVwby5jb20ifQ.Th3oibkXrKhHui4n50cAUQYhQdUsaaa7yguzdiroUgBytgrVdkLeYJBa38KVaDRKxlY56E-CPcQhZHsAH5ivqHCeuNx9dy-M5rXK_fVRYXWRIoyFjKDnEd1As61UZCiDOdIZ_gByzlJjGJRbuM8CzPU9Egf2cdEqeKiYn6eCZaztXFt4O4dnisOfoEsVDuOTOfryzF_3l3ooK0pYdTA1wcDi02tqZ8uU9fiilRG0WUV-sybDnWpX7_9aQWIdQrUHIGNkhUhlKypuhJiDNm-ao4xGBVMxzHo6gjfRoacciDCJMTDnToMmPqkgurD_iCYp_2rg-pBOCwXNXinFYfJnfQ" />
+                                                <input type="text" class="form-control header-value" name="headerValues" value="{secret}" />
                                             </td>
                                             <td align="center">
                                                 <button type="button" onclick="removeRow(this);" class="cancel-button"><i class="fa-regular fa-trash-can btn-outline-icon"></i><liferay-ui:message key="DELETE_HEADER"/></button>
