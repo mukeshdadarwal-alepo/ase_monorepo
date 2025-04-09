@@ -35,10 +35,6 @@
 		return '<a href="<%=addURL.toString()%>&webhookConfigId='+row['webhookConfigId']+'">'+row['name']+'</a>';
 	</fnrender>
 	<fnrender columnIndex="5">
-		if(data == '1') {
-			return 'Active';
-		} else {
-			return 'Inactive';
-		}
+		return row['active'] == '1'?'Yes':'No';
 	</fnrender>
 </alepo-datatable:datatable>
