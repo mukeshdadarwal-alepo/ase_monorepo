@@ -212,4 +212,40 @@ public interface PortletFieldsTableModel extends BaseModel<PortletFieldsTable>, 
      * @param systemMandatory the system mandatory of this portlet fields table
      */
     public void setSystemMandatory(boolean systemMandatory);
+
+    /**
+     * Returns the hidden of this portlet fields table.
+     *
+     * @return the hidden of this portlet fields table
+     */
+    public boolean getHidden();
+
+    /**
+     * Returns <code>true</code> if this portlet fields table is hidden.
+     *
+     * @return <code>true</code> if this portlet fields table is hidden; <code>false</code> otherwise
+     */
+    public boolean isHidden();
+
+    /**
+     * Sets whether this portlet fields table is hidden.
+     *
+     * @param hidden the hidden of this portlet fields table
+     */
+    public void setHidden(boolean hidden);
+
+    /**
+     * Returns the deployed on of this portlet fields table.
+     *
+     * @return the deployed on of this portlet fields table
+     */
+    @AutoEscape
+    public String getDeployedOn();
+
+    /**
+     * Sets the deployed on of this portlet fields table.
+     *
+     * @param deployedOn the deployed on of this portlet fields table
+     */
+    public void setDeployedOn(String deployedOn);
 }

@@ -48,6 +48,8 @@ public class PortletFieldsTableWrapper extends BaseModelWrapper<PortletFieldsTab
         attributes.put("controllKey", getControllKey());
         attributes.put("mandatory", isMandatory());
         attributes.put("systemMandatory", isSystemMandatory());
+        attributes.put("hidden", isHidden());
+        attributes.put("deployedOn", getDeployedOn());
         return attributes;
     }
 
@@ -94,6 +96,17 @@ public class PortletFieldsTableWrapper extends BaseModelWrapper<PortletFieldsTab
         if (systemMandatory != null)
         {
             setSystemMandatory(systemMandatory);
+        }
+        Boolean hidden = (Boolean)attributes.get("hidden");
+        if (hidden != null)
+        {
+            setHidden(hidden);
+        }
+        String deployedOn = (String)attributes.get("deployedOn");
+
+        if (deployedOn != null)
+        {
+            setDeployedOn(deployedOn);
         }
     }
 
@@ -143,6 +156,30 @@ public class PortletFieldsTableWrapper extends BaseModelWrapper<PortletFieldsTab
     public String getControllType()
     {
         return model.getControllType();
+    }
+
+
+    /**
+     * Returns the deployed on of this portlet fields table.
+     *
+     * @return the deployed on of this portlet fields table
+     */
+    @Override
+    public String getDeployedOn()
+    {
+        return model.getDeployedOn();
+    }
+
+
+    /**
+     * Returns the hidden of this portlet fields table.
+     *
+     * @return the hidden of this portlet fields table
+     */
+    @Override
+    public boolean getHidden()
+    {
+        return model.getHidden();
     }
 
 
@@ -203,6 +240,18 @@ public class PortletFieldsTableWrapper extends BaseModelWrapper<PortletFieldsTab
     public boolean getSystemMandatory()
     {
         return model.getSystemMandatory();
+    }
+
+
+    /**
+     * Returns <code>true</code> if this portlet fields table is hidden.
+     *
+     * @return <code>true</code> if this portlet fields table is hidden; <code>false</code> otherwise
+     */
+    @Override
+    public boolean isHidden()
+    {
+        return model.isHidden();
     }
 
 
@@ -284,6 +333,30 @@ public class PortletFieldsTableWrapper extends BaseModelWrapper<PortletFieldsTab
     public void setControllType(String controllType)
     {
         model.setControllType(controllType);
+    }
+
+
+    /**
+     * Sets the deployed on of this portlet fields table.
+     *
+     * @param deployedOn the deployed on of this portlet fields table
+     */
+    @Override
+    public void setDeployedOn(String deployedOn)
+    {
+        model.setDeployedOn(deployedOn);
+    }
+
+
+    /**
+     * Sets whether this portlet fields table is hidden.
+     *
+     * @param hidden the hidden of this portlet fields table
+     */
+    @Override
+    public void setHidden(boolean hidden)
+    {
+        model.setHidden(hidden);
     }
 
 

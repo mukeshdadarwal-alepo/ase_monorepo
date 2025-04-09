@@ -69,7 +69,7 @@ public class PortletFieldsTableModelImpl extends BaseModelImpl<PortletFieldsTabl
     public static final String TABLE_NAME = "portletfieldstable";
     public static final Object[][] TABLE_COLUMNS = {{"companyId", Types.BIGINT}, {"id", Types.BIGINT}, {"PortletName", Types.VARCHAR},
             {"ControllName", Types.VARCHAR}, {"ControllType", Types.VARCHAR}, {"ControllKey", Types.VARCHAR}, {"Mandatory", Types.BOOLEAN},
-            {"SystemMandatory", Types.BOOLEAN}};
+            {"SystemMandatory", Types.BOOLEAN}, {"Hidden", Types.BOOLEAN}, {"DeployedOn", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
@@ -81,8 +81,10 @@ public class PortletFieldsTableModelImpl extends BaseModelImpl<PortletFieldsTabl
         TABLE_COLUMNS_MAP.put("ControllKey", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("Mandatory", Types.BOOLEAN);
         TABLE_COLUMNS_MAP.put("SystemMandatory", Types.BOOLEAN);
+        TABLE_COLUMNS_MAP.put("Hidden", Types.BOOLEAN);
+        TABLE_COLUMNS_MAP.put("DeployedOn", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table portletfieldstable (companyId LONG,id LONG not null primary key,PortletName VARCHAR(75) null,ControllName VARCHAR(75) null,ControllType VARCHAR(75) null,ControllKey VARCHAR(75) null,Mandatory BOOLEAN,SystemMandatory BOOLEAN)";
+    public static final String TABLE_SQL_CREATE = "create table portletfieldstable (companyId LONG,id LONG not null primary key,PortletName VARCHAR(75) null,ControllName VARCHAR(75) null,ControllType VARCHAR(75) null,ControllKey VARCHAR(75) null,Mandatory BOOLEAN,SystemMandatory BOOLEAN,Hidden BOOLEAN,DeployedOn VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table portletfieldstable";
     public static final String ORDER_BY_JPQL = " ORDER BY portletFieldsTable.id ASC";
     public static final String ORDER_BY_SQL = " ORDER BY portletfieldstable.id ASC";
@@ -259,6 +261,10 @@ public class PortletFieldsTableModelImpl extends BaseModelImpl<PortletFieldsTabl
         attributeSetterBiConsumers.put("mandatory", (BiConsumer<PortletFieldsTable, Boolean>) PortletFieldsTable::setMandatory);
         attributeGetterFunctions.put("systemMandatory", PortletFieldsTable::getSystemMandatory);
         attributeSetterBiConsumers.put("systemMandatory", (BiConsumer<PortletFieldsTable, Boolean>) PortletFieldsTable::setSystemMandatory);
+        attributeGetterFunctions.put("hidden", PortletFieldsTable::getHidden);
+        attributeSetterBiConsumers.put("hidden", (BiConsumer<PortletFieldsTable, Boolean>) PortletFieldsTable::setHidden);
+        attributeGetterFunctions.put("deployedOn", PortletFieldsTable::getDeployedOn);
+        attributeSetterBiConsumers.put("deployedOn", (BiConsumer<PortletFieldsTable, String>) PortletFieldsTable::setDeployedOn);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
     }
@@ -472,6 +478,56 @@ public class PortletFieldsTableModelImpl extends BaseModelImpl<PortletFieldsTabl
     }
 
 
+    @Override
+    public boolean getHidden()
+    {
+        return _hidden;
+    }
+
+
+    @Override
+    public boolean isHidden()
+    {
+        return _hidden;
+    }
+
+
+    @Override
+    public void setHidden(boolean hidden)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _hidden = hidden;
+    }
+
+
+    @Override
+    public String getDeployedOn()
+    {
+        if (_deployedOn == null)
+        {
+            return "";
+        }
+        else
+        {
+            return _deployedOn;
+        }
+    }
+
+
+    @Override
+    public void setDeployedOn(String deployedOn)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _deployedOn = deployedOn;
+    }
+
+
     public long getColumnBitmask()
     {
         if (_columnBitmask > 0)
@@ -532,6 +588,8 @@ public class PortletFieldsTableModelImpl extends BaseModelImpl<PortletFieldsTabl
         portletFieldsTableImpl.setControllKey(getControllKey());
         portletFieldsTableImpl.setMandatory(isMandatory());
         portletFieldsTableImpl.setSystemMandatory(isSystemMandatory());
+        portletFieldsTableImpl.setHidden(isHidden());
+        portletFieldsTableImpl.setDeployedOn(getDeployedOn());
         portletFieldsTableImpl.resetOriginalValues();
         return portletFieldsTableImpl;
     }
@@ -649,6 +707,13 @@ public class PortletFieldsTableModelImpl extends BaseModelImpl<PortletFieldsTabl
         }
         portletFieldsTableCacheModel.mandatory = isMandatory();
         portletFieldsTableCacheModel.systemMandatory = isSystemMandatory();
+        portletFieldsTableCacheModel.hidden = isHidden();
+        portletFieldsTableCacheModel.deployedOn = getDeployedOn();
+        String deployedOn = portletFieldsTableCacheModel.deployedOn;
+        if ((deployedOn != null) && (deployedOn.length() == 0))
+        {
+            portletFieldsTableCacheModel.deployedOn = null;
+        }
         return portletFieldsTableCacheModel;
     }
 
@@ -713,6 +778,8 @@ public class PortletFieldsTableModelImpl extends BaseModelImpl<PortletFieldsTabl
     private String _controllKey;
     private boolean _mandatory;
     private boolean _systemMandatory;
+    private boolean _hidden;
+    private String _deployedOn;
 
 
     public <T> T getColumnValue(String columnName)
@@ -752,6 +819,8 @@ public class PortletFieldsTableModelImpl extends BaseModelImpl<PortletFieldsTabl
         _columnOriginalValues.put("ControllKey", _controllKey);
         _columnOriginalValues.put("Mandatory", _mandatory);
         _columnOriginalValues.put("SystemMandatory", _systemMandatory);
+        _columnOriginalValues.put("Hidden", _hidden);
+        _columnOriginalValues.put("DeployedOn", _deployedOn);
     }
 
     private static final Map<String, String> _attributeNames;
@@ -764,6 +833,8 @@ public class PortletFieldsTableModelImpl extends BaseModelImpl<PortletFieldsTabl
         attributeNames.put("ControllKey", "controllKey");
         attributeNames.put("Mandatory", "mandatory");
         attributeNames.put("SystemMandatory", "systemMandatory");
+        attributeNames.put("Hidden", "hidden");
+        attributeNames.put("DeployedOn", "deployedOn");
         _attributeNames = Collections.unmodifiableMap(attributeNames);
     }
     private transient Map<String, Object> _columnOriginalValues;
@@ -786,6 +857,8 @@ public class PortletFieldsTableModelImpl extends BaseModelImpl<PortletFieldsTabl
         columnBitmasks.put("ControllKey", 32L);
         columnBitmasks.put("Mandatory", 64L);
         columnBitmasks.put("SystemMandatory", 128L);
+        columnBitmasks.put("Hidden", 256L);
+        columnBitmasks.put("DeployedOn", 512L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;

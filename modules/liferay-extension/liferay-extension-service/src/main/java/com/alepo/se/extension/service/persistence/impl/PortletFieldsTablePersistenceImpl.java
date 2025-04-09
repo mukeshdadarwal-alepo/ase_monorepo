@@ -1139,6 +1139,8 @@ public class PortletFieldsTablePersistenceImpl extends BasePersistenceImpl<Portl
         dbColumnNames.put("controllKey", "ControllKey");
         dbColumnNames.put("mandatory", "Mandatory");
         dbColumnNames.put("systemMandatory", "SystemMandatory");
+        dbColumnNames.put("hidden", "Hidden");
+        dbColumnNames.put("deployedOn", "DeployedOn");
         setDBColumnNames(dbColumnNames);
         setModelClass(PortletFieldsTable.class);
         setModelImplClass(PortletFieldsTableImpl.class);
@@ -1744,8 +1746,8 @@ public class PortletFieldsTablePersistenceImpl extends BasePersistenceImpl<Portl
     private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY = "No PortletFieldsTable exists with the primary key ";
     private static final String _NO_SUCH_ENTITY_WITH_KEY = "No PortletFieldsTable exists with the key {";
     private static final Log _log = LogFactoryUtil.getLog(PortletFieldsTablePersistenceImpl.class);
-    private static final Set<String> _badColumnNames = SetUtil
-            .fromArray(new String[]{"portletName", "controllName", "controllType", "controllKey", "mandatory", "systemMandatory"});
+    private static final Set<String> _badColumnNames = SetUtil.fromArray(
+            new String[]{"portletName", "controllName", "controllType", "controllKey", "mandatory", "systemMandatory", "hidden", "deployedOn"});
 
 
     @Override
