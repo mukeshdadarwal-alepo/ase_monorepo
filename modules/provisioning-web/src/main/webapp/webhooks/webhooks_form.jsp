@@ -865,8 +865,8 @@ document.addEventListener('keydown', function(event) {
 				    </alepo-core:div>
 				    <alepo-core:div class="row" dependson="webhookUrl">
 				        <alepo-core:input type="text" id="webhookUrl" size="35" name="url" class="required" 
-				            value="<%= (webhookConfig.getUrl() != null && !webhookConfig.getUrl().isEmpty()) ? webhookConfig.getUrl() : "https://ems.alepo.com/api/webhook" %>" 
-				            placeholder="https://ems.alepo.com/api/webhook" />
+				            value="<%= (webhookConfig.getUrl() != null && !webhookConfig.getUrl().isEmpty()) ? webhookConfig.getUrl() : "https://ems.alepo.com/api/user" %>" 
+				            placeholder="https://ems.alepo.com/api/user" />
 				    </alepo-core:div>
 				</alepo-core:div>
                 
@@ -998,10 +998,10 @@ document.addEventListener('keydown', function(event) {
                                     %>
                                         <tr class="header-row">
                                             <td align="center">
-                                                <input type="text" class="form-control header-name" name="headerNames" value="Authorization" />
+                                                <input type="text" class="form-control header-name" name="headerNames" value="x-company-secret" />
                                             </td>
                                             <td align="center">
-                                                <input type="text" class="form-control header-value" name="headerValues" value="{secret}" />
+                                                <input type="text" class="form-control header-value" name="headerValues" value="{{secret}}" />
                                             </td>
                                             <td align="center">
                                                 <button type="button" onclick="removeRow(this);" class="cancel-button"><i class="fa-regular fa-trash-can btn-outline-icon"></i><liferay-ui:message key="DELETE_HEADER"/></button>

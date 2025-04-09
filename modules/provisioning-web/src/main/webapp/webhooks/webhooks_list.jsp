@@ -21,7 +21,8 @@
 		table.p.name,
 		table.p.description,
 		table.p.url,
-		table.p.active"
+		table.p.active,
+		table.p.executionOrder"
 	queryId="WEBHOOKS.LIST" deleteCMD="deleteWebhook"
 	languageKeyPrefix="WEBHOOK"
 	processorClass="<%=DataTableAjaxProcessor.class.getName()%>"
@@ -35,6 +36,10 @@
 		return '<a href="<%=addURL.toString()%>&webhookConfigId='+row['webhookConfigId']+'">'+row['name']+'</a>';
 	</fnrender>
 	<fnrender columnIndex="5">
-		return row['active'] == '1'?'Yes':'No';
+	    if (row['active'] == "true") {
+	        return 'Yes';
+	    } else {
+	        return 'No';
+	    }
 	</fnrender>
 </alepo-datatable:datatable>
