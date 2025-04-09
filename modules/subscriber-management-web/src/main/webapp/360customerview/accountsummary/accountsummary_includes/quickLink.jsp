@@ -137,13 +137,13 @@ hr{
 	</alepo-core:div>
 
 	<c:if test="${ cusPojo.subscriber.state ne 'BLOCKED' && cusPojo.subscriber.state ne 'UNAPPROVED' }">
-		<alepo-core:div class="row qk-row " dependson="manualBillingInfo">
+		<!-- <alepo-core:div class="row qk-row " dependson="manualBillingInfo">
 			<div class="col-lg-12">
 				<a href="javascript:;;" class="quickLinkBalanceAdjustment" onClick="modalPopup('<liferay-ui:message key="MANUAL_BILLING_INFORMATION" />', '<%=balanceAdjustment%>',550,480);  return false;	">
 					<liferay-ui:message key="MANUAL_BILLING_INFORMATION"/>
 				</a>
 			</div>
-		</alepo-core:div>
+		</alepo-core:div>-->
 	</c:if>
 	<div class="qk-line"></div>
 	<alepo-core:div class="row qk-row" dependson="changeProduct" >
