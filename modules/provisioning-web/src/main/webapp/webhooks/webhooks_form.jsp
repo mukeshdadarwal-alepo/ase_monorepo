@@ -23,7 +23,7 @@
         actionURL.setParameter("generatePrimaryKey", "true");
     }
     List<KeyValuePair> eventTypes = WebhookUtil.getEventTypes();
-    List<String> httpMethods = Arrays.asList("GET", "POST", "PUT", "DELETE", "PATCH");
+    List<String> httpMethods = Arrays.asList("POST", "PUT", "DELETE");
     request.setAttribute("webhookConfig", webhookConfig);
     request.setAttribute("actionURL", actionURL);
 %>
@@ -136,6 +136,17 @@ function removeRow(button) {
         console.error("Row or parent node not found");
     }
 }
+
+function openSchemaPopup() {
+    document.getElementById('schemaPopup').style.display = 'block';
+    return false;
+}
+
+function closeSchemaPopup() {
+    document.getElementById('schemaPopup').style.display = 'none';
+    return false;
+}
+
 </script>
 
 <alepo-core:div class="card">
@@ -217,6 +228,24 @@ function removeRow(button) {
                     </alepo-core:div>
                 </alepo-core:div>
                 
+                <alepo-core:div class="col-md-6 pb-2">
+                    <alepo-core:div class="row" dependson="secret">
+                        <label><liferay-ui:message key="Secret" /><font color="red">*</font></label>
+                    </alepo-core:div>
+                    <alepo-core:div class="row" dependson="secret">
+                        <input type="password" id="secret" size="35" name="secret" class="required" value="${webhookConfig.executionOrder}" />
+                    </alepo-core:div>
+                </alepo-core:div>
+                
+                <alepo-core:div class="col-md-6 pb-2">
+                    <alepo-core:div class="row" dependson="executionOrder">
+                        <label><liferay-ui:message key="executionOrder" /><font color="red">*</font></label>
+                    </alepo-core:div>
+                    <alepo-core:div class="row" dependson="executionOrder">
+                        <alepo-core:input type="text" id="executionOrder" size="35" name="executionOrder" class="required" value="${webhookConfig.executionOrder}" />
+                    </alepo-core:div>
+                </alepo-core:div>
+                
                 <alepo-core:div class="col-md-6 pb-2 mt-4">
                     <alepo-core:div class="row" dependson="active">
                         <alepo-core:check id="active" name="active" checked="${webhookConfig.active}" />
@@ -225,6 +254,61 @@ function removeRow(button) {
                         </label>
                     </alepo-core:div>
                 </alepo-core:div>
+                
+               <alepo-core:div class="col-md-6 pb-2">
+				    <alepo-core:div class="row" dependson="schema">
+				        <label><liferay-ui:message key="Schema" /><font color="red">*</font></label>
+				    </alepo-core:div>
+				    <alepo-core:div class="row" dependson="schema">
+				        <select id="schema" name="schema" class="form-control required">
+				            <option value="1.0" selected="selected">1.0</option>
+				        </select>
+				    </alepo-core:div>
+				</alepo-core:div>
+				
+				<alepo-core:div class="col-md-6 pb-2 mt-4">
+					<a href="javascript:void(0);" onclick="openSchemaPopup(); return false;"><i class="fa fa-info-circle"></i> <liferay-ui:message key="view-schema" /></a>
+				</alepo-core:div>
+				
+				
+				<div id="schemaPopup" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background-color:rgba(0,0,0,0.5); z-index:9999;">
+				    <div class="popup-content" style="background-color: white; padding: 20px; border-radius: 5px; max-width: 80%; margin: 50px auto; box-shadow: 0 4px 8px rgba(0,0,0,0.2);">
+				        <div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
+				            <h3><liferay-ui:message key="schema-definition" /></h3>
+				            <a href="javascript:void(0);" onclick="closeSchemaPopup(); return false;" style="text-decoration: none; font-size: 24px;">&times;</a>
+				        </div>
+				        <pre style="background-color: #f5f5f5; padding: 15px; border-radius: 3px; overflow: auto;">
+				{
+				    "Schema": "1.0",
+				    "Event Type": "Subscriber Created",
+				    "PayLoad": {
+							       {
+									  "newObject": {
+									    "subscriber": {
+									      // Subscriber data fields will go here
+									    },
+									    "subscriberDetails": {
+									      // Subscriber details data fields will go here
+									    }
+									  },
+									  "oldObject": {
+									    "subscriber": {
+									      // Subscriber data fields will go here
+									    },
+									    "subscriberDetails": {
+									      // Subscriber details data fields will go here
+									    }
+									  }
+									}
+				    }
+				}
+				        </pre>
+				        <div style="text-align: right; margin-top: 15px;">
+				            <button type="button" onclick="closeSchemaPopup(); return false;" class="btn btn-secondary"><liferay-ui:message key="close" /></button>
+				        </div>
+				    </div>
+				</div>
+                
                 
                 <!-- HTTP Headers Section -->
                 <alepo-core:div class="col-md-12 pb-2">
@@ -309,7 +393,7 @@ function removeRow(button) {
                 </alepo-core:div>
                 
                 <!-- Parameters Section -->
-                <alepo-core:div class="col-md-12 pb-2">
+                <alepo-core:div class="col-md-12 pb-2" style="display: none;">
                     <alepo-core:div class="row">
                         <fieldset style="width:100%">
                             <legend>
