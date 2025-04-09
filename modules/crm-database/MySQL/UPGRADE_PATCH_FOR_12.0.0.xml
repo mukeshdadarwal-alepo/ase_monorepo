@@ -3127,4 +3127,26 @@
     <changeSet author='ruhi.sharma' id='26Mar2025_10:30:00_tag'>
         <tagDatabase tag='12.3.3_26Mar2025_10:30:00' />
     </changeSet>
+    <changeSet author='shubham.mahajan' id='09April2025_12:20:00'>
+        <comment>SER-13093 : Updated duplicate Execution Order of Provisioning Targets</comment>
+        <sql>
+            <![CDATA[
+            	UPDATE provisioningtargets SET EXECUTIONORDER = '9' WHERE (PROVISIONINGTARGETINDEX = '8');
+				UPDATE provisioningtargets SET EXECUTIONORDER = '12' WHERE (PROVISIONINGTARGETINDEX = '13');
+				UPDATE provisioningtargets SET EXECUTIONORDER = '13' WHERE (PROVISIONINGTARGETINDEX = '14');
+            ]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                	UPDATE provisioningtargets SET EXECUTIONORDER = '8' WHERE (PROVISIONINGTARGETINDEX = '8');
+					UPDATE provisioningtargets SET EXECUTIONORDER = '11' WHERE (PROVISIONINGTARGETINDEX = '13');
+					UPDATE provisioningtargets SET EXECUTIONORDER = '12' WHERE (PROVISIONINGTARGETINDEX = '14');
+                ]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='09April2025_12:20:00_tag'>
+        <tagDatabase tag='12.3.3_09April2025_12:20:00' />
+    </changeSet>
 </databaseChangeLog>
