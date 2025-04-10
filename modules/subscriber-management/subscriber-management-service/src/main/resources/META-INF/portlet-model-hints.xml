@@ -168,6 +168,7 @@
 		<field name="tabName" type="String" />
 		<field name="portletId" type="String" />
 		<field name="cmd" type="String" />
+		<field name="active" type="boolean" />
 	</model>
 	<model name="com.alepo.se.crm.subscriber.model.CustomQuery">
 		<field name="queryId" type="long" />
