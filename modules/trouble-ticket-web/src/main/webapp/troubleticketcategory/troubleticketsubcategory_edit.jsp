@@ -76,7 +76,28 @@
 		}		
         fetchApplicableFor(document.getElementById("CategoryIndexId").value);
          $('#ttApplicableFor1').multiSelect({ oneOrMoreSelected: '*',showTooltip:true });	
+         
+ 	    updateMinusButtons(); 
 	});
+    
+	// Function to check if we need to show/hide minus buttons
+	function updateMinusButtons() {
+	    var table = document.getElementById('additionalDetails');
+	    var dataRowCount = table.rows.length - 1; // Subtract header row
+	    
+	    // If there's only one data row, hide its minus button
+	    if (dataRowCount === 1) {
+	        var minusIcon = table.rows[1].cells[4].getElementsByTagName('i')[0];
+	        minusIcon.style.display = 'none';
+	    } else {
+	        // If there are multiple rows, show ALL minus buttons
+	        for (var i = 1; i < table.rows.length; i++) {
+	            var minusIcon = table.rows[i].cells[4].getElementsByTagName('i')[0];
+	            minusIcon.style.display = '';
+	        }
+	    }
+	}
+	
     function showContent() {
  		var additionalDetailTable = document.getElementById('additionalDetails');  
  		var rCount = additionalDetailTable.rows.length;
@@ -94,55 +115,66 @@
         if(additionalDetails.length>0){
         	$('[name="<portlet:namespace/>additionalDetails"]').val(JSON.stringify(additionalDetails));
         }
-  }
-   function deleteRow(row) {
-	 var i = row.parentNode.parentNode.rowIndex;
-	 document.getElementById('additionalDetails').deleteRow(i);
-  }
-function insRow() {
-	 var tables = document.getElementById('additionalDetails');
-	 var new_row = tables.rows[1].cloneNode(true);
-	 var len = tables.rows.length;
-	 len=len-1;
- 	 var inp1 = new_row.cells[0].getElementsByTagName('input')[0];
-	 inp1.id += len;
-	 inp1.value = '';
-	 var inp2 = new_row.cells[1].getElementsByTagName('select')[0];
-	 inp2.id += len;
-	 inp2.value = 'text';
- 	 var inp3 = new_row.cells[2].getElementsByTagName('input')[0];
-	 inp3.id += len;
-	 inp3.checked =false;  
-	 tables.appendChild(new_row);
-}
-function fetchApplicableFor(categoryIndex){
-	var url = "<%=getApplicableForURL%>";
-	$.ajax({
-		type: "POST",
-		url: url,
-		dataType: 'json',
-		data: {'CATEGORYINDEX':categoryIndex},
-		success: function(data)
-		{
-			var applicableFor = '';
-			$.each(data.additional.rowMap, function(key,value){
-				applicableFor = value.APPLICABLEFOR;
-			});
-			if(applicableFor.toLowerCase() == 'affiliate,customer' || applicableFor.toLowerCase() == 'customer,affiliate' ){
-    					$('#ttApplicableFor').show();
-    					$(".ApplicableForClass").attr('required',true);
+  	}
+  
+  	function deleteRow(row) {
+ 	   var table = document.getElementById('additionalDetails');
+ 	    var rowIndex = row.parentNode.parentNode.rowIndex;
+ 	    
+ 	    if (table.rows.length <= 2) {
+ 	        return; 
+ 	    }
+ 	    table.deleteRow(rowIndex);
+ 	    updateMinusButtons();
+   	}
+  	
+	function insRow() {
+		 var tables = document.getElementById('additionalDetails');
+		 var new_row = tables.rows[1].cloneNode(true);
+		 var len = tables.rows.length;
+		 len=len-1;
+	 	 var inp1 = new_row.cells[0].getElementsByTagName('input')[0];
+		 inp1.id += len;
+		 inp1.value = '';
+		 var inp2 = new_row.cells[1].getElementsByTagName('select')[0];
+		 inp2.id += len;
+		 inp2.value = 'text';
+	 	 var inp3 = new_row.cells[2].getElementsByTagName('input')[0];
+		 inp3.id += len;
+		 inp3.checked =false;  
+		 tables.appendChild(new_row);
+		 // Update minus buttons visibility
+		 updateMinusButtons();
+	}
+	
+	function fetchApplicableFor(categoryIndex){
+		var url = "<%=getApplicableForURL%>";
+		$.ajax({
+			type: "POST",
+			url: url,
+			dataType: 'json',
+			data: {'CATEGORYINDEX':categoryIndex},
+			success: function(data)
+			{
+				var applicableFor = '';
+				$.each(data.additional.rowMap, function(key,value){
+					applicableFor = value.APPLICABLEFOR;
+				});
+				if(applicableFor.toLowerCase() == 'affiliate,customer' || applicableFor.toLowerCase() == 'customer,affiliate' ){
+	    					$('#ttApplicableFor').show();
+	    					$(".ApplicableForClass").attr('required',true);
+				}
+				else if(applicableFor.toLowerCase() == 'affiliate' || applicableFor.toLowerCase() == 'customer'){
+	   					$('#ttApplicableFor').hide();
+	   					$(".ApplicableForClass").val(applicableFor);
+				}
+			},
+			error: function(data)
+			{
+				console.log('error:',data);
 			}
-			else if(applicableFor.toLowerCase() == 'affiliate' || applicableFor.toLowerCase() == 'customer'){
-   					$('#ttApplicableFor').hide();
-   					$(".ApplicableForClass").val(applicableFor);
-			}
-		},
-		error: function(data)
-		{
-			console.log('error:',data);
-		}
-	});	
-}
+		});	
+	}
 </script>
 
 <div class="container-fluid">
