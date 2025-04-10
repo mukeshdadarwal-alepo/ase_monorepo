@@ -183,48 +183,55 @@ function populateSearch(){
 			%>
 	
 			<alepo-core:div class="col-md-12 pb-2">
-				<alepo-core:div class="row px-4"><label><liferay-ui:message key="SEND_TYPE" /> <font
-					color="red">*</font></label></alepo-core:div>
 				<alepo-core:div class="row px-4">
-					<select name="sendtype" style="max-width: 100%;">
-						
-						<option value="mobile">Enter Manually</option>
-						
-						
-						<option value="user">Search Results</option>
-						
-						
-						<option value="file">From CSV File - Mobile No.</option>
-					
-					
-						<option value="csv-sms-userindices">From CSV File - UserIndex</option>
-						
-						
-				</select></alepo-core:div>
-			</alepo-core:div>
-	
-	
-			<alepo-core:div class="col-md-12 pb-2 filefield" >
-				<alepo-core:div class="row px-4"><label><liferay-ui:message key="UPLOAD" /> <font color="red">*</font></label>
+					<alepo-core:div class="col-md-12 pb-2">
+						<label><liferay-ui:message key="SEND_TYPE" /> <font	color="red">*</font></label>
+					</alepo-core:div>
 				</alepo-core:div>
 				<alepo-core:div class="row px-4">
-				<input id="fileupload" style="display:none;" type="file" name="smsfile" class="dataInputFile" size="65" maxlength="75" />
-                 <button type="button" class="btn btn-primary chooseButton required" onclick="document.getElementById('fileupload').click();" name="smsfile">
-                 <i class="fa-solid fa-file btn-icon"></i><liferay-ui:message key="CHOOSE_FILE" />
-                 </button>
-                <span class="file-name pt-1" id="fileName"><liferay-ui:message key="NO_FILE_CHOSEN" /></span>
+					<alepo-core:div class="col-md-12 pb-2">
+						<select name="sendtype" style="max-width: 100%;">
+							<option value="mobile">Enter Manually</option>
+							<option value="user">Search Results</option>
+							<option value="file">From CSV File - Mobile No.</option>
+							<option value="csv-sms-userindices">From CSV File - UserIndex</option>
+						</select>
+					</alepo-core:div>
+				</alepo-core:div>
+			</alepo-core:div>
+	
+			<alepo-core:div class="col-md-12 pb-2 filefield" >
+				<alepo-core:div class="row px-4">
+					<alepo-core:div class="col-md-12 pb-2">	
+						<label><liferay-ui:message key="UPLOAD" /> <font color="red">*</font></label>
+					</alepo-core:div>
+				</alepo-core:div>
+				<alepo-core:div class="row px-4">
+					<alepo-core:div class="col-md-12 pb-2">
+						<input id="fileupload" style="display:none;" type="file" name="smsfile" class="dataInputFile" size="65" maxlength="75" />
+		                 <button type="button" class="btn btn-primary chooseButton required" onclick="document.getElementById('fileupload').click();" name="smsfile">
+		                 <i class="fa-solid fa-file btn-icon"></i><liferay-ui:message key="CHOOSE_FILE" />
+		                 </button>
+		                <span class="file-name pt-1" id="fileName"><liferay-ui:message key="NO_FILE_CHOSEN" /></span>
+					</alepo-core:div>
 				</alepo-core:div>
 			</alepo-core:div>
 			
 			<alepo-core:div class="col-md-12 pb-2 tofield" >
-				<alepo-core:div class="row px-4"><label><liferay-ui:message key="CUSTOMER_DETAILS_SMS_TO" />
-					<font color="red">*</font></label></alepo-core:div>
+				<alepo-core:div class="row px-4">
+					<alepo-core:div class="col-md-12 pb-2">
+						<label><liferay-ui:message key="CUSTOMER_DETAILS_SMS_TO" />
+						<font color="red">*</font></label>
+					</alepo-core:div>
+				</alepo-core:div>	
 			</alepo-core:div>
 			
 	<%-- 		<alepo-core:div class="col-md-12 pb-2 tofield" style="display: <%= isFromCust360 ?'none':'' %>" > --%>
 			<alepo-core:div class="col-md-12 pb-2 tofield">
-				<alepo-core:div class="row px-4"><input type="text" id="tomobile"
-					name="toMobile" size="65" maxlength="10000" />
+				<alepo-core:div class="row px-4">
+					<alepo-core:div class="col-md-12 pb-2">
+						<input type="text" id="tomobile" name="toMobile" size="65" maxlength="10000" />
+					</alepo-core:div>	
 				</alepo-core:div>
 			</alepo-core:div>
 		
@@ -234,26 +241,33 @@ function populateSearch(){
 			    {
 			%>
 			<alepo-core:div class="col-md-12 pb-0 pt-1">
-				<alepo-core:div class="row px-4"><label><liferay-ui:message
-						key="CUSTOMER_DETAILS_SMS_TO_USER" /> <font color="red">*</font></label></alepo-core:div>
-			</alepo-core:div>
+				<alepo-core:div class="row px-4">
+					<alepo-core:div class="col-md-12 pb-2">
+						<label><liferay-ui:message	key="CUSTOMER_DETAILS_SMS_TO_USER" /> <font color="red">*</font></label></alepo-core:div>
+					</alepo-core:div>
+				</alepo-core:div>
 			<alepo-core:div class="col-md-12 pb-2">
-
-				<alepo-core:div class="row px-4"><textarea readOnly="readOnly"
-						rows="2" cols="100"><%=selectUserIds%></textarea> <input
-					type="hidden" value="individualsms"
-					name="sendtype" /></alepo-core:div>
+				<alepo-core:div class="row px-4">
+					<alepo-core:div class="col-md-12 pb-2">
+						<textarea readOnly="readOnly" rows="2" cols="100"><%=selectUserIds%></textarea> 
+						<input type="hidden" value="individualsms"	name="sendtype" /></alepo-core:div>
+					</alepo-core:div>	
 			</alepo-core:div>
 			<%
 			    }
 			%>
 			<alepo-core:div class="col-md-12 pb-0 pt-1">
-				<alepo-core:div class="row px-4"><label><liferay-ui:message
-						key="CUSTOMER_DETAILS_SMS_BODY" /> <font color="red">*</font></label></alepo-core:div>
+				<alepo-core:div class="row px-4">
+					<alepo-core:div class="col-md-12 pb-2">
+						<label><liferay-ui:message key="CUSTOMER_DETAILS_SMS_BODY" /> <font color="red">*</font></label>
+					</alepo-core:div>	
+				</alepo-core:div>
 			</alepo-core:div>
 			<alepo-core:div class="col-md-12 pb-2">
-				<alepo-core:div class="row px-4"><textarea rows="20" cols="100"
-						name="body" class="required"></textarea>
+				<alepo-core:div class="row px-4">
+					<alepo-core:div class="col-md-12 pb-2">	
+						<textarea rows="20" cols="100" name="body" class="required"></textarea>
+					</alepo-core:div>	
 				</alepo-core:div>
 			</alepo-core:div>
 		</alepo-core:div>
