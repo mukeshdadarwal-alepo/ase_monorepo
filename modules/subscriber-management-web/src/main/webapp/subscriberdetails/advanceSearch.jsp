@@ -415,18 +415,17 @@
 </div>
 
 <alepo-core:div class="taglib-search-iterator">
-	<alepo-core:div class="row px-2">
+	<alepo-core:div class="row px-3">
 		<alepo-core:div class="col-md-12 pb-2" id="alepo-liferay-tabs">
 			
 			<liferay-ui:tabs names="<%=tabsNameString %>" refresh="false">
 				<liferay-ui:section>
 					<alepo-core:div class="taglib-search-iterator mt-2">
 						<alepo-core:div class="row">
-							<alepo-core:div class="col-md-4 pb-2" style="padding-left: 2em;">
+							<alepo-core:div class="col-md-3 pb-2">
 								<label><liferay-ui:message key="COUNTRY" /></label><br/>
-									<alepo-core:div class="row">
-												<alepo-core:div class="row input-group">
-													<alepo-core:div class="input-group-prepend" style="padding-left: 1em;">
+												<alepo-core:div class="input-group">
+													<alepo-core:div class="input-group-prepend">
 														<select id="country" class="customer-search-input-group">
 															<option value="eq">Is</option>
 														</select>
@@ -436,14 +435,12 @@
 												    </select>
 													<input type="hidden" name="table.userDetails.country" id="countryValue"  size="16" class="search"  searchCondition="country" /> 
 												</alepo-core:div>
-									</alepo-core:div>
 							</alepo-core:div>
 
-							<alepo-core:div class="col-md-4 pb-2">
+							<alepo-core:div class="col-md-3 pb-2">
 								<label><liferay-ui:message key="STATE" /></label><br/>
-								<alepo-core:div class="row">
-												<alepo-core:div class="row input-group">
-													<alepo-core:div class="input-group-prepend" style="padding-left: 1em;">
+												<alepo-core:div class="input-group">
+													<alepo-core:div class="input-group-prepend">
 														<select id="state" class="customer-search-input-group">
 															<option value="eq">Is</option>
 														</select>
@@ -451,13 +448,11 @@
 													<select id="<portlet:namespace/>state" class="bdr-right" style="min-width: 50%; max-width: 100%"  name="<portlet:namespace/>state"></select>
 													<input type="hidden" name="table.userDetails.state" id="stateValue"  size="16" class="search countryName"  searchCondition="state" />
 												</alepo-core:div>
-								</alepo-core:div>					
 							</alepo-core:div>
-							<alepo-core:div class="col-md-4 pb-2">
+							<alepo-core:div class="col-md-3 pb-2">
 								<label><liferay-ui:message key="CITY" /></label><br/>
-								<alepo-core:div class="row">
-												<alepo-core:div class="row input-group">
-													<alepo-core:div class="input-group-prepend" style="padding-left: 1em;">
+												<alepo-core:div class="input-group">
+													<alepo-core:div class="input-group-prepend">
 														<select id="city"class="customer-search-input-group" >
 															<option value="eq">Is</option>
 															<option value="sw">StartsWith</option>
@@ -467,13 +462,11 @@
 													</alepo-core:div>	
 													<input class="search" type="text" name="table.userDetails.city" size="16" searchCondition="city"/>
 												</alepo-core:div>
-								</alepo-core:div>				
 							</alepo-core:div>
-							<alepo-core:div class="col-md-4 pb-2" style="padding-left: 2em;">
+							<alepo-core:div class="col-md-3 pb-2">
 								<label><liferay-ui:message key="ADVANCESEARCH_ZIP" /></label><br/>
-								<alepo-core:div class="row">
-												<alepo-core:div class="row input-group">
-													<alepo-core:div class="input-group-prepend" style="padding-left: 1em;">	
+												<alepo-core:div class="input-group">
+													<alepo-core:div class="input-group-prepend">	
 														<select id="zip" class="customer-search-input-group">
 															<option value="eq">Is</option>
 															<option value="sw">StartsWith</option>
@@ -483,7 +476,6 @@
 														</alepo-core:div>
 														<input class="search"  type="text" name="table.userDetails.zip" size="16" searchCondition="zip"/>
 												</alepo-core:div>				
-								</alepo-core:div>
 							</alepo-core:div>					
 						</alepo-core:div>
 					</alepo-core:div>
