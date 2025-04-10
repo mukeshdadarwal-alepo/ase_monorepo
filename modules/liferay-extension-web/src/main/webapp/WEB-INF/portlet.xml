@@ -311,7 +311,7 @@
 	<portlet>
 		<portlet-name>permissions</portlet-name>
 		<display-name>permissions</display-name>
-		<portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+		<portlet-class>com.alepo.se.extension.web.portlet.FieldPermissionPortlet</portlet-class>
 		<init-param>
 			<name>template-path</name>
 			<value>/</value>
