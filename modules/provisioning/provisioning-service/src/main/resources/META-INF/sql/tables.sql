@@ -83,3 +83,29 @@ create table externaltransactionlog (
 	ResponseCode INTEGER,
 	RequestType INTEGER
 );
+
+create table webhook_config (
+	webhookConfigId LONG not null primary key,
+	companyId LONG,
+	createDate DATE null,
+	modifiedDate DATE null,
+	name VARCHAR(75) null,
+	description VARCHAR(75) null,
+	eventType VARCHAR(75) null,
+	url VARCHAR(75) null,
+	httpMethod VARCHAR(75) null,
+	active BOOLEAN,
+	executionOrder LONG,
+	async INTEGER
+);
+
+create table webhook_parameter (
+	webhookParameterId LONG not null primary key,
+	companyId LONG,
+	createDate DATE null,
+	modifiedDate DATE null,
+	webhookConfigId LONG,
+	name VARCHAR(75) null,
+	value VARCHAR(75) null,
+	type VARCHAR(75) null
+);

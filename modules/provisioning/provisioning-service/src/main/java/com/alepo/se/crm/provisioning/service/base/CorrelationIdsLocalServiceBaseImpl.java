@@ -22,6 +22,8 @@ import com.alepo.se.crm.provisioning.service.persistence.ProvisioningRetryLogsPe
 import com.alepo.se.crm.provisioning.service.persistence.ProvisioningScriptsPersistence;
 import com.alepo.se.crm.provisioning.service.persistence.ProvisioningTargetParametersPersistence;
 import com.alepo.se.crm.provisioning.service.persistence.ProvisioningTargetsPersistence;
+import com.alepo.se.crm.provisioning.service.persistence.WebhookConfigPersistence;
+import com.alepo.se.crm.provisioning.service.persistence.WebhookParameterPersistence;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.aop.AopService;
@@ -530,6 +532,10 @@ public abstract class CorrelationIdsLocalServiceBaseImpl extends BaseLocalServic
     protected ProvisioningTargetParametersPersistence provisioningTargetParametersPersistence;
     @Reference
     protected ProvisioningTargetsPersistence provisioningTargetsPersistence;
+    @Reference
+    protected WebhookConfigPersistence webhookConfigPersistence;
+    @Reference
+    protected WebhookParameterPersistence webhookParameterPersistence;
     @Reference
     protected com.liferay.counter.kernel.service.CounterLocalService counterLocalService;
     @Reference

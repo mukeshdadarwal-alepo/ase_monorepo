@@ -47,4 +47,7 @@ public interface ProvisioningErrorKeys extends BasicErrorCodes
     public static final String KEY_FAILED_TO_UPDATE_PROVISIONINGLOG_INVALID_DATE_FORMATE = "KEY_FAILED_TO_UPDATE_PROVISIONINGLOG_INVALID_DATE_FORMATE";
     public static final String KEY_FAILED_TO_RETRY_PROVISIONING = "FAILED_TO_RETRY_PROVISIONING";
     public static final String KEY_FAILED_TO_CREATE_QUEUE = "FAILED_TO_CREATE_QUEUE";
+    public static final String KEY_ERROR_CREATING_WEBHOOK = "ERROR_CREATING_WEBHOOK";
+    public static final String KEY_ERROR_UPDATING_WEBHOOK = "ERROR_UPDATING_WEBHOOK";
+    public static final String KEY_ERROR_DELETING_WEBHOOK = "ERROR_DELETING_WEBHOOK";
 }
