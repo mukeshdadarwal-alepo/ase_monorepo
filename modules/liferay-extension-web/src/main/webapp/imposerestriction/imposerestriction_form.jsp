@@ -70,13 +70,13 @@
 				</div>
 			</div>
 			<div class="col-md-6 pb-2">
-				<div class="row">
+				<div class="row px-1">
 					<alepo-core:check  id="rollBackSupported" dependson="rollBackSupported"   checked="${event.rollBackSupported eq true}" name="rollBackSupported" />
 					<label><alepo-core:message key="ROLLBACKSUPPORTED"/></label>
 				</div>
 			</div>
 			<div class="col-md-6 pb-2">
-				<div class="row">
+				<div class="row px-1">
 					<alepo-core:check  id="operationHistorySupported" dependson="operationHistorySupported"   checked="${event.operationHistorySupported eq true}"  name="operationHistorySupported" />
 					<label><alepo-core:message key="OPERATIONHISTORYSUPPORTED"/></label>
 				</div>
@@ -96,10 +96,9 @@
 			<i class="fa-solid fa-floppy-disk btn-icon"></i> 
 			<alepo-core:message key="UPDATE"/>
 		</button>
-		<button type="button" class="cancel-button" onclick="closeForm('<%=renderURL.toString()%>')">
-			<i class="fa-solid fa-xmark btn-outiline-icon"></i> 
-			<alepo-core:message key="CANCEL"/>
-		</button>
+		<button type="button" id="cancel" class="cancel-button" onclick="location.href='<%=renderURL.toString()%>'">
+            <i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key="CANCEL" />
+        </button>
 	</div>
 </form>
 </div>
