@@ -3145,7 +3145,29 @@
     <changeSet author='ruhi.sharma' id='26Mar2025_10:30:00_tag'>
         <tagDatabase tag='12.3.3_26Mar2025_10:30:00' />
     </changeSet>
-	<changeSet author='ruhi.sharma' id='01April2025_09:15:00'>
+	<changeSet author='shubham.mahajan' id='09April2025_12:20:00'>
+        <comment>SER-13093 : Updated duplicate Execution Order of Provisioning Targets</comment>
+        <sql>
+            <![CDATA[
+            	UPDATE provisioningtargets SET EXECUTIONORDER = '9' WHERE (PROVISIONINGTARGETINDEX = '8');
+				UPDATE provisioningtargets SET EXECUTIONORDER = '12' WHERE (PROVISIONINGTARGETINDEX = '13');
+				UPDATE provisioningtargets SET EXECUTIONORDER = '13' WHERE (PROVISIONINGTARGETINDEX = '14');
+            ]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                	UPDATE provisioningtargets SET EXECUTIONORDER = '8' WHERE (PROVISIONINGTARGETINDEX = '8');
+					UPDATE provisioningtargets SET EXECUTIONORDER = '11' WHERE (PROVISIONINGTARGETINDEX = '13');
+					UPDATE provisioningtargets SET EXECUTIONORDER = '12' WHERE (PROVISIONINGTARGETINDEX = '14');
+                ]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='09April2025_12:20:00_tag'>
+        <tagDatabase tag='12.3.3_09April2025_12:20:00' />
+    </changeSet>
+	<changeSet author='ruhi.sharma' id='10April2025_09:15:00'>
         <comment>SER-13060 : Add active flag functionality to customer view tabs in Manage Customer 360 page</comment>
         <sql>
             <![CDATA[
@@ -3160,14 +3182,14 @@
             </sql>
         </rollback>
     </changeSet>
-    <changeSet author='ruhi.sharma' id='01April2025_09:15:00_tag'>
-        <tagDatabase tag='12.3.4_01April2025_09:15:00' />
+    <changeSet author='ruhi.sharma' id='10April2025_09:15:00_tag'>
+        <tagDatabase tag='12.3.4_10April2025_09:15:00' />
     </changeSet>
-	<changeSet author='ruhi.sharma' id='02April2025_14:30:00'>
+	<changeSet author='ruhi.sharma' id='11April2025_14:30:00'>
         <comment>SER-13061 : Implement Role-Based Access (RBA) for all remaining fields and sections in Customer 360 of Manage Customer page</comment>
         <sql>
             <![CDATA[
-				INSERT INTO `lportal`.`portletfieldstable` (`PORTLETNAME`, `CONTROLLNAME`, `CONTROLLTYPE`, `CONTROLLKEY`, `MANDATORY`, `SYSTEMMANDATORY`) 
+				INSERT INTO portletfieldstable (`PORTLETNAME`, `CONTROLLNAME`, `CONTROLLTYPE`, `CONTROLLKEY`, `MANDATORY`, `SYSTEMMANDATORY`) 
 				VALUES ('customerview_WAR_subscribermanagement5231', 'userDetails_billingInformation', 'text', 'billingInformation', '0', '0');
 
                 INSERT INTO portletfieldstable (`PORTLETNAME`, `CONTROLLNAME`, `CONTROLLTYPE`, `CONTROLLKEY`, `MANDATORY`, `SYSTEMMANDATORY`) 
@@ -3277,7 +3299,7 @@
         <rollback>
             <sql>
                 <![CDATA[
-					DELETE FROM portletfieldstable WHERE `PORTLETNAME` = 'customerview_WAR_subscribermanagement5231' AND `CONTROLLNAME` = 'userDetails_billingInformation' AND `CONTROLLKEY` = 'billingInformation';
+					DELETE FROM portletfieldstable WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_billingInformation' AND CONTROLLKEY = 'billingInformation';
 
                     DELETE FROM portletfieldstable WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_subscriptionInformation' AND CONTROLLKEY = 'subscriptionInformation';
                     
@@ -3358,7 +3380,7 @@
             </sql>
         </rollback>
     </changeSet>
-    <changeSet author='ruhi.sharma' id='02April2025_14:30:00_tag'>
-        <tagDatabase tag='12.3.4_02April2025_14:30:00' />
+    <changeSet author='ruhi.sharma' id='11April2025_14:30:00_tag'>
+        <tagDatabase tag='12.3.4_11April2025_14:30:00' />
     </changeSet>
 </databaseChangeLog>
