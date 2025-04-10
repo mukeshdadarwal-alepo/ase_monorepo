@@ -82,6 +82,13 @@ CREATE INDEX idx_webhook_parameter_config_id ON webhook_parameter(webhookConfigI
 CREATE INDEX idx_webhook_parameter_w_t ON webhook_parameter(webhookConfigId, type);
 
 INSERT INTO sqlquery (queryId, sqlquery, databasetype, description, exportenabled) VALUES ( 'WEBHOOKS.LIST', 'SELECT 1 FROM webhook_config P WHERE P.companyId = ${CompanyId} AND 1=1', 'ALL', NULL, 0);
+
 INSERT INTO sqlquery (queryId, sqlquery, databasetype, description, exportenabled) VALUES ( 'FIELDSTABLE.LIST', 'SELECT SELECT_CLAUSE From portletFieldsTable p Where p.companyId = ${CompanyId} AND WHERE_CLAUSE', 'ALL', 'TestDescription', 0);
+
+INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, EXPORTENABLED) VALUES ('COMPANY.LIST', 'SELECT SELECT_CLAUSE FROM COMPANY WHERE WHERE_CLAUSE', 'ALL', 'This query is used to fetch all the companies', '0');
+
+INSERT INTO sqlquery (QUERYID, SQLQUERY, DESCRIPTION, EXPORTENABLED) VALUES ("TENANT_FORMAT_SETTINGS", "SELECT CONFIGVALUE FROM systemconfigurations WHERE ((CONFIGGROUP = 'Constants' AND CONFIGKEY = 'currencyFormat') OR (CONFIGGROUP = 'Misc' AND (CONFIGKEY = 'admin.date.format' OR CONFIGKEY = 'admin.time.format'))) AND WHERE_CLAUSE", "This query is used to fetch tenant Specific currency and date formate", "0");
+
+ALTER TABLE portletfieldstable ADD COLUMN HIDDEN smallint(6) DEFAULT 0 COMMENT 'Indicates whether the field is hidden' AFTER CONTROLLKEY,ADD COLUMN DEPLOYEDON varchar(75) DEFAULT NULL COMMENT 'Deployment information for the field' AFTER HIDDEN;
 
 set FOREIGN_KEY_CHECKS = 1;
