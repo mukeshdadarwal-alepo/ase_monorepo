@@ -4391,3 +4391,10 @@ body.guest-site.signed-out .flex-fill {
 .search-width {
   width: 125px !important;
 }
+
+.search-border-radius{
+    border-bottom-left-radius: 8px !important;
+    border-bottom-right-radius: 8px !important;
+    border-top-left-radius: 8px !important;
+    border-top-right-radius: 8px !important;
+}
