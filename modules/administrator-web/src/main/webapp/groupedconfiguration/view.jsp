@@ -60,7 +60,7 @@ jQuery(document).ready(function() {
 			        continue;
 			    }
 	%>
-    	<div class="row px-4">
+    	<div class="row pl-4">
 			<div class="col-md-12 pb-2" <%=getDisplay("aaaServerName")%>>
 				<div class="row">
 					<label><liferay-ui:message key="<%=systemConfiguration.getConfigKey()%>"/></label>
@@ -83,7 +83,7 @@ jQuery(document).ready(function() {
 						<%} else if (systemConfiguration.getValueType().equalsIgnoreCase("textarea")) {%>
 						<textarea name="configValue" style="width:90%"><%=systemConfiguration.getConfigValue() %></textarea>
 						<%} else{ %>
-						<input type="text" name="configValue" value="<%=systemConfiguration.getConfigValue() %>" style="width:90%;float: left">
+						<input type="text" name="configValue" value="<%=systemConfiguration.getConfigValue() %>" class="">
 						<%} if(!StringUtils.isEmpty(systemConfiguration.getDescription())){%>
 						<liferay-ui:icon-help message="<%=StringEscapeUtils.escapeJavaScript(systemConfiguration.getDescription() )%>" />
 						<%} %>
@@ -104,3 +104,8 @@ jQuery(document).ready(function() {
 	</div>
 </form>
 </div>
+<style>
+	#alepo-systemconfiguration-form input.form-control{
+		width : 96% !important;
+	}
+</style>
