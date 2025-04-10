@@ -41,6 +41,8 @@
 		<field name="controllKey" type="String" />
 		<field name="mandatory" type="boolean" />
 		<field name="systemMandatory" type="boolean" />
+		<field name="hidden" type="boolean" />
+		<field name="deployedOn" type="String" />
 	</model>
 	<model name="com.alepo.se.extension.model.RoleMapping">
 		<field name="companyId" type="long" />

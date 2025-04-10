@@ -28,17 +28,21 @@ public class PortletFieldsTableTable extends BaseTable<PortletFieldsTableTable>
 {
 
     public static final PortletFieldsTableTable INSTANCE = new PortletFieldsTableTable();
-    public final Column<PortletFieldsTableTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
+	public final Column<PortletFieldsTableTable, Long> companyId = createColumn("companyId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<PortletFieldsTableTable, Long> id = createColumn("id", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
     public final Column<PortletFieldsTableTable, String> portletName = createColumn("PortletName", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
     public final Column<PortletFieldsTableTable, String> controllName = createColumn("ControllName", String.class, Types.VARCHAR,
-            Column.FLAG_DEFAULT);
-    public final Column<PortletFieldsTableTable, String> controllType = createColumn("ControllType", String.class, Types.VARCHAR,
-            Column.FLAG_DEFAULT);
+			Column.FLAG_DEFAULT);
+    public final Column<PortletFieldsTableTable, String> controllType = createColumn("ControllType", String.class, Types.VARCHAR, 
+			Column.FLAG_DEFAULT);
     public final Column<PortletFieldsTableTable, String> controllKey = createColumn("ControllKey", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
     public final Column<PortletFieldsTableTable, Boolean> mandatory = createColumn("Mandatory", Boolean.class, Types.BOOLEAN, Column.FLAG_DEFAULT);
-    public final Column<PortletFieldsTableTable, Boolean> systemMandatory = createColumn("SystemMandatory", Boolean.class, Types.BOOLEAN,
+    public final Column<PortletFieldsTableTable, Boolean> systemMandatory = createColumn("SystemMandatory", Boolean.class, Types.BOOLEAN, 
+			Column.FLAG_DEFAULT);
+    public final Column<PortletFieldsTableTable, Boolean> hidden = createColumn("Hidden", Boolean.class, Types.BOOLEAN,
             Column.FLAG_DEFAULT);
+    public final Column<PortletFieldsTableTable, String> deployedOn = createColumn("DeployedOn", String.class,
+            Types.VARCHAR, Column.FLAG_DEFAULT);
 
 
     private PortletFieldsTableTable()

@@ -89,7 +89,9 @@ create table portletfieldstable (
 	ControllType VARCHAR(75) null,
 	ControllKey VARCHAR(75) null,
 	Mandatory BOOLEAN,
-	SystemMandatory BOOLEAN
+	SystemMandatory BOOLEAN,
+	Hidden BOOLEAN,
+	DeployedOn VARCHAR(75) null
 );
 
 create table rolemapping (

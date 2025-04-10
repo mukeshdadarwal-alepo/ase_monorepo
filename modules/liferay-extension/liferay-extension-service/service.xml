@@ -110,6 +110,8 @@
 		<column name="mandatory" type="boolean" db-name="Mandatory" />
 		<column name="systemMandatory" type="boolean"
 			db-name="SystemMandatory" />
+		<column name="hidden" type="boolean" db-name="Hidden" />
+		<column name="deployedOn" type="String" db-name="DeployedOn"></column>
 		<finder return-type="Collection" name="PortletName">
 			<finder-column name="portletName" />
 			<finder-column name="companyId" />
