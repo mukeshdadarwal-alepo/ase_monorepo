@@ -70,7 +70,7 @@ public class WebhookConfigModelImpl extends BaseModelImpl<WebhookConfig> impleme
     public static final Object[][] TABLE_COLUMNS = {{"webhookConfigId", Types.BIGINT}, {"companyId", Types.BIGINT}, {"createDate", Types.TIMESTAMP},
             {"modifiedDate", Types.TIMESTAMP}, {"name", Types.VARCHAR}, {"description", Types.VARCHAR}, {"eventType", Types.VARCHAR},
             {"url", Types.VARCHAR}, {"httpMethod", Types.VARCHAR}, {"active", Types.BOOLEAN}, {"executionOrder", Types.BIGINT},
-            {"async", Types.INTEGER}};
+            {"async", Types.BOOLEAN}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
@@ -85,9 +85,9 @@ public class WebhookConfigModelImpl extends BaseModelImpl<WebhookConfig> impleme
         TABLE_COLUMNS_MAP.put("httpMethod", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("active", Types.BOOLEAN);
         TABLE_COLUMNS_MAP.put("executionOrder", Types.BIGINT);
-        TABLE_COLUMNS_MAP.put("async", Types.INTEGER);
+        TABLE_COLUMNS_MAP.put("async", Types.BOOLEAN);
     }
-    public static final String TABLE_SQL_CREATE = "create table webhook_config (webhookConfigId LONG not null primary key,companyId LONG,createDate DATE null,modifiedDate DATE null,name VARCHAR(75) null,description VARCHAR(75) null,eventType VARCHAR(75) null,url VARCHAR(75) null,httpMethod VARCHAR(75) null,active BOOLEAN,executionOrder LONG,async INTEGER)";
+    public static final String TABLE_SQL_CREATE = "create table webhook_config (webhookConfigId LONG not null primary key,companyId LONG,createDate DATE null,modifiedDate DATE null,name VARCHAR(75) null,description VARCHAR(75) null,eventType VARCHAR(75) null,url VARCHAR(75) null,httpMethod VARCHAR(75) null,active BOOLEAN,executionOrder LONG,async BOOLEAN)";
     public static final String TABLE_SQL_DROP = "drop table webhook_config";
     public static final String ORDER_BY_JPQL = " ORDER BY webhookConfig.executionOrder ASC";
     public static final String ORDER_BY_SQL = " ORDER BY webhook_config.executionOrder ASC";
@@ -281,7 +281,7 @@ public class WebhookConfigModelImpl extends BaseModelImpl<WebhookConfig> impleme
         attributeGetterFunctions.put("executionOrder", WebhookConfig::getExecutionOrder);
         attributeSetterBiConsumers.put("executionOrder", (BiConsumer<WebhookConfig, Long>) WebhookConfig::setExecutionOrder);
         attributeGetterFunctions.put("async", WebhookConfig::getAsync);
-        attributeSetterBiConsumers.put("async", (BiConsumer<WebhookConfig, Integer>) WebhookConfig::setAsync);
+        attributeSetterBiConsumers.put("async", (BiConsumer<WebhookConfig, Boolean>) WebhookConfig::setAsync);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
     }
@@ -590,14 +590,21 @@ public class WebhookConfigModelImpl extends BaseModelImpl<WebhookConfig> impleme
 
 
     @Override
-    public int getAsync()
+    public boolean getAsync()
     {
         return _async;
     }
 
 
     @Override
-    public void setAsync(int async)
+    public boolean isAsync()
+    {
+        return _async;
+    }
+
+
+    @Override
+    public void setAsync(boolean async)
     {
         if (_columnOriginalValues == Collections.EMPTY_MAP)
         {
@@ -670,7 +677,7 @@ public class WebhookConfigModelImpl extends BaseModelImpl<WebhookConfig> impleme
         webhookConfigImpl.setHttpMethod(getHttpMethod());
         webhookConfigImpl.setActive(isActive());
         webhookConfigImpl.setExecutionOrder(getExecutionOrder());
-        webhookConfigImpl.setAsync(getAsync());
+        webhookConfigImpl.setAsync(isAsync());
         webhookConfigImpl.resetOriginalValues();
         return webhookConfigImpl;
     }
@@ -818,7 +825,7 @@ public class WebhookConfigModelImpl extends BaseModelImpl<WebhookConfig> impleme
         }
         webhookConfigCacheModel.active = isActive();
         webhookConfigCacheModel.executionOrder = getExecutionOrder();
-        webhookConfigCacheModel.async = getAsync();
+        webhookConfigCacheModel.async = isAsync();
         return webhookConfigCacheModel;
     }
 
@@ -887,7 +894,7 @@ public class WebhookConfigModelImpl extends BaseModelImpl<WebhookConfig> impleme
     private String _httpMethod;
     private boolean _active;
     private long _executionOrder;
-    private int _async;
+    private boolean _async;
 
 
     public <T> T getColumnValue(String columnName)

@@ -52,7 +52,7 @@ public class WebhookConfigWrapper extends BaseModelWrapper<WebhookConfig> implem
         attributes.put("httpMethod", getHttpMethod());
         attributes.put("active", isActive());
         attributes.put("executionOrder", getExecutionOrder());
-        attributes.put("async", getAsync());
+        attributes.put("async", isAsync());
         return attributes;
     }
 
@@ -115,7 +115,7 @@ public class WebhookConfigWrapper extends BaseModelWrapper<WebhookConfig> implem
         {
             setExecutionOrder(executionOrder);
         }
-        Integer async = (Integer) attributes.get("async");
+        Boolean async = (Boolean) attributes.get("async");
         if (async != null)
         {
             setAsync(async);
@@ -141,7 +141,7 @@ public class WebhookConfigWrapper extends BaseModelWrapper<WebhookConfig> implem
      * @return the async of this webhook config
      */
     @Override
-    public int getAsync()
+    public boolean getAsync()
     {
         return model.getAsync();
     }
@@ -292,6 +292,19 @@ public class WebhookConfigWrapper extends BaseModelWrapper<WebhookConfig> implem
     }
 
 
+    /**
+     * Returns <code>true</code> if this webhook config is async.
+     *
+     * @return <code>true</code> if this webhook config is async; <code>false</code>
+     *         otherwise
+     */
+    @Override
+    public boolean isAsync()
+    {
+        return model.isAsync();
+    }
+
+
     @Override
     public void persist()
     {
@@ -312,12 +325,12 @@ public class WebhookConfigWrapper extends BaseModelWrapper<WebhookConfig> implem
 
 
     /**
-     * Sets the async of this webhook config.
+     * Sets whether this webhook config is async.
      *
      * @param async the async of this webhook config
      */
     @Override
-    public void setAsync(int async)
+    public void setAsync(boolean async)
     {
         model.setAsync(async);
     }

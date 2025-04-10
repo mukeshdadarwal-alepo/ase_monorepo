@@ -42,16 +42,16 @@ public interface WebhookParameterPersistence extends BasePersistence<WebhookPara
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
     /**
-     * Returns all the webhook parameters where webhookConfigId = &#63;.
+     * Returns all the webhook parameters where companyId = &#63;.
      *
-     * @param webhookConfigId the webhook config ID
+     * @param companyId the company ID
      * @return the matching webhook parameters
      */
-    public java.util.List<WebhookParameter> findByWebhookConfigId(long webhookConfigId);
+    public java.util.List<WebhookParameter> findByCompanyId(long companyId);
 
 
     /**
-     * Returns a range of all the webhook parameters where webhookConfigId = &#63;.
+     * Returns a range of all the webhook parameters where companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -64,17 +64,16 @@ public interface WebhookParameterPersistence extends BasePersistence<WebhookPara
      * include the default ORDER BY logic from <code>WebhookParameterModelImpl</code>.
      * </p>
      *
-     * @param webhookConfigId the webhook config ID
+     * @param companyId the company ID
      * @param start the lower bound of the range of webhook parameters
      * @param end the upper bound of the range of webhook parameters (not inclusive)
      * @return the range of matching webhook parameters
      */
-    public java.util.List<WebhookParameter> findByWebhookConfigId(long webhookConfigId, int start, int end);
+    public java.util.List<WebhookParameter> findByCompanyId(long companyId, int start, int end);
 
 
     /**
-     * Returns an ordered range of all the webhook parameters where webhookConfigId =
-     * &#63;.
+     * Returns an ordered range of all the webhook parameters where companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -87,20 +86,19 @@ public interface WebhookParameterPersistence extends BasePersistence<WebhookPara
      * include the default ORDER BY logic from <code>WebhookParameterModelImpl</code>.
      * </p>
      *
-     * @param webhookConfigId the webhook config ID
+     * @param companyId the company ID
      * @param start the lower bound of the range of webhook parameters
      * @param end the upper bound of the range of webhook parameters (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching webhook parameters
      */
-    public java.util.List<WebhookParameter> findByWebhookConfigId(long webhookConfigId, int start, int end,
+    public java.util.List<WebhookParameter> findByCompanyId(long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<WebhookParameter> orderByComparator);
 
 
     /**
-     * Returns an ordered range of all the webhook parameters where webhookConfigId =
-     * &#63;.
+     * Returns an ordered range of all the webhook parameters where companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -113,7 +111,7 @@ public interface WebhookParameterPersistence extends BasePersistence<WebhookPara
      * include the default ORDER BY logic from <code>WebhookParameterModelImpl</code>.
      * </p>
      *
-     * @param webhookConfigId the webhook config ID
+     * @param companyId the company ID
      * @param start the lower bound of the range of webhook parameters
      * @param end the upper bound of the range of webhook parameters (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -121,99 +119,285 @@ public interface WebhookParameterPersistence extends BasePersistence<WebhookPara
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching webhook parameters
      */
-    public java.util.List<WebhookParameter> findByWebhookConfigId(long webhookConfigId, int start, int end,
+    public java.util.List<WebhookParameter> findByCompanyId(long companyId, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<WebhookParameter> orderByComparator, boolean useFinderCache);
 
 
     /**
-     * Returns the first webhook parameter in the ordered set where webhookConfigId =
-     * &#63;.
+     * Returns the first webhook parameter in the ordered set where companyId = &#63;.
      *
-     * @param webhookConfigId the webhook config ID
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching webhook parameter
      * @throws NoSuchWebhookParameterException if a matching webhook parameter could not
      *             be found
      */
-    public WebhookParameter findByWebhookConfigId_First(long webhookConfigId,
+    public WebhookParameter findByCompanyId_First(long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<WebhookParameter> orderByComparator) throws NoSuchWebhookParameterException;
 
 
     /**
-     * Returns the first webhook parameter in the ordered set where webhookConfigId =
-     * &#63;.
+     * Returns the first webhook parameter in the ordered set where companyId = &#63;.
      *
-     * @param webhookConfigId the webhook config ID
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching webhook parameter, or <code>null</code> if a matching
      *         webhook parameter could not be found
      */
-    public WebhookParameter fetchByWebhookConfigId_First(long webhookConfigId,
+    public WebhookParameter fetchByCompanyId_First(long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<WebhookParameter> orderByComparator);
 
 
     /**
-     * Returns the last webhook parameter in the ordered set where webhookConfigId =
-     * &#63;.
+     * Returns the last webhook parameter in the ordered set where companyId = &#63;.
      *
-     * @param webhookConfigId the webhook config ID
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching webhook parameter
      * @throws NoSuchWebhookParameterException if a matching webhook parameter could not
      *             be found
      */
-    public WebhookParameter findByWebhookConfigId_Last(long webhookConfigId,
-            com.liferay.portal.kernel.util.OrderByComparator<WebhookParameter> orderByComparator) throws NoSuchWebhookParameterException;
+    public WebhookParameter findByCompanyId_Last(long companyId, com.liferay.portal.kernel.util.OrderByComparator<WebhookParameter> orderByComparator)
+            throws NoSuchWebhookParameterException;
 
 
     /**
-     * Returns the last webhook parameter in the ordered set where webhookConfigId =
-     * &#63;.
+     * Returns the last webhook parameter in the ordered set where companyId = &#63;.
      *
-     * @param webhookConfigId the webhook config ID
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching webhook parameter, or <code>null</code> if a matching
      *         webhook parameter could not be found
      */
-    public WebhookParameter fetchByWebhookConfigId_Last(long webhookConfigId,
+    public WebhookParameter fetchByCompanyId_Last(long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<WebhookParameter> orderByComparator);
 
 
     /**
      * Returns the webhook parameters before and after the current webhook parameter in
-     * the ordered set where webhookConfigId = &#63;.
+     * the ordered set where companyId = &#63;.
      *
      * @param webhookParameterId the primary key of the current webhook parameter
-     * @param webhookConfigId the webhook config ID
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next webhook parameter
      * @throws NoSuchWebhookParameterException if a webhook parameter with the primary key
      *             could not be found
      */
-    public WebhookParameter[] findByWebhookConfigId_PrevAndNext(long webhookParameterId, long webhookConfigId,
+    public WebhookParameter[] findByCompanyId_PrevAndNext(long webhookParameterId, long companyId,
             com.liferay.portal.kernel.util.OrderByComparator<WebhookParameter> orderByComparator) throws NoSuchWebhookParameterException;
 
 
     /**
-     * Removes all the webhook parameters where webhookConfigId = &#63; from the database.
+     * Removes all the webhook parameters where companyId = &#63; from the database.
      *
-     * @param webhookConfigId the webhook config ID
+     * @param companyId the company ID
      */
-    public void removeByWebhookConfigId(long webhookConfigId);
+    public void removeByCompanyId(long companyId);
 
 
     /**
-     * Returns the number of webhook parameters where webhookConfigId = &#63;.
+     * Returns the number of webhook parameters where companyId = &#63;.
      *
-     * @param webhookConfigId the webhook config ID
+     * @param companyId the company ID
      * @return the number of matching webhook parameters
      */
-    public int countByWebhookConfigId(long webhookConfigId);
+    public int countByCompanyId(long companyId);
+
+
+    /**
+     * Returns all the webhook parameters where webhookConfigId = &#63; and companyId =
+     * &#63;.
+     *
+     * @param webhookConfigId the webhook config ID
+     * @param companyId the company ID
+     * @return the matching webhook parameters
+     */
+    public java.util.List<WebhookParameter> findByWebhookConfigId(long webhookConfigId, long companyId);
+
+
+    /**
+     * Returns a range of all the webhook parameters where webhookConfigId = &#63; and
+     * companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>WebhookParameterModelImpl</code>.
+     * </p>
+     *
+     * @param webhookConfigId the webhook config ID
+     * @param companyId the company ID
+     * @param start the lower bound of the range of webhook parameters
+     * @param end the upper bound of the range of webhook parameters (not inclusive)
+     * @return the range of matching webhook parameters
+     */
+    public java.util.List<WebhookParameter> findByWebhookConfigId(long webhookConfigId, long companyId, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the webhook parameters where webhookConfigId =
+     * &#63; and companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>WebhookParameterModelImpl</code>.
+     * </p>
+     *
+     * @param webhookConfigId the webhook config ID
+     * @param companyId the company ID
+     * @param start the lower bound of the range of webhook parameters
+     * @param end the upper bound of the range of webhook parameters (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching webhook parameters
+     */
+    public java.util.List<WebhookParameter> findByWebhookConfigId(long webhookConfigId, long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<WebhookParameter> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the webhook parameters where webhookConfigId =
+     * &#63; and companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>WebhookParameterModelImpl</code>.
+     * </p>
+     *
+     * @param webhookConfigId the webhook config ID
+     * @param companyId the company ID
+     * @param start the lower bound of the range of webhook parameters
+     * @param end the upper bound of the range of webhook parameters (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching webhook parameters
+     */
+    public java.util.List<WebhookParameter> findByWebhookConfigId(long webhookConfigId, long companyId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<WebhookParameter> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first webhook parameter in the ordered set where webhookConfigId =
+     * &#63; and companyId = &#63;.
+     *
+     * @param webhookConfigId the webhook config ID
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching webhook parameter
+     * @throws NoSuchWebhookParameterException if a matching webhook parameter could not
+     *             be found
+     */
+    public WebhookParameter findByWebhookConfigId_First(long webhookConfigId, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<WebhookParameter> orderByComparator) throws NoSuchWebhookParameterException;
+
+
+    /**
+     * Returns the first webhook parameter in the ordered set where webhookConfigId =
+     * &#63; and companyId = &#63;.
+     *
+     * @param webhookConfigId the webhook config ID
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching webhook parameter, or <code>null</code> if a matching
+     *         webhook parameter could not be found
+     */
+    public WebhookParameter fetchByWebhookConfigId_First(long webhookConfigId, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<WebhookParameter> orderByComparator);
+
+
+    /**
+     * Returns the last webhook parameter in the ordered set where webhookConfigId = &#63;
+     * and companyId = &#63;.
+     *
+     * @param webhookConfigId the webhook config ID
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching webhook parameter
+     * @throws NoSuchWebhookParameterException if a matching webhook parameter could not
+     *             be found
+     */
+    public WebhookParameter findByWebhookConfigId_Last(long webhookConfigId, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<WebhookParameter> orderByComparator) throws NoSuchWebhookParameterException;
+
+
+    /**
+     * Returns the last webhook parameter in the ordered set where webhookConfigId = &#63;
+     * and companyId = &#63;.
+     *
+     * @param webhookConfigId the webhook config ID
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching webhook parameter, or <code>null</code> if a matching
+     *         webhook parameter could not be found
+     */
+    public WebhookParameter fetchByWebhookConfigId_Last(long webhookConfigId, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<WebhookParameter> orderByComparator);
+
+
+    /**
+     * Returns the webhook parameters before and after the current webhook parameter in
+     * the ordered set where webhookConfigId = &#63; and companyId = &#63;.
+     *
+     * @param webhookParameterId the primary key of the current webhook parameter
+     * @param webhookConfigId the webhook config ID
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next webhook parameter
+     * @throws NoSuchWebhookParameterException if a webhook parameter with the primary key
+     *             could not be found
+     */
+    public WebhookParameter[] findByWebhookConfigId_PrevAndNext(long webhookParameterId, long webhookConfigId, long companyId,
+            com.liferay.portal.kernel.util.OrderByComparator<WebhookParameter> orderByComparator) throws NoSuchWebhookParameterException;
+
+
+    /**
+     * Removes all the webhook parameters where webhookConfigId = &#63; and companyId =
+     * &#63; from the database.
+     *
+     * @param webhookConfigId the webhook config ID
+     * @param companyId the company ID
+     */
+    public void removeByWebhookConfigId(long webhookConfigId, long companyId);
+
+
+    /**
+     * Returns the number of webhook parameters where webhookConfigId = &#63; and
+     * companyId = &#63;.
+     *
+     * @param webhookConfigId the webhook config ID
+     * @param companyId the company ID
+     * @return the number of matching webhook parameters
+     */
+    public int countByWebhookConfigId(long webhookConfigId, long companyId);
 
 
     /**
@@ -223,7 +407,7 @@ public interface WebhookParameterPersistence extends BasePersistence<WebhookPara
      * @param type the type
      * @return the matching webhook parameters
      */
-    public java.util.List<WebhookParameter> findByWCI_Type(long webhookConfigId, String type);
+    public java.util.List<WebhookParameter> findByWebhookConfigIdAndType(long webhookConfigId, String type);
 
 
     /**
@@ -247,7 +431,7 @@ public interface WebhookParameterPersistence extends BasePersistence<WebhookPara
      * @param end the upper bound of the range of webhook parameters (not inclusive)
      * @return the range of matching webhook parameters
      */
-    public java.util.List<WebhookParameter> findByWCI_Type(long webhookConfigId, String type, int start, int end);
+    public java.util.List<WebhookParameter> findByWebhookConfigIdAndType(long webhookConfigId, String type, int start, int end);
 
 
     /**
@@ -273,7 +457,7 @@ public interface WebhookParameterPersistence extends BasePersistence<WebhookPara
      *            <code>null</code>)
      * @return the ordered range of matching webhook parameters
      */
-    public java.util.List<WebhookParameter> findByWCI_Type(long webhookConfigId, String type, int start, int end,
+    public java.util.List<WebhookParameter> findByWebhookConfigIdAndType(long webhookConfigId, String type, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<WebhookParameter> orderByComparator);
 
 
@@ -301,7 +485,7 @@ public interface WebhookParameterPersistence extends BasePersistence<WebhookPara
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching webhook parameters
      */
-    public java.util.List<WebhookParameter> findByWCI_Type(long webhookConfigId, String type, int start, int end,
+    public java.util.List<WebhookParameter> findByWebhookConfigIdAndType(long webhookConfigId, String type, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<WebhookParameter> orderByComparator, boolean useFinderCache);
 
 
@@ -317,7 +501,7 @@ public interface WebhookParameterPersistence extends BasePersistence<WebhookPara
      * @throws NoSuchWebhookParameterException if a matching webhook parameter could not
      *             be found
      */
-    public WebhookParameter findByWCI_Type_First(long webhookConfigId, String type,
+    public WebhookParameter findByWebhookConfigIdAndType_First(long webhookConfigId, String type,
             com.liferay.portal.kernel.util.OrderByComparator<WebhookParameter> orderByComparator) throws NoSuchWebhookParameterException;
 
 
@@ -332,7 +516,7 @@ public interface WebhookParameterPersistence extends BasePersistence<WebhookPara
      * @return the first matching webhook parameter, or <code>null</code> if a matching
      *         webhook parameter could not be found
      */
-    public WebhookParameter fetchByWCI_Type_First(long webhookConfigId, String type,
+    public WebhookParameter fetchByWebhookConfigIdAndType_First(long webhookConfigId, String type,
             com.liferay.portal.kernel.util.OrderByComparator<WebhookParameter> orderByComparator);
 
 
@@ -348,7 +532,7 @@ public interface WebhookParameterPersistence extends BasePersistence<WebhookPara
      * @throws NoSuchWebhookParameterException if a matching webhook parameter could not
      *             be found
      */
-    public WebhookParameter findByWCI_Type_Last(long webhookConfigId, String type,
+    public WebhookParameter findByWebhookConfigIdAndType_Last(long webhookConfigId, String type,
             com.liferay.portal.kernel.util.OrderByComparator<WebhookParameter> orderByComparator) throws NoSuchWebhookParameterException;
 
 
@@ -363,7 +547,7 @@ public interface WebhookParameterPersistence extends BasePersistence<WebhookPara
      * @return the last matching webhook parameter, or <code>null</code> if a matching
      *         webhook parameter could not be found
      */
-    public WebhookParameter fetchByWCI_Type_Last(long webhookConfigId, String type,
+    public WebhookParameter fetchByWebhookConfigIdAndType_Last(long webhookConfigId, String type,
             com.liferay.portal.kernel.util.OrderByComparator<WebhookParameter> orderByComparator);
 
 
@@ -380,7 +564,7 @@ public interface WebhookParameterPersistence extends BasePersistence<WebhookPara
      * @throws NoSuchWebhookParameterException if a webhook parameter with the primary key
      *             could not be found
      */
-    public WebhookParameter[] findByWCI_Type_PrevAndNext(long webhookParameterId, long webhookConfigId, String type,
+    public WebhookParameter[] findByWebhookConfigIdAndType_PrevAndNext(long webhookParameterId, long webhookConfigId, String type,
             com.liferay.portal.kernel.util.OrderByComparator<WebhookParameter> orderByComparator) throws NoSuchWebhookParameterException;
 
 
@@ -391,7 +575,7 @@ public interface WebhookParameterPersistence extends BasePersistence<WebhookPara
      * @param webhookConfigId the webhook config ID
      * @param type the type
      */
-    public void removeByWCI_Type(long webhookConfigId, String type);
+    public void removeByWebhookConfigIdAndType(long webhookConfigId, String type);
 
 
     /**
@@ -402,7 +586,7 @@ public interface WebhookParameterPersistence extends BasePersistence<WebhookPara
      * @param type the type
      * @return the number of matching webhook parameters
      */
-    public int countByWCI_Type(long webhookConfigId, String type);
+    public int countByWebhookConfigIdAndType(long webhookConfigId, String type);
 
 
     /**
@@ -417,7 +601,7 @@ public interface WebhookParameterPersistence extends BasePersistence<WebhookPara
      * @throws NoSuchWebhookParameterException if a matching webhook parameter could not
      *             be found
      */
-    public WebhookParameter findByC_WCI_N(long companyId, long webhookConfigId, String name) throws NoSuchWebhookParameterException;
+    public WebhookParameter findByWebhookConfigIdAndName(long companyId, long webhookConfigId, String name) throws NoSuchWebhookParameterException;
 
 
     /**
@@ -431,7 +615,7 @@ public interface WebhookParameterPersistence extends BasePersistence<WebhookPara
      * @return the matching webhook parameter, or <code>null</code> if a matching webhook
      *         parameter could not be found
      */
-    public WebhookParameter fetchByC_WCI_N(long companyId, long webhookConfigId, String name);
+    public WebhookParameter fetchByWebhookConfigIdAndName(long companyId, long webhookConfigId, String name);
 
 
     /**
@@ -446,7 +630,7 @@ public interface WebhookParameterPersistence extends BasePersistence<WebhookPara
      * @return the matching webhook parameter, or <code>null</code> if a matching webhook
      *         parameter could not be found
      */
-    public WebhookParameter fetchByC_WCI_N(long companyId, long webhookConfigId, String name, boolean useFinderCache);
+    public WebhookParameter fetchByWebhookConfigIdAndName(long companyId, long webhookConfigId, String name, boolean useFinderCache);
 
 
     /**
@@ -458,7 +642,7 @@ public interface WebhookParameterPersistence extends BasePersistence<WebhookPara
      * @param name the name
      * @return the webhook parameter that was removed
      */
-    public WebhookParameter removeByC_WCI_N(long companyId, long webhookConfigId, String name) throws NoSuchWebhookParameterException;
+    public WebhookParameter removeByWebhookConfigIdAndName(long companyId, long webhookConfigId, String name) throws NoSuchWebhookParameterException;
 
 
     /**
@@ -470,7 +654,7 @@ public interface WebhookParameterPersistence extends BasePersistence<WebhookPara
      * @param name the name
      * @return the number of matching webhook parameters
      */
-    public int countByC_WCI_N(long companyId, long webhookConfigId, String name);
+    public int countByWebhookConfigIdAndName(long companyId, long webhookConfigId, String name);
 
 
     /**

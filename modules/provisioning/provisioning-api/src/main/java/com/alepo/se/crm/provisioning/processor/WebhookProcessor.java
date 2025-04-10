@@ -1,10 +1,11 @@
-package com.alepo.se.crm.provisioning.webhook.processor;
+package com.alepo.se.crm.provisioning.processor;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.crm.provisioning.constants.ProvisioningErrorKeys;
 import com.alepo.se.crm.provisioning.model.WebhookConfig;
 import com.alepo.se.crm.provisioning.model.WebhookParameter;
 import com.alepo.se.crm.provisioning.service.WebhookParameterLocalServiceUtil;
+import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.GenericEntityProcessor;
@@ -49,15 +50,6 @@ public class WebhookProcessor extends GenericEntityProcessor
 
 
     /**
-     * Default constructor required for OSGi component
-     */
-    public WebhookProcessor() throws Exception
-    {
-        super("");
-    }
-
-
-    /**
      * Process the creation of a webhook entity and its associated parameters.
      * 
      * @param ctx The delegate context containing the request information
@@ -65,22 +57,19 @@ public class WebhookProcessor extends GenericEntityProcessor
      * @return DelegateResponse containing the result of the creation operation
      * @throws AlepoCustomException if there is an error during creation
      */
-    @Override
     public DelegateResponse processCreate(DelegateContext ctx, Class<?> entityClass) throws AlepoCustomException
     {
         DelegateResponse response = new DelegateResponse();
+        response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_SUCCESS);
         try
         {
-            // First, add the webhook configuration
             response = super.addEntityData(ctx, entityClass, true);
             if (response.isSucceeded())
             {
                 WebhookConfig webhookConfig = (WebhookConfig) ctx.getValue("entity");
                 if (webhookConfig != null)
                 {
-                    // Process headers
                     processParameters(ctx, webhookConfig, "header");
-                    // Process body parameters
                     processParameters(ctx, webhookConfig, "body");
                     response.setStatusKey(ctx.getOperationCode(), ProvisioningErrorKeys.KEY_SUCCESS);
                 }
@@ -103,28 +92,22 @@ public class WebhookProcessor extends GenericEntityProcessor
      * @return DelegateResponse containing the result of the update operation
      * @throws AlepoCustomException if there is an error during update
      */
-    @Override
     public DelegateResponse processUpdate(DelegateContext ctx, Class<?> entityClass) throws AlepoCustomException
     {
         DelegateResponse response = new DelegateResponse();
         try
         {
-            // Update the webhook configuration first
             response = super.updateData(ctx, entityClass);
             if (response.isSucceeded())
             {
                 WebhookConfig webhookConfig = (WebhookConfig) ctx.getValue("entity");
                 if (webhookConfig != null)
                 {
-                    // Delete existing parameters that are not in the current request
                     List<WebhookParameter> existingParameters = WebhookParameterLocalServiceUtil
                             .getParametersByWebhookConfigId(webhookConfig.getWebhookConfigId());
                     Map<Long, Boolean> processedParamIds = new HashMap<>();
-                    // Process header parameters
                     processParameters(ctx, webhookConfig, "header", processedParamIds);
-                    // Process body parameters
                     processParameters(ctx, webhookConfig, "body", processedParamIds);
-                    // Delete parameters that are no longer present
                     for (WebhookParameter param : existingParameters)
                     {
                         if (!processedParamIds.containsKey(param.getWebhookParameterId()))
@@ -153,16 +136,13 @@ public class WebhookProcessor extends GenericEntityProcessor
      * @return DelegateResponse containing the result of the deletion operation
      * @throws AlepoCustomException if there is an error during deletion
      */
-    @Override
     public DelegateResponse processDelete(DelegateContext ctx, Class<?> entityClass) throws AlepoCustomException
     {
         DelegateResponse response = new DelegateResponse();
         try
         {
             long webhookConfigId = GetterUtil.getLong(ctx.getValue("primaryKey"));
-            // Delete associated webhook parameters first
             WebhookParameterLocalServiceUtil.deleteParametersByWebhookConfigId(webhookConfigId);
-            // Then delete the webhook configuration itself
             super.deleteData(ctx, entityClass);
             response.setStatusKey(ctx.getOperationCode(), ProvisioningErrorKeys.KEY_SUCCESS);
         }

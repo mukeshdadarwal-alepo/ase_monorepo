@@ -138,19 +138,19 @@ public class WebhookParameterUtil
 
 
     /**
-     * Returns all the webhook parameters where webhookConfigId = &#63;.
+     * Returns all the webhook parameters where companyId = &#63;.
      *
-     * @param webhookConfigId the webhook config ID
+     * @param companyId the company ID
      * @return the matching webhook parameters
      */
-    public static List<WebhookParameter> findByWebhookConfigId(long webhookConfigId)
+    public static List<WebhookParameter> findByCompanyId(long companyId)
     {
-        return getPersistence().findByWebhookConfigId(webhookConfigId);
+        return getPersistence().findByCompanyId(companyId);
     }
 
 
     /**
-     * Returns a range of all the webhook parameters where webhookConfigId = &#63;.
+     * Returns a range of all the webhook parameters where companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -163,20 +163,19 @@ public class WebhookParameterUtil
      * include the default ORDER BY logic from <code>WebhookParameterModelImpl</code>.
      * </p>
      *
-     * @param webhookConfigId the webhook config ID
+     * @param companyId the company ID
      * @param start the lower bound of the range of webhook parameters
      * @param end the upper bound of the range of webhook parameters (not inclusive)
      * @return the range of matching webhook parameters
      */
-    public static List<WebhookParameter> findByWebhookConfigId(long webhookConfigId, int start, int end)
+    public static List<WebhookParameter> findByCompanyId(long companyId, int start, int end)
     {
-        return getPersistence().findByWebhookConfigId(webhookConfigId, start, end);
+        return getPersistence().findByCompanyId(companyId, start, end);
     }
 
 
     /**
-     * Returns an ordered range of all the webhook parameters where webhookConfigId =
-     * &#63;.
+     * Returns an ordered range of all the webhook parameters where companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -189,23 +188,21 @@ public class WebhookParameterUtil
      * include the default ORDER BY logic from <code>WebhookParameterModelImpl</code>.
      * </p>
      *
-     * @param webhookConfigId the webhook config ID
+     * @param companyId the company ID
      * @param start the lower bound of the range of webhook parameters
      * @param end the upper bound of the range of webhook parameters (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching webhook parameters
      */
-    public static List<WebhookParameter> findByWebhookConfigId(long webhookConfigId, int start, int end,
-            OrderByComparator<WebhookParameter> orderByComparator)
+    public static List<WebhookParameter> findByCompanyId(long companyId, int start, int end, OrderByComparator<WebhookParameter> orderByComparator)
     {
-        return getPersistence().findByWebhookConfigId(webhookConfigId, start, end, orderByComparator);
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator);
     }
 
 
     /**
-     * Returns an ordered range of all the webhook parameters where webhookConfigId =
-     * &#63;.
+     * Returns an ordered range of all the webhook parameters where companyId = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -218,7 +215,7 @@ public class WebhookParameterUtil
      * include the default ORDER BY logic from <code>WebhookParameterModelImpl</code>.
      * </p>
      *
-     * @param webhookConfigId the webhook config ID
+     * @param companyId the company ID
      * @param start the lower bound of the range of webhook parameters
      * @param end the upper bound of the range of webhook parameters (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -226,120 +223,339 @@ public class WebhookParameterUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching webhook parameters
      */
-    public static List<WebhookParameter> findByWebhookConfigId(long webhookConfigId, int start, int end,
-            OrderByComparator<WebhookParameter> orderByComparator, boolean useFinderCache)
+    public static List<WebhookParameter> findByCompanyId(long companyId, int start, int end, OrderByComparator<WebhookParameter> orderByComparator,
+            boolean useFinderCache)
     {
-        return getPersistence().findByWebhookConfigId(webhookConfigId, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findByCompanyId(companyId, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
-     * Returns the first webhook parameter in the ordered set where webhookConfigId =
-     * &#63;.
+     * Returns the first webhook parameter in the ordered set where companyId = &#63;.
      *
-     * @param webhookConfigId the webhook config ID
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching webhook parameter
      * @throws NoSuchWebhookParameterException if a matching webhook parameter could not
      *             be found
      */
-    public static WebhookParameter findByWebhookConfigId_First(long webhookConfigId, OrderByComparator<WebhookParameter> orderByComparator)
+    public static WebhookParameter findByCompanyId_First(long companyId, OrderByComparator<WebhookParameter> orderByComparator)
             throws com.alepo.se.crm.provisioning.exception.NoSuchWebhookParameterException
     {
-        return getPersistence().findByWebhookConfigId_First(webhookConfigId, orderByComparator);
+        return getPersistence().findByCompanyId_First(companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the first webhook parameter in the ordered set where webhookConfigId =
-     * &#63;.
+     * Returns the first webhook parameter in the ordered set where companyId = &#63;.
      *
-     * @param webhookConfigId the webhook config ID
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching webhook parameter, or <code>null</code> if a matching
      *         webhook parameter could not be found
      */
-    public static WebhookParameter fetchByWebhookConfigId_First(long webhookConfigId, OrderByComparator<WebhookParameter> orderByComparator)
+    public static WebhookParameter fetchByCompanyId_First(long companyId, OrderByComparator<WebhookParameter> orderByComparator)
     {
-        return getPersistence().fetchByWebhookConfigId_First(webhookConfigId, orderByComparator);
+        return getPersistence().fetchByCompanyId_First(companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last webhook parameter in the ordered set where webhookConfigId =
-     * &#63;.
+     * Returns the last webhook parameter in the ordered set where companyId = &#63;.
      *
-     * @param webhookConfigId the webhook config ID
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching webhook parameter
      * @throws NoSuchWebhookParameterException if a matching webhook parameter could not
      *             be found
      */
-    public static WebhookParameter findByWebhookConfigId_Last(long webhookConfigId, OrderByComparator<WebhookParameter> orderByComparator)
+    public static WebhookParameter findByCompanyId_Last(long companyId, OrderByComparator<WebhookParameter> orderByComparator)
             throws com.alepo.se.crm.provisioning.exception.NoSuchWebhookParameterException
     {
-        return getPersistence().findByWebhookConfigId_Last(webhookConfigId, orderByComparator);
+        return getPersistence().findByCompanyId_Last(companyId, orderByComparator);
     }
 
 
     /**
-     * Returns the last webhook parameter in the ordered set where webhookConfigId =
-     * &#63;.
+     * Returns the last webhook parameter in the ordered set where companyId = &#63;.
      *
-     * @param webhookConfigId the webhook config ID
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching webhook parameter, or <code>null</code> if a matching
      *         webhook parameter could not be found
      */
-    public static WebhookParameter fetchByWebhookConfigId_Last(long webhookConfigId, OrderByComparator<WebhookParameter> orderByComparator)
+    public static WebhookParameter fetchByCompanyId_Last(long companyId, OrderByComparator<WebhookParameter> orderByComparator)
     {
-        return getPersistence().fetchByWebhookConfigId_Last(webhookConfigId, orderByComparator);
+        return getPersistence().fetchByCompanyId_Last(companyId, orderByComparator);
     }
 
 
     /**
      * Returns the webhook parameters before and after the current webhook parameter in
-     * the ordered set where webhookConfigId = &#63;.
+     * the ordered set where companyId = &#63;.
      *
      * @param webhookParameterId the primary key of the current webhook parameter
-     * @param webhookConfigId the webhook config ID
+     * @param companyId the company ID
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next webhook parameter
      * @throws NoSuchWebhookParameterException if a webhook parameter with the primary key
      *             could not be found
      */
-    public static WebhookParameter[] findByWebhookConfigId_PrevAndNext(long webhookParameterId, long webhookConfigId,
+    public static WebhookParameter[] findByCompanyId_PrevAndNext(long webhookParameterId, long companyId,
             OrderByComparator<WebhookParameter> orderByComparator) throws com.alepo.se.crm.provisioning.exception.NoSuchWebhookParameterException
     {
-        return getPersistence().findByWebhookConfigId_PrevAndNext(webhookParameterId, webhookConfigId, orderByComparator);
+        return getPersistence().findByCompanyId_PrevAndNext(webhookParameterId, companyId, orderByComparator);
     }
 
 
     /**
-     * Removes all the webhook parameters where webhookConfigId = &#63; from the database.
+     * Removes all the webhook parameters where companyId = &#63; from the database.
      *
-     * @param webhookConfigId the webhook config ID
+     * @param companyId the company ID
      */
-    public static void removeByWebhookConfigId(long webhookConfigId)
+    public static void removeByCompanyId(long companyId)
     {
-        getPersistence().removeByWebhookConfigId(webhookConfigId);
+        getPersistence().removeByCompanyId(companyId);
     }
 
 
     /**
-     * Returns the number of webhook parameters where webhookConfigId = &#63;.
+     * Returns the number of webhook parameters where companyId = &#63;.
      *
-     * @param webhookConfigId the webhook config ID
+     * @param companyId the company ID
      * @return the number of matching webhook parameters
      */
-    public static int countByWebhookConfigId(long webhookConfigId)
+    public static int countByCompanyId(long companyId)
     {
-        return getPersistence().countByWebhookConfigId(webhookConfigId);
+        return getPersistence().countByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns all the webhook parameters where webhookConfigId = &#63; and companyId =
+     * &#63;.
+     *
+     * @param webhookConfigId the webhook config ID
+     * @param companyId the company ID
+     * @return the matching webhook parameters
+     */
+    public static List<WebhookParameter> findByWebhookConfigId(long webhookConfigId, long companyId)
+    {
+        return getPersistence().findByWebhookConfigId(webhookConfigId, companyId);
+    }
+
+
+    /**
+     * Returns a range of all the webhook parameters where webhookConfigId = &#63; and
+     * companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>WebhookParameterModelImpl</code>.
+     * </p>
+     *
+     * @param webhookConfigId the webhook config ID
+     * @param companyId the company ID
+     * @param start the lower bound of the range of webhook parameters
+     * @param end the upper bound of the range of webhook parameters (not inclusive)
+     * @return the range of matching webhook parameters
+     */
+    public static List<WebhookParameter> findByWebhookConfigId(long webhookConfigId, long companyId, int start, int end)
+    {
+        return getPersistence().findByWebhookConfigId(webhookConfigId, companyId, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the webhook parameters where webhookConfigId =
+     * &#63; and companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>WebhookParameterModelImpl</code>.
+     * </p>
+     *
+     * @param webhookConfigId the webhook config ID
+     * @param companyId the company ID
+     * @param start the lower bound of the range of webhook parameters
+     * @param end the upper bound of the range of webhook parameters (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching webhook parameters
+     */
+    public static List<WebhookParameter> findByWebhookConfigId(long webhookConfigId, long companyId, int start, int end,
+            OrderByComparator<WebhookParameter> orderByComparator)
+    {
+        return getPersistence().findByWebhookConfigId(webhookConfigId, companyId, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the webhook parameters where webhookConfigId =
+     * &#63; and companyId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>WebhookParameterModelImpl</code>.
+     * </p>
+     *
+     * @param webhookConfigId the webhook config ID
+     * @param companyId the company ID
+     * @param start the lower bound of the range of webhook parameters
+     * @param end the upper bound of the range of webhook parameters (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching webhook parameters
+     */
+    public static List<WebhookParameter> findByWebhookConfigId(long webhookConfigId, long companyId, int start, int end,
+            OrderByComparator<WebhookParameter> orderByComparator, boolean useFinderCache)
+    {
+        return getPersistence().findByWebhookConfigId(webhookConfigId, companyId, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first webhook parameter in the ordered set where webhookConfigId =
+     * &#63; and companyId = &#63;.
+     *
+     * @param webhookConfigId the webhook config ID
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching webhook parameter
+     * @throws NoSuchWebhookParameterException if a matching webhook parameter could not
+     *             be found
+     */
+    public static WebhookParameter findByWebhookConfigId_First(long webhookConfigId, long companyId,
+            OrderByComparator<WebhookParameter> orderByComparator) throws com.alepo.se.crm.provisioning.exception.NoSuchWebhookParameterException
+    {
+        return getPersistence().findByWebhookConfigId_First(webhookConfigId, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first webhook parameter in the ordered set where webhookConfigId =
+     * &#63; and companyId = &#63;.
+     *
+     * @param webhookConfigId the webhook config ID
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching webhook parameter, or <code>null</code> if a matching
+     *         webhook parameter could not be found
+     */
+    public static WebhookParameter fetchByWebhookConfigId_First(long webhookConfigId, long companyId,
+            OrderByComparator<WebhookParameter> orderByComparator)
+    {
+        return getPersistence().fetchByWebhookConfigId_First(webhookConfigId, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last webhook parameter in the ordered set where webhookConfigId = &#63;
+     * and companyId = &#63;.
+     *
+     * @param webhookConfigId the webhook config ID
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching webhook parameter
+     * @throws NoSuchWebhookParameterException if a matching webhook parameter could not
+     *             be found
+     */
+    public static WebhookParameter findByWebhookConfigId_Last(long webhookConfigId, long companyId,
+            OrderByComparator<WebhookParameter> orderByComparator) throws com.alepo.se.crm.provisioning.exception.NoSuchWebhookParameterException
+    {
+        return getPersistence().findByWebhookConfigId_Last(webhookConfigId, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last webhook parameter in the ordered set where webhookConfigId = &#63;
+     * and companyId = &#63;.
+     *
+     * @param webhookConfigId the webhook config ID
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching webhook parameter, or <code>null</code> if a matching
+     *         webhook parameter could not be found
+     */
+    public static WebhookParameter fetchByWebhookConfigId_Last(long webhookConfigId, long companyId,
+            OrderByComparator<WebhookParameter> orderByComparator)
+    {
+        return getPersistence().fetchByWebhookConfigId_Last(webhookConfigId, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Returns the webhook parameters before and after the current webhook parameter in
+     * the ordered set where webhookConfigId = &#63; and companyId = &#63;.
+     *
+     * @param webhookParameterId the primary key of the current webhook parameter
+     * @param webhookConfigId the webhook config ID
+     * @param companyId the company ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next webhook parameter
+     * @throws NoSuchWebhookParameterException if a webhook parameter with the primary key
+     *             could not be found
+     */
+    public static WebhookParameter[] findByWebhookConfigId_PrevAndNext(long webhookParameterId, long webhookConfigId, long companyId,
+            OrderByComparator<WebhookParameter> orderByComparator) throws com.alepo.se.crm.provisioning.exception.NoSuchWebhookParameterException
+    {
+        return getPersistence().findByWebhookConfigId_PrevAndNext(webhookParameterId, webhookConfigId, companyId, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the webhook parameters where webhookConfigId = &#63; and companyId =
+     * &#63; from the database.
+     *
+     * @param webhookConfigId the webhook config ID
+     * @param companyId the company ID
+     */
+    public static void removeByWebhookConfigId(long webhookConfigId, long companyId)
+    {
+        getPersistence().removeByWebhookConfigId(webhookConfigId, companyId);
+    }
+
+
+    /**
+     * Returns the number of webhook parameters where webhookConfigId = &#63; and
+     * companyId = &#63;.
+     *
+     * @param webhookConfigId the webhook config ID
+     * @param companyId the company ID
+     * @return the number of matching webhook parameters
+     */
+    public static int countByWebhookConfigId(long webhookConfigId, long companyId)
+    {
+        return getPersistence().countByWebhookConfigId(webhookConfigId, companyId);
     }
 
 
@@ -350,9 +566,9 @@ public class WebhookParameterUtil
      * @param type the type
      * @return the matching webhook parameters
      */
-    public static List<WebhookParameter> findByWCI_Type(long webhookConfigId, String type)
+    public static List<WebhookParameter> findByWebhookConfigIdAndType(long webhookConfigId, String type)
     {
-        return getPersistence().findByWCI_Type(webhookConfigId, type);
+        return getPersistence().findByWebhookConfigIdAndType(webhookConfigId, type);
     }
 
 
@@ -377,9 +593,9 @@ public class WebhookParameterUtil
      * @param end the upper bound of the range of webhook parameters (not inclusive)
      * @return the range of matching webhook parameters
      */
-    public static List<WebhookParameter> findByWCI_Type(long webhookConfigId, String type, int start, int end)
+    public static List<WebhookParameter> findByWebhookConfigIdAndType(long webhookConfigId, String type, int start, int end)
     {
-        return getPersistence().findByWCI_Type(webhookConfigId, type, start, end);
+        return getPersistence().findByWebhookConfigIdAndType(webhookConfigId, type, start, end);
     }
 
 
@@ -406,10 +622,10 @@ public class WebhookParameterUtil
      *            <code>null</code>)
      * @return the ordered range of matching webhook parameters
      */
-    public static List<WebhookParameter> findByWCI_Type(long webhookConfigId, String type, int start, int end,
+    public static List<WebhookParameter> findByWebhookConfigIdAndType(long webhookConfigId, String type, int start, int end,
             OrderByComparator<WebhookParameter> orderByComparator)
     {
-        return getPersistence().findByWCI_Type(webhookConfigId, type, start, end, orderByComparator);
+        return getPersistence().findByWebhookConfigIdAndType(webhookConfigId, type, start, end, orderByComparator);
     }
 
 
@@ -437,10 +653,10 @@ public class WebhookParameterUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching webhook parameters
      */
-    public static List<WebhookParameter> findByWCI_Type(long webhookConfigId, String type, int start, int end,
+    public static List<WebhookParameter> findByWebhookConfigIdAndType(long webhookConfigId, String type, int start, int end,
             OrderByComparator<WebhookParameter> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findByWCI_Type(webhookConfigId, type, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findByWebhookConfigIdAndType(webhookConfigId, type, start, end, orderByComparator, useFinderCache);
     }
 
 
@@ -456,10 +672,10 @@ public class WebhookParameterUtil
      * @throws NoSuchWebhookParameterException if a matching webhook parameter could not
      *             be found
      */
-    public static WebhookParameter findByWCI_Type_First(long webhookConfigId, String type, OrderByComparator<WebhookParameter> orderByComparator)
-            throws com.alepo.se.crm.provisioning.exception.NoSuchWebhookParameterException
+    public static WebhookParameter findByWebhookConfigIdAndType_First(long webhookConfigId, String type,
+            OrderByComparator<WebhookParameter> orderByComparator) throws com.alepo.se.crm.provisioning.exception.NoSuchWebhookParameterException
     {
-        return getPersistence().findByWCI_Type_First(webhookConfigId, type, orderByComparator);
+        return getPersistence().findByWebhookConfigIdAndType_First(webhookConfigId, type, orderByComparator);
     }
 
 
@@ -474,9 +690,10 @@ public class WebhookParameterUtil
      * @return the first matching webhook parameter, or <code>null</code> if a matching
      *         webhook parameter could not be found
      */
-    public static WebhookParameter fetchByWCI_Type_First(long webhookConfigId, String type, OrderByComparator<WebhookParameter> orderByComparator)
+    public static WebhookParameter fetchByWebhookConfigIdAndType_First(long webhookConfigId, String type,
+            OrderByComparator<WebhookParameter> orderByComparator)
     {
-        return getPersistence().fetchByWCI_Type_First(webhookConfigId, type, orderByComparator);
+        return getPersistence().fetchByWebhookConfigIdAndType_First(webhookConfigId, type, orderByComparator);
     }
 
 
@@ -492,10 +709,10 @@ public class WebhookParameterUtil
      * @throws NoSuchWebhookParameterException if a matching webhook parameter could not
      *             be found
      */
-    public static WebhookParameter findByWCI_Type_Last(long webhookConfigId, String type, OrderByComparator<WebhookParameter> orderByComparator)
-            throws com.alepo.se.crm.provisioning.exception.NoSuchWebhookParameterException
+    public static WebhookParameter findByWebhookConfigIdAndType_Last(long webhookConfigId, String type,
+            OrderByComparator<WebhookParameter> orderByComparator) throws com.alepo.se.crm.provisioning.exception.NoSuchWebhookParameterException
     {
-        return getPersistence().findByWCI_Type_Last(webhookConfigId, type, orderByComparator);
+        return getPersistence().findByWebhookConfigIdAndType_Last(webhookConfigId, type, orderByComparator);
     }
 
 
@@ -510,9 +727,10 @@ public class WebhookParameterUtil
      * @return the last matching webhook parameter, or <code>null</code> if a matching
      *         webhook parameter could not be found
      */
-    public static WebhookParameter fetchByWCI_Type_Last(long webhookConfigId, String type, OrderByComparator<WebhookParameter> orderByComparator)
+    public static WebhookParameter fetchByWebhookConfigIdAndType_Last(long webhookConfigId, String type,
+            OrderByComparator<WebhookParameter> orderByComparator)
     {
-        return getPersistence().fetchByWCI_Type_Last(webhookConfigId, type, orderByComparator);
+        return getPersistence().fetchByWebhookConfigIdAndType_Last(webhookConfigId, type, orderByComparator);
     }
 
 
@@ -529,10 +747,10 @@ public class WebhookParameterUtil
      * @throws NoSuchWebhookParameterException if a webhook parameter with the primary key
      *             could not be found
      */
-    public static WebhookParameter[] findByWCI_Type_PrevAndNext(long webhookParameterId, long webhookConfigId, String type,
+    public static WebhookParameter[] findByWebhookConfigIdAndType_PrevAndNext(long webhookParameterId, long webhookConfigId, String type,
             OrderByComparator<WebhookParameter> orderByComparator) throws com.alepo.se.crm.provisioning.exception.NoSuchWebhookParameterException
     {
-        return getPersistence().findByWCI_Type_PrevAndNext(webhookParameterId, webhookConfigId, type, orderByComparator);
+        return getPersistence().findByWebhookConfigIdAndType_PrevAndNext(webhookParameterId, webhookConfigId, type, orderByComparator);
     }
 
 
@@ -543,9 +761,9 @@ public class WebhookParameterUtil
      * @param webhookConfigId the webhook config ID
      * @param type the type
      */
-    public static void removeByWCI_Type(long webhookConfigId, String type)
+    public static void removeByWebhookConfigIdAndType(long webhookConfigId, String type)
     {
-        getPersistence().removeByWCI_Type(webhookConfigId, type);
+        getPersistence().removeByWebhookConfigIdAndType(webhookConfigId, type);
     }
 
 
@@ -557,9 +775,9 @@ public class WebhookParameterUtil
      * @param type the type
      * @return the number of matching webhook parameters
      */
-    public static int countByWCI_Type(long webhookConfigId, String type)
+    public static int countByWebhookConfigIdAndType(long webhookConfigId, String type)
     {
-        return getPersistence().countByWCI_Type(webhookConfigId, type);
+        return getPersistence().countByWebhookConfigIdAndType(webhookConfigId, type);
     }
 
 
@@ -575,10 +793,10 @@ public class WebhookParameterUtil
      * @throws NoSuchWebhookParameterException if a matching webhook parameter could not
      *             be found
      */
-    public static WebhookParameter findByC_WCI_N(long companyId, long webhookConfigId, String name)
+    public static WebhookParameter findByWebhookConfigIdAndName(long companyId, long webhookConfigId, String name)
             throws com.alepo.se.crm.provisioning.exception.NoSuchWebhookParameterException
     {
-        return getPersistence().findByC_WCI_N(companyId, webhookConfigId, name);
+        return getPersistence().findByWebhookConfigIdAndName(companyId, webhookConfigId, name);
     }
 
 
@@ -593,9 +811,9 @@ public class WebhookParameterUtil
      * @return the matching webhook parameter, or <code>null</code> if a matching webhook
      *         parameter could not be found
      */
-    public static WebhookParameter fetchByC_WCI_N(long companyId, long webhookConfigId, String name)
+    public static WebhookParameter fetchByWebhookConfigIdAndName(long companyId, long webhookConfigId, String name)
     {
-        return getPersistence().fetchByC_WCI_N(companyId, webhookConfigId, name);
+        return getPersistence().fetchByWebhookConfigIdAndName(companyId, webhookConfigId, name);
     }
 
 
@@ -611,9 +829,9 @@ public class WebhookParameterUtil
      * @return the matching webhook parameter, or <code>null</code> if a matching webhook
      *         parameter could not be found
      */
-    public static WebhookParameter fetchByC_WCI_N(long companyId, long webhookConfigId, String name, boolean useFinderCache)
+    public static WebhookParameter fetchByWebhookConfigIdAndName(long companyId, long webhookConfigId, String name, boolean useFinderCache)
     {
-        return getPersistence().fetchByC_WCI_N(companyId, webhookConfigId, name, useFinderCache);
+        return getPersistence().fetchByWebhookConfigIdAndName(companyId, webhookConfigId, name, useFinderCache);
     }
 
 
@@ -626,10 +844,10 @@ public class WebhookParameterUtil
      * @param name the name
      * @return the webhook parameter that was removed
      */
-    public static WebhookParameter removeByC_WCI_N(long companyId, long webhookConfigId, String name)
+    public static WebhookParameter removeByWebhookConfigIdAndName(long companyId, long webhookConfigId, String name)
             throws com.alepo.se.crm.provisioning.exception.NoSuchWebhookParameterException
     {
-        return getPersistence().removeByC_WCI_N(companyId, webhookConfigId, name);
+        return getPersistence().removeByWebhookConfigIdAndName(companyId, webhookConfigId, name);
     }
 
 
@@ -642,9 +860,9 @@ public class WebhookParameterUtil
      * @param name the name
      * @return the number of matching webhook parameters
      */
-    public static int countByC_WCI_N(long companyId, long webhookConfigId, String name)
+    public static int countByWebhookConfigIdAndName(long companyId, long webhookConfigId, String name)
     {
-        return getPersistence().countByC_WCI_N(companyId, webhookConfigId, name);
+        return getPersistence().countByWebhookConfigIdAndName(companyId, webhookConfigId, name);
     }
 
 

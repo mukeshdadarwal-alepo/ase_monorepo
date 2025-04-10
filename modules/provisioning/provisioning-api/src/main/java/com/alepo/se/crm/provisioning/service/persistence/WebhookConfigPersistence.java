@@ -215,7 +215,7 @@ public interface WebhookConfigPersistence extends BasePersistence<WebhookConfig>
      * @param eventType the event type
      * @return the matching webhook configs
      */
-    public java.util.List<WebhookConfig> findByC_ET(long companyId, String eventType);
+    public java.util.List<WebhookConfig> findByEventType(long companyId, String eventType);
 
 
     /**
@@ -239,7 +239,7 @@ public interface WebhookConfigPersistence extends BasePersistence<WebhookConfig>
      * @param end the upper bound of the range of webhook configs (not inclusive)
      * @return the range of matching webhook configs
      */
-    public java.util.List<WebhookConfig> findByC_ET(long companyId, String eventType, int start, int end);
+    public java.util.List<WebhookConfig> findByEventType(long companyId, String eventType, int start, int end);
 
 
     /**
@@ -265,7 +265,7 @@ public interface WebhookConfigPersistence extends BasePersistence<WebhookConfig>
      *            <code>null</code>)
      * @return the ordered range of matching webhook configs
      */
-    public java.util.List<WebhookConfig> findByC_ET(long companyId, String eventType, int start, int end,
+    public java.util.List<WebhookConfig> findByEventType(long companyId, String eventType, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<WebhookConfig> orderByComparator);
 
 
@@ -293,7 +293,7 @@ public interface WebhookConfigPersistence extends BasePersistence<WebhookConfig>
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching webhook configs
      */
-    public java.util.List<WebhookConfig> findByC_ET(long companyId, String eventType, int start, int end,
+    public java.util.List<WebhookConfig> findByEventType(long companyId, String eventType, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<WebhookConfig> orderByComparator, boolean useFinderCache);
 
 
@@ -309,7 +309,7 @@ public interface WebhookConfigPersistence extends BasePersistence<WebhookConfig>
      * @throws NoSuchWebhookConfigException if a matching webhook config could not be
      *             found
      */
-    public WebhookConfig findByC_ET_First(long companyId, String eventType,
+    public WebhookConfig findByEventType_First(long companyId, String eventType,
             com.liferay.portal.kernel.util.OrderByComparator<WebhookConfig> orderByComparator) throws NoSuchWebhookConfigException;
 
 
@@ -324,7 +324,7 @@ public interface WebhookConfigPersistence extends BasePersistence<WebhookConfig>
      * @return the first matching webhook config, or <code>null</code> if a matching
      *         webhook config could not be found
      */
-    public WebhookConfig fetchByC_ET_First(long companyId, String eventType,
+    public WebhookConfig fetchByEventType_First(long companyId, String eventType,
             com.liferay.portal.kernel.util.OrderByComparator<WebhookConfig> orderByComparator);
 
 
@@ -340,7 +340,7 @@ public interface WebhookConfigPersistence extends BasePersistence<WebhookConfig>
      * @throws NoSuchWebhookConfigException if a matching webhook config could not be
      *             found
      */
-    public WebhookConfig findByC_ET_Last(long companyId, String eventType,
+    public WebhookConfig findByEventType_Last(long companyId, String eventType,
             com.liferay.portal.kernel.util.OrderByComparator<WebhookConfig> orderByComparator) throws NoSuchWebhookConfigException;
 
 
@@ -355,7 +355,7 @@ public interface WebhookConfigPersistence extends BasePersistence<WebhookConfig>
      * @return the last matching webhook config, or <code>null</code> if a matching
      *         webhook config could not be found
      */
-    public WebhookConfig fetchByC_ET_Last(long companyId, String eventType,
+    public WebhookConfig fetchByEventType_Last(long companyId, String eventType,
             com.liferay.portal.kernel.util.OrderByComparator<WebhookConfig> orderByComparator);
 
 
@@ -372,7 +372,7 @@ public interface WebhookConfigPersistence extends BasePersistence<WebhookConfig>
      * @throws NoSuchWebhookConfigException if a webhook config with the primary key could
      *             not be found
      */
-    public WebhookConfig[] findByC_ET_PrevAndNext(long webhookConfigId, long companyId, String eventType,
+    public WebhookConfig[] findByEventType_PrevAndNext(long webhookConfigId, long companyId, String eventType,
             com.liferay.portal.kernel.util.OrderByComparator<WebhookConfig> orderByComparator) throws NoSuchWebhookConfigException;
 
 
@@ -383,7 +383,7 @@ public interface WebhookConfigPersistence extends BasePersistence<WebhookConfig>
      * @param companyId the company ID
      * @param eventType the event type
      */
-    public void removeByC_ET(long companyId, String eventType);
+    public void removeByEventType(long companyId, String eventType);
 
 
     /**
@@ -394,7 +394,7 @@ public interface WebhookConfigPersistence extends BasePersistence<WebhookConfig>
      * @param eventType the event type
      * @return the number of matching webhook configs
      */
-    public int countByC_ET(long companyId, String eventType);
+    public int countByEventType(long companyId, String eventType);
 
 
     /**
@@ -404,7 +404,7 @@ public interface WebhookConfigPersistence extends BasePersistence<WebhookConfig>
      * @param active the active
      * @return the matching webhook configs
      */
-    public java.util.List<WebhookConfig> findByC_A(long companyId, boolean active);
+    public java.util.List<WebhookConfig> findByIsActive(long companyId, boolean active);
 
 
     /**
@@ -428,7 +428,7 @@ public interface WebhookConfigPersistence extends BasePersistence<WebhookConfig>
      * @param end the upper bound of the range of webhook configs (not inclusive)
      * @return the range of matching webhook configs
      */
-    public java.util.List<WebhookConfig> findByC_A(long companyId, boolean active, int start, int end);
+    public java.util.List<WebhookConfig> findByIsActive(long companyId, boolean active, int start, int end);
 
 
     /**
@@ -454,7 +454,7 @@ public interface WebhookConfigPersistence extends BasePersistence<WebhookConfig>
      *            <code>null</code>)
      * @return the ordered range of matching webhook configs
      */
-    public java.util.List<WebhookConfig> findByC_A(long companyId, boolean active, int start, int end,
+    public java.util.List<WebhookConfig> findByIsActive(long companyId, boolean active, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<WebhookConfig> orderByComparator);
 
 
@@ -482,7 +482,7 @@ public interface WebhookConfigPersistence extends BasePersistence<WebhookConfig>
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching webhook configs
      */
-    public java.util.List<WebhookConfig> findByC_A(long companyId, boolean active, int start, int end,
+    public java.util.List<WebhookConfig> findByIsActive(long companyId, boolean active, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<WebhookConfig> orderByComparator, boolean useFinderCache);
 
 
@@ -498,7 +498,7 @@ public interface WebhookConfigPersistence extends BasePersistence<WebhookConfig>
      * @throws NoSuchWebhookConfigException if a matching webhook config could not be
      *             found
      */
-    public WebhookConfig findByC_A_First(long companyId, boolean active,
+    public WebhookConfig findByIsActive_First(long companyId, boolean active,
             com.liferay.portal.kernel.util.OrderByComparator<WebhookConfig> orderByComparator) throws NoSuchWebhookConfigException;
 
 
@@ -513,7 +513,7 @@ public interface WebhookConfigPersistence extends BasePersistence<WebhookConfig>
      * @return the first matching webhook config, or <code>null</code> if a matching
      *         webhook config could not be found
      */
-    public WebhookConfig fetchByC_A_First(long companyId, boolean active,
+    public WebhookConfig fetchByIsActive_First(long companyId, boolean active,
             com.liferay.portal.kernel.util.OrderByComparator<WebhookConfig> orderByComparator);
 
 
@@ -529,7 +529,7 @@ public interface WebhookConfigPersistence extends BasePersistence<WebhookConfig>
      * @throws NoSuchWebhookConfigException if a matching webhook config could not be
      *             found
      */
-    public WebhookConfig findByC_A_Last(long companyId, boolean active,
+    public WebhookConfig findByIsActive_Last(long companyId, boolean active,
             com.liferay.portal.kernel.util.OrderByComparator<WebhookConfig> orderByComparator) throws NoSuchWebhookConfigException;
 
 
@@ -544,7 +544,7 @@ public interface WebhookConfigPersistence extends BasePersistence<WebhookConfig>
      * @return the last matching webhook config, or <code>null</code> if a matching
      *         webhook config could not be found
      */
-    public WebhookConfig fetchByC_A_Last(long companyId, boolean active,
+    public WebhookConfig fetchByIsActive_Last(long companyId, boolean active,
             com.liferay.portal.kernel.util.OrderByComparator<WebhookConfig> orderByComparator);
 
 
@@ -561,7 +561,7 @@ public interface WebhookConfigPersistence extends BasePersistence<WebhookConfig>
      * @throws NoSuchWebhookConfigException if a webhook config with the primary key could
      *             not be found
      */
-    public WebhookConfig[] findByC_A_PrevAndNext(long webhookConfigId, long companyId, boolean active,
+    public WebhookConfig[] findByIsActive_PrevAndNext(long webhookConfigId, long companyId, boolean active,
             com.liferay.portal.kernel.util.OrderByComparator<WebhookConfig> orderByComparator) throws NoSuchWebhookConfigException;
 
 
@@ -572,7 +572,7 @@ public interface WebhookConfigPersistence extends BasePersistence<WebhookConfig>
      * @param companyId the company ID
      * @param active the active
      */
-    public void removeByC_A(long companyId, boolean active);
+    public void removeByIsActive(long companyId, boolean active);
 
 
     /**
@@ -582,7 +582,7 @@ public interface WebhookConfigPersistence extends BasePersistence<WebhookConfig>
      * @param active the active
      * @return the number of matching webhook configs
      */
-    public int countByC_A(long companyId, boolean active);
+    public int countByIsActive(long companyId, boolean active);
 
 
     /**
@@ -594,7 +594,7 @@ public interface WebhookConfigPersistence extends BasePersistence<WebhookConfig>
      * @param active the active
      * @return the matching webhook configs
      */
-    public java.util.List<WebhookConfig> findByC_ET_A(long companyId, String eventType, boolean active);
+    public java.util.List<WebhookConfig> findByActiveEventType(long companyId, String eventType, boolean active);
 
 
     /**
@@ -619,7 +619,7 @@ public interface WebhookConfigPersistence extends BasePersistence<WebhookConfig>
      * @param end the upper bound of the range of webhook configs (not inclusive)
      * @return the range of matching webhook configs
      */
-    public java.util.List<WebhookConfig> findByC_ET_A(long companyId, String eventType, boolean active, int start, int end);
+    public java.util.List<WebhookConfig> findByActiveEventType(long companyId, String eventType, boolean active, int start, int end);
 
 
     /**
@@ -646,7 +646,7 @@ public interface WebhookConfigPersistence extends BasePersistence<WebhookConfig>
      *            <code>null</code>)
      * @return the ordered range of matching webhook configs
      */
-    public java.util.List<WebhookConfig> findByC_ET_A(long companyId, String eventType, boolean active, int start, int end,
+    public java.util.List<WebhookConfig> findByActiveEventType(long companyId, String eventType, boolean active, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<WebhookConfig> orderByComparator);
 
 
@@ -675,7 +675,7 @@ public interface WebhookConfigPersistence extends BasePersistence<WebhookConfig>
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching webhook configs
      */
-    public java.util.List<WebhookConfig> findByC_ET_A(long companyId, String eventType, boolean active, int start, int end,
+    public java.util.List<WebhookConfig> findByActiveEventType(long companyId, String eventType, boolean active, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<WebhookConfig> orderByComparator, boolean useFinderCache);
 
 
@@ -692,7 +692,7 @@ public interface WebhookConfigPersistence extends BasePersistence<WebhookConfig>
      * @throws NoSuchWebhookConfigException if a matching webhook config could not be
      *             found
      */
-    public WebhookConfig findByC_ET_A_First(long companyId, String eventType, boolean active,
+    public WebhookConfig findByActiveEventType_First(long companyId, String eventType, boolean active,
             com.liferay.portal.kernel.util.OrderByComparator<WebhookConfig> orderByComparator) throws NoSuchWebhookConfigException;
 
 
@@ -708,7 +708,7 @@ public interface WebhookConfigPersistence extends BasePersistence<WebhookConfig>
      * @return the first matching webhook config, or <code>null</code> if a matching
      *         webhook config could not be found
      */
-    public WebhookConfig fetchByC_ET_A_First(long companyId, String eventType, boolean active,
+    public WebhookConfig fetchByActiveEventType_First(long companyId, String eventType, boolean active,
             com.liferay.portal.kernel.util.OrderByComparator<WebhookConfig> orderByComparator);
 
 
@@ -725,7 +725,7 @@ public interface WebhookConfigPersistence extends BasePersistence<WebhookConfig>
      * @throws NoSuchWebhookConfigException if a matching webhook config could not be
      *             found
      */
-    public WebhookConfig findByC_ET_A_Last(long companyId, String eventType, boolean active,
+    public WebhookConfig findByActiveEventType_Last(long companyId, String eventType, boolean active,
             com.liferay.portal.kernel.util.OrderByComparator<WebhookConfig> orderByComparator) throws NoSuchWebhookConfigException;
 
 
@@ -741,7 +741,7 @@ public interface WebhookConfigPersistence extends BasePersistence<WebhookConfig>
      * @return the last matching webhook config, or <code>null</code> if a matching
      *         webhook config could not be found
      */
-    public WebhookConfig fetchByC_ET_A_Last(long companyId, String eventType, boolean active,
+    public WebhookConfig fetchByActiveEventType_Last(long companyId, String eventType, boolean active,
             com.liferay.portal.kernel.util.OrderByComparator<WebhookConfig> orderByComparator);
 
 
@@ -759,7 +759,7 @@ public interface WebhookConfigPersistence extends BasePersistence<WebhookConfig>
      * @throws NoSuchWebhookConfigException if a webhook config with the primary key could
      *             not be found
      */
-    public WebhookConfig[] findByC_ET_A_PrevAndNext(long webhookConfigId, long companyId, String eventType, boolean active,
+    public WebhookConfig[] findByActiveEventType_PrevAndNext(long webhookConfigId, long companyId, String eventType, boolean active,
             com.liferay.portal.kernel.util.OrderByComparator<WebhookConfig> orderByComparator) throws NoSuchWebhookConfigException;
 
 
@@ -771,7 +771,7 @@ public interface WebhookConfigPersistence extends BasePersistence<WebhookConfig>
      * @param eventType the event type
      * @param active the active
      */
-    public void removeByC_ET_A(long companyId, String eventType, boolean active);
+    public void removeByActiveEventType(long companyId, String eventType, boolean active);
 
 
     /**
@@ -783,7 +783,7 @@ public interface WebhookConfigPersistence extends BasePersistence<WebhookConfig>
      * @param active the active
      * @return the number of matching webhook configs
      */
-    public int countByC_ET_A(long companyId, String eventType, boolean active);
+    public int countByActiveEventType(long companyId, String eventType, boolean active);
 
 
     /**
@@ -799,7 +799,7 @@ public interface WebhookConfigPersistence extends BasePersistence<WebhookConfig>
      * @throws NoSuchWebhookConfigException if a matching webhook config could not be
      *             found
      */
-    public WebhookConfig findByC_ET_HM_EO(long companyId, String eventType, String httpMethod, long executionOrder)
+    public WebhookConfig findByHttpMethod(long companyId, String eventType, String httpMethod, long executionOrder)
             throws NoSuchWebhookConfigException;
 
 
@@ -815,7 +815,7 @@ public interface WebhookConfigPersistence extends BasePersistence<WebhookConfig>
      * @return the matching webhook config, or <code>null</code> if a matching webhook
      *         config could not be found
      */
-    public WebhookConfig fetchByC_ET_HM_EO(long companyId, String eventType, String httpMethod, long executionOrder);
+    public WebhookConfig fetchByHttpMethod(long companyId, String eventType, String httpMethod, long executionOrder);
 
 
     /**
@@ -831,7 +831,7 @@ public interface WebhookConfigPersistence extends BasePersistence<WebhookConfig>
      * @return the matching webhook config, or <code>null</code> if a matching webhook
      *         config could not be found
      */
-    public WebhookConfig fetchByC_ET_HM_EO(long companyId, String eventType, String httpMethod, long executionOrder, boolean useFinderCache);
+    public WebhookConfig fetchByHttpMethod(long companyId, String eventType, String httpMethod, long executionOrder, boolean useFinderCache);
 
 
     /**
@@ -844,7 +844,7 @@ public interface WebhookConfigPersistence extends BasePersistence<WebhookConfig>
      * @param executionOrder the execution order
      * @return the webhook config that was removed
      */
-    public WebhookConfig removeByC_ET_HM_EO(long companyId, String eventType, String httpMethod, long executionOrder)
+    public WebhookConfig removeByHttpMethod(long companyId, String eventType, String httpMethod, long executionOrder)
             throws NoSuchWebhookConfigException;
 
 
@@ -858,7 +858,7 @@ public interface WebhookConfigPersistence extends BasePersistence<WebhookConfig>
      * @param executionOrder the execution order
      * @return the number of matching webhook configs
      */
-    public int countByC_ET_HM_EO(long companyId, String eventType, String httpMethod, long executionOrder);
+    public int countByHttpMethod(long companyId, String eventType, String httpMethod, long executionOrder);
 
 
     /**

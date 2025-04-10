@@ -96,7 +96,7 @@ create table webhook_config (
 	httpMethod VARCHAR(75) null,
 	active BOOLEAN,
 	executionOrder LONG,
-	async INTEGER
+	async BOOLEAN
 );
 
 create table webhook_parameter (
